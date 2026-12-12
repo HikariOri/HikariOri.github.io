@@ -98,13 +98,6 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: next
 
-# Deployment
-## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: git
-  repo: git@github.com:HikariOri/HikariOri.github.io.git
-  branch: page
-
 search:
   path: search.xml
   field: post
