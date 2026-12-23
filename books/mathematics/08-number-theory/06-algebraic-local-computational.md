@@ -1,0 +1,315 @@
+---
+id: ch-nt-algebraic-comp
+title: "代数数论、算术几何与计算密码应用"
+---
+
+# 代数数论、算术几何与计算密码应用
+
+近代数论的发展主线是将经典整数环 $\ZZ \subset \QQ$ 的算术推广至更宏阔的代数与几何对象：一方面通过有限扩域构建代数整数环 $\mathcal{O}_K \subset K$ 与理想分解，通过 $p$ 进完备化构造局部域 $\QQ_p$[@ireland-rosen; @dummit-foote]；另一方面将丢番图方程视为代数簇，借助椭圆曲线、模形式与 $L$ 函数迈向算术几何与朗兰兹纲领；同时，在算法与工程层面，素性检测、大整数分解、格约化与有限域算术已成为现代密码学与零知识证明的核心引擎[@katz-lindell]。本章系统勾勒这三个相互辉映的前沿板块。
+
+## 代数数论与 $p$ 进局部数论 {#sec-nt-algebraic-local}
+
+### 代数数域、整数环与高斯整数
+
+有理数域 $\QQ$ 的有限次域扩张 $K / \QQ$ 称为代数数域（Algebraic Number Field），其扩张次数记作 $n = \left[K : \QQ\right]$。例如二次域 $K = \QQ\left(\sqrt{2}\right) = \left\{a + b\sqrt{2} \mid a, b \in \QQ\right\}$ 满足 $\left[K : \QQ\right] = 2$。若 $\alpha \in K$ 是某个首一整系数多项式 $x^m + a_{m-1} x^{m-1} + \dots + a_0 = 0$（$a_j \in \ZZ$）的根，则称 $\alpha$ 为代数整数（Algebraic Integer）。数域 $K$ 中全体代数整数构成子环，称为 $K$ 的代数整数环（Ring of Integers），记作 $\mathcal{O}_K$。
+
+对于无平方因子的整数 $d \notin \left\{0, 1\right\}$，二次域 $K = \QQ\left(\sqrt{d}\right)$ 的代数整数环具有完整分类：
+
+$$
+\mathcal{O}_{\QQ\left(\sqrt{d}\right)} = \begin{cases}
+    \ZZ\left[\dfrac{1 + \sqrt{d}}{2}\right], & d \equiv 1 \pmod{4}, \\[8pt]
+    \ZZ\left[\sqrt{d}\right], & d \equiv 2, 3 \pmod{4}.
+  \end{cases}
+$$ {#eq-nt-quad-ring}
+
+例如 $\mathcal{O}_{\QQ\left(\mathrm{i}\right)} = \ZZ\left[\mathrm{i}\right]$，$\mathcal{O}_{\QQ\left(\sqrt{5}\right)} = \ZZ\left[\left(1 + \sqrt{5}\right) / 2\right]$（黄金分割比 $\left(1 + \sqrt{5}\right)/2$ 满足 $x^2 - x - 1 = 0$，确为代数整数，而 $1 / 2$ 虽是代数数却非代数整数）。
+
+高斯整数环 $\ZZ\left[\mathrm{i}\right] \coloneqq \left\{a + b\mathrm{i} \mid a, b \in \ZZ\right\}$ 是最直观的代数整数环，其元素对应复平面上的整数格点。定义范数 $N\left(a + b\mathrm{i}\right) \coloneqq a^2 + b^2 = \left(a + b\mathrm{i}\right)\left(a - b\mathrm{i}\right)$，它具有乘法性 $N\left(zw\right) = N\left(z\right) N\left(w\right)$。环 $\ZZ\left[\mathrm{i}\right]$ 的可逆元（单位）恰好是范数为 $1$ 的四个元素 $\left\{\pm 1, \pm \mathrm{i}\right\}$。在 $\ZZ\left[\mathrm{i}\right]$ 中，普通有理素数 $5$ 不再不可约，而是进一步分解为 $5 = \left(2 + \mathrm{i}\right)\left(2 - \mathrm{i}\right)$。
+
+一般地，设 $K / \QQ$ 为 $n$ 次扩张，其全部复嵌入为 $\sigma_1, \dots, \sigma_n \colon K \hookrightarrow \CC$，则元素 $\alpha \in K$ 的域迹（Field Trace）与域范数（Field Norm）定义为
+
+$$
+\operatorname{Tr}_{K/\QQ}\left(\alpha\right) \coloneqq \sum_{j=1}^{n} \sigma_j\left(\alpha\right), \qquad
+  N_{K/\QQ}\left(\alpha\right) \coloneqq \prod_{j=1}^{n} \sigma_j\left(\alpha\right).
+$$ {#eq-nt-trace-norm}
+
+在二次域 $\QQ\left(\sqrt{d}\right)$ 中，对 $\alpha = a + b\sqrt{d}$ 有 $\operatorname{Tr}\left(\alpha\right) = 2a$ 与 $N\left(\alpha\right) = a^2 - d b^2$，故佩尔方程 $x^2 - D y^2 = 1$ 正是范数方程 $N\left(x + y\sqrt{D}\right) = 1$。
+
+### 理想唯一分解、类群、素数分裂与单位定理
+
+虽然 $\ZZ$ 与 $\ZZ\left[\mathrm{i}\right]$ 均为欧几里得整环（从而是唯一分解整环 UFD），但一般代数整数环未必满足元素的唯一不可约分解。最经典的反例是 $R = \ZZ\left[\sqrt{-5}\right]$（其范数 $N\left(a + b\sqrt{-5}\right) = a^2 + 5 b^2$），其中数字 $6$ 存在两种本质不同的不可约分解：
+
+$$
+6 = 2 \cdot 3 = \left(1 + \sqrt{-5}\right)\left(1 - \sqrt{-5}\right).
+$$ {numbered=false}
+
+由于方程 $a^2 + 5 b^2 = 2$ 与 $a^2 + 5 b^2 = 3$ 均无整数解，且 $R^\times = \left\{\pm 1\right\}$，因子 $2, 3, 1 \pm \sqrt{-5}$ 均不可约且互不相伴。
+
+为挽救唯一分解性，库默尔与戴德金创立了理想理论：任何代数数域的整数环 $\mathcal{O}_K$ 皆为戴德金整环（Dedekind Domain），其非零真理想均可唯一分解为非零素理想的乘积：
+
+$$
+\mathfrak{a} = \mathfrak{p}_1^{e_1} \mathfrak{p}_2^{e_2} \cdots \mathfrak{p}_k^{e_k}.
+$$ {#eq-nt-dedekind-uf}
+
+常见交换整环层次满足严格蕴含链（逆向一般不成立；戴德金整环也未必是 UFD）：
+
+$$
+\text{域} \implies \text{欧几里得整环} \implies \text{主理想整环（PID）} \implies \text{唯一分解整环（UFD）} \implies \text{整环}.
+$$ {numbered=false}
+
+记 $I_K$ 为 $K$ 的全体非零分式理想构成的乘法群，$P_K$ 为非零主分式理想子群，则商群 $\operatorname{Cl}\left(K\right) \coloneqq I_K / P_K$ 称为理想类群（Ideal Class Group），其阶 $h_K \coloneqq \left\lvert \operatorname{Cl}\left(K\right) \right\rvert$ 称为类数（Class Number）。利用数的几何（闵可夫斯基界）可证 $h_K$ 恒为有限正整数，它精确度量 $\mathcal{O}_K$ 偏离主理想整环的程度：
+
+$$
+h_K = 1 \iff \mathcal{O}_K \text{ 是 PID} \iff \mathcal{O}_K \text{ 是 UFD}.
+$$ {numbered=false}
+
+考察有理素数 $p$ 在 $\mathcal{O}_K$ 中生成的主理想 $p\mathcal{O}_K$ 的素理想分解：
+
+$$
+p\mathcal{O}_K = \prod_{j=1}^{g} \mathfrak{p}_j^{e_j}, \qquad \sum_{j=1}^{g} e_j f_j = \left[K : \QQ\right],
+$$ {#eq-nt-prime-splitting}
+
+其中 $e_j$ 为分歧指数（Ramification Index），$f_j = \left[\mathcal{O}_K / \mathfrak{p}_j : \FF_p\right]$ 为剩余次数（Residue Degree）。以高斯整数环 $\ZZ\left[\mathrm{i}\right]$ 为例，有理素数呈现三种典型行为：
+
+1. 分裂（Split）：当 $p \equiv 1 \pmod{4}$ 时，$p = \pi \overline{\pi}$ 分解为两个不同共轭素理想之积（如 $\left(5\right) = \left(2 + \mathrm{i}\right)\left(2 - \mathrm{i}\right)$），$g = 2, e = f = 1$；
+2. 惰性（Inert）：当 $p \equiv 3 \pmod{4}$ 时，$\left(p\right)$ 保持为素理想（如 $\left(3\right), \left(7\right)$），$g = 1, e = 1, f = 2$；
+3. 分歧（Ramified）：当 $p = 2$ 时，$\left(2\right) = \left(1 + \mathrm{i}\right)^2$（元素层面写作 $2 = -\mathrm{i}\left(1 + \mathrm{i}\right)^2$），$g = 1, e = 2, f = 1$。
+
+若取 $\mathcal{O}_K$ 的一组整数基 $\omega_1, \dots, \omega_n$，定义数域判别式 $D_K \coloneqq \det\bigl(\operatorname{Tr}_{K/\QQ}\left(\omega_i \omega_j\right)\bigr)_{1 \leq i, j \leq n}$。戴德金判别式定理指出：素数 $p$ 在 $K$ 中发生分歧（即存在某 $e_j > 1$），当且仅当 $p \mid D_K$。例如 $\QQ\left(\mathrm{i}\right)$ 的判别式 $D_K = -4$，故仅有 $p = 2$ 分歧。
+
+关于代数整数环的可逆元群 $\mathcal{O}_K^\times$，设 $K$ 有 $r_1$ 个实嵌入与 $r_2$ 对共轭复嵌入（满足 $r_1 + 2 r_2 = \left[K : \QQ\right]$），则狄利克雷单位定理（Dirichlet's Unit Theorem）确立了有限生成阿贝尔群同构：
+
+$$
+\mathcal{O}_K^\times \cong \mu\left(K\right) \times \ZZ^{r_1 + r_2 - 1},
+$$ {#eq-nt-unit-theorem}
+
+其中 $\mu\left(K\right)$ 为 $K$ 中全体单位根构成的有限循环群。特别地，虚二次域（$r_1 = 0, r_2 = 1$）的单位群有限，而实二次域（$r_1 = 2, r_2 = 0$）的单位群自由秩为 $1$（由基本单位生成，直接对应佩尔方程的全部解）。
+
+进一步结合伽罗瓦理论（对于有限伽罗瓦扩张 $L / K$，伽罗瓦群 $\Gal\left(L / K\right)$ 描述域扩张的对称性[@dummit-foote]），可通过分解群、惯性群与弗罗贝尼乌斯自同构精细刻画素理想的分裂规律；切博塔廖夫密度定理（Chebotarev Density Theorem）将伽罗瓦群共轭类与素数分裂密度联系起来；类域论（Class Field Theory）则完全刻画了数域的阿贝尔扩张。在解析层面，黎曼 $\zeta$ 函数自然推广为戴德金 $\zeta$ 函数
+
+$$
+\zeta_K\left(s\right) \coloneqq \sum_{\mathfrak{a} \neq 0} \frac{1}{N\left(\mathfrak{a}\right)^s} = \prod_{\mathfrak{p}} \left(1 - N\left(\mathfrak{p}\right)^{-s}\right)^{-1} \qquad \left(\operatorname{Re}\left(s\right) > 1\right),
+$$ {numbered=false}
+
+其在 $s = 1$ 处的留数由解析类数公式联系到类数 $h_K$、判别式 $D_K$、单位根个数与调节子（Regulator）。
+
+### $p$ 进数域、亨泽尔引理与局部域
+
+实数域 $\RR$ 是有理数域 $\QQ$ 关于通常阿基米德绝对值 $\left\lvert \cdot \right\rvert_\infty$ 的完备化。奥斯特洛夫斯基（Ostrowski）定理表明，在等价意义下，$\QQ$ 上所有非平凡绝对值除 $\left\lvert \cdot \right\rvert_\infty$ 外，恰对应于每个素数 $p$ 诱导的 $p$ 进绝对值（$p$-adic Absolute Value）：
+
+$$
+\left\lvert x \right\rvert_p \coloneqq p^{-v_p\left(x\right)} \quad \left(x \neq 0\right), \qquad \left\lvert 0 \right\rvert_p \coloneqq 0.
+$$ {#eq-nt-padic-abs}
+
+一切非零有理数 $a \in \QQ^\times$ 满足全局协调的乘积公式：$\left\lvert a \right\rvert_\infty \prod_p \left\lvert a \right\rvert_p = 1$。在 $p$ 进度量 $d_p\left(x, y\right) \coloneqq \left\lvert x - y \right\rvert_p$ 下，若两数之差能被高次 $p$ 的幂整除，则二者极为接近——例如 $d_2\left(1, 9\right) = \left\lvert 8 \right\rvert_2 = 1 / 8 < d_2\left(1, 2\right) = 1$。由@ref(eq-nt-val-props)立得强于三角不等式的超度量不等式（Ultrametric Inequality）：
+
+$$
+\left\lvert x + y \right\rvert_p \leq \max\left(\left\lvert x \right\rvert_p, \left\lvert y \right\rvert_p\right),
+$$ {#eq-nt-ultrametric}
+
+且当 $\left\lvert x \right\rvert_p \neq \left\lvert y \right\rvert_p$ 时严格取等号。由此直接推知，在完备非阿基米德域中，无穷级数 $\sum_k c_k$ 收敛当且仅当通项 $c_k \to 0$。
+
+将 $\QQ$ 按 $d_p$ 完备化即得 $p$ 进数域 $\QQ_p$，其中每个非零元素可唯一展开为洛朗型 $p$ 进级数 $x = \sum_{k=m}^{\infty} a_k p^k$（$m \in \ZZ$，$a_k \in \left\{0, \dots, p - 1\right\}$，$a_m \neq 0$）。满足 $\left\lvert x \right\rvert_p \leq 1$（即 $m \geq 0$）的元素构成 $p$ 进整数环 $\ZZ_p$，它在代数上亦可定义为模 $p^n$ 剩余类环的逆极限（射影极限）：
+
+$$
+\ZZ_p = \varprojlim_{n} \ZZ / p^n\ZZ.
+$$ {#eq-nt-zp-invlim}
+
+例如在 $\ZZ_2$ 中，由于部分和 $1 + 2 + \dots + 2^n = 2^{n+1} - 1$ 满足 $\left\lvert 2^{n+1} \right\rvert_2 = 2^{-\left(n+1\right)} \to 0$，级数 $1 + 2 + 4 + 8 + \dots$ 严格收敛于 $-1$。
+
+::: theorem {#thm-nt-hensel title="亨泽尔引理（Hensel's Lemma）"}
+设整系数（或 $\ZZ_p$ 系数）多项式 $f\left(x\right) \in \ZZ_p\left[x\right]$ 存在 $a \in \ZZ_p$ 使得
+  
+
+$$
+f\left(a\right) \equiv 0 \pmod{p}, \qquad f'\left(a\right) \not\equiv 0 \pmod{p}.
+$$ {numbered=false}
+
+  则存在唯一的 $\alpha \in \ZZ_p$，满足 $f\left(\alpha\right) = 0$ 且 $\alpha \equiv a \pmod{p}$。
+:::
+
+亨泽尔引理是 $p$ 进世界中的牛顿迭代法：逐层令 $a_{k+1} = a_k + t p^k$ 并解线性同余 $f\left(a_k\right) + t p^k f'\left(a_k\right) \equiv 0 \pmod{p^{k+1}}$，即可将模 $p$ 的单根唯一提升至模 $p^2, p^3, \dots$ 直至 $\ZZ_p$ 中的精确根。例如方程 $x^2 - 2 = 0$ 在模 $7$ 下有单根 $3$，经亨泽尔提升依次得到 $10 \pmod{7^2}$、$108 \pmod{7^3}$、$2166 \pmod{7^4}$。局部数论的进一步概念（离散赋值环、素元、剩余域、非分歧与完全分歧扩张、局部类域论，以及将 $\RR$ 与全部 $\QQ_p$ 统一为受限直积的阿代尔环与伊代尔群）共同奠定了现代整体-局部数论的基础。
+
+## 椭圆曲线、算术几何与朗兰兹纲领 {#sec-nt-arithmetic-geom}
+
+算术几何融合代数几何与数论，考察多项式方程定义的代数簇在有理数域、数域或有限域上的点集结构。
+
+### 椭圆曲线群律、哈塞定理与 BSD 猜想
+
+在特征不为 $2, 3$ 的域 $K$ 上，椭圆曲线（Elliptic Curve）$E$ 由短魏尔斯特拉斯（Weierstrass）方程定义：
+
+$$
+E \colon y^2 = x^3 + ax + b, \qquad \Delta = -16\left(4 a^3 + 27 b^2\right) \neq 0,
+$$ {#eq-nt-ec-weierstrass}
+
+并附带一个射影平面上的无穷远点 $\mathcal{O}$；非零判别式条件确保曲线光滑无奇点。椭圆曲线上的点集 $E\left(K\right)$ 具有自然的阿贝尔群结构（@ref(fig-nt-ec-addition)）：规定 $\mathcal{O}$ 为加法单位元，点 $P = \left(x_1, y_1\right)$ 的逆元为 $-P = \left(x_1, -y_1\right)$；给定两点 $P = \left(x_1, y_1\right)$ 与 $Q = \left(x_2, y_2\right)$（$P \neq -Q$），连接 $P, Q$ 的弦线（当 $P = Q$ 且 $y_1 \neq 0$ 时取切线）交曲线于第三点 $R$，将 $R$ 关于 $x$ 轴反射即得 $P + Q = -R = \left(x_3, y_3\right)$。其代数坐标公式为：
+
+$$
+x_3 = \lambda^2 - x_1 - x_2, \qquad y_3 = \lambda\left(x_1 - x_3\right) - y_1,
+$$ {#eq-nt-ec-group-law}
+
+其中当 $P \neq Q$ 时斜率 $\lambda = \frac{y_2 - y_1}{x_2 - x_1}$，当 $P = Q$（倍点运算 $2P$）且 $y_1 \neq 0$ 时 $\lambda = \frac{3 x_1^2 + a}{2 y_1}$。
+
+![实数域上椭圆曲线 y^2 = x^3 - x + 1 点加法的弦切几何构造](../assets/figures/fig-nt-ec-addition.svg) {#fig-nt-ec-addition caption="实数域上椭圆曲线 y^2 = x^3 - x + 1 点加法的弦切几何构造"}
+
+当基域取有限域 $\FF_q$ 时，$E\left(\FF_q\right)$ 为有限阿贝尔群，其点数满足哈塞定理（Hasse's Theorem）：
+
+$$
+\left\lvert \left\lvert E\left(\FF_q\right) \right\rvert - \left(q + 1\right) \right\rvert \leq 2\sqrt{q}.
+$$ {#eq-nt-hasse}
+
+记弗罗贝尼乌斯迹 $t \coloneqq q + 1 - \left\lvert E\left(\FF_q\right) \right\rvert$，则 $\left\lvert t \right\rvert \leq 2\sqrt{q}$。当基域取数域 $K$（尤其是 $\QQ$）时，莫德尔–韦伊定理（Mordell–Weil Theorem）断言有理点群是有限生成阿贝尔群：
+
+$$
+E\left(K\right) \cong E\left(K\right)_{\mathrm{tors}} \oplus \ZZ^r,
+$$ {#eq-nt-mordell-weil}
+
+其中 $E\left(K\right)_{\mathrm{tors}}$ 为有限挠子群，非负整数 $r = \rank E\left(K\right)$ 称为曲线的秩（$r = 0$ 时有理点有限，$r > 0$ 时有无穷多有理点）。作为千禧年大奖难题之一，伯奇与斯温纳顿-戴尔猜想（Birch and Swinnerton-Dyer Conjecture，简称 BSD 猜想）断言椭圆曲线的代数秩等于其哈塞–韦伊 $L$ 函数在中心点 $s = 1$ 处的零点阶：
+
+$$
+\rank E\left(\QQ\right) = \ord_{s=1} L\left(E, s\right).
+$$ {#eq-nt-bsd}
+
+### 模形式、韦伊猜想与朗兰兹纲领
+
+模形式（Modular Form）是定义在复上半平面 $\mathbb{H} \coloneqq \left\{z \in \CC \mid \operatorname{Im}\left(z\right) > 0\right\}$ 上满足全纯性与特定模变换对称性的函数。对全模群 $\operatorname{SL}_2\left(\ZZ\right)$ 中任意矩阵 $\begin{bmatrix} a & b \\ c & d \end{bmatrix}$，权为 $k$ 的模形式满足
+
+$$
+f\left(\frac{az + b}{cz + d}\right) = \left(cz + d\right)^k f\left(z\right),
+$$ {#eq-nt-modular-form}
+
+并在无穷远尖点处有界，因而允许关于 $q \coloneqq \mathrm{e}^{2\pi\mathrm{i} z}$ 的傅里叶展开 $f\left(z\right) = \sum_{n=0}^{\infty} a_n q^n$。傅里叶系数 $a_n$ 蕴含极为丰富的算术信息（例如拉马努金 $\tau$ 函数与二次型表示数）。
+
+二十世纪数论最壮丽的成就是模性定理（Modularity Theorem，原谷山–志村猜想，由 Wiles 与 Breuil–Conrad–Diamond–Taylor 最终完全证明）：每条定义在 $\QQ$ 上的椭圆曲线 $E$ 都是模的，即存在相应权 $2$ 尖点新形式 $f$ 使得二者的 $L$ 函数完全一致：$L\left(E, s\right) = L\left(f, s\right)$。费马大定理正是该定理与里贝特（Ribet）水平降低定理结合的直接推论。
+
+在有限域代数簇的计数方面，对定义在 $\FF_q$ 上的代数簇 $X$ 定义局部 $\zeta$ 函数
+
+$$
+Z\left(X, T\right) \coloneqq \exp\left(\sum_{n=1}^{\infty} \frac{\left\lvert X\left(\FF_{q^n}\right) \right\rvert}{n} T^n\right).
+$$ {#eq-nt-weil-zeta}
+
+韦伊猜想（Weil Conjectures，经 Dwork、Grothendieck 至 Deligne 于 1974 年全部证毕）揭示了光滑射影簇 $\zeta$ 函数的有理性、函数方程、贝蒂数对应及有限域版黎曼假设（例如椭圆曲线满足 $Z\left(E, T\right) = \frac{1 - tT + qT^2}{\left(1 - T\right)\left(1 - qT\right)}$，其分子两复根的模长恰为 $\sqrt{q}$）。这一研究直接催生了概形（Scheme）、\'Etale 上同调与动机（Motive）理论；而更宏大的朗兰兹纲领（Langlands Program）则试图通过 $L$ 函数建立伽罗瓦表示（数论与代数几何）与自守表示（调和分析与表示论）之间的普适对应，将类域论与模性定理纳入统一大一统图景。
+
+::: table {#tab-nt-arith-geom-concepts caption="算术几何核心概念概览"}
+| **概念** | **英文名称** | **核心内涵** |
+| --- | --- | --- |
+| 代数簇与概形 | Algebraic Variety & Scheme | 多项式方程定义的几何空间及其交换代数统一框架 |
+| 有理点与高度函数 | Rational Point & Height Function | 坐标落于指定数域的点及其算术复杂度度量 |
+| 阿贝尔簇与雅可比簇 | Abelian & Jacobian Variety | 椭圆曲线的高维射影群推广及曲线除子类几何化 |
+| 伽罗瓦表示 | Galois Representation | 绝对伽罗瓦群到线性矩阵群的连续同态 |
+| \'Etale 上同调与动机 | \'Etale Cohomology & Motive | 有限域簇的上同调工具及不同上同调理论的统一源头 |
+:::
+
+## 计算数论、格理论与现代密码学 {#sec-nt-computational-crypto}
+
+计算数论研究数论核心问题的有效算法与复杂度界，而格理论与现代密码学则将这些结构转化为信息安全与高效计算的数学基石[@katz-lindell]。
+
+### 快速模幂、素性检测、整数分解与离散对数
+
+计算模幂 $a^n \bmod m$ 时，二进制快速幂（Binary Exponentiation）按指数 $n$ 的二进制展开逐位平方乘积（例如 $13 = \left(1101\right)_2$ 对应 $a^{13} = a^8 \cdot a^4 \cdot a$），仅需 $O\left(\log n\right)$ 次模乘法而非朴素的 $O\left(n\right)$ 次。
+
+判定给定大整数 $n$ 是否为素数（素性检测，Primality Testing）与求出其因子（整数分解，Integer Factorization）在计算复杂度上存在显著落差：前者存在多项式时间确定性算法（AKS），而后者在经典计算模型下尚无多项式时间算法。在工程实践中最常用的是米勒–拉宾（Miller–Rabin）概率素性检测：对奇整数 $n > 2$，写 $n - 1 = 2^s d$（$d$ 为奇数），随机选取底数 $a \in \left\{2, \dots, n - 2\right\}$，检验是否满足 $a^d \equiv 1 \pmod{n}$ 或存在 $0 \leq r < s$ 使得 $a^{2^r d} \equiv -1 \pmod{n}$。任何奇素数必通过检验，而任何奇合数单轮误判为可能素数的条件概率不超过 $1 / 4$，独立执行 $k$ 轮后误判上界降至 $4^{-k}$。
+
+必须注意费马检测的脆弱性：不仅存在针对特定底数的费马伪素数（如 $341 = 11 \times 31$ 满足 $2^{340} \equiv 1 \pmod{341}$），还存在无穷多个卡迈克尔数（Carmichael Numbers，最小者为 $561 = 3 \times 11 \times 17$）——它们虽为合数，却对一切与自身互素的底数 $a$ 满足 $a^{n-1} \equiv 1 \pmod{n}$。类似地，单一固定底数的米勒–拉宾检测亦存在强伪素数（如 $2047 = 23 \times 89$ 可通过底数为 $2$ 的强检测）。
+
+::: table {#tab-nt-comp-algos caption="常见素性检测、整数分解与离散对数算法对比"}
+| **问题类别** | **代表算法** | **类型与复杂度特征** |
+| --- | --- | --- |
+| 素性检测 | 试除法 / 费马 / Solovay–Strassen | 试除至 $\sqrt{n}$；费马存在卡迈克尔数；后者基于雅可比符号 |
+| 素性检测 | Miller–Rabin / AKS / ECPP / Lucas–Lehmer | MR 概率极高效；AKS 确定性多项式时间；ECPP 生成椭圆曲线素性证明；LL 专用于梅森数 |
+| 整数分解 | 试除 / 费马分解 / Pollard $\rho$ / Pollard $p - 1$ | 分别适用于小因子、相近因子、中等因子（Floyd 判圈）与 $p - 1$ 光滑因子 |
+| 整数分解 | ECM / 二次筛（QS） / 普通数域筛（GNFS） | ECM 擅长发现中等素因子；GNFS 为当前最快经典通用分解算法，次指数复杂度 $L_N\left[1/3, \left(64/9\right)^{1/3}\right]$ |
+| 离散对数 | BSGS / Pollard $\rho$ / Pohlig–Hellman | BSGS 时空 $O\left(\sqrt{n}\right)$；Pollard $\rho$ 期望 $O\left(\sqrt{n}\right)$ 且低空间；PH 利用群阶分解约化至素数幂阶子群 |
+| 离散对数 | 指数微积分（Index Calculus） / 数域筛 | 适用于有限域乘法群的次指数算法（对一般椭圆曲线群失效） |
+:::
+
+其中普通数域筛（GNFS）的次指数记号定义为 $L_N\left[\alpha, c\right] \coloneqq \exp\left(\left(c + o\left(1\right)\right)\left(\ln N\right)^\alpha \left(\ln \ln N\right)^{1 - \alpha}\right)$。而在量子计算模型下，秀尔算法（Shor's Algorithm）将整数分解与离散对数问题转化为寻找模幂周期的问题，利用量子傅里叶变换在输入位数的多项式时间内求解，从而在理论上威胁 RSA、DH 与 ECC 的安全性，直接推动了后量子密码学的发展。
+
+### 格、数的几何与格基约化
+
+设线性无关向量 $\mathbf{b}_1, \dots, \mathbf{b}_n \in \RR^m$ 排成矩阵 $\mathbf{B} = \begin{bmatrix} \mathbf{b}_1 & \cdots & \mathbf{b}_n \end{bmatrix}$，它们生成的整数线性组合集合称为格（Lattice）：
+
+$$
+L\left(\mathbf{B}\right) \coloneqq \left\{\mathbf{B}\mathbf{z} \mid \mathbf{z} \in \ZZ^n\right\} = \left\{\sum_{j=1}^{n} z_j \mathbf{b}_j \mid z_j \in \ZZ\right\}.
+$$ {#eq-nt-lattice}
+
+对任意幺模整数矩阵 $\mathbf{U} \in \operatorname{GL}_n\left(\ZZ\right)$（即 $\mathbf{U}$ 与 $\mathbf{U}^{-1}$ 皆为整矩阵，$\det\left(\mathbf{U}\right) = \pm 1$），均有 $L\left(\mathbf{B}\mathbf{U}\right) = L\left(\mathbf{B}\right)$。满秩格（$m = n$）的基本平行多面体体积为格行列式 $\det\left(L\right) \coloneqq \left\lvert \det\left(\mathbf{B}\right) \right\rvert$，它不依赖于格基选取。
+
+::: theorem {#thm-nt-minkowski title="闵可夫斯基凸体定理（Minkowski's Convex Body Theorem）"}
+设 $L \subset \RR^n$ 为满秩格，$K \subset \RR^n$ 为关于原点中心对称的凸体。若其体积满足
+  
+  
+
+$$
+\operatorname{vol}\left(K\right) > 2^n \det\left(L\right),
+$$ {#eq-nt-minkowski}
+
+  
+  则 $K$ 中至少包含一个非零格点 $\mathbf{v} \in L \setminus \left\{\mathbf{0}\right\}$。
+:::
+
+取 $K$ 为 $n$ 维欧氏球，立即导出格中最短非零向量长度 $\lambda_1\left(L\right)$ 的上界 $\lambda_1\left(L\right) \leq 2\left(\det\left(L\right) / V_n\right)^{1/n}$（$V_n$ 为 $n$ 维单位球体积）。在计算层面，格上的核心困难问题包括最短向量问题（SVP）、最近向量问题（CVP）、短整数解问题（SIS）以及带误差学习问题（Learning With Errors，简称 LWE）：给定公开模数 $q$、随机矩阵 $\mathbf{A}$ 与含小误差向量 $\mathbf{e}$ 的样本
+
+$$
+\mathbf{b} \equiv \mathbf{A}\mathbf{s} + \mathbf{e} \pmod{q},
+$$ {numbered=false}
+
+恢复秘密向量 $\mathbf{s}$。多项式时间的 LLL 算法（Lenstra–Lenstra–Lovász）与分块约化算法 BKZ 利用格拉姆–施密特正交化与尺寸约化寻找较短且近乎正交的优质格基（近似求解 SVP），但高维精确 SVP 与 LWE 仍被公认为抗量子困难问题，构成了后量子密码学与全同态加密的支柱。
+
+### 现代密码学、数论变换与数论学科全景
+
+现代公钥密码学、零知识证明与快速代数计算直接建立在前文确立的数论结构之上[@katz-lindell]：
+
+**(1)** RSA 体制：选取两个大素数 $p, q$，令 $n = pq$，$\varphi\left(n\right) = \left(p - 1\right)\left(q - 1\right)$；选取公钥指数 $e$ 满足 $\gcd\left(e, \varphi\left(n\right)\right) = 1$，由扩展欧几里得算法求私钥 $d \equiv e^{-1} \pmod{\varphi\left(n\right)}$。加密 $c \equiv m^e \pmod{n}$，解密 $m \equiv c^d \pmod{n}$。由费马小定理与中国剩余定理可证，对任意整数 $m$（即便 $\gcd\left(m, n\right) \neq 1$）恒有 $m^{ed} \equiv m \pmod{n}$。实际工程必须配合规范随机填充方案（如 OAEP）并保证足够密钥位数。
+
+**(2)** Diffie–Hellman 密钥交换与椭圆曲线密码（ECC）：在素数模乘法群 $\FF_p^\times$ 中，Alice 与 Bob 分别选秘密 $a, b$ 并公开 $A = g^a \bmod p$、$B = g^b \bmod p$，共同算得共享密钥 $K \equiv B^a \equiv A^b \equiv g^{ab} \pmod{p}$（安全性基于 CDH/DLP 假设）。迁移至有限域椭圆曲线群 $E\left(\FF_q\right)$ 后，标量乘法 $Q = dG$ 的逆问题称为椭圆曲线离散对数问题（ECDLP）；因缺少通用次指数指数微积分攻击，ECC 可用短得多的密钥达到同等安全强度，广泛应用于 ECDSA、EdDSA 与 ECDH。
+
+**(3)** 双线性配对与零知识证明：双线性配对 $e \colon G_1 \times G_2 \to G_T$ 满足非退化、高效可算及双线性 $e\left(aP, bQ\right) = e\left(P, Q\right)^{ab}$（典型构造为 Weil、Tate 与 Ate 配对），支撑了 BLS 聚合签名与基于配对的 zk-SNARK。在零知识证明中，算术电路常编码为有限域上的秩一约束系统（R1CS）：
+  
+
+$$
+\left(\mathbf{A}\mathbf{z}\right) \odot \left(\mathbf{B}\mathbf{z}\right) = \mathbf{C}\mathbf{z},
+$$ {#eq-nt-r1cs}
+
+  其中 $\mathbf{A}, \mathbf{B}, \mathbf{C}$ 为有限域矩阵，$\mathbf{z}$ 为含公开输入与秘密见证的向量，$\odot$ 表示逐分量哈达玛乘积；完整的零知识协议进一步结合多项式承诺、纠错码与交互/非交互论证以保障完备性、可靠性与零知识性。
+
+**(4)** 数论变换（Number Theoretic Transform，简称 NTT）：将离散傅里叶变换移植到有限域 $\FF_p$ 上。当 $n \mid \left(p - 1\right)$ 时，存在阶为 $n$ 的原根幂次 $\omega \in \FF_p^\times$，定义正变换与逆变换为
+  
+
+$$
+X_k \equiv \sum_{j=0}^{n-1} x_j \omega^{jk} \pmod{p}, \qquad
+    x_j \equiv n^{-1} \sum_{k=0}^{n-1} X_k \omega^{-jk} \pmod{p}.
+$$ {#eq-nt-ntt}
+
+  借助蝶形结构，NTT 仅需 $O\left(n \log n\right)$ 次精确域运算且无浮点舍入误差，成为大整数乘法、格密码环多项式乘法与 zk-STARK 证明加速的关键工具。
+
+::: table {#tab-nt-crypto-map caption="现代密码学技术与底层数论基础对应"}
+| **密码学技术** | **代表协议** | **核心数论基础** |
+| --- | --- | --- |
+| 大数分解密码 | RSA、Rabin | 模运算、欧拉定理、CRT、大整数分解 |
+| 离散对数密码 | Diffie–Hellman、ElGamal | 有限循环群、原根、离散对数问题 |
+| 椭圆曲线密码 | ECDSA、EdDSA、ECDH | 有限域、椭圆曲线群律（与 Edwards 曲线） |
+| 配对密码学 | BLS 签名、IBE | 椭圆曲线双线性配对（Weil / Tate / Ate） |
+| 零知识证明 | zk-SNARK、zk-STARK | 有限域、多项式承诺、R1CS、NTT、纠错码、配对 |
+| 秘密共享与编码 | Shamir 秘密共享、Reed–Solomon 码 | 有限域上的拉格朗日多项式插值 |
+| 后量子与同态加密 | Kyber、Dilithium、FHE | 格、SVP / SIS / LWE / RLWE、多项式环与 NTT |
+:::
+
+回顾全篇，数论绝非孤立的象牙塔，而是连接几乎所有现代数学分支的枢纽：集合论提供等价类与基数基础，抽象代数赋予群、环、域与伽罗瓦对称性，线性代数与优化驱动格约化，复分析与调和分析照亮 $\zeta$ / $L$ 函数与自守表示，概率论揭示素因子的统计正态性，代数几何构建椭圆曲线与概形，而数学物理中的随机矩阵理论甚至与黎曼 $\zeta$ 函数非平凡零点的间距统计惊人吻合。为便于全篇系统复盘，@ref(tab-nt-formula-cheat)汇总了本篇核心公式速查表（完整适用条件请以前文各相应定理为准）。
+
+::: table {#tab-nt-formula-cheat caption="数论核心公式速查表（具体适用条件参见正文相应定理）"}
+| **主题** | **核心公式** | **主题** | **核心公式** |
+| --- | --- | --- | --- |
+| 整除与裴蜀 | $ax + by = \gcd\left(a, b\right)$ | 莫比乌斯反演 | $f\left(n\right) = \sum_{d \mid n} \mu\left(d\right) F\left(n / d\right)$ |
+| GCD 与 LCM | $\gcd\left(a, b\right)\lcm\left(a, b\right) = ab$ | 欧拉判别准则 | $\left(\frac{a}{p}\right) \equiv a^{\left(p-1\right)/2} \pmod{p}$ |
+| 算术基本定理 | $n = \prod_i p_i^{a_i}$ | 二次互反律 | $\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = \left(-1\right)^{\left(p-1\right)\left(q-1\right)/4}$ |
+| 勒让德公式 | $v_p\left(n!\right) = \sum_{k \geq 1} \left\lfloor n / p^k \right\rfloor$ | 佩尔方程 | $x^2 - D y^2 = 1$ |
+| 中国剩余定理 | $x \equiv \sum_i a_i M_i t_i \pmod{M}$ | 连分数行列式 | $p_n q_{n-1} - p_{n-1} q_n = \left(-1\right)^{n-1}$ |
+| 费马小定理 | $a^{p-1} \equiv 1 \pmod{p}$ | 素数定理 | $\pi\left(x\right) \sim x / \ln x \sim \operatorname{Li}\left(x\right)$ |
+| 欧拉定理 | $a^{\varphi\left(n\right)} \equiv 1 \pmod{n}$ | 欧拉乘积 | $\zeta\left(s\right) = \prod_p \left(1 - p^{-s}\right)^{-1}$ |
+| 威尔逊定理 | $\left(p - 1\right)! \equiv -1 \pmod{p}$ | 互素概率 | $\lim \mathbb{P}\left(\gcd\left(a, b\right) = 1\right) = 6 / \pi^2$ |
+| 欧拉函数 | $\varphi\left(n\right) = n \prod_{p \mid n} \left(1 - 1 / p\right)$ | 理想类群 | $\operatorname{Cl}\left(K\right) = I_K / P_K$ |
+| 约数个数与和 | $\tau = \mathbf{1} * \mathbf{1},\; \sigma = \operatorname{id} * \mathbf{1}$ | $p$ 进绝对值 | $\left\lvert x \right\rvert_p = p^{-v_p\left(x\right)}$ |
+| 哈塞定理 | $\left\lvert \left\lvert E\left(\FF_q\right) \right\rvert - q - 1 \right\rvert \leq 2\sqrt{q}$ | 莫德尔–韦伊 | $E\left(K\right) \cong E\left(K\right)_{\mathrm{tors}} \oplus \ZZ^r$ |
+| 闵可夫斯基界 | $\operatorname{vol}\left(K\right) > 2^n \det\left(L\right)$ | 双线性配对 | $e\left(aP, bQ\right) = e\left(P, Q\right)^{ab}$ |
+:::

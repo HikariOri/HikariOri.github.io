@@ -1,0 +1,173 @@
+---
+id: ch-sets-algebras
+title: "集合代数、σ-代数与测度论基础"
+---
+
+# 集合代数、σ-代数与测度论基础
+
+为了在一般集合上系统地定义长度、面积、体积与概率，不能指望对所有子集（即整个幂集）都能一致地赋予满足可数可加性与平移不变性的度量（参见第六章的维塔利集@ref(ex-sets-vitali-set)）。为此，测度论将关注点限制在对特定集合运算封闭的子集族上。本章依次建立集合代数、环与半环、$\sigma$-代数、博雷尔集、测度空间、狄金 $\pi$-$\lambda$ 定理以及滤子与理想的对偶理论。
+
+## 集合代数、布尔代数与集合环 {#sec-sets-set-rings}
+
+::: definition {#def-sets-set-algebra title="集合代数"}
+设 $X$ 为非空集合，子集族 $\mathcal{A} \subseteq \mathcal{P}\left(X\right)$ 称为 $X$ 上的集合代数（Algebra of Sets / Field of Sets），若满足：
+  
+1. $X \in \mathcal{A}$；
+2. 对补集封闭：若 $A \in \mathcal{A}$，则 $A^c \in \mathcal{A}$；
+3. 对有限并封闭：若 $A, B \in \mathcal{A}$，则 $A \cup B \in \mathcal{A}$。
+:::
+
+由条件 (1)–(2) 立得 $\emptyset = X^c \in \mathcal{A}$；结合德摩根定律 $A \cap B = \left(A^c \cup B^c\right)^c$ 与差集公式 $A \setminus B = A \cap B^c$，任意集合代数自动对有限交、差集与对称差封闭，并由归纳法对任意有限个成员的并与交封闭。
+
+从抽象代数视角观之，集合运算的律则可抽离为布尔代数与布尔环结构。
+
+::: definition {#def-sets-boolean title="布尔代数与布尔环"}
+布尔代数（Boolean Algebra）是六元组 $\left(B, \lor, \land, \neg, 0, 1\right)$，其中 $\lor, \land$ 满足交换律、结合律、吸收律与互相分配律，$0, 1$ 分别为 $\lor, \land$ 的单位元，且对每个 $a \in B$ 均有 $a \lor \left(\neg a\right) = 1$、$a \land \left(\neg a\right) = 0$。最典型的实例是集合代数 $\left(\mathcal{A}, \cup, \cap, \left(\cdot\right)^c, \emptyset, X\right)$（此处 $\left(\cdot\right)^c$ 表示取补算子）。若改以对称差 $\triangle$ 为加法、交集 $\cap$ 为乘法，则 $\left(\mathcal{A}, \triangle, \cap\right)$ 构成布尔环（Boolean Ring），其任意元素皆满足幂等律 $A \cap A = A$ 与特征 $2$ 性质 $A \triangle A = \emptyset$。
+:::
+
+在构造勒贝格测度等具体测度时，初始几何对象（如半开区间）往往尚未包含全集，也不一定对有限并封闭，因而引入较集合代数更弱的集合环与半环。
+
+::: definition {#def-sets-ring-semiring title="集合环与集合半环"}
+1. 若非空子集族 $\mathcal{R} \subseteq \mathcal{P}\left(X\right)$ 对有限并与差集封闭（即 $A, B \in \mathcal{R} \Rightarrow A \cup B \in \mathcal{R}$ 且 $A \setminus B \in \mathcal{R}$），称 $\mathcal{R}$ 为集合环（Ring of Sets）。
+2. 若子集族 $\mathcal{S} \subseteq \mathcal{P}\left(X\right)$ 满足：(a) $\emptyset \in \mathcal{S}$；(b) 对有限交封闭；(c) 对任意 $A, B \in \mathcal{S}$，差集 $A \setminus B$ 可表为 $\mathcal{S}$ 中有限个两两不相交集合之并，则称 $\mathcal{S}$ 为集合半环（Semiring of Sets）。
+:::
+
+::: example {#ex-sets-semiring-intervals title="左闭右开区间半环"}
+在实轴 $\RR$ 上，有界左闭右开区间族 $\mathcal{S} = \left\{\left[a, b\right) \mid a, b \in \RR,\, a \leq b\right\}$（约定 $\left[a, a\right) = \emptyset$）是一个集合半环：两区间之交仍为左闭右开区间（或空集），且差集 $\left[a, b\right) \setminus \left[c, d\right)$ 至多拆为两个不相交的左闭右开区间之并。利用半环上的初等长度函数 $\ell\left(\left[a, b\right)\right) = b - a$ 经卡拉西奥多里外测度扩张，即可严格构造勒贝格测度。
+:::
+
+## σ-代数与博雷尔集 {#sec-sets-sigma-borel}
+
+集合代数仅要求对有限并封闭，不足以处理分析与概率中的极限过程（例如集合序列的上下极限涉及可数并交）。将有限并封闭性加强为可数并封闭性，即得现代测度论与概率论的核心基石——$\sigma$-代数。
+
+::: definition {#def-sets-sigma-algebra title="$\\sigma$-代数"}
+设 $\Omega$ 为非空集合，子集族 $\mathcal{F} \subseteq \mathcal{P}\left(\Omega\right)$ 称为 $\Omega$ 上的$\sigma$-代数（$\sigma$-Algebra），若满足：
+  
+
+$$
+\Omega \in \mathcal{F}, \qquad A \in \mathcal{F} \Rightarrow A^c \in \mathcal{F}, \qquad \left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F} \Rightarrow \bigcup_{n=1}^\infty A_n \in \mathcal{F}.
+$$ {#eq-sets-sigma-axioms}
+:::
+
+由无限德摩根定律 @ref(eq-sets-demorgan-family)，任何 $\sigma$-代数自动对可数交封闭，进而包含其中任意集合序列的上极限与下极限。对任意集合 $\Omega$，最小的 $\sigma$-代数为平凡 $\sigma$-代数 $\left\{\emptyset, \Omega\right\}$，最大的为整个幂集 $\mathcal{P}\left(\Omega\right)$。
+
+::: proposition {#prop-sets-generated-sigma title="生成 $\\sigma$-代数的存在唯一性"}
+设 $\mathcal{C} \subseteq \mathcal{P}\left(\Omega\right)$ 为任意子集族，则包含 $\mathcal{C}$ 的全体 $\sigma$-代数之交
+  
+
+$$
+\sigma\left(\mathcal{C}\right) \coloneqq \bigcap \left\{\mathcal{F} \subseteq \mathcal{P}\left(\Omega\right) \mid \mathcal{F}\;\text{为 }\sigma\text{-代数且}\;\mathcal{C} \subseteq \mathcal{F}\right\}
+$$ {#eq-sets-generated-sigma}
+
+  是包含 $\mathcal{C}$ 的唯一最小 $\sigma$-代数，称为由 $\mathcal{C}$ 生成的 $\sigma$-代数。
+:::
+
+::: proof
+首先，幂集 $\mathcal{P}\left(\Omega\right)$ 是包含 $\mathcal{C}$ 的 $\sigma$-代数，故右端交集的指标族非空。记该交集为 $\mathcal{F}_0$。显然 $\mathcal{C} \subseteq \mathcal{F}_0$。下证 $\mathcal{F}_0$ 为 $\sigma$-代数：(1) 每个指标成员 $\mathcal{F}$ 皆含 $\Omega$，故 $\Omega \in \mathcal{F}_0$；(2) 若 $A \in \mathcal{F}_0$，则对每个成员 $\mathcal{F}$ 有 $A \in \mathcal{F}$，从而 $A^c \in \mathcal{F}$，故 $A^c \in \mathcal{F}_0$；(3) 若 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}_0$，则对每个成员 $\mathcal{F}$ 皆有 $\left\{A_n\right\} \subseteq \mathcal{F}$，从而 $\bigcup_{n=1}^\infty A_n \in \mathcal{F}$，故 $\bigcup_{n=1}^\infty A_n \in \mathcal{F}_0$。最小性与唯一性直接由交集定义得出。
+:::
+
+::: definition {#def-sets-borel title="博雷尔 $\\sigma$-代数"}
+实数空间 $\RR$ 中由全体开集（等价地，由全体开区间 $\left(a, b\right)$，或全体有理端点闭区间 $\left[p, q\right]$）生成的 $\sigma$-代数称为博雷尔 $\sigma$-代数（Borel $\sigma$-Algebra）：
+  
+
+$$
+\mathcal{B}\left(\RR\right) = \sigma\left(\left\{\left(a, b\right) \mid a, b \in \RR,\, a < b\right\}\right).
+$$ {#eq-sets-borel}
+
+  $\mathcal{B}\left(\RR\right)$ 中的成员称为博雷尔集（Borel Set）。
+:::
+
+博雷尔 $\sigma$-代数包含一切开集、闭集、区间、单点集、可数集以及它们经过可数次并、交、补运算得到的 $F_\sigma$ 集与 $G_\delta$ 集。然而通过基数比较可知 $\left\lvert \mathcal{B}\left(\RR\right) \right\rvert = \mathfrak{c} < 2^{\mathfrak{c}} = \left\lvert \mathcal{P}\left(\RR\right) \right\rvert$，故 $\mathcal{B}\left(\RR\right) \subsetneq \mathcal{P}\left(\RR\right)$。
+
+## 测度空间与狄金 π-λ 定理 {#sec-sets-measure-pi-lambda}
+
+::: definition {#def-sets-measure-space title="可测空间、测度空间与概率空间"}
+**(1)** 配备 $\sigma$-代数 $\mathcal{F}$ 的二元组 $\left(X, \mathcal{F}\right)$ 称为可测空间（Measurable Space），$\mathcal{F}$ 中的成员称为可测集。
+
+**(2)** 设映射 $\mu \colon \mathcal{F} \to \left[0, +\infty\right]$ 满足 $\mu\left(\emptyset\right) = 0$，且对 $\mathcal{F}$ 中任意两两不相交的集合序列 $\left\{A_n\right\}_{n=1}^\infty$ 满足可数可加性：
+    
+
+$$
+\mu\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \mu\left(A_n\right),
+$$ {#eq-sets-countable-additivity}
+
+    则称 $\mu$ 为 $\left(X, \mathcal{F}\right)$ 上的测度（Measure），三元组 $\left(X, \mathcal{F}, \mu\right)$ 称为测度空间（Measure Space）。
+
+**(3)** 特别地，当总测度 $\mu\left(\Omega\right) = 1$ 时，称三元组 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间（Probability Space）。
+:::
+
+由于生成 $\sigma$-代数 $\sigma\left(\mathcal{C}\right)$ 难以显式写清其全部成员，验证某性质在 $\sigma\left(\mathcal{C}\right)$ 上处处成立的强力工具是狄金（Eugene Dynkin）的 $\pi$-$\lambda$ 定理。先引入两类辅助集合族（各测度论集合族的封闭性对照见@ref(tab-sets-set-systems)）。
+
+::: definition {#def-sets-pi-lambda title="$\\pi$-系统与 $\\lambda$-系统"}
+设 $\Omega$ 为非空集合，子集族 $\mathcal{C}, \mathcal{L} \subseteq \mathcal{P}\left(\Omega\right)$：
+  
+1. 若 $\mathcal{C}$ 对有限交封闭（$A, B \in \mathcal{C} \Rightarrow A \cap B \in \mathcal{C}$），称 $\mathcal{C}$ 为$\pi$-系统（$\pi$-System）；
+2. 若 $\mathcal{L}$ 满足：(a) $\Omega \in \mathcal{L}$；(b) 若 $A, B \in \mathcal{L}$ 且 $A \subseteq B$，则 $B \setminus A \in \mathcal{L}$；(c) 若递增序列 $A_n \in \mathcal{L}$ 满足 $A_n \uparrow A$，则 $A \in \mathcal{L}$，称 $\mathcal{L}$ 为$\lambda$-系统（$\lambda$-System / Dynkin System）。
+:::
+
+::: table {#tab-sets-set-systems caption="测度论中常见集合族的封闭性对照"}
+| **集合族** | **特征封闭条件** |
+| --- | --- |
+| 集合代数 | 含全集，对补集与有限并封闭 |
+| $\pi$-系统 | 对有限交封闭 |
+| $\lambda$-系统 | 含全集，对真差与递增可数并（等价地，对补集与不交可数并）封闭 |
+| 单调类 | 对递增可数并与递减可数交封闭 |
+| $\sigma$-代数 | 含全集，对补集与任意可数并封闭（恰为既是 $\pi$-系统又是 $\lambda$-系统的族） |
+:::
+
+::: theorem {#thm-sets-pi-lambda title="狄金 $\\pi$-$\\lambda$ 定理（Dynkin's $\\pi$-$\\lambda$ Theorem）"}
+若 $\mathcal{C}$ 为 $\pi$-系统，$\mathcal{L}$ 为 $\lambda$-系统，且 $\mathcal{C} \subseteq \mathcal{L}$，则必有
+  
+
+$$
+\sigma\left(\mathcal{C}\right) \subseteq \mathcal{L}.
+$$ {#eq-sets-pi-lambda}
+:::
+
+::: proof
+令 $\mathcal{L}_0$ 为包含 $\mathcal{C}$ 的最小 $\lambda$-系统（其存在唯一性与@ref(prop-sets-generated-sigma) 同理，由包含 $\mathcal{C}$ 的一切 $\lambda$-系统取交给出）。显然 $\mathcal{C} \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。若能证明 $\mathcal{L}_0$ 也是 $\pi$-系统，则它既是 $\pi$-系统又是 $\lambda$-系统，从而是一个 $\sigma$-代数（因对任意 $A_n \in \mathcal{L}_0$ 可将并集改写为递增序列 $B_n = \bigcup_{k=1}^n A_k = \left(\bigcap_{k=1}^n A_k^c\right)^c \in \mathcal{L}_0$ 之并），由此立得 $\sigma\left(\mathcal{C}\right) \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。
+
+  为证 $\mathcal{L}_0$ 对有限交封闭，对每个 $A \in \mathcal{L}_0$ 定义辅助族
+  
+
+$$
+\mathcal{G}_A \coloneqq \left\{B \in \mathcal{L}_0 \mid A \cap B \in \mathcal{L}_0\right\}.
+$$ {numbered=false}
+
+  易验证对任意 $A \in \mathcal{L}_0$，$\mathcal{G}_A$ 都是 $\lambda$-系统：(1) $A \cap \Omega = A \in \mathcal{L}_0$，故 $\Omega \in \mathcal{G}_A$；(2) 若 $B_1 \subseteq B_2$ 均属 $\mathcal{G}_A$，则 $A \cap B_1 \subseteq A \cap B_2$ 均属 $\mathcal{L}_0$，故 $A \cap \left(B_2 \setminus B_1\right) = \left(A \cap B_2\right) \setminus \left(A \cap B_1\right) \in \mathcal{L}_0$，即 $B_2 \setminus B_1 \in \mathcal{G}_A$；(3) 若 $B_n \in \mathcal{G}_A$ 且 $B_n \uparrow B$，则 $A \cap B_n \in \mathcal{L}_0$ 且 $A \cap B_n \uparrow A \cap B$，故 $A \cap B \in \mathcal{L}_0$，即 $B \in \mathcal{G}_A$。
+
+  第一步：对任意 $A \in \mathcal{C}$，因 $\mathcal{C}$ 为 $\pi$-系统，有 $\mathcal{C} \subseteq \mathcal{G}_A$。由 $\mathcal{L}_0$ 的最小性得 $\mathcal{L}_0 \subseteq \mathcal{G}_A$，即对任意 $A \in \mathcal{C}$ 与 $B \in \mathcal{L}_0$ 均有 $A \cap B \in \mathcal{L}_0$。
+
+  第二步：上述结论等价于对任意 $B \in \mathcal{L}_0$ 皆有 $\mathcal{C} \subseteq \mathcal{G}_B$。再次利用 $\mathcal{G}_B$ 是 $\lambda$-系统以及 $\mathcal{L}_0$ 的最小性，即得 $\mathcal{L}_0 \subseteq \mathcal{G}_B$。这表明对任意 $A, B \in \mathcal{L}_0$ 均有 $A \cap B \in \mathcal{L}_0$，即 $\mathcal{L}_0$ 确为 $\pi$-系统。
+:::
+
+作为直接推论，若两个概率测度 $\PP_1, \PP_2$ 在某个生成 $\mathcal{F}$ 的 $\pi$-系统 $\mathcal{C}$ 上取值一致，则满足 $\PP_1\left(A\right) = \PP_2\left(A\right)$ 的集合族构成包含 $\mathcal{C}$ 的 $\lambda$-系统，由@ref(thm-sets-pi-lambda) 立即推出 $\PP_1$ 与 $\PP_2$ 在整个 $\mathcal{F}$ 上完全相等。
+
+## 滤子、超滤子与理想 {#sec-sets-filters}
+
+在拓扑收敛、模型论、非标准分析与大基数理论中，滤子与理想分别抽象了“大集合”与“小集合”的封闭族结构。
+
+::: definition {#def-sets-filter title="滤子、超滤子与理想"}
+设 $X$ 为非空集合。
+  
+1. 子集族 $\mathcal{F} \subseteq \mathcal{P}\left(X\right)$ 称为 $X$ 上的真滤子（Proper Filter），若满足：(a) $X \in \mathcal{F}$ 且 $\emptyset \notin \mathcal{F}$；(b) 对有限交封闭：$A, B \in \mathcal{F} \Rightarrow A \cap B \in \mathcal{F}$；(c) 向上封闭：$A \in \mathcal{F}$ 且 $A \subseteq B \subseteq X \Rightarrow B \in \mathcal{F}$。
+2. 按包含关系极大的真滤子称为超滤子（Ultrafilter）。
+3. 对偶地，子集族 $\mathcal{I} \subseteq \mathcal{P}\left(X\right)$ 称为理想（Ideal），若 $\emptyset \in \mathcal{I}$、对有限并封闭且向下封闭（$A \in \mathcal{I},\, B \subseteq A \Rightarrow B \in \mathcal{I}$）；若进一步对可数并封闭，则称为$\sigma$-理想。
+:::
+
+::: proposition {#prop-sets-ultrafilter-char title="超滤子的二分刻画"}
+真滤子 $\mathcal{U}$ 是 $X$ 上的超滤子，当且仅当对任意子集 $A \subseteq X$，恰有 $A \in \mathcal{U}$ 或 $A^c \in \mathcal{U}$ 之一成立：
+  
+
+$$
+\forall A \subseteq X, \qquad A \in \mathcal{U} \oplus A^c \in \mathcal{U}.
+$$ {#eq-sets-ultrafilter}
+:::
+
+::: proof
+若 $\mathcal{U}$ 满足 @ref(eq-sets-ultrafilter)，任何真包含 $\mathcal{U}$ 的子集族必同时包含某个 $A$ 与其补集 $A^c$，从而包含 $A \cap A^c = \emptyset$，不再是真滤子，故 $\mathcal{U}$ 极大。反之，设 $\mathcal{U}$ 为极大真滤子且 $A \notin \mathcal{U}$。若对所有 $F \in \mathcal{U}$ 均有 $F \cap A \neq \emptyset$，则 $\mathcal{U}' = \left\{B \subseteq X \mid \exists F \in \mathcal{U},\, F \cap A \subseteq B\right\}$ 是严格包含 $\mathcal{U}$ 与 $A$ 的真滤子，与极大性矛盾。因此必存在 $F_0 \in \mathcal{U}$ 使 $F_0 \cap A = \emptyset$，即 $F_0 \subseteq A^c$；由滤子的向上封闭性立得 $A^c \in \mathcal{U}$。
+:::
+
+::: example {#ex-sets-filter-ideal title="余有限滤子与零测集 $\\sigma$-理想"}
+在自然数集 $\NN$ 上，全体补集有限的子集构成弗雷歇滤子（余有限滤子） $\mathcal{F}_{\mathrm{cof}} = \left\{A \subseteq \NN \mid \left\lvert \NN \setminus A \right\rvert < \infty\right\}$；借助佐恩引理（@ref(thm-sets-ac-equiv)），它可扩张为不含任何有限集的非主超滤子。对偶地，任意测度空间 $\left(X, \mathcal{F}, \mu\right)$ 中全体零测集（及其子集）构成典型的 $\sigma$-理想。
+:::

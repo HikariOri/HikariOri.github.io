@@ -1,0 +1,376 @@
+---
+id: ch-sp-sde-pde
+title: "随机微分方程与偏微分方程联系"
+---
+
+# 随机微分方程与偏微分方程联系
+
+依托第四章建立的 Itô 随机微积分，我们可以将确定性常微分方程推广为受布朗噪声驱动的随机微分方程（Stochastic Differential Equation, SDE）。更令人赞叹的是，单条随机轨道的微观动力学（SDE）与系统整体概率密度或条件期望的宏观演化（确定性偏微分方程 PDE）之间存在着严密而优美的对偶联系。本章首先建立 SDE 的存在唯一性、线性显式解与数值收敛理论，随后系统推导无穷小生成元、Dynkin 公式、Kolmogorov 前向（Fokker–Planck）与后向方程以及 Feynman–Kac 公式[@oksendal-sde; @karatzas-shreve; @evans-pde]。
+
+## 随机微分方程的解理论与经典解析解 {#sec-sp-sde}
+
+### SDE 的严格定义与分类
+
+考虑由一维（或 $m$ 维）标准布朗运动 $W_t$ 驱动的一阶随机微分方程
+
+$$
+\mathrm{d}X_t = b\left(t, X_t\right)\dif t + \sigma\left(t, X_t\right)\dif W_t, \qquad X_0 = \xi,
+$$ {#eq-sp-sde}
+
+其中 $b\left(t, x\right)$ 称为漂移系数（Drift Coefficient），$\sigma\left(t, x\right)$ 称为扩散系数（Diffusion Coefficient）。由于布朗路径处处不可微，微分记号 @ref(eq-sp-sde)的严格数学含义恒由对应的 Itô 积分方程定义：
+
+$$
+X_t = \xi + \int_0^t b\left(s, X_s\right)\dif s + \int_0^t \sigma\left(s, X_s\right)\dif W_s, \qquad 0 \leq t \leq T.
+$$ {#eq-sp-sde-integral}
+
+按照系数对时间与状态的依赖方式以及噪声维度和跳跃结构，常见的 SDE 分类汇总于@ref(tab-sp-sde-types)。
+
+::: table {#tab-sp-sde-types caption="随机微分方程的主要类型与结构特征"}
+| **方程类别** | **数学形式或特征** |
+| --- | --- |
+| 线性 SDE | 漂移与扩散系数对状态 $X_t$ 呈线性或仿射形式，常存在显式积分因子解 |
+| 非线性 SDE | 系数含非线性状态依赖，一般无闭式解析解，需借助数值离散或 PDE 分析 |
+| 自治 / 非自治 SDE | 系数不显式依赖时间 $t$ 称为自治（对应时间齐次马尔可夫扩散），否则称非自治 |
+| 加性 / 乘性噪声 | 扩散系数独立于状态称加性噪声（如 OU），依赖状态称乘性噪声（如 GBM、CIR） |
+| 多维与跳跃 SDE | 向量状态 $\mathbf{X}_t \in \RR^n$ 由多维布朗运动驱动，或叠加泊松随机测度跳跃项 |
+| 随机延迟与平均场 SDE | 系数依赖历史路径段（SDDE），或依赖解自身概率分布（McKean–Vlasov SDE） |
+:::
+
+### 存在唯一性定理与强弱解辨析
+
+与确定性常微分方程的 Picard–Lindelöf 定理相对应，Itô 建立了 SDE 全局强解存在与路径唯一的经典充分条件。
+
+::: theorem {#thm-sp-sde-eu title="SDE 强解的存在性与唯一性"}
+设系数 $b, \sigma \colon \left[0, T\right] \times \RR^n \to \RR^n$（或 $\RR^{n \times m}$）为 Borel 可测函数，且存在常数 $L, C > 0$ 使对一切 $t \in \left[0, T\right]$ 及 $x, y \in \RR^n$ 同时满足全局 Lipschitz 条件与线性增长条件：
+  
+
+$$
+\left\lVert b\left(t, x\right) - b\left(t, y\right) \right\rVert + \left\lVert \sigma\left(t, x\right) - \sigma\left(t, y\right) \right\rVert  \leq L \left\lVert x - y \right\rVert,
+$$ {#eq-sp-lipschitz}
+
+$$
+\left\lVert b\left(t, x\right) \right\rVert^2 + \left\lVert \sigma\left(t, x\right) \right\rVert^2  \leq C\left(1 + \left\lVert x \right\rVert^2\right).
+$$ {#eq-sp-linear-growth}
+
+  若初值 $\xi$ 独立于 $\left\{W_t \mid 0 \leq t \leq T\right\}$ 且满足 $\mathbb{E}\left[\left\lVert \xi \right\rVert^2\right] < +\infty$，则积分方程 @ref(eq-sp-sde-integral)在 $\left[0, T\right]$ 上存在路径唯一的连续适应强解 $X_t$，且满足 $\mathbb{E}\left[\sup_{0 \leq t \leq T} \left\lVert X_t \right\rVert^2\right] < +\infty$[@oksendal-sde; @karatzas-shreve]。
+:::
+
+@ref(thm-sp-sde-eu) 的证明沿袭 Picard 迭代思路：置 $X_t^{(0)} \equiv \xi$，递推构造
+
+$$
+X_t^{(k + 1)} = \xi + \int_0^t b\left(s, X_s^{(k)}\right)\dif s + \int_0^t \sigma\left(s, X_s^{(k)}\right)\dif W_s.
+$$ {numbered=false}
+
+利用柯西–施瓦茨不等式、Itô 等距 @ref(eq-sp-ito-isometry)与 Lipschitz 条件 @ref(eq-sp-lipschitz)，可导出迭代差分的递推估计 $\mathbb{E}\left[\left\lVert X_t^{(k + 1)} - X_t^{(k)} \right\rVert^2\right] \leq M \left(K t\right)^k / k!$，由此借助 Doob 极大不等式与 Borel–Cantelli 引理证得 $\left(X^{(k)}\right)$ 几乎必然在 $\left[0, T\right]$ 上一致收敛至解 $X$；路径唯一性则由 Grönwall 不等式直接推出。线性增长条件 @ref(eq-sp-linear-growth)的作用在于防止解在有限时间内发生爆炸（例如 $\mathrm{d}X_t = X_t^3 \dif t$ 在有限时刻发散）。
+
+需要指出，@ref(thm-sp-sde-eu) 的条件仅是充分而非必要的。例如 CIR 方程 @ref(eq-sp-cir-sde)的扩散系数 $\sigma\sqrt{x}$ 在 $x = 0$ 处仅满足 $1/2$-Hölder 连续而非 Lipschitz 连续，但仍存在唯一非负强解。此外，随机微分方程理论还严格区分强解（Strong Solution）与弱解（Weak Solution），其核心差异归纳于@ref(tab-sp-strong-weak)。著名的 Yamada–Watanabe 定理断言：弱解存在性与路径唯一性相结合，便等价于强解的存在唯一性（参见[@karatzas-shreve]）。
+
+::: table {#tab-sp-strong-weak caption="随机微分方程强解与弱解的核心区别"}
+| **对比维度** | **强解（Strong Solution）** | **弱解（Weak Solution）** |
+| --- | --- | --- |
+| 概率空间与滤过 | 事先给定，不可更改 | 可作为解的一部分自行构造 |
+| 驱动布朗运动 | 事先给定 | 与状态过程共同构造出匹配律的噪声 |
+| 解的可测性 | 是给定噪声与初值的适应泛函 | 仅要求满足积分方程 @ref(eq-sp-sde-integral) |
+| 对应唯一性概念 | 路径唯一性（Pathwise Uniqueness） | 分布唯一性（Uniqueness in Law） |
+:::
+
+### 经典线性 SDE 与 OU 过程的显式求解
+
+在少数重要情形下，借助 Itô 公式与积分因子法可以求得 SDE 的闭式解析解。几何布朗运动的解析解 @ref(eq-sp-gbm-sol)已在@ref(ex-sp-ito-gbm) 中完整导出，下面严格推导 Ornstein–Uhlenbeck 过程及一般常系数线性 SDE 的显式解。
+
+::: proposition {#prop-sp-ou-sol title="OU 过程与一般线性 SDE 的显式解"}
+**(1)** Ornstein–Uhlenbeck 方程 $\mathrm{d}X_t = \kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t$（$\kappa > 0$）的唯一强解为
+    
+
+$$
+X_t = \theta + \left(X_0 - \theta\right) \mathrm{e}^{-\kappa t} + \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)}\dif W_s.
+$$ {#eq-sp-ou-explicit}
+
+**(2)** 更一般地，常系数线性 SDE $\mathrm{d}X_t = \left(a X_t + b\right)\dif t + \left(c X_t + d\right)\dif W_t$ 的唯一强解为
+    
+
+$$
+X_t = G_t\left[X_0 + \left(b - c d\right)\int_0^t G_s^{-1}\dif s + d \int_0^t G_s^{-1}\dif W_s\right],
+$$ {#eq-sp-linear-sde-sol}
+
+    其中齐次基本解 $G_t = \exp\left(\left(a - \tfrac{1}{2} c^2\right) t + c W_t\right)$。
+:::
+
+::: proof
+首先求解 OU 方程。引入确定性光滑积分因子 $\mathrm{e}^{\kappa t}$，对乘积 $Y_t = \mathrm{e}^{\kappa t} X_t$ 应用随机分部积分（@ref(prop-sp-ito-ibp)，因 $\mathrm{e}^{\kappa t}$ 为确定性光滑函数，二次协变差为零）：
+  
+
+$$
+\mathrm{d}\left(\mathrm{e}^{\kappa t} X_t\right) = \kappa \mathrm{e}^{\kappa t} X_t \dif t + \mathrm{e}^{\kappa t}\left(\kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t\right) = \kappa\theta \mathrm{e}^{\kappa t}\dif t + \sigma \mathrm{e}^{\kappa t}\dif W_t.
+$$ {numbered=false}
+
+  两端从 $0$ 到 $t$ 积分：
+  
+
+$$
+\mathrm{e}^{\kappa t} X_t - X_0 = \theta\left(\mathrm{e}^{\kappa t} - 1\right) + \sigma \int_0^t \mathrm{e}^{\kappa s}\dif W_s.
+$$ {numbered=false}
+
+  两边同乘 $\mathrm{e}^{-\kappa t}$ 并整理即得 @ref(eq-sp-ou-explicit)。
+
+  其次推导一般线性方程 @ref(eq-sp-linear-sde-sol)。记 $H_t = G_t^{-1} = \exp\left(\left(\tfrac{1}{2} c^2 - a\right) t - c W_t\right)$，应用一维 Itô 公式（@ref(thm-sp-ito)）于 $H_t$，注意到二阶修正项为 $\frac{1}{2}\left(-c\right)^2 H_t \dif t = \frac{1}{2} c^2 H_t \dif t$，故
+  
+
+$$
+\mathrm{d}H_t = \left(\frac{1}{2} c^2 - a + \frac{1}{2} c^2\right) H_t \dif t - c H_t \dif W_t = \left(c^2 - a\right) H_t \dif t - c H_t \dif W_t.
+$$ {numbered=false}
+
+  再对乘积 $H_t X_t$ 应用随机分部积分 @ref(eq-sp-ito-ibp)，其中二次协变差为 $\mathrm{d}\left[H, X\right]_t = \left(-c H_t\right)\left(c X_t + d\right)\dif t = \left(-c^2 H_t X_t - c d H_t\right)\dif t$。合并所有漂移项与扩散项：
+  
+
+$$
+\begin{aligned}
+\mathrm{d}\left(H_t X_t\right)
+    &= H_t\left[\left(a X_t + b\right)\dif t + \left(c X_t + d\right)\dif W_t\right] + X_t\left[\left(c^2 - a\right) H_t \dif t - c H_t \dif W_t\right] \\
+    &\quad - \left(c^2 H_t X_t + c d H_t\right)\dif t \\
+    &= \left(b - c d\right) H_t \dif t + d H_t \dif W_t.
+\end{aligned}
+$$ {numbered=false}
+
+  所有含 $X_t$ 的项全部精确抵消！两端从 $0$ 到 $t$ 积分后再乘以 $G_t = H_t^{-1}$ 即证 @ref(eq-sp-linear-sde-sol)。系数满足全局 Lipschitz 与线性增长条件，故由@ref(thm-sp-sde-eu) 知解唯一。
+:::
+
+## 随机微分方程的数值求解与收敛分析 {#sec-sp-sde-numerics}
+
+绝大多数非线性或多维耦合 SDE 不存在闭式解析解，必须在均匀或自适应时间网格 $0 = t_0 < t_1 < \dots < t_N = T$（步长 $h = \Delta t = T / N$，布朗增量 $\Delta W_n = W_{t_{n + 1}} - W_{t_n} = \sqrt{\Delta t}\,Z_n$，$Z_n \iid \mathcal{N}\left(0, 1\right)$）上构造离散时间数值格式。
+
+最基础的显式格式是 Euler–Maruyama 方法，直接将积分方程 @ref(eq-sp-sde-integral)在子区间 $\left[t_n, t_{n + 1}\right]$ 上用左端点冻结系数近似：
+
+$$
+X_{n + 1} = X_n + b\left(t_n, X_n\right)\Delta t + \sigma\left(t_n, X_n\right)\Delta W_n.
+$$ {#eq-sp-euler-maruyama}
+
+为了获得更高的路径逼近精度，我们对自治一维 SDE 的扩散系数 $\sigma\left(X_s\right)$ 在 $\left[t_n, t_{n + 1}\right]$ 上应用 Itô 公式作随机泰勒展开：
+
+$$
+\sigma\left(X_s\right) = \sigma\left(X_{t_n}\right) + \int_{t_n}^s \sigma'\left(X_u\right)\sigma\left(X_u\right)\dif W_u + O\left(s - t_n\right).
+$$ {numbered=false}
+
+将其代回扩散积分 $\int_{t_n}^{t_{n + 1}} \sigma\left(X_s\right)\dif W_s$，并利用@ref(ex-sp-ito-w2) 的二重随机积分恒等式
+
+$$
+\int_{t_n}^{t_{n + 1}} \left(W_s - W_{t_n}\right)\dif W_s = \frac{1}{2}\left(\left(\Delta W_n\right)^2 - \Delta t\right),
+$$ {numbered=false}
+
+即自然导出引入二阶随机泰勒修正项的 Milstein 方法：
+
+$$
+X_{n + 1} = X_n + b\left(X_n\right)\Delta t + \sigma\left(X_n\right)\Delta W_n + \frac{1}{2}\sigma\left(X_n\right)\sigma'\left(X_n\right)\left(\left(\Delta W_n\right)^2 - \Delta t\right).
+$$ {#eq-sp-milstein}
+
+注意当扩散为加性噪声（$\sigma'\left(x\right) \equiv 0$，如 OU 过程）时，Milstein 格式自动退化为 Euler–Maruyama 格式。
+
+衡量 SDE 数值格式 $X_T^{(h)}$ 逼近真实解 $X_T$ 的精度需区分两类收敛阶：
+
+1. 强收敛阶（Strong Order of Convergence）$p > 0$：衡量单条样本路径在共同布朗驱动下的逼近精度，要求存在常数 $C$ 使 $\mathbb{E}\left[\left\lvert X_T - X_T^{(h)} \right\rvert\right] \leq C h^p$；
+2. 弱收敛阶（Weak Order of Convergence）$q > 0$：衡量状态分布及平滑测试函数期望的逼近精度，要求对适当光滑函数 $g$ 满足 $\left\lvert \mathbb{E}\left[g\left(X_T\right)\right] - \mathbb{E}\left[g\left(X_T^{(h)}\right)\right] \right\rvert \leq C_g h^q$。
+
+在系数充分光滑与 Lipschitz 条件下，Euler–Maruyama 格式的强收敛阶为 $p = 1/2$、弱收敛阶为 $q = 1$；一维 Milstein 格式因精确匹配了 $O\left(\Delta t\right)$ 阶的二次布朗积分项，强收敛阶跃升至 $p = 1$，弱收敛阶仍为 $q = 1$。在衍生品定价等仅关心分布期望的场景中，弱收敛阶起主导作用；而在随机滤波、路径依赖仿真或控制轨迹追踪中，则需关注强收敛阶。@ref(fig-sp-sde-conv)在几何布朗运动上定量对比了两种格式的强误差随步长 $h$ 减小的双对数衰减斜率，精确印证了 $1/2$ 阶与 $1$ 阶强收敛理论。@ref(tab-sp-sde-schemes) 进一步汇总了工程与计算金融中常用的 SDE 数值方法。
+
+![几何布朗运动上 Euler–Maruyama（强收敛阶 1/2）与 Milstein（强收敛阶 1）的强误差双对数对比](../assets/figures/sp_euler_milstein.png) {#fig-sp-sde-conv caption="几何布朗运动上 Euler–Maruyama（强收敛阶 1/2）与 Milstein（强收敛阶 1）的强误差双对数对比"}
+
+::: table {#tab-sp-sde-schemes caption="随机微分方程常用数值求解格式与特性汇总"}
+| **数值格式** | **核心特征与适用场景** |
+| --- | --- |
+| Euler–Maruyama | 实现最简，强阶 $1/2$、弱阶 $1$，多维 SDE 通用基准 |
+| Milstein | 引入 $\frac{1}{2}\sigma\sigma'\left(\left(\Delta W\right)^2 - \Delta t\right)$ 修正，一维达 $1$ 阶强收敛 |
+| 精确转移模拟 | 对 GBM、OU 等解析可知条件分布的过程直接无偏抽样，无离散误差 |
+| 随机 Runge–Kutta | 免求扩散导数实现高阶强/弱收敛，便于黑箱系数调用 |
+| 隐式欧拉 / 驯服欧拉 | 克服刚性方程（Stiff）或超线性增长系数导致的显式数值发散 |
+| 多层蒙特卡洛（MLMC） | 耦合粗细网格差值缩减方差，将期望估计总复杂度由 $O\left(\varepsilon^{-3}\right)$ 降至 $O\left(\varepsilon^{-2}\right)$ |
+:::
+
+## 无穷小生成元、Dynkin 公式与 Kolmogorov 方程 {#sec-sp-kolmogorov-pde}
+
+随机分析中最具变革性的思想在于将 SDE 的马尔可夫转移半群与二阶偏微分算子一一对应，使概率问题转化为确定性 PDE 问题，同时也为高维 PDE 开辟了蒙特卡洛概率求解路径。
+
+### 无穷小生成元与 Dynkin 公式
+
+::: definition {#def-sp-generator title="转移半群与无穷小生成元"}
+设时间齐次马尔可夫扩散过程 $\mathbf{X}_t \in \RR^n$ 满足自治 SDE $\mathrm{d}\mathbf{X}_t = \mathbf{b}\left(\mathbf{X}_t\right)\dif t + \boldsymbol{\Sigma}\left(\mathbf{X}_t\right)\dif \mathbf{W}_t$，定义其转移半群为 $P_t f\left(\mathbf{x}\right) = \EE_{\mathbf{x}}\left[f\left(\mathbf{X}_t\right)\right] = \mathbb{E}\left[f\left(\mathbf{X}_t\right) \mid \mathbf{X}_0 = \mathbf{x}\right]$。无穷小生成元（Infinitesimal Generator）$\mathcal{L}$ 定义为右导数极限
+  
+
+$$
+\left(\mathcal{L} f\right)\left(\mathbf{x}\right) = \lim_{h \downarrow 0} \frac{P_h f\left(\mathbf{x}\right) - f\left(\mathbf{x}\right)}{h}.
+$$ {numbered=false}
+
+  记扩散协方差矩阵 $\mathbf{A}\left(\mathbf{x}\right) = \boldsymbol{\Sigma}\left(\mathbf{x}\right)\boldsymbol{\Sigma}\left(\mathbf{x}\right)^{\mathsf{T}}$，则对紧支光滑函数 $f \in C_{\mathrm{c}}^2\left(\RR^n\right)$，由多维 Itô 公式可得二阶椭圆型微分算子表示：
+  
+
+$$
+\left(\mathcal{L} f\right)\left(\mathbf{x}\right) = \mathbf{b}\left(\mathbf{x}\right)^{\mathsf{T}} \nabla f\left(\mathbf{x}\right) + \frac{1}{2}\tr\left(\mathbf{A}\left(\mathbf{x}\right)\nabla^2 f\left(\mathbf{x}\right)\right).
+$$ {#eq-sp-generator-nd}
+
+  特别地，对一维扩散 $\mathrm{d}X_t = b\left(X_t\right)\dif t + \sigma\left(X_t\right)\dif W_t$，生成元为
+  
+
+$$
+\left(\mathcal{L} f\right)\left(x\right) = b\left(x\right) f'\left(x\right) + \frac{1}{2}\sigma^2\left(x\right) f''\left(x\right).
+$$ {#eq-sp-generator-1d}
+:::
+
+对非自治（时变系数）扩散 $\mathrm{d}X_t = b\left(t, X_t\right)\dif t + \sigma\left(t, X_t\right)\dif W_t$，类似地记时变空间生成元为 $\mathcal{L}_t f\left(x\right) = b\left(t, x\right) f'\left(x\right) + \frac{1}{2}\sigma^2\left(t, x\right) f''\left(x\right)$。无穷小生成元与期望演化的桥梁由下述 Dynkin 公式给出。
+
+::: theorem {#thm-sp-dynkin title="Dynkin 公式"}
+设 $\mathbf{X}_t$ 为由 @ref(eq-sp-sde)定义的自治扩散过程，生成元为 $\mathcal{L}$，$f \in C_{\mathrm{c}}^2\left(\RR^n\right)$（或 $f \in C^2\left(\RR^n\right)$ 且满足相应平方可积增长条件），$\tau$ 为满足 $\EE_{\mathbf{x}}\left[\tau\right] < +\infty$ 的停时。则
+  
+
+$$
+\EE_{\mathbf{x}}\left[f\left(\mathbf{X}_\tau\right)\right] = f\left(\mathbf{x}\right) + \EE_{\mathbf{x}}\left[\int_0^\tau \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s\right].
+$$ {#eq-sp-dynkin}
+
+  特别取确定时刻 $\tau \equiv t$，有 $\EE_{\mathbf{x}}\left[f\left(\mathbf{X}_t\right)\right] = f\left(\mathbf{x}\right) + \int_0^t \EE_{\mathbf{x}}\left[\left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\right]\dif s$。
+:::
+
+::: proof
+对 $f\left(\mathbf{X}_t\right)$ 应用多维 Itô 公式（@ref(thm-sp-ito-multidim)），注意到 $f$ 不显式依赖时间且漂移项恰为 $\left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)$，得
+  
+
+$$
+f\left(\mathbf{X}_t\right) = f\left(\mathbf{x}\right) + \int_0^t \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s + \int_0^t \nabla f\left(\mathbf{X}_s\right)^{\mathsf{T}} \boldsymbol{\Sigma}\left(\mathbf{X}_s\right)\dif \mathbf{W}_s.
+$$ {numbered=false}
+
+  当 $f \in C_{\mathrm{c}}^2\left(\RR^n\right)$ 时，梯度 $\nabla f$ 与系数在紧支集上有界，故随机积分 $M_t = \int_0^t \nabla f\left(\mathbf{X}_s\right)^{\mathsf{T}} \boldsymbol{\Sigma}\left(\mathbf{X}_s\right)\dif \mathbf{W}_s$ 在任意有限区间 $\left[0, n\right]$ 上为平方可积鞅（@ref(thm-sp-ito-integral)）。对有界停时 $\tau \wedge n$ 应用可选停止定理（@ref(thm-sp-ost)）知 $\EE_{\mathbf{x}}\left[M_{\tau \wedge n}\right] = 0$，从而
+  
+
+$$
+\EE_{\mathbf{x}}\left[f\left(\mathbf{X}_{\tau \wedge n}\right)\right] = f\left(\mathbf{x}\right) + \EE_{\mathbf{x}}\left[\int_0^{\tau \wedge n} \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s\right].
+$$ {numbered=false}
+
+  因 $f$ 与 $\mathcal{L} f$ 均有界且 $\EE_{\mathbf{x}}\left[\tau\right] < +\infty$，被积函数受可积随机变量 $\left\lVert \mathcal{L} f \right\rVert_\infty \tau$ 控制。令 $n \to +\infty$，由控制收敛定理即证 @ref(eq-sp-dynkin)。
+:::
+
+Dynkin 公式可视作随机分析中的“牛顿–莱布尼茨公式”：两端对 $t$ 求导并令 $t \downarrow 0$ 立即回得@ref(def-sp-generator) 中的生成元表达@ref(eq-sp-generator-nd)。
+
+### Kolmogorov 前向方程（Fokker–Planck 方程）与后向方程
+
+Dynkin 公式描述了测试函数期望的演化；若将期望改写为关于转移概率密度的空间积分并施以分部积分，便立刻揭示概率密度本身所满足的确定性抛物型偏微分方程。
+
+::: theorem {#thm-sp-fokker-planck title="Kolmogorov 前向方程（Fokker–Planck 方程）"}
+设一维扩散过程满足 $\mathrm{d}X_t = b\left(t, X_t\right)\dif t + \sigma\left(t, X_t\right)\dif W_t$，且 $X_t$ 具有充分光滑的概率密度函数 $p\left(t, x\right)$（在无穷远处及其导数充分快衰减至零）。则 $p\left(t, x\right)$ 满足 Fokker–Planck 偏微分方程：
+  
+
+$$
+\frac{\partial p}{\partial t}\left(t, x\right) = -\frac{\partial }{\partial x}\left(b\left(t, x\right) p\left(t, x\right)\right) + \frac{1}{2}\frac{\partial^{2} }{\partial x^{2}}\left(\sigma^2\left(t, x\right) p\left(t, x\right)\right) = \left(\mathcal{L}_t^* p\right)\left(t, x\right),
+$$ {#eq-sp-fokker-planck}
+
+  其中 $\mathcal{L}_t^*$ 称为生成元 $\mathcal{L}_t$ 在 $L^2\left(\RR\right)$ 中的形式伴随算子。特别地，对标准布朗运动（$b = 0, \sigma = 1$），前向方程退化为一维热传导方程 $\frac{\partial p}{\partial t} = \frac{1}{2}\frac{\partial^{2} p}{\partial x^{2}}$。
+:::
+
+::: proof
+任取紧支光滑测试函数 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR\right)$。由期望的定义与 Dynkin 公式（对时变系数形式同样成立），有
+  
+
+$$
+\int_\RR \varphi\left(x\right) p\left(t, x\right)\dif x = \mathbb{E}\left[\varphi\left(X_t\right)\right] = \mathbb{E}\left[\varphi\left(X_0\right)\right] + \int_0^t \mathbb{E}\left[\left(\mathcal{L}_s \varphi\right)\left(X_s\right)\right]\dif s.
+$$ {numbered=false}
+
+  两端对 $t$ 求导，在积分号下求导并将右端期望写成密度积分：
+  
+
+$$
+\int_\RR \varphi\left(x\right) \frac{\partial p}{\partial t}\left(t, x\right)\dif x = \int_\RR \left(b\left(t, x\right)\varphi'\left(x\right) + \frac{1}{2}\sigma^2\left(t, x\right)\varphi''\left(x\right)\right) p\left(t, x\right)\dif x.
+$$ {numbered=false}
+
+  由于 $\varphi$ 具有紧支集，边界项在 $\pm\infty$ 处严格为零。对右端第一项施一次分部积分，对第二项连续施两次分部积分：
+  
+
+$$
+\begin{aligned}
+\int_\RR b\left(t, x\right) p\left(t, x\right)\varphi'\left(x\right)\dif x &= -\int_\RR \varphi\left(x\right)\frac{\partial }{\partial x}\left(b\left(t, x\right) p\left(t, x\right)\right)\dif x, \\
+    \frac{1}{2}\int_\RR \sigma^2\left(t, x\right) p\left(t, x\right)\varphi''\left(x\right)\dif x &= \frac{1}{2}\int_\RR \varphi\left(x\right)\frac{\partial^{2} }{\partial x^{2}}\left(\sigma^2\left(t, x\right) p\left(t, x\right)\right)\dif x.
+\end{aligned}
+$$ {numbered=false}
+
+  移项合并得
+  
+
+$$
+\int_\RR \varphi\left(x\right)\left[\frac{\partial p}{\partial t} + \frac{\partial }{\partial x}\left(b p\right) - \frac{1}{2}\frac{\partial^{2} }{\partial x^{2}}\left(\sigma^2 p\right)\right]\dif x = 0.
+$$ {numbered=false}
+
+  因 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR\right)$ 任意，由变分法基本引理知方括号内连续函数恒为零，@ref(eq-sp-fokker-planck)得证。
+:::
+
+若扩散过程存在时间不变的平稳密度 $p_\infty\left(x\right)$，则在 @ref(eq-sp-fokker-planck)中令 $\partial_t p_\infty = 0$，即得稳态方程 $\mathcal{L}^* p_\infty = 0$。一维情形下可将其写成概率流（Probability Current）$J\left(x\right) = b\left(x\right) p_\infty\left(x\right) - \frac{1}{2}\frac{\mathrm{d} }{\mathrm{d} x}\left(\sigma^2\left(x\right) p_\infty\left(x\right)\right)$ 的散度为零：$J'\left(x\right) = 0$。在无穷远处零流条件 $J\left(x\right) \equiv 0$ 下，直接积分即可求出平稳分布（例如对 OU 过程 $b\left(x\right) = -\kappa x, \sigma\left(x\right) = \sigma$，解 $-\kappa x p_\infty - \frac{1}{2}\sigma^2 p_\infty' = 0$ 立得高斯密度 $p_\infty\left(x\right) \propto \exp\left(-\kappa x^2 / \sigma^2\right)$）。
+
+与向前追踪概率密度的 Fokker–Planck 方程相对偶，向后追踪未来时刻收益条件期望的则是 Kolmogorov 后向方程。
+
+::: theorem {#thm-sp-kolmogorov-backward title="Kolmogorov 后向方程"}
+设 $\mathrm{d}X_s = b\left(s, X_s\right)\dif s + \sigma\left(s, X_s\right)\dif W_s$，给定终端函数 $g$，定义条件期望值函数 $u\left(t, x\right) = \EE_{t, x}\left[g\left(X_T\right)\right] = \mathbb{E}\left[g\left(X_T\right) \mid X_t = x\right]$（$0 \leq t \leq T$）。在适当正则性与增长条件下，$u\left(t, x\right)$ 满足终端值偏微分方程：
+  
+
+$$
+\frac{\partial u}{\partial t}\left(t, x\right) + \left(\mathcal{L}_t u\right)\left(t, x\right) = 0, \qquad u\left(T, x\right) = g\left(x\right).
+$$ {#eq-sp-kolmogorov-backward}
+:::
+
+Kolmogorov 前向方程与后向方程的对偶结构清晰总结于@ref(tab-sp-fp-vs-kb)。后向方程实际上正是下节 Feynman–Kac 公式在无贴现、无源项时的特例。
+
+::: table {#tab-sp-fp-vs-kb caption="Kolmogorov 前向方程（Fokker–Planck）与后向方程的对偶对比"}
+| **对比维度** | **前向方程（Fokker–Planck）** | **后向方程（Kolmogorov Backward）** |
+| --- | --- | --- |
+| 求解对象 | 状态概率密度 $p\left(t, x\right)$ | 终端收益的条件期望 $u\left(t, x\right)$ |
+| 定解条件 | 初始分布 $p\left(0, x\right) = p_0\left(x\right)$（初值问题） | 终端条件 $u\left(T, x\right) = g\left(x\right)$（终值问题） |
+| 核心微分算子 | 形式伴随算子 $\mathcal{L}_t^*$ | 无穷小生成元 $\mathcal{L}_t$ |
+| 主要应用场景 | 物理扩散、平稳分布、扩散生成模型 | 期权定价、期望计算、随机最优控制 |
+:::
+
+## Feynman–Kac 公式 {#sec-sp-feynman-kac}
+
+当在 Kolmogorov 后向方程 @ref(eq-sp-kolmogorov-backward)中进一步引入随路径累积的杀伤/贴现率 $c\left(t, x\right)$ 与连续源项 $f\left(t, x\right)$ 时，便得到横跨量子力学、偏微分方程与金融定价的 Feynman–Kac 公式[@oksendal-sde; @karatzas-shreve; @evans-pde]。
+
+::: theorem {#thm-sp-feynman-kac title="Feynman–Kac 公式"}
+设扩散过程在 $\left[t, T\right]$ 上满足 $\mathrm{d}X_s = b\left(s, X_s\right)\dif s + \sigma\left(s, X_s\right)\dif W_s$（初值 $X_t = x$），时变生成元为 $\mathcal{L}_s u = b\left(s, x\right) u_x + \frac{1}{2}\sigma^2\left(s, x\right) u_{xx}$。假设函数 $u \in C^{1, 2}\left(\left[0, T\right] \times \RR\right)$ 满足带贴现项 $c\left(t, x\right)$（下有界）与源项 $f\left(t, x\right)$ 的线性抛物型终端值 PDE：
+  
+
+$$
+\frac{\partial u}{\partial t}\left(t, x\right) + \left(\mathcal{L}_t u\right)\left(t, x\right) - c\left(t, x\right) u\left(t, x\right) + f\left(t, x\right) = 0, \qquad u\left(T, x\right) = g\left(x\right).
+$$ {#eq-sp-fk-pde}
+
+  若 $\EE_{t, x}\left[\int_t^T \mathrm{e}^{-2\int_t^s c\left(v, X_v\right)\dif v}\,\sigma^2\left(s, X_s\right)\,u_x^2\left(s, X_s\right)\dif s\right] < +\infty$，则 $u\left(t, x\right)$ 具有如下概率期望表示：
+  
+    
+
+$$
+u\left(t, x\right) = \EE_{t, x}\left[\mathrm{e}^{-\int_t^T c\left(v, X_v\right)\dif v} g\left(X_T\right) + \int_t^T \mathrm{e}^{-\int_t^s c\left(v, X_v\right)\dif v} f\left(s, X_s\right)\dif s\right].
+$$ {#eq-sp-feynman-kac}
+:::
+
+::: proof
+固定起点 $\left(t, x\right)$，对 $s \in \left[t, T\right]$ 定义贴现因子过程 $D_s = \exp\left(-\int_t^s c\left(v, X_v\right)\dif v\right)$。由于 $D_s$ 关于时间 $s$ 连续可微且满足 $\mathrm{d}D_s = -c\left(s, X_s\right) D_s \dif s$（有限变差过程，二次协变差为零），考虑辅助过程
+  
+
+$$
+Y_s = D_s u\left(s, X_s\right) + \int_t^s D_r f\left(r, X_r\right)\dif r, \qquad t \leq s \leq T.
+$$ {numbered=false}
+
+  显然 $Y_t = u\left(t, x\right)$，且终端值恰为 $Y_T = D_T g\left(X_T\right) + \int_t^T D_r f\left(r, X_r\right)\dif r$。对 $Y_s$ 施用随机分部积分（@ref(prop-sp-ito-ibp)）与一维 Itô 公式（@ref(thm-sp-ito)）：
+  
+
+$$
+\begin{aligned}
+\mathrm{d}Y_s
+    &= D_s \dif u\left(s, X_s\right) + u\left(s, X_s\right)\dif D_s + D_s f\left(s, X_s\right)\dif s \\
+    &= D_s\left[\left(u_s + \mathcal{L}_s u\right)\left(s, X_s\right)\dif s + \sigma\left(s, X_s\right) u_x\left(s, X_s\right)\dif W_s\right] \\
+    &\quad - c\left(s, X_s\right) D_s u\left(s, X_s\right)\dif s + D_s f\left(s, X_s\right)\dif s \\
+    &= D_s\left[u_s + \mathcal{L}_s u - c u + f\right]\left(s, X_s\right)\dif s + D_s \sigma\left(s, X_s\right) u_x\left(s, X_s\right)\dif W_s.
+\end{aligned}
+$$ {numbered=false}
+
+  依据偏微分方程 @ref(eq-sp-fk-pde)，上式方括号内的漂移系数在所有 $\left(s, X_s\right)$ 处恒为零，因此
+  
+
+$$
+Y_T - Y_t = \int_t^T D_s \sigma\left(s, X_s\right) u_x\left(s, X_s\right)\dif W_s.
+$$ {numbered=false}
+
+  由题设平方可积条件及@ref(thm-sp-ito-integral)，右端 Itô 积分的数学期望严格为零。两端在条件 $X_t = x$ 下取期望，立即得到 $u\left(t, x\right) = \EE_{t, x}\left[Y_t\right] = \EE_{t, x}\left[Y_T\right]$，此即 Feynman–Kac 公@ref(eq-sp-feynman-kac)。多维情形按多维 Itô 公式完全平行得证。
+:::
+
+Feynman–Kac 公式具有双向应用价值：当面对低维 SDE 难以直接计算复杂路径期望时，可将其转化为确定性 PDE 并用有限差分或解析法求解；反之，当面对金融多资产定价或物理高维 PDE（维数 $n \gg 3$）遭遇网格法“维数灾难”时，可借助 @ref(eq-sp-feynman-kac)转化为 SDE 蒙特卡洛路径采样问题，使计算误差阶 $O\left(M^{-1/2}\right)$ 独立于空间维数。在下一章中，我们将看到 Black–Scholes 期权定价公式正是 Girsanov 测度变换与 Feynman–Kac 公式合璧的典范之作。

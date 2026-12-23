@@ -1,0 +1,1173 @@
+---
+id: ch-calc-exercises
+title: "微积分综合习题与参考答案"
+---
+
+# 微积分综合习题与参考答案
+
+## 综合习题 {#sec-calc-exercises}
+
+本章收录 140 道微积分与数学分析综合习题，按专题由浅入深编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点集中附于@ref(sec-calc-solutions)。
+
+### 极限与连续性
+
+::: exercise {#ex-calc-1 title="基础极限"}
+计算 $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$。
+:::
+
+::: exercise {#ex-calc-2 title="根式极限"}
+要求使用有理化方法求解：$\lim_{x \to 0} \frac{\sqrt{1 + x} - 1}{x}$。
+:::
+
+::: exercise {#ex-calc-3 title="三角函数极限"}
+分别计算：
+  (a) $\lim_{x \to 0} \frac{\sin 5x}{x}$；
+  (b) $\lim_{x \to 0} \frac{1 - \cos x}{x^2}$；
+  (c) $\lim_{x \to 0} \frac{\tan 3x}{\sin 2x}$。
+:::
+
+::: exercise {#ex-calc-4 title="指数与对数极限"}
+分别计算：
+  (a) $\lim_{x \to 0} \frac{\mathrm{e}^{3x} - 1}{x}$；
+  (b) $\lim_{x \to 0} \frac{\ln\left(1 + 2x\right)}{x}$；
+  (c) $\lim_{x \to 0} \left(1 + 3x\right)^{2 / x}$。
+:::
+
+::: exercise {#ex-calc-5 title="无穷远处的极限"}
+分别计算：
+  (a) $\lim_{x \to \infty} \frac{3x^2 + 2x + 1}{2x^2 - 5}$；
+  (b) $\lim_{x \to +\infty} \left(\sqrt{x^2 + 4x} - x\right)$。
+:::
+
+::: exercise {#ex-calc-6 title="洛必达法则"}
+分别利用洛必达法则求解：
+  (a) $\lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x}{x^2}$；
+  (b) $\lim_{x \to +\infty} \frac{\ln x}{x}$；
+  (c) $\lim_{x \to 0^+} x \ln x$。
+:::
+
+::: exercise {#ex-calc-7 title="夹逼定理"}
+证明 $\lim_{x \to 0} x^2 \sin\left(1 / x\right) = 0$，并解释为什么 $\lim_{x \to 0} \sin\left(1 / x\right)$ 不存在，但乘以 $x^2$ 后极限却存在。
+:::
+
+::: exercise {#ex-calc-8 title="分段函数的连续性"}
+设
+  
+
+$$
+f\left(x\right) =
+    \begin{cases}
+      x^2 + 1, & x < 1, \\
+      a x + b, & 1 \leq x < 2, \\
+      3x - 1, & x \geq 2,
+    \end{cases}
+$$ {numbered=false}
+
+  求常数 $a, b$，使函数在整个实数域上连续。
+:::
+
+::: exercise {#ex-calc-9 title="间断点分类"}
+判断以下函数在 $x = 0$ 处的间断点类型（上述函数在 $x = 0$ 处均未定义，若要研究其连续性，需考察能否通过补充函数值使其连续）：
+  (a) $f_1\left(x\right) = \frac{\sin x}{x}$；
+  (b) $f_2\left(x\right) = \frac{\left\lvert x \right\rvert}{x}$；
+  (c) $f_3\left(x\right) = \frac{1}{x}$；
+  (d) $f_4\left(x\right) = \sin\left(1 / x\right)$。
+:::
+
+::: exercise {#ex-calc-10 title="极限的严格定义与一致连续性"}
+使用 $\varepsilon$-$\delta$ 定义证明 $\lim_{x \to 2} \left(3x + 1\right) = 7$。进一步证明 $f\left(x\right) = x^2$ 在实数域上连续，但在整个实数域上不一致连续。
+:::
+
+### 导数、高阶导数与微分
+
+::: exercise {#ex-calc-11 title="基础求导"}
+求下列函数的一阶导数：
+  (a) $y = 3x^5 - 2x^3 + 7x - 4$；
+  (b) $y = \sqrt{x} + \frac{1}{x^2}$；
+  (c) $y = 2^x + \ln x$；
+  (d) $y = \arctan x + \sin x$。
+:::
+
+::: exercise {#ex-calc-12 title="根据定义求导"}
+不使用现成的求导公式，利用导数定义求 $f\left(x\right) = x^3$ 的一阶导数。
+:::
+
+::: exercise {#ex-calc-13 title="乘积法则求导"}
+求下列函数的导数：
+  (a) $y = x^2 \mathrm{e}^x$；
+  (b) $y = x^3 \sin x$；
+  (c) $y = \mathrm{e}^x \ln x$。
+:::
+
+::: exercise {#ex-calc-14 title="商法则求导"}
+求下列函数的导数：
+  (a) $y = \frac{x^2 + 1}{x - 1}$；
+  (b) $y = \frac{\sin x}{x}$；
+  (c) $y = \frac{\mathrm{e}^x}{1 + \mathrm{e}^x}$。
+:::
+
+::: exercise {#ex-calc-15 title="链式法则求导"}
+求下列复合函数的导数：
+  (a) $y = \sin\left(x^3 + 2x\right)$；
+  (b) $y = \mathrm{e}^{\cos x}$；
+  (c) $y = \ln\left(1 + x^2\right)$；
+  (d) $y = \sqrt{1 + \mathrm{e}^{2x}}$。
+:::
+
+::: exercise {#ex-calc-16 title="高阶导数"}
+求以下函数的一阶、二阶和三阶导数：
+  (a) $f\left(x\right) = x^5 - 3x^2$；
+  (b) $f\left(x\right) = \mathrm{e}^{2x}$；
+  (c) $f\left(x\right) = x \sin x$。
+  进一步求 $\frac{\mathrm{d}^{n} \sin x}{\mathrm{d} x^{n}}$ 的通项公式。
+:::
+
+::: exercise {#ex-calc-17 title="隐函数求导"}
+已知 $x^2 + x y + y^2 = 7$，求 $\frac{\mathrm{d} y}{\mathrm{d} x}$ 以及曲线在 $\left(1, 2\right)$ 处的切线方程。
+:::
+
+::: exercise {#ex-calc-18 title="对数求导法"}
+利用对数求导法求下列函数的导数：
+  (a) $y = x^x$（$x > 0$）；
+  (b) $y = \left(\sin x\right)^x$（$0 < x < \pi$）；
+  (c) $y = \left(x^2 + 1\right)^{x^2}$。
+:::
+
+::: exercise {#ex-calc-19 title="微分与线性近似"}
+利用微分近似计算：
+  (a) $\sqrt{4.04}$；
+  (b) $\sqrt[3]{8.12}$；
+  (c) $\ln\left(1.02\right)$。
+  要求分别选择合适的展开中心，并解释为什么这种近似有效。
+:::
+
+::: exercise {#ex-calc-20 title="参数方程求导"}
+设曲线的参数方程为 $x = t^2 + 1,\; y = t^3 - t$，求：
+  (a) $\frac{\mathrm{d} y}{\mathrm{d} x}$；
+  (b) $\frac{\mathrm{d}^{2} y}{\mathrm{d} x^{2}}$；
+  以及 $t = 1$ 时的切线方程。
+:::
+
+### 中值定理、极值与导数应用
+
+::: exercise {#ex-calc-21 title="单调性与局部极值"}
+分析函数 $f\left(x\right) = x^3 - 3x^2 - 9x + 5$，求单调递增区间、单调递减区间及所有局部极值点。
+:::
+
+::: exercise {#ex-calc-22 title="凸性、凹性与拐点"}
+对于 $f\left(x\right) = x^4 - 4x^3$，求：(1) 一阶与二阶导数；(2) 所有驻点；(3) 凸区间和凹区间；(4) 所有拐点。
+:::
+
+::: exercise {#ex-calc-23 title="拉格朗日中值定理"}
+验证函数 $f\left(x\right) = x^2 + 2x$ 在区间 $\left[1, 3\right]$ 上满足拉格朗日中值定理，并求出对应的 $c$。
+:::
+
+::: exercise {#ex-calc-24 title="罗尔定理应用"}
+证明方程 $x^5 + x - 1 = 0$ 在实数域上恰好有一个实根。
+:::
+
+::: exercise {#ex-calc-25 title="闭区间全局最值"}
+求函数 $f\left(x\right) = x^3 - 3x + 1$ 在闭区间 $\left[-2, 3\right]$ 上的最大值和最小值。
+:::
+
+::: exercise {#ex-calc-26 title="平面曲线曲率"}
+给定曲线 $y = x^2$，求：(1) 任意位置的曲率 $\kappa\left(x\right)$；(2) 原点处的曲率；(3) 曲率最大的位置。
+:::
+
+::: exercise {#ex-calc-27 title="相关变化率"}
+一个球体的半径以每秒 $2\;\mathrm{cm}$ 的速度增长。当半径为 $5\;\mathrm{cm}$ 时，求球体体积和表面积的瞬时变化率。
+:::
+
+::: exercise {#ex-calc-28 title="牛顿迭代法求根"}
+使用牛顿迭代法求 $x^2 - 2 = 0$ 的正根，从 $x_0 = 1.5$ 开始，计算 $x_1, x_2, x_3$，结果保留六位小数。
+:::
+
+::: exercise {#ex-calc-29 title="优化应用：最大容积"}
+将一张边长为 $20\;\mathrm{cm}$ 的正方形纸板四角分别剪去边长为 $x$ 的正方形，然后折成无盖盒子。建立体积函数 $V\left(x\right)$，求：(1) 变量的有效取值范围；(2) 使容积最大的 $x$；(3) 最大容积。
+:::
+
+::: exercise {#ex-calc-30 title="物理应用：运动学分析"}
+已知物体的运动轨迹为 $s\left(t\right) = t^4 - 4t^3 + 4t^2$（$t \geq 0$），求：(1) 速度；(2) 加速度；(3) 加加速度；(4) 物体静止的时刻；(5) 物体在正方向运动的时间区间。
+:::
+
+### 不定积分与定积分
+
+::: exercise {#ex-calc-31 title="基础不定积分"}
+计算下列不定积分：
+  (a) $\int \left(3x^2 - 4x + 5\right)\dif x$；
+  (b) $\int \left(\sqrt{x} + 1 / x\right)\dif x$；
+  (c) $\int \left(\mathrm{e}^{2x} + 3^x\right)\dif x$；
+  (d) $\int \left(2\cos x - 3\sin x\right)\dif x$。
+:::
+
+::: exercise {#ex-calc-32 title="换元积分法"}
+计算下列不定积分：
+  (a) $\int 2x\cos\left(x^2\right)\dif x$；
+  (b) $\int \frac{x}{1 + x^2}\dif x$；
+  (c) $\int x \mathrm{e}^{x^2}\dif x$；
+  (d) $\int \frac{\mathrm{e}^x}{1 + \mathrm{e}^x}\dif x$。
+:::
+
+::: exercise {#ex-calc-33 title="分部积分法"}
+计算下列不定积分：
+  (a) $\int x \mathrm{e}^x \dif x$；
+  (b) $\int x \sin x \dif x$；
+  (c) $\int \ln x \dif x$；
+  (d) $\int x^2 \mathrm{e}^x \dif x$。
+:::
+
+::: exercise {#ex-calc-34 title="部分分式分解"}
+计算下列有理函数不定积分：
+  (a) $\int \frac{1}{x^2 - 1}\dif x$；
+  (b) $\int \frac{3x + 5}{\left(x + 1\right)\left(x + 2\right)}\dif x$；
+  (c) $\int \frac{1}{x\left(x + 1\right)^2}\dif x$。
+:::
+
+::: exercise {#ex-calc-35 title="三角函数积分"}
+计算下列不定积分：
+  (a) $\int \sin^2 x \dif x$；
+  (b) $\int \sin^3 x \dif x$；
+  (c) $\int \cos^2 x \sin x \dif x$。
+:::
+
+::: exercise {#ex-calc-36 title="三角换元积分"}
+计算下列不定积分：
+  (a) $\int \sqrt{1 - x^2}\dif x$；
+  (b) $\int \frac{1}{\sqrt{1 + x^2}}\dif x$；
+  (c) $\int \frac{1}{\left(1 + x^2\right)^{3/2}}\dif x$。
+:::
+
+::: exercise {#ex-calc-37 title="定积分计算"}
+计算下列定积分：
+  (a) $\int_0^2 \left(x^2 + 1\right)\dif x$；
+  (b) $\int_0^\pi \sin x \dif x$；
+  (c) $\int_0^1 x \mathrm{e}^{x^2}\dif x$；
+  (d) $\int_1^{\mathrm{e}} \ln x \dif x$。
+:::
+
+::: exercise {#ex-calc-38 title="积分与函数奇偶性"}
+不进行复杂积分，尽可能利用对称性求：
+  (a) $\int_{-2}^2 \left(x^3 + 2x\right)\dif x$；
+  (b) $\int_{-1}^1 \left(x^4 + x^3\right)\dif x$；
+  (c) $\int_{-\pi}^\pi x\sin x \dif x$。
+:::
+
+::: exercise {#ex-calc-39 title="变限积分求导"}
+已知 $F\left(x\right) = \int_0^{x^2} \mathrm{e}^{-t^2}\dif t$，求 $F'\left(x\right)$ 与 $F''\left(x\right)$。再计算 $\frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x} \sin\left(t^2\right)\dif t$。
+:::
+
+::: exercise {#ex-calc-40 title="黎曼和计算定积分"}
+不使用牛顿–莱布尼茨公式，通过黎曼和定义证明 $\int_0^1 x^2 \dif x = 1 / 3$。可使用公式 $\sum_{k=1}^n k^2 = \frac{n\left(n + 1\right)\left(2n + 1\right)}{6}$。
+:::
+
+### 反常积分与积分应用
+
+::: exercise {#ex-calc-41 title="无穷区间反常积分"}
+判断收敛性，并在收敛时求值：
+  (a) $\int_1^{+\infty} \frac{1}{x^2}\dif x$；
+  (b) $\int_1^{+\infty} \frac{1}{x}\dif x$；
+  (c) $\int_0^{+\infty} \mathrm{e}^{-3x}\dif x$。
+:::
+
+::: exercise {#ex-calc-42 title="含奇点的反常积分"}
+判断以下积分的收敛性，并计算收敛积分的值：
+  (a) $\int_0^1 \frac{1}{\sqrt{x}}\dif x$；
+  (b) $\int_0^1 \frac{1}{x^2}\dif x$；
+  (c) $\int_0^1 \ln x \dif x$。
+:::
+
+::: exercise {#ex-calc-43 title="$p$ 型反常积分"}
+讨论参数 $p \in \RR$ 取何值时，反常积分 $\int_1^{+\infty} \frac{1}{x^p}\dif x$ 与 $\int_0^1 \frac{1}{x^p}\dif x$ 收敛。
+:::
+
+::: exercise {#ex-calc-44 title="柯西主值"}
+讨论 $\int_{-1}^1 \frac{1}{x}\dif x$ 作为普通反常积分是否收敛，以及其柯西主值是否存在，并解释两者之间的区别。
+:::
+
+::: exercise {#ex-calc-45 title="曲线围成的面积"}
+计算曲线 $y = x^2$ 与 $y = 2x$ 所围成的有限区域面积。
+:::
+
+::: exercise {#ex-calc-46 title="旋转体体积"}
+分别计算：
+  (1) $y = \sqrt{x}$（$0 \leq x \leq 4$）下方区域绕 $x$ 轴旋转形成的体积；
+  (2) $y = x^2$（$0 \leq x \leq 1$）下方区域绕 $y$ 轴旋转形成的体积（尝试使用圆柱壳法）。
+:::
+
+::: exercise {#ex-calc-47 title="曲线弧长"}
+计算曲线 $y = \frac{2}{3} x^{3/2}$（$0 \leq x \leq 3$）的弧长。
+:::
+
+::: exercise {#ex-calc-48 title="旋转曲面面积"}
+将曲线 $y = x$（$0 \leq x \leq 2$）绕 $x$ 轴旋转，求旋转曲面的侧面积。
+:::
+
+::: exercise {#ex-calc-49 title="物理应用：变力做功"}
+一个满足胡克定律的弹簧 $F\left(x\right) = k x$，已知 $k = 200\;\mathrm{N/m}$，求将弹簧从自然长度拉伸至 $0.3\;\mathrm{m}$ 所需的功。
+:::
+
+::: exercise {#ex-calc-50 title="概率密度与积分"}
+设连续随机变量 $X$ 的概率密度为
+  
+
+$$
+p\left(x\right) =
+    \begin{cases}
+      C x^2, & 0 \leq x \leq 1, \\
+      0, & \text{其他},
+    \end{cases}
+$$ {numbered=false}
+
+  求：(1) 归一化常数 $C$；(2) $\mathbb{P}\left(X \leq 0.5\right)$；(3) 期望 $\mathbb{E}\left[X\right]$；(4) 方差 $\operatorname{Var}\left(X\right)$。
+:::
+
+### 无穷级数与泰勒展开
+
+::: exercise {#ex-calc-51 title="数列极限"}
+求下列数列极限：
+  (a) $\lim_{n \to \infty} \frac{2n^2 + 1}{3n^2 + n}$；
+  (b) $\lim_{n \to \infty} \left(1 + \frac{2}{n}\right)^n$；
+  (c) $\lim_{n \to \infty} \frac{n!}{n^n}$。
+:::
+
+::: exercise {#ex-calc-52 title="等比级数求和"}
+求下列级数的和：
+  (a) $\sum_{n=0}^\infty \left(\frac{1}{2}\right)^n$；
+  (b) $\sum_{n=1}^\infty \left(\frac{1}{3}\right)^n$；
+  (c) $\sum_{n=0}^\infty \frac{\left(-1\right)^n}{2^n}$。
+:::
+
+::: exercise {#ex-calc-53 title="级数收敛判别"}
+判断下列级数是否收敛，并说明使用了哪种判别法：
+  (a) $\sum_{n=1}^\infty \frac{1}{n}$；
+  (b) $\sum_{n=1}^\infty \frac{1}{n^2}$；
+  (c) $\sum_{n=1}^\infty \frac{n}{2^n}$；
+  (d) $\sum_{n=1}^\infty \frac{n!}{3^n}$。
+:::
+
+::: exercise {#ex-calc-54 title="绝对收敛与条件收敛"}
+判断以下级数属于绝对收敛、条件收敛还是发散：
+  (a) $\sum_{n=1}^\infty \frac{\left(-1\right)^n}{n}$；
+  (b) $\sum_{n=1}^\infty \frac{\left(-1\right)^n}{n^2}$；
+  (c) $\sum_{n=1}^\infty \left(-1\right)^n \frac{n}{n + 1}$。
+:::
+
+::: exercise {#ex-calc-55 title="幂级数收敛半径"}
+求下列幂级数的收敛半径与完整收敛区间：
+  (a) $\sum_{n=1}^\infty \frac{x^n}{n}$；
+  (b) $\sum_{n=1}^\infty \frac{\left(x - 2\right)^n}{n^2}$；
+  (c) $\sum_{n=0}^\infty n! x^n$。
+:::
+
+::: exercise {#ex-calc-56 title="麦克劳林展开"}
+写出 $\mathrm{e}^x, \sin x, \cos x, \ln\left(1 + x\right), \arctan x$ 截至五次项的麦克劳林展开，并注明对应无穷级数的收敛区间。
+:::
+
+::: exercise {#ex-calc-57 title="一般中心泰勒展开"}
+分别将下列函数在指定中心展开至三阶：
+  (a) $f\left(x\right) = \ln x,\; a = 1$；
+  (b) $f\left(x\right) = \sqrt{x},\; a = 4$；
+  (c) $f\left(x\right) = \mathrm{e}^x,\; a = 2$。
+:::
+
+::: exercise {#ex-calc-58 title="利用泰勒展开求极限"}
+利用泰勒展开求解：
+  (a) $\lim_{x \to 0} \frac{\sin x - x}{x^3}$；
+  (b) $\lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x - x^2 / 2}{x^3}$；
+  (c) $\lim_{x \to 0} \frac{\ln\left(1 + x\right) - x}{x^2}$。
+:::
+
+::: exercise {#ex-calc-59 title="泰勒余项误差估计"}
+使用五阶麦克劳林多项式近似计算 $\mathrm{e}^{0.1}$，利用拉格朗日余项给出误差上界，并判断该近似是否满足绝对误差小于 $10^{-8}$ 的要求。
+:::
+
+::: exercise {#ex-calc-60 title="一致收敛与解析性"}
+考虑函数列 $f_n\left(x\right) = x^n$（$x \in \left[0, 1\right]$），求其逐点极限并判断是否一致收敛。再考虑函数
+  
+
+$$
+g\left(x\right) =
+    \begin{cases}
+      \mathrm{e}^{-1/x^2}, & x \neq 0, \\
+      0, & x = 0.
+    \end{cases}
+$$ {numbered=false}
+
+  已知 $g^{(n)}\left(0\right) = 0$ 对所有非负整数 $n$ 成立，求其在原点的泰勒级数，并说明无穷阶可导与解析函数之间的区别。
+:::
+
+### 偏导数、全微分、梯度与雅可比矩阵
+
+::: exercise {#ex-calc-61 title="多元极限"}
+尝试使用路径法、夹逼法和极坐标法判断下列极限是否存在：
+  (a) $\lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x y}{x^2 + y^2}$；
+  (b) $\lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 y}{x^2 + y^2}$；
+  (c) $\lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 - y^2}{x^2 + y^2}$。
+:::
+
+::: exercise {#ex-calc-62 title="偏导数计算"}
+设 $f\left(x, y, z\right) = x^2 y + y z^3 + \mathrm{e}^{x z}$，求所有一阶偏导数 $f_x, f_y, f_z$。
+:::
+
+::: exercise {#ex-calc-63 title="高阶偏导数与交换性"}
+设 $f\left(x, y\right) = x^3 y^2 + \mathrm{e}^{x y}$，求 $f_x, f_y, f_{xx}, f_{xy}, f_{yx}, f_{yy}$，并验证混合偏导数是否相等。
+:::
+
+::: exercise {#ex-calc-64 title="全微分与误差近似"}
+设 $f\left(x, y, z\right) = x^2 + x y + y z$，求全微分 $\mathrm{d}f$；利用全微分近似计算变量从 $\left(1, 2, 3\right)$ 变化至 $\left(1.01, 1.98, 3.03\right)$ 时的函数增量，并与实际增量比较。
+:::
+
+::: exercise {#ex-calc-65 title="多元链式法则"}
+设 $z = x^2 y + \sin y$，其中 $x = u + v,\; y = u - v$，分别使用直接代入法和链式法则求 $\frac{\partial z}{\partial u}$ 与 $\frac{\partial z}{\partial v}$。
+:::
+
+::: exercise {#ex-calc-66 title="梯度与等值线"}
+设 $f\left(x, y\right) = x^2 + 2y^2$，在点 $P = \left(2, 1\right)$ 处求：(1) 梯度向量；(2) 函数增长最快的单位方向；(3) 最大方向导数；(4) 等值曲线在该点的切线方程。
+:::
+
+::: exercise {#ex-calc-67 title="方向导数"}
+设 $f\left(x, y, z\right) = x y + y z + z x$，求函数在点 $\left(1, 2, 3\right)$ 沿向量 $\mathbf{v} = \left(2, -1, 2\right)^{\mathsf{T}}$ 方向的方向导数（注意先将方向向量单位化）。
+:::
+
+::: exercise {#ex-calc-68 title="雅可比矩阵"}
+设
+  
+
+$$
+\mathbf{F}\left(x, y, z\right) = \begin{bmatrix} x^2 + y \\ x y + z \\ \sin\left(x z\right) \end{bmatrix},
+$$ {numbered=false}
+
+  求 $\mathbf{J}_{\mathbf{F}}\left(x, y, z\right)$ 与 $\mathbf{J}_{\mathbf{F}}\left(1, 2, 0\right)$，再利用雅可比矩阵估计输入增量 $\Delta\mathbf{x} = \left(0.01, -0.02, 0.03\right)^{\mathsf{T}}$ 引起的输出变化。
+:::
+
+::: exercise {#ex-calc-69 title="曲面切平面与法向量"}
+求曲面 $z = x^2 + y^2$ 在点 $\left(1, 2, 5\right)$ 处的切平面方程与一个单位法向量；再求隐式曲面 $x^2 + y^2 + z^2 = 9$ 在点 $\left(1, 2, 2\right)$ 处的切平面方程。
+:::
+
+::: exercise {#ex-calc-70 title="多元函数的可微性辨析"}
+考虑
+  
+
+$$
+f\left(x, y\right) =
+    \begin{cases}
+      \dfrac{x y}{\sqrt{x^2 + y^2}}, & \left(x, y\right) \neq \left(0, 0\right), \\[6pt]
+      0, & \left(x, y\right) = \left(0, 0\right),
+    \end{cases}
+$$ {numbered=false}
+
+  判断：(1) 原点处是否连续；(2) 两个偏导数是否存在；(3) 原点处是否可微；(4) 沿单位方向 $\left(1 / \sqrt{2}, 1 / \sqrt{2}\right)^{\mathsf{T}}$ 的双侧方向导数是否存在。
+:::
+
+### 海森矩阵、极值与约束优化
+
+::: exercise {#ex-calc-71 title="海森矩阵与正定性"}
+求函数 $f\left(x, y, z\right) = x^2 + 2y^2 + 3z^2 + x y + y z$ 的梯度与海森矩阵，并判断海森矩阵是否正定。
+:::
+
+::: exercise {#ex-calc-72 title="多元函数驻点"}
+求函数 $f\left(x, y\right) = x^2 + y^2 - 4x + 6y + 10$ 的所有驻点，并判断其极值类型。
+:::
+
+::: exercise {#ex-calc-73 title="鞍点判别"}
+分别判断下列函数在原点处的极值类型：
+  (a) $f\left(x, y\right) = x^2 + y^2$；
+  (b) $f\left(x, y\right) = -x^2 - y^2$；
+  (c) $f\left(x, y\right) = x^2 - y^2$；
+  (d) $f\left(x, y\right) = x^4 - y^4$。
+:::
+
+::: exercise {#ex-calc-74 title="多驻点极值分析"}
+求 $f\left(x, y\right) = x^3 + y^3 - 3x y$ 的所有驻点，并使用海森矩阵判断极值类型。
+:::
+
+::: exercise {#ex-calc-75 title="多元泰勒展开"}
+将函数 $f\left(x, y\right) = \mathrm{e}^{x + y}$ 在原点处展开至二阶，进一步使用二阶泰勒多项式近似 $f\left(0.1, 0.2\right)$ 并与实际值比较。
+:::
+
+::: exercise {#ex-calc-76 title="拉格朗日乘数法"}
+求函数 $f\left(x, y\right) = x y$ 在约束 $x + y = 10,\; x, y \geq 0$ 下的最大值和最小值。
+:::
+
+::: exercise {#ex-calc-77 title="椭圆约束优化"}
+求函数 $f\left(x, y\right) = x + 2y$ 在约束 $x^2 + 4y^2 = 4$ 下的最大值、最小值及其对应坐标。
+:::
+
+::: exercise {#ex-calc-78 title="多个等式约束"}
+求 $f\left(x, y, z\right) = x^2 + y^2 + z^2$ 满足 $x + y + z = 6$ 且 $x - y = 0$ 时的全局最小值（要求构造包含两个拉格朗日乘数的拉格朗日函数）。
+:::
+
+::: exercise {#ex-calc-79 title="KKT 条件求解"}
+求解 $\min_{x, y} \left(x - 3\right)^2 + \left(y - 2\right)^2$ 满足 $x + y \leq 4$。要求：(1) 写出拉格朗日函数；(2) 写出四类 KKT 条件；(3) 判断约束是否活跃；(4) 求最优解及对应乘数。
+:::
+
+::: exercise {#ex-calc-80 title="梯度下降与牛顿法对比"}
+设 $f\left(x, y\right) = x^2 + 4y^2$，初始点为 $\mathbf{x}_0 = \left(4, 2\right)^{\mathsf{T}}$。完成以下任务：(1) 使用学习率 $\eta = 0.1$ 进行三次梯度下降；(2) 使用无阻尼牛顿优化法迭代一次；(3) 推导使梯度下降对任意初始点均收敛到原点的固定学习率范围；(4) 解释海森矩阵特征值如何影响收敛速度。
+:::
+
+### 多重积分与坐标变换
+
+::: exercise {#ex-calc-81 title="矩形区域二重积分"}
+计算下列二重积分：
+  (a) $\int_0^1 \int_0^2 \left(x + y\right)\dif y\dif x$；
+  (b) $\int_0^2 \int_0^1 x y \dif x\dif y$；
+  (c) $\int_0^1 \int_0^1 \mathrm{e}^{x + y}\dif x\dif y$。
+:::
+
+::: exercise {#ex-calc-82 title="非矩形区域二重积分"}
+计算 $\iint_D \left(x + y\right)\dif A$，其中区域 $D$ 由 $x = 0,\; y = 0,\; x + y = 1$ 围成。
+:::
+
+::: exercise {#ex-calc-83 title="交换积分次序"}
+已知 $I = \int_0^1 \int_x^1 \mathrm{e}^{y^2}\dif y\dif x$，描述积分区域，交换积分次序并求值。
+:::
+
+::: exercise {#ex-calc-84 title="极坐标二重积分"}
+使用极坐标计算 $\iint_D \left(x^2 + y^2\right)\dif A$，其中 $D = \left\{\left(x, y\right) \mid x^2 + y^2 \leq 4\right\}$。
+:::
+
+::: exercise {#ex-calc-85 title="高斯积分证明"}
+利用二重积分与极坐标证明 $\int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x = \sqrt{\pi}$（提示：考虑该积分的平方）。
+:::
+
+::: exercise {#ex-calc-86 title="三重积分计算"}
+计算 $\int_0^1 \int_0^2 \int_0^3 x y z \dif z\dif y\dif x$；再计算单位立方体上的积分 $\iiint_{\left[0, 1\right]^3} \left(x + y + z\right)\dif V$。
+:::
+
+::: exercise {#ex-calc-87 title="柱坐标三重积分"}
+使用柱坐标三重积分计算由曲面 $z = 4 - x^2 - y^2$ 与 $z = 0$ 围成的立体体积。
+:::
+
+::: exercise {#ex-calc-88 title="球坐标三重积分"}
+利用球坐标推导半径为 $R$ 的球体体积 $V = \frac{4}{3}\pi R^3$；进一步计算 $\iiint_{x^2 + y^2 + z^2 \leq R^2} \left(x^2 + y^2 + z^2\right)\dif V$。
+:::
+
+::: exercise {#ex-calc-89 title="雅可比行列式换元"}
+考虑坐标变换 $u = x + y,\; v = x - y$，求 $\frac{\partial\left(u, v\right)}{\partial\left(x, y\right)}$ 与 $\frac{\partial\left(x, y\right)}{\partial\left(u, v\right)}$，并利用该变换计算 $\iint_D \left(x + y\right)^2 \dif x\dif y$，其中 $0 \leq x + y \leq 2,\; 0 \leq x - y \leq 1$。
+:::
+
+::: exercise {#ex-calc-90 title="积分号下求导"}
+设 $F\left(t\right) = \int_0^t \mathrm{e}^{t x}\dif x$，利用莱布尼茨积分法则求 $F'\left(t\right)$，并通过先积分后求导验证结果（注意单独讨论 $t = 0$ 的情况）。
+:::
+
+### 向量分析、曲线积分与曲面积分
+
+::: exercise {#ex-calc-91 title="散度计算"}
+给定向量场 $\mathbf{F}\left(x, y, z\right) = \left(x^2 y, y^2 z, z^2 x\right)^{\mathsf{T}}$，求 $\nabla \cdot \mathbf{F}$ 及其在 $\left(1, 2, 3\right)$ 处的值。
+:::
+
+::: exercise {#ex-calc-92 title="旋度与刚体旋转流场"}
+给定 $\mathbf{F}\left(x, y, z\right) = \left(-y, x, 0\right)^{\mathsf{T}}$，求 $\nabla \times \mathbf{F}$ 与 $\nabla \cdot \mathbf{F}$，并解释该向量场的几何和物理含义。
+:::
+
+::: exercise {#ex-calc-93 title="拉普拉斯算子与调和函数"}
+计算以下函数的拉普拉斯算子作用结果，并判断哪些是调和函数：
+  (a) $f = x^2 + y^2 + z^2$；
+  (b) $f = x^2 - y^2$；
+  (c) $f = \mathrm{e}^x \cos y$；
+  (d) $f = \frac{1}{\sqrt{x^2 + y^2 + z^2}}$（$r > 0$）。
+:::
+
+::: exercise {#ex-calc-94 title="保守向量场与势函数"}
+判断向量场 $\mathbf{F}\left(x, y\right) = \left(2x y + 3, x^2 + 2y\right)^{\mathsf{T}}$ 在整个二维平面上是否为保守场；如果是，求出势函数 $\phi\left(x, y\right)$ 使得 $\mathbf{F} = \nabla\phi$。
+:::
+
+::: exercise {#ex-calc-95 title="第一类曲线积分"}
+沿曲线 $\mathbf{r}\left(t\right) = \left(t, t^2\right)^{\mathsf{T}}$（$0 \leq t \leq 1$），计算 $\int_C x\dif s$。
+:::
+
+::: exercise {#ex-calc-96 title="第二类曲线积分与路径无关性"}
+给定力场 $\mathbf{F} = \left(y, x\right)^{\mathsf{T}}$，物体从 $\left(0, 0\right)$ 运动到 $\left(1, 1\right)$。分别沿以下三条路径计算力场做功，并解释结果相同或不同的原因：(1) $C_1$：直线 $y = x$；(2) $C_2$：抛物线 $y = x^2$；(3) $C_3$：先沿 $x$ 轴到 $\left(1, 0\right)$，再沿竖直方向到 $\left(1, 1\right)$。
+:::
+
+::: exercise {#ex-calc-97 title="格林定理验证"}
+设 $C$ 是逆时针方向的单位圆 $x^2 + y^2 = 1$，使用格林定理计算 $\oint_C \left(-y\dif x + x\dif y\right)$，再利用圆周参数方程直接验证结果。
+:::
+
+::: exercise {#ex-calc-98 title="第一类曲面积分"}
+设曲面 $S$ 为 $z = x + y$（$0 \leq x, y \leq 1$），计算曲面面积以及 $\iint_S z\dif S$。
+:::
+
+::: exercise {#ex-calc-99 title="高斯散度定理"}
+给定 $\mathbf{F} = \left(x, y, z\right)^{\mathsf{T}}$，求其穿过半径为 $R$、球心位于原点的球面的向外通量 $\oiint_S \mathbf{F} \cdot \mathbf{n}\dif S$（分别使用直接曲面积分与散度定理求解）。
+:::
+
+::: exercise {#ex-calc-100 title="斯托克斯定理"}
+设 $\mathbf{F} = \left(-y, x, z\right)^{\mathsf{T}}$，曲面 $S$ 为单位球的上半球面并取外法向量。利用斯托克斯定理将 $\iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathbf{n}\dif S$ 转化为边界曲线积分并计算其值。
+:::
+
+### 傅里叶分析与积分变换
+
+::: exercise {#ex-calc-101 title="三角函数的正交性"}
+对于正整数 $m, n$，证明：
+  
+
+$$
+\int_{-\pi}^\pi \sin\left(m x\right)\cos\left(n x\right)\dif x = 0, \qquad
+    \int_{-\pi}^\pi \cos\left(m x\right)\cos\left(n x\right)\dif x =
+    \begin{cases}
+      0, & m \neq n, \\
+      \pi, & m = n.
+    \end{cases}
+$$ {numbered=false}
+:::
+
+::: exercise {#ex-calc-102 title="傅里叶级数展开"}
+求函数 $f\left(x\right) = x$（$-\pi < x < \pi$）进行 $2\pi$ 周期延拓后的傅里叶级数（利用奇偶性简化系数计算）。
+:::
+
+::: exercise {#ex-calc-103 title="方波的傅里叶展开"}
+设周期为 $2\pi$ 的方波
+  
+
+$$
+f\left(x\right) =
+    \begin{cases}
+      -1, & -\pi < x < 0, \\
+      1, & 0 < x < \pi,
+    \end{cases}
+$$ {numbered=false}
+
+  求其傅里叶系数与傅里叶级数，并写出该级数在 $x = 0$ 处收敛到的值。
+:::
+
+::: exercise {#ex-calc-104 title="帕塞瓦尔恒等式与巴塞尔问题"}
+利用@ref(ex-calc-102) 中 $f\left(x\right) = x$ 的傅里叶级数和帕塞瓦尔恒等式，证明 $\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$。
+:::
+
+::: exercise {#ex-calc-105 title="矩形脉冲的傅里叶变换"}
+采用定义 $\hat{f}\left(\omega\right) = \int_{-\infty}^{+\infty} f\left(t\right) \mathrm{e}^{-\mathrm{i}\omega t}\dif t$，计算矩形脉冲 $f\left(t\right) = 1$（$\left\lvert t \right\rvert \leq a$）、$f\left(t\right) = 0$（$\left\lvert t \right\rvert > a$）（$a > 0$）的傅里叶变换。
+:::
+
+::: exercise {#ex-calc-106 title="指数衰减函数的傅里叶变换"}
+计算 $f\left(t\right) = \mathrm{e}^{-a\left\lvert t \right\rvert}$（$a > 0$）的傅里叶变换，并讨论参数 $a$ 对频谱宽度的影响。
+:::
+
+::: exercise {#ex-calc-107 title="矩形脉冲的自卷积"}
+设 $f\left(t\right) = g\left(t\right) = \mathbf{1}_{\left[0, 1\right]}\left(t\right)$（在 $\left[0, 1\right]$ 上取 $1$，其余取 $0$），计算 $\left(f * g\right)\left(t\right)$，写出完整的分段表达式并描述其几何形状。
+:::
+
+::: exercise {#ex-calc-108 title="拉普拉斯变换计算"}
+根据定义计算以下拉普拉斯变换（其中 $a, b$ 为实常数，并注明收敛条件）：
+  (a) $\mathcal{L}\left\{1\right\}$；(b) $\mathcal{L}\left\{t\right\}$；(c) $\mathcal{L}\left\{\mathrm{e}^{a t}\right\}$；(d) $\mathcal{L}\left\{\sin\left(b t\right)\right\}$。
+:::
+
+::: exercise {#ex-calc-109 title="逆拉普拉斯变换"}
+计算以下逆拉普拉斯变换：
+  (a) $\mathcal{L}^{-1}\!\left\{\frac{1}{s + 2}\right\}$；
+  (b) $\mathcal{L}^{-1}\!\left\{\frac{1}{s^2 + 4}\right\}$；
+  (c) $\mathcal{L}^{-1}\!\left\{\frac{1}{s\left(s + 1\right)}\right\}$。
+:::
+
+::: exercise {#ex-calc-110 title="离散傅里叶变换"}
+给定离散序列 $x = \left[1, 0, -1, 0\right]$，采用定义 $X_k = \sum_{n=0}^{N-1} x_n \mathrm{e}^{-\mathrm{i} 2\pi k n / N}$，计算完整的四点 DFT，并判断哪些离散频率分量非零。
+:::
+
+### 常微分方程
+
+::: exercise {#ex-calc-111 title="分离变量法"}
+求解初值问题 $\frac{\mathrm{d} y}{\mathrm{d} x} = 2x y,\; y\left(0\right) = 3$。
+:::
+
+::: exercise {#ex-calc-112 title="一阶线性微分方程"}
+利用积分因子法求解初值问题 $y' + 2y = \mathrm{e}^{-x},\; y\left(0\right) = 1$。
+:::
+
+::: exercise {#ex-calc-113 title="逻辑斯蒂方程"}
+求解 $\frac{\mathrm{d} y}{\mathrm{d} t} = r y\left(1 - y / K\right)$，其中 $r > 0,\; K > 0,\; 0 < y\left(0\right) = y_0 < K$，求 $\lim_{t \to +\infty} y\left(t\right)$，并解释参数 $r, K$ 的物理或生物学意义。
+:::
+
+::: exercise {#ex-calc-114 title="恰当微分方程"}
+求解初值问题 $\left(2x y + 1\right)\dif x + \left(x^2 + 2y\right)\dif y = 0,\; y\left(0\right) = 1$。
+:::
+
+::: exercise {#ex-calc-115 title="二阶齐次线性微分方程"}
+求下列方程的通解（分别对应不同实根、共轭复根与重根）：
+  (a) $y'' - 3y' + 2y = 0$；
+  (b) $y'' + 4y = 0$；
+  (c) $y'' - 2y' + y = 0$。
+:::
+
+::: exercise {#ex-calc-116 title="二阶非齐次微分方程"}
+利用待定系数法求 $y'' - 3y' + 2y = \mathrm{e}^{3x}$ 的通解；进一步求 $y'' + y = \sin x$ 的通解（注意第二个方程中的共振情况）。
+:::
+
+::: exercise {#ex-calc-117 title="拉普拉斯变换法求解 ODE"}
+使用拉普拉斯变换求解 $y'' + 4y = 0,\; y\left(0\right) = 2,\; y'\left(0\right) = 3$。
+:::
+
+::: exercise {#ex-calc-118 title="线性微分方程组"}
+已知
+  
+
+$$
+\frac{\mathrm{d} }{\mathrm{d} t}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}, \qquad x\left(0\right) = 1,\quad y\left(0\right) = 0,
+$$ {numbered=false}
+
+  利用矩阵特征值与特征向量求解 $x\left(t\right), y\left(t\right)$。
+:::
+
+::: exercise {#ex-calc-119 title="弹簧阻尼系统"}
+已知 $m x'' + c x' + k x = 0$，其中 $m = 1,\; c = 4,\; k = 5$，初始条件 $x\left(0\right) = 1,\; x'\left(0\right) = 0$。求：(1) 特征方程及其根；(2) 解析解；(3) 自然角频率；(4) 阻尼比；(5) 判断欠阻尼、临界阻尼或过阻尼。
+:::
+
+::: exercise {#ex-calc-120 title="动力系统平衡点稳定性"}
+给定自治系统 $x' = x\left(1 - x\right),\; y' = -2y$，求所有平衡点，构造系统的雅可比矩阵，并分析每个平衡点的局部稳定性。
+:::
+
+### 偏微分方程
+
+::: exercise {#ex-calc-121 title="偏微分方程分类"}
+判断以下 PDE 的阶数、线性性质与经典类型（如适用）：
+  (a) $u_{xx} + u_{yy} = 0$；
+  (b) $u_t = 3 u_{xx}$；
+  (c) $u_{tt} = 4 u_{xx}$；
+  (d) $u_t + u u_x = 0$；
+  (e) $u_{xx} + 2 u_{xy} + u_{yy} = 0$。
+:::
+
+::: exercise {#ex-calc-122 title="验证 PDE 的解"}
+验证函数 $u\left(x, t\right) = \mathrm{e}^{-4t}\sin\left(2x\right)$ 是否满足 $u_t = u_{xx}$，并写出其初始条件 $u\left(x, 0\right)$。
+:::
+
+::: exercise {#ex-calc-123 title="二维拉普拉斯方程"}
+判断以下函数是否满足二维拉普拉斯方程 $u_{xx} + u_{yy} = 0$：
+  (a) $u = x^2 - y^2$；
+  (b) $u = \mathrm{e}^x \sin y$；
+  (c) $u = x^3 - 3x y^2$；
+  (d) $u = x^2 + y^2$。
+:::
+
+::: exercise {#ex-calc-124 title="一维泊松方程"}
+求一维泊松问题 $u''\left(x\right) = -2$（$0 < x < 1$），边界条件 $u\left(0\right) = u\left(1\right) = 0$。验证解满足边界条件，并计算其最大值。
+:::
+
+::: exercise {#ex-calc-125 title="一维热传导方程"}
+使用分离变量法求解 $u_t = \alpha u_{xx}$（$0 < x < L,\; \alpha > 0$），满足边界条件 $u\left(0, t\right) = u\left(L, t\right) = 0$ 与初始条件 $u\left(x, 0\right) = \sin\left(\pi x / L\right)$。
+:::
+
+::: exercise {#ex-calc-126 title="多个热扩散模态"}
+在区间 $0 < x < \pi$ 上求解 $u_t = u_{xx}$，满足 $u\left(0, t\right) = u\left(\pi, t\right) = 0$ 与 $u\left(x, 0\right) = 3\sin x + 2\sin\left(3x\right)$，并分析不同频率热分布模态随时间的衰减速度。
+:::
+
+::: exercise {#ex-calc-127 title="一维波动方程"}
+求解固定两端弦的振动方程 $u_{tt} = c^2 u_{xx}$（$0 < x < L$），满足 $u\left(0, t\right) = u\left(L, t\right) = 0$，以及初始条件 $u\left(x, 0\right) = \sin\left(\pi x / L\right),\; u_t\left(x, 0\right) = 0$。
+:::
+
+::: exercise {#ex-calc-128 title="特征线法解输运方程"}
+使用特征线法求解 $u_t + c u_x = 0$（$x \in \RR,\; c > 0$），初始条件 $u\left(x, 0\right) = \mathrm{e}^{-x^2}$，并解释解在空间中的传播规律。
+:::
+
+::: exercise {#ex-calc-129 title="边界条件类型与物理意义"}
+对于区间 $0 \leq x \leq 1$，判断以下边界条件的类型，并解释其在热传导问题中的物理含义：
+  (a) $u\left(0, t\right) = 0,\; u\left(1, t\right) = 1$；
+  (b) $u_x\left(0, t\right) = u_x\left(1, t\right) = 0$；
+  (c) $u_x\left(0, t\right) + 2 u\left(0, t\right) = 3$；
+  (d) $u\left(0, t\right) = u\left(1, t\right),\; u_x\left(0, t\right) = u_x\left(1, t\right)$。
+:::
+
+::: exercise {#ex-calc-130 title="程函方程与有符号距离场"}
+定义球体的有符号距离函数 $d\left(x, y, z\right) = \sqrt{x^2 + y^2 + z^2} - R$，求 $\nabla d$，证明在原点以外满足 $\left\lVert \nabla d \right\rVert = 1$，并解释这一结果与 SDF 渲染、表面法向量和程函方程的关系。
+:::
+
+### 数值微积分与跨学科综合应用
+
+::: exercise {#ex-calc-131 title="数值微分与误差对比"}
+设 $f\left(x\right) = x^3$，取 $x = 1$，步长 $h = 0.1$。分别使用前向差分 $\frac{f\left(x + h\right) - f\left(x\right)}{h}$、后向差分 $\frac{f\left(x\right) - f\left(x - h\right)}{h}$、中心差分 $\frac{f\left(x + h\right) - f\left(x - h\right)}{2h}$ 估计 $f'\left(1\right)$，再用二阶中心差分估计 $f''\left(1\right)$，并与解析导数比较误差。
+:::
+
+::: exercise {#ex-calc-132 title="复化数值积分"}
+计算 $I = \int_0^2 x^2 \dif x$：将区间均匀划分为 $4$ 个子区间，分别使用中点法、梯形法和辛普森法估计积分，并与准确值比较。
+:::
+
+::: exercise {#ex-calc-133 title="蒙特卡洛积分"}
+使用四个均匀分布样本观测值 $x_1 = 0.1,\; x_2 = 0.3,\; x_3 = 0.6,\; x_4 = 0.8$ 估计 $I = \int_0^1 x^2 \dif x$ 并计算估计误差。假设独立采样且方差有限，若希望将典型统计误差降低到原来的 $1 / 10$，采样数量需增加多少倍？
+:::
+
+::: exercise {#ex-calc-134 title="显式与隐式欧拉法"}
+考虑初值问题 $y' = -2y,\; y\left(0\right) = 1$，取步长 $h = 0.1$，分别用显式欧拉法和隐式欧拉法计算 $y\left(0.1\right), y\left(0.2\right), y\left(0.3\right)$ 并与解析解比较；进一步推导显式欧拉法使数值解衰减至零的步长范围。
+:::
+
+::: exercise {#ex-calc-135 title="热传导方程有限差分格式"}
+对一维热传导方程 $u_t = \alpha u_{xx}$ 采用前向时间差分和中心空间差分，推导显式离散格式 $u_i^{n+1} = u_i^n + r\left(u_{i-1}^n - 2 u_i^n + u_{i+1}^n\right)$，给出 $r$ 的表达式。已知当前网格温度 $\mathbf{u}^n = \left[0, 1, 2, 1, 0\right]$，取 $r = 0.25$ 且两端固定为零，计算下一时间步温度分布并写出经典稳定性条件。
+:::
+
+::: exercise {#ex-calc-136 title="计算图与自动微分"}
+给定计算图 $a = x y,\; b = \sin a,\; c = b + x^2$：(1) 推导所有中间节点的局部导数；(2) 用链式法则求 $\frac{\partial c}{\partial x}$ 与 $\frac{\partial c}{\partial y}$；(3) 用反向自动微分思路重复推导；(4) 计算在 $\left(x, y\right) = \left(1, 2\right)$ 处的梯度。
+:::
+
+::: exercise {#ex-calc-137 title="计算机图形学：半球光照积分"}
+在漫反射光照计算中，考虑半球积分 $I = \int_{\Omega^+} \cos\theta\dif\omega$，其中 $\mathrm{d}\omega = \sin\theta\dif\theta\dif\phi$，$0 \leq \theta \leq \pi / 2,\; 0 \leq \phi \leq 2\pi$。求：(1) 半球积分 $I$；(2) 解释朗伯 BRDF 中 $1 / \pi$ 系数的由来；(3) 证明反射率为 $\rho$ 的朗伯 BRDF 满足 $\int_{\Omega^+} \left(\rho / \pi\right)\cos\theta\dif\omega = \rho$。
+:::
+
+::: exercise {#ex-calc-138 title="变分法与欧拉–拉格朗日方程"}
+考虑泛函 $J\left[y\right] = \int_0^1 \left(y'\left(x\right)\right)^2 \dif x$，满足边界条件 $y\left(0\right) = 0,\; y\left(1\right) = 1$。利用欧拉–拉格朗日方程求极小值函数 $y\left(x\right)$，并证明该解是全局最优解。
+:::
+
+::: exercise {#ex-calc-139 title="随机微积分与几何布朗运动"}
+给定几何布朗运动 $\mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t$（$S_0 > 0$），令 $X_t = \ln S_t$。利用伊藤引理
+  
+
+$$
+\mathrm{d}f\left(S_t\right) = f'\left(S_t\right)\dif S_t + \frac{1}{2} f''\left(S_t\right)\sigma^2 S_t^2 \dif t
+$$ {numbered=false}
+
+  推导：(1) $\mathrm{d}X_t$ 的表达式；(2) $S_t$ 的解析解；(3) 解释随机微积分的链式法则为何比普通链式法则多出一个二阶项。
+:::
+
+::: exercise {#ex-calc-140 title="机器学习：最小二乘法与梯度优化"}
+给定训练数据 $\left(0, 1\right), \left(1, 2\right), \left(2, 2\right)$，构建线性回归模型 $\hat{y} = a x + b$，定义损失函数 $L\left(a, b\right) = \sum_{i=1}^3 \left(a x_i + b - y_i\right)^2$。要求：(1) 写出展开后的损失函数；(2) 求梯度；(3) 将预测值视为向量函数求雅可比矩阵；(4) 求海森矩阵；(5) 判断损失函数是否严格凸；(6) 令梯度为零求最优参数 $a, b$；(7) 写出梯度下降迭代公式；(8) 解释该问题为何具有唯一全局最优解。
+:::
+
+## 习题参考答案与提示 {#sec-calc-solutions}
+
+以下按专题顺序给出全部 140 道习题的参考答案与核心解题思路。所有不定积分均默认加上任意积分常数 $C$，并在各自有效的定义区间内成立。
+
+### 极限与连续性解答
+
+**@ref(ex-calc-1)**：$6$。因式分解得 $\frac{x^2 - 9}{x - 3} = x + 3$（$x \neq 3$），令 $x \to 3$ 即得 $6$。
+
+**@ref(ex-calc-2)**：$1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + x} + 1} \to 1 / 2$。
+
+**@ref(ex-calc-3)**：(a) $5$；(b) $1 / 2$（利用 $1 - \cos x = 2\sin^2\left(x / 2\right)$）；(c) $3 / 2$。
+
+**@ref(ex-calc-4)**：(a) $3$；(b) $2$；(c) $\mathrm{e}^6$（取对数或改写为 $\left[\left(1 + 3x\right)^{1/\left(3x\right)}\right]^6$）。
+
+**@ref(ex-calc-5)**：(a) $3 / 2$；(b) $2$（有理化为 $\frac{4x}{\sqrt{x^2 + 4x} + x}$ 后分子分母同除以 $x$）。
+
+**@ref(ex-calc-6)**：(a) $1 / 2$（连续两次洛必达）；(b) $0$；(c) $0$（改写为 $\frac{\ln x}{1 / x}$ 后用洛必达）。
+
+**@ref(ex-calc-7)**：由 $-x^2 \leq x^2 \sin\left(1 / x\right) \leq x^2$ 及两端极限均为 $0$，由夹逼定理得极限为 $0$。$\sin\left(1 / x\right)$ 在原点附近在 $\left[-1, 1\right]$ 间无限振荡故极限不存在，但乘以趋零因子 $x^2$ 后有界量与无穷小之积仍为无穷小。
+
+**@ref(ex-calc-8)**：$a = 3,\; b = -1$。在 $x = 1$ 与 $x = 2$ 处分别令左右极限相等，解联立方程 $a + b = 2$ 与 $2a + b = 5$ 即得。
+
+**@ref(ex-calc-9)**：(a) 可去间断点（极限为 $1$，补充 $f_1\left(0\right) = 1$ 即连续）；(b) 跳跃间断点（左右极限分别为 $-1$ 与 $1$）；(c) 无穷间断点（单侧趋于 $\pm\infty$）；(d) 振荡间断点（极限不存在也不趋于无穷）。
+
+**@ref(ex-calc-10)**：对 $\lim_{x \to 2}\left(3x + 1\right) = 7$，任取 $\varepsilon > 0$，取 $\delta = \varepsilon / 3$ 即可。对 $f\left(x\right) = x^2$，任定 $x_0$，取 $\delta = \min\left(1, \varepsilon / \left(2\left\lvert x_0 \right\rvert + 1\right)\right)$ 可证逐点连续；取序列 $x_n = n + 1 / n,\; y_n = n$，有 $\left\lvert x_n - y_n \right\rvert = 1 / n \to 0$ 但 $\left\lvert x_n^2 - y_n^2 \right\rvert = 2 + 1 / n^2 > 2$，故在 $\RR$ 上不一致连续。
+
+### 导数、高阶导数与微分解答
+
+**@ref(ex-calc-11)**：(a) $15x^4 - 6x^2 + 7$；(b) $\frac{1}{2\sqrt{x}} - \frac{2}{x^3}$；(c) $2^x \ln 2 + \frac{1}{x}$；(d) $\frac{1}{1 + x^2} + \cos x$。
+
+**@ref(ex-calc-12)**：$f'\left(x\right) = \lim_{h \to 0} \frac{\left(x + h\right)^3 - x^3}{h} = \lim_{h \to 0}\left(3x^2 + 3x h + h^2\right) = 3x^2$。
+
+**@ref(ex-calc-13)**：(a) $\left(x^2 + 2x\right) \mathrm{e}^x$；(b) $3x^2 \sin x + x^3 \cos x$；(c) $\mathrm{e}^x\left(\ln x + 1 / x\right)$。
+
+**@ref(ex-calc-14)**：(a) $\frac{x^2 - 2x - 1}{\left(x - 1\right)^2}$；(b) $\frac{x\cos x - \sin x}{x^2}$；(c) $\frac{\mathrm{e}^x}{\left(1 + \mathrm{e}^x\right)^2}$。
+
+**@ref(ex-calc-15)**：(a) $\left(3x^2 + 2\right)\cos\left(x^3 + 2x\right)$；(b) $-\sin x \cdot \mathrm{e}^{\cos x}$；(c) $\frac{2x}{1 + x^2}$；(d) $\frac{\mathrm{e}^{2x}}{\sqrt{1 + \mathrm{e}^{2x}}}$。
+
+**@ref(ex-calc-16)**：(a) $f' = 5x^4 - 6x,\; f'' = 20x^3 - 6,\; f''' = 60x^2$；(b) $f' = 2 \mathrm{e}^{2x},\; f'' = 4 \mathrm{e}^{2x},\; f''' = 8 \mathrm{e}^{2x}$；(c) $f' = \sin x + x\cos x,\; f'' = 2\cos x - x\sin x,\; f''' = -3\sin x - x\cos x$；通项公式 $\frac{\mathrm{d}^{n} \sin x}{\mathrm{d} x^{n}} = \sin\!\left(x + \frac{n\pi}{2}\right)$。
+
+**@ref(ex-calc-17)**：$\frac{\mathrm{d} y}{\mathrm{d} x} = -\frac{2x + y}{x + 2y}$；在 $\left(1, 2\right)$ 处斜率为 $-4 / 5$，切线方程为 $4x + 5y = 14$。
+
+**@ref(ex-calc-18)**：(a) $x^x\left(\ln x + 1\right)$；(b) $\left(\sin x\right)^x\left(\ln\sin x + x\cot x\right)$；(c) $\left(x^2 + 1\right)^{x^2}\!\left(2x\ln\left(x^2 + 1\right) + \frac{2x^3}{x^2 + 1}\right)$。
+
+**@ref(ex-calc-19)**：(a) 中心 $a = 4$，$\sqrt{4.04} \approx 2 + \frac{1}{4}\cdot 0.04 = 2.01$；(b) 中心 $a = 8$，$\sqrt[3]{8.12} \approx 2 + \frac{1}{12}\cdot 0.12 = 2.01$；(c) 中心 $a = 1$，$\ln\left(1.02\right) \approx 0 + 1 \cdot 0.02 = 0.02$。有效原因：可微函数局部线性近似误差为 $o\left(\left\lvert \Delta x \right\rvert\right)$，当 $\left\lvert \Delta x \right\rvert$ 很小时二阶及以上余项极小。
+
+**@ref(ex-calc-20)**：(a) $\frac{\mathrm{d} y}{\mathrm{d} x} = \frac{3t^2 - 1}{2t}$（$t \neq 0$）；(b) $\frac{\mathrm{d}^{2} y}{\mathrm{d} x^{2}} = \frac{3t^2 + 1}{4t^3}$；在 $t = 1$ 处点为 $\left(2, 0\right)$、斜率为 $1$，切线方程为 $y = x - 2$。
+
+### 中值定理、极值与导数应用解答
+
+**@ref(ex-calc-21)**：$f'\left(x\right) = 3\left(x - 3\right)\left(x + 1\right)$；单调递增区间 $\left(-\infty, -1\right]$ 与 $\left[3, +\infty\right)$，递减区间 $\left[-1, 3\right]$；局部极大值 $f\left(-1\right) = 10$，局部极小值 $f\left(3\right) = -22$。
+
+**@ref(ex-calc-22)**：(1) $f'\left(x\right) = 4x^2\left(x - 3\right),\; f''\left(x\right) = 12x\left(x - 2\right)$；(2) 驻点 $x = 0, 3$；(3) 凸区间 $\left(-\infty, 0\right],\; \left[2, +\infty\right)$，凹区间 $\left[0, 2\right]$；(4) 拐点 $\left(0, 0\right)$ 与 $\left(2, -16\right)$。
+
+**@ref(ex-calc-23)**：多项式在 $\left[1, 3\right]$ 连续且在 $\left(1, 3\right)$ 可导，平均变化率为 $\left(15 - 3\right) / 2 = 6$，由 $2c + 2 = 6$ 解得 $c = 2 \in \left(1, 3\right)$。
+
+**@ref(ex-calc-24)**：令 $f\left(x\right) = x^5 + x - 1$，因 $f\left(0\right) = -1 < 0,\; f\left(1\right) = 1 > 0$，由零点存在定理至少有一实根；若有两个不同实根，由罗尔定理必有 $f'\left(c\right) = 5c^4 + 1 = 0$，矛盾，故实根唯一。
+
+**@ref(ex-calc-25)**：驻点 $x = \pm 1$，比较 $f\left(-2\right) = -1,\; f\left(-1\right) = 3,\; f\left(1\right) = -1,\; f\left(3\right) = 19$，最大值为 $19$（$x = 3$），最小值为 $-1$（$x = -2$ 与 $x = 1$）。
+
+**@ref(ex-calc-26)**：(1) $\kappa\left(x\right) = \frac{2}{\left(1 + 4x^2\right)^{3/2}}$；(2) $\kappa\left(0\right) = 2$；(3) 曲率最大位置在原点 $x = 0$。
+
+**@ref(ex-calc-27)**：$\frac{\mathrm{d} V}{\mathrm{d} t} = 4\pi r^2 \frac{\mathrm{d} r}{\mathrm{d} t} = 200\pi\;\mathrm{cm}^3/\mathrm{s}$；$\frac{\mathrm{d} S}{\mathrm{d} t} = 8\pi r \frac{\mathrm{d} r}{\mathrm{d} t} = 80\pi\;\mathrm{cm}^2/\mathrm{s}$。
+
+**@ref(ex-calc-28)**：迭代式 $x_{k+1} = \frac{1}{2}\left(x_k + 2 / x_k\right)$；$x_1 = 17 / 12 \approx 1.416667$，$x_2 = 577 / 408 \approx 1.414216$，$x_3 \approx 1.414214$。
+
+**@ref(ex-calc-29)**：$V\left(x\right) = x\left(20 - 2x\right)^2$；(1) $0 < x < 10$；(2) $x = 10 / 3\;\mathrm{cm}$；(3) $V_{\max} = 16000 / 27 \approx 592.59\;\mathrm{cm}^3$。
+
+**@ref(ex-calc-30)**：(1) $v\left(t\right) = 4t\left(t - 1\right)\left(t - 2\right)$；(2) $a\left(t\right) = 12t^2 - 24t + 8$；(3) $j\left(t\right) = 24t - 24$；(4) 静止时刻 $t = 0, 1, 2$；(5) 正方向运动区间 $\left(0, 1\right) \cup \left(2, +\infty\right)$。
+
+### 不定积分与定积分解答
+
+**@ref(ex-calc-31)**：(a) $x^3 - 2x^2 + 5x + C$；(b) $\frac{2}{3} x^{3/2} + \ln\left\lvert x \right\rvert + C$；(c) $\frac{1}{2} \mathrm{e}^{2x} + \frac{3^x}{\ln 3} + C$；(d) $2\sin x + 3\cos x + C$。
+
+**@ref(ex-calc-32)**：(a) $\sin\left(x^2\right) + C$；(b) $\frac{1}{2}\ln\left(1 + x^2\right) + C$；(c) $\frac{1}{2} \mathrm{e}^{x^2} + C$；(d) $\ln\left(1 + \mathrm{e}^x\right) + C$。
+
+**@ref(ex-calc-33)**：(a) $\left(x - 1\right) \mathrm{e}^x + C$；(b) $-x\cos x + \sin x + C$；(c) $x\ln x - x + C$；(d) $\left(x^2 - 2x + 2\right) \mathrm{e}^x + C$。
+
+**@ref(ex-calc-34)**：(a) $\frac{1}{2}\ln\left\lvert \frac{x - 1}{x + 1} \right\rvert + C$；(b) $2\ln\left\lvert x + 1 \right\rvert + \ln\left\lvert x + 2 \right\rvert + C$；(c) $\ln\left\lvert \frac{x}{x + 1} \right\rvert + \frac{1}{x + 1} + C$。
+
+**@ref(ex-calc-35)**：(a) $\frac{x}{2} - \frac{\sin 2x}{4} + C$；(b) $-\cos x + \frac{1}{3}\cos^3 x + C$；(c) $-\frac{1}{3}\cos^3 x + C$。
+
+**@ref(ex-calc-36)**：(a) $\frac{1}{2}\left(x\sqrt{1 - x^2} + \arcsin x\right) + C$（令 $x = \sin\theta$）；(b) $\ln\left(x + \sqrt{1 + x^2}\right) + C$（令 $x = \tan\theta$）；(c) $\frac{x}{\sqrt{1 + x^2}} + C$（令 $x = \tan\theta$）。
+
+**@ref(ex-calc-37)**：(a) $14 / 3$；(b) $2$；(c) $\left(\mathrm{e} - 1\right) / 2$；(d) $1$。
+
+**@ref(ex-calc-38)**：(a) $0$（奇函数）；(b) $2 / 5$（$x^3$ 项奇函数积分为零）；(c) $2\pi$（$x\sin x$ 为偶函数，化为 $2\int_0^\pi x\sin x\dif x$）。
+
+**@ref(ex-calc-39)**：$F'\left(x\right) = 2x \mathrm{e}^{-x^4}$，$F''\left(x\right) = \left(2 - 8x^4\right) \mathrm{e}^{-x^4}$；$\frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x}\sin\left(t^2\right)\dif t = 2\sin\left(4x^2\right) - \sin\left(x^2\right)$。
+
+**@ref(ex-calc-40)**：等分 $\left[0, 1\right]$ 为 $n$ 段，取右端点 $x_k = k / n$，则 $S_n = \sum_{k=1}^n \left(k / n\right)^2 \cdot \frac{1}{n} = \frac{\left(1 + 1 / n\right)\left(2 + 1 / n\right)}{6} \to 1 / 3$。
+
+### 反常积分与积分应用解答
+
+**@ref(ex-calc-41)**：(a) 收敛，$1$；(b) 发散；(c) 收敛，$1 / 3$。
+
+**@ref(ex-calc-42)**：(a) 收敛，$2$；(b) 发散；(c) 收敛，$-1$（由 $\lim_{\varepsilon \to 0^+}\left[x\ln x - x\right]_\varepsilon^1 = -1$）。
+
+**@ref(ex-calc-43)**：$\int_1^{+\infty} x^{-p}\dif x$ 收敛当且仅当 $p > 1$（值为 $\frac{1}{p - 1}$）；$\int_0^1 x^{-p}\dif x$ 收敛当且仅当 $p < 1$（值为 $\frac{1}{1 - p}$）。
+
+**@ref(ex-calc-44)**：作为普通反常积分发散（因 $\int_{-1}^0$ 与 $\int_0^1$ 各自发散）；柯西主值存在且为 $0$（$\lim_{\varepsilon \to 0^+}\left(\int_{-1}^{-\varepsilon} + \int_\varepsilon^1\right)\frac{1}{x}\dif x = 0$）。区别在于柯西主值要求对称挖去奇点邻域使正负无穷抵消，而普通反常积分要求两段各自独立收敛。
+
+**@ref(ex-calc-45)**：交点 $x = 0, 2$，面积 $A = \int_0^2 \left(2x - x^2\right)\dif x = 4 / 3$。
+
+**@ref(ex-calc-46)**：(1) 圆盘法 $V = \pi\int_0^4 x\dif x = 8\pi$；(2) 圆柱壳法 $V = 2\pi\int_0^1 x \cdot x^2 \dif x = \pi / 2$。
+
+**@ref(ex-calc-47)**：$y' = \sqrt{x}$，弧长 $L = \int_0^3 \sqrt{1 + x}\dif x = 14 / 3$。
+
+**@ref(ex-calc-48)**：$S = 2\pi\int_0^2 x\sqrt{2}\dif x = 4\sqrt{2}\pi$。
+
+**@ref(ex-calc-49)**：$W = \int_0^{0.3} 200x\dif x = 9\;\mathrm{J}$。
+
+**@ref(ex-calc-50)**：(1) $C = 3$；(2) $\mathbb{P}\left(X \leq 0.5\right) = 1 / 8$；(3) $\mathbb{E}\left[X\right] = 3 / 4$；(4) $\operatorname{Var}\left(X\right) = 3 / 5 - 9 / 16 = 3 / 80$。
+
+### 无穷级数与泰勒展开解答
+
+**@ref(ex-calc-51)**：(a) $2 / 3$；(b) $\mathrm{e}^2$；(c) $0$（由 $0 < \frac{n!}{n^n} \leq \frac{1}{n} \to 0$）。
+
+**@ref(ex-calc-52)**：(a) $2$；(b) $1 / 2$；(c) $2 / 3$。
+
+**@ref(ex-calc-53)**：(a) 发散（调和级数或积分判别法）；(b) 收敛（$p$-级数，$p = 2 > 1$）；(c) 收敛（比值判别法极限 $1 / 2 < 1$）；(d) 发散（比值判别法或通项不趋于零）。
+
+**@ref(ex-calc-54)**：(a) 条件收敛；(b) 绝对收敛；(c) 发散（通项不趋于零）。
+
+**@ref(ex-calc-55)**：(a) $R = 1$，收敛区间 $\left[-1, 1\right)$；(b) $R = 1$，收敛区间 $\left[1, 3\right]$；(c) $R = 0$，仅在 $x = 0$ 处收敛。
+
+**@ref(ex-calc-56)**：$\mathrm{e}^x = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \frac{x^5}{120} + \cdots$（$\RR$）；$\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} - \cdots$（$\RR$）；$\cos x = 1 - \frac{x^2}{2} + \frac{x^4}{24} - \cdots$（$\RR$）；$\ln\left(1 + x\right) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \frac{x^5}{5} - \cdots$（$\left(-1, 1\right]$）；$\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots$（$\left[-1, 1\right]$）。
+
+**@ref(ex-calc-57)**：(a) $\left(x - 1\right) - \frac{1}{2}\left(x - 1\right)^2 + \frac{1}{3}\left(x - 1\right)^3$；(b) $2 + \frac{1}{4}\left(x - 4\right) - \frac{1}{64}\left(x - 4\right)^2 + \frac{1}{512}\left(x - 4\right)^3$；(c) $\mathrm{e}^2\bigl[1 + \left(x - 2\right) + \frac{1}{2}\left(x - 2\right)^2 + \frac{1}{6}\left(x - 2\right)^3\bigr]$。
+
+**@ref(ex-calc-58)**：(a) $-1 / 6$；(b) $1 / 6$；(c) $-1 / 2$。
+
+**@ref(ex-calc-59)**：$P_5\left(0.1\right) \approx 1.105170917$；拉格朗日余项满足 $\left\lvert R_5\left(0.1\right) \right\rvert = \frac{\mathrm{e}^\xi \cdot 0.1^6}{720} < \frac{1.2 \times 10^{-6}}{720} \approx 1.67 \times 10^{-9} < 10^{-8}$，满足精度要求。
+
+**@ref(ex-calc-60)**：$f_n\left(x\right)$ 逐点收敛到分段函数 $f\left(x\right) = 0$（$0 \leq x < 1$）、$f\left(1\right) = 1$；因极限函数不连续故不一致收敛。$g\left(x\right)$ 在原点的泰勒级数恒为 $0$，但 $x \neq 0$ 时 $g\left(x\right) > 0$，表明无穷阶可导（$C^\infty$）不等于解析，解析函数还要求泰勒级数在某邻域内收敛回原函数。
+
+### 偏导数、全微分、梯度与雅可比矩阵解答
+
+**@ref(ex-calc-61)**：(a) 不存在（沿 $y = k x$ 极限为 $\frac{k}{1 + k^2}$）；(b) 存在且为 $0$（$\left\lvert \frac{x^2 y}{x^2 + y^2} \right\rvert \leq \left\lvert y \right\rvert \to 0$）；(c) 不存在（沿 $y = 0$ 得 $1$，沿 $x = 0$ 得 $-1$）。
+
+**@ref(ex-calc-62)**：$f_x = 2x y + z \mathrm{e}^{x z}$，$f_y = x^2 + z^3$，$f_z = 3y z^2 + x \mathrm{e}^{x z}$。
+
+**@ref(ex-calc-63)**：$f_x = 3x^2 y^2 + y \mathrm{e}^{x y}$，$f_y = 2x^3 y + x \mathrm{e}^{x y}$，$f_{xx} = 6x y^2 + y^2 \mathrm{e}^{x y}$，$f_{yy} = 2x^3 + x^2 \mathrm{e}^{x y}$，$f_{xy} = f_{yx} = 6x^2 y + \left(1 + x y\right) \mathrm{e}^{x y}$（相等）。
+
+**@ref(ex-calc-64)**：$\mathrm{d}f = \left(2x + y\right)\dif x + \left(x + z\right)\dif y + y\dif z$；在 $\left(1, 2, 3\right)$ 处 $\mathrm{d}f = 4\left(0.01\right) + 4\left(-0.02\right) + 2\left(0.03\right) = 0.02$；实际增量 $\Delta f = 9.0193 - 9 = 0.0193$，近似误差为 $0.0007$。
+
+**@ref(ex-calc-65)**：$\frac{\partial z}{\partial u} = \left(u + v\right)\left(3u - v\right) + \cos\left(u - v\right)$，$\frac{\partial z}{\partial v} = \left(u + v\right)\left(u - 3v\right) - \cos\left(u - v\right)$。
+
+**@ref(ex-calc-66)**：(1) $\nabla f\left(2, 1\right) = \left(4, 4\right)^{\mathsf{T}}$；(2) 单位方向 $\left(1 / \sqrt{2}, 1 / \sqrt{2}\right)^{\mathsf{T}}$；(3) 最大方向导数 $4\sqrt{2}$；(4) 切线方程 $x + y = 3$。
+
+**@ref(ex-calc-67)**：$\nabla f\left(1, 2, 3\right) = \left(5, 4, 3\right)^{\mathsf{T}}$，单位方向 $\mathbf{u} = \left(2 / 3, -1 / 3, 2 / 3\right)^{\mathsf{T}}$，故 $D_{\mathbf{u}} f = 4$。
+
+**@ref(ex-calc-68)**：雅可比矩阵及其在 $\left(1, 2, 0\right)$ 处的值为
+
+$$
+\mathbf{J}_{\mathbf{F}}\left(x, y, z\right) =
+  \begin{bmatrix}
+    2x & 1 & 0 \\
+    y & x & 1 \\
+    z\cos\left(x z\right) & 0 & x\cos\left(x z\right)
+  \end{bmatrix}, \qquad
+  \mathbf{J}_{\mathbf{F}}\left(1, 2, 0\right) =
+  \begin{bmatrix}
+    2 & 1 & 0 \\
+    2 & 1 & 1 \\
+    0 & 0 & 1
+  \end{bmatrix},
+$$ {numbered=false}
+
+输出变化近似为 $\Delta\mathbf{F} \approx \mathbf{J}_{\mathbf{F}}\left(1, 2, 0\right)\Delta\mathbf{x} = \left(0, 0.03, 0.03\right)^{\mathsf{T}}$。
+
+**@ref(ex-calc-69)**：抛物面在 $\left(1, 2, 5\right)$ 处切平面为 $2x + 4y - z = 5$，单位法向量 $\pm\frac{1}{\sqrt{21}}\left(2, 4, -1\right)^{\mathsf{T}}$；球面在 $\left(1, 2, 2\right)$ 处切平面为 $x + 2y + 2z = 9$。
+
+**@ref(ex-calc-70)**：(1) 连续（$\left\lvert f\left(x, y\right) \right\rvert \leq \frac{1}{2}\sqrt{x^2 + y^2} \to 0$）；(2) $f_x\left(0, 0\right) = f_y\left(0, 0\right) = 0$ 存在；(3) 不可微（沿 $y = x$ 时 $\frac{f\left(h, h\right)}{\sqrt{2}\left\lvert h \right\rvert} = \frac{1}{2}$ 不趋于零）；(4) 沿 $\left(1 / \sqrt{2}, 1 / \sqrt{2}\right)^{\mathsf{T}}$ 有 $\frac{f\left(t\mathbf{u}\right) - f\left(\mathbf{0}\right)}{t} = \frac{\left\lvert t \right\rvert}{2t}$，左右极限不等，双侧方向导数不存在。
+
+### 海森矩阵、极值与约束优化解答
+
+**@ref(ex-calc-71)**：$\nabla f = \left(2x + y, x + 4y + z, y + 6z\right)^{\mathsf{T}}$，海森矩阵为
+
+$$
+\mathbf{H}_f = \begin{bmatrix} 2 & 1 & 0 \\ 1 & 4 & 1 \\ 0 & 1 & 6 \end{bmatrix},
+$$ {numbered=false}
+
+顺序主子式分别为 $2 > 0,\; 7 > 0,\; 40 > 0$，故 $\mathbf{H}_f$ 正定。
+
+**@ref(ex-calc-72)**：唯一驻点 $\left(2, -3\right)$，$\mathbf{H}_f = 2\mathbf{I}$ 正定，故为严格全局极小值点，极小值 $f\left(2, -3\right) = -3$。
+
+**@ref(ex-calc-73)**：(a) 严格局部（且全局）极小值；(b) 严格局部（且全局）极大值；(c) 鞍点；(d) 鞍点（原点海森矩阵为零，沿 $x$ 轴取正、沿 $y$ 轴取负）。
+
+**@ref(ex-calc-74)**：驻点为 $\left(0, 0\right)$ 与 $\left(1, 1\right)$。在 $\left(0, 0\right)$ 处 $\det \mathbf{H}_f = -9 < 0$，为鞍点；在 $\left(1, 1\right)$ 处 $\mathbf{H}_f = \left[\begin{smallmatrix} 6 & -3 \\ -3 & 6 \end{smallmatrix}\right]$ 正定，为严格局部极小值点，$f\left(1, 1\right) = -1$。
+
+**@ref(ex-calc-75)**：$P_2\left(x, y\right) = 1 + \left(x + y\right) + \frac{1}{2}\left(x + y\right)^2$；$P_2\left(0.1, 0.2\right) = 1.345$，实际值 $\mathrm{e}^{0.3} \approx 1.349859$，误差约 $0.004859$。
+
+**@ref(ex-calc-76)**：最大值在 $\left(5, 5\right)$ 处取得，$f_{\max} = 25$；最小值在边界点 $\left(10, 0\right)$ 与 $\left(0, 10\right)$ 处取得，$f_{\min} = 0$。
+
+**@ref(ex-calc-77)**：最大值 $2\sqrt{2}$（在 $\left(\sqrt{2}, \sqrt{2} / 2\right)$ 处）；最小值 $-2\sqrt{2}$（在 $\left(-\sqrt{2}, -\sqrt{2} / 2\right)$ 处）。
+
+**@ref(ex-calc-78)**：构造 $\mathcal{L} = x^2 + y^2 + z^2 + \lambda_1\left(x + y + z - 6\right) + \lambda_2\left(x - y\right)$，解得 $x = y = z = 2,\; \lambda_1 = -4,\; \lambda_2 = 0$，全局最小值为 $12$。
+
+**@ref(ex-calc-79)**：(1) $\mathcal{L} = \left(x - 3\right)^2 + \left(y - 2\right)^2 + \lambda\left(x + y - 4\right)$；(2) 驻点条件 $2\left(x - 3\right) + \lambda = 0,\; 2\left(y - 2\right) + \lambda = 0$，原始可行 $x + y \leq 4$，对偶可行 $\lambda \geq 0$，互补松弛 $\lambda\left(x + y - 4\right) = 0$；(3) 无约束极小点 $\left(3, 2\right)$ 违反约束，故约束活跃（$x + y = 4$）；(4) 最优解 $\left(x^*, y^*\right) = \left(2.5, 1.5\right)$，乘数 $\lambda = 1$，最优值 $0.5$。
+
+**@ref(ex-calc-80)**：(1) $\mathbf{x}_1 = \left(3.2, 0.4\right)^{\mathsf{T}},\; \mathbf{x}_2 = \left(2.56, 0.08\right)^{\mathsf{T}},\; \mathbf{x}_3 = \left(2.048, 0.016\right)^{\mathsf{T}}$；(2) 牛顿法一步精确到达最优解 $\left(0, 0\right)^{\mathsf{T}}$；(3) 收敛学习率范围 $0 < \eta < 1 / 4$；(4) 最大特征值决定允许步长上限，条件数 $\kappa = \lambda_{\max} / \lambda_{\min} = 4$ 越大，沿小特征值方向收敛越慢。
+
+### 多重积分与坐标变换解答
+
+**@ref(ex-calc-81)**：(a) $3$；(b) $1$；(c) $\left(\mathrm{e} - 1\right)^2$。
+
+**@ref(ex-calc-82)**：$1 / 3$。
+
+**@ref(ex-calc-83)**：区域为 $0 \leq x \leq y \leq 1$，交换次序得 $I = \int_0^1 \int_0^y \mathrm{e}^{y^2}\dif x\dif y = \int_0^1 y \mathrm{e}^{y^2}\dif y = \left(\mathrm{e} - 1\right) / 2$。
+
+**@ref(ex-calc-84)**：$\int_0^{2\pi}\int_0^2 r^3 \dif r\dif\theta = 8\pi$。
+
+**@ref(ex-calc-85)**：记 $I = \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x > 0$，则 $I^2 = \iint_{\RR^2} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif x\dif y = \int_0^{2\pi}\int_0^{+\infty} \mathrm{e}^{-r^2} r\dif r\dif\theta = \pi$，故 $I = \sqrt{\pi}$。
+
+**@ref(ex-calc-86)**：第一题 $9 / 2$；第二题 $3 / 2$。
+
+**@ref(ex-calc-87)**：$V = \int_0^{2\pi}\int_0^2 \left(4 - r^2\right) r\dif r\dif\theta = 8\pi$。
+
+**@ref(ex-calc-88)**：球体体积 $V = \int_0^{2\pi}\int_0^\pi\int_0^R r^2\sin\theta\dif r\dif\theta\dif\phi = \frac{4}{3}\pi R^3$；第二个积分为 $4\pi\int_0^R r^4 \dif r = \frac{4}{5}\pi R^5$。
+
+**@ref(ex-calc-89)**：$\frac{\partial\left(u, v\right)}{\partial\left(x, y\right)} = -2$，$\frac{\partial\left(x, y\right)}{\partial\left(u, v\right)} = -1 / 2$；积分值为 $\frac{1}{2}\int_0^1\int_0^2 u^2 \dif u\dif v = 4 / 3$。
+
+**@ref(ex-calc-90)**：当 $t \neq 0$ 时，$F'\left(t\right) = 2 \mathrm{e}^{t^2} - \frac{\mathrm{e}^{t^2} - 1}{t^2}$（先积分得 $F\left(t\right) = \frac{\mathrm{e}^{t^2} - 1}{t}$，求导一致）；当 $t = 0$ 时，$F'\left(0\right) = 1$（且与极限吻合）。
+
+### 向量分析、曲线积分与曲面积分解答
+
+**@ref(ex-calc-91)**：$\nabla \cdot \mathbf{F} = 2x y + 2y z + 2z x$；在 $\left(1, 2, 3\right)$ 处值为 $22$。
+
+**@ref(ex-calc-92)**：$\nabla \times \mathbf{F} = \left(0, 0, 2\right)^{\mathsf{T}}$，$\nabla \cdot \mathbf{F} = 0$；几何与物理上表示绕 $z$ 轴逆时针匀速刚体旋转的无散流场。
+
+**@ref(ex-calc-93)**：(a) $6$（非调和）；(b) $0$（调和）；(c) $0$（调和）；(d) $0$（$r > 0$ 时调和）。
+
+**@ref(ex-calc-94)**：满足 $\frac{\partial Q}{\partial x} = 2x = \frac{\partial P}{\partial y}$ 且定义域 $\RR^2$ 单连通，故为保守场；势函数 $\phi\left(x, y\right) = x^2 y + 3x + y^2 + C$。
+
+**@ref(ex-calc-95)**：$\int_0^1 t\sqrt{1 + 4t^2}\dif t = \frac{5\sqrt{5} - 1}{12}$。
+
+**@ref(ex-calc-96)**：三条路径做功均为 $1$。因为 $\mathbf{F} = \nabla\left(x y\right)$ 是保守向量场，线积分与路径无关，仅取决于端点势能差 $\phi\left(1, 1\right) - \phi\left(0, 0\right) = 1$。
+
+**@ref(ex-calc-97)**：$2\pi$（格林定理化为 $\iint_{x^2 + y^2 \leq 1} 2\dif A = 2\pi$，参数化 $x = \cos t,\; y = \sin t$ 直接积分亦得 $2\pi$）。
+
+**@ref(ex-calc-98)**：面积微元 $\mathrm{d}S = \sqrt{3}\dif x\dif y$，曲面面积为 $\sqrt{3}$；$\iint_S z\dif S = \sqrt{3}$。
+
+**@ref(ex-calc-99)**：$4\pi R^3$（散度定理：$3 \cdot \frac{4}{3}\pi R^3 = 4\pi R^3$；直接法：球面上 $\mathbf{F} \cdot \mathbf{n} = R$，乘以球面积 $4\pi R^2$ 亦得 $4\pi R^3$）。
+
+**@ref(ex-calc-100)**：边界 $\partial S$ 为 $xy$ 平面逆时针单位圆，转化为 $\oint_{\partial S} \left(-y\dif x + x\dif y\right) = 2\pi$。
+
+### 傅里叶分析与积分变换解答
+
+**@ref(ex-calc-101)**：第一式被积函数在 $\left[-\pi, \pi\right]$ 上为奇函数故积分为 $0$；第二式利用积化和差 $\cos\left(m x\right)\cos\left(n x\right) = \allowbreak \frac{1}{2}\bigl[\cos\left(\left(m - n\right) x\right) + \cos\left(\left(m + n\right) x\right)\bigr]$ 逐项积分即可得证。
+
+**@ref(ex-calc-102)**：奇函数故 $a_n = 0$，$b_n = \frac{2\left(-1\right)^{n+1}}{n}$，傅里叶级数为 $2\sum_{n=1}^\infty \frac{\left(-1\right)^{n+1}}{n}\sin\left(n x\right)$。
+
+**@ref(ex-calc-103)**：$a_n = 0$，$b_{2k} = 0,\; b_{2k-1} = \frac{4}{\left(2k - 1\right)\pi}$，级数为 $\frac{4}{\pi}\sum_{k=1}^\infty \frac{\sin\left(\left(2k - 1\right) x\right)}{2k - 1}$；在间断点 $x = 0$ 处收敛于左右极限均值 $0$。
+
+**@ref(ex-calc-104)**：由帕塞瓦尔恒等式 $\frac{1}{\pi}\int_{-\pi}^\pi x^2 \dif x = \sum_{n=1}^\infty b_n^2$，即 $\frac{2\pi^2}{3} = \sum_{n=1}^\infty \frac{4}{n^2}$，两边同除以 $4$ 即证。
+
+**@ref(ex-calc-105)**：$\hat{f}\left(\omega\right) = \frac{2\sin\left(a\omega\right)}{\omega}$（$\omega \neq 0$），$\hat{f}\left(0\right) = 2a$。
+
+**@ref(ex-calc-106)**：$\hat{f}\left(\omega\right) = \frac{2a}{a^2 + \omega^2}$；$a$ 越大，时域衰减越快（信号越集中），频域半高宽 $2a$ 越宽，体现时频展宽的互反关系。
+
+**@ref(ex-calc-107)**：分段表达式为
+
+$$
+\left(f * g\right)\left(t\right) =
+  \begin{cases}
+    t, & 0 \leq t \leq 1, \\
+    2 - t, & 1 < t \leq 2, \\
+    0, & \text{其他},
+  \end{cases}
+$$ {numbered=false}
+
+几何上形成底边为 $\left[0, 2\right]$、顶点在 $\left(1, 1\right)$ 的等腰三角脉冲。
+
+**@ref(ex-calc-108)**：(a) $\frac{1}{s}$（$\operatorname{Re}\left(s\right) > 0$）；(b) $\frac{1}{s^2}$（$\operatorname{Re}\left(s\right) > 0$）；(c) $\frac{1}{s - a}$（$\operatorname{Re}\left(s\right) > a$）；(d) $\frac{b}{s^2 + b^2}$（$\operatorname{Re}\left(s\right) > 0$）。
+
+**@ref(ex-calc-109)**：(a) $\mathrm{e}^{-2t}$；(b) $\frac{1}{2}\sin\left(2t\right)$；(c) $1 - \mathrm{e}^{-t}$。
+
+**@ref(ex-calc-110)**：$X = \left[0, 2, 0, 2\right]$，非零频率分量为 $k = 1$ 与 $k = 3$。
+
+### 常微分方程解答
+
+**@ref(ex-calc-111)**：$y\left(x\right) = 3 \mathrm{e}^{x^2}$。
+
+**@ref(ex-calc-112)**：积分因子 $\mathrm{e}^{2x}$，通解 $y = \mathrm{e}^{-x} + C \mathrm{e}^{-2x}$，由 $y\left(0\right) = 1$ 得特解 $y\left(x\right) = \mathrm{e}^{-x}$。
+
+**@ref(ex-calc-113)**：$y\left(t\right) = \frac{K}{1 + \left(K / y_0 - 1\right) \mathrm{e}^{-r t}}$；$\lim_{t \to +\infty} y\left(t\right) = K$。$r$ 表示内禀增长率，$K$ 表示环境承载力（系统饱和极限）。
+
+**@ref(ex-calc-114)**：恰当方程势函数为 $x^2 y + x + y^2 = C$，代入 $y\left(0\right) = 1$ 得 $x^2 y + x + y^2 = 1$。
+
+**@ref(ex-calc-115)**：(a) $y = C_1 \mathrm{e}^x + C_2 \mathrm{e}^{2x}$；(b) $y = C_1 \cos\left(2x\right) + C_2 \sin\left(2x\right)$；(c) $y = \left(C_1 + C_2 x\right) \mathrm{e}^x$。
+
+**@ref(ex-calc-116)**：第一题 $y = C_1 \mathrm{e}^x + C_2 \mathrm{e}^{2x} + \frac{1}{2} \mathrm{e}^{3x}$；第二题（共振）$y = C_1 \cos x + C_2 \sin x - \frac{1}{2} x\cos x$。
+
+**@ref(ex-calc-117)**：$Y\left(s\right) = \frac{2s + 3}{s^2 + 4}$，逆变换得 $y\left(t\right) = 2\cos\left(2t\right) + \frac{3}{2}\sin\left(2t\right)$。
+
+**@ref(ex-calc-118)**：特征值 $\lambda_1 = 3$（特征向量 $\left(1, 1\right)^{\mathsf{T}}$）、$\lambda_2 = 1$（特征向量 $\left(1, -1\right)^{\mathsf{T}}$），解得 $x\left(t\right) = \frac{1}{2}\left(\mathrm{e}^{3t} + \mathrm{e}^t\right),\; y\left(t\right) = \frac{1}{2}\left(\mathrm{e}^{3t} - \mathrm{e}^t\right)$。
+
+**@ref(ex-calc-119)**：(1) $r^2 + 4r + 5 = 0$，根 $r = -2 \pm \mathrm{i}$；(2) $x\left(t\right) = \mathrm{e}^{-2t}\left(\cos t + 2\sin t\right)$；(3) 自然角频率 $\omega_0 = \sqrt{5}$；(4) 阻尼比 $\zeta = 2 / \sqrt{5} \approx 0.8944$；(5) 因 $0 < \zeta < 1$，属欠阻尼系统。
+
+**@ref(ex-calc-120)**：平衡点为 $\left(0, 0\right)$ 与 $\left(1, 0\right)$；雅可比矩阵为 $\mathbf{J}\left(x, y\right) = \left[\begin{smallmatrix} 1 - 2x & 0 \\ 0 & -2 \end{smallmatrix}\right]$。在 $\left(0, 0\right)$ 处特征值为 $1, -2$（鞍点，不稳定）；在 $\left(1, 0\right)$ 处特征值为 $-1, -2$（渐近稳定节点）。
+
+### 偏微分方程解答
+
+**@ref(ex-calc-121)**：(a) 二阶线性，椭圆型；(b) 二阶线性，抛物型；(c) 二阶线性，双曲型；(d) 一阶拟线性（非线性，无黏伯格斯方程）；(e) 二阶线性，抛物型（$B^2 - A C = 0$）。
+
+**@ref(ex-calc-122)**：$u_t = u_{xx} = -4 \mathrm{e}^{-4t}\sin\left(2x\right)$，满足方程；初始条件 $u\left(x, 0\right) = \sin\left(2x\right)$。
+
+**@ref(ex-calc-123)**：(a)、(b)、(c) 均满足拉普拉斯方程；(d) 不满足（$\nabla^2 u = 4 \neq 0$）。
+
+**@ref(ex-calc-124)**：$u\left(x\right) = x\left(1 - x\right)$，满足 $u\left(0\right) = u\left(1\right) = 0$，最大值在 $x = 1 / 2$ 处取 $1 / 4$。
+
+**@ref(ex-calc-125)**：$u\left(x, t\right) = \mathrm{e}^{-\alpha\left(\pi / L\right)^2 t}\sin\left(\pi x / L\right)$。
+
+**@ref(ex-calc-126)**：$u\left(x, t\right) = 3 \mathrm{e}^{-t}\sin x + 2 \mathrm{e}^{-9t}\sin\left(3x\right)$；高频模态（$n = 3$）的指数衰减速率是低频基模（$n = 1$）的 $9$ 倍，体现热扩散迅速抹平高频细节的平滑效应。
+
+**@ref(ex-calc-127)**：$u\left(x, t\right) = \cos\left(\pi c t / L\right)\sin\left(\pi x / L\right)$。
+
+**@ref(ex-calc-128)**：$u\left(x, t\right) = \mathrm{e}^{-\left(x - c t\right)^2}$；初始高斯波形保持形状不变，以恒定波速 $c$ 沿 $+x$ 方向平移传播。
+
+**@ref(ex-calc-129)**：(a) 狄利克雷条件（固定两端温度）；(b) 诺伊曼条件（两端绝热，无热流进出）；(c) 罗宾条件（边界与环境对流换热）；(d) 周期条件（环形闭合区域周期连接）。
+
+**@ref(ex-calc-130)**：$\nabla d = \mathbf{r} / \left\lVert \mathbf{r} \right\rVert$，在原点以外恒有 $\left\lVert \nabla d \right\rVert = 1$（满足三维程函方程）。在 SDF 渲染中，该性质保证了光线步进的安全步长等于距离场读数，且 $\nabla d$ 直接给出曲面单位外法向量。
+
+### 数值微积分与跨学科综合应用解答
+
+**@ref(ex-calc-131)**：解析值为 $f'\left(1\right) = 3,\; f''\left(1\right) = 6$。前向差分 $3.31$（误差 $+0.31$）；后向差分 $2.71$（误差 $-0.29$）；中心差分 $3.01$（误差 $+0.01$，二阶精度）；二阶中心差分 $6.00$（对三次多项式精确无截断误差）。
+
+**@ref(ex-calc-132)**：准确值 $8 / 3 \approx 2.666667$。中点法 $2.625$（误差 $-0.041667$）；梯形法 $2.75$（误差 $+0.083333$）；辛普森法 $8 / 3$（对二次多项式精确，误差 $0$）。
+
+**@ref(ex-calc-133)**：蒙特卡洛估计 $\hat{I} = 0.275$，与精确值 $1 / 3$ 的绝对误差约为 $0.0583$；由 $O\left(1 / \sqrt{N}\right)$ 收敛阶可知，误差降至 $1 / 10$ 需将样本量增至 $100$ 倍。
+
+**@ref(ex-calc-134)**：解析解 $y\left(0.1\right) \approx 0.818731,\; y\left(0.2\right) \approx 0.670320,\; y\left(0.3\right) \approx 0.548812$。显式欧拉：$0.8,\; 0.64,\; 0.512$；隐式欧拉：$0.833333,\; 0.694444,\; 0.578704$。显式欧拉衰减至零的步长范围为 $0 < h < 1$（单调衰减需 $0 < h < 0.5$）。
+
+**@ref(ex-calc-135)**：$r = \frac{\alpha\Delta t}{\left(\Delta x\right)^2}$；下一时间步分布 $\mathbf{u}^{n+1} = \left[0, 1, 1.5, 1, 0\right]$；经典显式稳定性条件为 $r \leq 1 / 2$。
+
+**@ref(ex-calc-136)**：(1) $\frac{\partial a}{\partial x} = y,\; \frac{\partial a}{\partial y} = x,\; \frac{\mathrm{d} b}{\mathrm{d} a} = \cos a,\; \frac{\partial c}{\partial b} = 1$；(2)–(3) $\frac{\partial c}{\partial x} = y\cos\left(x y\right) + 2x$，$\frac{\partial c}{\partial y} = x\cos\left(x y\right)$；(4) 在 $\left(1, 2\right)$ 处 $\nabla c = \left(2\cos 2 + 2, \cos 2\right)^{\mathsf{T}} \approx \left(1.1677, -0.4161\right)^{\mathsf{T}}$。
+
+**@ref(ex-calc-137)**：(1) $I = \pi$；(2)–(3) 朗伯表面向半球各方向均匀反射（BRDF 为常数 $f_r$），能量守恒要求总反射率 $\int_{\Omega^+} f_r \cos\theta\dif\omega = f_r \pi = \rho$，从而 $f_r = \rho / \pi$，由此立得 $\int_{\Omega^+} \left(\rho / \pi\right)\cos\theta\dif\omega = \rho$。
+
+**@ref(ex-calc-138)**：欧拉–拉格朗日方程给出 $y'' = 0$，结合边界条件得 $y^*\left(x\right) = x$。对任意满足相同边界条件的 $y = x + \eta\left(x\right)$（$\eta\left(0\right) = \eta\left(1\right) = 0$），有 $J\left[y\right] = 1 + \int_0^1 \left(\eta'\left(x\right)\right)^2\dif x \geq 1 = J\left[y^*\right]$，故为唯一全局极小值解。
+
+**@ref(ex-calc-139)**：(1) $\mathrm{d}X_t = \left(\mu - \frac{1}{2}\sigma^2\right)\dif t + \sigma\dif W_t$；(2) $S_t = S_0 \exp\left(\left(\mu - \frac{1}{2}\sigma^2\right) t + \sigma W_t\right)$；(3) 维纳过程具有非零二次变差 $\left(\mathrm{d}W_t\right)^2 = \mathrm{d}t$（即 $\mathrm{d}W_t$ 为 $O\left(\sqrt{\mathrm{d}t}\right)$ 量级），因此二阶项 $\frac{1}{2} f''\left(S_t\right)\left(\mathrm{d}S_t\right)^2$ 产生不可忽略的 $O\left(\mathrm{d}t\right)$ 漂移修正。
+
+**@ref(ex-calc-140)**：(1) $L\left(a, b\right) = 5a^2 + 3b^2 + 6a b - 12a - 10b + 9$；(2) $\nabla L = \left(10a + 6b - 12, 6a + 6b - 10\right)^{\mathsf{T}}$；(3)–(4) 预测雅可比矩阵与海森矩阵分别为
+
+$$
+\mathbf{J} = \begin{bmatrix} 0 & 1 \\ 1 & 1 \\ 2 & 1 \end{bmatrix}, \qquad
+  \mathbf{H}_L = 2 \mathbf{J}^{\mathsf{T}} \mathbf{J} = \begin{bmatrix} 10 & 6 \\ 6 & 6 \end{bmatrix};
+$$ {numbered=false}
+
+(5) 顺序主子式 $10 > 0,\; 24 > 0$，$\mathbf{H}_L$ 正定，严格凸；(6) 最优参数 $a = 1 / 2,\; b = 7 / 6$；(7) $\left(a_{k+1}, b_{k+1}\right)^{\mathsf{T}} = \left(a_k, b_k\right)^{\mathsf{T}} - \eta\nabla L\left(a_k, b_k\right)$；(8) 严格凸二次函数在 $\RR^2$ 上强制且无约束，故唯一驻点必为唯一全局最优解。

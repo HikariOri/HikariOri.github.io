@@ -1,0 +1,166 @@
+---
+id: ch-calc-numerical-adv
+title: "数值微积分、变分法与高阶分析导引"
+---
+
+# 数值微积分、变分法与高阶分析导引
+
+解析公式在揭示理论结构时具有不可替代的洞察力，但在工程仿真、科学计算与深度学习中，绝大多数导数、高维积分与非线性微分方程并不存在初等闭式解。本章首先建立数值微分、自动微分、数值求积、蒙特卡洛积分与微分方程数值求解的核心理论[@deisenroth-mml]；随后以变分法与欧拉–拉格朗日方程为桥梁，俯瞰实分析、测度论、泛函分析、微分几何与随机微积分等现代高阶分析分支，并在章末总结微积分的跨学科应用脉络。
+
+## 数值微积分与自动微分 {#sec-calc-numerical}
+
+### 有限差分数值微分与自动微分
+
+对足够光滑的函数 $f \in C^3$，在点 $x$ 处作泰勒展开 @ref(eq-calc-taylor)：
+
+$$
+f\left(x \pm h\right) = f\left(x\right) \pm h f'\left(x\right) + \frac{h^2}{2} f''\left(x\right) \pm \frac{h^3}{6} f'''\left(x\right) + O\left(h^4\right).
+$$ {numbered=false}
+
+由此可直接导出常用有限差分格式及其截断误差阶，汇总于@ref(tab-calc-finite-diff)。值得注意的是，将 $f\left(x + h\right)$ 与 $f\left(x - h\right)$ 相减使二阶项抵消，因而中心差分仅需两次函数求值即可达到二阶精度 $O\left(h^2\right)$；但实际浮点计算中步长 $h$ 不可过小，否则分子相消会放大舍入误差，需在截断误差与舍入误差间权衡。
+
+::: table {#tab-calc-finite-diff caption="一维有限差分数值微分格式与截断误差阶"}
+| **差分格式** | **离散近似公式** | **截断误差阶** |
+| --- | --- | --- |
+| 前向差分（Forward Difference） | $\dfrac{f\left(x + h\right) - f\left(x\right)}{h}$ | $O\left(h\right)$ |
+| 后向差分（Backward Difference） | $\dfrac{f\left(x\right) - f\left(x - h\right)}{h}$ | $O\left(h\right)$ |
+| 中心差分（Central Difference） | $\dfrac{f\left(x + h\right) - f\left(x - h\right)}{2h}$ | $O\left(h^2\right)$ |
+| 二阶中心差分（Second-order Central） | $\dfrac{f\left(x + h\right) - 2 f\left(x\right) + f\left(x - h\right)}{h^2}$ | $O\left(h^2\right)$ |
+:::
+
+在二维均匀网格（步长 $h$）上将二阶中心差分同时应用于 $x, y$ 两方向，即得拉普拉斯算子的经典五点差分模板：
+
+$$
+\nabla^2 f_{i, j} \approx \frac{f_{i+1, j} + f_{i-1, j} + f_{i, j+1} + f_{i, j-1} - 4 f_{i, j}}{h^2}.
+$$ {#eq-calc-5pt-laplacian}
+
+与会遭遇表达式膨胀的符号微分（Symbolic Differentiation）以及带有截断与舍入误差的数值微分不同，自动微分（Automatic Differentiation, AD）将复杂程序分解为基本初等运算构成的计算图，在浮点数值层面精确应用多元链式法则 @ref(eq-calc-multi-chain)：
+
+- 前向模式自动微分（Forward-mode AD）：沿计算图从输入到输出传播切向量，单次前向遍历计算雅可比向量积 $\operatorname{JVP} = \mathbf{J}_{\mathbf{f}}\left(\mathbf{x}\right)\mathbf{v}$，适用于低维输入、高维输出（$n \ll m$）；
+- 反向模式自动微分（Reverse-mode AD）：先完成前向求值，再从输出向输入逆向传播伴随变量，单次反向遍历计算向量雅可比积 $\operatorname{VJP} = \mathbf{v}^{\mathsf{T}} \mathbf{J}_{\mathbf{f}}\left(\mathbf{x}\right)$。当输入维数 $n$ 极大而输出为标量损失（$m = 1$）时，仅需一次反向传播即可同时求得全部 $n$ 个偏导数，这正是深度学习反向传播算法的核心机制。
+
+### 确定性数值积分与蒙特卡洛积分
+
+在一维区间 $\left[a, b\right]$ 上以等距步长 $h = \left(b - a\right) / n$ 划分节点 $x_k = a + k h$，常用牛顿–科茨复化求积公式包括：中点法与梯形法（全局误差 $O\left(h^2\right)$，对线性多项式精确）以及辛普森法（对偶数 $n$，全局误差 $O\left(h^4\right)$，对三次及以下多项式精确）。通过最优选取非均匀节点与权重，高斯求积（Gaussian Quadrature）用 $m$ 个节点即可精确积分最高 $2m - 1$ 次多项式；结合外推加速与局部加密则构成龙贝格积分与自适应求积。
+
+然而，确定性网格求积在 $d$ 维空间需要 $O\left(n^d\right)$ 个采样点，遭遇严重的维数灾难（Curse of Dimensionality）。蒙特卡洛积分（Monte Carlo Integration）转而利用随机抽样突破维度瓶颈：若从覆盖被积函数支撑集的概率密度 $p\left(\mathbf{x}\right)$ 中独立同分布采样 $\mathbf{X}_1, \dots, \mathbf{X}_N$，构造重要性采样（Importance Sampling）估计量
+
+$$
+\hat{I}_N = \frac{1}{N}\sum_{i=1}^N \frac{f\left(\mathbf{X}_i\right)}{p\left(\mathbf{X}_i\right)} \approx \int_\Omega f\left(\mathbf{x}\right)\dif\mathbf{x}
+$$ {#eq-calc-is}
+
+（当在 $\left[a, b\right]$ 上均匀采样 $p\left(x\right) = 1 / \left(b - a\right)$ 时退化为基本蒙特卡洛估计 $\frac{b - a}{N}\sum_{i=1}^N f\left(X_i\right)$）。令 $Y_i = f\left(\mathbf{X}_i\right) / p\left(\mathbf{X}_i\right)$，则 $\mathbb{E}\left[\hat{I}_N\right] = I$（无偏估计），且当 $\sigma^2 = \operatorname{Var}\left(Y_1\right) < \infty$ 时，由独立性有 $\operatorname{Var}\left(\hat{I}_N\right) = \sigma^2 / N$，故均方根误差为
+
+$$
+\sqrt{\mathbb{E}\left[\left(\hat{I}_N - I\right)^2\right]} = \frac{\sigma}{\sqrt{N}} = O\!\left(\frac{1}{\sqrt{N}}\right).
+$$ {numbered=false}
+
+该收敛阶与积分维数 $d$ 完全无关！尽管将误差缩小至 $1 / 10$ 需将样本量增至 $100$ 倍，但借助合理选取贴近 $\left\lvert f \right\rvert$ 形状的提议分布 $p\left(\mathbf{x}\right)$（方差缩减）或低差异序列的拟蒙特卡洛方法（Quasi-Monte Carlo），蒙特卡洛积分已成为物理路径追踪渲染（Path Tracing）与贝叶斯高维推断的标准计算工具。
+
+### 微分方程的数值求解与稳定性分析
+
+对初值问题 $\frac{\mathrm{d} \mathbf{y}}{\mathrm{d} t} = \mathbf{f}\left(t, \mathbf{y}\right)$、$\mathbf{y}\left(t_0\right) = \mathbf{y}_0$，按时间步长 $h$ 推进离散近似 $\mathbf{y}_n \approx \mathbf{y}\left(t_n\right)$。最基础的显式欧拉法（Explicit Euler）为 $\mathbf{y}_{n+1} = \mathbf{y}_n + h\mathbf{f}\left(t_n, \mathbf{y}_n\right)$，全局误差为 $O\left(h\right)$；隐式欧拉法（Implicit Euler）写作 $\mathbf{y}_{n+1} = \mathbf{y}_n + h\mathbf{f}\left(t_{n+1}, \mathbf{y}_{n+1}\right)$，需在每步解代数方程，却具有卓越的绝对稳定性，特别适合刚性方程（Stiff Equations）。
+
+为兼顾高精度与计算效率，工程中广泛采用四阶龙格–库塔法（RK4，全局误差 $O\left(h^4\right)$）以及多步法（如亚当斯–巴什福思与后向差分公式 BDF）；在哈密顿力学与刚体/布料物理仿真中，则偏爱半隐式欧拉、韦尔莱（Verlet）与蛙跳（Leapfrog）等辛积分器（Symplectic Integrator），它们在长时间步进下严格保持相空间体积与近似能量守恒。
+
+考察线性测试方程 $y' = \lambda y$（$\operatorname{Re}\left(\lambda\right) < 0$）：显式欧拉给出 $y_{n+1} = \left(1 + h\lambda\right) y_n$，保持衰减稳定要求 $\left\lvert 1 + h\lambda \right\rvert < 1$（实负 $\lambda$ 时要求 $0 < h < 2 / \left\lvert \lambda \right\rvert$），而隐式欧拉给出 $y_{n+1} = \left(1 - h\lambda\right)^{-1} y_n$，对一切 $h > 0$ 无条件稳定。在偏微分方程有限差分求解中（例如一维热传导方程的显式前向时间中心空间格式 $u_i^{n+1} = u_i^n + r\left(u_{i-1}^n - 2 u_i^n + u_{i+1}^n\right)$，其中 $r = \alpha\Delta t / \left(\Delta x\right)^2$），同样存在严格的稳定步长上限（如 $r \leq 1 / 2$，或双曲方程中的 CFL 稳定性条件）。拉克斯等价定理（Lax Equivalence Theorem）指出：对适定线性初值问题，相容的离散格式收敛当且仅当它是数值稳定的。
+
+## 变分法与现代分析高阶方向 {#sec-calc-advanced}
+
+### 变分法与欧拉–拉格朗日方程
+
+传统优化在有限维空间 $\RR^n$ 中搜寻最优向量 $\mathbf{x}^*$；变分法（Calculus of Variations）则跃升至无穷维函数空间，寻找使积分泛函
+
+$$
+J\left[y\right] = \int_a^b L\left(x, y\left(x\right), y'\left(x\right)\right)\dif x
+$$ {#eq-calc-functional}
+
+在固定边界条件 $y\left(a\right) = y_a, y\left(b\right) = y_b$ 下取得极值的最优函数 $y\left(x\right)$。从几何中最短测地线、最速降线问题，到经典力学中的哈密顿最小作用量原理，其核心必要条件均归结为欧拉–拉格朗日方程。
+
+::: theorem {#thm-calc-euler-lagrange title="欧拉–拉格朗日方程（Euler–Lagrange Equation）"}
+设拉格朗日量 $L\left(x, y, p\right)$ 具有连续二阶偏导数。若 $y \in C^2\left(\left[a, b\right]\right)$ 是泛函 @ref(eq-calc-functional)在满足边界条件 $y\left(a\right) = y_a, y\left(b\right) = y_b$ 的所有 $C^2$ 函数中的极值函数，则 $y\left(x\right)$ 必在 $\left[a, b\right]$ 上处处满足二阶常微分方程：
+  
+    
+
+$$
+\frac{\partial L}{\partial y} - \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right) = 0.
+$$ {#eq-calc-euler-lagrange}
+:::
+
+::: proof
+任取测试扰动函数 $\eta \in C^2\left(\left[a, b\right]\right)$ 满足边界归零条件 $\eta\left(a\right) = \eta\left(b\right) = 0$，构造单参数函数族 $y_\varepsilon\left(x\right) = y\left(x\right) + \varepsilon\eta\left(x\right)$（$\varepsilon \in \RR$），并定义一元函数 $\Phi\left(\varepsilon\right) = J\left[y + \varepsilon\eta\right]$。因 $y$ 为极值函数，$\varepsilon = 0$ 是 $\Phi$ 的极值点，由费马@ref(lem-calc-fermat) 与莱布尼茨积分法则 @ref(thm-calc-leibniz-rule) 得一阶变分为零：
+  
+
+$$
+0 = \Phi'\left(0\right) = \left.\frac{\mathrm{d} }{\mathrm{d} \varepsilon}\int_a^b L\left(x, y + \varepsilon\eta, y' + \varepsilon\eta'\right)\dif x\right\rvert_{\varepsilon = 0}
+    = \int_a^b \left(\frac{\partial L}{\partial y}\eta\left(x\right) + \frac{\partial L}{\partial y'}\eta'\left(x\right)\right)\dif x.
+$$ {numbered=false}
+
+  对第二项施用分部积分 @ref(eq-calc-ibp)并代入边界条件 $\eta\left(a\right) = \eta\left(b\right) = 0$：
+  
+
+$$
+\int_a^b \frac{\partial L}{\partial y'}\eta'\left(x\right)\dif x = \left[\frac{\partial L}{\partial y'}\eta\left(x\right)\right]_a^b - \int_a^b \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\eta\left(x\right)\dif x
+    = -\int_a^b \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\eta\left(x\right)\dif x.
+$$ {numbered=false}
+
+  回代即得对一切满足 $\eta\left(a\right) = \eta\left(b\right) = 0$ 的 $\eta \in C^2\left(\left[a, b\right]\right)$ 恒成立
+  
+
+$$
+\int_a^b \left[\frac{\partial L}{\partial y} - \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\right]\eta\left(x\right)\dif x = 0.
+$$ {numbered=false}
+
+  最后应用变分法基本引理：记方括号内连续函数为 $M\left(x\right)$，若存在某点 $x_0 \in \left(a, b\right)$ 使 $M\left(x_0\right) > 0$（小于零同理），则由连续性存在子区间 $\left[c, d\right] \subseteq \left(a, b\right)$ 上 $M\left(x\right) > 0$；构造在 $\left(c, d\right)$ 上取正值 $\left(x - c\right)^3\left(d - x\right)^3$、在外部恒为零的 $C^2$ 测试函数 $\eta$，将导出 $\int_a^b M\left(x\right)\eta\left(x\right)\dif x > 0$，矛盾。故 $M\left(x\right) \equiv 0$，@ref(eq-calc-euler-lagrange)得证。
+:::
+
+### 走向现代高阶数学分析
+
+建立在本部分古典微积分之上的现代分析学沿着若干相互交织的抽象方向纵深发展，核心分支概览于@ref(tab-calc-advanced-branches)。
+
+::: table {#tab-calc-advanced-branches caption="现代高阶数学分析的主要分支及其研究对象"}
+| **现代分支** | **英文名称** | **核心对象与对古典微积分的深化** |
+| --- | --- | --- |
+| 实分析与测度论 | Real Analysis & Measure Theory | 以 $\sigma$-代数与勒贝格积分取代黎曼积分，建立完备的 $L^p$ 空间与控制收敛定理 |
+| 复分析 | Complex Analysis | 复可微（全纯）函数、柯西积分定理、留数计算与共形映射 |
+| 泛函分析 | Functional Analysis | 巴拿赫空间、希尔伯特空间、线性算子谱理论与广义函数（分布）理论 |
+| 微分几何 | Differential Geometry | 光滑流形、切空间、协变导数、外微分、李导数与黎曼曲率张量 |
+| 随机微积分 | Stochastic Calculus | 布朗运动、鞅、伊藤积分与随机微分方程（详见第六部分） |
+| 分数阶微积分 | Fractional Calculus | 将整数阶微商与积分延拓至任意实数或复数阶的非局部记忆算子 |
+:::
+
+其中，在第六部分随机过程与随机微积分中，我们将把确定性常微分方程推广为受布朗运动 $W_t$ 驱动的随机微分方程（SDE），例如金融数学中刻画资产价格演化的几何布朗运动（GBM）：
+
+$$
+\mathrm{d}X_t = \mu X_t\dif t + \sigma X_t\dif W_t,
+$$ {#eq-calc-gbm}
+
+其中 $\mu$ 为漂移率、$\sigma$ 为波动率。由于布朗运动轨道处处连续却几乎处处不可微，古典黎曼–斯蒂尔切斯积分失效，必须依托均方极限与适应性结构建立全新的伊藤微积分体系。
+
+## 跨学科应用与核心脉络总结 {#sec-calc-summary}
+
+微积分并非孤立的形式演算，而是贯穿计算机图形学、人工智能、物理学与定量金融的底层语言。@ref(tab-calc-cross-apps)系统对照了三大应用领域的核心技术及其背后的微积分基石；@ref(tab-calc-formula-cheat)汇集了本部分最常用的核心公式以供检索。
+
+::: table {#tab-calc-cross-apps caption="微积分在计算机图形学、机器学习与金融数学中的核心映射"}
+| **应用领域** | **核心技术与对应的微积分工具** |
+| --- | --- |
+| 计算机图形学 | SDF 渲染与光线步进（梯度、程函方程、中心差分）；基于物理的渲染 PBR 与路径追踪（半球立体角多重积分、蒙特卡洛与重要性采样）；球谐光照 IBL（球面正交展开与卷积）；高斯泼溅与可微渲染（雅可比局部线性化、链式法则与自动微分）；FFT 海洋与流体/布料仿真（傅里叶变换、散度、旋度、拉普拉斯网格平滑与 PDE 数值求解） |
+| 机器学习与优化 | 反向传播与神经网训练（多元链式法则、反向模式自动微分、雅可比矩阵）；梯度下降与二阶优化（梯度、海森矩阵、条件数与凸优化）；卷积神经网络（离散卷积）；神经常微分方程 Neural ODE、物理信息神经网络 PINN 与扩散生成模型（ODE、PDE 与 SDE 密度演化） |
+| 定量金融与统计 | 连续复利与边际分析（指数极限与导数）；期权希腊字母风险敏感度（Delta 一阶偏导、Gamma 二阶偏导、Vega 波动率偏导）；投资组合优化（拉格朗日乘数法与 KKT 条件）；期权定价与资产演化（布莱克–斯科尔斯抛物型 PDE、蒙特卡洛积分与伊藤随机微积分） |
+:::
+
+::: table {#tab-calc-formula-cheat caption="微积分与数学分析核心公式速查"}
+| **核心主题** | **代表公式** |
+| --- | --- |
+| 极限、连续与导数 | $\lim_{x \to a} f\left(x\right) = f\left(a\right)$,  $f'\left(x\right) = \lim_{h \to 0}\dfrac{f\left(x + h\right) - f\left(x\right)}{h}$,  $\frac{\mathrm{d} y}{\mathrm{d} x} = \frac{\mathrm{d} y}{\mathrm{d} u}\frac{\mathrm{d} u}{\mathrm{d} x}$ |
+| 基本定理与分部积分 | $\int_a^b f\left(x\right)\dif x = F\left(b\right) - F\left(a\right)$,  $\int u\dif v = u v - \int v\dif u$ |
+| 多元微商与链式法则 | $\mathrm{d}f = \left\langle \nabla f, \mathrm{d}\mathbf{x} \right\rangle$,  $D_{\mathbf{u}} f = \left\langle \nabla f, \mathbf{u} \right\rangle$,  $\mathbf{J}_{\mathbf{f} \circ \mathbf{g}} = \mathbf{J}_{\mathbf{f}} \mathbf{J}_{\mathbf{g}}$,  $\mathbf{H}_f = \mathbf{J}_{\nabla f}$ |
+| 向量分析与广义斯托克斯 | $\nabla \cdot \mathbf{F},\;\nabla \times \mathbf{F},\;\Delta f = \tr\left(\mathbf{H}_f\right)$,  $\int_M \mathrm{d}\omega = \int_{\partial M}\omega$ |
+| 泰勒展开（一元与多元） | $f\left(x\right) = \sum_{k=0}^n \dfrac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k + R_n\left(x\right)$,  $f\left(\mathbf{x} + \mathbf{h}\right) = f\left(\mathbf{x}\right) + \nabla f^{\mathsf{T}}\mathbf{h} + \frac{1}{2}\mathbf{h}^{\mathsf{T}} \mathbf{H}_f \mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert^2\right)$ |
+| 傅里叶与拉普拉斯变换 | $\hat{f}\left(\omega\right) = \int_{-\infty}^\infty f\left(t\right) \mathrm{e}^{-\mathrm{i}\omega t}\dif t$,  $\mathcal{F}\left\{f * g\right\} = \hat{f}\hat{g}$,  $\mathcal{L}\left\{f'\right\} = s F\left(s\right) - f\left(0\right)$ |
+| 约束优化与变分法 | $\nabla f + \sum \lambda_i\nabla g_i + \sum \mu_j\nabla h_j = \mathbf{0}$ ($\lambda_i \geq 0,\; \lambda_i g_i = 0$),  $\frac{\partial L}{\partial y} - \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right) = 0$ |
+:::
+
+::: remark
+回顾第三部分全貌，整个微积分与数学分析体系可提炼为六条逻辑主线：（1）从实数完备性、极限与连续性出发确立瞬时变化率（导数）；（2）结合线性代数将一元导数升维为梯度、雅可比矩阵与海森矩阵；（3）从黎曼积分扩展至多重积分、曲线曲面积分与广义斯托克斯定理；（4）分别以局部导数（泰勒级数）与全局正交投影（傅里叶分析）逼近并分解函数；（5）利用一阶与二阶微商构建无约束与约束优化算法；（6）以常微分方程、偏微分方程、变分法与数值离散刻画动态物理与信息系统的演化。
+:::

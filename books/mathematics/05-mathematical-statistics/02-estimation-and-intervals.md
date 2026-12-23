@@ -1,0 +1,441 @@
+---
+id: ch-stat-estimation
+title: "参数估计与区间估计"
+---
+
+# 参数估计与区间估计
+
+参数统计推断的核心任务是利用来自参数分布族 $\left\{f\left(x; \theta\right) : \theta \in \Theta\right\}$ 的样本 $X_1, \dots, X_n$，构造关于未知参数 $\theta$ 的点估计（Point Estimate）与区间估计（Interval Estimate）。本章系统探讨点估计的评价体系与构造方法（矩估计、最大似然估计、最大后验估计与贝叶斯估计），进而深入充分统计量、Rao–Blackwell 定理、Fisher 信息与 Cramér–Rao 下界等经典最优估计理论，最后建立基于枢轴量的置信区间框架[@casella-berger; @wasserman-aos]。
+
+## 点估计与评价准则 {#sec-stat-estimation}
+
+点估计通过构造统计量 $\hat{\theta} = T\left(X_1, \dots, X_n\right)$ 为未知参数 $\theta$ 提供单一数值估计。由于同一参数往往存在多个候选估计量，我们需要一套严格的数学准则来评估其有限样本与大样本表现。
+
+### 估计量的评价标准与偏差–方差分解
+
+点估计的七项核心评价准则汇总于@ref(tab-stat-estimator-criteria)。其中，无偏性要求估计量的抽样分布中心恰好落在真值 $\theta$ 上，即 $\operatorname{Bias}\left(\hat{\theta}\right) = \mathbb{E}\left[\hat{\theta}\right] - \theta = 0$；一致性描述样本量趋于无穷时估计量依概率收敛于真值（$\hat{\theta}_n \xrightarrow{\PP} \theta$）；有效性比较同类别估计量的方差大小；充分性刻画统计量是否无损保留样本中关于 $\theta$ 的全部信息；稳健性则反映估计量在数据存在离群值或模型轻度失配时的抗干扰能力。
+
+::: table {#tab-stat-estimator-criteria caption="点估计量的核心评价标准"}
+| **准则** | **英文** | **数学含义** |
+| --- | --- | --- |
+| 无偏性 | Unbiasedness | $\mathbb{E}\left[\hat{\theta}\right] = \theta$（对一切 $\theta \in \Theta$） |
+| 偏差 | Bias | $\operatorname{Bias}\left(\hat{\theta}\right) = \mathbb{E}\left[\hat{\theta}\right] - \theta$ |
+| 一致性 | Consistency | $\hat{\theta}_n \xrightarrow{\PP} \theta$（$n \to \infty$） |
+| 有效性 | Efficiency | 在指定估计量类中具有较小方差 |
+| 渐近正态性 | Asymptotic Normality | $\sqrt{n}\left(\hat{\theta}_n - \theta\right) \xrightarrow{d} \mathcal{N}\left(0, v\left(\theta\right)\right)$ |
+| 充分性 | Sufficiency | 给定统计量后样本条件分布不含 $\theta$ |
+| 稳健性 | Robustness | 对异常值或模型偏离不敏感 |
+:::
+
+在平方损失下，综合衡量估计量准确度与精确度的标准指标是均方误差（Mean Squared Error，MSE），它天然分解为方差与偏差平方之和。
+
+::: proposition {#prop-stat-mse-decomp title="均方误差的偏差–方差分解"}
+设 $\hat{\theta}$ 为参数 $\theta$ 的具有有限二阶矩的估计量，定义其均方误差为 $\operatorname{MSE}\left(\hat{\theta}\right) = \mathbb{E}\left[\left(\hat{\theta} - \theta\right)^2\right]$，则恒有
+  
+    
+
+$$
+\operatorname{MSE}\left(\hat{\theta}\right) = \operatorname{Var}\left(\hat{\theta}\right) + \left[\operatorname{Bias}\left(\hat{\theta}\right)\right]^2.
+$$ {#eq-stat-mse-decomp}
+:::
+
+::: proof
+记 $\mu_{\hat{\theta}} = \mathbb{E}\left[\hat{\theta}\right]$，将误差拆分为随机波动项与系统偏差项之和 $\hat{\theta} - \theta = \left(\hat{\theta} - \mu_{\hat{\theta}}\right) + \left(\mu_{\hat{\theta}} - \theta\right)$。展开平方并取期望，得
+  
+
+$$
+\begin{aligned}
+\operatorname{MSE}\left(\hat{\theta}\right)
+    &= \mathbb{E}\left[\left(\hat{\theta} - \mu_{\hat{\theta}}\right)^2\right]
+      + 2\left(\mu_{\hat{\theta}} - \theta\right)\mathbb{E}\left[\hat{\theta} - \mu_{\hat{\theta}}\right]
+      + \left(\mu_{\hat{\theta}} - \theta\right)^2.
+\end{aligned}
+$$ {numbered=false}
+
+  由于 $\mathbb{E}\left[\hat{\theta} - \mu_{\hat{\theta}}\right] = 0$，交叉项消失；第一项恰为 $\operatorname{Var}\left(\hat{\theta}\right)$，第三项恰为 $\left[\operatorname{Bias}\left(\hat{\theta}\right)\right]^2$，@ref(eq-stat-mse-decomp)得证。
+:::
+
+::: remark
+偏差–方差分解揭示了现代统计学与机器学习的核心权衡：无偏估计量未必在 MSE 意义下最优。例如对正态总体方差估计，形如 $c\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$ 的估计量在 $c = 1/\left(n + 1\right)$ 时达到最小 MSE，虽然有偏却严格优于无偏估计 $S^2$（$c = 1/\left(n - 1\right)$）与最大似然估计（$c = 1/n$）。第四章的岭回归与 Lasso 同样以引入适度偏差为代价换取方差的大幅压缩。
+:::
+
+### 矩估计、最大似然估计与贝叶斯点估计
+
+构造点估计量主要有四条经典路径，其核心依据对比见@ref(tab-stat-point-methods)。
+
+::: table {#tab-stat-point-methods caption="主要点估计方法及其核心依据"}
+| **方法** | **缩写** | **核心构造准则** |
+| --- | --- | --- |
+| 矩估计 | MoM | 令样本各阶原点矩等于理论总体矩 |
+| 最大似然估计 | MLE | 最大化观测样本的联合似然（或对数似然） |
+| 最大后验估计 | MAP | 最大化参数后验密度（对数似然加对数先验） |
+| 贝叶斯估计 | Bayes | 最小化给定损失函数下的后验期望损失 |
+| 最小二乘估计 | LSE | 最小化观测值与模型预测值的残差平方和 |
+| 广义矩估计 | GMM | 利用超定总体矩条件的加权二次型最小化 |
+:::
+
+矩估计（Method of Moments，MoM）是最早期的系统估计方法。若分布含 $k$ 个未知参数 $\theta = \left(\theta_1, \dots, \theta_k\right)$，将前 $k$ 阶样本原点矩与总体理论矩联立为方程组
+
+$$
+\frac{1}{n}\sum_{i=1}^{n} X_i^r = \EE_\theta\left[X^r\right], \qquad r = 1, 2, \dots, k,
+$$ {#eq-stat-mom}
+
+求解即得矩估计量 $\hat{\theta}_{\mathrm{MoM}}$。例如对指数分布 $X_1, \dots, X_n \iid \operatorname{Exponential}\left(\lambda\right)$（密度 $f\left(x; \lambda\right) = \lambda \mathrm{e}^{-\lambda x}$，$x \geq 0$），理论均值 $\EE_\lambda\left[X\right] = 1/\lambda$，令其等于 $\overline{X}$ 立得 $\hat{\lambda}_{\mathrm{MoM}} = 1/\overline{X}$。矩估计在弱大数定律与连续映射定理下通常满足一致性且计算简便，但一般不具渐近最优方差。
+
+在参数统计中占据核心地位的方法是由 R. A. Fisher 系统奠基的最大似然估计。
+
+::: definition {#def-stat-mle title="似然函数与最大似然估计"}
+设独立同分布样本 $x_1, \dots, x_n$ 来自密度函数（或概率质量函数）$f\left(x; \theta\right)$（$\theta \in \Theta$）。将其联合密度视为参数 $\theta$ 的函数，称为似然函数（Likelihood Function），取自然对数后称为对数似然函数（Log-likelihood Function）：
+  
+
+$$
+L\left(\theta\right) = \prod_{i=1}^{n} f\left(x_i; \theta\right), \qquad \ell\left(\theta\right) = \ln L\left(\theta\right) = \sum_{i=1}^{n} \ln f\left(x_i; \theta\right).
+$$ {#eq-stat-likelihood}
+
+  最大似然估计（Maximum Likelihood Estimator，MLE）定义为最大化似然函数的参数值[@casella-berger]：
+  
+    
+
+$$
+\hat{\theta}_{\mathrm{MLE}} = \argmax_{\theta \in \Theta} L\left(\theta\right) = \argmax_{\theta \in \Theta} \ell\left(\theta\right).
+$$ {#eq-stat-mle}
+:::
+
+最大似然估计满足极为便利的函数不变性（Equivariance）：若 $\hat{\theta}$ 是 $\theta$ 的 MLE，且 $g\left(\theta\right)$ 是任意单值变换，则 $g\left(\hat{\theta}\right)$ 即为 $g\left(\theta\right)$ 的 MLE（在轮廓似然意义下亦成立）。
+
+::: example {#ex-stat-mle-examples title="伯努利分布与正态分布的最大似然估计"}
+(1) 设 $X_1, \dots, X_n \iid \operatorname{Bernoulli}\left(p\right)$（$p \in \left(0, 1\right)$），记 $k = \sum_{i=1}^n x_i$。对数似然为 $\ell\left(p\right) = k\ln p + \left(n - k\right)\ln\left(1 - p\right)$，求导令 $\ell'\left(p\right) = k/p - \left(n - k\right)/\left(1 - p\right) = 0$，得唯一驻点 $\hat{p}_{\mathrm{MLE}} = k/n = \overline{x}$；又 $\ell''\left(p\right) = -k/p^2 - \left(n - k\right)/\left(1 - p\right)^2 < 0$，确为全局极大值。
+
+  (2) 设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$。对数似然为
+  
+
+$$
+\ell\left(\mu, \sigma^2\right) = -\frac{n}{2}\ln\left(2\pi\right) - \frac{n}{2}\ln\left(\sigma^2\right) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}\left(x_i - \mu\right)^2.
+$$ {numbered=false}
+
+  分别对 $\mu$ 与 $\sigma^2$ 求偏导并令之为零，立得
+  
+
+$$
+\hat{\mu}_{\mathrm{MLE}} = \overline{x}, \qquad \hat{\sigma}_{\mathrm{MLE}}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(x_i - \overline{x}\right)^2.
+$$ {numbered=false}
+
+  可见正态总体方差的 MLE 分母为 $n$ 而非 $n - 1$，表明 MLE 并不自动保证有限样本无偏性。
+:::
+
+若进一步将未知参数 $\theta$ 视为服从先验分布 $p\left(\theta\right)$ 的随机变量，则由贝叶斯定理（参见第六章及@ref(thm-prob-bayes)）可得后验密度 $p\left(\theta \mid X\right) \propto p\left(X \mid \theta\right)p\left(\theta\right)$。由此引出两类贝叶斯视角下的点估计[@gelman-bda]：
+
+**(1)** 最大后验估计（Maximum A Posteriori，MAP）选取后验密度极大值点：
+  
+
+$$
+\hat{\theta}_{\mathrm{MAP}} = \argmax_{\theta} \left[\ln p\left(X \mid \theta\right) + \ln p\left(\theta\right)\right].
+$$ {#eq-stat-map}
+
+  从优化角度看，对数先验项 $\ln p\left(\theta\right)$ 恰好起着正则化惩罚的作用（例如高斯先验对应 $L_2$ 惩罚，拉普拉斯先验对应 $L_1$ 惩罚）。
+
+**(2)** 贝叶斯决策估计（Bayes Estimator）在给定损失函数 $L\left(\theta, a\right)$ 下最小化后验期望损失 $\mathbb{E}\left[L\left(\theta, a\right) \mid X\right]$。对平方损失 $L\left(\theta, a\right) = \left(\theta - a\right)^2$，求导 $\frac{\mathrm{d} }{\mathrm{d} a}\mathbb{E}\left[\left(\theta - a\right)^2 \mid X\right] = -2\left(\mathbb{E}\left[\theta \mid X\right] - a\right) = 0$ 得最优估计为后验均值 $\hat{\theta}_{\mathrm{Bayes}} = \mathbb{E}\left[\theta \mid X\right]$；对绝对损失 $L\left(\theta, a\right) = \left\lvert \theta - a \right\rvert$，最优估计为后验中位数。
+
+## 充分统计量与一致最小方差无偏估计 {#sec-stat-sufficiency-umvu}
+
+数据约简的根本问题是：能否在不损失任何关于未知参数 $\theta$ 的统计信息的前提下，将高维样本 $\mathbf{X} = \left(X_1, \dots, X_n\right)$ 压缩为低维统计量 $T\left(\mathbf{X}\right)$？回答这一问题的核心概念是充分统计量。
+
+### 充分统计量与因子分解定理
+
+::: definition {#def-stat-sufficient title="充分统计量（Sufficient Statistic）"}
+称统计量 $T = T\left(\mathbf{X}\right)$ 为参数 $\theta$ 的充分统计量，若给定 $T\left(\mathbf{X}\right) = t$ 时，样本 $\mathbf{X}$ 的条件分布不依赖于未知参数 $\theta$。
+:::
+
+直接按定义验证条件分布往往繁琐，实际判定充分性几乎总是借助 Fisher–Neyman 因子分解定理。
+
+::: theorem {#thm-stat-factorization title="Fisher–Neyman 因子分解定理"}
+设样本 $\mathbf{X}$ 的联合概率质量函数（或概率密度函数）为 $f\left(\mathbf{x}; \theta\right)$。统计量 $T\left(\mathbf{X}\right)$ 是 $\theta$ 的充分统计量，当且仅当存在非负函数 $g\left(t; \theta\right)$ 与不含参数 $\theta$ 的非负函数 $h\left(\mathbf{x}\right)$，使得对一切样本点 $\mathbf{x}$ 与一切 $\theta \in \Theta$ 均有
+  
+
+$$
+f\left(\mathbf{x}; \theta\right) = g\left(T\left(\mathbf{x}\right); \theta\right)\, h\left(\mathbf{x}\right).
+$$ {#eq-stat-factorization}
+:::
+
+::: proof
+下面给出离散型样本空间的完整证明（连续型由测度论中的 Radon–Nikodym 导数与支配测度类似确立，详见[@casella-berger]）。
+
+  必要性：设 $T\left(\mathbf{X}\right)$ 是充分统计量。对任意 $\mathbf{x}$，记 $t = T\left(\mathbf{x}\right)$，并令 $g\left(t; \theta\right) = \PP_\theta\left(T\left(\mathbf{X}\right) = t\right)$。由于事件 $\left\{\mathbf{X} = \mathbf{x}\right\} \subseteq \left\{T\left(\mathbf{X}\right) = t\right\}$，由条件概率定义得
+  
+
+$$
+f\left(\mathbf{x}; \theta\right) = \PP_\theta\left(\mathbf{X} = \mathbf{x},\, T\left(\mathbf{X}\right) = t\right) = \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right)\, \PP_\theta\left(T\left(\mathbf{X}\right) = t\right).
+$$ {numbered=false}
+
+  由充分性定义，条件概率 $h\left(\mathbf{x}\right) \coloneqq \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = T\left(\mathbf{x}\right)\right)$ 与 $\theta$ 无关，于是 $f\left(\mathbf{x}; \theta\right) = g\left(T\left(\mathbf{x}\right); \theta\right) h\left(\mathbf{x}\right)$。
+
+  充分性：假设@ref(eq-stat-factorization)成立。对任意使 $\PP_\theta\left(T\left(\mathbf{X}\right) = t\right) > 0$ 的取值 $t$，将 $f\left(\mathbf{x}'; \theta\right)$ 在水平集 $A_t = \left\{\mathbf{x}' \mid T\left(\mathbf{x}'\right) = t\right\}$ 上求和，得
+  
+
+$$
+\PP_\theta\left(T\left(\mathbf{X}\right) = t\right) = \sum_{\mathbf{x}' \in A_t} g\left(t; \theta\right) h\left(\mathbf{x}'\right) = g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right).
+$$ {numbered=false}
+
+  从而对任意 $\mathbf{x} \in A_t$，有
+  
+
+$$
+\PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right) = \frac{f\left(\mathbf{x}; \theta\right)}{\PP_\theta\left(T\left(\mathbf{X}\right) = t\right)} = \frac{g\left(t; \theta\right) h\left(\mathbf{x}\right)}{g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)} = \frac{h\left(\mathbf{x}\right)}{\sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)},
+$$ {numbered=false}
+
+  当 $\mathbf{x} \notin A_t$ 时条件概率恒为 $0$。无论何种情形，条件分布均不依赖于 $\theta$，故 $T\left(\mathbf{X}\right)$ 是充分统计量。
+:::
+
+自然地，样本本身 $\mathbf{X}$ 平凡地是充分统计量。为了达到最大程度的数据压缩，引入最小充分统计量（Minimal Sufficient Statistic）：若对任意其他充分统计量 $S\left(\mathbf{X}\right)$，$T\left(\mathbf{X}\right)$ 均可表示为 $S\left(\mathbf{X}\right)$ 的函数，则称 $T$ 为最小充分统计量。与充分统计量相对偶的概念是辅助统计量（Ancillary Statistic），即其分布完全不依赖于未知参数 $\theta$ 的统计量；若某统计量 $T$ 满足“对任意可测函数 $u$，只要 $\EE_\theta\left[u\left(T\right)\right] = 0$ 对一切 $\theta \in \Theta$ 成立，就必有 $\PP_\theta\left(u\left(T\right) = 0\right) = 1$ 对一切 $\theta \in \Theta$ 成立”，则称 $T$ 为完备统计量（Complete Statistic）。著名的 Basu 定理指出，任何完备充分统计量与任何辅助统计量必然相互独立。
+
+### Rao–Blackwell 定理与 Lehmann–Scheffé 定理
+
+在所有无偏估计量中，若存在某个无偏估计量 $W^*$ 满足对任意其他无偏估计量 $W$ 及一切 $\theta \in \Theta$ 均有 $\operatorname{Var}\left(W^*\right) \leq \operatorname{Var}\left(W\right)$，则称 $W^*$ 为一致最小方差无偏估计量（Uniformly Minimum Variance Unbiased Estimator，UMVUE）。Rao–Blackwell 定理表明，将任意粗糙的无偏估计量关于充分统计量取条件期望，绝不会增大其方差。
+
+::: theorem {#thm-stat-rao-blackwell title="Rao–Blackwell 定理"}
+设 $W$ 是待估函数 $\tau\left(\theta\right)$ 的任意无偏估计量（具有有限方差），$T$ 是 $\theta$ 的充分统计量。定义新统计量 $\varphi\left(T\right) = \mathbb{E}\left[W \mid T\right]$。则 $\varphi\left(T\right)$ 仍为 $\tau\left(\theta\right)$ 的无偏估计量（且因 $T$ 充分，$\varphi\left(T\right)$ 不含未知参数），并满足
+  
+
+$$
+\operatorname{Var}_\theta\left(\varphi\left(T\right)\right) \leq \operatorname{Var}_\theta\left(W\right), \qquad \forall \theta \in \Theta,
+$$ {#eq-stat-rao-blackwell}
+
+  等号对固定 $\theta$ 成立当且仅当 $\PP_\theta\left(W = \varphi\left(T\right)\right) = 1$。
+:::
+
+::: proof
+首先，由充分性定义，给定 $T$ 时样本条件分布与 $\theta$ 无关，故 $\varphi\left(T\right) = \mathbb{E}\left[W \mid T\right]$ 是合法统计量。其次，由重期望公式（全期望定律）得
+  
+
+$$
+\EE_\theta\left[\varphi\left(T\right)\right] = \EE_\theta\left[\mathbb{E}\left[W \mid T\right]\right] = \EE_\theta\left[W\right] = \tau\left(\theta\right),
+$$ {numbered=false}
+
+  即 $\varphi\left(T\right)$ 保持无偏性。最后应用全方差公式（条件方差分解）：
+  
+
+$$
+\operatorname{Var}_\theta\left(W\right) = \operatorname{Var}_\theta\left(\mathbb{E}\left[W \mid T\right]\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right] = \operatorname{Var}_\theta\left(\varphi\left(T\right)\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right].
+$$ {numbered=false}
+
+  由于条件方差几乎必然非负，故 $\EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right] \geq 0$，立得@ref(eq-stat-rao-blackwell)；等号成立当且仅当 $\operatorname{Var}\left(W \mid T\right) = 0$ 几乎必然成立，即 $W = \mathbb{E}\left[W \mid T\right] = \varphi\left(T\right)$ 几乎必然成立。
+:::
+
+若充分统计量 $T$ 还是完备的，则由 Rao–Blackwell 化得到的估计量不仅改进了原估计量，而且在全体无偏估计量中达到全局唯一最优。
+
+::: theorem {#thm-stat-lehmann-scheffe title="Lehmann–Scheffé 定理"}
+设 $T$ 为 $\theta$ 的完备充分统计量。若统计量 $\varphi\left(T\right)$ 是 $\tau\left(\theta\right)$ 的无偏估计量，则 $\varphi\left(T\right)$ 是 $\tau\left(\theta\right)$ 几乎必然唯一的 UMVUE。
+:::
+
+::: proof
+任取 $\tau\left(\theta\right)$ 的另一个无偏估计量 $W$，令 $\psi\left(T\right) = \mathbb{E}\left[W \mid T\right]$。由@ref(thm-stat-rao-blackwell) 知 $\psi\left(T\right)$ 无偏且 $\operatorname{Var}_\theta\left(\psi\left(T\right)\right) \leq \operatorname{Var}_\theta\left(W\right)$。令 $u\left(T\right) = \varphi\left(T\right) - \psi\left(T\right)$，则对一切 $\theta \in \Theta$ 均有 $\EE_\theta\left[u\left(T\right)\right] = \tau\left(\theta\right) - \tau\left(\theta\right) = 0$。由 $T$ 的完备性立得 $\PP_\theta\left(\varphi\left(T\right) = \psi\left(T\right)\right) = 1$ 对一切 $\theta$ 成立，故 $\operatorname{Var}_\theta\left(\varphi\left(T\right)\right) = \operatorname{Var}_\theta\left(\psi\left(T\right)\right) \leq \operatorname{Var}_\theta\left(W\right)$，证明 $\varphi\left(T\right)$ 为 UMVUE 且几乎必然唯一。
+:::
+
+::: remark
+在含有不可观测潜变量 $Z$ 的复杂模型（如高斯混合模型与含缺失数据模型）中，边际对数似然 $\ell\left(\theta\right) = \ln\int p\left(X, z; \theta\right)\dif z$ 往往难以直接求导解析最大化。期望最大化算法（Expectation-Maximization，EM）交替执行两步迭代：E 步在当前参数 $\theta^{\left(t\right)}$ 下计算完整数据对数似然的条件期望 $Q\left(\theta \mid \theta^{\left(t\right)}\right) = \allowbreak \EE_{Z \mid X, \theta^{\left(t\right)}}\left[\ln p\left(X, Z; \theta\right)\right]$；M 步最大化 $Q\left(\theta \mid \theta^{\left(t\right)}\right)$ 更新 $\theta^{\left(t+1\right)}$。借由琴生不等式可证每步迭代均保证观测似然单调不降：$\ell\left(\theta^{\left(t+1\right)}\right) \geq \ell\left(\theta^{\left(t\right)}\right)$。
+:::
+
+## 费舍尔信息、克拉美–罗下界与大样本性质 {#sec-stat-crlb-asymptotics}
+
+除了在无偏估计量内部寻找最优者，一个更根本的理论问题是：给定样本量 $n$ 与统计模型 $f\left(x; \theta\right)$，任何无偏估计量的方差能否无限缩小？Fisher 信息与 Cramér–Rao 下界给出了精确的理论极限。
+
+### 得分函数、Fisher 信息与 Cramér–Rao 下界
+
+考虑一维参数模型 $f\left(\mathbf{x}; \theta\right)$（$\theta \in \Theta \subseteq \RR$），假设满足标准正则条件：分布支集 $\left\{\mathbf{x} \mid f\left(\mathbf{x}; \theta\right) > 0\right\}$ 不依赖于 $\theta$，对数似然 $\ell\left(\theta\right) = \ln f\left(\mathbf{x}; \theta\right)$ 关于 $\theta$ 足够光滑，且积分号下对 $\theta$ 的求导与积分可交换。定义得分函数（Score Function）为
+
+$$
+U\left(\theta\right) = \frac{\partial \ell\left(\theta\right)}{\partial \theta} = \frac{\partial}{\partial\theta}\ln f\left(\mathbf{X}; \theta\right).
+$$ {#eq-stat-score}
+
+对归一化恒等式 $\int f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = 1$ 两端关于 $\theta$ 求导并交换积分与求导次序，得
+
+$$
+0 = \int \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} = \int \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = \EE_\theta\left[U\left(\theta\right)\right],
+$$ {numbered=false}
+
+即得分函数的期望恒为零。再对上式关于 $\theta$ 求导一次：
+
+$$
+0 = \int \left[\frac{\partial^{2} \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta^{2}} + \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right)^2\right] f\left(\mathbf{x}; \theta\right)\dif\mathbf{x},
+$$ {numbered=false}
+
+由此导出 Fisher 信息（Fisher Information）的两种等价刻画：
+
+$$
+I\left(\theta\right) = \operatorname{Var}_\theta\left(U\left(\theta\right)\right) = \EE_\theta\left[\left(\frac{\partial \ell\left(\theta\right)}{\partial \theta}\right)^2\right] = -\EE_\theta\left[\frac{\partial^{2} \ell\left(\theta\right)}{\partial \theta^{2}}\right].
+$$ {#eq-stat-fisher-info}
+
+几何上，$I\left(\theta\right)$ 度量对数似然曲线在真值附近的平均曲率（尖锐程度）：曲率越大，似然峰值越尖锐，样本所携带的参数信息越多。对独立同分布样本，对数似然为各样本对数密度之和，由独立得分函数的方差可加性立得 $I\left(\theta\right) = n I_1\left(\theta\right)$，其中 $I_1\left(\theta\right)$ 为单个观测的 Fisher 信息。
+
+::: theorem {#thm-stat-cramer-rao title="克拉美–罗下界（Cramér–Rao Lower Bound，CRLB）"}
+设样本 $\mathbf{X} = \left(X_1, \dots, X_n\right)$ 来自满足正则条件的参数族 $f\left(\mathbf{x}; \theta\right)$，且 Fisher 信息满足 $0 < I\left(\theta\right) < \infty$。若 $W = W\left(\mathbf{X}\right)$ 为任意满足 $\EE_\theta\left[W\right] = \tau\left(\theta\right)$（可微）且积分与求导可交换的估计量，则其方差满足
+  
+
+$$
+\operatorname{Var}_\theta\left(W\right) \geq \frac{\left[\tau'\left(\theta\right)\right]^2}{I\left(\theta\right)}.
+$$ {#eq-stat-crlb-general}
+
+  特别地，若 $X_1, \dots, X_n \iid f\left(x; \theta\right)$ 且 $\hat{\theta}$ 为 $\theta$ 的无偏估计量（$\tau\left(\theta\right) = \theta$），则恒有[@casella-berger]
+  
+    
+
+$$
+\operatorname{Var}_\theta\left(\hat{\theta}\right) \geq \frac{1}{n I_1\left(\theta\right)}.
+$$ {#eq-stat-crlb}
+:::
+
+::: proof
+对无偏性等式 $\tau\left(\theta\right) = \int W\left(\mathbf{x}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x}$ 两端关于 $\theta$ 求导，利用求导与积分可交换性得
+  
+
+$$
+\tau'\left(\theta\right) = \int W\left(\mathbf{x}\right) \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} = \int W\left(\mathbf{x}\right) \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = \EE_\theta\left[W U\left(\theta\right)\right].
+$$ {numbered=false}
+
+  因 $\EE_\theta\left[U\left(\theta\right)\right] = 0$，故 $\operatorname{Cov}\left(W, U\left(\theta\right)\right) = \EE_\theta\left[W U\left(\theta\right)\right] - \EE_\theta\left[W\right]\EE_\theta\left[U\left(\theta\right)\right] = \tau'\left(\theta\right)$。对随机变量 $W$ 与 $U\left(\theta\right)$ 应用柯西–施瓦茨不等式：
+  
+
+$$
+\left[\tau'\left(\theta\right)\right]^2 = \left[\operatorname{Cov}\left(W, U\left(\theta\right)\right)\right]^2 \leq \operatorname{Var}_\theta\left(W\right)\,\operatorname{Var}_\theta\left(U\left(\theta\right)\right) = \operatorname{Var}_\theta\left(W\right)\, I\left(\theta\right).
+$$ {numbered=false}
+
+  两边除以正数 $I\left(\theta\right)$ 即得@ref(eq-stat-crlb-general)。令 $\tau\left(\theta\right) = \theta$（$\tau'\left(\theta\right) = 1$）并代入独立同分布情形 $I\left(\theta\right) = n I_1\left(\theta\right)$，即证@ref(eq-stat-crlb)。
+:::
+
+对于向量参数 $\boldsymbol{\theta} \in \RR^p$，Fisher 信息推广为 $p \times p$ 对称半正定矩阵 $\mathbf{I}\left(\boldsymbol{\theta}\right) = \EE_{\boldsymbol{\theta}}\left[\nabla\ell\left(\boldsymbol{\theta}\right)\nabla\ell\left(\boldsymbol{\theta}\right)^{\mathsf{T}}\right] = -\EE_{\boldsymbol{\theta}}\left[\nabla^2\ell\left(\boldsymbol{\theta}\right)\right]$（对数似然函数的负期望 Hessian 矩阵），任意无偏估计量 $\hat{\boldsymbol{\theta}}$ 的协方差矩阵满足半正定序不等式 $\operatorname{Cov}_{\boldsymbol{\theta}}\left(\hat{\boldsymbol{\theta}}\right) \succeq \mathbf{I}\left(\boldsymbol{\theta}\right)^{-1}$。需留意，当分布支集依赖于参数时（如 $U\left(0, \theta\right)$），积分号下求导条件失效，Cramér–Rao 下界不再直接适用。
+
+### 最大似然估计的渐近正态性与 Delta 方法
+
+虽然最大似然估计在有限样本下未必无偏，但在大样本下它不仅具有一致性，而且渐近达到 Cramér–Rao 下界，从而享有渐近有效性。
+
+::: theorem {#thm-stat-mle-asymptotics title="最大似然估计的渐近正态性"}
+设 $X_1, \dots, X_n \iid f\left(x; \theta\right)$，真值 $\theta_0$ 位于参数空间 $\Theta$ 的内部，且模型满足经典正则条件与 $0 < I_1\left(\theta_0\right) < \infty$。则相合的最大似然估计序列 $\hat{\theta}_n$ 满足
+  
+
+$$
+\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) \xrightarrow{d} \mathcal{N}\left(0,\, \frac{1}{I_1\left(\theta_0\right)}\right).
+$$ {#eq-stat-mle-asymp}
+:::
+
+::: proof
+下面给出核心推导概要（严格高阶余项控制见[@casella-berger; @wasserman-aos]）。由 MLE 的一阶驻点条件 $\ell'\left(\hat{\theta}_n\right) = 0$，将得分函数 $\ell'\left(\hat{\theta}_n\right)$ 在真值 $\theta_0$ 处作一阶泰勒展开（带拉格朗日余项）：
+  
+
+$$
+0 = \ell'\left(\hat{\theta}_n\right) = \ell'\left(\theta_0\right) + \ell''\left(\tilde{\theta}_n\right)\left(\hat{\theta}_n - \theta_0\right),
+$$ {numbered=false}
+
+  其中 $\tilde{\theta}_n$ 介于 $\theta_0$ 与 $\hat{\theta}_n$ 之间。移项整理并同乘 $\sqrt{n}$ 得
+  
+
+$$
+\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) = \frac{\frac{1}{\sqrt{n}}\ell'\left(\theta_0\right)}{-\frac{1}{n}\ell''\left(\tilde{\theta}_n\right)}.
+$$ {numbered=false}
+
+  观察分子：$\ell'\left(\theta_0\right) = \sum_{i=1}^n \frac{\partial }{\partial \theta}\ln f\left(X_i; \theta_0\right)$ 是 $n$ 个零均值、方差为 $I_1\left(\theta_0\right)$ 的独立同分布随机变量之和，由中心极限定理（@ref(thm-prob-clt)）有
+  
+
+$$
+\frac{1}{\sqrt{n}}\ell'\left(\theta_0\right) \xrightarrow{d} \mathcal{N}\left(0, I_1\left(\theta_0\right)\right).
+$$ {numbered=false}
+
+  观察分母：由于 $\hat{\theta}_n \xrightarrow{\PP} \theta_0$，夹逼于二者之间的 $\tilde{\theta}_n \xrightarrow{\PP} \theta_0$。结合弱大数定律（@ref(thm-prob-lln)）与二阶导数的局部一致连续性，有
+  
+
+$$
+-\frac{1}{n}\ell''\left(\tilde{\theta}_n\right) \xrightarrow{\PP} -\EE_{\theta_0}\left[\frac{\partial^{2} \ln f\left(X_1; \theta_0\right)}{\partial \theta^{2}}\right] = I_1\left(\theta_0\right).
+$$ {numbered=false}
+
+  最后对分子与分母应用 Slutsky 定理，即得
+  
+
+$$
+\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) \xrightarrow{d} \frac{\mathcal{N}\left(0, I_1\left(\theta_0\right)\right)}{I_1\left(\theta_0\right)} \sim \mathcal{N}\left(0,\, \frac{1}{I_1\left(\theta_0\right)}\right).
+$$ {numbered=false}
+:::
+
+若关心的目标是参数的光滑函数 $g\left(\theta\right)$，可借助 Delta 方法直接由 $\hat{\theta}_n$ 的渐近正态性导出 $g\left(\hat{\theta}_n\right)$ 的渐近分布。
+
+::: proposition {#prop-stat-delta-method title="Delta 方法（Delta Method）"}
+若估计量序列满足 $\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) \xrightarrow{d} \mathcal{N}\left(0, \sigma^2\right)$，且函数 $g$ 在 $\theta_0$ 处可微并满足 $g'\left(\theta_0\right) \neq 0$，则
+  
+
+$$
+\sqrt{n}\left(g\left(\hat{\theta}_n\right) - g\left(\theta_0\right)\right) \xrightarrow{d} \mathcal{N}\left(0,\, \left[g'\left(\theta_0\right)\right]^2 \sigma^2\right).
+$$ {#eq-stat-delta-method}
+:::
+
+::: proof
+由 $g$ 在 $\theta_0$ 处的可微性，存在余项函数 $R\left(\hat{\theta}_n\right) \to 0$（当 $\hat{\theta}_n \to \theta_0$），使得
+  
+
+$$
+\sqrt{n}\left(g\left(\hat{\theta}_n\right) - g\left(\theta_0\right)\right) = \left[g'\left(\theta_0\right) + R\left(\hat{\theta}_n\right)\right]\sqrt{n}\left(\hat{\theta}_n - \theta_0\right).
+$$ {numbered=false}
+
+  因 $\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) = O_p\left(1\right)$，故 $\hat{\theta}_n \xrightarrow{\PP} \theta_0$，进而 $R\left(\hat{\theta}_n\right) \xrightarrow{\PP} 0$。由 Slutsky 定理立得@ref(eq-stat-delta-method)。
+:::
+
+## 区间估计与统计区间 {#sec-stat-interval}
+
+点估计仅给出单一数值，无法直接传达估计误差的量级。区间估计通过样本构造随机区间，以给定的置信水平量化参数估计的不确定性。
+
+### 置信区间与频率解释
+
+::: definition {#def-stat-ci title="置信区间（Confidence Interval，CI）"}
+设 $L\left(\mathbf{X}\right) \leq U\left(\mathbf{X}\right)$ 为仅由样本构造的两个统计量。若对一切 $\theta \in \Theta$ 满足
+  
+
+$$
+\PP_\theta\left(L\left(\mathbf{X}\right) \leq \theta \leq U\left(\mathbf{X}\right)\right) \geq 1 - \alpha,
+$$ {#eq-stat-ci}
+
+  则称随机区间 $\left[L\left(\mathbf{X}\right), U\left(\mathbf{X}\right)\right]$ 为参数 $\theta$ 的置信水平为 $1 - \alpha$ 的置信区间（当等号恒成立时称为精确 $1 - \alpha$ 置信区间）。其中 $\alpha \in \left(0, 1\right)$ 称为显著性水平，$L\left(\mathbf{X}\right)$ 与 $U\left(\mathbf{X}\right)$ 分别为置信下限与置信上限。
+:::
+
+::: remark
+正确理解频率学派置信区间的关键在于分清“谁是随机的”：在频率学派框架下，真实参数 $\theta$ 是固定常数，而随机性完全来自样本所决定的区间端点 $\left[L\left(\mathbf{X}\right), U\left(\mathbf{X}\right)\right]$。因此，“$95\%$ 置信区间”意味着若反复从总体独立抽样并按同一法则构造区间，长期而言约有 $95\%$ 的随机区间会覆盖真实参数 $\theta$[@wasserman-aos]，如@ref(fig-stat-ci-coverage)所示；但一旦观测到具体样本算得数值区间 $\left[l, u\right]$，该具体区间要么包含 $\theta$，要么不包含 $\theta$，不能断言“$\theta$ 落入 $\left[l, u\right]$ 的概率为 $95\%$”。
+:::
+
+![重复抽样构造 95% 均值置信区间的频率覆盖率演示](../assets/figures/stat_ci_coverage.png) {#fig-stat-ci-coverage caption="重复抽样构造 95% 均值置信区间的频率覆盖率演示"}
+
+### 枢轴量法与常见置信区间
+
+构造精确置信区间的标准工具是枢轴量（Pivotal Quantity）——即同时依赖于样本与未知参数 $\theta$、但其抽样分布却完全不含未知参数的函数 $Q\left(\mathbf{X}, \theta\right)$。选取分位数 $a, b$ 使 $\PP_\theta\left(a \leq Q\left(\mathbf{X}, \theta\right) \leq b\right) = 1 - \alpha$，再反解关于 $\theta$ 的不等式即可得置信区间。
+
+例如，对于正态总体 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$：当 $\sigma^2$ 已知时，取枢轴量 $Z = \left(\overline{X} - \mu\right)/\left(\sigma/\sqrt{n}\right) \sim \mathcal{N}\left(0, 1\right)$；当 $\sigma^2$ 未知时，由@ref(cor-stat-t-f-sampling) 取枢轴量 $T = \left(\overline{X} - \mu\right)/\left(S/\sqrt{n}\right) \sim t_{n-1}$；若估计总体方差 $\sigma^2$，由@ref(thm-stat-chisq) 取枢轴量 $U = \left(n - 1\right)S^2/\sigma^2 \sim \chi_{n-1}^2$，反解不等式 $\chi_{\alpha/2,\, n-1}^2 \leq \left(n - 1\right)S^2/\sigma^2 \leq \chi_{1-\alpha/2,\, n-1}^2$ 立得方差的精确 $1 - \alpha$ 置信区间：
+
+$$
+\left[\frac{\left(n - 1\right)S^2}{\chi_{1-\alpha/2,\, n-1}^2},\; \frac{\left(n - 1\right)S^2}{\chi_{\alpha/2,\, n-1}^2}\right].
+$$ {#eq-stat-var-ci}
+
+常见总体参数的置信区间公式汇总于@ref(tab-stat-common-cis)（记 $z_q$、$t_{q,\nu}$ 与 $\chi_{q,\nu}^2$ 分别为标准正态、$t_\nu$ 与 $\chi_\nu^2$ 分布的下侧 $q$ 分位数）。对于二项总体比例 $p$，经典 Wald 区间在样本量较小或 $p$ 接近 $0, 1$ 时实际覆盖率严重不足，实践中更推荐直接对标准化二次不等式 $\left\lvert \left(\hat{p} - p\right)/\sqrt{p\left(1 - p\right)/n} \right\rvert \leq z_{1-\alpha/2}$ 求解得到的 Wilson 评分区间。
+
+::: table {#tab-stat-common-cis caption="常见总体参数的 $1 - \\alpha$ 置信区间"}
+| **待估参数与场景** | **枢轴量 / 近似分布** | **置信区间公式** |
+| --- | --- | --- |
+| 正态均值（$\sigma^2$ 已知） | $\mathcal{N}\left(0, 1\right)$ | $\overline{X} \pm z_{1-\alpha/2}\,\sigma / \sqrt{n}$ |
+| 正态均值（$\sigma^2$ 未知） | $t_{n-1}$ | $\overline{X} \pm t_{1-\alpha/2,\, n-1}\,S / \sqrt{n}$ |
+| 总体比例（大样本 Wald） | $\mathcal{N}\left(0, 1\right)$ 近似 | $\hat{p} \pm z_{1-\alpha/2}\sqrt{\hat{p}\left(1 - \hat{p}\right) / n}$ |
+| 正态方差 $\sigma^2$ | $\chi_{n-1}^2$ | $\left[\left(n - 1\right)S^2/\chi_{1-\alpha/2,\, n-1}^2,\; \left(n - 1\right)S^2/\chi_{\alpha/2,\, n-1}^2\right]$ |
+:::
+
+### 预测区间与其他统计区间
+
+在应用统计中，除针对未知总体参数的置信区间外，还需明确区分其他四类常见统计区间（见@ref(tab-stat-intervals)）。特别地，设新观测 $X_{\mathrm{new}} \sim \mathcal{N}\left(\mu, \sigma^2\right)$ 独立于已有样本，则 $X_{\mathrm{new}} - \overline{X} \sim \mathcal{N}\left(0, \sigma^2\left(1 + 1/n\right)\right)$，由此可得未来单个观测值的 $1 - \alpha$ 预测区间为
+
+$$
+\overline{X} \pm t_{1-\alpha/2,\, n-1}\, S\sqrt{1 + \frac{1}{n}}.
+$$ {#eq-stat-pred-interval}
+
+预测区间不仅计入了总体均值估计的不确定性（$1/n$ 项），还必须包含未来个体自身的不可约随机波动（常数 $1$ 项），因此即便 $n \to \infty$，预测区间宽度也不会收缩至零，而是趋近于覆盖总体 $1 - \alpha$ 概率质量的区间宽度。
+
+::: table {#tab-stat-intervals caption="五类主要统计区间的估计目标对比"}
+| **区间类型** | **英文名称** | **覆盖目标** |
+| --- | --- | --- |
+| 置信区间 | Confidence Interval | 固定的未知总体参数 $\theta$ |
+| 预测区间 | Prediction Interval | 未来单个新观测值 $X_{\mathrm{new}}$ |
+| 可信区间 | Credible Interval | 贝叶斯后验分布中参数的概率质量 |
+| 容忍区间 | Tolerance Interval | 总体中至少指定比例 $p$ 的个体取值 |
+| 置信带 | Confidence Band | 整条未知回归函数或分布函数曲线 |
+:::

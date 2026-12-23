@@ -1,0 +1,273 @@
+---
+id: ch-sp-finance
+title: "测度变换、Girsanov 定理与金融随机分析"
+---
+
+# 测度变换、Girsanov 定理与金融随机分析
+
+在随机分析与数理金融中，一个极具威力的思想是：保持样本空间与路径集合不变，通过重新分配各条样本路径的概率权重（即更换概率测度），将原本带有复杂漂移的扩散过程转化为简洁的标准布朗运动或鞅。本章系统建立测度变换的 Radon–Nikodym 理论与贝叶斯条件期望法则，给出 Girsanov 定理的完整严格证明，并据此推导无套利风险中性定价框架、资产定价基本定理、Black–Scholes 偏微分方程与解析定价公式，最后简要介绍 Heston 随机波动率模型[@karatzas-shreve; @shreve-scf2; @cont-tankov]。
+
+## 测度变换与 Radon–Nikodym 导数 {#sec-sp-change-of-measure}
+
+设 $\left(\Omega, \mathcal{F}\right)$ 为同一可测空间，其上定义了两个概率测度 $\PP$ 与 $\QQ$。若对任意事件 $A \in \mathcal{F}$，只要 $\PP\left(A\right) = 0$ 就必有 $\QQ\left(A\right) = 0$，则称 $\QQ$ 关于 $\PP$ 绝对连续（Absolutely Continuous），记作 $\QQ \ll \PP$。若同时有 $\QQ \ll \PP$ 且 $\PP \ll \QQ$（即两个测度拥有完全相同的零概率事件，从而对“几乎必然发生”达成一致共识），则称 $\QQ$ 与 $\PP$ 等价（Equivalent Measures），记作 $\QQ \sim \PP$。
+
+::: theorem {#thm-sp-radon-nikodym title="Radon–Nikodym 导数与期望变换"}
+设 $\QQ \ll \PP$。则存在 $\PP$-几乎必然唯一的非负 $\mathcal{F}$-可测随机变量 $Z = \frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$（称为 Radon–Nikodym 导数或似然比），满足 $\EE^{\PP}\left[Z\right] = 1$ 且对任意 $A \in \mathcal{F}$ 有 $\QQ\left(A\right) = \int_A Z \dif \PP$。进而对任意 $\QQ$-可积随机变量 $X$ 成立期望变换公式：
+  
+
+$$
+\EE^{\QQ}\left[X\right] = \EE^{\PP}\left[Z X\right].
+$$ {#eq-sp-rn-expect}
+
+  特别地，$\QQ \sim \PP$ 当且仅当 $Z > 0$（$\PP$-几乎必然），此时 $\frac{\mathrm{d} \PP}{\mathrm{d} \QQ} = Z^{-1}$。
+:::
+
+在滤过概率空间 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 上固定终端时刻 $T > 0$，若 $\QQ \sim \PP$ 且 $Z_T = \left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right|_{\mathcal{F}_T} > 0$，定义 Radon–Nikodym 密度过程（Density Process）为
+
+$$
+Z_t = \EE^{\PP}\left[Z_T \mid \mathcal{F}_t\right] = \left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right|_{\mathcal{F}_t}, \qquad 0 \leq t \leq T.
+$$ {#eq-sp-density-process}
+
+由塔式性质可知 $\left(Z_t\right)_{0 \leq t \leq T}$ 是严格正的 $\PP$-鞅。在测度变换下计算条件期望，需调用下述抽象贝叶斯法则。
+
+::: proposition {#prop-sp-bayes-change title="测度变换下的抽象贝叶斯法则"}
+设 $\QQ \sim \PP$ 在 $\mathcal{F}_T$ 上的密度过程为 $Z_t$，且 $X$ 为 $\mathcal{F}_t$-可测的 $\QQ$-可积随机变量（$0 \leq s \leq t \leq T$）。则几乎必然成立
+  
+
+$$
+\EE^{\QQ}\left[X \mid \mathcal{F}_s\right] = \frac{1}{Z_s}\,\EE^{\PP}\left[Z_t X \mid \mathcal{F}_s\right].
+$$ {#eq-sp-bayes-rule}
+
+  特别地，适应过程 $M_t$ 是 $\QQ$-鞅（或 $\QQ$-局部鞅），当且仅当乘积过程 $Z_t M_t$ 是 $\PP$-鞅（或 $\PP$-局部鞅）。
+:::
+
+::: proof
+令 $Y = Z_s^{-1} \EE^{\PP}\left[Z_t X \mid \mathcal{F}_s\right]$，显然 $Y$ 为 $\mathcal{F}_s$-可测。为验证 $Y = \EE^{\QQ}\left[X \mid \mathcal{F}_s\right]$，任取 $A \in \mathcal{F}_s$，依据@ref(def-sp-cond-exp) 检验局部积分一致性：
+  
+
+$$
+\begin{aligned}
+\EE^{\QQ}\left[\mathbf{1}_{A} Y\right]
+    &= \EE^{\PP}\left[Z_s \mathbf{1}_{A} Y\right] = \EE^{\PP}\left[\mathbf{1}_{A}\,\EE^{\PP}\left[Z_t X \mid \mathcal{F}_s\right]\right] \\
+    &= \EE^{\PP}\left[\mathbf{1}_{A} Z_t X\right] = \EE^{\QQ}\left[\mathbf{1}_{A} X\right],
+\end{aligned}
+$$ {numbered=false}
+
+  其中第一步与最后一步使用了@ref(eq-sp-density-process)在 $\mathcal{F}_s$ 与 $\mathcal{F}_t$ 上的限制性质，第三步利用了 $\mathbf{1}_{A}$ 的 $\mathcal{F}_s$-可测性与全期望公式。由此证得 @ref(eq-sp-bayes-rule)。将 $X = M_t$ 代入 @ref(eq-sp-bayes-rule)，立见 $\EE^{\QQ}\left[M_t \mid \mathcal{F}_s\right] = M_s$ 等价于 $\EE^{\PP}\left[Z_t M_t \mid \mathcal{F}_s\right] = Z_s M_s$；通过相同停时局部化即得局部鞅等价性。
+:::
+
+在蒙特卡洛计算中，@ref(eq-sp-rn-expect)亦是重要性采样（Importance Sampling）方差缩减技术的理论内核：通过将采样分布由 $\PP$ 倾斜为 $\QQ$，可以大幅提高稀有事件区域（如深度虚值期权或极端风险尾部）的样本有效密度。
+
+## Girsanov 定理及其证明 {#sec-sp-girsanov}
+
+Girsanov 定理是连续时间随机分析与数理金融的支柱定理，它精确刻画了在等价测度变换下标准布朗运动如何获得或消除一个适应漂移项。为了给出其最为透明而优雅的现代证明，我们首先引述 Lévy 关于布朗运动的鞅刻画定理（参见[@karatzas-shreve]）。
+
+::: lemma {#lem-sp-levy-char title="Lévy 布朗运动刻画定理"}
+设 $M_t$ 是滤过概率空间 $\left(\Omega, \mathcal{F}, \mathbb{F}, \QQ\right)$ 上的连续局部鞅，满足 $M_0 = 0$ 且其二次变差为 $\left[M\right]_t = t$（对一切 $t \in \left[0, T\right]$ 几乎必然成立）。则 $M_t$ 必为关于滤过 $\mathbb{F}$ 与测度 $\QQ$ 的标准布朗运动。
+:::
+
+现在我们陈述并完整证明一维 Girsanov 定理（多维情形按向量内积完全平行）。
+
+::: theorem {#thm-sp-girsanov title="Girsanov 定理"}
+设 $W_t^{\PP}$ 是滤过概率空间 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 上的标准布朗运动，$\theta_t$ 为满足 $\int_0^T \theta_s^2 \dif s < +\infty$（$\PP$-a.s.）的渐进可测过程。定义随机指数（Doléans–Dade 指数）过程：
+  
+    
+
+$$
+Z_t = \exp\left(-\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s\right), \qquad 0 \leq t \leq T.
+$$ {#eq-sp-girsanov-density}
+
+  
+  若 $\EE^{\PP}\left[Z_T\right] = 1$（即连续非负局部鞅 $Z_t$ 为真正的 $\PP$-鞅；一个经典充分条件是 Novikov 条件 $\EE^{\PP}\left[\exp\left(\tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)\right] < +\infty$），则在由 $\left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right|_{\mathcal{F}_T} = Z_T$ 定义的等价概率测度 $\QQ$ 下，过程
+  
+
+$$
+W_t^{\QQ} = W_t^{\PP} + \int_0^t \theta_s \dif s, \qquad 0 \leq t \leq T,
+$$ {#eq-sp-girsanov}
+
+  是关于滤过 $\mathbb{F}$ 的标准布朗运动[@karatzas-shreve; @shreve-scf2]。
+:::
+
+::: proof
+令 Itô 过程 $U_t = -\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s$，则 $\mathrm{d}U_t = -\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}$ 且 $\mathrm{d}\left[U\right]_t = \theta_t^2 \dif t$。对 $Z_t = \mathrm{e}^{U_t}$ 应用一维 Itô 公式（@ref(thm-sp-ito)），得
+  
+
+$$
+\mathrm{d}Z_t = Z_t \dif U_t + \frac{1}{2} Z_t \dif \left[U\right]_t = Z_t\left(-\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}\right) + \frac{1}{2} Z_t \theta_t^2 \dif t = -Z_t \theta_t \dif W_t^{\PP}.
+$$ {numbered=false}
+
+  这表明 $Z_t > 0$ 是连续 $\PP$-局部鞅；结合条件 $\EE^{\PP}\left[Z_T\right] = 1 = Z_0$ 与非负局部鞅必为上鞅的性质，可知 $Z_t$ 确为真 $\PP$-鞅，从而 $\QQ\left(A\right) = \EE^{\PP}\left[Z_T \mathbf{1}_{A}\right]$ 良定义了一个等价概率测度 $\QQ \sim \PP$，且密度过程恰为 $Z_t = \EE^{\PP}\left[Z_T \mid \mathcal{F}_t\right]$。
+
+  为利用@ref(lem-sp-levy-char) 证明 $W_t^{\QQ}$ 是 $\QQ$-标准布朗运动，先验证 $W_t^{\QQ}$ 是 $\QQ$-局部鞅。依据@ref(prop-sp-bayes-change)，这等价于证明乘积过程 $Z_t W_t^{\QQ}$ 是 $\PP$-局部鞅。由 @ref(eq-sp-girsanov)有 $\mathrm{d}W_t^{\QQ} = \mathrm{d}W_t^{\PP} + \theta_t \dif t$，从而二次协变差为 $\mathrm{d}\left[Z, W^{\QQ}\right]_t = \left(-Z_t \theta_t\right)\left(1\right)\dif t = -Z_t \theta_t \dif t$。应用随机分部积分（@ref(prop-sp-ito-ibp)）：
+  
+
+$$
+\begin{aligned}
+\mathrm{d}\left(Z_t W_t^{\QQ}\right)
+    &= Z_t \dif W_t^{\QQ} + W_t^{\QQ} \dif Z_t + \mathrm{d}\left[Z, W^{\QQ}\right]_t \\
+    &= Z_t\left(\mathrm{d}W_t^{\PP} + \theta_t \dif t\right) + W_t^{\QQ}\left(-Z_t \theta_t \dif W_t^{\PP}\right) - Z_t \theta_t \dif t \\
+    &= Z_t\left(1 - \theta_t W_t^{\QQ}\right)\dif W_t^{\PP}.
+\end{aligned}
+$$ {numbered=false}
+
+  上式右端不含任何 $\mathrm{d}t$ 漂移项，是一个纯关于 $W^{\PP}$ 的 Itô 积分，因此 $Z_t W_t^{\QQ}$ 是连续 $\PP$-局部鞅，进而 $W_t^{\QQ}$ 是连续 $\QQ$-局部鞅，且 $W_0^{\QQ} = 0$。
+
+  最后计算 $W_t^{\QQ}$ 在测度 $\QQ$ 下的二次变差。由于 $\int_0^t \theta_s \dif s$ 是连续有限变差过程，其二次变差及与 $W^{\PP}$ 的二次协变差均为零，故在 $\PP$ 下沿加密划分有 $\sum_i \left(\Delta W_i^{\QQ}\right)^2 \xrightarrow{\PP} \left[W^{\PP}\right]_t = t$（抽取子列则 $\PP$-几乎必然收敛于 $t$）。因为 $\QQ \sim \PP$ 具有完全相同的零测集，该子列亦 $\QQ$-几乎必然收敛于 $t$，从而 $\left[W^{\QQ}\right]_t = t$（$\QQ$-a.s.）。由 Lévy 刻画定理（@ref(lem-sp-levy-char)），$W_t^{\QQ}$ 必为 $\left(\Omega, \mathcal{F}, \mathbb{F}, \QQ\right)$ 上的标准布朗运动。
+:::
+
+将 $\mathrm{d}W_t^{\PP} = \mathrm{d}W_t^{\QQ} - \theta_t \dif t$ 代入一般一维 SDE $\mathrm{d}X_t = b_t \dif t + \sigma_t \dif W_t^{\PP}$，立即得到测度 $\QQ$ 下的动力学方程：
+
+$$
+\mathrm{d}X_t = \left(b_t - \sigma_t \theta_t\right)\dif t + \sigma_t \dif W_t^{\QQ}.
+$$ {#eq-sp-sde-under-q}
+
+@ref(eq-sp-sde-under-q)揭示了连续时间测度变换的一条铁律：等价测度变换仅能平移漂移项（改变局部均值趋势），而绝不能改变扩散系数 $\sigma_t$ 与样本路径的二次变差结构（因为二次变差是单条样本路径几乎必然可观测的性质，若两个测度赋予不同的波动率，则它们必然互相奇异而非等价）。
+
+## 风险中性测度与资产定价基本定理 {#sec-sp-risk-neutral}
+
+现代金融数学严格区分两个概率测度：真实世界测度（Physical Measure）$\PP$ 用于描述市场实际历史数据的统计分布、风险度量与收益预测；而风险中性测度（Risk-neutral Measure，又称等价鞅测度 EMM）$\QQ$ 则是为保证市场无套利而构造的数学定价测度——它绝非假设现实投资者没有风险厌恶，而是把风险溢价吸收到测度权重变换之中。
+
+考虑由无风险货币市场账户 $B_t = \mathrm{e}^{r t}$（常无风险利率 $r \geq 0$）与无股息风险股票 $S_t$ 组成的连续时间市场，在真实测度 $\PP$ 下股票服从几何布朗运动
+
+$$
+\mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t^{\PP}, \qquad \sigma > 0.
+$$ {numbered=false}
+
+定义市场风险价格（Market Price of Risk，即瞬时夏普比率）为 $\theta = \left(\mu - r\right) / \sigma$。由于 $\theta$ 为常数，Novikov 条件 $\EE^{\PP}\left[\mathrm{e}^{\frac{1}{2}\theta^2 T}\right] = \mathrm{e}^{\frac{1}{2}\theta^2 T} < +\infty$ 显然成立。由 Girsanov 定理（@ref(thm-sp-girsanov)），在等价测度 $\QQ$ 下，$W_t^{\QQ} = W_t^{\PP} + \theta t$ 为标准布朗运动，代入股票方程并消去 $\mu$ 即得风险中性动力学：
+
+$$
+\mathrm{d}S_t = r S_t \dif t + \sigma S_t \dif W_t^{\QQ}.
+$$ {#eq-sp-rn-gbm}
+
+考察以货币市场账户为计价基准（Numéraire）的贴现股票价格 $\tilde{S}_t = \mathrm{e}^{-r t} S_t$。由随机分部积分易得
+
+$$
+\mathrm{d}\tilde{S}_t = -r \mathrm{e}^{-r t} S_t \dif t + \mathrm{e}^{-r t}\left(r S_t \dif t + \sigma S_t \dif W_t^{\QQ}\right) = \sigma \tilde{S}_t \dif W_t^{\QQ},
+$$ {numbered=false}
+
+即 $\tilde{S}_t = S_0 \exp\left(\sigma W_t^{\QQ} - \frac{1}{2}\sigma^2 t\right)$，由@ref(prop-sp-bm-martingales) 知其为真正的 $\QQ$-鞅！进而在无套利完备市场中，任何到期日为 $T$、支付函数为 $H \in L^1\left(\mathcal{F}_T, \QQ\right)$ 的欧式衍生品，其贴现价值过程 $\mathrm{e}^{-r t} V_t$ 亦必为 $\QQ$-鞅，从而导出风险中性定价基本公式：
+
+$$
+V_t = \mathrm{e}^{-r\left(T - t\right)}\,\EE^{\QQ}\left[H \mid \mathcal{F}_t\right].
+$$ {#eq-sp-rn-pricing}
+
+上述测度等价性与市场经济均衡之间的深层联系，由 Harrison–Kreps、Harrison–Pliska 与 Delbaen–Schachermayer 概括为资产定价基本定理。
+
+::: theorem {#thm-sp-ftap title="资产定价基本定理（FTAP）"}
+1. 第一基本定理（First FTAP）：在有限离散时间模型中，市场无套利（No Arbitrage）等价于存在至少一个等价鞅测度（EMM）$\QQ \sim \PP$ 使所有贴现资产价格为 $\QQ$-鞅。在一般连续时间半鞅市场中，无套利须精确化为渐近无免费午餐条件（NFLVR），等价于存在等价局部鞅测度（ELMM）[@shreve-scf2]。
+2. 第二基本定理（Second FTAP）：在无套利市场中，市场完备（即每个或有债权均可通过自融资交易策略精确复制）等价于等价鞅测度 $\QQ$ 唯一。
+:::
+
+::: remark
+当市场存在不可直接交易的随机风险源（如随机波动率或连续跳幅跳跃扩散）时，风险中性测度不唯一，市场处于不完备状态，此时仅凭无套利原理无法唯一确定衍生品价格，而必须通过校准市场期权隐含波动率或指定风险溢价来选定定价测度 $\QQ$。另外，风险中性定价（$\QQ$）与真实世界资产配置或收益预测（$\PP$）是两类根本不同的任务，不可混淆二者的漂移参数。
+:::
+
+## Black–Scholes 定价方程与随机波动率模型 {#sec-sp-black-scholes}
+
+### Black–Scholes 偏微分方程与解析定价公式的推导
+
+将前文建立的 Itô 公式、Girsanov 定理与 Feynman–Kac 公式融会贯通，即可完整推导现代量化金融的奠基性成果——Black–Scholes 定价理论[@shreve-scf2]。
+
+::: theorem {#thm-sp-black-scholes title="Black–Scholes 偏微分方程与欧式看涨期权公式"}
+在无摩擦、无股息、常无风险利率 $r$、常波动率 $\sigma > 0$ 的几何布朗运动市场中，到期支付为 $g\left(S_T\right)$ 的欧式衍生品价格 $V\left(t, S\right) \in C^{1, 2}\left(\left[0, T\right) \times \left(0, +\infty\right)\right)$ 满足 Black–Scholes 偏微分方程：
+  
+    
+
+$$
+\frac{\partial V}{\partial t} + r S \frac{\partial V}{\partial S} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^{2} V}{\partial S^{2}} - r V = 0, \qquad V\left(T, S\right) = g\left(S\right).
+$$ {#eq-sp-bs-pde}
+
+  
+  特别地，对于执行价 $K > 0$ 的欧式看涨期权 $g\left(S\right) = \left(S - K\right)^+ = \max\left(S - K, 0\right)$，记剩余期限 $\tau = T - t > 0$ 与标准正态分布函数 $\Phi\left(\cdot\right)$，其无套利解析价格为：
+  
+
+$$
+C\left(t, S\right) = S\,\Phi\left(d_1\right) - K \mathrm{e}^{-r \tau}\,\Phi\left(d_2\right),
+$$ {#eq-sp-bs-call}
+
+  其中
+  
+
+$$
+d_1 = \frac{\ln\left(S / K\right) + \left(r + \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}, \qquad d_2 = d_1 - \sigma\sqrt{\tau} = \frac{\ln\left(S / K\right) + \left(r - \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}.
+$$ {numbered=false}
+:::
+
+::: proof
+我们首先通过动态 Delta 对冲与风险中性鞅方法双向导出偏微分方程 @ref(eq-sp-bs-pde)。在真实测度 $\PP$ 下，构造持有 $1$ 份衍生品空头（或多头）并与股票对冲的瞬时投资组合 $\Pi_t = V\left(t, S_t\right) - \Delta_t S_t$。由一维 Itô 公式（@ref(thm-sp-ito)），衍生品价值微分满足
+  
+
+$$
+\mathrm{d}V\left(t, S_t\right) = \left(V_t + \mu S_t V_S + \frac{1}{2}\sigma^2 S_t^2 V_{SS}\right)\dif t + \sigma S_t V_S \dif W_t^{\PP}.
+$$ {numbered=false}
+
+  在自融资策略下，组合瞬时盈亏为 $\mathrm{d}\Pi_t = \mathrm{d}V_t - \Delta_t \dif S_t$。动态选取对冲比率 $\Delta_t = V_S\left(t, S_t\right)$，则所有含 $\mathrm{d}W_t^{\PP}$ 的随机项与含真实漂移 $\mu$ 的项同时精确抵消：
+  
+
+$$
+\mathrm{d}\Pi_t = \left(V_t + \frac{1}{2}\sigma^2 S_t^2 V_{SS}\right)\dif t.
+$$ {numbered=false}
+
+  由于 $\Pi_t$ 瞬时无随机风险，无套利原理要求其瞬时收益率必等于无风险利率 $r$，即 $\mathrm{d}\Pi_t = r \Pi_t \dif t = r\left(V - S V_S\right)\dif t$。比较两侧 $\mathrm{d}t$ 系数即得 Black–Scholes PDE @ref(eq-sp-bs-pde)！从风险中性视角，直接对风险中性扩散 @ref(eq-sp-rn-gbm)（其生成元为 $\mathcal{L}^{\QQ} V = r S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}$）和定价公式 $V\left(t, S\right) = \mathrm{e}^{-r\left(T - t\right)}\EE_{t, S}^{\QQ}\left[g\left(S_T\right)\right]$ 应用 Feynman–Kac 公式（@ref(thm-sp-feynman-kac)，取 $c \equiv r, f \equiv 0$），亦立得完全相同的方程 @ref(eq-sp-bs-pde)。
+
+  下面直接计算欧式看涨期权的风险中性期望导出 @ref(eq-sp-bs-call)。由 @ref(eq-sp-rn-gbm)与@ref(ex-sp-ito-gbm)，给定 $S_t = S$ 时到期价格可写为 $S_T = S \exp\left(\left(r - \frac{1}{2}\sigma^2\right)\tau + \sigma\sqrt{\tau}\,Z\right)$，其中 $Z \sim \mathcal{N}\left(0, 1\right)$（在测度 $\QQ$ 下）。事件 $\left\{S_T > K\right\}$ 等价于
+  
+
+$$
+Z > -\frac{\ln\left(S / K\right) + \left(r - \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}} = -d_2.
+$$ {numbered=false}
+
+  因此看涨期权价格拆分为两项高斯积分：
+  
+
+$$
+\begin{aligned}
+C\left(t, S\right)
+    &= \mathrm{e}^{-r\tau}\,\EE^{\QQ}\left[\left(S_T - K\right)\mathbf{1}_{\left\{Z > -d_2\right\}}\right] \\
+    &= S \int_{-d_2}^{+\infty} \mathrm{e}^{-\frac{1}{2}\sigma^2 \tau + \sigma\sqrt{\tau}\,z}\,\frac{1}{\sqrt{2\pi}} \mathrm{e}^{-\frac{1}{2} z^2}\dif z - K \mathrm{e}^{-r\tau} \int_{-d_2}^{+\infty} \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-\frac{1}{2} z^2}\dif z.
+\end{aligned}
+$$ {numbered=false}
+
+  对第一项指数作配方：
+  
+
+$$
+-\frac{1}{2} z^2 + \sigma\sqrt{\tau}\,z - \frac{1}{2}\sigma^2 \tau = -\frac{1}{2}\left(z - \sigma\sqrt{\tau}\right)^2.
+$$ {numbered=false}
+
+  作平移替换 $y = z - \sigma\sqrt{\tau}$，积分下限变为 $-d_2 - \sigma\sqrt{\tau} = -d_1$。再利用标准正态密度的对称性 $\int_{-d}^{+\infty} \phi\left(y\right)\dif y = \Phi\left(d\right)$，立得
+  
+
+$$
+C\left(t, S\right) = S\,\Phi\left(d_1\right) - K \mathrm{e}^{-r\tau}\,\Phi\left(d_2\right),
+$$ {numbered=false}
+
+  定理证毕。
+:::
+
+由看涨–看跌平价关系 $C - P = S - K \mathrm{e}^{-r\tau}$ 立即推出欧式看跌期权价格 $P\left(t, S\right) = K \mathrm{e}^{-r\tau}\Phi\left(-d_2\right) - S\Phi\left(-d_1\right)$。回顾整个推导过程，可以清晰地看到贯穿全书的金融随机分析理论主线：由标准布朗运动出发，经由 Itô 公式构建 GBM，借助 Girsanov 定理切换至风险中性测度 $\QQ$，再经由 Feynman–Kac 公式归结为 Black–Scholes 偏微分方程与解析定价公式。
+
+### 随机波动率与前沿金融模型
+
+实证金融市场普遍呈现隐含波动率微笑（Volatility Smile）与波动率偏斜（Skew），表明常数波动率假设在真实衍生品定价中存在显著偏差。为此，现代金融工程发展出丰富的随机波动率与跳跃波动率模型。其中最具代表性的是将 GBM 与 CIR 平方根扩散过程耦合而成的 Heston 随机波动率模型：
+
+$$
+\begin{cases}
+    \mathrm{d}S_t = \mu S_t \dif t + \sqrt{v_t}\,S_t \dif W_t^S, \\[4pt]
+    \mathrm{d}v_t = \kappa\left(\theta - v_t\right)\dif t + \xi \sqrt{v_t}\dif W_t^v,
+  \end{cases}
+  \qquad \mathrm{d}\left[W^S, W^v\right]_t = \rho \dif t,
+$$ {#eq-sp-heston}
+
+其中 $v_t$ 为资产瞬时方差，$\kappa > 0$ 为方差均值回归速度，$\theta > 0$ 为长期平均方差，$\xi > 0$ 为方差的波动系数（Volatility of Volatility），而瞬时相关系数 $\rho \in \left[-1, 1\right]$ 在权益市场中通常取负值以刻画“价格下跌伴随波动率飙升”的杠杆效应。数值模拟 @ref(eq-sp-heston)时，利用标准二维 Cholesky 分解令 $\Delta W^S = \sqrt{\Delta t}\,Z_1$ 与 $\Delta W^v = \sqrt{\Delta t}\,\left(\rho Z_1 + \sqrt{1 - \rho^2} Z_2\right)$ 即可生成精确相关的布朗增量。由于瞬时方差 $v_t$ 属于仿射扩散结构，Heston 模型虽无纯正态闭式解，但其对数价格特征函数具有显式解析形式，从而可通过快速傅里叶变换（FFT）高效定价。其他代表性波动率模型汇总于@ref(tab-sp-vol-models)（跳跃与随机波动率综合理论参见[@cont-tankov]）。
+
+::: table {#tab-sp-vol-models caption="金融工程中主要波动率建模框架对比"}
+| **模型名称** | **数学结构与适用场景** |
+| --- | --- |
+| 局部波动率（Dupire） | 将波动率设为时间与标的的确定函数 $\sigma\left(t, S\right)$，精确拟合当前期权曲面 |
+| Heston 随机波动率 | CIR 方差过程耦合负相关布朗噪声，具半解析特征函数，广泛用于权益衍生品 |
+| SABR 模型 | 标的价格与对数正态随机波动率耦合，拥有渐近隐含波动率闭式近似，主宰利率衍生品 |
+| Bates 模型 | 在 Heston 随机波动率基础上叠加 Merton 泊松跳跃，兼顾短期偏斜与长期波动率微笑 |
+| 粗糙波动率（Rough Vol） | 以 $H \approx 0.1$ 的分数布朗运动驱动对数方差，精确再现极短期隐含波动率幂律行为 |
+| GARCH 族模型 | 离散时间条件异方差自回归模型，广泛用于真实世界测度 $\PP$ 下的高频波动率预测 |
+:::

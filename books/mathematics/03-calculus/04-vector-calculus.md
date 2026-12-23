@@ -1,0 +1,239 @@
+---
+id: ch-calc-vector
+title: "向量分析与流形积分定理"
+---
+
+# 向量分析与流形积分定理
+
+向量分析（Vector Calculus）将微分与积分系统地推广至三维欧氏空间中的标量场、向量场、空间曲线与曲面之上，构成电磁学（麦克斯韦方程组）、流体力学（纳维–斯托克斯方程）、连续介质力学及现代计算机图形学物理仿真的核心数学语言[@apostol-calculus; @rudin-pma]。本章在引入散度、旋度与拉普拉斯算子的基础上，建立曲线积分与曲面积分理论，并最终呈现向量分析的三大积分定理及其在微分形式下的高度统一。
+
+## 向量微分算子与向量场分类 {#sec-calc-vec-ops}
+
+### Nabla 算子、散度、旋度与拉普拉斯算子
+
+三维空间中的标量场记作 $f \colon U \subseteq \RR^3 \to \RR$（如温度、势能或密度分布），三维向量场记作 $\mathbf{F}\left(x, y, z\right) = \left(P\left(x, y, z\right), Q\left(x, y, z\right), R\left(x, y, z\right)\right)^{\mathsf{T}}$（如流体速度场或电场）。在笛卡尔坐标系下，形式引入向量微分算子（Nabla 算子）
+
+$$
+\nabla = \begin{bmatrix} \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \end{bmatrix}^{\mathsf{T}},
+$$ {numbered=false}
+
+借此可构造四种基本空间微分算子：作用于标量场产生向量场的梯度 $\nabla f$，以及下面定义的散度、旋度与拉普拉斯算子（四者输入输出类型汇总于@ref(tab-calc-nabla-ops)）。
+
+::: table {#tab-calc-nabla-ops caption="由 $\\nabla$ 算子构造的四种核心空间微分算子"}
+| **算子记号** | **名称** | **输入对象** | **输出对象与物理直觉** |
+| --- | --- | --- | --- |
+| $\nabla f$ | 梯度（Gradient） | 标量场 | 向量场：最大增长方向与速率 |
+| $\nabla \cdot \mathbf{F}$ | 散度（Divergence） | 向量场 | 标量场：单位体积的净流出源强度 |
+| $\nabla \times \mathbf{F}$ | 旋度（Curl） | 三维向量场 | 向量场：局部微元涡旋轴与旋转强度 |
+| $\Delta f = \nabla^2 f$ | 拉普拉斯算子（Laplacian） | 标量场 | 标量场：某点值与周围均值之差异 |
+:::
+
+::: definition {#def-calc-div-curl-lap title="散度、旋度与拉普拉斯算子"}
+设 $f$ 为二阶可微标量场，$\mathbf{F} = \left(P, Q, R\right)^{\mathsf{T}}$ 为可微三维向量场，分别定义：
+  
+
+**(1)** 散度（Divergence）：刻画向量场在每一点向外发散或向内汇聚的局部通量密度，
+    
+
+$$
+\nabla \cdot \mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.
+$$ {#eq-calc-divergence}
+
+    不可压缩流体的速度场 $\mathbf{v}$ 处处满足无散条件 $\nabla \cdot \mathbf{v} = 0$。
+
+**(2)** 旋度（Curl）：刻画三维向量场的局部旋转趋势（流体力学中称速度场旋度为涡量），
+    
+
+$$
+\nabla \times \mathbf{F} =
+      \begin{bmatrix}
+        \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} \\[4pt]
+        \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} \\[4pt]
+        \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}
+      \end{bmatrix}.
+$$ {#eq-calc-curl}
+
+**(3)** 拉普拉斯算子（Laplacian）：定义为梯度的散度，即海森矩阵 @ref(eq-calc-hessian)的迹：
+    
+
+$$
+\Delta f = \nabla^2 f = \nabla \cdot \left(\nabla f\right) = \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}} = \tr\left(\mathbf{H}_f\right).
+$$ {#eq-calc-laplacian}
+:::
+
+### 核心向量微分恒等式与向量场分类
+
+::: proposition {#prop-calc-vec-identities title="向量分析基本微分恒等式"}
+设标量场 $f$ 与向量场 $\mathbf{F}$ 均属 $C^2$ 光滑类，则恒成立如下三条恒等式：
+  
+
+$$
+\nabla \times \left(\nabla f\right)  = \mathbf{0},
+$$ {#eq-calc-curl-grad}
+
+$$
+\nabla \cdot \left(\nabla \times \mathbf{F}\right)  = 0,
+$$ {#eq-calc-div-curl}
+
+$$
+\nabla \times \left(\nabla \times \mathbf{F}\right)  = \nabla\left(\nabla \cdot \mathbf{F}\right) - \nabla^2 \mathbf{F},
+$$ {#eq-calc-curl-curl}
+
+  其中 $\nabla^2 \mathbf{F} = \left(\nabla^2 P, \nabla^2 Q, \nabla^2 R\right)^{\mathsf{T}}$ 为分量级向量拉普拉斯算子。
+:::
+
+::: proof
+直接由克莱罗–施瓦茨@ref(thm-calc-schwarz) 验证。对于@ref(eq-calc-curl-grad)，将 $\nabla f = \left(f_x, f_y, f_z\right)^{\mathsf{T}}$ 代入@ref(eq-calc-curl)，第一分量为 $\frac{\partial f_z}{\partial y} - \frac{\partial f_y}{\partial z} = f_{zy} - f_{yz} = 0$，其余两分量同理为零。对于@ref(eq-calc-div-curl)，展开得
+  
+
+$$
+\nabla \cdot \left(\nabla \times \mathbf{F}\right) = \frac{\partial}{\partial x}\!\left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right) + \frac{\partial}{\partial y}\!\left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right) + \frac{\partial}{\partial z}\!\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) = \left(R_{yx} - R_{xy}\right) + \left(P_{zy} - P_{yz}\right) + \left(Q_{xz} - Q_{zx}\right) = 0.
+$$ {numbered=false}
+
+  @ref(eq-calc-curl-curl)的第一分量经直接展开与加减 $P_{xx}$ 得
+  
+
+$$
+\frac{\partial}{\partial y}\left(Q_x - P_y\right) - \frac{\partial}{\partial z}\left(P_z - R_x\right) = \frac{\partial}{\partial x}\left(P_x + Q_y + R_z\right) - \left(P_{xx} + P_{yy} + P_{zz}\right),
+$$ {numbered=false}
+
+  即 $\left[\nabla\left(\nabla \cdot \mathbf{F}\right) - \nabla^2 \mathbf{F}\right]_1$，另两分量轮换同理。
+:::
+
+恒等@ref(eq-calc-curl-grad)与 @ref(eq-calc-div-curl)（在微分几何中同源地归结为外微分幂零性 $\mathrm{d}^2 = 0$）自然诱导出几类关键向量场：若存在标量势函数 $\phi$ 使 $\mathbf{F} = \nabla\phi$，称 $\mathbf{F}$ 为保守向量场（Conservative Field）；若 $\nabla \times \mathbf{F} = \mathbf{0}$，称无旋场（Irrotational Field）；若 $\nabla \cdot \mathbf{F} = 0$，称无散场（Solenoidal Field）；满足 $\nabla^2 f = 0$ 的标量场称为调和函数（Harmonic Function）。在适当边界衰减条件下，亥姆霍兹分解定理（Helmholtz Decomposition）进一步指出：任意光滑三维向量场可唯一分解为一个无旋保守场与一个无散旋度场之和：$\mathbf{F} = -\nabla\phi + \nabla \times \mathbf{A}$。
+
+::: remark
+由@ref(eq-calc-curl-grad)知保守场必无旋，但无旋场未必全局保守：反例取平面穿孔区域 $\RR^2 \setminus \left\{\left(0, 0\right)\right\}$ 上的向量场 $\mathbf{F}\left(x, y\right) = \left(\frac{-y}{x^2 + y^2}, \frac{x}{x^2 + y^2}\right)^{\mathsf{T}}$，它处处满足 $\partial_x Q - \partial_y P = 0$，但绕原点的单位圆环流积分等于 $2\pi \neq 0$。只有当定义域满足单连通性（任何闭曲线均可连续收缩为一点）时，无旋性才等价于全局保守性。
+:::
+
+## 曲线积分与曲面积分 {#sec-calc-line-surface}
+
+### 两类曲线积分与保守场路径无关性
+
+设空间光滑曲线 $C$ 具有正则参数化 $\mathbf{r} \colon \left[a, b\right] \to \RR^3$（$\mathbf{r}'\left(t\right) \neq \mathbf{0}$），弧长微元为 $\mathrm{d}s = \left\lVert \mathbf{r}'\left(t\right) \right\rVert\dif t$，有向切向量微元为 $\mathrm{d}\mathbf{r} = \mathbf{r}'\left(t\right)\dif t$。
+
+::: definition {#def-calc-line-integrals title="第一类与第二类曲线积分"}
+**(1)** 第一类（标量）曲线积分：标量场 $f$ 沿曲线弧长的累积（例如弯曲细丝的总质量），与曲线定向无关：
+    
+
+$$
+\int_C f\dif s = \int_a^b f\left(\mathbf{r}\left(t\right)\right)\left\lVert \mathbf{r}'\left(t\right) \right\rVert\dif t.
+$$ {#eq-calc-line-scalar}
+
+**(2)** 第二类（向量）曲线积分：向量场 $\mathbf{F}$ 沿有向曲线切向的累积（例如变力沿轨道所做的功），反向定向时积分变号：
+    
+
+$$
+\int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_a^b \left\langle \mathbf{F}\left(\mathbf{r}\left(t\right)\right), \mathbf{r}'\left(t\right) \right\rangle\dif t = \int_C P\dif x + Q\dif y + R\dif z.
+$$ {#eq-calc-line-vector}
+:::
+
+当 $\mathbf{F} = \nabla\phi$ 为保守向量场时，结合多元链式法则 @ref(thm-calc-multi-chain-rule) 与牛顿–莱布尼茨公@ref(eq-calc-ftc)立得曲线积分基本定理：
+
+$$
+\int_C \nabla\phi \cdot \mathrm{d}\mathbf{r} = \int_a^b \frac{\mathrm{d} }{\mathrm{d} t}\phi\left(\mathbf{r}\left(t\right)\right)\dif t = \phi\left(\mathbf{r}\left(b\right)\right) - \phi\left(\mathbf{r}\left(a\right)\right).
+$$ {#eq-calc-line-ftc}
+
+这说明保守场的第二类曲线积分仅取决于起点与终点的势差，与具体路径无关，且沿任意闭曲线的环流积分为零。
+
+### 两类曲面积分
+
+设空间正则光滑曲面 $S$ 由参数方程 $\mathbf{r} \colon D \subseteq \RR^2 \to \RR^3$（$\left(u, v\right) \mapsto \mathbf{r}\left(u, v\right)$）描述，其切向量 $\mathbf{r}_u = \frac{\partial \mathbf{r}}{\partial u}$ 与 $\mathbf{r}_v = \frac{\partial \mathbf{r}}{\partial v}$ 线性无关，外积 $\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}$ 确定了局部法方向，面积微元为 $\mathrm{d}S = \left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v$。
+
+::: definition {#def-calc-surface-integrals title="第一类与第二类曲面积分"}
+**(1)** 第一类（标量）曲面积分：标量场 $f$ 沿曲面面积的积分（如薄壳质量或表面电荷总量），
+    
+
+$$
+\iint_S f\dif S = \iint_D f\left(\mathbf{r}\left(u, v\right)\right)\left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v.
+$$ {#eq-calc-surf-scalar}
+
+**(2)** 第二类（通量）曲面积分：设 $S$ 为可定向曲面并选定连续单位法向量场 $\mathbf{n}$（通常取与 $\mathbf{r}_u \times \mathbf{r}_v$ 同向），向量场 $\mathbf{F}$ 穿过 $S$ 的通量（Flux）定义为
+    
+
+$$
+\iint_S \mathbf{F} \cdot \mathbf{n}\dif S = \iint_D \left\langle \mathbf{F}\left(\mathbf{r}\left(u, v\right)\right), \mathbf{r}_u \times \mathbf{r}_v \right\rangle\dif u\dif v.
+$$ {#eq-calc-surf-flux}
+:::
+
+特别地，当曲面可显式写作图像 $z = g\left(x, y\right)$（$\left(x, y\right) \in D$）且取朝上法向量时，有 $\mathbf{r}_x \times \mathbf{r}_y = \left(-g_x, -g_y, 1\right)^{\mathsf{T}}$，从而面积微元化简为 $\mathrm{d}S = \sqrt{1 + g_x^2 + g_y^2}\dif x\dif y$。
+
+## 向量分析三大积分定理与广义斯托克斯定理 {#sec-calc-int-theorems}
+
+以下三大经典定理均将高维区域内部的微分算子积分转化为其低一维边界上的积分，是微积分基本@ref(thm-calc-ftc) 在二维与三维流形上的高维化身。
+
+::: theorem {#thm-calc-green title="格林定理（Green's Theorem）"}
+设 $D \subseteq \RR^2$ 是由分段光滑简单闭曲线 $C = \partial D$ 围成的平面有界闭区域，边界 $C$ 取正向（沿 $C$ 行进时区域 $D$ 恒位于左侧）。若 $P\left(x, y\right), Q\left(x, y\right)$ 在包含 $D$ 的开集上属于 $C^1$ 类，则
+  
+
+$$
+\oint_{\partial D} P\dif x + Q\dif y = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\dif A.
+$$ {#eq-calc-green}
+:::
+
+::: proof
+首先对既可表示为 $x$-型区域又可表示为 $y$-型区域的简单区域 $D$ 证明。设 $D = \bigl\{\left(x, y\right) \mid a \leq x \leq b,\; \allowbreak g_1\left(x\right) \leq y \leq g_2\left(x\right)\bigr\}$，其正向边界由下边界 $C_1$（$y = g_1\left(x\right)$，从 $a$ 到 $b$）、右侧竖线段 $C_2$（$x = b$）、上边界 $C_3$（$y = g_2\left(x\right)$，从 $b$ 到 $a$）与左侧竖线段 $C_4$（$x = a$）组成。在竖线段 $C_2, C_4$ 上 $\mathrm{d}x = 0$，故
+  
+
+$$
+\oint_{\partial D} P\dif x = \int_a^b P\left(x, g_1\left(x\right)\right)\dif x + \int_b^a P\left(x, g_2\left(x\right)\right)\dif x
+    = -\int_a^b \left[P\left(x, g_2\left(x\right)\right) - P\left(x, g_1\left(x\right)\right)\right]\dif x.
+$$ {numbered=false}
+
+  对右侧括号内差值应用微积分基本@ref(thm-calc-ftc) 并结合富比尼@ref(thm-calc-fubini)，得
+  
+
+$$
+\oint_{\partial D} P\dif x = -\int_a^b \left(\int_{g_1\left(x\right)}^{g_2\left(x\right)} \frac{\partial P}{\partial y}\left(x, y\right)\dif y\right)\dif x = -\iint_D \frac{\partial P}{\partial y}\dif A.
+$$ {numbered=false}
+
+  对称地，将 $D$ 写为 $y$-型区域 $D = \left\{\left(x, y\right) \mid c \leq y \leq d,\, h_1\left(y\right) \leq x \leq h_2\left(y\right)\right\}$，同理可得 $\oint_{\partial D} Q\dif y = \iint_D \frac{\partial Q}{\partial x}\dif A$。两式相加即得@ref(eq-calc-green)。对于一般可剖分区域（包括含空洞的多连通区域），添加若干辅助切线将其分解为有限个简单区域之和，公共内边界因两侧定向相反使线积分相互抵消，@ref(eq-calc-green)依然成立。
+:::
+
+::: example {#ex-calc-green-area title="利用格林定理计算面积"}
+在@ref(eq-calc-green)中取 $P = -y / 2, Q = x / 2$，则 $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1$，立得平面区域面积的边界环流公式
+  
+
+$$
+\operatorname{Area}\left(D\right) = \frac{1}{2}\oint_{\partial D} \left(x\dif y - y\dif x\right).
+$$ {numbered=false}
+
+  例如对椭圆 $x = a\cos t, y = b\sin t$（$t \in \left[0, 2\pi\right]$），直接积分得 $\frac{1}{2}\int_0^{2\pi} a b\left(\cos^2 t + \sin^2 t\right)\dif t = \pi a b$。
+:::
+
+将格林定理从平面区域提升至三维空间中的弯曲有向曲面，即得斯托克斯定理；将二维边界转化为三维封闭曲面，即得高斯散度定理[@rudin-pma]。
+
+::: theorem {#thm-calc-stokes title="斯托克斯定理（Stokes' Theorem）"}
+设 $S \subseteq \RR^3$ 是分段光滑的有向曲面，其边界 $\partial S$ 为分段光滑闭曲线，且 $\partial S$ 的定向与 $S$ 的单位法向量 $\mathbf{n}$ 满足右手螺旋法则。若向量场 $\mathbf{F}$ 在包含 $S$ 的开区域上属于 $C^1$ 类，则
+  
+
+$$
+\oint_{\partial S} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathbf{n}\dif S.
+$$ {#eq-calc-stokes}
+:::
+
+当 $S$ 位于 $xy$ 平面且 $\mathbf{n} = \mathbf{e}_3$ 时，$\left(\nabla \times \mathbf{F}\right) \cdot \mathbf{e}_3 = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$，斯托克斯定理立即退化为格林@ref(thm-calc-green)。一般情形的证明可通过曲面参数化 $\mathbf{r} \colon D \to S$ 将曲面积分与边界线积分拉回平面参数域 $D$，借助链式法则与克莱罗定理化归为格林定理。
+
+::: theorem {#thm-calc-gauss title="高斯散度定理（Gauss's Divergence Theorem）"}
+设 $V \subseteq \RR^3$ 是由分段光滑封闭曲面 $\partial V$ 围成的有界闭区域，$\mathbf{n}$ 为 $\partial V$ 的单位外法向量。若向量场 $\mathbf{F}$ 在包含 $V$ 的开集上属于 $C^1$ 类，则
+  
+
+$$
+\oiint_{\partial V} \mathbf{F} \cdot \mathbf{n}\dif S = \iiint_V \left(\nabla \cdot \mathbf{F}\right)\dif V.
+$$ {#eq-calc-gauss}
+:::
+
+散度定理具有清晰的物理直观：穿过封闭曲面向外流出的总通量，恰好等于区域内部所有“源”与“汇”（即局部散度 $\nabla \cdot \mathbf{F}$）的体积总和。它也是流体连续性方程与麦克斯韦方程组微分形式与积分形式互化的核心工具。
+
+::: remark
+在现代微分几何的外微分与微分形式（Differential Forms）框架下，牛顿–莱布尼茨公@ref(eq-calc-ftc)、保守场线积分公@ref(eq-calc-line-ftc)、格林@ref(thm-calc-green)、斯托克斯@ref(thm-calc-stokes) 与高斯散度@ref(thm-calc-gauss) 全部统一为同一条简洁而深刻的定理——流形上的广义斯托克斯定理[@rudin-pma]：
+  
+    
+
+$$
+\int_M \mathrm{d}\omega = \int_{\partial M} \omega,
+$$ {#eq-calc-gen-stokes}
+
+  
+  其中 $M$ 为带边界的紧致定向 $k$ 维光滑流形，$\omega$ 为光滑 $\left(k - 1\right)$-微分形式，$\mathrm{d}\omega$ 为其外微分。当 $k = 1, 2, 3$ 时，@ref(eq-calc-gen-stokes)分别还原为微积分基本定理、格林/斯托克斯定理与高斯散度定理，集中体现了“内部微分信息的整体累积完全由边界上的积分决定”这一现代几何分析的统领思想。
+:::

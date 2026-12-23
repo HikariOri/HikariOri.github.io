@@ -1,0 +1,195 @@
+---
+id: ch-stat-nonparam
+title: "非参数统计与重抽样方法"
+---
+
+# 非参数统计与重抽样方法
+
+前四章的参数推断均假定数据生成分布隶属于某个由有限维参数刻画的分布族（如正态族或指数族）。当分布形态未知、呈现多峰偏斜或存在严重异常值时，参数假定的失配会导致估计有偏与检验失真。本章系统介绍两类摆脱严格参数分布束缚的现代方法：第一类是不预设有限维分布形式的非参数统计（Nonparametric Statistics），包括秩检验与核平滑估计；第二类是依托计算算力、直接从样本自身刻画不确定性的重抽样方法（Resampling Methods）[@wasserman-aos; @hastie-esl]。
+
+## 非参数统计 {#sec-stat-nonparametric}
+
+非参数统计并不意味着“没有任何假设”，而是将模型假设从具体的有限维参数家族放宽至更温和的结构性条件（如独立性、分布连续性、对称性或密度函数二阶可微性），从而在模型误设风险与统计效率之间取得更稳健的平衡。参数统计与非参数统计的核心差异归纳于@ref(tab-stat-param-vs-nonparam)。
+
+::: table {#tab-stat-param-vs-nonparam caption="参数统计与非参数统计的核心特征对比"}
+| **比较维度** | **参数统计** | **非参数统计** |
+| --- | --- | --- |
+| 分布假定 | 指定有限维参数分布族（如正态族） | 仅要求连续性、对称性或光滑性等弱条件 |
+| 推断对象 | 有限维参数向量 $\boldsymbol{\theta} \in \RR^p$ | 分布函数 $F$、密度 $f$、回归函数 $m$、秩 |
+| 统计效率 | 模型正确时通常达到渐近最优 | 略低或接近参数方法，但无模型误设崩溃风险 |
+| 稳健性 | 对厚尾与异常值往往较敏感 | 多数秩方法与局部方法具备较强抗干扰能力 |
+| 典型方法 | $t$ 检验、ANOVA、参数 MLE | 秩检验、KS 检验、KDE、样条与核回归 |
+:::
+
+### 基于秩的检验与分布检验
+
+秩方法（Rank-based Methods）将原始观测 $X_1, \dots, X_n$ 替换为它们在排序后的名次（秩），从而使检验统计量对任意严格递增单调变换保持不变，并有效屏蔽极端异常值的数值尺度。
+
+**(1)** Mann–Whitney $U$ 检验（等价于 Wilcoxon 秩和检验）：用于比较两个独立样本 $X_1, \dots, X_{n_1}$ 与 $Y_1, \dots, Y_{n_2}$ 是否来自同一分布，是独立样本 $t$ 检验的经典非参数替代。将两组数据合并排序后，记 $U_X = \sum_{i=1}^{n_1}\sum_{j=1}^{n_2}\mathbf{1}_{\left\{X_i > Y_j\right\}}$（存在结值时计 $1/2$），其归一化形式 $U_X/\left(n_1 n_2\right)$ 无偏估计随机占优概率 $\mathbb{P}\left(X > Y\right)$。
+
+**(2)** Wilcoxon 符号秩检验：针对配对差值 $D_i = X_i - Y_i$（剔除零差值），先按绝对值 $\left\lvert D_i \right\rvert$ 赋秩，再分别计算正差值与负差值的秩和 $W^+, W^-$，用于检验差值分布是否关于零对称。相比仅用正负号计数的符号检验（Sign Test），符号秩检验保留了幅度的相对序信息，效率显著更高。
+
+**(3)** Kruskal–Wallis 检验与 Friedman 检验：前者将单因素 ANOVA 推广至多组独立样本的合并秩比较，统计量 $H = \frac{12}{N\left(N + 1\right)}\sum_{j=1}^k \frac{R_j^2}{n_j} - 3\left(N + 1\right)$ 在原假设下大样本渐近服从 $\chi_{k-1}^2$；后者对应重复测量或随机区组设计下的多组相关样本秩比较。
+
+**(4)** Kolmogorov–Smirnov（KS）检验：直接度量经验分布函数 $\widehat{F}_n\left(x\right)$（@ref(def-stat-ecdf)）与理论连续分布 $F_0\left(x\right)$ 之间的一致上确界距离
+  
+
+$$
+D_n = \sup_{x \in \RR}\left\lvert \widehat{F}_n\left(x\right) - F_0\left(x\right) \right\rvert.
+$$ {#eq-stat-ks}
+
+  当 $F_0$ 连续且完全已知时，经概率积分变换 $U_i = F_0\left(X_i\right) \iid U\left(0, 1\right)$ 可知 $D_n$ 的原假设分布与 $F_0$ 的具体形式完全无关（分布自由性质）。但需注意，若 $F_0$ 的参数系由同一份样本估计所得，经典 KS 临界值将过于保守，需改用 Lilliefors 修正或自助法校准。
+
+::: remark
+虽然秩检验常被通俗地视作参数均值检验的“中位数替代”，但严格而言，Mann–Whitney $U$ 检验的原假设是两总体分布相同（或随机等价 $\mathbb{P}\left(X > Y\right) = 1/2$），仅在两组分布形状与尺度相同、只存在位置平移的假定下，它才等价于检验中位数是否相等。
+:::
+
+### 核密度估计与偏差–方差权衡
+
+经验分布函数 $\widehat{F}_n\left(x\right)$ 以阶梯跳跃形式估计累积分布函数，无法直接求导得到光滑的概率密度估计。为了从独立同分布样本 $X_1, \dots, X_n$ 直接非参数估计未知密度函数 $f\left(x\right)$，Rosenblatt 与 Parzen 提出了核密度估计。
+
+::: definition {#def-stat-kde title="核密度估计（Kernel Density Estimation，KDE）"}
+设核函数 $K \colon \RR \to \RR$ 满足非负性 $K\left(u\right) \geq 0$、归一性 $\int_{-\infty}^{+\infty} K\left(u\right)\dif u = 1$、对称性 $\int_{-\infty}^{+\infty} u K\left(u\right)\dif u = 0$ 及有限二阶矩 $\mu_2\left(K\right) = \int_{-\infty}^{+\infty} u^2 K\left(u\right)\dif u < \infty$。给定带宽（Bandwidth）$h > 0$，样本 $X_1, \dots, X_n$ 对应的核密度估计定义为
+  
+
+$$
+\hat{f}_h\left(x\right) = \frac{1}{n h}\sum_{i=1}^{n} K\left(\frac{x - X_i}{h}\right).
+$$ {#eq-stat-kde}
+
+  最常用的高斯核为 $K\left(u\right) = \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-u^2/2}$，此外还有在均方积分误差意义下渐近最优的 Epanechnikov 核 $K\left(u\right) = \frac{3}{4}\left(1 - u^2\right)\mathbf{1}_{\left\{\left\lvert u \right\rvert \leq 1\right\}}$。
+:::
+
+核密度估计可视作在每个样本点 $X_i$ 处放置一个宽度由 $h$ 调节的小概率“土堆”再取平均。带宽 $h$ 的选择远比核函数形状更为关键：以下命题严格量化了带宽如何主导非参数密度估计的偏差–方差权衡[@wasserman-aos]。
+
+::: proposition {#prop-stat-kde-mse title="核密度估计的归一化与渐近均方误差"}
+按@ref(def-stat-kde) 构造的 $\hat{f}_h\left(x\right)$ 恒为合法概率密度函数，即 $\hat{f}_h\left(x\right) \geq 0$ 且 $\int_{-\infty}^{+\infty}\hat{f}_h\left(x\right)\dif x = 1$。进一步假设真实密度 $f$ 二阶连续可微、$f''$ 平方可积，记 $R\left(K\right) = \int_{-\infty}^{+\infty} K\left(u\right)^2\dif u < \infty$。当 $n \to \infty$、$h \to 0$ 且 $nh \to \infty$ 时，在任意点 $x$ 处有
+  
+
+$$
+\operatorname{Bias}\left(\hat{f}_h\left(x\right)\right) = \frac{1}{2} h^2 \mu_2\left(K\right) f''\left(x\right) + o\left(h^2\right), \qquad
+    \operatorname{Var}\left(\hat{f}_h\left(x\right)\right) = \frac{f\left(x\right) R\left(K\right)}{n h} + o\left(\frac{1}{n h}\right).
+$$ {#eq-stat-kde-bias-var}
+
+  最小化渐近均方积分误差 $\operatorname{AMISE}\left(h\right) = \int \operatorname{MSE}\left(\hat{f}_h\left(x\right)\right)\dif x$ 得到最优带宽阶数为 $h^* \asymp n^{-1/5}$，对应的最优收敛速率为 $\operatorname{AMISE}\left(h^*\right) \asymp n^{-4/5}$。
+:::
+
+::: proof
+非负性由 $K \geq 0$ 与 $h > 0$ 直接保证。作变量替换 $u = \left(x - X_i\right)/h$（$\mathrm{d}x = h\dif u$），得
+  
+
+$$
+\int_{-\infty}^{+\infty} \hat{f}_h\left(x\right)\dif x = \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} \frac{1}{h} K\left(\frac{x - X_i}{h}\right)\dif x = \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} K\left(u\right)\dif u = 1.
+$$ {numbered=false}
+
+  下计算逐点期望与方差。利用样本同分布性及代换 $u = \left(x - y\right)/h$（$y = x - hu$），结合 $f$ 在 $x$ 处的二阶泰勒展开：
+  
+
+$$
+\begin{aligned}
+\mathbb{E}\left[\hat{f}_h\left(x\right)\right]
+    &= \frac{1}{h}\int_{-\infty}^{+\infty} K\left(\frac{x - y}{h}\right) f\left(y\right)\dif y
+     = \int_{-\infty}^{+\infty} K\left(u\right) f\left(x - hu\right)\dif u \\
+    &= \int_{-\infty}^{+\infty} K\left(u\right)\left[f\left(x\right) - hu f'\left(x\right) + \frac{1}{2}h^2 u^2 f''\left(x\right) + o\left(h^2\right)\right]\dif u \\
+    &= f\left(x\right) + \frac{1}{2} h^2 \mu_2\left(K\right) f''\left(x\right) + o\left(h^2\right),
+\end{aligned}
+$$ {numbered=false}
+
+  其中一次项因 $\int u K\left(u\right)\dif u = 0$ 而消去，由此得渐近偏差表达式。对逐点方差，由独立性有
+  
+
+$$
+\begin{aligned}
+\operatorname{Var}\left(\hat{f}_h\left(x\right)\right)
+    &= \frac{1}{n}\operatorname{Var}\left(\frac{1}{h}K\left(\frac{x - X_1}{h}\right)\right)
+     = \frac{1}{n h^2}\mathbb{E}\left[K\left(\frac{x - X_1}{h}\right)^2\right] - \frac{1}{n}\left[\mathbb{E}\left[\hat{f}_h\left(x\right)\right]\right]^2 \\
+    &= \frac{1}{n h}\int_{-\infty}^{+\infty} K\left(u\right)^2 f\left(x - hu\right)\dif u - O\left(n^{-1}\right)
+     = \frac{f\left(x\right) R\left(K\right)}{n h} + o\left(\frac{1}{n h}\right).
+\end{aligned}
+$$ {numbered=false}
+
+  最后将偏差平方与方差对 $x$ 积分得 $\operatorname{AMISE}\left(h\right) = \frac{1}{4} h^4 \mu_2\left(K\right)^2 R\left(f''\right) + \frac{R\left(K\right)}{n h}$（其中 $R\left(f''\right) = \int \left[f''\left(x\right)\right]^2\dif x$）。对 $h$ 求导令之为零，解得最优带宽
+  
+
+$$
+h^* = \left(\frac{R\left(K\right)}{\mu_2\left(K\right)^2 R\left(f''\right)}\right)^{1/5} n^{-1/5},
+$$ {numbered=false}
+
+  回代即得 $\operatorname{AMISE}\left(h^*\right) = O\left(n^{-4/5}\right)$。
+:::
+
+@ref(eq-stat-kde-bias-var)清晰展现了带宽的双向制约（直观对比见@ref(fig-stat-kde)）：当 $h$ 过小时，偏差 $O\left(h^2\right)$ 虽小，但方差 $O\left(\left(nh\right)^{-1}\right)$ 剧增，曲线呈现剧烈锯齿振荡（过拟合）；当 $h$ 过大时，方差虽低，但平滑偏差急剧放大，可能彻底抹平真实分布的双峰结构（欠拟合）。相比参数估计的 $O\left(n^{-1}\right)$ 均方误差速率，一维非参数密度估计的 $O\left(n^{-4/5}\right)$ 略慢，且在 $d$ 维空间中退化为 $O\left(n^{-4/\left(d + 4\right)}\right)$，这正是高维非参数估计面临的维数灾难。
+
+![高斯核密度估计（KDE）在不同带宽下的偏差–方差权衡](../assets/figures/stat_kde_bandwidth.png) {#fig-stat-kde caption="高斯核密度估计（KDE）在不同带宽下的偏差–方差权衡"}
+
+沿同一局部平滑思想，非参数回归可绕开全局线性假设直接估计条件均值函数 $m\left(x\right) = \mathbb{E}\left[Y \mid X = x\right]$：Nadaraya–Watson 核回归以核权重加权平均响应值 $\hat{m}_h\left(x\right) = \frac{\sum_i K\left(\left(x - X_i\right)/h\right) Y_i}{\sum_i K\left(\left(x - X_i\right)/h\right)}$；局部多项式回归（如 LOESS / LOWESS）在每个目标点邻域内拟合加权低次多项式以消除边界偏差；样条回归（Spline Regression）通过分段光滑多项式及其二阶导数惩罚实现全局自适应平滑；而稳健统计中的 M-估计（M-estimation）通过将最小二乘平方损失替换为 Huber 损失或 Tukey 双权损失，在保持较高渐近效率的同时赋予估计量有界影响函数。
+
+## 重抽样方法与交叉验证 {#sec-stat-resampling}
+
+许多现代统计量（如样本中位数、相关系数、特征值比例或复杂回归预测器）的有限样本抽样分布难以解析求得。重抽样方法通过将观测样本自身视作总体的经验代理，借助计算机重复抽样或标签重排，直接近似抽样分布、标准误与泛化误差[@wasserman-aos; @hastie-esl]。
+
+### Bootstrap（自助法）与 Jackknife（刀切法）
+
+Efron 提出的自助法（Bootstrap）建立在简洁而深刻的代入原则（Plug-in Principle）之上：既然未知总体分布 $F$ 的最佳非参数估计是经验分布函数 $\widehat{F}_n$，那么从 $F$ 中重复抽样构造统计量 $T\left(X_1, \dots, X_n\right)$ 的真实抽样分布，就可以用从 $\widehat{F}_n$ 中有放回独立抽样（即从原始样本中有放回地抽取容量为 $n$ 的自助样本 $\mathbf{X}^{*\left(b\right)} = \left(X_1^{*\left(b\right)}, \dots, X_n^{*\left(b\right)}\right)$）所诱导的分布来近似。
+
+重复抽样 $B$ 次（工程中常取 $B \geq 1000$），依次计算自助统计量 $\hat{\theta}_1^*, \dots, \hat{\theta}_B^*$ 及其均值 $\overline{\theta}^* = \frac{1}{B}\sum_{b=1}^B \hat{\theta}_b^*$，由此得到 Bootstrap 标准误估计、偏差估计以及 $1 - \alpha$ 百分位置信区间：
+
+$$
+\widehat{\operatorname{SE}}_{\mathrm{boot}} = \sqrt{\frac{1}{B - 1}\sum_{b=1}^{B}\left(\hat{\theta}_b^* - \overline{\theta}^*\right)^2}, \qquad
+  \widehat{\operatorname{Bias}}_{\mathrm{boot}} = \overline{\theta}^* - \hat{\theta}, \qquad
+  \left[Q^*\left(\alpha/2\right),\; Q^*\left(1 - \alpha/2\right)\right],
+$$ {#eq-stat-bootstrap}
+
+其中 $Q^*\left(q\right)$ 为 $\left\{\hat{\theta}_b^*\right\}_{b=1}^B$ 的经验 $q$ 分位数。面对偏态分布或有限样本偏差时，可采用二阶精确的偏差校正与加速区间（BCa Bootstrap）；若数据来自拟合好的参数模型，可从拟合参数分布抽样（参数自助法）；若观测存在时间或空间自相关，则应以连续数据块为单位重抽样（Block Bootstrap）以保留局部相依结构。需要留意，普通 i.i.d. Bootstrap 并非万能——对于支持集边界极值（如 $U\left(0, \theta\right)$ 的样本最大值 $X_{\left(n\right)}$）或重尾无穷方差统计量，标准自助法可能不具一致性。
+
+早于 Bootstrap 提出的刀切法（Jackknife）采取确定性的留一策略：每次剔除第 $i$ 个观测，在剩余 $n - 1$ 个样本上计算统计量 $\hat{\theta}_{\left(-i\right)}$（均值记为 $\overline{\theta}_{\left(\cdot\right)} = \frac{1}{n}\sum_{i=1}^n \hat{\theta}_{\left(-i\right)}$），从而构造刀切法偏差估计与标准误估计：
+
+$$
+\widehat{\operatorname{Bias}}_{\mathrm{jack}} = \left(n - 1\right)\left(\overline{\theta}_{\left(\cdot\right)} - \hat{\theta}\right), \qquad
+  \widehat{\operatorname{SE}}_{\mathrm{jack}} = \sqrt{\frac{n - 1}{n}\sum_{i=1}^{n}\left(\hat{\theta}_{\left(-i\right)} - \overline{\theta}_{\left(\cdot\right)}\right)^2}.
+$$ {#eq-stat-jackknife}
+
+刀切法本质上是 Bootstrap 的一阶线性泰勒近似，对光滑泛函（如均值、方差、回归系数）非常准确且计算量仅为 $n$ 次，同时能顺带识别强影响观测点；但对非光滑统计量（如样本中位数），刀切法标准误并不一致。
+
+### 置换检验与精确第一类错误控制
+
+在两样本比较或随机对照实验中，若原假设 $H_0$ 断言处理组与对照组来自完全相同的分布（更一般地，联合分布对组别标签的任意置换保持不变，即满足可交换性），则置换检验（Permutation Test）无需任何正态性或大样本近似，即可构造严格控制第一类错误率的精确检验。
+
+设观测样本为合并向量 $\mathbf{z} = \left(x_1, \dots, x_{n_1}, y_1, \dots, y_{n_2}\right)$，总样本量 $N = n_1 + n_2$，取检验统计量 $T\left(\mathbf{z}\right)$（值越大越反对 $H_0$）。记 $G$ 为所有 $M = \binom{N}{n_1}$ 种将 $N$ 个观测划分为大小 $\left(n_1, n_2\right)$ 两组的标签置换集合，对每个置换 $\pi \in G$ 计算 $T\left(\pi\mathbf{z}\right)$，定义置换 $p$ 值为
+
+$$
+p_{\mathrm{perm}} = \frac{1}{M}\sum_{\pi \in G} \mathbf{1}_{\left\{T\left(\pi\mathbf{z}\right) \geq T\left(\mathbf{z}\right)\right\}}.
+$$ {#eq-stat-perm-p}
+
+::: proposition {#prop-stat-perm-exact title="置换检验的有限样本精确有效性"}
+若在原假设 $H_0$ 下样本联合分布对置换群 $G$ 不变（即对一切 $\pi \in G$ 均有 $\pi\mathbf{Z} \stackrel{d}{=} \mathbf{Z}$），则按@ref(eq-stat-perm-p)定义的置换 $p$ 值对任意显著性水平 $\alpha \in \left(0, 1\right)$ 严格满足
+  
+
+$$
+\PP_{H_0}\left(p_{\mathrm{perm}} \leq \alpha\right) \leq \alpha.
+$$ {numbered=false}
+:::
+
+::: proof
+给定无序观测集合（即轨道 $\mathcal{O}\left(\mathbf{Z}\right) = \left\{\pi\mathbf{Z} \mid \pi \in G\right\}$），由可交换性知条件于轨道 $\mathcal{O}\left(\mathbf{Z}\right)$ 时，实际观测排列 $\mathbf{Z}$ 等概率地取遍 $G$ 中的全部 $M$ 个状态。将轨道上的 $M$ 个统计量值从大到小排序为 $t_{\left(1\right)} \geq t_{\left(2\right)} \geq \dots \geq t_{\left(M\right)}$。要使 $p_{\mathrm{perm}} \leq \alpha$，必须至多有 $k = \left\lfloor \alpha M \right\rfloor$ 个置换的统计量大于等于 $T\left(\mathbf{Z}\right)$，这要求 $T\left(\mathbf{Z}\right)$ 落在最大的至多 $k$ 个取值之中。故条件概率满足
+  
+
+$$
+\PP_{H_0}\left(p_{\mathrm{perm}} \leq \alpha \mid \mathcal{O}\left(\mathbf{Z}\right)\right) \leq \frac{\left\lfloor \alpha M \right\rfloor}{M} \leq \alpha.
+$$ {numbered=false}
+
+  对轨道 $\mathcal{O}\left(\mathbf{Z}\right)$ 取全期望即得无条件概率 $\PP_{H_0}\left(p_{\mathrm{perm}} \leq \alpha\right) \leq \alpha$。
+:::
+
+当 $M$ 过大无法穷举时，随机抽取 $B$ 个独立置换并令 $\hat{p} = \frac{1 + \sum_{b=1}^B \mathbf{1}_{\left\{T\left(\pi_b\mathbf{z}\right) \geq T\left(\mathbf{z}\right)\right\}}}{1 + B}$（分子分母均计入原始观测本身），同理可严格保证 $\PP_{H_0}\left(\hat{p} \leq \alpha\right) \leq \alpha$。
+
+### 交叉验证与重抽样方法汇总
+
+在预测建模与模型选择中，交叉验证（Cross-validation，CV）用于无偏近似样本外泛化误差。$K$-折交叉验证将数据集随机均分为 $K$ 个互斥子集（折，常取 $K = 5$ 或 $10$），轮流留出第 $k$ 折作为验证集、以其余 $K - 1$ 折训练模型并计算验证误差 $\operatorname{Error}_k$，最终交叉验证误差估计为
+
+$$
+\operatorname{CV}_K = \frac{1}{K}\sum_{k=1}^{K} \operatorname{Error}_k.
+$$ {#eq-stat-cv}
+
+当 $K = n$ 时特化为留一交叉验证（LOOCV），其偏差极小但各折训练集高度重叠，方差往往高于 $5$-折或 $10$-折 CV。面对分类不平衡数据时宜采用保持类别比例的分层 $K$-折交叉验证（Stratified $K$-Fold）；若同时执行超参数调优与最终模型性能评估，须采用外层评估、内层调参的嵌套交叉验证（Nested CV）以防选择偏差；而在时间序列预测中，严禁随机打乱时间顺序使用普通 $K$-折 CV（会造成未来信息泄漏），而应采用严格遵守因果时序的滚动窗口验证（Walk-forward Validation）。
+
+此外，蒙特卡洛模拟（Monte Carlo Simulation）与重要性抽样（Importance Sampling）构成计算统计的数值基础：对难解积分 $I = \int g\left(x\right) p\left(x\right)\dif x$，从易采样的提议分布 $q\left(x\right)$（要求 $p\left(x\right) > 0 \Rightarrow q\left(x\right) > 0$）抽取样本 $X_1, \dots, X_n$，构造无偏估计 $\hat{I}_{\mathrm{IS}} = \frac{1}{n}\sum_{i=1}^n g\left(X_i\right)\frac{p\left(X_i\right)}{q\left(X_i\right)}$。当提议密度 $q\left(x\right)$ 近似正比于 $\left\lvert g\left(x\right) \right\rvertp\left(x\right)$ 时方差显著下降，反之若 $q\left(x\right)$ 尾部比 $p\left(x\right)$ 更轻，似然比权重可能剧烈爆炸甚至导致估计量方差无穷大。
