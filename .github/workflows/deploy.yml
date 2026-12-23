@@ -18,12 +18,12 @@ jobs:
 
     steps:
       - name: Checkout blog
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: blog
 
       - name: Checkout Texel engine & CLI
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: HikariOri/Texel
           ref: main
