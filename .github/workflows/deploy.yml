@@ -1,4 +1,4 @@
-name: Deploy Hexo to GitHub Pages
+name: Deploy Texel to GitHub Pages
 
 on:
   push:
@@ -14,47 +14,77 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout code with submodules
-        uses: actions/checkout@v6
+      - name: Checkout blog
+        uses: actions/checkout@v4
         with:
-          submodules: true
-          fetch-depth: 0
+          path: blog
 
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+      - name: Checkout Texel engine & CLI
+        uses: actions/checkout@v4
         with:
-          version: 10
+          repository: HikariOri/Texel
+          ref: main
+          path: texel
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: pnpm
 
-      - name: Install pandoc
+      - name: Read Rust toolchain version
+        id: rust_toolchain
+        shell: bash
         run: |
-          sudo apt-get install -y pandoc
+          channel=$(sed -n 's/^channel = "\(.*\)"/\1/p' texel/rust-toolchain.toml)
+          echo "channel=${channel:-stable}" >> "$GITHUB_OUTPUT"
 
-      - name: Install dependencies
-        run: |
-          pnpm install --frozen-lockfile
+      - name: Install Rust toolchain
+        run: rustup toolchain install "${{ steps.rust_toolchain.outputs.channel }}" --profile minimal
 
-      - name: Generate static files
+      - name: Cache Rust build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            texel/target/
+          key: ${{ runner.os }}-cargo-${{ steps.rust_toolchain.outputs.channel }}-${{ hashFiles('texel/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-${{ steps.rust_toolchain.outputs.channel }}-
+
+      - name: Install pnpm and Texel dependencies
+        working-directory: texel
         run: |
-          pnpm build
+          cargo fetch --locked
+          npm install --global pnpm@10.34.10
+          pnpm install --frozen-lockfile --config.manage-package-manager-versions=false
+
+      - name: Build texel-engine and CLI
+        working-directory: texel
+        run: |
+          cargo build --release -p texel-engine --locked
+          pnpm --filter texel build
+
+      - name: Check and build blog
+        run: |
+          node texel/packages/texel/dist/cli.js check --project blog
+          node texel/packages/texel/dist/cli.js build --project blog
+          touch blog/dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./public
+          path: blog/dist
 
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write

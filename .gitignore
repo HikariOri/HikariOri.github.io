@@ -1,7 +1,7 @@
 .DS_Store
 Thumbs.db
-db.json
+Desktop.ini
 *.log
 node_modules/
-public/
-_multiconfig.yml
+dist/
+.texel/
