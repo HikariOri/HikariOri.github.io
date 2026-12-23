@@ -45,7 +45,7 @@ jobs:
         run: rustup toolchain install "${{ steps.rust_toolchain.outputs.channel }}" --profile minimal
 
       - name: Cache Rust build artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
