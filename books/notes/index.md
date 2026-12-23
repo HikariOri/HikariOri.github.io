@@ -17,6 +17,8 @@ chapters:
   - ue-add-controller.md
   - brightness-contrast-saturation.md
   - problems.md
+  - linear-algebra-and-matrix-basics.md
+  - matrix-analysis-notes.md
   - arctangent2-node.md
 ---
 

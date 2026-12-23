@@ -1,0 +1,21 @@
+---
+id: landau-mechanics
+title: 朗道理论物理第一卷：力学
+subtitle: 力学笔记与 SymPy 习题推导
+author: Lemon
+date: 2025-06-14
+tags:
+  - 分析力学
+  - 朗道
+  - 理论物理
+  - SymPy
+summary: 朗道《力学》第一卷（E-L 方程、守恒律、运动方程积分、有心力场、开普勒问题与 Runge-Lenz 矢量）学习笔记及配套 SymPy 习题推导 Notebook。
+chapters:
+  - mechanics-notes.md
+  - exercise-ch1.ipynb
+  - exercise-ch2.ipynb
+---
+
+# 朗道理论物理第一卷：力学
+
+本书收录朗道《理论物理学教程·第一卷：力学》的系统学习笔记（涵盖最小作用量原理、欧拉–拉格朗日方程、能量/动量/角动量守恒、位力定理、有心力场、开普勒问题与 Runge–Lenz 矢量）以及配套的 SymPy 符号计算习题推导 Notebook。

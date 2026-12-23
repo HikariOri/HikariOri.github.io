@@ -2,7 +2,7 @@
 title: "分析力学基础"
 date: 2025-06-14
 author: "Lemon"
-tags: ["E-L 方程"]
+tags: ["E-L 方程", "分析力学", "朗道"]
 ---
 
 # 分析力学基础
@@ -31,15 +31,15 @@ $$
 E=T^{2}-T^{0}+U
 $$
 
+> [!NOTE]
+> 
 > 如果拉格朗日方程不显示含有时间 $t$，则这个这个系统的机械能守恒。
 
 ## 动量
 
 $$
 \boldsymbol{P}=\sum_a \frac{\partial L}{\partial \boldsymbol{v_a}}
-$$
 
-$$
 \boldsymbol{P}=\sum_a m_a \boldsymbol{v_a}
 $$
 
@@ -49,6 +49,8 @@ $$
 \boldsymbol{P}_i=\frac{\partial L}{\partial \dot{q_i}}
 $$
 
+> [!NOTE]
+> 
 > 广义动量包含了通常的动量和角动量。
 
 广义力：
@@ -105,7 +107,9 @@ $$
 E_{int}=\frac{1}{2}\sum_a m v_{a}^{\prime~2} + U
 $$
 
-> 注意：这里假定系统的相互作用势能与参考系无关，也就是说一般它仅与质点之间的相对位置 $\boldsymbol{r}_a-\boldsymbol{r}_b$ 有关，也可能依赖与时间 $t$，即 $U=U\left(\boldsymbol{r}_a-\boldsymbol{r}_b,t \right)$.
+> [!NOTE]
+> 
+> 这里假定系统的相互作用势能与参考系无关，也就是说一般它仅与质点之间的相对位置 $\boldsymbol{r}_a-\boldsymbol{r}_b$ 有关，也可能依赖与时间 $t$，即 $U=U\left(\boldsymbol{r}_a-\boldsymbol{r}_b,t \right)$.
 
 如果系统是孤立的，则上面给出的能量公式就是这个系统的能量。
 
@@ -153,6 +157,7 @@ $$
 $$
 
 > [!NOTE]
+> 
 > $\boldsymbol{M}^{\prime}$ 是系统相对于质心的角动量，称为「内禀角动量」，$\boldsymbol{R}\times \boldsymbol{P}$ 为将系统的质量集中与质心并以系统的整体速度 $V$ 运动是相对与 $O$ 点的角动量，称之为「轨道角动量」
 
 ## 动量与角动量守恒律的统一处理
@@ -276,7 +281,6 @@ $$
 
 ::: callout {type="note"}
 其中对时间的平均定义为：
-
 $$
 \overline{f} = \lim_{\tau \to \infty} \frac{1}{\tau}\int_0^\tau f\left( t \right) \mathrm{d}t
 $$
@@ -342,14 +346,11 @@ x_2\left( U \right)-x_1\left( U \right)=\frac{1}{\pi \sqrt{2m}}\int_0^U \frac{T\
 $$
 
 ::: callout {type="note"}
-上述方程不能唯一地确定势能。可以考虑 $U$ 对称的情况，即 $x_2\left( U \right)=-x_1\left( U \right)$，此时势能唯一确定为：
-
+上述方程不能唯一地确定势能。可以考虑 $U$ 对称对称的情况，即 $x_2\left( U \right)=-x_1\left( U \right)$，此时势能唯一确定为：
 $$
-x\left( U \right)=\frac{1}{2}\left[ x_2\left( U \right)-x_1\left( U \right) \right]
+x\left( U \right)=\frac{1}{2}\left[ x_2\left( U \right)-x_1\left( U \right) \right] 
 $$
-
 $x\left( U \right)$ 的单值表达式为：
-
 $$
 x\left( U \right)=\frac{1}{2\pi\sqrt{2m}}\int_0^U \frac{T\left( E \right)\mathrm{d}E}{\sqrt{U-E}}
 $$
@@ -369,4 +370,158 @@ $$
 
 ### 有心力场内的运动
 
+有心力：指的是作用在质点上的力的方向总是沿着质点的矢径。
+
+如果有心力的大小仅与质点到固定点的距离有关，则有：
+
+$$
+\boldsymbol{F}=-\frac{\mathrm{d}U\left( r \right)}{\mathrm{d}\boldsymbol{r}}=- \frac{\mathrm{d}U}{\mathrm{d}r} \cdot \frac{\boldsymbol{r}}{r}
+$$
+
+有心力场中，质点的运动位于一固定平面内，该平面垂直于角动量 $\boldsymbol{M}$. 采用平面极坐标，拉格朗日函数为：
+
+$$
+L=\frac{m}{2}\left( \dot{r}^2+r^2 \dot{\varphi}^2 \right)-U\left( r \right)
+$$
+
+$\varphi$ 是循环坐标，$L$ 不显含时间，有两个运动积分，即角动量守恒和机械能守恒：
+
+$$
+\begin{aligned}
+p_{\varphi}=M=m r^2\dot{\varphi}=\operatorname{const} \\
+E=\frac{1}{2}m \left( \dot{r}^2+r^2 \dot{\varphi}^2 \right)+U\left( r \right)=\frac{1}{2}m \dot{r}^2 + \frac{1}{2} \frac{M^2}{m r^2} +U\left( r \right)
+\end{aligned}
+$$
+
+可以得到坐标和时间的关系和轨道方程分别为：
+
+$$
+\begin{aligned}
+t&=\int \frac{\mathrm{d}r}{\sqrt{\frac{2}{m}}\left[ E-U\left( r \right) \right]-\frac{M^2}{m^2 r^2} }+\operatorname{const} \\
+\varphi&=\int \frac{\left( M / r^2 \right)\mathrm{d}r}{\sqrt{2m\left[ E-U\left( r \right) \right]-M^2 / r^2 }}+\operatorname{const}  \\
+&= \int \frac{\left( M / r^2 \right)\mathrm{d}r}{\sqrt{2m\left[ E-U_{\operatorname{eff}}\right] }}+\operatorname{const}
+\end{aligned}
+$$
+
+其中：
+
+$$
+U_{\operatorname{eff}}=U\left( r \right)+\frac{M^2}{2mr^2}
+$$
+
+称为有效势能，而 $M^2 / \left( 2mr^2 \right)$ 称为离心势能。
+
+$\dot{r}=0$ 或者满足条件 $U_{\operatorname{eff}}=E$ 的点是运动轨道的转折点，转折点方程为：
+
+$$
+U\left( r \right)+\frac{M^2}{2mr^2}=E
+$$
+
+根据转折点及质点的运动范围，可以分为有界运动和无界运动。有界运动通常有两个转折点。
+
+对于 $r_{\operatorname{min}}\lt r\lt  r_{\operatorname{max}}$ 这里 $r_{\operatorname{min}},r_{\operatorname{max}}$ 是两个转折点与力心的距离，轨道可以是封闭或开放的。轨道封闭的条件为：
+
+$$
+\Delta=2\int_{r_{\operatorname{min}}}^{r_{\operatorname{max}}}\frac{\left( M^2 / r^2 \right)\mathrm{d}r}{\sqrt{2m\left( E-U\left( r \right) \right)}- \frac{M^2}{r^2}}
+$$
+
+等于 $2\pi$的有理数倍，即 $\displaystyle \varphi = \frac{2\pi p}{q}$，其中 $p$ 和 $q$ 都是整数。仅对势能 $\displaystyle \frac{1}{r}$ 或者 $r^2$ 成正比的两种有心力场，其中有界运动的轨道是封闭的。这通常称为 Bertrand 定理。
+
+质点可以坠落至场中心，即 $r$ 可能趋于 $0$ 的条件是：
+
+$$
+\left[r^2 U\left(  r\right)  \right]_{r\to 0} \lt - \frac{M^2}{2m}
+$$
+
 ### 开普勒问题
+
+对于平方反比的引力场，有：
+
+$$
+U= \frac{\alpha}{r}
+$$
+
+其中 $\alpha\gt 0$，相应的轨道方程是圆锥曲线方程，即：
+
+$$
+r=\frac{p}{1+e \cos \varphi}
+$$
+
+选取极轴通过轨道的近心点，其中参数：
+
+$$
+\begin{aligned}
+p&=\frac{M^2}{m \alpha} \\
+e&=\sqrt{1+\frac{2E M^2}{m \alpha^2}}
+\end{aligned}
+$$
+
+$p$ 和 $e$ 分别为半正焦弦和离心率.
+
+1. 当 $E \lt 0$ 时 $e\lt 1$，轨道为椭圆，运动有界. 椭的长半轴和短半轴分别为：
+  
+$$
+\begin{aligned}
+a &= \frac{p}{1-e^2}=\frac{\alpha}{2 \left| E \right| }\\b &= \frac{p}{\sqrt{1-e^2}}=\frac{M}{\sqrt{2m \left| E \right| }}
+\end{aligned}
+$$
+
+远动周期 $T$ 与轨道参数和其他参数的关系为：
+
+$$
+T=2 \pi a^{\frac{3}{2}}\sqrt{\frac{m}{\alpha}}=\pi\alpha\sqrt{\frac{m}{2\left|E \right|^3}}
+$$
+
+2. 当 $E\gt 0$ 时，离心率 $e\gt 1$，轨道式绕过场中心（内焦点）的双曲线，这是无解运动. 近心点到场中心的距离为：
+
+$$
+r_{\operatorname{min}}=\frac{p}{1+c}=a\left( e-1 \right)
+$$
+
+其中：
+
+$$
+a=\frac{p}{e^2-1}= \frac{\alpha}{2E}
+$$
+
+是双曲线的「半轴」.
+
+当 $E=0$ 时，$e = 1$，轨道是抛物线，运动也是无界的. 近心点到中心的距离为：
+
+$$
+r_{\operatorname{min}}=\frac{p}{2}
+$$
+
+质点从无穷远处静止开始运动，就是这种情况。
+
+对于平方反比斥力场，有：
+
+$$
+U=\frac{\alpha}{r}, \left( \alpha >0 \right)
+$$
+
+运动总是无界的，轨道式双曲线：
+
+$$
+r=\frac{p}{-1+e \cos \varphi}
+$$
+
+其中公式 $p$ 和 $e$ 和前面一样，近心点距离为：
+
+$$
+r_{\operatorname{min}}=\frac{p}{e-1}=a\left( e+1 \right)
+$$
+
+对于有心力场：
+
+$$
+U=\frac{\alpha}{r}, \left( \alpha\text{ 的符号任意} \right)
+$$
+
+Runge-Lenz 矢量式一个特有的运动积分, 通常称为 Runge-Lenz 矢量：
+
+$$
+\boldsymbol{v}\times \boldsymbol{M}+\frac{\alpha \boldsymbol{r}}{r}=\operatorname{const}
+$$
+
+其方向沿着长半轴从焦点指向近心点，大小为 $\alpha e$.
