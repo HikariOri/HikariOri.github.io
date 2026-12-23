@@ -18,19 +18,19 @@ jobs:
 
     steps:
       - name: Checkout blog
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: blog
 
       - name: Checkout Texel engine & CLI
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: HikariOri/Texel
           ref: main
           path: texel
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -45,7 +45,7 @@ jobs:
         run: rustup toolchain install "${{ steps.rust_toolchain.outputs.channel }}" --profile minimal
 
       - name: Cache Rust build artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -77,7 +77,7 @@ jobs:
           touch blog/dist/.nojekyll
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: blog/dist
 
@@ -94,4 +94,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
