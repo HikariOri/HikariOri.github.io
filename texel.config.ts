@@ -48,8 +48,8 @@ export default defineConfig({
     },
   },
   math: {
-    renderer: 'mathjax',
-    strict: true,
+    renderer: 'katex',
+    strict: false,
     macros: {
       NN: '\\mathbb{N}',
       ZZ: '\\mathbb{Z}',
