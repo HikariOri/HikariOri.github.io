@@ -17,20 +17,16 @@ title: "矩阵乘积、矩阵方程与数值线性代数"
 
 ::: theorem {#thm-ma-schur-prod title="Schur 乘积定理"}
 若 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 均为埃尔米特半正定矩阵（$\mathbf{A} \succeq \mathbf{0},\; \mathbf{B} \succeq \mathbf{0}$），则其 Hadamard 积亦半正定：
-  
-    
 
 $$
 \mathbf{A} \circ \mathbf{B} \succeq \mathbf{0}.
 $$ {#eq-ma-schur-prod}
 
-  
   若进一步 $\mathbf{A} \succ \mathbf{0}$ 且 $\mathbf{B}$ 的所有对角元严格为正，则 $\mathbf{A} \circ \mathbf{B} \succ \mathbf{0}$。
 :::
 
 ::: proof
 由半正定矩阵的谱分解，可写出 $\mathbf{A} = \sum_{p=1}^{r} \mathbf{u}_p\mathbf{u}_p^{\mathrm{H}}$ 与 $\mathbf{B} = \sum_{q=1}^{s} \mathbf{v}_q\mathbf{v}_q^{\mathrm{H}}$。对任意向量 $\mathbf{x} \in \CC^n$，直接展开二次型得
-  
 
 $$
 \mathbf{x}^{\mathrm{H}}\left(\mathbf{A} \circ \mathbf{B}\right)\mathbf{x}
@@ -55,10 +51,8 @@ $$ {numbered=false}
 
 ::: proposition {#prop-ma-kronecker title="Kronecker 积、Kronecker 和与向量化恒等式"}
 在各矩阵维数相容的前提下，成立：
-  
 
 **(1)** 混合乘积律与共轭转置、求逆律：
-    
 
 $$
 \left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{C} \otimes \mathbf{D}\right) = \left(\mathbf{A}\mathbf{C}\right) \otimes \left(\mathbf{B}\mathbf{D}\right), \qquad
@@ -69,8 +63,6 @@ $$ {numbered=false}
 **(2)** 秩、行列式与谱：$\rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right)$；若 $\mathbf{A} \in \CC^{n \times n}$、$\mathbf{B} \in \CC^{m \times m}$，则 $\det\left(\mathbf{A} \otimes \mathbf{B}\right) = \det\left(\mathbf{A}\right)^m \det\left(\mathbf{B}\right)^n$，且 $\mathbf{A} \otimes \mathbf{B}$ 的全部 $mn$ 个特征值为 $\lambda_i\left(\mathbf{A}\right)\lambda_j\left(\mathbf{B}\right)$（$1 \leq i \leq n,\; 1 \leq j \leq m$）。
 
 **(3)** 向量化基本恒等式：
-    
-      
 
 $$
 \vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right).
@@ -109,18 +101,14 @@ $$ {#eq-ma-sylvester-cond}
 
 ::: theorem {#thm-ma-lyapunov title="连续与离散时间 Lyapunov 稳定性定理"}
 **(1)** （连续时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 为 Hurwitz 稳定矩阵（即系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定），当且仅当对任意对称正定矩阵 $\mathbf{Q} \succ \mathbf{0}$，连续时间 Lyapunov 方程
-    
-      
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} = -\mathbf{Q}
 $$ {#eq-ma-lyap-cont}
 
-    
     存在唯一的对称正定解 $\mathbf{P} \succ \mathbf{0}$。此时该解具有显式积分表示 $\mathbf{P} = \int_{0}^{\infty} \mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\dif t$。
 
 **(2)** （离散时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 满足 $\rho\left(\mathbf{A}\right) < 1$（即离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定），当且仅当对任意 $\mathbf{Q} \succ \mathbf{0}$，离散时间 Lyapunov 方程（Stein 方程）
-    
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P}\mathbf{A} - \mathbf{P} = -\mathbf{Q}
@@ -131,7 +119,6 @@ $$ {#eq-ma-lyap-disc}
 
 ::: proof
 以连续时间情形为例。若 $\mathbf{A}$ 为 Hurwitz 矩阵，则对一切 $i, j$ 有 $\operatorname{Re}\left(\lambda_i + \lambda_j\right) < 0$，故解唯一且积分 $\mathbf{P} = \int_{0}^{\infty}\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\dif t$ 绝对收敛；显然 $\mathbf{P} = \mathbf{P}^{\mathsf{T}} \succ \mathbf{0}$，且直接求导积分得
-  
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A}
@@ -143,8 +130,6 @@ $$ {numbered=false}
 :::
 
 对于受控线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}$，最小化无限时域二次代价泛函 $J = \int_{0}^{\infty}\left(\mathbf{x}^{\mathsf{T}}\mathbf{Q}\mathbf{x} + \mathbf{u}^{\mathsf{T}}\mathbf{R}\mathbf{u}\right)\dif t$（$\mathbf{Q} \succeq \mathbf{0},\; \mathbf{R} \succ \mathbf{0}$）的线性二次型调节器（LQR）问题，归结为非线性矩阵二次方程——连续时间代数 Riccati 方程（Algebraic Riccati Equation，ARE）：
-
-  
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} - \mathbf{P}\mathbf{B}\mathbf{R}^{-1}\mathbf{B}^{\mathsf{T}}\mathbf{P} + \mathbf{Q} = \mathbf{0}.
@@ -206,8 +191,6 @@ $$ {numbered=false}
 通过在低维子空间 $\mathcal{K}_k\left(\mathbf{A}, \mathbf{r}_0\right)$ 内按不同最优准则投影残差，衍生出一整套高效求解器：针对埃尔米特正定系统的共轭梯度法（CG）、针对埃尔米特不定系统的 MINRES、针对一般非对称系统的 GMRES 与 BiCGSTAB、针对大规模最小二乘的 LSQR，以及面向大型特征值提取的 Lanczos（埃尔米特）与 Arnoldi（一般非对称）算法。
 
 其中共轭梯度法（Conjugate Gradient，CG）将正定方程组 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{A} \succ \mathbf{0}$）等价转化为无约束严格凸二次优化 $\min_{\mathbf{x}} \frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} - \mathbf{b}^{\mathsf{T}}\mathbf{x}$。算法构造一组两两 $\mathbf{A}$-共轭的搜索方向 $\mathbf{p}_i^{\mathsf{T}}\mathbf{A}\mathbf{p}_j = 0$（$i \neq j$）与两两正交的残差向量，在精确算术下至多 $n$ 步必得精确解，且第 $k$ 步在能量范数 $\left\lVert \mathbf{e} \right\rVert_{\mathbf{A}} \coloneqq \sqrt{\mathbf{e}^{\mathsf{T}}\mathbf{A}\mathbf{e}}$ 下满足切比雪夫多项式最优收敛界[@golub-vanloan; @trefethen-bau]：
-
-  
 
 $$
 \left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert_{\mathbf{A}}

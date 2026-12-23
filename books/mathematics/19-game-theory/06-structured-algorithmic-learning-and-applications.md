@@ -44,7 +44,6 @@ $$ {#eq-gt-rosenthal}
 **(1)** 不动点理论：布劳威尔（单值连续）、角谷（集合值上半连续）、巴拿赫（压缩映射迭代唯一性）、塔斯基（完备格单调映射）与绍德尔（无穷维紧算子）不动点定理分别支撑不同空间中的均衡存在性。
 
 **(2)** 变分不等式（Variational Inequality，VI）：对光滑凸成本博弈 $f_i(x_i, x_{-i})$，定义伪梯度算子 $\mathbf{F}(\mathbf{x}) \coloneqq \bigl(\nabla_{x_1} f_1(\mathbf{x}),\, \dots,\, \nabla_{x_n} f_n(\mathbf{x})\bigr)^{\mathsf{T}}$。当可行集 $K = \prod_{i=1}^{n} K_i$ 为闭凸集时，$\mathbf{x}^* \in K$ 为纳什均衡当且仅当满足变分不等式
-  
 
 $$
 \left\langle \mathbf{F}(\mathbf{x}^*), \mathbf{x} - \mathbf{x}^* \right\rangle \geq 0, \qquad \forall \mathbf{x} \in K.
@@ -94,7 +93,6 @@ $$ {#eq-gt-smoothness-poa}
 **·** 最优反应动态与虚拟博弈（Fictitious Play）：前者每轮直接对对手上轮策略作最优反应 $s_i^{t+1} \in \operatorname{BR}_i(s_{-i}^t)$，容易振荡；后者维护对手历史经验频率 $\hat{\sigma}_{-i}^t = \frac{1}{t}\sum_{\tau=1}^{t} \delta_{s_{-i}^\tau}$ 并对其作最优反应，在有限双人零和博弈与势博弈中经验分布收敛至纳什均衡。
 
 **·** 无后悔学习（No-Regret Learning）：定义参与者 $i$ 的外部后悔（External Regret）为
-  
 
 $$
 R_i(T) \coloneqq \max_{a_i \in A_i} \sum_{t=1}^{T} \left[ u_i\left(a_i, a_{-i}^t\right) - u_i\left(a^t\right) \right].
@@ -105,7 +103,6 @@ $$ {#eq-gt-regret}
 **·** 反事实后悔最小化（CFR）：针对大规模不完美信息扩展式博弈（如德州扑克），在每个信息集 $I$ 上维护反事实后悔 $R_i^T(I, a) = \sum_{t=1}^{T} [v_i(\sigma_{I \to a}^t, I) - v_i(\sigma^t, I)]$，并通过后悔匹配 $\sigma_i^{T+1}(I, a) \propto [R_i^T(I, a)]_+$ 更新策略，在有限双人零和完美记忆博弈中平均策略收敛至纳什均衡。
 
 **·** 连续鞍点算法：对 $\min_x \max_y f(x, y)$ 直接执行梯度下降–上升（GDA）在双线性问题 $f(x, y) = xy$ 中会沿圆周向外螺旋发散；外梯度法（Extragradient）引入预测–校正两步：
-  
 
 $$
 \mathbf{z}_{t+1/2} = P_K\left(\mathbf{z}_t - \eta \mathbf{F}(\mathbf{z}_t)\right), \qquad

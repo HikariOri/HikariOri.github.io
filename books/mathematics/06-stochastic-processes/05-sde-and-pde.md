@@ -42,7 +42,6 @@ $$ {#eq-sp-sde-integral}
 
 ::: theorem {#thm-sp-sde-eu title="SDE 强解的存在性与唯一性"}
 设系数 $b, \sigma \colon \left[0, T\right] \times \RR^n \to \RR^n$（或 $\RR^{n \times m}$）为 Borel 可测函数，且存在常数 $L, C > 0$ 使对一切 $t \in \left[0, T\right]$ 及 $x, y \in \RR^n$ 同时满足全局 Lipschitz 条件与线性增长条件：
-  
 
 $$
 \left\lVert b\left(t, x\right) - b\left(t, y\right) \right\rVert + \left\lVert \sigma\left(t, x\right) - \sigma\left(t, y\right) \right\rVert  \leq L \left\lVert x - y \right\rVert,
@@ -80,14 +79,12 @@ $$ {numbered=false}
 
 ::: proposition {#prop-sp-ou-sol title="OU 过程与一般线性 SDE 的显式解"}
 **(1)** Ornstein–Uhlenbeck 方程 $\mathrm{d}X_t = \kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t$（$\kappa > 0$）的唯一强解为
-    
 
 $$
 X_t = \theta + \left(X_0 - \theta\right) \mathrm{e}^{-\kappa t} + \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)}\dif W_s.
 $$ {#eq-sp-ou-explicit}
 
 **(2)** 更一般地，常系数线性 SDE $\mathrm{d}X_t = \left(a X_t + b\right)\dif t + \left(c X_t + d\right)\dif W_t$ 的唯一强解为
-    
 
 $$
 X_t = G_t\left[X_0 + \left(b - c d\right)\int_0^t G_s^{-1}\dif s + d \int_0^t G_s^{-1}\dif W_s\right],
@@ -98,14 +95,12 @@ $$ {#eq-sp-linear-sde-sol}
 
 ::: proof
 首先求解 OU 方程。引入确定性光滑积分因子 $\mathrm{e}^{\kappa t}$，对乘积 $Y_t = \mathrm{e}^{\kappa t} X_t$ 应用随机分部积分（@ref(prop-sp-ito-ibp)，因 $\mathrm{e}^{\kappa t}$ 为确定性光滑函数，二次协变差为零）：
-  
 
 $$
 \mathrm{d}\left(\mathrm{e}^{\kappa t} X_t\right) = \kappa \mathrm{e}^{\kappa t} X_t \dif t + \mathrm{e}^{\kappa t}\left(\kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t\right) = \kappa\theta \mathrm{e}^{\kappa t}\dif t + \sigma \mathrm{e}^{\kappa t}\dif W_t.
 $$ {numbered=false}
 
   两端从 $0$ 到 $t$ 积分：
-  
 
 $$
 \mathrm{e}^{\kappa t} X_t - X_0 = \theta\left(\mathrm{e}^{\kappa t} - 1\right) + \sigma \int_0^t \mathrm{e}^{\kappa s}\dif W_s.
@@ -114,14 +109,12 @@ $$ {numbered=false}
   两边同乘 $\mathrm{e}^{-\kappa t}$ 并整理即得 @ref(eq-sp-ou-explicit)。
 
   其次推导一般线性方程 @ref(eq-sp-linear-sde-sol)。记 $H_t = G_t^{-1} = \exp\left(\left(\tfrac{1}{2} c^2 - a\right) t - c W_t\right)$，应用一维 Itô 公式（@ref(thm-sp-ito)）于 $H_t$，注意到二阶修正项为 $\frac{1}{2}\left(-c\right)^2 H_t \dif t = \frac{1}{2} c^2 H_t \dif t$，故
-  
 
 $$
 \mathrm{d}H_t = \left(\frac{1}{2} c^2 - a + \frac{1}{2} c^2\right) H_t \dif t - c H_t \dif W_t = \left(c^2 - a\right) H_t \dif t - c H_t \dif W_t.
 $$ {numbered=false}
 
   再对乘积 $H_t X_t$ 应用随机分部积分 @ref(eq-sp-ito-ibp)，其中二次协变差为 $\mathrm{d}\left[H, X\right]_t = \left(-c H_t\right)\left(c X_t + d\right)\dif t = \left(-c^2 H_t X_t - c d H_t\right)\dif t$。合并所有漂移项与扩散项：
-  
 
 $$
 \begin{aligned}
@@ -193,21 +186,18 @@ $$ {#eq-sp-milstein}
 
 ::: definition {#def-sp-generator title="转移半群与无穷小生成元"}
 设时间齐次马尔可夫扩散过程 $\mathbf{X}_t \in \RR^n$ 满足自治 SDE $\mathrm{d}\mathbf{X}_t = \mathbf{b}\left(\mathbf{X}_t\right)\dif t + \boldsymbol{\Sigma}\left(\mathbf{X}_t\right)\dif \mathbf{W}_t$，定义其转移半群为 $P_t f\left(\mathbf{x}\right) = \EE_{\mathbf{x}}\left[f\left(\mathbf{X}_t\right)\right] = \mathbb{E}\left[f\left(\mathbf{X}_t\right) \mid \mathbf{X}_0 = \mathbf{x}\right]$。无穷小生成元（Infinitesimal Generator）$\mathcal{L}$ 定义为右导数极限
-  
 
 $$
 \left(\mathcal{L} f\right)\left(\mathbf{x}\right) = \lim_{h \downarrow 0} \frac{P_h f\left(\mathbf{x}\right) - f\left(\mathbf{x}\right)}{h}.
 $$ {numbered=false}
 
   记扩散协方差矩阵 $\mathbf{A}\left(\mathbf{x}\right) = \boldsymbol{\Sigma}\left(\mathbf{x}\right)\boldsymbol{\Sigma}\left(\mathbf{x}\right)^{\mathsf{T}}$，则对紧支光滑函数 $f \in C_{\mathrm{c}}^2\left(\RR^n\right)$，由多维 Itô 公式可得二阶椭圆型微分算子表示：
-  
 
 $$
 \left(\mathcal{L} f\right)\left(\mathbf{x}\right) = \mathbf{b}\left(\mathbf{x}\right)^{\mathsf{T}} \nabla f\left(\mathbf{x}\right) + \frac{1}{2}\tr\left(\mathbf{A}\left(\mathbf{x}\right)\nabla^2 f\left(\mathbf{x}\right)\right).
 $$ {#eq-sp-generator-nd}
 
   特别地，对一维扩散 $\mathrm{d}X_t = b\left(X_t\right)\dif t + \sigma\left(X_t\right)\dif W_t$，生成元为
-  
 
 $$
 \left(\mathcal{L} f\right)\left(x\right) = b\left(x\right) f'\left(x\right) + \frac{1}{2}\sigma^2\left(x\right) f''\left(x\right).
@@ -218,7 +208,6 @@ $$ {#eq-sp-generator-1d}
 
 ::: theorem {#thm-sp-dynkin title="Dynkin 公式"}
 设 $\mathbf{X}_t$ 为由 @ref(eq-sp-sde)定义的自治扩散过程，生成元为 $\mathcal{L}$，$f \in C_{\mathrm{c}}^2\left(\RR^n\right)$（或 $f \in C^2\left(\RR^n\right)$ 且满足相应平方可积增长条件），$\tau$ 为满足 $\EE_{\mathbf{x}}\left[\tau\right] < +\infty$ 的停时。则
-  
 
 $$
 \EE_{\mathbf{x}}\left[f\left(\mathbf{X}_\tau\right)\right] = f\left(\mathbf{x}\right) + \EE_{\mathbf{x}}\left[\int_0^\tau \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s\right].
@@ -229,14 +218,12 @@ $$ {#eq-sp-dynkin}
 
 ::: proof
 对 $f\left(\mathbf{X}_t\right)$ 应用多维 Itô 公式（@ref(thm-sp-ito-multidim)），注意到 $f$ 不显式依赖时间且漂移项恰为 $\left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)$，得
-  
 
 $$
 f\left(\mathbf{X}_t\right) = f\left(\mathbf{x}\right) + \int_0^t \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s + \int_0^t \nabla f\left(\mathbf{X}_s\right)^{\mathsf{T}} \boldsymbol{\Sigma}\left(\mathbf{X}_s\right)\dif \mathbf{W}_s.
 $$ {numbered=false}
 
   当 $f \in C_{\mathrm{c}}^2\left(\RR^n\right)$ 时，梯度 $\nabla f$ 与系数在紧支集上有界，故随机积分 $M_t = \int_0^t \nabla f\left(\mathbf{X}_s\right)^{\mathsf{T}} \boldsymbol{\Sigma}\left(\mathbf{X}_s\right)\dif \mathbf{W}_s$ 在任意有限区间 $\left[0, n\right]$ 上为平方可积鞅（@ref(thm-sp-ito-integral)）。对有界停时 $\tau \wedge n$ 应用可选停止定理（@ref(thm-sp-ost)）知 $\EE_{\mathbf{x}}\left[M_{\tau \wedge n}\right] = 0$，从而
-  
 
 $$
 \EE_{\mathbf{x}}\left[f\left(\mathbf{X}_{\tau \wedge n}\right)\right] = f\left(\mathbf{x}\right) + \EE_{\mathbf{x}}\left[\int_0^{\tau \wedge n} \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s\right].
@@ -253,7 +240,6 @@ Dynkin 公式描述了测试函数期望的演化；若将期望改写为关于�
 
 ::: theorem {#thm-sp-fokker-planck title="Kolmogorov 前向方程（Fokker–Planck 方程）"}
 设一维扩散过程满足 $\mathrm{d}X_t = b\left(t, X_t\right)\dif t + \sigma\left(t, X_t\right)\dif W_t$，且 $X_t$ 具有充分光滑的概率密度函数 $p\left(t, x\right)$（在无穷远处及其导数充分快衰减至零）。则 $p\left(t, x\right)$ 满足 Fokker–Planck 偏微分方程：
-  
 
 $$
 \frac{\partial p}{\partial t}\left(t, x\right) = -\frac{\partial }{\partial x}\left(b\left(t, x\right) p\left(t, x\right)\right) + \frac{1}{2}\frac{\partial^{2} }{\partial x^{2}}\left(\sigma^2\left(t, x\right) p\left(t, x\right)\right) = \left(\mathcal{L}_t^* p\right)\left(t, x\right),
@@ -264,21 +250,18 @@ $$ {#eq-sp-fokker-planck}
 
 ::: proof
 任取紧支光滑测试函数 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR\right)$。由期望的定义与 Dynkin 公式（对时变系数形式同样成立），有
-  
 
 $$
 \int_\RR \varphi\left(x\right) p\left(t, x\right)\dif x = \mathbb{E}\left[\varphi\left(X_t\right)\right] = \mathbb{E}\left[\varphi\left(X_0\right)\right] + \int_0^t \mathbb{E}\left[\left(\mathcal{L}_s \varphi\right)\left(X_s\right)\right]\dif s.
 $$ {numbered=false}
 
   两端对 $t$ 求导，在积分号下求导并将右端期望写成密度积分：
-  
 
 $$
 \int_\RR \varphi\left(x\right) \frac{\partial p}{\partial t}\left(t, x\right)\dif x = \int_\RR \left(b\left(t, x\right)\varphi'\left(x\right) + \frac{1}{2}\sigma^2\left(t, x\right)\varphi''\left(x\right)\right) p\left(t, x\right)\dif x.
 $$ {numbered=false}
 
   由于 $\varphi$ 具有紧支集，边界项在 $\pm\infty$ 处严格为零。对右端第一项施一次分部积分，对第二项连续施两次分部积分：
-  
 
 $$
 \begin{aligned}
@@ -288,7 +271,6 @@ $$
 $$ {numbered=false}
 
   移项合并得
-  
 
 $$
 \int_\RR \varphi\left(x\right)\left[\frac{\partial p}{\partial t} + \frac{\partial }{\partial x}\left(b p\right) - \frac{1}{2}\frac{\partial^{2} }{\partial x^{2}}\left(\sigma^2 p\right)\right]\dif x = 0.
@@ -303,7 +285,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-sp-kolmogorov-backward title="Kolmogorov 后向方程"}
 设 $\mathrm{d}X_s = b\left(s, X_s\right)\dif s + \sigma\left(s, X_s\right)\dif W_s$，给定终端函数 $g$，定义条件期望值函数 $u\left(t, x\right) = \EE_{t, x}\left[g\left(X_T\right)\right] = \mathbb{E}\left[g\left(X_T\right) \mid X_t = x\right]$（$0 \leq t \leq T$）。在适当正则性与增长条件下，$u\left(t, x\right)$ 满足终端值偏微分方程：
-  
 
 $$
 \frac{\partial u}{\partial t}\left(t, x\right) + \left(\mathcal{L}_t u\right)\left(t, x\right) = 0, \qquad u\left(T, x\right) = g\left(x\right).
@@ -327,15 +308,12 @@ Kolmogorov 前向方程与后向方程的对偶结构清晰总结于@ref(tab-sp-
 
 ::: theorem {#thm-sp-feynman-kac title="Feynman–Kac 公式"}
 设扩散过程在 $\left[t, T\right]$ 上满足 $\mathrm{d}X_s = b\left(s, X_s\right)\dif s + \sigma\left(s, X_s\right)\dif W_s$（初值 $X_t = x$），时变生成元为 $\mathcal{L}_s u = b\left(s, x\right) u_x + \frac{1}{2}\sigma^2\left(s, x\right) u_{xx}$。假设函数 $u \in C^{1, 2}\left(\left[0, T\right] \times \RR\right)$ 满足带贴现项 $c\left(t, x\right)$（下有界）与源项 $f\left(t, x\right)$ 的线性抛物型终端值 PDE：
-  
 
 $$
 \frac{\partial u}{\partial t}\left(t, x\right) + \left(\mathcal{L}_t u\right)\left(t, x\right) - c\left(t, x\right) u\left(t, x\right) + f\left(t, x\right) = 0, \qquad u\left(T, x\right) = g\left(x\right).
 $$ {#eq-sp-fk-pde}
 
   若 $\EE_{t, x}\left[\int_t^T \mathrm{e}^{-2\int_t^s c\left(v, X_v\right)\dif v}\,\sigma^2\left(s, X_s\right)\,u_x^2\left(s, X_s\right)\dif s\right] < +\infty$，则 $u\left(t, x\right)$ 具有如下概率期望表示：
-  
-    
 
 $$
 u\left(t, x\right) = \EE_{t, x}\left[\mathrm{e}^{-\int_t^T c\left(v, X_v\right)\dif v} g\left(X_T\right) + \int_t^T \mathrm{e}^{-\int_t^s c\left(v, X_v\right)\dif v} f\left(s, X_s\right)\dif s\right].
@@ -344,14 +322,12 @@ $$ {#eq-sp-feynman-kac}
 
 ::: proof
 固定起点 $\left(t, x\right)$，对 $s \in \left[t, T\right]$ 定义贴现因子过程 $D_s = \exp\left(-\int_t^s c\left(v, X_v\right)\dif v\right)$。由于 $D_s$ 关于时间 $s$ 连续可微且满足 $\mathrm{d}D_s = -c\left(s, X_s\right) D_s \dif s$（有限变差过程，二次协变差为零），考虑辅助过程
-  
 
 $$
 Y_s = D_s u\left(s, X_s\right) + \int_t^s D_r f\left(r, X_r\right)\dif r, \qquad t \leq s \leq T.
 $$ {numbered=false}
 
   显然 $Y_t = u\left(t, x\right)$，且终端值恰为 $Y_T = D_T g\left(X_T\right) + \int_t^T D_r f\left(r, X_r\right)\dif r$。对 $Y_s$ 施用随机分部积分（@ref(prop-sp-ito-ibp)）与一维 Itô 公式（@ref(thm-sp-ito)）：
-  
 
 $$
 \begin{aligned}
@@ -364,7 +340,6 @@ $$
 $$ {numbered=false}
 
   依据偏微分方程 @ref(eq-sp-fk-pde)，上式方括号内的漂移系数在所有 $\left(s, X_s\right)$ 处恒为零，因此
-  
 
 $$
 Y_T - Y_t = \int_t^T D_s \sigma\left(s, X_s\right) u_x\left(s, X_s\right)\dif W_s.

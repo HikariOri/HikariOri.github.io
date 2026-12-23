@@ -15,7 +15,6 @@ title: "测度论基础、滤过与鞅理论"
 
 ::: definition {#def-sp-prob-space title="可测函数与勒贝格期望"}
 设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$\mathcal{B}\left(\RR\right)$ 为实轴上的博雷尔 $\sigma$-代数（@ref(def-sets-borel)）。映射 $X \colon \Omega \to \RR$ 称为随机变量，若对任意 $B \in \mathcal{B}\left(\RR\right)$ 均有原像 $X^{-1}\left(B\right) = \left\{\omega \in \Omega \mid X\left(\omega\right) \in B\right\} \in \mathcal{F}$。对非负简单随机变量 $X = \sum_{i = 1}^n a_i \mathbf{1}_{A_i}$（$a_i \geq 0, A_i \in \mathcal{F}$），定义其勒贝格积分为 $\int_\Omega X \dif \PP = \sum_{i = 1}^n a_i \PP\left(A_i\right)$；一般非负可测函数的积分通过单调递增简单函数逼近的上确界定义，对满足 $\int_\Omega \left\lvert X \right\rvert \dif \PP < +\infty$ 的可积随机变量 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，其数学期望定义为
-  
 
 $$
 \mathbb{E}\left[X\right] = \int_\Omega X\left(\omega\right)\dif \PP\left(\omega\right) = \int_\Omega X^+ \dif \PP - \int_\Omega X^- \dif \PP.
@@ -41,12 +40,10 @@ $$ {#eq-sp-expect-lebesgue}
 
 ::: definition {#def-sp-cond-exp title="条件期望"}
 设 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数。随机变量 $Y$ 称为 $X$ 关于 $\mathcal{G}$ 的条件期望（Conditional Expectation），记作 $Y = \mathbb{E}\left[X \mid \mathcal{G}\right]$，若满足：
-  
 
 **(1)** $Y$ 是 $\mathcal{G}$-可测且可积的；
 
 **(2)** 对任意事件 $A \in \mathcal{G}$，满足局部积分一致条件：
-    
 
 $$
 \int_A Y \dif \PP = \int_A X \dif \PP, \qquad \text{即 } \mathbb{E}\left[\mathbf{1}_{A} Y\right] = \mathbb{E}\left[\mathbf{1}_{A} X\right].
@@ -70,7 +67,6 @@ $$ {#eq-sp-cond-exp}
 
 ::: proposition {#prop-sp-cond-exp-l2 title="条件期望的 L2 正交投影性质"}
 设 $X \in L^2\left(\Omega, \mathcal{F}, \PP\right)$，记 $Y^* = \mathbb{E}\left[X \mid \mathcal{G}\right]$。则 $Y^* \in L^2\left(\Omega, \mathcal{G}, \PP\right)$，且对任意 $Y \in L^2\left(\Omega, \mathcal{G}, \PP\right)$ 成立勾股分解
-  
 
 $$
 \mathbb{E}\left[\left(X - Y\right)^2\right] = \mathbb{E}\left[\left(X - Y^*\right)^2\right] + \mathbb{E}\left[\left(Y^* - Y\right)^2\right].
@@ -81,7 +77,6 @@ $$ {#eq-sp-cond-exp-pythagoras}
 
 ::: proof
 由条件 Jensen 不等式，$\left(Y^*\right)^2 = \left(\mathbb{E}\left[X \mid \mathcal{G}\right]\right)^2 \leq \mathbb{E}\left[X^2 \mid \mathcal{G}\right]$，两端取期望得 $\mathbb{E}\left[\left(Y^*\right)^2\right] \leq \mathbb{E}\left[X^2\right] < +\infty$，故 $Y^* \in L^2\left(\Omega, \mathcal{G}, \PP\right)$。对任意 $Y \in L^2\left(\Omega, \mathcal{G}, \PP\right)$，令 $Z = Y^* - Y \in L^2\left(\Omega, \mathcal{G}, \PP\right)$，则由已知因子提出性质与全期望公式：
-  
 
 $$
 \mathbb{E}\left[\left(X - Y^*\right) Z\right] = \mathbb{E}\left[\mathbb{E}\left[\left(X - Y^*\right) Z \mid \mathcal{G}\right]\right] = \mathbb{E}\left[Z\,\mathbb{E}\left[X - Y^* \mid \mathcal{G}\right]\right] = \mathbb{E}\left[Z \cdot 0\right] = 0.
@@ -113,7 +108,6 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-filtration title="滤过与滤过概率空间"}
 设概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 给定。若一族子 $\sigma$-代数 $\left\{\mathcal{F}_t \mid t \geq 0\right\}$（满足 $\mathcal{F}_t \subseteq \mathcal{F}$）关于时间单调递增，即对任意 $0 \leq s \leq t$ 有
-  
 
 $$
 \mathcal{F}_s \subseteq \mathcal{F}_t,
@@ -139,14 +133,12 @@ $$ {#eq-sp-filtration}
 
 ::: definition {#def-sp-martingale title="鞅、下鞅与上鞅"}
 设 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 为滤过概率空间。实值过程 $\left\{M_t \mid t \geq 0\right\}$ 称为关于滤过 $\mathbb{F}$ 的鞅（Martingale），若同时满足：
-  
 
 **(1)** 适应性：对一切 $t \geq 0$，$M_t$ 为 $\mathcal{F}_t$-可测；
 
 **(2)** 可积性：对一切 $t \geq 0$，$\mathbb{E}\left[\left\lvert M_t \right\rvert\right] < +\infty$；
 
 **(3)** 鞅性质：对任意 $0 \leq s \leq t$，几乎必然成立
-    
 
 $$
 \mathbb{E}\left[M_t \mid \mathcal{F}_s\right] = M_s.
@@ -159,7 +151,6 @@ $$ {#eq-sp-martingale}
 
 ::: proposition {#prop-sp-bm-martingales title="标准布朗运动的三大基本鞅"}
 设 $W_t$ 为标准布朗运动，$\mathcal{F}_t = \sigma\left(W_u : 0 \leq u \leq t\right)$ 为其自然滤过，常数 $\theta \in \RR$。则以下三个过程均是关于 $\left\{\mathcal{F}_t \mid t \geq 0\right\}$ 的连续鞅：
-  
 
 $$
 M_t^{(1)} = W_t, \qquad M_t^{(2)} = W_t^2 - t, \qquad M_t^{(3)} = \exp\left(\theta W_t - \frac{1}{2}\theta^2 t\right).
@@ -168,12 +159,10 @@ $$ {#eq-sp-bm-martingales}
 
 ::: proof
 三个过程显然均适应于 $\mathcal{F}_t$，且因 $W_t \sim \mathcal{N}\left(0, t\right)$ 具有任意阶矩与有限指数矩，可积性均满足。固定 $0 \leq s \leq t$，记增量 $\Delta W = W_t - W_s$。由@ref(def-sp-brownian) 的独立增量性，$\Delta W$ 与 $\mathcal{F}_s$ 相互独立且服从 $\mathcal{N}\left(0, t - s\right)$，从而 $\mathbb{E}\left[\Delta W \mid \mathcal{F}_s\right] = 0$，$\mathbb{E}\left[\left(\Delta W\right)^2 \mid \mathcal{F}_s\right] = t - s$，以及 $\mathbb{E}\left[\mathrm{e}^{\theta \Delta W} \mid \mathcal{F}_s\right] = \mathrm{e}^{\frac{1}{2}\theta^2 \left(t - s\right)}$。依次验证：
-  
 
 **(1)** $\mathbb{E}\left[W_t \mid \mathcal{F}_s\right] = \mathbb{E}\left[W_s + \Delta W \mid \mathcal{F}_s\right] = W_s + 0 = W_s$；
 
 **(2)** 利用 $W_s$ 为 $\mathcal{F}_s$-可测并展开平方：
-    
 
 $$
 \begin{aligned}
@@ -185,7 +174,6 @@ $$
 $$ {numbered=false}
 
 **(3)** 提出 $\mathcal{F}_s$-可测因子 $M_s^{(3)}$：
-    
 
 $$
 \mathbb{E}\left[M_t^{(3)} \mid \mathcal{F}_s\right] = M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)}\,\mathbb{E}\left[\mathrm{e}^{\theta \Delta W} \mid \mathcal{F}_s\right] = M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)} \mathrm{e}^{\frac{1}{2}\theta^2\left(t - s\right)} = M_s^{(3)}.
@@ -222,14 +210,12 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-stopping-time title="停时与停时 sigma-代数"}
 设 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 为滤过概率空间。随机时间 $\tau \colon \Omega \to \left[0, +\infty\right]$ 称为关于滤过 $\mathbb{F}$ 的停时（Stopping Time），若对任意确定时刻 $t \geq 0$ 均有
-  
 
 $$
 \left\{\tau \leq t\right\} \in \mathcal{F}_t.
 $$ {#eq-sp-stopping-time}
 
   与停时 $\tau$ 关联的截至 $\tau$ 时刻的全部信息由停时 $\sigma$-代数刻画：
-  
 
 $$
 \mathcal{F}_\tau = \left\{A \in \mathcal{F} \mid \forall t \geq 0,\; A \cap \left\{\tau \leq t\right\} \in \mathcal{F}_t\right\}.
@@ -244,14 +230,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-sp-ost title="可选停止定理（有界停时情形）"}
 **(1)** 设 $\left(M_n\right)_{n \geq 0}$ 为离散时间 $\mathbb{F}$-鞅，$\sigma \leq \tau \leq N$ 为有界停时（$N \in \NN$ 为确定常数），则 $M_\sigma, M_\tau \in L^1$ 且几乎必然成立
-    
 
 $$
 \mathbb{E}\left[M_\tau \mid \mathcal{F}_\sigma\right] = M_\sigma, \qquad \text{特别地 } \mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right].
 $$ {#eq-sp-ost-discrete}
 
 **(2)** 设 $\left\{M_t \mid t \geq 0\right\}$ 为连续时间右连续 $\mathbb{F}$-鞅，$\tau \leq T$ 为有界停时（$T < +\infty$ 为确定常数），则 $M_\tau \in L^1$ 且
-    
 
 $$
 \mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right].
@@ -260,14 +244,12 @@ $$ {#eq-sp-ost-cont}
 
 ::: proof
 首先证明离散情形。因 $\tau \leq N$，有 $\left\lvert M_\tau \right\rvert \leq \sum_{k = 0}^N \left\lvert M_k \right\rvert \in L^1$，故 $M_\tau \in L^1$，同理 $M_\sigma \in L^1$。对任意 $A \in \mathcal{F}_\sigma$，将 $M_\tau - M_\sigma$ 改写为示性函数加权的伸缩和：
-  
 
 $$
 M_\tau - M_\sigma = \sum_{k = 1}^N \left(M_k - M_{k - 1}\right)\mathbf{1}_{\left\{\sigma < k \leq \tau\right\}}.
 $$ {numbered=false}
 
   考察事件 $A_k = A \cap \left\{\sigma \leq k - 1\right\} \cap \left\{\tau \leq k - 1\right\}^{\mathrm{c}}$。一方面，因 $A \in \mathcal{F}_\sigma$，由停时 $\sigma$-代数定义知 $A \cap \left\{\sigma \leq k - 1\right\} \in \mathcal{F}_{k - 1}$；另一方面，因 $\tau$ 为停时，有 $\left\{\tau \leq k - 1\right\} \in \mathcal{F}_{k - 1}$，其补集亦属于 $\mathcal{F}_{k - 1}$。因此 $A_k \in \mathcal{F}_{k - 1}$。注意到 $\mathbf{1}_{A}\mathbf{1}_{\left\{\sigma < k \leq \tau\right\}} = \mathbf{1}_{A_k}$，对每一项应用条件期望与鞅性质 @ref(eq-sp-martingale)：
-  
 
 $$
 \mathbb{E}\left[\mathbf{1}_{A_k}\left(M_k - M_{k - 1}\right)\right] = \mathbb{E}\left[\mathbf{1}_{A_k}\,\mathbb{E}\left[M_k - M_{k - 1} \mid \mathcal{F}_{k - 1}\right]\right] = 0.
@@ -276,14 +258,12 @@ $$ {numbered=false}
   对 $k = 1, \dots, N$ 求和得 $\int_A \left(M_\tau - M_\sigma\right)\dif \PP = 0$。因 $M_\sigma$ 为 $\mathcal{F}_\sigma$-可测且 $A \in \mathcal{F}_\sigma$ 任意，由条件期望@ref(def-sp-cond-exp) 即得 $\mathbb{E}\left[M_\tau \mid \mathcal{F}_\sigma\right] = M_\sigma$。取 $\sigma \equiv 0$ 并两端取期望即得 $\mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right]$。
 
   现证连续时间右连续鞅情形。对每个正整数 $n$，将有界停时 $\tau \leq T$ 向上离散化至二进网格：
-  
 
 $$
 \tau_n = \frac{k}{2^n} T \quad \text{当 } \frac{k - 1}{2^n} T \leq \tau < \frac{k}{2^n} T \;\; \left(k = 1, \dots, 2^n\right), \qquad \tau_n = T \quad \text{当 } \tau = T.
 $$ {numbered=false}
 
   易检验对每个网格点 $t_{n, k} = k 2^{-n} T$ 有 $\left\{\tau_n \leq t_{n, k}\right\} = \left\{\tau < t_{n, k}\right\} = \bigcup_{m = 1}^\infty \left\{\tau \leq t_{n, k} - 1 / m\right\} \in \mathcal{F}_{t_{n, k}}$，故 $\tau_n$ 为取值于有限网格 $\left\{k 2^{-n} T\right\}_{k = 0}^{2^n}$ 的离散停时，且满足 $\tau_n \downarrow \tau$（逐点递减收敛于 $\tau$）。由已证的离散时间可选停止定理，对每个 $n$ 均有
-  
 
 $$
 M_{\tau_n} = \mathbb{E}\left[M_T \mid \mathcal{F}_{\tau_n}\right] \quad \text{a.s.}, \qquad \mathbb{E}\left[M_{\tau_n}\right] = \mathbb{E}\left[M_0\right].
@@ -296,14 +276,12 @@ $$ {numbered=false}
 
 ::: example {#ex-sp-exit-time title="布朗运动的对称区间首出概率与期望退出时间"}
 设 $a, b > 0$，定义布朗运动首次离开开区间 $\left(-a, b\right)$ 的退出时间 $\tau = \inf\left\{t \geq 0 \mid W_t \notin \left(-a, b\right)\right\}$。对有界停时 $\tau \wedge n$，应用@ref(thm-sp-ost) 于鞅 $W_t$ 与 $W_t^2 - t$（@ref(prop-sp-bm-martingales)），分别得
-  
 
 $$
 \mathbb{E}\left[W_{\tau \wedge n}\right] = 0, \qquad \mathbb{E}\left[W_{\tau \wedge n}^2\right] = \mathbb{E}\left[\tau \wedge n\right].
 $$ {numbered=false}
 
   由于对一切 $n$ 均有 $\left\lvert W_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$，右端一致有界，由单调收敛定理立得 $\mathbb{E}\left[\tau\right] = \lim_{n \to \infty} \mathbb{E}\left[\tau \wedge n\right] \leq \max\left(a, b\right)^2 < +\infty$，因而 $\tau < +\infty$ 几乎必然成立。再对 $\left\lvert W_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$ 应用控制收敛定理令 $n \to +\infty$，得 $\mathbb{E}\left[W_\tau\right] = 0$ 与 $\mathbb{E}\left[\tau\right] = \mathbb{E}\left[W_\tau^2\right]$。记 $p = \mathbb{P}\left(W_\tau = b\right)$，则 $b p - a\left(1 - p\right) = 0$，解得首出概率与期望退出时间：
-  
 
 $$
 \mathbb{P}\left(W_\tau = b\right) = \frac{a}{a + b}, \qquad \mathbb{P}\left(W_\tau = -a\right) = \frac{b}{a + b}, \qquad \mathbb{E}\left[\tau\right] = b^2 \frac{a}{a + b} + a^2 \frac{b}{a + b} = a b.
@@ -316,7 +294,6 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-strong-markov title="强马尔可夫性质"}
 设时间齐次马尔可夫过程 $X$ 的转移半群为 $P_t f\left(x\right) = \mathbb{E}\left[f\left(X_t\right) \mid X_0 = x\right]$。若对任意有限 $\mathbb{F}$-停时 $\tau$、任意 $t \geq 0$ 及有界 Borel 可测函数 $f$ 均几乎必然成立
-  
 
 $$
 \mathbb{E}\left[f\left(X_{\tau + t}\right) \mid \mathcal{F}_\tau\right] = \left(P_t f\right)\left(X_\tau\right),
@@ -335,7 +312,6 @@ $$ {#eq-sp-strong-markov}
 
 ::: definition {#def-sp-variation title="全变差、二次变差与二次协变差"}
 **(1)** 路径 $X$ 在 $\left[0, t\right]$ 上的全变差（Total Variation）定义为
-    
 
 $$
 V_t\left(X\right) = \sup_{\Pi} \sum_{i = 0}^{n - 1} \left\lvert X_{t_{i + 1}} - X_{t_i} \right\rvert.
@@ -344,14 +320,12 @@ $$ {numbered=false}
     若对每个有限 $t$ 有 $V_t\left(X\right) < +\infty$，称 $X$ 为有限变差过程（Finite Variation Process）。
 
 **(2)** 过程 $X$ 的二次变差（Quadratic Variation）定义为沿网格直径趋零的划分列在依概率收敛意义下的极限（若存在）：
-    
 
 $$
 \left[X\right]_t = \lim_{\left\lvert \Pi \right\rvert \to 0} \sum_{i = 0}^{n - 1} \left(X_{t_{i + 1}} - X_{t_i}\right)^2.
 $$ {#eq-sp-qv-def}
 
 **(3)** 两过程 $X, Y$ 的二次协变差（Quadratic Covariation）定义为依概率极限
-    
 
 $$
 \left[X, Y\right]_t = \lim_{\left\lvert \Pi \right\rvert \to 0} \sum_{i = 0}^{n - 1} \left(X_{t_{i + 1}} - X_{t_i}\right)\left(Y_{t_{i + 1}} - Y_{t_i}\right).
@@ -362,41 +336,34 @@ $$ {#eq-sp-qcov-def}
 
 ::: theorem {#thm-sp-bm-qv title="标准布朗运动的二次变差定理"}
 设 $W_t$ 为标准布朗运动，对区间 $\left[0, t\right]$ 的任意划分 $\Pi = \left\{0 = t_0 < t_1 < \dots < t_n = t\right\}$，定义二次变差和
-  
 
 $$
 Q_\Pi\left(W\right) = \sum_{i = 0}^{n - 1} \left(W_{t_{i + 1}} - W_{t_i}\right)^2.
 $$ {numbered=false}
 
   则当网格直径 $\left\lvert \Pi \right\rvert \to 0$ 时，$Q_\Pi\left(W\right)$ 在 $L^2\left(\Omega, \mathcal{F}, \PP\right)$ 中收敛于确定常数 $t$，即
-  
-    
 
 $$
 \lim_{\left\lvert \Pi \right\rvert \to 0} \mathbb{E}\left[\left(Q_\Pi\left(W\right) - t\right)^2\right] = 0, \qquad \text{从而 } \left[W\right]_t = t.
 $$ {#eq-sp-bm-qv}
 
-  
   进一步，若划分列满足 $\sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty$（例如等分或二进加密划分），则 $Q_{\Pi_k}\left(W\right) \to t$ 几乎必然成立，且布朗运动在任意非退化区间 $\left[0, t\right]$（$t > 0$）上的全变差几乎必然为 $+\infty$。
 :::
 
 ::: proof
 记 $\Delta t_i = t_{i + 1} - t_i$ 与 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$。由于 $\sum_{i = 0}^{n - 1} \Delta t_i = t$，可将误差写成独立零均值随机变量之和：
-  
 
 $$
 Q_\Pi\left(W\right) - t = \sum_{i = 0}^{n - 1} \left(\left(\Delta W_i\right)^2 - \Delta t_i\right).
 $$ {numbered=false}
 
   因布朗增量相互独立，且 $\Delta W_i \sim \mathcal{N}\left(0, \Delta t_i\right)$，令 $Z_i = \Delta W_i / \sqrt{\Delta t_i} \iid \mathcal{N}\left(0, 1\right)$，有 $\mathbb{E}\left[\left(\Delta W_i\right)^2 - \Delta t_i\right] = 0$ 以及四阶矩 $\mathbb{E}\left[Z_i^4\right] = 3$，从而单项方差为
-  
 
 $$
 \mathbb{E}\left[\left(\left(\Delta W_i\right)^2 - \Delta t_i\right)^2\right] = \left(\Delta t_i\right)^2\,\mathbb{E}\left[\left(Z_i^2 - 1\right)^2\right] = \left(\Delta t_i\right)^2 \left(3 - 2 + 1\right) = 2\left(\Delta t_i\right)^2.
 $$ {numbered=false}
 
   利用独立性消去所有交叉项，得
-  
 
 $$
 \mathbb{E}\left[\left(Q_\Pi\left(W\right) - t\right)^2\right] = \sum_{i = 0}^{n - 1} 2\left(\Delta t_i\right)^2 \leq 2\left\lvert \Pi \right\rvert \sum_{i = 0}^{n - 1} \Delta t_i = 2 t \left\lvert \Pi \right\rvert.
@@ -405,14 +372,12 @@ $$ {numbered=false}
   当 $\left\lvert \Pi \right\rvert \to 0$ 时右端趋于 $0$，即证 $Q_\Pi\left(W\right) \xrightarrow{L^2} t$（进而依概率收敛于 $t$）。
 
   若划分列满足 $\sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty$，则由切比雪夫不等式，对任意 $\varepsilon > 0$ 有
-  
 
 $$
 \sum_{k = 1}^\infty \mathbb{P}\left(\left\lvert Q_{\Pi_k}\left(W\right) - t \right\rvert > \varepsilon\right) \leq \frac{2t}{\varepsilon^2} \sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty.
 $$ {numbered=false}
 
   由第一 Borel–Cantelli 引理，对任意有理数 $\varepsilon > 0$，事件 $\left\{\left\lvert Q_{\Pi_k}\left(W\right) - t \right\rvert > \varepsilon\right\}$ 几乎必然仅发生有限次，故 $Q_{\Pi_k}\left(W\right) \to t$ 几乎必然成立。最后，注意到不等式
-  
 
 $$
 Q_{\Pi_k}\left(W\right) \leq \left(\max_{0 \leq i < n_k} \left\lvert \Delta W_i \right\rvert\right) \cdot \sum_{i = 0}^{n_k - 1} \left\lvert \Delta W_i \right\rvert \leq \left(\max_{0 \leq i < n_k} \left\lvert \Delta W_i \right\rvert\right) \cdot V_t\left(W\right).
@@ -431,7 +396,6 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-semimartingale title="半鞅"}
 滤过概率空间上的右连续有左极限适应过程 $X_t$ 称为半鞅（Semimartingale），若它可以分解为
-  
 
 $$
 X_t = X_0 + M_t + A_t,

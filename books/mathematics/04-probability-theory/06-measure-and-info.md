@@ -20,7 +20,6 @@ title: "测度论概率基础与信息论度量"
 **(2)** 对一般非负可测随机变量 $X \geq 0$，定义 $\mathbb{E}\left[X\right] = \sup \left\{\mathbb{E}\left[S\right] \mid 0 \leq S \leq X,\; S \text{ 为简单随机变量}\right\}$；
 
 **(3)** 对一般实值随机变量 $X$，分解为正部与负部 $X = X^+ - X^-$（其中 $X^+ = \max\left(X, 0\right)$，$X^- = \max\left(-X, 0\right)$）。当 $\mathbb{E}\left[\left\lvert X \right\rvert\right] = \mathbb{E}\left[X^+\right] + \mathbb{E}\left[X^-\right] < +\infty$ 时，称 $X$ 可积（记作 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$），并定义
-  
 
 $$
 \mathbb{E}\left[X\right] = \int_\Omega X\left(\omega\right) \dif \PP\left(\omega\right) \coloneqq \mathbb{E}\left[X^+\right] - \mathbb{E}\left[X^-\right].
@@ -30,12 +29,10 @@ $$ {#eq-prob-lebesgue-exp}
 
 ::: theorem {#thm-prob-integral-limits title="勒贝格三大积分极限定理"}
 设 $\left\{X_n\right\}_{n=1}^\infty$ 为定义在概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 上的随机变量序列：
-  
 
 **(1)** 单调收敛定理（MCT）：若 $0 \leq X_1 \leq X_2 \leq \cdots$ 且 $X_n \xrightarrow{\mathrm{a.s.}} X$，则 $\lim_{n \to \infty} \mathbb{E}\left[X_n\right] = \mathbb{E}\left[X\right]$（允许两端同为 $+\infty$）；
 
 **(2)** 法图引理（Fatou's Lemma）：若对一切 $n \geq 1$ 有 $X_n \geq 0$ a.s.，则
-    
 
 $$
 \mathbb{E}\left[\liminf_{n \to \infty} X_n\right] \leq \liminf_{n \to \infty} \mathbb{E}\left[X_n\right];
@@ -56,14 +53,13 @@ $$ {#eq-prob-io-event}
 
 ::: lemma {#lem-prob-borel-cantelli title="波莱尔–坎泰利第一、第二引理（Borel–Cantelli Lemmas）"}
 设 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}$ 为事件序列：
-  
+
 1. 第一引理：若 $\sum_{n=1}^\infty \mathbb{P}\left(A_n\right) < +\infty$，则 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$（无需任何独立性假设）；
 2. 第二引理：若事件序列 $\left\{A_n\right\}_{n=1}^\infty$ 相互独立且 $\sum_{n=1}^\infty \mathbb{P}\left(A_n\right) = +\infty$，则 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
 :::
 
 ::: proof
 先证第一引理。令尾事件 $B_n = \bigcup_{k=n}^\infty A_k$，则 $B_1 \supseteq B_2 \supseteq \cdots$ 且 $\bigcap_{n=1}^\infty B_n = \left\{A_n \text{ i.o.}\right\}$。由概率测度的上连续性（@ref(thm-prob-continuity)）与可列次可加性（@ref(prop-prob-basic-rules)），得
-  
 
 $$
 0 \leq \mathbb{P}\left(A_n \text{ i.o.}\right) = \lim_{n \to \infty} \mathbb{P}\left(B_n\right) = \lim_{n \to \infty} \mathbb{P}\left(\bigcup_{k=n}^\infty A_k\right) \leq \lim_{n \to \infty} \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) = 0,
@@ -72,7 +68,6 @@ $$ {numbered=false}
   最后一步用到了收敛正项级数的余项趋于零，故 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$。
 
   再证第二引理。取补事件并用德摩根定律，需证 $\mathbb{P}\left(\left\{A_n \text{ i.o.}\right\}^c\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k^c\right) = 0$。由可列次可加性，只需对每个固定的 $n \geq 1$ 证明 $\mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right) = 0$。对任意 $N \geq n$，由于 $\left\{A_k\right\}$ 相互独立（从而 $\left\{A_k^c\right\}$ 亦相互独立）且初等不等式 $1 - x \leq \mathrm{e}^{-x}$ 对一切 $x \in \RR$ 成立，有
-  
 
 $$
 \mathbb{P}\left(\bigcap_{k=n}^N A_k^c\right) = \prod_{k=n}^N \left(1 - \mathbb{P}\left(A_k\right)\right) \leq \prod_{k=n}^N \exp\left(-\mathbb{P}\left(A_k\right)\right) = \exp\left(-\sum_{k=n}^N \mathbb{P}\left(A_k\right)\right).
@@ -87,12 +82,10 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-measure-cond-exp title="关于子 $\\sigma$-代数的条件期望"}
 设 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数。若随机变量 $Y$ 满足以下两条性质：
-  
 
 **(1)** $Y$ 关于 $\mathcal{G}$ 可测；
 
 **(2)** 对任意事件 $G \in \mathcal{G}$，均有局部平均守恒
-    
 
 $$
 \int_G Y \dif \PP = \int_G X \dif \PP,
@@ -105,7 +98,6 @@ $$ {#eq-prob-cond-exp-measure}
 
 ::: theorem {#thm-prob-radon-nikodym title="拉东–尼科迪姆定理（Radon–Nikodym Theorem）与测度变换"}
 设 $\PP, \QQ$ 为同一可测空间 $\left(\Omega, \mathcal{F}\right)$ 上的两个概率测度。若 $\QQ$ 关于 $\PP$ 绝对连续（记作 $\QQ \ll \PP$，即对任意 $A \in \mathcal{F}$，$\PP\left(A\right) = 0 \implies \QQ\left(A\right) = 0$），则存在几乎必然唯一的非负 $\mathcal{F}$-可测随机变量 $Z = \frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$（称为拉东–尼科迪姆导数或似然比），使得对任意 $A \in \mathcal{F}$ 与任意 $\QQ$-可积随机变量 $X$ 均有
-  
 
 $$
 \QQ\left(A\right) = \int_A \frac{\mathrm{d} \QQ}{\mathrm{d} \PP} \dif \PP, \qquad \EE_{\QQ}\left[X\right] = \EE_{\PP}\left[X \frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right].
@@ -122,14 +114,12 @@ $$ {#eq-prob-radon-nikodym}
 
 ::: definition {#def-prob-entropy title="香农熵与微分熵"}
 设离散概率分布 $P$ 支撑于可数集 $\mathcal{X}$，其香农熵（Shannon Entropy）定义为（约定 $0 \ln 0 = 0$）
-  
 
 $$
 H\left(P\right) = -\sum_{x \in \mathcal{X}} P\left(x\right) \ln P\left(x\right) = \EE_{X \sim P}\left[-\ln P\left(X\right)\right].
 $$ {#eq-prob-entropy}
 
   采用以 $2$ 为底的对数时单位为比特（bit），采用自然对数时单位为奈特（nat）。对具有概率密度函数 $f\left(x\right)$ 的连续随机变量 $X$，类似定义其微分熵（Differential Entropy）为
-  
 
 $$
 h\left(X\right) = -\int_{-\infty}^{+\infty} f\left(x\right)\ln f\left(x\right) \dif x.
@@ -140,14 +130,12 @@ $$ {#eq-prob-diff-entropy}
 
 ::: definition {#def-prob-kl title="交叉熵与 KL 散度"}
 设同一可测空间上的两个离散分布 $P, Q$ 满足绝对连续性 $P \ll Q$（即 $Q\left(x\right) = 0 \implies P\left(x\right) = 0$）。定义 $P$ 关于 $Q$ 的交叉熵（Cross Entropy）与库尔贝克–莱布勒散度（Kullback–Leibler Divergence，简称 KL 散度）分别为
-  
 
 $$
 H\left(P, Q\right) = -\sum_x P\left(x\right)\ln Q\left(x\right), \qquad D_{\mathrm{KL}}\left(P \| Q\right) = \sum_x P\left(x\right)\ln\frac{P\left(x\right)}{Q\left(x\right)}.
 $$ {#eq-prob-kl}
 
   对于绝对连续分布，将求和换为积分并用密度函数替代即可；更一般地，借助拉东–尼科迪姆导数可统一写为 $D_{\mathrm{KL}}\left(P \| Q\right) = \EE_P\left[\ln \frac{\mathrm{d} P}{\mathrm{d} Q}\right]$。显然三者满足恒等式
-  
 
 $$
 H\left(P, Q\right) = H\left(P\right) + D_{\mathrm{KL}}\left(P \| Q\right).
@@ -158,20 +146,16 @@ KL 散度最基本的性质是其非负性与零点唯一性，即著名的吉�
 
 ::: theorem {#thm-prob-gibbs title="吉布斯不等式（Gibbs' Inequality）"}
 对任意满足 $P \ll Q$ 的概率分布 $P$ 与 $Q$，恒有
-  
-    
 
 $$
 D_{\mathrm{KL}}\left(P \| Q\right) \geq 0,
 $$ {#eq-prob-gibbs}
 
-  
   且等号成立当且仅当 $P = Q$（几乎处处相等）。等价地，交叉熵满足 $H\left(P, Q\right) \geq H\left(P\right)$。
 :::
 
 ::: proof
 令集合 $S = \left\{x \mid P\left(x\right) > 0\right\}$（连续情形用密度 $p\left(x\right) > 0$ 的支撑集替代）。由 $P \ll Q$ 知在 $S$ 上 $Q\left(x\right) > 0$。注意到实函数 $\varphi\left(u\right) = -\ln u$ 在 $\left(0, +\infty\right)$ 上严格凸（二阶导数 $\varphi''\left(u\right) = u^{-2} > 0$），且有等价初等切线不等式 $-\ln u \geq 1 - u$（等号当且仅当 $u = 1$）。对随机变量 $U = Q\left(X\right) / P\left(X\right)$（$X \sim P$）应用琴生不等式（@ref(thm-prob-jensen)）：
-  
 
 $$
 D_{\mathrm{KL}}\left(P \| Q\right) = \sum_{x \in S} P\left(x\right) \left(-\ln \frac{Q\left(x\right)}{P\left(x\right)}\right) \geq -\ln\left(\sum_{x \in S} P\left(x\right) \frac{Q\left(x\right)}{P\left(x\right)}\right) = -\ln\left(\sum_{x \in S} Q\left(x\right)\right) \geq -\ln 1 = 0,

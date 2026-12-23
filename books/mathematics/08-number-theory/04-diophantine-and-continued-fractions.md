@@ -13,14 +13,12 @@ title: "丢番图方程、连分数与超越数"
 
 ::: proposition {#prop-nt-linear-diophantine title="二元线性不定方程通解"}
 设整数 $a, b$ 不全为零，$d = \gcd\left(a, b\right)$，$c \in \ZZ$。线性不定方程
-  
 
 $$
 ax + by = c, \qquad x, y \in \ZZ
 $$ {#eq-nt-linear-diophantine}
 
   存在整数解的充要条件为 $d \mid c$。若 $\left(x_0, y_0\right)$ 为其一组特解，则全部整数解由参数 $t \in \ZZ$ 给出为
-  
 
 $$
 x = x_0 + \frac{b}{d} t, \qquad y = y_0 - \frac{a}{d} t.
@@ -37,7 +35,6 @@ $$ {#eq-nt-linear-diophantine-sol}
 
 ::: theorem {#thm-nt-pythagorean title="本原勾股数组的参数表示"}
 在交换两直角边 $x, y$ 的意义下，方程 $x^2 + y^2 = z^2$ 的全体本原正整数解恰好由下式给出：
-  
 
 $$
 x = m^2 - n^2, \qquad y = 2mn, \qquad z = m^2 + n^2,
@@ -56,16 +53,12 @@ $$ {#eq-nt-pythagorean}
 
 ::: theorem {#thm-nt-pell title="佩尔方程的解结构"}
 设 $D \in \NN^+$ 不是完全平方数，则佩尔方程（Pell's Equation）
-  
-  
 
 $$
 x^2 - D y^2 = 1
 $$ {#eq-nt-pell}
 
-  
   恒存在无穷多组正整数解。设 $\left(x_1, y_1\right)$ 为使得 $x_1 + y_1 \sqrt{D}$ 最小的基本正整数解，则全部正整数解 $\left(x_k, y_k\right)$（$k \in \NN^+$）唯一由幂次关系生成：
-  
 
 $$
 x_k + y_k \sqrt{D} = \left(x_1 + y_1 \sqrt{D}\right)^k.
@@ -113,7 +106,6 @@ $$ {numbered=false}
 
 ::: definition {#def-nt-continued-fraction title="简单连分数与渐近分数"}
 形如
-  
 
 $$
 x = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{\ddots}}}
@@ -126,27 +118,22 @@ $$ {#eq-nt-cf}
 
 ::: proposition {#prop-nt-cf-recurrence title="渐近分数递推与行列式恒等式"}
 取初始值 $p_{-2} = 0, p_{-1} = 1, q_{-2} = 1, q_{-1} = 0$。对一切 $n \geq 0$，渐近分数的分子与分母满足线性递推
-  
 
 $$
 p_n = a_n p_{n-1} + p_{n-2}, \qquad q_n = a_n q_{n-1} + q_{n-2},
 $$ {#eq-nt-cf-rec}
 
   且恒有行列式恒等式
-  
-  
 
 $$
 p_n q_{n-1} - p_{n-1} q_n = \left(-1\right)^{n-1}.
 $$ {#eq-nt-cf-det}
 
-  
   由此推知 $\gcd\left(p_n, q_n\right) = 1$，相邻渐近分数之差满足 $\left\lvert \frac{p_n}{q_n} - \frac{p_{n-1}}{q_{n-1}} \right\rvert = \frac{1}{q_n q_{n-1}}$，且对无理数 $x$ 恒有误差界 $\left\lvert x - \frac{p_n}{q_n} \right\rvert < \frac{1}{q_n q_{n+1}} < \frac{1}{q_n^2}$。
 :::
 
 ::: proof
 递推@ref(eq-nt-cf-rec)可写成矩阵乘积形式：
-  
 
 $$
 \begin{bmatrix} p_n & p_{n-1} \\ q_n & q_{n-1} \end{bmatrix}
@@ -166,7 +153,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-nt-dirichlet-approx title="狄利克雷逼近定理"}
 对任意实数 $\alpha \in \RR$ 与正整数 $N \in \NN^+$，存在整数 $p, q$ 满足 $1 \leq q \leq N$ 且
-  
 
 $$
 \left\lvert \alpha - \frac{p}{q} \right\rvert < \frac{1}{qN}.

@@ -35,17 +35,9 @@ description: "光线追踪基本方法"
 
 视眼睛（相机）为一个点，光源为点光源。对于每一个像素，我们从眼睛向像素画出一条光线，如果光线和物体有交点（这个交点要求是光线上的第一个交点，因为后面的交点都会被第一个交点遮挡），将这个交点和光源进行连线，如果可以连接到光源（即连线上无遮挡），那么这一点会被光源照亮，在这一点上要计算着色。
 
-
-
 ![](assets/img-001.png)
 
-
-
-
-
 ![](assets/img-002.png)
-
-
 
 ## Whitted-Style 光线追踪
 
@@ -53,11 +45,7 @@ description: "光线追踪基本方法"
 
 我们认为光线在传播的过程中发生反射和折射现象。假设反射是完美的镜面反射。当我们将所有的反射（折射）点和光源连接起来。如果这一点可以被光源照亮，那么我们认为这一点的着色应当叠加在这个像素上。对于光线我们认为存在能量的消逝，不会一直反射。
 
-
-
 ![](assets/img-003.png)
-
-
 
 在上图中，通过了像素但还没通过反射、折射点的光线称为 primary ray，经过了反射、折射点的光线称为 secondary rays，从反射、折射点连接到光源的光线称为 shadow rays.
 
@@ -69,11 +57,7 @@ description: "光线追踪基本方法"
 
 光线方程通过其光源实在的位置和一个方向向量定义，如下所示：
 
-
-
 ![](assets/img-004.png)
-
-
 
 光线方程为：
 $$
@@ -91,19 +75,18 @@ $$
 \mathbf{p}: \left(\mathbf{p - c}\right)^2 - R^2 = 0
 $$
 
-
 那么光线和球面的交点满足：
 $$
 \left(\mathbf{o} + t\mathbf{d} - \mathbf{c}\right)^2 - R^2 = 0
 $$
 这是一个二次方程，可以写为：
 $$
-\begin{align*}
+\begin{aligned}
 &at^2 + bt^2 + c = 0 \\
 &a = \mathbf{d} \cdot \mathbf{d}\\
 &b =  2 \left(\mathbf{o} - \mathbf{c}\right) \cdot \mathbf{d}\\
 &c = \left(\mathbf{o}-\mathbf{c}\right) \cdot \left(\mathbf{o}-\mathbf{c}\right) - R^2
-\end{align*}
+\end{aligned}
 $$
 这个方程的解为：
 $$
@@ -132,11 +115,7 @@ $$
 
 对于一个平面，我们可以使用平面的法向量和平面上的一点来表示这个平面的方程：
 
-
-
 ![](assets/img-005.png)
-
-
 
 假设平面的法向量为 $\mathbf{N}$，平面上的一点为 $\mathbf{p'}$，这平面方程为：
 $$
@@ -182,13 +161,13 @@ $$
 
 其中：
 $$
-\begin{align*}
+\begin{aligned}
 \mathbf{E_1} &= \mathbf{P_1} - \mathbf{P_0} \\
 \mathbf{E_2} &= \mathbf{P_2} - \mathbf{P_0} \\
 \mathbf{S} &= \mathbf{O} - \mathbf{P_0} \\
 \mathbf{S_1} &= \mathbf{D} \times \mathbf{E_2} \\
 \mathbf{S_2} &= \mathbf{S} \times \mathbf{E_1} 
-\end{align*}
+\end{aligned}
 $$
 最后检查 $b1 \ge 0$、$b2 \ge 0$、$1 - b_1 - b_2 \ge 0$ 是否成立，成立则说明解是合理的。
 
@@ -204,11 +183,7 @@ $$
 
 先来看一下 2 维情况下光线与包围盒的求交：
 
-
-
 ![](assets/img-006.png)
-
-
 
 我们求出光线在 x 平面上的两个交点以及 y 平面上的两个交点，那么最终光线在包围盒内部的部分是这些交点区间的交集。
 
@@ -225,11 +200,7 @@ $$
 
 使用轴对齐包围盒可以非常快速地计算出 $t$，例如对于垂直于 $x$ 轴的平面：
 
-
-
 ![](assets/img-007.png)
-
-
 
 $t$ 求出来为：
 $$
@@ -245,11 +216,7 @@ $$
 3. 存储哪些小格子中包含物体（我们认为物体都是非实心的面，只记录包含面的小格子，物体内部不包含面的小格子不计入）；
 4. 判断光线是否和格子相交，如果光线和某个格子相交并且这个格子中包含物体，那么我们要对存储在这个网格内的所有物体进行求交。
 
-
-
 ![](assets/img-008.png)
-
-
 
 在这个里，我们有两个假设：
 
@@ -262,11 +229,7 @@ $$
 
 还有其他空间划分方法，包括八叉树（Oct-Tree），KD 树（KD-Tree）以及 BSP 树（BSP-Tree）。
 
-
-
 ![](assets/img-009.png)
-
-
 
 - **八叉树**（Oct-Tree），将一个包围盒切成八块（图中是二维情况，只有 4 块）。对于每一个小格子我们会继续进行划分直到小格子中没有物体或者物体的数量比较少；
 - **KD 树**（KD-Tree），每一次都进行一次水平划分或者竖直划分，将包围盒分成两部分。可以形成一个二叉树的存储结构。水平划分和竖直划分交替进行，保证划分的空间是均匀的；
@@ -279,11 +242,7 @@ $$
 
 实际划分出的盒子均在叶子结点上。
 
-
-
 ![](assets/img-010.png)
-
-
 
 我们通过类似于二分查找的方式计算交点：
 
@@ -303,16 +262,12 @@ BVH 的划分主要分为以下几步：
 3. 计算每个子集合的包围盒；
 4. 当叶子结点的三角形面数量足够少的时候，停止划分。
 
-
-
 ![](assets/img-011.png)
-
-
 
 当我们进行划分的时候，也有不同的划分技巧：
 
 1. 沿着最长的轴划分为两半（让长轴变短，分割更加均匀）；
-2. 取中间的物体进行划分，可以保证两边三角形数量差不多（找到第 $k$ 个物体的算法可以在 $\Omicron(n)$ 的时间内解决，被称作快速选择算法）；
+2. 取中间的物体进行划分，可以保证两边三角形数量差不多（找到第 $k$ 个物体的算法可以在 $\mathcal{O}(n)$ 的时间内解决，被称作快速选择算法）；
 3. 当包围盒中的物体数量小于一定数量的时候停止划分。
 
 非叶子节点存储：
@@ -377,28 +332,20 @@ $$
 \omega = \frac{A}{r^2}
 $$
 
-
-
 ![](assets/img-012.png)
-
-
 
 单位为 $sr$，整球对应的立体角为 $4 \pi \, sr$.
 
 接下来我们推出单位立体角（Differential Solid Angles）的公式：
 
-
-
 ![](assets/img-013.png)
 
-
-
 $$
-\begin{align*}
+\begin{aligned}
 \mathrm{d}A &= \left(r \mathrm{d} \theta \right)\left(r \sin {\theta}\mathrm{d}\phi\right) \\
 &=r^2 \sin {\theta} \mathrm{d} \theta \mathrm{d} \phi \\
 \mathrm{d}\omega &= \frac{\mathrm{d} A}{r^2} = \sin \theta \mathrm{d} \theta \mathrm{d}\phi
-\end{align*}
+\end{aligned}
 $$
 
 对整个球面的单位立体角进行积分：
@@ -409,11 +356,11 @@ $$
 对 $\mathrm{d} \Phi$ 积分得：
 
 $$
-\begin{align*}
+\begin{aligned}
 \Phi & = \int_{S^2} \mathrm{d} \Phi \\
-& = \int_{S^2} I \mathrm{~d} \omega \\
+& = \int_{S^2} I \mathrm{d} \omega \\
 & =4 \pi I \\
-\end{align*}
+\end{aligned}
 $$
 
 所以：
@@ -433,10 +380,10 @@ Lambert’s 余弦定理可以使用 Irradiance 来解释。
 
 假设光线一功率 $\Phi$ 均匀向外均匀发出，一个球面上的 Irradiance 和这个球的半径成平方反比。假设在半径为 1 的球面上的 Irradiance 为 $E$，则在半径为 $r$ 的球面上的 Irradiance 为：
 $$
-\begin{align*}
+\begin{aligned}
 E' &= \frac{\Phi}{4 \pi r^2} \\
 &= \frac{E} {r^2} \\
-\end{align*}
+\end{aligned}
 $$
 
 ### Radiance
@@ -446,11 +393,7 @@ Radiance 是描述光在环境中发布的基本场量。
 - Radiance 是与光线相关的量
 - 渲染就是在就算 Radiance.
 
-
-
 ![](assets/img-014.png)
-
-
 
 Radiance 是单位立体角、单位面积上的功率（The power emitted, reflected, transmitted or received by a surface, per unit solid angle, per projected unit area.）。
 $$
@@ -482,17 +425,14 @@ Radiance: power received by area $\mathrm{d}A$ from "direction" $\mathrm{d} \ome
 
 那么 Irradiance 可以表示为 Radiance 在所有角度上的积分：
 $$
-\begin{align*}
+\begin{aligned}
 \mathrm{d} E(\mathrm{p}, \omega) &= L_i\left(\mathrm{p},\omega\right) \cos \theta \mathrm{d} \omega \\
  E\left(\mathrm{p}\right)& = \int_{H^2} L_i\left(\mathrm{p},\omega\right) \cos \theta \mathrm{d} \omega
-\end{align*}
+\end{aligned}
 $$
 我们这里只对上半求进行积分，下半球方向的光线对这一点没有任何贡献。
 
-
-
 ![](assets/img-015.png)
-
 
 ## BRDF
 
@@ -502,11 +442,7 @@ BRDF 的全称是：Bidirectional Reflectance Distribution Function. 翻译过�
 
 BRDF 是一个函数，这个函数描述了一个点上的反射：将从 ${\omega}_i$ 方向来的 radiance 转换为 $\mathrm{d} A$ 上接收的功率 $E$，任何功率 $E$ 会变成其他任意方向 ${\omega}_{0}$ 方向的 radiance.
 
-
-
 ![](assets/img-016.png)
-
-
 
 我们可以将反射分为两步：
 
@@ -523,11 +459,7 @@ $$
 $$
 The BRDF represents how much light is reflected into each outgoing direction $\omega_r$ from each incoming direction.
 
-
-
 ![](assets/img-017.png)
-
-
 
 BRDF 的定义如下：
 $$
@@ -536,11 +468,7 @@ $$
 
 ### 反射方程（The Reflection Equation）
 
-
-
 ![](assets/img-018.png)
-
-
 
 对于某一个出射方向，对于的能量应该是所有入射方向光线的叠加，于是乎我们可以得到反射方程：
 
@@ -579,10 +507,10 @@ L = (I - K)^{-1}E
 $$
 泰勒展开得：
 $$
-\begin{align*}
+\begin{aligned}
 L &= (I + K + K^2 + K^3 + \cdots)E \\
 &= E + KE + K^2 E + K^3E + \cdots
-\end{align*}
+\end{aligned}
 $$
  每一项分别代表的是：物体直接发出的光，光源经过一次反射的光，光源经过两次反射得到的间接光照……
 
@@ -602,7 +530,6 @@ $$
 $$
 X_i \sim p\left(x\right)
 $$
-
 
 则蒙特卡洛积分为：
 $$
@@ -627,19 +554,11 @@ Whitted-style 光线追踪有两个问题：
 
 1. 只做镜面反射（折射），这样不能很好地表示 glossy 材质的物体。
 
-
-
 ![](assets/img-019.png)
-
-
 
 2. 在漫反射材质直之间没有反射
 
-
-
 ![](assets/img-020.png)
-
-
 
 所以 Whitted-style 的路径追踪是有问题的。但渲染方程是绝对正确的：
 $$
@@ -651,11 +570,7 @@ $$
 
 假设我们现在下面场景中渲染一个只有直接光照的像素：
 
-
-
 ![](assets/img-021.png)
-
-
 
 我们先忽略渲染方程中的非积分项好了：
 $$
@@ -675,10 +590,10 @@ p\left(\omega_i\right) = \frac{1}{2\pi}
 $$
 所以积分值求出来为：
 $$
-\begin{align*}
+\begin{aligned}
 L_o\left(\mathrm{p}, \omega_o\right) &= \int_{\Omega^+}L_i\left(\mathrm{p}, \omega_i\right) f_r\left(\mathrm{p}, \omega_i, \omega_o\right)\left(n \cdot \omega_i \right)\,\mathrm{d} \omega_i \\
 & \approx \frac{1}{N}\sum_{i = 1}^N \frac{L_i\left(\mathrm{p}, \omega_i\right) f_r\left(\mathrm{p}, \omega_i, \omega_o\right)\left(n \cdot \omega_i \right)}{p\left(\omega_i\right)}
-\end{align*}
+\end{aligned}
 $$
 这个算法就是一个**适用于直接光照**的正确着色算法，写出伪代码是：
 
@@ -697,11 +612,7 @@ shade(p, wo)
 
 对于间接光照，对于下图中的 $P$ 点，如果我们想要求出来自 $Q$ 点的光线，我们可以看作我们从 $P$ 点看向 $Q$ 点来自光源的光线反射得到的结果。那么以上的伪代码我们可以改写为递归的形式：
 
-
-
 ![](assets/img-022.png)
-
-
 
 伪代码为：
 ```
@@ -723,11 +634,7 @@ shade(p, wo)
 
 如果我们采样 $N$ 次，那么在经过 $r$ 次反射后，光线的数目可以达到 $N^r$ 条，会使计算量大大增加。
 
-
-
 ![](assets/img-023.png)
-
-
 
 当且仅当 $N = 1$ 时，才不会出现指数爆炸的情况。也就是说，对每个着色点只追踪一条光线。这样做会产生噪声，no problem，只需在每个像素中追踪更多路径，然后做一个平均即可。
 
@@ -784,11 +691,7 @@ shade(p, wo)
 
 但很没用效率：
 
-
-
 ![](assets/img-024.png)
-
-
 
 如上图所示，在 Low SPP 下效果很差。
 
@@ -796,19 +699,11 @@ shade(p, wo)
 
 对于同一个点来说，光源面积大，那么我们使用较少的光线就可以接触到光源，但是如果光源面积太小，我们必须使用较多的光线才可以和光源发生接触。那么对于小光源计算量会上升。
 
-
-
 ![](assets/img-025.png)
-
-
 
 为了解决这个问题，我们直接在光源上采样，这样就不会有光线被浪费。
 
-
-
 ![](assets/img-026.png)
-
-
 
 假设对光源均匀采样，则：
 $$
@@ -820,21 +715,17 @@ $$
 $$
 如何就可以写出对光源的渲染方程啦：
 $$
-\begin{align*}
+\begin{aligned}
 L_o\left(\mathrm{x}, \omega_o\right) &= \int_{\Omega^+}L_i\left(\mathrm{x}, \omega_i\right) f_r\left(\mathrm{x}, \omega_i, \omega_o\right)\cos \theta \,\mathrm{d} \omega_i \\
 &= \int_A L_i\left(\mathrm{x}, \omega_i\right)f_r\left(\mathrm{x}, \omega_i, \omega_o\right)\frac{\cos \theta \cos \theta'}{\left\|x' - x\right\| ^ 2} \, \mathrm{d} A
-\end{align*}
+\end{aligned}
 $$
 以前，我们假设光是通过均匀半球采样「意外」射出的，现在我们考虑来自两个部分的辐射：
 
 1. 直接光照，不需要做 RR;
 2. 间接光照，需要做 RR.
 
-
-
 ![](assets/img-027.png)
-
-
 
 对光源采样的代码如下：
 
@@ -857,11 +748,7 @@ shade(p, wo)
 
 最后一件事，考虑遮挡：
 
-
-
 ![](assets/img-028.png)
-
-
 
 ```cpp
 shade(p, wo)

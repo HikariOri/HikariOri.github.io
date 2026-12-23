@@ -21,14 +21,11 @@ $$ {#eq-nt-pi-x}
 
 ::: theorem {#thm-nt-pnt title="素数定理（Prime Number Theorem，PNT）"}
 当 $x \to +\infty$ 时，素数计数函数满足渐近等价关系
-  
-  
 
 $$
 \pi\left(x\right) \sim \frac{x}{\ln x}, \qquad \text{即 } \lim_{x \to +\infty} \frac{\pi\left(x\right)}{x / \ln x} = 1.
 $$ {#eq-nt-pnt}
 
-  
   采用对数积分函数 $\operatorname{Li}\left(x\right) \coloneqq \int_2^x \frac{\dif t}{\ln t}$ 可获得更精确的渐近主项：$\pi\left(x\right) \sim \operatorname{Li}\left(x\right)$。
 :::
 
@@ -45,7 +42,6 @@ $$ {numbered=false}
 
 ::: definition {#def-nt-zeta title="黎曼 $\\zeta$ 函数"}
 对满足 $\operatorname{Re}\left(s\right) > 1$ 的复数 $s \in \CC$，定义黎曼 $\zeta$ 函数为狄利克雷级数
-  
 
 $$
 \zeta\left(s\right) \coloneqq \sum_{n=1}^{\infty} \frac{1}{n^s}.
@@ -56,20 +52,16 @@ $$ {#eq-nt-zeta-def}
 
 ::: theorem {#thm-nt-euler-product title="欧拉乘积公式"}
 在半平面 $\operatorname{Re}\left(s\right) > 1$ 上，黎曼 $\zeta$ 函数满足绝对收敛的无穷乘积展开：
-  
-  
 
 $$
 \zeta\left(s\right) = \prod_{p} \frac{1}{1 - p^{-s}},
 $$ {#eq-nt-euler-product}
 
-  
   其中乘积遍历全体素数 $p$。
 :::
 
 ::: proof
 当 $\sigma = \operatorname{Re}\left(s\right) > 1$ 时，$\left\lvert p^{-s} \right\rvert = p^{-\sigma} < 1$，故每个因子可展为绝对收敛几何级数 $\left(1 - p^{-s}\right)^{-1} = \sum_{k=0}^{\infty} p^{-ks}$。对任意有限界 $X$，取前若干素数的有限乘积展开，据算术基本定理（@ref(thm-nt-fta)），凡最大素因子不超过 $X$ 的正整数 $n$ 恰出现一次，从而
-  
 
 $$
 \left\lvert \zeta\left(s\right) - \prod_{p \leq X} \frac{1}{1 - p^{-s}} \right\rvert \leq \sum_{n > X} n^{-\sigma} \longrightarrow 0 \qquad \left(X \to +\infty\right).
@@ -126,7 +118,6 @@ $$ {#eq-nt-dirichlet-l}
 
 ::: theorem {#thm-nt-dirichlet-ap title="狄利克雷算术级数素数定理"}
 若正整数 $a, q$ 满足 $\gcd\left(a, q\right) = 1$，则等差数列 $a, a + q, a + 2q, \dots$ 中包含无穷多个素数。进一步地，记 $\pi\left(x; q, a\right) \coloneqq \left\lvert \left\{p \leq x \mid p \equiv a \pmod{q}\right\} \right\rvert$，则素数在各既约剩余类中渐近均匀分布：
-  
 
 $$
 \pi\left(x; q, a\right) \sim \frac{\operatorname{Li}\left(x\right)}{\varphi\left(q\right)} \qquad \left(x \to +\infty\right).
@@ -163,7 +154,6 @@ $$ {#eq-nt-pnt-ap}
 **(2)** 华林问题（Waring's Problem）与四平方和定理：希尔伯特在 1909 年证明对任意 $k \in \NN^+$，存在仅依赖于 $k$ 的正整数 $s$，使得每个非负整数均可表为至多 $s$ 个非负整数的 $k$ 次幂之和。当 $k = 2$ 时，拉格朗日四平方和定理（Lagrange's Four-Square Theorem）断言每个非负整数均可表为四个整数的平方之和：$n = a^2 + b^2 + c^2 + d^2$。
 
 **(3)** 整数分拆函数（Partition Function）：记 $p\left(n\right)$ 为将正整数 $n$ 写作若干正整数无序之和的方法数（约定 $p\left(0\right) = 1$）。例如 $p\left(4\right) = 5$（对应 $4, 3+1, 2+2, 2+1+1, 1+1+1+1$）。欧拉给出了其无穷乘积生成函数，而哈代与拉马努金借圆法确立了著名的渐近公式：
-  
 
 $$
 \sum_{n=0}^{\infty} p\left(n\right) x^n = \prod_{k=1}^{\infty} \frac{1}{1 - x^k}, \qquad
@@ -202,8 +192,6 @@ $$ {#eq-nt-coprime-prob}
 
 ::: theorem {#thm-nt-erdos-kac title="埃尔德什–卡茨定理（Erd\\H{o}s–Kac Theorem）"}
 设 $n$ 均匀取自 $\left\{1, 2, \dots, N\right\}$，则当 $N \to +\infty$ 时，标准化互异素因子个数依分布收敛于标准正态分布：
-  
-  
 
 $$
 \frac{\omega\left(n\right) - \ln \ln N}{\sqrt{\ln \ln N}} \xrightarrow{d} \mathcal{N}\left(0, 1\right).

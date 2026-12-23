@@ -15,7 +15,6 @@ title: "复积分与柯西积分理论"
 
 ::: definition {#def-ca-contour-integral title="复曲线积分"}
 设函数 $f$ 在分段光滑有向曲线 $C$ 上连续，定义 $f$ 沿 $C$ 的复曲线积分（Complex Contour Integral）为
-  
 
 $$
 \int_C f\left(z\right) \dif z \coloneqq \int_a^b f\left(z\left(t\right)\right) z'\left(t\right) \dif t.
@@ -46,7 +45,6 @@ $$ {#eq-ca-circle-power}
 
 ::: lemma {#lem-ca-ml title="ML 不等式（Estimation Lemma）"}
 设 $C$ 为长度为 $L = \int_a^b \left\lvert z'\left(t\right) \right\rvert \dif t$ 的分段光滑曲线，函数 $f$ 在 $C$ 上连续且满足 $\left\lvert f\left(z\right) \right\rvert \leq M$（对一切 $z \in C$），则有
-  
 
 $$
 \left\lvert \int_C f\left(z\right) \dif z \right\rvert \leq M L.
@@ -55,7 +53,6 @@ $$ {#eq-ca-ml}
 
 ::: proof
 由复值积分的模长不等式直接得到
-  
 
 $$
 \left\lvert \int_C f\left(z\right) \dif z \right\rvert = \left\lvert \int_a^b f\left(z\left(t\right)\right) z'\left(t\right) \dif t \right\rvert \leq \int_a^b \left\lvert f\left(z\left(t\right)\right) \right\rvert \left\lvert z'\left(t\right) \right\rvert \dif t \leq M \int_a^b \left\lvert z'\left(t\right) \right\rvert \dif t = M L.
@@ -68,7 +65,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ca-cauchy-theorem title="柯西积分定理（柯西–古萨定理，Cauchy–Goursat Theorem）"}
 设函数 $f$ 在单连通区域 $D \subseteq \CC$ 内解析，$C$ 为 $D$ 内任意一条分段光滑闭曲线，则
-  
 
 $$
 \oint_C f\left(z\right) \dif z = 0.
@@ -86,7 +82,6 @@ $$ {numbered=false}
 柯西积分定理直接带来两项极其有用的推论：
 
 **(1)** 路径无关性与原函数存在性：若 $f$ 在单连通区域 $D$ 内解析，则对 $D$ 内连接相同起点与终点的任意两条分段光滑曲线 $C_1, C_2$，有 $\int_{C_1} f\left(z\right) \dif z = \int_{C_2} f\left(z\right) \dif z$。由此固定基准点 $z_0 \in D$，函数
-  
 
 $$
 F\left(z\right) \coloneqq \int_{z_0}^z f\left(\zeta\right) \dif\zeta
@@ -95,7 +90,6 @@ $$ {#eq-ca-antiderivative}
   在 $D$ 上良定义且解析，满足 $F'\left(z\right) = f\left(z\right)$，同时牛顿–莱布尼茨公式 $\int_{z_1}^{z_2} f\left(z\right) \dif z = F\left(z_2\right) - F\left(z_1\right)$ 成立。
 
 **(2)** 多连通区域的围道变形原理：设 $D$ 是由外边界正向简单闭曲线 $C$ 与内部互不相交的若干正向简单闭曲线 $C_1, \dots, C_m$ 围成的有界多连通区域。若 $f$ 在 $D$ 内解析且在闭包 $\overline{D}$ 上连续，则通过引入割线将 $D$ 剖分为单连通区域并应用@ref(thm-ca-cauchy-theorem)，割线上的往返积分相互抵消，遂得
-  
 
 $$
 \oint_C f\left(z\right) \dif z = \sum_{k=1}^{m} \oint_{C_k} f\left(z\right) \dif z.
@@ -111,7 +105,6 @@ $$ {#eq-ca-multiply-connected}
 
 ::: theorem {#thm-ca-cauchy-formula title="柯西积分公式（Cauchy's Integral Formula）"}
 设 $C$ 为正向分段光滑简单闭曲线，$f$ 在 $C$ 所围区域 $D$ 内解析并在闭包 $\overline{D} = D \cup C$ 上连续。则对区域内部任意一点 $z_0 \in D$，恒有
-  
 
 $$
 f\left(z_0\right) = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f\left(z\right)}{z - z_0} \dif z.
@@ -120,14 +113,12 @@ $$ {#eq-ca-cauchy-formula}
 
 ::: proof
 取充分小的半径 $\rho > 0$，使正向圆周 $C_\rho \colon \left\lvert z - z_0 \right\rvert = \rho$ 完全落在 $D$ 内。函数 $g\left(z\right) \coloneqq f\left(z\right) / \left(z - z_0\right)$ 在 $C$ 与 $C_\rho$ 围成的双连通区域内解析，由多连通区域变形公@ref(eq-ca-multiply-connected)与基本圆周积分 @ref(eq-ca-circle-power)得
-  
 
 $$
 \oint_C \frac{f\left(z\right)}{z - z_0} \dif z = \oint_{C_\rho} \frac{f\left(z\right)}{z - z_0} \dif z = f\left(z_0\right) \oint_{C_\rho} \frac{\mathrm{d}z}{z - z_0} + \oint_{C_\rho} \frac{f\left(z\right) - f\left(z_0\right)}{z - z_0} \dif z = 2\pi\mathrm{i} f\left(z_0\right) + I_\rho.
 $$ {numbered=false}
 
   因 $f$ 在 $z_0$ 处连续，对任意 $\varepsilon > 0$，当 $\rho$ 充分小时，在 $C_\rho$ 上有 $\left\lvert f\left(z\right) - f\left(z_0\right) \right\rvert < \varepsilon$。由 ML 不等@ref(eq-ca-ml)得
-  
 
 $$
 \left\lvert I_\rho \right\rvert \leq \frac{\varepsilon}{\rho} \cdot 2\pi\rho = 2\pi\varepsilon.
@@ -144,7 +135,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ca-cauchy-higher title="高阶柯西积分公式"}
 在@ref(thm-ca-cauchy-formula) 的条件下，函数 $f$ 在区域 $D$ 内存在任意阶复导数，且对一切 $z_0 \in D$ 与整数 $n \geq 0$ 有
-  
 
 $$
 f^{\left(n\right)}\left(z_0\right) = \frac{n!}{2\pi\mathrm{i}} \oint_C \frac{f\left(z\right)}{\left(z - z_0\right)^{n+1}} \dif z.
@@ -156,14 +146,12 @@ $$ {#eq-ca-cauchy-higher}
 ::: example {#exa-ca-cauchy-higher-eval title="利用高阶柯西积分公式求围道积分"}
 计算围道积分 $I_1 = \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{\left(z - 1\right)^3} \dif z$ 与 $I_2 = \oint_{\left\lvert z \right\rvert = 1} \frac{\sin z}{z^4} \dif z$。
   对于 $I_1$，分子 $f\left(z\right) = \mathrm{e}^z$ 为整函数且 $z_0 = 1$ 位于圆盘 $\left\lvert z \right\rvert < 2$ 内部，由@ref(eq-ca-cauchy-higher)取 $n = 2$ 得
-  
 
 $$
 I_1 = \frac{2\pi\mathrm{i}}{2!} \left.\frac{\mathrm{d}^{2} \mathrm{e}^z}{\mathrm{d} z^{2}}\right|_{z=1} = \pi\mathrm{i}\mathrm{e}.
 $$ {numbered=false}
 
   对于 $I_2$，分子 $g\left(z\right) = \sin z$ 为整函数且 $z_0 = 0$ 在单位圆内部，取 $n = 3$ 且 $g'''\left(0\right) = -\cos 0 = -1$，得
-  
 
 $$
 I_2 = \frac{2\pi\mathrm{i}}{3!} g'''\left(0\right) = -\frac{\pi\mathrm{i}}{3}.
@@ -174,14 +162,12 @@ $$ {numbered=false}
 
 ::: corollary {#cor-ca-cauchy-estimates title="柯西估计（Cauchy's Estimates）与平均值性质"}
 设 $f$ 在闭圆盘 $\left\lvert z - z_0 \right\rvert \leq R$ 的邻域内解析，且在圆周 $\left\lvert z - z_0 \right\rvert = R$ 上满足 $\left\lvert f\left(z\right) \right\rvert \leq M$，则对一切非负整数 $n \geq 0$ 有柯西估计：
-  
 
 $$
 \left\lvert f^{\left(n\right)}\left(z_0\right) \right\rvert \leq \frac{n! M}{R^n}.
 $$ {#eq-ca-cauchy-estimates}
 
   同时，在@ref(eq-ca-cauchy-formula)中令 $z = z_0 + R\mathrm{e}^{\mathrm{i}\theta}$ 即得平均值性质（Mean Value Property）：
-  
 
 $$
 f\left(z_0\right) = \frac{1}{2\pi} \int_0^{2\pi} f\left(z_0 + R\mathrm{e}^{\mathrm{i}\theta}\right) \dif\theta.
@@ -202,7 +188,6 @@ $$ {#eq-ca-mean-value}
 
 ::: proof
 对任意固定点 $z_0 \in \CC$ 与任意半径 $R > 0$，由柯西估计 @ref(eq-ca-cauchy-estimates)（取 $n = 1$）得
-  
 
 $$
 \left\lvert f'\left(z_0\right) \right\rvert \leq \frac{M}{R}.
@@ -225,7 +210,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ca-max-modulus title="最大模原理与最小模原理"}
 设 $f$ 在区域 $D \subseteq \CC$ 内解析且非常数，则 $\left\lvert f\left(z\right) \right\rvert$ 不能在 $D$ 的任何内点取得局部最大值。特别地，若 $D$ 为有界区域且 $f$ 在闭包 $\overline{D}$ 上连续，则最大模必在边界 $\partial D$ 上取得：
-  
 
 $$
 \max_{z \in \overline{D}} \left\lvert f\left(z\right) \right\rvert = \max_{z \in \partial D} \left\lvert f\left(z\right) \right\rvert.
@@ -236,7 +220,6 @@ $$ {#eq-ca-max-modulus}
 
 ::: remark
 平均值性质 @ref(eq-ca-mean-value)直观地解释了最大模原理：若内点 $z_0$ 处达到局部最大模 $M = \left\lvert f\left(z_0\right) \right\rvert$，则对足够小的半径 $r$，有
-  
 
 $$
 M = \left\lvert f\left(z_0\right) \right\rvert \leq \frac{1}{2\pi} \int_0^{2\pi} \left\lvert f\left(z_0 + r\mathrm{e}^{\mathrm{i}\theta}\right) \right\rvert \dif\theta \leq M,

@@ -11,7 +11,7 @@ title: "集合代数、σ-代数与测度论基础"
 
 ::: definition {#def-sets-set-algebra title="集合代数"}
 设 $X$ 为非空集合，子集族 $\mathcal{A} \subseteq \mathcal{P}\left(X\right)$ 称为 $X$ 上的集合代数（Algebra of Sets / Field of Sets），若满足：
-  
+
 1. $X \in \mathcal{A}$；
 2. 对补集封闭：若 $A \in \mathcal{A}$，则 $A^c \in \mathcal{A}$；
 3. 对有限并封闭：若 $A, B \in \mathcal{A}$，则 $A \cup B \in \mathcal{A}$。
@@ -42,7 +42,6 @@ title: "集合代数、σ-代数与测度论基础"
 
 ::: definition {#def-sets-sigma-algebra title="$\\sigma$-代数"}
 设 $\Omega$ 为非空集合，子集族 $\mathcal{F} \subseteq \mathcal{P}\left(\Omega\right)$ 称为 $\Omega$ 上的$\sigma$-代数（$\sigma$-Algebra），若满足：
-  
 
 $$
 \Omega \in \mathcal{F}, \qquad A \in \mathcal{F} \Rightarrow A^c \in \mathcal{F}, \qquad \left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F} \Rightarrow \bigcup_{n=1}^\infty A_n \in \mathcal{F}.
@@ -53,7 +52,6 @@ $$ {#eq-sets-sigma-axioms}
 
 ::: proposition {#prop-sets-generated-sigma title="生成 $\\sigma$-代数的存在唯一性"}
 设 $\mathcal{C} \subseteq \mathcal{P}\left(\Omega\right)$ 为任意子集族，则包含 $\mathcal{C}$ 的全体 $\sigma$-代数之交
-  
 
 $$
 \sigma\left(\mathcal{C}\right) \coloneqq \bigcap \left\{\mathcal{F} \subseteq \mathcal{P}\left(\Omega\right) \mid \mathcal{F}\;\text{为 }\sigma\text{-代数且}\;\mathcal{C} \subseteq \mathcal{F}\right\}
@@ -68,7 +66,6 @@ $$ {#eq-sets-generated-sigma}
 
 ::: definition {#def-sets-borel title="博雷尔 $\\sigma$-代数"}
 实数空间 $\RR$ 中由全体开集（等价地，由全体开区间 $\left(a, b\right)$，或全体有理端点闭区间 $\left[p, q\right]$）生成的 $\sigma$-代数称为博雷尔 $\sigma$-代数（Borel $\sigma$-Algebra）：
-  
 
 $$
 \mathcal{B}\left(\RR\right) = \sigma\left(\left\{\left(a, b\right) \mid a, b \in \RR,\, a < b\right\}\right).
@@ -85,7 +82,6 @@ $$ {#eq-sets-borel}
 **(1)** 配备 $\sigma$-代数 $\mathcal{F}$ 的二元组 $\left(X, \mathcal{F}\right)$ 称为可测空间（Measurable Space），$\mathcal{F}$ 中的成员称为可测集。
 
 **(2)** 设映射 $\mu \colon \mathcal{F} \to \left[0, +\infty\right]$ 满足 $\mu\left(\emptyset\right) = 0$，且对 $\mathcal{F}$ 中任意两两不相交的集合序列 $\left\{A_n\right\}_{n=1}^\infty$ 满足可数可加性：
-    
 
 $$
 \mu\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \mu\left(A_n\right),
@@ -100,7 +96,7 @@ $$ {#eq-sets-countable-additivity}
 
 ::: definition {#def-sets-pi-lambda title="$\\pi$-系统与 $\\lambda$-系统"}
 设 $\Omega$ 为非空集合，子集族 $\mathcal{C}, \mathcal{L} \subseteq \mathcal{P}\left(\Omega\right)$：
-  
+
 1. 若 $\mathcal{C}$ 对有限交封闭（$A, B \in \mathcal{C} \Rightarrow A \cap B \in \mathcal{C}$），称 $\mathcal{C}$ 为$\pi$-系统（$\pi$-System）；
 2. 若 $\mathcal{L}$ 满足：(a) $\Omega \in \mathcal{L}$；(b) 若 $A, B \in \mathcal{L}$ 且 $A \subseteq B$，则 $B \setminus A \in \mathcal{L}$；(c) 若递增序列 $A_n \in \mathcal{L}$ 满足 $A_n \uparrow A$，则 $A \in \mathcal{L}$，称 $\mathcal{L}$ 为$\lambda$-系统（$\lambda$-System / Dynkin System）。
 :::
@@ -117,7 +113,6 @@ $$ {#eq-sets-countable-additivity}
 
 ::: theorem {#thm-sets-pi-lambda title="狄金 $\\pi$-$\\lambda$ 定理（Dynkin's $\\pi$-$\\lambda$ Theorem）"}
 若 $\mathcal{C}$ 为 $\pi$-系统，$\mathcal{L}$ 为 $\lambda$-系统，且 $\mathcal{C} \subseteq \mathcal{L}$，则必有
-  
 
 $$
 \sigma\left(\mathcal{C}\right) \subseteq \mathcal{L}.
@@ -128,7 +123,6 @@ $$ {#eq-sets-pi-lambda}
 令 $\mathcal{L}_0$ 为包含 $\mathcal{C}$ 的最小 $\lambda$-系统（其存在唯一性与@ref(prop-sets-generated-sigma) 同理，由包含 $\mathcal{C}$ 的一切 $\lambda$-系统取交给出）。显然 $\mathcal{C} \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。若能证明 $\mathcal{L}_0$ 也是 $\pi$-系统，则它既是 $\pi$-系统又是 $\lambda$-系统，从而是一个 $\sigma$-代数（因对任意 $A_n \in \mathcal{L}_0$ 可将并集改写为递增序列 $B_n = \bigcup_{k=1}^n A_k = \left(\bigcap_{k=1}^n A_k^c\right)^c \in \mathcal{L}_0$ 之并），由此立得 $\sigma\left(\mathcal{C}\right) \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。
 
   为证 $\mathcal{L}_0$ 对有限交封闭，对每个 $A \in \mathcal{L}_0$ 定义辅助族
-  
 
 $$
 \mathcal{G}_A \coloneqq \left\{B \in \mathcal{L}_0 \mid A \cap B \in \mathcal{L}_0\right\}.
@@ -149,7 +143,7 @@ $$ {numbered=false}
 
 ::: definition {#def-sets-filter title="滤子、超滤子与理想"}
 设 $X$ 为非空集合。
-  
+
 1. 子集族 $\mathcal{F} \subseteq \mathcal{P}\left(X\right)$ 称为 $X$ 上的真滤子（Proper Filter），若满足：(a) $X \in \mathcal{F}$ 且 $\emptyset \notin \mathcal{F}$；(b) 对有限交封闭：$A, B \in \mathcal{F} \Rightarrow A \cap B \in \mathcal{F}$；(c) 向上封闭：$A \in \mathcal{F}$ 且 $A \subseteq B \subseteq X \Rightarrow B \in \mathcal{F}$。
 2. 按包含关系极大的真滤子称为超滤子（Ultrafilter）。
 3. 对偶地，子集族 $\mathcal{I} \subseteq \mathcal{P}\left(X\right)$ 称为理想（Ideal），若 $\emptyset \in \mathcal{I}$、对有限并封闭且向下封闭（$A \in \mathcal{I},\, B \subseteq A \Rightarrow B \in \mathcal{I}$）；若进一步对可数并封闭，则称为$\sigma$-理想。
@@ -157,7 +151,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-sets-ultrafilter-char title="超滤子的二分刻画"}
 真滤子 $\mathcal{U}$ 是 $X$ 上的超滤子，当且仅当对任意子集 $A \subseteq X$，恰有 $A \in \mathcal{U}$ 或 $A^c \in \mathcal{U}$ 之一成立：
-  
 
 $$
 \forall A \subseteq X, \qquad A \in \mathcal{U} \oplus A^c \in \mathcal{U}.

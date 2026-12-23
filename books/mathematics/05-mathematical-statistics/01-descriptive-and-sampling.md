@@ -17,10 +17,8 @@ title: "描述性统计与抽样分布"
 
 ::: definition {#def-stat-means title="算术平均数、几何平均数、调和平均数与均方根"}
 设观测样本为 $x_1, x_2, \dots, x_n \in \RR$。
-  
 
 **(1)** 算术平均数（Arithmetic Mean）定义为
-    
 
 $$
 \overline{x} = \frac{1}{n}\sum_{i=1}^{n} x_i.
@@ -29,7 +27,6 @@ $$ {#eq-stat-arith-mean}
     算术平均数具有线性性，且恰好是使平方误差之和最小的中心位置：$\overline{x} = \argmin_{a \in \RR} \sum_{i=1}^{n}\left(x_i - a\right)^2$，但其数值易受极端异常值牵引。
 
 **(2)** 当 $x_1, \dots, x_n > 0$ 时，几何平均数（Geometric Mean）定义为
-    
 
 $$
 G = \left(\prod_{i=1}^{n} x_i\right)^{1/n} = \exp\left(\frac{1}{n}\sum_{i=1}^{n}\ln x_i\right),
@@ -38,14 +35,12 @@ $$ {#eq-stat-geom-mean}
     适用于正数间的乘性关系与复利增长。若连续 $n$ 期的收益率为 $r_i$（$1 + r_i > 0$），则几何平均年化收益率为 $r_G = \left(\prod_{i=1}^{n}\left(1 + r_i\right)\right)^{1/n} - 1$。
 
 **(3)** 当 $x_1, \dots, x_n > 0$ 时，调和平均数（Harmonic Mean）适用于比率、速度与单位成本的平均：
-    
 
 $$
 H = \frac{n}{\sum_{i=1}^{n} 1/x_i}.
 $$ {#eq-stat-harm-mean}
 
 **(4)** 均方根（Root Mean Square，RMS）定义为
-    
 
 $$
 Q = x_{\mathrm{RMS}} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} x_i^2},
@@ -66,7 +61,6 @@ $$ {#eq-stat-weighted-mean}
 
 ::: proposition {#prop-stat-mean-ineq title="均值不等式链"}
 对任意正实数 $x_1, x_2, \dots, x_n > 0$，记 $H, G, A, Q$ 分别为其调和平均数、几何平均数、算术平均数与均方根，则恒有
-  
 
 $$
 H \leq G \leq A \leq Q,
@@ -77,7 +71,6 @@ $$ {#eq-stat-mean-ineq}
 
 ::: proof
 首先证明 $G \leq A$。函数 $\varphi\left(t\right) = -\ln t$ 在 $\left(0, +\infty\right)$ 上二阶导数 $\varphi''\left(t\right) = t^{-2} > 0$，故为严格凸函数。由琴生（Jensen）不等式得
-  
 
 $$
 -\ln\left(\frac{1}{n}\sum_{i=1}^{n} x_i\right) \leq \frac{1}{n}\sum_{i=1}^{n} \left(-\ln x_i\right) = -\ln\left(\prod_{i=1}^{n} x_i\right)^{1/n},
@@ -86,7 +79,6 @@ $$ {numbered=false}
   整理即得 $G \leq A$；由严格凸性知等号成立当且仅当所有 $x_i$ 相等。
 
   其次将已证的 $G \leq A$ 应用于正数组 $1/x_1, \dots, 1/x_n$，得到
-  
 
 $$
 \left(\prod_{i=1}^{n} \frac{1}{x_i}\right)^{1/n} \leq \frac{1}{n}\sum_{i=1}^{n}\frac{1}{x_i},
@@ -95,7 +87,6 @@ $$ {numbered=false}
   两端取倒数即得 $H \leq G$，等号条件相同。
 
   最后证明 $A \leq Q$。在 $\RR^n$ 中对向量 $\left(x_1, \dots, x_n\right)$ 与 $\left(1, \dots, 1\right)$ 应用柯西–施瓦茨（Cauchy–Schwarz）不等式，有
-  
 
 $$
 \left(\sum_{i=1}^{n} x_i \cdot 1\right)^2 \leq \left(\sum_{i=1}^{n} x_i^2\right)\left(\sum_{i=1}^{n} 1^2\right) = n\sum_{i=1}^{n} x_i^2,
@@ -108,7 +99,6 @@ $$ {numbered=false}
 
 ::: definition {#def-stat-median-quantile title="中位数、众数、截尾平均数与分位数"}
 **(1)** 中位数（Median）定义为
-    
 
 $$
 \operatorname{Median}\left(x\right) =
@@ -125,7 +115,6 @@ $$ {#eq-stat-median}
 **(3)** $\alpha$-截尾平均数（Trimmed Mean）指从排序样本两端各剔除比例为 $\alpha$ 的极端观测后计算剩余数据的算术平均数，兼顾平均数的估计效率与中位数的稳健性。
 
 **(4)** 对任意总体分布函数 $F\left(x\right)$，其 $p$ 分位数（Quantile，$0 < p < 1$）一般定义为广义逆函数
-    
 
 $$
 Q\left(p\right) = \inf\left\{x \in \RR \mid F\left(x\right) \geq p\right\}.
@@ -142,7 +131,6 @@ $$ {#eq-stat-quantile}
 
 ::: definition {#def-stat-dispersion title="总体方差、样本方差与标准误"}
 **(1)** 总体方差（Population Variance）度量随机变量 $X$ 围绕总体均值 $\mu = \mathbb{E}\left[X\right]$ 的平均平方偏离：
-    
 
 $$
 \sigma^2 = \operatorname{Var}\left(X\right) = \mathbb{E}\left[\left(X - \mu\right)^2\right].
@@ -151,14 +139,12 @@ $$ {#eq-stat-pop-var}
     对于容量为 $N$ 的有限总体，可写为 $\sigma^2 = \frac{1}{N}\sum_{i=1}^{N}\left(x_i - \mu\right)^2$。
 
 **(2)** 给定样本 $X_1, \dots, X_n$，当总体均值 $\mu$ 未知时，样本方差（Sample Variance）与样本标准差（Sample Standard Deviation）分别定义为
-    
 
 $$
 S^2 = \frac{1}{n - 1}\sum_{i=1}^{n}\left(X_i - \overline{X}\right)^2, \qquad S = \sqrt{S^2}.
 $$ {#eq-stat-sample-var}
 
 **(3)** 标准误（Standard Error，SE）衡量统计量本身在重复抽样下的标准差，而非原始数据的离散度。对独立同分布（i.i.d.）样本，样本均值的真实标准误为 $\sigma/\sqrt{n}$，其样本估计为
-    
 
 $$
 \widehat{\operatorname{SE}}\left(\overline{X}\right) = \frac{S}{\sqrt{n}}.
@@ -173,7 +159,6 @@ $$ {#eq-stat-se}
 
 ::: proof
 先建立离差平方和的代数恒等式。将 $X_i - \overline{X} = \left(X_i - \mu\right) - \left(\overline{X} - \mu\right)$ 代入平方和展开，得
-  
 
 $$
 \begin{aligned}
@@ -184,14 +169,12 @@ $$
 $$ {numbered=false}
 
   注意到 $\sum_{i=1}^{n}\left(X_i - \mu\right) = n\left(\overline{X} - \mu\right)$，交叉项与末项合并后给出关键恒等式
-  
 
 $$
 \sum_{i=1}^{n}\left(X_i - \overline{X}\right)^2 = \sum_{i=1}^{n}\left(X_i - \mu\right)^2 - n\left(\overline{X} - \mu\right)^2.
 $$ {#eq-stat-ss-identity}
 
   对@ref(eq-stat-ss-identity)两端取期望。由同分布性有 $\mathbb{E}\left[\left(X_i - \mu\right)^2\right] = \sigma^2$；由独立性有 $\mathbb{E}\left[\left(\overline{X} - \mu\right)^2\right] = \operatorname{Var}\left(\overline{X}\right) = \sigma^2 / n$。于是
-  
 
 $$
 \mathbb{E}\left[\sum_{i=1}^{n}\left(X_i - \overline{X}\right)^2\right] = n\sigma^2 - n \cdot \frac{\sigma^2}{n} = \left(n - 1\right)\sigma^2,
@@ -212,20 +195,16 @@ $$ {numbered=false}
 
 ::: definition {#def-stat-moments-shape title="矩、偏度、峰度与累积量"}
 在相应期望存在的条件下，随机变量 $X$ 的 $k$ 阶原点矩、中心矩与标准化中心矩分别定义为
-  
 
 $$
 m_k = \mathbb{E}\left[X^k\right], \qquad \mu_k = \mathbb{E}\left[\left(X - \mu\right)^k\right], \qquad \eta_k = \frac{\mu_k}{\sigma^k}.
 $$ {#eq-stat-moments}
-
-  
 
 **(1)** 偏度（Skewness）即三阶标准化中心矩 $\gamma_1 = \eta_3 = \mathbb{E}\left[\left(\left(X - \mu\right)/\sigma\right)^3\right]$，衡量分布的不对称方向。对称且三阶矩存在的分布必有 $\gamma_1 = 0$，但反之不成立。
 
 **(2)** 峰度（Kurtosis）即四阶标准化中心矩 $\beta_2 = \eta_4 = \mathbb{E}\left[\left(\left(X - \mu\right)/\sigma\right)^4\right]$，超额峰度（Excess Kurtosis）定义为 $\gamma_2 = \beta_2 - 3$。正态分布的峰度恒为 $3$（$\gamma_2 = 0$，称为正态型峰度 / Mesokurtic）；$\gamma_2 > 0$ 称为高峰度（Leptokurtic），$\gamma_2 < 0$ 称为低峰度（Platykurtic）。
 
 **(3)** 若矩母函数在零点邻域内存在，定义累积量生成函数（Cumulant Generating Function）$K_X\left(t\right) = \ln\mathbb{E}\left[\mathrm{e}^{tX}\right]$，则第 $n$ 阶累积量（Cumulant）为
-    
 
 $$
 \kappa_n = K_X^{\left(n\right)}\left(0\right).
@@ -254,7 +233,6 @@ $$ {#eq-stat-cov-corr}
 
 ::: definition {#def-stat-ecdf title="经验分布函数（Empirical CDF）"}
 给定样本 $X_1, \dots, X_n$，经验分布函数（Empirical Cumulative Distribution Function）定义为
-  
 
 $$
 \widehat{F}_n\left(x\right) = \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}_{\left\{X_i \leq x\right\}}, \qquad x \in \RR.
@@ -308,12 +286,10 @@ $$ {#eq-stat-xbar-moments}
 
 ::: theorem {#thm-stat-lln-clt title="大数定律与中心极限定理（统计形式）"}
 设 $X_1, X_2, \dots$ 为独立同分布随机变量序列。
-  
 
 **(1)** 若 $\mathbb{E}\left[\left\lvert X_1 \right\rvert\right] < \infty$ 且 $\mu = \mathbb{E}\left[X_1\right]$，则样本均值 $\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ 满足弱大数定律 $\overline{X}_n \xrightarrow{\PP} \mu$ 与强大数定律 $\overline{X}_n \xrightarrow{\mathrm{a.s.}} \mu$。
 
 **(2)** 若进一步有有限非零方差 $\sigma^2 = \operatorname{Var}\left(X_1\right) \in \left(0, \infty\right)$，则标准化样本均值依分布收敛于标准正态分布：
-    
 
 $$
 \frac{\sqrt{n}\left(\overline{X}_n - \mu\right)}{\sigma} \xrightarrow{d} \mathcal{N}\left(0, 1\right).
@@ -330,14 +306,12 @@ $$ {#eq-stat-clt}
 
 ::: theorem {#thm-stat-chisq title="正态总体的抽样分布定理（Fisher 定理）"}
 设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$（$n \geq 2$），$\overline{X}$ 与 $S^2$ 分别为样本均值与样本方差。则：
-  
 
 **(1)** $\overline{X} \sim \mathcal{N}\left(\mu, \sigma^2 / n\right)$；
 
 **(2)** $\overline{X}$ 与 $S^2$ 相互独立；
 
 **(3)** 标准化样本方差服从自由度为 $n - 1$ 的卡方分布：
-    
 
 $$
 \frac{\left(n - 1\right)S^2}{\sigma^2} \sim \chi_{n-1}^2.
@@ -350,7 +324,6 @@ $$ {#eq-stat-chisq}
   构造一个 $n \times n$ 实正交矩阵 $\mathbf{H}$（例如 Helmert 正交矩阵），使其第一行为单位向量 $\mathbf{h}_1^{\mathsf{T}} = \left(\frac{1}{\sqrt{n}}, \dots, \frac{1}{\sqrt{n}}\right)$，其余 $n - 1$ 行 $\mathbf{h}_2^{\mathsf{T}}, \dots, \mathbf{h}_n^{\mathsf{T}}$ 为 $\mathbf{h}_1$ 正交补空间的任意一组标准正交基。令 $\mathbf{Y} = \mathbf{H}\mathbf{Z}$。因为 $\mathbf{H}$ 正交（$\mathbf{H}\mathbf{H}^{\mathsf{T}} = \mathbf{I}_n$），标准多元正态分布具有正交旋转不变性：$\mathbf{Y}$ 的均值向量为 $\mathbf{0}$，协方差矩阵为 $\mathbf{H}\mathbf{I}_n\mathbf{H}^{\mathsf{T}} = \mathbf{I}_n$，从而分量 $Y_1, Y_2, \dots, Y_n \iid \mathcal{N}\left(0, 1\right)$。
 
   直接计算第一分量得 $Y_1 = \mathbf{h}_1^{\mathsf{T}} \mathbf{Z} = \sqrt{n}\overline{Z}$，故 $\overline{X} = \mu + \frac{\sigma}{\sqrt{n}}Y_1 \sim \mathcal{N}\left(\mu, \sigma^2/n\right)$，证毕 (1)。进一步，正交变换保持欧氏范数不变，即 $\sum_{i=1}^n Y_i^2 = \left\lVert \mathbf{Y} \right\rVert_2^2 = \left\lVert \mathbf{Z} \right\rVert_2^2 = \sum_{i=1}^n Z_i^2$。结合@ref(eq-stat-ss-identity)（对 $Z_i$ 应用，$\mu_Z = 0$），有
-  
 
 $$
 \frac{\left(n - 1\right)S^2}{\sigma^2} = \sum_{i=1}^{n}\left(Z_i - \overline{Z}\right)^2 = \sum_{i=1}^{n} Z_i^2 - n\overline{Z}^2 = \sum_{i=1}^{n} Y_i^2 - Y_1^2 = \sum_{i=2}^{n} Y_i^2.
@@ -365,7 +338,6 @@ $$ {numbered=false}
 
 ::: definition {#def-stat-t-f-dist title="Student's t 分布与 F 分布"}
 **(1)** 设 $Z \sim \mathcal{N}\left(0, 1\right)$ 与 $U \sim \chi_\nu^2$ 相互独立，则随机变量
-    
 
 $$
 T = \frac{Z}{\sqrt{U / \nu}}
@@ -374,7 +346,6 @@ $$ {#eq-stat-t-def}
     服从自由度为 $\nu$ 的 Student's $t$ 分布，记作 $T \sim t_\nu$。
 
 **(2)** 设 $U \sim \chi_{d_1}^2$ 与 $V \sim \chi_{d_2}^2$ 相互独立，则随机变量
-    
 
 $$
 F = \frac{U / d_1}{V / d_2}
@@ -387,14 +358,12 @@ $$ {#eq-stat-f-dist}
 
 ::: corollary {#cor-stat-t-f-sampling title="正态样本的 t 统计量与 F 统计量"}
 **(1)** 若 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$（$n \geq 2$），则
-    
 
 $$
 T = \frac{\overline{X} - \mu}{S / \sqrt{n}} \sim t_{n-1}.
 $$ {#eq-stat-t-dist}
 
 **(2)** 若 $X_1, \dots, X_{n_1} \iid \mathcal{N}\left(\mu_1, \sigma_1^2\right)$ 与 $Y_1, \dots, Y_{n_2} \iid \mathcal{N}\left(\mu_2, \sigma_2^2\right)$ 相互独立，其样本方差分别为 $S_1^2, S_2^2$，则
-    
 
 $$
 \frac{S_1^2 / \sigma_1^2}{S_2^2 / \sigma_2^2} \sim F_{n_1 - 1,\, n_2 - 1}.
@@ -403,7 +372,6 @@ $$ {#eq-stat-f-ratio}
 
 ::: proof
 对 (1)，记 $Z = \frac{\overline{X} - \mu}{\sigma/\sqrt{n}} \sim \mathcal{N}\left(0, 1\right)$ 与 $U = \frac{\left(n - 1\right)S^2}{\sigma^2} \sim \chi_{n-1}^2$。由@ref(thm-stat-chisq) 知 $Z$ 与 $U$ 相互独立，直接化简比值即得
-  
 
 $$
 \frac{Z}{\sqrt{U / \left(n - 1\right)}} = \frac{\left(\overline{X} - \mu\right) / \left(\sigma/\sqrt{n}\right)}{\sqrt{S^2 / \sigma^2}} = \frac{\overline{X} - \mu}{S / \sqrt{n}} \sim t_{n-1}.

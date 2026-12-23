@@ -25,7 +25,7 @@ title: "正定矩阵、矩阵不等式与扰动理论"
 
 ::: theorem {#thm-ma-pd-criteria title="埃尔米特正定矩阵的等价刻画与 Sylvester 判据"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，则以下六个命题等价：
-  
+
 1. $\mathbf{A}$ 正定，即对任意非零向量 $\mathbf{x} \in \CC^n$ 有 $\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} > 0$；
 2. $\mathbf{A}$ 的所有特征值均严格大于零，等价地 $\lambda_{\min}\left(\mathbf{A}\right) > 0$；
 3. Sylvester 判据：$\mathbf{A}$ 的所有 $n$ 个顺序主子式（Leading Principal Minors）$\Delta_1, \Delta_2, \dots, \Delta_n$ 均严格大于零；
@@ -52,13 +52,10 @@ $$ {numbered=false}
 
 ::: proposition {#prop-ma-loewner title="Loewner 偏序的合同保持性与求逆逆序律"}
 设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 为埃尔米特矩阵，则：
-  
 
 **(1)** 合同保序性：若 $\mathbf{A} \succeq \mathbf{B}$，则对任意矩阵 $\mathbf{C} \in \CC^{n \times m}$ 成立 $\mathbf{C}^{\mathrm{H}}\mathbf{A}\mathbf{C} \succeq \mathbf{C}^{\mathrm{H}}\mathbf{B}\mathbf{C}$；
 
 **(2)** 求逆逆序律：若 $\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}$，则
-    
-      
 
 $$
 \mathbf{A}^{-1} \preceq \mathbf{B}^{-1}.
@@ -75,14 +72,12 @@ $$ {#eq-ma-loewner-inv}
 
 ::: theorem {#thm-ma-inertia-schur title="Sylvester 惯性定律与舒尔补半正定判据"}
 **(1)** （Sylvester 惯性定律）设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，$\mathbf{P} \in \CC^{n \times n}$ 非奇异，则合同变换保持惯性指数不变：
-    
 
 $$
 \operatorname{In}\left(\mathbf{P}^{\mathrm{H}}\mathbf{A}\mathbf{P}\right) = \operatorname{In}\left(\mathbf{A}\right).
 $$ {#eq-ma-inertia}
 
 **(2)** （舒尔补定理）设分块矩阵 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{C} & \mathbf{D} \end{smallmatrix}\right]$ 中 $\mathbf{A}$ 可逆，定义 $\mathbf{A}$ 的舒尔补为 $\mathbf{S} \coloneqq \mathbf{D} - \mathbf{C}\mathbf{A}^{-1}\mathbf{B}$。则 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{S}\right)$；当 $\mathbf{S}$ 亦可逆时，分块逆矩阵为
-    
 
 $$
 \mathbf{M}^{-1} = \begin{bmatrix}
@@ -92,8 +87,6 @@ $$
 $$ {#eq-ma-block-inv}
 
     特别地，若 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{B}^{\mathrm{H}} & \mathbf{D} \end{smallmatrix}\right]$ 为埃尔米特矩阵且 $\mathbf{A} \succ \mathbf{0}$，则成立惯性可加式 $\operatorname{In}\left(\mathbf{M}\right) = \operatorname{In}\left(\mathbf{A}\right) + \operatorname{In}\left(\mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B}\right)$，从而
-    
-      
 
 $$
 \mathbf{M} \succeq \mathbf{0} \iff \mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B} \succeq \mathbf{0}, \qquad
@@ -105,7 +98,6 @@ $$ {#eq-ma-schur-psd}
 第一部分可由 Courant–Fischer 定理或子空间维数交集论证：若 $\mathbf{P}^{\mathrm{H}}\mathbf{A}\mathbf{P}$ 的正惯性指数严格大于 $\mathbf{A}$ 的正惯性指数，则 $\mathbf{P}$ 将 $\mathbf{P}^{\mathrm{H}}\mathbf{A}\mathbf{P}$ 的正特征子空间映入 $\CC^n$ 后必与 $\mathbf{A}$ 的非正特征子空间有非零交集，导出矛盾；对负惯性指数与零度同理。
 
   对第二部分，令可逆分块三角矩阵 $\mathbf{L} = \left[\begin{smallmatrix} \mathbf{I} & \mathbf{0} \\ -\mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1} & \mathbf{I} \end{smallmatrix}\right]$，直接相乘得合同对角化
-  
 
 $$
 \mathbf{L}\mathbf{M}\mathbf{L}^{\mathrm{H}} = \begin{bmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{0} & \mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B} \end{bmatrix}.
@@ -138,18 +130,14 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-weyl-interlacing title="Weyl 特征值不等式与 Cauchy 特征值交错定理"}
 以下设埃尔米特矩阵的特征值均按降序排列 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n$。
-  
 
 **(1)** （Weyl 不等式）设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 为埃尔米特矩阵，则对满足 $i + j - 1 \leq n$ 的任意正整数 $i, j$，成立
-    
 
 $$
 \lambda_{i+j-1}\left(\mathbf{A} + \mathbf{B}\right) \leq \lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right).
 $$ {#eq-ma-weyl-gen}
 
     特别地，对任意 $k \in \left\{1, \dots, n\right\}$ 与埃尔米特扰动 $\mathbf{E}$，有
-    
-      
 
 $$
 \lambda_k\left(\mathbf{A}\right) + \lambda_{\min}\left(\mathbf{E}\right)
@@ -159,7 +147,6 @@ $$
 $$ {#eq-ma-weyl-pert}
 
 **(2)** （Cauchy 交错定理）设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，$\mathbf{B} \in \CC^{\left(n-1\right) \times \left(n-1\right)}$ 是删去 $\mathbf{A}$ 的同一行与同一列所得的主子矩阵，则二者的特征值严格交错：
-    
 
 $$
 \lambda_1\left(\mathbf{A}\right) \geq \lambda_1\left(\mathbf{B}\right) \geq \lambda_2\left(\mathbf{A}\right) \geq \dots \geq \lambda_{n-1}\left(\mathbf{B}\right) \geq \lambda_n\left(\mathbf{A}\right).
@@ -168,7 +155,6 @@ $$ {#eq-ma-interlacing}
 
 ::: proof
 对 Weyl 不等式，取 $\mathbf{A}$ 对应 $\lambda_i, \dots, \lambda_n$ 的特征子空间 $U$（维数 $n - i + 1$）以及 $\mathbf{B}$ 对应 $\lambda_j, \dots, \lambda_n$ 的特征子空间 $V$（维数 $n - j + 1$）。设 $W = U \cap V$，则 $\dim\left(W\right) \geq n - i - j + 2 = n - \left(i + j - 1\right) + 1$。由 Courant–Fischer 定理的第二形式，
-  
 
 $$
 \lambda_{i+j-1}\left(\mathbf{A} + \mathbf{B}\right)
@@ -179,7 +165,6 @@ $$ {numbered=false}
   取 $j = 1$ 得右半界；对 $\mathbf{A} = \left(\mathbf{A} + \mathbf{E}\right) + \left(-\mathbf{E}\right)$ 应用右半界得左半界，结合 $\max\left(\left\lvert \lambda_{\min}\left(\mathbf{E}\right) \right\rvert, \left\lvert \lambda_{\max}\left(\mathbf{E}\right) \right\rvert\right) = \left\lVert \mathbf{E} \right\rVert_2$ 即证@ref(eq-ma-weyl-pert)。
 
   对 Cauchy 交错定理，不失一般性设 $\mathbf{B}$ 位于 $\mathbf{A}$ 左上角，将 $\CC^{n-1}$ 等距嵌入为 $H \coloneqq \left\{\left(\mathbf{y}^{\mathsf{T}}, 0\right)^{\mathsf{T}} \mid \mathbf{y} \in \CC^{n-1}\right\} \subseteq \CC^n$。由 Courant–Fischer 定理，
-  
 
 $$
 \lambda_i\left(\mathbf{B}\right)
@@ -197,14 +182,12 @@ Weyl 不等式表明埃尔米特矩阵的特征值具有极佳的扰动稳定性
 
 ::: proposition {#prop-ma-hadamard title="Hadamard 行列式不等式"}
 设 $\mathbf{A} = \left[\mathbf{a}_1, \dots, \mathbf{a}_n\right] \in \CC^{n \times n}$，则
-  
 
 $$
 \left\lvert \det\left(\mathbf{A}\right) \right\rvert \leq \prod_{j=1}^{n} \left\lVert \mathbf{a}_j \right\rVert_2.
 $$ {#eq-ma-hadamard-gen}
 
   特别地，若 $\mathbf{H} = \left(h_{ij}\right) \in \CC^{n \times n}$ 为埃尔米特半正定矩阵，则
-  
 
 $$
 \det\left(\mathbf{H}\right) \leq \prod_{i=1}^{n} h_{ii}.
@@ -221,16 +204,12 @@ $$ {#eq-ma-hadamard-psd}
 
 ::: theorem {#thm-ma-von-neumann title="von Neumann 迹不等式"}
 设 $\mathbf{A}, \mathbf{B} \in \CC^{m \times n}$，二者的奇异值分别按降序排列为 $\sigma_1\left(\mathbf{A}\right) \geq \dots \geq \sigma_q\left(\mathbf{A}\right)$ 与 $\sigma_1\left(\mathbf{B}\right) \geq \dots \geq \sigma_q\left(\mathbf{B}\right)$（$q = \min\left(m, n\right)$），则
-  
-    
 
 $$
 \left\lvert \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{B}\right) \right\rvert \leq \sum_{i=1}^{q} \sigma_i\left(\mathbf{A}\right)\sigma_i\left(\mathbf{B}\right).
 $$ {#eq-ma-von-neumann}
 
-  
   由此立得核范数与谱范数互为对偶范数：
-  
 
 $$
 \left\lVert \mathbf{A} \right\rVert_* = \max_{\left\lVert \mathbf{B} \right\rVert_2 \leq 1} \operatorname{Re}\tr\left(\mathbf{B}^{\mathrm{H}}\mathbf{A}\right).
@@ -302,20 +281,16 @@ $$ {#eq-ma-lin-pert}
 
 ::: theorem {#thm-ma-bauer-fike title="Bauer–Fike 特征值扰动定理"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 可对角化，即 $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$，其中 $\boldsymbol{\Lambda} = \diag\left(\lambda_1, \dots, \lambda_n\right)$。则对任意扰动矩阵 $\mathbf{E} \in \CC^{n \times n}$ 及 $\mathbf{A} + \mathbf{E}$ 的任一特征值 $\mu$，必存在 $\mathbf{A}$ 的某个特征值 $\lambda_i$，使得在诱导 $p$-范数下成立
-  
-    
 
 $$
 \left\lvert \mu - \lambda_i \right\rvert \leq \kappa_p\left(\mathbf{V}\right)\left\lVert \mathbf{E} \right\rVert_p.
 $$ {#eq-ma-bauer-fike}
 
-  
   特别地，当 $\mathbf{A}$ 为正规矩阵时可选取酉矩阵 $\mathbf{V}$ 使 $\kappa_2\left(\mathbf{V}\right) = 1$，此时 $\min_i\left\lvert \mu - \lambda_i \right\rvert \leq \left\lVert \mathbf{E} \right\rVert_2$。
 :::
 
 ::: proof
 若 $\mu \in \sigma\left(\mathbf{A}\right)$，不等式平凡。设 $\mu \notin \sigma\left(\mathbf{A}\right)$，则 $\boldsymbol{\Lambda} - \mu\mathbf{I}$ 可逆。因 $\mathbf{A} + \mathbf{E} - \mu\mathbf{I} = \mathbf{V}\left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)\left(\mathbf{I} + \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V}\right)\mathbf{V}^{-1}$ 奇异，必有矩阵 $\mathbf{I} + \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V}$ 奇异。由 Neumann 级数定理的逆否命题，必有
-  
 
 $$
 1 \leq \left\lVert \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V} \right\rVert_p
@@ -336,7 +311,6 @@ $$ {#eq-ma-davis-kahan}
 
 ::: proposition {#prop-ma-sv-pert title="奇异值 Weyl 扰动与 Hoffman–Wielandt 定理"}
 **(1)** 对任意同维矩阵 $\mathbf{A}, \mathbf{E} \in \CC^{m \times n}$，降序排列的奇异值恒满足
-    
 
 $$
 \left\lvert \sigma_i\left(\mathbf{A} + \mathbf{E}\right) - \sigma_i\left(\mathbf{A}\right) \right\rvert \leq \left\lVert \mathbf{E} \right\rVert_2.
@@ -345,7 +319,6 @@ $$ {#eq-ma-sv-weyl}
     更一般地，对任意满足 $i + j - 1 \leq \min\left(m, n\right)$ 的下标，有 $\sigma_{i+j-1}\left(\mathbf{A} + \mathbf{E}\right) \leq \sigma_i\left(\mathbf{A}\right) + \sigma_j\left(\mathbf{E}\right)$。
 
 **(2)** （Hoffman–Wielandt 定理）若 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 均为正规矩阵，则存在特征值的某个排列 $\pi$，使得
-    
 
 $$
 \sum_{i=1}^{n} \left\lvert \lambda_i\left(\mathbf{A}\right) - \lambda_{\pi\left(i\right)}\left(\mathbf{B}\right) \right\rvert^2
@@ -373,10 +346,8 @@ $$ {#eq-ma-pseudospectrum}
 
 ::: theorem {#thm-ma-woodbury title="Sherman–Morrison 公式、Woodbury 恒等式与矩阵行列式引理"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 非奇异，且以下各公式中涉及的逆矩阵均存在，则：
-  
 
 **(1)** （Sherman–Morrison 秩一更新公式）对 $\mathbf{u}, \mathbf{v} \in \CC^n$ 且 $1 + \mathbf{v}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{u} \neq 0$，有
-    
 
 $$
 \left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathrm{H}}\right)^{-1}
@@ -384,8 +355,6 @@ $$
 $$ {#eq-ma-sherman-morrison}
 
 **(2)** （Woodbury 矩阵恒等式）对 $\mathbf{U} \in \CC^{n \times k}$、$\mathbf{C} \in \CC^{k \times k}$、$\mathbf{V} \in \CC^{k \times n}$，有
-    
-      
 
 $$
 \left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)^{-1}
@@ -393,7 +362,6 @@ $$
 $$ {#eq-ma-woodbury}
 
 **(3)** （矩阵行列式引理）对秩一更新与一般秩-$k$ 更新，分别成立
-    
 
 $$
 \det\left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathrm{H}}\right) = \det\left(\mathbf{A}\right)\left(1 + \mathbf{v}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{u}\right), \qquad
@@ -403,7 +371,6 @@ $$ {#eq-ma-det-lemma}
 
 ::: proof
 对 Woodbury 恒等式，直接将 $\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}$ 与右端相乘：
-  
 
 $$
 \begin{aligned}

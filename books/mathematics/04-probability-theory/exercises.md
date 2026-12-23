@@ -63,8 +63,6 @@ title: "概率论综合习题与参考答案"
 
 ::: exercise {#ex-prob-13 title="全概率与后验归因"}
 某工厂的三台机器生产同一种产品，产量占比与次品率如表所示：
-  
-    
 
 | **机器** | **产量占比** | **次品率** |
 | --- | --- | --- |
@@ -72,7 +70,6 @@ title: "概率论综合习题与参考答案"
 | B | $30\%$ | $2\%$ |
 | C | $20\%$ | $5\%$ |
 
-  
   随机抽取一件产品：(1) 求该产品为次品的概率；(2) 已知该产品是次品，求它来自各台机器的概率。
 :::
 
@@ -102,15 +99,12 @@ title: "概率论综合习题与参考答案"
 
 ::: exercise {#ex-prob-20 title="辛普森悖论"}
 两种方法 A、B 在两组不同难度的任务中表现如下：
-  
-    
 
 | **任务类型** | **A 成功数 / 总数** | **B 成功数 / 总数** |
 | --- | --- | --- |
 | 简单任务 | $9 / 10$ | $80 / 100$ |
 | 困难任务 | $30 / 100$ | $2 / 10$ |
 
-  
   计算 A、B 在简单任务、困难任务以及全部任务中的成功率，并解释为什么分组结果和总体结果会出现相反的结论。
 :::
 
@@ -118,14 +112,11 @@ title: "概率论综合习题与参考答案"
 
 ::: exercise {#ex-prob-21 title="离散随机变量与分布函数"}
 设随机变量 $X$ 的概率质量函数为：
-  
-    
 
 | $x$ | $0$ | $1$ | $2$ | $3$ | $4$ |
 | --- | --- | --- | --- | --- | --- |
 | $\mathbb{P}\left(X = x\right)$ | $0.1$ | $0.2$ | $a$ | $0.3$ | $0.15$ |
 
-  
   求常数 $a$，计算 $\mathbb{P}\left(X \geq 2\right)$ 与 $\mathbb{P}\left(1 \leq X \leq 3\right)$，并写出完整的 CDF。
 :::
 
@@ -135,7 +126,6 @@ title: "概率论综合习题与参考答案"
 
 ::: exercise {#ex-prob-23 title="概率密度函数归一化"}
 设连续随机变量的 PDF 为
-  
 
 $$
 f\left(x\right) = \begin{cases} c x^2, & 0 \leq x \leq 2, \\ 0, & \text{其他}. \end{cases}
@@ -146,7 +136,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-24 title="由 CDF 求 PDF"}
 设累积分布函数为
-  
 
 $$
 F\left(x\right) = \begin{cases} 0, & x < 0, \\ x^3, & 0 \leq x < 1, \\ 1, & x \geq 1. \end{cases}
@@ -157,7 +146,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-25 title="分段三角概率密度"}
 设
-  
 
 $$
 f\left(x\right) = \begin{cases} a x, & 0 \leq x < 1, \\ a\left(2 - x\right), & 1 \leq x \leq 2, \\ 0, & \text{其他}. \end{cases}
@@ -190,14 +178,11 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-31 title="离散分布数字特征"}
 设随机变量 $X$ 的分布列为：
-  
-    
 
 | $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
 | --- | --- | --- | --- | --- | --- |
 | $\mathbb{P}\left(X = x\right)$ | $0.1$ | $0.2$ | $0.4$ | $0.2$ | $0.1$ |
 
-  
   求 $\mathbb{E}\left[X\right]$、$\mathbb{E}\left[\left\lvert X \right\rvert\right]$、$\mathbb{E}\left[X^2\right]$、$\mathbb{E}\left[X^4\right]$ 以及方差和标准差。
 :::
 
@@ -223,14 +208,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-37 title="协方差矩阵的仿射变换"}
 设随机向量 $\mathbf{X} = \left(X_1, X_2\right)^{\mathsf{T}}$ 的均值和协方差矩阵为
-  
 
 $$
 \boldsymbol{\mu} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad \boldsymbol{\Sigma} = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}.
 $$ {numbered=false}
 
   令 $\mathbf{Y} = \mathbf{A}\mathbf{X} + \mathbf{b}$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ -1 & 1 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}.
@@ -381,8 +364,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-71 title="离散联合分布"}
 给定联合概率质量函数：
-  
-    
 
 | $X \backslash Y$ | $0$ | $1$ | $2$ |
 | --- | --- | --- | --- |
@@ -390,7 +371,6 @@ $$ {numbered=false}
 | $1$ | $0.20$ | $0.10$ | $0.10$ |
 | $2$ | $0.10$ | $0.10$ | $0.10$ |
 
-  
   求 $X, Y$ 的边缘分布、$\mathbb{P}\left(X = 1 \mid Y = 0\right)$、$\mathbb{P}\left(X + Y \geq 3\right)$、$\mathbb{E}\left[X\right]$、$\mathbb{E}\left[Y\right]$、协方差和相关系数，并判断 $X, Y$ 是否独立。
 :::
 
@@ -400,7 +380,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-73 title="非矩形区域的联合密度"}
 设
-  
 
 $$
 f_{X,Y}\left(x, y\right) = \begin{cases} 2, & 0 < y < x < 1, \\ 0, & \text{其他}. \end{cases}
@@ -411,7 +390,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-74 title="二元正态分布"}
 设
-  
 
 $$
 \begin{bmatrix} X \\ Y \end{bmatrix} \sim \mathcal{N}\left(\begin{bmatrix} 1 \\ 2 \end{bmatrix},\; \begin{bmatrix} 4 & 3 \\ 3 & 9 \end{bmatrix}\right).
@@ -460,7 +438,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-84 title="根据 MGF 识别分布"}
 已知四个随机变量的 MGF 分别为
-  
 
 $$
 M_1\left(t\right) = \left(0.3 + 0.7 \mathrm{e}^t\right)^8, \quad M_2\left(t\right) = \mathrm{e}^{3\left(\mathrm{e}^t - 1\right)}, \quad M_3\left(t\right) = \mathrm{e}^{2 t + 8 t^2}, \quad M_4\left(t\right) = \left(1 - 2 t\right)^{-5}.
@@ -543,7 +520,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-prob-102 title="两状态马尔可夫链"}
 某随机系统有两个状态 A、B，转移矩阵为
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.8 & 0.2 \\ 0.3 & 0.7 \end{bmatrix}.
@@ -848,8 +824,6 @@ $$ {numbered=false}
 **@ref(ex-prob-83)**：伯努利：$M_X\left(t\right) = 1 - p + p \mathrm{e}^t$；泊松：$M_Y\left(t\right) = \mathrm{e}^{\lambda\left(\mathrm{e}^t - 1\right)}$；正态：$M_Z\left(t\right) = \mathrm{e}^{\mu t + \sigma^2 t^2 / 2}$；由 $M'\left(0\right)$ 与 $M''\left(0\right) - \left(M'\left(0\right)\right)^2$ 即验均值与方差。
 
 **@ref(ex-prob-84)**：各 MGF 对应的分布与数字特征如下表：
-
-  
 
 | **MGF** | **识别分布** | **均值** | **方差** |
 | --- | --- | --- | --- |

@@ -25,8 +25,6 @@ $$ {#eq-na-bisection-bound}
 
 将求根问题 $f\left(x\right) = 0$ 等价改写为不动点方程 $x = g\left(x\right)$，便可构造不动点迭代（Fixed-point Iteration）：
 
-  
-
 $$
 x_{k+1} = g\left(x_k\right), \qquad k = 0, 1, 2, \dots.
 $$ {#eq-na-fixed-point}
@@ -35,7 +33,6 @@ $$ {#eq-na-fixed-point}
 
 ::: theorem {#thm-na-fixed-point title="不动点迭代的全局与局部收敛定理"}
 **(1)** （全局压缩条件）设 $g \in C\left[a, b\right]$ 将闭区间 $\left[a, b\right]$ 映入自身（即对一切 $x \in \left[a, b\right]$ 有 $g\left(x\right) \in \left[a, b\right]$），且存在常数 $q \in \left(0, 1\right)$ 使得对一切 $x, y \in \left[a, b\right]$ 满足 $\left\lvert g\left(x\right) - g\left(y\right) \right\rvert \leq q \left\lvert x - y \right\rvert$（特别地，当 $g$ 可微且 $\left\lvert g'\left(x\right) \right\rvert \leq q < 1$ 时成立）。则 $g$ 在 $\left[a, b\right]$ 内存在唯一不动点 $x^*$，对任意初值 $x_0 \in \left[a, b\right]$ 迭代 @ref(eq-na-fixed-point)均收敛于 $x^*$，且满足误差估计
-    
 
 $$
 \left\lvert x_k - x^* \right\rvert \leq q^k \left\lvert x_0 - x^* \right\rvert, \qquad
@@ -55,8 +52,6 @@ $$ {#eq-na-fp-error}
 
 设 $f$ 在当前近似点 $x_k$ 处可微，用一阶切线逼近曲线 $f\left(x\right) \approx f\left(x_k\right) + f'\left(x_k\right)\left(x - x_k\right)$ 并令其为零，即得到经典的牛顿–拉夫森法（Newton–Raphson Method）：
 
-  
-
 $$
 x_{k+1} = x_k - \frac{f\left(x_k\right)}{f'\left(x_k\right)}, \qquad k = 0, 1, 2, \dots.
 $$ {#eq-na-newton}
@@ -67,10 +62,8 @@ $$ {#eq-na-newton}
 
 ::: theorem {#thm-na-newton-conv title="牛顿法的局部二次收敛性与重根退化"}
 设 $f \in C^2\left[a, b\right]$，$x^* \in \left(a, b\right)$ 满足 $f\left(x^*\right) = 0$。
-  
 
 **(1)** 若 $x^*$ 为单根（$f'\left(x^*\right) \neq 0$），则存在 $x^*$ 的邻域使得从其中任意初值 $x_0$ 出发的牛顿序列 @ref(eq-na-newton)均收敛至 $x^*$，且误差 $e_k \coloneqq x_k - x^*$ 满足二次收敛关系
-    
 
 $$
 e_{k+1} = \frac{f''\left(x^*\right)}{2 f'\left(x^*\right)} e_k^2 + O\left(e_k^3\right).
@@ -83,21 +76,18 @@ $$ {#eq-na-newton-quad}
 
 ::: proof
 将牛顿法视作不动点迭代 $g\left(x\right) = x - f\left(x\right)/f'\left(x\right)$。对单根情形，直接求导得
-  
 
 $$
 g'\left(x\right) = 1 - \frac{\left[f'\left(x\right)\right]^2 - f\left(x\right)f''\left(x\right)}{\left[f'\left(x\right)\right]^2} = \frac{f\left(x\right)f''\left(x\right)}{\left[f'\left(x\right)\right]^2}.
 $$ {numbered=false}
 
   在 $x^*$ 处因 $f\left(x^*\right) = 0$ 且 $f'\left(x^*\right) \neq 0$，故 $g'\left(x^*\right) = 0$，由@ref(thm-na-fixed-point) 知局部收敛。进一步由 Taylor 展开
-  
 
 $$
 0 = f\left(x^*\right) = f\left(x_k\right) - e_k f'\left(x_k\right) + \frac{1}{2} e_k^2 f''\left(\xi_k\right),
 $$ {numbered=false}
 
   两边除以 $f'\left(x_k\right)$ 并移项，得 $e_{k+1} = e_k - \frac{f\left(x_k\right)}{f'\left(x_k\right)} = \frac{f''\left(\xi_k\right)}{2 f'\left(x_k\right)} e_k^2$，令 $k \to \infty$ 即得@ref(eq-na-newton-quad)。对于 $m$ 重根，代入 $f\left(x\right) = \left(x - x^*\right)^m h\left(x\right)$ 得
-  
 
 $$
 \frac{f\left(x\right)}{f'\left(x\right)} = \frac{\left(x - x^*\right) h\left(x\right)}{m h\left(x\right) + \left(x - x^*\right) h'\left(x\right)} = \frac{x - x^*}{m} + O\left(\left(x - x^*\right)^2\right),
@@ -113,8 +103,6 @@ $$ {numbered=false}
 ### 割线法、高阶格式与加速技术
 
 在许多工程问题中，目标函数 $f$ 的解析导数 $f'$ 难以求得或计算代价高昂。用最近两步的差商替代切线斜率 $f'\left(x_k\right) \approx \frac{f\left(x_k\right) - f\left(x_{k-1}\right)}{x_k - x_{k-1}}$，便得到无需显式导数的割线法（Secant Method）：
-
-  
 
 $$
 x_{k+1} = x_k - f\left(x_k\right)\frac{x_k - x_{k-1}}{f\left(x_k\right) - f\left(x_{k-1}\right)}.
@@ -153,8 +141,6 @@ $$ {#eq-na-aitken}
 考虑 $n$ 维非线性方程组 $\mathbf{F}\left(\mathbf{x}\right) = \left(f_1\left(\mathbf{x}\right), \dots, f_n\left(\mathbf{x}\right)\right)^{\mathsf{T}} = \mathbf{0}$，其中 $\mathbf{F} \colon \RR^n \to \RR^n$ 连续可微。定义 $\mathbf{F}$ 在 $\mathbf{x}$ 处的 Jacobian 矩阵 $\mathbf{J}_{\mathbf{F}}\left(\mathbf{x}\right) \in \RR^{n \times n}$，其第 $\left(i, j\right)$ 元为 $\frac{\partial f_i}{\partial x_j}\left(\mathbf{x}\right)$。利用多元一阶 Taylor 展开 $\mathbf{F}\left(\mathbf{x}_k + \Delta\mathbf{x}_k\right) \approx \mathbf{F}\left(\mathbf{x}_k\right) + \mathbf{J}_{\mathbf{F}}\left(\mathbf{x}_k\right)\Delta\mathbf{x}_k = \mathbf{0}$，即得多元牛顿法（Multivariate Newton Method）。
 
 在实际数值计算中，切忌显式计算逆矩阵 $\mathbf{J}_{\mathbf{F}}\left(\mathbf{x}_k\right)^{-1}$，而应当在每一步转化为求解线性方程组并执行更新：
-
-  
 
 $$
 \mathbf{J}_{\mathbf{F}}\left(\mathbf{x}_k\right)\Delta\mathbf{x}_k = -\mathbf{F}\left(\mathbf{x}_k\right), \qquad

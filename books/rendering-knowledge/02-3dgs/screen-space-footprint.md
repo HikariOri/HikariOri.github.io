@@ -249,7 +249,7 @@ $$
     在小角度近似下，包围球投影后的像素半径为：
 
 $$
-    r_x\approx\frac{f_x r}{z_v},\quad
+r_x\approx\frac{f_x r}{z_v},\quad
     r_y\approx\frac{f_y r}{z_v}
 $$
 
@@ -257,13 +257,13 @@ $$
     椭圆面积为：
 
 $$
-    F\approx\pi r_x r_y
+F\approx\pi r_x r_y
 $$
 
 4. **代入两个投影半径**
 
 $$
-    F\approx
+F\approx
     \pi
     \frac{f_x r}{z_v}
     \frac{f_y r}{z_v}
@@ -272,7 +272,7 @@ $$
 5. **整理得到**
 
 $$
-    F\approx
+F\approx
     \pi
     \frac{r^2}{z_v^2}
     f_x f_y
@@ -282,7 +282,7 @@ $$
     如果当前 Cluster 的 Footprint 太大：
 
 $$
-    F>\tau
+F>\tau
 $$
 
     说明当前层太粗，需要进入子层。
@@ -290,7 +290,7 @@ $$
     如果当前 Cluster 满足阈值，但它的父层不满足：
 
 $$
-    F_c\leq\tau<F_p
+F_c\leq\tau<F_p
 $$
 
     说明当前 Cluster 是"刚好够用"的层级。
@@ -741,13 +741,13 @@ $$
 - 最终可以把 Footprint 和简化误差结合成类似 Screen-Space Error 的指标：
 
 $$
-    E_{\text{screen}} = F \cdot E_{\text{local}}
+E_{\text{screen}} = F \cdot E_{\text{local}}
 $$
 
     或者：
 
 $$
-    E_{\text{screen}} = \frac{f}{z}E_{\text{world}}
+E_{\text{screen}} = \frac{f}{z}E_{\text{world}}
 $$
 
 - 对 Streaming 系统，Footprint 不仅应该决定是否细分，还应影响：

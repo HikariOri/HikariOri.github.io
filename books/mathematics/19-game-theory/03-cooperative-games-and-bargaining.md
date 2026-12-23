@@ -22,7 +22,6 @@ title: "合作博弈与谈判理论"
 **(3)** 次可加性：$S \cap T = \varnothing \implies v(S \cup T) \leq v(S) + v(T)$（常见于成本分摊博弈）；
 
 **(4)** 超模性（凸博弈，Convex Game）：对任意 $S, T \subseteq N$ 有
-  
 
 $$
 v(S \cup T) + v(S \cap T) \geq v(S) + v(T),

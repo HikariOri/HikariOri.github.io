@@ -19,7 +19,7 @@ description: "介绍了 7 种排序算法，不包括基数排序等这类骚操
 
 十种常见排序算法可以分为两大类：
 
-- **比较类排序**：通过比较来决定元素间的相对次序，由于其时间复杂度不能突破 $\Omicron \left(n \log n\right)$，因此也称为非线性时间比较类排序。
+- **比较类排序**：通过比较来决定元素间的相对次序，由于其时间复杂度不能突破 $\mathcal{O} \left(n \log n\right)$，因此也称为非线性时间比较类排序。
 - **非比较类排序**：不通过比较来决定元素间的相对次序，它可以突破基于比较排序的时间下界，以线性时间运行，因此也称为线性时间非比较类排序。
 
 对于排序算法的评价也是从时间和空间的角度出发，即排序的时间和所用的额外空间。排序算法的时间开销主要由比较和移动产生。额外空间的产生是因为有些算法需要借助辅助空间才能完成。
@@ -74,11 +74,11 @@ void bubble_sort(int *arr, int n) {
 
 ```
 
-复杂度分析：对于改进后的算法，最好的情况是数组本来就是有序的，只是进行了 $n - 1$ 次的比较，所以时间复杂度为 $\Omicron \left(n\right)$；最坏的情况就是数组是逆序的时候，此时比较次数为：
+复杂度分析：对于改进后的算法，最好的情况是数组本来就是有序的，只是进行了 $n - 1$ 次的比较，所以时间复杂度为 $\mathcal{O} \left(n\right)$；最坏的情况就是数组是逆序的时候，此时比较次数为：
 $$
 \sum_{i=2}^{n}\left(i - 1\right) = \frac{n \left(n - 1\right)}{2}
 $$
-比较次数也是相同数量级的，所以时间复杂度为 $\Omicron \left(n^2\right)$.
+比较次数也是相同数量级的，所以时间复杂度为 $\mathcal{O} \left(n^2\right)$.
 
 在相邻元素相等时，不交换它们的位置可保证算法是稳定的算法。
 
@@ -119,7 +119,7 @@ void selection_sort(int *arr, int n) {
 $$
 \sum_{i=1}^{n-1}\left(n - i\right) = \frac{n \left(n - 1\right)}{2}
 $$
-最好情况下交换次数为 $0$，最坏情况下交换次数为 $n - 1$，所以时间复杂度为 $\Omicron \left(n^2\right)$. 选择排序的略优于冒泡排序。
+最好情况下交换次数为 $0$，最坏情况下交换次数为 $n - 1$，所以时间复杂度为 $\mathcal{O} \left(n^2\right)$. 选择排序的略优于冒泡排序。
 
 ## 插入排序
 
@@ -154,15 +154,15 @@ void insertion_sort(int *arr, int n) {
 }
 ```
 
-复杂度分析：最好情况下做了 $n - 1$ 次比较，没有移动操作，时间复杂度为 $\Omicron \left(n^2\right)$. 最坏的情况下，即数组是逆序的，比较次数为：
+复杂度分析：最好情况下做了 $n - 1$ 次比较，没有移动操作，时间复杂度为 $\mathcal{O} \left(n^2\right)$. 最坏的情况下，即数组是逆序的，比较次数为：
 $$
 \sum_{i=2}^{n}i = \frac{\left(n + 2\right)\left(n - 1\right)}{2}
 $$
 移动次数也达到最大值：
 $$
- \sum_{i=2}^{n}\left(i + 1\right) = \frac{\left(n + 4\right)\left(n - 1\right)}{2}
+\sum_{i=2}^{n}\left(i + 1\right) = \frac{\left(n + 4\right)\left(n - 1\right)}{2}
 $$
-平均比较和移动次数约为 $\frac{n^2}{4}$. 所以，插入排序的复杂度为 $\Omicron \left(n^2\right)$.
+平均比较和移动次数约为 $\frac{n^2}{4}$. 所以，插入排序的复杂度为 $\mathcal{O} \left(n^2\right)$.
 
 插入排序优于冒泡排序和选择排序。
 
@@ -179,7 +179,7 @@ $$
 
 ![687474703a2f2f75706c6f61642d696d616765732e6a69616e7368752e696f2f75706c6f61645f696d616765732f31393430](assets/img-005.gif)
 
-选择一个增量序列 $t_1, t_2，\cdots,t_k$，其中对于 $i \gt j$，有 $t_i \gt t_j$，且 $t_k = 1$。按增量序列个数 $k$，对序列进行 $k$ 趟排序；每趟排序，根据对应的增量 $t_i$，将待排序列分割成若干长度为 $m$ 的子序列，分别对各子表进行直接插入排序。仅增量因子为 1 时，整个序列作为一个表来处理，表长度即为整个序列的长度。
+选择一个增量序列 $t_1, t_2, \cdots,t_k$，其中对于 $i \gt j$，有 $t_i \gt t_j$，且 $t_k = 1$。按增量序列个数 $k$，对序列进行 $k$ 趟排序；每趟排序，根据对应的增量 $t_i$，将待排序列分割成若干长度为 $m$ 的子序列，分别对各子表进行直接插入排序。仅增量因子为 1 时，整个序列作为一个表来处理，表长度即为整个序列的长度。
 
 代码如下：
 
@@ -202,9 +202,9 @@ void shell_sort(int *arr, int n) {
 }
 ```
 
-复杂度分析：对增量的选取很重要，这里增量通过 `h = 3 * h + 1` 的方式得到，但迄今为止没有找到一个非常好的增量选取方式。不过大量研究表明，当增量序列为 $\text{delta[k]} = 2^{t-k+1}-1\left(0 \leqslant k \leqslant \lfloor\log_2{(n+1)}\rfloor\right)$ 时，可以获得不错的效果，时间复杂度为 $\Omicron \left(n^{\frac{3}{2}}\right)$，要好于直接插入排序的 $\Omicron \left(n^2\right)$。需要注意的是，增量排序的最好一个增量值必须等于 1 才行。由于数据是跳跃式的移动，希尔排序不是稳定的排序算法。
+复杂度分析：对增量的选取很重要，这里增量通过 `h = 3 * h + 1` 的方式得到，但迄今为止没有找到一个非常好的增量选取方式。不过大量研究表明，当增量序列为 $\text{delta[k]} = 2^{t-k+1}-1\left(0 \leqslant k \leqslant \lfloor\log_2{(n+1)}\rfloor\right)$ 时，可以获得不错的效果，时间复杂度为 $\mathcal{O} \left(n^{\frac{3}{2}}\right)$，要好于直接插入排序的 $\mathcal{O} \left(n^2\right)$。需要注意的是，增量排序的最好一个增量值必须等于 1 才行。由于数据是跳跃式的移动，希尔排序不是稳定的排序算法。
 
-> 希尔排序是第一个突破 $\Omicron \left(n^2\right)$ 的排序算法。
+> 希尔排序是第一个突破 $\mathcal{O} \left(n^2\right)$ 的排序算法。
 
 ## 归并排序
 
@@ -259,7 +259,7 @@ void meger_sort(int arr[], int tmp[], int l, int r) {
 
 > 注意，我这里给出的代码的区间的边界值都是可以取到的
 
-复杂度分析：递归树的每层的时间为 $\Omicron \left(n\right)$，树的高度为 $\lceil\log_2{(n)}\rceil$，所以时间复杂度为 $\Omicron \left(n \log n \right)$. 这是归并排序最好、最坏和平均时间复杂度。由于归并排序需要递归和借助一个数组，所以空间复杂度为 $\Omicron \left(n + \log n\right)$。可以看出，归并排序是一个稳定的排序算法，是一个比较占用空间但效率较高的算法。
+复杂度分析：递归树的每层的时间为 $\mathcal{O} \left(n\right)$，树的高度为 $\lceil\log_2{(n)}\rceil$，所以时间复杂度为 $\mathcal{O} \left(n \log n \right)$. 这是归并排序最好、最坏和平均时间复杂度。由于归并排序需要递归和借助一个数组，所以空间复杂度为 $\mathcal{O} \left(n + \log n\right)$。可以看出，归并排序是一个稳定的排序算法，是一个比较占用空间但效率较高的算法。
 
 当然有非递归的归并排序：
 
@@ -299,11 +299,11 @@ void merge_sort(int arr[], int n) {
 }
 ```
 
-非递归的归并排序的空间复杂度为 $\Omicron \left(n \right)$.
+非递归的归并排序的空间复杂度为 $\mathcal{O} \left(n \right)$.
 
 ## 快速排序
 
-快速排序是由东尼 · 霍尔所发展的一种排序算法。在平均状况下，排序 $n$ 个项目要 $\Omicron \left(n \log n \right)$ 次比较。在最坏状况下则需要 $\Omicron \left(n^2 \right)$ 次比较，但这种状况并不常见。事实上，快速排序通常明显比其他 $\Omicron \left(n \log n \right)$ 算法更快，因为它的内部循环可以在大部分的架构上很有效率地被实现出来。
+快速排序是由东尼 · 霍尔所发展的一种排序算法。在平均状况下，排序 $n$ 个项目要 $\mathcal{O} \left(n \log n \right)$ 次比较。在最坏状况下则需要 $\mathcal{O} \left(n^2 \right)$ 次比较，但这种状况并不常见。事实上，快速排序通常明显比其他 $\mathcal{O} \left(n \log n \right)$ 算法更快，因为它的内部循环可以在大部分的架构上很有效率地被实现出来。
 
 快速排序的基本思想是：通过一趟排序将待排序记录分隔成独立的两部分，其中一部分记录的关键字均比另外一部分记录关键字小，则可对这两部分记录继续进行排序，以达到整个序列有序的目的。
 
@@ -311,9 +311,9 @@ void merge_sort(int arr[], int n) {
 
 快速排序又是一种分而治之思想在排序算法上的典型应用。本质上来看，快速排序应该算是在冒泡排序基础上的递归分治法。
 
-快速排序的名字起的是简单粗暴，因为一听到这个名字你就知道它存在的意义，就是快，而且效率高！它是处理大数据最快的排序算法之一了。虽然 Worst Case 的时间复杂度达到了 $\Omicron \left(n^2 \right)$，但是人家就是优秀，在大多数情况下都比平均时间复杂度为 $\Omicron \left(n \log n \right)$ 的排序算法表现要更好，可是这是为什么呢，《算法艺术与信息学竞赛》上说：
+快速排序的名字起的是简单粗暴，因为一听到这个名字你就知道它存在的意义，就是快，而且效率高！它是处理大数据最快的排序算法之一了。虽然 Worst Case 的时间复杂度达到了 $\mathcal{O} \left(n^2 \right)$，但是人家就是优秀，在大多数情况下都比平均时间复杂度为 $\mathcal{O} \left(n \log n \right)$ 的排序算法表现要更好，可是这是为什么呢，《算法艺术与信息学竞赛》上说：
 
-> 快速排序的最坏运行情况是 $\Omicron \left(n^2 \right)$，比如说顺序数列的快排。但它的平摊期望时间是 $\Omicron \left(n \log n \right)$，且  $\Omicron \left(n \log n \right)$ 记号中隐含的常数因子很小，比复杂度稳定等于 $\Omicron \left(n \log n \right)$ 的归并排序要小很多。所以，对绝大多数顺序性较弱的随机数列而言，快速排序总是优于归并排序。
+> 快速排序的最坏运行情况是 $\mathcal{O} \left(n^2 \right)$，比如说顺序数列的快排。但它的平摊期望时间是 $\mathcal{O} \left(n \log n \right)$，且  $\mathcal{O} \left(n \log n \right)$ 记号中隐含的常数因子很小，比复杂度稳定等于 $\mathcal{O} \left(n \log n \right)$ 的归并排序要小很多。所以，对绝大多数顺序性较弱的随机数列而言，快速排序总是优于归并排序。
 
 **算法步骤：**
 
@@ -358,19 +358,19 @@ T\left(n\right) &\leqslant T\left(\frac{n}{2}\right),T\left(1\right)=0\\
 T\left(n\right) &\leqslant 2\left(2T\left(\frac{n}{4}\right) + \frac{n}{2}\right) = 4T\left(\frac{n}{4}\right) + 2n\\
 T\left(n\right) &\leqslant 4\left(2T\left(\frac{n}{8}\right) + \frac{n}{4}\right) = 8T\left(\frac{n}{8}\right) + 3n \\
 \cdots \\
-T\left(n\right) &\leqslant nT\left(1\right) + \left(\log_2 n\right) \times n = \Omicron \left(n \log n \right)
+T\left(n\right) &\leqslant nT\left(1\right) + \left(\log_2 n\right) \times n = \mathcal{O} \left(n \log n \right)
 \end{aligned}
 $$
 
-也就是说，在最优的情况下，快速排序算法的时间复杂度是 $\Omicron \left(n \log n \right)$.
+也就是说，在最优的情况下，快速排序算法的时间复杂度是 $\mathcal{O} \left(n \log n \right)$.
 
 在最坏的情况下，待排序的序列为正序或者逆序，每次划分只得到一个比上一次划分少一个记录的子序列，另外一个为空。把递归树画出来，他就是一颗斜树。此时需要执行 $n - 1$ 次递归调用，且第 $i$ 次划分需要经过 $n - i$ 次关键字的比较才能找到第 $i$ 个记录，因此比较次数为：
 $$
 \sum_{i=1}^{n - 1}\left(n - i\right) = n  -1 + n - 2 + \cdots + 1 = \frac{n(n - 1)}{2}
 $$
-其最终时间复杂度为 $\Omicron \left( n^2 \right)$.
+其最终时间复杂度为 $\mathcal{O} \left( n^2 \right)$.
 
-平均情况下，时间复杂度也为 $\Omicron \left(n \log n \right)$.
+平均情况下，时间复杂度也为 $\mathcal{O} \left(n \log n \right)$.
 
 基准值的选取对快速排序的效率较大，我们可以使用随机化算法，每次随机选取一个基准值，以达到更平均的效果。同时，我们也要注意避免不必要的比较。
 
@@ -378,7 +378,7 @@ $$
 
 ## 堆排序
 
-如果有一个关键码的集合 $K = \left\{k_0,k_1,k_2,\cdots,k_{n-1}\right\}$，把它的所有元素按完全二叉树的顺序存储在一个一维数组中，并满足：$k_i \leqslant k_{2i+1}$ 且 $k_i \leqslant K_{2i = 2}$，则称为小根堆（还有大根堆）。
+如果有一个关键码的集合 $K = \left\{k_0,k_1,k_2,\cdots,k_{n-1}\right\}$，把它的所有元素按完全二叉树的顺序存储在一个一维数组中，并满足：$k_i \leqslant k_{2i+1}$ 且 $k_i \leqslant k_{2i+2}$，则称为小根堆（还有大根堆）。
 
 > 下面只讨论小根堆。
 
@@ -544,7 +544,7 @@ int main() {
 
 注意：这里使用的是小根堆进行原地排序，所以排序结果是逆序的，如果想要正序的结果，请使用辅助空间、大根堆或者排序之后进行逆序。
 
-显然，堆排序的时间复杂度为 $\Omicron \left(n \log n \right)$.
+显然，堆排序的时间复杂度为 $\mathcal{O} \left(n \log n \right)$.
 
 ## 参考
 

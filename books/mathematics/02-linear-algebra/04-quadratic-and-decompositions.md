@@ -35,7 +35,6 @@ title: "二次型、正定矩阵与矩阵分解"
 
 ::: theorem {#thm-la-sylvester title="西尔维斯特判据（Sylvester's Criterion）"}
 实对称矩阵 $\mathbf{A} \in \RR^{n \times n}$ 正定，当且仅当其全部 $n$ 个顺序主子式（Leading Principal Minors）严格大于零：
-  
 
 $$
 \det\left(\mathbf{A}_{1:k, 1:k}\right) > 0, \qquad k = 1, 2, \dots, n.
@@ -54,7 +53,6 @@ $$ {#eq-la-sylvester}
 
 ::: definition {#def-la-rayleigh title="瑞利商（Rayleigh Quotient）"}
 对实对称矩阵 $\mathbf{A} \in \RR^{n \times n}$ 与非零向量 $\mathbf{x} \in \RR^n$，定义瑞利商为
-  
 
 $$
 R_{\mathbf{A}}\left(\mathbf{x}\right) = \frac{\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x}}{\mathbf{x}^{\mathsf{T}} \mathbf{x}}.
@@ -63,7 +61,6 @@ $$ {#eq-la-rayleigh}
 
 ::: theorem {#thm-la-courant-fischer title="库朗–菲舍尔极小极大定理（Courant–Fischer Min-Max Theorem）"}
 设实对称矩阵 $\mathbf{A} \in \RR^{n \times n}$ 的特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n$。则对每个 $k \in \left\{1, 2, \dots, n\right\}$，有
-  
 
 $$
 \lambda_k = \max_{\dim\left(W\right) = k} \min_{\mathbf{x} \in W \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right)
@@ -71,7 +68,6 @@ $$
 $$ {#eq-la-courant-fischer}
 
   特别地，取 $k = 1$ 与 $k = n$ 得瑞利商极值定理：
-  
 
 $$
 \lambda_n = \min_{\mathbf{x} \neq \mathbf{0}} R_{\mathbf{A}}\left(\mathbf{x}\right) \leq R_{\mathbf{A}}\left(\mathbf{x}\right) \leq \max_{\mathbf{x} \neq \mathbf{0}} R_{\mathbf{A}}\left(\mathbf{x}\right) = \lambda_1,
@@ -82,14 +78,12 @@ $$ {#eq-la-rayleigh-bounds}
 
 ::: proof
 由谱@ref(thm-la-spectral)，取 $\mathbf{A}$ 的标准正交特征向量基 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_n\right\}$ 使 $\mathbf{A}\mathbf{q}_i = \lambda_i \mathbf{q}_i$。对任意非零 $\mathbf{x} = \sum_{i=1}^n c_i \mathbf{q}_i$，由正交性得
-  
 
 $$
 R_{\mathbf{A}}\left(\mathbf{x}\right) = \frac{\sum_{i=1}^n \lambda_i c_i^2}{\sum_{i=1}^n c_i^2}.
 $$ {numbered=false}
 
   先证@ref(eq-la-courant-fischer)第一式（第二式对 $-\mathbf{A}$ 应用第一式立得）。一方面，取特定的 $k$ 维子空间 $W_k = \Span\left(\mathbf{q}_1, \dots, \mathbf{q}_k\right)$；对任意 $\mathbf{x} \in W_k \setminus \left\{\mathbf{0}\right\}$，有 $c_{k+1} = \dots = c_n = 0$，从而
-  
 
 $$
 R_{\mathbf{A}}\left(\mathbf{x}\right) = \frac{\sum_{i=1}^k \lambda_i c_i^2}{\sum_{i=1}^k c_i^2} \geq \lambda_k,
@@ -98,14 +92,12 @@ $$ {numbered=false}
   且在 $\mathbf{x} = \mathbf{q}_k$ 处取等，故 $\max_{\dim\left(W\right) = k} \min_{\mathbf{x} \in W \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right) \geq \lambda_k$。
 
   另一方面，任取任意 $k$ 维子空间 $W \subseteq \RR^n$，考察 $\left(n - k + 1\right)$ 维子空间 $V_k = \Span\left(\mathbf{q}_k, \dots, \mathbf{q}_n\right)$。由子空间维数公式：
-  
 
 $$
 \dim\left(W \cap V_k\right) = \dim\left(W\right) + \dim\left(V_k\right) - \dim\left(W + V_k\right) \geq k + \left(n - k + 1\right) - n = 1,
 $$ {numbered=false}
 
   故存在非零向量 $\mathbf{x}_0 \in W \cap V_k$。由于 $\mathbf{x}_0 \in V_k$，其前 $k - 1$ 个系数为零，于是
-  
 
 $$
 \min_{\mathbf{x} \in W \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right) \leq R_{\mathbf{A}}\left(\mathbf{x}_0\right)
@@ -146,7 +138,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-cholesky title="Cholesky 分解"}
 任意实对称正定矩阵 $\mathbf{A} \in \RR^{n \times n}$ 均存在唯一的分解
-  
 
 $$
 \mathbf{A} = \mathbf{L} \mathbf{L}^{\mathsf{T}},
@@ -157,14 +148,12 @@ $$ {#eq-la-cholesky}
 
 ::: proof
 先用数学归纳法证明存在性。当 $n = 1$ 时，$\mathbf{A} = \left[a_{11}\right]$ 且 $a_{11} > 0$，取 $\mathbf{L} = \left[\sqrt{a_{11}}\right]$ 即成立。假设对所有 $\left(n - 1\right)$ 阶实对称正定矩阵定理成立。将 $n$ 阶实对称正定矩阵 $\mathbf{A}$ 按首行首列分块为
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} a_{11} & \mathbf{w}^{\mathsf{T}} \\ \mathbf{w} & \mathbf{C} \end{bmatrix},
 $$ {numbered=false}
 
   其中 $\mathbf{w} \in \RR^{n-1}$，$\mathbf{C} \in \RR^{\left(n - 1\right) \times \left(n - 1\right)}$ 对称。取 $\mathbf{x} = \mathbf{e}_1$ 知 $a_{11} = \mathbf{e}_1^{\mathsf{T}} \mathbf{A} \mathbf{e}_1 > 0$，故可令 $l_{11} = \sqrt{a_{11}} > 0$ 与 $\mathbf{l} = \mathbf{w} / l_{11}$。由@ref(prop-la-schur-det) 的分块消元，构造
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} l_{11} & \mathbf{0}^{\mathsf{T}} \\ \mathbf{l} & \mathbf{I}_{n-1} \end{bmatrix}
@@ -173,14 +162,12 @@ $$
 $$ {numbered=false}
 
   其中舒尔补 $\mathbf{S} = \mathbf{C} - \mathbf{l}\mathbf{l}^{\mathsf{T}} = \mathbf{C} - \frac{1}{a_{11}} \mathbf{w}\mathbf{w}^{\mathsf{T}}$ 显然对称。为证 $\mathbf{S} \succ \mathbf{0}$，任取非零向量 $\mathbf{y} \in \RR^{n-1}$，构造非零向量 $\mathbf{z} = \left(-\frac{1}{a_{11}}\mathbf{w}^{\mathsf{T}} \mathbf{y},\; \mathbf{y}^{\mathsf{T}}\right)^{\mathsf{T}} \in \RR^n$，直接展开得
-  
 
 $$
 0 < \mathbf{z}^{\mathsf{T}} \mathbf{A} \mathbf{z} = \frac{\left(\mathbf{w}^{\mathsf{T}} \mathbf{y}\right)^2}{a_{11}} - 2\frac{\left(\mathbf{w}^{\mathsf{T}} \mathbf{y}\right)^2}{a_{11}} + \mathbf{y}^{\mathsf{T}} \mathbf{C} \mathbf{y} = \mathbf{y}^{\mathsf{T}} \mathbf{S} \mathbf{y}.
 $$ {numbered=false}
 
   因此 $\mathbf{S}$ 是 $\left(n - 1\right)$ 阶实对称正定矩阵。由归纳假设，存在主对角元全为正的下三角矩阵 $\mathbf{L}_2 \in \RR^{\left(n - 1\right) \times \left(n - 1\right)}$ 使 $\mathbf{S} = \mathbf{L}_2 \mathbf{L}_2^{\mathsf{T}}$。令
-  
 
 $$
 \mathbf{L} = \begin{bmatrix} l_{11} & \mathbf{0}^{\mathsf{T}} \\ \mathbf{l} & \mathbf{L}_2 \end{bmatrix},
@@ -201,14 +188,11 @@ Cholesky 分解广泛应用于多元高斯随机向量采样（若 $\mathbf{z} \
 
 ::: theorem {#thm-la-svd title="奇异值分解定理（SVD）"}
 设 $\mathbf{A} \in \RR^{m \times n}$ 为任意实矩阵且 $\rank\left(\mathbf{A}\right) = r$。则存在正交矩阵 $\mathbf{U} \in \RR^{m \times m}$、正交矩阵 $\mathbf{V} \in \RR^{n \times n}$ 以及广义对角矩阵 $\boldsymbol{\Sigma} \in \RR^{m \times n}$，使得
-  
-    
 
 $$
 \mathbf{A} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}} = \sum_{i=1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}},
 $$ {#eq-la-svd}
 
-  
   其中 $\boldsymbol{\Sigma}$ 仅在主对角线前 $r$ 个位置为正实数 $\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r > 0$（称为 $\mathbf{A}$ 的非零奇异值），其余元素全为零；$\mathbf{U}$ 的列 $\mathbf{u}_1, \dots, \mathbf{u}_m$ 称为左奇异向量，$\mathbf{V}$ 的列 $\mathbf{v}_1, \dots, \mathbf{v}_n$ 称为右奇异向量。
 :::
 
@@ -216,14 +200,12 @@ $$ {#eq-la-svd}
 考察实对称半正定矩阵 $\mathbf{A}^{\mathsf{T}} \mathbf{A} \in \RR^{n \times n}$。由谱@ref(thm-la-spectral)，存在正交矩阵 $\mathbf{V} = \left[\mathbf{v}_1, \dots, \mathbf{v}_n\right] \in \RR^{n \times n}$ 使 $\mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{v}_i = \lambda_i \mathbf{v}_i$，且特征值按降序排列为 $\lambda_1 \geq \dots \geq \lambda_r > 0 = \lambda_{r+1} = \dots = \lambda_n$（注意 $\ker\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = \ker\left(\mathbf{A}\right)$，因为 $\mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{x} = \mathbf{0} \iff \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2 = 0 \iff \mathbf{A}\mathbf{x} = \mathbf{0}$，故 $\rank\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = \rank\left(\mathbf{A}\right) = r$）。
 
   令 $\sigma_i = \sqrt{\lambda_i} > 0$（$1 \leq i \leq r$）。对任意 $1 \leq i, j \leq n$，计算 $\mathbf{A}\mathbf{v}_i$ 与 $\mathbf{A}\mathbf{v}_j$ 的内积：
-  
 
 $$
 \left(\mathbf{A}\mathbf{v}_i\right)^{\mathsf{T}} \left(\mathbf{A}\mathbf{v}_j\right) = \mathbf{v}_i^{\mathsf{T}} \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{v}_j\right) = \lambda_j \left(\mathbf{v}_i^{\mathsf{T}} \mathbf{v}_j\right) = \lambda_j \delta_{ij}.
 $$ {numbered=false}
 
   由此可见：当 $i > r$ 时 $\left\lVert \mathbf{A}\mathbf{v}_i \right\rVert_2 = 0$，即 $\mathbf{A}\mathbf{v}_i = \mathbf{0}$；当 $1 \leq i \leq r$ 时 $\left\lVert \mathbf{A}\mathbf{v}_i \right\rVert_2 = \sigma_i > 0$，定义
-  
 
 $$
 \mathbf{u}_i = \frac{1}{\sigma_i} \mathbf{A}\mathbf{v}_i \in \RR^m, \qquad i = 1, \dots, r,
@@ -263,7 +245,6 @@ $$ {#eq-la-trunc-svd}
 
 ::: theorem {#thm-la-eckart-young title="Eckart–Young–Mirsky 最优低秩近似定理"}
 设 $\mathbf{A} \in \RR^{m \times n}$ 的奇异值为 $\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r > 0$，且 $1 \leq k < r$。则对任意满足 $\rank\left(\mathbf{B}\right) \leq k$ 的矩阵 $\mathbf{B} \in \RR^{m \times n}$，截断 SVD $\mathbf{A}_k$ 在谱范数与 Frobenius 范数下均达到全局最小近似误差：
-  
 
 $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2  = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1},
@@ -278,14 +259,12 @@ $$ {#eq-la-eym-f}
 直接计算残差 $\mathbf{A} - \mathbf{A}_k = \sum_{i=k+1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，其非零奇异值恰好为 $\sigma_{k+1}, \dots, \sigma_r$，故立得 $\left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}$ 与 $\left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2 = \sum_{i=k+1}^r \sigma_i^2$。以下证明任意 $\rank\left(\mathbf{B}\right) \leq k$ 的矩阵都不可能取得更小误差。
 
   首先证谱范数下界 @ref(eq-la-eym-2)。由秩–零度定理，$\dim\left(\ker \mathbf{B}\right) = n - \rank\left(\mathbf{B}\right) \geq n - k$。考察由前 $k + 1$ 个右奇异向量张成的子空间 $V_{k+1} = \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\right)$（维数 $k + 1$）。由维数公式：
-  
 
 $$
 \dim\left(\ker \mathbf{B} \cap V_{k+1}\right) \geq \left(n - k\right) + \left(k + 1\right) - n = 1,
 $$ {numbered=false}
 
   故存在单位向量 $\mathbf{x} \in \ker \mathbf{B} \cap V_{k+1}$（满足 $\left\lVert \mathbf{x} \right\rVert_2 = 1$ 与 $\mathbf{B}\mathbf{x} = \mathbf{0}$）。将其展开为 $\mathbf{x} = \sum_{i=1}^{k+1} c_i \mathbf{v}_i$（$\sum_{i=1}^{k+1} c_i^2 = 1$），则
-  
 
 $$
 \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2^2 \geq \left\lVert \left(\mathbf{A} - \mathbf{B}\right)\mathbf{x} \right\rVert_2^2 = \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2
@@ -296,14 +275,12 @@ $$ {numbered=false}
   开方即得 $\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 \geq \sigma_{k+1}$。
 
   再证 Frobenius 范数下界 @ref(eq-la-eym-f)。对任意 $j \geq 1$，记矩阵 $\mathbf{M}$ 的第 $j$ 大奇异值为 $\sigma_j\left(\mathbf{M}\right)$（当 $j > \rank\left(\mathbf{M}\right)$ 时约定为 $0$）。任取 $\rank\left(\mathbf{B}\right) \leq k$，令 $\mathbf{C} = \mathbf{A} - \mathbf{B}$。对任意 $i \in \left\{1, \dots, r - k\right\}$，取 $\mathbf{C}$ 的截断 SVD 记作 $\mathbf{C}_{i-1}$（秩不超过 $i - 1$），则 $\rank\left(\mathbf{B} + \mathbf{C}_{i-1}\right) \leq k + i - 1$。将刚证完的谱范数最优性应用于秩不超过 $k + i - 1$ 的矩阵 $\mathbf{B} + \mathbf{C}_{i-1}$，得到外尔奇异值不等式（Weyl's Inequality for Singular Values）：
-  
 
 $$
 \sigma_{k+i}\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} - \left(\mathbf{B} + \mathbf{C}_{i-1}\right) \right\rVert_2 = \left\lVert \mathbf{C} - \mathbf{C}_{i-1} \right\rVert_2 = \sigma_i\left(\mathbf{C}\right) = \sigma_i\left(\mathbf{A} - \mathbf{B}\right).
 $$ {numbered=false}
 
   将上述不等式对 $i = 1, \dots, r - k$ 平方求和，并利用 Frobenius 范数等于全体奇异值平方和的平方根，立得
-  
 
 $$
 \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 = \sum_{i=1}^{\min\left(m, n\right)} \sigma_i\left(\mathbf{A} - \mathbf{B}\right)^2 \geq \sum_{i=1}^{r-k} \sigma_i\left(\mathbf{A} - \mathbf{B}\right)^2 \geq \sum_{i=1}^{r-k} \sigma_{k+i}\left(\mathbf{A}\right)^2 = \sum_{j=k+1}^r \sigma_j^2 = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2.
@@ -318,7 +295,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-schur title="舒尔三角化定理（Schur Decomposition）"}
 任意复方阵 $\mathbf{A} \in \CC^{n \times n}$ 均酉相似于一个上三角矩阵：存在酉矩阵 $\mathbf{Q} \in \CC^{n \times n}$（$\mathbf{Q}^{\mathrm{H}} \mathbf{Q} = \mathbf{I}_n$）与上三角矩阵 $\mathbf{T} \in \CC^{n \times n}$，使得
-  
 
 $$
 \mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{\mathrm{H}},

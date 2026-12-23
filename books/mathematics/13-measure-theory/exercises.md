@@ -17,7 +17,6 @@ title: "测度论综合习题与参考答案"
 
 ::: exercise {#ex-mt-2 title="判定 $\\sigma$-代数"}
 设 $X = \left\{1, 2, 3, 4\right\}$。判断下列集合族是否构成 $X$ 上的 $\sigma$-代数，并说明理由：
-  
 
 $$
 \mathcal{F}_1 = \left\{\varnothing, X\right\}, \quad
@@ -37,7 +36,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-5 title="集合列的上极限与下极限"}
 分别求下列实数子集列的 $\limsup_{n \to \infty} A_n$ 与 $\liminf_{n \to \infty} A_n$：
-  
 
 $$
 \begin{aligned}
@@ -99,7 +97,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-17 title="勒贝格测度基本计算"}
 计算以下勒贝格测度：
-  
 
 $$
 \lambda\left(\left[0, 3\right] \cup \left[2, 5\right]\right), \quad
@@ -127,7 +124,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-22 title="勒贝格测度的平移与线性缩放"}
 设 $A \in \mathcal{L}\left(\RR\right)$ 满足 $\lambda\left(A\right) = 4$，求 $\lambda\left(A + 3\right)$、$\lambda\left(2A\right)$、$\lambda\left(-3A + 5\right)$ 与 $\lambda\left(A / 4\right)$。再设二维可测集 $B \subseteq \RR^2$ 满足 $\lambda^2\left(B\right) = 10$，线性变换矩阵为
-  
 
 $$
 \mathbf{T} = \begin{bmatrix} 2 & 1 \\ 3 & 4 \end{bmatrix},
@@ -148,7 +144,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-25 title="判断实值函数的可测性"}
 判断定义在 $\RR$ 上的下列函数是否为 Borel 可测函数：
-  
 
 $$
 f_1\left(x\right) = x^2 + 3x + 1, \quad
@@ -162,7 +157,6 @@ $$ {numbered=false}
 
 :::: exercise {#ex-mt-26 title="有限空间上的可测函数刻画"}
 设 $X = \left\{1, 2, 3, 4\right\}$，$\mathcal{F} = \left\{\varnothing, \left\{1, 2\right\}, \left\{3, 4\right\}, X\right\}$。在@ref(tab-mt-ex26) 给定的三个函数 $f, g, h \colon X \to \RR$ 中，判断哪些是 $\mathcal{F} / \mathcal{B}\left(\RR\right)$-可测函数，并刻画该可测空间上一切实值可测函数的共同特征。
-  
 
 ::: table {#tab-mt-ex26 caption="@ref(ex-mt-26) 的函数取值表"}
 | **$x$** | **$f\left(x\right)$** | **$g\left(x\right)$** | **$h\left(x\right)$** |
@@ -202,7 +196,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-33 title="简单函数积分计算"}
 定义简单函数
-  
 
 $$
 f\left(x\right) = \begin{cases}
@@ -230,7 +223,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-37 title="勒贝格积分、反常积分与柯西主值辨析"}
 判断下列函数是否勒贝格可积，其勒贝格积分是否存在（含有限或无穷值），并辨析勒贝格积分、反常黎曼积分与柯西主值之间的差异：
-  
 
 $$
 \text{(a) } \frac{1}{x},\ x \in \left(0, 1\right); \quad
@@ -434,7 +426,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-83 title="绝对连续与 Lipschitz 连续判定"}
 判断以下函数在 $\left[0, 1\right]$ 上是否绝对连续、是否 Lipschitz 连续：
-  
 
 $$
 f_1\left(x\right) = x^2, \quad
@@ -514,7 +505,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-100 title="混合分布的 Lebesgue–Stieltjes 测度"}
 设累积分布函数为
-  
 
 $$
 F\left(x\right) = \begin{cases}
@@ -609,7 +599,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-mt-120 title="指数倾斜、相对熵与测度弱极限综合"}
 设 $X \sim U\left[0, 1\right]$（对应概率测度 $P$），对参数 $\beta \in \RR$ 定义指数倾斜概率测度 $Q_\beta$：
-  
 
 $$
 \frac{\mathrm{d} Q_\beta}{\mathrm{d} P} = Z_\beta\left(X\right) \coloneqq \frac{\mathrm{e}^{\beta X}}{\EE_P\left[\mathrm{e}^{\beta X}\right]}.

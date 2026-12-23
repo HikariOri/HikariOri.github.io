@@ -29,7 +29,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-ma-trace title="迹的循环不变性与谱关系"}
 设各矩阵乘积维数相容，则迹满足线性性 $\tr\left(\alpha\mathbf{A} + \beta\mathbf{B}\right) = \alpha\tr\left(\mathbf{A}\right) + \beta\tr\left(\mathbf{B}\right)$ 与循环不变性：
-  
 
 $$
 \tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right), \qquad
@@ -37,8 +36,6 @@ $$
 $$ {numbered=false}
 
   特别地，对任意可逆矩阵 $\mathbf{P} \in \CC^{n \times n}$，有 $\tr\left(\mathbf{P}^{-1}\mathbf{A}\mathbf{P}\right) = \tr\left(\mathbf{A}\right)$；按代数重数计入 $\mathbf{A}$ 的全体复特征值 $\lambda_1, \dots, \lambda_n$，成立
-  
-    
 
 $$
 \tr\left(\mathbf{A}\right) = \sum_{i=1}^{n} \lambda_i\left(\mathbf{A}\right), \qquad
@@ -63,7 +60,6 @@ $$ {#eq-ma-trace-trick}
 
 ::: theorem {#thm-ma-sylvester-rank title="Sylvester 秩不等式"}
 设 $\mathbf{A} \in \CC^{m \times n}$，$\mathbf{B} \in \CC^{n \times p}$，则
-  
 
 $$
 \rank\left(\mathbf{A}\mathbf{B}\right) \geq \rank\left(\mathbf{A}\right) + \rank\left(\mathbf{B}\right) - n.
@@ -72,7 +68,6 @@ $$ {#eq-ma-sylvester-rank}
 
 ::: proof
 将 $\mathbf{A}$ 限制到子空间 $W \coloneqq \im\left(\mathbf{B}\right) \subseteq \CC^n$ 上，得线性映射 $T \colon W \to \CC^m$，$T\left(\mathbf{y}\right) = \mathbf{A}\mathbf{y}$。显然 $\im\left(T\right) = \im\left(\mathbf{A}\mathbf{B}\right)$，而 $\ker\left(T\right) = W \cap \ker\left(\mathbf{A}\right) \subseteq \ker\left(\mathbf{A}\right)$。对 $T$ 应用秩–零度定理，并结合 $\dim\left(\ker\left(\mathbf{A}\right)\right) = n - \rank\left(\mathbf{A}\right)$，得
-  
 
 $$
 \rank\left(\mathbf{A}\mathbf{B}\right)
@@ -135,14 +130,11 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-normal-spectral title="正规矩阵的酉对角化谱定理"}
 复方阵 $\mathbf{A} \in \CC^{n \times n}$ 是正规矩阵（$\mathbf{A}\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}}\mathbf{A}$），当且仅当存在酉矩阵 $\mathbf{U} \in \CC^{n \times n}$ 与对角矩阵 $\boldsymbol{\Lambda} = \diag\left(\lambda_1, \dots, \lambda_n\right)$，使得
-  
-    
 
 $$
 \mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}.
 $$ {#eq-ma-normal-diag}
 
-  
   此时，$\mathbf{A}$ 的奇异值按适当排序后恰好等于特征值的模长，即 $\sigma_i\left(\mathbf{A}\right) = \left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$。
 :::
 
@@ -150,7 +142,6 @@ $$ {#eq-ma-normal-diag}
 充分性显然：若 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$，则 $\mathbf{A}\mathbf{A}^{\mathrm{H}} = \mathbf{U}\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{\mathrm{H}}\mathbf{U}^{\mathrm{H}} = \mathbf{U}\boldsymbol{\Lambda}^{\mathrm{H}}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}}\mathbf{A}$。
 
   下证必要性。由 Schur 分解定理（@ref(thm-ma-schur)），存在酉矩阵 $\mathbf{U}$ 与上三角矩阵 $\mathbf{T} = \left(t_{ij}\right)$ 使得 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$。因 $\mathbf{A}$ 正规，故 $\mathbf{T}$ 亦正规，即 $\mathbf{T}\mathbf{T}^{\mathrm{H}} = \mathbf{T}^{\mathrm{H}}\mathbf{T}$。比较等式两端第 $\left(1, 1\right)$ 项得
-  
 
 $$
 \sum_{j=1}^{n} \left\lvert t_{1j} \right\rvert^2 = \left\lvert t_{11} \right\rvert^2,
@@ -163,14 +154,12 @@ $$ {numbered=false}
 
 ::: proposition {#prop-ma-orth-proj title="投影矩阵与正交投影的代数刻画"}
 设 $\mathbf{P} \in \CC^{n \times n}$ 满足 $\mathbf{P}^2 = \mathbf{P}$，则：
-  
 
 **(1)** $\mathbf{P}\left(\mathbf{I} - \mathbf{P}\right) = \mathbf{0}$，且 $\CC^n = \im\left(\mathbf{P}\right) \oplus \ker\left(\mathbf{P}\right)$；当且仅当 $\mathbf{P}^{\mathrm{H}} = \mathbf{P}$ 时，该直和为正交直和。
 
 **(2)** $\mathbf{P}$ 必可对角化，其特征值只能为 $0$ 或 $1$，且 $\rank\left(\mathbf{P}\right) = \tr\left(\mathbf{P}\right)$。
 
 **(3)** 若 $\mathbf{A} \in \CC^{m \times n}$ 满列秩，则向列空间 $\im\left(\mathbf{A}\right)$ 的正交投影矩阵为
-    
 
 $$
 \mathbf{P} = \mathbf{A}\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)^{-1}\mathbf{A}^{\mathrm{H}}.
@@ -193,13 +182,12 @@ $$ {#eq-ma-orth-proj}
 
 ::: definition {#def-ma-matrix-norm title="矩阵范数与次乘性"}
 映射 $\left\lVert \cdot \right\rVert \colon \CC^{m \times n} \to \left[0, \infty\right)$ 称为向量空间意义下的矩阵范数，若对任意 $\mathbf{A}, \mathbf{B} \in \CC^{m \times n}$ 与 $\alpha \in \CC$ 满足：
-  
+
 1. 正定性：$\left\lVert \mathbf{A} \right\rVert \geq 0$，且 $\left\lVert \mathbf{A} \right\rVert = 0 \iff \mathbf{A} = \mathbf{0}$；
 2. 绝对齐次性：$\left\lVert \alpha\mathbf{A} \right\rVert = \left\lvert \alpha \right\rvert\left\lVert \mathbf{A} \right\rVert$；
 3. 三角不等式：$\left\lVert \mathbf{A} + \mathbf{B} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert + \left\lVert \mathbf{B} \right\rVert$。
 
   若在方阵空间（或维数相容的矩阵族）上还满足次乘性（Submultiplicativity）
-  
 
 $$
 \left\lVert \mathbf{A}\mathbf{B} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{B} \right\rVert,
@@ -212,8 +200,6 @@ $$ {#eq-ma-submult}
 
 ::: definition {#def-ma-induced-norm title="诱导矩阵范数（算子范数）"}
 给定 $\CC^n$ 与 $\CC^m$ 上的向量 $p$-范数 $\left\lVert \cdot \right\rVert_p$（$1 \leq p \leq \infty$），矩阵 $\mathbf{A} \in \CC^{m \times n}$ 的诱导矩阵范数（Induced Matrix Norm）定义为
-  
-    
 
 $$
 \left\lVert \mathbf{A} \right\rVert_p \coloneqq \sup_{\mathbf{x} \neq \mathbf{0}} \frac{\left\lVert \mathbf{A}\mathbf{x} \right\rVert_p}{\left\lVert \mathbf{x} \right\rVert_p}
@@ -239,7 +225,6 @@ $$ {numbered=false}
 
 ::: definition {#def-ma-schatten-norm title="Frobenius 范数、核范数与 Schatten $p$-范数"}
 对任意 $\mathbf{A} \in \CC^{m \times n}$ 及 $1 \leq p \leq \infty$，定义 Schatten $p$-范数为奇异值向量的 $\ell_p$ 范数：
-  
 
 $$
 \left\lVert \mathbf{A} \right\rVert_{S_p} \coloneqq \left(\sum_{i=1}^{\min\left(m,n\right)} \sigma_i\left(\mathbf{A}\right)^p\right)^{1/p} \quad \left(1 \leq p < \infty\right),
@@ -247,12 +232,10 @@ $$
 $$ {#eq-ma-schatten}
 
   三个最重要的特例分别为：
-  
 
 **(1)** 核范数（Nuclear Norm / Trace Norm，$p = 1$）：$\left\lVert \mathbf{A} \right\rVert_* \coloneqq \left\lVert \mathbf{A} \right\rVert_{S_1} = \sum_{i} \sigma_i\left(\mathbf{A}\right)$；
 
 **(2)** Frobenius 范数（$p = 2$）：
-    
 
 $$
 \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \coloneqq \sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert^2}
@@ -267,7 +250,6 @@ Frobenius 范数等价于将矩阵按列拉直后计算欧氏 $2$-范数，由�
 
 ::: proposition {#prop-ma-norm-relations title="常用矩阵范数间的等价与乘积不等式"}
 设 $\mathbf{A} \in \CC^{m \times n}$ 的秩为 $r = \rank\left(\mathbf{A}\right)$，$\mathbf{B}$ 与 $\mathbf{A}$ 乘法相容，则成立：
-  
 
 $$
 \left\lVert \mathbf{A} \right\rVert_2  \leq \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \leq \sqrt{r}\,\left\lVert \mathbf{A} \right\rVert_2, \qquad
@@ -285,7 +267,6 @@ $$ {#eq-ma-norm-frob-prod}
 
 ::: proof
 @ref(eq-ma-norm-equiv)直接由 $r$ 个非零奇异值上的向量 $\ell_\infty, \ell_2, \ell_1$ 范数不等式得出。对@ref(eq-ma-norm-1inf)，因 $\mathbf{A}^{\mathrm{H}}\mathbf{A}$ 的最大特征值不超过其任何次乘性范数，故
-  
 
 $$
 \left\lVert \mathbf{A} \right\rVert_2^2 = \rho\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)
@@ -295,7 +276,6 @@ $$
 $$ {numbered=false}
 
   开方即得。对@ref(eq-ma-norm-frob-prod)，将 $\mathbf{B}$ 按列写作 $\left[\mathbf{b}_1, \dots, \mathbf{b}_p\right]$，则
-  
 
 $$
 \left\lVert \mathbf{A}\mathbf{B} \right\rVert_{\mathrm{F}}^2
@@ -317,16 +297,12 @@ $$ {numbered=false}
 
 ::: definition {#def-ma-cond-num title="矩阵的条件数"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 非奇异，在选定的诱导矩阵范数 $\left\lVert \cdot \right\rVert_p$ 下，定义 $\mathbf{A}$ 的条件数为
-  
-    
 
 $$
 \kappa_p\left(\mathbf{A}\right) \coloneqq \left\lVert \mathbf{A} \right\rVert_p \left\lVert \mathbf{A}^{-1} \right\rVert_p.
 $$ {#eq-ma-cond}
 
-  
   特别地，谱条件数等于最大奇异值与最小奇异值之比：
-  
 
 $$
 \kappa_2\left(\mathbf{A}\right) = \frac{\sigma_{\max}\left(\mathbf{A}\right)}{\sigma_{\min}\left(\mathbf{A}\right)}.
@@ -357,12 +333,10 @@ $$ {#eq-ma-cond-rhs}
 
 ::: theorem {#thm-ma-neumann-gelfand title="Gelfand 谱半径公式与 Neumann 级数定理"}
 设 $\mathbf{A} \in \CC^{n \times n}$，$\left\lVert \cdot \right\rVert$ 为 $\CC^{n \times n}$ 上任意次乘性矩阵范数，则：
-  
 
 **(1)** 谱半径上界：$\rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert$；且对任意 $\varepsilon > 0$，存在与 $\mathbf{A}, \varepsilon$ 相关的诱导矩阵范数 $\left\lVert \cdot \right\rVert_{\varepsilon}$ 使 $\left\lVert \mathbf{A} \right\rVert_{\varepsilon} \leq \rho\left(\mathbf{A}\right) + \varepsilon$。
 
 **(2)** Gelfand 公式：对任意矩阵范数（甚至不必次乘），恒成立
-    
 
 $$
 \rho\left(\mathbf{A}\right) = \lim_{k \to \infty} \left\lVert \mathbf{A}^k \right\rVert^{1/k}.
@@ -371,8 +345,6 @@ $$ {#eq-ma-gelfand}
 **(3)** 矩阵幂收敛准则：$\lim_{k \to \infty} \mathbf{A}^k = \mathbf{0} \iff \rho\left(\mathbf{A}\right) < 1$。
 
 **(4)** Neumann 级数：若 $\rho\left(\mathbf{A}\right) < 1$（特别地，若某次乘性范数满足 $\left\lVert \mathbf{A} \right\rVert < 1$），则 $\mathbf{I} - \mathbf{A}$ 非奇异，且
-    
-      
 
 $$
 \left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^{\infty} \mathbf{A}^k.

@@ -569,7 +569,11 @@ Concurrent task finish, 6246 ms consumed, Result: 1.78162e+12
 
 很明显，在这些类中，`mutex`是最基础的 API。其他类都是在它的基础上的改进。所以这些类都提供了下面三个方法，并且它们的功能是一样的：
 
-<table><tbody><tr><td>方法</td><td>说明</td></tr><tr><td>lock</td><td>锁定互斥体，如果不可用，则阻塞</td></tr><tr><td>try_lock</td><td>尝试锁定互斥体，如果不可用，直接返回</td></tr><tr><td>unlock</td><td>解锁互斥体</td></tr></tbody></table>
+| 方法 | 说明 |
+| --- | --- |
+| `lock` | 锁定互斥体，如果不可用，则阻塞 |
+| `try_lock` | 尝试锁定互斥体，如果不可用，直接返回 |
+| `unlock` | 解锁互斥体 |
 
 这三个方法提供了基础的锁定和解除锁定的功能。使用`lock`意味着你有很强的意愿一定要获取到互斥体，而使用`try_lock`则是进行一次尝试。这意味着如果失败了，你通常还有其他的路径可以走。
 
@@ -577,11 +581,15 @@ Concurrent task finish, 6246 ms consumed, Result: 1.78162e+12
 
 +   **超时**：`timed_mutex`，`recursive_timed_mutex`，`shared_timed_mutex`的名称都带有`timed`，这意味着它们都支持超时功能。它们都提供了`try_lock_for`和`try_lock_until`方法，这两个方法分别可以指定超时的时间长度和时间点。如果在超时的时间范围内没有能获取到锁，则直接返回，不再继续等待。
 +   **可重入**：`recursive_mutex`和`recursive_timed_mutex`的名称都带有`recursive`。可重入或者叫做可递归，是指在同一个线程中，同一把锁可以锁定多次。这就避免了一些不必要的死锁。
-+   **共享**：`shared_timed_mutex`和`shared_mutex`提供了共享功能。对于这类互斥体，实际上是提供了两把锁：一把是共享锁，一把是互斥锁。一旦某个线程获取了互斥锁，任何其他线程都无法再获取互斥锁和共享锁；但是如果有某个线程获取到了共享锁，其他线程无法再获取到互斥锁，但是还有获取到共享锁。这里互斥锁的使用和其他的互斥体接口和功能一样。而共享锁可以同时被多个线程同时获取到（使用共享锁的接口见下面的表格）。共享锁通常用在[读者写者模型](https://en.wikipedia.org/wiki/Readers%E2%80%93writers_problem)上。
++   **共享**：`shared_timed_mutex`和`shared_mutex`提供了共享功能。对于这类互斥体，实际上是提供了两把锁：一把是共享锁，一把是互斥锁。一旦某个线程获取了互斥锁，任何其他线程都无法再获取互斥锁和共享锁；但是如果有某个线程获取到了共享锁，其他线程无法再获取到互斥锁，但是还可以获取到共享锁。这里互斥锁的使用和其他的互斥体接口和功能一样。而共享锁可以同时被多个线程同时获取到（使用共享锁的接口见下面的表格）。共享锁通常用在[读者写者模型](https://en.wikipedia.org/wiki/Readers%E2%80%93writers_problem)上。
 
 使用共享锁的接口如下：
 
-<table><tbody><tr><td>方法</td><td>说明</td></tr><tr><td>lock_shared</td><td>获取互斥体的共享锁，如果无法获取则阻塞</td></tr><tr><td>try_lock_shared</td><td>尝试获取共享锁，如果不可用，直接返回</td></tr><tr><td>unlock_shared</td><td>解锁共享锁</td></tr></tbody></table>
+| 方法 | 说明 |
+| --- | --- |
+| `lock_shared` | 获取互斥体的共享锁，如果无法获取则阻塞 |
+| `try_lock_shared` | 尝试获取共享锁，如果不可用，直接返回 |
+| `unlock_shared` | 解锁共享锁 |
 
 接下来，我们就借助刚学到的`mutex`来改造我们的并发系统，改造后的程序如下：
 

@@ -244,7 +244,6 @@ title: "常微分方程与偏微分方程综合习题与参考答案"
 
 ::: exercise {#ex-de-36 title="零阶 Bessel 函数"}
 对零阶 Bessel 方程 $x^2 y'' + x y' + x^2 y = 0$，利用级数法推导第一类零阶贝塞尔函数
-  
 
 $$
 J_0\left(x\right) = \sum_{n=0}^{\infty} \frac{\left(-1\right)^n}{\left(n!\right)^2}\left(\frac{x}{2}\right)^{2n},
@@ -285,7 +284,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-de-42 title="利用特征值求解线性系统"}
 求解初值问题
-  
 
 $$
 \frac{\mathrm{d} }{\mathrm{d} t}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}, \qquad x\left(0\right) = 1,\quad y\left(0\right) = 0,
@@ -296,7 +294,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-de-43 title="矩阵指数计算"}
 分别利用对角化、Jordan 分解或幂级数方法计算以下矩阵的 $\mathrm{e}^{\mathbf{A}t}$：
-  
 
 $$
 \mathbf{A}_1 = \begin{bmatrix} 2 & 0 \\ 0 & -3 \end{bmatrix}, \quad
@@ -308,7 +305,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-de-44 title="Jordan 块矩阵指数与长期行为"}
 求解 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} -1 & 1 & 0 \\ 0 & -1 & 1 \\ 0 & 0 & -1 \end{bmatrix},
@@ -323,7 +319,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-de-46 title="非齐次线性方程组"}
 分别使用逐个消元求解和矩阵常数变易法求解
-  
 
 $$
 \dot{\mathbf{x}} = \begin{bmatrix} -1 & 1 \\ 0 & -2 \end{bmatrix}\mathbf{x} + \begin{bmatrix} \mathrm{e}^t \\ 1 \end{bmatrix}, \qquad \mathbf{x}\left(0\right) = \begin{bmatrix} 0 \\ 0 \end{bmatrix}.
@@ -413,7 +408,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-de-62 title="二维线性系统相图分类"}
 对系统 $\dot{\mathbf{x}} = \mathbf{A}_k \mathbf{x}$，分别针对矩阵
-  
 
 $$
 \mathbf{A}_1 = \begin{bmatrix} -1 & 0 \\ 0 & -2 \end{bmatrix},\;

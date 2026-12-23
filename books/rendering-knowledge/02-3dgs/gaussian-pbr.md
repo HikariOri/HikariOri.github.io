@@ -332,7 +332,9 @@ $$
 T_i
 \alpha_i
 \boldsymbol{c}'_i
+$$
 
+$$
 T_i=
 \prod_{j=1}^{i-1}
 (1-\alpha_j)
@@ -379,7 +381,7 @@ $$
     原始 3DGS 中，每个 Gaussian 有位置、旋转、尺度、不透明度和颜色：
 
 $$
-    P_i =
+P_i =
     \{
     \boldsymbol{\mu}_i,
     \boldsymbol{q}_i,
@@ -409,7 +411,7 @@ $$
     使用 Point-based Ray Tracing 得到：
 
 $$
-    V_i(\omega)
+V_i(\omega)
 $$
 
     表示第 $i$ 个 Gaussian 从方向 $\omega$ 接收直接光时是否被遮挡。
@@ -417,7 +419,7 @@ $$
 5. **将入射光拆成直接光和间接光**
 
 $$
-    L_i(\omega)=
+L_i(\omega)=
     V_i(\omega)L_{direct}(\omega)
     +
     L_{indirect,i}(\omega)
@@ -428,7 +430,7 @@ $$
     对半球方向采样，把积分改成求和：
 
 $$
-    \int_{\Omega}
+\int_{\Omega}
     \rightarrow
     \sum_{k=0}^{N_s}
 $$
@@ -436,7 +438,7 @@ $$
 7. **得到每个 Gaussian 的 PBR Color**
 
 $$
-    \boldsymbol{c}'_i
+\boldsymbol{c}'_i
     =
     \operatorname{PBR}
     (

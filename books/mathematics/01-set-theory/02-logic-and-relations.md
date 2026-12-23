@@ -34,7 +34,6 @@ title: "数理逻辑与二元关系"
 
 ::: proposition {#prop-sets-quantifier-neg title="量词否定律"}
 对任意谓词 $P\left(x\right)$，成立如下逻辑等价：
-  
 
 $$
 \neg\left(\forall x,\, P\left(x\right)\right) \Leftrightarrow \exists x,\, \neg P\left(x\right), \qquad \neg\left(\exists x,\, P\left(x\right)\right) \Leftrightarrow \forall x,\, \neg P\left(x\right).
@@ -49,7 +48,6 @@ $$ {#eq-sets-quantifier-neg}
 
 ::: example {#ex-sets-distributive-proof title="利用逻辑等价证明集合分配律"}
 验证分配律 $A \cap \left(B \cup C\right) = \left(A \cap B\right) \cup \left(A \cap C\right)$。对任意元素 $x$，由逻辑合取对析取的分配律可得
-  
 
 $$
 \begin{aligned}
@@ -71,14 +69,12 @@ $$ {numbered=false}
 
 ::: definition {#def-sets-ordered-pair title="库拉托夫斯基有序对与笛卡尔积"}
 对任意对象 $a, b$，定义有序对（Ordered Pair）为集合
-  
 
 $$
 \left(a, b\right) \coloneqq \left\{\left\{a\right\}, \left\{a, b\right\}\right\}.
 $$ {#eq-sets-kuratowski}
 
   集合 $A$ 与 $B$ 的笛卡尔积（Cartesian Product）定义为所有第一分量取自 $A$、第二分量取自 $B$ 的有序对构成的集合：
-  
 
 $$
 A \times B = \left\{\left(a, b\right) \mid a \in A \land b \in B\right\}.
@@ -89,7 +85,6 @@ $$ {#eq-sets-cartesian}
 
 ::: proposition {#prop-sets-kuratowski title="有序对的特征性质"}
 按@ref(eq-sets-kuratowski)定义的有序对满足
-  
 
 $$
 \left(a, b\right) = \left(c, d\right) \iff a = c \land b = d.
@@ -98,7 +93,7 @@ $$ {#eq-sets-ordered-pair}
 
 ::: proof
 充分性显然。下证必要性：设 $\left\{\left\{a\right\}, \left\{a, b\right\}\right\} = \left\{\left\{c\right\}, \left\{c, d\right\}\right\}$。分两种情形讨论：
-  
+
 - 若 $a = b$，则左端退化为 $\left\{\left\{a\right\}\right\}$，仅含一个元素；故右端亦必仅含一个元素，从而 $\left\{c\right\} = \left\{c, d\right\} = \left\{a\right\}$，立得 $a = b = c = d$。
 - 若 $a \neq b$，则左端恰含一个单元素集 $\left\{a\right\}$ 与一个二元素集 $\left\{a, b\right\}$。由于两集合相等，右端亦必由单元素集与二元素集构成，故 $\left\{a\right\} = \left\{c\right\}$ 且 $\left\{a, b\right\} = \left\{c, d\right\}$。前者给出 $a = c$；再结合 $a \neq b$ 与 $\left\{a, b\right\} = \left\{a, d\right\}$ 即得 $b = d$。
 :::
@@ -109,12 +104,10 @@ $$ {#eq-sets-ordered-pair}
 
 ::: definition {#def-sets-relation title="二元关系、逆关系与关系复合"}
 从集合 $A$ 到集合 $B$ 的二元关系（Binary Relation）定义为笛卡尔积的任意子集 $R \subseteq A \times B$。若 $\left(a, b\right) \in R$，通常写作 $a R b$。
-  
 
 **·** $R$ 的逆关系（Inverse Relation）定义为 $R^{-1} = \left\{\left(b, a\right) \in B \times A \mid \left(a, b\right) \in R\right\}$。
 
 **·** 若另有关系 $S \subseteq B \times C$，则复合关系（Composition） $S \circ R \subseteq A \times C$ 定义为
-    
 
 $$
 S \circ R = \left\{\left(a, c\right) \in A \times C \mid \exists b \in B,\, \left(a, b\right) \in R \land \left(b, c\right) \in S\right\}.
@@ -145,14 +138,12 @@ $$ {#eq-sets-rel-comp}
 
 ::: definition {#def-sets-equiv-relation title="等价关系、等价类与商集"}
 若集合 $A$ 上的二元关系 $\sim$ 同时满足自反性、对称性与传递性，则称 $\sim$ 为 $A$ 上的等价关系（Equivalence Relation）。对任意 $a \in A$，定义 $a$ 的等价类（Equivalence Class）为
-  
 
 $$
 \left[a\right] = \left\{x \in A \mid x \sim a\right\}.
 $$ {#eq-sets-equiv-class}
 
   全体等价类构成的集合族称为 $A$ 关于 $\sim$ 的商集（Quotient Set），记作
-  
 
 $$
 A / {\sim} = \left\{\left[a\right] \mid a \in A\right\}.
@@ -165,7 +156,7 @@ $$ {#eq-sets-quotient}
 
 ::: theorem {#thm-sets-equiv-partition title="等价关系与划分基本定理"}
 集合 $A$ 上的全体等价关系与 $A$ 的全体划分之间存在自然的一一对应：
-  
+
 1. 若 $\sim$ 是 $A$ 上的等价关系，则商集 $A / {\sim}$ 构成 $A$ 的一个划分；
 2. 若 $\Pi$ 是 $A$ 的一个划分，则定义 $a \sim_\Pi b \iff \exists B \in \Pi\,\left(a \in B \land b \in B\right)$ 给出 $A$ 上唯一的等价关系，使其商集恰好等于 $\Pi$。
 :::
@@ -178,7 +169,6 @@ $$ {#eq-sets-quotient}
 
 ::: example {#ex-sets-mod3 title="整数模 $m$ 同余与商集 $\\ZZ / m\\ZZ$"}
 固定正整数 $m \geq 1$，在 $\ZZ$ 上定义关系 $a \equiv b \pmod{m} \iff m \mid \left(a - b\right)$。易验证其满足自反、对称与传递性。例如当 $m = 3$ 时，商集 $\ZZ / 3\ZZ = \left\{\left[0\right], \left[1\right], \left[2\right]\right\}$ 将整数集精确划分为三个两两不相交的剩余类：
-  
 
 $$
 \left[0\right] = 3\ZZ, \qquad \left[1\right] = 3\ZZ + 1, \qquad \left[2\right] = 3\ZZ + 2.

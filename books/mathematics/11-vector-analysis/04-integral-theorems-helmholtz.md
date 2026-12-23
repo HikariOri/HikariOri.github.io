@@ -15,8 +15,6 @@ title: "经典积分定理、势场理论与亥姆霍兹分解"
 
 ::: theorem {#thm-va-gradient-thm title="梯度定理（Fundamental Theorem for Line Integrals）"}
 设标量场 $f$ 在开区域 $\Omega \subseteq \RR^3$ 上连续可微，$C \subset \Omega$ 为起点为 $A$、终点为 $B$ 的分段光滑有向曲线，则
-  
-    
 
 $$
 \int_C \nabla f \cdot \mathrm{d}\mathbf{r} = f\left(B\right) - f\left(A\right).
@@ -25,7 +23,6 @@ $$ {#eq-va-gradient-thm}
 
 ::: proof
 先设 $C$ 光滑并取正则参数化 $\mathbf{r} \colon \left[a, b\right] \to \Omega$（$\mathbf{r}\left(a\right) = A,\; \mathbf{r}\left(b\right) = B$）。由多元链式法则，$\frac{\mathrm{d} }{\mathrm{d} t}f\left(\mathbf{r}\left(t\right)\right) = \nabla f\left(\mathbf{r}\left(t\right)\right) \cdot \mathbf{r}'\left(t\right)$，因此由牛顿–莱布尼茨公式立得
-  
 
 $$
 \int_C \nabla f \cdot \mathrm{d}\mathbf{r}
@@ -44,17 +41,13 @@ $$ {numbered=false}
 
 ::: theorem {#thm-va-green title="Green 定理（环流形式与通量形式）"}
 设 $D \subset \RR^2$ 为由分段光滑简单闭曲线（或有限条不相交闭曲线）围成的有界区域，其边界 $\partial D$ 取正向（沿边界行走时区域 $D$ 始终位于左侧）。若 $P, Q \in C^1\left(\overline{D}\right)$，则成立环流形式（切向形式）：
-  
-    
 
 $$
 \oint_{\partial D} \left(P\dif x + Q\dif y\right)
       = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\dif x\dif y.
 $$ {#eq-va-green-circ}
 
-  
   等价地，令平面矢量场 $\mathbf{F} = \left(P, Q\right)^{\mathsf{T}}$，边界单位外法向量为 $\mathbf{n} = \left(\frac{\mathrm{d} y}{\mathrm{d} s}, -\frac{\mathrm{d} x}{\mathrm{d} s}\right)^{\mathsf{T}}$，则成立二维通量形式（法向形式）：
-  
 
 $$
 \oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\dif s
@@ -65,7 +58,6 @@ $$ {#eq-va-green-flux}
 Green 定理在分析与计算几何中具有三项极为实用的直接推论：
 
 **(1)** 边界积分计算平面面积：在@ref(eq-va-green-circ)中取 $P = -y / 2,\; Q = x / 2$，则 $Q_x - P_y = 1$，从而区域 $D$ 的面积可仅通过沿正向边界的线积分求得：
-  
 
 $$
 A\left(D\right) = \frac{1}{2}\oint_{\partial D} \left(x\dif y - y\dif x\right).
@@ -74,7 +66,6 @@ $$ {#eq-va-green-area}
 **(2)** 简化复杂闭合线积分：例如沿逆时针单位圆 $C$ 计算 $\oint_C \left(-y\dif x + x\dif y\right)$，直接用 Green 定理得 $\iint_{x^2+y^2\leq 1} \left(1 + 1\right)\dif A = 2\pi$，无需参数化。
 
 **(3)** 多边形鞋带公式（Shoelace Formula）：对顶点按逆时针依次排列为 $\left(x_1, y_1\right), \dots, \left(x_n, y_n\right)$（约定 $\left(x_{n+1}, y_{n+1}\right) = \left(x_1, y_1\right)$）的简单多边形，将每条有向边线性参数化代入@ref(eq-va-green-area)，逐边积分即得计算几何中的鞋带面积公式：
-  
 
 $$
 A = \frac{1}{2}\left\lvert \sum_{i=1}^{n}\left(x_i y_{i+1} - x_{i+1} y_i\right) \right\rvert.
@@ -84,8 +75,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-va-gauss title="Gauss 散度定理（Gauss–Ostrogradsky 定理）"}
 设 $V \subset \RR^3$ 为具有分段光滑边界曲面 $\partial V$ 的有界闭区域，取 $\mathbf{n}$ 为 $\partial V$ 的单位外法向量。若矢量场 $\mathbf{F} \in C^1\left(\overline{V}\right)$，则穿出封闭边界的总通量等于区域内部散度的体积分：
-  
-    
 
 $$
 \oiint_{\partial V} \mathbf{F} \cdot \mathbf{n}\dif S
@@ -106,8 +95,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-va-stokes title="经典 Stokes 定理"}
 设 $S \subset \RR^3$ 为分段光滑的可定向曲面，其边界 $\partial S$ 为分段光滑闭曲线，且 $S$ 的单位法向量场 $\mathbf{n}$ 与边界 $\partial S$ 的绕行方向满足右手定则（右手四指沿 $\partial S$ 方向弯曲时拇指指向 $\mathbf{n}$）。若矢量场 $\mathbf{F}$ 在包含 $S$ 的某开区域上属于 $C^1$ 类，则
-  
-    
 
 $$
 \oint_{\partial S} \mathbf{F} \cdot \mathrm{d}\mathbf{r}
@@ -129,7 +116,6 @@ $$ {numbered=false}
 
 ::: example {#exa-va-stokes-rot title="利用 Stokes 定理计算旋转场环流"}
 设 $\mathbf{F} = \left(-y, x, 0\right)^{\mathsf{T}}$，$C$ 为 $xy$ 平面上半径为 $R$ 的逆时针圆周。因 $\nabla \times \mathbf{F} = \left(0, 0, 2\right)^{\mathsf{T}}$，选取圆盘 $S = \left\{\left(x, y, 0\right) \mid x^2 + y^2 \leq R^2\right\}$ 并取向上单位法向量 $\mathbf{n} = \mathbf{e}_z$，由 Stokes 定理直接得
-  
 
 $$
 \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}
@@ -148,7 +134,7 @@ $$ {numbered=false}
 
 ::: theorem {#thm-va-conservative-equiv title="保守场的等价刻画与单连通充分条件"}
 设 $\Omega \subseteq \RR^3$ 为连通开区域，$\mathbf{F} \colon \Omega \to \RR^3$ 为连续矢量场，则下列三条性质彼此等价：
-  
+
 1. 存在定义在整个 $\Omega$ 上的标量势函数 $\phi \in C^1\left(\Omega\right)$，使得 $\mathbf{F} = \nabla\phi$；
 2. 对 $\Omega$ 内任意两点 $A, B$，线积分 $\int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$ 的值与连接 $A, B$ 的分段光滑路径 $C \subset \Omega$ 无关；
 3. 对 $\Omega$ 内任意分段光滑闭曲线 $C$，环流积分恒为零：$\oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r} = 0$。
@@ -158,7 +144,6 @@ $$ {numbered=false}
 
 ::: proof
 (1) $\implies$ (2) 由梯度@ref(thm-va-gradient-thm) 立得。(2) $\implies$ (3) 只需将闭曲线在任一点拆为两条同起终点路径相减；反之 (3) $\implies$ (2) 将同起终点两路径 $C_1, C_2$ 拼接为闭路 $C_1 \cup \left(-C_2\right)$，其环流为零即得两路径积分相等。为证 (2) $\implies$ (1)，固定基点 $\mathbf{r}_0 \in \Omega$，由路径无关性良定义函数 $\phi\left(\mathbf{r}\right) \coloneqq \int_{\mathbf{r}_0}^{\mathbf{r}} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。对任意 $\mathbf{r} = \left(x, y, z\right) \in \Omega$，因 $\Omega$ 为开集，对充分小的 $h$ 可取从 $\mathbf{r}$ 沿 $x$ 轴到 $\mathbf{r} + h\mathbf{e}_x$ 的直线段，于是
-  
 
 $$
 \frac{\phi\left(\mathbf{r} + h\mathbf{e}_x\right) - \phi\left(\mathbf{r}\right)}{h}
@@ -172,7 +157,6 @@ $$ {numbered=false}
 
 ::: example {#exa-va-potential-construct title="逐分量偏积分法构造势函数"}
 检验 $\mathbf{F}\left(x, y, z\right) = \left(2xy + z, x^2, x\right)^{\mathsf{T}}$ 在 $\RR^3$ 上是否保守，并求其标量势函数。直接计算得 $\nabla \times \mathbf{F} = \left(0 - 0,\, 1 - 1,\, 2x - 2x\right)^{\mathsf{T}} = \mathbf{0}$，且 $\RR^3$ 单连通，故必存在全局势函数 $\phi$ 满足 $\phi_x = 2xy + z,\; \phi_y = x^2,\; \phi_z = x$。先对第一式关于 $x$ 积分得 $\phi = x^2 y + xz + g\left(y, z\right)$；再对 $y$ 求偏导得 $\phi_y = x^2 + g_y = x^2$，故 $g_y = 0$，即 $g = h\left(z\right)$ 仅依赖 $z$；最后对 $z$ 求偏导得 $\phi_z = x + h'\left(z\right) = x$，故 $h\left(z\right) = C$ 为常数。因此全部势函数为
-  
 
 $$
 \phi\left(x, y, z\right) = x^2 y + xz + C.
@@ -185,7 +169,6 @@ $$ {numbered=false}
 
 ::: example {#exa-va-punctured-plane title="二维点涡场：无旋但非全局保守"}
 在去除原点的穿孔平面 $D \coloneqq \RR^2 \setminus \left\{\left(0, 0\right)\right\}$ 上，定义矢量场
-  
 
 $$
 \mathbf{F}\left(x, y\right)
@@ -193,7 +176,6 @@ $$
 $$ {#eq-va-vortex-field}
 
   在 $D$ 上处处直接求偏导得
-  
 
 $$
 \frac{\partial Q}{\partial x} = \frac{y^2 - x^2}{\left(x^2 + y^2\right)^2}, \qquad
@@ -201,7 +183,6 @@ $$
 $$ {numbered=false}
 
   故 $\partial_x Q - \partial_y P \equiv 0$，即 $\mathbf{F}$ 在 $D$ 上处处无旋（同时 $\nabla \cdot \mathbf{F} \equiv 0$）。然而沿包围原点的单位圆 $C \colon \mathbf{r}\left(t\right) = \left(\cos t, \sin t\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$）逆时针计算环流：
-  
 
 $$
 \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}
@@ -241,16 +222,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-va-helmholtz title="亥姆霍兹分解定理（Helmholtz Decomposition）"}
 设三维光滑矢量场 $\mathbf{F} \in C^2\left(\RR^3, \RR^3\right)$ 在无穷远处满足充分快的衰减条件（例如 $\left\lVert \mathbf{F}\left(\mathbf{r}\right) \right\rVert = O\left(r^{-1-\varepsilon}\right)$ 且 $\left\lVert \nabla \cdot \mathbf{F} \right\rVert, \left\lVert \nabla \times \mathbf{F} \right\rVert = O\left(r^{-2-\varepsilon}\right)$，$\varepsilon > 0$），则 $\mathbf{F}$ 可唯一分解为一个无旋（纵向）分量与一个无散（横向）分量之和：
-  
-    
 
 $$
 \mathbf{F} = -\nabla\phi + \nabla \times \mathbf{A},
 $$ {#eq-va-helmholtz}
 
-  
   其中标量势 $\phi$ 与满足 Coulomb 规范 $\nabla \cdot \mathbf{A} = 0$ 的矢量势 $\mathbf{A}$ 分别由 $\mathbf{F}$ 的散度与旋度经牛顿势积分显式给出：
-  
 
 $$
 \phi\left(\mathbf{r}\right) = \frac{1}{4\pi}\iiint_{\RR^3} \frac{\nabla' \cdot \mathbf{F}\left(\mathbf{r}'\right)}{\left\lVert \mathbf{r} - \mathbf{r}' \right\rVert}\dif V', \qquad
@@ -291,8 +268,6 @@ $$ {#eq-va-fourier}
 :::
 
 例如 Poisson 方程 $\Delta u = f$ 经 Fourier 变换立化为 $-\left\lVert \mathbf{k} \right\rVert^2 \hat{u} = \hat{f}$，故在非零波矢处 $\hat{u}\left(\mathbf{k}\right) = -\hat{f}\left(\mathbf{k}\right) / \left\lVert \mathbf{k} \right\rVert^2$（零频率 $\mathbf{k} = \mathbf{0}$ 需结合边界条件与相容性单独处理）。更为精妙的是，在 Fourier 空间中，亥姆霍兹分解直接退化为简单的三维欧氏正交投影！对每个非零波矢 $\mathbf{k} \neq \mathbf{0}$，定义纵向（无旋）与横向（无散）正交投影矩阵：
-
-  
 
 $$
 \mathbf{P}_L\left(\mathbf{k}\right) \coloneqq \frac{\mathbf{k}\mathbf{k}^{\mathsf{T}}}{\left\lVert \mathbf{k} \right\rVert^2}, \qquad

@@ -13,7 +13,6 @@ title: "线性代数结构、椭圆曲线群与双线性配对"
 
 ::: definition {#def-alg-vector-space title="一般域上的向量空间"}
 设 $F$ 为任意域，$\left(V, +\right)$ 为阿贝尔群。若配备标量乘法 $F \times V \to V,\, \left(a, \mathbf{v}\right) \mapsto a\mathbf{v}$，使得对任意 $a, b \in F$ 与 $\mathbf{u}, \mathbf{v} \in V$ 满足：
-  
 
 $$
 a\left(\mathbf{u} + \mathbf{v}\right) = a\mathbf{u} + a\mathbf{v}, \quad \left(a + b\right)\mathbf{v} = a\mathbf{v} + b\mathbf{v}, \quad a\left(b\mathbf{v}\right) = \left(ab\right)\mathbf{v}, \quad 1_F \mathbf{v} = \mathbf{v},
@@ -47,7 +46,6 @@ $$ {#eq-alg-linear-map}
 
 ::: definition {#def-alg-bilinear-map title="双线性映射与双线性形式"}
 设 $V, W, U$ 为同一域 $F$ 上的向量空间。映射 $B \colon V \times W \to U$ 称为双线性映射（Bilinear Map），若对任意 $a, b \in F$、$\mathbf{u}, \mathbf{u}_1, \mathbf{u}_2 \in V$ 及 $\mathbf{v}, \mathbf{v}_1, \mathbf{v}_2 \in W$，同时满足：
-  
 
 $$
 B\left(a\mathbf{u}_1 + b\mathbf{u}_2, \mathbf{v}\right)  = a B\left(\mathbf{u}_1, \mathbf{v}\right) + b B\left(\mathbf{u}_2, \mathbf{v}\right),
@@ -61,8 +59,6 @@ $$ {#eq-alg-bilin-right}
 :::
 
 由@ref(eq-alg-bilin-left)–@ref(eq-alg-bilin-right)立得双线性映射的基本缩放法则与交叉项展开公式：
-
-  
 
 $$
 B\left(a\mathbf{u}, b\mathbf{v}\right) = ab \, B\left(\mathbf{u}, \mathbf{v}\right),
@@ -98,14 +94,12 @@ $$ {numbered=false}
 
 ::: definition {#def-alg-ec title="短魏尔斯特拉斯形式椭圆曲线"}
 设域 $F$ 满足 $\Char\left(F\right) \neq 2, 3$。椭圆曲线（Elliptic Curve）$E$ 是由三次方程
-  
 
 $$
 E \colon y^2 = x^3 + ax + b, \qquad a, b \in F
 $$ {#eq-alg-weierstrass}
 
   定义的代数曲线，其中系数须满足非奇异条件（判别式非零）：
-  
 
 $$
 \Delta_E \coloneqq 4a^3 + 27b^2 \neq 0,
@@ -123,7 +117,6 @@ $$ {#eq-alg-ec-nonsing}
 **(2)** 加法逆元：对任意有限点 $P = \left(x_1, y_1\right)$，其逆元为 $-P = \left(x_1, -y_1\right)$，满足 $P + \left(-P\right) = \mathcal{O}$；
 
 **(3)** 一般点加法与倍点：设 $P = \left(x_1, y_1\right)$、$Q = \left(x_2, y_2\right)$ 且 $P \neq -Q$。斜率 $\lambda$ 定义为
-  
 
 $$
 \lambda \coloneqq \begin{cases}
@@ -133,7 +126,6 @@ $$
 $$ {#eq-alg-ec-slope}
 
   则和点 $R = P + Q = \left(x_3, y_3\right)$ 的坐标为
-  
 
 $$
 x_3 = \lambda^2 - x_1 - x_2, \qquad y_3 = \lambda\left(x_1 - x_3\right) - y_1.
@@ -155,7 +147,6 @@ $$ {#eq-alg-ec-f17}
 
 ::: theorem {#thm-alg-hasse title="哈塞定理（Hasse's Theorem）"}
 设 $E$ 为有限域 $\FF_q$ 上的椭圆曲线，则其有理点群的阶 $\left\lvert E\left(\FF_q\right) \right\rvert$ 满足
-  
 
 $$
 \left\lvert \left\lvert E\left(\FF_q\right) \right\rvert - \left(q + 1\right) \right\rvert \leq 2\sqrt{q}.
@@ -186,24 +177,19 @@ $$ {numbered=false}
 
 ::: definition {#def-alg-pairing title="密码学双线性配对（Bilinear Pairing）"}
 设 $G_1, G_2, G_T$ 为三个具有相同素数阶 $r$ 的循环群，其中源群 $G_1, G_2$ 采用加法记号（通常取自椭圆曲线的 $r$ 阶子群），目标群 $G_T$ 采用乘法记号（通常取自有限扩张域的乘法子群）。映射
-  
 
 $$
 e \colon G_1 \times G_2 \to G_T
 $$ {#eq-alg-pairing-map}
 
   称为一个密码学双线性配对，若它满足以下三条性质：
-  
 
 **(1)** 双线性（Bilinearity）：对任意 $P, P_1, P_2 \in G_1$、$Q, Q_1, Q_2 \in G_2$ 与 $a, b \in \FF_r$，有
-    
-      
 
 $$
 e\left(\left[a\right]P, \left[b\right]Q\right) = e\left(P, Q\right)^{ab},
 $$ {#eq-alg-pairing-bilin}
 
-    
     等价地，$e\left(P_1 + P_2, Q\right) = e\left(P_1, Q\right) e\left(P_2, Q\right)$ 且 $e\left(P, Q_1 + Q_2\right) = e\left(P, Q_1\right) e\left(P, Q_2\right)$；
 
 **(2)** 非退化性（Non-degeneracy）：对 $G_1, G_2$ 的生成元 $P, Q$，有 $e\left(P, Q\right) \neq 1_{G_T}$（由此 $e\left(P, Q\right)$ 自动成为 $G_T$ 的生成元，排除恒等于 $1$ 的平凡映射）；
@@ -217,7 +203,6 @@ $$ {#eq-alg-pairing-bilin}
 
 ::: example {#exa-alg-toy-pairing title="教学用简化双线性配对模型"}
 为直观体会双线性结构，暂不引入椭圆曲线，令 $G_1 = G_2 = \left(\ZZ_5, +\right)$，并取 $G_T = \langle 3 \rangle = \left\{1, 3, 9, 5, 4\right\} \subseteq \FF_{11}^\times$（因 $3^5 \equiv 1 \pmod{11}$，故 $\left\lvert G_T \right\rvert = 5$）。定义 $e \colon G_1 \times G_2 \to G_T$ 为
-  
 
 $$
 e\left(x, y\right) \coloneqq 3^{xy} \bmod 11.
@@ -238,14 +223,12 @@ $$ {#eq-alg-hidden-mul}
 
 ::: example {#exa-alg-bls title="BLS 数字签名与聚合签名"}
 在博内－林恩－沙查姆（BLS）签名方案中，签名者选取私钥 $s \in \FF_r^\times$，以 $G_2$ 生成元 $Q$ 生成公钥 $PK = \left[s\right]Q \in G_2$。对消息 $m$，先通过安全哈希到曲线算法（Hash-to-Curve）映射为点 $H\left(m\right) \in G_1$，再计算签名 $\sigma = \left[s\right]H\left(m\right) \in G_1$。验证者仅需检验单个配对等式
-  
 
 $$
 e\left(\sigma, Q\right) = e\left(H\left(m\right), PK\right),
 $$ {#eq-alg-bls-verify}
 
   其正确性由双线性直接保证：
-  
 
 $$
 e\left(\sigma, Q\right) = e\left(\left[s\right]H\left(m\right), Q\right) = e\left(H\left(m\right), Q\right)^s = e\left(H\left(m\right), \left[s\right]Q\right) = e\left(H\left(m\right), PK\right).
@@ -256,7 +239,6 @@ $$ {numbered=false}
 
 ::: example {#exa-alg-kzg title="KZG 多项式承诺"}
 在零知识证明（如 PLONK）与以太坊数据可用性采样中广泛采用的 KZG 多项式承诺方案里，可信初始化生成秘密值 $\tau \in \FF_r$ 及公开结构化参考串 $\left\{P, \left[\tau\right]P, \dots, \left[\tau^d\right]P\right\}$ 与 $\left\{Q, \left[\tau\right]Q\right\}$（随后销毁 $\tau$）。证明者对多项式 $f\left(x\right) = \sum_{i=0}^d a_i x^i \in \FF_r\left[x\right]$ 无需知晓 $\tau$ 即可线性组合算出承诺 $C = \left[f\left(\tau\right)\right]P = \sum_{i=0}^d \left[a_i\right]\left(\left[\tau^i\right]P\right)$。为证明 $f\left(z\right) = y$，利用多项式整除性质 $f\left(x\right) - y = \left(x - z\right) q\left(x\right)$ 计算商多项式承诺 $\pi = \left[q\left(\tau\right)\right]P$。验证者仅需检查
-  
 
 $$
 e\left(C - \left[y\right]P, Q\right) = e\left(\pi, \left[\tau\right]Q - \left[z\right]Q\right),

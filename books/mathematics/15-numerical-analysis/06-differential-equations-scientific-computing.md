@@ -35,8 +35,6 @@ $$ {#eq-na-rk-gen}
 
 其系数由 Butcher 表 $\begin{array}{c|c}\mathbf{c} & \mathbf{A} \\ \hline & \mathbf{b}^{\mathsf{T}}\end{array}$ 紧凑刻画（$\mathbf{A}$ 严格下三角对应显式 RK，否则为隐式 RK）。最具盛名的经典四阶显式 RK4 方法全局误差为 $O\left(h^4\right)$，其四阶段公式为
 
-  
-
 $$
 \begin{aligned}
       \mathbf{k}_1 &= \mathbf{f}\left(t_n, \mathbf{y}_n\right), &
@@ -64,7 +62,6 @@ $$ {#eq-na-lmm}
 除一般初值问题外，三类特殊微分方程需要专门结构保持或离散框架：
 
 **(1)** 辛积分器（Symplectic Integrators）：面向哈密顿系统 $\dot{\mathbf{q}} = \frac{\partial H}{\partial \mathbf{p}}$、$\dot{\mathbf{p}} = -\frac{\partial H}{\partial \mathbf{q}}$（如可分离情形 $H\left(\mathbf{q}, \mathbf{p}\right) = T\left(\mathbf{p}\right) + V\left(\mathbf{q}\right)$），经典 Störmer–Verlet 方法按半步踢、整步漂移、半步踢更新：
-  
 
 $$
 \mathbf{p}_{n+1/2} = \mathbf{p}_n - \frac{h}{2}\nabla V\left(\mathbf{q}_n\right), \quad
@@ -91,8 +88,6 @@ $$ {numbered=false}
 对一维热方程 $u_t = \alpha u_{xx}$，记扩散网格数 $r \coloneqq \frac{\alpha\Delta t}{\left(\Delta x\right)^2}$：显式 FTCS 格式 $u_i^{n+1} = u_i^n + r\left(u_{i+1}^n - 2 u_i^n + u_{i-1}^n\right)$ 经冯·诺依曼（Von Neumann）傅里叶模态分析（代入 $e_j^n = G^n \mathrm{e}^{\mathrm{i} k j \Delta x}$ 得放大因子 $G = 1 - 4r\sin^2\left(k\Delta x / 2\right)$，要求 $\left\lvert G \right\rvert \leq 1$）受限于严格稳定性条件 $0 \leq r \leq \frac{1}{2}$；隐式 BTCS 格式 $-r u_{i-1}^{n+1} + \left(1 + 2r\right) u_i^{n+1} - r u_{i+1}^{n+1} = u_i^n$ 无条件线性稳定且每步仅需解三对角系统；Crank–Nicolson 格式将显隐式平均，达到时空二阶精度 $O\bigl(\left(\Delta t\right)^2 + \left(\Delta x\right)^2\bigr)$ 且无条件稳定，但在极大步长或非光滑初值下可能引发高频振荡。对双曲型输运方程 $u_t + c u_x = 0$，一阶迎风等显式格式须满足 Courant–Friedrichs–Lewy（CFL）条件 $C \coloneqq \frac{\left\lvert c \right\rvert\Delta t}{\Delta x} \leq 1$，其物理本质是数值依赖域必须包含真实特征线的物理依赖域。对于适定线性初值问题的相容线性差分格式，Lax–Richtmyer 等价定理给出了与 ODE Dahlquist 定理遥相呼应的基石结论：相容性 $+$ 稳定性 $\iff$ 收敛性。
 
 第二类是有限元法（Finite Element Method，FEM）：不再直接逼近强形式微分算子，而是乘以测试函数 $v$ 并分部积分建立变分弱形式（Weak Form）。以齐次 Dirichlet 边值的 Poisson 方程 $-\Delta u = f$（$u|_{\partial\Omega} = 0$）为例，弱形式要求在 Sobolev 空间 $H_0^1\left(\Omega\right)$ 中寻找 $u$ 使对一切 $v \in H_0^1\left(\Omega\right)$ 满足
-
-  
 
 $$
 a\left(u, v\right) \coloneqq \int_{\Omega} \nabla u \cdot \nabla v\dif\mathbf{x} = \int_{\Omega} f v\dif\mathbf{x} \eqqcolon L\left(v\right).
@@ -129,8 +124,6 @@ $$ {#eq-na-fem-weak}
 
 对长度为 $N$ 的复离散序列 $x_0, x_1, \dots, x_{N-1}$，离散傅里叶变换（Discrete Fourier Transform，DFT）及其逆变换（IDFT）定义为
 
-  
-
 $$
 X_k = \sum_{n=0}^{N-1} x_n \mathrm{e}^{-2\pi\mathrm{i} k n / N}, \qquad
     x_n = \frac{1}{N}\sum_{k=0}^{N-1} X_k \mathrm{e}^{2\pi\mathrm{i} k n / N}.
@@ -147,8 +140,6 @@ $$ {#eq-na-dft}
 数值优化旨在计算无约束极小化 $\min_{\mathbf{x} \in \RR^n} f\left(\mathbf{x}\right)$ 或带不等式 $g_i\left(\mathbf{x}\right) \leq 0$ 与等式 $h_j\left(\mathbf{x}\right) = 0$ 约束的最优化问题[@nocedal-wright]。无约束光滑优化的基础迭代是梯度下降法（Gradient Descent）$\mathbf{x}_{k+1} = \mathbf{x}_k - \alpha_k \nabla f\left(\mathbf{x}_k\right)$。对正定二次函数 $\frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} - \mathbf{b}^{\mathsf{T}}\mathbf{x}$，固定步长收敛的充要条件为 $0 < \alpha < 2 / \lambda_{\max}\left(\mathbf{A}\right)$，最优固定步长为 $\alpha^* = 2 / \left(\lambda_{\max} + \lambda_{\min}\right)$，收敛因子 $\frac{\kappa - 1}{\kappa + 1}$ 在条件数 $\kappa$ 很大时极为缓慢。
 
 利用二阶 Taylor 模型 $f\left(\mathbf{x} + \mathbf{p}\right) \approx f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}}\mathbf{p} + \frac{1}{2}\mathbf{p}^{\mathsf{T}}\mathbf{H}\left(\mathbf{x}\right)\mathbf{p}$ 令梯度为零，即得优化牛顿法 $\mathbf{H}\left(\mathbf{x}_k\right)\mathbf{p}_k = -\nabla f\left(\mathbf{x}_k\right)$、$\mathbf{x}_{k+1} = \mathbf{x}_k + \alpha_k \mathbf{p}_k$，当 Hessian 正定时 $\mathbf{p}_k$ 为下降方向且具局部二次收敛。为避免高维下显式组装与分解 Hessian，拟牛顿法（Quasi-Newton Methods）利用位移 $\mathbf{s}_k \coloneqq \mathbf{x}_{k+1} - \mathbf{x}_k$ 与梯度差 $\mathbf{y}_k \coloneqq \nabla f\left(\mathbf{x}_{k+1}\right) - \nabla f\left(\mathbf{x}_k\right)$ 维持满足割线条件 $\mathbf{B}_{k+1}\mathbf{s}_k = \mathbf{y}_k$ 的对称正定近似矩阵，最成功的 BFGS 秩二更新公式为
-
-  
 
 $$
 \mathbf{B}_{k+1} = \mathbf{B}_k - \frac{\mathbf{B}_k \mathbf{s}_k \mathbf{s}_k^{\mathsf{T}} \mathbf{B}_k}{\mathbf{s}_k^{\mathsf{T}} \mathbf{B}_k \mathbf{s}_k} + \frac{\mathbf{y}_k \mathbf{y}_k^{\mathsf{T}}}{\mathbf{y}_k^{\mathsf{T}} \mathbf{s}_k},
@@ -187,8 +178,6 @@ $$ {#eq-na-mc-rmse}
 
 对于 Itô 随机微分方程（SDE）$\mathrm{d}X_t = a\left(X_t, t\right)\dif t + b\left(X_t, t\right)\dif W_t$，在步长 $\Delta t$ 上令布朗增量 $\Delta W_n = \sqrt{\Delta t}\,Z_n$（$Z_n \iid \mathcal{N}\left(0, 1\right)$），最基本的离散格式为 Euler–Maruyama 法与包含 Itô–Taylor 修正项的一维 Milstein 法：
 
-  
-
 $$
 \begin{aligned}
       X_{n+1} &= X_n + a\left(X_n, t_n\right)\Delta t + b\left(X_n, t_n\right)\Delta W_n, \\
@@ -206,8 +195,6 @@ SDE 数值误差须严格区分轨道逼近意义下的强收敛 $\EE\lvert X_T 
 
 抑制噪声放大的核心思想是引入先验结构约束——正则化（Regularization）。最经典的 Tikhonov 正则化（统计学中对应岭回归）求解
 
-  
-
 $$
 \min_{\mathbf{x}} \left(\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \lambda\left\lVert \mathbf{L}\mathbf{x} \right\rVert_2^2\right)
     \xrightarrow{\mathbf{L} = \mathbf{I}}
@@ -220,8 +207,6 @@ $$ {#eq-na-tikhonov}
 在动态系统反演中，数据同化（Data Assimilation）将物理模型演化与实时噪声观测融合以估计隐藏状态，主流算法涵盖线性高斯情形最优的卡尔曼滤波（Kalman Filter）、面向非线性系统的扩展卡尔曼滤波（EKF，局部线性化）、无迹卡尔曼滤波（UKF，Sigma 点传播）、高维气象海洋中常用的集合卡尔曼滤波（EnKF）、非高斯粒子滤波（Particle Filter）以及变分同化（3D-Var / 4D-Var）。
 
 当需要在偏微分方程约束 $\mathbf{F}\left(\mathbf{u}, \boldsymbol{\theta}\right) = \mathbf{0}$ 下计算标量目标 $J\left(\mathbf{u}, \boldsymbol{\theta}\right)$ 对高维参数 $\boldsymbol{\theta} \in \RR^p$（$p \gg 1$）的梯度时，逐分量求解直接敏感度方程需解 $p$ 次大型线性系统。伴随方法（Adjoint Method）引入拉格朗日乘子（伴随变量）$\boldsymbol{\lambda}$，只需求解一次线性伴随方程，即可一次性获得全部参数的全导数：
-
-  
 
 $$
 \mathbf{F}_{\mathbf{u}}^{\mathsf{T}}\boldsymbol{\lambda} = \mathbf{J}_{\mathbf{u}}^{\mathsf{T}}, \qquad
@@ -250,7 +235,6 @@ $$ {#eq-na-adjoint}
 **(2)** 层次化数值库与混合精度迭代改进：基础线性代数子程序按数据复用率分为 BLAS Level 1（向量–向量）、Level 2（矩阵–向量）与 Level 3（矩阵–矩阵），LAPACK 通过分块算法将核心分解尽可能归约至高缓存命中率的 BLAS-3 运算。混合精度计算在矩阵分解或神经网络前向步采用 Float16 / BFloat16 / Float32 提速，再借迭代改进（Iterative Refinement）在 Float64 下计算残差 $\mathbf{r}_k = \mathbf{b} - \mathbf{A}\mathbf{x}_k$、低精度求解修正 $\mathbf{A}\delta\mathbf{x}_k = \mathbf{r}_k$ 并高精度累加 $\mathbf{x}_{k+1} = \mathbf{x}_k + \delta\mathbf{x}_k$，在条件数允许范围内兼得低精度速度与高精度结果。
 
 **(3)** 并行计算与 Amdahl 定律：借助 SIMD 向量指令、OpenMP 共享内存线程、MPI 分布式内存通信与 CUDA/OpenCL GPU 加速扩展算力。固定问题规模下，若程序可并行比例为 $f$、处理器数为 $P$，理论加速比受限于 Amdahl 定律
-  
 
 $$
 S\left(P\right) = \frac{1}{\left(1 - f\right) + f / P} \leq \frac{1}{1 - f},

@@ -13,7 +13,6 @@ title: "基础数学对象与代数运算"
 
 ::: definition {#def-la-scalar-vector title="标量与向量"}
 标量（Scalar）是指取自给定数域（通常为 $\RR$ 或 $\CC$）的单个数值，例如质量、温度、长度或优化步长。向量空间中的元素称为向量（Vector）。在有限维实坐标空间 $\RR^n$ 中，向量默认表示为由 $n$ 个有序实数排成的列向量：
-  
 
 $$
 \mathbf{v} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix} \in \RR^n.
@@ -38,7 +37,6 @@ $$ {#eq-la-vector}
 
 ::: definition {#def-la-matrix title="矩阵"}
 按 $m$ 行 $n$ 列排布的二维数表称为 $m \times n$ 矩阵（Matrix）。实数域上的 $m \times n$ 矩阵记作
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -94,7 +92,6 @@ $$ {numbered=false}
 
 ::: definition {#def-la-dot title="欧氏点积"}
 对 $\mathbf{a}, \mathbf{b} \in \RR^n$，其欧氏点积（Dot Product）定义为
-  
 
 $$
 \mathbf{a} \cdot \mathbf{b} = \mathbf{a}^{\mathsf{T}} \mathbf{b} = \sum_{i=1}^n a_i b_i.
@@ -131,13 +128,12 @@ $$ {#eq-la-outer}
 
 ::: definition {#def-la-vec-norm title="向量范数"}
 设 $V$ 为数域 $\FF$（$\RR$ 或 $\CC$）上的向量空间。若映射 $\left\lVert \cdot \right\rVert \colon V \to \left[0, +\infty\right)$ 对任意 $\mathbf{x}, \mathbf{y} \in V$ 与 $\alpha \in \FF$ 满足以下三条公理：
-  
+
 1. 正定性：$\left\lVert \mathbf{x} \right\rVert \geq 0$，且 $\left\lVert \mathbf{x} \right\rVert = 0 \iff \mathbf{x} = \mathbf{0}$；
 2. 绝对齐次性：$\left\lVert \alpha \mathbf{x} \right\rVert = \left\lvert \alpha \right\rvert\left\lVert \mathbf{x} \right\rVert$；
 3. 三角不等式：$\left\lVert \mathbf{x} + \mathbf{y} \right\rVert \leq \left\lVert \mathbf{x} \right\rVert + \left\lVert \mathbf{y} \right\rVert$，
 
   则称 $\left\lVert \cdot \right\rVert$ 为 $V$ 上的向量范数（Vector Norm）。在 $\RR^n$ 上，对任意实数 $p \geq 1$，定义 $L_p$ 范数为
-  
 
 $$
 \left\lVert \mathbf{x} \right\rVert_p = \left(\sum_{i=1}^n \left\lvert x_i \right\rvert^p\right)^{1/p}.
@@ -205,7 +201,6 @@ $$ {numbered=false}
 
 ::: definition {#def-la-trace title="矩阵的迹"}
 设 $\mathbf{A} \in \FF^{n \times n}$ 为方阵，其主对角线元素之和称为 $\mathbf{A}$ 的迹（Trace），记作
-  
 
 $$
 \tr\left(\mathbf{A}\right) = \sum_{i=1}^n A_{ii}.
@@ -216,7 +211,6 @@ $$ {#eq-la-trace}
 
 ::: proposition {#prop-la-trace-cyclic title="迹的循环不变性"}
 对任意尺寸兼容使得乘积为方阵的矩阵 $\mathbf{A} \in \FF^{m \times n}$ 与 $\mathbf{B} \in \FF^{n \times m}$，有
-  
 
 $$
 \tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right).
@@ -227,7 +221,6 @@ $$ {#eq-la-trace-cyclic}
 
 ::: proof
 直接按矩阵乘法 @ref(eq-la-matmul)与迹的定义展开，交换有限双重求和次序即得：
-  
 
 $$
 \tr\left(\mathbf{A}\mathbf{B}\right) = \sum_{i=1}^m \left(\mathbf{A}\mathbf{B}\right)_{ii} = \sum_{i=1}^m \sum_{k=1}^n A_{ik} B_{ki}
@@ -245,7 +238,6 @@ $$ {numbered=false}
 
 ::: definition {#def-la-kron-vec title="克罗内克积与列优先向量化"}
 设 $\mathbf{A} \in \FF^{m \times n}$，$\mathbf{B} \in \FF^{p \times q}$，定义二者的克罗内克积（Kronecker Product）$\mathbf{A} \otimes \mathbf{B} \in \FF^{\left(mp\right) \times \left(nq\right)}$ 为如下分块矩阵：
-  
 
 $$
 \mathbf{A} \otimes \mathbf{B} = \begin{bmatrix}
@@ -256,7 +248,6 @@ $$
 $$ {#eq-la-kron}
 
   将矩阵 $\mathbf{X} = \left[\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\right] \in \FF^{m \times n}$ 按列依次首尾拼接为单个长列向量，称为列优先向量化（Vectorization）：
-  
 
 $$
 \vecop\left(\mathbf{X}\right) = \begin{bmatrix} \mathbf{x}_1 \\ \mathbf{x}_2 \\ \vdots \\ \mathbf{x}_n \end{bmatrix} \in \FF^{mn}.
@@ -273,7 +264,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-la-vec-kron title="向量化与克罗内克积恒等式"}
 对任意维度兼容的矩阵 $\mathbf{A} \in \FF^{m \times p}$、$\mathbf{X} \in \FF^{p \times q}$ 与 $\mathbf{B} \in \FF^{q \times n}$，在列优先向量化约定下恒有
-  
 
 $$
 \vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\,\vecop\left(\mathbf{X}\right).
@@ -282,7 +272,6 @@ $$ {#eq-la-vec-kron}
 
 ::: proof
 将 $\mathbf{X}$ 按列分块为 $\mathbf{X} = \left[\mathbf{x}_1, \dots, \mathbf{x}_q\right]$，并将 $\mathbf{B}$ 的第 $j$ 列记作 $\mathbf{b}_j = \left(b_{1j}, \dots, b_{qj}\right)^{\mathsf{T}}$（$1 \leq j \leq n$）。由矩阵乘法的列组合视角，$\mathbf{A}\mathbf{X}\mathbf{B}$ 的第 $j$ 列为
-  
 
 $$
 \left(\mathbf{A}\mathbf{X}\mathbf{B}\right)_{:, j} = \mathbf{A}\left(\mathbf{X} \mathbf{b}_j\right) = \mathbf{A} \sum_{k=1}^q b_{kj} \mathbf{x}_k = \sum_{k=1}^q \left(b_{kj} \mathbf{A}\right) \mathbf{x}_k.

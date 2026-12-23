@@ -13,14 +13,11 @@ title: "连续信息论、高斯信道与率失真理论"
 
 ::: definition {#def-it-diff-entropy title="微分熵（Differential Entropy）"}
 设连续随机变量 $X$（或随机向量 $\mathbf{X} \in \RR^d$）具有概率密度函数 $f\left(x\right)$，其微分熵定义为（当积分存在时）
-  
-    
 
 $$
 h\left(X\right) \coloneqq -\int_{\supp\left(f\right)} f\left(x\right)\log f\left(x\right) \dif x = \mathbb{E}\left[-\log f\left(X\right)\right].
 $$ {#eq-it-diff-entropy}
 
-  
   采用自然对数时单位为 nat，采用以 $2$ 为底的对数时单位为 bit。类似地，连续条件微分熵与互信息分别定义为 $h\left(X \mid Y\right) = -\iint f\left(x, y\right)\log f\left(x \mid y\right) \dif x \dif y$ 与 $I\left(X; Y\right) = h\left(X\right) - h\left(X \mid Y\right) = D_{\mathrm{KL}}\bigl(f_{X, Y} \,\|\, f_X f_Y\bigr)$。
 :::
 
@@ -29,7 +26,6 @@ $$ {#eq-it-diff-entropy}
 **(1)** 可取负值：因为概率密度函数可以大于 $1$，微分熵没有非负性约束。例如 $X \sim \mathcal{U}\left(0, 0.1\right)$ 的微分熵为 $h\left(X\right) = \log_2 0.1 \approx -3.3219$ bit；
 
 **(2)** 与离散量化的联系：若将连续变量 $X$ 按步长 $\Delta > 0$ 均匀量化为离散变量 $X_\Delta$，在密度黎曼可积等正则条件下有
-  
 
 $$
 H\left(X_\Delta\right) = h\left(X\right) + \log\frac{1}{\Delta} + o\left(1\right) \qquad \left(\Delta \to 0^+\right),
@@ -38,7 +34,6 @@ $$ {#eq-it-quantization-entropy}
   表明描述连续随机变量至精度 $\Delta$ 所需的比特数随 $\Delta \to 0^+$ 以 $\log\left(1/\Delta\right)$ 发散，而微分熵恰为其有限偏移常数；
 
 **(3)** 坐标变换法则：对平移不变（$h\left(X + b\right) = h\left(X\right)$），但对缩放敏感。对标量 $a \neq 0$ 有 $h\left(a X + b\right) = h\left(X\right) + \log\left\lvert a \right\rvert$；对可逆矩阵 $\mathbf{A} \in \RR^{d \times d}$ 有 $h\left(\mathbf{A}\mathbf{X} + \mathbf{b}\right) = h\left(\mathbf{X}\right) + \log\left\lvert \det\mathbf{A} \right\rvert$；更一般地，对可微一一映射 $\mathbf{Y} = g\left(\mathbf{X}\right)$，由变量替换密度公式 $f_{\mathbf{Y}}\left(g\left(\mathbf{x}\right)\right) = f_{\mathbf{X}}\left(\mathbf{x}\right)/\left\lvert \det\mathbf{J}_g\left(\mathbf{x}\right) \right\rvert$ 立得
-  
 
 $$
 h\left(\mathbf{Y}\right) = h\left(\mathbf{X}\right) + \mathbb{E}\left[\log\left\lvert \det\mathbf{J}_g\left(\mathbf{X}\right) \right\rvert\right].
@@ -64,20 +59,16 @@ $$ {#eq-it-diff-entropy-transform}
 
 ::: theorem {#thm-it-gauss-max-entropy title="高斯分布的最大微分熵性质"}
 设连续随机向量 $\mathbf{X} \in \RR^d$ 具有均值 $\boldsymbol{\mu}$ 与正定协方差矩阵 $\boldsymbol{\Sigma} = \mathbb{E}\left[\left(\mathbf{X} - \boldsymbol{\mu}\right)\left(\mathbf{X} - \boldsymbol{\mu}\right)^{\mathsf{T}}\right]$，其概率密度为 $p\left(\mathbf{x}\right)$。则（以自然对数计）
-  
-    
 
 $$
 h\left(\mathbf{X}\right) \leq \frac{1}{2}\ln\bigl(\left(2\pi\mathrm{e}\right)^d \det\boldsymbol{\Sigma}\bigr),
 $$ {#eq-it-gauss-max-entropy}
 
-  
   等号成立当且仅当 $\mathbf{X} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$ 几乎处处成立。特别地，一维情形有 $h\left(X\right) \leq \frac{1}{2}\ln\left(2\pi\mathrm{e}\sigma^2\right)$。
 :::
 
 ::: proof
 构造与 $\mathbf{X}$ 具有相同均值 $\boldsymbol{\mu}$ 与协方差矩阵 $\boldsymbol{\Sigma}$ 的多元高斯密度 $q\left(\mathbf{x}\right)$。利用 $\ln q\left(\mathbf{x}\right) = -\frac{1}{2}\ln\bigl(\left(2\pi\right)^d\det\boldsymbol{\Sigma}\bigr) - \frac{1}{2}\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\left(\mathbf{x} - \boldsymbol{\mu}\right)$ 及矩阵迹的循环不变性，计算交叉熵：
-  
 
 $$
 \begin{aligned}
@@ -93,14 +84,12 @@ $$ {numbered=false}
 例如在均值 $0$、方差 $1$ 的一维分布中，高斯分布的微分熵约为 $1.4189$ nat，严格高于同方差拉普拉斯分布（约 $1.3466$ nat）与均匀分布 $\mathcal{U}\left(-\sqrt{3}, \sqrt{3}\right)$（约 $1.2425$ nat）。进一步地，利用多元高斯微分熵公式可直接写出多元高斯分布的两大核心信息量公式（均以自然对数计）：
 
 **(1)** 联合高斯随机向量 $\mathbf{X}, \mathbf{Y}$ 的互信息：记拼接向量 $\left(\mathbf{X}^{\mathsf{T}}, \mathbf{Y}^{\mathsf{T}}\right)^{\mathsf{T}}$ 的联合协方差矩阵为 $\boldsymbol{\Sigma}_{\mathbf{X}\mathbf{Y}}$，则
-  
 
 $$
 I\left(\mathbf{X}; \mathbf{Y}\right) = h\left(\mathbf{X}\right) + h\left(\mathbf{Y}\right) - h\left(\mathbf{X}, \mathbf{Y}\right) = \frac{1}{2}\ln\frac{\det\boldsymbol{\Sigma}_{\mathbf{X}}\det\boldsymbol{\Sigma}_{\mathbf{Y}}}{\det\boldsymbol{\Sigma}_{\mathbf{X}\mathbf{Y}}}.
 $$ {#eq-it-mv-gauss-mi}
 
 **(2)** 两个 $d$ 维正定多元高斯分布 $P = \mathcal{N}\left(\boldsymbol{\mu}_P, \boldsymbol{\Sigma}_P\right)$ 与 $Q = \mathcal{N}\left(\boldsymbol{\mu}_Q, \boldsymbol{\Sigma}_Q\right)$ 之间的 KL 散度：
-  
 
 $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \frac{1}{2}\left[\tr\left(\boldsymbol{\Sigma}_Q^{-1}\boldsymbol{\Sigma}_P\right) + \left(\boldsymbol{\mu}_Q - \boldsymbol{\mu}_P\right)^{\mathsf{T}}\boldsymbol{\Sigma}_Q^{-1}\left(\boldsymbol{\mu}_Q - \boldsymbol{\mu}_P\right) - d + \ln\frac{\det\boldsymbol{\Sigma}_Q}{\det\boldsymbol{\Sigma}_P}\right].
@@ -112,14 +101,11 @@ $$ {#eq-it-mv-gauss-kl}
 
 ::: theorem {#thm-it-epi title="熵功率不等式（Entropy Power Inequality, EPI）"}
 对 $d$ 维连续随机向量 $\mathbf{X}$，在自然对数定义下称 $N\left(\mathbf{X}\right) \coloneqq \frac{1}{2\pi\mathrm{e}}\exp\left(\frac{2}{d} h\left(\mathbf{X}\right)\right)$ 为 $\mathbf{X}$ 的熵功率（即与 $\mathbf{X}$ 具有相同微分熵的各向同性高斯向量的单分量方差）。对任意两个相互独立的 $d$ 维连续随机向量 $\mathbf{X}, \mathbf{Y}$，恒有
-  
-    
 
 $$
 N\left(\mathbf{X} + \mathbf{Y}\right) \geq N\left(\mathbf{X}\right) + N\left(\mathbf{Y}\right),
 $$ {#eq-it-epi}
 
-  
   等号成立当且仅当 $\mathbf{X}, \mathbf{Y}$ 均为高斯向量且协方差矩阵成正比。
 :::
 
@@ -131,35 +117,28 @@ $$ {#eq-it-epi}
 
 ::: theorem {#thm-it-awgn-capacity title="离散时间高斯信道容量与香农–哈特利定理"}
 **(1)** 考虑实值离散时间 AWGN 信道 $Y = X + N$，其中加性噪声 $N \sim \mathcal{N}\left(0, \sigma_N^2\right)$ 与输入 $X$ 独立，且输入满足平均功率约束 $\mathbb{E}\left[X^2\right] \leq P$。该信道的容量为
-    
-      
 
 $$
 C = \max_{\mathbb{E}\left[X^2\right] \leq P} I\left(X; Y\right) = \frac{1}{2}\log_2\left(1 + \frac{P}{\sigma_N^2}\right)\quad\text{（bit/次信道使用）}.
 $$ {#eq-it-awgn-discrete}
 
 **(2)** 对于带宽为 $B$（Hz）、双边噪声功率谱密度为 $N_0 / 2$（总带内噪声功率 $N = N_0 B$）、平均发射功率受限于 $P$ 的连续时间理想带限 AWGN 信道，每秒可传输 $2 B$ 个独立实值采样，由此导出著名的香农–哈特利（Shannon–Hartley）定理：
-    
-      
 
 $$
 C = B\log_2\left(1 + \mathrm{SNR}\right) = B\log_2\left(1 + \frac{P}{N_0 B}\right)\quad\text{（bit/s）},
 $$ {#eq-it-shannon-hartley}
 
-    
     其中 $\mathrm{SNR}$ 为线性信噪比，与分贝值 $\mathrm{SNR}_{\mathrm{dB}}$ 的换算关系为 $\mathrm{SNR} = 10^{\mathrm{SNR}_{\mathrm{dB}}/10}$。
 :::
 
 ::: proof
 因噪声 $N$ 与输入 $X$ 独立，利用微分熵的平移不变性得 $h\left(Y \mid X\right) = h\left(X + N \mid X\right) = h\left(N \mid X\right) = h\left(N\right) = \frac{1}{2}\log_2\left(2\pi\mathrm{e}\sigma_N^2\right)$。另一方面，输出信号的二阶矩满足
-  
 
 $$
 \operatorname{Var}\left(Y\right) \leq \mathbb{E}\left[Y^2\right] = \mathbb{E}\left[X^2\right] + 2\mathbb{E}\left[X\right]\mathbb{E}\left[N\right] + \mathbb{E}\left[N^2\right] \leq P + \sigma_N^2.
 $$ {numbered=false}
 
   应用高斯最大微分熵定理（@ref(thm-it-gauss-max-entropy)），有 $h\left(Y\right) \leq \frac{1}{2}\log_2\bigl(2\pi\mathrm{e}\left(P + \sigma_N^2\right)\bigr)$，两式相减即得
-  
 
 $$
 I\left(X; Y\right) = h\left(Y\right) - h\left(N\right) \leq \frac{1}{2}\log_2\left(1 + \frac{P}{\sigma_N^2}\right).
@@ -186,20 +165,16 @@ $$ {#eq-it-waterfilling-opt}
 
 ::: theorem {#thm-it-waterfilling title="注水功率分配定理（Water-Filling Algorithm）"}
 优化问题 @ref(eq-it-waterfilling-opt)的唯一最优功率分配由“注水”法则给出：
-  
-    
 
 $$
 P_j^* = \left(\nu - \sigma_j^2\right)^+ \coloneqq \max\left\{0,\; \nu - \sigma_j^2\right\}, \qquad j = 1, \dots, k,
 $$ {#eq-it-waterfilling}
 
-  
   其中唯一水位常数 $\nu > 0$ 由总功率平衡方程 $\sum_{j=1}^k \left(\nu - \sigma_j^2\right)^+ = P$ 确定。
 :::
 
 ::: proof
 目标函数关于 $\left(P_1, \dots, P_k\right)$ 严格凹，约束为线性不等式，故 KKT 条件为全局最优的充要条件。构造拉格朗日函数（以自然对数计，不影响最优解）：
-  
 
 $$
 \mathcal{L}\left(P_1, \dots, P_k, \lambda, \mu_1, \dots, \mu_k\right) = \frac{1}{2}\sum_{j=1}^k \ln\left(1 + \frac{P_j}{\sigma_j^2}\right) - \lambda\left(\sum_{j=1}^k P_j - P\right) + \sum_{j=1}^k \mu_j P_j,
@@ -230,8 +205,6 @@ $$ {numbered=false}
 
 ::: definition {#def-it-rate-distortion title="信息率失真函数（Rate–Distortion Function）"}
 对于独立同分布信源 $X \sim p\left(x\right)$ 与有界失真函数 $d\left(x, \hat{x}\right)$，信息率失真函数定义为在满足平均失真约束的所有测试信道 $p\left(\hat{x} \mid x\right)$ 上的最小互信息：
-  
-    
 
 $$
 R\left(D\right) \coloneqq \min_{\substack{p\left(\hat{x} \mid x\right): \\ \mathbb{E}\left[d\left(X, \hat{X}\right)\right] \leq D}} I\left(X; \hat{X}\right).
@@ -244,28 +217,22 @@ $$ {#eq-it-rd-func}
 
 ::: theorem {#thm-it-rd-binary-gauss title="公平二元信源与高斯信源的率失真函数"}
 **(1)** 设 $X \sim \operatorname{Bernoulli}\left(0.5\right)$，失真为汉明失真 $d\left(x, \hat{x}\right) = \mathbf{1}_{\left\{x \neq \hat{x}\right\}}$，则
-    
-      
 
 $$
 R\left(D\right) = \begin{cases} 1 - h_2\left(D\right), & 0 \leq D \leq 0.5, \\ 0, & D \geq 0.5. \end{cases}
 $$ {#eq-it-rd-binary}
 
 **(2)** 设高斯信源 $X \sim \mathcal{N}\left(0, \sigma^2\right)$，失真为均方误差 $d\left(x, \hat{x}\right) = \left(x - \hat{x}\right)^2$，则
-    
-      
 
 $$
 R\left(D\right) = \begin{cases} \frac{1}{2}\log_2\frac{\sigma^2}{D}, & 0 < D < \sigma^2, \\ 0, & D \geq \sigma^2. \end{cases}
 $$ {#eq-it-rd-gauss}
 
-    
     等价地，给定速率 $R \geq 0$ 时的最小可达均方失真为失真率函数 $D\left(R\right) = \sigma^2 2^{-2 R}$。
 :::
 
 ::: proof
 对公平二元信源，当 $D \geq 0.5$ 时，恒输出常值 $\hat{X} \equiv 0$ 即满足 $\mathbb{E}\left[d\left(X, \hat{X}\right)\right] = 0.5 \leq D$ 且 $I\left(X; \hat{X}\right) = 0$。当 $0 \leq D \leq 0.5$ 时，令错误指示变量 $E \coloneqq X \oplus \hat{X}$，则 $\mathbb{P}\left(E = 1\right) = \mathbb{E}\left[d\left(X, \hat{X}\right)\right] \leq D$。利用条件化减熵与 $h_2$ 在 $\left[0, 0.5\right]$ 上单调递增，有
-  
 
 $$
 I\left(X; \hat{X}\right) = H\left(X\right) - H\left(X \mid \hat{X}\right) = 1 - H\left(E \mid \hat{X}\right) \geq 1 - H\left(E\right) \geq 1 - h_2\left(D\right).
@@ -274,7 +241,6 @@ $$ {numbered=false}
   为证下界可达，反向构造联合分布：令 $\hat{X} \sim \operatorname{Bernoulli}\left(0.5\right)$ 与 $E \sim \operatorname{Bernoulli}\left(D\right)$ 相互独立，并设 $X = \hat{X} \oplus E$（即测试信道为翻转概率 $D$ 的 BSC），直接验算得 $X \sim \operatorname{Bernoulli}\left(0.5\right)$、$\mathbb{P}\left(X \neq \hat{X}\right) = D$ 且 $I\left(X; \hat{X}\right) = 1 - h_2\left(D\right)$。
 
   对高斯信源，若 $D \geq \sigma^2$，令 $\hat{X} \equiv 0$ 即得 $\mathbb{E}\left[X^2\right] = \sigma^2 \leq D$ 与 $R\left(D\right) = 0$。当 $0 < D < \sigma^2$ 时，由微分熵平移不变性、条件化减熵与高斯最大熵定理（@ref(thm-it-gauss-max-entropy)）：
-  
 
 $$
 I\left(X; \hat{X}\right) = h\left(X\right) - h\left(X - \hat{X} \mid \hat{X}\right) \geq h\left(X\right) - h\left(X - \hat{X}\right) \geq \frac{1}{2}\log_2\left(2\pi\mathrm{e}\sigma^2\right) - \frac{1}{2}\log_2\left(2\pi\mathrm{e} D\right) = \frac{1}{2}\log_2\frac{\sigma^2}{D},
@@ -296,8 +262,6 @@ $$ {#eq-it-rd-ba}
 在@ref(eq-it-rd-ba)两式间交替迭代即构成率失真 Blahut–Arimoto 算法，扫描参数 $\beta \in \left(0, +\infty\right)$ 即可描出完整的率失真曲线。
 
 进一步考虑由 $k$ 个独立高斯分量构成的并行信源 $X_i \sim \mathcal{N}\left(0, \lambda_i\right)$（$i = 1, \dots, k$），在总均方误差约束 $\sum_{i=1}^k D_i \leq D$ 下最小化总速率 $\sum_{i=1}^k \max\left\{0, \frac{1}{2}\log_2\left(\lambda_i / D_i\right)\right\}$。类似@ref(thm-it-waterfilling) 应用 KKT 条件，得到著名的反向注水定理（Reverse Water-Filling）：最优失真分配与总速率由统一失真阈值 $\theta > 0$ 决定：
-
-  
 
 $$
 D_i^* = \min\left\{\lambda_i,\; \theta\right\}, \qquad R\left(D\right) = \frac{1}{2}\sum_{i=1}^k \max\left\{0,\; \log_2\frac{\lambda_i}{\theta}\right\},

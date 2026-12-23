@@ -15,14 +15,12 @@ title: "一元微分学与一元积分学"
 
 ::: definition {#def-calc-derivative title="导数（Derivative）"}
 设函数 $f$ 在点 $x$ 的某邻域内有定义。若差商极限
-  
 
 $$
 f'\left(x\right) = \lim_{h \to 0} \frac{f\left(x + h\right) - f\left(x\right)}{h}
 $$ {#eq-calc-derivative}
 
   有限存在，则称 $f$ 在点 $x$ 处可导（Differentiable），并将该极限称为 $f$ 在 $x$ 处的导数。常用莱布尼茨与拉格朗日记号记作
-  
 
 $$
 f'\left(x\right) = y' = \frac{\mathrm{d} y}{\mathrm{d} x} = \frac{\mathrm{d} }{\mathrm{d} x} f\left(x\right).
@@ -33,7 +31,6 @@ $$ {numbered=false}
 
 ::: example {#ex-calc-derivative-square title="平方函数的导数与物理语义"}
 令 $f\left(x\right) = x^2$，由@ref(def-calc-derivative) 计算得
-  
 
 $$
 f'\left(x\right) = \lim_{h \to 0} \frac{\left(x + h\right)^2 - x^2}{h} = \lim_{h \to 0} \left(2x + h\right) = 2x.
@@ -46,7 +43,6 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-differential title="微分（Differential）"}
 若存在与 $\Delta x$ 无关的常数 $A$，使得当 $\Delta x \to 0$ 时函数增量满足
-  
 
 $$
 \Delta y = f\left(x + \Delta x\right) - f\left(x\right) = A \Delta x + o\left(\left\lvert \Delta x \right\rvert\right),
@@ -61,7 +57,6 @@ $$ {#eq-calc-diff-expansion}
 
 ::: proof
 由@ref(def-calc-derivative) 知当 $h \to 0$ 时，
-  
 
 $$
 \lim_{h \to 0} \left(f\left(x_0 + h\right) - f\left(x_0\right)\right) = \lim_{h \to 0} \left(\frac{f\left(x_0 + h\right) - f\left(x_0\right)}{h} \cdot h\right) = f'\left(x_0\right) \cdot 0 = 0,
@@ -98,7 +93,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-calc-chain-rule title="一元链式法则（Chain Rule）"}
 若 $u = g\left(x\right)$ 在 $x_0$ 处可导，$y = f\left(u\right)$ 在 $u_0 = g\left(x_0\right)$ 处可导，则复合函数 $h\left(x\right) = f\left(g\left(x\right)\right)$ 在 $x_0$ 处可导，且
-  
 
 $$
 h'\left(x_0\right) = f'\left(g\left(x_0\right)\right) g'\left(x_0\right), \qquad \text{即 } \frac{\mathrm{d} y}{\mathrm{d} x} = \frac{\mathrm{d} y}{\mathrm{d} u}\frac{\mathrm{d} u}{\mathrm{d} x}.
@@ -107,7 +101,6 @@ $$ {#eq-calc-chain-rule}
 
 ::: proof
 直接写成 $\frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}$ 在 $\Delta u = 0$ 时会出现除零漏洞，故引入卡拉西奥多里（Carathéodory）辅助函数：
-  
 
 $$
 \varphi\left(u\right) =
@@ -118,7 +111,6 @@ $$
 $$ {numbered=false}
 
   因 $f$ 在 $u_0$ 可导，$\varphi$ 在 $u_0$ 处连续，且对定义域内一切 $u$（含 $u = u_0$）恒有 $f\left(u\right) - f\left(u_0\right) = \varphi\left(u\right)\left(u - u_0\right)$。代入 $u = g\left(x\right)$ 并在 $x \neq x_0$ 时同除以 $x - x_0$，得
-  
 
 $$
 \frac{f\left(g\left(x\right)\right) - f\left(g\left(x_0\right)\right)}{x - x_0} = \varphi\left(g\left(x\right)\right)\frac{g\left(x\right) - g\left(x_0\right)}{x - x_0}.
@@ -151,7 +143,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-calc-mvt title="拉格朗日中值定理（Mean Value Theorem）"}
 若函数 $f$ 在闭区间 $\left[a, b\right]$ 上连续，在开区间 $\left(a, b\right)$ 内可导，则至少存在一点 $c \in \left(a, b\right)$，使得
-  
 
 $$
 f'\left(c\right) = \frac{f\left(b\right) - f\left(a\right)}{b - a}.
@@ -160,7 +151,6 @@ $$ {#eq-calc-mvt}
 
 ::: proof
 构造减去割线方程的辅助函数
-  
 
 $$
 \varphi\left(x\right) = f\left(x\right) - f\left(a\right) - \frac{f\left(b\right) - f\left(a\right)}{b - a}\left(x - a\right).
@@ -171,7 +161,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-calc-cauchy-mvt title="柯西中值定理（Cauchy's Mean Value Theorem）"}
 设函数 $f, g$ 在 $\left[a, b\right]$ 上连续，在 $\left(a, b\right)$ 内可导，且对一切 $x \in \left(a, b\right)$ 有 $g'\left(x\right) \neq 0$，则存在 $c \in \left(a, b\right)$ 使得
-  
 
 $$
 \frac{f'\left(c\right)}{g'\left(c\right)} = \frac{f\left(b\right) - f\left(a\right)}{g\left(b\right) - g\left(a\right)}.
@@ -186,7 +175,6 @@ $$ {#eq-calc-cauchy-mvt}
 
 ::: theorem {#thm-calc-lhopital title="洛必达法则（L'Hôpital's Rule）"}
 设 $f, g$ 在 $a$ 的某去心邻域内可导且 $g'\left(x\right) \neq 0$，满足 $\lim_{x \to a} f\left(x\right) = \lim_{x \to a} g\left(x\right) = 0$（或 $\lim_{x \to a} \left\lvert g\left(x\right) \right\rvert = +\infty$）。若导数比极限 $\lim_{x \to a} \frac{f'\left(x\right)}{g'\left(x\right)} = L$（有限或 $\pm\infty$）存在，则
-  
 
 $$
 \lim_{x \to a} \frac{f\left(x\right)}{g\left(x\right)} = L.
@@ -209,7 +197,6 @@ $$ {#eq-calc-curvature}
 
 ::: definition {#def-calc-antiderivative title="原函数与不定积分"}
 若函数 $F$ 在区间 $I$ 上可导且满足 $F'\left(x\right) = f\left(x\right)$，则称 $F$ 是 $f$ 在 $I$ 上的一个原函数（Antiderivative）。由中值定理推论，同一区间上任意两个原函数仅相差一个常数；$f$ 的全体原函数称为其不定积分（Indefinite Integral），记作
-  
 
 $$
 \int f\left(x\right)\dif x = F\left(x\right) + C.
@@ -232,7 +219,6 @@ $$ {#eq-calc-indef-integral}
 
 ::: definition {#def-calc-riemann-integral title="黎曼和与黎曼定积分"}
 设 $f$ 在闭区间 $\left[a, b\right]$ 上有界。对 $\left[a, b\right]$ 的任意划分 $P \colon a = x_0 < x_1 < \dots < x_n = b$，记 $\Delta x_i = x_i - x_{i-1}$、细度 $\left\lVert P \right\rVert = \max_{1 \leq i \leq n} \Delta x_i$，并在每个子区间 $\left[x_{i-1}, x_i\right]$ 上任取采样点 $\xi_i$，构造黎曼和 $S\left(f, P, \xi\right) = \sum_{i=1}^n f\left(\xi_i\right)\Delta x_i$。若存在常数 $I \in \RR$，使得对任意 $\varepsilon > 0$ 存在 $\delta > 0$，当 $\left\lVert P \right\rVert < \delta$ 时无论样本点 $\xi_i$ 如何选取均有 $\left\lvert S\left(f, P, \xi\right) - I \right\rvert < \varepsilon$，则称 $f$ 在 $\left[a, b\right]$ 上黎曼可积（记作 $f \in \mathcal{R}\left(\left[a, b\right]\right)$），称 $I$ 为 $f$ 在 $\left[a, b\right]$ 上的定积分：
-  
 
 $$
 \int_a^b f\left(x\right)\dif x = \lim_{\left\lVert P \right\rVert \to 0} \sum_{i=1}^n f\left(\xi_i\right)\Delta x_i.
@@ -247,10 +233,8 @@ $$ {#eq-calc-riemann-sum}
 
 ::: theorem {#thm-calc-ftc title="微积分基本定理（Fundamental Theorem of Calculus）"}
 设函数 $f$ 在闭区间 $\left[a, b\right]$ 上连续，则：
-  
 
 **(1)** 第一基本定理：变上限积分函数
-    
 
 $$
 F\left(x\right) = \int_a^x f\left(t\right)\dif t \qquad \left(x \in \left[a, b\right]\right)
@@ -259,8 +243,6 @@ $$ {numbered=false}
     在 $\left[a, b\right]$ 上处处可导，且满足 $F'\left(x\right) = f\left(x\right)$。
 
 **(2)** 第二基本定理（牛顿–莱布尼茨公式）：若 $G$ 是 $f$ 在 $\left[a, b\right]$ 上的任意一个原函数，则
-    
-      
 
 $$
 \int_a^b f\left(x\right)\dif x = G\left(b\right) - G\left(a\right).
@@ -269,14 +251,12 @@ $$ {#eq-calc-ftc}
 
 ::: proof
 第一基本定理：任取 $x \in \left[a, b\right]$ 与非零增量 $h$（使 $x + h \in \left[a, b\right]$）。由积分区间可加性，
-  
 
 $$
 \frac{F\left(x + h\right) - F\left(x\right)}{h} - f\left(x\right) = \frac{1}{h} \int_x^{x+h} \left(f\left(t\right) - f\left(x\right)\right)\dif t.
 $$ {numbered=false}
 
   任给 $\varepsilon > 0$，因 $f$ 在 $x$ 连续，存在 $\delta > 0$ 使当 $\left\lvert t - x \right\rvert < \delta$ 时有 $\left\lvert f\left(t\right) - f\left(x\right) \right\rvert < \varepsilon$。故当 $0 < \left\lvert h \right\rvert < \delta$ 时，
-  
 
 $$
 \left\lvert \frac{F\left(x + h\right) - F\left(x\right)}{h} - f\left(x\right) \right\rvert \leq \frac{1}{\left\lvert h \right\rvert} \left\lvert \int_x^{x+h} \varepsilon \dif t \right\rvert = \varepsilon,
@@ -285,7 +265,6 @@ $$ {numbered=false}
   这说明 $F'\left(x\right) = f\left(x\right)$（端点处对应单侧导数）。
 
   第二基本定理：因 $F$ 与 $G$ 均为 $f$ 在 $\left[a, b\right]$ 上的原函数，$\left(G - F\right)'\left(x\right) = 0$ 对一切 $x \in \left(a, b\right)$ 成立。由拉格朗日中值@ref(thm-calc-mvt)，存在常数 $C$ 使 $G\left(x\right) - F\left(x\right) \equiv C$。取 $x = a$ 得 $C = G\left(a\right) - F\left(a\right) = G\left(a\right)$；再取 $x = b$ 得
-  
 
 $$
 \int_a^b f\left(x\right)\dif x = F\left(b\right) = G\left(b\right) - C = G\left(b\right) - G\left(a\right).
@@ -295,14 +274,12 @@ $$ {numbered=false}
 将链式法则与乘积求导法则反向代入@ref(thm-calc-ftc)，即得解析计算积分的两大核心公式：
 
 **·** 换元积分法（Substitution）：若 $u = g\left(x\right)$ 在 $\left[a, b\right]$ 上连续可导且 $f$ 连续，则
-  
 
 $$
 \int_a^b f\left(g\left(x\right)\right) g'\left(x\right)\dif x = \int_{g\left(a\right)}^{g\left(b\right)} f\left(u\right)\dif u.
 $$ {#eq-calc-sub}
 
 **·** 分部积分法（Integration by Parts）：若 $u, v \in C^1\left(\left[a, b\right]\right)$，则
-  
 
 $$
 \int_a^b u\left(x\right) v'\left(x\right)\dif x = \left[u\left(x\right) v\left(x\right)\right]_a^b - \int_a^b u'\left(x\right) v\left(x\right)\dif x.
@@ -312,7 +289,6 @@ $$ {#eq-calc-ibp}
 
 ::: example {#ex-calc-ftc title="牛顿–莱布尼茨公式与分部积分"}
 直接应用@ref(eq-calc-ftc)得 $\int_0^2 x^2 \dif x = \left[x^3 / 3\right]_0^2 = 8 / 3$。对于 $\int_1^{\mathrm{e}} \ln x \dif x$，取 $u = \ln x, \mathrm{d}v = \mathrm{d}x$，由分部积分 @ref(eq-calc-ibp)得
-  
 
 $$
 \int_1^{\mathrm{e}} \ln x \dif x = \left[x \ln x\right]_1^{\mathrm{e}} - \int_1^{\mathrm{e}} x \cdot \frac{1}{x}\dif x = \mathrm{e} - \left(\mathrm{e} - 1\right) = 1.
@@ -325,7 +301,6 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-improper-integral title="两类反常积分"}
 **(1)** 无穷区间反常积分：若 $f$ 在任意有限闭区间 $\left[a, b\right]$（$b > a$）上可积，定义
-    
 
 $$
 \int_a^{+\infty} f\left(x\right)\dif x = \lim_{b \to +\infty} \int_a^b f\left(x\right)\dif x.

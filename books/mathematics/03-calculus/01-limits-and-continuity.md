@@ -50,7 +50,6 @@ title: "函数、极限与连续性"
 
 ::: proof
 仅证单调递增且上有界情形（递减情形考察 $\left\{-a_n\right\}$ 即得）。令 $S = \left\{a_n \mid n \in \NN^+\right\}$，因 $S$ 非空且上有界，由@ref(ax-calc-completeness) 知存在 $L = \sup S \in \RR$。任给 $\varepsilon > 0$，由于 $L - \varepsilon$ 严格小于最小上界 $L$，故必存在某项 $a_N \in S$ 满足 $L - \varepsilon < a_N \leq L$。由单调递增性，对一切 $n > N$ 均有
-  
 
 $$
 L - \varepsilon < a_N \leq a_n \leq L < L + \varepsilon,
@@ -77,7 +76,6 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-limit title="函数极限的 $\\varepsilon$-$\\delta$ 定义"}
 设函数 $f$ 在点 $a$ 的某个去心邻域 $U^\circ\left(a, r\right) = \left\{x \in \RR \mid 0 < \left\lvert x - a \right\rvert < r\right\}$ 内有定义，$L \in \RR$。若对任意 $\varepsilon > 0$，存在 $\delta \in \left(0, r\right)$，使得当 $0 < \left\lvert x - a \right\rvert < \delta$ 时恒有 $\left\lvert f\left(x\right) - L \right\rvert < \varepsilon$，即
-  
 
 $$
 \forall \varepsilon > 0,\quad \exists \delta > 0,\quad \forall x \in \dom\left(f\right) \colon \left(0 < \left\lvert x - a \right\rvert < \delta \implies \left\lvert f\left(x\right) - L \right\rvert < \varepsilon\right),
@@ -90,7 +88,7 @@ $$ {#eq-calc-epsilon-delta}
 
 ::: theorem {#thm-calc-limit-unique title="函数极限的唯一性与局部有界性"}
 设 $\lim_{x \to a} f\left(x\right) = L$ 存在，则：
-  
+
 1. 唯一性：极限值 $L$ 唯一确定；
 2. 局部有界性：存在 $\delta > 0$ 与 $M > 0$，使得当 $0 < \left\lvert x - a \right\rvert < \delta$ 时有 $\left\lvert f\left(x\right) \right\rvert \leq M$；
 3. 局部保号性：若 $L > 0$，则存在 $\delta > 0$ 使当 $0 < \left\lvert x - a \right\rvert < \delta$ 时恒有 $f\left(x\right) > L / 2 > 0$。
@@ -98,7 +96,6 @@ $$ {#eq-calc-epsilon-delta}
 
 ::: proof
 唯一性：反证法。假设同时有 $\lim_{x \to a} f\left(x\right) = L_1$ 与 $\lim_{x \to a} f\left(x\right) = L_2$ 且 $L_1 \neq L_2$。取 $\varepsilon = \left\lvert L_1 - L_2 \right\rvert / 2 > 0$，由@ref(def-calc-limit) 分别存在 $\delta_1, \delta_2 > 0$，使 $0 < \left\lvert x - a \right\rvert < \delta_1 \Rightarrow \left\lvert f\left(x\right) - L_1 \right\rvert < \varepsilon$ 且 $0 < \left\lvert x - a \right\rvert < \delta_2 \Rightarrow \left\lvert f\left(x\right) - L_2 \right\rvert < \varepsilon$。令 $\delta = \min\left(\delta_1, \delta_2\right)$，任取满足 $0 < \left\lvert x - a \right\rvert < \delta$ 的 $x$，由三角不等式得
-  
 
 $$
 \left\lvert L_1 - L_2 \right\rvert \leq \left\lvert L_1 - f\left(x\right) \right\rvert + \left\lvert f\left(x\right) - L_2 \right\rvert < \varepsilon + \varepsilon = \left\lvert L_1 - L_2 \right\rvert,
@@ -117,7 +114,6 @@ $$ {numbered=false}
 
 ::: proof
 任给 $\varepsilon > 0$，由 $g$ 与 $h$ 的极限定义分别存在 $\delta_1, \delta_2 \in \left(0, r\right)$，使得 $0 < \left\lvert x - a \right\rvert < \delta_1 \Rightarrow L - \varepsilon < g\left(x\right) < L + \varepsilon$，且 $0 < \left\lvert x - a \right\rvert < \delta_2 \Rightarrow L - \varepsilon < h\left(x\right) < L + \varepsilon$。令 $\delta = \min\left(\delta_1, \delta_2\right)$，则对任意满足 $0 < \left\lvert x - a \right\rvert < \delta$ 的 $x$，有
-  
 
 $$
 L - \varepsilon < g\left(x\right) \leq f\left(x\right) \leq h\left(x\right) < L + \varepsilon,
@@ -130,7 +126,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-calc-important-limits title="四个基本重要极限"}
 以下四个极限构成初等函数微分与级数展开的计算基石：
-  
 
 $$
 \lim_{x \to 0} \frac{\sin x}{x} = 1, \quad
@@ -144,7 +139,6 @@ $$ {#eq-calc-important-limits}
 仅证第一式与第四式（第二、三式互为反函数变形，且可由第四式与连续性导出）。对于第一式，考虑 $x \in \left(0, \pi / 2\right)$，在单位圆上比较圆心角为 $x$ 的内接三角形、扇形与外切直角三角形的面积，得 $\frac{1}{2}\sin x < \frac{1}{2} x < \frac{1}{2}\tan x$。同除以 $\frac{1}{2}\sin x > 0$ 并取倒数，有 $\cos x < \frac{\sin x}{x} < 1$。由偶函数对称性，该不等式对 $x \in \left(-\pi / 2, 0\right)$ 亦成立；又 $\lim_{x \to 0} \cos x = 1$，由@ref(thm-calc-squeeze) 即得 $\lim_{x \to 0} \frac{\sin x}{x} = 1$。
 
   对于第四式，记 $a_n = \left(1 + 1 / n\right)^n$。由二项式定理展开得
-  
 
 $$
 a_n = 1 + 1 + \sum_{k=2}^n \frac{1}{k!} \left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right).
@@ -163,7 +157,6 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-continuity title="函数在一点的连续性"}
 设函数 $f$ 在点 $a$ 的某邻域内有定义。若满足
-  
 
 $$
 \lim_{x \to a} f\left(x\right) = f\left(a\right),
@@ -198,7 +191,6 @@ $$ {#eq-calc-continuity}
 
 ::: proof
 不妨设 $f\left(a\right) < \gamma < f\left(b\right)$（否则考察 $-f$）。令 $g\left(x\right) = f\left(x\right) - \gamma$，则 $g \in C\left(\left[a, b\right]\right)$ 且 $g\left(a\right) < 0 < g\left(b\right)$，只需证存在 $c \in \left(a, b\right)$ 使 $g\left(c\right) = 0$。构造集合
-  
 
 $$
 S = \left\{x \in \left[a, b\right] \mid g\left(x\right) < 0\right\}.

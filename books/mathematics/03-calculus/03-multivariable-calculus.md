@@ -23,7 +23,6 @@ title: "多元微分学与多元积分学"
 
 ::: definition {#def-calc-partial-derivative title="偏导数（Partial Derivative）"}
 设 $f \colon U \subseteq \RR^n \to \RR$ 定义在开集 $U$ 上，$\mathbf{e}_i$ 为 $\RR^n$ 的第 $i$ 个标准基向量。若极限
-  
 
 $$
 \frac{\partial f}{\partial x_i}\left(\mathbf{x}\right) = \lim_{h \to 0} \frac{f\left(\mathbf{x} + h \mathbf{e}_i\right) - f\left(\mathbf{x}\right)}{h}
@@ -36,7 +35,6 @@ $$ {#eq-calc-partial-deriv}
 
 ::: theorem {#thm-calc-schwarz title="克莱罗–施瓦茨定理（Clairaut / Schwarz 混合偏导交换定理）"}
 设二元函数 $f$ 在点 $\left(a, b\right)$ 的某开邻域 $U$ 内具有一阶偏导数 $f_x, f_y$ 及二阶混合偏导数 $f_{xy}, f_{yx}$。若 $f_{xy}$ 与 $f_{yx}$ 在 $\left(a, b\right)$ 处连续，则
-  
 
 $$
 f_{xy}\left(a, b\right) = f_{yx}\left(a, b\right).
@@ -45,28 +43,24 @@ $$ {#eq-calc-schwarz}
 
 ::: proof
 对充分小的非零实数 $h, k$，使矩形 $\left[a, a + h\right] \times \left[b, b + k\right]$（按符号理解区间端点）含于 $U$，考虑二阶差分
-  
 
 $$
 \Delta\left(h, k\right) = f\left(a + h, b + k\right) - f\left(a + h, b\right) - f\left(a, b + k\right) + f\left(a, b\right).
 $$ {numbered=false}
 
   一方面，令 $\varphi\left(x\right) = f\left(x, b + k\right) - f\left(x, b\right)$，则 $\Delta\left(h, k\right) = \varphi\left(a + h\right) - \varphi\left(a\right)$。对 $\varphi$ 应用拉格朗日中值@ref(thm-calc-mvt)，存在介于 $a$ 与 $a + h$ 之间的 $\xi$ 使
-  
 
 $$
 \Delta\left(h, k\right) = h \varphi'\left(\xi\right) = h\left(f_x\left(\xi, b + k\right) - f_x\left(\xi, b\right)\right).
 $$ {numbered=false}
 
   再将 $f_x\left(\xi, y\right)$ 视为 $y$ 的一元函数施用中值定理，存在介于 $b$ 与 $b + k$ 之间的 $\eta$ 使
-  
 
 $$
 \Delta\left(h, k\right) = h k \, f_{xy}\left(\xi, \eta\right).
 $$ {numbered=false}
 
   另一方面，令 $\psi\left(y\right) = f\left(a + h, y\right) - f\left(a, y\right)$，以对称步骤两次施用中值定理，存在介于 $a, a + h$ 之间的 $\tilde{\xi}$ 与介于 $b, b + k$ 之间的 $\tilde{\eta}$，使
-  
 
 $$
 \Delta\left(h, k\right) = h k \, f_{yx}\left(\tilde{\xi}, \tilde{\eta}\right).
@@ -81,7 +75,6 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-total-diff title="全微分与弗雷歇导数"}
 设映射 $\mathbf{f} \colon U \subseteq \RR^n \to \RR^m$ 定义在开集 $U$ 上，$\mathbf{x} \in U$。若存在线性映射 $D\mathbf{f}\left(\mathbf{x}\right) \colon \RR^n \to \RR^m$，使得当 $\mathbf{h} \to \mathbf{0}$ 时成立
-  
 
 $$
 \mathbf{f}\left(\mathbf{x} + \mathbf{h}\right) - \mathbf{f}\left(\mathbf{x}\right) = D\mathbf{f}\left(\mathbf{x}\right)\mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert\right),
@@ -90,14 +83,12 @@ $$ {#eq-calc-frechet}
   即 $\lim_{\mathbf{h} \to \mathbf{0}} \frac{\left\lVert \mathbf{f}\left(\mathbf{x} + \mathbf{h}\right) - \mathbf{f}\left(\mathbf{x}\right) - D\mathbf{f}\left(\mathbf{x}\right)\mathbf{h} \right\rVert}{\left\lVert \mathbf{h} \right\rVert} = 0$，则称 $\mathbf{f}$ 在 $\mathbf{x}$ 处可微（Differentiable），并称唯一的线性映射 $D\mathbf{f}\left(\mathbf{x}\right)$ 为 $\mathbf{f}$ 在 $\mathbf{x}$ 处的弗雷歇导数（或全微分）。
 
   特别地，对标量函数 $f \colon U \subseteq \RR^n \to \RR$，其全微分写作
-  
 
 $$
 \mathrm{d}f = \sum_{i=1}^n \frac{\partial f}{\partial x_i}\dif x_i = \left\langle \nabla f\left(\mathbf{x}\right), \mathrm{d}\mathbf{x} \right\rangle,
 $$ {#eq-calc-total-diff-nd}
 
   其中 $\left\langle \cdot, \cdot \right\rangle$ 为@ref(part-la)@ref(def-la-inner-product) 中的标准欧氏内积，列向量
-  
 
 $$
 \nabla f\left(\mathbf{x}\right) = \begin{bmatrix} \frac{\partial f}{\partial x_1}\left(\mathbf{x}\right) & \frac{\partial f}{\partial x_2}\left(\mathbf{x}\right) & \cdots & \frac{\partial f}{\partial x_n}\left(\mathbf{x}\right) \end{bmatrix}^{\mathsf{T}}
@@ -116,10 +107,8 @@ $$ {#eq-calc-dir-deriv-def}
 
 ::: theorem {#thm-calc-c1-diff title="可微性充分条件与方向导数公式"}
 设标量函数 $f \colon U \subseteq \RR^n \to \RR$ 定义在开集 $U$ 上，$\mathbf{x} \in U$。
-  
 
 **(1)** 若 $f$ 在 $\mathbf{x}$ 处可微，则 $f$ 在 $\mathbf{x}$ 处连续，且对任意单位向量 $\mathbf{u} \in \RR^n$，方向导数存在并满足
-    
 
 $$
 D_{\mathbf{u}} f\left(\mathbf{x}\right) = \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{u} \right\rangle.
@@ -132,14 +121,12 @@ $$ {#eq-calc-dir-deriv}
 第一部分：由@ref(eq-calc-frechet)，当 $\mathbf{h} \to \mathbf{0}$ 时 $f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) = D f\left(\mathbf{x}\right)\mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert\right) \to 0$，故连续。取 $\mathbf{h} = t\mathbf{u}$（$t \neq 0$）代入@ref(eq-calc-frechet)并除以 $t$，令 $t \to 0$ 即得 $D_{\mathbf{u}} f\left(\mathbf{x}\right) = D f\left(\mathbf{x}\right)\mathbf{u}$；再取 $\mathbf{u} = \mathbf{e}_i$ 得线性映射 $D f\left(\mathbf{x}\right)$ 在标准基下的分量为 $\frac{\partial f}{\partial x_i}\left(\mathbf{x}\right)$，从而 $D_{\mathbf{u}} f\left(\mathbf{x}\right) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}\left(\mathbf{x}\right) u_i = \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{u} \right\rangle$。
 
   第二部分：对充分小的增量 $\mathbf{h} = \left(h_1, \dots, h_n\right)^{\mathsf{T}}$，构造逐坐标过渡点列 $\mathbf{p}_0 = \mathbf{x}$、$\mathbf{p}_k = \mathbf{x} + \sum_{j=1}^k h_j \mathbf{e}_j$（$k = 1, \dots, n$），于是 $f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) = \sum_{k=1}^n \left(f\left(\mathbf{p}_k\right) - f\left(\mathbf{p}_{k-1}\right)\right)$。在每一步中仅第 $k$ 个坐标改变 $h_k$，由拉格朗日中值@ref(thm-calc-mvt)，存在 $\theta_k \in \left(0, 1\right)$ 使
-  
 
 $$
 f\left(\mathbf{p}_k\right) - f\left(\mathbf{p}_{k-1}\right) = h_k \frac{\partial f}{\partial x_k}\left(\mathbf{p}_{k-1} + \theta_k h_k \mathbf{e}_k\right).
 $$ {numbered=false}
 
   记 $\mathbf{q}_k = \mathbf{p}_{k-1} + \theta_k h_k \mathbf{e}_k$，则 $\left\lVert \mathbf{q}_k - \mathbf{x} \right\rVert \leq \left\lVert \mathbf{h} \right\rVert$，因此余项满足
-  
 
 $$
 \left\lvert f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) - \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{h} \right\rangle \right\rvert
@@ -181,7 +168,6 @@ $$ {#eq-calc-jacobian}
 
 ::: theorem {#thm-calc-multi-chain-rule title="多元链式法则（Multivariable Chain Rule）"}
 设 $\mathbf{g} \colon U \subseteq \RR^n \to \RR^m$ 在 $\mathbf{x}$ 处可微，$\mathbf{f} \colon V \subseteq \RR^m \to \RR^k$ 在 $\mathbf{y} = \mathbf{g}\left(\mathbf{x}\right) \in V$ 处可微，则复合映射 $\mathbf{h} = \mathbf{f} \circ \mathbf{g}$ 在 $\mathbf{x}$ 处可微，且其雅可比矩阵等于矩阵乘积：
-  
 
 $$
 \mathbf{J}_{\mathbf{h}}\left(\mathbf{x}\right) = \mathbf{J}_{\mathbf{f}}\left(\mathbf{g}\left(\mathbf{x}\right)\right) \mathbf{J}_{\mathbf{g}}\left(\mathbf{x}\right).
@@ -230,7 +216,6 @@ $$ {#eq-calc-hessian}
 
 ::: theorem {#thm-calc-fubini title="富比尼定理（Fubini's Theorem）"}
 设 $f\left(x, y\right)$ 在矩形 $R = \left[a, b\right] \times \left[c, d\right]$ 上连续（更一般地，在勒贝格积分框架下绝对可积 $\iint_R \left\lvert f \right\rvert\dif A < \infty$），则二重积分等于任意次序的累次积分：
-  
 
 $$
 \iint_R f\left(x, y\right)\dif A = \int_a^b \left(\int_c^d f\left(x, y\right)\dif y\right)\dif x = \int_c^d \left(\int_a^b f\left(x, y\right)\dif x\right)\dif y.
@@ -268,7 +253,6 @@ $$ {#eq-calc-change-var}
 
 ::: proposition {#prop-calc-gaussian-int title="高斯积分（Gaussian Integral）"}
 全实轴上的高斯反常积分具有闭式精确值：
-  
 
 $$
 \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x = \sqrt{\pi}.
@@ -277,14 +261,12 @@ $$ {#eq-calc-gaussian-int}
 
 ::: proof
 令 $I = \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x$。当 $\left\lvert x \right\rvert \geq 1$ 时 $\mathrm{e}^{-x^2} \leq \mathrm{e}^{-\left\lvert x \right\rvert}$，故该反常积分收敛且 $I > 0$。对任意半径 $R > 0$，记正方形 $S_R = \left[-R, R\right]^2$ 与圆盘 $D_R = \left\{\left(x, y\right) \mid x^2 + y^2 \leq R^2\right\}$，显然满足包含关系 $D_R \subseteq S_R \subseteq D_{\sqrt{2}R}$。因被积函数 $\mathrm{e}^{-\left(x^2 + y^2\right)} > 0$，由单调性及极坐标换元（@ref(tab-calc-coord-jacobians)）得
-  
 
 $$
 \iint_{D_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A = \int_0^{2\pi}\!\!\int_0^R \mathrm{e}^{-r^2} r\dif r\dif\theta = \pi\left(1 - \mathrm{e}^{-R^2}\right).
 $$ {numbered=false}
 
   与此同时，在正方形上按富比尼@ref(thm-calc-fubini) 分离变量得 $\iint_{S_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A = \left(\int_{-R}^R \mathrm{e}^{-x^2}\dif x\right)^2$。于是
-  
 
 $$
 \pi\left(1 - \mathrm{e}^{-R^2}\right) \leq \left(\int_{-R}^R \mathrm{e}^{-x^2}\dif x\right)^2 \leq \pi\left(1 - \mathrm{e}^{-2R^2}\right).
@@ -299,7 +281,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-calc-leibniz-rule title="莱布尼茨积分法则（Leibniz Integral Rule）"}
 设函数 $f\left(x, t\right)$ 及偏导数 $\frac{\partial f}{\partial t}\left(x, t\right)$ 在包含区域 $\left\{\left(x, t\right) \mid t \in \left[t_1, t_2\right],\, x \in \left[a\left(t\right), b\left(t\right)\right]\right\}$ 的开集上连续，且积分限 $a\left(t\right), b\left(t\right)$ 在 $\left[t_1, t_2\right]$ 上连续可导，则含参积分 $F\left(t\right) = \int_{a\left(t\right)}^{b\left(t\right)} f\left(x, t\right)\dif x$ 可导，且
-  
 
 $$
 \frac{\mathrm{d} }{\mathrm{d} t}\int_{a\left(t\right)}^{b\left(t\right)} f\left(x, t\right)\dif x = f\left(b\left(t\right), t\right) b'\left(t\right) - f\left(a\left(t\right), t\right) a'\left(t\right) + \int_{a\left(t\right)}^{b\left(t\right)} \frac{\partial f}{\partial t}\left(x, t\right)\dif x.
@@ -310,7 +291,6 @@ $$ {#eq-calc-leibniz-rule}
 
 ::: proof
 引入三元辅助函数 $G\left(u, v, w\right) = \int_u^v f\left(x, w\right)\dif x$，则 $F\left(t\right) = G\left(a\left(t\right), b\left(t\right), t\right)$。由微积分基本@ref(thm-calc-ftc) 立得 $\frac{\partial G}{\partial u} = -f\left(u, w\right)$ 且 $\frac{\partial G}{\partial v} = f\left(v, w\right)$。对第三个变量 $w$，利用拉格朗日中值定理与偏导数 $\frac{\partial f}{\partial t}$ 在紧矩形上的一致连续性（@ref(thm-calc-heine-cantor)），得
-  
 
 $$
 \frac{G\left(u, v, w + h\right) - G\left(u, v, w\right)}{h} - \int_u^v \frac{\partial f}{\partial t}\left(x, w\right)\dif x

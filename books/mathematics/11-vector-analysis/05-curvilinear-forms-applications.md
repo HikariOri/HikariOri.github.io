@@ -30,8 +30,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-va-curvilinear-ops title="一般右手正交曲线坐标系中的四大微分算子"}
 设 $\left(q_1, q_2, q_3\right)$ 为右手正交曲线坐标系，尺度因子为 $h_1, h_2, h_3$，矢量场按局部单位正交基矢分解为物理分量 $\mathbf{A} = A_1\mathbf{e}_1 + A_2\mathbf{e}_2 + A_3\mathbf{e}_3$，则梯度、散度、旋度与标量拉普拉斯算子统一表示为
-  
-    
 
 $$
 \nabla f  = \sum_{i=1}^{3} \frac{1}{h_i}\frac{\partial f}{\partial q_i}\mathbf{e}_i,
@@ -149,8 +147,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-va-dirac-delta title="三维反平方场与牛顿势的分布微分恒等式"}
 在分布（广义函数）意义下，成立
-  
-    
 
 $$
 \nabla \cdot \!\left(\frac{\mathbf{r}}{r^3}\right) = 4\pi\delta^{\left(3\right)}\left(\mathbf{r}\right), \qquad
@@ -160,7 +156,6 @@ $$ {#eq-va-dirac-delta}
 
 ::: proof
 任取光滑紧支撑测试函数 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR^3\right)$。因 $\mathbf{F} = \mathbf{r}/r^3$ 在原点附近局部可积（球坐标下 $\left\lVert \mathbf{F} \right\rVert\dif V = \sin\theta\dif r\dif\theta\dif\phi$），按分布散度的定义并挖去半径 $\varepsilon > 0$ 的小球 $B_\varepsilon$，得
-  
 
 $$
 \left\langle \nabla \cdot \mathbf{F}, \varphi \right\rangle
@@ -169,7 +164,6 @@ $$
 $$ {numbered=false}
 
   在正则区域 $\RR^3 \setminus B_\varepsilon$ 内有 $\nabla \cdot \mathbf{F} = 0$，故 $\nabla \cdot \left(\varphi\mathbf{F}\right) = \mathbf{F} \cdot \nabla\varphi$。由紧支撑性，外无穷远边界积分为零，而内球面 $\partial B_\varepsilon$ 相对于 $\RR^3 \setminus B_\varepsilon$ 的单位外法向量指向球心，即 $\mathbf{n} = -\hat{\mathbf{r}}$。应用 Gauss 散度定理得
-  
 
 $$
 -\iiint_{\RR^3 \setminus B_\varepsilon} \nabla \cdot \left(\varphi\mathbf{F}\right)\dif V
@@ -210,8 +204,6 @@ $$ {numbered=false}
 
 将标量拉普拉斯算子推广到一般黎曼流形 $\left(M, \mathbf{g}\right)$，便得到 Laplace–Beltrami 算子：
 
-  
-
 $$
 \Delta_g f \coloneqq \frac{1}{\sqrt{\left\lvert g \right\rvert}}\partial_i\!\left(\sqrt{\left\lvert g \right\rvert}\, g^{ij}\partial_j f\right), \qquad \left\lvert g \right\rvert \coloneqq \det\left(g_{ij}\right).
 $$ {#eq-va-laplace-beltrami}
@@ -240,8 +232,6 @@ $$ {numbered=false}
 
 外微分算子 $\mathrm{d} \colon \Omega^k\left(M\right) \to \Omega^{k+1}\left(M\right)$ 递归定义在 $0$-形式上为全微分 $\mathrm{d}f = \partial_i f\dif x^i$，并对一般 $k$-形式满足分次 Leibniz 律与核心幂零性质：
 
-  
-
 $$
 \mathrm{d}^2 \omega \coloneqq \mathrm{d}\left(\mathrm{d}\omega\right) = 0.
 $$ {#eq-va-d-squared}
@@ -258,8 +248,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-va-general-stokes title="广义 Stokes 定理（Generalized Stokes' Theorem）"}
 设 $M$ 为具有诱导定向边界 $\partial M$ 的光滑定向 $n$ 维带边流形，$\omega \in \Omega^{n-1}\left(M\right)$ 为紧支撑光滑 $\left(n - 1\right)$-形式，则
-  
-    
 
 $$
 \int_M \mathrm{d}\omega = \int_{\partial M} \omega.
@@ -306,8 +294,6 @@ $$
 $$ {numbered=false}
 
 当流体不可压缩（$\mathrm{D}\rho / \mathrm{D}t = 0$）时退化为无散条件 $\nabla \cdot \mathbf{v} = 0$。更一般地，物理学中一切局部守恒律（质量、电荷、能量、动量）均服从统一通量散度形式 $\partial_t u + \nabla \cdot \mathbf{J} = s$（$\mathbf{J}$ 为通量密度，$s$ 为源项）。对于常密度 $\rho$ 与常动力黏度 $\mu$ 的不可压缩牛顿流体，动量守恒即著名的 Navier–Stokes 方程：
-
-  
 
 $$
 \rho\left[\frac{\partial \mathbf{v}}{\partial t} + \left(\mathbf{v} \cdot \nabla\right)\mathbf{v}\right]
@@ -358,7 +344,6 @@ $$ {numbered=false}
 **(3)** 线弹性连续介质力学：位移场 $\mathbf{u}$ 诱导出小变形应变张量 $\boldsymbol{\varepsilon} = \frac{1}{2}\left[\nabla\mathbf{u} + \left(\nabla\mathbf{u}\right)^{\mathsf{T}}\right]$；各向同性材料满足 Hooke 定律 $\boldsymbol{\sigma} = \lambda\left(\tr\boldsymbol{\varepsilon}\right)\mathbf{I} + 2\mu\boldsymbol{\varepsilon}$，动量方程借助二阶张量散度 $\left(\nabla \cdot \boldsymbol{\sigma}\right)_i \coloneqq \partial_j\sigma_{ij}$ 写为 $\rho\mathbf{u}_{tt} = \nabla \cdot \boldsymbol{\sigma} + \rho\mathbf{b}$。
 
 **(4)** 随机微分方程与 Fokker–Planck 方程：对于 Itô 过程 $\mathrm{d}\mathbf{X}_t = \mathbf{b}\left(\mathbf{X}_t, t\right)\dif t + \boldsymbol{\sigma}\left(\mathbf{X}_t, t\right)\dif\mathbf{W}_t$（令扩散矩阵 $\mathbf{a} = \boldsymbol{\sigma}\boldsymbol{\sigma}^{\mathsf{T}}$），其概率密度 $p\left(\mathbf{x}, t\right)$ 满足
-  
 
 $$
 \partial_t p = -\nabla \cdot \left(\mathbf{b}p\right) + \frac{1}{2}\sum_{i,j}\partial_i\partial_j\left(a_{ij}p\right),
@@ -377,8 +362,6 @@ $$ {numbered=false}
 且连通区域上若解存在，则至多相差一个加法常数。
 
 将 Gauss 散度定理应用于 $\mathbf{F} = u\nabla v$ 并结合乘积散度公式 $\nabla \cdot \left(u\nabla v\right) = \nabla u \cdot \nabla v + u\Delta v$，即得偏微分方程理论中多维分部积分的两条核心公式：
-
-  
 
 $$
 \int_\Omega \left(\nabla u \cdot \nabla v + u\Delta v\right)\dif V
@@ -412,7 +395,6 @@ $$ {#eq-va-weak-form}
 面对复杂几何边界或非线性方程，必须将连续矢量算子与积分定理离散化。经典数值离散范式共有四类主干方法（连同边界元法 BEM 与离散外微积分 DEC 汇总于@ref(tab-va-numerical-methods)）：
 
 **(1)** 有限差分法（FDM）：在步长为 $h$ 的规则网格上用二阶中心差分近似偏导数（对光滑函数截断误差均为 $O\left(h^2\right)$）：
-  
 
 $$
 \frac{\partial f}{\partial x} \approx \frac{f\left(x + h\right) - f\left(x - h\right)}{2h}, \qquad
@@ -420,14 +402,12 @@ $$
 $$ {numbered=false}
 
   在二维均匀网格上，由此得到经典的五点差分拉普拉斯格式：
-  
 
 $$
 \Delta_h u_{i,j} = \frac{u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{i,j}}{h^2}.
 $$ {#eq-va-fdm-5pt}
 
 **(2)** 有限体积法（FVM）：将计算域剖分为控制体积 $V_i$，直接对守恒律应用 Gauss 散度定理将体散度转化为各边界面通量求和：
-  
 
 $$
 \int_{V_i} \left(\nabla \cdot \mathbf{F}\right)\dif V \approx \sum_{f \subset \partial V_i} \mathbf{F}_f \cdot \mathbf{n}_f A_f.
@@ -436,7 +416,6 @@ $$ {numbered=false}
   因相邻控制体公共面上的外法向量相反，一致数值通量严格抵消，天然保持离散局部守恒性，是计算流体力学（CFD）的首选方法。
 
 **(3)** 有限元法（FEM）：在非结构三角形或四面体网格上基于弱形@ref(eq-va-weak-form)展开近似解 $u_h = \sum_{j=1}^{N} u_j\phi_j$，将 Poisson 方程化为对称正定稀疏线性系统 $\mathbf{K}\mathbf{u} = \mathbf{b}$，其中刚度矩阵元与载荷向量元分别为
-  
 
 $$
 K_{ij} = \int_\Omega \nabla\phi_i \cdot \nabla\phi_j\dif V, \qquad

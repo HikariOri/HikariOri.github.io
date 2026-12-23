@@ -742,7 +742,7 @@ sp.diff(f(x), x, 1)
 ### 级数展开
 
 $$
-\frac{1}{\cos (x)}=1+\frac{x^2}{2}+\frac{5 x^4}{24}+\Omicron\left(x^6\right)
+\frac{1}{\cos (x)}=1+\frac{x^2}{2}+\frac{5 x^4}{24}+\mathcal{O}\left(x^6\right)
 $$
 
 ```python
@@ -750,7 +750,7 @@ sp.series(sp.cos(x), x)
 ```
 
 $$
-f(x)=\frac{\log (x+1)}{x}=1-\frac{x}{2}+\frac{x^2}{3}-\frac{x^3}{4}+\frac{x^4}{5}-\frac{x^5}{6}+\frac{x^6}{7}+\Omicron\left(x^7\right)
+f(x)=\frac{\log (x+1)}{x}=1-\frac{x}{2}+\frac{x^2}{3}-\frac{x^3}{4}+\frac{x^4}{5}-\frac{x^5}{6}+\frac{x^6}{7}+\mathcal{O}\left(x^7\right)
 $$
 
 ```python
@@ -824,10 +824,10 @@ sp.solve(x ** 4 - 1, x)
 解方程组：
 
 $$
-\begin{align*}
+\begin{aligned}
 x+5y-2=0\\
 -3x+6y-15=0
-\end{align*}
+\end{aligned}
 $$
 
 ```python

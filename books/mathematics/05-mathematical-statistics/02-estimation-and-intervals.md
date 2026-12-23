@@ -31,8 +31,6 @@ title: "参数估计与区间估计"
 
 ::: proposition {#prop-stat-mse-decomp title="均方误差的偏差–方差分解"}
 设 $\hat{\theta}$ 为参数 $\theta$ 的具有有限二阶矩的估计量，定义其均方误差为 $\operatorname{MSE}\left(\hat{\theta}\right) = \mathbb{E}\left[\left(\hat{\theta} - \theta\right)^2\right]$，则恒有
-  
-    
 
 $$
 \operatorname{MSE}\left(\hat{\theta}\right) = \operatorname{Var}\left(\hat{\theta}\right) + \left[\operatorname{Bias}\left(\hat{\theta}\right)\right]^2.
@@ -41,7 +39,6 @@ $$ {#eq-stat-mse-decomp}
 
 ::: proof
 记 $\mu_{\hat{\theta}} = \mathbb{E}\left[\hat{\theta}\right]$，将误差拆分为随机波动项与系统偏差项之和 $\hat{\theta} - \theta = \left(\hat{\theta} - \mu_{\hat{\theta}}\right) + \left(\mu_{\hat{\theta}} - \theta\right)$。展开平方并取期望，得
-  
 
 $$
 \begin{aligned}
@@ -86,15 +83,12 @@ $$ {#eq-stat-mom}
 
 ::: definition {#def-stat-mle title="似然函数与最大似然估计"}
 设独立同分布样本 $x_1, \dots, x_n$ 来自密度函数（或概率质量函数）$f\left(x; \theta\right)$（$\theta \in \Theta$）。将其联合密度视为参数 $\theta$ 的函数，称为似然函数（Likelihood Function），取自然对数后称为对数似然函数（Log-likelihood Function）：
-  
 
 $$
 L\left(\theta\right) = \prod_{i=1}^{n} f\left(x_i; \theta\right), \qquad \ell\left(\theta\right) = \ln L\left(\theta\right) = \sum_{i=1}^{n} \ln f\left(x_i; \theta\right).
 $$ {#eq-stat-likelihood}
 
   最大似然估计（Maximum Likelihood Estimator，MLE）定义为最大化似然函数的参数值[@casella-berger]：
-  
-    
 
 $$
 \hat{\theta}_{\mathrm{MLE}} = \argmax_{\theta \in \Theta} L\left(\theta\right) = \argmax_{\theta \in \Theta} \ell\left(\theta\right).
@@ -107,14 +101,12 @@ $$ {#eq-stat-mle}
 (1) 设 $X_1, \dots, X_n \iid \operatorname{Bernoulli}\left(p\right)$（$p \in \left(0, 1\right)$），记 $k = \sum_{i=1}^n x_i$。对数似然为 $\ell\left(p\right) = k\ln p + \left(n - k\right)\ln\left(1 - p\right)$，求导令 $\ell'\left(p\right) = k/p - \left(n - k\right)/\left(1 - p\right) = 0$，得唯一驻点 $\hat{p}_{\mathrm{MLE}} = k/n = \overline{x}$；又 $\ell''\left(p\right) = -k/p^2 - \left(n - k\right)/\left(1 - p\right)^2 < 0$，确为全局极大值。
 
   (2) 设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$。对数似然为
-  
 
 $$
 \ell\left(\mu, \sigma^2\right) = -\frac{n}{2}\ln\left(2\pi\right) - \frac{n}{2}\ln\left(\sigma^2\right) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}\left(x_i - \mu\right)^2.
 $$ {numbered=false}
 
   分别对 $\mu$ 与 $\sigma^2$ 求偏导并令之为零，立得
-  
 
 $$
 \hat{\mu}_{\mathrm{MLE}} = \overline{x}, \qquad \hat{\sigma}_{\mathrm{MLE}}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(x_i - \overline{x}\right)^2.
@@ -126,7 +118,6 @@ $$ {numbered=false}
 若进一步将未知参数 $\theta$ 视为服从先验分布 $p\left(\theta\right)$ 的随机变量，则由贝叶斯定理（参见第六章及@ref(thm-prob-bayes)）可得后验密度 $p\left(\theta \mid X\right) \propto p\left(X \mid \theta\right)p\left(\theta\right)$。由此引出两类贝叶斯视角下的点估计[@gelman-bda]：
 
 **(1)** 最大后验估计（Maximum A Posteriori，MAP）选取后验密度极大值点：
-  
 
 $$
 \hat{\theta}_{\mathrm{MAP}} = \argmax_{\theta} \left[\ln p\left(X \mid \theta\right) + \ln p\left(\theta\right)\right].
@@ -150,7 +141,6 @@ $$ {#eq-stat-map}
 
 ::: theorem {#thm-stat-factorization title="Fisher–Neyman 因子分解定理"}
 设样本 $\mathbf{X}$ 的联合概率质量函数（或概率密度函数）为 $f\left(\mathbf{x}; \theta\right)$。统计量 $T\left(\mathbf{X}\right)$ 是 $\theta$ 的充分统计量，当且仅当存在非负函数 $g\left(t; \theta\right)$ 与不含参数 $\theta$ 的非负函数 $h\left(\mathbf{x}\right)$，使得对一切样本点 $\mathbf{x}$ 与一切 $\theta \in \Theta$ 均有
-  
 
 $$
 f\left(\mathbf{x}; \theta\right) = g\left(T\left(\mathbf{x}\right); \theta\right)\, h\left(\mathbf{x}\right).
@@ -161,7 +151,6 @@ $$ {#eq-stat-factorization}
 下面给出离散型样本空间的完整证明（连续型由测度论中的 Radon–Nikodym 导数与支配测度类似确立，详见[@casella-berger]）。
 
   必要性：设 $T\left(\mathbf{X}\right)$ 是充分统计量。对任意 $\mathbf{x}$，记 $t = T\left(\mathbf{x}\right)$，并令 $g\left(t; \theta\right) = \PP_\theta\left(T\left(\mathbf{X}\right) = t\right)$。由于事件 $\left\{\mathbf{X} = \mathbf{x}\right\} \subseteq \left\{T\left(\mathbf{X}\right) = t\right\}$，由条件概率定义得
-  
 
 $$
 f\left(\mathbf{x}; \theta\right) = \PP_\theta\left(\mathbf{X} = \mathbf{x},\, T\left(\mathbf{X}\right) = t\right) = \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right)\, \PP_\theta\left(T\left(\mathbf{X}\right) = t\right).
@@ -170,14 +159,12 @@ $$ {numbered=false}
   由充分性定义，条件概率 $h\left(\mathbf{x}\right) \coloneqq \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = T\left(\mathbf{x}\right)\right)$ 与 $\theta$ 无关，于是 $f\left(\mathbf{x}; \theta\right) = g\left(T\left(\mathbf{x}\right); \theta\right) h\left(\mathbf{x}\right)$。
 
   充分性：假设@ref(eq-stat-factorization)成立。对任意使 $\PP_\theta\left(T\left(\mathbf{X}\right) = t\right) > 0$ 的取值 $t$，将 $f\left(\mathbf{x}'; \theta\right)$ 在水平集 $A_t = \left\{\mathbf{x}' \mid T\left(\mathbf{x}'\right) = t\right\}$ 上求和，得
-  
 
 $$
 \PP_\theta\left(T\left(\mathbf{X}\right) = t\right) = \sum_{\mathbf{x}' \in A_t} g\left(t; \theta\right) h\left(\mathbf{x}'\right) = g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right).
 $$ {numbered=false}
 
   从而对任意 $\mathbf{x} \in A_t$，有
-  
 
 $$
 \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right) = \frac{f\left(\mathbf{x}; \theta\right)}{\PP_\theta\left(T\left(\mathbf{X}\right) = t\right)} = \frac{g\left(t; \theta\right) h\left(\mathbf{x}\right)}{g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)} = \frac{h\left(\mathbf{x}\right)}{\sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)},
@@ -194,7 +181,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-stat-rao-blackwell title="Rao–Blackwell 定理"}
 设 $W$ 是待估函数 $\tau\left(\theta\right)$ 的任意无偏估计量（具有有限方差），$T$ 是 $\theta$ 的充分统计量。定义新统计量 $\varphi\left(T\right) = \mathbb{E}\left[W \mid T\right]$。则 $\varphi\left(T\right)$ 仍为 $\tau\left(\theta\right)$ 的无偏估计量（且因 $T$ 充分，$\varphi\left(T\right)$ 不含未知参数），并满足
-  
 
 $$
 \operatorname{Var}_\theta\left(\varphi\left(T\right)\right) \leq \operatorname{Var}_\theta\left(W\right), \qquad \forall \theta \in \Theta,
@@ -205,14 +191,12 @@ $$ {#eq-stat-rao-blackwell}
 
 ::: proof
 首先，由充分性定义，给定 $T$ 时样本条件分布与 $\theta$ 无关，故 $\varphi\left(T\right) = \mathbb{E}\left[W \mid T\right]$ 是合法统计量。其次，由重期望公式（全期望定律）得
-  
 
 $$
 \EE_\theta\left[\varphi\left(T\right)\right] = \EE_\theta\left[\mathbb{E}\left[W \mid T\right]\right] = \EE_\theta\left[W\right] = \tau\left(\theta\right),
 $$ {numbered=false}
 
   即 $\varphi\left(T\right)$ 保持无偏性。最后应用全方差公式（条件方差分解）：
-  
 
 $$
 \operatorname{Var}_\theta\left(W\right) = \operatorname{Var}_\theta\left(\mathbb{E}\left[W \mid T\right]\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right] = \operatorname{Var}_\theta\left(\varphi\left(T\right)\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right].
@@ -269,15 +253,12 @@ $$ {#eq-stat-fisher-info}
 
 ::: theorem {#thm-stat-cramer-rao title="克拉美–罗下界（Cramér–Rao Lower Bound，CRLB）"}
 设样本 $\mathbf{X} = \left(X_1, \dots, X_n\right)$ 来自满足正则条件的参数族 $f\left(\mathbf{x}; \theta\right)$，且 Fisher 信息满足 $0 < I\left(\theta\right) < \infty$。若 $W = W\left(\mathbf{X}\right)$ 为任意满足 $\EE_\theta\left[W\right] = \tau\left(\theta\right)$（可微）且积分与求导可交换的估计量，则其方差满足
-  
 
 $$
 \operatorname{Var}_\theta\left(W\right) \geq \frac{\left[\tau'\left(\theta\right)\right]^2}{I\left(\theta\right)}.
 $$ {#eq-stat-crlb-general}
 
   特别地，若 $X_1, \dots, X_n \iid f\left(x; \theta\right)$ 且 $\hat{\theta}$ 为 $\theta$ 的无偏估计量（$\tau\left(\theta\right) = \theta$），则恒有[@casella-berger]
-  
-    
 
 $$
 \operatorname{Var}_\theta\left(\hat{\theta}\right) \geq \frac{1}{n I_1\left(\theta\right)}.
@@ -286,14 +267,12 @@ $$ {#eq-stat-crlb}
 
 ::: proof
 对无偏性等式 $\tau\left(\theta\right) = \int W\left(\mathbf{x}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x}$ 两端关于 $\theta$ 求导，利用求导与积分可交换性得
-  
 
 $$
 \tau'\left(\theta\right) = \int W\left(\mathbf{x}\right) \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} = \int W\left(\mathbf{x}\right) \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = \EE_\theta\left[W U\left(\theta\right)\right].
 $$ {numbered=false}
 
   因 $\EE_\theta\left[U\left(\theta\right)\right] = 0$，故 $\operatorname{Cov}\left(W, U\left(\theta\right)\right) = \EE_\theta\left[W U\left(\theta\right)\right] - \EE_\theta\left[W\right]\EE_\theta\left[U\left(\theta\right)\right] = \tau'\left(\theta\right)$。对随机变量 $W$ 与 $U\left(\theta\right)$ 应用柯西–施瓦茨不等式：
-  
 
 $$
 \left[\tau'\left(\theta\right)\right]^2 = \left[\operatorname{Cov}\left(W, U\left(\theta\right)\right)\right]^2 \leq \operatorname{Var}_\theta\left(W\right)\,\operatorname{Var}_\theta\left(U\left(\theta\right)\right) = \operatorname{Var}_\theta\left(W\right)\, I\left(\theta\right).
@@ -310,7 +289,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-stat-mle-asymptotics title="最大似然估计的渐近正态性"}
 设 $X_1, \dots, X_n \iid f\left(x; \theta\right)$，真值 $\theta_0$ 位于参数空间 $\Theta$ 的内部，且模型满足经典正则条件与 $0 < I_1\left(\theta_0\right) < \infty$。则相合的最大似然估计序列 $\hat{\theta}_n$ 满足
-  
 
 $$
 \sqrt{n}\left(\hat{\theta}_n - \theta_0\right) \xrightarrow{d} \mathcal{N}\left(0,\, \frac{1}{I_1\left(\theta_0\right)}\right).
@@ -319,35 +297,30 @@ $$ {#eq-stat-mle-asymp}
 
 ::: proof
 下面给出核心推导概要（严格高阶余项控制见[@casella-berger; @wasserman-aos]）。由 MLE 的一阶驻点条件 $\ell'\left(\hat{\theta}_n\right) = 0$，将得分函数 $\ell'\left(\hat{\theta}_n\right)$ 在真值 $\theta_0$ 处作一阶泰勒展开（带拉格朗日余项）：
-  
 
 $$
 0 = \ell'\left(\hat{\theta}_n\right) = \ell'\left(\theta_0\right) + \ell''\left(\tilde{\theta}_n\right)\left(\hat{\theta}_n - \theta_0\right),
 $$ {numbered=false}
 
   其中 $\tilde{\theta}_n$ 介于 $\theta_0$ 与 $\hat{\theta}_n$ 之间。移项整理并同乘 $\sqrt{n}$ 得
-  
 
 $$
 \sqrt{n}\left(\hat{\theta}_n - \theta_0\right) = \frac{\frac{1}{\sqrt{n}}\ell'\left(\theta_0\right)}{-\frac{1}{n}\ell''\left(\tilde{\theta}_n\right)}.
 $$ {numbered=false}
 
   观察分子：$\ell'\left(\theta_0\right) = \sum_{i=1}^n \frac{\partial }{\partial \theta}\ln f\left(X_i; \theta_0\right)$ 是 $n$ 个零均值、方差为 $I_1\left(\theta_0\right)$ 的独立同分布随机变量之和，由中心极限定理（@ref(thm-prob-clt)）有
-  
 
 $$
 \frac{1}{\sqrt{n}}\ell'\left(\theta_0\right) \xrightarrow{d} \mathcal{N}\left(0, I_1\left(\theta_0\right)\right).
 $$ {numbered=false}
 
   观察分母：由于 $\hat{\theta}_n \xrightarrow{\PP} \theta_0$，夹逼于二者之间的 $\tilde{\theta}_n \xrightarrow{\PP} \theta_0$。结合弱大数定律（@ref(thm-prob-lln)）与二阶导数的局部一致连续性，有
-  
 
 $$
 -\frac{1}{n}\ell''\left(\tilde{\theta}_n\right) \xrightarrow{\PP} -\EE_{\theta_0}\left[\frac{\partial^{2} \ln f\left(X_1; \theta_0\right)}{\partial \theta^{2}}\right] = I_1\left(\theta_0\right).
 $$ {numbered=false}
 
   最后对分子与分母应用 Slutsky 定理，即得
-  
 
 $$
 \sqrt{n}\left(\hat{\theta}_n - \theta_0\right) \xrightarrow{d} \frac{\mathcal{N}\left(0, I_1\left(\theta_0\right)\right)}{I_1\left(\theta_0\right)} \sim \mathcal{N}\left(0,\, \frac{1}{I_1\left(\theta_0\right)}\right).
@@ -358,7 +331,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-stat-delta-method title="Delta 方法（Delta Method）"}
 若估计量序列满足 $\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) \xrightarrow{d} \mathcal{N}\left(0, \sigma^2\right)$，且函数 $g$ 在 $\theta_0$ 处可微并满足 $g'\left(\theta_0\right) \neq 0$，则
-  
 
 $$
 \sqrt{n}\left(g\left(\hat{\theta}_n\right) - g\left(\theta_0\right)\right) \xrightarrow{d} \mathcal{N}\left(0,\, \left[g'\left(\theta_0\right)\right]^2 \sigma^2\right).
@@ -367,7 +339,6 @@ $$ {#eq-stat-delta-method}
 
 ::: proof
 由 $g$ 在 $\theta_0$ 处的可微性，存在余项函数 $R\left(\hat{\theta}_n\right) \to 0$（当 $\hat{\theta}_n \to \theta_0$），使得
-  
 
 $$
 \sqrt{n}\left(g\left(\hat{\theta}_n\right) - g\left(\theta_0\right)\right) = \left[g'\left(\theta_0\right) + R\left(\hat{\theta}_n\right)\right]\sqrt{n}\left(\hat{\theta}_n - \theta_0\right).
@@ -384,7 +355,6 @@ $$ {numbered=false}
 
 ::: definition {#def-stat-ci title="置信区间（Confidence Interval，CI）"}
 设 $L\left(\mathbf{X}\right) \leq U\left(\mathbf{X}\right)$ 为仅由样本构造的两个统计量。若对一切 $\theta \in \Theta$ 满足
-  
 
 $$
 \PP_\theta\left(L\left(\mathbf{X}\right) \leq \theta \leq U\left(\mathbf{X}\right)\right) \geq 1 - \alpha,

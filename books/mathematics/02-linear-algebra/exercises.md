@@ -41,7 +41,6 @@ title: "线性代数综合习题与参考答案"
 
 ::: exercise {#ex-la-8 title="范数等价不等式"}
 对任意 $\mathbf{x} \in \RR^n$，证明
-  
 
 $$
 \left\lVert \mathbf{x} \right\rVert_\infty \leq \left\lVert \mathbf{x} \right\rVert_2 \leq \left\lVert \mathbf{x} \right\rVert_1 \leq \sqrt{n}\,\left\lVert \mathbf{x} \right\rVert_2,
@@ -54,7 +53,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-9 title="矩阵乘法"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
@@ -66,7 +64,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-10 title="矩形矩阵运算"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}, \qquad
@@ -78,7 +75,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-11 title="矩阵的迹"}
 设矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 3 & 4 \end{bmatrix}, \qquad
@@ -90,7 +86,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-12 title="特殊矩阵分类"}
 判断以下矩阵分别属于哪些特殊矩阵类别（考查对称、反对称、正交、幂等、幂零、奇异、正定、半正定等性质）：
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}, \quad
@@ -103,7 +98,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-13 title="复矩阵性质"}
 已知复矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & \mathrm{i} \\ -\mathrm{i} & 2 \end{bmatrix},
@@ -114,7 +108,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-14 title="克罗内克积"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -126,7 +119,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-15 title="矩阵向量化恒等式"}
 采用列优先向量化，证明 $\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right)$，并取以下矩阵验证：
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -137,7 +129,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-16 title="分块上三角矩阵求逆"}
 设 $\mathbf{A}, \mathbf{D}$ 均为可逆方阵，证明
-  
 
 $$
 \begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{0} & \mathbf{D} \end{bmatrix}^{-1}
@@ -161,7 +152,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-20 title="子空间判定"}
 判断下列集合是否为 $\RR^3$ 的子空间，并说明原因：
-  
+
 1. $W_1 = \left\{\left(x, y, z\right)^{\mathsf{T}} \in \RR^3 \mid x + y + z = 0\right\}$；
 2. $W_2 = \left\{\left(x, y, z\right)^{\mathsf{T}} \in \RR^3 \mid x + y + z = 1\right\}$；
 3. $W_3 = \left\{\left(x, y, z\right)^{\mathsf{T}} \in \RR^3 \mid xy = 0\right\}$；
@@ -216,7 +207,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-32 title="投影定理"}
 设 $\mathbf{P}$ 为投影到子空间 $W$ 的正交投影矩阵。证明对任意 $\mathbf{w} \in W$，有
-  
 
 $$
 \left\lVert \mathbf{x} - \mathbf{w} \right\rVert_2^2 = \left\lVert \mathbf{x} - \mathbf{P}\mathbf{x} \right\rVert_2^2 + \left\lVert \mathbf{P}\mathbf{x} - \mathbf{w} \right\rVert_2^2,
@@ -229,7 +219,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-33 title="线性映射判定"}
 判断以下映射是否为线性映射，若是则求其标准矩阵表示：
-  
 
 $$
 T_1\left(x, y\right) = \left(2x + y, x - y\right), \quad
@@ -257,7 +246,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-38 title="相似变换与对角化"}
 已知标准基下的线性变换矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix},
@@ -278,7 +266,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-41 title="四大基本子空间"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 1 & 1 \end{bmatrix},
@@ -289,7 +276,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-42 title="含参矩阵的秩"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 & 0 \\ 0 & t & 1 \\ 0 & 0 & t - 1 \end{bmatrix},
@@ -300,7 +286,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-43 title="行列式计算"}
 分别使用拉普拉斯展开和高斯消元两种方法计算行列式
-  
 
 $$
 \det \begin{bmatrix} 1 & 2 & 3 \\ 0 & 2 & 1 \\ 1 & 0 & 1 \end{bmatrix}.
@@ -309,7 +294,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-44 title="二阶逆矩阵"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix},
@@ -320,7 +304,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-45 title="伴随矩阵与求逆"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 0 & 0 & 2 \end{bmatrix},
@@ -335,7 +318,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-47 title="舒尔补与行列式"}
 给定分块矩阵
-  
 
 $$
 \mathbf{M} = \begin{bmatrix} 2 & 0 & 1 \\ 0 & 3 & 1 \\ 1 & 1 & 2 \end{bmatrix},
@@ -352,7 +334,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-49 title="高斯消元法"}
 使用高斯消元法求解线性方程组：
-  
 
 $$
 \begin{cases}
@@ -365,7 +346,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-50 title="含参线性方程组"}
 讨论参数 $a$ 取何值时方程组无解或有无穷多解，并在有解时求通解：
-  
 
 $$
 \begin{cases}
@@ -378,7 +358,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-51 title="最简行阶梯形（RREF）"}
 求矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 6 & 8 \\ 1 & 1 & 1 & 1 \end{bmatrix}
@@ -411,7 +390,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-57 title="实对称矩阵谱分解"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix},
@@ -422,7 +400,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-58 title="可对角化判定"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix},
@@ -433,7 +410,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-59 title="复特征值与特征向量"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix},
@@ -444,7 +420,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-60 title="利用特征分解求矩阵幂"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix},
@@ -455,7 +430,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-61 title="凯莱–哈密顿定理应用"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix},
@@ -474,7 +448,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-64 title="最小多项式与可对角化"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix},
@@ -491,7 +464,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-66 title="矩阵定性分类"}
 分别判断以下矩阵属于正定、半正定、负定、半负定还是不定矩阵（采用互斥分类）：
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}, \quad
@@ -503,7 +475,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-67 title="含参对称矩阵的正定性"}
 讨论参数 $a$ 满足什么条件时，矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} a & 2 \\ 2 & 3 \end{bmatrix}
@@ -514,7 +485,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-68 title="格拉姆矩阵的正定性"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{bmatrix},
@@ -525,7 +495,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-69 title="瑞利商极值"}
 设矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 4 \end{bmatrix},
@@ -544,7 +513,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-72 title="舒尔补与分块正定判据"}
 设实对称分块矩阵
-  
 
 $$
 \mathbf{M} = \begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{B}^{\mathsf{T}} & \mathbf{D} \end{bmatrix}.
@@ -557,7 +525,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-73 title="LU 分解与三角求解"}
 对矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 4 & 3 \end{bmatrix}
@@ -568,7 +535,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-74 title="选主元 LU 分解"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & 2 \\ 1 & 3 \end{bmatrix},
@@ -579,7 +545,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-75 title="薄 QR 分解"}
 通过 Gram–Schmidt 方法对矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{bmatrix}
@@ -590,7 +555,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-76 title="Cholesky 分解"}
 已知矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix},
@@ -601,7 +565,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-77 title="LDLT 分解"}
 对矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 4 \\ 4 & 3 \end{bmatrix}
@@ -612,7 +575,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-78 title="基于 QR 分解的最小二乘求解"}
 给定矩阵与向量
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}.
@@ -633,7 +595,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-81 title="完整奇异值分解"}
 求矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 0 \\ 0 & -2 \\ 0 & 0 \end{bmatrix}
@@ -644,7 +605,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-82 title="秩一矩阵的 SVD"}
 求矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}
@@ -663,7 +623,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-85 title="若尔当块的幂与矩阵指数"}
 给定若尔当块
-  
 
 $$
 \mathbf{J} = \begin{bmatrix} 3 & 1 \\ 0 & 3 \end{bmatrix},
@@ -674,7 +633,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-86 title="实舒尔分解"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 2 & 3 \end{bmatrix},
@@ -685,7 +643,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-87 title="极分解"}
 求矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & -2 \\ 3 & 0 \end{bmatrix}
@@ -696,7 +653,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-88 title="Eckart–Young–Mirsky 定理证明"}
 设 $\mathbf{A} = \sum_{i=1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，定义截断矩阵 $\mathbf{A}_k = \sum_{i=1}^k \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$（$1 \leq k < r$）。证明
-  
 
 $$
 \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2 = \sum_{i=k+1}^r \sigma_i^2, \qquad \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1},
@@ -709,7 +665,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-89 title="矩阵范数计算"}
 给定矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix},
@@ -728,7 +683,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-92 title="雅可比迭代法"}
 使用雅可比迭代求解
-  
 
 $$
 \begin{cases}
@@ -742,7 +696,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-93 title="共轭梯度法"}
 已知矩阵与向量
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 1 \\ 2 \end{bmatrix},
@@ -753,7 +706,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-94 title="稀疏矩阵存储格式与 SpMV"}
 给定稀疏矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 0 & 1 \\ 0 & 3 & 0 \\ 2 & 0 & 5 \end{bmatrix},
@@ -764,7 +716,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-95 title="矩阵指数与线性常微分方程"}
 求矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
@@ -801,7 +752,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-102 title="逆矩阵与对数行列式微分"}
 证明 $\mathrm{d}\left(\mathbf{X}^{-1}\right) = -\mathbf{X}^{-1}\left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{-1}$ 与 $\mathrm{d}\log\det\left(\mathbf{X}\right) = \tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$。对 $\mathbf{X} = \diag\left(2, 3\right)$ 与
-  
 
 $$
 \mathbf{E} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix},
@@ -822,7 +772,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-105 title="梯度下降法"}
 给定 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} - \mathbf{b}^{\mathsf{T}} \mathbf{x}$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
@@ -871,7 +820,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-115 title="PCA 白化"}
 设零均值随机向量 $\mathbf{x}$ 的协方差矩阵为
-  
 
 $$
 \boldsymbol{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix},
@@ -886,7 +834,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-117 title="PCA 与 SVD 的等价性证明"}
 设 $\mathbf{X} \in \RR^{N \times d}$ 是中心化数据矩阵，其 SVD 为 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$。证明
-  
 
 $$
 \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X} = \mathbf{V} \frac{\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}}{N - 1} \mathbf{V}^{\mathsf{T}},
@@ -915,7 +862,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-122 title="爱因斯坦求和记号"}
 设 $\mathbf{A} \in \RR^{3 \times 4},\; \mathbf{B} \in \RR^{4 \times 5},\; T \in \RR^{2 \times 3 \times 4},\; \mathbf{W} \in \RR^{4 \times 6}$，分别说明以下 `einsum` 运算的数学含义及输出形状：
-  
+
 1. `einsum("ik,kj->ij", A, B)`；
 2. `einsum("ij,ij->", A, A)`；
 3. `einsum("ijk,kl->ijl", T, W)`；
@@ -933,7 +880,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-125 title="协变与逆变基变换"}
 设新基到旧基的变换矩阵 $\mathbf{P} = \diag\left(2, 3\right)$，旧基下向量与协向量分别为 $\mathbf{v} = \left(4, 9\right)^{\mathsf{T}}$，$\boldsymbol{\omega} = \left(1, 2\right)$。求二者在新基下的坐标，验证配对 $\boldsymbol{\omega}\left(\mathbf{v}\right)$ 在基变换下不变，再求矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
@@ -952,8 +898,8 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-128 title="李群、四元数与函数空间正交基"}
 完成以下三个独立小题：
-  
-1. 给定反对称李代数元素 $\mathbf{J} = \begin{bsmallmatrix} 0 & -1 \\ 1 & 0 \end{bsmallmatrix}$，证明 $\mathrm{e}^{\theta \mathbf{J}} \in \mathrm{SO}\left(2\right)$ 并求其具体表达式；
+
+1. 给定反对称李代数元素 $\mathbf{J} = \left[\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right]$，证明 $\mathrm{e}^{\theta \mathbf{J}} \in \mathrm{SO}\left(2\right)$ 并求其具体表达式；
 2. 用单位四元数表示绕 $Z$ 轴逆时针旋转 $90^\circ$ 的变换，计算旋转后的向量 $\left(1, 0, 0\right)^{\mathsf{T}}$；
 3. 在函数空间 $L^2\left(\left[-1, 1\right]\right)$ 中定义实内积 $\left\langle f, g \right\rangle = \int_{-1}^1 f\left(x\right)g\left(x\right)\dif x$，判断函数 $1, x$ 是否正交并单位化构造二维标准正交函数基。
 :::
@@ -970,7 +916,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-131 title="机器学习：Attention 与 LoRA"}
 **(1)** 给定 $\mathbf{Q} = \mathbf{K} = \mathbf{I}_2$ 及
-    
 
 $$
 \mathbf{V} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix},
@@ -991,14 +936,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-134 title="金融数学：最小方差投资组合"}
 设两种资产收益率的协方差矩阵为
-  
 
 $$
 \boldsymbol{\Sigma} = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix},
 $$ {numbered=false}
 
   求解 $\min_{\mathbf{w}} \mathbf{w}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{w}$（约束 $\mathbf{1}^{\mathsf{T}} \mathbf{w} = 1$），求最优权重与最小组合方差；进一步推导一般正定协方差矩阵下的闭式解：
-  
 
 $$
 \mathbf{w}^* = \frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^{\mathsf{T}} \boldsymbol{\Sigma}^{-1}\mathbf{1}}.
@@ -1011,7 +954,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-la-136 title="自动微分实验：矩阵梯度数值验证"}
 考虑矩阵损失函数 $L\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 + \frac{\lambda}{2}\left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2$（$\mathbf{A} \in \RR^{5 \times 3},\; \mathbf{X} \in \RR^{3 \times 2},\; \mathbf{B} \in \RR^{5 \times 2}$）：
-  
+
 1. 手动推导解析梯度 $\nabla_{\mathbf{X}} L$ 与海森算子 $H\left[\mathbf{E}\right]$；
 2. 设计中心差分公式 $\left(L\left(\mathbf{X} + h \mathbf{E}_{ij}\right) - L\left(\mathbf{X} - h \mathbf{E}_{ij}\right)\right) / \left(2h\right)$ 数值近似每个分量偏导；
 3. 比较解析梯度、数值差分梯度与自动微分梯度，并分析改变步长 $h$ 时截断误差与舍入误差的权衡规律。
@@ -1507,13 +1450,13 @@ $$
 \mathbf{J} = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix},
 $$ {numbered=false}
 
-故 $\mathbf{J}\mathbf{v} = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{w}^{\mathsf{T}} \mathbf{J} = \left(10, 5\right)$；对 $L$ 有 $\mathbf{H} = \begin{bsmallmatrix} 2 & 1 \\ 1 & 2 \end{bsmallmatrix}$，故 $\mathbf{H}\mathbf{v} = \left(1, -1\right)^{\mathsf{T}}$。
+故 $\mathbf{J}\mathbf{v} = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{w}^{\mathsf{T}} \mathbf{J} = \left(10, 5\right)$；对 $L$ 有 $\mathbf{H} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$，故 $\mathbf{H}\mathbf{v} = \left(1, -1\right)^{\mathsf{T}}$。
 
 ### 优化理论解答
 
 **@ref(ex-la-105)**：$\nabla f = \mathbf{A}\mathbf{x} - \mathbf{b}$，$\mathbf{H} = \mathbf{A} \succ \mathbf{0}$，全局最小点 $\mathbf{x}^* = \left(0, 1\right)^{\mathsf{T}}$；两次梯度下降依次得 $\mathbf{x}_1 = \left(\frac{1}{4}, \frac{1}{2}\right)^{\mathsf{T}}$，$\mathbf{x}_2 = \left(\frac{1}{8}, \frac{11}{16}\right)^{\mathsf{T}}$。
 
-**@ref(ex-la-106)**：最优点为 $\left(1, 1\right)^{\mathsf{T}}$，海森矩阵 $\mathbf{H} = \begin{bsmallmatrix} 2 & 1 \\ 1 & 2 \end{bsmallmatrix}$ 为常矩阵；二次函数的二阶泰勒模型精确无误差，故牛顿法一步直达全局最优点。
+**@ref(ex-la-106)**：最优点为 $\left(1, 1\right)^{\mathsf{T}}$，海森矩阵 $\mathbf{H} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ 为常矩阵；二次函数的二阶泰勒模型精确无误差，故牛顿法一步直达全局最优点。
 
 **@ref(ex-la-107)**：原点依次为：严格局部极小、严格局部极大、鞍点、鞍点；对应海森矩阵依次为 $\mathbf{0}$、$\mathbf{0}$、$\diag\left(2, -2\right)$、$\diag\left(0, 2\right)$。半正定（含零）海森矩阵无法区分极值点与鞍点，必须考察更高阶项。
 
@@ -1592,7 +1535,7 @@ $$ {numbered=false}
 
 **@ref(ex-la-127)**：广义特征值 $\lambda_1 = 3,\; \lambda_2 = 2$；$\mathbf{B}$-标准正交特征向量为 $\mathbf{v}_1 = \left(\frac{1}{\sqrt{2}}, 0\right)^{\mathsf{T}}$，$\mathbf{v}_2 = \left(0, 1\right)^{\mathsf{T}}$。
 
-**@ref(ex-la-128)**：（1）幂级数展开得 $\mathrm{e}^{\theta \mathbf{J}} = \begin{bsmallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bsmallmatrix}$，正交且行列式为 $1$，故属于 $\mathrm{SO}\left(2\right)$；（2）单位四元数 $q = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}k$，共轭作用得 $\left(0, 1, 0\right)^{\mathsf{T}}$；（3）$\left\langle 1, x \right\rangle = \int_{-1}^1 x\dif x = 0$，两函数正交；标准正交基为 $\left\{\frac{1}{\sqrt{2}},\; \sqrt{\frac{3}{2}}\,x\right\}$。
+**@ref(ex-la-128)**：（1）幂级数展开得 $\mathrm{e}^{\theta \mathbf{J}} = \left[\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right]$，正交且行列式为 $1$，故属于 $\mathrm{SO}\left(2\right)$；（2）单位四元数 $q = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}k$，共轭作用得 $\left(0, 1, 0\right)^{\mathsf{T}}$；（3）$\left\langle 1, x \right\rangle = \int_{-1}^1 x\dif x = 0$，两函数正交；标准正交基为 $\left\{\frac{1}{\sqrt{2}},\; \sqrt{\frac{3}{2}}\,x\right\}$。
 
 ### 综合应用与数值实验解答
 

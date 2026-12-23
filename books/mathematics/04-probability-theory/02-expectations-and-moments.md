@@ -13,14 +13,12 @@ title: "数字特征、条件期望与生成函数"
 
 ::: definition {#def-prob-expectation title="数学期望"}
 设 $X$ 为随机变量。在离散情形下，若 $\sum_x \left\lvert x \right\rvert p_X\left(x\right) < +\infty$，定义其数学期望（Expectation 或均值）为
-  
 
 $$
 \mathbb{E}\left[X\right] = \sum_x x p_X\left(x\right);
 $$ {#eq-prob-expectation-disc}
 
   在绝对连续情形下，若 $\int_{-\infty}^{+\infty} \left\lvert x \right\rvert f_X\left(x\right) \dif x < +\infty$，定义其数学期望为
-  
 
 $$
 \mathbb{E}\left[X\right] = \int_{-\infty}^{+\infty} x f_X\left(x\right) \dif x.
@@ -35,7 +33,6 @@ $$ {#eq-prob-expectation-cont}
 
 ::: theorem {#thm-prob-lotus title="无意识统计学家定律（LOTUS）"}
 设 $X$ 为随机变量，$g \colon \RR \to \RR$ 为博雷尔可测函数。只要相应的绝对求和或积分有限，则
-  
 
 $$
 \mathbb{E}\left[g\left(X\right)\right] =
@@ -50,7 +47,6 @@ $$ {#eq-prob-lotus}
 
 ::: proof
 我们对离散情形给出直接证明（一般情形本质上是测度论中的推进测度变量代换公式 $\int_\Omega g\left(X\right) \dif \PP = \allowbreak \int_\RR g\left(x\right) \dif \mu_X\left(x\right)$）。设 $Y = g\left(X\right)$ 取值于可数集 $\mathcal{Y}$。因 $\sum_x \left\lvert g\left(x\right) \right\rvert p_X\left(x\right) \allowbreak < +\infty$，绝对收敛级数允许任意分组重排，按 $g\left(x\right) = y$ 的原像纤维将 $x$ 归类得
-  
 
 $$
 \sum_x g\left(x\right) p_X\left(x\right) = \sum_{y \in \mathcal{Y}} \sum_{x:\, g\left(x\right) = y} y \, \mathbb{P}\left(X = x\right) = \sum_{y \in \mathcal{Y}} y \, \mathbb{P}\left(g\left(X\right) = y\right) = \mathbb{E}\left[Y\right].
@@ -61,14 +57,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-exp-linear title="期望的线性性与独立乘积法则"}
 设 $X, Y$ 为定义在同一概率空间上且具有有限期望的随机变量，$a, b, c \in \RR$ 为常数，则
-  
 
 $$
 \mathbb{E}\left[a X + b Y + c\right] = a \mathbb{E}\left[X\right] + b \mathbb{E}\left[Y\right] + c.
 $$ {#eq-prob-exp-linear}
 
   此外，若 $X$ 与 $Y$ 相互独立，则 $XY$ 亦具有有限期望，且
-  
 
 $$
 \mathbb{E}\left[X Y\right] = \mathbb{E}\left[X\right]\mathbb{E}\left[Y\right].
@@ -77,7 +71,6 @@ $$ {#eq-prob-exp-prod}
 
 ::: proof
 在绝对连续（或离散）联合分布框架下，由 LOTUS（@ref(thm-prob-lotus)）与积分（或绝对收敛级数）的线性性及富比尼定理，有
-  
 
 $$
 \begin{aligned}
@@ -89,7 +82,6 @@ $$
 $$ {numbered=false}
 
   在一般概率空间上，@ref(eq-prob-exp-linear)直接源于勒贝格积分的线性性。当 $X \perp Y$ 且联合密度存在时，$f_{X,Y}\left(x, y\right) = f_X\left(x\right) f_Y\left(y\right)$ 几乎处处成立，由托内利–富比尼定理先验得 $\mathbb{E}\left[\left\lvert XY \right\rvert\right] = \mathbb{E}\left[\left\lvert X \right\rvert\right]\mathbb{E}\left[\left\lvert Y \right\rvert\right] < +\infty$，进而分离变量得
-  
 
 $$
 \mathbb{E}\left[XY\right] = \iint_{\RR^2} x y f_X\left(x\right) f_Y\left(y\right) \dif x \dif y = \left(\int_\RR x f_X\left(x\right) \dif x\right)\left(\int_\RR y f_Y\left(y\right) \dif y\right) = \mathbb{E}\left[X\right]\mathbb{E}\left[Y\right].
@@ -102,7 +94,6 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-variance title="方差与标准差"}
 设随机变量 $X$ 具有有限二阶矩（$\mathbb{E}\left[X^2\right] < +\infty$），记 $\mu = \mathbb{E}\left[X\right]$。$X$ 的方差（Variance）定义为偏差平方的期望，标准差（Standard Deviation）定义为方差的算术平方根：
-  
 
 $$
 \operatorname{Var}\left(X\right) = \mathbb{E}\left[\left(X - \mu\right)^2\right] = \mathbb{E}\left[X^2\right] - \left(\mathbb{E}\left[X\right]\right)^2, \qquad \operatorname{Std}\left(X\right) = \sqrt{\operatorname{Var}\left(X\right)}.
@@ -115,14 +106,12 @@ $$ {#eq-prob-variance}
 
 ::: definition {#def-prob-covariance title="协方差与皮尔逊相关系数"}
 设 $X, Y$ 具有有限二阶矩，记 $\mu_X = \mathbb{E}\left[X\right]$、$\mu_Y = \mathbb{E}\left[Y\right]$。它们的协方差（Covariance）定义为
-  
 
 $$
 \operatorname{Cov}\left(X, Y\right) = \mathbb{E}\left[\left(X - \mu_X\right)\left(Y - \mu_Y\right)\right] = \mathbb{E}\left[XY\right] - \mathbb{E}\left[X\right]\mathbb{E}\left[Y\right].
 $$ {#eq-prob-covariance}
 
   当 $\sigma_X = \operatorname{Std}\left(X\right) > 0$ 且 $\sigma_Y = \operatorname{Std}\left(Y\right) > 0$ 时，皮尔逊相关系数（Pearson Correlation Coefficient）定义为
-  
 
 $$
 \rho_{X,Y} = \operatorname{Corr}\left(X, Y\right) = \frac{\operatorname{Cov}\left(X, Y\right)}{\sigma_X \sigma_Y}.
@@ -143,14 +132,12 @@ $$ {#eq-prob-var-sum}
 
 ::: proof
 令中心化变量 $\tilde{X} = X - \mu_X$、$\tilde{Y} = Y - \mu_Y$。对任意实数 $t \in \RR$，二次函数
-  
 
 $$
 q\left(t\right) = \mathbb{E}\left[\left(t \tilde{X} + \tilde{Y}\right)^2\right] = \sigma_X^2 t^2 + 2\,\operatorname{Cov}\left(X, Y\right)\,t + \sigma_Y^2 \geq 0
 $$ {numbered=false}
 
   恒非负。因此该关于 $t$ 的二次多项式判别式必非正：
-  
 
 $$
 \Delta = 4\left(\operatorname{Cov}\left(X, Y\right)\right)^2 - 4 \sigma_X^2 \sigma_Y^2 \leq 0 \implies \left\lvert \operatorname{Cov}\left(X, Y\right) \right\rvert \leq \sigma_X \sigma_Y,
@@ -165,7 +152,6 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-cov-matrix title="协方差矩阵"}
 设随机向量 $\mathbf{X} = \left(X_1, \dots, X_n\right)^{\mathsf{T}}$ 的每个分量均平方可积，其均值向量为 $\boldsymbol{\mu} = \mathbb{E}\left[\mathbf{X}\right] = \left(\mathbb{E}\left[X_1\right], \dots, \mathbb{E}\left[X_n\right]\right)^{\mathsf{T}}$。定义 $\mathbf{X}$ 的协方差矩阵（Covariance Matrix）为 $n \times n$ 矩阵
-  
 
 $$
 \boldsymbol{\Sigma} = \mathbb{E}\left[\left(\mathbf{X} - \boldsymbol{\mu}\right)\left(\mathbf{X} - \boldsymbol{\mu}\right)^{\mathsf{T}}\right] = \left(\operatorname{Cov}\left(X_i, X_j\right)\right)_{1 \leq i, j \leq n}.
@@ -182,7 +168,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-prob-affine-cov title="随机向量的仿射变换"}
 设随机向量 $\mathbf{X} \in \RR^n$ 的均值与协方差矩阵为 $\boldsymbol{\mu}_X$ 与 $\boldsymbol{\Sigma}_X$。对任意常数矩阵 $\mathbf{A} \in \RR^{m \times n}$ 与常向量 $\mathbf{b} \in \RR^m$，令 $\mathbf{Y} = \mathbf{A} \mathbf{X} + \mathbf{b}$，则
-  
 
 $$
 \mathbb{E}\left[\mathbf{Y}\right] = \mathbf{A} \boldsymbol{\mu}_X + \mathbf{b}, \qquad \boldsymbol{\Sigma}_Y = \mathbf{A} \boldsymbol{\Sigma}_X \mathbf{A}^{\mathsf{T}}.
@@ -191,7 +176,6 @@ $$ {#eq-prob-cov-affine}
 
 ::: proof
 按分量应用期望线性性即得 $\boldsymbol{\mu}_Y = \mathbb{E}\left[\mathbf{A} \mathbf{X} + \mathbf{b}\right] = \mathbf{A} \boldsymbol{\mu}_X + \mathbf{b}$。由此 $\mathbf{Y} - \boldsymbol{\mu}_Y = \mathbf{A}\left(\mathbf{X} - \boldsymbol{\mu}_X\right)$，代入协方差矩阵定义 @ref(eq-prob-cov-matrix)并再次利用矩阵乘法与期望的线性性，得
-  
 
 $$
 \boldsymbol{\Sigma}_Y = \mathbb{E}\left[\mathbf{A}\left(\mathbf{X} - \boldsymbol{\mu}_X\right)\left(\mathbf{X} - \boldsymbol{\mu}_X\right)^{\mathsf{T}} \mathbf{A}^{\mathsf{T}}\right] = \mathbf{A} \, \mathbb{E}\left[\left(\mathbf{X} - \boldsymbol{\mu}_X\right)\left(\mathbf{X} - \boldsymbol{\mu}_X\right)^{\mathsf{T}}\right] \mathbf{A}^{\mathsf{T}} = \mathbf{A} \boldsymbol{\Sigma}_X \mathbf{A}^{\mathsf{T}}.
@@ -212,7 +196,6 @@ $$ {#eq-prob-cond-exp}
 
 ::: theorem {#thm-prob-total-exp title="全期望公式（Law of Total Expectation）"}
 设 $\mathbb{E}\left[\left\lvert X \right\rvert\right] < +\infty$，则条件期望的期望等于无条件期望：
-  
 
 $$
 \mathbb{E}\left[X\right] = \EE\left[\mathbb{E}\left[X \mid Y\right]\right].
@@ -223,7 +206,6 @@ $$ {#eq-prob-total-exp}
 
 ::: proof
 以绝对连续情形为例（离散情形将积分换为级数，一般测度论情形见@ref(def-prob-measure-cond-exp) 中取 $G = \Omega$）。由 LOTUS、条件密度定义 @ref(eq-prob-cond-dist)与富比尼定理，有
-  
 
 $$
 \begin{aligned}
@@ -240,8 +222,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-total-var title="全方差公式（Law of Total Variance）"}
 设 $\operatorname{Var}\left(X\right) < +\infty$，则总方差分解为条件方差的期望与条件期望的方差之和：
-  
-    
 
 $$
 \operatorname{Var}\left(X\right) = \mathbb{E}\left[\operatorname{Var}\left(X \mid Y\right)\right] + \operatorname{Var}\left(\mathbb{E}\left[X \mid Y\right]\right).
@@ -250,7 +230,6 @@ $$ {#eq-prob-total-var}
 
 ::: proof
 记 $M = \mathbb{E}\left[X \mid Y\right]$，由全期望公@ref(eq-prob-total-exp)知 $\mathbb{E}\left[M\right] = \mathbb{E}\left[X\right]$。展开@ref(eq-prob-total-var)右端两项：
-  
 
 $$
 \begin{aligned}
@@ -260,7 +239,6 @@ $$
 $$ {numbered=false}
 
   将两式相加，$\mathbb{E}\left[M^2\right]$ 项恰好抵消，立即得到
-  
 
 $$
 \mathbb{E}\left[\operatorname{Var}\left(X \mid Y\right)\right] + \operatorname{Var}\left(\mathbb{E}\left[X \mid Y\right]\right) = \mathbb{E}\left[X^2\right] - \left(\mathbb{E}\left[X\right]\right)^2 = \operatorname{Var}\left(X\right).
@@ -281,21 +259,18 @@ $$ {#eq-prob-total-cov}
 
 ::: proof
 记 $m\left(Y\right) = \mathbb{E}\left[X \mid Y\right]$，将预测误差改写为 $X - g\left(Y\right) = \left(X - m\left(Y\right)\right) + \left(m\left(Y\right) - g\left(Y\right)\right)$ 并展开平方期望：
-  
 
 $$
 \mathbb{E}\left[\left(X - g\left(Y\right)\right)^2\right] = \mathbb{E}\left[\left(X - m\left(Y\right)\right)^2\right] + \mathbb{E}\left[\left(m\left(Y\right) - g\left(Y\right)\right)^2\right] + 2\,\mathbb{E}\left[\left(X - m\left(Y\right)\right)\left(m\left(Y\right) - g\left(Y\right)\right)\right].
 $$ {numbered=false}
 
   考察交叉项。因为 $m\left(Y\right) - g\left(Y\right)$ 是关于 $Y$ 的函数，利用全期望公式与提取已知项性质得
-  
 
 $$
 \mathbb{E}\left[\left(X - m\left(Y\right)\right)\left(m\left(Y\right) - g\left(Y\right)\right)\right] = \EE\left[\left(m\left(Y\right) - g\left(Y\right)\right)\,\mathbb{E}\left[X - m\left(Y\right) \mid Y\right]\right] = 0,
 $$ {numbered=false}
 
   其中用到了 $\mathbb{E}\left[X - m\left(Y\right) \mid Y\right] = m\left(Y\right) - m\left(Y\right) = 0$。于是
-  
 
 $$
 \mathbb{E}\left[\left(X - g\left(Y\right)\right)^2\right] = \mathbb{E}\left[\left(X - m\left(Y\right)\right)^2\right] + \mathbb{E}\left[\left(m\left(Y\right) - g\left(Y\right)\right)^2\right] \geq \mathbb{E}\left[\left(X - m\left(Y\right)\right)^2\right],
@@ -317,7 +292,6 @@ $$ {numbered=false}
 **·** 偏度（Skewness）：三阶标准化中心矩 $\gamma_1 = \mathbb{E}\left[\left(X - \mu\right)^3\right] / \sigma^3$，用于度量分布的非对称程度（正偏度常对应右长尾，负偏度常对应左长尾；对称分布只要三阶矩存在必有 $\gamma_1 = 0$，但零偏度不保证分布对称）；
 
 **·** 峰度（Kurtosis）与超额峰度（Excess Kurtosis）：
-  
 
 $$
 \beta_2 = \frac{\mathbb{E}\left[\left(X - \mu\right)^4\right]}{\sigma^4}, \qquad \gamma_2 = \beta_2 - 3.
@@ -331,7 +305,6 @@ $$ {#eq-prob-kurtosis}
 
 ::: definition {#def-prob-mgf title="矩生成函数（MGF）"}
 随机变量 $X$ 的矩生成函数（Moment-generating Function）定义为
-  
 
 $$
 M_X\left(t\right) = \mathbb{E}\left[\mathrm{e}^{t X}\right], \qquad t \in \RR.
@@ -348,8 +321,6 @@ $$ {#eq-prob-mgf-moments}
 
 ::: definition {#def-prob-cf title="特征函数（Characteristic Function）"}
 任意实值随机变量 $X$ 的特征函数定义为复值期望
-  
-    
 
 $$
 \varphi_X\left(t\right) = \mathbb{E}\left[\mathrm{e}^{\mathrm{i} t X}\right] = \mathbb{E}\left[\cos\left(t X\right)\right] + \mathrm{i}\,\mathbb{E}\left[\sin\left(t X\right)\right], \qquad t \in \RR.
@@ -360,7 +331,6 @@ $$ {#eq-prob-cf}
 
 ::: proposition {#prop-prob-cf-properties title="特征函数的基本性质"}
 设 $X, Y$ 为实值随机变量，其特征函数为 $\varphi_X, \varphi_Y$，则：
-  
 
 **(1)** 恒存在且有界：对任意 $t \in \RR$，$\varphi_X\left(t\right)$ 良定义，且 $\varphi_X\left(0\right) = 1$，$\left\lvert \varphi_X\left(t\right) \right\rvert \leq 1$，$\varphi_X\left(-t\right) = \overline{\varphi_X\left(t\right)}$；
 
@@ -369,7 +339,6 @@ $$ {#eq-prob-cf}
 **(3)** 仿射与独立性：$\varphi_{a X + b}\left(t\right) = \mathrm{e}^{\mathrm{i} b t}\varphi_X\left(a t\right)$；若 $X \perp Y$，则 $\varphi_{X+Y}\left(t\right) = \varphi_X\left(t\right)\varphi_Y\left(t\right)$；
 
 **(4)** 矩与泰勒展开：若 $\mathbb{E}\left[\left\lvert X \right\rvert^n\right] < +\infty$，则 $\varphi_X \in C^n\left(\RR\right)$，且 $\varphi_X^{\left(k\right)}\left(0\right) = \mathrm{i}^k \mathbb{E}\left[X^k\right]$（$1 \leq k \leq n$），同时有泰勒展开
-    
 
 $$
 \varphi_X\left(t\right) = \sum_{k=0}^n \frac{\left(\mathrm{i} t\right)^k}{k!} \mathbb{E}\left[X^k\right] + o\left(\left\lvert t \right\rvert^n\right), \qquad t \to 0;
@@ -380,7 +349,6 @@ $$ {#eq-prob-cf-taylor}
 
 ::: proof
 因 $\left\lvert \mathrm{e}^{\mathrm{i} t X} \right\rvert = 1$ 对一切 $t \in \RR$ 与 $\omega \in \Omega$ 恒成立，故 $\varphi_X\left(t\right)$ 恒有限且 $\left\lvert \varphi_X\left(t\right) \right\rvert \leq \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} t X} \right\rvert\right] = 1$，$\varphi_X\left(0\right) = \mathbb{E}\left[1\right] = 1$。对任意 $t, h \in \RR$，有
-  
 
 $$
 \left\lvert \varphi_X\left(t + h\right) - \varphi_X\left(t\right) \right\rvert = \left\lvert \mathbb{E}\left[\mathrm{e}^{\mathrm{i} t X}\left(\mathrm{e}^{\mathrm{i} h X} - 1\right)\right] \right\rvert \leq \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert\right].

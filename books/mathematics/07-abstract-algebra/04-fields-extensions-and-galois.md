@@ -13,7 +13,7 @@ title: "域、有限域、域扩张与伽罗瓦基础"
 
 ::: definition {#def-alg-field title="域（Field）"}
 三元组 $\left(F, +, \cdot\right)$ 称为一个域（Field），若它满足：
-  
+
 1. $\left(F, +\right)$ 构成以 $0$ 为单位元的阿贝尔群；
 2. $\left(F \setminus \left\{0\right\}, \cdot\right)$ 构成以 $1$ 为单位元的阿贝尔群（隐含要求 $0 \neq 1$）；
 3. 乘法对加法满足分配律：$a\left(b + c\right) = ab + ac$。
@@ -49,7 +49,6 @@ title: "域、有限域、域扩张与伽罗瓦基础"
 
 ::: definition {#def-alg-characteristic title="特征（Characteristic）"}
 设 $F$ 为域（或一般含幺环），记 $n \cdot 1_F \coloneqq \underbrace{1_F + \dots + 1_F}_{n\text{ 次}}$。若存在正整数 $n$ 使得 $n \cdot 1_F = 0_F$，则定义 $F$ 的特征为满足此条件的最小正整数
-  
 
 $$
 \Char\left(F\right) \coloneqq \min\left\{n \in \NN^+ \mid n \cdot 1_F = 0_F\right\};
@@ -86,20 +85,16 @@ $$ {#eq-alg-characteristic}
 
 ::: theorem {#thm-alg-finite-field-class title="有限域的存在性、唯一性与乘法群结构"}
 **(1)** 任意有限域 $\FF_q$ 的元素个数必为某个素数幂，即
-    
-      
 
 $$
 q = p^n, \qquad p \text{ 为素数},\quad n \in \NN^+,
 $$ {#eq-alg-ff-order}
 
-    
     其中 $p = \Char\left(\FF_q\right)$。反之，对每一个素数幂 $q = p^n$，均存在阶为 $q$ 的有限域，且在域同构意义下唯一。
 
 **(2)** 有限域 $\FF_q$ 的加法群 $\left(\FF_q, +\right)$ 阶为 $q$（同构于 $\ZZ_p^n$），而其非零元素构成的乘法群 $\left(\FF_q^\times, \cdot\right)$ 阶为 $q - 1$，并且必然是循环群。乘法群的生成元称为本原元（Primitive Element）或原根（Primitive Root）。
 
 **(3)** 对任意 $a \in \FF_q^\times$ 有 $a^{q-1} = 1$（从而 $a^{-1} = a^{q-2}$）；对所有 $a \in \FF_q$ 均有 $a^q = a$，且多项式 $x^q - x$ 在 $\FF_q\left[x\right]$ 中恰好完全分解为
-    
 
 $$
 x^q - x = \prod_{a \in \FF_q} \left(x - a\right).
@@ -124,7 +119,6 @@ $$ {#eq-alg-ff-poly}
 
 ::: definition {#def-alg-field-ext title="域扩张与扩张次数"}
 若域 $F$ 是域 $K$ 的子域（即 $F \subseteq K$ 且运算一致），则称 $K$ 为 $F$ 的扩张域（Extension Field），$F$ 为基域（Base Field），记作 $K / F$（此处斜杠仅表示扩张关系，而非商环或除法）。将 $K$ 视为基域 $F$ 上的向量空间，其维数定义为该域扩张的扩张次数（Extension Degree）：
-  
 
 $$
 \left[K : F\right] \coloneqq \dim_F K.
@@ -141,8 +135,6 @@ $$ {#eq-alg-ext-degree}
 
 ::: theorem {#thm-alg-tower-law title="塔式定理（Tower Law）"}
 设 $F \subseteq K \subseteq L$ 为域的包含塔，且 $\left[K : F\right] < \infty$、$\left[L : K\right] < \infty$，则 $L / F$ 亦为有限扩张，并且
-  
-    
 
 $$
 \left[L : F\right] = \left[L : K\right] \cdot \left[K : F\right].
@@ -197,7 +189,6 @@ $$ {#eq-alg-ff-construction}
 
 ::: theorem {#thm-alg-frobenius title="弗罗贝尼乌斯自同构（Frobenius Automorphism）"}
 设 $F = \FF_{p^n}$ 为特征 $p$ 的有限域，定义弗罗贝尼乌斯映射 $\phi \colon F \to F$ 为
-  
 
 $$
 \phi\left(x\right) \coloneqq x^p.
@@ -208,7 +199,6 @@ $$ {#eq-alg-frobenius}
 
 ::: proof
 对任意 $a, b \in F$，由二项式定理 $\left(a + b\right)^p = \sum_{k=0}^p \binom{p}{k} a^k b^{p-k}$。当 $1 \leq k \leq p - 1$ 时，素数 $p$ 整除 $\binom{p}{k} = p! / \left(k!\left(p - k\right)!\right)$，故在特征 $p$ 下中间项悉数为零，立得
-  
 
 $$
 \phi\left(a + b\right) = \left(a + b\right)^p = a^p + b^p = \phi\left(a\right) + \phi\left(b\right).
@@ -221,7 +211,6 @@ $$ {numbered=false}
 
 ::: definition {#def-alg-galois-group title="伽罗瓦群（Galois Group）"}
 设 $K / F$ 为域扩张。$K$ 上所有保持基域 $F$ 逐点不动的域自同构在映射复合下构成一个群，记作 $\Aut\left(K / F\right)$；当 $K / F$ 为伽罗瓦扩张（即正规且可分扩张，包含所有有限域扩张以及特征 $0$ 下任意多项式的分裂域）时，称该群为扩张的伽罗瓦群（Galois Group），记作
-  
 
 $$
 \Gal\left(K / F\right) \coloneqq \left\{\sigma \in \Aut\left(K\right) \mid \forall c \in F,\, \sigma\left(c\right) = c\right\}.
@@ -234,14 +223,12 @@ $$ {#eq-alg-galois-group}
 考察扩张 $K = \QQ\left(\sqrt{2}, \sqrt{3}\right) / \QQ$。因 $\sqrt{3} \notin \QQ\left(\sqrt{2}\right)$，由塔式定理知 $\left[K : \QQ\right] = 4$，基为 $\left\{1, \sqrt{2}, \sqrt{3}, \sqrt{6}\right\}$。任一 $\QQ$-自同构必须将 $\sqrt{2}$ 映至 $\pm \sqrt{2}$、将 $\sqrt{3}$ 映至 $\pm \sqrt{3}$，共有 $4$ 种组合（恒等映射、$\sigma \colon \sqrt{2} \mapsto -\sqrt{2}$、$\tau \colon \sqrt{3} \mapsto -\sqrt{3}$ 及 $\sigma\tau$），均满足平方为恒等映射，故 $\Gal\left(K / \QQ\right) \cong \ZZ_2 \times \ZZ_2$。
 
   对于有限域扩张 $\FF_{p^n} / \FF_p$，由@ref(thm-alg-frobenius) 知其伽罗瓦群恰是由弗罗贝尼乌斯自同构 $\phi$ 生成的 $n$ 阶循环群：
-  
 
 $$
 \Gal\left(\FF_{p^n} / \FF_p\right) = \langle \phi \rangle \cong \ZZ_n.
 $$ {#eq-alg-ff-galois}
 
   借此可定义有限域扩张的迹（Trace）与范数（Norm）映射 $\operatorname{Tr}, \operatorname{N} \colon \FF_{p^n} \to \FF_p$：
-  
 
 $$
 \operatorname{Tr}\left(a\right) \coloneqq \sum_{i=0}^{n-1} a^{p^i}, \qquad \operatorname{N}\left(a\right) \coloneqq \prod_{i=0}^{n-1} a^{p^i} = a^{\left(p^n - 1\right) / \left(p - 1\right)}.

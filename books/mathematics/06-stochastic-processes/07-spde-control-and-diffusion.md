@@ -39,21 +39,18 @@ $$ {numbered=false}
 数学物理中最具代表性的三类 SPDE 如下：
 
 **(1)** 随机热方程（Stochastic Heat Equation）：在热传导方程中注入加性或乘性随机源，呈现扩散平滑效应与随机粗糙扰动之间的竞争：
-  
 
 $$
 \frac{\partial u}{\partial t} = \kappa \Delta u + \sigma \xi\left(t, \mathbf{x}\right), \qquad \kappa > 0.
 $$ {#eq-sp-she}
 
 **(2)** 随机波动方程（Stochastic Wave Equation）：刻画随机外力或随机介质中的振动与波传播：
-  
 
 $$
 \frac{\partial^{2} u}{\partial t^{2}} = c^2 \Delta u + \sigma \xi\left(t, \mathbf{x}\right).
 $$ {numbered=false}
 
 **(3)** 随机 Navier–Stokes 方程：刻画受随机体积力驱动的不可压缩黏性流体湍流：
-  
 
 $$
 \mathrm{d}\mathbf{u} = \left(\nu \Delta \mathbf{u} - \left(\mathbf{u} \cdot \nabla\right)\mathbf{u} - \nabla p + \mathbf{f}\right)\dif t + G\left(\mathbf{u}\right)\dif W_t, \qquad \nabla \cdot \mathbf{u} = 0.
@@ -75,14 +72,12 @@ $$ {#eq-sp-mild-sol}
 
 ::: example {#ex-sp-she-fourier title="一维随机热方程的傅里叶谱分解与稳态能量"}
 在区间 $\left[0, L\right]$ 上考察带齐次 Dirichlet 边界条件 $u\left(t, 0\right) = u\left(t, L\right) = 0$ 的一维随机热方程 @ref(eq-sp-she)。拉普拉斯算子 $\Delta = \partial_{xx}$ 在 $L^2\left(\left[0, L\right]\right)$ 上具有标准正交特征基 $e_n\left(x\right) = \sqrt{2 / L}\sin\left(n\pi x / L\right)$（$n \in \NN^+$），对应特征值 $-\lambda_n = -\left(n\pi / L\right)^2$。将解与柱状白噪声沿该正交基展开为 $u\left(t, x\right) = \sum_{n = 1}^\infty a_n\left(t\right) e_n\left(x\right)$，代入方程并利用正交性投影，立得各模态系数 $a_n\left(t\right)$ 满足相互独立的 Ornstein–Uhlenbeck 方程：
-  
 
 $$
 \mathrm{d}a_n\left(t\right) = -\kappa \lambda_n a_n\left(t\right)\dif t + \sigma \dif \beta_n\left(t\right), \qquad n = 1, 2, \dots,
 $$ {numbered=false}
 
   其中 $\beta_n\left(t\right)$ 为一列相互独立的一维标准布朗运动。由@ref(prop-sp-ou-props)，第 $n$ 个模态的衰减速率与 $n^2$ 成正比（高频振荡被扩散迅速抹平），其平稳方差为 $\operatorname{Var}\left(a_n\left(\infty\right)\right) = \sigma^2 / \left(2\kappa \lambda_n\right)$。由 Parseval 恒等式及著名的巴塞尔级数 $\sum_{n = 1}^\infty n^{-2} = \pi^2 / 6$，稳态随机场的期望 $L^2$ 总能量有限且等于
-  
 
 $$
 \mathbb{E}\left[\left\lVert u\left(\infty, \cdot\right) \right\rVert_{L^2}^2\right] = \sum_{n = 1}^\infty \frac{\sigma^2 L^2}{2\kappa \pi^2 n^2} = \frac{\sigma^2 L^2}{12\kappa} < +\infty.
@@ -119,34 +114,28 @@ $$ {numbered=false}
 
 ::: theorem {#thm-sp-hjb title="Hamilton–Jacobi–Bellman（HJB）方程与验证原理"}
 对每个固定控制值 $\mathbf{a} \in \mathcal{A}$，记受控扩散 @ref(eq-sp-ctrl-sde)对应的空间生成元为
-  
 
 $$
 \left(\mathcal{L}^{\mathbf{a}} V\right)\left(t, \mathbf{x}\right) = \mathbf{b}\left(t, \mathbf{x}, \mathbf{a}\right)^{\mathsf{T}} \nabla V + \frac{1}{2}\tr\left(\boldsymbol{\Sigma}\left(t, \mathbf{x}, \mathbf{a}\right)\boldsymbol{\Sigma}\left(t, \mathbf{x}, \mathbf{a}\right)^{\mathsf{T}} \nabla^2 V\right).
 $$ {numbered=false}
 
   若价值函数 $V \in C^{1, 2}\left(\left[0, T\right) \times \RR^n\right)$ 充分光滑且满足适当多项式增长条件，则它满足如下非线性终端值偏微分方程（HJB 方程）：
-  
-    
 
 $$
 \frac{\partial V}{\partial t}\left(t, \mathbf{x}\right) + \inf_{\mathbf{a} \in \mathcal{A}} \left\{c\left(t, \mathbf{x}, \mathbf{a}\right) + \left(\mathcal{L}^{\mathbf{a}} V\right)\left(t, \mathbf{x}\right)\right\} = 0, \qquad V\left(T, \mathbf{x}\right) = g\left(\mathbf{x}\right).
 $$ {#eq-sp-hjb}
 
-  
   反之（验证定理），若 $W \in C^{1, 2}$ 满足 @ref(eq-sp-hjb)及相应可积条件，且逐点极小化映射 $\mathbf{a}^*\left(t, \mathbf{x}\right) \in \argmin_{\mathbf{a} \in \mathcal{A}} \left\{c + \mathcal{L}^{\mathbf{a}} W\right\}$ 诱导出合法反馈控制，则 $W\left(t, \mathbf{x}\right) = V\left(t, \mathbf{x}\right)$ 且 $\mathbf{a}_t^* = \mathbf{a}^*\left(t, \mathbf{X}_t^*\right)$ 为全局最优控制策略。
 :::
 
 ::: proof
 我们给出验证定理的严格证明与 HJB 方程的动态规划推导机制。设 $W \in C^{1, 2}$ 满足 HJB 方程 @ref(eq-sp-hjb)。任取可行适应控制 $\mathbf{a} = \left(\mathbf{a}_s\right)_{t \leq s \leq T}$，记对应受控轨迹为 $\mathbf{X}_s$（$\mathbf{X}_t = \mathbf{x}$）。对 $W\left(s, \mathbf{X}_s\right)$ 在 $\left[t, T\right]$ 上应用多维 Itô 公式（@ref(thm-sp-ito-multidim)）并取条件期望（在适当平方可积条件下随机积分项期望为零）：
-  
 
 $$
 \EE_{t, \mathbf{x}}\left[W\left(T, \mathbf{X}_T\right)\right] = W\left(t, \mathbf{x}\right) + \EE_{t, \mathbf{x}}\left[\int_t^T \left(W_s + \mathcal{L}^{\mathbf{a}_s} W\right)\left(s, \mathbf{X}_s\right)\dif s\right].
 $$ {numbered=false}
 
   由 HJB 方程 @ref(eq-sp-hjb)，对任意 $\mathbf{a}_s \in \mathcal{A}$ 恒有 $W_s + \mathcal{L}^{\mathbf{a}_s} W + c\left(s, \mathbf{X}_s, \mathbf{a}_s\right) \geq 0$，即 $W_s + \mathcal{L}^{\mathbf{a}_s} W \geq -c\left(s, \mathbf{X}_s, \mathbf{a}_s\right)$。代入上式并结合终端条件 $W\left(T, \mathbf{X}_T\right) = g\left(\mathbf{X}_T\right)$，移项得
-  
 
 $$
 W\left(t, \mathbf{x}\right) \leq \EE_{t, \mathbf{x}}\left[\int_t^T c\left(s, \mathbf{X}_s, \mathbf{a}_s\right)\dif s + g\left(\mathbf{X}_T\right)\right] = J\left(t, \mathbf{x}; \mathbf{a}\right).
@@ -220,14 +209,12 @@ $$ {#eq-sp-langevin}
 
 ::: proof
 方程 @ref(eq-sp-langevin)的漂移为 $\mathbf{b}\left(\mathbf{x}\right) = -\nabla U\left(\mathbf{x}\right)$，扩散协方差矩阵为 $\mathbf{A} = \frac{2}{\beta} \mathbf{I}_d$。高维 Fokker–Planck 方程（@ref(thm-sp-fokker-planck) 的高维推广）的伴随算子作用为
-  
 
 $$
 \mathcal{L}^* p = -\nabla \cdot \left(\mathbf{b} p\right) + \frac{1}{2}\sum_{i = 1}^d \frac{\partial^2}{\partial x_i^2}\left(\frac{2}{\beta} p\right) = \nabla \cdot \left(p \nabla U + \frac{1}{\beta}\nabla p\right).
 $$ {numbered=false}
 
   将 $p_\infty\left(\mathbf{x}\right) = Z^{-1} \mathrm{e}^{-\beta U\left(\mathbf{x}\right)}$ 代入，注意到 $\nabla p_\infty = -\beta p_\infty \nabla U$，括号内的概率流向量恒为零：
-  
 
 $$
 p_\infty \nabla U + \frac{1}{\beta}\nabla p_\infty = p_\infty \nabla U - p_\infty \nabla U = \mathbf{0}.
@@ -299,7 +286,7 @@ $$ {#eq-sp-ito-jumps}
 | 一维 Itô 公式 | $\mathrm{d}f\left(t, X_t\right) = \left(f_t + \mu f_x + \tfrac{1}{2}\sigma^2 f_{xx}\right)\dif t + \sigma f_x \dif W_t$ |
 | Euler–Maruyama 与 Milstein | $X_{n + 1} = X_n + b\Delta t + \sigma\Delta W_n + \tfrac{1}{2}\sigma\sigma'\left(\left(\Delta W_n\right)^2 - \Delta t\right)$ |
 | 生成元与 Fokker–Planck | $\mathcal{L} f = b f' + \tfrac{1}{2}\sigma^2 f''$；$\partial_t p = \mathcal{L}^* p = -\partial_x\left(b p\right) + \tfrac{1}{2}\partial_{xx}\left(\sigma^2 p\right)$ |
-| Girsanov 测度变换 | $\left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right \mid _{\mathcal{F}_T} = \exp\left(-\int_0^T \theta_s \dif W_s^{\PP} - \tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)$，$W_t^{\QQ} = W_t^{\PP} + \int_0^t \theta_s \dif s$ |
+| Girsanov 测度变换 | $\left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right\vert _{\mathcal{F}_T} = \exp\left(-\int_0^T \theta_s \dif W_s^{\PP} - \tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)$，$W_t^{\QQ} = W_t^{\PP} + \int_0^t \theta_s \dif s$ |
 | Black–Scholes PDE | $V_t + r S V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS} - r V = 0$，$V_t = \mathrm{e}^{-r\left(T - t\right)}\EE^{\QQ}\left[H \mid \mathcal{F}_t\right]$ |
 | HJB 与反向扩散 SDE | $V_t + \inf_a\left(c + \mathcal{L}^a V\right) = 0$；$\mathrm{d}\mathbf{X}_t = \left[\mathbf{f} - g^2\nabla\ln p_t\right]\dif t + g\dif \overline{\mathbf{W}}_t$ |
 :::

@@ -53,7 +53,6 @@ $$ {#eq-alg-number-chain}
 
 ::: definition {#def-alg-binary-op title="二元运算"}
 设 $S$ 为非空集合。从笛卡尔积 $S \times S$ 到 $S$ 的任意映射
-  
 
 $$
 * \colon S \times S \to S, \qquad \left(a, b\right) \mapsto a * b
@@ -113,7 +112,7 @@ $$ {#eq-alg-binary-op}
 
 ::: definition {#def-alg-group title="群与阿贝尔群"}
 设 $G$ 为非空集合，$* \colon G \times G \to G$ 为 $G$ 上的二元运算。若有序对 $\left(G, *\right)$ 满足下列四条公理，则称 $\left(G, *\right)$ 为一个群（Group）：
-  
+
 1. 封闭性：对任意 $a, b \in G$，有 $a * b \in G$；
 2. 结合律：对任意 $a, b, c \in G$，有 $\left(a * b\right) * c = a * \left(b * c\right)$；
 3. 单位元存在性：存在 $e \in G$，使得对任意 $a \in G$，有 $e * a = a * e = a$；
@@ -126,7 +125,7 @@ $$ {#eq-alg-binary-op}
 
 ::: proposition {#prop-alg-group-basic title="群的基本运算性质"}
 设 $G$ 为一个群，则以下性质成立：
-  
+
 1. 群的单位元唯一；
 2. 对任意 $a \in G$，其逆元 $a^{-1}$ 唯一，且 $\left(a^{-1}\right)^{-1} = a$；
 3. 对任意 $a, b \in G$，乘积的逆元满足穿脱律 $\left(ab\right)^{-1} = b^{-1} a^{-1}$；
@@ -135,7 +134,6 @@ $$ {#eq-alg-binary-op}
 
 ::: proof
 若 $e_1, e_2$ 均为 $G$ 的单位元，则 $e_1 = e_1 e_2 = e_2$，证得单位元唯一。若 $b, c \in G$ 均满足 $ab = ba = e$ 与 $ac = ca = e$，则由结合律得 $b = be = b\left(ac\right) = \left(ba\right)c = ec = c$，故逆元唯一；由 $a^{-1} a = a a^{-1} = e$ 直接得 $\left(a^{-1}\right)^{-1} = a$。进一步计算得
-  
 
 $$
 \left(ab\right)\left(b^{-1} a^{-1}\right) = a\left(b b^{-1}\right)a^{-1} = a e a^{-1} = a a^{-1} = e,
@@ -150,7 +148,6 @@ $$ {numbered=false}
 考察整数集在普通加法下构成的结构 $\left(\ZZ, +\right)$：两整数之和仍为整数，加法满足结合律与交换律，单位元为 $0$，且任一整数 $a$ 具有加法逆元 $-a$，故 $\left(\ZZ, +\right)$ 为阿贝尔群。相反，$\left(\ZZ, \times\right)$ 虽为交换幺半群（单位元为 $1$），却不是群，因为 $0$ 无乘法逆元，且如 $2$ 的乘法逆元 $1/2$ 不属于 $\ZZ$。
 
   在计算机图形学、机器人学与刚体力学中，三维空间的全部定向保持旋转构成特殊正交群
-  
 
 $$
 \mathrm{SO}\left(3\right) = \left\{\mathbf{R} \in \RR^{3 \times 3} \mid \mathbf{R}^{\mathsf{T}}\mathbf{R} = \mathbf{I},\, \det\mathbf{R} = 1\right\},
@@ -163,7 +160,6 @@ $$ {#eq-alg-so3}
 群 $G$ 中所含元素的个数称为群的阶（Order），记作 $\left\lvert G \right\rvert$。若 $\left\lvert G \right\rvert < \infty$，称 $G$ 为有限群（Finite Group）；否则称为无限群（Infinite Group）。
 
   对群元素 $g \in G$，定义其阶（Order of an Element）为使 $g$ 的正整数次幂等于单位元的最小正整数（乘法记号下）：
-  
 
 $$
 \ord\left(g\right) \coloneqq \min\left\{n \in \NN^+ \mid g^n = e\right\}.
@@ -220,7 +216,6 @@ $$ {#eq-alg-cong-compat}
 
 ::: theorem {#thm-alg-bezout title="贝祖等式与模逆元判定"}
 对任意不全为零的整数 $a, b \in \ZZ$，存在整数 $x, y \in \ZZ$ 使得
-  
 
 $$
 ax + by = \gcd\left(a, b\right).
@@ -248,14 +243,12 @@ $$ {#eq-alg-zn-units}
 
 ::: theorem {#thm-alg-crt title="中国剩余定理（Chinese Remainder Theorem）"}
 设正整数 $n_1, n_2, \dots, n_k$ 两两互素，记 $N = \prod_{i=1}^k n_i$。则对任意整数 $a_1, a_2, \dots, a_k$，同余方程组
-  
 
 $$
 x \equiv a_i \pmod{n_i}, \qquad i = 1, 2, \dots, k
 $$ {#eq-alg-crt-system}
 
   在模 $N$ 意义下存在唯一解。具体而言，记 $N_i = N / n_i$，取 $y_i \equiv N_i^{-1} \pmod{n_i}$，则唯一解为
-  
 
 $$
 x \equiv \sum_{i=1}^k a_i N_i y_i \pmod{N}.
@@ -272,7 +265,6 @@ $$ {#eq-alg-crt-sol}
 
 ::: definition {#def-alg-cyclic title="循环群与生成元"}
 若群 $G$ 中存在元素 $g \in G$，使得 $G$ 的每一个元素均可表示为 $g$ 的整数次幂（加法记号下为整数倍），即
-  
 
 $$
 G = \langle g \rangle \coloneqq \left\{g^k \mid k \in \ZZ\right\} \qquad \text{（加法记号下 } G = \left\{kg \mid k \in \ZZ\right\}\text{）},
@@ -285,12 +277,10 @@ $$ {#eq-alg-cyclic-gen}
 
 ::: proposition {#prop-alg-cyclic-properties title="循环群的结构与元素阶公式"}
 循环群具有以下基本性质：
-  
 
 **(1)** 任意循环群必为阿贝尔群；
 
 **(2)** 设 $g \in G$ 为有限阶元素且 $\ord\left(g\right) = n$，则 $g^k = e \iff n \mid k$，且对任意整数 $m$ 有
-    
 
 $$
 \ord\left(g^m\right) = \frac{n}{\gcd\left(n, m\right)};

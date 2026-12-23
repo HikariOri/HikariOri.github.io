@@ -18,7 +18,6 @@ $$ {#eq-gt-quasilinear}
 机制设计的三大核心约束为：
 
 **(1)** 激励相容（IC）：诚实报告真实类型是最优策略。占优策略激励相容（DSIC）要求对一切 $\theta_i, \hat{\theta}_i, \hat{\boldsymbol{\theta}}_{-i}$ 均有
-  
 
 $$
 u_i\left(\theta_i, \hat{\boldsymbol{\theta}}_{-i}; \theta_i\right) \geq u_i\left(\hat{\theta}_i, \hat{\boldsymbol{\theta}}_{-i}; \theta_i\right);
@@ -80,7 +79,6 @@ $$ {numbered=false}
 **(1)** 在第二价格密封拍卖（VCG 的单物品特例）中，诚实报价 $b_i^* = v_i$ 是弱占优策略。
 
 **(2)** 在 $n$ 位风险中性竞标者估值独立同分布于 $U(0, 1)$ 的第一价格密封拍卖中，唯一的对称递增贝叶斯纳什均衡策略为策略性压价（Bid Shading）：
-  
 
 $$
 b^*(v) = \frac{n - 1}{n} v.

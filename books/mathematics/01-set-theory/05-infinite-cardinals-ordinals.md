@@ -13,7 +13,7 @@ title: "无穷集合、基数与序数理论"
 
 ::: definition {#def-sets-countable title="等势、有限集与可数集"}
 若集合 $A$ 与 $B$ 之间存在双射，称 $A$ 与 $B$ 等势（Equipotent），记作 $A \cong B$ 或 $\left\lvert A \right\rvert = \left\lvert B \right\rvert$。
-  
+
 1. 若存在自然数 $n \in \NN$ 使 $A \cong \left\{0, 1, \dots, n - 1\right\}$，称 $A$ 为有限集；否则称 $A$ 为无限集。若 $A$ 与其某个真子集等势，称 $A$ 为戴德金无限（Dedekind Infinite）。
 2. 若 $A \cong \NN$，称 $A$ 为可数无限集（Countably Infinite Set）；若 $A$ 为有限集或可数无限集，称 $A$ 至多可数（本书简称可数）；否则称 $A$ 为不可数集（Uncountable Set）。
 :::
@@ -22,7 +22,6 @@ title: "无穷集合、基数与序数理论"
 
 ::: proposition {#prop-sets-z-q-countable title="整数集、网格与有理数集的可数性"}
 整数集 $\ZZ$、自然数网格 $\NN \times \NN$ 与有理数集 $\QQ$ 均为可数无限集，即
-  
 
 $$
 \left\lvert \NN \right\rvert = \left\lvert \ZZ \right\rvert = \left\lvert \NN \times \NN \right\rvert = \left\lvert \QQ \right\rvert.
@@ -33,7 +32,6 @@ $$ {#eq-sets-countable-z-q}
 对 $\ZZ$，构造显式双射 $f \colon \NN \to \ZZ$ 如下：$f\left(2k\right) = k$（$k \geq 0$），$f\left(2k - 1\right) = -k$（$k \geq 1$），对应列举序列 $0, -1, 1, -2, 2, \dots$，故 $\left\lvert \ZZ \right\rvert = \left\lvert \NN \right\rvert$。
 
   对 $\NN \times \NN$，考虑康托尔配对函数（Cantor Pairing Function） $\pi \colon \NN \times \NN \to \NN$：
-  
 
 $$
 \pi\left(m, n\right) = \frac{\left(m + n\right)\left(m + n + 1\right)}{2} + n.
@@ -58,7 +56,6 @@ $$ {#eq-sets-pairing}
 
 ::: proof
 假设存在满射 $n \mapsto s_n$ 将 $\NN$ 映至 $\left\{0, 1\right\}^\NN$，其中每个 $s_n = \left(s_n\left(0\right), s_n\left(1\right), \dots\right)$ 为二进制序列。构造新序列 $t \in \left\{0, 1\right\}^\NN$ 如下：
-  
 
 $$
 t\left(n\right) \coloneqq 1 - s_n\left(n\right), \qquad \forall n \in \NN.
@@ -71,7 +68,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-sets-cantor title="康托尔定理（Cantor's Theorem）"}
 对任意集合 $A$，不存在从 $A$ 到其幂集 $\mathcal{P}\left(A\right)$ 的满射；从而恒有严格不等式
-  
 
 $$
 \left\lvert A \right\rvert < \left\lvert \mathcal{P}\left(A\right) \right\rvert = 2^{\left\lvert A \right\rvert}.
@@ -80,14 +76,12 @@ $$ {#eq-sets-cantor-thm}
 
 ::: proof
 首先，映射 $a \mapsto \left\{a\right\}$ 是从 $A$ 到 $\mathcal{P}\left(A\right)$ 的单射，故 $\left\lvert A \right\rvert \leq \left\lvert \mathcal{P}\left(A\right) \right\rvert$。假设存在满射 $f \colon A \to \mathcal{P}\left(A\right)$，构造对角子集
-  
 
 $$
 D \coloneqq \left\{a \in A \mid a \notin f\left(a\right)\right\} \in \mathcal{P}\left(A\right).
 $$ {numbered=false}
 
   由 $f$ 的满射性，必存在 $d \in A$ 使 $f\left(d\right) = D$。考察 $d$ 是否属于 $D$，立得
-  
 
 $$
 d \in D \iff d \notin f\left(d\right) \iff d \notin D,
@@ -100,7 +94,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-sets-csb title="康托尔–施罗德–伯恩斯坦定理（CSB 定理）"}
 若存在单射 $f \colon A \to B$ 与单射 $g \colon B \to A$，则必存在双射 $h \colon A \to B$；即
-  
 
 $$
 \left\lvert A \right\rvert \leq \left\lvert B \right\rvert \land \left\lvert B \right\rvert \leq \left\lvert A \right\rvert \implies \left\lvert A \right\rvert = \left\lvert B \right\rvert.
@@ -109,14 +102,12 @@ $$ {#eq-sets-csb}
 
 ::: proof
 （不依赖选择公理的构造性证明）递归定义 $A$ 的子集序列：令 $C_0 \coloneqq A \setminus g\left(B\right)$，且对一切 $n \in \NN$ 令
-  
 
 $$
 C_{n+1} \coloneqq g\left(f\left(C_n\right)\right), \qquad C \coloneqq \bigcup_{n=0}^\infty C_n.
 $$ {numbered=false}
 
   由构造知 $g\left(f\left(C\right)\right) = \bigcup_{n=0}^\infty g\left(f\left(C_n\right)\right) = \bigcup_{n=1}^\infty C_n = C \setminus C_0$。注意到对任意 $x \in A \setminus C$，因 $C_0 \subseteq C$，必有 $x \in g\left(B\right)$，且由 $g$ 的单射性存在唯一的 $g^{-1}\left(x\right) \in B$。据此定义映射 $h \colon A \to B$ 为
-  
 
 $$
 h\left(x\right) \coloneqq \begin{cases}
@@ -126,7 +117,7 @@ h\left(x\right) \coloneqq \begin{cases}
 $$ {numbered=false}
 
   下证 $h$ 为双射：
-  
+
 - 单射性：$f$ 与 $g^{-1}$ 分别在 $C$ 与 $A \setminus C$ 上单射，只需验证像集 $f\left(C\right)$ 与 $g^{-1}\left(A \setminus C\right)$ 不相交。若存在 $x \in C$ 与 $y \in A \setminus C$ 使 $f\left(x\right) = g^{-1}\left(y\right)$，两端作用 $g$ 得 $y = g\left(f\left(x\right)\right) \in g\left(f\left(C\right)\right) \subseteq C$，与 $y \in A \setminus C$ 矛盾。
 - 满射性：任取 $b \in B$。若 $g\left(b\right) \in A \setminus C$，则 $h\left(g\left(b\right)\right) = g^{-1}\left(g\left(b\right)\right) = b$；若 $g\left(b\right) \in C$，因 $g\left(b\right) \notin C_0 = A \setminus g\left(B\right)$，必有 $g\left(b\right) \in C \setminus C_0 = g\left(f\left(C\right)\right)$，故存在 $x \in C$ 使 $g\left(b\right) = g\left(f\left(x\right)\right)$，由 $g$ 的单射性得 $b = f\left(x\right) = h\left(x\right)$。
 
@@ -145,7 +136,6 @@ $$ {numbered=false}
 
 ::: definition {#def-sets-aleph title="阿列夫数、连续统基数与贝特数"}
 **(1)** 最小的无限基数记作阿列夫零 $\aleph_0 \coloneqq \left\lvert \NN \right\rvert$。按序数递增排列全体无限基数，得到阿列夫层级
-    
 
 $$
 \aleph_0 < \aleph_1 < \aleph_2 < \dots < \aleph_\omega < \dots,
@@ -154,7 +144,6 @@ $$ {#eq-sets-aleph-chain}
     其中 $\aleph_{\alpha+1}$ 是严格大于 $\aleph_\alpha$ 的最小基数，而对极限序数 $\lambda$ 有 $\aleph_\lambda = \sup_{\alpha < \lambda} \aleph_\alpha$。
 
 **(2)** 实数集的基数称为连续统基数，记作 $\mathfrak{c} \coloneqq \left\lvert \RR \right\rvert$，满足
-    
 
 $$
 \mathfrak{c} = \left\lvert \RR \right\rvert = \left\lvert \left(0, 1\right) \right\rvert = \left\lvert \mathcal{P}\left(\NN\right) \right\rvert = \left\lvert \left\{0, 1\right\}^\NN \right\rvert = 2^{\aleph_0}.
@@ -249,7 +238,7 @@ $$ {#eq-sets-ordinal-noncomm}
 
 ::: theorem {#thm-sets-transfinite title="超限归纳法原理（Transfinite Induction）"}
 设 $P\left(\alpha\right)$ 为关于序数的性质。若对任意序数 $\alpha$，由“对一切 $\beta < \alpha$ 均有 $P\left(\beta\right)$”可推出 $P\left(\alpha\right)$，则 $P\left(\alpha\right)$ 对一切序数 $\alpha$ 成立。等价地，若 $P$ 满足：
-  
+
 1. 奠基步骤：$P\left(0\right)$ 成立；
 2. 后继步骤：对任意序数 $\alpha$，$P\left(\alpha\right) \Rightarrow P\left(\alpha + 1\right)$；
 3. 极限步骤：对任意极限序数 $\lambda$，$\left(\forall \beta < \lambda,\, P\left(\beta\right)\right) \Rightarrow P\left(\lambda\right)$；
@@ -267,7 +256,6 @@ $$ {#eq-sets-ordinal-noncomm}
 
 ::: definition {#def-sets-cofinality title="共尾性与正则、奇异基数"}
 设 $\alpha$ 为极限序数。若子集 $C \subseteq \alpha$ 满足 $\forall \beta < \alpha,\, \exists \gamma \in C,\, \beta \leq \gamma$，称 $C$ 在 $\alpha$ 中共尾（Cofinal）。定义 $\alpha$ 的共尾性（Cofinality）为
-  
 
 $$
 \cf\left(\alpha\right) \coloneqq \min \left\{\left\lvert C \right\rvert \mid C \subseteq \alpha \text{ 在 }\alpha\text{ 中共尾}\right\}.

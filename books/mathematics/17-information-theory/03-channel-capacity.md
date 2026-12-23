@@ -15,15 +15,12 @@ title: "离散信道容量与信道编码定理"
 
 ::: definition {#def-it-dmc-capacity title="离散无记忆信道（DMC）与信息信道容量"}
 若信道在连续 $n$ 次使用中的条件分布满足无记忆分解
-  
 
 $$
 p\left(y^n \mid x^n\right) = \prod_{i=1}^n W\left(y_i \mid x_i\right), \qquad \forall x^n \in \mathcal{X}^n,\; y^n \in \mathcal{Y}^n,
 $$ {#eq-it-dmc}
 
   即当前时刻输出仅依赖于当前时刻输入而与历史输入输出条件独立，则称该信道为离散无记忆信道（Discrete Memoryless Channel, DMC）。该信道的信息信道容量（Information Channel Capacity）定义为对所有合法输入分布 $p\left(x\right)$ 取极大值的互信息：
-  
-    
 
 $$
 C \coloneqq \max_{p\left(x\right)} I\left(X; Y\right) = \max_{p\left(x\right)} \bigl(H\left(Y\right) - H\left(Y \mid X\right)\bigr).
@@ -52,23 +49,18 @@ $$ {#eq-it-capacity}
 
 ::: proposition {#prop-it-bsc-bec title="BSC 与 BEC 的信道容量"}
 **(1)** 设二元对称信道（BSC）的翻转概率为 $p \in \left[0, 1\right]$，转移矩阵为
-    
 
 $$
 \mathbf{P}_{Y \mid X} = \begin{bmatrix} 1 - p & p \\ p & 1 - p \end{bmatrix},
 $$ {numbered=false}
 
     则其信道容量在均匀输入 $p\left(0\right) = p\left(1\right) = 1/2$ 处达到，为
-    
-      
 
 $$
 C_{\mathrm{BSC}} = 1 - h_2\left(p\right)\quad\text{（bit/次信道使用）}.
 $$ {#eq-it-bsc-cap}
 
 **(2)** 设二元擦除信道（BEC）的输入为 $\mathcal{X} = \left\{0, 1\right\}$、输出为 $\mathcal{Y} = \left\{0, 1, ?\right\}$，擦除概率为 $\varepsilon \in \left[0, 1\right]$，则对任意输入分布有 $I\left(X; Y\right) = \left(1 - \varepsilon\right) H\left(X\right)$，其信道容量在均匀输入处达到，为
-    
-      
 
 $$
 C_{\mathrm{BEC}} = 1 - \varepsilon\quad\text{（bit/次信道使用）}.
@@ -77,7 +69,6 @@ $$ {#eq-it-bec-cap}
 
 ::: proof
 对 BSC，无论输入 $x$ 取 $0$ 还是 $1$，条件分布 $p\left(y \mid x\right)$ 都是 $\left(1 - p, p\right)$ 的排列，故 $H\left(Y \mid X = x\right) = h_2\left(p\right)$ 与 $x$ 无关，从而 $H\left(Y \mid X\right) = h_2\left(p\right)$。因此
-  
 
 $$
 I\left(X; Y\right) = H\left(Y\right) - H\left(Y \mid X\right) = H\left(Y\right) - h_2\left(p\right) \leq 1 - h_2\left(p\right),
@@ -86,7 +77,6 @@ $$ {numbered=false}
   当输入均匀时输出亦为均匀分布（$H\left(Y\right) = 1$），等号成立。注意当 $p = 0.5$ 时输出与输入完全独立，$C_{\mathrm{BSC}} = 0$；而当 $p = 1$ 时信道确定性翻转，接收端只需取反即可无误恢复，$C_{\mathrm{BSC}} = 1$ bit。
 
   对 BEC，引入擦除指示事件 $E = \mathbf{1}_{\left\{Y = ?\right\}}$，直接计算条件熵 $H\left(X \mid Y\right)$：当 $Y = 0$ 或 $Y = 1$ 时输入被唯一确定，条件熵为 $0$；当 $Y = ?$（概率为 $\varepsilon$）时擦除事件与输入 $X$ 独立，故 $H\left(X \mid Y = ?\right) = H\left(X\right)$。于是 $H\left(X \mid Y\right) = \varepsilon H\left(X\right)$，从而
-  
 
 $$
 I\left(X; Y\right) = H\left(X\right) - H\left(X \mid Y\right) = \left(1 - \varepsilon\right) H\left(X\right) \leq 1 - \varepsilon,
@@ -105,7 +95,6 @@ $$ {numbered=false}
 
 ::: example {#exa-it-joint-to-bsc title="联合分布与对称信道的贯通计算"}
 设二元随机变量对 $\left(X, Y\right)$ 的联合分布为 $p\left(0, 0\right) = p\left(1, 1\right) = 0.4$、$p\left(0, 1\right) = p\left(1, 0\right) = 0.1$。边缘分布满足 $p_X = p_Y = \left(0.5, 0.5\right)$，故 $H\left(X\right) = H\left(Y\right) = 1$ bit。联合熵为
-  
 
 $$
 H\left(X, Y\right) = -2\left(0.4\log_2 0.4\right) - 2\left(0.1\log_2 0.1\right) \approx 1.7219\text{ bit},
@@ -128,7 +117,7 @@ $$ {numbered=false}
 
 ::: theorem {#thm-it-channel-coding title="香农信道编码定理（Shannon's Second Theorem）"}
 对于离散无记忆信道 $W\left(y \mid x\right)$，记 $C = \max_{p\left(x\right)} I\left(X; Y\right)$：
-  
+
 1. 可达性（正向定理）：对任意严格小于容量的速率 $R < C$，存在一列 $\bigl(\lceil 2^{n R} \rceil, n\bigr)$ 码使得当 $n \to \infty$ 时最大（及平均）错误概率 $P_e^{\left(n\right)} \to 0$；
 2. 逆定理（Converse）：反之，对任意码列，若 $P_e^{\left(n\right)} \to 0$，则必有 $R \leq C$；换言之，若 $R > C$，则无论采用何种编码与译码方案，错误概率都不可能趋于零。
 :::
@@ -137,14 +126,12 @@ $$ {numbered=false}
 我们先严格证明逆定理（结合法诺不等式与数据处理不等式），再阐明可达性的随机编码与联合典型译码证明思路。
 
   设消息 $W$ 在 $\mathcal{M} = \left\{1, \dots, 2^{n R}\right\}$ 上均匀分布，经编码器得 $X^n = f\left(W\right)$，通过无记忆信道得 $Y^n$，再经译码器得 $\hat{W} = g\left(Y^n\right)$，构成马尔可夫链 $W \to X^n \to Y^n \to \hat{W}$。因 $H\left(W\right) = n R$，有
-  
 
 $$
 n R = H\left(W\right) = I\left(W; Y^n\right) + H\left(W \mid Y^n\right).
 $$ {numbered=false}
 
   一方面，由法诺不等式（@ref(thm-it-fano)）得 $H\left(W \mid Y^n\right) \leq 1 + P_e^{\left(n\right)} n R$。另一方面，由数据处理不等式（@ref(thm-it-dpi)）、链式法则、条件化减熵与无记忆信道条件 $p\left(y_i \mid x^n, y^{i - 1}\right) = W\left(y_i \mid x_i\right)$，可得
-  
 
 $$
 \begin{aligned}
@@ -155,7 +142,6 @@ I\left(W; Y^n\right) &\leq I\left(X^n; Y^n\right) = H\left(Y^n\right) - H\left(Y
 $$ {numbered=false}
 
   将两式合并即得 $n R \leq n C + 1 + P_e^{\left(n\right)} n R$，整理为
-  
 
 $$
 R\bigl(1 - P_e^{\left(n\right)}\bigr) \leq C + \frac{1}{n}.
@@ -164,7 +150,6 @@ $$ {numbered=false}
   令 $n \to \infty$，若 $P_e^{\left(n\right)} \to 0$，则必有 $R \leq C$，逆定理证毕。
 
   可达性的核心是香农的随机编码（Random Coding）与联合典型译码思想：取实现容量的输入分布 $p^*\left(x\right)$，按独立同分布随机生成 $M = 2^{n R}$ 个长为 $n$ 的码字构成随机码本。发送码字 $X^n\left(w\right)$ 后，由联合 AEP，真实输入输出对 $\left(X^n\left(w\right), Y^n\right)$ 落入联合典型集 $A_\varepsilon^{\left(n\right)}\left(X, Y\right)$ 的概率趋于 $1$；而任一错误码字 $X^n\left(w'\right)$（$w' \neq w$）与 $Y^n$ 相互独立，它们偶然同时落入联合典型集的概率约为
-  
 
 $$
 \frac{\left\lvert A_\varepsilon^{\left(n\right)}\left(X, Y\right) \right\rvert}{\left\lvert A_\varepsilon^{\left(n\right)}\left(X\right) \right\rvert\left\lvert A_\varepsilon^{\left(n\right)}\left(Y\right) \right\rvert} \approx \frac{2^{n H\left(X, Y\right)}}{2^{n H\left(X\right)} 2^{n H\left(Y\right)}} = 2^{-n I\left(X; Y\right)} = 2^{-n C}.
@@ -181,14 +166,12 @@ $$ {numbered=false}
 
 ::: proposition {#prop-it-ba-channel title="Blahut–Arimoto 信道容量迭代算法"}
 设离散无记忆信道的转移矩阵为 $W\left(y \mid x\right)$（以自然对数计算，最终结果除以 $\ln 2$ 即得比特单位）。引入辅助反向条件分布 $r\left(x \mid y\right)$，则信道容量可等价写为双变量极大化问题：
-  
 
 $$
 C = \max_{p\left(x\right)} \max_{r\left(x \mid y\right)} \sum_{x, y} p\left(x\right) W\left(y \mid x\right) \ln\frac{r\left(x \mid y\right)}{p\left(x\right)}.
 $$ {#eq-it-ba-variational}
 
   从任意严格正初始输入分布 $p_0\left(x\right) > 0$ 出发，交替执行以下更新：
-  
 
 $$
 q_t\left(y\right)  = \sum_{x \in \mathcal{X}} p_t\left(x\right) W\left(y \mid x\right),
@@ -203,7 +186,6 @@ p_{t + 1}\left(x\right)  = \frac{p_t\left(x\right)\,\mathrm{e}^{d_t\left(x\right
 $$ {#eq-it-ba-p}
 
   则每步迭代的互信息 $I\left(p_t; W\right)$ 单调非减并收敛至全局信道容量 $C$，且每步同时给出容量上下界：
-  
 
 $$
 \sum_x p_t\left(x\right) d_t\left(x\right) \leq C \leq \max_{x \in \mathcal{X}} d_t\left(x\right).
@@ -212,7 +194,6 @@ $$ {numbered=false}
 
 ::: proof
 固定输入分布 $p\left(x\right)$，记目标泛函为 $J\left(p, r\right) = \sum_{x, y} p\left(x\right) W\left(y \mid x\right) \ln\frac{r\left(x \mid y\right)}{p\left(x\right)}$。由于对任意反向条件分布 $r\left(x \mid y\right)$ 有
-  
 
 $$
 I\left(p; W\right) - J\left(p, r\right) = \sum_y q\left(y\right) D_{\mathrm{KL}}\bigl(p\left(\cdot \mid y\right) \,\|\, r\left(\cdot \mid y\right)\bigr) \geq 0,

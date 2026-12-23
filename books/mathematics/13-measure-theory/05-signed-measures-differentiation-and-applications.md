@@ -15,7 +15,7 @@ title: "符号测度、微分理论与现代应用"
 
 ::: definition {#def-mt-signed-measure title="符号测度与复测度"}
 设 $\left(X, \mathcal{F}\right)$ 为可测空间。
-  
+
 1. 映射 $\nu \colon \mathcal{F} \to \left[-\infty, +\infty\right]$ 称为符号测度（Signed Measure），若满足：(i) $\nu\left(\varnothing\right) = 0$；(ii) $\nu$ 至多取 $+\infty$ 与 $-\infty$ 之一（不同时取两个无穷值）；(iii) 对任意两两不交的序列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$，有 $\nu\bigl(\bigsqcup_{n=1}^{\infty} A_n\bigr) = \sum_{n=1}^{\infty} \nu\left(A_n\right)$（当左侧有限时，右侧级数必绝对收敛）。
 2. 满足 $\nu\left(\varnothing\right) = 0$ 及可数可加性的有限复值映射 $\nu \colon \mathcal{F} \to \CC$ 称为复测度（Complex Measure），可唯一写作 $\nu = \nu_1 + \mathrm{i}\nu_2$，其中 $\nu_1, \nu_2$ 均为有限符号测度。
 :::
@@ -24,12 +24,10 @@ title: "符号测度、微分理论与现代应用"
 
 ::: theorem {#thm-mt-hahn-jordan title="Hahn 分解定理与 Jordan 分解定理"}
 设 $\nu$ 是 $\left(X, \mathcal{F}\right)$ 上的符号测度。
-  
 
 **(1)** （Hahn 分解定理）存在互不相交的 $\nu$-正集 $P$ 与 $\nu$-负集 $N$ 使得 $X = P \sqcup N$；该分解在相差 $\nu$-零测集（即一切子集测度皆为零的集合）的意义下唯一。
 
 **(2)** （Jordan 分解定理）存在唯一的一对相互奇异的非负测度 $\nu^+, \nu^-$（至少其一有限），使得
-    
 
 $$
 \nu = \nu^+ - \nu^-, \qquad \nu^+ \perp \nu^-.
@@ -56,7 +54,7 @@ $$ {#eq-mt-tv-distance}
 
 ::: definition {#def-mt-ac-equiv title="绝对连续与测度等价"}
 设 $\mu$ 为非负测度，$\nu$ 为同一可测空间 $\left(X, \mathcal{F}\right)$ 上的非负测度或符号测度。
-  
+
 1. 若对一切 $A \in \mathcal{F}$ 均有 $\mu\left(A\right) = 0 \implies \nu\left(A\right) = 0$，则称 $\nu$ 关于 $\mu$ 绝对连续（Absolutely Continuous），记为 $\nu \ll \mu$。
 2. 若两个非负测度同时满足 $\nu \ll \mu$ 与 $\mu \ll \nu$，则称 $\mu$ 与 $\nu$ 相互绝对连续（或等价测度，Equivalent Measures），记为 $\nu \sim \mu$。等价测度共享完全相同的零测集族。
 :::
@@ -65,17 +63,14 @@ $$ {#eq-mt-tv-distance}
 
 ::: theorem {#thm-mt-rn-lebesgue title="Radon–Nikodym 定理与 Lebesgue 分解定理"}
 设 $\mu, \nu$ 是可测空间 $\left(X, \mathcal{F}\right)$ 上的两个 $\sigma$-有限非负测度。
-  
 
 **(1)** （Lebesgue 分解定理）存在唯一一对 $\sigma$-有限非负测度 $\nu_{\mathrm{ac}}$ 与 $\nu_{\mathrm{s}}$，使得
-    
 
 $$
 \nu = \nu_{\mathrm{ac}} + \nu_{\mathrm{s}}, \qquad \nu_{\mathrm{ac}} \ll \mu, \qquad \nu_{\mathrm{s}} \perp \mu.
 $$ {#eq-mt-lebesgue-decomp}
 
 **(2)** （Radon–Nikodym 定理）若 $\nu \ll \mu$，则存在 $\mu$-a.e. 唯一的非负可测函数 $f \colon X \to \left[0, +\infty\right)$，称为 $\nu$ 关于 $\mu$ 的 Radon–Nikodym 导数（记为 $f = \frac{\mathrm{d} \nu}{\mathrm{d} \mu}$），使得对一切 $A \in \mathcal{F}$ 均有
-    
 
 $$
 \nu\left(A\right) = \int_A \frac{\mathrm{d} \nu}{\mathrm{d} \mu} \dif\mu.
@@ -88,14 +83,12 @@ $$ {#eq-mt-rn-derivative}
 下面用 von Neumann 极为优美的希尔伯特空间方法证明有限测度情形（$\mu\left(X\right), \nu\left(X\right) < \infty$）；$\sigma$-有限情形可通过将 $X$ 剖分为可数个不交有限测度块逐块拼接完成。
 
   令有限测度 $\rho \coloneqq \mu + \nu$，在希尔伯特空间 $L^2\left(\rho\right)$ 上定义线性泛函 $T\left(g\right) \coloneqq \int_X g \dif\nu$。由 Cauchy–Schwarz 不等式与 $\nu \leq \rho$ 得
-  
 
 $$
 \left\lvert T\left(g\right) \right\rvert \leq \int_X \left\lvert g \right\rvert \dif\nu \leq \sqrt{\nu\left(X\right)} \left(\int_X \left\lvert g \right\rvert^2 \dif\nu\right)^{1 / 2} \leq \sqrt{\nu\left(X\right)} \left\lVert g \right\rVert_{L^2\left(\rho\right)},
 $$ {numbered=false}
 
   故 $T$ 有界。由希尔伯特空间 Riesz 表示定理，存在 $h \in L^2\left(\rho\right)$ 使得对一切 $g \in L^2\left(\rho\right)$ 有 $\int_X g \dif\nu = \int_X g h \dif\rho$。取 $g = \mathbf{1}_{A}$ 即得 $\nu\left(A\right) = \int_A h \dif\rho$，进而 $\mu\left(A\right) = \int_A \left(1 - h\right) \dif\rho$。考察 $A = \left\{h < 0\right\}$ 与 $A = \left\{h > 1\right\}$ 立推 $0 \leq h \leq 1$ $\rho$-a.e.。令 $S \coloneqq \left\{h = 1\right\}$ 与 $R \coloneqq \left\{0 \leq h < 1\right\}$，则 $\mu\left(S\right) = \int_S \left(1 - h\right) \dif\rho = 0$。定义 $\nu_{\mathrm{s}}\left(A\right) \coloneqq \nu\left(A \cap S\right)$ 与 $\nu_{\mathrm{ac}}\left(A\right) \coloneqq \nu\left(A \cap R\right)$，即得 $\nu_{\mathrm{s}} \perp \mu$。对一切非负可测函数 $\varphi$，由 $\int \varphi \left(1 - h\right) \dif\rho = \int \varphi \dif\mu$ 及 $\int \varphi h \dif\rho = \int \varphi \dif\nu$，在 $R$ 上令 $\varphi = \mathbf{1}_{A \cap R} \sum_{k=0}^{N} h^k$（或直接取 $f \coloneqq \frac{h}{1 - h} \mathbf{1}_{R}$），借助单调收敛定理即得
-  
 
 $$
 \nu_{\mathrm{ac}}\left(A\right) = \int_{A \cap R} h \dif\rho = \int_{A \cap R} \frac{h}{1 - h} \left(1 - h\right) \dif\rho = \int_A f \dif\mu.
@@ -134,10 +127,8 @@ $$ {#eq-mt-weak-11}
 
 ::: theorem {#thm-mt-lebesgue-diff title="勒贝格微分定理与勒贝格密度定理"}
 设 $f \in L_{\mathrm{loc}}^1\left(\RR^n\right)$。
-  
 
 **(1)** （勒贝格微分定理）对 $\lambda^n$-a.e. 的 $x \in \RR^n$（称为 $f$ 的勒贝格点），均有
-    
 
 $$
 \lim_{r \downarrow 0} \frac{1}{\lambda^n\left(B\left(x, r\right)\right)} \int_{B\left(x, r\right)} \left\lvert f\left(y\right) - f\left(x\right) \right\rvert \dif y = 0,
@@ -146,7 +137,6 @@ $$ {#eq-mt-lebesgue-diff}
     从而特别有 $\lim_{r \downarrow 0} \frac{1}{\lambda^n\left(B\left(x, r\right)\right)} \int_{B\left(x, r\right)} f\left(y\right) \dif y = f\left(x\right)$ $\lambda^n$-a.e.。
 
 **(2)** （勒贝格密度定理）取 $f = \mathbf{1}_{A}$（$A \in \mathcal{L}\left(\RR^n\right)$），得对 $\lambda^n$-a.e. 的 $x \in \RR^n$ 有
-    
 
 $$
 \lim_{r \downarrow 0} \frac{\lambda^n\left(A \cap B\left(x, r\right)\right)}{\lambda^n\left(B\left(x, r\right)\right)} = \mathbf{1}_{A}\left(x\right).
@@ -157,7 +147,7 @@ $$ {#eq-mt-lebesgue-density}
 
 ::: definition {#def-mt-bv-ac title="有界变差函数与绝对连续函数"}
 设函数 $F \colon \left[a, b\right] \to \RR$。
-  
+
 1. 定义 $F$ 在 $\left[a, b\right]$ 上的总变差为 $V_a^b\left(F\right) \coloneqq \sup_{\mathcal{P}} \sum_{i=1}^{m} \left\lvert F\left(x_i\right) - F\left(x_{i-1}\right) \right\rvert$，其中 $\mathcal{P}$ 遍历 $\left[a, b\right]$ 的一切有限分划 $a = x_0 < x_1 < \dots < x_m = b$。若 $V_a^b\left(F\right) < \infty$，则称 $F$ 为有界变差函数（Bounded Variation，简记 BV）。
 2. 若对任意 $\varepsilon > 0$，存在 $\delta > 0$，使得对 $\left[a, b\right]$ 中任意有限个互不重叠的开区间 $\left(a_i, b_i\right)$，只要 $\sum_i \left(b_i - a_i\right) < \delta$ 便有 $\sum_i \left\lvert F\left(b_i\right) - F\left(a_i\right) \right\rvert < \varepsilon$，则称 $F$ 为绝对连续函数（Absolutely Continuous，简记 AC）。
 :::
@@ -172,7 +162,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-mt-lebesgue-ftc title="勒贝格版微积分基本定理"}
 函数 $F \colon \left[a, b\right] \to \RR$ 是绝对连续函数，当且仅当 $F'$ 在 $\left[a, b\right]$ 上几乎处处存在、$F' \in L^1\left(\left[a, b\right]\right)$，且对一切 $x \in \left[a, b\right]$ 满足
-  
 
 $$
 F\left(x\right) - F\left(a\right) = \int_a^x F'\left(t\right) \dif t.
@@ -196,7 +185,6 @@ $$ {#eq-mt-regularity}
 **(1)** （Lusin 定理）设 $E \subseteq \RR^n$ 满足 $\lambda^n\left(E\right) < \infty$，$f \colon E \to \RR$ 为有限实值可测函数。则对任意 $\varepsilon > 0$，存在紧集 $K \subseteq E$ 使得 $\lambda^n\left(E \setminus K\right) < \varepsilon$，且限制函数 $f\big|_K$ 在 $K$ 上连续。
 
 **(2)** （Riesz–Markov–Kakutani 表示定理）设 $X$ 为紧 Hausdorff 空间，$L \colon C\left(X\right) \to \RR$ 为连续函数空间上的正线性泛函（即 $f \geq 0 \implies L\left(f\right) \geq 0$）。则存在唯一的有限正则 Borel 测度 $\mu$，使得对一切 $f \in C\left(X\right)$ 均有
-    
 
 $$
 L\left(f\right) = \int_X f \dif\mu, \qquad \left\lVert L \right\rVert = L\left(1\right) = \mu\left(X\right).
@@ -209,7 +197,7 @@ $$ {#eq-mt-riesz-rep}
 
 ::: definition {#def-mt-weak-conv title="弱收敛、模糊收敛与一致紧性"}
 设 $\mu_n, \mu$ 为度量空间 $X$ 上的 Borel 概率测度。
-  
+
 1. 若对任意 $f \in C_b\left(X\right)$ 均有 $\lim_{n \to \infty} \int_X f \dif\mu_n = \int_X f \dif\mu$，则称 $\mu_n$ 弱收敛（Weakly Converges）于 $\mu$，记作 $\mu_n \Rightarrow \mu$（概率论中对应依分布收敛 $X_n \xrightarrow{\mathrm{d}} X$）。
 2. 在局部紧空间上，若上述收敛仅对任意 $f \in C_c\left(X\right)$ 成立，则称 $\mu_n$ 模糊收敛（Vaguely Converges）于 $\mu$（允许质量逃向无穷远，例如 $\delta_n$ 模糊收敛于零测度但不弱收敛于任何概率测度）。
 3. 一族概率测度 $\mathcal{M}$ 称为一致紧（Tight）的，如果对任意 $\varepsilon > 0$，存在紧集 $K \subseteq X$ 使得 $\inf_{\mu \in \mathcal{M}} \mu\left(K\right) \geq 1 - \varepsilon$。
@@ -278,12 +266,10 @@ $$ {numbered=false}
 
 ::: definition {#def-mt-cond-exp title="条件期望（Radon–Nikodym 定义）"}
 设 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数。称随机变量 $Y = \EE\left[X \mid \mathcal{G}\right]$ 为 $X$ 给定 $\mathcal{G}$ 的条件期望，若它满足：
-  
 
 **(1)** $Y$ 是 $\mathcal{G}$-可测且 $Y \in L^1\left(\PP\right)$；
 
 **(2)** 对一切事件 $A \in \mathcal{G}$，均有积分局部一致条件
-    
 
 $$
 \int_A Y \dif\PP = \int_A X \dif\PP, \qquad \forall A \in \mathcal{G}.

@@ -13,7 +13,6 @@ title: "测度变换、Girsanov 定理与金融随机分析"
 
 ::: theorem {#thm-sp-radon-nikodym title="Radon–Nikodym 导数与期望变换"}
 设 $\QQ \ll \PP$。则存在 $\PP$-几乎必然唯一的非负 $\mathcal{F}$-可测随机变量 $Z = \frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$（称为 Radon–Nikodym 导数或似然比），满足 $\EE^{\PP}\left[Z\right] = 1$ 且对任意 $A \in \mathcal{F}$ 有 $\QQ\left(A\right) = \int_A Z \dif \PP$。进而对任意 $\QQ$-可积随机变量 $X$ 成立期望变换公式：
-  
 
 $$
 \EE^{\QQ}\left[X\right] = \EE^{\PP}\left[Z X\right].
@@ -32,7 +31,6 @@ $$ {#eq-sp-density-process}
 
 ::: proposition {#prop-sp-bayes-change title="测度变换下的抽象贝叶斯法则"}
 设 $\QQ \sim \PP$ 在 $\mathcal{F}_T$ 上的密度过程为 $Z_t$，且 $X$ 为 $\mathcal{F}_t$-可测的 $\QQ$-可积随机变量（$0 \leq s \leq t \leq T$）。则几乎必然成立
-  
 
 $$
 \EE^{\QQ}\left[X \mid \mathcal{F}_s\right] = \frac{1}{Z_s}\,\EE^{\PP}\left[Z_t X \mid \mathcal{F}_s\right].
@@ -43,7 +41,6 @@ $$ {#eq-sp-bayes-rule}
 
 ::: proof
 令 $Y = Z_s^{-1} \EE^{\PP}\left[Z_t X \mid \mathcal{F}_s\right]$，显然 $Y$ 为 $\mathcal{F}_s$-可测。为验证 $Y = \EE^{\QQ}\left[X \mid \mathcal{F}_s\right]$，任取 $A \in \mathcal{F}_s$，依据@ref(def-sp-cond-exp) 检验局部积分一致性：
-  
 
 $$
 \begin{aligned}
@@ -70,16 +67,12 @@ Girsanov 定理是连续时间随机分析与数理金融的支柱定理，它�
 
 ::: theorem {#thm-sp-girsanov title="Girsanov 定理"}
 设 $W_t^{\PP}$ 是滤过概率空间 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 上的标准布朗运动，$\theta_t$ 为满足 $\int_0^T \theta_s^2 \dif s < +\infty$（$\PP$-a.s.）的渐进可测过程。定义随机指数（Doléans–Dade 指数）过程：
-  
-    
 
 $$
 Z_t = \exp\left(-\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s\right), \qquad 0 \leq t \leq T.
 $$ {#eq-sp-girsanov-density}
 
-  
   若 $\EE^{\PP}\left[Z_T\right] = 1$（即连续非负局部鞅 $Z_t$ 为真正的 $\PP$-鞅；一个经典充分条件是 Novikov 条件 $\EE^{\PP}\left[\exp\left(\tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)\right] < +\infty$），则在由 $\left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right|_{\mathcal{F}_T} = Z_T$ 定义的等价概率测度 $\QQ$ 下，过程
-  
 
 $$
 W_t^{\QQ} = W_t^{\PP} + \int_0^t \theta_s \dif s, \qquad 0 \leq t \leq T,
@@ -90,7 +83,6 @@ $$ {#eq-sp-girsanov}
 
 ::: proof
 令 Itô 过程 $U_t = -\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s$，则 $\mathrm{d}U_t = -\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}$ 且 $\mathrm{d}\left[U\right]_t = \theta_t^2 \dif t$。对 $Z_t = \mathrm{e}^{U_t}$ 应用一维 Itô 公式（@ref(thm-sp-ito)），得
-  
 
 $$
 \mathrm{d}Z_t = Z_t \dif U_t + \frac{1}{2} Z_t \dif \left[U\right]_t = Z_t\left(-\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}\right) + \frac{1}{2} Z_t \theta_t^2 \dif t = -Z_t \theta_t \dif W_t^{\PP}.
@@ -99,7 +91,6 @@ $$ {numbered=false}
   这表明 $Z_t > 0$ 是连续 $\PP$-局部鞅；结合条件 $\EE^{\PP}\left[Z_T\right] = 1 = Z_0$ 与非负局部鞅必为上鞅的性质，可知 $Z_t$ 确为真 $\PP$-鞅，从而 $\QQ\left(A\right) = \EE^{\PP}\left[Z_T \mathbf{1}_{A}\right]$ 良定义了一个等价概率测度 $\QQ \sim \PP$，且密度过程恰为 $Z_t = \EE^{\PP}\left[Z_T \mid \mathcal{F}_t\right]$。
 
   为利用@ref(lem-sp-levy-char) 证明 $W_t^{\QQ}$ 是 $\QQ$-标准布朗运动，先验证 $W_t^{\QQ}$ 是 $\QQ$-局部鞅。依据@ref(prop-sp-bayes-change)，这等价于证明乘积过程 $Z_t W_t^{\QQ}$ 是 $\PP$-局部鞅。由 @ref(eq-sp-girsanov)有 $\mathrm{d}W_t^{\QQ} = \mathrm{d}W_t^{\PP} + \theta_t \dif t$，从而二次协变差为 $\mathrm{d}\left[Z, W^{\QQ}\right]_t = \left(-Z_t \theta_t\right)\left(1\right)\dif t = -Z_t \theta_t \dif t$。应用随机分部积分（@ref(prop-sp-ito-ibp)）：
-  
 
 $$
 \begin{aligned}
@@ -170,23 +161,18 @@ $$ {#eq-sp-rn-pricing}
 
 ::: theorem {#thm-sp-black-scholes title="Black–Scholes 偏微分方程与欧式看涨期权公式"}
 在无摩擦、无股息、常无风险利率 $r$、常波动率 $\sigma > 0$ 的几何布朗运动市场中，到期支付为 $g\left(S_T\right)$ 的欧式衍生品价格 $V\left(t, S\right) \in C^{1, 2}\left(\left[0, T\right) \times \left(0, +\infty\right)\right)$ 满足 Black–Scholes 偏微分方程：
-  
-    
 
 $$
 \frac{\partial V}{\partial t} + r S \frac{\partial V}{\partial S} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^{2} V}{\partial S^{2}} - r V = 0, \qquad V\left(T, S\right) = g\left(S\right).
 $$ {#eq-sp-bs-pde}
 
-  
   特别地，对于执行价 $K > 0$ 的欧式看涨期权 $g\left(S\right) = \left(S - K\right)^+ = \max\left(S - K, 0\right)$，记剩余期限 $\tau = T - t > 0$ 与标准正态分布函数 $\Phi\left(\cdot\right)$，其无套利解析价格为：
-  
 
 $$
 C\left(t, S\right) = S\,\Phi\left(d_1\right) - K \mathrm{e}^{-r \tau}\,\Phi\left(d_2\right),
 $$ {#eq-sp-bs-call}
 
   其中
-  
 
 $$
 d_1 = \frac{\ln\left(S / K\right) + \left(r + \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}, \qquad d_2 = d_1 - \sigma\sqrt{\tau} = \frac{\ln\left(S / K\right) + \left(r - \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}.
@@ -195,14 +181,12 @@ $$ {numbered=false}
 
 ::: proof
 我们首先通过动态 Delta 对冲与风险中性鞅方法双向导出偏微分方程 @ref(eq-sp-bs-pde)。在真实测度 $\PP$ 下，构造持有 $1$ 份衍生品空头（或多头）并与股票对冲的瞬时投资组合 $\Pi_t = V\left(t, S_t\right) - \Delta_t S_t$。由一维 Itô 公式（@ref(thm-sp-ito)），衍生品价值微分满足
-  
 
 $$
 \mathrm{d}V\left(t, S_t\right) = \left(V_t + \mu S_t V_S + \frac{1}{2}\sigma^2 S_t^2 V_{SS}\right)\dif t + \sigma S_t V_S \dif W_t^{\PP}.
 $$ {numbered=false}
 
   在自融资策略下，组合瞬时盈亏为 $\mathrm{d}\Pi_t = \mathrm{d}V_t - \Delta_t \dif S_t$。动态选取对冲比率 $\Delta_t = V_S\left(t, S_t\right)$，则所有含 $\mathrm{d}W_t^{\PP}$ 的随机项与含真实漂移 $\mu$ 的项同时精确抵消：
-  
 
 $$
 \mathrm{d}\Pi_t = \left(V_t + \frac{1}{2}\sigma^2 S_t^2 V_{SS}\right)\dif t.
@@ -211,14 +195,12 @@ $$ {numbered=false}
   由于 $\Pi_t$ 瞬时无随机风险，无套利原理要求其瞬时收益率必等于无风险利率 $r$，即 $\mathrm{d}\Pi_t = r \Pi_t \dif t = r\left(V - S V_S\right)\dif t$。比较两侧 $\mathrm{d}t$ 系数即得 Black–Scholes PDE @ref(eq-sp-bs-pde)！从风险中性视角，直接对风险中性扩散 @ref(eq-sp-rn-gbm)（其生成元为 $\mathcal{L}^{\QQ} V = r S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}$）和定价公式 $V\left(t, S\right) = \mathrm{e}^{-r\left(T - t\right)}\EE_{t, S}^{\QQ}\left[g\left(S_T\right)\right]$ 应用 Feynman–Kac 公式（@ref(thm-sp-feynman-kac)，取 $c \equiv r, f \equiv 0$），亦立得完全相同的方程 @ref(eq-sp-bs-pde)。
 
   下面直接计算欧式看涨期权的风险中性期望导出 @ref(eq-sp-bs-call)。由 @ref(eq-sp-rn-gbm)与@ref(ex-sp-ito-gbm)，给定 $S_t = S$ 时到期价格可写为 $S_T = S \exp\left(\left(r - \frac{1}{2}\sigma^2\right)\tau + \sigma\sqrt{\tau}\,Z\right)$，其中 $Z \sim \mathcal{N}\left(0, 1\right)$（在测度 $\QQ$ 下）。事件 $\left\{S_T > K\right\}$ 等价于
-  
 
 $$
 Z > -\frac{\ln\left(S / K\right) + \left(r - \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}} = -d_2.
 $$ {numbered=false}
 
   因此看涨期权价格拆分为两项高斯积分：
-  
 
 $$
 \begin{aligned}
@@ -229,14 +211,12 @@ C\left(t, S\right)
 $$ {numbered=false}
 
   对第一项指数作配方：
-  
 
 $$
 -\frac{1}{2} z^2 + \sigma\sqrt{\tau}\,z - \frac{1}{2}\sigma^2 \tau = -\frac{1}{2}\left(z - \sigma\sqrt{\tau}\right)^2.
 $$ {numbered=false}
 
   作平移替换 $y = z - \sigma\sqrt{\tau}$，积分下限变为 $-d_2 - \sigma\sqrt{\tau} = -d_1$。再利用标准正态密度的对称性 $\int_{-d}^{+\infty} \phi\left(y\right)\dif y = \Phi\left(d\right)$，立得
-  
 
 $$
 C\left(t, S\right) = S\,\Phi\left(d_1\right) - K \mathrm{e}^{-r\tau}\,\Phi\left(d_2\right),

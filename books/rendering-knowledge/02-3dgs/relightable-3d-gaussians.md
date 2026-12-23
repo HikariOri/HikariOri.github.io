@@ -221,7 +221,9 @@ $$
 
 $$
 \mathbf r_x = \mathbf r_o + t_j\mathbf r_d
+$$
 
+$$
 t_j =
 \frac{
 (\mu - \mathbf r_o)^T \Sigma \mathbf r_d
@@ -293,7 +295,9 @@ $$
 
 $$
 \mathbf r_x = \mathbf r_o + t_j\mathbf r_d
+$$
 
+$$
 t_j =
 \frac{
 (\mu - \mathbf r_o)^T \Sigma \mathbf r_d

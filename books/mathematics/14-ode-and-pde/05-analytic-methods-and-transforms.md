@@ -50,8 +50,6 @@ $$ {numbered=false}
 
 将有限维对称矩阵的实谱定理推广到二阶常微分算子，便得到正则施图姆–刘维尔（Sturm–Liouville）特征值问题：在闭区间 $\left[a, b\right]$ 上考虑自伴微分方程
 
-  
-
 $$
 \mathcal{L} y \coloneqq -\frac{\mathrm{d} }{\mathrm{d} x}\left(p\left(x\right)\frac{\mathrm{d} y}{\mathrm{d} x}\right) + q\left(x\right) y = \lambda w\left(x\right) y,
 $$ {#eq-de-sl-eq}
@@ -60,12 +58,10 @@ $$ {#eq-de-sl-eq}
 
 ::: theorem {#thm-de-sl-theorem title="正则 Sturm–Liouville 谱定理"}
 对于上述正则 Sturm–Liouville 问题 @ref(eq-de-sl-eq)，下列核心性质恒成立：
-  
 
 **(1)** 实离散单重谱：所有特征值均为实数，且组成严格递增趋于 $+\infty$ 的可数序列 $\lambda_1 < \lambda_2 < \cdots < \lambda_n \to +\infty$，每个特征值均为单重特征值。
 
 **(2)** 加权正交性：对应不同特征值 $\lambda_m \neq \lambda_n$ 的特征函数 $y_m, y_n$ 在带权希尔伯特空间 $L^2_w\left(a, b\right)$ 中正交：
-    
 
 $$
 \left\langle y_m, y_n \right\rangle_w \coloneqq \int_a^b y_m\left(x\right) y_n\left(x\right) w\left(x\right)\dif x = 0 \qquad \left(m \neq n\right).
@@ -76,7 +72,6 @@ $$ {#eq-de-sl-ortho}
 
 ::: proof
 以下证明自伴性与加权正交性（完备性与离散谱由对应紧自伴 Green 算子的 Hilbert–Schmidt 谱定理保证）。对任意满足边界条件的 $u, v \in C^2\left[a, b\right]$，两次分部积分给出拉格朗日恒等式（Green 公式）：
-  
 
 $$
 \int_a^b \left(u\mathcal{L} v - v\mathcal{L} u\right)\dif x = \Bigl[-p\left(x\right)\bigl(u\left(x\right) v'\left(x\right) - u'\left(x\right) v\left(x\right)\bigr)\Bigr]_a^b.
@@ -95,21 +90,18 @@ $$ {numbered=false}
 
 ::: example {#exa-de-sep-heat title="有限长杆热传导方程的分离变量六步法"}
 求解一维有限长均匀杆的热传导初边值问题：
-  
 
 $$
 u_t = \alpha u_{xx} \quad \left(0 < x < L,\; t > 0\right), \qquad u\left(0, t\right) = u\left(L, t\right) = 0, \qquad u\left(x, 0\right) = f\left(x\right).
 $$ {numbered=false}
 
   第一步，设乘积型非零分离解 $u\left(x, t\right) = X\left(x\right) T\left(t\right)$；第二步，代入方程并除以 $\alpha X T$ 分离变量，由于左端仅依赖 $t$ 而右端仅依赖 $x$，必恒等于同一分离常数 $-\lambda$：
-  
 
 $$
 \frac{T'\left(t\right)}{\alpha T\left(t\right)} = \frac{X''\left(x\right)}{X\left(x\right)} = -\lambda,
 $$ {numbered=false}
 
   由此化为空间 Sturm–Liouville 边值问题 $X'' + \lambda X = 0,\; X\left(0\right) = X\left(L\right) = 0$ 与时间一阶方程 $T' + \alpha\lambda T = 0$；第三步，求得空间特征值与特征函数 $\lambda_n = \left(n\pi / L\right)^2$、$X_n\left(x\right) = \sin\left(n\pi x / L\right)$（$n = 1, 2, \dots$）；第四步，解出时间衰减因子 $T_n\left(t\right) = \mathrm{e}^{-\alpha\left(n\pi / L\right)^2 t}$；第五步，按线性叠加原理构造级数形式解；第六步，令 $t = 0$ 利用傅里叶正弦级数正交性定出展开系数：
-  
 
 $$
 u\left(x, t\right) = \sum_{n=1}^{\infty} b_n \sin\!\left(\frac{n\pi x}{L}\right) \mathrm{e}^{-\alpha\left(n\pi / L\right)^2 t}, \qquad b_n = \frac{2}{L}\int_0^L f\left(x\right)\sin\!\left(\frac{n\pi x}{L}\right)\dif x.
@@ -191,8 +183,6 @@ $$ {numbered=false}
 
 且关于 $\mathbf{x}$ 满足相同的齐次边界条件。由线性叠加原理，任意连续分布源项 $f$ 产生的解可表示为积分算子作用：
 
-  
-
 $$
 u\left(\mathbf{x}\right) = \int_\Omega G\left(\mathbf{x}, \boldsymbol{\xi}\right) f\left(\boldsymbol{\xi}\right)\dif\boldsymbol{\xi}.
 $$ {#eq-de-green-rep}
@@ -212,8 +202,6 @@ u_t = \mathcal{A} u + f\left(t\right), \qquad u\left(0\right) = u_0,
 $$ {numbered=false}
 
 其中线性微分算子 $\mathcal{A}$ 在适当巴拿赫空间中生成强连续演化半群 $\left\{\mathrm{e}^{t\mathcal{A}}\right\}_{t \geq 0}$。杜哈梅尔原理（Duhamel's Principle）指出，非齐次问题的温和解可表示为初始状态自由演化与历史上各时刻瞬时源项演化的连续叠加：
-
-  
 
 $$
 u\left(t\right) = \mathrm{e}^{t\mathcal{A}} u_0 + \int_0^t \mathrm{e}^{\left(t - s\right)\mathcal{A}} f\left(s\right)\dif s.

@@ -15,21 +15,18 @@ title: "算术函数与二次互反律"
 
 ::: definition {#def-nt-basic-arith-funcs title="约数函数、欧拉函数与莫比乌斯函数"}
 设 $n \in \NN^+$，其标准素因数分解为 $n = \prod_{i=1}^{k} p_i^{a_i}$。定义下列基本算术函数：
-  
 
 **(1)** 约数个数函数 $\tau\left(n\right) \coloneqq \sum_{d \mid n} 1$（亦记作 $d\left(n\right)$），满足 $\tau\left(n\right) = \prod_{i=1}^{k} \left(a_i + 1\right)$；
 
 **(2)** $s$ 次约数和函数 $\sigma_s\left(n\right) \coloneqq \sum_{d \mid n} d^s$，特别地 $\sigma\left(n\right) \coloneqq \sigma_1\left(n\right) = \sum_{d \mid n} d = \prod_{i=1}^{k} \frac{p_i^{a_i + 1} - 1}{p_i - 1}$；
 
 **(3)** 欧拉函数 $\varphi\left(n\right) \coloneqq \left\lvert \left\{k \in \left\{1, \dots, n\right\} \mid \gcd\left(k, n\right) = 1\right\} \right\rvert$，在素数幂处有 $\varphi\left(p^a\right) = p^a - p^{a-1}$，一般乘积公式为
-    
 
 $$
 \varphi\left(n\right) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right);
 $$ {#eq-nt-euler-totient-prod}
 
 **(4)** 莫比乌斯函数（Möbius Function）$\mu\left(n\right)$ 定义为
-    
 
 $$
 \mu\left(n\right) \coloneqq \begin{cases}
@@ -62,7 +59,6 @@ $$ {#eq-nt-mobius-def}
 
 ::: definition {#def-nt-dirichlet-conv title="狄利克雷卷积"}
 设 $f, g \colon \NN^+ \to \CC$ 为算术函数，定义二者的狄利克雷卷积（Dirichlet Convolution）$f * g$ 为
-  
 
 $$
 \left(f * g\right)\left(n\right) \coloneqq \sum_{d \mid n} f\left(d\right) g\left(\frac{n}{d}\right) = \sum_{ab = n} f\left(a\right) g\left(b\right).
@@ -82,7 +78,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-nt-conv-identities title="基本卷积恒等式"}
 上述经典算术函数满足以下狄利克雷卷积关系：
-  
 
 $$
 \tau = \mathbf{1} * \mathbf{1}, \qquad
@@ -95,7 +90,6 @@ $$ {#eq-nt-conv-identities}
 
 ::: proof
 前两式由定义立得。为证 $\mu * \mathbf{1} = \varepsilon$，当 $n = 1$ 时 $\sum_{d \mid 1} \mu\left(d\right) = 1$；当 $n > 1$ 且 $n$ 有 $k \geq 1$ 个互异素因子时，仅无平方因子的约数有非零贡献，故
-  
 
 $$
 \sum_{d \mid n} \mu\left(d\right) = \sum_{j=0}^{k} \binom{k}{j} \left(-1\right)^j = \left(1 - 1\right)^k = 0.
@@ -108,8 +102,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-nt-mobius-inversion title="莫比乌斯反演公式"}
 设 $f, F \colon \NN^+ \to \CC$ 为算术函数，则
-  
-  
 
 $$
 F\left(n\right) = \sum_{d \mid n} f\left(d\right) \quad \left(\forall n \in \NN^+\right)
@@ -138,7 +130,6 @@ $$ {#eq-nt-coprime-count}
 设 $n \in \NN^+$，$a \in \ZZ$ 且 $\gcd\left(a, n\right) = 1$。若同余方程 $x^2 \equiv a \pmod{n}$ 有解，称 $a$ 为模 $n$ 的二次剩余（Quadratic Residue）；否则称为二次非剩余（Quadratic Non-residue）。
 
   对于奇素数 $p$ 与任意整数 $a \in \ZZ$，定义勒让德符号（Legendre Symbol）$\left(\frac{a}{p}\right)$ 为（注意此处并非普通分数记号）：
-  
 
 $$
 \left(\frac{a}{p}\right) \coloneqq \begin{cases}
@@ -153,14 +144,11 @@ $$ {#eq-nt-legendre-def}
 
 ::: theorem {#thm-nt-euler-criterion title="欧拉判别准则"}
 设 $p$ 为奇素数，$a \in \ZZ$。则
-  
-  
 
 $$
 \left(\frac{a}{p}\right) \equiv a^{\left(p-1\right)/2} \pmod{p}.
 $$ {#eq-nt-euler-criterion}
 
-  
   由此立得勒让德符号关于上指标完全积性：$\left(\frac{ab}{p}\right) = \left(\frac{a}{p}\right) \left(\frac{b}{p}\right)$。
 :::
 
@@ -174,16 +162,12 @@ $$ {#eq-nt-euler-criterion}
 
 ::: theorem {#thm-nt-qr title="高斯二次互反律（Law of Quadratic Reciprocity）"}
 设 $p, q$ 为互不相同的奇素数，则
-  
-  
 
 $$
 \left(\frac{p}{q}\right) \left(\frac{q}{p}\right) = \left(-1\right)^{\frac{p-1}{2}\cdot\frac{q-1}{2}},
 $$ {#eq-nt-qr}
 
-  
   且伴随两条补充定律：
-  
 
 $$
 \left(\frac{-1}{p}\right) = \left(-1\right)^{\left(p-1\right)/2}, \qquad
@@ -195,7 +179,6 @@ $$ {#eq-nt-qr-supplements}
 
 ::: example {#exa-nt-qr-calc title="利用二次互反律判定同余可解性"}
 考察 $x^2 \equiv 7 \pmod{11}$ 是否有解。因 $7 \equiv 11 \equiv 3 \pmod{4}$，由二次互反律得
-  
 
 $$
 \left(\frac{7}{11}\right) = -\left(\frac{11}{7}\right) = -\left(\frac{4}{7}\right) = -1,
@@ -208,7 +191,6 @@ $$ {numbered=false}
 
 ::: definition {#def-nt-jacobi title="雅可比符号"}
 设正奇数 $n = \prod_{i=1}^{k} p_i^{e_i}$ 为其素因数分解，对任意整数 $a \in \ZZ$ 定义雅可比符号（Jacobi Symbol）为
-  
 
 $$
 \left(\frac{a}{n}\right) \coloneqq \prod_{i=1}^{k} \left(\frac{a}{p_i}\right)^{e_i}.

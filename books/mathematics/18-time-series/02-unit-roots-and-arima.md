@@ -19,14 +19,12 @@ $\mathrm{AR}\left(p\right)$ 过程 $\Phi\left(B\right) X_t = c + \varepsilon_t$ 
 
 ::: definition {#def-ts-adf-kpss title="ADF 检验与 KPSS 检验"}
 增广迪基–富勒（ADF）检验基于带滞后差分项的辅助回归
-  
 
 $$
 \Delta X_t = c + \beta t + \gamma X_{t-1} + \sum_{i = 1}^{p} \delta_i \Delta X_{t-i} + \varepsilon_t, \qquad \gamma = \phi - 1,
 $$ {#eq-ts-adf}
 
   检验原假设 $H_0 \colon \gamma = 0$（存在单位根）对备择假设 $H_1 \colon \gamma < 0$；统计量 $\mathrm{ADF} = \hat{\gamma} / \operatorname{SE}\left(\hat{\gamma}\right)$ 在原假设下服从非标准的 Dickey–Fuller 分布。相反，KPSS 检验以“水平平稳或趋势平稳”为原假设 $H_0$，以存在随机趋势为备择假设，统计量为
-  
 
 $$
 \mathrm{KPSS} = \frac{\sum_{t = 1}^{n} S_t^2}{n^2 \hat{\sigma}_{\mathrm{LR}}^2}, \qquad S_t = \sum_{i = 1}^{t} \hat{\varepsilon}_i,
@@ -41,7 +39,6 @@ $$ {#eq-ts-kpss}
 
 ::: definition {#def-ts-arma title="$\\mathrm{ARMA}\\left(p, q\\right)$ 模型"}
 设 $\varepsilon_t \sim \mathrm{WN}\left(0, \sigma_\varepsilon^2\right)$。若时间序列 $\left\{X_t\right\}$ 满足
-  
 
 $$
 X_t = c + \sum_{i = 1}^{p} \phi_i X_{t-i} + \varepsilon_t + \sum_{j = 1}^{q} \theta_j \varepsilon_{t-j},
@@ -53,7 +50,6 @@ $$ {#eq-ts-arma}
 两类基本特例的性质构成模型识别的基石：
 
 **(1)** 平稳 $\mathrm{AR}\left(1\right)$（$X_t = c + \phi X_{t-1} + \varepsilon_t$，$\left\lvert \phi \right\rvert < 1$）：长期均值 $\mu = c / \left(1 - \phi\right)$，方差 $\gamma\left(0\right) = \sigma_\varepsilon^2 / \left(1 - \phi^2\right)$，自相关 $\rho\left(k\right) = \phi^k$（指数拖尾），而偏自相关在 $k \geq 2$ 处恒为零（$1$ 阶截尾）。其最小均方误差 $h$ 步预测与预测误差方差分别为
-  
 
 $$
 \hat{X}_{t+h \mid t} = \mu + \phi^h\left(X_t - \mu\right), \qquad

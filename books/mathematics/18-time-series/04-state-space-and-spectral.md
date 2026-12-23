@@ -11,7 +11,6 @@ title: "状态空间模型、隐状态推断与时频分析"
 
 ::: definition {#def-ts-ssm title="线性高斯状态空间模型"}
 系统由演化隐状态 $\mathbf{x}_t \in \RR^d$ 与含噪观测 $\mathbf{y}_t \in \RR^m$ 构成，满足状态方程与观测方程
-  
 
 $$
 \mathbf{x}_t = \mathbf{F}_t \mathbf{x}_{t-1} + \mathbf{B}_t \mathbf{u}_t + \mathbf{w}_t, \qquad
@@ -28,7 +27,6 @@ $$ {#eq-ts-ssm}
 **(2)** 创新与卡尔曼增益：$\mathbf{e}_t = \mathbf{y}_t - \mathbf{H}_t \hat{\mathbf{x}}_{t \mid t-1}$，$\mathbf{S}_t = \mathbf{H}_t \mathbf{P}_{t \mid t-1} \mathbf{H}_t^{\mathsf{T}} + \mathbf{R}_t$，$\mathbf{K}_t = \mathbf{P}_{t \mid t-1} \mathbf{H}_t^{\mathsf{T}} \mathbf{S}_t^{-1}$；
 
 **(3)** 更新步：$\hat{\mathbf{x}}_{t \mid t} = \hat{\mathbf{x}}_{t \mid t-1} + \mathbf{K}_t \mathbf{e}_t$，为确保数值正定常采用 Joseph 形式
-  
 
 $$
 \mathbf{P}_{t \mid t} = \left(\mathbf{I} - \mathbf{K}_t \mathbf{H}_t\right)\mathbf{P}_{t \mid t-1}\left(\mathbf{I} - \mathbf{K}_t \mathbf{H}_t\right)^{\mathsf{T}} + \mathbf{K}_t \mathbf{R}_t \mathbf{K}_t^{\mathsf{T}}.
@@ -59,7 +57,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ts-wiener-khinchin title="维纳–辛钦定理（Wiener–Khinchin Theorem）"}
 对自协方差绝对可和的弱平稳离散时间过程，其功率谱密度（PSD）与自协方差函数互为傅里叶变换对：
-  
 
 $$
 S\left(\omega\right) = \frac{1}{2\pi} \sum_{k = -\infty}^{+\infty} \gamma\left(k\right) \mathrm{e}^{-\mathrm{i}\omega k}, \qquad

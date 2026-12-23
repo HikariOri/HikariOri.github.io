@@ -47,15 +47,12 @@ title: "信息论综合习题与参考答案"
 
 ::: exercise {#ex-it-9 title="二元联合分布的信息量计算"}
 已知离散随机变量对 $\left(X, Y\right)$ 的联合概率分布表如下：
-  
-    
 
 |  | **$Y = 0$** | **$Y = 1$** |
 | --- | --- | --- |
 | $X = 0$ | $0.4$ | $0.1$ |
 | $X = 1$ | $0.2$ | $0.3$ |
 
-  
   求：(1) 边缘分布 $p_X\left(x\right), p_Y\left(y\right)$；(2) $H\left(X\right), H\left(Y\right)$；(3) $H\left(X, Y\right)$；(4) $H\left(X \mid Y\right), H\left(Y \mid X\right)$；(5) $I\left(X; Y\right)$；(6) 判断 $X, Y$ 是否相互独立。
 :::
 
@@ -85,7 +82,6 @@ title: "信息论综合习题与参考答案"
 
 ::: exercise {#ex-it-16 title="互信息链式法则与总相关性"}
 证明 $I\left(X; Y, Z\right) = I\left(X; Y\right) + I\left(X; Z \mid Y\right)$，并进一步用数学归纳法证明
-  
 
 $$
 I\left(X; Y_1, \dots, Y_n\right) = \sum_{i=1}^n I\left(X; Y_i \mid Y_1, \dots, Y_{i - 1}\right).
@@ -106,15 +102,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-19 title="二分类交叉熵损失与准确率"}
 五个二分类样本的真实标签与模型预测概率如表所示：
-  
-    
 
 | **样本序号** | $1$ | $2$ | $3$ | $4$ | $5$ |
 | --- | --- | --- | --- | --- | --- |
 | 真实标签 $y$ | $1$ | $0$ | $1$ | $0$ | $1$ |
 | 预测概率 $\hat{p}$ | $0.9$ | $0.2$ | $0.7$ | $0.4$ | $0.1$ |
 
-  
   采用自然对数计算：(1) 每个样本的 BCE 损失；(2) 平均 BCE 损失；(3) 以 $0.5$ 为阈值时的分类准确率；(4) 指出对总损失贡献最大的样本；(5) 解释为何准确率相同的两个模型可能具有不同的交叉熵损失。
 :::
 
@@ -136,7 +129,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-24 title="KL 散度的局部二阶泰勒展开"}
 设 $P = \left(p_1, \dots, p_n\right)$（$p_i > 0$），扰动分布 $Q = \left(p_1 + \varepsilon_1, \dots, p_n + \varepsilon_n\right)$ 满足 $\sum_{i=1}^n \varepsilon_i = 0$。采用自然对数与泰勒展开证明当扰动足够小时
-  
 
 $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \frac{1}{2}\sum_{i=1}^n \frac{\varepsilon_i^2}{p_i} + O\bigl(\left\lVert \boldsymbol{\varepsilon} \right\rVert^3\bigr),
@@ -157,14 +149,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-27 title="对数和不等式与 KL 联合凸性"}
 对正数 $a_i, b_i > 0$，证明对数和不等式
-  
 
 $$
 \sum_i a_i \ln\frac{a_i}{b_i} \geq \left(\sum_i a_i\right)\ln\frac{\sum_i a_i}{\sum_i b_i},
 $$ {numbered=false}
 
   进而利用该不等式证明 KL 散度关于分布对 $\left(P, Q\right)$ 的联合凸性：
-  
 
 $$
 D_{\mathrm{KL}}\bigl(\lambda P_1 + \left(1 - \lambda\right) P_2 \,\big\|\, \lambda Q_1 + \left(1 - \lambda\right) Q_2\bigr) \leq \lambda D_{\mathrm{KL}}\left(P_1 \,\|\, Q_1\right) + \left(1 - \lambda\right) D_{\mathrm{KL}}\left(P_2 \,\|\, Q_2\right).
@@ -211,7 +201,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-37 title="二元高斯分布的微分熵与互信息"}
 设二维高斯向量 $\mathbf{X} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，其中协方差矩阵为
-  
 
 $$
 \boldsymbol{\Sigma} = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}.
@@ -255,7 +244,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-it-46 title="游程编码（RLE）的压缩与膨胀"}
-给定长为 $28$ bit 的二进制串 $`0000000011110000000000111111`$。采用如下 RLE 规则：每个游程用 $1$ bit 表示符号、$4$ bit 表示长度。求编码后总长度、压缩率与空间节省比例；并构造一个等长的二进制串使该编码反而导致存储空间大幅膨胀。
+给定长为 $28$ bit 的二进制串 $\mathtt{0000000011110000000000111111}$。采用如下 RLE 规则：每个游程用 $1$ bit 表示符号、$4$ bit 表示长度。求编码后总长度、压缩率与空间节省比例；并构造一个等长的二进制串使该编码反而导致存储空间大幅膨胀。
 :::
 
 ::: exercise {#ex-it-47 title="渐近均分性与典型集规模"}
@@ -263,7 +252,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-it-48 title="通用无损压缩的理论基准分析"}
-考察长度为 $10^5$ 的四种二进制序列：(1) 独立公平伯努利序列；(2) 独立 $\operatorname{Bernoulli}\left(0.1\right)$ 序列；(3) 状态翻转概率为 $0.05$ 的平稳对称马尔可夫序列；(4) 确定性周期序列 $`00110011`\dots$（随机均匀相位）。试分别给出四者的理论边缘熵与理论熵率，并分析用 zlib / gzip 等字典压缩器打包字节压缩时实际码率偏离理论极限的原因。
+考察长度为 $10^5$ 的四种二进制序列：(1) 独立公平伯努利序列；(2) 独立 $\operatorname{Bernoulli}\left(0.1\right)$ 序列；(3) 状态翻转概率为 $0.05$ 的平稳对称马尔可夫序列；(4) 确定性周期序列 $\mathtt{00110011}\dots$（随机均匀相位）。试分别给出四者的理论边缘熵与理论熵率，并分析用 zlib / gzip 等字典压缩器打包字节压缩时实际码率偏离理论极限的原因。
 :::
 
 ### 信道模型与信道容量
@@ -278,7 +267,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-51 title="非对称 Z-信道的容量优化"}
 设 Z-信道的转移矩阵（行对应输入、列对应输出）为
-  
 
 $$
 \mathbf{W} = \begin{bmatrix} 1 & 0 \\ 0.2 & 0.8 \end{bmatrix},
@@ -293,7 +281,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-53 title="并行高斯信道的注水功率分配"}
 两个独立实值高斯子信道的噪声方差分别为 $\sigma_1^2 = 1$ 与 $\sigma_2^2 = 4$，总发射功率约束为 $P_1 + P_2 = 8$（$P_1, P_2 \geq 0$）。利用 KKT 条件求解最大化问题
-  
 
 $$
 \max_{P_1, P_2} \frac{1}{2}\sum_{i=1}^2 \log_2\left(1 + \frac{P_i}{\sigma_i^2}\right),
@@ -304,7 +291,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-54 title="Blahut–Arimoto 迭代求解信道容量"}
 给定三元离散无记忆信道转移矩阵
-  
 
 $$
 \mathbf{W} = \begin{bmatrix} 0.7 & 0.2 & 0.1 \\ 0.1 & 0.6 & 0.3 \\ 0.2 & 0.2 & 0.6 \end{bmatrix}.
@@ -324,12 +310,11 @@ $$ {numbered=false}
 ### 纠错编码与译码算法
 
 ::: exercise {#ex-it-57 title="汉明距离矩阵与检纠错能力"}
-给定码本 $\mathcal{C} = \left\{`000000`,\, `111000`,\, `000111`,\, `111111`\right\}$。求所有码字两两之间的汉明距离矩阵、最小汉明距离 $d_{\min}$，以及该码保证可检测和可纠正的错误数量。
+给定码本 $\mathcal{C} = \left\{\mathtt{000000},\, \mathtt{111000},\, \mathtt{000111},\, \mathtt{111111}\right\}$。求所有码字两两之间的汉明距离矩阵、最小汉明距离 $d_{\min}$，以及该码保证可检测和可纠正的错误数量。
 :::
 
 ::: exercise {#ex-it-58 title="汉明 $\\left(7, 4\\right)$ 码的伴随式译码"}
 设二元域 $\FF_2$ 上汉明 $\left(7, 4\right)$ 码的校验矩阵为
-  
 
 $$
 \mathbf{H} = \begin{bmatrix} 0 & 0 & 0 & 1 & 1 & 1 & 1 \\ 0 & 1 & 1 & 0 & 0 & 1 & 1 \\ 1 & 0 & 1 & 0 & 1 & 0 & 1 \end{bmatrix},
@@ -340,7 +325,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-59 title="线性分组码生成矩阵与校验矩阵"}
 给定 $\FF_2$ 上的生成矩阵
-  
 
 $$
 \mathbf{G} = \begin{bmatrix} 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 0 \end{bmatrix}.
@@ -363,7 +347,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-63 title="隐马尔可夫模型的维特比译码"}
 某 HMM 具有隐藏状态 $A, B$，初始概率 $\boldsymbol{\pi} = \left(0.6, 0.4\right)$，转移矩阵
-  
 
 $$
 \mathbf{T} = \begin{bmatrix} 0.7 & 0.3 \\ 0.4 & 0.6 \end{bmatrix},
@@ -414,7 +397,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-73 title="两状态马尔可夫链的熵率与互信息"}
 给定两状态马尔可夫链的状态转移矩阵
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.8 & 0.2 \\ 0.3 & 0.7 \end{bmatrix}.
@@ -509,7 +491,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-94 title="VAE 与 $\\beta$-VAE 损失函数计算"}
 设二维潜变量变分后验为 $q\left(\mathbf{z} \mid \mathbf{x}\right) = \mathcal{N}\bigl(\boldsymbol{\mu}, \boldsymbol{\Sigma}\bigr)$，其中
-  
 
 $$
 \boldsymbol{\mu} = \begin{bmatrix} 1 \\ -1 \end{bmatrix}, \qquad \boldsymbol{\Sigma} = \begin{bmatrix} 0.5 & 0 \\ 0 & 2 \end{bmatrix},
@@ -520,7 +501,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-95 title="VAE 期望 KL 正则项的信息分解"}
 设编码器为 $q\left(z \mid x\right)$、数据分布为 $p_{\mathrm{data}}\left(x\right)$，定义聚合后验 $q\left(z\right) = \int p_{\mathrm{data}}\left(x\right) q\left(z \mid x\right) \dif x$。证明
-  
 
 $$
 \EE_{p_{\mathrm{data}}\left(x\right)}\bigl[D_{\mathrm{KL}}\bigl(q\left(z \mid x\right) \,\|\, p\left(z\right)\bigr)\bigr] = I_q\left(X; Z\right) + D_{\mathrm{KL}}\bigl(q\left(z\right) \,\|\, p\left(z\right)\bigr),
@@ -537,15 +517,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-it-97 title="决策树分裂准则对比"}
 某数据集包含 $20$ 个样本（正负类各 $10$ 个），两个候选特征的划分结果如表所示：
-  
-    
 
 | **候选特征** | **子集 1（正 / 负）** | **子集 2（正 / 负）** |
 | --- | --- | --- |
 | 特征 A | $8 / 2$ | $2 / 8$ |
 | 特征 B | $5 / 0$ | $5 / 10$ |
 
-  
   分别计算：(1) 初始标签熵；(2) 两特征划分后的条件熵；(3) 信息增益；(4) 信息增益率；(5) 基尼不纯度减少量；(6) 比较三种准则是否选出同一特征。
 :::
 
@@ -656,7 +633,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-it-123 title="柯尔莫哥洛夫复杂度与 MDL 模型选择"}
-考察三条长为 $1024$ 的二进制串：A 全为 $0$，B 为 $`01`$ 交替，C 由公平随机源生成。(1) 比较三者的典型柯尔莫哥洛夫复杂度，并说明为何不能单凭外观严格证明特定串 C 具有高算法复杂度；(2) 设有三个候选模型，模型描述长度与条件数据描述长度依次为：$M_1$（$20$ bit，$300$ bit）、$M_2$（$60$ bit，$180$ bit）、$M_3$（$150$ bit，$110$ bit），依 MDL 原理选出最优模型并解释其与过拟合惩罚的关系。
+考察三条长为 $1024$ 的二进制串：A 全为 $0$，B 为 $\mathtt{01}$ 交替，C 由公平随机源生成。(1) 比较三者的典型柯尔莫哥洛夫复杂度，并说明为何不能单凭外观严格证明特定串 C 具有高算法复杂度；(2) 设有三个候选模型，模型描述长度与条件数据描述长度依次为：$M_1$（$20$ bit，$300$ bit）、$M_2$（$60$ bit，$180$ bit）、$M_3$（$150$ bit，$110$ bit），依 MDL 原理选出最优模型并解释其与过拟合惩罚的关系。
 :::
 
 ::: exercise {#ex-it-124 title="Slepian–Wolf 分布式信源压缩区域"}
@@ -775,17 +752,17 @@ $$ {numbered=false}
 
 ### 信源编码与无损压缩解答
 
-**@ref(ex-it-41)**：一组合法最优霍夫曼码为 $A \mapsto `0`,\; B \mapsto `100`,\; C \mapsto `101`,\; D \mapsto `110`,\; E \mapsto `111`$（另一等价最优方案码长为 $1, 2, 2, 4, 4$，平均码长同为 $2.2$）；$L = 2.2$ bit，$H\left(X\right) \approx 2.1219$ bit，编码效率 $\eta \approx 96.45\%$；相较定长 $3$ bit/符号平均节省 $26.67\%$。
+**@ref(ex-it-41)**：一组合法最优霍夫曼码为 $A \mapsto \mathtt{0},\; B \mapsto \mathtt{100},\; C \mapsto \mathtt{101},\; D \mapsto \mathtt{110},\; E \mapsto \mathtt{111}$（另一等价最优方案码长为 $1, 2, 2, 4, 4$，平均码长同为 $2.2$）；$L = 2.2$ bit，$H\left(X\right) \approx 2.1219$ bit，编码效率 $\eta \approx 96.45\%$；相较定长 $3$ bit/符号平均节省 $26.67\%$。
 
-**@ref(ex-it-42)**：克拉夫特和依次为：$A$ 为 $1$（可行，如 $`0`, `10`, `110`, `111`$）；$B$ 为 $1.125 > 1$（不可行）；$C$ 为 $1$（可行，如 $`00`, `01`, `100`, `101`, `110`, `111`$）；$D$ 为 $1$（可行，如 $`0`, `100`, `101`, `110`, `111`$）。
+**@ref(ex-it-42)**：克拉夫特和依次为：$A$ 为 $1$（可行，如 $\mathtt{0}, \mathtt{10}, \mathtt{110}, \mathtt{111}$）；$B$ 为 $1.125 > 1$（不可行）；$C$ 为 $1$（可行，如 $\mathtt{00}, \mathtt{01}, \mathtt{100}, \mathtt{101}, \mathtt{110}, \mathtt{111}$）；$D$ 为 $1$（可行，如 $\mathtt{0}, \mathtt{100}, \mathtt{101}, \mathtt{110}, \mathtt{111}$）。
 
-**@ref(ex-it-43)**：各步区间依次为：$\text{A} \mapsto \left[0, 0.75\right)$，$\text{AB} \mapsto \left[0.5625, 0.75\right)$，$\text{ABB} \mapsto \left[0.703125, 0.75\right)$，$\text{ABBA} \mapsto \left[0.703125, 0.73828125\right)$；最终宽度 $0.03515625 = 0.75^2 \times 0.25^2 = p\left(\text{ABBA}\right)$；选取二进制前缀 $`101110`$，其二进区间 $\left[46/64, 47/64\right) = \left[0.71875, 0.734375\right)$ 完全落于最终区间内部。
+**@ref(ex-it-43)**：各步区间依次为：$\text{A} \mapsto \left[0, 0.75\right)$，$\text{AB} \mapsto \left[0.5625, 0.75\right)$，$\text{ABB} \mapsto \left[0.703125, 0.75\right)$，$\text{ABBA} \mapsto \left[0.703125, 0.73828125\right)$；最终宽度 $0.03515625 = 0.75^2 \times 0.25^2 = p\left(\text{ABBA}\right)$；选取二进制前缀 $\mathtt{101110}$，其二进区间 $\left[46/64, 47/64\right) = \left[0.71875, 0.734375\right)$ 完全落于最终区间内部。
 
 **@ref(ex-it-44)**：由 $H\left(X\right) \leq L_n^* / n < H\left(X\right) + 1/n$，块长 $n = 1, 10, 100, 1000$ 对应的每符号平均码长界依次为 $\left[1.37, 2.37\right)$、$\left[1.37, 1.47\right)$、$\left[1.37, 1.38\right)$ 与 $\left[1.37, 1.371\right)$ bit。分组编码将单块至多 $1$ bit 的取整冗余均摊至 $n$ 个符号上。
 
 **@ref(ex-it-45)**：$H\left(P\right) \approx 0.9219$ bit，$H\left(P, Q\right) \approx 1.4049$ bit，每符号额外代价 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \approx 0.483008$ bit；编码 $10^6$ 个符号时预计多消耗约 $483008$ bit。
 
-**@ref(ex-it-46)**：原串长 $28$ bit，包含 $4$ 个游程（长度 $8, 4, 10, 6$），编码后总长 $4 \times 5 = 20$ bit，压缩比 $20/28 \approx 71.43\%$（压缩倍数 $1.4$，节省空间 $28.57\%$）。若取 $28$ 位交替串 $`0101`\dots`01`$，共有 $28$ 个长度为 $1$ 的游程，编码后膨胀至 $140$ bit。
+**@ref(ex-it-46)**：原串长 $28$ bit，包含 $4$ 个游程（长度 $8, 4, 10, 6$），编码后总长 $4 \times 5 = 20$ bit，压缩比 $20/28 \approx 71.43\%$（压缩倍数 $1.4$，节省空间 $28.57\%$）。若取 $28$ 位交替串 $\mathtt{0101}\dots\mathtt{01}$，共有 $28$ 个长度为 $1$ 的游程，编码后膨胀至 $140$ bit。
 
 **@ref(ex-it-47)**：(1) 见@ref(thm-it-aep)；(2) $H\left(X\right) = h_2\left(0.1\right) \approx 0.4690$ bit，典型集大小指数近似为 $2^{469}$；(3) 不压缩需 $1000$ bit；(4) 全部二元序列共有 $2^{1000}$ 个，由鸽巢原理不可能把每个序列都无损映射到远少于 $1000$ 比特的定长码字（见@ref(exa-it-aep-bernoulli)）。
 
@@ -821,7 +798,7 @@ $$ {numbered=false}
 
 **@ref(ex-it-58)**：$\mathbf{s} = \mathbf{H}\mathbf{r}^{\mathsf{T}} = \left(1, 0, 1\right)^{\mathsf{T}}$，与 $\mathbf{H}$ 第 $5$ 列一致，故单比特错位在第 $5$ 位，修正码字 $\mathbf{c} = \left(1, 1, 1, 0, 0, 0, 0\right)$。因 $\mathbf{H}$ 的各列非零且两两互异，故任何单列或两列之和均不为零向量，从而不存在汉明重量为 $1$ 或 $2$ 的非零合法码字。
 
-**@ref(ex-it-59)**：全部码字为 $\left\{`0000`, `1011`, `0110`, `1101`\right\}$；编码率 $R = 2/4 = 1/2$；最小距离 $d_{\min} = 2$；系统形式对应的校验矩阵为 $\mathbf{H} = \begin{bmatrix} 1 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 \end{bmatrix}$；可保证检测 $1$ 个错误，但不能保证纠正任意单比特错误。
+**@ref(ex-it-59)**：全部码字为 $\left\{\mathtt{0000}, \mathtt{1011}, \mathtt{0110}, \mathtt{1101}\right\}$；编码率 $R = 2/4 = 1/2$；最小距离 $d_{\min} = 2$；系统形式对应的校验矩阵为 $\mathbf{H} = \begin{bmatrix} 1 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 \end{bmatrix}$；可保证检测 $1$ 个错误，但不能保证纠正任意单比特错误。
 
 **@ref(ex-it-60)**：三次重复码误码率 $P_e = 3 p^2\left(1 - p\right) + p^3 = 0.028$，编码率 $1/3$；$2 m + 1$ 次重复码的误码率为 $P_e = \sum_{k = m + 1}^{2 m + 1} \binom{2 m + 1}{k} p^k\left(1 - p\right)^{2 m + 1 - k}$。当 $p < 0.5$ 时增大 $m$ 可使误码率指数衰减至 $0$，但编码率 $1/\left(2 m + 1\right) \to 0$，传输效率坍塌。
 

@@ -116,7 +116,6 @@ $$ {#eq-fin-greeks-taylor}
 **·** 奥恩斯坦–乌伦贝克（OU）均值回复过程：$\dif X_t = \theta(\mu - X_t)\dif t + \sigma \dif W_t$，其解析解为高斯过程，均值回复半衰期为 $\ln 2 / \theta$，广泛用于价差与利差建模。
 
 **·** 赫斯顿（Heston）随机波动率模型：
-  
 
 $$
 \dif S_t = \mu S_t \dif t + \sqrt{v_t} S_t \dif W_t^S, \quad

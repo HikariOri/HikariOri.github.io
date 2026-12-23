@@ -78,17 +78,17 @@ $$
 设 $z_1 = a + b\mathrm{i}$，$z_2 = c + d\mathrm{i}$，则：
 
 $$
-\begin{align*}
+\begin{aligned}
     z_1z_2 &= \left(a + b\mathrm{i}\right)\left(c + d\mathrm{i}\right) \\
     &= ac + ad\mathrm{i} + bc\mathrm{i} + bd\mathrm{i}^2 \\
     &= \left(ac - bd\right) + \left(bc + ad\right)\mathrm{i}
-\end{align*}
+\end{aligned}
 $$
 
 瞪眼法发现，这不就是矩阵乘法吗？所以，我们可以把复数看成是一个 $2 \times 2$ 的矩阵作用于一个向量。即：
 
 $$
-\begin{align*}
+\begin{aligned}
     z_1z_2 &= \left(ac - bd\right) + \left(bc + ad\right)\mathrm{i} \\
     &= \begin{bmatrix}
     a & -b \\
@@ -97,7 +97,7 @@ $$
     c \\
     d
     \end{bmatrix}
-\end{align*}
+\end{aligned}
 $$
 
 右侧的 $\begin{bmatrix} c \\ d \end{bmatrix}$ 是 $z_2$ 的向量形式，而左侧的 $\begin{bmatrix} a & -b \\ b & a \end{bmatrix}$ 则是 $z_1$ 的矩阵形式。
@@ -107,7 +107,7 @@ $$
 如果 $z_1$、$z_2$ 都使用矩阵形式来表示的话，复数的乘法就变成了矩阵的乘法，得到的结果矩阵表示 $z_2$、$z_1$ 表示的变换的复合变换。即：
 
 $$
-\begin{align*}
+\begin{aligned}
 z_1z_2 &= \begin{bmatrix}
 a & -b \\
 b & a
@@ -119,7 +119,7 @@ d & c
 ac - bd & -(bc + ad) \\
 bc + ad & ac - bd
 \end{bmatrix}
-\end{align*}
+\end{aligned}
 $$
 
 > 注意：复数的乘法是满足交换律的，矩阵的乘法一般是不可交换的，显然复数的矩阵形式也是可以交换的。
@@ -127,7 +127,7 @@ $$
 来看一些特殊的复数的矩阵形式：
 
 $$
-\begin{align*}
+\begin{aligned}
 1 &= \begin{bmatrix}
 1 & 0 \\
 0 & 1
@@ -136,7 +136,7 @@ $$
 0 & -1 \\
 1 & 0
 \end{bmatrix} .
-\end{align*}
+\end{aligned}
 $$
 
 即：实数单位 $1$ 与单位矩阵是等效的，虚数单位 $\mathrm{i}$ 与矩阵 $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ 是等效的。
@@ -194,14 +194,14 @@ $$
 设复数 $z = a + b\mathrm{i}$，则其复数矩阵形式和复数形式为：
 
 $$
-\begin{align*}
+\begin{aligned}
 z &= \left\|z\right\|\begin{bmatrix}
 \cos \theta & -\sin \theta \\
 \sin \theta & \cos \theta
 \end{bmatrix} \\
 &= \left\|z\right\|\left(\cos \theta + \mathrm{i}\sin \theta\right) \\
 &= \left\|z\right\|\mathrm{e}^{\mathrm{i}\theta}
-\end{align*}
+\end{aligned}
 $$
 
 其中：
@@ -231,7 +231,7 @@ $$
 将这个矩阵稍微变形一下：
 
 $$
-\begin{align*}
+\begin{aligned}
     \begin{bmatrix} a & -b \\ b & a \end{bmatrix} &= \sqrt{a^2 + b^2}\begin{bmatrix}
 \frac{a}{\sqrt{a^2 + b^2}} & \frac{-b}{\sqrt{a^2 + b^2}} \\
  \frac{b}{\sqrt{a^2 + b^2}} & \frac{a}{\sqrt{a^2 + b^2}}
@@ -241,7 +241,7 @@ $$
 \left\|z\right\| & 0 \\
 0 & \left\|z\right\|
 \end{bmatrix}\begin{bmatrix} \cos \theta & -\sin \theta \\ \sin \theta & \cos \theta \end{bmatrix}
-\end{align*}
+\end{aligned}
 $$
 
 原来这个矩阵表示是一个旋转矩阵和一个缩放矩阵的复合。
@@ -260,7 +260,7 @@ $$
 如果我们想旋转一个二维向量，可以使用矩阵进行变换：
 
 $$
- \mathbf{v}' = \begin{bmatrix}
+\mathbf{v}' = \begin{bmatrix}
 \cos \theta & -\sin \theta \\
 \sin \theta & \cos \theta
 \end{bmatrix}\mathbf{v}
@@ -287,11 +287,11 @@ $$
 假设有两个表示 2D 旋转的单位复数 $z_1 = \cos \theta + \mathrm{i}\sin \theta$、$z_2 = \cos \phi + \mathrm{i}\sin \phi$，那么这两个旋转的复合变换可以表示为：
 
 $$
-\begin{align*}
+\begin{aligned}
 z_1z_2 &= \left(\cos \theta + \mathrm{i}\sin \theta\right)\left(\cos \phi + \mathrm{i}\sin \phi\right) \\
 &= \left(\cos \theta \cos \phi - \sin \theta \sin \phi\right) + \mathrm{i}\left(\cos \theta \sin \phi + \sin \theta \cos \phi\right) \\
 &= \cos\left(\theta + \phi\right) + \mathrm{i} \sin\left(\theta + \phi\right)
-\end{align*}
+\end{aligned}
 $$
 
 ## 3D 空间中的旋转
@@ -365,10 +365,10 @@ $$
 因为 $\mathbf{v} = \mathbf{v}_{\parallel} + \mathbf{v}_{\perp}$，那么：
 
 $$
-\begin{align*}
+\begin{aligned}
     \mathbf{v}_{\perp} &= \mathbf{v} - \mathbf{v}_{\parallel} \\
     &= \mathbf{v} - \left(\mathbf{u} \cdot \mathbf{v}\right) \mathbf{u}
-\end{align*}
+\end{aligned}
 $$
 
 接下来只需分别讨论 $\mathbf{v}_{\parallel}$ 和 $\mathbf{v}_{\perp}$ 的旋转即可。
@@ -392,20 +392,20 @@ $\mathbf{v}_{\perp}$ 正交于 $\mathbf{u}$，所以这个旋转实际上在一�
 实际上向量 $\mathbf{w}$ 是向量 $\mathbf{v}_{\perp}$ 逆时针旋转 $\pi / 2$ 之后得到的结果。可以发现：
 
 $$
-\begin{align*}
+\begin{aligned}
     \left\|\mathbf{w}\right\| &= \left\|\mathbf{u} \times \mathbf{v}_{\perp}\right\| \\
     &= \left\|\mathbf{u}\right\| \left\|\mathbf{v}_{\perp}\right\| \sin \frac{\pi}{2} \\
     &= \left\|\mathbf{v}_{\perp}\right\|
-\end{align*}
+\end{aligned}
 $$
 
 也就是说，$\left\|\mathbf{w}\right\| = \left\|\mathbf{v}_{\perp}\right\|$，即 $\mathbf{w}$ 也在圆上。所以：
 
 $$
-\begin{align*}
+\begin{aligned}
     \mathbf{v}_{\perp}' &= \mathbf{v}_{\perp} \cos \theta + \mathbf{w} \sin \theta \\
     &= \mathbf{v}_{\perp} \cos \theta + \left(\mathbf{u} \times \mathbf{v}_{\perp}\right) \sin \theta
-\end{align*}
+\end{aligned}
 $$
 
 ### $\mathbf{v}$ 的旋转
@@ -413,29 +413,29 @@ $$
 根据上面的讨论：
 
 $$
-\begin{align*}
+\begin{aligned}
     \mathbf{v}' &= \mathbf{v}_{\parallel}' + \mathbf{v}_{\perp}' \\
     &= \mathbf{v}_{\parallel} + \mathbf{v}_{\perp} \cos \theta + \left(\mathbf{u} \times \mathbf{v}_{\perp}\right) \sin \theta
-\end{align*}
+\end{aligned}
 $$
 
 叉乘具有结合律：
 
 $$
-\begin{align*}
+\begin{aligned}
     \mathbf{u} \times \mathbf{v}_{\perp} &= \mathbf{u} \times \left(\mathbf{v} - \mathbf{v}_{\parallel}\right) \\
     &= \mathbf{u} \times \mathbf{v} - \mathbf{u} \times \mathbf{v}_{\parallel} \\
     &= \mathbf{u} \times \mathbf{v}
-\end{align*}
+\end{aligned}
 $$
 
 最后，将 $\mathbf{v}_{\parallel} = (\mathbf{u} \cdot \mathbf{v})\mathbf{u}$ 和 $\mathbf{v}_{\perp} = \mathbf{v} - (\mathbf{u} \cdot \mathbf{v})\mathbf{u}$ 代入得：
 
 $$
-\begin{align*}
+\begin{aligned}
     \mathbf{v}' &= \left(\mathbf{u} \cdot \mathbf{v}\right)\mathbf{u} + \left(\mathbf{v} - \left(\mathbf{u} \cdot \mathbf{v}\right)\mathbf{u}\right) \cos \theta + \left(\mathbf{u} \times \mathbf{v}\right) \sin \theta \\
     &= \mathbf{v} \cos \theta + \left(1 - \cos \theta\right) \left(\mathbf{u} \cdot \mathbf{v}\right)\mathbf{u} + \left(\mathbf{u} \times \mathbf{v}\right) \sin \theta
-\end{align*}
+\end{aligned}
 $$
 
 即 3D 空间中任意一个向量 $\mathbf{v}$ 沿单位向量 $\mathbf{u}$ 旋转 $\theta$ 之后得到的 $\mathbf{v}'$ 为：
@@ -530,13 +530,13 @@ $$
 设 $q_1 = a + b\mathrm{i} + c\mathrm{j} + d\mathrm{k}$，$q_2 = e + f\mathrm{i} + g\mathrm{j} + h\mathrm{k}$，则：
 
 $$
-\begin{align*}
+\begin{aligned}
 q_1 q_2 &= \left(a + b\mathrm{i} + c\mathrm{j} + d\mathrm{k}\right)\left(e + f\mathrm{i} + g\mathrm{j} + h\mathrm{k}\right) \\
 &= ae + af\mathrm{i} + ag\mathrm{j} + ah\mathrm{k} + \\
 &\quad be\mathrm{i} + bf\mathrm{i}^2 + bg\mathrm{i}\mathrm{j} + bh\mathrm{i}\mathrm{k} + \\
 &\quad ce\mathrm{j} + cf\mathrm{j}\mathrm{i} + cg\mathrm{j}^2 + ch\mathrm{j}\mathrm{k} + \\
 &\quad de\mathrm{k} + df\mathrm{k}\mathrm{i} + dg\mathrm{k}\mathrm{j} + dh\mathrm{k}^2
-\end{align*}
+\end{aligned}
 $$
 
 根据以下表格对上述公式进行简化：
@@ -555,12 +555,12 @@ $$
 化简后得：
 
 $$
-\begin{align*}
+\begin{aligned}
 q_1 q_2 &= \left(ae - bf - cg - dh\right) + \\
 &\quad \left(be + af + ch - dg\right)\mathrm{i} + \\
 &\quad \left(ce + dg + ag - bh\right)\mathrm{j} + \\
 &\quad \left(de + bh + bg + ah\right)\mathrm{k}
-\end{align*}
+\end{aligned}
 $$
 
 #### 四元数乘法的矩阵形式
@@ -604,25 +604,25 @@ $$
 前面已经得到：
 
 $$
-\begin{align*}
+\begin{aligned}
 q_1 q_2 &= \left(ae - bf - cg - dh\right) + \\
 &\quad \left(be + af + ch - dg\right)\mathrm{i} + \\
 &\quad \left(ce + dg + ag - bh\right)\mathrm{j} + \\
 &\quad \left(de + bh + bg + ah\right)\mathrm{k}
-\end{align*}
+\end{aligned}
 $$
 
 我们都知道，如果 $\mathbf{v} = \left[b, c, d\right]^{\mathrm{T}}$，$\mathbf{u} = \left[f, g, h\right]^{\mathrm{T}}$，则：
 
 $$
-\begin{align*}
+\begin{aligned}
 \mathbf{v} \cdot \mathbf{u} &= bf + cg + dh \\
 \mathbf{v} \times \mathbf{u} &= \begin{bmatrix}
 \mathrm{i} & \mathrm{j} & \mathrm{k} \\
 b & c & d \\
 f & g & h
 \end{bmatrix}
-\end{align*}
+\end{aligned}
 $$
 
 所以：
@@ -666,30 +666,30 @@ $$
 设 $q = \left[s, \mathbf{v}\right]$，则 $q^{\star} = \left[s, -\mathbf{v}\right]$，那么：
 
 $$
-\begin{align*}
+\begin{aligned}
 qq^{\star} &= [s, \mathbf{v}]\left[s, -\mathbf{v}\right] \\
  &= \left[s^2 + \mathbf{v} \cdot \mathbf{v}, 0\right]
-\end{align*}
+\end{aligned}
 $$
 
 且：
 
 $$
-\begin{align*}
+\begin{aligned}
 q^{\star}q &= \left[s, -\mathbf{v}\right][s, \mathbf{v}] \\
  &= \left[s^2 + \mathbf{v} \cdot \mathbf{v}, 0\right]
-\end{align*}
+\end{aligned}
 $$
 
 那么：
 
 $$
-\begin{align*}
+\begin{aligned}
 qq^{-1} &= 1 \\
 q^{\star}qq^{-1} &= q^{\star} \\
 \left\|q\right\|^2 q^{-1} &= q^{\star} \\
 q^{-1} &= \frac{q^{\star}}{\left\|q\right\|^2}
-\end{align*}
+\end{aligned}
 $$
 
 这样就求得了四元数的逆。
@@ -707,7 +707,7 @@ $$
 我们可以将这些向量定义为纯四元数：
 
 $$
-\begin{align*}
+\begin{aligned}
 v &= \left[0, \mathbf{v}\right] \\
 v_{\parallel} &= \left[0, \mathbf{v}_{\parallel}\right] \\
 v_{\perp} &= \left[0, \mathbf{v}_{\perp}\right] \\
@@ -715,16 +715,16 @@ v' &= \left[0, \mathbf{v}'\right] \\
 v'_{\parallel} &= [0, \mathbf{v}'_{\parallel}] \\
 v'_{\perp} &= [0, \mathbf{v}'_{\perp}] \\
 u &= \left[0, \mathbf{u}\right]
-\end{align*}
+\end{aligned}
 $$
 
 那么有：
 
 $$
-\begin{align*}
+\begin{aligned}
 v &= v_{\parallel} + v_{\perp} \\
 v' &= v'_{\parallel} + v'_{\perp}
-\end{align*}
+\end{aligned}
 $$
 
 下面分别讨论 $v_{\parallel}$ 和 $v_{\perp}$.
@@ -750,11 +750,11 @@ $$
 前面已经得到，对于纯四元数 $v = \left[0, \mathbf{v}\right]$ 和 $u = \left[0, \mathbf{u}\right]$，有：$vu = [-\mathbf{v} \cdot \mathbf{u}, \mathbf{v} \times \mathbf{u}]$. 那么：
 
 $$
-\begin{align*}
+\begin{aligned}
 uv_{\perp} &= [-\mathbf{u} \cdot \mathbf{v}_{\perp}, \mathbf{u} \times \mathbf{v}_{\perp}] \\
 &= [0, \mathbf{u} \times \mathbf{v}_{\perp}] \\
 &= \mathbf{u} \times \mathbf{v}_{\perp}
-\end{align*}
+\end{aligned}
 $$
 
 注意：$uv_{\perp}$ 也是一个纯四元数。
@@ -762,10 +762,10 @@ $$
 那么我们就可以得到：
 
 $$
-\begin{align*}
+\begin{aligned}
 v'_{\perp} &= v_{\perp} \cos \theta + uv_{\perp} \sin \theta \\
 &= \left(\cos \theta + u \sin \theta\right)v_{\perp}
-\end{align*}
+\end{aligned}
 $$
 
 我们可以将 $\cos \theta + u \sin \theta$ 看作为为一个四元数。令 $q = \cos \theta + u \sin \theta$，则：
@@ -777,11 +777,11 @@ $$
 对 $q$ 稍微变形：
 
 $$
-\begin{align*}
+\begin{aligned}
 q &= \cos \theta + u \sin \theta \\
 &= \left[\cos \theta, 0\right] + \left[0, \mathbf{u} \sin \theta\right] \\
 &= \left[\cos \theta, \mathbf{u} \sin \theta\right]
-\end{align*}
+\end{aligned}
 $$
 
 也就是说，如果 $\mathbf{u} = \begin{bmatrix}u_x, u_y, u_z \end{bmatrix}^{\mathrm{T}}$，旋转角为 $\theta$，那么完成这一旋转所需的四元数 $q$ 为：
@@ -807,10 +807,10 @@ $$
 #### $v$ 的旋转
 
 $$
-\begin{align*}
+\begin{aligned}
 v' &= v'_{\parallel} + v'_{\perp} \\
 &= v_{\parallel} + qv_{\perp}
-\end{align*}
+\end{aligned}
 $$
 
 其中 $q = \left[\cos \theta, \mathbf{u} \sin \theta\right]$.
@@ -826,23 +826,23 @@ $$
 证明：
 
 $$
-\begin{align*}
+\begin{aligned}
 q^2 &= \left[\cos \theta, \mathbf{u} \sin \theta\right] \left[\cos \theta, \mathbf{u} \sin \theta\right] \\
 &= \left[\cos^2 \theta - \left(\mathbf{u} \sin \theta\right) \cdot \left(\mathbf{u} \sin \theta\right), \left(\cos \theta \sin \theta + \sin \theta \cos \theta\right) \mathbf{u} + \left(\sin \theta \mathbf{u}\right) \times \left(\sin \theta \mathbf{u}\right)\right] \\
 &= \left[\cos^2 \theta - \left\|\mathbf{u}\right\|^2 \sin^2 \theta, 2 \mathbf{u} \sin \theta \cos \theta + \mathbf{0}\right] \\
 &= \left[\cos^2 \theta - \sin^2 \theta, 2 \mathbf{u} \sin \theta \cos \theta\right] \\
 &= \left[\cos 2\theta, \mathbf{u} \sin 2\theta\right]
-\end{align*}
+\end{aligned}
 $$
 
 接下来利用上面的引理，我们可以对 $v'$ 进行简化，先令 $p = \left[\cos \frac{\theta}{2}, \mathbf{u} \sin \frac{\theta}{2}\right]$，显然 $q = p^2$ 且 $\left\|p\right\| = 1$，即 $p^{-1} = p^{\star}$ 那么：
 
 $$
-\begin{align*}
+\begin{aligned}
 v' &= v_{\parallel} + qv_{\perp} \\
 &= pp^{-1}v_{\parallel} + ppv_{\perp} \\
 &= pp^{\star}v_{\parallel} + ppv_{\perp}
-\end{align*}
+\end{aligned}
 $$
 
 引理 2：对于平行于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\parallel}$，其四元数为：$v_{\parallel} = \left[0, \mathbf{v}_{\parallel}\right]$，且 $\left\|\mathbf{u}\right\| = 1$。设 $q = \left[\alpha, \beta \mathbf{u}\right]$，那么：$qv_{\parallel} = v_{\parallel}q$.
@@ -852,12 +852,12 @@ $$
 现在，我们就能对之前的公式做出最后的变形了：
 
 $$
-\begin{align*}
+\begin{aligned}
 v' &= pp^{\star} v_{\parallel} + pp v_{\perp} \\
 &= p v_{\parallel} p^{\star} + p v_{\perp} p^{\star} \\
 &= p\left(v_{\parallel} + v_{\perp}\right) p^{\star} \\
 &= pvp^{\star}
-\end{align*}
+\end{aligned}
 $$
 
 到这里终于导出了四元数与 3D 旋转的关系，即：
@@ -879,10 +879,10 @@ $$
 如果有一个单位四元数 $q = \left[s, \mathbf{v}\right]$，我们想获取它对应的旋转角度和旋转轴，可以直接得到：
 
 $$
-\begin{align*}
+\begin{aligned}
 \frac{\theta}{2} &= \arccos s \\
 \mathbf{u} &= \frac{\mathbf{v}}{\sin \frac{\theta}{2}} = \frac{\mathbf{v}}{\sqrt{1 - s^2}}
-\end{align*}
+\end{aligned}
 $$
 
 ### 3D 旋转的矩阵形式

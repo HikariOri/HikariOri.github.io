@@ -221,7 +221,9 @@ Alpha 混合用于实现半透明效果。场景中既有不透明物体又有�
 
 $$
 p_{clip} = PVMp_{local}
+$$
 
+$$
 p_{ndc} = \frac{p_{clip}.xyz}{p_{clip}.w}
 $$
 

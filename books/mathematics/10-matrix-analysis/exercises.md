@@ -13,7 +13,6 @@ title: "矩阵分析综合习题与参考答案"
 
 ::: exercise {#ex-ma-1 title="矩阵基本运算"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
@@ -25,7 +24,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-2 title="迹与行列式"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -40,7 +38,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-3 title="矩阵秩与参数"}
 设
-  
 
 $$
 \mathbf{A}\left(t\right) = \begin{bmatrix}
@@ -55,7 +52,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-4 title="分块矩阵运算"}
 设
-  
 
 $$
 \mathbf{M} = \begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{0} & \mathbf{D} \end{bmatrix},
@@ -66,7 +62,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-5 title="矩阵迹恒等式"}
 对维数相容的矩阵证明：
-  
 
 $$
 \tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right), \qquad
@@ -79,7 +74,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-6 title="秩不等式"}
 对维数相容的矩阵，证明：
-  
 
 $$
 \rank\left(\mathbf{A}\mathbf{B}\right) \leq \min\left\{\rank\left(\mathbf{A}\right), \rank\left(\mathbf{B}\right)\right\}, \qquad
@@ -87,7 +81,6 @@ $$
 $$ {numbered=false}
 
   进一步证明：
-  
 
 $$
 \left\lvert \rank\left(\mathbf{A}\right) - \rank\left(\mathbf{B}\right) \right\rvert \leq \rank\left(\mathbf{A} + \mathbf{B}\right).
@@ -96,7 +89,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-7 title="Sylvester 秩不等式"}
 设 $\mathbf{A} \in \RR^{m \times n}$，$\mathbf{B} \in \RR^{n \times p}$。利用线性映射、零空间及秩–零度定理证明：
-  
 
 $$
 \rank\left(\mathbf{A}\mathbf{B}\right) \geq \rank\left(\mathbf{A}\right) + \rank\left(\mathbf{B}\right) - n,
@@ -107,7 +99,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-8 title="矩阵等价、相似与合同"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & -2 \end{bmatrix}, \qquad
@@ -122,7 +113,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-9 title="特殊矩阵分类"}
 判断下列矩阵分别属于哪些特殊矩阵类别（考虑对称、Hermitian、正交、酉、正规、幂等、幂零与正定等性质）：
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 2 & 3 \end{bmatrix}, \quad
@@ -135,7 +125,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-10 title="对称与反对称分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -150,7 +139,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-11 title="四个基本子空间"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -169,7 +157,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-13 title="子空间投影"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -198,7 +185,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-17 title="特征值与特征向量"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}.
@@ -209,7 +195,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-18 title="对称矩阵谱分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -224,7 +209,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-19 title="矩阵谱半径"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0.8 & 4 \\ 0 & 0.5 \end{bmatrix}.
@@ -235,7 +219,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-20 title="Rayleigh 商"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}, \qquad
@@ -247,7 +230,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-21 title="Gershgorin 圆盘定理"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -262,7 +244,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-22 title="Courant–Fischer 定理"}
 设 $\mathbf{A}$ 为 $n$ 阶实对称矩阵，其特征值降序排列为 $\lambda_1 \geq \cdots \geq \lambda_n$。证明
-  
 
 $$
 \lambda_k = \max_{\dim S = k} \min_{\substack{\mathbf{x} \in S \\ \left\lVert \mathbf{x} \right\rVert_2 = 1}} \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x},
@@ -273,7 +254,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-23 title="广义特征值问题"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}, \qquad
@@ -285,7 +265,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-24 title="非正规矩阵的谱与瞬态增长"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} -1 & 100 \\ 0 & -2 \end{bmatrix}.
@@ -298,7 +277,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-25 title="代数重数与几何重数"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -313,7 +291,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-26 title="Jordan 标准形"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -328,7 +305,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-27 title="Jordan 块的矩阵幂"}
 设
-  
 
 $$
 \mathbf{J} = \begin{bmatrix}
@@ -343,7 +319,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-28 title="Cayley–Hamilton 定理"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}.
@@ -358,7 +333,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-30 title="利用零空间维数恢复 Jordan 结构"}
 设 $\mathbf{A} \in \CC^{6 \times 6}$ 只有一个特征值 $\lambda = 2$，且
-  
 
 $$
 \dim\ker\left(\mathbf{A} - 2\mathbf{I}\right) = 3, \qquad
@@ -381,7 +355,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-33 title="LU 分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -396,7 +369,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-34 title="带主元的 LU 分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -411,7 +383,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-35 title="QR 分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -426,7 +397,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-36 title="Householder 反射"}
 设 $\mathbf{x} = \left(3, 4\right)^{\mathsf{T}}$。构造 Householder 矩阵
-  
 
 $$
 \mathbf{H} = \mathbf{I} - 2\frac{\mathbf{v}\mathbf{v}^{\mathsf{T}}}{\mathbf{v}^{\mathsf{T}}\mathbf{v}},
@@ -437,7 +407,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-37 title="Cholesky 分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -452,7 +421,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-38 title="LDLT 分解与惯性指数"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -467,7 +435,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-39 title="Schur 分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & -2 \\ 2 & 1 \end{bmatrix}.
@@ -478,7 +445,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-40 title="极分解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}.
@@ -491,7 +457,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-41 title="奇异值分解计算"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 0 \\ 4 & 0 \end{bmatrix}.
@@ -502,7 +467,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-42 title="矩形矩阵 SVD"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -517,7 +481,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-43 title="Moore–Penrose 伪逆"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}.
@@ -528,7 +491,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-44 title="欠定方程组的最小范数解"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}, \qquad
@@ -544,7 +506,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-46 title="Eckart–Young–Mirsky 定理"}
 设 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$，证明截断奇异值分解 $\mathbf{A}_k = \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$ 满足
-  
 
 $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 = \sigma_{k+1}, \qquad
@@ -566,7 +527,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-49 title="计算矩阵范数"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & -2 \\ 3 & 4 \end{bmatrix},
@@ -577,7 +537,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-50 title="诱导范数的性质"}
 从算子诱导范数定义 $\left\lVert \mathbf{A} \right\rVert = \sup_{\mathbf{x} \neq \mathbf{0}} \left\lVert \mathbf{A}\mathbf{x} \right\rVert / \left\lVert \mathbf{x} \right\rVert$ 出发，证明：
-  
 
 $$
 \left\lVert \mathbf{A}\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{x} \right\rVert, \qquad
@@ -588,7 +547,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-51 title="Frobenius 范数"}
 证明 $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2 = \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) = \sum_i \sigma_i^2$，进一步证明
-  
 
 $$
 \left\lVert \mathbf{A} \right\rVert_2 \leq \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \leq \sqrt{\rank\left(\mathbf{A}\right)}\,\left\lVert \mathbf{A} \right\rVert_2,
@@ -603,7 +561,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-53 title="病态线性系统"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 1.0001 \end{bmatrix}, \qquad
@@ -615,7 +572,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-54 title="谱半径不等于谱范数"}
 设
-  
 
 $$
 \mathbf{A}_M = \begin{bmatrix} 0 & M \\ 0 & 0 \end{bmatrix}.
@@ -630,7 +586,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-56 title="距离奇异矩阵集合的距离"}
 设 $\mathbf{A} \in \RR^{n \times n}$ 可逆，证明：
-  
 
 $$
 \min_{\det\left(\mathbf{A} + \mathbf{E}\right) = 0} \left\lVert \mathbf{E} \right\rVert_2 = \sigma_{\min}\left(\mathbf{A}\right), \qquad
@@ -644,7 +599,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-57 title="二次型分类"}
 分别利用特征值判据与顺序主子式判据，判断下列矩阵属于正定、半正定、负定、半负定还是不定矩阵：
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}, \quad
@@ -657,7 +611,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-58 title="含参数矩阵的正定性"}
 设
-  
 
 $$
 \mathbf{A}\left(t\right) = \begin{bmatrix} 2 & t \\ t & 3 \end{bmatrix}.
@@ -668,7 +621,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-59 title="三阶参数矩阵"}
 设
-  
 
 $$
 \mathbf{A}\left(t\right) = \begin{bmatrix}
@@ -683,7 +635,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-60 title="Gram 矩阵理论"}
 证明任意复矩阵 $\mathbf{X}$ 满足 $\mathbf{X}^{\mathrm{H}}\mathbf{X} \succeq \mathbf{0}$，并进一步证明：
-  
 
 $$
 \ker\left(\mathbf{X}^{\mathrm{H}}\mathbf{X}\right) = \ker\left(\mathbf{X}\right), \qquad
@@ -699,7 +650,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-62 title="Schur 补计算"}
 设
-  
 
 $$
 \mathbf{M}\left(t\right) = \begin{bmatrix}
@@ -715,14 +665,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-63 title="Schur 补定理证明"}
 设 Hermitian 分块矩阵
-  
 
 $$
 \mathbf{M} = \begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{B}^{\mathrm{H}} & \mathbf{D} \end{bmatrix}, \qquad \mathbf{A} \succ \mathbf{0}.
 $$ {numbered=false}
 
   通过分块合同变换或配方法证明 $\mathbf{M} \succeq \mathbf{0} \iff \mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B} \succeq \mathbf{0}$，并进一步证明惯性指数可加性：
-  
 
 $$
 \operatorname{In}\left(\mathbf{M}\right) = \operatorname{In}\left(\mathbf{A}\right) + \operatorname{In}\left(\mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B}\right),
@@ -733,7 +681,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-64 title="最近半正定矩阵问题"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix},
@@ -750,7 +697,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-66 title="Weyl 特征值不等式"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}, \qquad
@@ -762,7 +708,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-67 title="特征值交错定理"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -777,7 +722,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-68 title="Hadamard 不等式"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -792,7 +736,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-69 title="主序关系"}
 判断下列向量之间是否存在主序（Majorization）关系：
-  
 
 $$
 \mathbf{x} = \left(3, 3, 3, 3\right)^{\mathsf{T}}, \quad
@@ -806,7 +749,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-70 title="von Neumann 迹不等式"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -818,7 +760,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-71 title="算子单调性反例"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
@@ -830,7 +771,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-72 title="矩阵凹性与 Golden–Thompson 不等式"}
 (1) 证明 $f\left(\mathbf{A}\right) = -\log\det\left(\mathbf{A}\right)$ 在正定矩阵锥上是凸函数；(2) 利用 Loewner–Heinz 不等式说明平方根函数的算子单调性；(3) 对
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \qquad
@@ -848,7 +788,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-74 title="幂零矩阵的指数"}
 设
-  
 
 $$
 \mathbf{N} = \begin{bmatrix}
@@ -863,7 +802,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-75 title="Jordan 块矩阵指数"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -878,7 +816,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-76 title="旋转矩阵与矩阵指数"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & -\omega \\ \omega & 0 \end{bmatrix}.
@@ -889,7 +826,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-77 title="矩阵平方根与对数"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}.
@@ -900,7 +836,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-78 title="Neumann 级数与矩阵对数"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0.2 & 0.1 \\ 0 & 0.3 \end{bmatrix}.
@@ -911,7 +846,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-79 title="矩阵指数的非交换性"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \qquad
@@ -923,21 +857,18 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-80 title="预解式与解析函数演算"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}.
 $$ {numbered=false}
 
   (1) 求预解式 $\mathbf{R}\left(z; \mathbf{A}\right) = \left(z\mathbf{I} - \mathbf{A}\right)^{-1}$；(2) 确定预解式的极点及其阶数；(3) 使用 Cauchy 积分公式
-  
 
 $$
 f\left(\mathbf{A}\right) = \frac{1}{2\pi\mathrm{i}} \oint_\Gamma f\left(z\right)\left(z\mathbf{I} - \mathbf{A}\right)^{-1}\dif z
 $$ {numbered=false}
 
   （其中 $\Gamma$ 围绕特征值 $1$ 且 $f$ 在相关区域解析），证明
-  
 
 $$
 f\left(\mathbf{A}\right) = \begin{bmatrix} f\left(1\right) & f'\left(1\right) \\ 0 & f\left(1\right) \end{bmatrix};
@@ -950,7 +881,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-81 title="基础矩阵梯度"}
 假设所有矩阵维数相容且 $\mathbf{A}, \mathbf{B}$ 为常数矩阵，利用微分法与迹技巧分别计算下列函数对 $\mathbf{X}$ 的梯度：
-  
 
 $$
 f_1\left(\mathbf{X}\right) = \tr\left(\mathbf{A}\mathbf{X}\right), \quad
@@ -963,7 +893,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-82 title="二次型梯度与 Hessian"}
 设 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} - \mathbf{b}^{\mathsf{T}}\mathbf{x} + c$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}, \qquad
@@ -979,14 +908,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-84 title="逆矩阵与行列式求导"}
 设
-  
 
 $$
 \mathbf{A}\left(t\right) = \begin{bmatrix} t + 2 & 1 \\ 1 & t + 3 \end{bmatrix}, \qquad t > 0.
 $$ {numbered=false}
 
   分别用直接计算与矩阵微分公式两种方法计算：
-  
 
 $$
 \frac{\mathrm{d} }{\mathrm{d} t}\mathbf{A}^{-1}\left(t\right), \qquad
@@ -1002,7 +929,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-86 title="Fréchet 导数"}
 求下列矩阵函数在方向 $\mathbf{E}$ 上的 Fréchet 导数：$F_1\left(\mathbf{A}\right) = \mathbf{A}^2$，$F_2\left(\mathbf{A}\right) = \mathbf{A}^3$，$F_3\left(\mathbf{A}\right) = \mathbf{A}^{-1}$，$F_4\left(\mathbf{A}\right) = \mathbf{A}^k$。进一步证明
-  
 
 $$
 L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j},
@@ -1013,7 +939,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-87 title="特征值与特征向量微分"}
 设
-  
 
 $$
 \mathbf{A}\left(t\right) = \begin{bmatrix} 2 & t \\ t & 1 \end{bmatrix}.
@@ -1024,7 +949,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-88 title="矩阵指数的 Fréchet 导数"}
 证明矩阵指数的 Fréchet 导数积分表示与分块矩阵恒等式：
-  
 
 $$
 D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \int_0^1 \mathrm{e}^{\left(1 - s\right)\mathbf{A}}\mathbf{E}\mathrm{e}^{s\mathbf{A}}\dif s, \qquad
@@ -1039,7 +963,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-89 title="逆矩阵的一阶扰动"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
@@ -1051,7 +974,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-90 title="Sherman–Morrison 公式"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}, \qquad
@@ -1064,7 +986,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-91 title="Woodbury 矩阵恒等式"}
 设 $\mathbf{A}, \mathbf{C}$ 可逆且相关逆矩阵存在。通过直接乘法或分块矩阵求逆证明：
-  
 
 $$
 \left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)^{-1}
@@ -1076,7 +997,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-92 title="线性方程组误差传播"}
 设 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 与 $\left(\mathbf{A} + \Delta\mathbf{A}\right)\left(\mathbf{x} + \Delta\mathbf{x}\right) = \mathbf{b} + \Delta\mathbf{b}$。在 $\left\lVert \mathbf{A}^{-1}\Delta\mathbf{A} \right\rVert < 1$ 时推导：
-  
 
 $$
 \left\lVert \Delta\mathbf{x} \right\rVert \leq \frac{\left\lVert \mathbf{A}^{-1} \right\rVert}{1 - \left\lVert \mathbf{A}^{-1}\Delta\mathbf{A} \right\rVert}\left(\left\lVert \Delta\mathbf{b} \right\rVert + \left\lVert \Delta\mathbf{A} \right\rVert\left\lVert \mathbf{x} \right\rVert\right),
@@ -1087,7 +1007,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-93 title="Bauer–Fike 定理"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 100 \\ 0 & 2 \end{bmatrix}, \qquad
@@ -1099,7 +1018,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-94 title="Davis–Kahan 特征向量扰动"}
 考虑
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 + \delta & 0 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -1111,7 +1029,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-95 title="Jordan 块的谱敏感性"}
 设
-  
 
 $$
 \mathbf{J} = \begin{bmatrix}
@@ -1131,7 +1048,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-96 title="伪谱数值实验"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} -1 & 20 \\ 0 & -2 \end{bmatrix}, \qquad
@@ -1145,7 +1061,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-97 title="Hadamard 积与 Kronecker 积"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
@@ -1157,7 +1072,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-98 title="Kronecker 积的谱"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
@@ -1169,14 +1083,11 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-99 title="Kronecker 积恒等式"}
 对维数相容的矩阵证明：
-  
 
 $$
 \left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{C} \otimes \mathbf{D}\right) = \left(\mathbf{A}\mathbf{C}\right) \otimes \left(\mathbf{B}\mathbf{D}\right), \qquad
     \left(\mathbf{A} \otimes \mathbf{B}\right)^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}} \otimes \mathbf{B}^{\mathrm{H}},
 $$ {numbered=false}
-
-  
 
 $$
 \rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right), \qquad
@@ -1186,7 +1097,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-100 title="矩阵向量化"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -1199,7 +1109,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-101 title="Kronecker 和"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} -1 & 1 \\ 0 & -2 \end{bmatrix}, \qquad
@@ -1215,7 +1124,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-103 title="Khatri–Rao 积"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
@@ -1227,7 +1135,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-104 title="二维 Poisson 方程矩阵构造"}
 设一维离散矩阵
-  
 
 $$
 \mathbf{T} = \begin{bmatrix}
@@ -1244,7 +1151,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-105 title="Sylvester 方程求解"}
 求解矩阵方程 $\mathbf{A}\mathbf{X} + \mathbf{X}\mathbf{B} = \mathbf{C}$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}, \qquad
@@ -1263,7 +1169,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-108 title="非对角 Lyapunov 方程"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} -1 & 2 \\ 0 & -3 \end{bmatrix}.
@@ -1282,7 +1187,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-111 title="可控性与可观性"}
 设状态空间模型 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}u$，$y = \mathbf{C}\mathbf{x}$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}, \qquad
@@ -1295,7 +1199,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-112 title="线性矩阵不等式与半正定规划"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} -1 & 3 \\ 0 & -2 \end{bmatrix},
@@ -1308,7 +1211,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-113 title="非负矩阵的主特征值"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}.
@@ -1319,7 +1221,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-114 title="随机转移矩阵"}
 设 Markov 链的转移矩阵为
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.8 & 0.2 \\ 0.3 & 0.7 \end{bmatrix}.
@@ -1330,7 +1231,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-115 title="三状态 Markov 链"}
 设行随机矩阵与初始行概率分布分别为
-  
 
 $$
 \mathbf{P} = \begin{bmatrix}
@@ -1346,7 +1246,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-116 title="周期性与矩阵幂"}
 考虑转移矩阵
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.
@@ -1357,14 +1256,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-117 title="Perron 谱半径界"}
 设非负方阵 $\mathbf{A} \geq \mathbf{0}$，证明行和谱半径界：
-  
 
 $$
 \min_i \sum_j a_{ij} \leq \rho\left(\mathbf{A}\right) \leq \max_i \sum_j a_{ij}.
 $$ {numbered=false}
 
   进一步证明 Collatz–Wielandt 估计：对任意严格正向量 $\mathbf{x} > \mathbf{0}$，有
-  
 
 $$
 \min_i \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i} \leq \rho\left(\mathbf{A}\right) \leq \max_i \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i},
@@ -1375,7 +1272,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-118 title="M 矩阵"}
 设
-  
 
 $$
 \mathbf{B} = \begin{bmatrix} 1 & 1 \\ 2 & 1 \end{bmatrix}, \qquad
@@ -1391,7 +1287,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-120 title="Leontief 投入产出模型"}
 设经济系统的投入系数矩阵与最终需求分别为
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -1409,7 +1304,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-121 title="前向误差与后向误差"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 1.001 \end{bmatrix}, \qquad
@@ -1421,7 +1315,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-122 title="Jacobi 与 Gauss–Seidel 迭代"}
 求解线性方程组
-  
 
 $$
 \begin{bmatrix}
@@ -1437,7 +1330,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-123 title="幂迭代"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix},
@@ -1448,7 +1340,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-124 title="反幂迭代与位移"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -1463,7 +1354,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-125 title="共轭梯度法"}
 求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix}, \qquad
@@ -1493,7 +1383,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-130 title="循环矩阵与 Fourier 分解"}
 设
-  
 
 $$
 \mathbf{C} = \begin{bmatrix}
@@ -1512,7 +1401,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-132 title="三对角矩阵谱理论"}
 设 $n$ 阶三对角矩阵
-  
 
 $$
 \mathbf{T}_n = \begin{bmatrix}
@@ -1570,7 +1458,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-143 title="矩阵集中不等式"}
 设 $\mathbf{X}_1, \dots, \mathbf{X}_n \in \CC^{d \times d}$ 为独立的零均值 Hermitian 随机矩阵，几乎必然满足 $\left\lVert \mathbf{X}_i \right\rVert_2 \leq R$。定义 $\mathbf{S}_n = \sum_{i=1}^{n} \mathbf{X}_i$ 与 $v = \left\lVert \sum_{i=1}^{n} \EE\left[\mathbf{X}_i^2\right] \right\rVert_2$。(1) 求 $\EE\left[\mathbf{S}_n\right]$；(2) 推导 $\EE\left[\left\lVert \mathbf{S}_n \right\rVert_{\mathrm{F}}^2\right]$；(3) 用 Markov 不等式构造谱范数的概率上界；(4) 应用矩阵 Bernstein 不等式
-  
 
 $$
 \PP\left(\left\lVert \mathbf{S}_n \right\rVert_2 \geq t\right) \leq 2d \exp\left(-\frac{t^2 / 2}{v + Rt / 3}\right);
@@ -1591,7 +1478,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-146 title="SPD 流形测地线"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
@@ -1607,7 +1493,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-148 title="Grassmann 流形与主角"}
 设两个二维子空间分别由下列矩阵的列张成：
-  
 
 $$
 \mathbf{U} = \begin{bmatrix}
@@ -1630,7 +1515,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-149 title="矩阵李群 SO(3)"}
 设反对称矩阵
-  
 
 $$
 \boldsymbol{\Omega} = \begin{bmatrix}
@@ -1642,7 +1526,6 @@ $$
 $$ {numbered=false}
 
   (1) 证明 $\mathrm{e}^{t\boldsymbol{\Omega}} \in \mathrm{SO}\left(3\right)$；(2) 证明 $\boldsymbol{\Omega}^3 = -\left\lVert \boldsymbol{\omega} \right\rVert_2^2\boldsymbol{\Omega}$；(3) 由矩阵指数级数推导 Rodrigues 旋转公式
-  
 
 $$
 \mathrm{e}^{t\boldsymbol{\Omega}} = \mathbf{I} + \frac{\sin\left(t\left\lVert \boldsymbol{\omega} \right\rVert_2\right)}{\left\lVert \boldsymbol{\omega} \right\rVert_2}\boldsymbol{\Omega} + \frac{1 - \cos\left(t\left\lVert \boldsymbol{\omega} \right\rVert_2\right)}{\left\lVert \boldsymbol{\omega} \right\rVert_2^2}\boldsymbol{\Omega}^2
@@ -1653,7 +1536,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-150 title="李代数与交换子"}
 设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -1673,7 +1555,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-151 title="数值域与数值半径"}
 定义矩阵数值域 $W\left(\mathbf{A}\right) = \left\{\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} \mid \left\lVert \mathbf{x} \right\rVert_2 = 1\right\}$ 与数值半径 $w\left(\mathbf{A}\right) = \max_{\left\lVert \mathbf{x} \right\rVert_2 = 1} \left\lvert \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} \right\rvert$。设
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & 2 \\ 0 & 0 \end{bmatrix}.
@@ -1684,7 +1565,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-152 title="矩阵交换与非交换函数演算"}
 设 $\mathbf{A}, \mathbf{B}$ 为 Hermitian 矩阵。(1) 证明若 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$，则可同时利用标量函数演算计算 $f\left(\mathbf{A}\right), g\left(\mathbf{B}\right)$；(2) 证明在可交换条件下，$\mathbf{A} \succeq \mathbf{B} \succeq \mathbf{0}$ 可推出对任意 $p > 0$ 有 $\mathbf{A}^p \succeq \mathbf{B}^p$；(3) 说明为何非交换时该结论不能对任意 $p > 0$ 成立；(4) 利用积分表示
-  
 
 $$
 \log\mathbf{A} = \int_0^\infty \left(\frac{1}{1 + t}\mathbf{I} - \left(\mathbf{A} + t\mathbf{I}\right)^{-1}\right)\dif t
@@ -1697,7 +1577,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-153 title="PCA 与 SVD 降维"}
 给定四个二维样本点构成的数据矩阵
-  
 
 $$
 \mathbf{X} = \begin{bmatrix}
@@ -1713,7 +1592,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-154 title="金融数学与投资组合矩阵分析"}
 设三种资产的年化期望收益向量与协方差矩阵分别为
-  
 
 $$
 \boldsymbol{\mu} = \begin{bmatrix} 0.08 \\ 0.12 \\ 0.15 \end{bmatrix}, \qquad
@@ -1729,7 +1607,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-155 title="多元高斯分布与协方差估计"}
 设随机向量 $\mathbf{X} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，其中
-  
 
 $$
 \boldsymbol{\mu} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \qquad
@@ -1745,7 +1622,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-156 title="耦合振动系统与广义特征值"}
 考虑三自由度机械振动系统 $\mathbf{M}\ddot{\mathbf{x}} + \mathbf{K}\mathbf{x} = \mathbf{0}$，其中
-  
 
 $$
 \mathbf{M} = \begin{bmatrix}
@@ -1765,7 +1641,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-157 title="Kalman 滤波与矩阵递推"}
 考虑二维线性高斯状态空间模型 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k + \mathbf{w}_k$，$y_k = \mathbf{H}\mathbf{x}_k + v_k$，其中过程噪声与观测噪声独立零均值高斯分布，且
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}, \quad
@@ -1779,7 +1654,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-158 title="半正定规划与最近相关矩阵"}
 给定对称矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}
@@ -1798,7 +1672,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ma-160 title="矩阵分析综合计算研究项目"}
 生成 $n = 200$ 阶对称正定病态矩阵 $\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$，其中 $\mathbf{Q}$ 为随机正交矩阵，$\boldsymbol{\Lambda} = \diag\left(10^{-8i / 199}\right)_{i=0}^{199}$；令 $\mathbf{x}_{\mathrm{true}} = \mathbf{1}$，构造带噪右端项 $\mathbf{b} = \mathbf{A}\mathbf{x}_{\mathrm{true}} + \boldsymbol{\varepsilon}$（$\boldsymbol{\varepsilon}$ 为小幅高斯噪声）。依次完成以下六部分综合数值研究：
-  
+
 1. 谱与结构分析：计算特征值、奇异值、各类矩阵范数、条件数、数值秩与基于奇异值归一化熵的有效秩，绘制特征值衰减曲线；
 2. 矩阵分解：分别计算 LU、QR、Cholesky、SVD 与极分解，比较重建误差与运行时间；
 3. 线性系统求解：分别用显式求逆、LU、Cholesky、CG 与 PCG 求解，比较前向与后向误差并分析病态性影响；
@@ -1829,7 +1703,7 @@ $$
   \mathbf{A}^2 + 2\mathbf{A}\mathbf{B} + \mathbf{B}^2 = \begin{bmatrix} 15 & 15 \\ 27 & 49 \end{bmatrix},
 $$ {numbered=false}
 
-交换子 $\left[\mathbf{A}, \mathbf{B}\right] = \begin{bsmallmatrix} 3 & 5 \\ -3 & -3 \end{bsmallmatrix} \neq \mathbf{0}$。矩阵乘法对应线性变换的复合，操作次序不同通常导致不同的几何变换结果，故一般不可交换。
+交换子 $\left[\mathbf{A}, \mathbf{B}\right] = \left[\begin{smallmatrix} 3 & 5 \\ -3 & -3 \end{smallmatrix}\right] \neq \mathbf{0}$。矩阵乘法对应线性变换的复合，操作次序不同通常导致不同的几何变换结果，故一般不可交换。
 
 **@ref(ex-ma-2)**：$\tr\left(\mathbf{A}\right) = 9$，$\det\left(\mathbf{A}\right) = 12$，$\tr\left(\mathbf{A}^2\right) = 39$，$\det\left(\mathbf{A}^3\right) = 1728$，$\det\left(2\mathbf{A}\right) = 96$；逆矩阵为
 
@@ -1847,15 +1721,15 @@ $$
   \mathbf{M}^k = \begin{bmatrix} \mathbf{A}^k & \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{B}\mathbf{D}^{k-1-j} \\ \mathbf{0} & \mathbf{D}^k \end{bmatrix}.
 $$ {numbered=false}
 
-由分块分解 $\mathbf{M} = \begin{bsmallmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{0} & \mathbf{I} \end{bsmallmatrix}\begin{bsmallmatrix} \mathbf{I} & \mathbf{A}^{-1}\mathbf{B} \\ \mathbf{0} & \mathbf{D} \end{bsmallmatrix}$ 取行列式即证 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{D}\right)$。
+由分块分解 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A} & \mathbf{0} \\ \mathbf{0} & \mathbf{I} \end{smallmatrix}\right]\left[\begin{smallmatrix} \mathbf{I} & \mathbf{A}^{-1}\mathbf{B} \\ \mathbf{0} & \mathbf{D} \end{smallmatrix}\right]$ 取行列式即证 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{D}\right)$。
 
-**@ref(ex-ma-5)**：按定义交换求和次序即得 $\tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right)$，依次推出三矩阵循环不变性与相似不变性。反例：取 $\mathbf{A} = \begin{bsmallmatrix} 0 & 1 \\ 0 & 0 \end{bsmallmatrix},\; \mathbf{B} = \begin{bsmallmatrix} 0 & 0 \\ 1 & 0 \end{bsmallmatrix},\; \mathbf{C} = \begin{bsmallmatrix} 1 & 0 \\ 0 & 0 \end{bsmallmatrix}$，则 $\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right) = 1 \neq 0 = \tr\left(\mathbf{A}\mathbf{C}\mathbf{B}\right)$。若有限维 $n$ 阶方阵满足 $\mathbf{A}\mathbf{B} - \mathbf{B}\mathbf{A} = \mathbf{I}$，两端取迹得 $0 = n$，矛盾。
+**@ref(ex-ma-5)**：按定义交换求和次序即得 $\tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right)$，依次推出三矩阵循环不变性与相似不变性。反例：取 $\mathbf{A} = \left[\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right],\; \mathbf{B} = \left[\begin{smallmatrix} 0 & 0 \\ 1 & 0 \end{smallmatrix}\right],\; \mathbf{C} = \left[\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right]$，则 $\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right) = 1 \neq 0 = \tr\left(\mathbf{A}\mathbf{C}\mathbf{B}\right)$。若有限维 $n$ 阶方阵满足 $\mathbf{A}\mathbf{B} - \mathbf{B}\mathbf{A} = \mathbf{I}$，两端取迹得 $0 = n$，矛盾。
 
 **@ref(ex-ma-6)**：由 $\im\left(\mathbf{A}\mathbf{B}\right) \subseteq \im\left(\mathbf{A}\right)$ 及转置对偶即得 $\rank\left(\mathbf{A}\mathbf{B}\right) \leq \min\left\{\rank\left(\mathbf{A}\right), \rank\left(\mathbf{B}\right)\right\}$；由 $\im\left(\mathbf{A} + \mathbf{B}\right) \subseteq \im\left(\mathbf{A}\right) + \im\left(\mathbf{B}\right)$ 得次可加性；再将 $\mathbf{A} = \left(\mathbf{A} + \mathbf{B}\right) - \mathbf{B}$ 与 $\mathbf{B} = \left(\mathbf{A} + \mathbf{B}\right) - \mathbf{A}$ 代入次可加性立得下界。
 
 **@ref(ex-ma-7)**：将 $\mathbf{A}$ 限制在 $W = \im\left(\mathbf{B}\right)$ 上，由秩–零度定理得 $\rank\left(\mathbf{A}\mathbf{B}\right) = \rank\left(\mathbf{B}\right) - \dim\left(\im\left(\mathbf{B}\right) \cap \ker\left(\mathbf{A}\right)\right) \geq \rank\left(\mathbf{B}\right) - \dim\left(\ker\left(\mathbf{A}\right)\right) = \rank\left(\mathbf{A}\right) + \rank\left(\mathbf{B}\right) - n$。上界实例：取 $\mathbf{A} = \mathbf{B} = \mathbf{I}_2$；下界实例：取 $\mathbf{A} = \diag\left(1, 0\right)$，$\mathbf{B} = \diag\left(0, 1\right)$，得 $\rank\left(\mathbf{A}\mathbf{B}\right) = 0 = 1 + 1 - 2$。
 
-**@ref(ex-ma-8)**：$\mathbf{A}, \mathbf{B}$ 秩均为 $2$ 故等价；惯性指数均为 $\left(1, 1, 0\right)$ 故合同（取 $\mathbf{P} = \diag\left(\sqrt{2}, \sqrt{3 / 2}\right)$ 使 $\mathbf{P}^{\mathsf{T}}\mathbf{A}\mathbf{P} = \mathbf{B}$）；特征值不同故不相似。$\mathbf{A}, \mathbf{C}$ 通过置换矩阵 $\mathbf{Q} = \begin{bsmallmatrix} 0 & 1 \\ 1 & 0 \end{bsmallmatrix}$ 正交相似。不变量总结：等价保持秩；相似保持特征值、迹、行列式与 Jordan 结构；合同保持对称矩阵的惯性指数与秩。
+**@ref(ex-ma-8)**：$\mathbf{A}, \mathbf{B}$ 秩均为 $2$ 故等价；惯性指数均为 $\left(1, 1, 0\right)$ 故合同（取 $\mathbf{P} = \diag\left(\sqrt{2}, \sqrt{3 / 2}\right)$ 使 $\mathbf{P}^{\mathsf{T}}\mathbf{A}\mathbf{P} = \mathbf{B}$）；特征值不同故不相似。$\mathbf{A}, \mathbf{C}$ 通过置换矩阵 $\mathbf{Q} = \left[\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right]$ 正交相似。不变量总结：等价保持秩；相似保持特征值、迹、行列式与 Jordan 结构；合同保持对称矩阵的惯性指数与秩。
 
 ### 特殊矩阵与子空间解答
 
@@ -1872,7 +1746,7 @@ $$ {numbered=false}
 
 **@ref(ex-ma-11)**：$\rank\left(\mathbf{A}\right) = 2$。列空间基 $\left\{\left(1, 2, 1\right)^{\mathsf{T}}, \left(2, 4, 1\right)^{\mathsf{T}}\right\}$，行空间基 $\left\{\left(1, 2, 3\right)^{\mathsf{T}}, \left(1, 1, 1\right)^{\mathsf{T}}\right\}$，零空间基 $\left\{\left(1, -2, 1\right)^{\mathsf{T}}\right\}$，左零空间基 $\left\{\left(-2, 1, 0\right)^{\mathsf{T}}\right\}$；直接计算内积即验证 $\im\left(\mathbf{A}^{\mathsf{T}}\right) \perp \ker\left(\mathbf{A}\right)$ 且 $\im\left(\mathbf{A}\right) \perp \ker\left(\mathbf{A}^{\mathsf{T}}\right)$。
 
-**@ref(ex-ma-12)**：投影矩阵 $\mathbf{P} = \frac{1}{9}\begin{bsmallmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{bsmallmatrix}$；$\mathbf{P}\mathbf{x} = \left(1, 2, 2\right)^{\mathsf{T}}$，残差 $\mathbf{x} - \mathbf{P}\mathbf{x} = \left(2, -1, 0\right)^{\mathsf{T}}$；满足 $\mathbf{P}^2 = \mathbf{P}$ 与 $\mathbf{P}^{\mathsf{T}} = \mathbf{P}$；特征值为 $1, 0, 0$，秩为 $1$。
+**@ref(ex-ma-12)**：投影矩阵 $\mathbf{P} = \frac{1}{9}\left[\begin{smallmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{smallmatrix}\right]$；$\mathbf{P}\mathbf{x} = \left(1, 2, 2\right)^{\mathsf{T}}$，残差 $\mathbf{x} - \mathbf{P}\mathbf{x} = \left(2, -1, 0\right)^{\mathsf{T}}$；满足 $\mathbf{P}^2 = \mathbf{P}$ 与 $\mathbf{P}^{\mathsf{T}} = \mathbf{P}$；特征值为 $1, 0, 0$，秩为 $1$。
 
 **@ref(ex-ma-13)**：正交投影矩阵为
 
@@ -1896,9 +1770,9 @@ $$
 \mathbf{A}^{10} = \frac{1}{3}\begin{bmatrix} 2 \cdot 5^{10} + 2^{10} & 5^{10} - 2^{10} \\ 2 \cdot 5^{10} - 2^{11} & 5^{10} + 2^{11} \end{bmatrix}.
 $$ {numbered=false}
 
-**@ref(ex-ma-18)**：特征值为 $2 + \sqrt{2},\; 2,\; 2 - \sqrt{2}$；标准正交特征向量为 $\mathbf{q}_1 = \frac{1}{2}\left(1, \sqrt{2}, 1\right)^{\mathsf{T}}$，$\mathbf{q}_2 = \frac{1}{\sqrt{2}}\left(1, 0, -1\right)^{\mathsf{T}}$，$\mathbf{q}_3 = \frac{1}{2}\left(1, -\sqrt{2}, 1\right)^{\mathsf{T}}$，构成 $\mathbf{Q} = \begin{bmatrix} \mathbf{q}_1 & \mathbf{q}_2 & \mathbf{q}_3 \end{bmatrix}$ 与 $\boldsymbol{\Lambda} = \diag\left(2 + \sqrt{2}, 2, 2 - \sqrt{2}\right)$；逆矩阵为 $\mathbf{A}^{-1} = \frac{1}{4}\begin{bsmallmatrix} 3 & -2 & 1 \\ -2 & 4 & -2 \\ 1 & -2 & 3 \end{bsmallmatrix}$；$\mathbf{A}^{100} = \mathbf{Q}\boldsymbol{\Lambda}^{100}\mathbf{Q}^{\mathsf{T}}$。
+**@ref(ex-ma-18)**：特征值为 $2 + \sqrt{2},\; 2,\; 2 - \sqrt{2}$；标准正交特征向量为 $\mathbf{q}_1 = \frac{1}{2}\left(1, \sqrt{2}, 1\right)^{\mathsf{T}}$，$\mathbf{q}_2 = \frac{1}{\sqrt{2}}\left(1, 0, -1\right)^{\mathsf{T}}$，$\mathbf{q}_3 = \frac{1}{2}\left(1, -\sqrt{2}, 1\right)^{\mathsf{T}}$，构成 $\mathbf{Q} = \begin{bmatrix} \mathbf{q}_1 & \mathbf{q}_2 & \mathbf{q}_3 \end{bmatrix}$ 与 $\boldsymbol{\Lambda} = \diag\left(2 + \sqrt{2}, 2, 2 - \sqrt{2}\right)$；逆矩阵为 $\mathbf{A}^{-1} = \frac{1}{4}\left[\begin{smallmatrix} 3 & -2 & 1 \\ -2 & 4 & -2 \\ 1 & -2 & 3 \end{smallmatrix}\right]$；$\mathbf{A}^{100} = \mathbf{Q}\boldsymbol{\Lambda}^{100}\mathbf{Q}^{\mathsf{T}}$。
 
-**@ref(ex-ma-19)**：$\rho\left(\mathbf{A}\right) = 0.8$；$\mathbf{A}^k = \begin{bsmallmatrix} 0.8^k & \frac{40}{3}\left(0.8^k - 0.5^k\right) \\ 0 & 0.5^k \end{bsmallmatrix} \to \mathbf{0}$；$\left\lVert \mathbf{A} \right\rVert_\infty = 4.8 > 1$。算子范数反映单步最坏瞬态放大倍率，而长期渐近收敛性由谱半径 $\rho\left(\mathbf{A}\right) = \lim_{k \to \infty} \left\lVert \mathbf{A}^k \right\rVert^{1/k} < 1$ 决定。
+**@ref(ex-ma-19)**：$\rho\left(\mathbf{A}\right) = 0.8$；$\mathbf{A}^k = \left[\begin{smallmatrix} 0.8^k & \frac{40}{3}\left(0.8^k - 0.5^k\right) \\ 0 & 0.5^k \end{smallmatrix}\right] \to \mathbf{0}$；$\left\lVert \mathbf{A} \right\rVert_\infty = 4.8 > 1$。算子范数反映单步最坏瞬态放大倍率，而长期渐近收敛性由谱半径 $\rho\left(\mathbf{A}\right) = \lim_{k \to \infty} \left\lVert \mathbf{A}^k \right\rVert^{1/k} < 1$ 决定。
 
 **@ref(ex-ma-20)**：瑞利商最大值为 $6$（单位向量 $\pm\frac{1}{\sqrt{5}}\left(2, 1\right)^{\mathsf{T}}$），最小值为 $1$（单位向量 $\pm\frac{1}{\sqrt{5}}\left(1, -2\right)^{\mathsf{T}}$）；$R_{\mathbf{A}}\left(\theta\right) = \frac{7}{2} + \frac{3}{2}\cos\left(2\theta\right) + 2\sin\left(2\theta\right)$；拉格朗日函数 $\mathcal{L}\left(\mathbf{x}, \lambda\right) = \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} - \lambda\left(\mathbf{x}^{\mathsf{T}}\mathbf{x} - 1\right)$ 的驻点方程恰为 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$。
 
@@ -1908,15 +1782,15 @@ $$ {numbered=false}
 
 **@ref(ex-ma-23)**：广义特征值为 $\lambda_1 = 4,\; \lambda_2 = 1$；按 $\mathbf{B}$-正交归一化的广义特征向量为 $\mathbf{x}_1 = \frac{1}{\sqrt{6}}\left(1, 2\right)^{\mathsf{T}}$ 与 $\mathbf{x}_2 = \frac{1}{\sqrt{3}}\left(1, -1\right)^{\mathsf{T}}$。令 $\mathbf{B} = \mathbf{L}\mathbf{L}^{\mathsf{T}}$（$\mathbf{L} = \diag\left(\sqrt{2}, 1\right)$）并作代换 $\mathbf{y} = \mathbf{L}^{\mathsf{T}}\mathbf{x}$，即转化为标准对称特征值问题 $\left(\mathbf{L}^{-1}\mathbf{A}\mathbf{L}^{-\mathsf{T}}\right)\mathbf{y} = \lambda\mathbf{y}$。
 
-**@ref(ex-ma-24)**：特征值为 $-1, -2$；$\mathrm{e}^{\mathbf{A}t} = \begin{bsmallmatrix} \mathrm{e}^{-t} & 100\left(\mathrm{e}^{-t} - \mathrm{e}^{-2t}\right) \\ 0 & \mathrm{e}^{-2t} \end{bsmallmatrix}$；$\mathbf{x}\left(t\right) = \bigl(100\left(\mathrm{e}^{-t} - \mathrm{e}^{-2t}\right), \mathrm{e}^{-2t}\bigr)^{\mathsf{T}}$；$x_1\left(t\right)$ 在 $t = \ln 2$ 时达到最大值 $25$。因 $\mathbf{A}$ 高度非正规（特征向量夹角极小），各衰减模态初始相消后在有限时间内释放巨大瞬态放大；谱半径刻画长期渐近衰减，谱范数衡量即时最大拉伸，非正规性导致二者严重偏离。
+**@ref(ex-ma-24)**：特征值为 $-1, -2$；$\mathrm{e}^{\mathbf{A}t} = \left[\begin{smallmatrix} \mathrm{e}^{-t} & 100\left(\mathrm{e}^{-t} - \mathrm{e}^{-2t}\right) \\ 0 & \mathrm{e}^{-2t} \end{smallmatrix}\right]$；$\mathbf{x}\left(t\right) = \bigl(100\left(\mathrm{e}^{-t} - \mathrm{e}^{-2t}\right), \mathrm{e}^{-2t}\bigr)^{\mathsf{T}}$；$x_1\left(t\right)$ 在 $t = \ln 2$ 时达到最大值 $25$。因 $\mathbf{A}$ 高度非正规（特征向量夹角极小），各衰减模态初始相消后在有限时间内释放巨大瞬态放大；谱半径刻画长期渐近衰减，谱范数衡量即时最大拉伸，非正规性导致二者严重偏离。
 
 ### Jordan 标准形与矩阵多项式解答
 
 **@ref(ex-ma-25)**：特征值 $2$ 的代数重数为 $2$、几何重数为 $1$；特征值 $3$ 的代数与几何重数均为 $1$；因存在 $m_g < m_a$，故不可对角化。
 
-**@ref(ex-ma-26)**：特征多项式与最小多项式均为 $\left(t - 3\right)^3$；Jordan 标准形为单个三阶块 $\mathbf{J} = \begin{bsmallmatrix} 3 & 1 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 3 \end{bsmallmatrix}$；取广义特征向量链 $\mathbf{p}_3 = \left(0, 0, 1\right)^{\mathsf{T}}$、$\mathbf{p}_2 = \left(0, 1, 0\right)^{\mathsf{T}}$、$\mathbf{p}_1 = \left(2, 0, 0\right)^{\mathsf{T}}$，得 $\mathbf{P} = \diag\left(2, 1, 1\right)$ 满足 $\mathbf{A} = \mathbf{P}\mathbf{J}\mathbf{P}^{-1}$。
+**@ref(ex-ma-26)**：特征多项式与最小多项式均为 $\left(t - 3\right)^3$；Jordan 标准形为单个三阶块 $\mathbf{J} = \left[\begin{smallmatrix} 3 & 1 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 3 \end{smallmatrix}\right]$；取广义特征向量链 $\mathbf{p}_3 = \left(0, 0, 1\right)^{\mathsf{T}}$、$\mathbf{p}_2 = \left(0, 1, 0\right)^{\mathsf{T}}$、$\mathbf{p}_1 = \left(2, 0, 0\right)^{\mathsf{T}}$，得 $\mathbf{P} = \diag\left(2, 1, 1\right)$ 满足 $\mathbf{A} = \mathbf{P}\mathbf{J}\mathbf{P}^{-1}$。
 
-**@ref(ex-ma-27)**：$\mathbf{N} = \begin{bsmallmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bsmallmatrix}$，$\mathbf{N}^2 = \begin{bsmallmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bsmallmatrix}$，$\mathbf{N}^3 = \mathbf{0}$；二项式展开得
+**@ref(ex-ma-27)**：$\mathbf{N} = \left[\begin{smallmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{smallmatrix}\right]$，$\mathbf{N}^2 = \left[\begin{smallmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{smallmatrix}\right]$，$\mathbf{N}^3 = \mathbf{0}$；二项式展开得
 
 $$
 \mathbf{J}^k = \begin{bmatrix} 2^k & k 2^{k-1} & \binom{k}{2} 2^{k-2} \\ 0 & 2^k & k 2^{k-1} \\ 0 & 0 & 2^k \end{bmatrix}, \quad
@@ -1924,7 +1798,7 @@ $$
   \mathbf{J}^{-1} = \begin{bmatrix} \frac{1}{2} & -\frac{1}{4} & \frac{1}{8} \\ 0 & \frac{1}{2} & -\frac{1}{4} \\ 0 & 0 & \frac{1}{2} \end{bmatrix}.
 $$ {numbered=false}
 
-**@ref(ex-ma-28)**：特征多项式 $p\left(\lambda\right) = \lambda^2 - 3\lambda + 1$；直接验证 $\mathbf{A}^2 - 3\mathbf{A} + \mathbf{I} = \mathbf{0}$；由 $\mathbf{A}\left(3\mathbf{I} - \mathbf{A}\right) = \mathbf{I}$ 得 $\mathbf{A}^{-1} = 3\mathbf{I} - \mathbf{A} = \begin{bsmallmatrix} 1 & -1 \\ -1 & 2 \end{bsmallmatrix}$；由递推 $\mathbf{A}^k = \alpha_k \mathbf{A} + \beta_k \mathbf{I}$（$\alpha_{k+1} = 3\alpha_k + \beta_k,\; \beta_{k+1} = -\alpha_k$）得 $\mathbf{A}^5 = 55\mathbf{A} - 21\mathbf{I}$。
+**@ref(ex-ma-28)**：特征多项式 $p\left(\lambda\right) = \lambda^2 - 3\lambda + 1$；直接验证 $\mathbf{A}^2 - 3\mathbf{A} + \mathbf{I} = \mathbf{0}$；由 $\mathbf{A}\left(3\mathbf{I} - \mathbf{A}\right) = \mathbf{I}$ 得 $\mathbf{A}^{-1} = 3\mathbf{I} - \mathbf{A} = \left[\begin{smallmatrix} 1 & -1 \\ -1 & 2 \end{smallmatrix}\right]$；由递推 $\mathbf{A}^k = \alpha_k \mathbf{A} + \beta_k \mathbf{I}$（$\alpha_{k+1} = 3\alpha_k + \beta_k,\; \beta_{k+1} = -\alpha_k$）得 $\mathbf{A}^5 = 55\mathbf{A} - 21\mathbf{I}$。
 
 **@ref(ex-ma-29)**：特征值 $2$ 的 Jordan 块必为两个一阶块；特征值 $1$ 的 Jordan 块大小可能为 $\left(2, 2\right)$ 或 $\left(2, 1, 1\right)$，对应几何重数分别为 $2$ 或 $3$。因无零特征值故矩阵可逆；因最小多项式含重根 $\left(t - 1\right)^2$ 故不可对角化。
 
@@ -1932,11 +1806,11 @@ $$ {numbered=false}
 
 **@ref(ex-ma-31)**：无论采用 Jordan 分解 $\mathbf{A} = \mathbf{P}\mathbf{J}\mathbf{P}^{-1}$ 还是 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$，由于上三角矩阵的多项式仍为上三角矩阵且对角元为 $p\left(\lambda_i\right)$，立得 $\sigma\left(p\left(\mathbf{A}\right)\right) = p\left(\sigma\left(\mathbf{A}\right)\right)$。由此知 $p\left(\mathbf{A}\right)$ 可逆当且仅当对所有 $\lambda \in \sigma\left(\mathbf{A}\right)$ 有 $p\left(\lambda\right) \neq 0$；若 $p\left(\mathbf{A}\right) = \mathbf{0}$，则 $p\left(\sigma\left(\mathbf{A}\right)\right) = \left\{0\right\}$，故所有特征值均为 $p\left(t\right)$ 的根。
 
-**@ref(ex-ma-32)**：不变因子为 $t^2 + 1,\; t^2 + 1$；伴随矩阵为 $\mathbf{C}\left(t^2 + 1\right) = \begin{bsmallmatrix} 0 & -1 \\ 1 & 0 \end{bsmallmatrix}$；有理标准形为 $\mathbf{C}\left(t^2 + 1\right) \oplus \mathbf{C}\left(t^2 + 1\right)$。在 $\QQ$ 和 $\RR$ 上不可对角化（特征值 $\pm\mathrm{i}$ 不在域内），在 $\CC$ 上因最小多项式无重根故可对角化。有理标准形在任意基域上存在且唯一，无需特征值分裂；Jordan 标准形要求基域包含全部特征值。
+**@ref(ex-ma-32)**：不变因子为 $t^2 + 1,\; t^2 + 1$；伴随矩阵为 $\mathbf{C}\left(t^2 + 1\right) = \left[\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right]$；有理标准形为 $\mathbf{C}\left(t^2 + 1\right) \oplus \mathbf{C}\left(t^2 + 1\right)$。在 $\QQ$ 和 $\RR$ 上不可对角化（特征值 $\pm\mathrm{i}$ 不在域内），在 $\CC$ 上因最小多项式无重根故可对角化。有理标准形在任意基域上存在且唯一，无需特征值分裂；Jordan 标准形要求基域包含全部特征值。
 
 ### 矩阵分解解答
 
-**@ref(ex-ma-33)**：$\mathbf{L} = \begin{bsmallmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{bsmallmatrix}$，$\mathbf{U} = \begin{bsmallmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{bsmallmatrix}$；$\det\left(\mathbf{A}\right) = 4$；方程解为 $\mathbf{x} = \left(1, 1, 1\right)^{\mathsf{T}}$。
+**@ref(ex-ma-33)**：$\mathbf{L} = \left[\begin{smallmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{smallmatrix}\right]$，$\mathbf{U} = \left[\begin{smallmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{smallmatrix}\right]$；$\det\left(\mathbf{A}\right) = 4$；方程解为 $\mathbf{x} = \left(1, 1, 1\right)^{\mathsf{T}}$。
 
 **@ref(ex-ma-34)**：因 $a_{11} = 0$，无主元消元会除以零。部分选主元得
 
@@ -1957,15 +1831,15 @@ $$ {numbered=false}
 
 最小二乘解为 $\hat{\mathbf{x}} = \left(\frac{2}{3}, \frac{5}{3}\right)^{\mathsf{T}}$，残差为 $\mathbf{r} = \left(-\frac{4}{3}, \frac{4}{3}, \frac{4}{3}\right)^{\mathsf{T}}$，满足 $\mathbf{A}^{\mathsf{T}}\mathbf{r} = \mathbf{0}$。
 
-**@ref(ex-ma-36)**：取 $\mathbf{v} = \mathbf{x} - \left(5, 0\right)^{\mathsf{T}} = \left(-2, 4\right)^{\mathsf{T}}$，得 $\mathbf{H} = \begin{bsmallmatrix} \frac{3}{5} & \frac{4}{5} \\ \frac{4}{5} & -\frac{3}{5} \end{bsmallmatrix}$。直接展开即证 $\mathbf{H}^{\mathsf{T}} = \mathbf{H}$ 且 $\mathbf{H}^2 = \mathbf{I}$。Householder 变换具有严格正交保范性，能逐列一次性将主对角下方元素置零，数值稳定性优于经典 Gram–Schmidt。
+**@ref(ex-ma-36)**：取 $\mathbf{v} = \mathbf{x} - \left(5, 0\right)^{\mathsf{T}} = \left(-2, 4\right)^{\mathsf{T}}$，得 $\mathbf{H} = \left[\begin{smallmatrix} \frac{3}{5} & \frac{4}{5} \\ \frac{4}{5} & -\frac{3}{5} \end{smallmatrix}\right]$。直接展开即证 $\mathbf{H}^{\mathsf{T}} = \mathbf{H}$ 且 $\mathbf{H}^2 = \mathbf{I}$。Householder 变换具有严格正交保范性，能逐列一次性将主对角下方元素置零，数值稳定性优于经典 Gram–Schmidt。
 
-**@ref(ex-ma-37)**：顺序主子式依次为 $4, 16, 64$ 均严格为正，故 $\mathbf{A} \succ \mathbf{0}$；Cholesky 因子为 $\mathbf{L} = \begin{bsmallmatrix} 2 & 0 & 0 \\ 1 & 2 & 0 \\ 1 & 1 & 2 \end{bsmallmatrix}$；$\det\left(\mathbf{A}\right) = 64$；线性方程解为 $\mathbf{x} = \left(-\frac{3}{64}, \frac{5}{32}, \frac{7}{16}\right)^{\mathsf{T}}$。
+**@ref(ex-ma-37)**：顺序主子式依次为 $4, 16, 64$ 均严格为正，故 $\mathbf{A} \succ \mathbf{0}$；Cholesky 因子为 $\mathbf{L} = \left[\begin{smallmatrix} 2 & 0 & 0 \\ 1 & 2 & 0 \\ 1 & 1 & 2 \end{smallmatrix}\right]$；$\det\left(\mathbf{A}\right) = 64$；线性方程解为 $\mathbf{x} = \left(-\frac{3}{64}, \frac{5}{32}, \frac{7}{16}\right)^{\mathsf{T}}$。
 
-**@ref(ex-ma-38)**：$\mathbf{L} = \begin{bsmallmatrix} 1 & 0 & 0 \\ \frac{1}{2} & 1 & 0 \\ 0 & -\frac{2}{3} & 1 \end{bsmallmatrix}$，$\mathbf{D} = \diag\left(2, -\frac{3}{2}, \frac{11}{3}\right)$；由 Sylvester 惯性定律知惯性指数为 $\left(2, 1, 0\right)$，矩阵不定；因实矩阵 $\mathbf{L}\mathbf{L}^{\mathsf{T}}$ 必半正定，故不定矩阵不存在实 Cholesky 分解。
+**@ref(ex-ma-38)**：$\mathbf{L} = \left[\begin{smallmatrix} 1 & 0 & 0 \\ \frac{1}{2} & 1 & 0 \\ 0 & -\frac{2}{3} & 1 \end{smallmatrix}\right]$，$\mathbf{D} = \diag\left(2, -\frac{3}{2}, \frac{11}{3}\right)$；由 Sylvester 惯性定律知惯性指数为 $\left(2, 1, 0\right)$，矩阵不定；因实矩阵 $\mathbf{L}\mathbf{L}^{\mathsf{T}}$ 必半正定，故不定矩阵不存在实 Cholesky 分解。
 
-**@ref(ex-ma-39)**：复特征值为 $1 \pm 2\mathrm{i}$；取 $\mathbf{U} = \frac{1}{\sqrt{2}}\begin{bsmallmatrix} 1 & 1 \\ -\mathrm{i} & \mathrm{i} \end{bsmallmatrix}$ 得复酉 Schur 分解 $\mathbf{U}^{\mathrm{H}}\mathbf{A}\mathbf{U} = \diag\left(1 + 2\mathrm{i}, 1 - 2\mathrm{i}\right)$；$\mathbf{A}$ 本身即为实 Schur 形式，其中 $2 \times 2$ 块用以在实数域内封装共轭复特征值对。一般地，若正规矩阵的复 Schur 形式 $\mathbf{T}$ 上三角，比较 $\mathbf{T}^{\mathrm{H}}\mathbf{T} = \mathbf{T}\mathbf{T}^{\mathrm{H}}$ 主对角元逐行递推即证非对角元全为零。
+**@ref(ex-ma-39)**：复特征值为 $1 \pm 2\mathrm{i}$；取 $\mathbf{U} = \frac{1}{\sqrt{2}}\left[\begin{smallmatrix} 1 & 1 \\ -\mathrm{i} & \mathrm{i} \end{smallmatrix}\right]$ 得复酉 Schur 分解 $\mathbf{U}^{\mathrm{H}}\mathbf{A}\mathbf{U} = \diag\left(1 + 2\mathrm{i}, 1 - 2\mathrm{i}\right)$；$\mathbf{A}$ 本身即为实 Schur 形式，其中 $2 \times 2$ 块用以在实数域内封装共轭复特征值对。一般地，若正规矩阵的复 Schur 形式 $\mathbf{T}$ 上三角，比较 $\mathbf{T}^{\mathrm{H}}\mathbf{T} = \mathbf{T}\mathbf{T}^{\mathrm{H}}$ 主对角元逐行递推即证非对角元全为零。
 
-**@ref(ex-ma-40)**：$\mathbf{A}^{\mathsf{T}}\mathbf{A} = \begin{bsmallmatrix} 1 & 1 \\ 1 & 2 \end{bsmallmatrix}$，极分解因子为
+**@ref(ex-ma-40)**：$\mathbf{A}^{\mathsf{T}}\mathbf{A} = \left[\begin{smallmatrix} 1 & 1 \\ 1 & 2 \end{smallmatrix}\right]$，极分解因子为
 
 $$
 \mathbf{H} = \frac{1}{\sqrt{5}}\begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}, \qquad
@@ -1976,11 +1850,11 @@ $$ {numbered=false}
 
 ### 奇异值分解、伪逆与低秩近似解答
 
-**@ref(ex-ma-41)**：$\mathbf{A}^{\mathsf{T}}\mathbf{A} = \diag\left(25, 0\right)$，$\mathbf{A}\mathbf{A}^{\mathsf{T}} = \begin{bsmallmatrix} 9 & 12 \\ 12 & 16 \end{bsmallmatrix}$；奇异值为 $5, 0$；完整 SVD 为 $\mathbf{U} = \frac{1}{5}\begin{bsmallmatrix} 3 & -4 \\ 4 & 3 \end{bsmallmatrix}$、$\boldsymbol{\Sigma} = \diag\left(5, 0\right)$、$\mathbf{V} = \mathbf{I}_2$；$\rank\left(\mathbf{A}\right) = 1$。
+**@ref(ex-ma-41)**：$\mathbf{A}^{\mathsf{T}}\mathbf{A} = \diag\left(25, 0\right)$，$\mathbf{A}\mathbf{A}^{\mathsf{T}} = \left[\begin{smallmatrix} 9 & 12 \\ 12 & 16 \end{smallmatrix}\right]$；奇异值为 $5, 0$；完整 SVD 为 $\mathbf{U} = \frac{1}{5}\left[\begin{smallmatrix} 3 & -4 \\ 4 & 3 \end{smallmatrix}\right]$、$\boldsymbol{\Sigma} = \diag\left(5, 0\right)$、$\mathbf{V} = \mathbf{I}_2$；$\rank\left(\mathbf{A}\right) = 1$。
 
-**@ref(ex-ma-42)**：两非零奇异值均为 $\sqrt{2}$；完整 SVD 取 $\mathbf{U} = \begin{bsmallmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0 \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} & 0 \\ 0 & 0 & 1 \end{bsmallmatrix}$、$\boldsymbol{\Sigma} = \begin{bsmallmatrix} \sqrt{2} & 0 \\ 0 & \sqrt{2} \\ 0 & 0 \end{bsmallmatrix}$、$\mathbf{V} = \mathbf{I}_2$，薄 SVD 取 $\mathbf{U}$ 前两列与 $\boldsymbol{\Sigma}_r = \sqrt{2}\mathbf{I}_2$；列空间为 $xy$ 平面，零空间为 $\left\{\mathbf{0}\right\}$；$\left\lVert \mathbf{A} \right\rVert_2 = \sqrt{2}$，$\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = 2$，$\left\lVert \mathbf{A} \right\rVert_* = 2\sqrt{2}$。
+**@ref(ex-ma-42)**：两非零奇异值均为 $\sqrt{2}$；完整 SVD 取 $\mathbf{U} = \left[\begin{smallmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0 \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} & 0 \\ 0 & 0 & 1 \end{smallmatrix}\right]$、$\boldsymbol{\Sigma} = \left[\begin{smallmatrix} \sqrt{2} & 0 \\ 0 & \sqrt{2} \\ 0 & 0 \end{smallmatrix}\right]$、$\mathbf{V} = \mathbf{I}_2$，薄 SVD 取 $\mathbf{U}$ 前两列与 $\boldsymbol{\Sigma}_r = \sqrt{2}\mathbf{I}_2$；列空间为 $xy$ 平面，零空间为 $\left\{\mathbf{0}\right\}$；$\left\lVert \mathbf{A} \right\rVert_2 = \sqrt{2}$，$\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = 2$，$\left\lVert \mathbf{A} \right\rVert_* = 2\sqrt{2}$。
 
-**@ref(ex-ma-43)**：$\rank\left(\mathbf{A}\right) = 1$；伪逆 $\mathbf{A}^+ = \frac{1}{25}\begin{bsmallmatrix} 1 & 2 \\ 2 & 4 \end{bsmallmatrix}$，直接验证四条 Penrose 条件成立；$\mathbf{A}\mathbf{A}^+ = \mathbf{A}^+\mathbf{A} = \frac{1}{5}\begin{bsmallmatrix} 1 & 2 \\ 2 & 4 \end{bsmallmatrix}$，分别表示到列空间 $\im\left(\mathbf{A}\right)$ 与行空间 $\im\left(\mathbf{A}^{\mathsf{T}}\right)$ 的正交投影矩阵。
+**@ref(ex-ma-43)**：$\rank\left(\mathbf{A}\right) = 1$；伪逆 $\mathbf{A}^+ = \frac{1}{25}\left[\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\right]$，直接验证四条 Penrose 条件成立；$\mathbf{A}\mathbf{A}^+ = \mathbf{A}^+\mathbf{A} = \frac{1}{5}\left[\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\right]$，分别表示到列空间 $\im\left(\mathbf{A}\right)$ 与行空间 $\im\left(\mathbf{A}^{\mathsf{T}}\right)$ 的正交投影矩阵。
 
 **@ref(ex-ma-44)**：通解为 $\mathbf{x} = \left(1 - t,\; t,\; 2 - t\right)^{\mathsf{T}}$（$t \in \RR$）；极小化 $\left\lVert \mathbf{x} \right\rVert_2^2$ 或计算 $\mathbf{A}^+\mathbf{b} = \mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{A}^{\mathsf{T}}\right)^{-1}\mathbf{b}$ 均得最小范数解 $\mathbf{x}^* = \left(0, 1, 1\right)^{\mathsf{T}}$。因 $\mathbf{x}^* \in \im\left(\mathbf{A}^{\mathsf{T}}\right) = \ker\left(\mathbf{A}\right)^{\perp}$，故与零空间正交。
 
@@ -1994,7 +1868,7 @@ $$ {numbered=false}
 
 ### 矩阵范数与条件数解答
 
-**@ref(ex-ma-49)**：$\left\lVert \mathbf{A} \right\rVert_1 = 6$，$\left\lVert \mathbf{A} \right\rVert_\infty = 7$，$\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = \sqrt{30}$；由 $\mathbf{A}^{\mathsf{T}}\mathbf{A} = \begin{bsmallmatrix} 10 & 10 \\ 10 & 20 \end{bsmallmatrix}$ 的特征值 $15 \pm 5\sqrt{5}$ 得奇异值 $\left(5 \pm \sqrt{5}\right) / \sqrt{2}$，故 $\left\lVert \mathbf{A} \right\rVert_2 = \left(5 + \sqrt{5}\right) / \sqrt{2} \approx 5.117$，核范数 $\left\lVert \mathbf{A} \right\rVert_* = 5\sqrt{2} \approx 7.071$。
+**@ref(ex-ma-49)**：$\left\lVert \mathbf{A} \right\rVert_1 = 6$，$\left\lVert \mathbf{A} \right\rVert_\infty = 7$，$\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = \sqrt{30}$；由 $\mathbf{A}^{\mathsf{T}}\mathbf{A} = \left[\begin{smallmatrix} 10 & 10 \\ 10 & 20 \end{smallmatrix}\right]$ 的特征值 $15 \pm 5\sqrt{5}$ 得奇异值 $\left(5 \pm \sqrt{5}\right) / \sqrt{2}$，故 $\left\lVert \mathbf{A} \right\rVert_2 = \left(5 + \sqrt{5}\right) / \sqrt{2} \approx 5.117$，核范数 $\left\lVert \mathbf{A} \right\rVert_* = 5\sqrt{2} \approx 7.071$。
 
 **@ref(ex-ma-50)**：相容性直接由上确界定义立得；次乘性由 $\left\lVert \mathbf{A}\mathbf{B}\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{B}\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{B} \right\rVert\left\lVert \mathbf{x} \right\rVert$ 取上确界即证；取对应模最大特征值 $\lambda$ 的特征向量 $\mathbf{v} \neq \mathbf{0}$，得 $\left\lvert \lambda \right\rvert\left\lVert \mathbf{v} \right\rVert = \left\lVert \mathbf{A}\mathbf{v} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{v} \right\rVert$，故 $\rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert$。
 
@@ -2028,9 +1902,9 @@ $$
 \mathbf{M}\left(t\right)^{-1} = \begin{bmatrix} \mathbf{A}^{-1} + s^{-1}\mathbf{A}^{-1}\mathbf{b}\mathbf{b}^{\mathsf{T}}\mathbf{A}^{-1} & -s^{-1}\mathbf{A}^{-1}\mathbf{b} \\ -s^{-1}\mathbf{b}^{\mathsf{T}}\mathbf{A}^{-1} & s^{-1} \end{bmatrix}.
 $$ {numbered=false}
 
-**@ref(ex-ma-63)**：构造可逆分块下三角矩阵 $\mathbf{L} = \begin{bsmallmatrix} \mathbf{I} & \mathbf{0} \\ -\mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1} & \mathbf{I} \end{bsmallmatrix}$，合同变换得 $\mathbf{L}\mathbf{M}\mathbf{L}^{\mathrm{H}} = \diag\left(\mathbf{A}, \mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B}\right)$，由 Sylvester 惯性定律立得半正定充要条件与惯性指数可加性。
+**@ref(ex-ma-63)**：构造可逆分块下三角矩阵 $\mathbf{L} = \left[\begin{smallmatrix} \mathbf{I} & \mathbf{0} \\ -\mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1} & \mathbf{I} \end{smallmatrix}\right]$，合同变换得 $\mathbf{L}\mathbf{M}\mathbf{L}^{\mathrm{H}} = \diag\left(\mathbf{A}, \mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B}\right)$，由 Sylvester 惯性定律立得半正定充要条件与惯性指数可加性。
 
-**@ref(ex-ma-64)**：$\mathbf{A}$ 的特征值为 $3, -1$，谱分解为 $3\mathbf{q}_1\mathbf{q}_1^{\mathsf{T}} - \mathbf{q}_2\mathbf{q}_2^{\mathsf{T}}$；截断负特征值得到唯一全局最优解 $\mathbf{X}^* = \frac{3}{2}\begin{bsmallmatrix} 1 & 1 \\ 1 & 1 \end{bsmallmatrix}$。证明利用 Frobenius 范数的正交不变性将目标化为 $\left\lVert \mathbf{Y} - \boldsymbol{\Lambda} \right\rVert_{\mathrm{F}}^2$（$\mathbf{Y} = \mathbf{Q}^{\mathsf{T}}\mathbf{X}\mathbf{Q} \succeq \mathbf{0}$），逐项界定非对角元与对角元立证。若附加 $X_{ii} = 1$，截断通常会破坏单位对角约束，需借助 SDP 或 Dykstra 交替投影求解。
+**@ref(ex-ma-64)**：$\mathbf{A}$ 的特征值为 $3, -1$，谱分解为 $3\mathbf{q}_1\mathbf{q}_1^{\mathsf{T}} - \mathbf{q}_2\mathbf{q}_2^{\mathsf{T}}$；截断负特征值得到唯一全局最优解 $\mathbf{X}^* = \frac{3}{2}\left[\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\right]$。证明利用 Frobenius 范数的正交不变性将目标化为 $\left\lVert \mathbf{Y} - \boldsymbol{\Lambda} \right\rVert_{\mathrm{F}}^2$（$\mathbf{Y} = \mathbf{Q}^{\mathsf{T}}\mathbf{X}\mathbf{Q} \succeq \mathbf{0}$），逐项界定非对角元与对角元立证。若附加 $X_{ii} = 1$，截断通常会破坏单位对角约束，需借助 SDP 或 Dykstra 交替投影求解。
 
 ### 矩阵不等式与主序理论解答
 
@@ -2044,9 +1918,9 @@ $$ {numbered=false}
 
 **@ref(ex-ma-69)**：降序部分和依次为 $\mathbf{x}: \left(3, 6, 9, 12\right)$，$\mathbf{y}: \left(6, 9, 11, 12\right)$，$\mathbf{z}: \left(5, 10, 11, 12\right)$，$\mathbf{w}: \left(8, 10, 11, 12\right)$。故 $\mathbf{x} \prec \mathbf{y}$ 且 $\mathbf{y} \prec \mathbf{w}$，但 $\mathbf{y}$ 与 $\mathbf{z}$ 不可比较。由凸函数 $t \mapsto t^2$ 的 Karamata 不等式得 $\left\lVert \mathbf{x} \right\rVert_2^2 = 36 \leq \left\lVert \mathbf{y} \right\rVert_2^2 = 50 \leq \left\lVert \mathbf{w} \right\rVert_2^2 = 70$。由于香农熵是 Schur 凹函数，分布越均匀（被主序控制），信息熵越大。
 
-**@ref(ex-ma-70)**：奇异值分别为 $\left(3, 1\right)$ 与 $\left(2, 2\right)$；$\left\lvert \tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{B}\right) \right\rvert = 0 \leq 3 \times 2 + 1 \times 2 = 8$；$\max_{\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{I}} \tr\left(\mathbf{A}\mathbf{Q}\mathbf{B}\right) = 8$（取 $\mathbf{Q} = \begin{bsmallmatrix} 0 & 1 \\ 1 & 0 \end{bsmallmatrix}$）。当正交矩阵将两者对应奇异向量同序对齐时，迹达到 von Neumann 上界。
+**@ref(ex-ma-70)**：奇异值分别为 $\left(3, 1\right)$ 与 $\left(2, 2\right)$；$\left\lvert \tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{B}\right) \right\rvert = 0 \leq 3 \times 2 + 1 \times 2 = 8$；$\max_{\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{I}} \tr\left(\mathbf{A}\mathbf{Q}\mathbf{B}\right) = 8$（取 $\mathbf{Q} = \left[\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right]$）。当正交矩阵将两者对应奇异向量同序对齐时，迹达到 von Neumann 上界。
 
-**@ref(ex-ma-71)**：$\mathbf{A} - \mathbf{B} = \diag\left(1, 0\right) \succeq \mathbf{0}$ 且 $\mathbf{B}$ 顺序主子式为 $1, 1 > 0$，故 $\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}$；计算得 $\mathbf{A}^2 - \mathbf{B}^2 = \begin{bsmallmatrix} 3 & 1 \\ 1 & 0 \end{bsmallmatrix}$，行列式为 $-1 < 0$ 故不定。根源在于 $\mathbf{A}, \mathbf{B}$ 不可交换，矩阵平方会引入交叉非交换项。
+**@ref(ex-ma-71)**：$\mathbf{A} - \mathbf{B} = \diag\left(1, 0\right) \succeq \mathbf{0}$ 且 $\mathbf{B}$ 顺序主子式为 $1, 1 > 0$，故 $\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}$；计算得 $\mathbf{A}^2 - \mathbf{B}^2 = \left[\begin{smallmatrix} 3 & 1 \\ 1 & 0 \end{smallmatrix}\right]$，行列式为 $-1 < 0$ 故不定。根源在于 $\mathbf{A}, \mathbf{B}$ 不可交换，矩阵平方会引入交叉非交换项。
 
 **@ref(ex-ma-72)**：沿任意对称方向 $\mathbf{H}$ 求二阶导得 $D^2\left(-\log\det\mathbf{A}\right)\left[\mathbf{H}, \mathbf{H}\right] = \tr\left(\mathbf{A}^{-1}\mathbf{H}\mathbf{A}^{-1}\mathbf{H}\right) = \left\lVert \mathbf{A}^{-1/2}\mathbf{H}\mathbf{A}^{-1/2} \right\rVert_{\mathrm{F}}^2 \geq 0$，故凸；Loewner–Heinz 定理指出 $t \mapsto t^r$ 在 $0 \leq r \leq 1$ 时算子单调，取 $r = 1 / 2$ 即得平方根算子单调。第 (3) 问计算得 $\tr\left(\mathrm{e}^{\mathbf{A} + \mathbf{B}}\right) = 2\cosh\sqrt{2} \approx 4.3564 \leq 2\cosh^2 1 \approx 4.7622 = \tr\left(\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}\right)$。利用 Lie–Trotter 公式 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \lim_{m \to \infty} \left(\mathrm{e}^{\mathbf{A}/m}\mathrm{e}^{\mathbf{B}/m}\right)^m$ 结合迹不等式即可证明 Golden–Thompson 不等式。
 
@@ -2054,7 +1928,7 @@ $$ {numbered=false}
 
 **@ref(ex-ma-73)**：对角矩阵逐对角元作用：$\mathrm{e}^{\mathbf{A}} = \diag\left(\mathrm{e}^2, \mathrm{e}^{-1}\right)$，$\mathrm{e}^{\mathbf{A}t} = \diag\left(\mathrm{e}^{2t}, \mathrm{e}^{-t}\right)$，$\sin\mathbf{A} = \diag\left(\sin 2, -\sin 1\right)$，$\cos\mathbf{A} = \diag\left(\cos 2, \cos 1\right)$，$\mathbf{A}^{-1} = \diag\left(\frac{1}{2}, -1\right)$；且 $\det\left(\mathrm{e}^{\mathbf{A}}\right) = \mathrm{e}^2 \cdot \mathrm{e}^{-1} = \mathrm{e}^1 = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。
 
-**@ref(ex-ma-74)**：$\mathbf{N}^2 = \begin{bsmallmatrix} 0 & 0 & 6 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bsmallmatrix}$，$\mathbf{N}^3 = \mathbf{0}$；由此得
+**@ref(ex-ma-74)**：$\mathbf{N}^2 = \left[\begin{smallmatrix} 0 & 0 & 6 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{smallmatrix}\right]$，$\mathbf{N}^3 = \mathbf{0}$；由此得
 
 $$
 \mathrm{e}^{t\mathbf{N}} = \begin{bmatrix} 1 & 2t & 3t^2 \\ 0 & 1 & 3t \\ 0 & 0 & 1 \end{bmatrix}, \qquad
@@ -2064,9 +1938,9 @@ $$ {numbered=false}
 
 直接相乘验证 $\mathrm{e}^{\mathbf{N}}\mathrm{e}^{-\mathbf{N}} = \mathbf{I}_3$。
 
-**@ref(ex-ma-75)**：矩阵指数为 $\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{-2t}\begin{bsmallmatrix} 1 & t & t^2 / 2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{bsmallmatrix}$；初值解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{-2t}\left(t^2 / 2,\; t,\; 1\right)^{\mathsf{T}}$；当 $t \to \infty$ 时指数衰减压过多项式增长，故 $\mathbf{x}\left(t\right) \to \mathbf{0}$。幂零部分 $\mathbf{N}$ 的有限阶 Taylor 截断与标量部分 $\mathrm{e}^{\lambda t}\mathbf{I}$ 可交换相乘，产生 $t^k \mathrm{e}^{\lambda t}$ 项。
+**@ref(ex-ma-75)**：矩阵指数为 $\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{-2t}\left[\begin{smallmatrix} 1 & t & t^2 / 2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{smallmatrix}\right]$；初值解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{-2t}\left(t^2 / 2,\; t,\; 1\right)^{\mathsf{T}}$；当 $t \to \infty$ 时指数衰减压过多项式增长，故 $\mathbf{x}\left(t\right) \to \mathbf{0}$。幂零部分 $\mathbf{N}$ 的有限阶 Taylor 截断与标量部分 $\mathrm{e}^{\lambda t}\mathbf{I}$ 可交换相乘，产生 $t^k \mathrm{e}^{\lambda t}$ 项。
 
-**@ref(ex-ma-76)**：$\mathbf{A}^2 = -\omega^2\mathbf{I}$，$\mathbf{A}^3 = -\omega^2\mathbf{A}$，$\mathbf{A}^4 = \omega^4\mathbf{I}$；按奇偶项整理级数得 $\mathrm{e}^{\mathbf{A}t} = \begin{bsmallmatrix} \cos\left(\omega t\right) & -\sin\left(\omega t\right) \\ \sin\left(\omega t\right) & \cos\left(\omega t\right) \end{bsmallmatrix}$，显然正交且行列式为 $1$；当 $\omega = 2$、$\mathbf{x}_0 = \left(1, 0\right)^{\mathsf{T}}$ 时轨迹为 $\mathbf{x}\left(t\right) = \left(\cos\left(2t\right), \sin\left(2t\right)\right)^{\mathsf{T}}$。
+**@ref(ex-ma-76)**：$\mathbf{A}^2 = -\omega^2\mathbf{I}$，$\mathbf{A}^3 = -\omega^2\mathbf{A}$，$\mathbf{A}^4 = \omega^4\mathbf{I}$；按奇偶项整理级数得 $\mathrm{e}^{\mathbf{A}t} = \left[\begin{smallmatrix} \cos\left(\omega t\right) & -\sin\left(\omega t\right) \\ \sin\left(\omega t\right) & \cos\left(\omega t\right) \end{smallmatrix}\right]$，显然正交且行列式为 $1$；当 $\omega = 2$、$\mathbf{x}_0 = \left(1, 0\right)^{\mathsf{T}}$ 时轨迹为 $\mathbf{x}\left(t\right) = \left(\cos\left(2t\right), \sin\left(2t\right)\right)^{\mathsf{T}}$。
 
 **@ref(ex-ma-77)**：$\mathbf{A}$ 的特征值为 $9, 1$，正交特征向量为 $\frac{1}{\sqrt{2}}\left(1, \pm 1\right)^{\mathsf{T}}$，利用谱分解得
 
@@ -2079,11 +1953,11 @@ $$ {numbered=false}
 
 易验 $\left(\mathbf{A}^{1/2}\right)^2 = \mathbf{A}$ 且 $\mathrm{e}^{\log\mathbf{A}} = \mathbf{A}$。
 
-**@ref(ex-ma-78)**：$\rho\left(\mathbf{A}\right) = 0.3 < 1$，故 Neumann 级数收敛；精确逆为 $\left(\mathbf{I} - \mathbf{A}\right)^{-1} = \begin{bsmallmatrix} \frac{5}{4} & \frac{5}{28} \\ 0 & \frac{10}{7} \end{bsmallmatrix}$；前 $5$ 项和 $\sum_{k=0}^{4} \mathbf{A}^k$ 的余项为 $\mathbf{A}^5\left(\mathbf{I} - \mathbf{A}\right)^{-1}$，其中右下元素误差为 $0.3^5 / 0.7 \approx 3.47 \times 10^{-3}$；$\log\left(\mathbf{I} + \mathbf{A}\right) = \sum_{k=1}^{\infty} \left(-1\right)^{k-1}\mathbf{A}^k / k$ 亦收敛，截断至 $m$ 项的误差按 $O\left(\rho\left(\mathbf{A}\right)^{m+1} / \left(m + 1\right)\right)$ 衰减。
+**@ref(ex-ma-78)**：$\rho\left(\mathbf{A}\right) = 0.3 < 1$，故 Neumann 级数收敛；精确逆为 $\left(\mathbf{I} - \mathbf{A}\right)^{-1} = \left[\begin{smallmatrix} \frac{5}{4} & \frac{5}{28} \\ 0 & \frac{10}{7} \end{smallmatrix}\right]$；前 $5$ 项和 $\sum_{k=0}^{4} \mathbf{A}^k$ 的余项为 $\mathbf{A}^5\left(\mathbf{I} - \mathbf{A}\right)^{-1}$，其中右下元素误差为 $0.3^5 / 0.7 \approx 3.47 \times 10^{-3}$；$\log\left(\mathbf{I} + \mathbf{A}\right) = \sum_{k=1}^{\infty} \left(-1\right)^{k-1}\mathbf{A}^k / k$ 亦收敛，截断至 $m$ 项的误差按 $O\left(\rho\left(\mathbf{A}\right)^{m+1} / \left(m + 1\right)\right)$ 衰减。
 
-**@ref(ex-ma-79)**：$\mathrm{e}^{\mathbf{A}} = \begin{bsmallmatrix} 1 & 1 \\ 0 & 1 \end{bsmallmatrix}$，$\mathrm{e}^{\mathbf{B}} = \begin{bsmallmatrix} 1 & 0 \\ 1 & 1 \end{bsmallmatrix}$，故 $\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}} = \begin{bsmallmatrix} 2 & 1 \\ 1 & 1 \end{bsmallmatrix}$，而 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \begin{bsmallmatrix} \cosh 1 & \sinh 1 \\ \sinh 1 & \cosh 1 \end{bsmallmatrix}$，两者不等。交换子 $\left[\mathbf{A}, \mathbf{B}\right] = \diag\left(1, -1\right) \neq \mathbf{0}$；由 BCH 公式知 $\mathrm{e}^{t\mathbf{A}}\mathrm{e}^{t\mathbf{B}} - \mathrm{e}^{t\left(\mathbf{A} + \mathbf{B}\right)} = \frac{t^2}{2}\left[\mathbf{A}, \mathbf{B}\right] + O\left(t^3\right)$，差异为 $O\left(t^2\right)$。
+**@ref(ex-ma-79)**：$\mathrm{e}^{\mathbf{A}} = \left[\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right]$，$\mathrm{e}^{\mathbf{B}} = \left[\begin{smallmatrix} 1 & 0 \\ 1 & 1 \end{smallmatrix}\right]$，故 $\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\right]$，而 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \left[\begin{smallmatrix} \cosh 1 & \sinh 1 \\ \sinh 1 & \cosh 1 \end{smallmatrix}\right]$，两者不等。交换子 $\left[\mathbf{A}, \mathbf{B}\right] = \diag\left(1, -1\right) \neq \mathbf{0}$；由 BCH 公式知 $\mathrm{e}^{t\mathbf{A}}\mathrm{e}^{t\mathbf{B}} - \mathrm{e}^{t\left(\mathbf{A} + \mathbf{B}\right)} = \frac{t^2}{2}\left[\mathbf{A}, \mathbf{B}\right] + O\left(t^3\right)$，差异为 $O\left(t^2\right)$。
 
-**@ref(ex-ma-80)**：预解式为 $\mathbf{R}\left(z; \mathbf{A}\right) = \begin{bsmallmatrix} \left(z - 1\right)^{-1} & \left(z - 1\right)^{-2} \\ 0 & \left(z - 1\right)^{-1} \end{bsmallmatrix}$，在 $z = 1$ 处具有二阶极点。分别对一阶极点与二阶极点应用 Cauchy 积分公式即得对角元 $f\left(1\right)$ 与超对角元 $f'\left(1\right)$。一般地，对 $m$ 阶 Jordan 块 $\mathbf{J}_m\left(\lambda\right)$，第 $k$ 条超对角元为 $f^{\left(k\right)}\left(\lambda\right) / k!$（$0 \leq k \leq m - 1$）。
+**@ref(ex-ma-80)**：预解式为 $\mathbf{R}\left(z; \mathbf{A}\right) = \left[\begin{smallmatrix} \left(z - 1\right)^{-1} & \left(z - 1\right)^{-2} \\ 0 & \left(z - 1\right)^{-1} \end{smallmatrix}\right]$，在 $z = 1$ 处具有二阶极点。分别对一阶极点与二阶极点应用 Cauchy 积分公式即得对角元 $f\left(1\right)$ 与超对角元 $f'\left(1\right)$。一般地，对 $m$ 阶 Jordan 块 $\mathbf{J}_m\left(\lambda\right)$，第 $k$ 条超对角元为 $f^{\left(k\right)}\left(\lambda\right) / k!$（$0 \leq k \leq m - 1$）。
 
 ### 矩阵微积分解答
 
@@ -2101,13 +1975,13 @@ $$ {numbered=false}
 
 **@ref(ex-ma-87)**：特征值为 $\lambda_{\pm}\left(t\right) = \left(3 \pm \sqrt{1 + 4t^2}\right) / 2$；$\lambda_{\pm}'\left(t\right) = \pm 2t / \sqrt{1 + 4t^2}$，$\lambda_{\pm}''\left(t\right) = \pm 2 / \left(1 + 4t^2\right)^{3/2}$；在 $t = 0$ 处 $\lambda_{\pm}'\left(0\right) = 0$，与 $\mathbf{v}_i\left(0\right)^{\mathsf{T}}\mathbf{A}'\left(0\right)\mathbf{v}_i\left(0\right) = 0$ 一致；主特征向量在 $t = 0$ 处的导数为 $\left(0, 1\right)^{\mathsf{T}}$。若特征值重合，分母 $\lambda_i - \lambda_j = 0$ 导致一阶特征向量导数奇异，单个特征向量不再唯一确定。
 
-**@ref(ex-ma-88)**：将幂级数展开中 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 的一阶项改写为 Beta 型积分，或验证分块矩阵幂 $\begin{bsmallmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{bsmallmatrix}^k = \begin{bsmallmatrix} \mathbf{A}^k & \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j} \\ \mathbf{0} & \mathbf{A}^k \end{bsmallmatrix}$ 再求和即同时证明两式。数值差分中截断误差为 $O\left(h\right)$、舍入误差为 $O\left(\varepsilon_{\mathrm{mach}} / h\right)$，最优步长约为 $h \sim \varepsilon_{\mathrm{mach}}^{1/2} \approx 10^{-8}$。
+**@ref(ex-ma-88)**：将幂级数展开中 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 的一阶项改写为 Beta 型积分，或验证分块矩阵幂 $\left[\begin{smallmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{smallmatrix}\right]^k = \left[\begin{smallmatrix} \mathbf{A}^k & \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j} \\ \mathbf{0} & \mathbf{A}^k \end{smallmatrix}\right]$ 再求和即同时证明两式。数值差分中截断误差为 $O\left(h\right)$、舍入误差为 $O\left(\varepsilon_{\mathrm{mach}} / h\right)$，最优步长约为 $h \sim \varepsilon_{\mathrm{mach}}^{1/2} \approx 10^{-8}$。
 
 ### 矩阵扰动理论解答
 
-**@ref(ex-ma-89)**：$\mathbf{A}^{-1} = \begin{bsmallmatrix} 0.4 & -0.2 \\ -0.2 & 0.6 \end{bsmallmatrix}$；一阶近似得 $\mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1} = \begin{bsmallmatrix} 0.3992 & -0.2016 \\ -0.2016 & 0.6068 \end{bsmallmatrix}$；精确逆为 $\frac{1}{4.9598}\begin{bsmallmatrix} 1.98 & -1 \\ -1 & 3.01 \end{bsmallmatrix} \approx \begin{bsmallmatrix} 0.399210 & -0.201621 \\ -0.201621 & 0.606879 \end{bsmallmatrix}$，误差为 $O\left(\left\lVert \mathbf{E} \right\rVert^2\right)$；当 $\mathbf{E}$ 缩小至 $1 / 10$ 时，一阶近似误差缩小至约 $1 / 100$。
+**@ref(ex-ma-89)**：$\mathbf{A}^{-1} = \left[\begin{smallmatrix} 0.4 & -0.2 \\ -0.2 & 0.6 \end{smallmatrix}\right]$；一阶近似得 $\mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1} = \left[\begin{smallmatrix} 0.3992 & -0.2016 \\ -0.2016 & 0.6068 \end{smallmatrix}\right]$；精确逆为 $\frac{1}{4.9598}\left[\begin{smallmatrix} 1.98 & -1 \\ -1 & 3.01 \end{smallmatrix}\right] \approx \left[\begin{smallmatrix} 0.399210 & -0.201621 \\ -0.201621 & 0.606879 \end{smallmatrix}\right]$，误差为 $O\left(\left\lVert \mathbf{E} \right\rVert^2\right)$；当 $\mathbf{E}$ 缩小至 $1 / 10$ 时，一阶近似误差缩小至约 $1 / 100$。
 
-**@ref(ex-ma-90)**：$\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}} = \begin{bsmallmatrix} 4 & 1 \\ 4 & 5 \end{bsmallmatrix}$；因 $1 + \mathbf{v}^{\mathsf{T}}\mathbf{A}^{-1}\mathbf{u} = \frac{8}{3}$，由矩阵行列式引理得 $\det\left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}}\right) = 6 \times \frac{8}{3} = 16$；Sherman–Morrison 公式与直接求逆均得 $\left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}}\right)^{-1} = \frac{1}{16}\begin{bsmallmatrix} 5 & -1 \\ -4 & 4 \end{bsmallmatrix}$。
+**@ref(ex-ma-90)**：$\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}} = \left[\begin{smallmatrix} 4 & 1 \\ 4 & 5 \end{smallmatrix}\right]$；因 $1 + \mathbf{v}^{\mathsf{T}}\mathbf{A}^{-1}\mathbf{u} = \frac{8}{3}$，由矩阵行列式引理得 $\det\left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}}\right) = 6 \times \frac{8}{3} = 16$；Sherman–Morrison 公式与直接求逆均得 $\left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}}\right)^{-1} = \frac{1}{16}\left[\begin{smallmatrix} 5 & -1 \\ -4 & 4 \end{smallmatrix}\right]$。
 
 **@ref(ex-ma-91)**：将 $\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}$ 与右端直接相乘展开并合并含 $\left(\mathbf{C}^{-1} + \mathbf{V}\mathbf{A}^{-1}\mathbf{U}\right)^{-1}$ 的项即得单位矩阵。当 $k \ll n$ 且 $\mathbf{A}$ 已有高效求解器时，只需对 $k \times k$ 电容矩阵求逆及执行 $O\left(k\right)$ 次 $\mathbf{A}$-线性求解，将 $O\left(n^3\right)$ 降至 $O\left(k^3\right)$ 附加开销。
 
@@ -2117,7 +1991,7 @@ $$
 \frac{\left\lVert \Delta\mathbf{x} \right\rVert}{\left\lVert \mathbf{x} \right\rVert} \leq \frac{\kappa\left(\mathbf{A}\right)}{1 - \kappa\left(\mathbf{A}\right)\frac{\left\lVert \Delta\mathbf{A} \right\rVert}{\left\lVert \mathbf{A} \right\rVert}}\left(\frac{\left\lVert \Delta\mathbf{b} \right\rVert}{\left\lVert \mathbf{b} \right\rVert} + \frac{\left\lVert \Delta\mathbf{A} \right\rVert}{\left\lVert \mathbf{A} \right\rVert}\right).
 $$ {numbered=false}
 
-**@ref(ex-ma-93)**：原特征值为 $1, 2$；扰动后特征值为 $\left(3 \pm \sqrt{1.4}\right) / 2 \approx 2.0916,\; 0.9084$；列归一化特征向量矩阵 $\mathbf{V} = \begin{bsmallmatrix} 1 & 100 / \sqrt{10001} \\ 0 & 1 / \sqrt{10001} \end{bsmallmatrix}$，条件数 $\kappa_2\left(\mathbf{V}\right) \approx 200.01$；Bauer–Fike 给出谱扰动上界 $\kappa_2\left(\mathbf{V}\right)\left\lVert \mathbf{E} \right\rVert_2 \approx 0.200$。若换为对角矩阵 $\diag\left(1, 2\right)$，则 $\kappa_2\left(\mathbf{V}\right) = 1$，特征值变化不超过 $0.001$。
+**@ref(ex-ma-93)**：原特征值为 $1, 2$；扰动后特征值为 $\left(3 \pm \sqrt{1.4}\right) / 2 \approx 2.0916,\; 0.9084$；列归一化特征向量矩阵 $\mathbf{V} = \left[\begin{smallmatrix} 1 & 100 / \sqrt{10001} \\ 0 & 1 / \sqrt{10001} \end{smallmatrix}\right]$，条件数 $\kappa_2\left(\mathbf{V}\right) \approx 200.01$；Bauer–Fike 给出谱扰动上界 $\kappa_2\left(\mathbf{V}\right)\left\lVert \mathbf{E} \right\rVert_2 \approx 0.200$。若换为对角矩阵 $\diag\left(1, 2\right)$，则 $\kappa_2\left(\mathbf{V}\right) = 1$，特征值变化不超过 $0.001$。
 
 **@ref(ex-ma-94)**：最大特征值为 $1 + \bigl(\delta + \sqrt{\delta^2 + 4\varepsilon^2}\bigr) / 2$；由对称二阶矩阵旋转对角化公式立得 $\tan\left(2\theta\right) = 2\varepsilon / \delta$。固定 $\varepsilon = 0.01$ 时，随 $\delta = 1, 0.1, 0.01, 0.001$ 减小，$\theta$ 依次约 $0.57^\circ, 5.65^\circ, 31.72^\circ, 43.57^\circ$。当谱间隔 $\delta$ 接近零时极小噪声即可剧烈旋转主成分方向，故 PCA 稳定性强依赖于特征值间隔。
 
@@ -2127,7 +2001,7 @@ $$ {numbered=false}
 
 ### Kronecker 积与矩阵向量化解答
 
-**@ref(ex-ma-97)**：计算得 $\mathbf{A}\mathbf{B} = \begin{bsmallmatrix} 4 & 6 \\ 10 & 12 \end{bsmallmatrix}$，$\mathbf{B}\mathbf{A} = \begin{bsmallmatrix} 2 & 4 \\ 10 & 14 \end{bsmallmatrix}$，Hadamard 积 $\mathbf{A} \circ \mathbf{B} = \begin{bsmallmatrix} 2 & 0 \\ 3 & 12 \end{bsmallmatrix}$，Kronecker 积
+**@ref(ex-ma-97)**：计算得 $\mathbf{A}\mathbf{B} = \left[\begin{smallmatrix} 4 & 6 \\ 10 & 12 \end{smallmatrix}\right]$，$\mathbf{B}\mathbf{A} = \left[\begin{smallmatrix} 2 & 4 \\ 10 & 14 \end{smallmatrix}\right]$，Hadamard 积 $\mathbf{A} \circ \mathbf{B} = \left[\begin{smallmatrix} 2 & 0 \\ 3 & 12 \end{smallmatrix}\right]$，Kronecker 积
 
 $$
 \mathbf{A} \otimes \mathbf{B} = \begin{bmatrix}
@@ -2140,43 +2014,43 @@ $$ {numbered=false}
 
 普通乘法实现线性映射复合，Hadamard 积为逐元素乘积（保尺寸且可交换），Kronecker 积构成张量积算子（维数相乘）。
 
-**@ref(ex-ma-98)**：$\mathbf{A}$ 的特征值为 $3, 1$，$\mathbf{B}$ 的特征值为 $1, 4$，故 $\mathbf{A} \otimes \mathbf{B}$ 的特征值为 $1, 3, 4, 12$；秩为 $4$，迹为 $20$，行列式为 $144$；谱范数为 $12$，Frobenius 范数为 $\sqrt{170}$；逆矩阵为 $\mathbf{A}^{-1} \otimes \mathbf{B}^{-1} = \frac{1}{3}\begin{bsmallmatrix} 2 & -1 \\ -1 & 2 \end{bsmallmatrix} \otimes \diag\left(1, \frac{1}{4}\right)$。
+**@ref(ex-ma-98)**：$\mathbf{A}$ 的特征值为 $3, 1$，$\mathbf{B}$ 的特征值为 $1, 4$，故 $\mathbf{A} \otimes \mathbf{B}$ 的特征值为 $1, 3, 4, 12$；秩为 $4$，迹为 $20$，行列式为 $144$；谱范数为 $12$，Frobenius 范数为 $\sqrt{170}$；逆矩阵为 $\mathbf{A}^{-1} \otimes \mathbf{B}^{-1} = \frac{1}{3}\left[\begin{smallmatrix} 2 & -1 \\ -1 & 2 \end{smallmatrix}\right] \otimes \diag\left(1, \frac{1}{4}\right)$。
 
 **@ref(ex-ma-99)**：混合乘积律与共轭转置律直接按分块乘法展开验证；对 $\mathbf{A} = \mathbf{U}_1\boldsymbol{\Sigma}_1\mathbf{V}_1^{\mathrm{H}}$ 与 $\mathbf{B} = \mathbf{U}_2\boldsymbol{\Sigma}_2\mathbf{V}_2^{\mathrm{H}}$ 应用混合乘积律，得 $\mathbf{A} \otimes \mathbf{B}$ 的 SVD 奇异值恰为 $\sigma_i\left(\mathbf{A}\right)\sigma_j\left(\mathbf{B}\right)$，立证秩与谱范数的可乘性。
 
-**@ref(ex-ma-100)**：$\mathbf{A}\mathbf{X}\mathbf{B} = \begin{bsmallmatrix} 24 & 10 \\ 10 & 4 \end{bsmallmatrix}$，故 $\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(24, 10, 10, 4\right)^{\mathsf{T}}$；直接计算 $\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right)$ 得到完全一致的结果。
+**@ref(ex-ma-100)**：$\mathbf{A}\mathbf{X}\mathbf{B} = \left[\begin{smallmatrix} 24 & 10 \\ 10 & 4 \end{smallmatrix}\right]$，故 $\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(24, 10, 10, 4\right)^{\mathsf{T}}$；直接计算 $\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right)$ 得到完全一致的结果。
 
 **@ref(ex-ma-101)**：$\mathbf{A}$ 的特征值为 $-1, -2$，$\mathbf{B}$ 的特征值为 $\pm\mathrm{i}$，故 $\mathbf{A} \oplus \mathbf{B}$ 的特征值为 $-1 \pm \mathrm{i},\; -2 \pm \mathrm{i}$；因 $\mathbf{A} \otimes \mathbf{I}$ 与 $\mathbf{I} \otimes \mathbf{B}$ 交换，故 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A} \otimes \mathbf{I}}\mathrm{e}^{\mathbf{I} \otimes \mathbf{B}} = \left(\mathrm{e}^{\mathbf{A}} \otimes \mathbf{I}\right)\left(\mathbf{I} \otimes \mathrm{e}^{\mathbf{B}}\right) = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$；所有特征值实部严格为负，系统渐近稳定。
 
 **@ref(ex-ma-102)**：方法一：写 $\mathbf{A} = \mathbf{X}^{\mathrm{H}}\mathbf{X},\; \mathbf{B} = \mathbf{Y}^{\mathrm{H}}\mathbf{Y}$，则 $\left(\mathbf{A} \circ \mathbf{B}\right)_{ij} = \left\langle \mathbf{x}_i \otimes \mathbf{y}_i, \mathbf{x}_j \otimes \mathbf{y}_j \right\rangle$，即张量积向量的 Gram 矩阵，故半正定。方法二：$\mathbf{A} \otimes \mathbf{B} \succeq \mathbf{0}$，而 $\mathbf{A} \circ \mathbf{B}$ 恰为其按指标 $\left(1, 1\right), \dots, \left(n, n\right)$ 抽取的主子矩阵，故亦半正定。由归纳法立得任意 $k$ 次 Hadamard 幂仍半正定。
 
-**@ref(ex-ma-103)**：$\mathbf{A} \odot \mathbf{B}$ 为 $6 \times 2$ 矩阵，两列分别为 $\left(2, 0, 1, 6, 0, 3\right)^{\mathsf{T}}$ 与 $\left(2, 6, 4, 4, 12, 8\right)^{\mathsf{T}}$；两侧乘积均为 $\begin{bsmallmatrix} 50 & 56 \\ 56 & 280 \end{bsmallmatrix}$。一般地，左端第 $\left(i, j\right)$ 元为 $\left(\mathbf{a}_i \otimes \mathbf{b}_i\right)^{\mathsf{T}}\left(\mathbf{a}_j \otimes \mathbf{b}_j\right) = \left(\mathbf{a}_i^{\mathsf{T}}\mathbf{a}_j\right)\left(\mathbf{b}_i^{\mathsf{T}}\mathbf{b}_j\right)$，恰等于右端第 $\left(i, j\right)$ 元。
+**@ref(ex-ma-103)**：$\mathbf{A} \odot \mathbf{B}$ 为 $6 \times 2$ 矩阵，两列分别为 $\left(2, 0, 1, 6, 0, 3\right)^{\mathsf{T}}$ 与 $\left(2, 6, 4, 4, 12, 8\right)^{\mathsf{T}}$；两侧乘积均为 $\left[\begin{smallmatrix} 50 & 56 \\ 56 & 280 \end{smallmatrix}\right]$。一般地，左端第 $\left(i, j\right)$ 元为 $\left(\mathbf{a}_i \otimes \mathbf{b}_i\right)^{\mathsf{T}}\left(\mathbf{a}_j \otimes \mathbf{b}_j\right) = \left(\mathbf{a}_i^{\mathsf{T}}\mathbf{a}_j\right)\left(\mathbf{b}_i^{\mathsf{T}}\mathbf{b}_j\right)$，恰等于右端第 $\left(i, j\right)$ 元。
 
 **@ref(ex-ma-104)**：$\mathbf{T}$ 的特征值为 $2 - \sqrt{2}, 2, 2 + \sqrt{2}$，故 $\mathbf{L}$ 的九个特征值为两两之和，最小特征值 $4 - 2\sqrt{2} > 0$（正定），最大特征值 $4 + 2\sqrt{2}$，条件数 $\kappa_2\left(\mathbf{L}\right) = 3 + 2\sqrt{2} \approx 5.828$。对 $m \times m$ 网格，显式存储稠密矩阵需 $O\left(m^4\right)$，而利用 Kronecker 结构 $\mathbf{L}\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{T}\mathbf{X} + \mathbf{X}\mathbf{T}\right)$ 仅需 $O\left(m^2\right)$ 存储量。
 
 ### 矩阵方程与控制理论解答
 
-**@ref(ex-ma-105)**：按分量求解 $\left(a_{ii} + b_{jj}\right)X_{ij} = C_{ij}$ 得 $\mathbf{X} = \begin{bsmallmatrix} \frac{1}{4} & \frac{2}{5} \\ \frac{3}{5} & \frac{2}{3} \end{bsmallmatrix}$。
+**@ref(ex-ma-105)**：按分量求解 $\left(a_{ii} + b_{jj}\right)X_{ij} = C_{ij}$ 得 $\mathbf{X} = \left[\begin{smallmatrix} \frac{1}{4} & \frac{2}{5} \\ \frac{3}{5} & \frac{2}{3} \end{smallmatrix}\right]$。
 
 **@ref(ex-ma-106)**：向量化改写为 $\left(\mathbf{I} \otimes \mathbf{A} + \mathbf{B}^{\mathsf{T}} \otimes \mathbf{I}\right)\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{C}\right)$，系数矩阵特征值为 $\lambda_i\left(\mathbf{A}\right) + \mu_j\left(\mathbf{B}\right)$，全非零当且仅当 $\sigma\left(\mathbf{A}\right) \cap \sigma\left(-\mathbf{B}\right) = \varnothing$。反例取一阶情形 $A = 1, B = -1$：$C = 0$ 时无穷多解，$C = 1$ 时无解；取 $A = 1, B = 1$ 则对任意 $C$ 唯一解。
 
 **@ref(ex-ma-107)**：$\mathbf{P} = \diag\left(\frac{1}{2}, \frac{1}{4}\right) \succ \mathbf{0}$；沿轨线求导得 $\dot{V}\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\left(\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A}\right)\mathbf{x} = -\left\lVert \mathbf{x} \right\rVert_2^2 < 0$（$\mathbf{x} \neq \mathbf{0}$），由 Lyapunov 稳定性定理知系统渐近稳定。
 
-**@ref(ex-ma-108)**：直接解对称线性方程组与计算指数积分均得 $\mathbf{P} = \begin{bsmallmatrix} \frac{1}{2} & \frac{1}{4} \\ \frac{1}{4} & \frac{1}{3} \end{bsmallmatrix} \succ \mathbf{0}$。
+**@ref(ex-ma-108)**：直接解对称线性方程组与计算指数积分均得 $\mathbf{P} = \left[\begin{smallmatrix} \frac{1}{2} & \frac{1}{4} \\ \frac{1}{4} & \frac{1}{3} \end{smallmatrix}\right] \succ \mathbf{0}$。
 
 **@ref(ex-ma-109)**：逐元解得 $\mathbf{P} = \diag\left(\frac{4}{3}, \frac{25}{9}\right) \succ \mathbf{0}$，与几何级数 $\sum_{k=0}^\infty 0.25^k = \frac{4}{3}$、$\sum_{k=0}^\infty 0.64^k = \frac{25}{9}$ 完全吻合；能量差分 $V\left(\mathbf{x}_{k+1}\right) - V\left(\mathbf{x}_k\right) = -\left\lVert \mathbf{x}_k \right\rVert_2^2 < 0$ 证得渐近稳定。
 
 **@ref(ex-ma-110)**：代数 Riccati 方程为 $2aP - b^2 r^{-1} P^2 + q = 0$，即 $P^2 - 2P - 1 = 0$，实数解为 $P = 1 \pm \sqrt{2}$；唯一稳定化正定解为 $P = 1 + \sqrt{2}$；最优反馈控制为 $u = -\left(1 + \sqrt{2}\right)x$；闭环特征值为 $1 - \left(1 + \sqrt{2}\right) = -\sqrt{2} < 0$。
 
-**@ref(ex-ma-111)**：$\mathcal{C} = \begin{bsmallmatrix} 0 & 1 \\ 1 & -3 \end{bsmallmatrix}$，$\mathcal{O} = \mathbf{I}_2$，两者秩均为 $2$，故系统既可控又可观；欲使闭环特征多项式为 $\left(s + 4\right)\left(s + 5\right) = s^2 + 9s + 20$，对比原系统 $s^2 + 3s + 2$ 得状态反馈增益 $\mathbf{K} = \begin{bmatrix} 18 & 6 \end{bmatrix}$。
+**@ref(ex-ma-111)**：$\mathcal{C} = \left[\begin{smallmatrix} 0 & 1 \\ 1 & -3 \end{smallmatrix}\right]$，$\mathcal{O} = \mathbf{I}_2$，两者秩均为 $2$，故系统既可控又可观；欲使闭环特征多项式为 $\left(s + 4\right)\left(s + 5\right) = s^2 + 9s + 20$，对比原系统 $s^2 + 3s + 2$ 得状态反馈增益 $\mathbf{K} = \begin{bmatrix} 18 & 6 \end{bmatrix}$。
 
-**@ref(ex-ma-112)**：令 $\mathbf{P} = \begin{bsmallmatrix} p_1 & p_2 \\ p_2 & p_3 \end{bsmallmatrix}$，将 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} + \mathbf{I} \preceq \mathbf{0}$ 与 $0.1\mathbf{I} - \mathbf{P} \preceq \mathbf{0}$ 写成关于 $p_1, p_2, p_3$ 的线性矩阵不等式，借助 CVXPY 最小化 $p_1 + p_3$ 求解；验算时需检验最小特征值大于负求解器容差（如 $-10^{-8}$）而非严格零。
+**@ref(ex-ma-112)**：令 $\mathbf{P} = \left[\begin{smallmatrix} p_1 & p_2 \\ p_2 & p_3 \end{smallmatrix}\right]$，将 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} + \mathbf{I} \preceq \mathbf{0}$ 与 $0.1\mathbf{I} - \mathbf{P} \preceq \mathbf{0}$ 写成关于 $p_1, p_2, p_3$ 的线性矩阵不等式，借助 CVXPY 最小化 $p_1 + p_3$ 求解；验算时需检验最小特征值大于负求解器容差（如 $-10^{-8}$）而非严格零。
 
 ### 非负矩阵、Markov 链与 Perron–Frobenius 理论解答
 
 **@ref(ex-ma-113)**：特征值为 $3, 1$；谱半径 $\rho\left(\mathbf{A}\right) = 3$；归一化 Perron 特征向量为 $\left(\frac{1}{2}, \frac{1}{2}\right)^{\mathsf{T}}$；验证了正矩阵的谱半径必为代数单根、严格大于其余特征值模且对应严格正特征向量。
 
-**@ref(ex-ma-114)**：元素非负且各行和为 $1$，是行随机矩阵；特征值为 $1, 0.5$；平稳分布 $\boldsymbol{\pi} = \left(0.6, 0.4\right)$；一般幂为 $\mathbf{P}^n = \begin{bsmallmatrix} 0.6 & 0.4 \\ 0.6 & 0.4 \end{bsmallmatrix} + 0.5^n\begin{bsmallmatrix} 0.4 & -0.4 \\ -0.6 & 0.6 \end{bsmallmatrix}$，极限为 $\begin{bsmallmatrix} 0.6 & 0.4 \\ 0.6 & 0.4 \end{bsmallmatrix}$。
+**@ref(ex-ma-114)**：元素非负且各行和为 $1$，是行随机矩阵；特征值为 $1, 0.5$；平稳分布 $\boldsymbol{\pi} = \left(0.6, 0.4\right)$；一般幂为 $\mathbf{P}^n = \left[\begin{smallmatrix} 0.6 & 0.4 \\ 0.6 & 0.4 \end{smallmatrix}\right] + 0.5^n\left[\begin{smallmatrix} 0.4 & -0.4 \\ -0.6 & 0.6 \end{smallmatrix}\right]$，极限为 $\left[\begin{smallmatrix} 0.6 & 0.4 \\ 0.6 & 0.4 \end{smallmatrix}\right]$。
 
 **@ref(ex-ma-115)**：$\mathbf{p}_1 = \left(0.5, 0.3, 0.2\right)$，$\mathbf{p}_2 = \left(0.33, 0.39, 0.28\right)$，$\mathbf{p}_3 = \left(0.271, 0.417, 0.312\right)$；平稳分布 $\boldsymbol{\pi} = \left(\frac{5}{21}, \frac{9}{21}, \frac{7}{21}\right)$；特征值为 $1, 0.4, 0.3$；收敛速度由次大特征值 $0.4$ 主导，按 $O\left(0.4^n\right)$ 衰减；谱间隔为 $1 - 0.4 = 0.6$。
 
@@ -2192,7 +2066,7 @@ $$ {numbered=false}
 
 因 $\rho\left(\mathbf{B} / s\right) < 1$ 且 $\mathbf{B} \geq \mathbf{0}$，Neumann 级数 $\mathbf{A}^{-1} = s^{-1}\sum_{k=0}^\infty \left(\mathbf{B} / s\right)^k$ 逐项非负且收敛，直接保证逆矩阵非负。
 
-**@ref(ex-ma-119)**：列随机矩阵为 $\mathbf{P} = \begin{bsmallmatrix} 0 & 0 & 1 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & 0 \\ \frac{1}{2} & 1 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 \end{bsmallmatrix}$；当 $\alpha = 0.85$ 时精确 PageRank 向量为 $\mathbf{v} \approx \left(0.3797, 0.1989, 0.3839, 0.0375\right)^{\mathsf{T}}$（排名 $3 > 1 > 2 > 4$）。$\alpha$ 越接近 $1$，次大特征值越接近 $1$，幂迭代收敛越慢，但排序更忠实于原始链接结构。
+**@ref(ex-ma-119)**：列随机矩阵为 $\mathbf{P} = \left[\begin{smallmatrix} 0 & 0 & 1 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & 0 \\ \frac{1}{2} & 1 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 \end{smallmatrix}\right]$；当 $\alpha = 0.85$ 时精确 PageRank 向量为 $\mathbf{v} \approx \left(0.3797, 0.1989, 0.3839, 0.0375\right)^{\mathsf{T}}$（排名 $3 > 1 > 2 > 4$）。$\alpha$ 越接近 $1$，次大特征值越接近 $1$，幂迭代收敛越慢，但排序更忠实于原始链接结构。
 
 **@ref(ex-ma-120)**：行和范数 $\left\lVert \mathbf{A} \right\rVert_\infty = 0.6 < 1$，故 $\rho\left(\mathbf{A}\right) < 1$；解 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{x} = \mathbf{d}$ 得总产出 $\mathbf{x} \approx \left(215.91, 319.44, 407.83\right)^{\mathsf{T}} > \mathbf{0}$；第二需求增加 $15$ 后，增量 $\Delta\mathbf{x} = \left(\mathbf{I} - \mathbf{A}\right)^{-1}\left(0, 15, 0\right)^{\mathsf{T}} \approx \left(3.41, 20.83, 6.44\right)^{\mathsf{T}}$。一般地，$\rho\left(\mathbf{A}\right) < 1$ 保证 $\left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^\infty \mathbf{A}^k \geq \mathbf{0}$，故对任意非负需求产出恒非负。
 
@@ -2200,7 +2074,7 @@ $$ {numbered=false}
 
 **@ref(ex-ma-121)**：精确解 $\mathbf{x} = \left(1, 1\right)^{\mathsf{T}}$；残差 $\mathbf{r} = \left(0, 0.0001\right)^{\mathsf{T}}$；相对前向误差为 $0.1$；归一化残差 $\eta \approx 1.77 \times 10^{-5}$。因前向误差受 $\kappa_2\left(\mathbf{A}\right)\eta$ 控制，病态系统的微小后向误差（残差）仍可能对应巨大的解误差。
 
-**@ref(ex-ma-122)**：精确解为 $\left(5, 5, 5\right)^{\mathsf{T}}$；Jacobi 迭代矩阵 $\mathbf{T}_{\mathrm{J}} = \begin{bsmallmatrix} 0 & \frac{1}{4} & 0 \\ \frac{1}{4} & 0 & \frac{1}{4} \\ 0 & \frac{1}{3} & 0 \end{bsmallmatrix}$，$\rho\left(\mathbf{T}_{\mathrm{J}}\right) = \sqrt{7 / 48} \approx 0.3819$；Gauss–Seidel 迭代矩阵满足 $\rho\left(\mathbf{T}_{\mathrm{GS}}\right) = \rho\left(\mathbf{T}_{\mathrm{J}}\right)^2 = 7 / 48 \approx 0.1458$，因此 Gauss–Seidel 渐近收敛速度为 Jacobi 的两倍。
+**@ref(ex-ma-122)**：精确解为 $\left(5, 5, 5\right)^{\mathsf{T}}$；Jacobi 迭代矩阵 $\mathbf{T}_{\mathrm{J}} = \left[\begin{smallmatrix} 0 & \frac{1}{4} & 0 \\ \frac{1}{4} & 0 & \frac{1}{4} \\ 0 & \frac{1}{3} & 0 \end{smallmatrix}\right]$，$\rho\left(\mathbf{T}_{\mathrm{J}}\right) = \sqrt{7 / 48} \approx 0.3819$；Gauss–Seidel 迭代矩阵满足 $\rho\left(\mathbf{T}_{\mathrm{GS}}\right) = \rho\left(\mathbf{T}_{\mathrm{J}}\right)^2 = 7 / 48 \approx 0.1458$，因此 Gauss–Seidel 渐近收敛速度为 Jacobi 的两倍。
 
 **@ref(ex-ma-123)**：精确最大与次大特征值为 $\lambda_{1,2} = \left(7 \pm \sqrt{5}\right) / 2 \approx 4.6180,\; 2.3820$；三次未归一化迭代得 $\left(4, 1\right)^{\mathsf{T}}, \left(17, 7\right)^{\mathsf{T}}, \left(75, 38\right)^{\mathsf{T}}$，对应瑞利商依次为 $4.4706, 4.5769, 4.6069$，因对称性特征值误差按 $\left\lvert \lambda_2 / \lambda_1 \right\rvert^{2k} \approx 0.266^k$ 快速衰减。
 
@@ -2231,11 +2105,11 @@ $$ {numbered=false}
 
 **@ref(ex-ma-130)**：三阶单位化 DFT 矩阵 $\left(\mathbf{F}_3\right)_{jk} = \frac{1}{\sqrt{3}}\omega^{jk}$（$\omega = \mathrm{e}^{2\pi\mathrm{i} / 3}$）；特征值为 $6$ 与 $-\frac{3}{2} \pm \frac{\sqrt{3}}{2}\mathrm{i}$；因全体 $n$ 阶循环矩阵均可被同一酉矩阵 $\mathbf{F}_n$ 对角化，故彼此交换；矩阵向量乘法等价于循环卷积，可通过 FFT 在 $O\left(n\log n\right)$ 内完成。
 
-**@ref(ex-ma-131)**：Vandermonde 矩阵 $\mathbf{V} = \begin{bsmallmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{bsmallmatrix}$，$\det\left(\mathbf{V}\right) = 2$；解得二次插值多项式为 $p\left(x\right) = 2x^2 + 1$。一般公式 $\det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$ 可通过按列递推消元或多项式根性质归纳证得。
+**@ref(ex-ma-131)**：Vandermonde 矩阵 $\mathbf{V} = \left[\begin{smallmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{smallmatrix}\right]$，$\det\left(\mathbf{V}\right) = 2$；解得二次插值多项式为 $p\left(x\right) = 2x^2 + 1$。一般公式 $\det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$ 可通过按列递推消元或多项式根性质归纳证得。
 
 **@ref(ex-ma-132)**：令 $v_j^{\left(k\right)} = \sin\frac{jk\pi}{n + 1}$（$j = 1, \dots, n$），利用和差化积公式直接验证 $\left(\mathbf{T}_n \mathbf{v}^{\left(k\right)}\right)_j = \bigl(2 - 2\cos\frac{k\pi}{n + 1}\bigr)v_j^{\left(k\right)}$。由小角近似得 $\kappa_2\left(\mathbf{T}_n\right) = \frac{1 + \cos\left(\pi / \left(n + 1\right)\right)}{1 - \cos\left(\pi / \left(n + 1\right)\right)} = \cot^2\frac{\pi}{2\left(n + 1\right)} \sim \frac{4}{\pi^2}n^2 = O\left(n^2\right)$，这意味着加密网格会使有限差分系统条件数平方级恶化。
 
-**@ref(ex-ma-133)**：图拉普拉斯矩阵为 $\mathbf{L} = \begin{bsmallmatrix} 1 & -1 & 0 & 0 \\ -1 & 2 & -1 & 0 \\ 0 & -1 & 2 & -1 \\ 0 & 0 & -1 & 1 \end{bsmallmatrix}$，特征值为 $0,\; 2 - \sqrt{2},\; 2,\; 2 + \sqrt{2}$；Fiedler 向量正比于 $\left(1, \sqrt{2} - 1, 1 - \sqrt{2}, -1\right)^{\mathsf{T}}$，按分量正负号自然将路径图划分为 $\left\{1, 2\right\}$ 与 $\left\{3, 4\right\}$ 两个群体。
+**@ref(ex-ma-133)**：图拉普拉斯矩阵为 $\mathbf{L} = \left[\begin{smallmatrix} 1 & -1 & 0 & 0 \\ -1 & 2 & -1 & 0 \\ 0 & -1 & 2 & -1 \\ 0 & 0 & -1 & 1 \end{smallmatrix}\right]$，特征值为 $0,\; 2 - \sqrt{2},\; 2,\; 2 + \sqrt{2}$；Fiedler 向量正比于 $\left(1, \sqrt{2} - 1, 1 - \sqrt{2}, -1\right)^{\mathsf{T}}$，按分量正负号自然将路径图划分为 $\left\{1, 2\right\}$ 与 $\left\{3, 4\right\}$ 两个群体。
 
 **@ref(ex-ma-134)**：该图由两个连通分量 $\left\{1, 2, 3\right\}$ 与 $\left\{4, 5, 6\right\}$ 组成，故 $\rank\left(\mathbf{L}\right) = 4$，零特征值重数为 $2$，零空间一组基为 $\left\{\left(1, 1, 1, 0, 0, 0\right)^{\mathsf{T}}, \left(0, 0, 0, 1, 1, 1\right)^{\mathsf{T}}\right\}$。一般地，由二次型 $\mathbf{x}^{\mathsf{T}}\mathbf{L}\mathbf{x} = \sum_{\left\{i, j\right\} \in E} w_{ij}\left(x_i - x_j\right)^2 = 0$ 知 $\mathbf{x} \in \ker\left(\mathbf{L}\right)$ 当且仅当 $\mathbf{x}$ 在每个连通分量上取常数，故 $\dim\ker\left(\mathbf{L}\right)$ 等于连通分量个数。
 
@@ -2273,7 +2147,7 @@ $$ {numbered=false}
 
 **@ref(ex-ma-149)**：因 $\boldsymbol{\Omega}^{\mathsf{T}} = -\boldsymbol{\Omega}$，有 $\left(\mathrm{e}^{t\boldsymbol{\Omega}}\right)^{\mathsf{T}}\mathrm{e}^{t\boldsymbol{\Omega}} = \mathrm{e}^{-t\boldsymbol{\Omega}}\mathrm{e}^{t\boldsymbol{\Omega}} = \mathbf{I}$ 且 $\det\left(\mathrm{e}^{t\boldsymbol{\Omega}}\right) = \mathrm{e}^{t\tr\left(\boldsymbol{\Omega}\right)} = 1$，故 $\mathrm{e}^{t\boldsymbol{\Omega}} \in \mathrm{SO}\left(3\right)$；由 Cayley–Hamilton 定理得特征方程 $\lambda^3 + \left\lVert \boldsymbol{\omega} \right\rVert_2^2\lambda = 0$，即 $\boldsymbol{\Omega}^3 = -\left\lVert \boldsymbol{\omega} \right\rVert_2^2\boldsymbol{\Omega}$，代入指数级数按奇偶次幂合并即证 Rodrigues 公式；对 $\boldsymbol{\omega} = \left(1, 2, 3\right)^{\mathsf{T}}$（$\left\lVert \boldsymbol{\omega} \right\rVert_2 = \sqrt{14}$）与 $t = 1$ 代入公式即得对应三维旋转矩阵。
 
-**@ref(ex-ma-150)**：计算得 $\left[\mathbf{A}, \mathbf{B}\right] = \begin{bsmallmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{bsmallmatrix} \in \mathfrak{so}\left(3\right)$，$\left[\mathbf{A}, \left[\mathbf{A}, \mathbf{B}\right]\right] = -\mathbf{B}$；将 Jacobi 恒等式左端全部 $12$ 项展开逐对抵消即证。由 BCH 公式，两次微小旋转的先后次序差异在二阶项由 $\left[\mathbf{A}, \mathbf{B}\right]$ 控制，对应绕第三正交轴的微小旋转。
+**@ref(ex-ma-150)**：计算得 $\left[\mathbf{A}, \mathbf{B}\right] = \left[\begin{smallmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{smallmatrix}\right] \in \mathfrak{so}\left(3\right)$，$\left[\mathbf{A}, \left[\mathbf{A}, \mathbf{B}\right]\right] = -\mathbf{B}$；将 Jacobi 恒等式左端全部 $12$ 项展开逐对抵消即证。由 BCH 公式，两次微小旋转的先后次序差异在二阶项由 $\left[\mathbf{A}, \mathbf{B}\right]$ 控制，对应绕第三正交轴的微小旋转。
 
 **@ref(ex-ma-151)**：$\sigma\left(\mathbf{A}\right) = \left\{0\right\}$；对 $\mathbf{x} = \left(x_1, x_2\right)^{\mathsf{T}}$（$\left\lvert x_1 \right\rvert^2 + \left\lvert x_2 \right\rvert^2 = 1$），$\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} = 2\overline{x}_1 x_2$ 扫遍复平面闭单位圆盘 $\left\{z \in \CC \mid \left\lvert z \right\rvert \leq 1\right\}$，故 $w\left(\mathbf{A}\right) = 1$，满足 $0 = \rho\left(\mathbf{A}\right) \leq w\left(\mathbf{A}\right) = 1 \leq \left\lVert \mathbf{A} \right\rVert_2 = 2$。一般地，对任意单位向量 $\mathbf{x}, \mathbf{y}$ 用极化恒等式展开 $\mathbf{y}^{\mathrm{H}}\mathbf{A}\mathbf{x}$ 即证 $\left\lVert \mathbf{A} \right\rVert_2 \leq 2w\left(\mathbf{A}\right)$；二阶矩阵经酉 Schur 三角化后数值域为以两特征值为焦点的实心椭圆（含退化圆盘与线段），故必凸。
 
@@ -2281,15 +2155,15 @@ $$ {numbered=false}
 
 ### 综合应用与数值建模解答
 
-**@ref(ex-ma-153)**：样本均值为 $\mathbf{0}$，无需额外中心化；样本协方差矩阵 $\mathbf{S} = \frac{1}{3}\begin{bsmallmatrix} 10 & 8 \\ 8 & 10 \end{bsmallmatrix}$，特征值 $\lambda_1 = 6,\; \lambda_2 = \frac{2}{3}$；主成分方向为 $\mathbf{v}_1 = \frac{1}{\sqrt{2}}\left(1, 1\right)^{\mathsf{T}}$ 与 $\mathbf{v}_2 = \frac{1}{\sqrt{2}}\left(1, -1\right)^{\mathsf{T}}$；第一主成分解释方差比为 $6 / \left(6 + \frac{2}{3}\right) = 90\%$；一维投影得分 $\left(\frac{3}{\sqrt{2}}, \frac{3}{\sqrt{2}}, -\frac{3}{\sqrt{2}}, -\frac{3}{\sqrt{2}}\right)^{\mathsf{T}}$；秩 $1$ 重建 Frobenius 误差为 $\sqrt{3\lambda_2} = \sqrt{2}$。对 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 有 $\mathbf{S} = \frac{1}{n - 1}\mathbf{V}\boldsymbol{\Sigma}^2\mathbf{V}^{\mathsf{T}}$，与 SVD 等价。
+**@ref(ex-ma-153)**：样本均值为 $\mathbf{0}$，无需额外中心化；样本协方差矩阵 $\mathbf{S} = \frac{1}{3}\left[\begin{smallmatrix} 10 & 8 \\ 8 & 10 \end{smallmatrix}\right]$，特征值 $\lambda_1 = 6,\; \lambda_2 = \frac{2}{3}$；主成分方向为 $\mathbf{v}_1 = \frac{1}{\sqrt{2}}\left(1, 1\right)^{\mathsf{T}}$ 与 $\mathbf{v}_2 = \frac{1}{\sqrt{2}}\left(1, -1\right)^{\mathsf{T}}$；第一主成分解释方差比为 $6 / \left(6 + \frac{2}{3}\right) = 90\%$；一维投影得分 $\left(\frac{3}{\sqrt{2}}, \frac{3}{\sqrt{2}}, -\frac{3}{\sqrt{2}}, -\frac{3}{\sqrt{2}}\right)^{\mathsf{T}}$；秩 $1$ 重建 Frobenius 误差为 $\sqrt{3\lambda_2} = \sqrt{2}$。对 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 有 $\mathbf{S} = \frac{1}{n - 1}\mathbf{V}\boldsymbol{\Sigma}^2\mathbf{V}^{\mathsf{T}}$，与 SVD 等价。
 
-**@ref(ex-ma-154)**：$\boldsymbol{\Sigma}$ 对角占优且主子式全正故正定；等权组合期望收益 $11.67\%$、方差约 $0.0376$；全局最小方差解 $\mathbf{w}_{\mathrm{GMV}} = \boldsymbol{\Sigma}^{-1}\mathbf{1} / \left(\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\mathbf{1}\right) = \left(0.625, 0.25, 0.125\right)^{\mathsf{T}}$；带收益约束时 KKT 系统为 $\begin{bsmallmatrix} 2\boldsymbol{\Sigma} & -\boldsymbol{\mu} & -\mathbf{1} \\ \boldsymbol{\mu}^{\mathsf{T}} & 0 & 0 \\ \mathbf{1}^{\mathsf{T}} & 0 & 0 \end{bsmallmatrix}\begin{bsmallmatrix} \mathbf{w} \\ \lambda \\ \gamma \end{bsmallmatrix} = \begin{bsmallmatrix} \mathbf{0} \\ 0.11 \\ 1 \end{bsmallmatrix}$；加入 $w_i \geq 0$ 与协方差收缩可显著降低最优权重对输入估计噪声的敏感性。
+**@ref(ex-ma-154)**：$\boldsymbol{\Sigma}$ 对角占优且主子式全正故正定；等权组合期望收益 $11.67\%$、方差约 $0.0376$；全局最小方差解 $\mathbf{w}_{\mathrm{GMV}} = \boldsymbol{\Sigma}^{-1}\mathbf{1} / \left(\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\mathbf{1}\right) = \left(0.625, 0.25, 0.125\right)^{\mathsf{T}}$；带收益约束时 KKT 系统为 $\left[\begin{smallmatrix} 2\boldsymbol{\Sigma} & -\boldsymbol{\mu} & -\mathbf{1} \\ \boldsymbol{\mu}^{\mathsf{T}} & 0 & 0 \\ \mathbf{1}^{\mathsf{T}} & 0 & 0 \end{smallmatrix}\right]\left[\begin{smallmatrix} \mathbf{w} \\ \lambda \\ \gamma \end{smallmatrix}\right] = \left[\begin{smallmatrix} \mathbf{0} \\ 0.11 \\ 1 \end{smallmatrix}\right]$；加入 $w_i \geq 0$ 与协方差收缩可显著降低最优权重对输入估计噪声的敏感性。
 
-**@ref(ex-ma-155)**：$\det\left(\boldsymbol{\Sigma}\right) = 13 > 0$，顺序主子式为 $4, 8, 13$，故正定；Cholesky 因子为 $\mathbf{L} = \begin{bsmallmatrix} 2 & 0 & 0 \\ 1 & \sqrt{2} & 0 \\ \frac{1}{2} & \frac{1}{2\sqrt{2}} & \frac{\sqrt{13}}{2\sqrt{2}} \end{bsmallmatrix}$；归一化常数为 $\left(2\pi\right)^{-3/2} 13^{-1/2}$；给定 $X_1 = 2,\; X_2 = 3$ 时 $X_3$ 的条件分布为 $\mathcal{N}\left(\frac{27}{8}, \frac{13}{8}\right)$，其中条件方差 $\frac{13}{8}$ 恰为 $\boldsymbol{\Sigma}$ 关于左上 $2 \times 2$ 块的 Schur 补；白化变换可取 $\mathbf{L}^{-1}\left(\mathbf{X} - \boldsymbol{\mu}\right)$；高斯极大似然估计为 $\hat{\boldsymbol{\Sigma}}_{\mathrm{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$。
+**@ref(ex-ma-155)**：$\det\left(\boldsymbol{\Sigma}\right) = 13 > 0$，顺序主子式为 $4, 8, 13$，故正定；Cholesky 因子为 $\mathbf{L} = \left[\begin{smallmatrix} 2 & 0 & 0 \\ 1 & \sqrt{2} & 0 \\ \frac{1}{2} & \frac{1}{2\sqrt{2}} & \frac{\sqrt{13}}{2\sqrt{2}} \end{smallmatrix}\right]$；归一化常数为 $\left(2\pi\right)^{-3/2} 13^{-1/2}$；给定 $X_1 = 2,\; X_2 = 3$ 时 $X_3$ 的条件分布为 $\mathcal{N}\left(\frac{27}{8}, \frac{13}{8}\right)$，其中条件方差 $\frac{13}{8}$ 恰为 $\boldsymbol{\Sigma}$ 关于左上 $2 \times 2$ 块的 Schur 补；白化变换可取 $\mathbf{L}^{-1}\left(\mathbf{X} - \boldsymbol{\mu}\right)$；高斯极大似然估计为 $\hat{\boldsymbol{\Sigma}}_{\mathrm{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$。
 
 **@ref(ex-ma-156)**：$\mathbf{M}$ 对角元全正且 $\mathbf{K}$ 严格对角占优对称，故均正定；化为标准对称问题 $\mathbf{M}^{-1/2}\mathbf{K}\mathbf{M}^{-1/2}\mathbf{y} = \omega^2\mathbf{y}$ 求得三个正广义特征值 $\omega^2 \in \left\{2,\; \left(11 \pm \sqrt{67}\right) / 6\right\}$（固有频率 $\omega \approx 0.6849,\; 1.4142,\; 1.7882$）；令 $\mathbf{x} = \boldsymbol{\Phi}\mathbf{q}$ 解耦为独立振子 $\ddot{q}_k + \omega_k^2 q_k = 0$；加入 Rayleigh 比例阻尼 $\mathbf{C} = 0.1\mathbf{M} + 0.05\mathbf{K}$ 后模态仍完全解耦，各模态阻尼项系数为 $0.1 + 0.05\omega_k^2 > 0$，系统渐近稳定。
 
-**@ref(ex-ma-157)**：首次预测 $\hat{\mathbf{x}}_{1 \mid 0} = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{P}_{1 \mid 0} = \begin{bsmallmatrix} 2.1 & 1 \\ 1 & 1.1 \end{bsmallmatrix}$；新息方差 $S_1 = 2.6$，Kalman 增益 $\mathbf{K}_1 = \left(\frac{21}{26}, \frac{10}{26}\right)^{\mathsf{T}}$；状态更新 $\hat{\mathbf{x}}_{1 \mid 1} \approx \left(1.1615, 1.0769\right)^{\mathsf{T}}$；Joseph 形式 $\mathbf{P}_{k \mid k} = \left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)\mathbf{P}_{k \mid k-1}\left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)^{\mathsf{T}} + \mathbf{K}_k R \mathbf{K}_k^{\mathsf{T}}$ 表现为两半正定项之和，数值上天然保持对称半正定。
+**@ref(ex-ma-157)**：首次预测 $\hat{\mathbf{x}}_{1 \mid 0} = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{P}_{1 \mid 0} = \left[\begin{smallmatrix} 2.1 & 1 \\ 1 & 1.1 \end{smallmatrix}\right]$；新息方差 $S_1 = 2.6$，Kalman 增益 $\mathbf{K}_1 = \left(\frac{21}{26}, \frac{10}{26}\right)^{\mathsf{T}}$；状态更新 $\hat{\mathbf{x}}_{1 \mid 1} \approx \left(1.1615, 1.0769\right)^{\mathsf{T}}$；Joseph 形式 $\mathbf{P}_{k \mid k} = \left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)\mathbf{P}_{k \mid k-1}\left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)^{\mathsf{T}} + \mathbf{K}_k R \mathbf{K}_k^{\mathsf{T}}$ 表现为两半正定项之和，数值上天然保持对称半正定。
 
 **@ref(ex-ma-158)**：$\mathbf{A}$ 的特征值为 $1.9, 1.9, -0.8$，因存在负特征值而不半正定，故不是合法相关系数矩阵；直接截断负特征值所得最近半正定矩阵的对角元将偏离 $1$；通过 CVXPY 求解 SDP 或采用 Higham 带 Dykstra 修正的交替投影法，可精确求得最近合法相关系数矩阵，且后者更适合扩展至高维 $n = 100$ 规模。
 

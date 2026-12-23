@@ -46,14 +46,12 @@ $$ {#eq-fin-recovery}
 给定置信水平 $\alpha \in (0, 1)$：
 
 **(1)** 风险价值定义为损失分布的广义逆分位数：
-  
 
 $$
 \VaR_\alpha(L) \coloneqq \inf\left\{l \in \mathbb{R} \mid F_L(l) \geq \alpha\right\}.
 $$ {#eq-fin-var}
 
 **(2)** 条件风险价值（又称预期短缺，Expected Shortfall）定义为尾部超过 $\alpha$ 分位数的平均损失：
-  
 
 $$
 \CVaR_\alpha(L) = \mathrm{ES}_\alpha(L) \coloneqq \frac{1}{1 - \alpha}\int_\alpha^1 \VaR_u(L)\,\dif u.
@@ -110,7 +108,6 @@ $$ {#eq-fin-port-moments}
 在允许卖空且协方差矩阵 $\boldsymbol{\Sigma}$ 正定的无约束均值–方差框架下：
 
 **(1)** 全局最小方差组合（GMVP）的权重与最小方差为
-  
 
 $$
 \mathbf{w}_{\mathrm{GMV}} = \frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\mathbf{1}}, \qquad
@@ -118,7 +115,6 @@ $$
 $$ {#eq-fin-gmvp}
 
 **(2)** 引入无风险收益率 $R_f$ 后，最大化夏普比率 $(\mathbf{w}^{\mathsf{T}}\boldsymbol{\mu} - R_f) / \sqrt{\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}}$ 的切点组合（Tangency Portfolio）权重为
-  
 
 $$
 \mathbf{w}_{\mathrm{tan}} = \frac{\boldsymbol{\Sigma}^{-1}\left(\boldsymbol{\mu} - R_f\mathbf{1}\right)}{\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\left(\boldsymbol{\mu} - R_f\mathbf{1}\right)}.

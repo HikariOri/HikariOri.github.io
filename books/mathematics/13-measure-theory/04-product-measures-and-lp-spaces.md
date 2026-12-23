@@ -13,14 +13,12 @@ title: "乘积测度、多重积分与 Lp 空间"
 
 ::: definition {#def-mt-product-measure title="乘积 $\\sigma$-代数与乘积测度"}
 设 $\left(X, \mathcal{F}\right)$ 与 $\left(Y, \mathcal{G}\right)$ 为两个可测空间。称 $A \times B$（$A \in \mathcal{F},\ B \in \mathcal{G}$）为可测矩形，由全体可测矩形生成的 $\sigma$-代数称为乘积 $\sigma$-代数（Product $\sigma$-Algebra）：
-  
 
 $$
 \mathcal{F} \otimes \mathcal{G} \coloneqq \sigma\bigl(\left\{A \times B \mid A \in \mathcal{F},\ B \in \mathcal{G}\right\}\bigr).
 $$ {#eq-mt-product-sigma}
 
   进一步，设 $\left(X, \mathcal{F}, \mu\right)$ 与 $\left(Y, \mathcal{G}, \nu\right)$ 为两个 $\sigma$-有限测度空间。则在 $\left(X \times Y, \mathcal{F} \otimes \mathcal{G}\right)$ 上存在唯一的测度 $\mu \otimes \nu$（称为乘积测度，Product Measure），使得对一切可测矩形 $A \times B$ 满足
-  
 
 $$
 \left(\mu \otimes \nu\right)\left(A \times B\right) = \mu\left(A\right) \nu\left(B\right)
@@ -50,10 +48,8 @@ $$ {#eq-mt-cavalieri}
 
 ::: theorem {#thm-mt-fubini-tonelli title="Tonelli 定理与 Fubini 定理"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 与 $\left(Y, \mathcal{G}, \nu\right)$ 为 $\sigma$-有限测度空间，$f \colon X \times Y \to \overline{\RR}$（或 $\CC$）为 $\mathcal{F} \otimes \mathcal{G}$-可测函数。
-  
 
 **(1)** （Tonelli 定理）若 $f \geq 0$，则 $x \mapsto \int_Y f\left(x, y\right) \dif\nu\left(y\right)$ 为 $\mathcal{F}$-可测，$y \mapsto \int_X f\left(x, y\right) \dif\mu\left(x\right)$ 为 $\mathcal{G}$-可测，且（两侧均允许取 $+\infty$）：
-    
 
 $$
 \int_{X \times Y} f \dif\left(\mu \otimes \nu\right)
@@ -75,7 +71,6 @@ $$ {#eq-mt-tonelli}
 
 ::: example {#exa-mt-fubini-counter title="Fubini 定理绝对可积条件不可省略"}
 在单位开正方形 $\left(0, 1\right)^2$ 上考虑 $f\left(x, y\right) = \left(x^2 - y^2\right) / \left(x^2 + y^2\right)^2$。注意到 $\frac{\partial }{\partial y}\bigl(y / \left(x^2 + y^2\right)\bigr) = \left(x^2 - y^2\right) / \left(x^2 + y^2\right)^2$，直接计算两个累次积分得
-  
 
 $$
 \int_0^1 \left(\int_0^1 f\left(x, y\right) \dif y\right) \dif x = \int_0^1 \frac{1}{1 + x^2} \dif x = \frac{\pi}{4}, \qquad
@@ -89,10 +84,8 @@ $$ {numbered=false}
 
 ::: definition {#def-mt-pushforward title="推前测度与测度保持变换"}
 设 $T \colon \left(X, \mathcal{F}\right) \to \left(Y, \mathcal{G}\right)$ 为可测映射，$\mu$ 为 $\left(X, \mathcal{F}\right)$ 上的测度。
-  
 
 **(1)** 定义 $Y$ 上的推前测度（Pushforward Measure / 像测度）$T_*\mu \colon \mathcal{G} \to \left[0, +\infty\right]$ 为
-    
 
 $$
 \left(T_*\mu\right)\left(B\right) \coloneqq \mu\left(T^{-1}\left(B\right)\right), \qquad \forall B \in \mathcal{G},
@@ -125,17 +118,14 @@ $$ {#eq-mt-change-of-var}
 
 ::: definition {#def-mt-lp-space title="$L^p$ 空间与 $L^\\infty$ 空间"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间。
-  
 
 **(1)** 对 $1 \leq p < \infty$，定义 $L^p\left(X, \mathcal{F}, \mu\right)$（简记 $L^p\left(\mu\right)$）为全体满足 $\int_X \left\lvert f \right\rvert^p \dif\mu < \infty$ 的可测函数关于“$\mu$-a.e. 相等”所构成的等价类 $\left[f\right]$ 的集合（通常略去方括号记作 $f$），其 $L^p$ 范数定义为
-    
 
 $$
 \left\lVert f \right\rVert_p \coloneqq \left(\int_X \left\lvert f \right\rvert^p \dif\mu\right)^{1 / p}.
 $$ {#eq-mt-lp-norm}
 
 **(2)** 对 $p = \infty$，定义可测函数 $f$ 的本质上确界（Essential Supremum）与 $L^\infty$ 范数为
-    
 
 $$
 \left\lVert f \right\rVert_\infty \coloneqq \operatorname{ess\,sup}_{x \in X} \left\lvert f\left(x\right) \right\rvert \coloneqq \inf\left\{M \geq 0 \mid \left\lvert f\left(x\right) \right\rvert \leq M\ \mu\text{-a.e.}\right\},
@@ -162,7 +152,6 @@ $$ {#eq-mt-linf-norm}
 
 ::: lemma {#lem-mt-young title="Young 不等式"}
 设 $1 < p, q < \infty$ 且 $1 / p + 1 / q = 1$。则对任意非负实数 $a, b \geq 0$，均有
-  
 
 $$
 ab \leq \frac{a^p}{p} + \frac{b^q}{q},
@@ -173,7 +162,6 @@ $$ {#eq-mt-young}
 
 ::: proof
 若 $a = 0$ 或 $b = 0$ 则显然成立。当 $a, b > 0$ 时，由自然对数函数的严格凹性得
-  
 
 $$
 \ln\left(ab\right) = \frac{1}{p}\ln\left(a^p\right) + \frac{1}{q}\ln\left(b^q\right) \leq \ln\left(\frac{a^p}{p} + \frac{b^q}{q}\right),
@@ -184,10 +172,8 @@ $$ {numbered=false}
 
 ::: theorem {#thm-mt-holder-minkowski title="Hölder 不等式与 Minkowski 不等式"}
 设 $p, q \in \left[1, \infty\right]$ 满足 $1 / p + 1 / q = 1$，$f, g$ 为 $\left(X, \mathcal{F}, \mu\right)$ 上的可测函数。
-  
 
 **(1)** （Hölder 不等式）若 $f \in L^p\left(\mu\right)$ 且 $g \in L^q\left(\mu\right)$，则 $fg \in L^1\left(\mu\right)$ 且
-    
 
 $$
 \int_X \left\lvert fg \right\rvert \dif\mu \leq \left\lVert f \right\rVert_p \left\lVert g \right\rVert_q.
@@ -196,7 +182,6 @@ $$ {#eq-mt-holder}
     特别地，当 $p = q = 2$ 时退化为 Cauchy–Schwarz 不等式 $\left\lvert \int_X fg \dif\mu \right\rvert \leq \left\lVert f \right\rVert_2 \left\lVert g \right\rVert_2$。
 
 **(2)** （Minkowski 不等式）对任意 $1 \leq p \leq \infty$ 与 $f, g \in L^p\left(\mu\right)$，均有 $f + g \in L^p\left(\mu\right)$ 且
-    
 
 $$
 \left\lVert f + g \right\rVert_p \leq \left\lVert f \right\rVert_p + \left\lVert g \right\rVert_p.
@@ -205,7 +190,6 @@ $$ {#eq-mt-minkowski}
 
 ::: proof
 对 (1)，端点情形 $p = 1, q = \infty$ 由 $\left\lvert f\left(x\right) g\left(x\right) \right\rvert \leq \left\lvert f\left(x\right) \right\rvert \left\lVert g \right\rVert_\infty$ $\mu$-a.e. 两边积分立得。对 $1 < p < \infty$，若 $\left\lVert f \right\rVert_p = 0$ 或 $\left\lVert g \right\rVert_q = 0$，则 $fg = 0$ $\mu$-a.e.，不等式平凡成立。否则令 $a = \left\lvert f\left(x\right) \right\rvert / \left\lVert f \right\rVert_p$、$b = \left\lvert g\left(x\right) \right\rvert / \left\lVert g \right\rVert_q$ 代入@ref(lem-mt-young) 得
-  
 
 $$
 \frac{\left\lvert f\left(x\right) g\left(x\right) \right\rvert}{\left\lVert f \right\rVert_p \left\lVert g \right\rVert_q} \leq \frac{1}{p} \frac{\left\lvert f\left(x\right) \right\rvert^p}{\left\lVert f \right\rVert_p^p} + \frac{1}{q} \frac{\left\lvert g\left(x\right) \right\rvert^q}{\left\lVert g \right\rVert_q^q}.
@@ -214,7 +198,6 @@ $$ {numbered=false}
   两边关于 $\mu$ 积分，右侧恰等于 $1 / p + 1 / q = 1$，乘以 $\left\lVert f \right\rVert_p \left\lVert g \right\rVert_q$ 即得 @ref(eq-mt-holder)。
 
   对 (2)，$p = 1$ 与 $p = \infty$ 直接由实数三角不等式得出。当 $1 < p < \infty$ 时，由 $\left\lvert f + g \right\rvert^p \leq 2^p \left(\left\lvert f \right\rvert^p + \left\lvert g \right\rvert^p\right)$ 知 $f + g \in L^p\left(\mu\right)$。若 $\left\lVert f + g \right\rVert_p = 0$ 则平凡；否则利用 $\left\lvert f + g \right\rvert^p \leq \left(\left\lvert f \right\rvert + \left\lvert g \right\rvert\right) \left\lvert f + g \right\rvert^{p-1}$ 并对右侧两项分别应用 Hölder 不等式（注意 $\left(p - 1\right) q = p$）：
-  
 
 $$
 \int_X \left\lvert f + g \right\rvert^p \dif\mu
@@ -229,7 +212,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-mt-jensen title="詹森不等式（Jensen's Inequality）"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为概率测度空间（$\mu\left(X\right) = 1$），$f \in L^1\left(\mu\right)$ 为实值函数，$\varphi \colon \RR \to \RR$ 为凸函数。若 $\varphi \circ f \in L^1\left(\mu\right)$（或在非负意义下积分存在），则
-  
 
 $$
 \varphi\left(\int_X f \dif\mu\right) \leq \int_X \varphi\left(f\right) \dif\mu.
@@ -298,7 +280,6 @@ $$ {numbered=false}
 
 ::: definition {#def-mt-ui title="一致可积性（Uniform Integrability）"}
 测度空间 $\left(X, \mathcal{F}, \mu\right)$ 上的一族可测函数 $\mathcal{H} \subseteq L^1\left(\mu\right)$ 称为一致可积（Uniformly Integrable，简记 UI）的，如果大值尾部积分可被一致控制，即
-  
 
 $$
 \lim_{K \to \infty} \sup_{f \in \mathcal{H}} \int_{\left\{\left\lvert f \right\rvert > K\right\}} \left\lvert f \right\rvert \dif\mu = 0.
@@ -309,14 +290,13 @@ $$ {#eq-mt-ui}
 
 ::: theorem {#thm-mt-vitali-conv title="Vitali 收敛定理"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为有限测度空间（$\mu\left(X\right) < \infty$），$\left\{f_n\right\}_{n=1}^{\infty} \subseteq L^1\left(\mu\right)$，$f$ 为有限实值可测函数。则 $\left\lVert f_n - f \right\rVert_1 \to 0$（从而 $f \in L^1\left(\mu\right)$ 且 $\int_X f_n \dif\mu \to \int_X f \dif\mu$）当且仅当以下两条件同时成立：
-  
+
 1. $f_n \xrightarrow{\mu} f$（依测度收敛）；
 2. $\left\{f_n\right\}_{n=1}^{\infty}$ 是一致可积的。
 :::
 
 ::: proof
 此处概述充分性证明。由 $f_n \xrightarrow{\mu} f$ 及 Riesz 子列@ref(thm-mt-riesz-subseq) 可取子列 $f_{n_k} \xrightarrow{\text{a.e.}} f$；由一致可积性与有限测度知 $\sup_n \left\lVert f_n \right\rVert_1 < \infty$，再由 Fatou 引理得 $f \in L^1\left(\mu\right)$。对任意 $K > 0$ 引入截断函数 $\tau_K\left(y\right) \coloneqq \max\left(-K, \min\left(y, K\right)\right)$，则 $\left\lvert \tau_K\left(f_n\right) - \tau_K\left(f\right) \right\rvert \leq \left\lvert f_n - f \right\rvert$ 且被 $2K$ 控制。利用三角不等式：
-  
 
 $$
 \int_X \left\lvert f_n - f \right\rvert \dif\mu

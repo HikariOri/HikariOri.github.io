@@ -119,7 +119,6 @@ $$ {#eq-nt-zp-invlim}
 
 ::: theorem {#thm-nt-hensel title="亨泽尔引理（Hensel's Lemma）"}
 设整系数（或 $\ZZ_p$ 系数）多项式 $f\left(x\right) \in \ZZ_p\left[x\right]$ 存在 $a \in \ZZ_p$ 使得
-  
 
 $$
 f\left(a\right) \equiv 0 \pmod{p}, \qquad f'\left(a\right) \not\equiv 0 \pmod{p}.
@@ -237,14 +236,11 @@ $$ {#eq-nt-lattice}
 
 ::: theorem {#thm-nt-minkowski title="闵可夫斯基凸体定理（Minkowski's Convex Body Theorem）"}
 设 $L \subset \RR^n$ 为满秩格，$K \subset \RR^n$ 为关于原点中心对称的凸体。若其体积满足
-  
-  
 
 $$
 \operatorname{vol}\left(K\right) > 2^n \det\left(L\right),
 $$ {#eq-nt-minkowski}
 
-  
   则 $K$ 中至少包含一个非零格点 $\mathbf{v} \in L \setminus \left\{\mathbf{0}\right\}$。
 :::
 
@@ -265,7 +261,6 @@ $$ {numbered=false}
 **(2)** Diffie–Hellman 密钥交换与椭圆曲线密码（ECC）：在素数模乘法群 $\FF_p^\times$ 中，Alice 与 Bob 分别选秘密 $a, b$ 并公开 $A = g^a \bmod p$、$B = g^b \bmod p$，共同算得共享密钥 $K \equiv B^a \equiv A^b \equiv g^{ab} \pmod{p}$（安全性基于 CDH/DLP 假设）。迁移至有限域椭圆曲线群 $E\left(\FF_q\right)$ 后，标量乘法 $Q = dG$ 的逆问题称为椭圆曲线离散对数问题（ECDLP）；因缺少通用次指数指数微积分攻击，ECC 可用短得多的密钥达到同等安全强度，广泛应用于 ECDSA、EdDSA 与 ECDH。
 
 **(3)** 双线性配对与零知识证明：双线性配对 $e \colon G_1 \times G_2 \to G_T$ 满足非退化、高效可算及双线性 $e\left(aP, bQ\right) = e\left(P, Q\right)^{ab}$（典型构造为 Weil、Tate 与 Ate 配对），支撑了 BLS 聚合签名与基于配对的 zk-SNARK。在零知识证明中，算术电路常编码为有限域上的秩一约束系统（R1CS）：
-  
 
 $$
 \left(\mathbf{A}\mathbf{z}\right) \odot \left(\mathbf{B}\mathbf{z}\right) = \mathbf{C}\mathbf{z},
@@ -274,7 +269,6 @@ $$ {#eq-nt-r1cs}
   其中 $\mathbf{A}, \mathbf{B}, \mathbf{C}$ 为有限域矩阵，$\mathbf{z}$ 为含公开输入与秘密见证的向量，$\odot$ 表示逐分量哈达玛乘积；完整的零知识协议进一步结合多项式承诺、纠错码与交互/非交互论证以保障完备性、可靠性与零知识性。
 
 **(4)** 数论变换（Number Theoretic Transform，简称 NTT）：将离散傅里叶变换移植到有限域 $\FF_p$ 上。当 $n \mid \left(p - 1\right)$ 时，存在阶为 $n$ 的原根幂次 $\omega \in \FF_p^\times$，定义正变换与逆变换为
-  
 
 $$
 X_k \equiv \sum_{j=0}^{n-1} x_j \omega^{jk} \pmod{p}, \qquad

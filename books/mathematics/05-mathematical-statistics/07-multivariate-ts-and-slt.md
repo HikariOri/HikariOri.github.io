@@ -41,7 +41,7 @@ $$ {#eq-stat-mahalanobis}
 
 ::: proposition {#prop-stat-pca-var title="主成分分析的最大方差特征值定理"}
 设中心化随机向量 $\mathbf{X} \in \RR^d$（$\mathbb{E}\left[\mathbf{X}\right] = \mathbf{0}$）的协方差矩阵为 $\boldsymbol{\Sigma}$，其特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_d \geq 0$，对应的标准正交特征向量为 $\mathbf{v}_1, \dots, \mathbf{v}_d$。则：
-  
+
 1. 使投影方差 $\operatorname{Var}\left(\mathbf{w}^{\mathsf{T}}\mathbf{X}\right) = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}$ 达到最大的单位方向向量 $\mathbf{w}$（$\left\lVert \mathbf{w} \right\rVert_2 = 1$）恰为第一特征向量 $\mathbf{v}_1$，最大方差为 $\lambda_1$；
 2. 逐次在与前 $k - 1$ 个主方向正交的单位向量中最大化投影方差，所得第 $k$ 主方向恰为 $\mathbf{v}_k$，对应方差为 $\lambda_k$；
 3. 前 $k$ 个主成分构成的降维投影矩阵 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 同时最小化线性 $k$ 维子空间重构的均方误差，且累计解释方差比例为 $\sum_{i=1}^k \lambda_i / \sum_{j=1}^d \lambda_j$。
@@ -51,7 +51,6 @@ $$ {#eq-stat-mahalanobis}
 构造拉格朗日函数 $\mathcal{L}\left(\mathbf{w}, \lambda\right) = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w} - \lambda\left(\mathbf{w}^{\mathsf{T}}\mathbf{w} - 1\right)$。对 $\mathbf{w}$ 求梯度令之为零，得特征值方程 $\boldsymbol{\Sigma}\mathbf{w} = \lambda\mathbf{w}$。左乘 $\mathbf{w}^{\mathsf{T}}$ 并利用 $\mathbf{w}^{\mathsf{T}}\mathbf{w} = 1$ 得目标函数值为 $\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w} = \lambda$，因此极大值必取自最大特征值 $\lambda_1$ 对应的单位特征向量 $\mathbf{v}_1$。
 
   对一般第 $k$ 主方向，在单位约束 $\mathbf{w}^{\mathsf{T}}\mathbf{w} = 1$ 与正交约束 $\mathbf{w}^{\mathsf{T}}\mathbf{v}_j = 0$（$j = 1, \dots, k - 1$）下将 $\mathbf{w}$ 在全空间标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_d\right\}$ 上展开为 $\mathbf{w} = \sum_{i=k}^d c_i \mathbf{v}_i$（满足 $\sum_{i=k}^d c_i^2 = 1$）。直接代入得
-  
 
 $$
 \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w} = \sum_{i=k}^{d} \lambda_i c_i^2 \leq \lambda_k \sum_{i=k}^{d} c_i^2 = \lambda_k,
@@ -85,7 +84,6 @@ $$ {numbered=false}
 **(3)** 结合二者得 $\operatorname{ARMA}\left(p, q\right)$，对含单位根的非平稳序列经 $d$ 阶差分后建模即得 $\operatorname{ARIMA}\left(p, d, q\right)$（含季节周期则扩展为 $\operatorname{SARIMA}$）。实践中常用 ADF 单位根检验与 KPSS 平稳性检验联合诊断单整阶数；多变量情形推广为向量自回归（VAR），若非平稳向量序列存在某个平稳线性组合则称其具有协整（Cointegration）关系，应采用向量误差修正模型（VECM）刻画长期均衡与短期偏离修正。
 
 **(4)** 条件异方差模型：金融资产收益率往往呈现零均值、近乎无自相关但波动率聚集（Volatility Clustering）的特征。Engle 与 Bollerslev 提出的 $\operatorname{GARCH}\left(1, 1\right)$ 模型以动态条件方差刻画这一现象：
-  
 
 $$
 \varepsilon_t = \sigma_t z_t, \qquad \sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2,
@@ -101,7 +99,6 @@ $$ {#eq-stat-garch}
 
 ::: theorem {#thm-stat-evt title="广义极值分布（GEV）与广义帕累托分布（GPD）"}
 **(1)** （Fisher–Tippett–Gnedenko 定理）设 $X_1, \dots, X_n$ 独立同分布。若存在归一化常数列 $a_n > 0, b_n \in \RR$ 使 $\left(M_n - b_n\right)/a_n$ 依分布收敛于某非退化分布 $G$，则 $G$ 必属于广义极值分布（GEV）族：
-    
 
 $$
 G\left(x\right) = \exp\left\{-\left(1 + \xi\frac{x - \mu}{\sigma}\right)^{-1/\xi}\right\}, \qquad \sigma > 0,\; 1 + \xi\frac{x - \mu}{\sigma} > 0
@@ -110,7 +107,6 @@ $$ {#eq-stat-gev}
     （$\xi = 0$ 取连续极限 $\exp\left(-\mathrm{e}^{-\left(x - \mu\right)/\sigma}\right)$）。形状参数 $\xi$ 决定尾部类型：$\xi = 0$ 为指数型轻尾的 Gumbel 分布；$\xi > 0$ 为重尾幂律的 Fréchet 分布；$\xi < 0$ 为存在有限上界的 Reverse Weibull 分布。
 
 **(2)** （Pickands–Balkema–de Haan 定理）对足够高的阈值 $u$，条件超额损失 $Y = X - u \mid \left(X > u\right)$ 的极限分布由广义帕累托分布（GPD）刻画：
-    
 
 $$
 F\left(y\right) = 1 - \left(1 + \frac{\xi y}{\sigma}\right)^{-1/\xi}, \qquad y \geq 0,\; \sigma > 0,\; 1 + \frac{\xi y}{\sigma} > 0
@@ -155,7 +151,6 @@ $$ {#eq-stat-srm}
 
 ::: proposition {#prop-stat-bv-tradeoff title="回归预测误差的偏差–方差分解"}
 设数据生成过程为 $Y = f^*\left(X\right) + \varepsilon$，其中测试噪声 $\varepsilon$ 与训练集 $S$ 独立，且满足 $\mathbb{E}\left[\varepsilon \mid X = x\right] = 0$、$\operatorname{Var}\left(\varepsilon \mid X = x\right) = \sigma_\varepsilon^2\left(x\right)$。对由训练集 $S$ 学得的随机预测器 $\hat{f}\left(x\right)$，在固定测试点 $x$ 处的期望平方预测误差分解为[@hastie-esl]
-  
 
 $$
 \EE_{S, \varepsilon}\left[\left(Y - \hat{f}\left(x\right)\right)^2 \mid X = x\right]
@@ -167,7 +162,6 @@ $$ {#eq-stat-bv-tradeoff}
 
 ::: proof
 记 $\bar{f}\left(x\right) = \EE_S\left[\hat{f}\left(x\right)\right]$，将误差拆为三项：$Y - \hat{f}\left(x\right) = \varepsilon + \left(f^*\left(x\right) - \bar{f}\left(x\right)\right) + \left(\bar{f}\left(x\right) - \hat{f}\left(x\right)\right)$。平方后取关于训练集 $S$ 与测试噪声 $\varepsilon$ 的联合期望。因 $\varepsilon$ 零均值且独立于 $S$，所有含 $\varepsilon$ 的交叉项期望均为零；又因 $f^*\left(x\right) - \bar{f}\left(x\right)$ 为确定常数且 $\EE_S\left[\bar{f}\left(x\right) - \hat{f}\left(x\right)\right] = 0$，剩余交叉项亦为零。于是
-  
 
 $$
 \EE_{S, \varepsilon}\left[\left(Y - \hat{f}\left(x\right)\right)^2 \mid X = x\right]
@@ -191,14 +185,12 @@ $$ {#eq-stat-hoeffding}
 
 ::: theorem {#thm-stat-hoeffding-bound title="有限假设空间的 Hoeffding 泛化界"}
 设假设空间 $\mathcal{H}$ 有限（$\left\lvert \mathcal{H} \right\rvert = M < \infty$），损失函数取值于 $\left[0, 1\right]$，训练样本独立同分布于 $P$。则对任意置信参数 $\delta \in \left(0, 1\right)$，至少以概率 $1 - \delta$ 对一切 $f \in \mathcal{H}$ 一致成立
-  
 
 $$
 \left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \leq \sqrt{\frac{\ln\left(2M / \delta\right)}{2n}}.
 $$ {#eq-stat-finite-gen-bound}
 
   特别地，设 $\hat{f} = \argmin_{f \in \mathcal{H}} \widehat{R}_n\left(f\right)$ 为 ERM 解，$f^* = \argmin_{f \in \mathcal{H}} R\left(f\right)$ 为类内最优假设，则至少以概率 $1 - \delta$ 有
-  
 
 $$
 R\left(\hat{f}\right) - R\left(f^*\right) \leq 2\sqrt{\frac{\ln\left(2M / \delta\right)}{2n}}.
@@ -207,14 +199,12 @@ $$ {numbered=false}
 
 ::: proof
 对任意固定函数 $f \in \mathcal{H}$，令 $Z_i = L\left(Y_i, f\left(X_i\right)\right) \in \left[0, 1\right]$，则 $Z_1, \dots, Z_n$ 独立同分布，均值 $\mathbb{E}\left[Z_i\right] = R\left(f\right)$，样本均值 $\frac{1}{n}\sum_{i=1}^n Z_i = \widehat{R}_n\left(f\right)$。应用 Hoeffding 不等@ref(eq-stat-hoeffding)（取 $a_i = 0, b_i = 1$），得
-  
 
 $$
 \mathbb{P}\left(\left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \geq \varepsilon\right) \leq 2 \mathrm{e}^{-2 n \varepsilon^2}.
 $$ {numbered=false}
 
   对全部 $M$ 个假设应用概率并集上界：
-  
 
 $$
 \mathbb{P}\left(\sup_{f \in \mathcal{H}} \left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \geq \varepsilon\right)
@@ -223,7 +213,6 @@ $$
 $$ {numbered=false}
 
   令右端等于 $\delta$，解出 $\varepsilon = \sqrt{\frac{\ln\left(2M/\delta\right)}{2n}}$，即证@ref(eq-stat-finite-gen-bound)以至少 $1 - \delta$ 的概率一致成立。在该高概率事件上，由 $\widehat{R}_n\left(\hat{f}\right) \leq \widehat{R}_n\left(f^*\right)$ 立得
-  
 
 $$
 R\left(\hat{f}\right) - R\left(f^*\right)
@@ -238,7 +227,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-stat-vc-bound title="VC 泛化误差界"}
 设二分类假设空间 $\mathcal{H}$ 具有有限 VC 维 $d$（$1 \leq d \leq n$），在 $0\text{–}1$ 损失与独立同分布数据下，至少以概率 $1 - \delta$ 对所有 $f \in \mathcal{H}$ 一致成立
-  
 
 $$
 R\left(f\right) \leq \widehat{R}_n\left(f\right) + O\left(\sqrt{\frac{d\ln\left(\mathrm{e} n / d\right) + \ln\left(1 / \delta\right)}{n}}\right).
@@ -253,7 +241,6 @@ $$ {#eq-stat-vc-bound}
 
 ::: proposition {#prop-stat-ce-kl title="交叉熵分解与吉布斯不等式"}
 设概率分布 $P$ 关于 $Q$ 绝对连续（$p_x > 0 \Rightarrow q_x > 0$），则交叉熵与 KL 散度满足恒等式
-  
 
 $$
 H\left(P, Q\right) = H\left(P\right) + D_{\mathrm{KL}}\left(P \,\|\, Q\right),
@@ -264,14 +251,12 @@ $$ {#eq-stat-ce-kl}
 
 ::: proof
 直接展开定义即得恒等@ref(eq-stat-ce-kl)：
-  
 
 $$
 H\left(P\right) + D_{\mathrm{KL}}\left(P \,\|\, Q\right) = -\sum_{x} p_x \ln p_x + \sum_{x} p_x \left(\ln p_x - \ln q_x\right) = -\sum_{x} p_x \ln q_x = H\left(P, Q\right).
 $$ {numbered=false}
 
   为证非负性，利用基本初等不等式 $\ln t \leq t - 1$（$t > 0$，等号成立当且仅当 $t = 1$）。对所有 $p_x > 0$ 的点应用该不等式于 $t = q_x / p_x$：
-  
 
 $$
 -D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_{x: p_x > 0} p_x \ln\frac{q_x}{p_x} \leq \sum_{x: p_x > 0} p_x \left(\frac{q_x}{p_x} - 1\right) = \sum_{x: p_x > 0} q_x - 1 \leq 0,

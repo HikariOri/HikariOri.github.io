@@ -15,7 +15,6 @@ title: "随机过程基础与经典离散模型"
 
 ::: definition {#def-sp-process title="随机过程"}
 设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$\left(S, \mathcal{S}\right)$ 为可测状态空间，$T$ 为非空指标集（通常取时间集合）。若映射
-  
 
 $$
 X \colon T \times \Omega \to S, \qquad \left(t, \omega\right) \mapsto X_t\left(\omega\right),
@@ -47,21 +46,18 @@ $$ {#eq-sp-process-def}
 
 ::: definition {#def-sp-moments title="均值、方差、自协方差与有限维分布"}
 设 $\left\{X_t \mid t \in T\right\}$ 为实值二阶随机过程。
-  
 
 **(1)** 均值函数（Mean Function）定义为 $m_X\left(t\right) = \mathbb{E}\left[X_t\right]$；
 
 **(2)** 方差函数（Variance Function）定义为 $v_X\left(t\right) = \operatorname{Var}\left(X_t\right) = \mathbb{E}\left[\left(X_t - m_X\left(t\right)\right)^2\right]$；
 
 **(3)** 自协方差函数（Autocovariance Function）定义为
-    
 
 $$
 C_X\left(s, t\right) = \operatorname{Cov}\left(X_s, X_t\right) = \mathbb{E}\left[\left(X_s - m_X\left(s\right)\right)\left(X_t - m_X\left(t\right)\right)\right];
 $$ {#eq-sp-autocov}
 
 **(4)** 当 $v_X\left(s\right) v_X\left(t\right) > 0$ 时，自相关函数（Autocorrelation Function）定义为
-    
 
 $$
 \rho_X\left(s, t\right) = \frac{C_X\left(s, t\right)}{\sqrt{v_X\left(s\right) v_X\left(t\right)}}.
@@ -76,10 +72,8 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-stationarity title="严格平稳与弱平稳"}
 设指标集 $T$ 对平移封闭（如 $T = \NN, \ZZ, \left[0, +\infty\right)$ 或 $\RR$）。
-  
 
 **(1)** 若对任意正整数 $n$、任意时刻 $t_1, \dots, t_n \in T$ 以及任意使 $t_k + h \in T$ 成立的平移量 $h$，均有有限维分布相等
-    
 
 $$
 \left(X_{t_1}, \dots, X_{t_n}\right) \stackrel{\mathrm{d}}{=} \left(X_{t_1 + h}, \dots, X_{t_n + h}\right),
@@ -88,7 +82,6 @@ $$ {#eq-sp-strict-stat}
     则称 $X$ 为严格平稳过程（Strictly Stationary Process）。
 
 **(2)** 若 $X$ 为二阶过程，且存在常数 $\mu \in \RR$、$\sigma^2 \in \left[0, +\infty\right)$ 以及仅依赖于时间差 $h$ 的函数 $\gamma\left(h\right)$，使得对一切合法的 $t, t + h \in T$ 成立
-    
 
 $$
 \mathbb{E}\left[X_t\right] = \mu, \qquad \operatorname{Var}\left(X_t\right) = \sigma^2, \qquad \operatorname{Cov}\left(X_t, X_{t + h}\right) = \gamma\left(h\right),
@@ -119,7 +112,6 @@ $$ {#eq-sp-ergodicity}
 
 ::: definition {#def-sp-random-walk title="简单对称随机游走"}
 设 $\xi_1, \xi_2, \dots$ 是独立同分布随机变量序列，满足 $\mathbb{P}\left(\xi_i = +1\right) = \mathbb{P}\left(\xi_i = -1\right) = \tfrac{1}{2}$。给定初值 $X_0$，定义部分和序列
-  
 
 $$
 X_n = X_0 + \sum_{i = 1}^n \xi_i, \qquad n \in \NN,
@@ -138,14 +130,12 @@ $$ {#eq-sp-random-walk}
 
 ::: definition {#def-sp-markov title="离散时间马尔可夫链与转移矩阵"}
 设状态空间 $S$ 为有限或可数集合。离散时间随机过程 $\left(X_n\right)_{n \geq 0}$ 称为马尔可夫链（Markov Chain），若对一切 $n \in \NN$ 及状态 $i_0, i_1, \dots, i_{n - 1}, i, j \in S$（当条件事件概率为正时），均满足马尔可夫性质（Markov Property）：
-  
 
 $$
 \mathbb{P}\left(X_{n + 1} = j \mid X_n = i, X_{n - 1} = i_{n - 1}, \dots, X_0 = i_0\right) = \mathbb{P}\left(X_{n + 1} = j \mid X_n = i\right).
 $$ {#eq-sp-markov-prop}
 
   若右端一步转移概率不依赖于时刻 $n$，则称该链时间齐次（Time-homogeneous），记 $P_{ij} = \mathbb{P}\left(X_{n + 1} = j \mid X_n = i\right)$。矩阵 $\mathbf{P} = \left(P_{ij}\right)_{i, j \in S}$ 称为一步状态转移矩阵（Transition Matrix），其元素满足非负性与行和归一化条件：
-  
 
 $$
 P_{ij} \geq 0, \qquad \sum_{j \in S} P_{ij} = 1 \quad \left(\forall i \in S\right).
@@ -156,7 +146,6 @@ $$ {#eq-sp-transition-matrix}
 
 ::: proposition {#prop-sp-ck title="Chapman–Kolmogorov 方程"}
 对时间齐次离散时间马尔可夫链，任意非负整数 $m, n \in \NN$ 及状态 $i, j \in S$ 满足
-  
 
 $$
 P_{ij}^{(m + n)} = \sum_{k \in S} P_{ik}^{(m)} P_{kj}^{(n)}.
@@ -167,7 +156,6 @@ $$ {#eq-sp-ck}
 
 ::: proof
 按时刻 $m$ 所处状态 $X_m = k$ 对事件 $\left\{X_{m + n} = j\right\}$ 作全概率分解，并依次应用条件概率乘法公式与马尔可夫性质 @ref(eq-sp-markov-prop)：
-  
 
 $$
 \begin{aligned}
@@ -181,7 +169,6 @@ P_{ij}^{(m + n)}
 $$ {numbered=false}
 
   其中对使 $\mathbb{P}\left(X_m = k \mid X_0 = i\right) = 0$ 的项直接贡献为零，无需定义相应条件概率。由数学归纳法立即得出 $\mathbf{P}^{(n)} = \mathbf{P}^n$。再由全概率公式，对每个 $j \in S$ 有
-  
 
 $$
 \left(\boldsymbol{\pi}_n\right)_j = \mathbb{P}\left(X_n = j\right) = \sum_{i \in S} \mathbb{P}\left(X_0 = i\right) \mathbb{P}\left(X_n = j \mid X_0 = i\right) = \sum_{i \in S} \left(\boldsymbol{\pi}_0\right)_i \left(\mathbf{P}^n\right)_{ij} = \left(\boldsymbol{\pi}_0 \mathbf{P}^n\right)_j,
@@ -192,7 +179,6 @@ $$ {numbered=false}
 
 ::: example {#ex-sp-market-mc title="三状态市场马尔可夫链"}
 考虑将金融市场划分为牛市（Bull）、熊市（Bear）与震荡（Sideways）三种状态，假设其一步转移矩阵为
-  
 
 $$
 \mathbf{P} = \begin{bmatrix}
@@ -209,7 +195,6 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-stationary-dist title="平稳分布"}
 设 $\mathbf{P}$ 为离散时间马尔可夫链的一步转移矩阵。若概率行向量 $\boldsymbol{\pi} = \left(\pi_i\right)_{i \in S}$（满足 $\pi_i \geq 0$ 且 $\sum_{i \in S} \pi_i = 1$）满足不动点方程
-  
 
 $$
 \boldsymbol{\pi} = \boldsymbol{\pi} \mathbf{P}, \qquad \text{即 } \pi_j = \sum_{i \in S} \pi_i P_{ij} \quad \left(\forall j \in S\right),
@@ -222,7 +207,6 @@ $$ {#eq-sp-stationary-dist}
 
 ::: proposition {#prop-sp-detailed-balance title="细致平衡蕴含平稳性"}
 若概率分布 $\boldsymbol{\pi} = \left(\pi_i\right)_{i \in S}$ 对任意状态 $i, j \in S$ 满足细致平衡条件（Detailed Balance）
-  
 
 $$
 \pi_i P_{ij} = \pi_j P_{ji},
@@ -233,14 +217,12 @@ $$ {#eq-sp-detailed-balance}
 
 ::: proof
 对@ref(eq-sp-detailed-balance)两端关于 $i \in S$ 求和，并利用转移矩阵行和为一的性质 @ref(eq-sp-transition-matrix)，得
-  
 
 $$
 \sum_{i \in S} \pi_i P_{ij} = \sum_{i \in S} \pi_j P_{ji} = \pi_j \sum_{i \in S} P_{ji} = \pi_j,
 $$ {numbered=false}
 
   此即 $\boldsymbol{\pi} \mathbf{P} = \boldsymbol{\pi}$。进一步，对任意有限路径 $\left(i_0, i_1, \dots, i_n\right)$，反复运用细致平衡条件可得
-  
 
 $$
 \pi_{i_0} P_{i_0 i_1} \cdots P_{i_{n - 1} i_n} = \pi_{i_1} P_{i_1 i_0} P_{i_1 i_2} \cdots P_{i_{n - 1} i_n} = \dots = \pi_{i_n} P_{i_n i_{n - 1}} \cdots P_{i_1 i_0},
@@ -269,14 +251,12 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-ctmc title="连续时间马尔可夫链与生成矩阵"}
 设有限状态空间 $S$ 上的连续时间时间齐次马尔可夫过程 $\left\{X_t \mid t \geq 0\right\}$ 的转移概率矩阵为 $\mathbf{P}\left(t\right) = \left(P_{ij}\left(t\right)\right)_{i, j \in S}$，其中 $P_{ij}\left(t\right) = \mathbb{P}\left(X_{s + t} = j \mid X_s = i\right)$，满足半群性质 $\mathbf{P}\left(s + t\right) = \mathbf{P}\left(s\right) \mathbf{P}\left(t\right)$ 与连续性 $\lim_{t \downarrow 0} \mathbf{P}\left(t\right) = \mathbf{I}$。定义其生成矩阵（Generator Matrix，又称 $\mathbf{Q}$-矩阵）为右导数
-  
 
 $$
 \mathbf{Q} = \mathbf{P}'\left(0\right) = \lim_{h \downarrow 0} \frac{\mathbf{P}\left(h\right) - \mathbf{I}}{h}.
 $$ {#eq-sp-q-matrix}
 
   矩阵 $\mathbf{Q}$ 的非对角元表示瞬时跳转速率，对角元表示离开速率的相反数，满足
-  
 
 $$
 Q_{ij} \geq 0 \quad \left(i \neq j\right), \qquad Q_{ii} = -\sum_{j \neq i} Q_{ij} \leq 0.
@@ -299,14 +279,12 @@ $$ {#eq-sp-ctmc-kolmogorov}
 
 ::: definition {#def-sp-poisson title="齐次泊松过程"}
 设 $\lambda > 0$ 为常数。计数过程 $\left\{N_t \mid t \geq 0\right\}$ 称为强度（Intensity）或速率为 $\lambda$ 的齐次泊松过程（Homogeneous Poisson Process），若满足：
-  
 
 **(1)** $N_0 = 0$（几乎必然）；
 
 **(2)** 具有独立增量；
 
 **(3)** 对任意 $0 \leq s < t$，增量服从泊松分布 $N_t - N_s \sim \operatorname{Poisson}\left(\lambda\left(t - s\right)\right)$，即
-    
 
 $$
 \mathbb{P}\left(N_t - N_s = k\right) = \frac{\left(\lambda\left(t - s\right)\right)^k \mathrm{e}^{-\lambda\left(t - s\right)}}{k!}, \qquad k \in \NN.
@@ -321,28 +299,24 @@ $$ {#eq-sp-poisson-pmf}
 
 ::: proof
 首先，对任意 $t > 0$，事件 $\left\{\tau_1 > t\right\}$ 与 $\left\{N_t = 0\right\}$ 完全等价，因此
-  
 
 $$
 \mathbb{P}\left(\tau_1 > t\right) = \mathbb{P}\left(N_t = 0\right) = \mathrm{e}^{-\lambda t},
 $$ {numbered=false}
 
   即 $\tau_1 \sim \operatorname{Exp}\left(\lambda\right)$。一般地，记 $0 < t_1 < t_2 < \dots < t_n$ 为递増时刻，取充分小的正增量 $h_1, \dots, h_n$ 使各区间 $\left[t_k, t_k + h_k\right]$ 互不相交。事件 $\left\{T_1 \in \left(t_1, t_1 + h_1\right], \dots, T_n \in \left(t_n, t_n + h_n\right]\right\}$ 的发生要求在 $\left(0, t_1\right]$ 及各间隔区间 $\left(t_{k - 1} + h_{k - 1}, t_k\right]$ 内均无事件到达，而在每个 $\left(t_k, t_k + h_k\right]$ 内恰好到达 $1$ 次事件（忽略 $o\left(h_k\right)$ 阶多重跳跃）。利用独立增量性，其联合概率为
-  
 
 $$
 \mathrm{e}^{-\lambda t_1} \left(\lambda h_1 \mathrm{e}^{-\lambda h_1}\right) \mathrm{e}^{-\lambda\left(t_2 - t_1 - h_1\right)} \left(\lambda h_2 \mathrm{e}^{-\lambda h_2}\right) \cdots \mathrm{e}^{-\lambda\left(t_n - t_{n - 1} - h_{n - 1}\right)} \left(\lambda h_n \mathrm{e}^{-\lambda h_n}\right) + o\left(h_1 \cdots h_n\right).
 $$ {numbered=false}
 
   除以 $h_1 \cdots h_n$ 并令各 $h_k \downarrow 0$，得 $\left(T_1, \dots, T_n\right)$ 的联合概率密度函数为
-  
 
 $$
 f_{T_1, \dots, T_n}\left(t_1, \dots, t_n\right) = \lambda^n \mathrm{e}^{-\lambda t_n}, \qquad 0 < t_1 < t_2 < \dots < t_n.
 $$ {numbered=false}
 
   作线性变量替换 $\tau_1 = t_1, \tau_2 = t_2 - t_1, \dots, \tau_n = t_n - t_{n - 1}$（雅可比行列式为 $1$），由于 $t_n = \sum_{k = 1}^n \tau_k$，立即得到联合密度分解为
-  
 
 $$
 f_{\tau_1, \dots, \tau_n}\left(s_1, \dots, s_n\right) = \prod_{k = 1}^n \left(\lambda \mathrm{e}^{-\lambda s_k}\right), \qquad s_1, \dots, s_n > 0.
@@ -385,7 +359,6 @@ $$
 
 ::: definition {#def-sp-renewal title="更新过程"}
 设 $\tau_1, \tau_2, \dots$ 为独立同分布的严格正随机变量（分布函数记为 $F$，满足 $F\left(0\right) = 0$）。记第 $n$ 次更新时刻为 $T_n = \sum_{i = 1}^n \tau_i$（约定 $T_0 = 0$），则计数过程
-  
 
 $$
 N\left(t\right) = \sup \left\{n \in \NN \mid T_n \leq t\right\}
@@ -398,7 +371,6 @@ $$ {#eq-sp-renewal}
 
 ::: theorem {#thm-sp-elementary-renewal title="基本更新定理（Elementary Renewal Theorem）"}
 设 $N\left(t\right)$ 为更新过程，记平均等待时间 $\mu = \mathbb{E}\left[\tau_1\right] \in \left(0, +\infty\right]$（约定 $1 / \left(+\infty\right) = 0$）。则单位时间内的平均更新次数满足
-  
 
 $$
 \lim_{t \to +\infty} \frac{\mathbb{E}\left[N\left(t\right)\right]}{t} = \frac{1}{\mu}.

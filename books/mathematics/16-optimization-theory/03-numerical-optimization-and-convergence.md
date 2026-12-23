@@ -19,8 +19,6 @@ $$ {#eq-opt-general-iter}
 
 对可微函数 $f \colon \RR^n \to \RR$，梯度 $\nabla f\left(\mathbf{x}\right)$ 指向函数局部增长最快的方向，因此负梯度 $-\nabla f\left(\mathbf{x}\right)$ 构成欧氏度量下的最速下降方向。梯度下降法（Gradient Descent, GD）直接沿负梯度方向迭代更新：
 
-  
-
 $$
 \mathbf{x}_{k+1} = \mathbf{x}_k - \eta \nabla f\left(\mathbf{x}_k\right),
 $$ {#eq-opt-gd}
@@ -158,8 +156,6 @@ $$ {numbered=false}
 
 其中 $\mathbf{H}\left(\mathbf{x}_k\right) = \nabla^2 f\left(\mathbf{x}_k\right)$。令二次模型梯度为零，得牛顿线性方程组 $\mathbf{H}\left(\mathbf{x}_k\right)\mathbf{p}_k = -\nabla f\left(\mathbf{x}_k\right)$，从而导出经典牛顿法（Newton's Method）迭代公式：
 
-  
-
 $$
 \mathbf{x}_{k+1} = \mathbf{x}_k - \left[\nabla^2 f\left(\mathbf{x}_k\right)\right]^{-1} \nabla f\left(\mathbf{x}_k\right).
 $$ {#eq-opt-newton}
@@ -217,8 +213,6 @@ $$ {#eq-opt-gauss-newton}
 
 Levenberg–Marquardt（LM）算法在@ref(eq-opt-gauss-newton)中引入非负阻尼参数 $\lambda > 0$，求解正则化阻尼方程组：
 
-  
-
 $$
 \left(\mathbf{J}^{\mathsf{T}}\mathbf{J} + \lambda \mathbf{I}\right)\mathbf{p} = -\mathbf{J}^{\mathsf{T}}\mathbf{r}.
 $$ {#eq-opt-lm}
@@ -257,17 +251,14 @@ $$ {#eq-opt-trust-region}
 
 ::: theorem {#thm-opt-gd-convergence title="梯度下降在光滑凸与强凸情形下的收敛率"}
 设 $f \colon \RR^n \to \RR$ 为 $L$-光滑凸函数且存在全局最优解 $\mathbf{x}^*$（$f^* = f\left(\mathbf{x}^*\right)$）。采用固定步长 $\eta = 1 / L$ 执行梯度下降 @ref(eq-opt-gd)，则：
-  
 
 **(1)** （光滑凸情形，次线性收敛）对任意 $k \geq 1$ 均有
-    
 
 $$
 f\left(\mathbf{x}_k\right) - f^* \leq \frac{L\left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_2^2}{2k}.
 $$ {#eq-opt-gd-convex-rate}
 
 **(2)** （光滑强凸情形，线性收敛）若 $f$ 进一步满足 $\mu$-强凸性，记条件数 $\kappa = L / \mu$，则对任意 $k \geq 0$ 均有
-    
 
 $$
 f\left(\mathbf{x}_k\right) - f^* \leq \left(1 - \frac{1}{\kappa}\right)^k \left[f\left(\mathbf{x}_0\right) - f^*\right].
@@ -276,14 +267,12 @@ $$ {#eq-opt-gd-strong-rate}
 
 ::: proof
 将 $\mathbf{y} = \mathbf{x}_{k+1} = \mathbf{x}_k - \frac{1}{L}\nabla f\left(\mathbf{x}_k\right)$ 代入下降引理 @ref(eq-opt-descent-lemma)，立即得到单步充分下降不等式：
-  
 
 $$
 f\left(\mathbf{x}_{k+1}\right) \leq f\left(\mathbf{x}_k\right) - \frac{1}{2L}\left\lVert \nabla f\left(\mathbf{x}_k\right) \right\rVert_2^2.
 $$ {#eq-opt-gd-one-step}
 
   对（1），结合凸性一阶下界 $f\left(\mathbf{x}_k\right) \leq f\left(\mathbf{x}^*\right) + \nabla f\left(\mathbf{x}_k\right)^{\mathsf{T}}\left(\mathbf{x}_k - \mathbf{x}^*\right)$ 与@ref(eq-opt-gd-one-step)，凑完全平方得
-  
 
 $$
 \begin{aligned}
@@ -295,7 +284,6 @@ f\left(\mathbf{x}_{k+1}\right) - f^*
 $$ {numbered=false}
 
   将上式从 $t = 0$ 至 $k - 1$ 作望远镜求和，并利用@ref(eq-opt-gd-one-step)所蕴含的序列单调非增性 $f\left(\mathbf{x}_k\right) \leq f\left(\mathbf{x}_{t+1}\right)$，得
-  
 
 $$
 k\left[f\left(\mathbf{x}_k\right) - f^*\right] \leq \sum_{t=0}^{k-1}\left[f\left(\mathbf{x}_{t+1}\right) - f^*\right]
@@ -306,7 +294,6 @@ $$ {numbered=false}
   两边同除以 $k$ 即证@ref(eq-opt-gd-convex-rate)。
 
   对（2），对强凸下界 @ref(eq-opt-strong-convex)两端关于 $\mathbf{y} \in \RR^n$ 取最小值：左端最小值为 $f^*$，右端为 $\mathbf{y}$ 的正定二次函数，在 $\mathbf{y} = \mathbf{x} - \frac{1}{\mu}\nabla f\left(\mathbf{x}\right)$ 处取最小，由此导出波利亚克–洛亚谢维奇（Polyak–{\L}ojasiewicz, PL）不等式：
-  
 
 $$
 \left\lVert \nabla f\left(\mathbf{x}\right) \right\rVert_2^2 \geq 2\mu\left[f\left(\mathbf{x}\right) - f^*\right].

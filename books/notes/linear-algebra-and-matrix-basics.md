@@ -190,7 +190,6 @@ $\left\| \cdot \right\|:V\to \mathbb{R}$，设 $\boldsymbol{u},\boldsymbol{v}\in
   - 内积还给出了向量的夹角
 
 <figure id="fig:vector_space">
-    
 
 ![向量空间](assets/la-img-001.png)
 
@@ -237,7 +236,7 @@ $$
   - 量子力学：波函数在复数域上的定义
   - 幺正性：算子（operator）保内积
   - 线性算子：无限维空间（例如函数空间）上的线性变换，也存在特征值、内积等概念
-  
+
 ## 低维变换矩阵
 
 - 2D 线性变换

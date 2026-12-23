@@ -19,7 +19,6 @@ title: "子群、群同态、商群与群作用"
 
 ::: proposition {#prop-alg-subgroup-test title="子群的一步判定法"}
 设 $G$ 为群，$H$ 为 $G$ 的非空子集。则 $H \leq G$ 当且仅当对任意 $a, b \in H$，均有
-  
 
 $$
 ab^{-1} \in H.
@@ -44,7 +43,6 @@ $$ {#eq-alg-subgroup-test}
 
 ::: definition {#def-alg-coset title="左陪集、右陪集与指数"}
 设 $H \leq G$。对任意 $g \in G$，称集合
-  
 
 $$
 gH \coloneqq \left\{gh \mid h \in H\right\}, \qquad Hg \coloneqq \left\{hg \mid h \in H\right\}
@@ -57,7 +55,6 @@ $$ {#eq-alg-coset}
 
 ::: theorem {#thm-alg-lagrange title="拉格朗日定理（Lagrange's Theorem）"}
 设 $G$ 为有限群，$H \leq G$ 为其任意子群，则
-  
 
 $$
 \left\lvert G \right\rvert = \left[G : H\right] \cdot \left\lvert H \right\rvert.
@@ -72,7 +69,7 @@ $$ {#eq-alg-lagrange}
 
 ::: corollary {#cor-alg-lagrange-cor title="元素阶的整除性与素数阶群"}
 设 $G$ 为有限群，则：
-  
+
 1. 对任意 $g \in G$，有 $\ord\left(g\right) \mid \left\lvert G \right\rvert$，从而 $g^{\left\lvert G \right\rvert} = e$；
 2. 若 $\left\lvert G \right\rvert = p$ 为素数，则 $G$ 必为循环群，且任意非单位元均为 $G$ 的生成元。
 :::
@@ -89,7 +86,6 @@ $$ {#eq-alg-lagrange}
 
 ::: definition {#def-alg-homomorphism title="群同态"}
 设 $\left(G, *\right)$ 与 $\left(H, \circ\right)$ 为两个群。若映射 $f \colon G \to H$ 对任意 $a, b \in G$ 满足
-  
 
 $$
 f\left(a * b\right) = f\left(a\right) \circ f\left(b\right),
@@ -117,7 +113,6 @@ $$ {#eq-alg-hom}
 
 ::: definition {#def-alg-ker-im title="核与像"}
 设 $f \colon G \to H$ 为群同态，定义其核（Kernel）与像（Image）分别为
-  
 
 $$
 \ker f \coloneqq \left\{g \in G \mid f\left(g\right) = e_H\right\}, \qquad \im f \coloneqq \left\{f\left(g\right) \mid g \in G\right\}.
@@ -126,7 +121,7 @@ $$ {#eq-alg-ker-im}
 
 ::: proposition {#prop-alg-hom-basic title="群同态的基本性质"}
 设 $f \colon G \to H$ 为群同态，则：
-  
+
 1. $f\left(e_G\right) = e_H$，且对任意 $a \in G$ 与 $n \in \ZZ$ 有 $f\left(a^{-1}\right) = f\left(a\right)^{-1}$、$f\left(a^n\right) = f\left(a\right)^n$；若 $\ord\left(a\right) = m < \infty$，则 $\ord\left(f\left(a\right)\right) \mid m$；
 2. $\ker f \leq G$，且 $\im f \leq H$；
 3. $f$ 是单同态当且仅当 $\ker f = \left\{e_G\right\}$。
@@ -142,7 +137,6 @@ $$ {#eq-alg-ker-im}
 
 ::: definition {#def-alg-normal title="正规子群"}
 设 $N \leq G$。若对任意 $g \in G$ 均有
-  
 
 $$
 gN = Ng \qquad \left(\text{等价地，} gNg^{-1} = N\right),
@@ -155,7 +149,6 @@ $$ {#eq-alg-normal}
 
 ::: definition {#def-alg-quotient-group title="商群"}
 设 $N \trianglelefteq G$。令 $G / N \coloneqq \left\{gN \mid g \in G\right\}$ 为 $N$ 在 $G$ 中的全部陪集构成的集合，在其上定义二元运算
-  
 
 $$
 \left(aN\right)\left(bN\right) \coloneqq \left(ab\right)N.
@@ -168,27 +161,22 @@ $$ {#eq-alg-quotient-op}
 
 ::: theorem {#thm-alg-first-iso title="群的第一同构定理（First Isomorphism Theorem）"}
 设 $f \colon G \to H$ 为群同态，则 $\ker f \trianglelefteq G$，且商群与同态像自然同构：
-  
-    
 
 $$
 G / \ker f \cong \im f.
 $$ {#eq-alg-first-iso}
 
-  
   具体而言，映射 $\bar{f} \colon G / \ker f \to \im f,\, \bar{f}\left(g \ker f\right) \coloneqq f\left(g\right)$ 是群同构，且满足 $f = \iota \circ \bar{f} \circ \pi$（其中 $\pi$ 为自然投射，$\iota \colon \im f \hookrightarrow H$ 为包含单射）。
 :::
 
 ::: proof
 记 $K = \ker f \trianglelefteq G$。先验 $\bar{f}$ 良定义且为单射：对任意 $g_1, g_2 \in G$，
-  
 
 $$
 g_1 K = g_2 K \iff g_2^{-1} g_1 \in K \iff f\left(g_2^{-1} g_1\right) = e_H \iff f\left(g_1\right) = f\left(g_2\right).
 $$ {numbered=false}
 
   向右的蕴含表明 $\bar{f}$ 不依赖于陪集代表元的选取（良定义），向左的蕴含表明 $\bar{f}$ 为单射。对任意 $y \in \im f$，存在 $g \in G$ 使 $y = f\left(g\right) = \bar{f}\left(gK\right)$，故 $\bar{f}$ 为满射。最后，由
-  
 
 $$
 \bar{f}\left(\left(g_1 K\right)\left(g_2 K\right)\right) = \bar{f}\left(\left(g_1 g_2\right)K\right) = f\left(g_1 g_2\right) = f\left(g_1\right) f\left(g_2\right) = \bar{f}\left(g_1 K\right) \bar{f}\left(g_2 K\right)
@@ -215,7 +203,6 @@ $$ {numbered=false}
 **(2)** 将置换分解为对换（$2$-轮换）之积时，对换个数的奇偶性是置换的不变量；据此定义符号同态 $\sgn \colon S_n \to \left\{1, -1\right\}$（偶置换映为 $1$，奇置换映为 $-1$）。当 $n \geq 2$ 时，其核 $A_n \coloneqq \ker\left(\sgn\right) \trianglelefteq S_n$ 称为 $n$ 次交错群（Alternating Group），阶为 $n! / 2$。
 
 **(3)** 正 $n$ 边形（$n \geq 3$）的全部平面刚体对称变换（旋转与反射）构成的 $2n$ 阶群称为二面体群（Dihedral Group），记作 $D_n$。令 $r$ 表示绕中心旋转 $2\pi / n$，$s$ 表示关于一条对称轴反射，则 $D_n$ 由 $r, s$ 生成并满足关系
-    
 
 $$
 D_n = \left\{r^i s^j \mid 0 \leq i < n,\, j \in \left\{0, 1\right\}\right\}, \qquad r^n = s^2 = e, \qquad srs = r^{-1}.
@@ -228,7 +215,6 @@ $$ {#eq-alg-dihedral}
 
 ::: definition {#def-alg-group-action title="群作用、轨道与稳定子群"}
 设 $G$ 为群，$X$ 为非空集合。映射 $\cdot \colon G \times X \to X$ 若满足对所有 $x \in X$ 有 $e \cdot x = x$，且对所有 $g, h \in G$ 有 $\left(gh\right) \cdot x = g \cdot \left(h \cdot x\right)$，则称其为 $G$ 在 $X$ 上的左群作用（Group Action）。对任意 $x \in X$，定义其轨道（Orbit）与稳定子群（Stabilizer）分别为
-  
 
 $$
 \operatorname{Orb}\left(x\right) \coloneqq \left\{g \cdot x \mid g \in G\right\} \subseteq X, \qquad \operatorname{Stab}\left(x\right) \coloneqq \left\{g \in G \mid g \cdot x = x\right\} \leq G.
@@ -239,7 +225,6 @@ $$ {#eq-alg-orb-stab}
 
 ::: theorem {#thm-alg-orbit-stabilizer title="轨道－稳定子定理（Orbit-Stabilizer Theorem）"}
 设有限群 $G$ 作用于集合 $X$，则对任意 $x \in X$，轨道大小等于稳定子群的指数，即
-  
 
 $$
 \left\lvert \operatorname{Orb}\left(x\right) \right\rvert = \left[G : \operatorname{Stab}\left(x\right)\right], \qquad \left\lvert G \right\rvert = \left\lvert \operatorname{Orb}\left(x\right) \right\rvert \cdot \left\lvert \operatorname{Stab}\left(x\right) \right\rvert.
@@ -248,7 +233,6 @@ $$ {#eq-alg-orbit-stabilizer}
 
 ::: proof
 记 $H = \operatorname{Stab}\left(x\right)$，构造从左陪集集合 $G / H$ 到 $\operatorname{Orb}\left(x\right)$ 的映射 $\Phi\left(gH\right) \coloneqq g \cdot x$。对任意 $g_1, g_2 \in G$，
-  
 
 $$
 g_1 H = g_2 H \iff g_2^{-1} g_1 \in H \iff \left(g_2^{-1} g_1\right) \cdot x = x \iff g_1 \cdot x = g_2 \cdot x,
@@ -261,14 +245,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-alg-sylow title="西罗定理（Sylow Theorems）"}
 设有限群 $G$ 的阶分解为 $\left\lvert G \right\rvert = p^a m$，其中 $p$ 为素数，$a \geq 1$ 且 $p \nmid m$。称 $G$ 的 $p^a$ 阶子群为西罗 $p$-子群（Sylow $p$-Subgroup），并记其个数为 $n_p$。则：
-  
 
 **(1)** 存在性：$G$ 至少存在一个西罗 $p$-子群（即 $n_p \geq 1$）；
 
 **(2)** 共轭性：$G$ 的任意两个西罗 $p$-子群彼此共轭，且任意 $p$-子群均包含于某个西罗 $p$-子群之中；特别地，$n_p = 1$ 当且仅当唯一的西罗 $p$-子群是正规子群；
 
 **(3)** 计数约束：西罗 $p$-子群的个数同时满足
-    
 
 $$
 n_p \equiv 1 \pmod{p} \quad\text{且}\quad n_p \mid m.

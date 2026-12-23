@@ -15,8 +15,6 @@ title: "贝叶斯统计与多重假设检验"
 
 ::: theorem {#thm-stat-bayes title="贝叶斯推断基本定理"}
 设参数 $\theta$ 的先验密度（或质量函数）为 $p\left(\theta\right)$，给定 $\theta$ 下观测数据的似然函数为 $p\left(X \mid \theta\right)$，且边缘似然（Marginal Likelihood / Evidence）$p\left(X\right) = \int_\Theta p\left(X \mid \theta\right) p\left(\theta\right)\dif\theta \in \left(0, \infty\right)$。则给定数据 $X$ 时 $\theta$ 的后验分布为
-  
-    
 
 $$
 p\left(\theta \mid X\right) = \frac{p\left(X \mid \theta\right) p\left(\theta\right)}{p\left(X\right)} \propto p\left(X \mid \theta\right) p\left(\theta\right).
@@ -46,7 +44,6 @@ $$ {#eq-stat-post-pred}
 
 ::: example {#ex-stat-conjugate title="Beta–Bernoulli 与 Normal–Normal 共轭更新"}
 (1) 设先验 $p \sim \operatorname{Beta}\left(\alpha, \beta\right)$（密度 $\propto p^{\alpha - 1}\left(1 - p\right)^{\beta - 1}$）。在 $n$ 次独立伯努利试验中观测到 $s$ 次成功与 $f = n - s$ 次失败，则似然 $p\left(X \mid p\right) \propto p^s \left(1 - p\right)^f$，乘积立得后验密度正比于 $p^{\alpha + s - 1}\left(1 - p\right)^{\beta + f - 1}$，即
-  
 
 $$
 p \mid X \sim \operatorname{Beta}\left(\alpha + s,\, \beta + f\right).
@@ -55,7 +52,6 @@ $$ {numbered=false}
   后验均值 $\mathbb{E}\left[p \mid X\right] = \frac{\alpha + s}{\alpha + \beta + n}$ 恰好是先验均值 $\frac{\alpha}{\alpha + \beta}$ 与样本频率 $\frac{s}{n}$ 的加权平均；随样本量 $n \to \infty$，先验权重趋于零，后验均值收敛于最大似然估计。
 
   (2) 设 $X_1, \dots, X_n \mid \mu \iid \mathcal{N}\left(\mu, \sigma^2\right)$（$\sigma^2$ 已知），先验 $\mu \sim \mathcal{N}\left(\mu_0, \tau_0^2\right)$。记先验精度 $\lambda_0 = \tau_0^{-2}$、数据精度 $\lambda_{\mathrm{data}} = n/\sigma^2$。对后验对数密度配平方可得 $\mu \mid X \sim \mathcal{N}\left(\mu_n, \tau_n^2\right)$，其中
-  
 
 $$
 \tau_n^{-2} = \tau_0^{-2} + \frac{n}{\sigma^2}, \qquad
@@ -89,20 +85,16 @@ $$ {#eq-stat-mh-accept}
 
 ::: proposition {#prop-stat-elbo title="变分推断的证据下界（ELBO）恒等式"}
 对任意支撑集包含于联合密度支撑集内的变分分布 $q_\phi\left(\theta\right)$，观测对数边缘似然恒满足分解
-  
-    
 
 $$
 \ln p\left(X\right) = \underbrace{\EE_{q_\phi}\left[\ln p\left(X, \theta\right) - \ln q_\phi\left(\theta\right)\right]}_{\operatorname{ELBO}\left(\phi\right)} + D_{\mathrm{KL}}\left(q_\phi\left(\theta\right) \,\|\, p\left(\theta \mid X\right)\right).
 $$ {#eq-stat-elbo}
 
-  
   因为 $D_{\mathrm{KL}}\left(q_\phi\left(\theta\right) \,\|\, p\left(\theta \mid X\right)\right) \geq 0$，故 $\operatorname{ELBO}\left(\phi\right) \leq \ln p\left(X\right)$ 恒成立，且最大化 $\operatorname{ELBO}\left(\phi\right)$ 严格等价于最小化变分分布与真实后验之间的反向 KL 散度。
 :::
 
 ::: proof
 利用条件概率关系 $p\left(X, \theta\right) = p\left(\theta \mid X\right)p\left(X\right)$ 及 $\int q_\phi\left(\theta\right)\dif\theta = 1$，将 $\ln p\left(X\right)$ 写成关于 $q_\phi$ 的期望并插入项 $\ln q_\phi\left(\theta\right)$：
-  
 
 $$
 \begin{aligned}
@@ -148,21 +140,18 @@ $$ {#eq-stat-fwer-indep}
 
 ::: definition {#def-stat-fwer-fdr title="族错误率、错误发现比例与错误发现率"}
 **(1)** 族错误率（Family-wise Error Rate，FWER）定义为至少发生一次第一类错误的概率：
-    
 
 $$
 \operatorname{FWER} = \mathbb{P}\left(V \geq 1\right).
 $$ {#eq-stat-fwer}
 
 **(2)** 错误发现比例（False Discovery Proportion，FDP）定义为所有拒绝中假阳性所占的随机比例（无拒绝时定义为 $0$）：
-    
 
 $$
 \operatorname{FDP} = \frac{V}{\max\left(R, 1\right)}.
 $$ {numbered=false}
 
 **(3)** 错误发现率（False Discovery Rate，FDR）定义为错误发现比例的数学期望：
-    
 
 $$
 \operatorname{FDR} = \mathbb{E}\left[\frac{V}{\max\left(R, 1\right)}\right].
@@ -173,14 +162,13 @@ $$ {#eq-stat-fdr}
 
 ::: proposition {#prop-stat-bonf-fdr title="Bonferroni 控制与 FDR–FWER 关系"}
 设各真实原假设对应的 $p$ 值满足超均匀性 $\mathbb{P}\left(p_i \leq t\right) \leq t$（$t \in \left[0, 1\right]$）。
-  
+
 1. 无论 $m$ 个检验统计量之间存在何种依赖结构，Bonferroni 校正均严格控制 $\operatorname{FWER} \leq \frac{m_0}{m}\alpha \leq \alpha$。
 2. 对任意多重检验规则，恒有 $\operatorname{FDR} \leq \operatorname{FWER}$；且当全部原假设均为真（$m_0 = m$）时，精确成立 $\operatorname{FDR} = \operatorname{FWER}$。
 :::
 
 ::: proof
 (1) 记真实原假设指标集为 $\mathcal{H}_0$（$\left\lvert \mathcal{H}_0 \right\rvert = m_0$）。由概率的布尔并集上界（次可加性）得
-  
 
 $$
 \operatorname{FWER} = \mathbb{P}\left(\bigcup_{i \in \mathcal{H}_0} \left\{p_i \leq \frac{\alpha}{m}\right\}\right)
@@ -202,14 +190,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-stat-bh-fdr title="Benjamini–Hochberg（BH）过程"}
 给定目标 FDR 水平 $q \in \left(0, 1\right)$，将 $m$ 个检验的 $p$ 值从小到大排序为 $p_{\left(1\right)} \leq p_{\left(2\right)} \leq \dots \leq p_{\left(m\right)}$（对应假设记为 $H_{0,\left(1\right)}, \dots, H_{0,\left(m\right)}$）。寻找满足
-  
 
 $$
 p_{\left(k\right)} \leq \frac{k}{m}\, q
 $$ {#eq-stat-bh-rule}
 
   的最大指标 $k^*$；若存在这样的 $k^*$，则拒绝前 $k^*$ 个假设 $H_{0,\left(1\right)}, \dots, H_{0,\left(k^*\right)}$；否则不拒绝任何假设。当所有真实原假设的 $p$ 值相互独立且均匀分布于 $\left[0, 1\right]$（并独立于备择 $p$ 值，更一般地满足正回归依赖 PRDS）时，BH 过程严格控制
-  
 
 $$
 \operatorname{FDR} \leq \frac{m_0}{m}\, q \leq q.
@@ -218,7 +204,6 @@ $$ {#eq-stat-bh-bound}
 
 ::: proof
 下面给出独立情形下由留一构造（Leave-one-out Argument）呈现的核心证明，直觉与严谨兼备。记最终总拒绝数 $R = k^*$。对每个真实原假设 $i \in \mathcal{H}_0$，按定义有
-  
 
 $$
 \operatorname{FDR} = \mathbb{E}\left[\frac{V}{\max\left(R, 1\right)}\right] = \sum_{i \in \mathcal{H}_0} \mathbb{E}\left[\frac{\mathbf{1}_{\left\{H_{0,i} \text{ 被拒绝}\right\}}}{\max\left(R, 1\right)}\right].
@@ -227,7 +212,6 @@ $$ {numbered=false}
   将单个真实原假设 $i \in \mathcal{H}_0$ 单独考虑：令 $R_{-i}\left(p_i\right)$ 为固定其余 $m - 1$ 个 $p$ 值 $\mathbf{p}_{-i}$、仅变动 $p_i$ 时的 BH 拒绝总数，进一步记 $R_{-i}^+$ 为把 $p_i$ 人为置为 $0$（其余 $\mathbf{p}_{-i}$ 不变）时的 BH 总拒绝数。显然 $R_{-i}^+ \geq 1$ 且仅依赖于 $\mathbf{p}_{-i}$，故与 $p_i$ 相互独立。
 
   关键观察在于：一旦 $H_{0,i}$ 被 BH 过程拒绝（设总拒绝数为 $R = k$），则必有 $p_i \leq \frac{k}{m}q$，此时把 $p_i$ 进一步压低至 $0$ 不会改变排在 $p_{\left(k\right)}$ 之后的任何 $p$ 值之秩，也不会使 $p_{\left(k\right)}$ 变大，故总拒绝数不变，即在事件 $\left\{H_{0,i} \text{ 被拒绝}\right\}$ 上恒有 $R = R_{-i}^+$ 且 $p_i \leq \frac{R_{-i}^+}{m} q$。由此可得
-  
 
 $$
 \mathbb{E}\left[\frac{\mathbf{1}_{\left\{H_{0,i} \text{ 被拒绝}\right\}}}{\max\left(R, 1\right)} \,\middle|\, \mathbf{p}_{-i}\right]
@@ -237,7 +221,6 @@ $$
 $$ {numbered=false}
 
   其中倒数第二步利用了 $p_i \sim U\left(0, 1\right)$ 与 $R_{-i}^+$ 相互独立且 $R_{-i}^+ q/m \leq q < 1$。对上式取全期望并对全部 $m_0$ 个 $i \in \mathcal{H}_0$ 求和，立得
-  
 
 $$
 \operatorname{FDR} \leq \sum_{i \in \mathcal{H}_0} \frac{q}{m} = \frac{m_0}{m}\, q \leq q.

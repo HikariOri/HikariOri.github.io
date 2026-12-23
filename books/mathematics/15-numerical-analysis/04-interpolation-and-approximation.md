@@ -24,8 +24,6 @@ $$ {#eq-na-lagrange}
 
 ::: theorem {#thm-na-interp-rem title="多项式插值余项定理"}
 设 $x_0, x_1, \dots, x_n \in \left[a, b\right]$ 互不相同，$f \in C^{n+1}\left[a, b\right]$，且 $P_n \in \mathcal{P}_n$ 为 $f$ 在这些节点上的唯一插值多项式。则对任意 $x \in \left[a, b\right]$，存在依赖于 $x$ 的点 $\xi \in \left(\min\left(x, x_0, \dots, x_n\right), \max\left(x, x_0, \dots, x_n\right)\right)$，使得
-  
-    
 
 $$
 f\left(x\right) - P_n\left(x\right) = \frac{f^{\left(n+1\right)}\left(\xi\right)}{\left(n + 1\right)!}\prod_{i=0}^{n}\left(x - x_i\right).
@@ -34,7 +32,6 @@ $$ {#eq-na-interp-rem}
 
 ::: proof
 若 $x$ 与某个节点 $x_i$ 重合，则两端均为零，结论显然成立。现固定 $x \notin \left\{x_0, \dots, x_n\right\}$，记节点多项式 $\omega_{n+1}\left(t\right) \coloneqq \prod_{i=0}^{n}\left(t - x_i\right)$，并构造辅助函数
-  
 
 $$
 \Phi\left(t\right) \coloneqq f\left(t\right) - P_n\left(t\right) - \frac{f\left(x\right) - P_n\left(x\right)}{\omega_{n+1}\left(x\right)}\omega_{n+1}\left(t\right).
@@ -46,14 +43,12 @@ $$ {numbered=false}
 直接套用拉格朗日公式在增添新节点时必须全部重算，且直接展开求值耗时 $O\left(n^2\right)$。两种在理论上与拉格朗日多项式完全等价但计算特性各异的表示形式至关重要：
 
 **(1)** 牛顿差商插值（Newton Divided-difference Interpolation）：递归定义零阶差商 $f\left[x_i\right] \coloneqq f\left(x_i\right)$ 与 $k$ 阶差商
-  
 
 $$
 f\left[x_0, \dots, x_k\right] \coloneqq \frac{f\left[x_1, \dots, x_k\right] - f\left[x_0, \dots, x_{k-1}\right]}{x_k - x_0},
 $$ {numbered=false}
 
   则插值多项式呈嵌套增量形式：
-  
 
 $$
 P_n\left(x\right) = f\left[x_0\right] + f\left[x_0, x_1\right]\left(x - x_0\right) + \cdots + f\left[x_0, \dots, x_n\right]\prod_{j=0}^{n-1}\left(x - x_j\right).
@@ -62,7 +57,6 @@ $$ {#eq-na-newton-interp}
   新增节点 $\left(x_{n+1}, y_{n+1}\right)$ 时只需在差商表尾部追加一斜列并补加一项，无需推翻已有计算。
 
 **(2)** 重心拉格朗日插值（Barycentric Lagrange Interpolation）：预计算重心权重 $w_i \coloneqq \bigl(\prod_{j \neq i}\left(x_i - x_j\right)\bigr)^{-1}$ 后，对任意 $x \notin \left\{x_0, \dots, x_n\right\}$ 有
-  
 
 $$
 P_n\left(x\right) = \frac{\displaystyle\sum_{i=0}^{n}\frac{w_i y_i}{x - x_i}}{\displaystyle\sum_{i=0}^{n}\frac{w_i}{x - x_i}},
@@ -81,8 +75,6 @@ $$ {numbered=false}
 该函数在实轴上无限次光滑（实解析），但在复平面 $z = \pm 0.2\mathrm{i}$ 处存在极点；若在 $\left[-1, 1\right]$ 上使用等距节点作高次多项式插值，区间中部的逼近虽渐好，但靠近端点 $\pm 1$ 处会出现幅度随 $n \to \infty$ 指数发散的剧烈振荡——这便是龙格现象（Runge Phenomenon）。
 
 抑制龙格现象有两条经典路径：一是优化全局节点分布以极小化 $\max_{x \in \left[-1, 1\right]} \left\lvert \omega_{n+1}\left(x\right) \right\rvert$，二是放弃单一全局高次多项式，改用分段低次样条。对于第一条路径，定义第一类切比雪夫多项式 $T_n\left(x\right) \coloneqq \cos\left(n\arccos x\right)$（$x \in \left[-1, 1\right]$），其满足三项递推 $T_0\left(x\right) = 1$、$T_1\left(x\right) = x$、$T_{n+1}\left(x\right) = 2x T_n\left(x\right) - T_{n-1}\left(x\right)$。由切比雪夫极小偏差定理，首一多项式 $\widetilde{T}_{n+1}\left(x\right) = 2^{-n} T_{n+1}\left(x\right)$ 在一切 $n + 1$ 次首一多项式中具有最小一致范数 $2^{-n}$。因此，选取 $T_{n+1}$ 的全部零点作为切比雪夫节点（Chebyshev Nodes）：
-
-  
 
 $$
 x_k = \cos\left(\frac{\left(2k + 1\right)\pi}{2n + 2}\right), \qquad k = 0, 1, \dots, n,
@@ -141,8 +133,6 @@ $$ {numbered=false}
 
 面对带有测量噪声或方程个数远超未知数个数的超定系统 $\mathbf{A}\mathbf{x} \approx \mathbf{b}$（$\mathbf{A} \in \RR^{m \times n}$，$m > n$），强行插值会导致严重过拟合，合理的目标是求解线性最小二乘问题（Linear Least Squares）：
 
-  
-
 $$
 \min_{\mathbf{x} \in \RR^n} \left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2.
 $$ {#eq-na-lsq}
@@ -157,8 +147,6 @@ $$ {#eq-na-normal-eq}
 
 ::: proposition {#prop-na-normal-cond title="正规方程的条件数平方化"}
 设 $\mathbf{A} \in \RR^{m \times n}$（$m \geq n$）满列秩，则正规方程系数矩阵 $\mathbf{A}^{\mathsf{T}}\mathbf{A}$ 的 $2$-范数条件数满足
-  
-    
 
 $$
 \kappa_2\left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right) = \left[\kappa_2\left(\mathbf{A}\right)\right]^2.

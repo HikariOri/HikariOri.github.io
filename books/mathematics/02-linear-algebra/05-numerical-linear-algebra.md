@@ -36,7 +36,6 @@ $$ {#eq-la-induced-norm}
 
 ::: definition {#def-la-cond title="矩阵条件数"}
 设 $\mathbf{A} \in \RR^{n \times n}$ 为可逆方阵，$\left\lVert \cdot \right\rVert$ 为某诱导矩阵范数。定义 $\mathbf{A}$ 关于线性方程组求解问题的条件数（Condition Number）为
-  
 
 $$
 \kappa\left(\mathbf{A}\right) = \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{A}^{-1} \right\rVert.
@@ -49,14 +48,12 @@ $$ {#eq-la-cond}
 
 ::: proposition {#prop-la-cond-ata title="线性系统扰动界与正规方程条件数平方"}
 **(1)** 设 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{b} \neq \mathbf{0}$）且 $\mathbf{A}\left(\mathbf{x} + \Delta\mathbf{x}\right) = \mathbf{b} + \Delta\mathbf{b}$，其中 $\mathbf{A}$ 可逆，则解的相对误差满足
-    
 
 $$
 \frac{\left\lVert \Delta\mathbf{x} \right\rVert}{\left\lVert \mathbf{x} \right\rVert} \leq \kappa\left(\mathbf{A}\right)\,\frac{\left\lVert \Delta\mathbf{b} \right\rVert}{\left\lVert \mathbf{b} \right\rVert}.
 $$ {#eq-la-pert-bound}
 
 **(2)** 对任意满列秩矩阵 $\mathbf{A} \in \RR^{m \times n}$，其正规方程系数矩阵 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 的谱条件数满足
-    
 
 $$
 \kappa_2\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = \kappa_2\left(\mathbf{A}\right)^2,
@@ -69,7 +66,6 @@ $$ {#eq-la-cond-square}
 （1）两方程相减得 $\mathbf{A}\,\Delta\mathbf{x} = \Delta\mathbf{b}$，即 $\Delta\mathbf{x} = \mathbf{A}^{-1}\Delta\mathbf{b}$，故由相容性有 $\left\lVert \Delta\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A}^{-1} \right\rVert\left\lVert \Delta\mathbf{b} \right\rVert$。另一方面，$\left\lVert \mathbf{b} \right\rVert = \left\lVert \mathbf{A}\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{x} \right\rVert$，即 $1 / \left\lVert \mathbf{x} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert / \left\lVert \mathbf{b} \right\rVert$。两式相乘立得@ref(eq-la-pert-bound)。
 
   （2）设 $\mathbf{A}$ 的非零奇异值为 $\sigma_1 \geq \dots \geq \sigma_n > 0$。由 SVD 知 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 对称正定，其特征值（亦即奇异值）恰好为 $\sigma_1^2 \geq \dots \geq \sigma_n^2 > 0$，故
-  
 
 $$
 \kappa_2\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = \frac{\sigma_1^2}{\sigma_n^2} = \left(\frac{\sigma_1}{\sigma_n}\right)^2 = \kappa_2\left(\mathbf{A}\right)^2.
@@ -154,24 +150,20 @@ $$ {numbered=false}
 
 ::: proposition {#prop-la-matrix-identities title="Woodbury 矩阵恒等式、Sherman–Morrison 公式与矩阵行列式引理"}
 设 $\mathbf{A} \in \FF^{n \times n}$、$\mathbf{C} \in \FF^{k \times k}$ 可逆，$\mathbf{U} \in \FF^{n \times k}$、$\mathbf{V} \in \FF^{k \times n}$，且 $\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}$ 可逆。则有：
-  
 
 **(1)** Woodbury 矩阵恒等式（低秩更新求逆）：
-    
 
 $$
 \left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)^{-1} = \mathbf{A}^{-1} - \mathbf{A}^{-1} \mathbf{U} \left(\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}\right)^{-1} \mathbf{V} \mathbf{A}^{-1}.
 $$ {#eq-la-woodbury}
 
 **(2)** Sherman–Morrison 公式（取 $k = 1$，$\mathbf{C} = 1$，$\mathbf{U} = \mathbf{u}$，$\mathbf{V} = \mathbf{v}^{\mathsf{T}}$，要求 $1 + \mathbf{v}^{\mathsf{T}} \mathbf{A}^{-1}\mathbf{u} \neq 0$）：
-    
 
 $$
 \left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}}\right)^{-1} = \mathbf{A}^{-1} - \frac{\mathbf{A}^{-1} \mathbf{u}\mathbf{v}^{\mathsf{T}} \mathbf{A}^{-1}}{1 + \mathbf{v}^{\mathsf{T}} \mathbf{A}^{-1} \mathbf{u}}.
 $$ {#eq-la-sherman-morrison}
 
 **(3)** 矩阵行列式引理（Matrix Determinant Lemma）：
-    
 
 $$
 \det\left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)  = \det\left(\mathbf{A}\right)\det\left(\mathbf{C}\right)\det\left(\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}\right),
@@ -184,7 +176,6 @@ $$ {#eq-la-mat-det-lemma}
 
 ::: proof
 （1）直接将 $\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}$ 与@ref(eq-la-woodbury)右端相乘并化简：
-  
 
 $$
 \begin{aligned}
@@ -198,7 +189,6 @@ $$ {numbered=false}
   即证@ref(eq-la-woodbury)；令 $k = 1, \mathbf{C} = 1$ 立得@ref(eq-la-sherman-morrison)。
 
   （3）构造分块矩阵
-  
 
 $$
 \mathbf{M} = \begin{bmatrix} \mathbf{A} & -\mathbf{U} \\ \mathbf{V} & \mathbf{C}^{-1} \end{bmatrix}.

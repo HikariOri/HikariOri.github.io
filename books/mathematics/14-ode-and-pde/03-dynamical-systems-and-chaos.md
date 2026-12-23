@@ -46,8 +46,6 @@ $$ {numbered=false}
 
 其中 $\mathbf{J}\left(\mathbf{x}^*\right) = \left.\frac{\partial \mathbf{f}}{\partial \mathbf{x}}\right\rvert_{\mathbf{x} = \mathbf{x}^*} = \left[\frac{\partial f_i}{\partial x_j}\left(\mathbf{x}^*\right)\right]_{n \times n}$ 为雅可比矩阵（Jacobian Matrix）。忽略高阶小项即得局部线性化系统：
 
-  
-
 $$
 \delta\dot{\mathbf{x}} = \mathbf{J}\left(\mathbf{x}^*\right)\delta\mathbf{x}.
 $$ {#eq-de-linearization}
@@ -66,7 +64,7 @@ $$ {#eq-de-linearization}
 
 ::: definition {#def-de-lyapunov-stab title="李雅普诺夫稳定性、渐近稳定性与指数稳定性"}
 设 $\mathbf{x}^*$ 为自治系统 $\dot{\mathbf{x}} = \mathbf{f}\left(\mathbf{x}\right)$ 的平衡点。
-  
+
 1. 李雅普诺夫稳定（Lyapunov Stable）：对任意 $\varepsilon > 0$，存在 $\delta > 0$，使得只要 $\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert < \delta$，就有对一切 $t \geq 0$ 成立 $\left\lVert \mathbf{x}\left(t\right) - \mathbf{x}^* \right\rVert < \varepsilon$；否则称不稳定。
 2. 渐近稳定（Asymptotically Stable）：既李雅普诺夫稳定，又存在 $\delta_0 > 0$ 使得只要 $\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert < \delta_0$，即有 $\lim_{t \to +\infty}\mathbf{x}\left(t\right) = \mathbf{x}^*$。
 3. 指数稳定（Exponentially Stable）：存在常数 $\delta_0, C, \alpha > 0$，使得只要 $\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert < \delta_0$，即对一切 $t \geq 0$ 成立 $\left\lVert \mathbf{x}\left(t\right) - \mathbf{x}^* \right\rVert \leq C\mathrm{e}^{-\alpha t}\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert$。
@@ -76,15 +74,13 @@ $$ {#eq-de-linearization}
 
 李雅普诺夫第二方法（直接法）的精髓在于将物理中的能量耗散思想抽象化：不求解微分方程本身，而是在平衡点 $\mathbf{x}^*$ 的邻域 $U$ 上构造光滑标量函数 $V \colon U \to \RR$，称其沿系统轨线的轨道导数为
 
-  
-
 $$
 \dot{V}\left(\mathbf{x}\right) \coloneqq \left.\frac{\mathrm{d} }{\mathrm{d} t}V\bigl(\mathbf{x}\left(t\right)\bigr)\right\rvert_{\text{沿轨线}} = \nabla V\left(\mathbf{x}\right)^{\mathsf{T}} \mathbf{f}\left(\mathbf{x}\right).
 $$ {#eq-de-lyapunov-dot}
 
 ::: theorem {#thm-de-lyapunov-lasalle title="李雅普诺夫稳定性定理与拉萨尔不变性原理"}
 设 $\mathbf{x}^*$ 为 $\dot{\mathbf{x}} = \mathbf{f}\left(\mathbf{x}\right)$ 的平衡点，$V \in C^1\left(U\right)$ 在其邻域 $U$ 内满足正定性条件 $V\left(\mathbf{x}^*\right) = 0$ 且对一切 $\mathbf{x} \in U \setminus \left\{\mathbf{x}^*\right\}$ 有 $V\left(\mathbf{x}\right) > 0$。
-  
+
 1. 若在 $U$ 上处处有 $\dot{V}\left(\mathbf{x}\right) \leq 0$，则 $\mathbf{x}^*$ 李雅普诺夫稳定（称 $V$ 为李雅普诺夫函数）。
 2. 若对一切 $\mathbf{x} \in U \setminus \left\{\mathbf{x}^*\right\}$ 严格有 $\dot{V}\left(\mathbf{x}\right) < 0$，则 $\mathbf{x}^*$ 局部渐近稳定；若进一步在全空间 $\RR^n$ 上成立且 $V$ 径向无界（$\left\lVert \mathbf{x} \right\rVert \to \infty \Rightarrow V\left(\mathbf{x}\right) \to +\infty$），则 $\mathbf{x}^*$ 全局渐近稳定。
 3. 拉萨尔不变性原理（LaSalle's Invariance Principle）：若 $\Omega \subset U$ 为紧的正向不变集且其上 $\dot{V} \leq 0$，记集合 $E \coloneqq \left\{\mathbf{x} \in \Omega \mid \dot{V}\left(\mathbf{x}\right) = 0\right\}$，而 $M \subseteq E$ 为 $E$ 中包含的最大不变集，则从 $\Omega$ 出发的任意轨线当 $t \to +\infty$ 时必趋近于 $M$。特别地，若 $M = \left\{\mathbf{x}^*\right\}$，则即使 $\dot{V}$ 仅半负定，仍可推出 $\mathbf{x}^*$ 渐近稳定。
@@ -126,8 +122,6 @@ $$ {#eq-de-vanderpol}
 ### 确定性混沌、Lorenz 系统与李雅普诺夫指数
 
 进入三维及以上连续自治相空间后，轨线可以在有界区域内无限折叠与拉伸而不自交，由此产生确定性混沌（Deterministic Chaos）：系统演化法则完全确定、不含任何随机噪声，却在长期呈现非周期的有界遍历行为，并对初始条件呈现指数级敏感依赖。气象学家 Edward Lorenz 在简化大气热对流模型时发现了著名的洛伦兹系统（Lorenz System）：
-
-  
 
 $$
 \begin{cases}

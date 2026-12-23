@@ -15,7 +15,6 @@ title: "非负矩阵、结构化矩阵、随机矩阵与现代应用"
 
 ::: theorem {#thm-ma-pf title="Perron–Frobenius 定理"}
 设 $\mathbf{A} \in \RR^{n \times n}$ 为非负矩阵（$\mathbf{A} \geq \mathbf{0}$），则：
-  
 
 **(1)** 谱半径 $\rho\left(\mathbf{A}\right)$ 本身必是 $\mathbf{A}$ 的一个非负实特征值，且存在非零非负特征向量 $\mathbf{v} \geq \mathbf{0}$ 满足 $\mathbf{A}\mathbf{v} = \rho\left(\mathbf{A}\right)\mathbf{v}$。
 
@@ -24,8 +23,6 @@ title: "非负矩阵、结构化矩阵、随机矩阵与现代应用"
 **(3)** 若 $\mathbf{A}$ 进一步本原，则对所有其余特征值 $\lambda \neq \rho\left(\mathbf{A}\right)$ 严格成立 $\left\lvert \lambda \right\rvert < \rho\left(\mathbf{A}\right)$。
 
 **(4)** 谱半径行和估计与 Collatz–Wielandt 界：对任意严格正向量 $\mathbf{x} > \mathbf{0}$，恒有
-    
-      
 
 $$
 \min_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij} \leq \rho\left(\mathbf{A}\right) \leq \max_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij}, \qquad
@@ -49,8 +46,6 @@ $$ {numbered=false}
 
 每条平行于主对角线的元素均相等的矩阵称为 Toeplitz 矩阵（$t_{ij} = t_{i-j}$），它是弱平稳随机过程协方差矩阵（$\operatorname{Cov}\left(X_t, X_s\right) = \gamma\left(t - s\right)$）与线性时不变卷积算子的标准表示。具有周期移位对称性的特殊 Toeplitz 矩阵称为循环矩阵（Circulant Matrix），每一行由前一行向右循环移动一位生成。所有 $n$ 阶循环矩阵都可被同一个单位化离散傅里叶变换（DFT）矩阵 $\mathbf{F}$ 酉对角化：
 
-  
-
 $$
 \mathbf{C} = \mathbf{F}^{\mathrm{H}}\boldsymbol{\Lambda}\mathbf{F}, \qquad
     F_{jk} = \frac{1}{\sqrt{n}}\exp\left(-\frac{2\pi\mathrm{i}\left(j - 1\right)\left(k - 1\right)}{n}\right).
@@ -62,8 +57,6 @@ $$ {#eq-ma-circulant-fft}
 
 ::: definition {#def-ma-graph-lap title="图拉普拉斯矩阵与代数连通度"}
 设无向非负权图的加权邻接矩阵为对称矩阵 $\mathbf{W} = \left(w_{ij}\right)$（$w_{ij} = w_{ji} \geq 0$，$w_{ii} = 0$），度矩阵为对角矩阵 $\mathbf{D} = \diag\left(d_1, \dots, d_n\right)$（$d_i = \sum_{j=1}^{n} w_{ij}$），定义图拉普拉斯矩阵（Graph Laplacian）为
-  
-    
 
 $$
 \mathbf{L} \coloneqq \mathbf{D} - \mathbf{W}.
@@ -86,7 +79,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-rmt-laws title="Wigner 半圆定律与 Marchenko–Pastur 定律"}
 **(1)** （Wigner 半圆定律）设 $n$ 阶实对称随机矩阵 $\mathbf{W}_n$ 的上三角元素相互独立、均值为零，非对角元方差为 $1/n$ 且满足标准矩条件（例如 GOE 中非对角元服从 $\mathcal{N}\left(0, 1/n\right)$、对角元服从 $\mathcal{N}\left(0, 2/n\right)$）。当 $n \to \infty$ 时，$\mathbf{W}_n$ 的经验谱分布几乎必然弱收敛于 Wigner 半圆分布，其密度函数为
-    
 
 $$
 \rho_{\mathrm{sc}}\left(x\right) = \frac{1}{2\pi}\sqrt{4 - x^2}, \qquad \left\lvert x \right\rvert \leq 2
@@ -95,16 +87,12 @@ $$ {#eq-ma-wigner}
     （区间外为零）。
 
 **(2)** （Marchenko–Pastur 定律）设数据矩阵 $\mathbf{X} \in \RR^{p \times n}$ 的元素独立同分布、均值为零、方差为 $1$，构造样本协方差矩阵 $\mathbf{S} = \frac{1}{n}\mathbf{X}\mathbf{X}^{\mathsf{T}}$。当维数与样本量同步趋于无穷且长宽比 $p / n \to c > 0$ 时，$\mathbf{S}$ 的经验谱分布几乎必然弱收敛于 Marchenko–Pastur 分布，其连续部分支撑区间为
-    
-      
 
 $$
 \lambda_{\pm} = \left(1 \pm \sqrt{c}\right)^2,
 $$ {#eq-ma-mp-bounds}
 
-    
     区间 $\left[\lambda_-, \lambda_+\right]$ 上的连续谱密度为
-    
 
 $$
 f_{\mathrm{MP}}\left(\lambda\right) = \frac{\sqrt{\left(\lambda_+ - \lambda\right)\left(\lambda - \lambda_-\right)}}{2\pi c\lambda};
@@ -118,8 +106,6 @@ Marchenko–Pastur 定律对高维统计与金融风险管理具有震撼性的�
 ### 矩阵流形与矩阵李群
 
 众多矩阵优化与统计问题并非定义在平坦欧氏空间，而是约束在光滑弯曲的矩阵流形（Matrix Manifold）上。全体 $n$ 阶实对称正定矩阵构成的开凸锥 $\mathbb{S}_{++}^n \coloneqq \left\{\mathbf{A} \in \RR^{n \times n} \mid \mathbf{A}^{\mathsf{T}} = \mathbf{A},\; \mathbf{A} \succ \mathbf{0}\right\}$ 可赋予仿射不变黎曼度量（Affine-Invariant Riemannian Metric），两点间的测地距离、唯一连接测地线与 $t = \frac{1}{2}$ 处的矩阵几何平均分别为
-
-  
 
 $$
 d_{\mathrm{R}}\left(\mathbf{A}, \mathbf{B}\right) = \left\lVert \log\left(\mathbf{A}^{-1/2}\mathbf{B}\mathbf{A}^{-1/2}\right) \right\rVert_{\mathrm{F}}, \qquad

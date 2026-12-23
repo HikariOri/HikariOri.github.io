@@ -49,7 +49,7 @@ export default defineConfig({
   },
   math: {
     renderer: 'mathjax',
-    strict: false,
+    strict: true,
     macros: {
       NN: '\\mathbb{N}',
       ZZ: '\\mathbb{Z}',

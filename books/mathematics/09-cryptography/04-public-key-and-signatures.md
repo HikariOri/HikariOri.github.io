@@ -13,7 +13,6 @@ title: "公钥密码体制、椭圆曲线与数字签名"
 
 ::: definition {#def-crypto-pke title="公钥加密体制（Public-Key Encryption, PKE）"}
 一个公钥加密体制由三个概率多项式时间算法 $\left(\operatorname{KeyGen}, \operatorname{Enc}, \operatorname{Dec}\right)$ 构成：
-  
 
 $$
 \left(pk, sk\right) \leftarrow \operatorname{KeyGen}\left(1^\lambda\right), \qquad
@@ -38,7 +37,6 @@ $$ {#eq-crypto-rsa-enc-dec}
 
 ::: theorem {#thm-crypto-rsa-correctness title="RSA 解密的全域正确性"}
 设 $n = pq$ 为两不同素数之积，且正整数 $e, d$ 满足 $ed \equiv 1 \pmod{\varphi\left(n\right)}$。则对任意整数 $m$（无论是否与 $n$ 互素），均有
-  
 
 $$
 m^{ed} \equiv m \pmod{n}.
@@ -47,7 +45,6 @@ $$ {#eq-crypto-rsa-correctness}
 
 ::: proof
 由 $ed \equiv 1 \pmod{\varphi\left(n\right)}$ 可设 $ed = 1 + k\left(p - 1\right)\left(q - 1\right)$（$k \in \NN$）。先考察模 $p$ 的同余关系：若 $p \nmid m$，由费马小定理（@ref(thm-crypto-euler-fermat)）得 $m^{p-1} \equiv 1 \pmod{p}$，故
-  
 
 $$
 m^{ed} = m \cdot \bigl(m^{p-1}\bigr)^{k\left(q-1\right)} \equiv m \cdot 1^{k\left(q-1\right)} = m \pmod{p};
@@ -90,7 +87,6 @@ $$ {#eq-crypto-elgamal}
 
 ::: definition {#def-crypto-kem title="密钥封装机制（KEM）"}
 一个密钥封装机制由三个算法 $\left(\operatorname{KeyGen}, \operatorname{Encaps}, \operatorname{Decaps}\right)$ 构成：
-  
 
 $$
 \left(pk, sk\right) \leftarrow \operatorname{KeyGen}\left(1^\lambda\right), \qquad
@@ -111,14 +107,12 @@ $$ {#eq-crypto-kem}
 
 ::: definition {#def-crypto-ecc title="有限域上的椭圆曲线与非奇异条件"}
 设素数 $p > 3$，系数 $a, b \in \FF_p$。满足非奇异（无尖点、无自交点）判别式条件
-  
 
 $$
 4a^3 + 27b^2 \not\equiv 0 \pmod{p}
 $$ {#eq-crypto-ecc-nonsingular}
 
   的短 Weierstrass 方程 $y^2 = x^3 + ax + b$ 在 $\FF_p$ 上的解集，连同形式引入的无穷远点 $\mathcal{O}$，构成椭圆曲线点集：
-  
 
 $$
 E\left(\FF_p\right) \coloneqq \left\{\left(x, y\right) \in \FF_p \times \FF_p \mid y^2 \equiv x^3 + ax + b \pmod{p}\right\} \cup \left\{\mathcal{O}\right\}.
@@ -145,7 +139,6 @@ $$ {#eq-crypto-ecc-add}
 
 ::: example {#exa-crypto-ecc-add title="有限域椭圆曲线点加与倍点计算"}
 考虑曲线 $E \colon y^2 \equiv x^3 + 2x + 2 \pmod{17}$，其判别式 $4 \cdot 2^3 + 27 \cdot 2^2 = 140 \equiv 4 \not\equiv 0 \pmod{17}$，故曲线非奇异。取曲线上的点 $P = \left(5, 1\right)$，计算倍点 $2P$ 时有
-  
 
 $$
 s \equiv \left(3 \cdot 5^2 + 2\right)\left(2 \cdot 1\right)^{-1} \equiv 77 \cdot 9 \equiv 9 \cdot 9 = 81 \equiv 13 \pmod{17},
@@ -182,7 +175,6 @@ $$ {#eq-crypto-ecdh}
 
 ::: definition {#def-crypto-signature title="数字签名方案（Digital Signature Scheme）"}
 数字签名方案由三元组算法 $\left(\operatorname{KeyGen}, \operatorname{Sign}, \operatorname{Verify}\right)$ 构成：
-  
 
 $$
 \left(pk, sk\right) \leftarrow \operatorname{KeyGen}\left(1^\lambda\right), \qquad
@@ -198,14 +190,12 @@ $$ {#eq-crypto-signature}
 **(1)** RSA 签名与 RSA-PSS：教科书形式计算 $\sigma = H\left(m\right)^d \bmod n$ 并检验 $\sigma^e \bmod n \stackrel{?}{=} H\left(m\right)$；因教科书形式缺乏严谨的随机化结构，实际部署一律采用带概率盐值掩码的 RSA-PSS 标准。
 
 **(2)** ECDSA（椭圆曲线数字签名算法）：设基点 $G$ 的素数阶为 $n$，私钥为 $d \in \left\{1, \dots, n - 1\right\}$，公钥为 $Q = dG$。对消息摘要整数 $z$（由 $H\left(m\right)$ 按标准截断转换得到），选取新鲜秘密临时标量 $k \in \left\{1, \dots, n - 1\right\}$，计算 $R = kG$、$r = x_R \bmod n$ 及
-  
 
 $$
 s = k^{-1}\left(z + rd\right) \bmod n \qquad \left(\text{若 } r = 0 \text{ 或 } s = 0 \text{ 则重选 } k\right),
 $$ {#eq-crypto-ecdsa-sign}
 
   输出签名 $\sigma = \left(r, s\right)$。验证时先检查 $r, s \in \left\{1, \dots, n - 1\right\}$，再计算 $w = s^{-1} \bmod n$、$u_1 = zw \bmod n$、$u_2 = rw \bmod n$ 与点
-  
 
 $$
 X = u_1 G + u_2 Q = \left(z + rd\right) s^{-1} G = kG = R,
@@ -214,7 +204,6 @@ $$ {#eq-crypto-ecdsa-verify}
   检验 $X \neq \mathcal{O}$ 且 $x_X \bmod n \stackrel{?}{=} r$。ECDSA 对临时标量 $k$ 极为敏感：一旦同一私钥对两条不同消息 $z_1, z_2$ 复用相同的 $k$（产生相同的 $r$），立即导出线性方程 $k\left(s_1 - s_2\right) \equiv z_1 - z_2 \pmod{n}$，直接泄露 $k$ 并进而彻底暴露私钥 $d$；即使 $k$ 仅存在数比特的统计偏差，也可能在多次签名后被格基约化攻破。因此现代标准推荐采用确定性 ECDSA（RFC 6979）。
 
 **(3)** Schnorr 签名：在阶为 $q$ 的群中，私钥为 $x$，公钥为 $Y = xG$。选取临时秘密 $r \in \ZZ_q$，计算承诺 $R = rG$、哈希挑战 $e = H\left(R \parallel Y \parallel m\right) \bmod q$ 与响应 $s = r + ex \bmod q$，输出签名 $\left(R, s\right)$。验证只需检验线性关系
-  
 
 $$
 sG \stackrel{?}{=} R + eY.
@@ -246,10 +235,8 @@ $$ {#eq-crypto-schnorr-verify}
 
 ::: definition {#def-crypto-pairing title="双线性配对（Bilinear Pairing）"}
 设 $G_1, G_2$ 为阶为大素数 $q$ 的加法循环群（生成元分别为 $P_1, P_2$），$G_T$ 为同阶乘法循环群。若映射 $e \colon G_1 \times G_2 \to G_T$ 满足以下三条性质，则称 $e$ 为双线性配对：
-  
 
 **(1)** 双线性性（Bilinearity）：对任意 $P \in G_1$、$Q \in G_2$ 及 $a, b \in \ZZ_q$，有
-    
 
 $$
 e\left(aP, bQ\right) = e\left(P, Q\right)^{ab};

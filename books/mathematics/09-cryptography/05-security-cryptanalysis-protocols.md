@@ -28,7 +28,6 @@ title: "可证明安全、密码分析与现代协议"
 
 ::: definition {#def-crypto-ind-cpa-cca title="IND-CPA 与 IND-CCA 安全性"}
 考虑挑战者与 PPT 敌手 $\mathcal{A}$ 之间的选择明文不可区分性（IND-CPA）实验：挑战者运行 $\operatorname{KeyGen}\left(1^\lambda\right)$ 并独立均匀抽取挑战比特 $b \leftarrow \left\{0, 1\right\}$；敌手 $\mathcal{A}$ 在获得公钥（对对称密码则获得加密预言机访问权）后提交两条等长明文 $m_0, m_1$；挑战者返回挑战密文 $c^* \leftarrow \operatorname{Enc}\left(m_b\right)$；最终 $\mathcal{A}$ 输出猜测比特 $b' \in \left\{0, 1\right\}$。定义敌手优势为
-  
 
 $$
 \operatorname{Adv}_{\mathcal{A}}^{\mathrm{IND\text{-}CPA}}\left(\lambda\right) \coloneqq \left\lvert \mathbb{P}\left(b' = b\right) - \frac{1}{2} \right\rvert.
@@ -49,7 +48,6 @@ $$ {#eq-crypto-ind-hierarchy}
 
 ::: definition {#def-crypto-euf-cma title="EUF-CMA 与 SUF-CMA 安全性"}
 设敌手 $\mathcal{A}$ 在获知公钥 $pk$ 后可自适应向签名预言机查询消息集合 $Q = \left\{m_1, \dots, m_q\right\}$ 并获得对应合法签名 $\sigma_1, \dots, \sigma_q$。若对任意 PPT 敌手 $\mathcal{A}$，其输出一对 $\left(m^*, \sigma^*\right)$ 满足
-  
 
 $$
 \mathbb{P}\left(\operatorname{Verify}\left(pk, m^*, \sigma^*\right) = 1 \land m^* \notin Q\right) = \operatorname{negl}\left(\lambda\right),
@@ -96,7 +94,6 @@ $$ {#eq-crypto-euf-cma}
 对于具有均匀随机 $n$ 位密钥的系统，密钥空间规模为 $\left\lvert \mathcal{K} \right\rvert = 2^n$。在无更优结构性攻击且能判定正确密钥的前提下，穷举搜索（Brute-Force Attack）平均需尝试 $\left(2^n + 1\right)/2 \approx 2^{n-1}$ 次。针对对称分组密码，两类最具里程碑意义的统计分析方法是差分分析与线性分析：
 
 **(1)** 差分密码分析（Differential Cryptanalysis）：追踪特定输入差分 $\Delta X = X \oplus X'$ 经由密码轮函数传播后形成输出差分 $\Delta Y = F\left(X\right) \oplus F\left(X'\right)$ 的条件概率
-  
 
 $$
 \mathbb{P}\left(\Delta Y = \beta \mid \Delta X = \alpha\right).
@@ -105,7 +102,6 @@ $$ {#eq-crypto-diff-prob}
   若存在高概率的多轮差分特征显著偏离随机置换的均匀值 $2^{-n}$，敌手便可借此筛选并恢复末轮子密钥。S-box 的差分均匀度（差分分布表 DDT 中的最大非平凡项）直接决定了其抗差分分析能力。
 
 **(2)** 线性密码分析（Linear Cryptanalysis）：在明文 $P$、密文 $C$ 与密钥 $K$ 之间寻找高偏差的二进制线性近似关系
-  
 
 $$
 \alpha \cdot P \oplus \beta \cdot C = \gamma \cdot K,
@@ -144,8 +140,6 @@ $$ {#eq-crypto-linear-approx}
 :::
 
 工程防护手段涵盖常数时间实现（Constant-Time Implementation，消除一切秘密相关的控制流分支与内存访存地址索引，例如验证 MAC 时必须使用常数时间比对而非普通字符串相等判断）、布尔与算术掩码（Masking，将中间状态随机拆分以阻断功耗相关性）、运算盲化（Blinding，如对 RSA 底数与指数注入随机盲化因子）、故障冗余校验、硬件安全模块隔离以及敏感内存的及时清零。这些事实共同确立了现代密码工程的一条铁律：
-
-  
 
 $$
 \text{数学安全} \neq \text{实现安全}.
@@ -188,7 +182,6 @@ $$ {numbered=false}
 实现这一目标的核心机制是双棘轮算法（Double Ratchet Algorithm），它将两种密钥演进有机嵌套：
 
 **(1)** 对称密钥棘轮（Symmetric-Key Ratchet）：每发送或接收一条消息即通过单向 KDF 推进链密钥 $CK_i$ 并派生一次性消息密钥 $MK_i$：
-  
 
 $$
 \left(CK_{i+1}, MK_i\right) = \operatorname{KDF}\left(CK_i\right),
@@ -212,7 +205,6 @@ $$ {#eq-crypto-hotp-totp}
 区块链系统融合了密码学原语、分布式共识与博弈激励机制，其底层数据结构与账户授权完全建立在前述密码工具之上：
 
 **(1)** 哈希链（Hash Chain）：第 $i$ 个区块的标识摘要将前一区块哈希 $h_{i-1}$ 与本区块体 $B_i$（通常包含交易默克尔树根）串联绑定：
-  
 
 $$
 h_i = H\left(h_{i-1} \parallel B_i\right).
@@ -223,7 +215,6 @@ $$ {#eq-crypto-hash-chain}
 **(2)** 区块链钱包与非对称授权：钱包本质上并非在本地存放“数字资产”，而是安全保管用于签发交易授权的私钥 $d$。遵循“私钥 $\to$ 公钥 $Q = dG$ $\to$ 哈希与校验编码地址”的单向派生链，用户仅向网络暴露地址或公钥，借助 ECDSA 或 Schnorr / EdDSA 签名证明资产控制权。
 
 **(3)** 工作量证明（Proof of Work, PoW）：出块节点需不断尝试随机数 $\mathrm{nonce}$ 与区块头信息，使双哈希或单哈希输出解释为无符号整数后严格小于网络动态调整的目标阈值 $T$：
-  
 
 $$
 H\left(\mathrm{header} \parallel \mathrm{nonce}\right) < T.

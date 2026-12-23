@@ -297,8 +297,6 @@ int main(int argc, char *argv[]) {
 |  `%s`  |           字符串           |
 |  `%p`  |          指针的值          |
 
-
-
 ```c
 #include <stdio.h>
 

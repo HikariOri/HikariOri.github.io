@@ -17,7 +17,6 @@ title: "信息度量、散度与核心信息不等式"
 
 ::: definition {#def-it-self-info title="自信息量（Self-Information）"}
 设事件 $x$ 发生的概率为 $p\left(x\right) > 0$，其在底数 $b > 1$ 下的自信息量定义为
-  
 
 $$
 \mathcal{I}\left(x\right) \coloneqq -\log_b p\left(x\right).
@@ -38,16 +37,12 @@ $$ {numbered=false}
 
 ::: definition {#def-it-shannon-entropy title="香农熵（Shannon Entropy）与二元熵函数"}
 设离散随机变量 $X$ 取值于可数字母表 $\mathcal{X}$，概率质量函数为 $p\left(x\right) = \mathbb{P}\left(X = x\right)$。约定 $0 \log 0 \coloneqq \lim_{u \to 0^+} u \log u = 0$，则 $X$ 的香农熵定义为
-  
-    
 
 $$
 H\left(X\right) \coloneqq -\sum_{x \in \mathcal{X}} p\left(x\right) \log_2 p\left(x\right) = \mathbb{E}\left[-\log_2 p\left(X\right)\right].
 $$ {#eq-it-shannon-entropy}
 
-  
   特别地，对于伯努利随机变量 $X \sim \operatorname{Bernoulli}\left(p\right)$（$p \in \left[0, 1\right]$），定义二元熵函数（Binary Entropy Function）为
-  
 
 $$
 h_2\left(p\right) \coloneqq -p\log_2 p - \left(1 - p\right)\log_2\left(1 - p\right).
@@ -64,14 +59,12 @@ $$ {numbered=false}
 
 ::: proposition {#prop-it-entropy-props title="香农熵的基本性质"}
 设离散随机变量 $X$ 取值于有限集 $\mathcal{X}$（$\left\lvert \mathcal{X} \right\rvert = n$），分布为 $P$，则：
-  
 
 **(1)** 非负性与上界：$0 \leq H\left(X\right) \leq \log_2 n$，其中 $H\left(X\right) = 0$ 当且仅当 $X$ 几乎必然取常数，$H\left(X\right) = \log_2 n$ 当且仅当 $X$ 服从 $\mathcal{X}$ 上的均匀分布（$p_1 = \cdots = p_n = 1/n$）；
 
 **(2)** 独立可加性：若 $X, Y$ 相互独立，则 $H\left(X, Y\right) = H\left(X\right) + H\left(Y\right)$；
 
 **(3)** 凹性：作为概率分布的泛函，$H\left(P\right)$ 是凹函数，即对任意分布 $P, Q$ 与 $\lambda \in \left[0, 1\right]$ 均有
-    
 
 $$
 H\bigl(\lambda P + \left(1 - \lambda\right)Q\bigr) \geq \lambda H\left(P\right) + \left(1 - \lambda\right) H\left(Q\right).
@@ -104,7 +97,6 @@ $$ {numbered=false}
 
 ::: definition {#def-it-joint-cond-entropy title="联合熵与条件熵"}
 设离散随机变量对 $\left(X, Y\right)$ 服从联合概率分布 $p\left(x, y\right)$，边缘分布为 $p\left(x\right), p\left(y\right)$，条件分布为 $p\left(x \mid y\right)$。定义它们的联合熵（Joint Entropy）与给定 $Y$ 时 $X$ 的条件熵（Conditional Entropy）分别为
-  
 
 $$
 H\left(X, Y\right)  \coloneqq -\sum_{x \in \mathcal{X}}\sum_{y \in \mathcal{Y}} p\left(x, y\right) \log_2 p\left(x, y\right) = \mathbb{E}\left[-\log_2 p\left(X, Y\right)\right],
@@ -119,20 +111,16 @@ $$ {#eq-it-cond-entropy}
 
 ::: theorem {#thm-it-chain-entropy title="熵的链式法则（Chain Rule for Entropy）"}
 对任意离散随机变量序列 $X_1, X_2, \dots, X_n$，恒有
-  
-    
 
 $$
 H\left(X_1, X_2, \dots, X_n\right) = \sum_{i=1}^n H\left(X_i \mid X_1, \dots, X_{i - 1}\right).
 $$ {#eq-it-chain-entropy}
 
-  
   特别地，对两个变量有 $H\left(X, Y\right) = H\left(X\right) + H\left(Y \mid X\right) = H\left(Y\right) + H\left(X \mid Y\right)$。
 :::
 
 ::: proof
 由概率乘法公式 $p\left(x_1, \dots, x_n\right) = \prod_{i=1}^n p\left(x_i \mid x_1, \dots, x_{i - 1}\right)$，两边取负对数再关于联合分布求数学期望：
-  
 
 $$
 H\left(X_1, \dots, X_n\right) = \mathbb{E}\left[-\sum_{i=1}^n \log_2 p\left(X_i \mid X_1, \dots, X_{i - 1}\right)\right] = \sum_{i=1}^n H\left(X_i \mid X_1, \dots, X_{i - 1}\right).
@@ -151,16 +139,12 @@ $$ {numbered=false}
 
 ::: definition {#def-it-mi-cmi title="互信息（Mutual Information）与条件互信息"}
 设离散随机变量 $X, Y, Z$ 具有联合分布 $p\left(x, y, z\right)$。$X$ 与 $Y$ 的互信息定义为知道其中一个变量后另一个变量平均不确定性的减少量：
-  
-    
 
 $$
 I\left(X; Y\right) \coloneqq H\left(X\right) - H\left(X \mid Y\right) = \sum_{x \in \mathcal{X}}\sum_{y \in \mathcal{Y}} p\left(x, y\right) \log_2 \frac{p\left(x, y\right)}{p\left(x\right)p\left(y\right)}.
 $$ {#eq-it-mi}
 
-  
   类似地，给定 $Z$ 时 $X$ 与 $Y$ 的条件互信息（Conditional Mutual Information）定义为
-  
 
 $$
 I\left(X; Y \mid Z\right) \coloneqq H\left(X \mid Z\right) - H\left(X \mid Y, Z\right) = \sum_{x, y, z} p\left(x, y, z\right) \log_2 \frac{p\left(x, y \mid z\right)}{p\left(x \mid z\right)p\left(y \mid z\right)}.
@@ -204,7 +188,6 @@ $$ {#eq-it-gauss-mi-rho}
 在多变量系统中，条件互信息可用于控制混杂变量、贝叶斯网络结构学习与增量预测信息评估——例如在金融时间序列中，$I\left(R_{t + 1}; V_t \mid R_t, R_{t - 1}, \dots\right)$ 衡量成交量 $V_t$ 在已有历史收益之外是否携带关于未来收益 $R_{t + 1}$ 的增量信息（但互信息或条件互信息本身不能单独确证因果关系）。为刻画三个及以上变量的整体关联与协同效应，常引入如下两个高阶信息量：
 
 **(1)** 总相关性（Total Correlation，亦称多信息 Multi-Information）：
-  
 
 $$
 TC\left(X_1, \dots, X_n\right) \coloneqq \sum_{i=1}^n H\left(X_i\right) - H\left(X_1, \dots, X_n\right) = D_{\mathrm{KL}}\left(p\left(x_1, \dots, x_n\right) \,\Big\|\, \prod_{i=1}^n p\left(x_i\right)\right),
@@ -213,7 +196,6 @@ $$ {#eq-it-total-corr}
   衡量多个变量整体偏离相互独立的程度，恒非负且当且仅当各变量相互独立时为零。
 
 **(2)** 交互信息（Interaction Information）：在常见符号约定下定义为
-  
 
 $$
 I\left(X; Y; Z\right) \coloneqq I\left(X; Y\right) - I\left(X; Y \mid Z\right).
@@ -223,14 +205,12 @@ $$ {#eq-it-interaction-info}
 
 ::: example {#exa-it-xor-synergy title="异或门（XOR）中的纯协同信息"}
 设 $X, Y \iid \operatorname{Bernoulli}\left(0.5\right)$，令 $Z = X \oplus Y$（模 $2$ 加法）。容易验证 $Z \sim \operatorname{Bernoulli}\left(0.5\right)$，且任意两个变量两两独立，因此单独观测 $X$ 或 $Y$ 均无法获得关于 $Z$ 的任何信息：
-  
 
 $$
 I\left(X; Z\right) = I\left(Y; Z\right) = 0.
 $$ {numbered=false}
 
   然而同时观测 $\left(X, Y\right)$ 便完全确定 $Z$，故 $H\left(Z \mid X, Y\right) = 0$，联合互信息为 $I\left(X, Y; Z\right) = H\left(Z\right) = 1$ bit。此时 $I\left(X; Y \mid Z\right) = H\left(X \mid Z\right) - H\left(X \mid Y, Z\right) = 1 - 0 = 1$ bit，交互信息
-  
 
 $$
 I\left(X; Y; Z\right) = I\left(X; Y\right) - I\left(X; Y \mid Z\right) = 0 - 1 = -1\text{ bit} < 0.
@@ -247,8 +227,6 @@ $$ {numbered=false}
 
 ::: definition {#def-it-ce-kl title="交叉熵（Cross Entropy）与 KL 散度（Kullback–Leibler Divergence）"}
 设同一离散空间 $\mathcal{X}$ 上的两个概率分布 $P$ 与 $Q$ 满足支撑条件 $P \ll Q$（即 $Q\left(x\right) = 0 \implies P\left(x\right) = 0$）。定义 $P$ 关于 $Q$ 的交叉熵与 KL 散度（又称相对熵，Relative Entropy）分别为
-  
-    
 
 $$
 H\left(P, Q\right)  \coloneqq -\sum_{x \in \mathcal{X}} P\left(x\right) \log Q\left(x\right),
@@ -258,13 +236,10 @@ $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right)  \coloneqq \sum_{x \in \mathcal{X}} P\left(x\right) \log\frac{P\left(x\right)}{Q\left(x\right)} = \EE_{X \sim P}\left[\log\frac{P\left(X\right)}{Q\left(X\right)}\right].
 $$ {#eq-it-kl-div}
 
-  
   约定 $0 \log\left(0/q\right) = 0$；若存在 $x$ 使 $P\left(x\right) > 0$ 而 $Q\left(x\right) = 0$，则定义 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = +\infty$ 与 $H\left(P, Q\right) = +\infty$。对于具有密度函数 $p, q$ 的连续分布，将求和换为积分即得 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \int p\left(x\right)\log\frac{p\left(x\right)}{q\left(x\right)} \dif x$。
 :::
 
 交叉熵的编码学含义极为清晰：按模型分布 $Q$ 构造的理想编码器对实际服从分布 $P$ 的信源进行编码，其平均码长恰好为 $H\left(P, Q\right)$。展开对数比即得整门信息论最基本的分解恒等式：
-
-  
 
 $$
 H\left(P, Q\right) = H\left(P\right) + D_{\mathrm{KL}}\left(P \,\|\, Q\right).
@@ -303,7 +278,6 @@ KL 散度的非对称性在近似推断与概率建模中具有关键行为差�
 
 ::: definition {#def-it-js-div title="詹森–香农散度（Jensen–Shannon Divergence）"}
 设 $P, Q$ 为同一空间上的两个概率分布，令混合分布 $M \coloneqq \frac{1}{2}\left(P + Q\right)$，定义两者的 JS 散度为
-  
 
 $$
 D_{\mathrm{JS}}\left(P, Q\right) \coloneqq \frac{1}{2}D_{\mathrm{KL}}\left(P \,\|\, M\right) + \frac{1}{2}D_{\mathrm{KL}}\left(Q \,\|\, M\right) = H\left(M\right) - \frac{H\left(P\right) + H\left(Q\right)}{2}.
@@ -316,7 +290,6 @@ JS 散度显然对称（$D_{\mathrm{JS}}\left(P, Q\right) = D_{\mathrm{JS}}\left
 
 ::: definition {#def-it-renyi title="Rényi 熵与 Rényi 散度"}
 设离散分布 $P = \left(p_1, \dots, p_n\right)$ 与 $Q = \left(q_1, \dots, q_n\right)$，对阶数 $\alpha \in \left(0, 1\right) \cup \left(1, +\infty\right)$，定义 $\alpha$ 阶 Rényi 熵与 Rényi 散度分别为
-  
 
 $$
 H_\alpha\left(P\right)  \coloneqq \frac{1}{1 - \alpha}\log\sum_{i=1}^n p_i^\alpha,
@@ -360,7 +333,6 @@ $$ {#eq-it-f-div}
 
 ::: theorem {#thm-it-jensen title="琴生不等式（Jensen's Inequality）"}
 设 $f \colon I \to \RR$ 是区间 $I$ 上的凸函数，$X$ 为取值于 $I$ 且期望存在的随机变量，则
-  
 
 $$
 f\bigl(\mathbb{E}\left[X\right]\bigr) \leq \mathbb{E}\left[f\left(X\right)\right].
@@ -373,20 +345,16 @@ $$ {#eq-it-jensen}
 
 ::: theorem {#thm-it-gibbs title="吉布斯不等式（Gibbs' Inequality）"}
 对任意两个概率分布 $P, Q$，恒有
-  
-    
 
 $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0,
 $$ {#eq-it-gibbs}
 
-  
   且等号成立当且仅当 $P = Q$（几乎处处相等）。
 :::
 
 ::: proof
 仅证离散情形（连续情形将求和换为积分即可）。令 $S \coloneqq \left\{x \in \mathcal{X} \mid P\left(x\right) > 0\right\}$。若存在 $x \in S$ 使 $Q\left(x\right) = 0$，则由定义 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = +\infty > 0$，结论平凡成立。否则对一切 $x \in S$ 均有 $Q\left(x\right) > 0$。不妨采用自然对数，利用严格不等式 $\ln u \leq u - 1$（$u > 0$，等号当且仅当 $u = 1$），有
-  
 
 $$
 -D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_{x \in S} P\left(x\right)\ln\frac{Q\left(x\right)}{P\left(x\right)} \leq \sum_{x \in S} P\left(x\right)\left(\frac{Q\left(x\right)}{P\left(x\right)} - 1\right) = \sum_{x \in S} Q\left(x\right) - \sum_{x \in S} P\left(x\right) \leq 1 - 1 = 0.
@@ -398,7 +366,6 @@ $$ {numbered=false}
 吉布斯不等式立即推导出诸多基本结论：
 
 **(1)** 离散最大熵界：令 $U$ 为有限集 $\mathcal{X}$（$\left\lvert \mathcal{X} \right\rvert = n$）上的均匀分布，则
-  
 
 $$
 0 \leq D_{\mathrm{KL}}\left(P \,\|\, U\right) = \sum_{x \in \mathcal{X}} P\left(x\right)\log_2\frac{P\left(x\right)}{1/n} = \log_2 n - H\left(P\right),
@@ -409,7 +376,6 @@ $$ {numbered=false}
 **(2)** 互信息与条件互信息非负：$I\left(X; Y\right) = D_{\mathrm{KL}}\bigl(p\left(x, y\right) \,\|\, p\left(x\right)p\left(y\right)\bigr) \geq 0$，从而条件化减熵 $H\left(X \mid Y\right) \leq H\left(X\right)$；
 
 **(3)** 强次可加性（Strong Subadditivity）：展开 $I\left(X; Z \mid Y\right) \geq 0$ 即得
-  
 
 $$
 H\left(X, Y, Z\right) + H\left(Y\right) \leq H\left(X, Y\right) + H\left(Y, Z\right),
@@ -421,7 +387,6 @@ $$ {#eq-it-strong-subadd}
 
 ::: lemma {#lem-it-log-sum title="对数和不等式（Log-Sum Inequality）"}
 对任意非负实数 $a_1, \dots, a_n \geq 0$ 与 $b_1, \dots, b_n \geq 0$（记 $A = \sum_{i=1}^n a_i$，$B = \sum_{i=1}^n b_i$，并在适当边界约定下），恒有
-  
 
 $$
 \sum_{i=1}^n a_i \log\frac{a_i}{b_i} \geq A \log\frac{A}{B},
@@ -432,7 +397,6 @@ $$ {#eq-it-log-sum}
 
 ::: proof
 若 $A = 0$ 则两端皆零；若 $A > 0$ 而 $B = 0$ 则左端为 $+\infty$，不等式平凡成立。设 $A, B > 0$，令归一化分布 $p_i = a_i / A$、$q_i = b_i / B$，直接改写左端得
-  
 
 $$
 \sum_{i=1}^n a_i \log\frac{a_i}{b_i} = A\sum_{i=1}^n p_i \log\left(\frac{p_i}{q_i}\cdot\frac{A}{B}\right) = A\log\frac{A}{B} + A\,D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq A\log\frac{A}{B},
@@ -443,7 +407,6 @@ $$ {numbered=false}
 
 ::: corollary {#cor-it-kl-convex title="KL 散度的联合凸性"}
 KL 散度 $D_{\mathrm{KL}}\left(P \,\|\, Q\right)$ 是分布对 $\left(P, Q\right)$ 的联合凸函数，即对任意分布 $P_1, P_2, Q_1, Q_2$ 与 $\lambda \in \left[0, 1\right]$，有
-  
 
 $$
 D_{\mathrm{KL}}\bigl(\lambda P_1 + \left(1 - \lambda\right) P_2 \,\big\|\, \lambda Q_1 + \left(1 - \lambda\right) Q_2\bigr) \leq \lambda D_{\mathrm{KL}}\left(P_1 \,\|\, Q_1\right) + \left(1 - \lambda\right) D_{\mathrm{KL}}\left(P_2 \,\|\, Q_2\right).
@@ -458,20 +421,16 @@ $$ {#eq-it-kl-joint-convex}
 
 ::: theorem {#thm-it-dpi title="数据处理不等式（Data Processing Inequality, DPI）"}
 若随机变量 $X, Y, Z$ 构成马尔可夫链 $X \to Y \to Z$（即给定 $Y$ 时 $X$ 与 $Z$ 条件独立：$p\left(x, z \mid y\right) = p\left(x \mid y\right)p\left(z \mid y\right)$），则
-  
-    
 
 $$
 I\left(X; Z\right) \leq I\left(X; Y\right),
 $$ {#eq-it-dpi}
 
-  
   等号成立当且仅当 $I\left(X; Y \mid Z\right) = 0$（即 $X \to Z \to Y$ 亦为马尔可夫链）。特别地，对任意确定性映射 $f$，均有 $I\bigl(X; f\left(Y\right)\bigr) \leq I\left(X; Y\right)$，当 $f$ 可逆时取等号。
 :::
 
 ::: proof
 将互信息链式法则以两种顺序展开 $I\left(X; Y, Z\right)$：
-  
 
 $$
 I\left(X; Y\right) + I\left(X; Z \mid Y\right) = I\left(X; Y, Z\right) = I\left(X; Z\right) + I\left(X; Y \mid Z\right).
@@ -486,16 +445,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-it-fano title="法诺不等式（Fano's Inequality）"}
 设离散随机变量 $X$ 取值于有限集 $\mathcal{X}$（$\left\lvert \mathcal{X} \right\rvert = M \geq 2$），基于观测 $Y$ 构造估计量 $\hat{X} = g\left(Y\right) \in \mathcal{X}$（使 $X \to Y \to \hat{X}$ 构成马尔可夫链），记错误概率 $P_e \coloneqq \mathbb{P}\left(\hat{X} \neq X\right)$。则
-  
-    
 
 $$
 H\left(X \mid Y\right) \leq H\bigl(X \mid \hat{X}\bigr) \leq h_2\left(P_e\right) + P_e \log_2\left(M - 1\right).
 $$ {#eq-it-fano}
 
-  
   利用 $h_2\left(P_e\right) \leq 1$ 与 $\log_2\left(M - 1\right) \leq \log_2 M$，可得更简洁的错误概率下界：
-  
 
 $$
 P_e \geq \frac{H\left(X \mid Y\right) - 1}{\log_2 M} = \frac{H\left(X\right) - I\left(X; Y\right) - 1}{\log_2 M}.
@@ -504,14 +459,12 @@ $$ {#eq-it-fano-weak}
 
 ::: proof
 首先由数据处理不等式，因 $X \to Y \to \hat{X}$ 构成马尔可夫链，有 $I\bigl(X; \hat{X}\bigr) \leq I\left(X; Y\right)$，等价于 $H\left(X \mid Y\right) \leq H\bigl(X \mid \hat{X}\bigr)$。引入错误指示随机变量 $E \coloneqq \mathbf{1}_{\left\{\hat{X} \neq X\right\}}$，显然 $E \sim \operatorname{Bernoulli}\left(P_e\right)$。按两种方式展开条件联合熵 $H\bigl(E, X \mid \hat{X}\bigr)$：
-  
 
 $$
 H\bigl(X \mid \hat{X}\bigr) + H\bigl(E \mid X, \hat{X}\bigr) = H\bigl(E, X \mid \hat{X}\bigr) = H\bigl(E \mid \hat{X}\bigr) + H\bigl(X \mid E, \hat{X}\bigr).
 $$ {numbered=false}
 
   因为 $E$ 由 $\left(X, \hat{X}\right)$ 完全决定，故 $H\bigl(E \mid X, \hat{X}\bigr) = 0$；又条件化减熵给出 $H\bigl(E \mid \hat{X}\bigr) \leq H\left(E\right) = h_2\left(P_e\right)$。最后展开 $H\bigl(X \mid E, \hat{X}\bigr)$：
-  
 
 $$
 H\bigl(X \mid E, \hat{X}\bigr) = \left(1 - P_e\right) H\bigl(X \mid E = 0, \hat{X}\bigr) + P_e H\bigl(X \mid E = 1, \hat{X}\bigr).
@@ -526,8 +479,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-it-pinsker title="平斯克不等式（Pinsker's Inequality）"}
 设 $P, Q$ 为同一可测空间上的两个概率分布，全变差距离 $\left\lVert P - Q \right\rVert_{\mathrm{TV}} \coloneqq \sup_A \left\lvert P\left(A\right) - Q\left(A\right) \right\rvert$（离散情形等于 $\frac{1}{2}\sum_x \left\lvert P\left(x\right) - Q\left(x\right) \right\rvert$）。当 KL 散度采用自然对数时，恒有
-  
-    
 
 $$
 \left\lVert P - Q \right\rVert_{\mathrm{TV}} \leq \sqrt{\frac{1}{2} D_{\mathrm{KL}}\left(P \,\|\, Q\right)}.
@@ -536,14 +487,12 @@ $$ {#eq-it-pinsker}
 
 ::: proof
 令 $A \coloneqq \left\{x \mid P\left(x\right) \geq Q\left(x\right)\right\}$，记 $p = P\left(A\right),\, q = Q\left(A\right)$，则 $\left\lVert P - Q \right\rVert_{\mathrm{TV}} = p - q \geq 0$。对二值划分 $\left\{A, A^c\right\}$ 应用对数和不等式（或 KL 散度的数据处理不等式）得
-  
 
 $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq p\ln\frac{p}{q} + \left(1 - p\right)\ln\frac{1 - p}{1 - q} \eqqcolon g\left(p, q\right).
 $$ {numbered=false}
 
   固定 $q \in \left(0, 1\right)$，考察函数 $\psi\left(p\right) \coloneqq g\left(p, q\right) - 2\left(p - q\right)^2$。直接求导得 $\psi\left(q\right) = 0$，$\psi'\left(q\right) = 0$，且
-  
 
 $$
 \psi''\left(p\right) = \frac{1}{p\left(1 - p\right)} - 4 = \frac{\left(2 p - 1\right)^2}{p\left(1 - p\right)} \geq 0, \qquad p \in \left(0, 1\right).

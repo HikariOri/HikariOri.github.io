@@ -24,7 +24,6 @@ $$ {#eq-mt-lebesgue-box}
 
 ::: proposition {#prop-mt-lebesgue-invariance title="勒贝格测度的平移不变性与线性变换缩放律"}
 设 $A \in \mathcal{L}\left(\RR^n\right)$，$x_0 \in \RR^n$，且 $\mathbf{T} \colon \RR^n \to \RR^n$ 为可逆线性变换（对应非奇异矩阵 $\mathbf{T}$）。则平移集 $A + x_0$ 与线性像集 $\mathbf{T}A$ 均属于 $\mathcal{L}\left(\RR^n\right)$，且满足
-  
 
 $$
 \lambda^n\left(A + x_0\right) = \lambda^n\left(A\right), \qquad
@@ -38,7 +37,7 @@ $$ {#eq-mt-lebesgue-scaling}
 
 ::: definition {#def-mt-null-ae title="零测集与几乎处处"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间。
-  
+
 1. 若可测集 $N \in \mathcal{F}$ 满足 $\mu\left(N\right) = 0$，则称 $N$ 为 $\mu$-零测集（Null Set）。
 2. 若某性质 $P\left(x\right)$ 在某个零测集 $N$ 之外对一切 $x \in X \setminus N$ 均成立（即存在 $N \in \mathcal{F}$ 使 $\mu\left(N\right) = 0$ 且 $\left\{x \in X \mid P\left(x\right)\text{ 不成立}\right\} \subseteq N$），则称性质 $P$ 几乎处处（Almost Everywhere，简记 $\mu$-a.e. 或 a.e.）成立。在概率空间上，相应术语称为几乎必然（Almost Surely，简记 a.s.）。
 :::
@@ -47,7 +46,6 @@ $$ {#eq-mt-lebesgue-scaling}
 
 ::: example {#exa-mt-cantor-set title="标准康托尔集与胖康托尔集"}
 从单位闭区间 $C_0 = \left[0, 1\right]$ 出发，每一步从当前剩余的每个闭区间中央删去开三分之一区间：第一步得 $C_1 = \left[0, 1/3\right] \cup \left[2/3, 1\right]$，第 $n$ 步剩余 $2^n$ 个互不相交、长度均为 $3^{-n}$ 的闭区间，其总长度为 $\lambda\left(C_n\right) = \left(2 / 3\right)^n$。标准康托尔集（Cantor Set）定义为嵌套闭集之交
-  
 
 $$
 C \coloneqq \bigcap_{n=0}^{\infty} C_n.
@@ -80,19 +78,16 @@ $$ {#eq-mt-sigma-chain}
 
 ::: proof
 在 $\left[0, 1\right]$ 上定义等价关系：$x \sim y \iff x - y \in \QQ$。依据选择公理，从每个等价类中恰好选取一个代表元，组成 Vitali 集 $V \subseteq \left[0, 1\right]$。考察可数有理平移族 $\left\{V + q \mid q \in \QQ \cap \left[-1, 1\right]\right\}$：
-  
 
 **(1)** 两两不交：若 $z \in \left(V + q_1\right) \cap \left(V + q_2\right)$，则存在 $v_1, v_2 \in V$ 使 $v_1 + q_1 = v_2 + q_2$，于是 $v_1 - v_2 = q_2 - q_1 \in \QQ$，即 $v_1 \sim v_2$；由代表元唯一性得 $v_1 = v_2$，从而 $q_1 = q_2$。
 
 **(2)** 夹逼包含：对任意 $x \in \left[0, 1\right]$，设其所在等价类在 $V$ 中的代表元为 $v \in \left[0, 1\right]$，则 $q \coloneqq x - v \in \QQ \cap \left[-1, 1\right]$ 且 $x \in V + q$；另一方面 $V \subseteq \left[0, 1\right]$ 与 $q \in \left[-1, 1\right]$ 蕴含 $V + q \subseteq \left[-1, 2\right]$。故有
-    
 
 $$
 \left[0, 1\right] \subseteq \bigsqcup_{q \in \QQ \cap \left[-1, 1\right]} \left(V + q\right) \subseteq \left[-1, 2\right].
 $$ {numbered=false}
 
   反设 $V \in \mathcal{L}\left(\RR\right)$。由平移不变性、可数可加性与单调性得
-  
 
 $$
 1 \leq \sum_{q \in \QQ \cap \left[-1, 1\right]} \lambda\left(V + q\right) = \sum_{q \in \QQ \cap \left[-1, 1\right]} \lambda\left(V\right) \leq 3.
@@ -109,7 +104,6 @@ $$ {numbered=false}
 
 ::: definition {#def-mt-measurable-fn title="可测函数"}
 设 $\left(X, \mathcal{F}\right)$ 与 $\left(Y, \mathcal{G}\right)$ 为两个可测空间。映射 $f \colon X \to Y$ 称为 $\mathcal{F} / \mathcal{G}$-可测函数（Measurable Function），如果对任意 $B \in \mathcal{G}$，其原像均属于 $\mathcal{F}$：
-  
 
 $$
 f^{-1}\left(B\right) \coloneqq \left\{x \in X \mid f\left(x\right) \in B\right\} \in \mathcal{F}, \qquad \forall B \in \mathcal{G}.
@@ -147,7 +141,6 @@ $$ {#eq-mt-simple-fn}
 
 ::: theorem {#thm-mt-simple-approx title="简单函数逼近定理"}
 设 $f \colon X \to \left[0, +\infty\right]$ 是非负可测函数，则存在一列非负简单函数 $\left\{\phi_n\right\}_{n=1}^{\infty}$ 满足
-  
 
 $$
 0 \leq \phi_1 \leq \phi_2 \leq \dots \leq f, \qquad \lim_{n \to \infty} \phi_n\left(x\right) = f\left(x\right)\quad \forall x \in X.
@@ -158,7 +151,6 @@ $$ {#eq-mt-simple-approx}
 
 ::: proof
 对每个正整数 $n \geq 1$，将值域 $\left[0, n\right)$ 按步长 $2^{-n}$ 均匀剖分为 $n 2^n$ 个二进半开区间，令
-  
 
 $$
 \phi_n\left(x\right) \coloneqq \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \mathbf{1}_{\left\{k 2^{-n} \leq f < \left(k + 1\right) 2^{-n}\right\}}\left(x\right) + n \mathbf{1}_{\left\{f \geq n\right\}}\left(x\right).
@@ -173,7 +165,7 @@ $$ {numbered=false}
 
 ::: proposition {#prop-mt-measurable-closure title="可测函数的代数与极限封闭性"}
 设 $f, g$ 为 $\left(X, \mathcal{F}\right)$ 上的有限实值可测函数，$\left\{f_n\right\}_{n=1}^{\infty}$ 为广义实值可测函数列。则：
-  
+
 1. $f + g$、$f - g$、$fg$、$\left\lvert f \right\rvert$、$\max\left(f, g\right)$、$\min\left(f, g\right)$ 及正负部 $f^+ \coloneqq \max\left(f, 0\right)$、$f^- \coloneqq \max\left(-f, 0\right)$ 均是可测函数；在 $\left\{g \neq 0\right\}$ 上，$f / g$ 亦为可测函数；
 2. 若 $h \colon \RR \to \RR$ 为 Borel 可测函数（特别地，连续函数），则复合函数 $h \circ f$ 可测；
 3. $\sup_n f_n$、$\inf_n f_n$、$\limsup_{n \to \infty} f_n$ 与 $\liminf_{n \to \infty} f_n$ 均为广义实值可测函数；特别地，若 $f_n \to f$ 逐点成立，则极限函数 $f$ 可测，且收敛域 $\left\{x \in X \mid \lim_{n \to \infty} f_n\left(x\right)\text{ 存在且有限}\right\} \in \mathcal{F}$。
@@ -200,7 +192,6 @@ $$ {numbered=false}
 **(4)** 几乎一致收敛（Almost Uniform Convergence，记为 $f_n \xrightarrow{\text{a.u.}} f$）：对任意 $\varepsilon > 0$，存在可测集 $E \in \mathcal{F}$ 满足 $\mu\left(E\right) < \varepsilon$，且 $f_n$ 在 $X \setminus E$ 上一致收敛于 $f$；
 
 **(5)** 依测度收敛（Convergence in Measure，记为 $f_n \xrightarrow{\mu} f$）：对任意 $\varepsilon > 0$，
-  
 
 $$
 \lim_{n \to \infty} \mu\bigl(\left\{x \in X \mid \left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert > \varepsilon\right\}\bigr) = 0;
@@ -209,7 +200,6 @@ $$ {#eq-mt-conv-measure}
   在概率空间上即依概率收敛（Convergence in Probability，记为 $X_n \xrightarrow{\PP} X$）；
 
 **(6)** $L^p$ 收敛（$1 \leq p < \infty$，记为 $f_n \xrightarrow{L^p} f$）：
-  
 
 $$
 \lim_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert^p \dif\mu = 0,
@@ -227,7 +217,6 @@ $$ {#eq-mt-conv-lp}
 
 ::: proof
 不失一般性，可先在零测例外集上修改函数使 $f_n \to f$ 处处成立。对任意正整数 $k, m \geq 1$，定义递增误差尾集
-  
 
 $$
 E_{m, k} \coloneqq \bigcup_{n=m}^{\infty} \left\{x \in X \mid \left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert \geq \frac{1}{k}\right\}.
@@ -238,10 +227,8 @@ $$ {numbered=false}
 
 ::: theorem {#thm-mt-riesz-subseq title="Riesz 子列定理与 Markov 蕴含"}
 设 $\left\{f_n\right\}$ 与 $f$ 为测度空间 $\left(X, \mathcal{F}, \mu\right)$ 上的实值可测函数。
-  
 
 **(1)** （Markov 蕴含）对任意 $1 \leq p < \infty$ 与 $\varepsilon > 0$，有广义 Markov 不等式
-    
 
 $$
 \mu\bigl(\left\{\left\lvert f_n - f \right\rvert > \varepsilon\right\}\bigr) \leq \frac{1}{\varepsilon^p} \int_X \left\lvert f_n - f \right\rvert^p \dif\mu,

@@ -48,7 +48,6 @@ title: "无穷级数、泰勒展开与积分变换"
 
 ::: proof
 由 $\sum_{n=1}^\infty M_n$ 收敛及实数柯西准则，对任意 $\varepsilon > 0$，存在 $N \in \NN^+$ 使得当 $m > n > N$ 时有 $\sum_{k=n+1}^m M_k < \varepsilon$。于是对一切 $x \in E$ 与任意 $m > n > N$，部分和 $S_n\left(x\right) = \sum_{k=1}^n u_k\left(x\right)$ 满足
-  
 
 $$
 \left\lvert S_m\left(x\right) - S_n\left(x\right) \right\rvert = \left\lvert \sum_{k=n+1}^m u_k\left(x\right) \right\rvert \leq \sum_{k=n+1}^m \left\lvert u_k\left(x\right) \right\rvert \leq \sum_{k=n+1}^m M_k < \varepsilon.
@@ -81,24 +80,20 @@ $$ {#eq-calc-cauchy-hadamard}
 
 ::: theorem {#thm-calc-taylor title="泰勒定理（Taylor's Theorem）"}
 设函数 $f$ 在包含展开中心 $a$ 的闭区间上具有直至 $n$ 阶的连续导数，并在开区间内部具有 $\left(n + 1\right)$ 阶导数，则对区间内任意 $x$，成立泰勒展开
-  
 
 $$
 f\left(x\right) = \sum_{k=0}^n \frac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k + R_n\left(x\right),
 $$ {#eq-calc-taylor}
 
   其中余项 $R_n\left(x\right)$ 具有以下两种标准形式：
-  
 
 **(1)** 拉格朗日余项（Lagrange Remainder）：存在严格介于 $a$ 与 $x$ 之间的点 $\xi$，使得
-    
 
 $$
 R_n\left(x\right) = \frac{f^{(n+1)}\left(\xi\right)}{\left(n + 1\right)!}\left(x - a\right)^{n+1}.
 $$ {#eq-calc-lagrange-rem}
 
 **(2)** 积分余项（Integral Remainder）：若 $f^{(n+1)}$ 连续，则
-    
 
 $$
 R_n\left(x\right) = \frac{1}{n!}\int_a^x \left(x - t\right)^n f^{(n+1)}\left(t\right)\dif t.
@@ -109,21 +104,18 @@ $$ {#eq-calc-integral-rem}
 
 ::: proof
 先证拉格朗日余项 @ref(eq-calc-lagrange-rem)。当 $x = a$ 时显然成立；固定 $x \neq a$，选取常数 $M$ 使得
-  
 
 $$
 f\left(x\right) = \sum_{k=0}^n \frac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k + M \left(x - a\right)^{n+1},
 $$ {numbered=false}
 
   构造关于变量 $t$（介于 $a$ 与 $x$ 之间）的辅助函数
-  
 
 $$
 \varphi\left(t\right) = f\left(x\right) - \sum_{k=0}^n \frac{f^{(k)}\left(t\right)}{k!}\left(x - t\right)^k - M\left(x - t\right)^{n+1}.
 $$ {numbered=false}
 
   直接验证得 $\varphi\left(x\right) = 0$ 且由 $M$ 的选取有 $\varphi\left(a\right) = 0$。对 $\varphi\left(t\right)$ 逐项求导，利用乘积法则展开后相邻项形成裂项相消：
-  
 
 $$
 \varphi'\left(t\right) = -\frac{f^{(n+1)}\left(t\right)}{n!}\left(x - t\right)^n + \left(n + 1\right) M \left(x - t\right)^n = \left(\left(n + 1\right) M - \frac{f^{(n+1)}\left(t\right)}{n!}\right)\left(x - t\right)^n.
@@ -132,7 +124,6 @@ $$ {numbered=false}
   对 $\varphi$ 在 $a$ 与 $x$ 构成的闭区间上应用罗尔@ref(thm-calc-rolle)，存在严格介于 $a$ 与 $x$ 之间的 $\xi$ 使 $\varphi'\left(\xi\right) = 0$。因 $x - \xi \neq 0$，立即解得 $M = \frac{f^{(n+1)}\left(\xi\right)}{\left(n + 1\right)!}$，即证@ref(eq-calc-lagrange-rem)。
 
   再证积分余项 @ref(eq-calc-integral-rem)。对 $n$ 施数学归纳法：当 $n = 0$ 时，由牛顿–莱布尼茨公@ref(eq-calc-ftc)有 $f\left(x\right) - f\left(a\right) = \int_a^x f'\left(t\right)\dif t$，成立。假设对 $n - 1$ 成立，对余项 $R_{n-1}\left(x\right) = \frac{1}{\left(n - 1\right)!}\int_a^x \left(x - t\right)^{n-1} f^{(n)}\left(t\right)\dif t$ 施用分部积分 @ref(eq-calc-ibp)（取 $u = f^{(n)}\left(t\right)$，$\mathrm{d}v = \frac{\left(x - t\right)^{n-1}}{\left(n - 1\right)!}\dif t$，对应 $v = -\frac{\left(x - t\right)^n}{n!}$），得
-  
 
 $$
 R_{n-1}\left(x\right) = \left[-\frac{\left(x - t\right)^n}{n!} f^{(n)}\left(t\right)\right]_{t=a}^{t=x} + \frac{1}{n!}\int_a^x \left(x - t\right)^n f^{(n+1)}\left(t\right)\dif t
@@ -161,8 +152,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-calc-taylor-multi title="多元二阶泰勒展开"}
 设标量函数 $f \colon U \subseteq \RR^n \to \RR$ 在开集 $U$ 上二阶连续可微（$f \in C^2\left(U\right)$），则对 $\mathbf{x} \in U$ 附近充分小的增量 $\mathbf{h} \in \RR^n$，成立
-  
-    
 
 $$
 f\left(\mathbf{x} + \mathbf{h}\right) = f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \mathbf{h} + \frac{1}{2}\mathbf{h}^{\mathsf{T}} \mathbf{H}_f\left(\mathbf{x}\right)\mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert^2\right).
@@ -181,14 +170,12 @@ $$ {#eq-calc-taylor-multi}
 
 ::: definition {#def-calc-fourier-series title="傅里叶级数（Fourier Series）"}
 设 $f$ 是以 $2\pi$ 为周期的绝对可积函数，其傅里叶级数定义为
-  
 
 $$
 f\left(x\right) \sim \frac{a_0}{2} + \sum_{n=1}^\infty \left(a_n \cos\left(nx\right) + b_n \sin\left(nx\right)\right) = \sum_{k=-\infty}^{\infty} \hat{f}_k \mathrm{e}^{\mathrm{i} k x},
 $$ {#eq-calc-fourier-series}
 
   其中实系数与复系数分别由正交投影积分给出：
-  
 
 $$
 a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f\left(x\right)\cos\left(nx\right)\dif x, \quad
@@ -201,7 +188,6 @@ $$ {#eq-calc-fourier-coeff}
 
 ::: theorem {#thm-calc-parseval title="帕塞瓦尔恒等式（Parseval's Identity）"}
 设 $f$ 在 $\left[-\pi, \pi\right]$ 上平方可积（即 $\int_{-\pi}^{\pi} \left\lvert f\left(x\right) \right\rvert^2 \dif x < \infty$），其傅里叶系数由@ref(eq-calc-fourier-coeff)给出，则时域（空域）总能量等于各频率分量平方和：
-  
 
 $$
 \frac{1}{2\pi}\int_{-\pi}^{\pi} \left\lvert f\left(x\right) \right\rvert^2 \dif x = \sum_{k=-\infty}^{\infty} \left\lvert \hat{f}_k \right\rvert^2
@@ -211,7 +197,6 @@ $$ {#eq-calc-parseval}
 
 ::: proof
 记第 $N$ 阶傅里叶部分和 $S_N\left(x\right) = \sum_{k=-N}^N \hat{f}_k \mathrm{e}^{\mathrm{i} k x}$。由 $\left\{\mathrm{e}^{\mathrm{i} k x}\right\}$ 的标准正交性与 $\hat{f}_k = \left\langle f, \mathrm{e}^{\mathrm{i} k x} \right\rangle_{L^2}$，直接展开余项的 $L^2$ 范数平方得
-  
 
 $$
 0 \leq \left\lVert f - S_N \right\rVert_{L^2}^2 = \left\lVert f \right\rVert_{L^2}^2 - 2\operatorname{Re}\left\langle f, S_N \right\rangle_{L^2} + \left\lVert S_N \right\rVert_{L^2}^2
@@ -231,8 +216,6 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-fourier-transform title="连续傅里叶变换与逆变换"}
 设 $f \in L^1\left(\RR\right)$（即 $\int_{-\infty}^{+\infty}\left\lvert f\left(t\right) \right\rvert\dif t < \infty$）。采用角频率 $\omega$ 约定时，$f$ 的傅里叶变换 $\hat{f} = \mathcal{F}\left\{f\right\}$ 及其逆变换（在适当正则性条件下）分别定义为
-  
-    
 
 $$
 \hat{f}\left(\omega\right) = \int_{-\infty}^{+\infty} f\left(t\right) \mathrm{e}^{-\mathrm{i}\omega t}\dif t, \qquad
@@ -255,7 +238,6 @@ $$ {#eq-calc-fourier}
 
 ::: definition {#def-calc-convolution title="连续卷积与离散卷积"}
 两个函数 $f, g \in L^1\left(\RR\right)$ 的连续卷积定义为
-  
 
 $$
 \left(f * g\right)\left(t\right) = \int_{-\infty}^{+\infty} f\left(\tau\right) g\left(t - \tau\right)\dif\tau,
@@ -266,7 +248,6 @@ $$ {#eq-calc-convolution}
 
 ::: theorem {#thm-calc-conv-theorem title="卷积定理（Convolution Theorem）"}
 若 $f, g \in L^1\left(\RR\right)$，则卷积 $f * g \in L^1\left(\RR\right)$，且时域卷积的傅里叶变换等于频域傅里叶变换的逐点乘积：
-  
 
 $$
 \mathcal{F}\left\{f * g\right\}\left(\omega\right) = \mathcal{F}\left\{f\right\}\left(\omega\right)\cdot\mathcal{F}\left\{g\right\}\left(\omega\right).
@@ -275,7 +256,6 @@ $$ {#eq-calc-conv-theorem}
 
 ::: proof
 首先由托内利定理估算绝对积分：
-  
 
 $$
 \int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty} \left\lvert f\left(\tau\right) g\left(t - \tau\right) \right\rvert\dif t\dif\tau
@@ -284,7 +264,6 @@ $$
 $$ {numbered=false}
 
   故 $f * g \in L^1\left(\RR\right)$ 且满足富比尼@ref(thm-calc-fubini) 交换积分次序的条件。展开定义@ref(eq-calc-fourier)并令 $u = t - \tau$：
-  
 
 $$
 \begin{aligned}
@@ -303,7 +282,6 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-laplace-transform title="单边拉普拉斯变换（Laplace Transform）"}
 设函数 $f$ 在 $\left[0, +\infty\right)$ 上分段连续且具有指数增长阶 $\left\lvert f\left(t\right) \right\rvert \leq M \mathrm{e}^{c t}$，其拉普拉斯变换定义为
-  
 
 $$
 F\left(s\right) = \mathcal{L}\left\{f\left(t\right)\right\} = \int_0^{+\infty} f\left(t\right) \mathrm{e}^{-s t}\dif t \qquad \left(\operatorname{Re}\left(s\right) > c\right).

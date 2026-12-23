@@ -13,14 +13,12 @@ title: "环、理想、商环与多项式环"
 
 ::: definition {#def-alg-ring title="环（Ring）"}
 设 $R$ 为非空集合，配备加法 $+$ 与乘法 $\cdot$ 两种二元运算。若三元组 $\left(R, +, \cdot\right)$ 满足下列三条公理，则称其为一个环（Ring）：
-  
 
 **(1)** $\left(R, +\right)$ 构成阿贝尔群（其加法单位元记作 $0$，元素 $a$ 的加法逆元记作 $-a$）；
 
 **(2)** 乘法满足封闭性与结合律，即对任意 $a, b, c \in R$，有 $\left(ab\right)c = a\left(bc\right)$；
 
 **(3)** 加法与乘法满足左分配律与右分配律：对任意 $a, b, c \in R$，有
-    
 
 $$
 a\left(b + c\right) = ab + ac, \qquad \left(a + b\right)c = ac + bc.
@@ -86,14 +84,13 @@ $$ {#eq-alg-domain-chain}
 
 ::: definition {#def-alg-ideal title="理想与主理想"}
 设 $R$ 为环，$I \subseteq R$ 为非空子集。若 $I$ 满足：
-  
+
 1. 加法子群性：对任意 $a, b \in I$，有 $a - b \in I$；
 2. 乘法吸收性：对任意 $r \in R$ 与 $a \in I$，有 $ra \in I$ 且 $ar \in I$（在交换环中只需验证 $ra \in I$），
 
   则称 $I$ 是 $R$ 的（双边）理想（Ideal），记作 $I \trianglelefteq R$。
 
   在含幺交换环 $R$ 中，由单个元素 $a \in R$ 生成的理想称为主理想（Principal Ideal），记作
-  
 
 $$
 \left(a\right) \coloneqq \left\{ra \mid r \in R\right\}.
@@ -108,7 +105,6 @@ $$ {#eq-alg-principal-ideal}
 
 ::: definition {#def-alg-quotient-ring title="商环"}
 设 $I \trianglelefteq R$ 为环 $R$ 的双边理想。令 $R / I \coloneqq \left\{a + I \mid a \in R\right\}$ 为加法陪集（同余类，常简记作 $\left[a\right]$）全体，定义加法与乘法为
-  
 
 $$
 \left[a\right] + \left[b\right] \coloneqq \left[a + b\right], \qquad \left[a\right]\left[b\right] \coloneqq \left[ab\right].
@@ -133,7 +129,7 @@ $$ {#eq-alg-quotient-ring-ops}
 
 ::: theorem {#thm-alg-prime-maximal title="素理想与极大理想的商环刻画"}
 设 $R$ 为含幺交换环，$I \subsetneq R$ 为真理想，则：
-  
+
 1. $R / I$ 是整环当且仅当 $I$ 是素理想；
 2. $R / I$ 是域当且仅当 $I$ 是极大理想。
 
@@ -152,7 +148,6 @@ $$ {#eq-alg-quotient-ring-ops}
 
 ::: definition {#def-alg-poly-ring title="多项式环"}
 设 $R$ 为含幺交换环。以 $R$ 中元素为系数、以形式不定元（Indeterminate）$x$ 构成的全部有限和
-  
 
 $$
 f\left(x\right) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n, \qquad a_i \in R,\, n \in \NN
@@ -178,7 +173,6 @@ $$ {#eq-alg-polynomial}
 
 ::: example {#exa-alg-f5-poly title="有限域上的多项式运算"}
 在 $\FF_5\left[x\right]$ 中取 $f\left(x\right) = 3x + 4$ 与 $g\left(x\right) = 2x + 3$。每个系数的运算均需模 $5$ 化简，于是
-  
 
 $$
 \begin{aligned}
@@ -206,7 +200,6 @@ $$ {#eq-alg-poly-div}
 
 ::: example {#exa-alg-construct-c title="由实多项式商环构造复数域"}
 取 $R = \RR\left[x\right]$ 与主理想 $I = \left(x^2 + 1\right)$，构造商环 $\RR\left[x\right] / \left(x^2 + 1\right)$。在商环中 $x^2 + 1 \equiv 0$，即 $\left[x\right]^2 = -1$。任一实多项式除以 $x^2 + 1$ 所得余式均形如 $a + bx$（$a, b \in \RR$）。令 $\mathrm{i} \coloneqq \left[x\right]$，则求值同态 $\psi \colon \RR\left[x\right] \to \CC,\, f\left(x\right) \mapsto f\left(\mathrm{i}\right)$ 为满射且 $\ker\psi = \left(x^2 + 1\right)$，由环的第一同构定理立即导出
-  
 
 $$
 \RR\left[x\right] / \left(x^2 + 1\right) \cong \CC.
@@ -217,8 +210,6 @@ $$ {#eq-alg-r-mod-c}
 
 ::: theorem {#thm-alg-irred-field title="不可约多项式与多项式商域定理"}
 设 $F$ 为域，$f\left(x\right) \in F\left[x\right]$ 为非常数多项式，则
-  
-    
 
 $$
 F\left[x\right] / \left(f\left(x\right)\right) \text{ 是域} \iff f\left(x\right) \text{ 在 } F\left[x\right] \text{ 中不可约}.

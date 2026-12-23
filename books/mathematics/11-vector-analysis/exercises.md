@@ -33,7 +33,6 @@ title: "矢量分析综合习题与参考答案"
 
 ::: exercise {#ex-va-6 title="矢量三重积与非结合性"}
 证明 BAC–CAB 公式：
-  
 
 $$
 \mathbf{a} \times \left(\mathbf{b} \times \mathbf{c}\right)
@@ -87,7 +86,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-17 title="Frenet–Serret 公式推导"}
 利用 $\mathbf{T} \cdot \mathbf{T} = 1$、$\mathbf{T} \cdot \mathbf{N} = 0$ 以及 Frenet 标架 $\left\{\mathbf{T}, \mathbf{N}, \mathbf{B}\right\}$ 的右手标准正交性，推导关于弧长 $s$ 的 Frenet–Serret 方程组：
-  
 
 $$
 \mathbf{T}' = \kappa\mathbf{N}, \qquad
@@ -112,7 +110,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-21 title="梯度的基本计算"}
 分别计算下列标量场的梯度，并指明各函数的定义域：
-  
 
 $$
 f_1 = x^2 + 3y^2 + 5z^2, \quad
@@ -163,7 +160,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-31 title="散度的基本计算"}
 分别计算下列三维矢量场的散度：
-  
 
 $$
 \mathbf{F}_1 = \left(x, y, z\right)^{\mathsf{T}}, \quad
@@ -176,7 +172,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-32 title="旋度的基本计算"}
 分别计算下列三维矢量场的旋度：
-  
 
 $$
 \mathbf{F}_1 = \left(-y, x, 0\right)^{\mathsf{T}}, \quad
@@ -197,7 +192,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-35 title="四种典型二维矢量场的几何分类"}
 考察四个二维矢量场：
-  
 
 $$
 \mathbf{F}_1 = \left(x, -y\right)^{\mathsf{T}}, \qquad
@@ -223,7 +217,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-39 title="散度的局部通量极限验证"}
 给定线性场 $\mathbf{F}\left(x, y, z\right) = \left(ax, by, cz\right)^{\mathsf{T}}$，在原点附近取边长为 $2h$ 的立方体 $V_h = \left[-h, h\right]^3$。直接计算六个表面的总向外通量，并验证
-  
 
 $$
 \lim_{h \to 0}\frac{1}{\left(2h\right)^3}\oiint_{\partial V_h} \mathbf{F} \cdot \mathrm{d}\mathbf{S} = a + b + c.
@@ -232,7 +225,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-40 title="旋度的局部环流极限验证"}
 设 $\mathbf{F}\left(x, y, z\right) = \left(-\omega y, \omega x, 0\right)^{\mathsf{T}}$，取 $xy$ 平面内以原点为中心、半径为 $R$ 的逆时针圆周 $C_R$。直接计算环流并验证
-  
 
 $$
 \lim_{R \to 0}\frac{1}{\pi R^2}\oint_{C_R} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \left(\nabla \times \mathbf{F}\right)_z.
@@ -259,7 +251,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-45 title="速度梯度张量的三部分分解"}
 设三维流体速度场为 $\mathbf{v}\left(x, y, z\right) = \left(2x - y, x + 3y, -z\right)^{\mathsf{T}}$。计算雅可比矩阵 $\mathbf{J} = \mathbf{J}_{\mathbf{v}}$ 并将其分解为
-  
 
 $$
 \mathbf{J} = \frac{\tr\left(\mathbf{J}\right)}{3}\mathbf{I} + \mathbf{D}_0 + \mathbf{W},
@@ -270,7 +261,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-46 title="标量乘矢量场的散度与旋度法则"}
 利用分量展开或 Einstein 求和约定证明：
-  
 
 $$
 \nabla \cdot \left(f\mathbf{A}\right) = f\left(\nabla \cdot \mathbf{A}\right) + \mathbf{A} \cdot \nabla f, \qquad
@@ -280,7 +270,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-47 title="叉积散度恒等式的指标证明"}
 要求使用 Levi-Civita 符号与 Einstein 求和约定证明：
-  
 
 $$
 \nabla \cdot \left(\mathbf{A} \times \mathbf{B}\right)
@@ -298,7 +287,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-50 title="Levi-Civita 缩并与 Lagrange 恒等式"}
 证明 $\varepsilon_{ijk}\varepsilon_{ilm} = \delta_{jl}\delta_{km} - \delta_{jm}\delta_{kl}$，由此推导 Lagrange 恒等式
-  
 
 $$
 \left(\mathbf{a} \times \mathbf{b}\right) \cdot \left(\mathbf{c} \times \mathbf{d}\right)
@@ -349,7 +337,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-60 title="圆管层流的体积流量与平均速度"}
 半径为 $R$ 的直圆管内 Poiseuille 层流轴向速度场为
-  
 
 $$
 \mathbf{v}\left(x, y, z\right) = v_{\max}\left(1 - \frac{x^2 + y^2}{R^2}\right)\mathbf{e}_z.
@@ -362,7 +349,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-61 title="Green 定理基础计算"}
 设 $C$ 为单位圆 $x^2 + y^2 = 1$ 的逆时针边界，利用 Green 定理计算闭合曲线积分
-  
 
 $$
 \oint_C \left[\left(2x - y\right)\dif x + \left(x + 3y\right)\dif y\right].
@@ -403,7 +389,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-70 title="三维分部积分与 Green 恒等式推导"}
 对充分光滑的标量场 $f, g$ 与矢量场 $\mathbf{F}$，利用散度定理证明三维分部积分公式
-  
 
 $$
 \iiint_V \left[\nabla f \cdot \mathbf{F} + f\left(\nabla \cdot \mathbf{F}\right)\right]\dif V
@@ -417,7 +402,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-71 title="保守场的判别与势函数"}
 判断下列定义在全空间 $\RR^3$ 上的矢量场是否为保守场；若是，求出其标量势函数：
-  
 
 $$
 \mathbf{F}_1 = \left(2x, 2y, 2z\right)^{\mathsf{T}}, \quad
@@ -488,7 +472,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-86 title="高维径向幂函数的梯度与拉普拉斯"}
 在 $n$ 维欧氏空间 $\RR^n$ 中令 $r = \sqrt{x_1^2 + \cdots + x_n^2}$。证明对一切 $r > 0$ 成立
-  
 
 $$
 \nabla\left(r^\alpha\right) = \alpha r^{\alpha-2}\mathbf{r}, \qquad
@@ -508,7 +491,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-89 title="Dirac Delta 点源的分布证明"}
 借助光滑紧支撑测试函数与挖去原点邻域小球的 Gauss 散度定理，在广义函数意义下严格证明
-  
 
 $$
 \nabla \cdot \!\left(\frac{\mathbf{r}}{r^3}\right) = 4\pi\delta^{\left(3\right)}\left(\mathbf{r}\right), \qquad
@@ -566,7 +548,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-101 title="矩形区域 Laplace 方程的分离变量求解"}
 在矩形区域 $\Omega = \left(0, L\right) \times \left(0, H\right)$ 内用分离变量法求解二维 Laplace 方程 $\Delta u = 0$，边界条件为
-  
 
 $$
 u\left(0, y\right) = u\left(L, y\right) = 0, \qquad
@@ -615,7 +596,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-111 title="二阶张量场的散度"}
 设二阶对称张量场
-  
 
 $$
 \mathbf{T}\left(x, y, z\right) = \begin{bmatrix}
@@ -662,7 +642,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-va-120 title="二维平坦环面上的 Hodge 分解与调和矢量场"}
 在二维平坦环面 $\mathbb{T}^2 = \left(\RR / 2\pi\ZZ\right)^2$ 上考虑周期矢量场
-  
 
 $$
 \mathbf{F}\left(x, y\right) = \left(1 + 2\cos x - 3\sin y,\; 2 + \cos y + 4\sin x\right)^{\mathsf{T}}.
@@ -691,7 +670,7 @@ $$ {numbered=false}
 
 **@ref(ex-va-8)**：将参数方程代入平面方程得 $2\left(1 + 2t\right) + \left(2 - t\right) - \left(3 + t\right) = 5 \implies t = 2$，交点为 $P = \left(5, 0, 5\right)$；方向矢量 $\mathbf{d} = \left(2, -1, 1\right)^{\mathsf{T}}$ 与法向量 $\mathbf{n} = \left(2, 1, -1\right)^{\mathsf{T}}$ 满足 $\sin\theta = \left\lvert \mathbf{d} \cdot \mathbf{n} \right\rvert / \left(\left\lVert \mathbf{d} \right\rVert\left\lVert \mathbf{n} \right\rVert\right) = 2 / 6 = 1/3$，故夹角 $\theta = \arcsin\left(1/3\right)$；点 $\left(1, 2, 3\right)$ 到平面的距离为 $\left\lvert 2 + 2 - 3 - 5 \right\rvert / \sqrt{6} = 4 / \sqrt{6}$。
 
-**@ref(ex-va-9)**：并矢积 $\mathbf{a} \otimes \mathbf{b} = \begin{bsmallmatrix} 2 & 1 & -1 \\ 4 & 2 & -2 \\ 6 & 3 & -3 \end{bsmallmatrix}$，秩为 $1$，迹为 $2 + 2 - 3 = 1$；投影矩阵 $\mathbf{P} = \frac{1}{14}\begin{bsmallmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{bsmallmatrix}$；由 $\mathbf{P}^{\mathsf{T}} = \left(\mathbf{a}\mathbf{a}^{\mathsf{T}}\right)^{\mathsf{T}} / \left(\mathbf{a}^{\mathsf{T}}\mathbf{a}\right) = \mathbf{P}$ 及 $\mathbf{P}^2 = \mathbf{a}\left(\mathbf{a}^{\mathsf{T}}\mathbf{a}\right)\mathbf{a}^{\mathsf{T}} / \left(\mathbf{a}^{\mathsf{T}}\mathbf{a}\right)^2 = \mathbf{P}$ 即证对称与幂等性。
+**@ref(ex-va-9)**：并矢积 $\mathbf{a} \otimes \mathbf{b} = \left[\begin{smallmatrix} 2 & 1 & -1 \\ 4 & 2 & -2 \\ 6 & 3 & -3 \end{smallmatrix}\right]$，秩为 $1$，迹为 $2 + 2 - 3 = 1$；投影矩阵 $\mathbf{P} = \frac{1}{14}\left[\begin{smallmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{smallmatrix}\right]$；由 $\mathbf{P}^{\mathsf{T}} = \left(\mathbf{a}\mathbf{a}^{\mathsf{T}}\right)^{\mathsf{T}} / \left(\mathbf{a}^{\mathsf{T}}\mathbf{a}\right) = \mathbf{P}$ 及 $\mathbf{P}^2 = \mathbf{a}\left(\mathbf{a}^{\mathsf{T}}\mathbf{a}\right)\mathbf{a}^{\mathsf{T}} / \left(\mathbf{a}^{\mathsf{T}}\mathbf{a}\right)^2 = \mathbf{P}$ 即证对称与幂等性。
 
 **@ref(ex-va-10)**：$\mathbf{L} = \mathbf{r} \times \mathbf{p} = \left(1, -2, -7\right)^{\mathsf{T}}$，$\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F} = \left(2, -4, 8\right)^{\mathsf{T}}$。由 $\mathbf{p} = m\mathbf{v}$ 且牛顿第二定律 $\dot{\mathbf{p}} = \mathbf{F}$，求导得 $\dot{\mathbf{L}} = \mathbf{v} \times \left(m\mathbf{v}\right) + \mathbf{r} \times \dot{\mathbf{p}} = \mathbf{0} + \mathbf{r} \times \mathbf{F} = \boldsymbol{\tau}$。
 
@@ -755,7 +734,7 @@ $$ {numbered=false}
 
 **@ref(ex-va-37)**：$\Delta f = 2\left(a + c\right) = 0 \iff c = -a$（对 $b$ 无限制）。直接验证 $\Delta\left(xy\right) = 0$ 与 $\Delta\left(x^3 - 3xy^2\right) = 6x - 6x = 0$，二者均为调和函数（分别对应解析函数 $z^2$ 的虚部与 $z^3$ 的实部）。
 
-**@ref(ex-va-38)**：$\nabla f = \left(6x, -2y\right)^{\mathsf{T}}$，$\mathbf{H}_f = \begin{bsmallmatrix} 6 & 0 \\ 0 & -2 \end{bsmallmatrix}$，$\Delta f = 4 > 0$。由于 $\mathbf{H}_f$ 特征值一正一负（不定），原点为鞍点；$\Delta f = \tr\mathbf{H}_f$ 仅反映特征值之和，正迹无法排除负特征值。
+**@ref(ex-va-38)**：$\nabla f = \left(6x, -2y\right)^{\mathsf{T}}$，$\mathbf{H}_f = \left[\begin{smallmatrix} 6 & 0 \\ 0 & -2 \end{smallmatrix}\right]$，$\Delta f = 4 > 0$。由于 $\mathbf{H}_f$ 特征值一正一负（不定），原点为鞍点；$\Delta f = \tr\mathbf{H}_f$ 仅反映特征值之和，正迹无法排除负特征值。
 
 **@ref(ex-va-39)**：$x = \pm h$ 两面的向外通量之和为 $\left(ah - \left(-ah\right)\right)\left(2h\right)^2 = 8ah^3$，同理 $y, z$ 方向分别为 $8bh^3$ 与 $8ch^3$；总通量为 $8h^3\left(a + b + c\right)$，除以体积 $\left(2h\right)^3 = 8h^3$ 取极限即得 $a + b + c$。
 
@@ -763,15 +742,15 @@ $$ {numbered=false}
 
 ### 雅可比矩阵、海森矩阵与矢量恒等式解答
 
-**@ref(ex-va-41)**：$\mathbf{J}_{\mathbf{F}} = \begin{bsmallmatrix} y & x & 1 \\ 2x & -z & -y \\ 0 & 0 & \mathrm{e}^z \end{bsmallmatrix}$，在 $\left(1, 2, 0\right)$ 处取 $\begin{bsmallmatrix} 2 & 1 & 1 \\ 2 & 0 & -2 \\ 0 & 0 & 1 \end{bsmallmatrix}$；散度 $\nabla \cdot \mathbf{F} = y - z + \mathrm{e}^z = \tr\left(\mathbf{J}_{\mathbf{F}}\right)$，在该点取值为 $3$。
+**@ref(ex-va-41)**：$\mathbf{J}_{\mathbf{F}} = \left[\begin{smallmatrix} y & x & 1 \\ 2x & -z & -y \\ 0 & 0 & \mathrm{e}^z \end{smallmatrix}\right]$，在 $\left(1, 2, 0\right)$ 处取 $\left[\begin{smallmatrix} 2 & 1 & 1 \\ 2 & 0 & -2 \\ 0 & 0 & 1 \end{smallmatrix}\right]$；散度 $\nabla \cdot \mathbf{F} = y - z + \mathrm{e}^z = \tr\left(\mathbf{J}_{\mathbf{F}}\right)$，在该点取值为 $3$。
 
-**@ref(ex-va-42)**：$\nabla f = \left(2x + 2y, 2x + 6y, 8z\right)^{\mathsf{T}}$，$\mathbf{H}_f = \begin{bsmallmatrix} 2 & 2 & 0 \\ 2 & 6 & 0 \\ 0 & 0 & 8 \end{bsmallmatrix}$，$\Delta f = 16$；顺序主子式依次为 $2, 8, 64$ 均严格大于零，故 $\mathbf{H}_f$ 正定，原点是严格局部（且全局唯一）极小值点。
+**@ref(ex-va-42)**：$\nabla f = \left(2x + 2y, 2x + 6y, 8z\right)^{\mathsf{T}}$，$\mathbf{H}_f = \left[\begin{smallmatrix} 2 & 2 & 0 \\ 2 & 6 & 0 \\ 0 & 0 & 8 \end{smallmatrix}\right]$，$\Delta f = 16$；顺序主子式依次为 $2, 8, 64$ 均严格大于零，故 $\mathbf{H}_f$ 正定，原点是严格局部（且全局唯一）极小值点。
 
 **@ref(ex-va-43)**：在原点处 $f = 1,\; \nabla f = \left(1, 0\right)^{\mathsf{T}},\; \mathbf{H}_f = \diag\left(1, -1\right)$，故二阶展开为 $f\left(x, y\right) = 1 + x + \frac{1}{2}\left(x^2 - y^2\right) + o\left(x^2 + y^2\right)$；由此近似得 $f\left(0.1, 0.2\right) \approx 1.085$，精确值 $\mathrm{e}^{0.1}\cos 0.2 \approx 1.08314$。
 
-**@ref(ex-va-44)**：$\mathbf{F}\left(1, 2\right) = \left(-1, 2\right)^{\mathsf{T}}$，$\mathbf{J}_{\mathbf{F}}\left(1, 2\right) = \begin{bsmallmatrix} 2 & -1 \\ 2 & 1 \end{bsmallmatrix}$；取 $\Delta\mathbf{x} = \left(0.01, -0.02\right)^{\mathsf{T}}$ 得线性近似 $\left(-0.96, 2\right)^{\mathsf{T}}$，与精确值 $\left(-0.9599, 1.9998\right)^{\mathsf{T}}$ 仅差 $O\left(\left\lVert \Delta\mathbf{x} \right\rVert^2\right)$。
+**@ref(ex-va-44)**：$\mathbf{F}\left(1, 2\right) = \left(-1, 2\right)^{\mathsf{T}}$，$\mathbf{J}_{\mathbf{F}}\left(1, 2\right) = \left[\begin{smallmatrix} 2 & -1 \\ 2 & 1 \end{smallmatrix}\right]$；取 $\Delta\mathbf{x} = \left(0.01, -0.02\right)^{\mathsf{T}}$ 得线性近似 $\left(-0.96, 2\right)^{\mathsf{T}}$，与精确值 $\left(-0.9599, 1.9998\right)^{\mathsf{T}}$ 仅差 $O\left(\left\lVert \Delta\mathbf{x} \right\rVert^2\right)$。
 
-**@ref(ex-va-45)**：$\mathbf{J} = \begin{bsmallmatrix} 2 & -1 & 0 \\ 1 & 3 & 0 \\ 0 & 0 & -1 \end{bsmallmatrix}$，$\tr\mathbf{J} = 4$，各向同性膨胀部分 $\frac{4}{3}\mathbf{I}$，无迹对称剪切变形部分 $\mathbf{D}_0 = \diag\left(\frac{2}{3}, \frac{5}{3}, -\frac{7}{3}\right)$，反对称旋转部分 $\mathbf{W} = \begin{bsmallmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{bsmallmatrix}$；散度为 $4$，涡量 $\boldsymbol{\omega} = \left(0, 0, 2\right)^{\mathsf{T}}$。三部分分别刻画体积膨胀、保体积剪切拉伸与绕 $z$ 轴的局部刚体旋转。
+**@ref(ex-va-45)**：$\mathbf{J} = \left[\begin{smallmatrix} 2 & -1 & 0 \\ 1 & 3 & 0 \\ 0 & 0 & -1 \end{smallmatrix}\right]$，$\tr\mathbf{J} = 4$，各向同性膨胀部分 $\frac{4}{3}\mathbf{I}$，无迹对称剪切变形部分 $\mathbf{D}_0 = \diag\left(\frac{2}{3}, \frac{5}{3}, -\frac{7}{3}\right)$，反对称旋转部分 $\mathbf{W} = \left[\begin{smallmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{smallmatrix}\right]$；散度为 $4$，涡量 $\boldsymbol{\omega} = \left(0, 0, 2\right)^{\mathsf{T}}$。三部分分别刻画体积膨胀、保体积剪切拉伸与绕 $z$ 轴的局部刚体旋转。
 
 **@ref(ex-va-46)**：应用乘积导数 $\partial_i\left(f A_j\right) = \left(\partial_i f\right)A_j + f\partial_i A_j$，分别与 $\delta_{ij}$ 及 $\varepsilon_{kij}$ 缩并即证两式。
 
@@ -905,7 +884,7 @@ $$ {numbered=false}
 
 **@ref(ex-va-105)**：对单分量 $\widehat{\partial_j f} = \int_{\RR^3} \left(\partial_j f\right)\mathrm{e}^{-\mathrm{i}\mathbf{k} \cdot \mathbf{x}}\dif V$ 分部积分（无穷远边界项为零）得 $\mathrm{i}k_j\hat{f}$，按分量组合立证四条算子公式。对 $-\Delta u = f$ 得 $\hat{u}\left(\mathbf{k}\right) = \hat{f}\left(\mathbf{k}\right) / \left\lVert \mathbf{k} \right\rVert^2$（$\mathbf{k} \neq \mathbf{0}$）；零频率 $\mathbf{k} = \mathbf{0}$ 处分母为零，需结合相容条件（如总源为零）或无穷远衰减分布理论处理。
 
-**@ref(ex-va-106)**：因 $\left\lVert \mathbf{k} \right\rVert^2 = 9$，有 $\mathbf{P}_L = \frac{1}{9}\begin{bsmallmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{bsmallmatrix}$ 与 $\mathbf{P}_T = \frac{1}{9}\begin{bsmallmatrix} 8 & -2 & -2 \\ -2 & 5 & -4 \\ -2 & -4 & 5 \end{bsmallmatrix}$；算得 $\hat{\mathbf{F}}_L = \frac{1}{9}\left(13, 26, 26\right)^{\mathsf{T}}$，$\hat{\mathbf{F}}_T = \frac{1}{9}\left(14, -17, 10\right)^{\mathsf{T}}$；直接验证 $\hat{\mathbf{F}}_L \cdot \hat{\mathbf{F}}_T = 0$ 且 $\mathbf{k} \cdot \hat{\mathbf{F}}_T = \frac{1}{9}\left(14 - 34 + 20\right) = 0$。
+**@ref(ex-va-106)**：因 $\left\lVert \mathbf{k} \right\rVert^2 = 9$，有 $\mathbf{P}_L = \frac{1}{9}\left[\begin{smallmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{smallmatrix}\right]$ 与 $\mathbf{P}_T = \frac{1}{9}\left[\begin{smallmatrix} 8 & -2 & -2 \\ -2 & 5 & -4 \\ -2 & -4 & 5 \end{smallmatrix}\right]$；算得 $\hat{\mathbf{F}}_L = \frac{1}{9}\left(13, 26, 26\right)^{\mathsf{T}}$，$\hat{\mathbf{F}}_T = \frac{1}{9}\left(14, -17, 10\right)^{\mathsf{T}}$；直接验证 $\hat{\mathbf{F}}_L \cdot \hat{\mathbf{F}}_T = 0$ 且 $\mathbf{k} \cdot \hat{\mathbf{F}}_T = \frac{1}{9}\left(14 - 34 + 20\right) = 0$。
 
 **@ref(ex-va-107)**：对 $f\left(x \pm h\right)$ 展开至四阶项并作差与求和，得一阶中心差分主截断误差为 $\frac{h^2}{6}f'''\left(x\right)$，二阶中心差分主截断误差为 $\frac{h^2}{12}f^{\left(4\right)}\left(x\right)$；在 $x, y$ 方向相加即得 $\Delta_h u = \Delta u + \frac{h^2}{12}\left(u_{xxxx} + u_{yyyy}\right) + O\left(h^4\right)$，截断误差为 $O\left(h^2\right)$。
 

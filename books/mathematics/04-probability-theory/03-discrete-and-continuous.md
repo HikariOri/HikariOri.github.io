@@ -45,7 +45,6 @@ $$ {#eq-prob-geometric}
 
 ::: proposition {#prop-prob-geom-memoryless title="几何分布的无记忆性"}
 设 $X \sim \operatorname{Geometric}\left(p\right)$，则对任意正整数 $m, n \in \NN^+$，均有
-  
 
 $$
 \mathbb{P}\left(X > m + n \mid X > m\right) = \mathbb{P}\left(X > n\right).
@@ -56,7 +55,6 @@ $$ {#eq-prob-geom-memoryless}
 
 ::: proof
 事件 $\left\{X > k\right\}$ 等价于前 $k$ 次独立试验全部失败，故 $\mathbb{P}\left(X > k\right) = \left(1 - p\right)^k$。按条件概率定义有
-  
 
 $$
 \mathbb{P}\left(X > m + n \mid X > m\right) = \frac{\mathbb{P}\left(X > m + n\right)}{\mathbb{P}\left(X > m\right)} = \frac{\left(1 - p\right)^{m + n}}{\left(1 - p\right)^m} = \left(1 - p\right)^n = \mathbb{P}\left(X > n\right).
@@ -95,7 +93,6 @@ $$ {#eq-prob-poisson}
 
 ::: theorem {#thm-prob-poisson-limit title="泊松极限定理（Poisson Limit Theorem）"}
 设 $X_n \sim \operatorname{Binomial}\left(n, p_n\right)$。若当 $n \to \infty$ 时有 $n p_n \to \lambda > 0$，则对任意固定的 $k \in \NN$，
-  
 
 $$
 \lim_{n \to \infty} \mathbb{P}\left(X_n = k\right) = \frac{\lambda^k \mathrm{e}^{-\lambda}}{k!}.
@@ -104,7 +101,6 @@ $$ {#eq-prob-poisson-limit}
 
 ::: proof
 令 $\lambda_n = n p_n$，则 $\lambda_n \to \lambda$ 且 $p_n = \lambda_n / n \to 0$。对固定的 $k \in \NN$ 与充分大的 $n \geq k$，展开二项概率质量函数：
-  
 
 $$
 \mathbb{P}\left(X_n = k\right) = \frac{n\left(n - 1\right)\cdots\left(n - k + 1\right)}{k!} \left(\frac{\lambda_n}{n}\right)^k \left(1 - \frac{\lambda_n}{n}\right)^{n - k}
@@ -138,8 +134,6 @@ $$ {numbered=false}
 区间 $\left[a, b\right]$（$a < b$）上的均匀分布（Uniform Distribution）$X \sim \mathcal{U}\left(a, b\right)$ 具有常数密度 $f\left(x\right) = \frac{1}{b - a}\mathbf{1}_{\left[a, b\right]}\left(x\right)$，其均值与方差分别为 $\mathbb{E}\left[X\right] = \left(a + b\right)/2$ 与 $\operatorname{Var}\left(X\right) = \left(b - a\right)^2 / 12$。标准均匀分布 $U \sim \mathcal{U}\left(0, 1\right)$ 是伪随机数发生器与逆变换采样的源分布。
 
 正态分布（Normal / Gaussian Distribution）是概率论与统计学中最核心的连续分布。称 $X \sim \mathcal{N}\left(\mu, \sigma^2\right)$（$\mu \in \RR, \sigma > 0$），若其概率密度函数为
-
-  
 
 $$
 f\left(x\right) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{\left(x - \mu\right)^2}{2\sigma^2}\right), \qquad x \in \RR.
@@ -196,14 +190,12 @@ $$ {#eq-prob-beta}
 正态总体的统计推断自然导出以下三大经典抽样分布[@casella-berger]：
 
 **(1)** 卡方分布（Chi-squared Distribution）：若 $Z_1, \dots, Z_k \iid \mathcal{N}\left(0, 1\right)$，则平方和 $X = \sum_{i=1}^k Z_i^2 \sim \chi_k^2$，称 $k$ 为自由度。事实上 $\chi_k^2 = \operatorname{Gamma}\left(k/2, 1/2\right)$，其密度（$x > 0$）为
-  
 
 $$
 f\left(x\right) = \frac{x^{k/2 - 1} \mathrm{e}^{-x / 2}}{2^{k/2} \Gamma\left(k/2\right)}, \qquad \mathbb{E}\left[X\right] = k, \qquad \operatorname{Var}\left(X\right) = 2 k.
 $$ {#eq-prob-chi2}
 
 **(2)** 学生 $t$ 分布（Student's $t$-Distribution）：若 $Z \sim \mathcal{N}\left(0, 1\right)$ 与 $V \sim \chi_\nu^2$ 相互独立，则 $T = Z / \sqrt{V / \nu} \sim t_\nu$，其密度、均值与方差为
-  
 
 $$
 f\left(t\right) = \frac{\Gamma\left(\frac{\nu + 1}{2}\right)}{\sqrt{\nu\pi}\,\Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{t^2}{\nu}\right)^{-\left(\nu + 1\right)/2}, \qquad \mathbb{E}\left[T\right] = 0 \;\; \left(\nu > 1\right), \qquad \operatorname{Var}\left(T\right) = \frac{\nu}{\nu - 2} \;\; \left(\nu > 2\right).
@@ -212,7 +204,6 @@ $$ {#eq-prob-t-dist}
   当自由度 $\nu$ 较小时，$t_\nu$ 具有显著厚于正态分布的多项式尾部 $\left\lvert t \right\rvert^{-\left(\nu + 1\right)}$；当 $\nu \to \infty$ 时，由大数定律 $V / \nu \to 1$ 与斯卢茨基定理知 $t_\nu$ 依分布收敛至 $\mathcal{N}\left(0, 1\right)$。
 
 **(3)** $F$ 分布（$F$-Distribution）：若 $U \sim \chi_{d_1}^2$ 与 $V \sim \chi_{d_2}^2$ 相互独立，则 $F = \left(U / d_1\right) / \left(V / d_2\right) \sim F\left(d_1, d_2\right)$，其密度（$x > 0$）与矩为
-  
 
 $$
 f\left(x\right) = \frac{\left(d_1 / d_2\right)^{d_1 / 2} x^{d_1 / 2 - 1}}{B\left(d_1 / 2, d_2 / 2\right)\,\left(1 + d_1 x / d_2\right)^{\left(d_1 + d_2\right)/2}}, \qquad \mathbb{E}\left[F\right] = \frac{d_2}{d_2 - 2} \;\; \left(d_2 > 2\right),
@@ -252,7 +243,6 @@ $$ {#eq-prob-pareto}
 在极端气象、水文与金融危机分析中，极值理论（Extreme Value Theory, EVT）通过两大极限定理导出两类统一分布族：
 
 **(1)** 广义极值分布（GEV，用于区块最大值 Block Maxima 建模）：对位置 $\mu \in \RR$、尺度 $\sigma > 0$ 与形状参数 $\xi \in \RR$，在支撑区域 $1 + \xi \left(x - \mu\right)/\sigma > 0$ 上，其 CDF 为
-  
 
 $$
 F\left(x\right) = \exp\left(-\left[1 + \xi \frac{x - \mu}{\sigma}\right]^{-1/\xi}\right).
@@ -261,7 +251,6 @@ $$ {#eq-prob-gev}
   当 $\xi > 0$ 时称为弗雷歇（Fréchet）型（多项式重尾、无上界）；当 $\xi \to 0$ 时取极限得耿贝尔（Gumbel）型 $F\left(x\right) = \exp\left(-\mathrm{e}^{-\left(x - \mu\right)/\sigma}\right)$（指数型尾部、支撑为 $\RR$）；当 $\xi < 0$ 时称为反向威布尔（Reverse Weibull）型（具有有限右端点上界 $\mu - \sigma/\xi$）。
 
 **(2)** 广义帕累托分布（GPD，用于超阈值峰值 POT 建模）：描述随机变量超过高阈值后的条件超额量，在 $x \geq 0$ 且 $1 + \xi x/\sigma > 0$ 上的 CDF 为
-  
 
 $$
 F\left(x\right) = 1 - \left(1 + \xi \frac{x}{\sigma}\right)^{-1/\xi}.

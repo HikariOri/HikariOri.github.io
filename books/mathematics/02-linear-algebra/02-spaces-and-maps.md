@@ -38,12 +38,10 @@ title: "向量空间、内积与线性映射"
 
 ::: definition {#def-la-span-indep title="线性组合、张成空间与线性无关"}
 设 $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_k \in V$。
-  
 
 **(1)** 形如 $\sum_{i=1}^k c_i \mathbf{v}_i$（$c_i \in \FF$）的向量称为该向量组的线性组合（Linear Combination）。
 
 **(2)** 全部线性组合构成的集合称为它们的张成空间（Span）：
-    
 
 $$
 \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right) = \left\{\sum_{i=1}^k c_i \mathbf{v}_i \mid c_1, \dots, c_k \in \FF\right\}.
@@ -96,7 +94,7 @@ $$ {numbered=false}
 
 ::: definition {#def-la-inner-product title="内积与内积空间"}
 设 $V$ 为实数域 $\RR$ 上的向量空间。若映射 $\left\langle \cdot, \cdot \right\rangle \colon V \times V \to \RR$ 对任意 $\mathbf{u}, \mathbf{v}, \mathbf{w} \in V$ 与 $a, b \in \RR$ 满足：
-  
+
 1. 对称性：$\left\langle \mathbf{u}, \mathbf{v} \right\rangle = \left\langle \mathbf{v}, \mathbf{u} \right\rangle$；
 2. 双线性：$\left\langle a\mathbf{u} + b\mathbf{v}, \mathbf{w} \right\rangle = a\left\langle \mathbf{u}, \mathbf{w} \right\rangle + b\left\langle \mathbf{v}, \mathbf{w} \right\rangle$（由对称性对第二变元亦线性）；
 3. 正定性：$\left\langle \mathbf{v}, \mathbf{v} \right\rangle \geq 0$，且 $\left\langle \mathbf{v}, \mathbf{v} \right\rangle = 0 \iff \mathbf{v} = \mathbf{0}$，
@@ -114,7 +112,6 @@ $\RR^n$ 上的标准点积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = 
 
 ::: theorem {#thm-la-cauchy-schwarz title="柯西–施瓦茨不等式（Cauchy–Schwarz Inequality）"}
 在任意实或复内积空间 $V$ 中，对一切 $\mathbf{u}, \mathbf{v} \in V$ 恒有
-  
 
 $$
 \left\lvert \left\langle \mathbf{u}, \mathbf{v} \right\rangle \right\rvert \leq \left\lVert \mathbf{u} \right\rVert \left\lVert \mathbf{v} \right\rVert,
@@ -125,7 +122,6 @@ $$ {#eq-la-cauchy-schwarz}
 
 ::: proof
 若 $\mathbf{v} = \mathbf{0}$，不等式两端均为 $0$，且 $\left\{\mathbf{u}, \mathbf{0}\right\}$ 线性相关，结论显然成立。现设 $\mathbf{v} \neq \mathbf{0}$，令标量 $\alpha = \left\langle \mathbf{u}, \mathbf{v} \right\rangle / \left\lVert \mathbf{v} \right\rVert^2$（采用对第一变元线性、第二变元共轭线性约定；若反之则取共轭，模长相同）。考察向量 $\mathbf{w} = \mathbf{u} - \alpha \mathbf{v}$，由内积的正定性得
-  
 
 $$
 \begin{aligned}
@@ -164,7 +160,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-gram-schmidt title="Gram–Schmidt 正交化"}
 设 $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n$ 是内积空间 $V$ 中一组线性无关的向量。按如下递推公式依次定义：
-  
 
 $$
 \mathbf{u}_k = \mathbf{v}_k - \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\mathbf{q}_i,
@@ -173,7 +168,6 @@ $$
 $$ {#eq-la-gram-schmidt}
 
   则每一步均有 $\mathbf{u}_k \neq \mathbf{0}$，所得向量组 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_n\right\}$ 构成一组标准正交向量组，且对每个 $k = 1, \dots, n$ 均满足
-  
 
 $$
 \Span\left(\mathbf{q}_1, \dots, \mathbf{q}_k\right) = \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right).
@@ -184,7 +178,6 @@ $$ {numbered=false}
 对 $k$ 施数学归纳法。当 $k = 1$ 时，由线性无关知 $\mathbf{v}_1 \neq \mathbf{0}$，故 $\mathbf{u}_1 = \mathbf{v}_1 \neq \mathbf{0}$，$\mathbf{q}_1 = \mathbf{v}_1 / \left\lVert \mathbf{v}_1 \right\rVert$ 是单位向量且 $\Span\left(\mathbf{q}_1\right) = \Span\left(\mathbf{v}_1\right)$。
 
   设命题对 $k - 1$ 成立，即 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right\}$ 为 $\Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$ 的标准正交基。首先检验 $\mathbf{u}_k \neq \mathbf{0}$：若 $\mathbf{u}_k = \mathbf{0}$，则 $\mathbf{v}_k = \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\mathbf{q}_i \in \Span\left(\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right) = \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$，这与 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_k\right\}$ 线性无关矛盾，故 $\left\lVert \mathbf{u}_k \right\rVert > 0$ 且 $\mathbf{q}_k$ 良定义并满足 $\left\lVert \mathbf{q}_k \right\rVert = 1$。其次，对任意 $1 \leq j \leq k - 1$，利用归纳假设 $\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \delta_{ij}$ 计算内积：
-  
 
 $$
 \left\langle \mathbf{u}_k, \mathbf{q}_j \right\rangle = \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle
@@ -206,14 +199,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-projection title="正交投影定理（Best Approximation Theorem）"}
 设 $W$ 是内积空间 $V$ 的有限维子空间，$\left\{\mathbf{q}_1, \dots, \mathbf{q}_k\right\}$ 为 $W$ 的任意一组标准正交基。对任意 $\mathbf{x} \in V$，定义其在 $W$ 上的正交投影为
-  
 
 $$
 \proj_W\left(\mathbf{x}\right) = \sum_{i=1}^k \left\langle \mathbf{x}, \mathbf{q}_i \right\rangle\mathbf{q}_i.
 $$ {#eq-la-orth-proj}
 
   则残差 $\mathbf{x} - \proj_W\left(\mathbf{x}\right) \in W^\perp$，且 $\proj_W\left(\mathbf{x}\right)$ 是 $W$ 中距离 $\mathbf{x}$ 最近的唯一向量：对任意 $\mathbf{w} \in W$，
-  
 
 $$
 \left\lVert \mathbf{x} - \mathbf{w} \right\rVert \geq \left\lVert \mathbf{x} - \proj_W\left(\mathbf{x}\right) \right\rVert,
@@ -224,14 +215,12 @@ $$ {numbered=false}
 
 ::: proof
 记 $\hat{\mathbf{x}} = \proj_W\left(\mathbf{x}\right) \in W$。对每个基向量 $\mathbf{q}_j$（$1 \leq j \leq k$），有
-  
 
 $$
 \left\langle \mathbf{x} - \hat{\mathbf{x}}, \mathbf{q}_j \right\rangle = \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \sum_{i=1}^k \left\langle \mathbf{x}, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle = 0,
 $$ {numbered=false}
 
   因此 $\mathbf{x} - \hat{\mathbf{x}} \in W^\perp$。对任意 $\mathbf{w} \in W$，由于 $\hat{\mathbf{x}} - \mathbf{w} \in W$，它与 $\mathbf{x} - \hat{\mathbf{x}} \in W^\perp$ 正交。由勾股定理得
-  
 
 $$
 \left\lVert \mathbf{x} - \mathbf{w} \right\rVert^2 = \left\lVert \left(\mathbf{x} - \hat{\mathbf{x}}\right) + \left(\hat{\mathbf{x}} - \mathbf{w}\right) \right\rVert^2 = \left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert^2 + \left\lVert \hat{\mathbf{x}} - \mathbf{w} \right\rVert^2 \geq \left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert^2.
@@ -250,7 +239,6 @@ $$ {numbered=false}
 
 ::: definition {#def-la-linear-map title="线性映射"}
 设 $V, W$ 为同一数域 $\FF$ 上的向量空间。若映射 $T \colon V \to W$ 对任意 $\mathbf{u}, \mathbf{v} \in V$ 与 $a, b \in \FF$ 均满足
-  
 
 $$
 T\left(a\mathbf{u} + b\mathbf{v}\right) = a T\left(\mathbf{u}\right) + b T\left(\mathbf{v}\right),
@@ -270,7 +258,6 @@ $$ {#eq-la-linear-map}
 
 ::: theorem {#thm-la-rank-nullity-map title="秩–零度定理（Rank–Nullity Theorem）"}
 设 $V$ 为有限维向量空间，$T \colon V \to W$ 为线性映射，则 $\ker\left(T\right)$ 与 $\im\left(T\right)$ 均为有限维子空间，且满足
-  
 
 $$
 \dim\left(\im T\right) + \dim\left(\ker T\right) = \dim\left(V\right).
@@ -281,14 +268,12 @@ $$ {#eq-la-rank-nullity-map}
 记 $n = \dim\left(V\right)$，$k = \dim\left(\ker T\right) \leq n$，取 $\ker\left(T\right)$ 的一组基 $\left\{\mathbf{u}_1, \dots, \mathbf{u}_k\right\}$（若 $k = 0$ 则取空集）。由基扩张定理，可将该线性无关组扩充为 $V$ 的一组基 $\left\{\mathbf{u}_1, \dots, \mathbf{u}_k, \mathbf{v}_1, \dots, \mathbf{v}_r\right\}$，其中 $k + r = n$。下面证明 $\mathcal{S} = \left\{T\left(\mathbf{v}_1\right), \dots, T\left(\mathbf{v}_r\right)\right\}$ 是 $\im\left(T\right)$ 的一组基。
 
   首先证张成性：任取 $\mathbf{w} = T\left(\mathbf{v}\right) \in \im\left(T\right)$，将 $\mathbf{v} \in V$ 沿上述基展开为 $\mathbf{v} = \sum_{i=1}^k a_i \mathbf{u}_i + \sum_{j=1}^r b_j \mathbf{v}_j$。作用 $T$ 并注意到 $T\left(\mathbf{u}_i\right) = \mathbf{0}_W$，即得
-  
 
 $$
 \mathbf{w} = T\left(\mathbf{v}\right) = \sum_{j=1}^r b_j T\left(\mathbf{v}_j\right) \in \Span\left(\mathcal{S}\right).
 $$ {numbered=false}
 
   其次证线性无关性：设 $\sum_{j=1}^r c_j T\left(\mathbf{v}_j\right) = \mathbf{0}_W$。由线性性得 $T\left(\sum_{j=1}^r c_j \mathbf{v}_j\right) = \mathbf{0}_W$，从而 $\sum_{j=1}^r c_j \mathbf{v}_j \in \ker\left(T\right)$。因此存在标量 $d_1, \dots, d_k$ 使
-  
 
 $$
 \sum_{j=1}^r c_j \mathbf{v}_j = \sum_{i=1}^k d_i \mathbf{u}_i \implies \sum_{i=1}^k d_i \mathbf{u}_i - \sum_{j=1}^r c_j \mathbf{v}_j = \mathbf{0}_V.
@@ -304,11 +289,11 @@ $$ {numbered=false}
 ::: table {#tab-la-2d-transforms caption="常见二维几何线性变换及其标准矩阵"}
 | **几何变换** | **二维变换矩阵** |
 | --- | --- |
-| 缩放（沿坐标轴缩放 $s_x, s_y$ 倍） | $\begin{bsmallmatrix} s_x & 0 \\ 0 & s_y \end{bsmallmatrix}$ |
-| 逆时针旋转角 $\theta$ | $\begin{bsmallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bsmallmatrix}$ |
-| 水平剪切（剪切因子 $k$） | $\begin{bsmallmatrix} 1 & k \\ 0 & 1 \end{bsmallmatrix}$ |
-| 关于 $Y$ 轴反射 | $\begin{bsmallmatrix} -1 & 0 \\ 0 & 1 \end{bsmallmatrix}$ |
-| 向 $X$ 轴正交投影 | $\begin{bsmallmatrix} 1 & 0 \\ 0 & 0 \end{bsmallmatrix}$ |
+| 缩放（沿坐标轴缩放 $s_x, s_y$ 倍） | $\left[\begin{smallmatrix} s_x & 0 \\ 0 & s_y \end{smallmatrix}\right]$ |
+| 逆时针旋转角 $\theta$ | $\left[\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right]$ |
+| 水平剪切（剪切因子 $k$） | $\left[\begin{smallmatrix} 1 & k \\ 0 & 1 \end{smallmatrix}\right]$ |
+| 关于 $Y$ 轴反射 | $\left[\begin{smallmatrix} -1 & 0 \\ 0 & 1 \end{smallmatrix}\right]$ |
+| 向 $X$ 轴正交投影 | $\left[\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right]$ |
 :::
 
 若在同一空间 $V$ 上切换坐标系，设新基向量在旧基下的坐标依次排成可逆过渡矩阵 $\mathbf{P} = \left[\mathbf{b}_1, \dots, \mathbf{b}_n\right]$，则同一向量的旧坐标与新坐标满足

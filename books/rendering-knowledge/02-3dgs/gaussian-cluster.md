@@ -258,7 +258,7 @@ $$
     对每个 Gaussian 读取中心：
 
 $$
-    \mathbf p_g=(x_g,y_g,z_g)
+\mathbf p_g=(x_g,y_g,z_g)
 $$
 
 2. **使用空间聚类划分最细层**
@@ -278,7 +278,7 @@ $$
     取出两个子 Cluster 中约 8192 个 Gaussian：
 
 $$
-    G_o=C_a\cup C_b
+G_o=C_a\cup C_b
 $$
 
 6. **选择一半 Gaussian 作为粗层初始化**
@@ -286,7 +286,7 @@ $$
     根据尺度和不透明度等影响保留约一半 Gaussian：
 
 $$
-    8192\rightarrow4096
+8192\rightarrow4096
 $$
 
 7. **执行 Local Splatting**

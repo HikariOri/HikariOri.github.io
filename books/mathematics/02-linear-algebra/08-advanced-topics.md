@@ -61,7 +61,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-invertible-equiv title="可逆矩阵等价定理（Invertible Matrix Theorem）"}
 对任意实方阵 $\mathbf{A} \in \RR^{n \times n}$，以下八条命题两两等价：
-  
 
 $$
 \begin{aligned}

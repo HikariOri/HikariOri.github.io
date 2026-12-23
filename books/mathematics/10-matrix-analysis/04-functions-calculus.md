@@ -36,8 +36,6 @@ $$ {#eq-ma-func-jordan}
 
 复分析视角下，可借助预解式（Resolvent）$R\left(z; \mathbf{A}\right) \coloneqq \left(z\mathbf{I} - \mathbf{A}\right)^{-1}$（$z \notin \sigma\left(\mathbf{A}\right)$）建立高度统一的全纯函数演算（Holomorphic Functional Calculus）：若 $f$ 在包含 $\sigma\left(\mathbf{A}\right)$ 的开区域内解析，$\Gamma$ 为该区域内正向环绕 $\sigma\left(\mathbf{A}\right)$ 全部特征值的简单闭围道，则
 
-  
-
 $$
 f\left(\mathbf{A}\right) = \frac{1}{2\pi\mathrm{i}} \oint_{\Gamma} f\left(z\right)\left(z\mathbf{I} - \mathbf{A}\right)^{-1} \dif z.
 $$ {#eq-ma-cauchy-func}
@@ -54,15 +52,12 @@ $$ {#eq-ma-spec-map}
 
 矩阵指数（Matrix Exponential）是所有矩阵函数中最为核心的一个，对任意有限维方阵 $\mathbf{A} \in \CC^{n \times n}$ 均由处处绝对收敛的幂级数定义：
 
-  
-
 $$
 \mathrm{e}^{\mathbf{A}} = \exp\left(\mathbf{A}\right) \coloneqq \sum_{k=0}^{\infty} \frac{\mathbf{A}^k}{k!}.
 $$ {#eq-ma-expm}
 
 ::: proposition {#prop-ma-expm title="矩阵指数的基本性质与线性微分方程解"}
 设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$，则：
-  
 
 **(1)** $\mathrm{e}^{\mathbf{0}} = \mathbf{I}$，$\left(\mathrm{e}^{\mathbf{A}}\right)^{-1} = \mathrm{e}^{-\mathbf{A}}$，且相似变换满足 $\mathrm{e}^{\mathbf{P}\mathbf{A}\mathbf{P}^{-1}} = \mathbf{P}\mathrm{e}^{\mathbf{A}}\mathbf{P}^{-1}$；
 
@@ -71,7 +66,6 @@ $$ {#eq-ma-expm}
 **(3)** 若 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$，则 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}$（一般非交换情形该等式不成立）；
 
 **(4)** 微分性质：$\frac{\mathrm{d} }{\mathrm{d} t}\mathrm{e}^{\mathbf{A}t} = \mathbf{A}\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{\mathbf{A}t}\mathbf{A}$，故齐次线性常微分方程组 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$（$\mathbf{x}\left(0\right) = \mathbf{x}_0$）的唯一解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0$，非齐次系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}\left(t\right)$ 的常数变易解为
-    
 
 $$
 \mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0 + \int_{0}^{t} \mathrm{e}^{\mathbf{A}\left(t - s\right)}\mathbf{B}\mathbf{u}\left(s\right)\dif s.
@@ -80,7 +74,6 @@ $$ {numbered=false}
 
 ::: proof
 由 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$ 知 $\mathrm{e}^{\mathbf{A}} = \mathbf{U}\mathrm{e}^{\mathbf{T}}\mathbf{U}^{\mathrm{H}}$，而上三角矩阵 $\mathrm{e}^{\mathbf{T}}$ 的对角元为 $\mathrm{e}^{\lambda_i}$，故 $\det\left(\mathrm{e}^{\mathbf{A}}\right) = \prod_{i=1}^{n} \mathrm{e}^{\lambda_i} = \mathrm{e}^{\sum_{i=1}^{n}\lambda_i} = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。当 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 时，Cauchy 乘积与二项式展开给出
-  
 
 $$
 \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}
@@ -93,7 +86,6 @@ $$ {numbered=false}
 
 ::: example {#exa-ma-exp-rot title="反对称矩阵的指数生成连续旋转"}
 设二维反对称矩阵 $\mathbf{A} = \left[\begin{smallmatrix} 0 & -\omega \\ \omega & 0 \end{smallmatrix}\right]$，注意到 $\mathbf{A}^2 = -\omega^2\mathbf{I}$。将矩阵指数级数按偶数次幂与奇数次幂分组求和：
-  
 
 $$
 \mathrm{e}^{\mathbf{A}t}
@@ -115,7 +107,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-ma-sqrt title="半正定矩阵的唯一平方根与白化变换"}
 对任意埃尔米特半正定矩阵 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}} \succeq \mathbf{0}$，存在唯一的埃尔米特半正定矩阵 $\mathbf{B} \succeq \mathbf{0}$ 满足 $\mathbf{B}^2 = \mathbf{A}$，记作
-  
 
 $$
 \mathbf{A}^{1/2} = \mathbf{U}\boldsymbol{\Lambda}^{1/2}\mathbf{U}^{\mathrm{H}}.
@@ -161,8 +152,6 @@ $$ {numbered=false}
 
 配合迹的循环不变性，将实值标量函数 $f\left(\mathbf{X}\right)$ 的一阶微分整理为标准形式
 
-  
-
 $$
 \dif f = \tr\left(\left(\nabla_{\mathbf{X}} f\right)^{\mathsf{T}} \dif\mathbf{X}\right),
 $$ {#eq-ma-diff-grad}
@@ -171,8 +160,6 @@ $$ {#eq-ma-diff-grad}
 
 ::: proposition {#prop-ma-inv-det-diff title="逆矩阵微分公式与 Jacobi 行列式微分公式"}
 设实方阵 $\mathbf{A}$ 非奇异（或在参数 $t$ 上可微），则成立：
-  
-    
 
 $$
 \dif\left(\mathbf{A}^{-1}\right)  = -\mathbf{A}^{-1}\left(\dif\mathbf{A}\right)\mathbf{A}^{-1},
@@ -186,7 +173,6 @@ $$
 \dif\log\det\left(\mathbf{A}\right)  = \tr\left(\mathbf{A}^{-1}\dif\mathbf{A}\right) \qquad \left(\det\left(\mathbf{A}\right) > 0\right).
 $$ {#eq-ma-diff-logdet}
 
-  
   特别地，若 $\mathbf{A} = \mathbf{A}\left(t\right)$，则 $\frac{\mathrm{d} \mathbf{A}^{-1}}{\mathrm{d} t} = -\mathbf{A}^{-1}\frac{\mathrm{d} \mathbf{A}}{\mathrm{d} t}\mathbf{A}^{-1}$。
 :::
 
@@ -224,7 +210,6 @@ $$ {#eq-ma-diff-logdet}
 
 ::: definition {#def-ma-frechet title="矩阵函数的 Fréchet 导数"}
 若存在线性算子 $L_F\left(\mathbf{A}, \cdot\right) \colon \CC^{n \times n} \to \CC^{n \times n}$，使得对所有扰动矩阵 $\mathbf{E} \in \CC^{n \times n}$ 满足
-  
 
 $$
 F\left(\mathbf{A} + \mathbf{E}\right) = F\left(\mathbf{A}\right) + L_F\left(\mathbf{A}, \mathbf{E}\right) + o\left(\left\lVert \mathbf{E} \right\rVert\right) \qquad \left(\mathbf{E} \to \mathbf{0}\right),
@@ -234,8 +219,6 @@ $$ {#eq-ma-frechet}
 :::
 
 例如对 $F\left(\mathbf{A}\right) = \mathbf{A}^2$，展开 $\left(\mathbf{A} + \mathbf{E}\right)^2 = \mathbf{A}^2 + \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A} + \mathbf{E}^2$ 得 $L_{\mathbf{A}^2}\left(\mathbf{A}, \mathbf{E}\right) = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$（一般不等于 $2\mathbf{A}\mathbf{E}$）；一般 $k$ 次幂满足 $L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j \mathbf{E} \mathbf{A}^{k-1-j}$。对矩阵指数，其 Fréchet 导数具有优美的 Duhamel 积分公式与分块三角矩阵恒等式：
-
-  
 
 $$
 L_{\exp}\left(\mathbf{A}, \mathbf{E}\right) = \int_{0}^{1} \mathrm{e}^{\left(1 - s\right)\mathbf{A}} \mathbf{E} \mathrm{e}^{s\mathbf{A}} \dif s, \qquad
@@ -249,8 +232,6 @@ $$ {#eq-ma-frechet-exp}
 
 ::: proposition {#prop-ma-eig-diff title="特征值与特征向量的一阶微分（Hellmann–Feynman 公式）"}
 设 $\mathbf{A}\left(t\right) \in \RR^{n \times n}$ 为光滑实对称矩阵函数，其标准正交特征系为 $\mathbf{A}\left(t\right)\mathbf{v}_i\left(t\right) = \lambda_i\left(t\right)\mathbf{v}_i\left(t\right)$（$\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_j = \delta_{ij}$）。若 $\lambda_i\left(t\right)$ 为单重特征值，则特征值与特征向量的一阶导数分别为
-  
-    
 
 $$
 \frac{\mathrm{d} \lambda_i}{\mathrm{d} t} = \mathbf{v}_i^{\mathsf{T}} \frac{\mathrm{d} \mathbf{A}}{\mathrm{d} t} \mathbf{v}_i, \qquad

@@ -46,7 +46,6 @@ $$ {#eq-nt-div-linear}
 
 ::: theorem {#thm-nt-division-algorithm title="带余除法定理（欧几里得除法）"}
 对任意整数 $a \in \ZZ$ 与正整数 $b \in \NN^+$，存在唯一的整数对 $\left(q, r\right) \in \ZZ^2$，使得
-  
 
 $$
 a = bq + r, \qquad 0 \leq r < b,
@@ -79,7 +78,6 @@ $$ {#eq-nt-gcd-lcm}
 
 ::: proposition {#prop-nt-euclidean-alg title="欧几里得算法（辗转相除法）"}
 设 $a \in \ZZ$，$b \in \NN^+$，且 $a = bq + r$（$0 \leq r < b$）。则
-  
 
 $$
 \gcd\left(a, b\right) = \gcd\left(b, r\right) = \gcd\left(b, a \bmod b\right).
@@ -94,7 +92,6 @@ $$ {#eq-nt-euclidean-step}
 
 ::: theorem {#thm-nt-bezout title="裴蜀定理（Bézout's Identity）"}
 设 $a, b \in \ZZ$ 不全为零，则存在整数 $x, y \in \ZZ$ 使得
-  
 
 $$
 ax + by = \gcd\left(a, b\right).
@@ -105,7 +102,6 @@ $$ {#eq-nt-bezout}
 
 ::: proof
 考虑集合 $I = \left\{ax + by \mid x, y \in \ZZ,\, ax + by > 0\right\}$。由于 $a, b$ 不全为零，$a^2 + b^2 \in I$，故 $I$ 非空。由良序原理，$I$ 有最小元 $d = ax_0 + by_0 > 0$。对 $a$ 与 $d$ 作带余除法得 $a = dq + r$（$0 \leq r < d$），于是
-  
 
 $$
 r = a - \left(ax_0 + by_0\right)q = a\left(1 - qx_0\right) + b\left(-qy_0\right).
@@ -118,7 +114,6 @@ $$ {numbered=false}
 
 ::: example {#exa-nt-ext-gcd title="欧几里得算法与回代求解裴蜀系数"}
 先计算 $\gcd\left(252, 105\right)$：依次作带余除法得 $252 = 2 \times 105 + 42$，$105 = 2 \times 42 + 21$，$42 = 2 \times 21 + 0$，故 $\gcd\left(252, 105\right) = 21$。反向回代可得
-  
 
 $$
 21 = 105 - 2 \times 42 = 105 - 2 \times \left(252 - 2 \times 105\right) = 252 \times \left(-2\right) + 105 \times 5.
@@ -145,7 +140,6 @@ $$ {numbered=false}
 
 ::: proof
 采用反证法。设全体素数仅有有限个，记作 $p_1, p_2, \dots, p_n$。构造正整数
-  
 
 $$
 N = p_1 p_2 \cdots p_n + 1 > 1.
@@ -168,7 +162,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-nt-fta title="算术基本定理（唯一素因数分解定理）"}
 任意大于 $1$ 的正整数 $n$ 均可表示为若干素数的乘积；在不计因子排列顺序的意义下，该分解是唯一的。写成标准分解式即
-  
 
 $$
 n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k},
@@ -196,7 +189,6 @@ $$ {#eq-nt-gcd-lcm-prime}
 
 ::: definition {#def-nt-padic-val title="$p$ 进赋值"}
 固定素数 $p$。对非零整数 $n \in \ZZ \setminus \left\{0\right\}$，定义 $n$ 的 $p$ 进赋值（$p$-adic Valuation）为 $p$ 在 $n$ 的素因数分解中的重数：
-  
 
 $$
 v_p\left(n\right) \coloneqq \max\left\{k \in \NN \mid p^k \mid n\right\},
@@ -218,7 +210,6 @@ $$ {#eq-nt-val-props}
 
 ::: theorem {#thm-nt-legendre-formula title="勒让德公式"}
 对任意正整数 $n \in \NN^+$ 与素数 $p$，有
-  
 
 $$
 v_p\left(n!\right) = \sum_{k=1}^{\infty} \left\lfloor \frac{n}{p^k} \right\rfloor.

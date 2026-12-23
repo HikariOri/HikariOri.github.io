@@ -19,12 +19,11 @@ title: "核心矩阵理论与谱分析"
 
 ::: theorem {#thm-la-four-subspaces title="线性代数基本定理与矩阵的秩–零度定理"}
 设 $\mathbf{A} \in \RR^{m \times n}$ 且 $r = \rank\left(\mathbf{A}\right)$。则与 $\mathbf{A}$ 关联的四大基本子空间具有如下维数：
-  
+
 1. 行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right) \subseteq \RR^n$ 的维数为 $r$，零空间 $\ker\left(\mathbf{A}\right) \subseteq \RR^n$ 的维数为 $n - r$；
 2. 列空间 $\operatorname{Col}\left(\mathbf{A}\right) \subseteq \RR^m$ 的维数为 $r$，左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right) \subseteq \RR^m$ 的维数为 $m - r$。
 
   它们在标准欧氏内积下分别构成正交补分解，并满足秩–零度等式：
-  
 
 $$
 \RR^n  = \operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right) \oplus \ker\left(\mathbf{A}\right), \qquad \operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)^\perp = \ker\left(\mathbf{A}\right),
@@ -53,7 +52,6 @@ $$ {#eq-la-rank-nullity}
 
 ::: definition {#def-la-det title="行列式"}
 设 $\mathbf{A} = \left(a_{ij}\right) \in \FF^{n \times n}$ 为 $n$ 阶方阵，$S_n$ 为 $\left\{1, 2, \dots, n\right\}$ 上的全体置换构成的对称群，其行列式（Determinant）定义为莱布尼茨展开式
-  
 
 $$
 \det\left(\mathbf{A}\right) = \sum_{\sigma \in S_n} \operatorname{sgn}\left(\sigma\right) \prod_{i=1}^n a_{i, \sigma\left(i\right)},
@@ -80,7 +78,6 @@ $$ {#eq-la-adj-id}
 
 ::: definition {#def-la-pinv title="Moore–Penrose 伪逆"}
 对任意矩阵 $\mathbf{A} \in \RR^{m \times n}$，存在唯一的矩阵 $\mathbf{A}^+ \in \RR^{n \times m}$ 同时满足以下四条 Penrose 条件：
-  
 
 $$
 \mathbf{A} \mathbf{A}^+ \mathbf{A} = \mathbf{A}, \qquad \mathbf{A}^+ \mathbf{A} \mathbf{A}^+ = \mathbf{A}^+, \qquad \left(\mathbf{A} \mathbf{A}^+\right)^{\mathsf{T}} = \mathbf{A} \mathbf{A}^+, \qquad \left(\mathbf{A}^+ \mathbf{A}\right)^{\mathsf{T}} = \mathbf{A}^+ \mathbf{A},
@@ -106,14 +103,12 @@ $$ {#eq-la-penrose}
 
 ::: definition {#def-la-schur-comp title="舒尔补（Schur Complement）"}
 设分块方阵为
-  
 
 $$
 \mathbf{M} = \begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{C} & \mathbf{D} \end{bmatrix},
 $$ {numbered=false}
 
   其中左上角子块 $\mathbf{A}$ 可逆。定义 $\mathbf{A}$ 在 $\mathbf{M}$ 中的舒尔补为
-  
 
 $$
 \mathbf{S} = \mathbf{D} - \mathbf{C} \mathbf{A}^{-1} \mathbf{B}.
@@ -122,7 +117,6 @@ $$ {#eq-la-schur-comp}
 
 ::: proposition {#prop-la-schur-det title="分块高斯消元与舒尔补行列式公式"}
 在@ref(def-la-schur-comp) 的条件下，矩阵 $\mathbf{M}$ 可分解为分块三角乘积
-  
 
 $$
 \begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{C} & \mathbf{D} \end{bmatrix}
@@ -136,7 +130,6 @@ $$ {#eq-la-schur-ldu}
 
 ::: proof
 直接将@ref(eq-la-schur-ldu)右端三个分块矩阵依次相乘：
-  
 
 $$
 \begin{bmatrix} \mathbf{I} & \mathbf{0} \\ \mathbf{C} \mathbf{A}^{-1} & \mathbf{I} \end{bmatrix}
@@ -170,16 +163,12 @@ $$ {#eq-la-ls-obj}
 
 ::: theorem {#thm-la-ols title="正规方程与最小二乘正交投影定理"}
 设 $\mathbf{A} \in \RR^{m \times n}$，$\mathbf{b} \in \RR^m$。向量 $\hat{\mathbf{x}} \in \RR^n$ 是最小二乘问题 @ref(eq-la-ls-obj)的全局最优解，当且仅当它满足正规方程（Normal Equations）：
-  
-    
 
 $$
 \mathbf{A}^{\mathsf{T}} \mathbf{A} \hat{\mathbf{x}} = \mathbf{A}^{\mathsf{T}} \mathbf{b}.
 $$ {#eq-la-ols}
 
-  
   正规方程 @ref(eq-la-ols)恒有解，且所有解给出完全相同的拟合向量 $\hat{\mathbf{b}} = \mathbf{A}\hat{\mathbf{x}} = \proj_{\operatorname{Col}\left(\mathbf{A}\right)}\left(\mathbf{b}\right)$。特别地，当 $\mathbf{A}$ 满列秩（$\rank\left(\mathbf{A}\right) = n$）时，$\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 对称正定，最小二乘解唯一且为
-  
 
 $$
 \hat{\mathbf{x}} = \left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{-1} \mathbf{A}^{\mathsf{T}} \mathbf{b}.
@@ -188,21 +177,18 @@ $$ {#eq-la-ols-closed}
 
 ::: proof
 令 $W = \operatorname{Col}\left(\mathbf{A}\right) \subseteq \RR^m$，目标函数 $\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2$ 本质上是在子空间 $W$ 中寻找距离 $\mathbf{b}$ 最近的向量 $\mathbf{w} = \mathbf{A}\mathbf{x}$。由正交投影定理（@ref(thm-la-projection)），$W$ 中存在唯一的最近点 $\hat{\mathbf{b}} = \proj_W\left(\mathbf{b}\right)$，其充要几何条件是残差向量正交于整个列空间：
-  
 
 $$
 \mathbf{b} - \mathbf{A}\hat{\mathbf{x}} \in \operatorname{Col}\left(\mathbf{A}\right)^\perp.
 $$ {numbered=false}
 
   再由线性代数基本定理 @ref(eq-la-four-subspaces-2)，有 $\operatorname{Col}\left(\mathbf{A}\right)^\perp = \ker\left(\mathbf{A}^{\mathsf{T}}\right)$，故上述正交性条件严格等价于
-  
 
 $$
 \mathbf{A}^{\mathsf{T}}\left(\mathbf{b} - \mathbf{A}\hat{\mathbf{x}}\right) = \mathbf{0} \iff \mathbf{A}^{\mathsf{T}} \mathbf{A} \hat{\mathbf{x}} = \mathbf{A}^{\mathsf{T}} \mathbf{b}.
 $$ {numbered=false}
 
   也可以纯代数验证：对任意满足 @ref(eq-la-ols)的 $\hat{\mathbf{x}}$ 与任意 $\mathbf{x} \in \RR^n$，令 $\mathbf{e} = \mathbf{A}\hat{\mathbf{x}} - \mathbf{b}$ 满足 $\mathbf{A}^{\mathsf{T}} \mathbf{e} = \mathbf{0}$，则
-  
 
 $$
 \begin{aligned}
@@ -234,7 +220,6 @@ $$ {#eq-la-ridge}
 
 ::: definition {#def-la-eigen title="特征值、特征向量与特征空间"}
 设 $\mathbf{A} \in \FF^{n \times n}$ 为方阵。若存在标量 $\lambda \in \FF$ 与非零向量 $\mathbf{v} \in \FF^n$ 使得
-  
 
 $$
 \mathbf{A}\mathbf{v} = \lambda \mathbf{v},
@@ -276,14 +261,13 @@ $$ {#eq-la-diag}
 
 ::: lemma {#lem-la-sym-real-orth title="实对称矩阵特征值的实性与特征向量的正交性"}
 设 $\mathbf{A} \in \RR^{n \times n}$ 为实对称矩阵（$\mathbf{A}^{\mathsf{T}} = \mathbf{A}$）。则：
-  
+
 1. $\mathbf{A}$ 的全部复特征值均为实数，且对应存在实特征向量；
 2. 对应于不同特征值 $\lambda_1 \neq \lambda_2$ 的特征向量 $\mathbf{v}_1, \mathbf{v}_2$ 必相互正交。
 :::
 
 ::: proof
 （1）设 $\lambda \in \CC$ 与非零向量 $\mathbf{v} \in \CC^n$ 满足 $\mathbf{A}\mathbf{v} = \lambda \mathbf{v}$。因 $\mathbf{A}$ 为实对称矩阵，有 $\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathsf{T}} = \mathbf{A}$。将等式左乘 $\mathbf{v}^{\mathrm{H}}$ 并对其取共轭转置：
-  
 
 $$
 \lambda \left\lVert \mathbf{v} \right\rVert_2^2 = \mathbf{v}^{\mathrm{H}} \mathbf{A} \mathbf{v} = \left(\mathbf{v}^{\mathrm{H}} \mathbf{A} \mathbf{v}\right)^{\mathrm{H}} = \mathbf{v}^{\mathrm{H}} \mathbf{A}^{\mathrm{H}} \mathbf{v} = \mathbf{v}^{\mathrm{H}} \mathbf{A} \mathbf{v} = \overline{\lambda} \left\lVert \mathbf{v} \right\rVert_2^2.
@@ -292,7 +276,6 @@ $$ {numbered=false}
   由于 $\left\lVert \mathbf{v} \right\rVert_2^2 > 0$，必有 $\lambda = \overline{\lambda}$，即 $\lambda \in \RR$。既然 $\mathbf{A} - \lambda \mathbf{I}$ 是实矩阵且奇异，齐次实线性方程组 $\left(\mathbf{A} - \lambda \mathbf{I}\right)\mathbf{x} = \mathbf{0}$ 必存在非零实解，即对应存在实特征向量。
 
   （2）设 $\mathbf{A}\mathbf{v}_1 = \lambda_1 \mathbf{v}_1$，$\mathbf{A}\mathbf{v}_2 = \lambda_2 \mathbf{v}_2$ 且 $\lambda_1 \neq \lambda_2$。利用对称性计算内积：
-  
 
 $$
 \lambda_1 \left(\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2\right) = \left(\mathbf{A}\mathbf{v}_1\right)^{\mathsf{T}} \mathbf{v}_2 = \mathbf{v}_1^{\mathsf{T}} \mathbf{A}^{\mathsf{T}} \mathbf{v}_2 = \mathbf{v}_1^{\mathsf{T}} \mathbf{A} \mathbf{v}_2 = \lambda_2 \left(\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2\right).
@@ -303,14 +286,11 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-spectral title="实对称矩阵的谱定理（Spectral Theorem）"}
 任意实对称矩阵 $\mathbf{A} \in \RR^{n \times n}$ 均可正交对角化：存在实正交矩阵 $\mathbf{Q} \in \RR^{n \times n}$（$\mathbf{Q}^{\mathsf{T}} \mathbf{Q} = \mathbf{I}_n$）与实对角矩阵 $\boldsymbol{\Lambda} = \diag\left(\lambda_1, \dots, \lambda_n\right)$ 使得
-  
-    
 
 $$
 \mathbf{A} = \mathbf{Q} \boldsymbol{\Lambda} \mathbf{Q}^{\mathsf{T}} = \sum_{i=1}^n \lambda_i \mathbf{q}_i \mathbf{q}_i^{\mathsf{T}},
 $$ {#eq-la-spectral}
 
-  
   其中 $\mathbf{q}_1, \dots, \mathbf{q}_n$ 为 $\mathbf{Q}$ 的列向量，构成 $\RR^n$ 中由 $\mathbf{A}$ 的特征向量组成的标准正交基。
 
   在复数域上，复方阵 $\mathbf{A} \in \CC^{n \times n}$ 可酉对角化为 $\mathbf{A} = \mathbf{U} \boldsymbol{\Lambda} \mathbf{U}^{\mathrm{H}}$（$\mathbf{U}^{\mathrm{H}} \mathbf{U} = \mathbf{I}_n$）当且仅当 $\mathbf{A}$ 为正规矩阵（$\mathbf{A} \mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}} \mathbf{A}$）；埃尔米特矩阵（$\mathbf{A}^{\mathrm{H}} = \mathbf{A}$）是其特例且特征值全为实数。
@@ -322,7 +302,6 @@ $$ {#eq-la-spectral}
   假设结论对所有 $\left(n - 1\right)$ 阶实对称矩阵成立。给定 $n$ 阶实对称矩阵 $\mathbf{A}$，由代数基本定理，$\mathbf{A}$ 的特征多项式在 $\CC$ 上至少有一个根 $\lambda_1$；再由@ref(lem-la-sym-real-orth)，必有 $\lambda_1 \in \RR$ 且存在实单位特征向量 $\mathbf{q}_1 \in \RR^n$ 满足 $\mathbf{A}\mathbf{q}_1 = \lambda_1 \mathbf{q}_1$ 与 $\left\lVert \mathbf{q}_1 \right\rVert_2 = 1$。
 
   将 $\left\{\mathbf{q}_1\right\}$ 扩充为 $\RR^n$ 的一组标准正交基 $\left\{\mathbf{q}_1, \mathbf{u}_2, \dots, \mathbf{u}_n\right\}$（可通过基扩张后施以 Gram–Schmidt 正交化实现），令正交矩阵 $\mathbf{Q}_1 = \left[\mathbf{q}_1, \mathbf{U}_1\right]$，其中 $\mathbf{U}_1 = \left[\mathbf{u}_2, \dots, \mathbf{u}_n\right] \in \RR^{n \times \left(n - 1\right)}$ 满足 $\mathbf{U}_1^{\mathsf{T}} \mathbf{q}_1 = \mathbf{0}$ 且 $\mathbf{U}_1^{\mathsf{T}} \mathbf{U}_1 = \mathbf{I}_{n-1}$。计算正交相似矩阵：
-  
 
 $$
 \mathbf{Q}_1^{\mathsf{T}} \mathbf{A} \mathbf{Q}_1 = \begin{bmatrix} \mathbf{q}_1^{\mathsf{T}} \\ \mathbf{U}_1^{\mathsf{T}} \end{bmatrix} \mathbf{A} \begin{bmatrix} \mathbf{q}_1 & \mathbf{U}_1 \end{bmatrix}
@@ -330,21 +309,18 @@ $$
 $$ {numbered=false}
 
   因 $\mathbf{A}\mathbf{q}_1 = \lambda_1 \mathbf{q}_1$，有 $\mathbf{q}_1^{\mathsf{T}} \mathbf{A} \mathbf{q}_1 = \lambda_1$ 且 $\mathbf{U}_1^{\mathsf{T}} \mathbf{A} \mathbf{q}_1 = \lambda_1 \mathbf{U}_1^{\mathsf{T}} \mathbf{q}_1 = \mathbf{0}$；又由 $\mathbf{Q}_1^{\mathsf{T}} \mathbf{A} \mathbf{Q}_1$ 对称，右上块 $\mathbf{q}_1^{\mathsf{T}} \mathbf{A} \mathbf{U}_1 = \left(\mathbf{U}_1^{\mathsf{T}} \mathbf{A} \mathbf{q}_1\right)^{\mathsf{T}} = \mathbf{0}^{\mathsf{T}}$。记 $\mathbf{B} = \mathbf{U}_1^{\mathsf{T}} \mathbf{A} \mathbf{U}_1 \in \RR^{\left(n - 1\right) \times \left(n - 1\right)}$，它显然仍是实对称矩阵，故
-  
 
 $$
 \mathbf{Q}_1^{\mathsf{T}} \mathbf{A} \mathbf{Q}_1 = \begin{bmatrix} \lambda_1 & \mathbf{0}^{\mathsf{T}} \\ \mathbf{0} & \mathbf{B} \end{bmatrix}.
 $$ {numbered=false}
 
   由归纳假设，存在 $\left(n - 1\right)$ 阶实正交矩阵 $\mathbf{Q}_2$ 与实对角矩阵 $\boldsymbol{\Lambda}_2 = \diag\left(\lambda_2, \dots, \lambda_n\right)$ 使 $\mathbf{Q}_2^{\mathsf{T}} \mathbf{B} \mathbf{Q}_2 = \boldsymbol{\Lambda}_2$。令分块正交矩阵
-  
 
 $$
 \mathbf{Q} = \mathbf{Q}_1 \begin{bmatrix} 1 & \mathbf{0}^{\mathsf{T}} \\ \mathbf{0} & \mathbf{Q}_2 \end{bmatrix},
 $$ {numbered=false}
 
   易验 $\mathbf{Q}^{\mathsf{T}} \mathbf{Q} = \mathbf{I}_n$，且
-  
 
 $$
 \mathbf{Q}^{\mathsf{T}} \mathbf{A} \mathbf{Q} = \begin{bmatrix} 1 & \mathbf{0}^{\mathsf{T}} \\ \mathbf{0} & \mathbf{Q}_2^{\mathsf{T}} \end{bmatrix}
@@ -364,7 +340,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-cayley-hamilton title="凯莱–哈密顿定理（Cayley–Hamilton Theorem）"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 的特征多项式为 $p_{\mathbf{A}}\left(\lambda\right) = \det\left(\lambda \mathbf{I}_n - \mathbf{A}\right) = \lambda^n + c_{n-1}\lambda^{n-1} + \dots + c_1 \lambda + c_0$。将矩阵 $\mathbf{A}$ 代入自身特征多项式，恒有矩阵零等式
-  
 
 $$
 p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{A}^n + c_{n-1} \mathbf{A}^{n-1} + \dots + c_1 \mathbf{A} + c_0 \mathbf{I}_n = \mathbf{0}.

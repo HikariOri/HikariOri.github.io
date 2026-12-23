@@ -27,8 +27,6 @@ title: "弱解、Sobolev 空间、变分法、数值求解与前沿拓展"
 
 弱解理论的基石是通过分部积分定义的弱导数（Weak Derivative）[@evans-pde]。设 $\Omega \subseteq \RR^n$ 为开集，$u \in L^1_{\mathrm{loc}}\left(\Omega\right)$。若存在局部可积函数 $v \in L^1_{\mathrm{loc}}\left(\Omega\right)$，使得对一切紧支撑无限次可微测试函数 $\varphi \in C_c^\infty\left(\Omega\right)$ 均成立
 
-  
-
 $$
 \int_\Omega u\left(\mathbf{x}\right)\partial_i \varphi\left(\mathbf{x}\right)\dif\mathbf{x} = -\int_\Omega v\left(\mathbf{x}\right)\varphi\left(\mathbf{x}\right)\dif\mathbf{x},
 $$ {#eq-de-weak-deriv}
@@ -53,8 +51,6 @@ $$ {numbered=false}
 
 其中 $f \in L^2\left(\Omega\right)$。将方程两端乘以任意测试函数 $v \in C_c^\infty\left(\Omega\right)$，在 $\Omega$ 上积分并应用格林第一恒等式（因 $v$ 在边界为零，边界积分项自然消失），再利用稠密性延拓到 $H_0^1\left(\Omega\right)$，即得泊松方程的弱形式（Weak Formulation）：求 $u \in H_0^1\left(\Omega\right)$，使得对一切 $v \in H_0^1\left(\Omega\right)$ 成立
 
-  
-
 $$
 a\left(u, v\right) \coloneqq \int_\Omega \nabla u\cdot\nabla v\dif\mathbf{x} = \int_\Omega f v\dif\mathbf{x} \eqqcolon F\left(v\right).
 $$ {#eq-de-poisson-weak}
@@ -75,7 +71,6 @@ $$ {#eq-de-euler-lagrange}
 
 ::: theorem {#thm-de-lax-milgram title="拉克斯–米尔格拉姆定理（Lax–Milgram Theorem）"}
 设 $V$ 为实希尔伯特空间，双线性形式 $a \colon V \times V \to \RR$ 满足连续性（有界性）与强制性（椭圆性），即存在常数 $M > 0$ 与 $c > 0$ 使对一切 $u, v \in V$ 有
-  
 
 $$
 \left\lvert a\left(u, v\right) \right\rvert \leq M\left\lVert u \right\rVert_V \left\lVert v \right\rVert_V, \qquad a\left(v, v\right) \geq c\left\lVert v \right\rVert_V^2.
@@ -110,8 +105,6 @@ $$ {numbered=false}
 **(3)** 改进欧拉法（Heun / 显式 RK2）：先作欧拉预测 $\tilde{y}_{n+1} = y_n + h f\left(t_n, y_n\right)$，再以两端点斜率均值修正 $y_{n+1} = y_n + \frac{h}{2}\bigl[f\left(t_n, y_n\right) + f\left(t_{n+1}, \tilde{y}_{n+1}\right)\bigr]$，全局误差 $O\left(h^2\right)$；
 
 **(4)** 经典四阶龙格–库塔法（RK4）：通过区间内四次斜率加权平均实现四阶全局精度 $O\left(h^4\right)$（步长减半误差约缩至 $1 / 16$）：
-  
-    
 
 $$
 \begin{gathered}
@@ -146,8 +139,6 @@ $$ {numbered=false}
 它在时间与空间上均达二阶精度且对标准热方程无条件稳定（每步仅需解三对角线性系统），但需谨记“无条件稳定”不等于大步长下无振荡或高精度。
 
 第二，有限元法（Finite Element Method, FEM）直接建立在弱形@ref(eq-de-poisson-weak)之上：将复杂计算区域剖分为三角形或四面体单元，在有限维分段多项式基函数 $\left\{\phi_1, \dots, \phi_N\right\}$ 空间中设近似解 $u_h = \sum_{j=1}^N U_j \phi_j$，依次取测试函数 $v = \phi_i$ 即得稀疏对称正定线性方程组
-
-  
 
 $$
 \mathbf{K}\mathbf{U} = \mathbf{F}, \qquad K_{i j} = \int_\Omega \nabla\phi_i\cdot\nabla\phi_j\dif\mathbf{x}, \quad F_i = \int_\Omega f\phi_i\dif\mathbf{x},
@@ -232,7 +223,6 @@ $$ {numbered=false}
 近年来，微分方程与深度学习的深度融合催生了科学机器学习（SciML）三大核心范式：
 
 **(1)** 神经常微分方程（Neural ODE）与伴随灵敏度法：将残差网络 $h_{n+1} = h_n + f_\theta\left(h_n\right)$ 视为显式欧拉步并取连续深度极限，得到由神经网络参数化的连续动力学 $\frac{\mathrm{d} \mathbf{h}}{\mathrm{d} t} = \mathbf{f}_\theta\left(\mathbf{h}\left(t\right), t\right)$。对终端损失 $J = \ell\bigl(\mathbf{h}\left(T\right)\bigr)$，定义伴随状态 $\mathbf{a}\left(t\right) \coloneqq \nabla_{\mathbf{h}\left(t\right)} J$，通过反向求解伴随方程
-  
 
 $$
 \dot{\mathbf{a}} = -\left(\frac{\partial \mathbf{f}_\theta}{\partial \mathbf{h}}\right)^{\mathsf{T}}\mathbf{a}, \qquad \mathbf{a}\left(T\right) = \nabla_{\mathbf{h}}\ell\bigl(\mathbf{h}\left(T\right)\bigr),

@@ -19,11 +19,7 @@ description: "介绍什么是材质，什么是外观，以及它们的决定因
 
 在渲染方程中，分析各个参数可以知道材质和 BRDF 具有密切的关系。BRDF 定了物体的材质属性。下图中，从左到右依次是：漫反射材质、光泽表面材质以及折射材质。
 
-
-
 ![漫反射材质、光泽表面材质以及折射材质](assets/img-001.png)
-
-
 
 > 材质 = BRDF.
 
@@ -34,11 +30,11 @@ description: "介绍什么是材质，什么是外观，以及它们的决定因
 对于漫反射材质，其 BRDF 为：$f_r$. 所以反射方程为：
 
 $$
-\begin{align*}
+\begin{aligned}
 L_o\left(\omega_o\right) &= \int_{H^2}f_rL_i\left(\omega_i\right) \cos \theta_i \, \mathrm{d} \omega_i \\
 &= f_rL_i\int_{H^2}\cos\theta_i \mathrm{d} \omega_i \\
 &= \pi f_rL_i
-\end{align*}
+\end{aligned}
 $$
 
 所以：
@@ -67,19 +63,15 @@ $$
 
 反射定律（Reflection Law）：入射角等于出射角。
 
-
-
 ![反射定律](assets/img-002.png)
-
-
 
 由出射角等于入射角可知：
 
 $$
-\begin{align*}
+\begin{aligned}
 \omega_o + \omega_i &= 2 \cos \theta \vec{n} = 2\left(\omega_i\cdot \vec{n}\right) \vec{n} \\
 \omega_o  &=-\omega_i + 2\left(\omega_i \cdot \vec{n}\right) \vec{n}
-\end{align*}
+\end{aligned}
 $$
 
 如果从平面上面往下看，入射光线和反射光线方向完全相反，也就是 $\phi_o = \left(\phi_i + \pi\right)\mod 2 \pi$
@@ -88,11 +80,7 @@ $$
 
 折射定律（Snell’s Law）反映了折射角和入射角的关系。
 
-
-
 ![折射定律](assets/img-003.png)
-
-
 
 折射定律的公式如下：
 
@@ -115,20 +103,16 @@ $$
 根据折射定律，我们在知道入射角和法线方向以及材质的折射率的时候就可以求出出射角方向：
 
 $$
-\begin{align*}
+\begin{aligned}
 \cos \theta_t & =\sqrt{1-\sin ^2 \theta_t} \\
 & =\sqrt{1-\left(\frac{\eta_i}{\eta_t}\right)^2 \sin ^2 \theta_i} \\
 & =\sqrt{1-\left(\frac{\eta_i}{\eta_t}\right)^2\left(1-\cos ^2 \theta_i\right)}
-\end{align*}
+\end{aligned}
 $$
 
 根号下要为正数才有意义，如果 $\frac{\eta_i}{\eta_t} > 1$，也就是说当入射介质的折射率大于反射介质的折射率时，有可能发生全反射现象。下图是一个全反射的例子：
 
-
-
 ![全反射](assets/img-004.png)
-
-
 
 ## 菲涅耳项（Fresnel Reflection / Term）
 
@@ -140,19 +124,11 @@ $$
 
 - 对于非导体，入射光线和入射平面越近（入射角越大），被反射出去的光线越多。下图是非导体的反射率和入射角的关系图：
 
-
-
 ![非导体的反射率和入射角的关系](assets/img-005.png)
-
-
 
 - 对于导体，反射出来光线的多少和入射角度没有直接关系，光线都可以被大量反射出去。下图是导体的反射率和入射角的关系图：
 
-
-
 ![导体的反射率和入射角](assets/img-006.png)
-
-
 
 菲涅耳项的准确计算公式为：
 
@@ -172,10 +148,10 @@ $$
 上述计算太复杂，我们可以做一个近似计算：
 
 $$
-\begin{align*}
+\begin{aligned}
 R\left(\theta\right) &= R_0 + \left(1 - R_0\right)\left(1- \cos \theta\right)^5 \\
 R_0 &= \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2
-\end{align*}
+\end{aligned}
 $$
 
 ## 微表面模型（Microfacet Material）
@@ -184,11 +160,7 @@ $$
 
 对于任何一种材质，我们使用法线分布来描述其材质。如果是光滑的表面，那么法线分布比较集中；否则，法线会分布在四处。
 
-
-
 ![法线分布与材质效果](assets/img-007.png)
-
-
 
 在微表面的情况下 BDRF 可以写作：
 
@@ -219,11 +191,7 @@ $$
 L_r\left(\mathrm{p}, \omega_r\right) = \int_{H^2}f_r\left(\mathrm{p}, \omega_i \rightarrow \omega_r\right)L_i\left(\mathrm{p}, \omega_i \right) \cos \theta_i \, \mathrm{d} \omega_i
 $$
 
-
-
 ![线性](assets/img-008.png)
-
-
 
 - 可逆性（Reciprocity principle）
 
@@ -231,11 +199,7 @@ $$
 f_r\left(\omega_r \rightarrow \omega_i\right) = f_r\left(\omega_i \rightarrow \omega_r\right)
 $$
 
-
-
 ![可逆性](assets/img-009.png)
-
-
 
 - 能量守恒（Energy conservation）
 
@@ -251,11 +215,7 @@ $$
 
 我们希望准确的测量出真实世界材质的 BDRF。如下图所示，我们可以通过以下的实验方式测量某一种材质的 BDRF。
 
-
-
 ![BRDF 的测量](assets/img-010.png)
-
-
 
 我们可以通过这样的装置得到各个入射方向和出射方向的 BDRF，测量的算法如下：
 

@@ -13,7 +13,6 @@ title: "哈希函数、消息认证与密钥派生"
 
 ::: definition {#def-crypto-hash title="密码学哈希函数（Cryptographic Hash Function）"}
 输出长度为 $n$ 比特的密码学哈希函数是一个确定性、可高效计算的压缩映射
-  
 
 $$
 H \colon \left\{0, 1\right\}^* \to \left\{0, 1\right\}^n,
@@ -34,14 +33,12 @@ $$ {#eq-crypto-hash}
 
 ::: proposition {#prop-crypto-birthday title="生日悖论碰撞概率估计"}
 设理想哈希函数的值域大小为 $N = 2^n$，每个新输入的摘要独立均匀落入值域。随机独立计算 $q$ 次哈希（$q \ll N$）后，至少发生一次碰撞的概率近似满足
-  
 
 $$
 P_{\mathrm{collision}} = 1 - \prod_{i=0}^{q-1} \left(1 - \frac{i}{N}\right) \approx 1 - \mathrm{e}^{-q\left(q - 1\right) / \left(2N\right)}.
 $$ {#eq-crypto-birthday}
 
   特别地，令 $P_{\mathrm{collision}} = 1/2$，可得达到 $50\%$ 碰撞概率所需的哈希计算次数约为
-  
 
 $$
 q \approx \sqrt{2 N \ln 2} \approx 1.1774 \sqrt{N} = 1.1774 \cdot 2^{n/2}.
@@ -50,7 +47,6 @@ $$ {#eq-crypto-birthday-half}
 
 ::: proof
 $q$ 次独立采样互不碰撞的概率为 $\prod_{i=0}^{q-1} \left(1 - i / N\right)$。利用指数不等式 $1 - x \approx \mathrm{e}^{-x}$（当 $x = i / N \ll 1$ 时），有
-  
 
 $$
 \prod_{i=0}^{q-1} \left(1 - \frac{i}{N}\right) \approx \exp\left(-\frac{1}{N} \sum_{i=0}^{q-1} i\right) = \mathrm{e}^{-q\left(q - 1\right) / \left(2N\right)},
@@ -64,7 +60,6 @@ $$ {numbered=false}
 现代密码学哈希函数主要采用两类域扩展结构，主流标准化算法汇总于@ref(tab-crypto-hash-algos)。
 
 **(1)** Merkle-Damg\r{a}rd（MD）迭代结构：将填充后的消息切分为定长块 $M = M_1 \parallel M_2 \parallel \cdots \parallel M_t$，从固定初始链接值 $h_0 = \mathrm{IV}$ 出发，借助抗碰撞压缩函数 $f$ 逐步迭代：
-  
 
 $$
 h_i = f\left(h_{i-1}, M_i\right) \quad \left(i = 1, \dots, t\right), \qquad H\left(M\right) = h_t.
@@ -89,11 +84,11 @@ $$ {#eq-crypto-md-construction}
 
 ### 默克尔树（Merkle Tree）
 
-默克尔树是利用抗碰撞哈希函数构建的分层认证数据结构。设有数据块 $D_1, D_2, \dots, D_N$，首先计算叶节点摘要 $h_i = H\left(`0x00` \parallel D_i\right)$，再自底向上对相邻子节点两两拼接取哈希构造内部节点（例如四叶情形下 $h_{12} = H\left(`0x01` \parallel h_1 \parallel h_2\right)$、$h_{34} = H\left(`0x01` \parallel h_3 \parallel h_4\right)$，最终汇聚为根哈希 $h_{\mathrm{root}} = H\left(`0x01` \parallel h_{12} \parallel h_{34}\right)$，结构如@ref(fig-crypto-merkle)所示）。
+默克尔树是利用抗碰撞哈希函数构建的分层认证数据结构。设有数据块 $D_1, D_2, \dots, D_N$，首先计算叶节点摘要 $h_i = H\left(\mathtt{0x00} \parallel D_i\right)$，再自底向上对相邻子节点两两拼接取哈希构造内部节点（例如四叶情形下 $h_{12} = H\left(\mathtt{0x01} \parallel h_1 \parallel h_2\right)$、$h_{34} = H\left(\mathtt{0x01} \parallel h_3 \parallel h_4\right)$，最终汇聚为根哈希 $h_{\mathrm{root}} = H\left(\mathtt{0x01} \parallel h_{12} \parallel h_{34}\right)$，结构如@ref(fig-crypto-merkle)所示）。
 
 ![四叶二叉默克尔树（Merkle Tree）的分层哈希认证结构](../assets/figures/fig-crypto-merkle.svg) {#fig-crypto-merkle caption="四叶二叉默克尔树（Merkle Tree）的分层哈希认证结构"}
 
-对于含 $N$ 个叶子的平衡二叉默克尔树，欲向仅持有可信根哈希 $h_{\mathrm{root}}$ 的验证者证明某数据块 $D_k$ 属于集合，只需提供从叶到根路径上对应的 $O\left(\log N\right)$ 个兄弟节点哈希（认证路径，Authentication Path）。实际构造必须如上对叶节点与内部节点施加不同的域分离前缀（如 $`0x00`$ 与 $`0x01`$），以防敌手将内部节点的拼接值冒充叶数据发动第二原像攻击。默克尔树广泛应用于区块链轻节点验证、证书透明度日志（Certificate Transparency）、分布式文件完整性校验及零知识证明多项式承诺。
+对于含 $N$ 个叶子的平衡二叉默克尔树，欲向仅持有可信根哈希 $h_{\mathrm{root}}$ 的验证者证明某数据块 $D_k$ 属于集合，只需提供从叶到根路径上对应的 $O\left(\log N\right)$ 个兄弟节点哈希（认证路径，Authentication Path）。实际构造必须如上对叶节点与内部节点施加不同的域分离前缀（如 $\mathtt{0x00}$ 与 $\mathtt{0x01}$），以防敌手将内部节点的拼接值冒充叶数据发动第二原像攻击。默克尔树广泛应用于区块链轻节点验证、证书透明度日志（Certificate Transparency）、分布式文件完整性校验及零知识证明多项式承诺。
 
 @ref(fig-crypto-birthday)定量刻画了生日碰撞概率随查询次数的指数式跃升以及不同哈希输出位数下的抗碰撞安全强度边界。
 
@@ -105,7 +100,6 @@ $$ {#eq-crypto-md-construction}
 
 ::: definition {#def-crypto-mac title="消息认证码（Message Authentication Code, MAC）"}
 消息认证码是一组由共享秘密密钥 $K \in \mathcal{K}$ 参数化的标签生成与验证算法：
-  
 
 $$
 T = \operatorname{MAC}_K\left(M\right), \qquad \operatorname{Verify}_K\left(M, T\right) \in \left\{0, 1\right\},
@@ -116,7 +110,7 @@ $$ {#eq-crypto-mac}
 
 由于通信双方持有相同的共享密钥 $K$，任一方均可自行伪造看似来自对方的合法认证标签，因此 MAC 虽能提供完整性与实体间真实性，却无法向独立第三方提供不可否认性（Non-repudiation）；后者必须依赖非对称数字签名。
 
-工程中最具代表性的 MAC 构造是基于哈希函数的 HMAC（Hash-based MAC）。设底层哈希函数的内部块长度为 $B$ 字节，先将密钥 $K$ 规范化为定长密钥 $K'$（过长则先哈希、不足则右侧补零），再结合固定内外层填充常数 $\mathrm{ipad}$（字节 $`0x36`$ 重复 $B$ 次）与 $\mathrm{opad}$（字节 $`0x5C`$ 重复 $B$ 次）执行嵌套哈希：
+工程中最具代表性的 MAC 构造是基于哈希函数的 HMAC（Hash-based MAC）。设底层哈希函数的内部块长度为 $B$ 字节，先将密钥 $K$ 规范化为定长密钥 $K'$（过长则先哈希、不足则右侧补零），再结合固定内外层填充常数 $\mathrm{ipad}$（字节 $\mathtt{0x36}$ 重复 $B$ 次）与 $\mathrm{opad}$（字节 $\mathtt{0x5C}$ 重复 $B$ 次）执行嵌套哈希：
 
 $$
 \operatorname{HMAC}_K\left(M\right) = H\Bigl(\left(K' \oplus \mathrm{opad}\right) \parallel H\bigl(\left(K' \oplus \mathrm{ipad}\right) \parallel M\bigr)\Bigr).
@@ -152,14 +146,12 @@ $$ {#eq-crypto-kdf}
 TLS 1.3 与 HPKE 等现代协议标准统一采用基于 HMAC 的提取–扩展密钥派生函数 HKDF（HMAC-based Extract-and-Expand KDF），分为两阶段：
 
 **(1)** 提取阶段（Extract）：利用公开随机盐值 $\mathrm{salt}$ 将原始输入密钥材料（$\mathrm{IKM}$）中分散的熵浓缩为固定长度、近似均匀的伪随机密钥（$\mathrm{PRK}$）：
-  
 
 $$
 \mathrm{PRK} = \operatorname{HMAC}\left(\mathrm{salt}, \mathrm{IKM}\right).
 $$ {#eq-crypto-hkdf-extract}
 
 **(2)** 扩展阶段（Expand）：在反馈计数模式下以 $\mathrm{PRK}$ 与上下文信息 $\mathrm{info}$ 迭代派生任意所需长度的输出密钥块（约定 $T_0$ 为空串）：
-  
 
 $$
 T_i = \operatorname{HMAC}\left(\mathrm{PRK}, T_{i-1} \parallel \mathrm{info} \parallel i\right) \qquad \left(i = 1, 2, \dots, N\right),

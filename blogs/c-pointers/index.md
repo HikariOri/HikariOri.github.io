@@ -297,8 +297,6 @@ int main(int argc, char *argv[]) {
 
 ![](assets/img-008.png)
 
-
-
 ## 指针的运算
 
 ### 指针可以加一个整数

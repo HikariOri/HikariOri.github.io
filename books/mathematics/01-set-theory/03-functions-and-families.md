@@ -13,7 +13,6 @@ title: "函数、映射与集合族"
 
 ::: definition {#def-sets-function title="函数与图像"}
 设 $A, B$ 为集合。从 $A$ 到 $B$ 的函数（Function）或映射（Mapping） $f \colon A \to B$ 是指满足如下单值全域条件的二元关系 $f \subseteq A \times B$：
-  
 
 $$
 \forall a \in A, \qquad \exists! b \in B, \qquad \left(a, b\right) \in f.
@@ -26,7 +25,7 @@ $$ {#eq-sets-function}
 
 ::: definition {#def-sets-inj-surj-bij title="单射、满射与双射"}
 设映射 $f \colon A \to B$：
-  
+
 1. 若对任意 $x_1, x_2 \in A$，由 $f\left(x_1\right) = f\left(x_2\right)$ 必推出 $x_1 = x_2$，称 $f$ 为单射（Injection）；
 2. 若对任意 $y \in B$ 均存在 $x \in A$ 使得 $f\left(x\right) = y$（即 $f\left(A\right) = B$），称 $f$ 为满射（Surjection）；
 3. 若 $f$ 既是单射又是满射，称 $f$ 为双射（Bijection）或一一对应。
@@ -38,7 +37,6 @@ $$ {#eq-sets-function}
 
 ::: proposition {#prop-sets-bijection-inverse title="双射与可逆性的等价"}
 映射 $f \colon A \to B$ 为双射当且仅当存在唯一映射 $g \colon B \to A$ 满足
-  
 
 $$
 g \circ f = \operatorname{id}_A \quad\text{且}\quad f \circ g = \operatorname{id}_B.
@@ -59,14 +57,12 @@ $$ {#eq-sets-inverse-cond}
 
 ::: definition {#def-sets-indicator title="示性函数、像与原像"}
 **(1)** 对子集 $A \subseteq U$，定义其示性函数（Indicator Function） $\mathbf{1}_{A} \colon U \to \left\{0, 1\right\}$ 为
-    
 
 $$
 \mathbf{1}_{A}\left(x\right) = \begin{cases} 1, & x \in A, \\ 0, & x \notin A. \end{cases}
 $$ {#eq-sets-indicator}
 
 **(2)** 设映射 $f \colon A \to B$。对子集 $S \subseteq A$，称 $f\left(S\right) = \left\{f\left(x\right) \mid x \in S\right\}$ 为 $S$ 的像（Image）；对子集 $T \subseteq B$，称
-    
 
 $$
 f^{-1}\left(T\right) = \left\{x \in A \mid f\left(x\right) \in T\right\}
@@ -85,12 +81,10 @@ $$ {#eq-sets-indicator-ops}
 
 ::: proposition {#prop-sets-image-preimage title="像与原像的运算保持性质"}
 设映射 $f \colon A \to B$，$\left\{S_i\right\}_{i \in I}$ 为 $A$ 的子集族，$\left\{T_j\right\}_{j \in J}$ 为 $B$ 的子集族，$T \subseteq B$，则：
-  
 
 **(1)** $f\left(\bigcup_{i \in I} S_i\right) = \bigcup_{i \in I} f\left(S_i\right)$，且 $f\left(\bigcap_{i \in I} S_i\right) \subseteq \bigcap_{i \in I} f\left(S_i\right)$（当 $f$ 为单射时等号恒成立）；
 
 **(2)** 原像算子完整保持并、交与补运算：
-    
 
 $$
 f^{-1}\left(\bigcup_{j \in J} T_j\right) = \bigcup_{j \in J} f^{-1}\left(T_j\right), \quad f^{-1}\left(\bigcap_{j \in J} T_j\right) = \bigcap_{j \in J} f^{-1}\left(T_j\right), \quad f^{-1}\left(T^c\right) = \left(f^{-1}\left(T\right)\right)^c.
@@ -101,7 +95,6 @@ $$ {#eq-sets-preimage-ops}
 (1) 若 $y \in f\left(\bigcup_i S_i\right)$，则存在 $x \in \bigcup_i S_i$ 使 $f\left(x\right) = y$，即存在 $i_0 \in I$ 使 $x \in S_{i_0}$，故 $y = f\left(x\right) \in f\left(S_{i_0}\right) \subseteq \bigcup_i f\left(S_i\right)$；反之亦然。对于交集，任取 $y \in f\left(\bigcap_i S_i\right)$，存在 $x \in \bigcap_i S_i$ 使 $f\left(x\right) = y$，于是对每个 $i \in I$ 均有 $y = f\left(x\right) \in f\left(S_i\right)$，故 $y \in \bigcap_i f\left(S_i\right)$。当 $f$ 为单射且 $y \in \bigcap_i f\left(S_i\right)$ 时，对每个 $i$ 存在 $x_i \in S_i$ 使 $f\left(x_i\right) = y$，由单射性所有 $x_i$ 必为同一元素 $x$，故 $x \in \bigcap_i S_i$ 且 $y = f\left(x\right) \in f\left(\bigcap_i S_i\right)$。
 
   (2) 对任意 $x \in A$，由原像定义直接等价转换：
-  
 
 $$
 x \in f^{-1}\left(\bigcup_{j \in J} T_j\right) \iff f\left(x\right) \in \bigcup_{j \in J} T_j \iff \exists j \in J,\, f\left(x\right) \in T_j \iff x \in \bigcup_{j \in J} f^{-1}\left(T_j\right).
@@ -116,7 +109,6 @@ $$ {numbered=false}
 
 ::: definition {#def-sets-function-space title="函数空间、限制与纤维"}
 **(1)** 从 $A$ 到 $B$ 的全体映射构成的集合称为函数空间（Function Space），记作
-    
 
 $$
 B^A = \left\{f \mid f \colon A \to B\right\}.
@@ -137,7 +129,6 @@ $$ {#eq-sets-function-space}
 
 ::: definition {#def-sets-indexed-family title="指标化集合族与任意并交"}
 设 $I$ 为非空集合（称为指标集）。从 $I$ 到某集合族的映射 $i \mapsto A_i$ 称为指标化集合族（Indexed Family），记作 $\left\{A_i\right\}_{i \in I}$。定义其任意并与任意交分别为
-  
 
 $$
 \bigcup_{i \in I} A_i = \left\{x \mid \exists i \in I,\, x \in A_i\right\}, \qquad \bigcap_{i \in I} A_i = \left\{x \mid \forall i \in I,\, x \in A_i\right\}.
@@ -148,10 +139,8 @@ $$ {#eq-sets-arbitrary-union-inter}
 
 ::: definition {#def-sets-inf-prod-disjoint title="无限笛卡尔积与不交并"}
 给定指标集合族 $\left\{A_i\right\}_{i \in I}$：
-  
 
 **(1)** 其笛卡尔积定义为所有从指标集出发且在每个坐标落入对应成员的映射全体：
-    
 
 $$
 \prod_{i \in I} A_i = \left\{f \colon I \to \bigcup_{i \in I} A_i \mid \forall i \in I,\, f\left(i\right) \in A_i\right\}.
@@ -160,7 +149,6 @@ $$ {#eq-sets-inf-cartesian}
     当所有 $A_i$ 均等于同一集合 $B$ 时，上式即退化为函数空间 $B^I$（如实数序列空间 $\RR^\NN$ 与二进制序列空间 $\left\{0, 1\right\}^\NN$）。
 
 **(2)** 其不交并（Disjoint Union）通过附加指标标签区分不同来源的同名元素：
-    
 
 $$
 \bigsqcup_{i \in I} A_i = \left\{\left(i, x\right) \mid i \in I \land x \in A_i\right\}.
@@ -177,7 +165,6 @@ $$ {#eq-sets-disjoint-union}
 **(1)** 若 $A_1 \subseteq A_2 \subseteq \dots$，称 $\left\{A_n\right\}$ 为递增序列，记 $A_n \uparrow A$，其中 $A \coloneqq \bigcup_{n=1}^\infty A_n$；若 $A_1 \supseteq A_2 \supseteq \dots$，称其为递减序列，记 $A_n \downarrow A$，其中 $A \coloneqq \bigcap_{n=1}^\infty A_n$。
 
 **(2)** 对任意集合序列 $\left\{A_n\right\}_{n=1}^\infty$，定义其上极限（Limit Superior）与下极限（Limit Inferior）分别为
-    
 
 $$
 \limsup_{n \to \infty} A_n = \bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k, \qquad \liminf_{n \to \infty} A_n = \bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k.
@@ -190,7 +177,7 @@ $$ {#eq-sets-limsup-liminf}
 
 ::: proposition {#prop-sets-limsup-props title="集合上下极限的基本性质"}
 对任意全集 $U$ 中的集合序列 $\left\{A_n\right\}_{n=1}^\infty$，成立：
-  
+
 1. $\liminf_{n \to \infty} A_n \subseteq \limsup_{n \to \infty} A_n$；
 2. 对偶关系 $\left(\limsup_{n \to \infty} A_n\right)^c = \liminf_{n \to \infty} A_n^c$，$\left(\liminf_{n \to \infty} A_n\right)^c = \limsup_{n \to \infty} A_n^c$；
 3. 示性函数刻画：$\mathbf{1}_{\limsup A_n} = \limsup_{n \to \infty} \mathbf{1}_{A_n}$，$\mathbf{1}_{\liminf A_n} = \liminf_{n \to \infty} \mathbf{1}_{A_n}$。
@@ -200,7 +187,6 @@ $$ {#eq-sets-limsup-liminf}
 (1) 若 $x \in \liminf A_n$，则存在 $N$ 使对一切 $k \geq N$ 有 $x \in A_k$。于是对任意 $n \geq 1$，取 $k = \max\left(n, N\right)$ 均有 $x \in A_k$，故 $x \in \bigcup_{k \geq n} A_k$，进而 $x \in \limsup A_n$。
 
   (2) 反复应用无限德摩根定律 @ref(eq-sets-demorgan-family)：
-  
 
 $$
 \left(\limsup_{n \to \infty} A_n\right)^c

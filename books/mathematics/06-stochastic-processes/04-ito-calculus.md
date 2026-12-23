@@ -54,13 +54,10 @@ $$ {#eq-sp-ito-elem-def}
 
 ::: theorem {#thm-sp-ito-integral title="Ito 等距与随机积分的鞅性质"}
 对任意 $H \in \mathcal{L}^2\left(\left[0, T\right] \times \Omega\right)$，Itô 积分 $I\left(H\right) = \int_0^T H_t \dif W_t$ 在 $L^2\left(\Omega, \mathcal{F}_T, \PP\right)$ 中良定义，且满足：
-  
 
 **(1)** 线性性与零期望性：对常数 $a, b \in \RR$ 与 $H, K \in \mathcal{L}^2$ 有 $I\left(a H + b K\right) = a I\left(H\right) + b I\left(K\right)$，且 $\mathbb{E}\left[\int_0^T H_t \dif W_t\right] = 0$；
 
 **(2)** Itô 等距（Itô Isometry）：随机积分的二阶矩等于被积函数平方时间积分的期望：
-    
-      
 
 $$
 \mathbb{E}\left[\left(\int_0^T H_t \dif W_t\right)^2\right] = \mathbb{E}\left[\int_0^T H_t^2 \dif t\right];
@@ -71,42 +68,36 @@ $$ {#eq-sp-ito-isometry}
 
 ::: proof
 首先对初等适应过程 $H$（形如 @ref(eq-sp-elementary-proc)）验证零期望与 Itô 等距。记 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$ 与 $\Delta t_i = t_{i + 1} - t_i$。因 $\xi_i$ 为 $\mathcal{F}_{t_i}$-可测而 $\Delta W_i$ 独立于 $\mathcal{F}_{t_i}$ 且零均值，有
-  
 
 $$
 \mathbb{E}\left[\xi_i \Delta W_i\right] = \mathbb{E}\left[\xi_i\,\mathbb{E}\left[\Delta W_i \mid \mathcal{F}_{t_i}\right]\right] = 0,
 $$ {numbered=false}
 
   求和即得 $\mathbb{E}\left[I\left(H\right)\right] = 0$。现展开平方期望：
-  
 
 $$
 \mathbb{E}\left[I\left(H\right)^2\right] = \sum_{i = 0}^{n - 1} \mathbb{E}\left[\xi_i^2 \left(\Delta W_i\right)^2\right] + 2 \sum_{0 \leq i < j \leq n - 1} \mathbb{E}\left[\xi_i \xi_j \Delta W_i \Delta W_j\right].
 $$ {numbered=false}
 
   对于对角项，利用 $\xi_i^2$ 为 $\mathcal{F}_{t_i}$-可测与 $\mathbb{E}\left[\left(\Delta W_i\right)^2 \mid \mathcal{F}_{t_i}\right] = \Delta t_i$，得
-  
 
 $$
 \mathbb{E}\left[\xi_i^2 \left(\Delta W_i\right)^2\right] = \mathbb{E}\left[\xi_i^2\,\mathbb{E}\left[\left(\Delta W_i\right)^2 \mid \mathcal{F}_{t_i}\right]\right] = \mathbb{E}\left[\xi_i^2 \Delta t_i\right].
 $$ {numbered=false}
 
   对于非对角交叉项（$i < j$），注意到 $\xi_i, \xi_j$ 及 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$（因 $t_{i + 1} \leq t_j$）全部为 $\mathcal{F}_{t_j}$-可测，而 $\Delta W_j$ 独立于 $\mathcal{F}_{t_j}$ 且均值为零，故由塔式性质
-  
 
 $$
 \mathbb{E}\left[\xi_i \xi_j \Delta W_i \Delta W_j\right] = \mathbb{E}\left[\xi_i \xi_j \Delta W_i\,\mathbb{E}\left[\Delta W_j \mid \mathcal{F}_{t_j}\right]\right] = 0.
 $$ {numbered=false}
 
   将所有项合并，立得初等过程的 Itô 等距：
-  
 
 $$
 \mathbb{E}\left[I\left(H\right)^2\right] = \sum_{i = 0}^{n - 1} \mathbb{E}\left[\xi_i^2 \left(t_{i + 1} - t_i\right)\right] = \mathbb{E}\left[\int_0^T H_t^2 \dif t\right].
 $$ {numbered=false}
 
   其次，由测度论逼近定理（参见[@oksendal-sde; @karatzas-shreve]），初等适应过程全体在希尔伯特空间 $\mathcal{L}^2\left(\left[0, T\right] \times \Omega\right)$ 中稠密。对任意 $H \in \mathcal{L}^2$，选取初等适应过程列 $\left(H^{(k)}\right)$ 满足 $\left\lVert H^{(k)} - H \right\rVert_{\mathcal{L}^2} \to 0$。由已证的线性性与等距关系，
-  
 
 $$
 \mathbb{E}\left[\left(I\left(H^{(k)}\right) - I\left(H^{(m)}\right)\right)^2\right] = \left\lVert H^{(k)} - H^{(m)} \right\rVert_{\mathcal{L}^2}^2 \to 0 \qquad \left(k, m \to \infty\right).
@@ -123,7 +114,6 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-ito-process title="Ito 过程"}
 形如
-  
 
 $$
 X_t = X_0 + \int_0^t \mu_s \dif s + \int_0^t \sigma_s \dif W_s, \qquad 0 \leq t \leq T,
@@ -136,21 +126,17 @@ Itô 公式（Itô's Formula / Itô's Lemma）是随机微积分的“链式法�
 
 ::: theorem {#thm-sp-ito title="一维 Ito 公式"}
 设 $X_t$ 为 Itô 过程 @ref(eq-sp-ito-process)，函数 $f\left(t, x\right) \in C^{1, 2}\left(\left[0, T\right] \times \RR\right)$（对 $t$ 一阶连续可微、对 $x$ 二阶连续可微）。则 $f\left(t, X_t\right)$ 仍为 Itô 过程，且对一切 $t \in \left[0, T\right]$ 几乎必然满足积分形式
-  
 
 $$
 f\left(t, X_t\right) = f\left(0, X_0\right) + \int_0^t \left(\frac{\partial f}{\partial s} + \mu_s \frac{\partial f}{\partial x} + \frac{1}{2}\sigma_s^2 \frac{\partial^{2} f}{\partial x^{2}}\right)\left(s, X_s\right)\dif s + \int_0^t \sigma_s \frac{\partial f}{\partial x}\left(s, X_s\right)\dif W_s,
 $$ {numbered=false}
 
   其随机微分形式记作：
-  
-    
 
 $$
 \mathrm{d}f\left(t, X_t\right) = \left(\frac{\partial f}{\partial t} + \mu_t \frac{\partial f}{\partial x} + \frac{1}{2}\sigma_t^2 \frac{\partial^{2} f}{\partial x^{2}}\right)\dif t + \sigma_t \frac{\partial f}{\partial x}\dif W_t.
 $$ {#eq-sp-ito-lemma}
 
-  
   利用二次变差 $\mathrm{d}\left[X\right]_t = \sigma_t^2 \dif t$，上式亦可紧凑写作 $\mathrm{d}f\left(t, X_t\right) = f_t \dif t + f_x \dif X_t + \tfrac{1}{2} f_{xx} \dif \left[X\right]_t$。
 :::
 
@@ -158,7 +144,6 @@ $$ {#eq-sp-ito-lemma}
 通过引入停时序列 $\tau_R = \inf\left\{s \geq 0 \mid \left\lvert X_s \right\rvert \geq R \text{ 或 } \int_0^s \left(\left\lvert \mu_u \right\rvert + \sigma_u^2\right)\dif u \geq R\right\} \wedge T$ 作局部化，可以将一般情形归约到 $f, f_t, f_x, f_{xx}$ 一致有界且一致连续，同时 $\mu_s, \sigma_s$ 亦一致有界的情形（为清晰呈现核心分析机制，下面设 $\mu_s, \sigma_s$ 为有界连续适应过程，一般渐进可测情形再由标准 $\mathcal{L}^2$ 稠密逼近完成，参见[@karatzas-shreve; @oksendal-sde]）。
 
   固定 $t \in \left(0, T\right]$，取 $\left[0, t\right]$ 的一列细化划分 $\Pi = \left\{0 = t_0 < t_1 < \dots < t_n = t\right\}$，令网格直径 $\left\lvert \Pi \right\rvert \to 0$。记 $\Delta t_i = t_{i + 1} - t_i$，$\Delta X_i = X_{t_{i + 1}} - X_{t_i}$ 与 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$。将总增量作伸缩和分解，并对每一子区间施用关于时间一阶、关于空间二阶的泰勒中值公式（@ref(thm-calc-taylor)）：
-  
 
 $$
 \begin{aligned}
@@ -171,12 +156,10 @@ f\left(t, X_t\right) - f\left(0, X_0\right)
 $$ {numbered=false}
 
   其中 $\xi_i \in \left(t_i, t_{i + 1}\right)$，而 $\eta_i$ 介于 $X_{t_i}$ 与 $X_{t_{i + 1}}$ 之间。逐项考察 $\left\lvert \Pi \right\rvert \to 0$ 时的极限：
-  
 
 **(1)** 时间一阶项 $I_1$：因 $f_t$ 与 $X_s$ 均连续，随着 $\left\lvert \Pi \right\rvert \to 0$，黎曼和 $I_1$ 几乎必然收敛于 $\int_0^t f_t\left(s, X_s\right)\dif s$。
 
 **(2)** 空间一阶项 $I_2$：将 $\Delta X_i = \int_{t_i}^{t_{i + 1}} \mu_s \dif s + \int_{t_i}^{t_{i + 1}} \sigma_s \dif W_s$ 代入，拆分为漂移和与随机积分和：
-    
 
 $$
 I_2 = \sum_{i = 0}^{n - 1} \int_{t_i}^{t_{i + 1}} f_x\left(t_i, X_{t_i}\right)\mu_s \dif s + \sum_{i = 0}^{n - 1} \int_{t_i}^{t_{i + 1}} f_x\left(t_i, X_{t_i}\right)\sigma_s \dif W_s.
@@ -185,28 +168,24 @@ $$ {numbered=false}
     第一项几乎必然收敛于 $\int_0^t f_x\left(s, X_s\right)\mu_s \dif s$；对第二项应用 Itô 等距 @ref(eq-sp-ito-isometry)，因被积函数 $f_x\left(t_i, X_{t_i}\right)\sigma_s \to f_x\left(s, X_s\right)\sigma_s$ 在 $\mathcal{L}^2$ 中收敛（控制收敛定理），该项在 $L^2$ 中收敛于 $\int_0^t f_x\left(s, X_s\right)\sigma_s \dif W_s$。
 
 **(3)** 空间二阶项 $I_3$：先将中值点 $\eta_i$ 替换为左端点 $X_{t_i}$，差值绝对值受限于
-    
 
 $$
 \frac{1}{2} \max_{0 \leq i < n} \left\lvert f_{xx}\left(t_i, \eta_i\right) - f_{xx}\left(t_i, X_{t_i}\right) \right\rvert \cdot \sum_{i = 0}^{n - 1} \left(\Delta X_i\right)^2.
 $$ {numbered=false}
 
     由 $X$ 路径的连续性与 $f_{xx}$ 的一致连续性，前面最大偏差因子几乎必然趋于 $0$，而后面 $\sum_i \left(\Delta X_i\right)^2$ 依概率有界，故替换误差依概率趋于 $0$。再将 $\Delta X_i = A_i + B_i$（其中 $A_i = \int_{t_i}^{t_{i + 1}} \mu_s \dif s$，$B_i = \int_{t_i}^{t_{i + 1}} \sigma_s \dif W_s$）平方展开：
-    
 
 $$
 \left(\Delta X_i\right)^2 = A_i^2 + 2 A_i B_i + B_i^2.
 $$ {numbered=false}
 
     因 $\mu$ 有界，有 $\left\lvert A_i \right\rvert \leq M \Delta t_i$，于是 $\sum_i A_i^2 \leq M^2 \left\lvert \Pi \right\rvert\, t \to 0$，且由柯西–施瓦茨不等式 $\sum_i \left\lvert A_i B_i \right\rvert \leq M \left\lvert \Pi \right\rvert \sum_i \left\lvert B_i \right\rvert \to 0$（依概率，因为 $\max_i \left\lvert B_i \right\rvert \to 0$ 而 $\sum_i \left\lvert A_i \right\rvert \leq M t$）。最后处理主导项 $\frac{1}{2}\sum_i f_{xx}\left(t_i, X_{t_i}\right) B_i^2$：记 $c_i = f_{xx}\left(t_i, X_{t_i}\right)$（为有界 $\mathcal{F}_{t_i}$-可测变量），考察其与 $\frac{1}{2}\sum_i c_i \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s$ 的差：
-    
 
 $$
 R_\Pi = \sum_{i = 0}^{n - 1} c_i \left(B_i^2 - \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s\right).
 $$ {numbered=false}
 
     记 $\zeta_i = B_i^2 - \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s$。由 Itô 积分的鞅性质与条件 Itô 等距知 $\mathbb{E}\left[\zeta_i \mid \mathcal{F}_{t_i}\right] = 0$，故不同子区间的项两两正交，交叉项期望为零！于是
-    
 
 $$
 \mathbb{E}\left[R_\Pi^2\right] = \sum_{i = 0}^{n - 1} \mathbb{E}\left[c_i^2 \zeta_i^2\right] \leq \left\lVert f_{xx} \right\rVert_\infty^2 \sum_{i = 0}^{n - 1} \mathbb{E}\left[\zeta_i^2\right].
@@ -221,14 +200,12 @@ $$ {numbered=false}
 
 ::: example {#ex-sp-ito-w2 title="计算 int W dW"}
 对 $X_t = W_t$（$\mu_t = 0, \sigma_t = 1$）与 $f\left(x\right) = x^2$（$f'\left(x\right) = 2x, f''\left(x\right) = 2$），直接应用@ref(thm-sp-ito) 得
-  
 
 $$
 \mathrm{d}\left(W_t^2\right) = 2 W_t \dif W_t + \frac{1}{2}\left(2\right)\dif t = 2 W_t \dif W_t + \mathrm{d}t.
 $$ {numbered=false}
 
   在 $\left[0, T\right]$ 上积分并整理，立即得到随机微积分最著名的基本积分公式：
-  
 
 $$
 \int_0^T W_t \dif W_t = \frac{1}{2}\left(W_T^2 - T\right).
@@ -239,7 +216,6 @@ $$ {#eq-sp-int-w-dw}
 
 ::: example {#ex-sp-ito-gbm title="几何布朗运动解析解的严格推导"}
 考虑 GBM 方程 $\mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t$（$S_0 > 0$）。在 $S > 0$ 处取 $f\left(S\right) = \ln S$，则 $f'\left(S\right) = 1 / S$，$f''\left(S\right) = -1 / S^2$。由@ref(thm-sp-ito)，
-  
 
 $$
 \mathrm{d}\left(\ln S_t\right) = \left(\mu S_t \cdot \frac{1}{S_t} + \frac{1}{2}\sigma^2 S_t^2 \cdot \left(-\frac{1}{S_t^2}\right)\right)\dif t + \sigma S_t \cdot \frac{1}{S_t}\dif W_t = \left(\mu - \frac{1}{2}\sigma^2\right)\dif t + \sigma \dif W_t.
@@ -252,14 +228,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-sp-ito-multidim title="多维 Ito 公式"}
 设 $\mathbf{W}_t = \left(W_t^1, \dots, W_t^m\right)^{\mathsf{T}}$ 为 $m$ 维标准布朗运动（各分量相互独立），$n$ 维 Itô 过程 $\mathbf{X}_t \in \RR^n$ 满足
-  
 
 $$
 \mathrm{d}\mathbf{X}_t = \mathbf{b}_t \dif t + \boldsymbol{\Sigma}_t \dif \mathbf{W}_t,
 $$ {numbered=false}
 
   其中漂移向量 $\mathbf{b}_t \in \RR^n$，扩散矩阵 $\boldsymbol{\Sigma}_t \in \RR^{n \times m}$，记瞬时扩散协方差矩阵 $\mathbf{A}_t = \boldsymbol{\Sigma}_t \boldsymbol{\Sigma}_t^{\mathsf{T}} = \left(a_{ij}\left(t\right)\right)_{n \times n}$。对任意 $f\left(t, \mathbf{x}\right) \in C^{1, 2}\left(\left[0, T\right] \times \RR^n\right)$，有
-  
 
 $$
 \mathrm{d}f\left(t, \mathbf{X}_t\right) = \left(\frac{\partial f}{\partial t} + \nabla f^{\mathsf{T}} \mathbf{b}_t + \frac{1}{2}\tr\left(\mathbf{A}_t \nabla^2 f\right)\right)\dif t + \nabla f^{\mathsf{T}} \boldsymbol{\Sigma}_t \dif \mathbf{W}_t,
@@ -276,7 +250,6 @@ $$ {#eq-sp-ito-multidim}
 
 ::: proposition {#prop-sp-ito-ibp title="随机分部积分（Itô 乘积法则）"}
 设 $X_t, Y_t$ 为两个由同一滤过下布朗运动驱动的连续 Itô 过程（或一般连续半鞅），则乘积 $X_t Y_t$ 满足
-  
 
 $$
 \mathrm{d}\left(X_t Y_t\right) = X_t \dif Y_t + Y_t \dif X_t + \mathrm{d}\left[X, Y\right]_t,
@@ -287,7 +260,6 @@ $$ {#eq-sp-ito-ibp}
 
 ::: proof
 记 $\mathrm{d}X_t = \mu_t^X \dif t + \left(\boldsymbol{\sigma}_t^X\right)^{\mathsf{T}} \dif \mathbf{W}_t$ 与 $\mathrm{d}Y_t = \mu_t^Y \dif t + \left(\boldsymbol{\sigma}_t^Y\right)^{\mathsf{T}} \dif \mathbf{W}_t$。对 $f\left(x, y\right) = x y$，其偏导数为 $f_x = y$，$f_y = x$，$f_{xx} = f_{yy} = 0$，$f_{xy} = f_{yx} = 1$。代入多维 Itô 公@ref(eq-sp-ito-multidim)，得
-  
 
 $$
 \begin{aligned}

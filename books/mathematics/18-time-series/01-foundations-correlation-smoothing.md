@@ -11,7 +11,6 @@ title: "时间序列基础、相关性分析与平滑差分"
 
 ::: definition {#def-ts-decomposition title="时间序列与结构分解"}
 设 $T$ 为时间索引集，随机变量族 $\left\{X_t\right\}_{t \in T}$ 称为时间序列（离散情形记作 $X_1, X_2, \dots, X_n$）。经典分解将其拆分为长期趋势 $T_t$、固定周期季节项 $S_t$（满足 $S_{t+m} = S_t$）、非固定周期循环项 $C_t$ 与随机残差 $R_t$：
-  
 
 $$
 X_t = T_t + S_t + C_t + R_t \quad \text{（加法模型）}, \qquad
@@ -27,7 +26,6 @@ $$ {numbered=false}
 
 ::: definition {#def-ts-stationarity title="严格平稳与弱平稳"}
 若对任意时刻 $t_1, \dots, t_n$ 与任意平移 $h$，有限维联合分布满足 $\left(X_{t_1}, \dots, X_{t_n}\right) \stackrel{\mathrm{d}}{=} \left(X_{t_1+h}, \dots, X_{t_n+h}\right)$，则称 $\left\{X_t\right\}$ 为严格平稳过程。若过程二阶矩有限且满足
-  
 
 $$
 \mathbb{E}\left[X_t\right] = \mu, \qquad \operatorname{Var}\left(X_t\right) = \sigma^2 < \infty, \qquad \operatorname{Cov}\left(X_t, X_{t+k}\right) = \gamma\left(k\right),
@@ -40,7 +38,6 @@ $$ {#eq-ts-weak-stat}
 
 ::: definition {#def-ts-wn-rw title="白噪声与随机游走"}
 满足 $\mathbb{E}\left[\varepsilon_t\right] = 0$、$\operatorname{Var}\left(\varepsilon_t\right) = \sigma^2$ 且对一切 $t \neq s$ 有 $\operatorname{Cov}\left(\varepsilon_t, \varepsilon_s\right) = 0$ 的序列称为白噪声，记作 $\varepsilon_t \sim \mathrm{WN}\left(0, \sigma^2\right)$；若进一步 $\varepsilon_t \iid \mathcal{N}\left(0, \sigma^2\right)$，则称为高斯白噪声。由白噪声逐期累加生成的非平稳过程
-  
 
 $$
 X_t = X_{t-1} + \mu + \varepsilon_t = X_0 + t\mu + \sum_{i = 1}^{t} \varepsilon_i
@@ -75,7 +72,6 @@ $$ {#eq-ts-acf}
 
 ::: proposition {#prop-ts-ljung-box title="Ljung–Box 白噪声联合检验"}
 为联合检验原假设 $H_0 \colon \rho\left(1\right) = \rho\left(2\right) = \dots = \rho\left(m\right) = 0$，构造统计量
-  
 
 $$
 Q_{\mathrm{LB}} = n\left(n + 2\right) \sum_{k = 1}^{m} \frac{\hat{\rho}\left(k\right)^2}{n - k}.

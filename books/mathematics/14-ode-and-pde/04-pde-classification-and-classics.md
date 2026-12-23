@@ -45,8 +45,6 @@ $$ {#eq-de-2nd-pde-general}
 
 其中系数可为 $\left(x, y\right)$ 的函数，且最高阶系数 $A, B, C$ 不全为零。类比解析几何中二次曲线的分类，依据主部判别式
 
-  
-
 $$
 \mathcal{D} \coloneqq B^2 - A C
 $$ {#eq-de-pde-disc}
@@ -80,8 +78,6 @@ a\left(x, t, u\right) u_t + b\left(x, t, u\right) u_x = c\left(x, t, u\right).
 $$ {numbered=false}
 
 引入曲线参数 $s$，构造特征常微分方程组（Characteristic ODE System）：
-
-  
 
 $$
 \frac{\mathrm{d} t}{\mathrm{d} s} = a\left(x, t, u\right), \qquad \frac{\mathrm{d} x}{\mathrm{d} s} = b\left(x, t, u\right), \qquad \frac{\mathrm{d} u}{\mathrm{d} s} = c\left(x, t, u\right).
@@ -119,8 +115,6 @@ $$ {#eq-de-conservation-law}
 
 对无黏 Burgers 方程，通量函数为 $f\left(u\right) = \frac{1}{2} u^2$。在包含移动间断曲线 $x = \sigma\left(t\right)$ 的控制体积上应用积分守恒律，导出间断传播速度 $s = \dot{\sigma}\left(t\right)$ 必须满足朗金–于戈尼奥跳跃条件（Rankine–Hugoniot Condition）：
 
-  
-
 $$
 s = \frac{f\left(u_R\right) - f\left(u_L\right)}{u_R - u_L},
 $$ {#eq-de-rh-cond}
@@ -149,10 +143,8 @@ $$ {#eq-de-cole-hopf}
 
 ::: theorem {#thm-de-harmonic-props title="调和函数的平均值性质与最大值原理"}
 设 $\Omega \subset \RR^n$ 为有界连通开区域，$u \in C^2\left(\Omega\right) \cap C\left(\overline{\Omega}\right)$ 在 $\Omega$ 内调和（$\Delta u = 0$）。
-  
 
 **(1)** 平均值性质（Mean Value Property）：对任意闭球 $\overline{B}_r\left(\mathbf{x}_0\right) \subset \Omega$，球心函数值等于球面平均值（亦等于球体平均值）：
-    
 
 $$
 u\left(\mathbf{x}_0\right) = \frac{1}{\left\lvert \partial B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{\partial B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif S\left(\mathbf{y}\right) = \frac{1}{\left\lvert B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif\mathbf{y}.
@@ -172,8 +164,6 @@ $$ {numbered=false}
 ### 热传导方程与扩散机制
 
 抛物型方程的核心原型是热传导方程（Heat Equation）
-
-  
 
 $$
 u_t = \alpha\Delta u \qquad \left(\alpha > 0\right).
@@ -195,15 +185,11 @@ $$ {#eq-de-heat-kernel}
 
 双曲型方程的典范是波动方程（Wave Equation）
 
-  
-
 $$
 u_{tt} = c^2 \Delta u \qquad \left(c > 0\right),
 $$ {#eq-de-wave-eq}
 
 其中 $c$ 为波速（例如张力为 $T$、线密度为 $\rho_l$ 的理想弦波速 $c = \sqrt{T / \rho_l}$）。对一维全空间波动方程 $u_{tt} = c^2 u_{xx}$，引入特征坐标 $\xi = x - c t,\; \eta = x + c t$ 将方程化为 $u_{\xi\eta} = 0$，立即得到左右行波叠加通解 $u\left(x, t\right) = F\left(x - c t\right) + G\left(x + c t\right)$。结合初值条件 $u\left(x, 0\right) = f\left(x\right)$ 与 $u_t\left(x, 0\right) = g\left(x\right)$，导出著名的达朗贝尔公式（d'Alembert's Formula）：
-
-  
 
 $$
 u\left(x, t\right) = \frac{f\left(x - c t\right) + f\left(x + c t\right)}{2} + \frac{1}{2c}\int_{x - c t}^{x + c t} g\left(s\right)\dif s.
@@ -233,7 +219,6 @@ $$ {numbered=false}
 **(1)** 平流扩散与反应扩散方程：平流扩散方程 $u_t + \mathbf{v}\cdot\nabla u = D\Delta u$ 联合描述输运与分子扩散（用于污染物弥散）；反应扩散方程 $u_t = D\Delta u + f\left(u\right)$ 耦合扩散与局部化学/生态反应，其中 Fisher–KPP 方程 $u_t = D u_{xx} + r u\left(1 - u\right)$ 刻画行波入侵，而多组分耦合反应扩散系统在扩散系数差异触发的图灵不稳定性（Turing Instability）下能自发形成条纹、斑点等空间自组织斑图。
 
 **(2)** Navier–Stokes 方程组与雷诺数：描述不可压缩常黏度牛顿流体速度场 $\mathbf{v}$ 与压强 $p$ 的动量守恒与不可压缩约束写作
-  
 
 $$
 \rho\left(\frac{\partial \mathbf{v}}{\partial t} + \left(\mathbf{v}\cdot\nabla\right)\mathbf{v}\right) = -\nabla p + \mu\Delta\mathbf{v} + \mathbf{f}, \qquad \nabla\cdot\mathbf{v} = 0.
@@ -246,7 +231,6 @@ $$ {#eq-de-navier-stokes}
 **(4)** 麦克斯韦方程组（Maxwell's Equations）：真空中电场 $\mathbf{E}$ 与磁场 $\mathbf{B}$ 满足耦合一阶偏微分方程组 $\nabla\cdot\mathbf{E} = \rho / \varepsilon_0$、$\nabla\cdot\mathbf{B} = 0$、$\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ 与 $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\partial_t\mathbf{E}$。在无源区域消元立得电磁波方程 $\mathbf{E}_{tt} = c^2\Delta\mathbf{E}$ 及光速关系 $c = 1 / \sqrt{\mu_0\varepsilon_0}$。
 
 **(5)** 哈密顿–雅可比（HJ）与 HJB 方程：经典力学与几何光学中的一阶完全非线性偏微分方程写作 $S_t + H\left(\mathbf{x}, \nabla S, t\right) = 0$（如 $S_t + \frac{1}{2m}\left\lVert \nabla S \right\rVert^2 + V\left(\mathbf{x}\right) = 0$）。在连续时间最优控制 $\dot{\mathbf{x}} = \mathbf{f}\left(t, \mathbf{x}, \mathbf{a}\right)$ 中，最小代价价值函数 $V\left(t, \mathbf{x}\right) = \inf_{\mathbf{a}}\bigl[\int_t^T \ell\left(s, \mathbf{x}_s, \mathbf{a}_s\right)\dif s + g\left(\mathbf{x}_T\right)\bigr]$ 满足动态规划的哈密顿–雅可比–贝尔曼（HJB）方程：
-  
 
 $$
 V_t + \inf_{\mathbf{a}}\Bigl\{\ell\left(t, \mathbf{x}, \mathbf{a}\right) + \nabla V\cdot\mathbf{f}\left(t, \mathbf{x}, \mathbf{a}\right)\Bigr\} = 0, \qquad V\left(T, \mathbf{x}\right) = g\left(\mathbf{x}\right).

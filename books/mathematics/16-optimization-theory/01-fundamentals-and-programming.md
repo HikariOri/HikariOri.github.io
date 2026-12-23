@@ -9,8 +9,6 @@ title: "优化基础与数学规划分类"
 
 贯穿本部分始终的核心方法论可以概括为四个递进环节：
 
-  
-
 $$
 \text{数学建模（Modeling）} \longrightarrow \text{最优性条件（Optimality）} \longrightarrow \text{求解算法（Algorithm）} \longrightarrow \text{收敛理论（Convergence）}.
 $$ {numbered=false}
@@ -25,7 +23,6 @@ $$ {numbered=false}
 
 ::: definition {#def-opt-general-problem title="一般约束优化问题与可行域"}
 设 $\mathbf{x} = \left(x_1, x_2, \dots, x_n\right)^{\mathsf{T}} \in \RR^n$ 为决策变量（Decision Variable），标量函数 $f \colon \RR^n \to \RR$ 为目标函数（Objective Function），$g_i \colon \RR^n \to \RR$（$i = 1, \dots, m$）为不等式约束函数，$h_j \colon \RR^n \to \RR$（$j = 1, \dots, p$）为等式约束函数。标准最小化优化问题记作
-  
 
 $$
 \begin{aligned}
@@ -36,7 +33,6 @@ $$
 $$ {#eq-opt-general-form}
 
   其中“$\text{s.t.}$”表示“受限于（subject to）”。满足全部约束条件的点集称为可行域（Feasible Set）：
-  
 
 $$
 \mathcal{F} \coloneqq \left\{\mathbf{x} \in \RR^n \mid g_i\left(\mathbf{x}\right) \leq 0\;\left(i = 1, \dots, m\right),\; h_j\left(\mathbf{x}\right) = 0\;\left(j = 1, \dots, p\right)\right\}.
@@ -87,7 +83,7 @@ $$ {numbered=false}
 
 ::: definition {#def-opt-local-global title="全局最优解与局部最优解"}
 设 $\mathbf{x}^* \in \mathcal{F}$ 为优化问题 @ref(eq-opt-general-form)的可行点：
-  
+
 1. 若对任意 $\mathbf{x} \in \mathcal{F}$ 均有 $f\left(\mathbf{x}^*\right) \leq f\left(\mathbf{x}\right)$，则称 $\mathbf{x}^*$ 为全局最优解（Global Optimum / Global Minimizer）；若对所有 $\mathbf{x} \in \mathcal{F} \setminus \left\{\mathbf{x}^*\right\}$ 严格不等号成立，则称为严格全局最优解。
 2. 若存在半径 $\delta > 0$，使得对所有满足 $\left\lVert \mathbf{x} - \mathbf{x}^* \right\rVert_2 < \delta$ 的可行点 $\mathbf{x} \in \mathcal{F}$ 均有 $f\left(\mathbf{x}^*\right) \leq f\left(\mathbf{x}\right)$，则称 $\mathbf{x}^*$ 为局部最优解（Local Optimum / Local Minimizer）；若在去心邻域内严格不等号成立，则称为严格局部最优解。
 :::
@@ -96,24 +92,20 @@ $$ {numbered=false}
 
 ::: theorem {#thm-opt-unconstrained-opt title="无约束优化的一阶与二阶最优性条件"}
 设 $f \colon \RR^n \to \RR$ 在 $\mathbf{x}^*$ 的某邻域内二阶连续可微，则：
-  
 
 **(1)** （一阶必要条件）若 $\mathbf{x}^*$ 是局部极小点，则 $\mathbf{x}^*$ 必为驻点（Stationary Point），即
-    
 
 $$
 \nabla f\left(\mathbf{x}^*\right) = \mathbf{0}.
 $$ {#eq-opt-fonc}
 
 **(2)** （二阶必要条件）若 $\mathbf{x}^*$ 是局部极小点，则其海森矩阵半正定：
-    
 
 $$
 \nabla^2 f\left(\mathbf{x}^*\right) \succeq \mathbf{0}.
 $$ {#eq-opt-sonc}
 
 **(3)** （二阶充分条件）若 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 且海森矩阵严格正定，即
-    
 
 $$
 \nabla^2 f\left(\mathbf{x}^*\right) \succ \mathbf{0},
@@ -126,7 +118,6 @@ $$ {#eq-opt-sosc}
 对任意方向 $\mathbf{d} \in \RR^n$，考虑一元函数 $\varphi\left(t\right) \coloneqq f\left(\mathbf{x}^* + t\mathbf{d}\right)$。若 $\mathbf{x}^*$ 为局部极小点，则 $t = 0$ 为 $\varphi$ 的局部极小点，由一元微积分费马引理与二阶泰勒展开得 $\varphi'\left(0\right) = \nabla f\left(\mathbf{x}^*\right)^{\mathsf{T}} \mathbf{d} = 0$ 且 $\varphi''\left(0\right) = \mathbf{d}^{\mathsf{T}} \nabla^2 f\left(\mathbf{x}^*\right) \mathbf{d} \geq 0$。由于 $\mathbf{d} \in \RR^n$ 任意，立得 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 与 $\nabla^2 f\left(\mathbf{x}^*\right) \succeq \mathbf{0}$。
 
   反之，若 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 且 $\nabla^2 f\left(\mathbf{x}^*\right) \succ \mathbf{0}$，记 $\nabla^2 f\left(\mathbf{x}^*\right)$ 的最小特征值为 $\lambda_{\min} > 0$。由二阶连续可微性，存在 $\delta > 0$ 使得当 $\left\lVert \mathbf{z} - \mathbf{x}^* \right\rVert_2 < \delta$ 时，对任意 $\mathbf{d} \in \RR^n$ 均有 $\mathbf{d}^{\mathsf{T}} \nabla^2 f\left(\mathbf{z}\right) \mathbf{d} \geq \frac{\lambda_{\min}}{2} \left\lVert \mathbf{d} \right\rVert_2^2$。对满足 $0 < \left\lVert \mathbf{x} - \mathbf{x}^* \right\rVert_2 < \delta$ 的任意点 $\mathbf{x}$，由二阶中值定理，存在 $\xi \in \left(0, 1\right)$ 使 $\mathbf{z} = \mathbf{x}^* + \xi\left(\mathbf{x} - \mathbf{x}^*\right)$ 满足
-  
 
 $$
 f\left(\mathbf{x}\right) = f\left(\mathbf{x}^*\right) + \frac{1}{2}\left(\mathbf{x} - \mathbf{x}^*\right)^{\mathsf{T}} \nabla^2 f\left(\mathbf{z}\right) \left(\mathbf{x} - \mathbf{x}^*\right)
@@ -148,7 +139,6 @@ $$ {numbered=false}
 
 ::: definition {#def-opt-lp title="线性规划（LP）"}
 当目标函数与全部约束函数均为决策变量的线性（或仿射）函数时，称该优化问题为线性规划（Linear Programming, LP）。其常见标准形式之一为
-  
 
 $$
 \begin{aligned}
@@ -164,7 +154,6 @@ $$ {#eq-opt-lp-standard}
 
 ::: example {#exa-opt-lp-2d title="二维线性规划图解"}
 考虑如下线性规划问题：
-  
 
 $$
 \max_{x, y} \; 3x + 2y
@@ -176,7 +165,6 @@ $$ {numbered=false}
 
 ::: definition {#def-opt-qp title="二次规划（QP）"}
 当目标函数为二次函数且约束条件为线性等式或线性不等式时，称为二次规划（Quadratic Programming, QP），其典型形式为
-  
 
 $$
 \begin{aligned}
@@ -198,7 +186,6 @@ $$ {#eq-opt-qp}
 
 ::: definition {#def-opt-ip title="整数规划（IP）"}
 要求部分或全部决策变量取整数值的优化问题称为整数规划（Integer Programming, IP）：
-  
 
 $$
 \min_{\mathbf{x}} f\left(\mathbf{x}\right) \qquad \text{s.t.} \quad \mathbf{x} \in \mathcal{F} \cap \ZZ^n.

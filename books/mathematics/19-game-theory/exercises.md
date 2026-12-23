@@ -231,7 +231,6 @@ title: "博弈论综合习题与参考答案"
 
 ::: exercise {#ex-gt-53 title="对称古诺博弈的精确势函数构造"}
 考虑 $n$ 企业线性古诺博弈，利润 $\pi_i(\mathbf{q}) = \left(a - b\sum_{j=1}^{n} q_j - c\right) q_i$。验证函数
-  
 
 $$
 \Phi(\mathbf{q}) = (a - c)\sum_{i=1}^{n} q_i - b\sum_{i=1}^{n} q_i^2 - b\sum_{1 \leq i < j \leq n} q_i q_j

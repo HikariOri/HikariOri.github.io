@@ -30,10 +30,8 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-div-curl-lap title="散度、旋度与拉普拉斯算子"}
 设 $f$ 为二阶可微标量场，$\mathbf{F} = \left(P, Q, R\right)^{\mathsf{T}}$ 为可微三维向量场，分别定义：
-  
 
 **(1)** 散度（Divergence）：刻画向量场在每一点向外发散或向内汇聚的局部通量密度，
-    
 
 $$
 \nabla \cdot \mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.
@@ -42,7 +40,6 @@ $$ {#eq-calc-divergence}
     不可压缩流体的速度场 $\mathbf{v}$ 处处满足无散条件 $\nabla \cdot \mathbf{v} = 0$。
 
 **(2)** 旋度（Curl）：刻画三维向量场的局部旋转趋势（流体力学中称速度场旋度为涡量），
-    
 
 $$
 \nabla \times \mathbf{F} =
@@ -54,7 +51,6 @@ $$
 $$ {#eq-calc-curl}
 
 **(3)** 拉普拉斯算子（Laplacian）：定义为梯度的散度，即海森矩阵 @ref(eq-calc-hessian)的迹：
-    
 
 $$
 \Delta f = \nabla^2 f = \nabla \cdot \left(\nabla f\right) = \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}} = \tr\left(\mathbf{H}_f\right).
@@ -65,7 +61,6 @@ $$ {#eq-calc-laplacian}
 
 ::: proposition {#prop-calc-vec-identities title="向量分析基本微分恒等式"}
 设标量场 $f$ 与向量场 $\mathbf{F}$ 均属 $C^2$ 光滑类，则恒成立如下三条恒等式：
-  
 
 $$
 \nabla \times \left(\nabla f\right)  = \mathbf{0},
@@ -84,14 +79,12 @@ $$ {#eq-calc-curl-curl}
 
 ::: proof
 直接由克莱罗–施瓦茨@ref(thm-calc-schwarz) 验证。对于@ref(eq-calc-curl-grad)，将 $\nabla f = \left(f_x, f_y, f_z\right)^{\mathsf{T}}$ 代入@ref(eq-calc-curl)，第一分量为 $\frac{\partial f_z}{\partial y} - \frac{\partial f_y}{\partial z} = f_{zy} - f_{yz} = 0$，其余两分量同理为零。对于@ref(eq-calc-div-curl)，展开得
-  
 
 $$
 \nabla \cdot \left(\nabla \times \mathbf{F}\right) = \frac{\partial}{\partial x}\!\left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right) + \frac{\partial}{\partial y}\!\left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right) + \frac{\partial}{\partial z}\!\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) = \left(R_{yx} - R_{xy}\right) + \left(P_{zy} - P_{yz}\right) + \left(Q_{xz} - Q_{zx}\right) = 0.
 $$ {numbered=false}
 
   @ref(eq-calc-curl-curl)的第一分量经直接展开与加减 $P_{xx}$ 得
-  
 
 $$
 \frac{\partial}{\partial y}\left(Q_x - P_y\right) - \frac{\partial}{\partial z}\left(P_z - R_x\right) = \frac{\partial}{\partial x}\left(P_x + Q_y + R_z\right) - \left(P_{xx} + P_{yy} + P_{zz}\right),
@@ -114,14 +107,12 @@ $$ {numbered=false}
 
 ::: definition {#def-calc-line-integrals title="第一类与第二类曲线积分"}
 **(1)** 第一类（标量）曲线积分：标量场 $f$ 沿曲线弧长的累积（例如弯曲细丝的总质量），与曲线定向无关：
-    
 
 $$
 \int_C f\dif s = \int_a^b f\left(\mathbf{r}\left(t\right)\right)\left\lVert \mathbf{r}'\left(t\right) \right\rVert\dif t.
 $$ {#eq-calc-line-scalar}
 
 **(2)** 第二类（向量）曲线积分：向量场 $\mathbf{F}$ 沿有向曲线切向的累积（例如变力沿轨道所做的功），反向定向时积分变号：
-    
 
 $$
 \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_a^b \left\langle \mathbf{F}\left(\mathbf{r}\left(t\right)\right), \mathbf{r}'\left(t\right) \right\rangle\dif t = \int_C P\dif x + Q\dif y + R\dif z.
@@ -142,14 +133,12 @@ $$ {#eq-calc-line-ftc}
 
 ::: definition {#def-calc-surface-integrals title="第一类与第二类曲面积分"}
 **(1)** 第一类（标量）曲面积分：标量场 $f$ 沿曲面面积的积分（如薄壳质量或表面电荷总量），
-    
 
 $$
 \iint_S f\dif S = \iint_D f\left(\mathbf{r}\left(u, v\right)\right)\left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v.
 $$ {#eq-calc-surf-scalar}
 
 **(2)** 第二类（通量）曲面积分：设 $S$ 为可定向曲面并选定连续单位法向量场 $\mathbf{n}$（通常取与 $\mathbf{r}_u \times \mathbf{r}_v$ 同向），向量场 $\mathbf{F}$ 穿过 $S$ 的通量（Flux）定义为
-    
 
 $$
 \iint_S \mathbf{F} \cdot \mathbf{n}\dif S = \iint_D \left\langle \mathbf{F}\left(\mathbf{r}\left(u, v\right)\right), \mathbf{r}_u \times \mathbf{r}_v \right\rangle\dif u\dif v.
@@ -164,7 +153,6 @@ $$ {#eq-calc-surf-flux}
 
 ::: theorem {#thm-calc-green title="格林定理（Green's Theorem）"}
 设 $D \subseteq \RR^2$ 是由分段光滑简单闭曲线 $C = \partial D$ 围成的平面有界闭区域，边界 $C$ 取正向（沿 $C$ 行进时区域 $D$ 恒位于左侧）。若 $P\left(x, y\right), Q\left(x, y\right)$ 在包含 $D$ 的开集上属于 $C^1$ 类，则
-  
 
 $$
 \oint_{\partial D} P\dif x + Q\dif y = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\dif A.
@@ -173,7 +161,6 @@ $$ {#eq-calc-green}
 
 ::: proof
 首先对既可表示为 $x$-型区域又可表示为 $y$-型区域的简单区域 $D$ 证明。设 $D = \bigl\{\left(x, y\right) \mid a \leq x \leq b,\; \allowbreak g_1\left(x\right) \leq y \leq g_2\left(x\right)\bigr\}$，其正向边界由下边界 $C_1$（$y = g_1\left(x\right)$，从 $a$ 到 $b$）、右侧竖线段 $C_2$（$x = b$）、上边界 $C_3$（$y = g_2\left(x\right)$，从 $b$ 到 $a$）与左侧竖线段 $C_4$（$x = a$）组成。在竖线段 $C_2, C_4$ 上 $\mathrm{d}x = 0$，故
-  
 
 $$
 \oint_{\partial D} P\dif x = \int_a^b P\left(x, g_1\left(x\right)\right)\dif x + \int_b^a P\left(x, g_2\left(x\right)\right)\dif x
@@ -181,7 +168,6 @@ $$
 $$ {numbered=false}
 
   对右侧括号内差值应用微积分基本@ref(thm-calc-ftc) 并结合富比尼@ref(thm-calc-fubini)，得
-  
 
 $$
 \oint_{\partial D} P\dif x = -\int_a^b \left(\int_{g_1\left(x\right)}^{g_2\left(x\right)} \frac{\partial P}{\partial y}\left(x, y\right)\dif y\right)\dif x = -\iint_D \frac{\partial P}{\partial y}\dif A.
@@ -192,7 +178,6 @@ $$ {numbered=false}
 
 ::: example {#ex-calc-green-area title="利用格林定理计算面积"}
 在@ref(eq-calc-green)中取 $P = -y / 2, Q = x / 2$，则 $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1$，立得平面区域面积的边界环流公式
-  
 
 $$
 \operatorname{Area}\left(D\right) = \frac{1}{2}\oint_{\partial D} \left(x\dif y - y\dif x\right).
@@ -205,7 +190,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-calc-stokes title="斯托克斯定理（Stokes' Theorem）"}
 设 $S \subseteq \RR^3$ 是分段光滑的有向曲面，其边界 $\partial S$ 为分段光滑闭曲线，且 $\partial S$ 的定向与 $S$ 的单位法向量 $\mathbf{n}$ 满足右手螺旋法则。若向量场 $\mathbf{F}$ 在包含 $S$ 的开区域上属于 $C^1$ 类，则
-  
 
 $$
 \oint_{\partial S} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathbf{n}\dif S.
@@ -216,7 +200,6 @@ $$ {#eq-calc-stokes}
 
 ::: theorem {#thm-calc-gauss title="高斯散度定理（Gauss's Divergence Theorem）"}
 设 $V \subseteq \RR^3$ 是由分段光滑封闭曲面 $\partial V$ 围成的有界闭区域，$\mathbf{n}$ 为 $\partial V$ 的单位外法向量。若向量场 $\mathbf{F}$ 在包含 $V$ 的开集上属于 $C^1$ 类，则
-  
 
 $$
 \oiint_{\partial V} \mathbf{F} \cdot \mathbf{n}\dif S = \iiint_V \left(\nabla \cdot \mathbf{F}\right)\dif V.
@@ -227,13 +210,10 @@ $$ {#eq-calc-gauss}
 
 ::: remark
 在现代微分几何的外微分与微分形式（Differential Forms）框架下，牛顿–莱布尼茨公@ref(eq-calc-ftc)、保守场线积分公@ref(eq-calc-line-ftc)、格林@ref(thm-calc-green)、斯托克斯@ref(thm-calc-stokes) 与高斯散度@ref(thm-calc-gauss) 全部统一为同一条简洁而深刻的定理——流形上的广义斯托克斯定理[@rudin-pma]：
-  
-    
 
 $$
 \int_M \mathrm{d}\omega = \int_{\partial M} \omega,
 $$ {#eq-calc-gen-stokes}
 
-  
   其中 $M$ 为带边界的紧致定向 $k$ 维光滑流形，$\omega$ 为光滑 $\left(k - 1\right)$-微分形式，$\mathrm{d}\omega$ 为其外微分。当 $k = 1, 2, 3$ 时，@ref(eq-calc-gen-stokes)分别还原为微积分基本定理、格林/斯托克斯定理与高斯散度定理，集中体现了“内部微分信息的整体累积完全由边界上的积分决定”这一现代几何分析的统领思想。
 :::

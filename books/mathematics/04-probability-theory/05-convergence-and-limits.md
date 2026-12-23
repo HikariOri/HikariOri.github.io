@@ -15,31 +15,26 @@ title: "极限定理与概率不等式"
 
 ::: definition {#def-prob-convergence title="随机变量序列的四种收敛"}
 设 $\left\{X_n\right\}_{n=1}^\infty$ 与 $X$ 为实值随机变量（前三种模式要求定义在同一概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 上）：
-  
 
 **(1)** 几乎必然收敛（Almost Sure Convergence），记作 $X_n \xrightarrow{\mathrm{a.s.}} X$，若
-    
 
 $$
 \mathbb{P}\left(\left\{\omega \in \Omega \mid \lim_{n \to \infty} X_n\left(\omega\right) = X\left(\omega\right)\right\}\right) = 1;
 $$ {#eq-prob-conv-as}
 
 **(2)** $L^p$ 收敛（$p \geq 1$；特别地 $p = 2$ 时称为均方收敛），记作 $X_n \xrightarrow{L^p} X$，若
-    
 
 $$
 \lim_{n \to \infty} \mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right] = 0;
 $$ {#eq-prob-conv-lp}
 
 **(3)** 依概率收敛（Convergence in Probability），记作 $X_n \xrightarrow{P} X$，若对任意 $\varepsilon > 0$，均有
-    
 
 $$
 \lim_{n \to \infty} \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) = 0;
 $$ {#eq-prob-conv-prob}
 
 **(4)** 依分布收敛（Convergence in Distribution 或弱收敛），记作 $X_n \xrightarrow{d} X$，若在 $F_X$ 的每一个连续点 $x \in \RR$ 处均有
-    
 
 $$
 \lim_{n \to \infty} F_{X_n}\left(x\right) = F_X\left(x\right).
@@ -61,14 +56,12 @@ $$ {#eq-prob-conv-hierarchy}
 
 ::: proof
 首先设 $X_n \xrightarrow{\mathrm{a.s.}} X$。任取 $\varepsilon > 0$，令 $B_m = \bigcup_{n=m}^\infty \left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$。显然 $B_1 \supseteq B_2 \supseteq \cdots$，且 $\bigcap_{m=1}^\infty B_m = \limsup_{n \to \infty}\left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$ 中的每个样本点均不满足 $X_n\left(\omega\right) \to X\left(\omega\right)$，故 $\mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) = 0$。由概率测度的上连续性（@ref(thm-prob-continuity)），
-  
 
 $$
 0 \leq \limsup_{n \to \infty} \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) \leq \lim_{m \to \infty} \mathbb{P}\left(B_m\right) = \mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) = 0,
 $$ {numbered=false}
 
   故 $X_n \xrightarrow{P} X$。其次，若 $X_n \xrightarrow{L^p} X$，由马尔可夫不等式（@ref(thm-prob-markov-chebyshev)）立得
-  
 
 $$
 \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) = \mathbb{P}\left(\left\lvert X_n - X \right\rvert^p \geq \varepsilon^p\right) \leq \frac{\mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right]}{\varepsilon^p} \to 0.
@@ -98,7 +91,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-slutsky title="斯卢茨基定理（Slutsky's Theorem）"}
 设 $X_n \xrightarrow{d} X$ 且 $Y_n \xrightarrow{P} c$（$c \in \RR$ 为确定常数），则
-  
 
 $$
 X_n + Y_n \xrightarrow{d} X + c, \qquad X_n Y_n \xrightarrow{d} c X, \qquad \frac{X_n}{Y_n} \xrightarrow{d} \frac{X}{c} \quad \left(c \neq 0\right).
@@ -119,7 +111,6 @@ $$ {#eq-prob-slutsky}
 
 ::: theorem {#thm-prob-lln title="弱大数定律（WLLN）"}
 设 $X_1, X_2, \dots \iid F$，具有有限期望 $\mu = \mathbb{E}\left[X_1\right]$（即 $\mathbb{E}\left[\left\lvert X_1 \right\rvert\right] < +\infty$），则样本均值依概率收敛于总体均值：
-  
 
 $$
 \overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i \xrightarrow{P} \mu.
@@ -128,7 +119,6 @@ $$ {#eq-prob-wlln}
 
 ::: proof
 我们先在有限方差条件 $\sigma^2 = \operatorname{Var}\left(X_1\right) < +\infty$ 下给出切比雪夫证明。由期望线性性与独立随机变量的方差可加性，有 $\mathbb{E}\left[\overline{X}_n\right] = \mu$ 与 $\operatorname{Var}\left(\overline{X}_n\right) = \frac{1}{n^2}\sum_{i=1}^n \sigma^2 = \frac{\sigma^2}{n}$。对任意 $\varepsilon > 0$，应用切比雪夫不等式（@ref(thm-prob-markov-chebyshev)）得
-  
 
 $$
 \mathbb{P}\left(\left\lvert \overline{X}_n - \mu \right\rvert \geq \varepsilon\right) \leq \frac{\operatorname{Var}\left(\overline{X}_n\right)}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n \to \infty} 0,
@@ -137,7 +127,6 @@ $$ {numbered=false}
   即证 $\overline{X}_n \xrightarrow{P} \mu$。
 
   若仅假设 $\mathbb{E}\left[\left\lvert X_1 \right\rvert\right] < +\infty$ 而方差未必有限（辛钦弱大数定律），可利用特征函数证明：由@ref(prop-prob-cf-properties) 的泰勒展开 @ref(eq-prob-cf-taylor)（取 $n = 1$），有 $\varphi_{X_1}\left(u\right) = 1 + \mathrm{i}\mu u + o\left(\left\lvert u \right\rvert\right)$（$u \to 0$）。对任意固定的 $t \in \RR$，样本均值的特征函数为
-  
 
 $$
 \varphi_{\overline{X}_n}\left(t\right) = \left(\varphi_{X_1}\left(t/n\right)\right)^n = \left(1 + \frac{\mathrm{i}\mu t}{n} + o\left(\frac{1}{n}\right)\right)^n \xrightarrow{n \to \infty} \mathrm{e}^{\mathrm{i}\mu t}.
@@ -154,14 +143,12 @@ $$ {numbered=false}
 
 ::: proof
 一般一阶矩条件下的完整证明可借助截断法与柯尔莫哥洛夫三级数定理完成（详见[@durrett-probability]）。此处给出有限四阶矩 $\mathbb{E}\left[X_1^4\right] < +\infty$ 条件下的简洁证明。不失一般性设 $\mu = 0$，令 $S_n = \sum_{i=1}^n X_i$。展开 $S_n^4 = \sum_{i,j,k,l} X_i X_j X_k X_l$ 并取期望：由独立性与零均值，凡含某个指标仅出现一次的项期望均为零，仅余形如 $\mathbb{E}\left[X_i^4\right]$ 的 $n$ 项与形如 $\mathbb{E}\left[X_i^2\right]\mathbb{E}\left[X_j^2\right]$（$i \neq j$）的 $3 n\left(n - 1\right)$ 项，故
-  
 
 $$
 \mathbb{E}\left[S_n^4\right] = n\,\mathbb{E}\left[X_1^4\right] + 3 n\left(n - 1\right)\left(\mathbb{E}\left[X_1^2\right]\right)^2 \leq C n^2,
 $$ {numbered=false}
 
   其中常数 $C = \mathbb{E}\left[X_1^4\right] + 3\left(\mathbb{E}\left[X_1^2\right]\right)^2 < +\infty$。对任意 $\varepsilon > 0$，应用马尔可夫不等式得
-  
 
 $$
 \sum_{n=1}^\infty \mathbb{P}\left(\left\lvert \overline{X}_n \right\rvert \geq \varepsilon\right) = \sum_{n=1}^\infty \mathbb{P}\left(S_n^4 \geq n^4 \varepsilon^4\right) \leq \sum_{n=1}^\infty \frac{\mathbb{E}\left[S_n^4\right]}{n^4 \varepsilon^4} \leq \frac{C}{\varepsilon^4} \sum_{n=1}^\infty \frac{1}{n^2} < +\infty.
@@ -176,8 +163,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-clt title="林德伯格–勒维中心极限定理（Lindeberg–Lévy CLT）"}
 设 $X_1, X_2, \dots \iid F$，具有有限均值 $\mu = \mathbb{E}\left[X_1\right]$ 与有限正方差 $\sigma^2 = \operatorname{Var}\left(X_1\right) \in \left(0, +\infty\right)$，则标准化样本均值依分布收敛于标准正态分布：
-  
-    
 
 $$
 \frac{\sqrt{n}\,\left(\overline{X}_n - \mu\right)}{\sigma} = \frac{\sum_{i=1}^n X_i - n\mu}{\sigma\sqrt{n}} \xrightarrow{d} \mathcal{N}\left(0, 1\right).
@@ -186,28 +171,24 @@ $$ {#eq-prob-clt}
 
 ::: proof
 令标准化随机变量 $Y_i = \left(X_i - \mu\right)/\sigma$，则 $Y_1, Y_2, \dots$ 独立同分布，满足 $\mathbb{E}\left[Y_1\right] = 0$ 与 $\mathbb{E}\left[Y_1^2\right] = 1$，且待求统计量为 $S_n = \frac{1}{\sqrt{n}}\sum_{i=1}^n Y_i$。由特征函数的独立乘积与尺度性质（@ref(prop-prob-cf-properties)），对任意固定 $t \in \RR$ 有
-  
 
 $$
 \varphi_{S_n}\left(t\right) = \mathbb{E}\left[\exp\left(\mathrm{i} t \frac{Y_1 + \cdots + Y_n}{\sqrt{n}}\right)\right] = \prod_{k=1}^n \varphi_{Y_k}\left(\frac{t}{\sqrt{n}}\right) = \left[\varphi_{Y_1}\left(\frac{t}{\sqrt{n}}\right)\right]^n.
 $$ {numbered=false}
 
   由于 $\mathbb{E}\left[Y_1^2\right] = 1 < +\infty$，由@ref(prop-prob-cf-properties) 的二阶泰勒展开 @ref(eq-prob-cf-taylor)，当 $u \to 0$ 时
-  
 
 $$
 \varphi_{Y_1}\left(u\right) = 1 + \mathrm{i} u\,\mathbb{E}\left[Y_1\right] + \frac{\left(\mathrm{i} u\right)^2}{2}\mathbb{E}\left[Y_1^2\right] + o\left(u^2\right) = 1 - \frac{u^2}{2} + o\left(u^2\right).
 $$ {numbered=false}
 
   代入 $u = t / \sqrt{n}$（固定 $t$ 令 $n \to \infty$），得
-  
 
 $$
 \varphi_{S_n}\left(t\right) = \left(1 - \frac{t^2}{2 n} + o\left(\frac{1}{n}\right)\right)^n.
 $$ {numbered=false}
 
   记 $z_n = -\frac{t^2}{2} + n \cdot o\left(1/n\right)$，则 $z_n \to -t^2 / 2$。应用复数列极限恒等式：若复数列 $z_n \to z \in \CC$，则 $\left(1 + z_n / n\right)^n \to \mathrm{e}^z$，从而对一切 $t \in \RR$ 有
-  
 
 $$
 \lim_{n \to \infty} \varphi_{S_n}\left(t\right) = \exp\left(-\frac{t^2}{2}\right).
@@ -222,7 +203,6 @@ $$ {numbered=false}
 
 ::: corollary {#cor-prob-delta-method title="Delta 方法（Delta Method）"}
 设随机变量序列 $\left\{T_n\right\}$ 满足 $\sqrt{n}\left(T_n - \theta\right) \xrightarrow{d} \mathcal{N}\left(0, \sigma^2\right)$，且实函数 $g$ 在 $\theta$ 处可微，则
-  
 
 $$
 \sqrt{n}\left(g\left(T_n\right) - g\left(\theta\right)\right) \xrightarrow{d} \mathcal{N}\left(0, \left(g'\left(\theta\right)\right)^2 \sigma^2\right).
@@ -231,7 +211,6 @@ $$ {#eq-prob-delta-method}
 
 ::: proof
 因 $T_n - \theta = \frac{1}{\sqrt{n}}\cdot \sqrt{n}\left(T_n - \theta\right) \xrightarrow{P} 0$，利用 $g$ 在 $\theta$ 处的可微性写成 $g\left(T_n\right) - g\left(\theta\right) = \left(g'\left(\theta\right) + R\left(T_n\right)\right)\left(T_n - \theta\right)$，其中当 $x \to \theta$ 时 $R\left(x\right) \to 0$。由连续映射定理知 $R\left(T_n\right) \xrightarrow{P} 0$，于是
-  
 
 $$
 \sqrt{n}\left(g\left(T_n\right) - g\left(\theta\right)\right) = \left(g'\left(\theta\right) + R\left(T_n\right)\right) \cdot \sqrt{n}\left(T_n - \theta\right).
@@ -255,14 +234,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-markov-chebyshev title="马尔可夫不等式与切比雪夫不等式"}
 **(1)** 马尔可夫不等式（Markov's Inequality）：设非负随机变量 $X \geq 0$ 具有有限期望，则对任意 $a > 0$，有
-    
 
 $$
 \mathbb{P}\left(X \geq a\right) \leq \frac{\mathbb{E}\left[X\right]}{a}.
 $$ {#eq-prob-markov}
 
 **(2)** 切比雪夫不等式（Chebyshev's Inequality）：设随机变量 $X$ 具有有限均值 $\mu$ 与有限方差 $\sigma^2 = \operatorname{Var}\left(X\right)$，则对任意 $\varepsilon > 0$，有
-    
 
 $$
 \mathbb{P}\left(\left\lvert X - \mu \right\rvert \geq \varepsilon\right) \leq \frac{\operatorname{Var}\left(X\right)}{\varepsilon^2}.
@@ -271,7 +248,6 @@ $$ {#eq-prob-chebyshev}
 
 ::: proof
 因 $X \geq 0$，在事件 $\left\{X \geq a\right\}$ 上有 $X \geq a$，而在其补集上有 $X \geq 0$，故逐点不等式 $X \geq a\,\mathbf{1}_{\left\{X \geq a\right\}}$ 恒成立。两边取数学期望并注意到 $\mathbb{E}\left[\mathbf{1}_{A}\right] = \mathbb{P}\left(A\right)$，得 $\mathbb{E}\left[X\right] \geq a\,\mathbb{P}\left(X \geq a\right)$，除以 $a > 0$ 即证@ref(eq-prob-markov)。将马尔可夫不等式应用于非负随机变量 $\left(X - \mu\right)^2$ 与阈值 $\varepsilon^2 > 0$，立刻得到
-  
 
 $$
 \mathbb{P}\left(\left\lvert X - \mu \right\rvert \geq \varepsilon\right) = \mathbb{P}\left(\left(X - \mu\right)^2 \geq \varepsilon^2\right) \leq \frac{\mathbb{E}\left[\left(X - \mu\right)^2\right]}{\varepsilon^2} = \frac{\operatorname{Var}\left(X\right)}{\varepsilon^2}.
@@ -290,7 +266,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-jensen title="琴生不等式（Jensen's Inequality）"}
 设 $\varphi \colon I \to \RR$ 为定义在区间 $I \subseteq \RR$ 上的凸函数，随机变量 $X$ 几乎必然取值于 $I$，且 $\mathbb{E}\left[\left\lvert X \right\rvert\right] < +\infty$、$\mathbb{E}\left[\left\lvert \varphi\left(X\right) \right\rvert\right] < +\infty$，则
-  
 
 $$
 \varphi\left(\mathbb{E}\left[X\right]\right) \leq \mathbb{E}\left[\varphi\left(X\right)\right].
@@ -301,14 +276,12 @@ $$ {#eq-prob-jensen}
 
 ::: proof
 记 $\mu = \mathbb{E}\left[X\right] \in I$。若 $\mu$ 为区间 $I$ 的端点，则由 $X \in I$ a.s. 必有 $X = \mu$ a.s.，@ref(eq-prob-jensen)显然取等。若 $\mu$ 为 $I$ 的内点，由凸函数的支撑线性质，存在次梯度斜率 $c \in \RR$（当 $\varphi$ 在 $\mu$ 可微时 $c = \varphi'\left(\mu\right)$），使得对一切 $x \in I$ 均有
-  
 
 $$
 \varphi\left(x\right) \geq \varphi\left(\mu\right) + c\left(x - \mu\right).
 $$ {numbered=false}
 
   将 $x = X$ 代入并两边取数学期望，利用期望单调性与线性性即得
-  
 
 $$
 \mathbb{E}\left[\varphi\left(X\right)\right] \geq \varphi\left(\mu\right) + c\,\mathbb{E}\left[X - \mu\right] = \varphi\left(\mu\right) = \varphi\left(\mathbb{E}\left[X\right]\right).
@@ -323,7 +296,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-chernoff title="切尔诺夫界（Chernoff Bound）"}
 设随机变量 $X$ 的矩生成函数 $M_X\left(t\right) = \mathbb{E}\left[\mathrm{e}^{t X}\right]$ 在某正区间内有限，则对任意实数 $a \in \RR$，均有
-  
 
 $$
 \mathbb{P}\left(X \geq a\right) \leq \inf_{t > 0} \mathrm{e}^{-t a} M_X\left(t\right).
@@ -332,7 +304,6 @@ $$ {#eq-prob-chernoff}
 
 ::: proof
 对任意 $t > 0$，函数 $x \mapsto \mathrm{e}^{t x}$ 严格递增且恒正，因此事件 $\left\{X \geq a\right\}$ 等价于 $\left\{\mathrm{e}^{t X} \geq \mathrm{e}^{t a}\right\}$。对非负随机变量 $\mathrm{e}^{t X}$ 应用马尔可夫不等式（@ref(thm-prob-markov-chebyshev)）得
-  
 
 $$
 \mathbb{P}\left(X \geq a\right) = \mathbb{P}\left(\mathrm{e}^{t X} \geq \mathrm{e}^{t a}\right) \leq \frac{\mathbb{E}\left[\mathrm{e}^{t X}\right]}{\mathrm{e}^{t a}} = \mathrm{e}^{-t a} M_X\left(t\right).
@@ -345,7 +316,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-hoeffding title="霍夫丁不等式（Hoeffding's Inequality）"}
 设 $X_1, \dots, X_n$ 为相互独立的随机变量，且几乎必然有界于 $a_i \leq X_i \leq b_i$（$i = 1, \dots, n$）。令 $S_n = \sum_{i=1}^n X_i$，则对任意 $t > 0$，有
-  
 
 $$
 \mathbb{P}\left(\left\lvert S_n - \mathbb{E}\left[S_n\right] \right\rvert \geq t\right) \leq 2\exp\left(-\frac{2 t^2}{\sum_{i=1}^n \left(b_i - a_i\right)^2}\right).
@@ -356,14 +326,12 @@ $$ {#eq-prob-hoeffding}
 
 ::: proof
 记中心化变量 $Y_i = X_i - \mathbb{E}\left[X_i\right]$，则 $\mathbb{E}\left[Y_i\right] = 0$ 且 $Y_i$ 落在长度为 $b_i - a_i$ 的有界区间内。首先利用霍夫丁引理（Hoeffding's Lemma）：对任意零均值且取值于 $\left[c, d\right]$ 的随机变量 $Y$，记 $\psi\left(s\right) = \ln \mathbb{E}\left[\mathrm{e}^{s Y}\right]$，计算二阶导数可知 $\psi''\left(s\right)$ 恰好是某倾斜分布下 $Y$ 的方差；而取值于 $\left[c, d\right]$ 的任意随机变量方差不超过 $\left(d - c\right)^2 / 4$，结合 $\psi\left(0\right) = \psi'\left(0\right) = 0$ 与泰勒展开得 $\psi\left(s\right) \leq \frac{1}{8} s^2 \left(d - c\right)^2$，即
-  
 
 $$
 \mathbb{E}\left[\mathrm{e}^{s Y_i}\right] \leq \exp\left(\frac{s^2 \left(b_i - a_i\right)^2}{8}\right), \qquad \forall s \in \RR.
 $$ {numbered=false}
 
   由独立性与切尔诺夫界（@ref(thm-prob-chernoff)），对任意 $s > 0$ 有
-  
 
 $$
 \mathbb{P}\left(S_n - \mathbb{E}\left[S_n\right] \geq t\right) \leq \mathrm{e}^{-s t} \prod_{i=1}^n \mathbb{E}\left[\mathrm{e}^{s Y_i}\right] \leq \exp\left(-s t + \frac{s^2}{8}\sum_{i=1}^n \left(b_i - a_i\right)^2\right).

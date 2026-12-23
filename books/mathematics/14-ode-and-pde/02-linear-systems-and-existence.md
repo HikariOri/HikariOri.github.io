@@ -39,8 +39,6 @@ $$ {#eq-de-const-linear-sys}
 
 ::: definition {#def-de-matrix-exp title="矩阵指数（Matrix Exponential）"}
 对任意方阵 $\mathbf{A} \in \CC^{n \times n}$ 与 $t \in \RR$（或 $\CC$），定义矩阵指数为绝对收敛的矩阵幂级数：
-  
-    
 
 $$
 \mathrm{e}^{\mathbf{A}t} \coloneqq \sum_{k=0}^{\infty} \frac{\left(\mathbf{A}t\right)^k}{k!} = \mathbf{I} + \mathbf{A}t + \frac{\mathbf{A}^2 t^2}{2!} + \frac{\mathbf{A}^3 t^3}{3!} + \cdots.
@@ -99,8 +97,6 @@ $$ {#eq-de-liouville-formula}
 
 进一步考虑非齐次线性系统 $\dot{\mathbf{x}} = \mathbf{A}\left(t\right)\mathbf{x} + \mathbf{b}\left(t\right)$，初值 $\mathbf{x}\left(t_0\right) = \mathbf{x}_0$。令 $\mathbf{x}\left(t\right) = \boldsymbol{\Phi}\left(t, t_0\right)\mathbf{c}\left(t\right)$，代入系统得 $\boldsymbol{\Phi}\left(t, t_0\right)\mathbf{c}'\left(t\right) = \mathbf{b}\left(t\right)$，即 $\mathbf{c}'\left(t\right) = \boldsymbol{\Phi}\left(t_0, t\right)\mathbf{b}\left(t\right)$。两端积分并回代即得矩阵常数变易公式（在常系数情形 $\boldsymbol{\Phi}\left(t, s\right) = \mathrm{e}^{\mathbf{A}\left(t - s\right)}$ 下亦是杜哈梅尔原理的有限维原型）：
 
-  
-
 $$
 \mathbf{x}\left(t\right) = \boldsymbol{\Phi}\left(t, t_0\right)\mathbf{x}_0 + \int_{t_0}^t \boldsymbol{\Phi}\left(t, s\right)\mathbf{b}\left(s\right)\dif s
     \;\xrightarrow{\text{常系数}}\;
@@ -146,7 +142,6 @@ $$ {numbered=false}
 
 ::: definition {#def-de-lipschitz title="利普希茨连续性（Lipschitz Continuity）"}
 设 $\mathbf{f} \colon D \subseteq \RR \times \RR^n \to \RR^n$。若存在常数 $L \geq 0$，使得对任意 $\left(t, \mathbf{x}_1\right), \left(t, \mathbf{x}_2\right) \in D$ 均有
-  
 
 $$
 \left\lVert \mathbf{f}\left(t, \mathbf{x}_1\right) - \mathbf{f}\left(t, \mathbf{x}_2\right) \right\rVert \leq L\left\lVert \mathbf{x}_1 - \mathbf{x}_2 \right\rVert,
@@ -159,7 +154,6 @@ $$ {#eq-de-lipschitz}
 
 ::: theorem {#thm-de-picard title="皮卡–林德勒夫存在唯一性定理（Picard–Lindelöf Theorem）"}
 设 $\mathbf{f}\left(t, \mathbf{x}\right)$ 在柱域 $R = \left[t_0 - a, t_0 + a\right] \times \overline{B}\left(\mathbf{x}_0, b\right)$ 上连续，记 $M \coloneqq \sup_{\left(t, \mathbf{x}\right) \in R} \left\lVert \mathbf{f}\left(t, \mathbf{x}\right) \right\rVert$，且 $\mathbf{f}$ 在 $R$ 上关于 $\mathbf{x}$ 满足一致 Lipschitz 条件 @ref(eq-de-lipschitz)。取 $h \coloneqq \min\left(a, b / M\right)$（若 $M = 0$ 则取 $h = a$）。则初值问题 @ref(eq-de-ivp-general)在区间 $I = \left[t_0 - h, t_0 + h\right]$ 上存在唯一 $C^1$ 解 $\mathbf{x}\left(t\right)$，且可通过皮卡迭代（Picard Iteration）
-  
 
 $$
 \mathbf{x}^{\left(0\right)}\left(t\right) \equiv \mathbf{x}_0, \qquad \mathbf{x}^{\left(k+1\right)}\left(t\right) = \mathbf{x}_0 + \int_{t_0}^t \mathbf{f}\bigl(s, \mathbf{x}^{\left(k\right)}\left(s\right)\bigr)\dif s
@@ -170,14 +164,12 @@ $$ {#eq-de-picard-iter}
 
 ::: proof
 初值问题 @ref(eq-de-ivp-general)在 $I$ 上等价于连续函数空间中的 Volterra 积分方程 $\mathbf{x}\left(t\right) = \left(\mathcal{T}\mathbf{x}\right)\left(t\right) \coloneqq \mathbf{x}_0 + \int_{t_0}^t \mathbf{f}\left(s, \mathbf{x}\left(s\right)\right)\dif s$。定义闭子集 $X \coloneqq \left\{\mathbf{x} \in C\left(I; \RR^n\right) \mid \sup_{t \in I}\left\lVert \mathbf{x}\left(t\right) - \mathbf{x}_0 \right\rVert \leq b\right\}$，并赋予加权 Bielecki 范数
-  
 
 $$
 \left\lVert \mathbf{u} \right\rVert_\lambda \coloneqq \sup_{t \in I} \mathrm{e}^{-\lambda\left\lvert t - t_0 \right\rvert} \left\lVert \mathbf{u}\left(t\right) \right\rVert, \qquad \lambda > L.
 $$ {numbered=false}
 
   因 $\mathrm{e}^{-\lambda h}\left\lVert \mathbf{u} \right\rVert_\infty \leq \left\lVert \mathbf{u} \right\rVert_\lambda \leq \left\lVert \mathbf{u} \right\rVert_\infty$，该范数与一致范数等价，故 $\left(X, \left\lVert \cdot \right\rVert_\lambda\right)$ 为完备度量空间。对任意 $\mathbf{x} \in X$ 与 $t \in I$，有 $\left\lVert \left(\mathcal{T}\mathbf{x}\right)\left(t\right) - \mathbf{x}_0 \right\rVert \leq M\left\lvert t - t_0 \right\rvert \leq M h \leq b$，故 $\mathcal{T}\left(X\right) \subseteq X$。进一步对任意 $\mathbf{x}, \mathbf{y} \in X$ 与 $t \in I$（不妨设 $t \geq t_0$），利用 Lipschitz 条件得
-  
 
 $$
 \begin{aligned}
@@ -193,7 +185,6 @@ $$ {numbered=false}
 
 ::: example {#exa-de-picard-exp title="皮卡迭代逼近指数函数"}
 考虑 $y' = y,\; y\left(0\right) = 1$。取初始猜测 $y^{\left(0\right)}\left(t\right) \equiv 1$，依次按@ref(eq-de-picard-iter)迭代得
-  
 
 $$
 y^{\left(1\right)}\left(t\right) = 1 + t, \qquad y^{\left(2\right)}\left(t\right) = 1 + t + \frac{t^2}{2!}, \qquad y^{\left(k\right)}\left(t\right) = \sum_{m=0}^k \frac{t^m}{m!},
@@ -208,15 +199,12 @@ $$ {numbered=false}
 
 ::: lemma {#lem-de-gronwall title="格朗沃尔不等式（Grönwall's Inequality）"}
 设 $u \colon \left[t_0, T\right] \to \left[0, +\infty\right)$ 连续，常数 $a \geq 0, L \geq 0$。若对一切 $t \in \left[t_0, T\right]$ 满足积分不等式
-  
 
 $$
 u\left(t\right) \leq a + L\int_{t_0}^t u\left(s\right)\dif s,
 $$ {numbered=false}
 
   则对一切 $t \in \left[t_0, T\right]$ 成立显式指数上界：
-  
-    
 
 $$
 u\left(t\right) \leq a\,\mathrm{e}^{L\left(t - t_0\right)}.

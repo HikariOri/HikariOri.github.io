@@ -23,7 +23,6 @@ title: "密码学综合习题与参考答案"
 
 ::: exercise {#ex-crypto-2 title="欧几里得算法与扩展欧几里得算法"}
 使用欧几里得算法计算 $\gcd\left(252, 198\right)$，进一步使用扩展欧几里得算法求整数 $x, y$，使得
-  
 
 $$
 252x + 198y = \gcd\left(252, 198\right),
@@ -56,7 +55,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-6 title="中国剩余定理"}
 分别使用逐步代入法与中国剩余定理（CRT）构造公式求解同余方程组
-  
 
 $$
 \begin{cases}
@@ -67,7 +65,6 @@ $$
 $$ {numbered=false}
 
   进一步判断下列非互素模同余方程组是否有解，若有解则求出通解：
-  
 
 $$
 \begin{cases}
@@ -133,7 +130,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-crypto-14 title="AES 中的有限域运算"}
-AES 使用有限域 $\FF_{2^8} = \FF_2\left[x\right] / \left(x^8 + x^4 + x^3 + x + 1\right)$。将十六进制字节 `0x57` 与 `0x83` 表示为 $\FF_2$ 上的多项式，进一步计算 $`0x57` \oplus `0x83`$ 以及有限域乘积 $`0x57` \cdot `0x83`$，要求给出多项式模约简过程。
+AES 使用有限域 $\FF_{2^8} = \FF_2\left[x\right] / \left(x^8 + x^4 + x^3 + x + 1\right)$。将十六进制字节 `0x57` 与 `0x83` 表示为 $\FF_2$ 上的多项式，进一步计算 $\mathtt{0x57} \oplus \mathtt{0x83}$ 以及有限域乘积 $\mathtt{0x57} \cdot \mathtt{0x83}$，要求给出多项式模约简过程。
 :::
 
 ::: exercise {#ex-crypto-15 title="多项式商环与负循环约简"}
@@ -142,7 +139,6 @@ AES 使用有限域 $\FF_{2^8} = \FF_2\left[x\right] / \left(x^8 + x^4 + x^3 + x
 
 ::: exercise {#ex-crypto-16 title="数论变换（NTT）"}
 在有限域 $\FF_{17}$ 中取四次本原单位根 $\omega = 4$。给定向量 $\mathbf{a} = \left(1, 2, 3, 4\right)$，定义四点 NTT 为
-  
 
 $$
 A_k = \sum_{j=0}^{3} a_j \omega^{jk} \pmod{17}, \qquad k = 0, 1, 2, 3.
@@ -172,7 +168,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-20 title="生日悖论与哈希碰撞"}
 对于理想的 $32$ 位哈希函数，利用近似公式
-  
 
 $$
 P \approx 1 - \mathrm{e}^{-q\left(q-1\right)/2^{33}},
@@ -217,7 +212,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-29 title="希尔矩阵密码"}
 设加密矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix},
@@ -228,7 +222,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-30 title="希尔密码矩阵的可逆性"}
 判断以下两个矩阵能否用于模 $26$ 下的希尔密码：
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 4 \\ 1 & 3 \end{bmatrix}, \qquad
@@ -244,7 +237,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-32 title="卡方频率分析实验"}
 设计一个基于卡方统计量的凯撒密码自动频率分析程序：对每个候选位移量 $k \in \left\{0, 1, \dots, 25\right\}$，计算
-  
 
 $$
 \chi^2 = \sum_{i=0}^{25} \frac{\left(O_i - E_i\right)^2}{E_i},
@@ -274,7 +266,6 @@ Feistel 网络的一轮变换定义为 $L_{i+1} = R_i$ 与 $R_{i+1} = L_i \oplus
 
 ::: exercise {#ex-crypto-36 title="AES 的 ShiftRows 与 MixColumns"}
 给定十六进制 AES 状态矩阵与列向量
-  
 
 $$
 \mathbf{S} = \begin{bmatrix}
@@ -289,7 +280,6 @@ $$
 $$ {numbered=false}
 
   计算经 `ShiftRows` 变换后的状态矩阵，并在 AES 所定义的有限域 $\FF_{2^8}$ 中计算 `MixColumns` 变换结果
-  
 
 $$
 \mathbf{v}' = \begin{bmatrix}
@@ -311,7 +301,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-39 title="AEAD 网络消息格式设计"}
 设计一个使用 AEAD 加密网络消息的报文格式
-  
 
 $$
 \mathrm{Version} \parallel \mathrm{MessageType} \parallel \mathrm{SequenceNumber} \parallel \mathrm{Nonce} \parallel \mathrm{Ciphertext} \parallel \mathrm{Tag}.
@@ -331,7 +320,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-crypto-42 title="雪崩效应与汉明距离"}
-定义两等长比特串的汉明距离 $d_H\left(x, y\right) = \sum_{i=1}^{n} \mathbf{1}_{x_i \neq y_i}$。考察 $H_1 = \operatorname{SHA256}\left(\text{`hello`}\right)$ 与 $H_2 = \operatorname{SHA256}\left(\text{`Hello`}\right)$ 之间的汉明距离；设计实验对 $1000$ 条随机消息各翻转单个比特以统计输出汉明距离的样本均值与方差，并推导理想随机输出模型下的理论期望与方差。
+定义两等长比特串的汉明距离 $d_H\left(x, y\right) = \sum_{i=1}^{n} \mathbf{1}_{x_i \neq y_i}$。考察 $H_1 = \operatorname{SHA256}\left(\mathtt{hello}\right)$ 与 $H_2 = \operatorname{SHA256}\left(\mathtt{Hello}\right)$ 之间的汉明距离；设计实验对 $1000$ 条随机消息各翻转单个比特以统计输出汉明距离的样本均值与方差，并推导理想随机输出模型下的理论期望与方差。
 :::
 
 ::: exercise {#ex-crypto-43 title="默克尔树构造与包含性证明"}
@@ -356,7 +345,6 @@ Alice 欲向 Bob 发送文件并使 Bob 确信文件未被篡改。分别分析 
 
 ::: exercise {#ex-crypto-47 title="基于 HMAC 的 API 认证设计"}
 设计一个基于 HMAC-SHA256 的教学用 API 消息认证模块，认证输入包含
-  
 
 $$
 \mathrm{Method} \parallel \mathrm{Path} \parallel \mathrm{Timestamp} \parallel \mathrm{Nonce} \parallel \mathrm{Body}.
@@ -397,7 +385,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-54 title="DLP、CDH 与 DDH 归约关系"}
 设 $G = \langle g \rangle$ 为素数阶循环群。分别写出离散对数问题（DLP）、计算型 Diffie–Hellman 问题（CDH）与判定型 Diffie–Hellman 问题（DDH）的形式化定义，证明多项式时间归约链
-  
 
 $$
 \mathrm{DDH} \leq_P \mathrm{CDH} \leq_P \mathrm{DLP},
@@ -438,7 +425,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-62 title="ECDSA 临时标量复用的危害"}
 在 ECDSA 数学模型中，设两条不同消息的签名复用了同一临时标量 $k$，即
-  
 
 $$
 s_1 \equiv k^{-1}\left(z_1 + rd\right) \pmod{n}, \qquad
@@ -486,7 +472,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-70 title="IND-CCA 层级与不可伪造性"}
 分别阐述 $\mathrm{IND\text{-}CPA}$、$\mathrm{IND\text{-}CCA1}$、$\mathrm{IND\text{-}CCA2}$、$\mathrm{EUF\text{-}CMA}$ 与 $\mathrm{SUF\text{-}CMA}$ 的安全定义。证明蕴含关系
-  
 
 $$
 \mathrm{IND\text{-}CCA2} \Rightarrow \mathrm{IND\text{-}CCA1} \Rightarrow \mathrm{IND\text{-}CPA},
@@ -501,7 +486,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-72 title="游戏跳跃法与混合加密组合安全"}
 对混合加密框架 $\mathrm{KEM} + \mathrm{KDF} + \mathrm{AEAD}$ 运用游戏跳跃法（Game Hopping）分析机密性：设计 $\mathrm{Game}_0$（真实混合加密）、$\mathrm{Game}_1$（将 KEM 共享秘密替换为均匀随机值）与 $\mathrm{Game}_2$（将派生密钥替换为均匀随机密钥），推导优势上界
-  
 
 $$
 \operatorname{Adv}_{\mathrm{Hybrid}} \leq \epsilon_{\mathrm{KEM}} + \epsilon_{\mathrm{KDF}} + \epsilon_{\mathrm{AEAD}},
@@ -514,7 +498,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-73 title="差分密码分析与差分分布表"}
 沿用@ref(ex-crypto-35) 中的 $3$-bit S-box，定义差分分布表（DDT）为
-  
 
 $$
 \operatorname{DDT}\left(a, b\right) \coloneqq \left\lvert \left\{x \in \FF_2^3 \mid S\left(x\right) \oplus S\left(x \oplus a\right) = b\right\} \right\rvert.
@@ -525,14 +508,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-74 title="线性密码分析与 Walsh 谱"}
 继续使用@ref(ex-crypto-35) 的 S-box。定义二进制内积 $a \cdot x \coloneqq \bigoplus_i a_i x_i$ 与 Walsh 型线性近似表
-  
 
 $$
 W\left(a, b\right) \coloneqq \sum_{x \in \FF_2^3} \left(-1\right)^{a \cdot x \oplus b \cdot S\left(x\right)}.
 $$ {numbered=false}
 
   计算 $W\left(1, 1\right)$、$W\left(2, 3\right)$ 与 $W\left(3, 5\right)$，推导关系
-  
 
 $$
 \mathbb{P}\left(a \cdot x = b \cdot S\left(x\right)\right) = \frac{1}{2} + \frac{W\left(a, b\right)}{16},
@@ -595,7 +576,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-83 title="拉格朗日插值恢复秘密"}
 给定 $\FF_{17}$ 上的三个份额 $\left(1, 10\right)$、$\left(2, 2\right)$ 与 $\left(4, 15\right)$，使用拉格朗日插值公式
-  
 
 $$
 s = \sum_{i=1}^{3} y_i \prod_{j \neq i} \frac{-x_j}{x_i - x_j}
@@ -675,7 +655,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-99 title="密文态仿射变换"}
 设服务器持有密文向量，对应私密输入为 $\mathbf{x} = \begin{bmatrix} 2 & 3 & 5 \end{bmatrix}^\top$，公开权重矩阵与偏置向量为
-  
 
 $$
 \mathbf{W} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 0 & 1 \end{bmatrix}, \qquad
@@ -722,7 +701,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-107 title="LWE 样本计算与问题变体"}
 设模数 $q = 17$，公开矩阵、秘密向量与误差向量分别为
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 3 \\ 5 & 7 \\ 11 & 4 \end{bmatrix}, \qquad
@@ -735,7 +713,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-108 title="SIS 短整数解问题"}
 给定模数 $q = 7$ 与矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 1 & 4 \end{bmatrix},
@@ -746,7 +723,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-crypto-109 title="简化 LWE 公钥加密模型"}
 设秘密向量为 $\mathbf{s}$，公开 LWE 样本为 $\mathbf{b} \equiv \mathbf{A}\mathbf{s} + \mathbf{e} \pmod{q}$。加密消息比特 $\mu \in \left\{0, 1\right\}$ 时，随机选取二进制向量 $\mathbf{r} \in \left\{0, 1\right\}^m$ 并计算 $\mathbf{u} = \mathbf{A}^\top \mathbf{r} \bmod q$ 与 $v = \left(\mathbf{b}^\top \mathbf{r} + \left\lfloor q / 2 \right\rfloor \mu\right) \bmod q$。证明
-  
 
 $$
 v - \mathbf{s}^\top \mathbf{u} \equiv \mathbf{e}^\top \mathbf{r} + \left\lfloor \frac{q}{2} \right\rfloor \mu \pmod{q},
@@ -835,7 +811,7 @@ $$ {numbered=false}
 
 **@ref(ex-crypto-13)**：(1) $f\left(x\right) = x^2 + x + 1$ 满足 $f\left(0\right) = f\left(1\right) = 1 \neq 0$，无一次因子，因而在 $\FF_2$ 上不可约；(2) 全部元素为 $\FF_4 = \left\{0, 1, \alpha, \alpha + 1\right\}$；(3) $\alpha^2 = \alpha + 1$，$\alpha^3 = \alpha^2 + \alpha = 1$，$\alpha^{-1} = \alpha^2 = \alpha + 1$；(4) 加法表满足特征 $2$ 性质 $u + u = 0$，且 $1 + \alpha = \alpha + 1$；非零元素乘法表满足 $\alpha \cdot \alpha = \alpha + 1$、$\alpha \cdot \left(\alpha + 1\right) = 1$、$\left(\alpha + 1\right)^2 = \alpha$。
 
-**@ref(ex-crypto-14)**：多项式表示为 $`0x57` = x^6 + x^4 + x^2 + x + 1$，$`0x83` = x^7 + x + 1$。有限域加法即逐位异或：$`0x57` \oplus `0x83` = `0xD4`$。无进位多项式乘积为 $x^{13} + x^{11} + x^9 + x^8 + x^6 + x^5 + x^4 + x^3 + 1$（十六进制 `0x2B79`）；以不可约多项式 $m\left(x\right) = x^8 + x^4 + x^3 + x + 1$（`0x11B`）约简：$`0x2B79` \oplus `0x2360` = `0x0819`$，再异或 $`0x08D8`$ 得最终乘积 $`0xC1`$。
+**@ref(ex-crypto-14)**：多项式表示为 $\mathtt{0x57} = x^6 + x^4 + x^2 + x + 1$，$\mathtt{0x83} = x^7 + x + 1$。有限域加法即逐位异或：$\mathtt{0x57} \oplus \mathtt{0x83} = \mathtt{0xD4}$。无进位多项式乘积为 $x^{13} + x^{11} + x^9 + x^8 + x^6 + x^5 + x^4 + x^3 + 1$（十六进制 `0x2B79`）；以不可约多项式 $m\left(x\right) = x^8 + x^4 + x^3 + x + 1$（`0x11B`）约简：$\mathtt{0x2B79} \oplus \mathtt{0x2360} = \mathtt{0x0819}$，再异或 $\mathtt{0x08D8}$ 得最终乘积 $\mathtt{0xC1}$。
 
 **@ref(ex-crypto-15)**：在 $\ZZ_{17}\left[x\right]$ 中展开乘积得 $a\left(x\right)b\left(x\right) = 2 + x + 4x^2 + 5x^3 + 6x^5$。在商环 $\ZZ_{17}\left[x\right]/\left(x^4 + 1\right)$ 中理想由 $x^4 + 1$ 生成，故同余类满足 $x^4 \equiv -1$，从而 $x^5 \equiv -x$，约简得 $c\left(x\right) = 2 + \left(1 - 6\right)x + 4x^2 + 5x^3 \equiv 2 + 12x + 4x^2 + 5x^3 \pmod{17}$。该关系实现了负循环卷积，是 Ring-LWE、Module-LWE（如 ML-KEM）与 RLWE 类同态加密加速多项式乘法的核心结构。
 
@@ -854,7 +830,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-21)**：因 $K$ 均匀随机且独立于 $M$，有 $\mathbb{P}\left(C = c \mid M = m\right) = \mathbb{P}\left(K = m \oplus c\right) = 2^{-n}$，进而由全概率公式得 $\mathbb{P}\left(C = c\right) = \sum_m \mathbb{P}\left(M = m\right) \cdot 2^{-n} = 2^{-n}$。由贝叶斯公式得 $\mathbb{P}\left(M = m \mid C = c\right) = \mathbb{P}\left(M = m\right)$，故 $H\left(M \mid C\right) = H\left(M\right)$ 且 $I\left(M; C\right) = H\left(M\right) - H\left(M \mid C\right) = 0$。若密钥分布不均匀，密文会携带明文与密钥分布的卷积偏差，无法对任意明文分布维持完美保密性。
 
 **@ref(ex-crypto-22)**：由条件互信息分解及条件熵非负性与单调性得
-  
 
 $$
 H\left(M\right) = H\left(M \mid C\right) = I\left(M; K \mid C\right) + H\left(M \mid C, K\right) = I\left(M; K \mid C\right) \leq H\left(K \mid C\right) \leq H\left(K\right).
@@ -876,8 +851,7 @@ $$ {numbered=false}
 
 **@ref(ex-crypto-28)**：重复密钥流为 `LEMONLEMONLE`，逐位模 $26$ 相加得密文 `LXFOPVEFRNHR`。短周期密钥会使间隔等于周期整数倍的位置共用同一位移表，攻击者借卡西斯基检验或重合指数确定周期后，即可将密文拆分为若干独立凯撒密文并实施频率分析。
 
-**@ref(ex-crypto-29)**：明文分为两列向量 $`HE` = \begin{bmatrix} 7 & 4 \end{bmatrix}^\top$ 与 $`LP` = \begin{bmatrix} 11 & 15 \end{bmatrix}^\top$，乘以 $\mathbf{A}$ 模 $26$ 得 $\begin{bmatrix} 7 & 8 \end{bmatrix}^\top$（`HI`）与 $\begin{bmatrix} 0 & 19 \end{bmatrix}^\top$（`AT`），故密文为 `HIAT`。又 $\det \mathbf{A} = 9$ 且 $9^{-1} \equiv 3 \pmod{26}$，得逆矩阵
-  
+**@ref(ex-crypto-29)**：明文分为两列向量 $\mathtt{HE} = \begin{bmatrix} 7 & 4 \end{bmatrix}^\top$ 与 $\mathtt{LP} = \begin{bmatrix} 11 & 15 \end{bmatrix}^\top$，乘以 $\mathbf{A}$ 模 $26$ 得 $\begin{bmatrix} 7 & 8 \end{bmatrix}^\top$（`HI`）与 $\begin{bmatrix} 0 & 19 \end{bmatrix}^\top$（`AT`），故密文为 `HIAT`。又 $\det \mathbf{A} = 9$ 且 $9^{-1} \equiv 3 \pmod{26}$，得逆矩阵
 
 $$
 \mathbf{A}^{-1} \equiv 3 \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} \equiv \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \pmod{26},
@@ -900,7 +874,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-35)**：(1) 输出覆盖 $\left\{0, 1, \dots, 7\right\}$ 且无重复，是双射置换；(2) 逆置换表 $S^{-1}\left(0, \dots, 7\right) = \left(2, 6, 5, 3, 7, 1, 0, 4\right)$；(3) 对输入差分 $\Delta x = 1$，输出差分取值 $3$ 出现 $4$ 次（概率 $1/2$）、取值 $5$ 出现 $4$ 次（概率 $1/2$），其余为 $0$；(4) 仿射映射在固定输入差分下输出差分必恒为常数，而此处出现两种输出差分，故非仿射映射；(5) 若密码仅含线性/仿射变换，多轮复合后仍为整体线性系统，易被高斯消元与线性分析攻破，非线性是实现混淆的核心。
 
 **@ref(ex-crypto-36)**：`ShiftRows` 将第 $r$ 行（$r = 0, 1, 2, 3$）循环左移 $r$ 字节，结果为
-  
 
 $$
 \begin{bmatrix}
@@ -911,7 +884,7 @@ $$
     \end{bmatrix}.
 $$ {numbered=false}
 
-  在 AES 域 $\FF_{2^8}$ 中逐行点乘计算 `MixColumns` 得 $\mathbf{v}' = \begin{bmatrix} `04` & `66` & `81` & `E5` \end{bmatrix}^\top$。
+  在 AES 域 $\FF_{2^8}$ 中逐行点乘计算 `MixColumns` 得 $\mathbf{v}' = \begin{bmatrix} \mathtt{04} & \mathtt{66} & \mathtt{81} & \mathtt{E5} \end{bmatrix}^\top$。
 
 **@ref(ex-crypto-37)**：(1) ECB：$\left(117, 117, 217\right)$；(2) CBC（$\mathrm{IV} = 42$）：$C_1 = \left(\left(100 \oplus 42\right) + 17\right) \bmod 256 = 95$，$C_2 = \left(\left(100 \oplus 95\right) + 17\right) \bmod 256 = 76$，$C_3 = \left(\left(200 \oplus 76\right) + 17\right) \bmod 256 = 149$，即 $\left(95, 76, 149\right)$；(3) CTR：密钥流 $\left(17, 18, 19\right)$ 逐块异或明文得 $\left(117, 118, 219\right)$。ECB 模式将相同的第一、二明文块映射为相同密文块 $117$，直接泄露明文重复结构。
 
@@ -980,7 +953,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-65)**：(1) $2^{-\lambda}$ 可忽略；(2) $\lambda^{-3}$ 不可忽略（取多项式 $p\left(\lambda\right) = \lambda^3$）；(3) $2^{-\sqrt{\lambda}}$ 可忽略（对任意 $c > 0$，当 $\lambda$ 充分大时 $\sqrt{\lambda} > c \log_2 \lambda$）；(4) $\lambda^{-\log_2 \lambda}$ 可忽略（指数 $\log_2 \lambda$ 超过任意常数 $c$）；(5) $1 / \log_2 \lambda$ 不可忽略。求和封闭性：设 $\epsilon_1, \epsilon_2 \geq 0$ 可忽略，对任意正多项式 $p\left(\lambda\right)$，存在 $\lambda_1, \lambda_2$ 使 $\lambda \geq \lambda_i$ 时 $\epsilon_i\left(\lambda\right) < \frac{1}{2p\left(\lambda\right)}$，于是当 $\lambda \geq \max\left\{\lambda_1, \lambda_2\right\}$ 时 $\epsilon_1\left(\lambda\right) + \epsilon_2\left(\lambda\right) < \frac{1}{p\left(\lambda\right)}$。
 
 **@ref(ex-crypto-66)**：若对任意概率多项式时间（PPT）区分器 $D$ 均存在可忽略函数 $\operatorname{negl}\left(\lambda\right)$ 使
-  
 
 $$
 \left\lvert \mathbb{P}\left(D\left(X_\lambda\right) = 1\right) - \mathbb{P}\left(D\left(Y_\lambda\right) = 1\right) \right\rvert \leq \operatorname{negl}\left(\lambda\right),
@@ -999,7 +971,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-71)**：给定 DDH 挑战 $\left(g, g^a, g^b, T\right)$，归约算法 $\mathcal{B}$ 设 ElGamal 公钥 $h = g^a$ 并发送给 IND-CPA 敌手 $\mathcal{A}$。当 $\mathcal{A}$ 提交等长挑战消息 $m_0, m_1 \in G$ 时，$\mathcal{B}$ 均匀随机取 $\beta \in \left\{0, 1\right\}$ 并返回挑战密文 $c^* = \left(g^b, m_\beta T\right)$。若 $T = g^{ab}$，则 $c^*$ 与真实 ElGamal 加密分布完全一致，$\mathcal{A}$ 猜中 $\beta$ 的概率为 $\frac{1}{2} + \epsilon$；若 $T$ 为群 $G$ 上均匀随机元素，则 $m_\beta T$ 在 $G$ 上均匀分布且独立于 $\beta$，此时 $\mathcal{A}$ 猜中概率恰为 $\frac{1}{2}$。于是 $\mathcal{B}$ 在 $\mathcal{A}$ 猜中时输出 $1$、否则输出 $0$，其 DDH 区分优势恰等于 $\epsilon$，完成归约。
 
 **@ref(ex-crypto-72)**：记 $\mathrm{Game}_i$ 中敌手猜中挑战比特的概率为 $P_i$，理想随机情形概率为 $P_{\mathrm{rand}} = 1/2$。由三角不等式得
-  
 
 $$
 \left\lvert P_0 - P_{\mathrm{rand}} \right\rvert \leq \left\lvert P_0 - P_1 \right\rvert + \left\lvert P_1 - P_2 \right\rvert + \left\lvert P_2 - P_{\mathrm{rand}} \right\rvert \leq \epsilon_{\mathrm{KEM}} + \epsilon_{\mathrm{KDF}} + \epsilon_{\mathrm{AEAD}}.
@@ -1010,7 +981,6 @@ $$ {numbered=false}
 ### 密码分析与密码协议解答
 
 **@ref(ex-crypto-73)**：(1) 完整 $8 \times 8$ 差分分布表（行标 $a = 0, \dots, 7$，列标 $b = 0, \dots, 7$）为
-  
 
 $$
 \operatorname{DDT} = \begin{bmatrix}
@@ -1034,7 +1004,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-76)**：未认证 DH 无法确认通信对端身份，主动中间人（MITM）可分别与 Alice、Bob 建立两套独立共享密钥并窃听或篡改全部流量。改进草图：双方交换临时公开值 $A = g^a$ 与 $B = g^b$ 后，使用各自长期私钥签署完整握手上下文，如 $\sigma_A = \operatorname{Sign}\left(sk_A, \operatorname{Encode}\left(A, B, \mathrm{ID}_A, \mathrm{ID}_B, \mathrm{context}\right)\right)$，Bob 对称签发 $\sigma_B$，双方验证证书与签名并增加密钥确认 MAC。仅签署单方公开值无法将双方临时公钥、身份角色与会话参数绑定为同一会话，仍易受身份错配或跨会话反射攻击。
 
 **@ref(ex-crypto-77)**：简化协议 $T = \operatorname{HMAC}_K\left(r\right)$ 缺少方向与上下文绑定：若挑战重复则可直接重放旧响应；若双向共用密钥，敌手可将验证者发出的挑战反射给验证者自身完成伪冒（反射攻击）；不同协议或会话间的认证标签亦可能发生跨协议混淆。改进数据结构应采用无歧义编码：
-  
 
 $$
 T = \operatorname{HMAC}_K\left(\operatorname{Encode}\left(\mathrm{Protocol}, \mathrm{Role}, \mathrm{ID}_A, \mathrm{ID}_B, \mathrm{SessionID}, r\right)\right),
@@ -1055,7 +1024,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-82)**：在 $\FF_{17}$ 中求值：$f\left(1\right) = 10$，$f\left(2\right) = 19 \equiv 2$，$f\left(3\right) = 32 \equiv 15$，$f\left(4\right) = 49 \equiv 15$，$f\left(5\right) = 70 \equiv 2$。五个份额依次为 $\left(1, 10\right), \left(2, 2\right), \left(3, 15\right), \left(4, 15\right), \left(5, 2\right)$。由于域上次数不超过 $2$ 的多项式由任意 $3$ 个互异横坐标上的取值唯一确定，因此任意 $3$ 个份额均可经拉格朗日插值唯一恢复 $s = f\left(0\right) = 5$。
 
 **@ref(ex-crypto-83)**：在 $\FF_{17}$ 中计算三个拉格朗日基系数：
-  
 
 $$
 L_1\left(0\right) = \frac{\left(-2\right)\left(-4\right)}{\left(1 - 2\right)\left(1 - 4\right)} = \frac{8}{3} \equiv 8 \times 6 \equiv 14, \quad
@@ -1070,7 +1038,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-85)**：(1) 需要至少 $4$ 人在线，故最多允许 $7 - 4 = 3$ 位离线；(2) 门限为 $4$，最多允许 $4 - 1 = 3$ 位串通而不泄露秘密；(3) 不能，普通 Shamir 方案缺乏份额合法性校验，恶意错误份额会污染插值结果；(4) VSS 借助承诺验证份额与秘密多项式的一致性，DKG 使各方在不依赖可信中心的前提下协同生成分布式密钥份额，门限签名令至少 $t$ 方直接协作输出合法签名；(5) 门限签名全程无需在任何单点内存中重构完整私钥，彻底消除了单点泄露风险。
 
 **@ref(ex-crypto-86)**：每行对应一方输入的模 $101$ 加法分享，一组有效份额矩阵为
-  
 
 $$
 \mathbf{S} = \begin{bmatrix}
@@ -1097,7 +1064,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-92)**：非交互式证明生成：取随机 $r \in \ZZ_q$，计算 $t = g^r$、$e = H\left(\mathrm{Context}, Y, t\right) \bmod q$ 与 $z = \left(r + ex\right) \bmod q$，输出 $\pi = \left(t, z\right)$；验证者重算 $e = H\left(\mathrm{Context}, Y, t\right) \bmod q$ 并检验 $g^z = t Y^e$。哈希输入必须包含陈述 $Y$、承诺 $t$ 及协议上下文，以防敌手事后篡改陈述、跨协议重放或制造弱 Fiat–Shamir 漏洞。Fiat–Shamir 变换在随机预言机模型下适用于满足特殊可靠性等条件的公开掷币协议，但对任意交互式协议或具体标准模型哈希函数并无无条件通用安全性保证。
 
 **@ref(ex-crypto-93)**：三条约束为 $x \cdot x = v_1$、$v_1 \cdot x = v_2$ 与 $\left(5 + 2x + v_2\right) \cdot 1 = y$，对应矩阵为
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 \\ 5 & 2 & 0 & 1 & 0 \end{bmatrix}, \qquad
@@ -1108,7 +1074,6 @@ $$ {numbered=false}
   满足 Hadamard 逐元素乘积约束 $\left(\mathbf{A}\mathbf{z}\right) \odot \left(\mathbf{B}\mathbf{z}\right) = \mathbf{C}\mathbf{z}$。当 $x = 3, y = 38$ 时，$\mathbf{z} = \left(1, 3, 9, 27, 38\right)^\top$，算得 $\mathbf{A}\mathbf{z} = \left(3, 9, 38\right)^\top$、$\mathbf{B}\mathbf{z} = \left(3, 3, 1\right)^\top$、$\mathbf{C}\mathbf{z} = \left(9, 27, 38\right)^\top$，逐项相乘全部成立。
 
 **@ref(ex-crypto-94)**：在 $\FF_{17}$ 中计算 $y = f\left(2\right) = 8 + 8 + 6 + 4 = 26 \equiv 9 \pmod{17}$；做多项式除法得 $q\left(X\right) = \left(X^3 + 2X^2 + 3X - 5\right) / \left(X - 2\right) = X^2 + 4X + 11$。由多项式恒等式 $f\left(\tau\right) - y = q\left(\tau\right)\left(\tau - 2\right)$ 与双线性配对性质，记 $\left[a\right]_i = a P_i$，验证等式为
-  
 
 $$
 e\left(C - \left[y\right]_1, P_2\right) = e\left(\pi, \left[\tau\right]_2 - 2 P_2\right).
@@ -1117,7 +1082,6 @@ $$ {numbered=false}
   若证明者获知秘密陷门 $\tau$，即可对任意虚假值 $y'$ 直接计算伪造证明 $\pi' = (\tau - 2)^{-1}(C - [y']_1)$，彻底破坏求值绑定性。
 
 **@ref(ex-crypto-95)**：由双线性性得 $e\left(\sigma, P_2\right) = e\left(x H\left(m\right), P_2\right) = e\left(H\left(m\right), x P_2\right) = e\left(H\left(m\right), \mathrm{PK}\right)$。对聚合签名 $\sigma_{\mathrm{agg}} = \sum_i \sigma_i$，配对验证等式为
-  
 
 $$
 e\left(\sigma_{\mathrm{agg}}, P_2\right) = \prod_i e\left(H\left(m_i\right), \mathrm{PK}_i\right),
@@ -1134,7 +1098,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-98)**：私钥参数 $\lambda = \lcm\left(2, 4\right) = 4$，$g^\lambda \bmod 225 = 16^4 \bmod 225 = 61$，$L\left(61\right) = 4$，$\mu = 4^{-1} \bmod 15 = 4$。计算密文：$c_1 = 16^4 \cdot 2^{15} \bmod 225 = 173$，$c_2 = 16^7 \cdot 1^{15} \bmod 225 = 106$；同态相乘得 $c_{\mathrm{sum}} = 173 \times 106 \bmod 225 = 113$。解密：$113^4 \bmod 225 = 211$，$L\left(211\right) = 14$，最终 $m = 14 \times 4 \bmod 15 = 11 = 4 + 7$，验证成立。
 
 **@ref(ex-crypto-99)**：明文结果为 $\mathbf{y} = \mathbf{W}\mathbf{x} + \mathbf{b} = \begin{bmatrix} 24 & 11 \end{bmatrix}^\top$。记 $c_i = E\left(x_i\right)$，利用 Paillier 加法同态与明文标量幂乘同态，服务器在密文空间 $\ZZ_{n^2}^*$ 中直接计算
-  
 
 $$
 c'_1 = c_1 \cdot c_2^2 \cdot c_3^3 \cdot E\left(1\right) \bmod n^2, \qquad
@@ -1164,7 +1127,6 @@ $$ {numbered=false}
 **@ref(ex-crypto-108)**：一个合法短整数解为 $\mathbf{z} = \left(1, -1, -2\right)^\top$：检验 $\mathbf{A}\mathbf{z} = \begin{bmatrix} -7 \\ -7 \end{bmatrix} \equiv \begin{bmatrix} 0 \\ 0 \end{bmatrix} \pmod{7}$ 且 $\left\lVert \mathbf{z} \right\rVert_\infty = 2 \leq 2$。增大维度 $n$、合理选取模数 $q$ 与收紧范数界 $\beta$ 会显著提高短向量求解（近似 SVP）的格约化难度；反之若 $\beta$ 过宽或维度过低，则易被 LLL/BKZ 直接找到短解。
 
 **@ref(ex-crypto-109)**：代入 $\mathbf{b} \equiv \mathbf{A}\mathbf{s} + \mathbf{e} \pmod{q}$ 得
-  
 
 $$
 v - \mathbf{s}^\top \mathbf{u} \equiv \left(\mathbf{A}\mathbf{s} + \mathbf{e}\right)^\top \mathbf{r} + \left\lfloor \frac{q}{2} \right\rfloor \mu - \mathbf{s}^\top \mathbf{A}^\top \mathbf{r} = \mathbf{e}^\top \mathbf{r} + \left\lfloor \frac{q}{2} \right\rfloor \mu \pmod{q}.

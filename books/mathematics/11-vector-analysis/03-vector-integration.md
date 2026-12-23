@@ -15,8 +15,6 @@ title: "曲线积分、曲面积分与体积分"
 
 ::: definition {#def-va-line-scalar title="第一类曲线积分"}
 设标量场 $f$ 在光滑曲线 $C$ 上连续，则 $f$ 沿 $C$ 对弧长的曲线积分（第一类曲线积分）定义为
-  
-    
 
 $$
 \int_C f\dif s \coloneqq \int_a^b f\left(\mathbf{r}\left(t\right)\right)\left\lVert \mathbf{r}'\left(t\right) \right\rVert\dif t.
@@ -27,7 +25,6 @@ $$ {#eq-va-line-scalar}
 
 ::: example {#exa-va-line-scalar-circle title="单位圆上的标量线积分"}
 设 $C$ 为 $xy$ 平面上的单位圆 $\mathbf{r}\left(t\right) = \left(\cos t, \sin t, 0\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$），计算 $\int_C \left(x^2 + y^2\right)\dif s$。沿曲线恒有 $x^2 + y^2 = 1$ 且 $\left\lVert \mathbf{r}'\left(t\right) \right\rVert = \sqrt{\sin^2 t + \cos^2 t} = 1$，故
-  
 
 $$
 \int_C \left(x^2 + y^2\right)\dif s = \int_0^{2\pi} 1 \cdot 1\dif t = 2\pi.
@@ -40,8 +37,6 @@ $$ {numbered=false}
 
 ::: definition {#def-va-line-vector title="第二类曲线积分与环流"}
 设 $\mathbf{F} = \left(P, Q, R\right)^{\mathsf{T}}$ 为定义在有向分段光滑曲线 $C$ 上的连续矢量场，则 $\mathbf{F}$ 沿 $C$ 的第二类曲线积分（向量线积分）定义为
-  
-    
 
 $$
 \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}
@@ -49,9 +44,7 @@ $$
       = \int_C \left(P\dif x + Q\dif y + R\dif z\right).
 $$ {#eq-va-line-vector}
 
-  
   当积分路径 $C$ 为有向闭曲线时，称该积分
-  
 
 $$
 \Gamma \coloneqq \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}
@@ -70,7 +63,6 @@ $$ {numbered=false}
 
 ::: example {#exa-va-circulation-rot title="旋转速度场的圆周环流"}
 计算旋转速度场 $\mathbf{v}\left(x, y, z\right) = \left(-y, x, 0\right)^{\mathsf{T}}$ 沿 $xy$ 平面内半径为 $R$ 的逆时针圆周 $C$ 的环流。取参数化 $\mathbf{r}\left(t\right) = \left(R\cos t, R\sin t, 0\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$），则 $\mathbf{r}'\left(t\right) = \left(-R\sin t, R\cos t, 0\right)^{\mathsf{T}}$，而沿圆周有 $\mathbf{v}\left(\mathbf{r}\left(t\right)\right) = \left(-R\sin t, R\cos t, 0\right)^{\mathsf{T}}$。于是
-  
 
 $$
 \Gamma = \oint_C \mathbf{v} \cdot \mathrm{d}\mathbf{r}
@@ -108,8 +100,6 @@ $$ {numbered=false}
 
 则曲面上的弧长平方元素为 $\mathrm{d}s^2 = E\dif u^2 + 2F\dif u\dif v + G\dif v^2$。由 Lagrange 恒等式知 $\left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert^2 = EG - F^2$，因此由微小切向量 $\mathbf{r}_u\dif u$ 与 $\mathbf{r}_v\dif v$ 张成的微元平行四边形给出了曲面的标量面积微元与有向面积微元：
 
-  
-
 $$
 \mathrm{d}S = \left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v = \sqrt{EG - F^2}\dif u\dif v, \qquad
     \mathrm{d}\mathbf{S} = \mathbf{n}\dif S = \left(\mathbf{r}_u \times \mathbf{r}_v\right)\dif u\dif v.
@@ -119,10 +109,8 @@ $$ {#eq-va-surface-elements}
 
 ::: definition {#def-va-surface-integrals title="第一类与第二类曲面积分"}
 设 $S$ 为由正则参数化 $\mathbf{r} \colon D \to \RR^3$ 描述的光滑曲面。
-  
 
 **(1)** 第一类曲面积分（标量面积分）：设标量场 $f$ 在 $S$ 上连续，定义
-    
 
 $$
 \iint_S f\dif S \coloneqq \iint_D f\left(\mathbf{r}\left(u, v\right)\right)\left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v.
@@ -131,8 +119,6 @@ $$ {#eq-va-surf-scalar}
     该积分与曲面法向选择无关，常用于计算曲面总面积 $A\left(S\right) = \iint_S \mathrm{d}S$、薄壳质量、平均温度与表面总电荷量。
 
 **(2)** 第二类曲面积分（通量积分）：设 $S$ 为可定向曲面（如球面、柱面，而非单侧的 Möbius 带），选定连续单位法向量场 $\mathbf{n}$（取与 $\mathbf{r}_u \times \mathbf{r}_v$ 同向），则连续矢量场 $\mathbf{F}$ 穿过 $S$ 的通量（Flux）定义为
-    
-      
 
 $$
 \Phi \coloneqq \iint_S \mathbf{F} \cdot \mathbf{n}\dif S
@@ -149,7 +135,6 @@ $$ {#eq-va-surf-flux}
 
 ::: proposition {#prop-va-graph-surface title="显式图形曲面的面积微元与向上通量"}
 设光滑曲面 $S$ 由 $z = g\left(x, y\right)$（$\left(x, y\right) \in D$）给出，采用自然参数化 $\mathbf{r}\left(x, y\right) = \left(x, y, g\left(x, y\right)\right)^{\mathsf{T}}$，则 $\mathbf{r}_x \times \mathbf{r}_y = \left(-g_x, -g_y, 1\right)^{\mathsf{T}}$ 的 $z$ 分量恒为正，故向上定向的有向面积微元与无向面积微元分别为
-  
 
 $$
 \mathrm{d}\mathbf{S} = \left(-g_x, -g_y, 1\right)^{\mathsf{T}}\dif x\dif y, \qquad
@@ -157,7 +142,6 @@ $$
 $$ {#eq-va-graph-ds}
 
   由此，矢量场 $\mathbf{F} = \left(P, Q, R\right)^{\mathsf{T}}$ 向上穿过 $S$ 的通量为
-  
 
 $$
 \Phi = \iint_D \left[-P\left(x, y, g\right)g_x - Q\left(x, y, g\right)g_y + R\left(x, y, g\right)\right]\dif x\dif y,
@@ -168,7 +152,6 @@ $$ {#eq-va-graph-flux}
 
 ::: proof
 直接计算偏导得 $\mathbf{r}_x = \left(1, 0, g_x\right)^{\mathsf{T}}$ 与 $\mathbf{r}_y = \left(0, 1, g_y\right)^{\mathsf{T}}$，其叉积为
-  
 
 $$
 \mathbf{r}_x \times \mathbf{r}_y
@@ -185,7 +168,6 @@ $$ {numbered=false}
 
 ::: example {#exa-va-paraboloid-flux title="抛物面上的直接通量计算"}
 求径向场 $\mathbf{F} = \left(x, y, z\right)^{\mathsf{T}}$ 向上穿过开口向下的抛物面 $S \colon z = 4 - x^2 - y^2$（$z \geq 0$）的通量。曲面在 $xy$ 平面上的投影为圆盘 $D = \left\{\left(x, y\right) \mid x^2 + y^2 \leq 4\right\}$。因 $g_x = -2x,\; g_y = -2y$，向上的有向面积微元为 $\mathrm{d}\mathbf{S} = \left(2x, 2y, 1\right)^{\mathsf{T}}\dif x\dif y$。由@ref(prop-va-graph-surface) 并在 $S$ 上代入 $z = 4 - x^2 - y^2$，得
-  
 
 $$
 \Phi = \iint_D \left(2x^2 + 2y^2 + 4 - x^2 - y^2\right)\dif x\dif y

@@ -25,7 +25,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-prob-detailed-balance title="细致平衡条件蕴含平稳分布"}
 设概率分布 $\boldsymbol{\pi}$ 与转移矩阵 $\mathbf{P}$ 对所有状态 $i, j \in \mathcal{S}$ 满足细致平衡条件（Detailed Balance）：
-  
 
 $$
 \pi_i P_{ij} = \pi_j P_{ji}.
@@ -36,7 +35,6 @@ $$ {#eq-prob-detailed-balance}
 
 ::: proof
 对@ref(eq-prob-detailed-balance)两边关于指标 $i \in \mathcal{S}$ 求和，并利用转移矩阵行和为 $1$ 的性质 $\sum_i P_{ji} = 1$，立得
-  
 
 $$
 \left(\boldsymbol{\pi} \mathbf{P}\right)_j = \sum_{i \in \mathcal{S}} \pi_i P_{ij} = \sum_{i \in \mathcal{S}} \pi_j P_{ji} = \pi_j \sum_{i \in \mathcal{S}} P_{ji} = \pi_j.
@@ -54,7 +52,7 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-brownian title="标准布朗运动（Standard Brownian Motion）"}
 连续时间随机过程 $\left\{W_t\right\}_{t \geq 0}$ 称为标准布朗运动，若它满足：
-  
+
 1. 初值为零：$W_0 = 0$ a.s.；
 2. 独立增量：对任意 $0 \leq s < t$，增量 $W_t - W_s$ 与历史过程 $\left\{W_u\right\}_{0 \leq u \leq s}$ 相互独立；
 3. 高斯平稳增量：$W_t - W_s \sim \mathcal{N}\left(0, t - s\right)$；
@@ -67,7 +65,6 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-martingale title="离散时间鞅（Martingale）"}
 设 $\left\{\mathcal{F}_n\right\}_{n \geq 0}$ 为概率空间上的递增信息流（滤子，即 $\mathcal{F}_0 \subseteq \mathcal{F}_1 \subseteq \cdots \subseteq \mathcal{F}$）。若适应过程 $\left\{M_n\right\}_{n \geq 0}$（即每个 $M_n$ 关于 $\mathcal{F}_n$ 可测）满足 $\mathbb{E}\left[\left\lvert M_n \right\rvert\right] < +\infty$ 且对一切 $n \geq 0$ 有
-  
 
 $$
 \mathbb{E}\left[M_{n+1} \mid \mathcal{F}_n\right] = M_n \qquad \text{a.s.},
@@ -78,14 +75,12 @@ $$ {#eq-prob-martingale}
 
 ::: example {#ex-prob-rw-martingale title="随机游走及其二次补偿鞅"}
 设 $X_1, X_2, \dots$ 独立同分布，满足 $\mathbb{E}\left[X_i\right] = 0$ 与 $\operatorname{Var}\left(X_i\right) = \sigma^2 < +\infty$，记自然滤子 $\mathcal{F}_n = \sigma\left(X_1, \dots, X_n\right)$ 及部分和 $S_n = \sum_{i=1}^n X_i$。因 $S_n$ 关于 $\mathcal{F}_n$ 可测且 $X_{n+1} \perp \mathcal{F}_n$，有
-  
 
 $$
 \mathbb{E}\left[S_{n+1} \mid \mathcal{F}_n\right] = S_n + \mathbb{E}\left[X_{n+1} \mid \mathcal{F}_n\right] = S_n + \mathbb{E}\left[X_{n+1}\right] = S_n,
 $$ {numbered=false}
 
   故 $\left\{S_n\right\}$ 是鞅。进一步考察 $N_n = S_n^2 - n\sigma^2$：
-  
 
 $$
 \mathbb{E}\left[S_{n+1}^2 \mid \mathcal{F}_n\right] = \mathbb{E}\left[S_n^2 + 2 S_n X_{n+1} + X_{n+1}^2 \mid \mathcal{F}_n\right] = S_n^2 + 2 S_n \mathbb{E}\left[X_{n+1}\right] + \mathbb{E}\left[X_{n+1}^2\right] = S_n^2 + \sigma^2,
@@ -111,7 +106,6 @@ $$ {#eq-prob-mc-estimator}
 实现蒙特卡洛模拟的前提是从目标分布高效生成独立样本，一切随机采样算法皆以标准均匀随机数 $U \sim \mathcal{U}\left(0, 1\right)$ 为起点：
 
 **(1)** 逆变换采样（Inverse Transform Sampling）：设目标分布具有连续严格递增的 CDF $F$（或一般情形取分位数函数 $Q\left(u\right) = \inf\left\{x \mid F\left(x\right) \geq u\right\}$）。令 $X = Q\left(U\right)$，因 $Q\left(u\right) \leq x \iff u \leq F\left(x\right)$，立得
-  
 
 $$
 \mathbb{P}\left(X \leq x\right) = \mathbb{P}\left(Q\left(U\right) \leq x\right) = \mathbb{P}\left(U \leq F\left(x\right)\right) = F\left(x\right),
@@ -123,7 +117,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-prob-box-muller title="Box–Muller 精确高斯采样"}
 设 $U_1, U_2 \iid \mathcal{U}\left(0, 1\right)$，定义
-  
 
 $$
 Z_1 = \sqrt{-2\ln U_1}\cos\left(2\pi U_2\right), \qquad Z_2 = \sqrt{-2\ln U_1}\sin\left(2\pi U_2\right).
@@ -134,7 +127,6 @@ $$ {#eq-prob-box-muller}
 
 ::: proof
 令 $R = \sqrt{-2\ln U_1} > 0$ 与 $\Theta = 2\pi U_2 \in \left(0, 2\pi\right)$。显然 $R$ 与 $\Theta$ 独立，且 $\mathbb{P}\left(R \leq r\right) = \mathbb{P}\left(U_1 \geq \mathrm{e}^{-r^2/2}\right) = 1 - \mathrm{e}^{-r^2/2}$，求导得 $f_R\left(r\right) = r \mathrm{e}^{-r^2/2}$；同时 $f_\Theta\left(\theta\right) = \frac{1}{2\pi}$。故联合密度为 $f_{R,\Theta}\left(r, \theta\right) = \frac{r}{2\pi} \mathrm{e}^{-r^2/2}$。在极坐标变换 $\left(z_1, z_2\right) = \left(r\cos\theta, r\sin\theta\right)$ 下，正向雅可比行列式为 $r$，故逆变换雅可比行列式为 $1/r$。由多元变量代换定理（@ref(thm-prob-jacobian)）得
-  
 
 $$
 f_{Z_1, Z_2}\left(z_1, z_2\right) = f_{R,\Theta}\left(r, \theta\right)\cdot \frac{1}{r} = \frac{1}{2\pi} \mathrm{e}^{-\left(z_1^2 + z_2^2\right)/2} = \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-z_1^2/2} \cdot \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-z_2^2/2},
@@ -159,7 +151,6 @@ $$ {#eq-prob-importance-sampling}
 
 ::: theorem {#thm-prob-mh title="Metropolis–Hastings 算法的细致平衡性"}
 设目标分布 $p\left(\mathbf{x}\right) \propto \tilde{p}\left(\mathbf{x}\right) > 0$，$q\left(\mathbf{y} \mid \mathbf{x}\right)$ 为给定当前状态 $\mathbf{x}$ 时的提议转移密度。每步从 $q\left(\cdot \mid \mathbf{x}\right)$ 生成候选状态 $\mathbf{y}$，并以接受概率
-  
 
 $$
 a\left(\mathbf{x}, \mathbf{y}\right) = \min\left(1,\; \frac{\tilde{p}\left(\mathbf{y}\right) q\left(\mathbf{x} \mid \mathbf{y}\right)}{\tilde{p}\left(\mathbf{x}\right) q\left(\mathbf{y} \mid \mathbf{x}\right)}\right)
@@ -170,7 +161,6 @@ $$ {#eq-prob-mh-accept}
 
 ::: proof
 首先注意到比值 $\tilde{p}\left(\mathbf{y}\right)/\tilde{p}\left(\mathbf{x}\right) = p\left(\mathbf{y}\right)/p\left(\mathbf{x}\right)$ 自动消去了未知归一化常数 $Z$。对任意 $\mathbf{x} \neq \mathbf{y}$，从 $\mathbf{x}$ 转移至 $\mathbf{y}$ 的转移密度为 $K\left(\mathbf{x}, \mathbf{y}\right) = q\left(\mathbf{y} \mid \mathbf{x}\right) a\left(\mathbf{x}, \mathbf{y}\right)$。直接计算平衡流：
-  
 
 $$
 \begin{aligned}
@@ -203,7 +193,7 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-normal-sampling title="正态总体基本抽样定理"}
 设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$，定义样本均值 $\overline{X} = \frac{1}{n}\sum_{i=1}^n X_i$ 与无偏样本方差 $S^2 = \frac{1}{n - 1}\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$，则：
-  
+
 1. $\overline{X} \sim \mathcal{N}\left(\mu, \sigma^2 / n\right)$；
 2. $\dfrac{\left(n - 1\right) S^2}{\sigma^2} \sim \chi_{n - 1}^2$；
 3. 样本均值 $\overline{X}$ 与样本方差 $S^2$ 相互独立（科克伦定理）；

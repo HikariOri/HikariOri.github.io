@@ -17,14 +17,13 @@ title: "级数展开、孤立奇点与留数定理"
 
 ::: theorem {#thm-ca-cauchy-hadamard title="幂级数与柯西–阿达马公式"}
 对于以 $z_0$ 为中心的复幂级数 $\sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n$，定义收敛半径（Radius of Convergence）$R \in \left[0, \infty\right]$ 由柯西–阿达马公式（Cauchy–Hadamard Formula）给出：
-  
 
 $$
 \frac{1}{R} = \limsup_{n \to \infty} \left\lvert a_n \right\rvert^{1 / n}
 $$ {#eq-ca-cauchy-hadamard}
 
   （约定 $1 / 0 = \infty$、$1 / \infty = 0$；当比值极限存在时亦有 $R = \lim_{n \to \infty} \left\lvert a_n / a_{n+1} \right\rvert$）。则：
-  
+
 1. 当 $\left\lvert z - z_0 \right\rvert < R$ 时，级数绝对收敛，且在任意闭圆盘 $\left\lvert z - z_0 \right\rvert \leq r < R$ 上一致收敛；
 2. 当 $\left\lvert z - z_0 \right\rvert > R$ 时，级数发散；
 3. 在收敛圆周 $\left\lvert z - z_0 \right\rvert = R$ 上，收敛性需逐点单独判别。
@@ -36,7 +35,6 @@ $$ {#eq-ca-cauchy-hadamard}
 
 ::: theorem {#thm-ca-taylor title="泰勒展开定理（Taylor's Theorem）"}
 若函数 $f$ 在开圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内解析，则在此圆盘内 $f\left(z\right)$ 可唯一地展开为收敛幂级数（泰勒级数）：
-  
 
 $$
 f\left(z\right) = \sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n, \qquad a_n = \frac{f^{\left(n\right)}\left(z_0\right)}{n!} = \frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert \zeta - z_0 \right\rvert = r} \frac{f\left(\zeta\right)}{\left(\zeta - z_0\right)^{n+1}} \dif\zeta \quad \left(0 < r < R\right).
@@ -64,14 +62,12 @@ $$ {#eq-ca-taylor}
 
 ::: theorem {#thm-ca-laurent title="洛朗展开定理（Laurent's Theorem）"}
 设函数 $f$ 在圆环域 $A = \left\{z \in \CC \mid R_1 < \left\lvert z - z_0 \right\rvert < R_2\right\}$（允许 $R_1 = 0$ 或 $R_2 = \infty$）内解析。则在 $A$ 内 $f\left(z\right)$ 可唯一地展开为双边洛朗级数（Laurent Series）：
-  
 
 $$
 f\left(z\right) = \sum_{n=-\infty}^{\infty} a_n \left(z - z_0\right)^n = \underbrace{\sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n}_{\text{正则部分（解析部分）}} + \underbrace{\sum_{n=1}^{\infty} \frac{a_{-n}}{\left(z - z_0\right)^n}}_{\text{主要部分（主部）}},
 $$ {#eq-ca-laurent}
 
   级数在 $A$ 的任意紧子环上绝对且一致收敛，其洛朗系数由围道积分确定：
-  
 
 $$
 a_n = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f\left(\zeta\right)}{\left(\zeta - z_0\right)^{n+1}} \dif\zeta, \qquad n \in \ZZ,
@@ -84,17 +80,14 @@ $$ {#eq-ca-laurent-coeff}
 
 ::: example {#exa-ca-laurent-annuli title="不同圆环域内的洛朗展开"}
 考察有理函数 $f\left(z\right) = \frac{1}{z\left(1 - z\right)}$ 以原点 $z_0 = 0$ 为中心的展开：
-  
 
 **(1)** 在去心单位圆盘 $0 < \left\lvert z \right\rvert < 1$ 内，利用 $\frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n$ 得
-    
 
 $$
 f\left(z\right) = \frac{1}{z} \sum_{n=0}^{\infty} z^n = \frac{1}{z} + 1 + z + z^2 + \dots;
 $$ {numbered=false}
 
 **(2)** 在单位圆外部 $\left\lvert z \right\rvert > 1$ 内，有 $\left\lvert 1 / z \right\rvert < 1$，将分母改写为 $1 - z = -z\left(1 - 1 / z\right)$，得
-    
 
 $$
 f\left(z\right) = -\frac{1}{z^2} \cdot \frac{1}{1 - z^{-1}} = -\sum_{n=0}^{\infty} z^{-n-2} = -\frac{1}{z^2} - \frac{1}{z^3} - \frac{1}{z^4} - \dots.
@@ -125,7 +118,6 @@ $$ {numbered=false}
 
 ::: definition {#def-ca-residue title="留数（Residue）"}
 设 $z_0$ 是函数 $f$ 的孤立奇点，$f\left(z\right) = \sum_{n=-\infty}^{\infty} a_n \left(z - z_0\right)^n$ 为其在去心邻域 $0 < \left\lvert z - z_0 \right\rvert < R$ 内的洛朗展开。定义 $f$ 在 $z_0$ 处的留数为负一次幂项的系数：
-  
 
 $$
 \Res\left(f, z_0\right) \coloneqq a_{-1} = \frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert z - z_0 \right\rvert = r} f\left(z\right) \dif z \qquad \left(0 < r < R\right).
@@ -137,21 +129,18 @@ $$ {#eq-ca-residue-def}
 **(1)** 洛朗级数展开法（通用于包括本性奇点在内的一切孤立奇点）：直接展开并读取 $\left(z - z_0\right)^{-1}$ 的系数。例如 $\frac{\mathrm{e}^z}{z^2} = \frac{1}{z^2} + \frac{1}{z} + \frac{1}{2} + \dots$，立得 $\Res\left(\mathrm{e}^z / z^2, 0\right) = 1$；对本性奇点 $z^2 \mathrm{e}^{1 / z} = z^2 \sum_{n=0}^{\infty} \frac{z^{-n}}{n!}$，取 $n = 3$ 项得 $\Res\left(z^2 \mathrm{e}^{1 / z}, 0\right) = 1 / 6$。
 
 **(2)** 一阶极点极限公式：若 $z_0$ 为一阶极点，则
-  
 
 $$
 \Res\left(f, z_0\right) = \lim_{z \to z_0} \left(z - z_0\right) f\left(z\right).
 $$ {#eq-ca-res-simple}
 
 **(3)** 高阶极点微分公式：若 $z_0$ 为 $m$ 阶极点（$m \geq 1$），则
-  
 
 $$
 \Res\left(f, z_0\right) = \frac{1}{\left(m - 1\right)!} \lim_{z \to z_0} \frac{\mathrm{d}^{m-1} \left[\left(z - z_0\right)^m f\left(z\right)\right]}{\mathrm{d} z^{m-1}}.
 $$ {#eq-ca-res-order-m}
 
 **(4)** 分式求导公式：若 $f\left(z\right) = g\left(z\right) / h\left(z\right)$，其中 $g, h$ 在 $z_0$ 处解析且 $g\left(z_0\right) \neq 0$、$h\left(z_0\right) = 0$、$h'\left(z_0\right) \neq 0$，则 $z_0$ 为一阶极点且
-  
 
 $$
 \Res\left(f, z_0\right) = \frac{g\left(z_0\right)}{h'\left(z_0\right)}.
@@ -183,7 +172,6 @@ $$ {#eq-ca-res-sum-zero}
 
 ::: theorem {#thm-ca-residue-theorem title="柯西留数定理（Cauchy's Residue Theorem）"}
 设 $C$ 为正向分段光滑简单闭曲线，函数 $f$ 在 $C$ 上及其内部区域 $D$ 内除有限个孤立奇点 $z_1, z_2, \dots, z_n \in D$ 外处处解析，则
-  
 
 $$
 \oint_C f\left(z\right) \dif z = 2\pi\mathrm{i} \sum_{k=1}^{n} \Res\left(f, z_k\right).
@@ -192,7 +180,6 @@ $$ {#eq-ca-residue-theorem}
 
 ::: proof
 以各孤立奇点 $z_k$ 为圆心作互不相交且完全含于 $D$ 内的正向小圆周 $C_k$（$k = 1, \dots, n$）。因 $f$ 在由 $C$ 与 $C_1, \dots, C_n$ 围成的多连通区域内解析，由变形公@ref(eq-ca-multiply-connected)与留数定义 @ref(eq-ca-residue-def)得
-  
 
 $$
 \oint_C f\left(z\right) \dif z = \sum_{k=1}^{n} \oint_{C_k} f\left(z\right) \dif z = 2\pi\mathrm{i} \sum_{k=1}^{n} \Res\left(f, z_k\right).
@@ -206,14 +193,12 @@ $$ {numbered=false}
 **(1)** 有理三角函数积分 $\int_0^{2\pi} R\left(\cos\theta, \sin\theta\right) \dif\theta$：令 $z = \mathrm{e}^{\mathrm{i}\theta}$ 沿正向单位圆周 $\left\lvert z \right\rvert = 1$ 变换，代入 $\cos\theta = \frac{1}{2}\left(z + z^{-1}\right)$、$\sin\theta = \frac{1}{2\mathrm{i}}\left(z - z^{-1}\right)$ 与 $\mathrm{d}\theta = \frac{\mathrm{d}z}{\mathrm{i}z}$，原积分即化为有理函数的单位圆周积分。
 
 **(2)** 无穷区间有理函数积分 $\int_{-\infty}^{\infty} \frac{P\left(x\right)}{Q\left(x\right)} \dif x$（$Q$ 在实轴无零点且 $\deg Q \geq \deg P + 2$）：构造由实轴线段 $\left[-R, R\right]$ 与上半平面半圆弧 $C_R \colon z = R\mathrm{e}^{\mathrm{i}\theta}$（$0 \leq \theta \leq \pi$）组成的正向闭围道 $\Gamma_R$（见@ref(fig-ca-semicircle-contour)）。由 ML 不等式可知 $\int_{C_R} \frac{P\left(z\right)}{Q\left(z\right)} \dif z = O\left(R^{-1}\right) \to 0$，于是
-  
 
 $$
 \int_{-\infty}^{\infty} \frac{P\left(x\right)}{Q\left(x\right)} \dif x = 2\pi\mathrm{i} \sum_{\operatorname{Im} z_k > 0} \Res\left(\frac{P}{Q}, z_k\right).
 $$ {#eq-ca-real-rational-int}
 
 **(3)** 傅里叶型振荡积分与若尔当引理（Jordan's Lemma）：考虑形如 $\int_{-\infty}^{\infty} \mathrm{e}^{\mathrm{i}ax} g\left(x\right) \dif x$ 的积分。当 $a > 0$ 时，$\left\lvert \mathrm{e}^{\mathrm{i}az} \right\rvert = \mathrm{e}^{-a\operatorname{Im} z}$ 在上半平面呈指数衰减。若尔当引理指出：若 $g\left(z\right)$ 在上半平面大圆弧 $C_R$ 上一致趋于零（即 $\max_{z \in C_R} \left\lvert g\left(z\right) \right\rvert \to 0$，当 $R \to \infty$），则不必像 ML 不等式那样要求 $O\left(R^{-2}\right)$ 衰减，即可保证
-  
 
 $$
 \lim_{R \to \infty} \int_{C_R} \mathrm{e}^{\mathrm{i}az} g\left(z\right) \dif z = 0 \qquad \left(a > 0\right).
@@ -222,7 +207,6 @@ $$ {#eq-ca-jordan}
   当 $a < 0$ 时，只需改选下半平面顺时针半圆弧闭合围道（此时留数和前带负号）。
 
 **(4)** 实轴上存在一阶极点与柯西主值（Cauchy Principal Value）：当被积函数在实轴点 $x_0$ 处有一阶极点或积分在无穷远仅对称收敛时，定义柯西主值为对称极限
-  
 
 $$
 \operatorname{PV} \int_{-\infty}^{\infty} f\left(x\right) \dif x \coloneqq \lim_{R \to \infty} \lim_{\varepsilon \to 0^+} \left(\int_{-R}^{x_0 - \varepsilon} f\left(x\right) \dif x + \int_{x_0 + \varepsilon}^{R} f\left(x\right) \dif x\right).
@@ -236,14 +220,12 @@ $$ {#eq-ca-pv}
 
 ::: example {#exa-ca-cauchy-dist-integral title="柯西分布归一化积分的留数求法"}
 计算 $I = \int_{-\infty}^{\infty} \frac{\mathrm{d}x}{1 + x^2}$。考虑复函数 $f\left(z\right) = \frac{1}{1 + z^2} = \frac{1}{\left(z - \mathrm{i}\right)\left(z + \mathrm{i}\right)}$，其一阶极点为 $z = \pm\mathrm{i}$。采用@ref(fig-ca-semicircle-contour) 所示的上半平面半圆围道 $\Gamma_R$（$R > 1$），围道内部仅包含极点 $z = \mathrm{i}$，其留数为
-  
 
 $$
 \Res\left(f, \mathrm{i}\right) = \lim_{z \to \mathrm{i}} \frac{z - \mathrm{i}}{\left(z - \mathrm{i}\right)\left(z + \mathrm{i}\right)} = \frac{1}{2\mathrm{i}}.
 $$ {numbered=false}
 
   由留数定理得 $\oint_{\Gamma_R} f\left(z\right) \dif z = 2\pi\mathrm{i} \cdot \frac{1}{2\mathrm{i}} = \pi$。另一方面，在半圆弧 $C_R$ 上有 $\left\lvert z^2 + 1 \right\rvert \geq R^2 - 1$，由 ML 不等式估计
-  
 
 $$
 \left\lvert \int_{C_R} \frac{\mathrm{d}z}{1 + z^2} \right\rvert \leq \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0.
@@ -264,10 +246,8 @@ $$ {#eq-ca-winding-number}
 
 ::: theorem {#thm-ca-argument-rouche title="辐角原理（Argument Principle）与鲁歇定理（Rouché's Theorem）"}
 设 $C$ 为正向简单闭曲线。
-  
 
 **(1)** 辐角原理：若亚纯函数 $f$ 在 $C$ 上解析且无零点，在其内部区域 $D$ 内仅有有限个零点与极点，记内部零点总重数为 $Z$、极点总重数为 $P$，则
-    
 
 $$
 \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f'\left(z\right)}{f\left(z\right)} \dif z = Z - P = \frac{1}{2\pi} \Delta_C \arg f\left(z\right),
@@ -276,7 +256,6 @@ $$ {#eq-ca-argument-principle}
     其中 $\Delta_C \arg f\left(z\right)$ 表示当 $z$ 沿 $C$ 正向行进一周时像曲线 $f\left(C\right)$ 绕原点辐角的净增量（即 $f\left(C\right)$ 绕原点的绕数）。
 
 **(2)** 鲁歇定理：若函数 $f, g$ 在 $C$ 上及其内部 $D$ 内均解析，且在曲线 $C$ 上处处满足严格不等式
-    
 
 $$
 \left\lvert g\left(z\right) \right\rvert < \left\lvert f\left(z\right) \right\rvert \qquad \left(z \in C\right),
@@ -287,7 +266,6 @@ $$ {#eq-ca-rouche}
 
 ::: example {#exa-ca-rouche-roots title="利用鲁歇定理定位多项式零点"}
 考察多项式 $p\left(z\right) = z^5 + 3z + 1$ 在开圆盘 $\left\lvert z \right\rvert < 2$ 内的零点个数。取主项 $f\left(z\right) = z^5$ 与扰动项 $g\left(z\right) = 3z + 1$。在圆周 $\left\lvert z \right\rvert = 2$ 上，有
-  
 
 $$
 \left\lvert f\left(z\right) \right\rvert = \left\lvert z \right\rvert^5 = 32, \qquad \left\lvert g\left(z\right) \right\rvert \leq 3\left\lvert z \right\rvert + 1 = 7 < 32 = \left\lvert f\left(z\right) \right\rvert.

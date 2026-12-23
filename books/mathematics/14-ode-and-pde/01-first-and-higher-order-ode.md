@@ -36,7 +36,6 @@ title: "一阶与高阶常微分方程解析求解"
 **(2)** 次数（Degree）：当微分方程可表示为关于未知函数各阶导数的多项式时，最高阶导数的最高幂次称为该方程的次数。例如 $\left(y''\right)^3 + y' + y = 0$ 为二阶三次方程；而 $\sin\left(y''\right) + y = 0$ 非导数多项式，通常不定义次数。
 
 **(3)** 线性与非线性（Linear vs. Nonlinear）：若 $n$ 阶常微分方程可写为
-    
 
 $$
 a_n\left(x\right) y^{\left(n\right)} + a_{n-1}\left(x\right) y^{\left(n-1\right)} + \cdots + a_1\left(x\right) y' + a_0\left(x\right) y = f\left(x\right),
@@ -50,8 +49,6 @@ $$ {#eq-de-linear-ode-general}
 需特别警惕两类常见概念混淆：其一，系数是否为常数并不决定方程的线性性，例如 $y'' + x^2 y' + \sin\left(x\right) y = \mathrm{e}^x$ 虽含有关于 $x$ 的非线性系数，但关于未知函数 $y, y', y''$ 严格线性，故仍属线性方程；其二，一阶常微分方程中形如 $y' = F\left(y / x\right)$ 的所谓“齐次型方程”源于右端关于 $\left(x, y\right)$ 的零次齐次函数性质，与线性算子意义下的齐次性概念不同，不可混为一谈。
 
 线性算子的可加性与齐次性赋予线性方程极其优美的解结构：若 $y_h$ 为对应齐次方程 $L\left[y\right] = 0$ 的通解，$y_p$ 为非齐次方程 $L\left[y\right] = f$ 的任一特解，则非齐次方程的通解具有分解结构
-
-  
 
 $$
 y = y_h + y_p.
@@ -98,8 +95,6 @@ $$
 $$ {numbered=false}
 
 其满足 $\mu'\left(x\right) = \mu\left(x\right) P\left(x\right)$ 且处处严格为正。将@ref(eq-de-first-order-linear)两端同乘 $\mu\left(x\right)$，左端恰好凑成乘积导数 $\bigl(\mu\left(x\right) y\bigr)' = \mu\left(x\right) Q\left(x\right)$。两端积分即得通解公式：
-
-  
 
 $$
 y\left(x\right) = \frac{1}{\mu\left(x\right)} \left(\int \mu\left(x\right) Q\left(x\right)\dif x + C\right).
@@ -163,8 +158,6 @@ $$ {numbered=false}
 
 资源受限条件下的种群演化由经典的逻辑斯蒂方程（Logistic Equation）描述：
 
-  
-
 $$
 \frac{\mathrm{d} P}{\mathrm{d} t} = r P\left(1 - \frac{P}{K}\right),
 $$ {#eq-de-logistic}
@@ -207,7 +200,6 @@ $$ {#eq-de-wronskian}
 
 ::: theorem {#thm-de-abel title="阿贝尔恒等式（Abel's Identity）与线性无关判据"}
 设 $y_1, \dots, y_n$ 是区间 $I$ 上正则齐次线性方程 $y^{\left(n\right)} + a_{n-1}\left(x\right) y^{\left(n-1\right)} + \cdots + a_0\left(x\right) y = 0$ 的解，则其朗斯基行列式满足一阶方程 $W'\left(x\right) = -a_{n-1}\left(x\right) W\left(x\right)$，从而对任意 $x_0, x \in I$ 成立
-  
 
 $$
 W\left(x\right) = W\left(x_0\right) \exp\!\left(-\int_{x_0}^x a_{n-1}\left(s\right)\dif s\right).
@@ -270,8 +262,6 @@ $$ {numbered=false}
 
 由克拉默法则解出 $u_1' = -y_2 R / W$、$u_2' = y_1 R / W$（$W = y_1 y_2' - y_1' y_2 \neq 0$），积分即得通用特解公式：
 
-  
-
 $$
 y_p\left(x\right) = -y_1\left(x\right)\int \frac{y_2\left(x\right) R\left(x\right)}{W\left(x\right)}\dif x + y_2\left(x\right)\int \frac{y_1\left(x\right) R\left(x\right)}{W\left(x\right)}\dif x.
 $$ {#eq-de-variation-of-parameters}
@@ -293,8 +283,6 @@ $$ {numbered=false}
 ### 振动模型、受迫共振与 RLC 电路类比
 
 二阶常系数线性微分方程在物理学与工程领域的核心原型是受迫阻尼弹簧振子系统。设质量为 $m > 0$ 的质点受胡克恢复力 $F_s = -k x$（$k > 0$）、黏性阻尼力 $F_d = -c\dot{x}$（$c \geq 0$）以及周期性外激励 $F_0\cos\left(\omega t\right)$ 作用，由牛顿第二定律建立运动方程
-
-  
 
 $$
 m\ddot{x} + c\dot{x} + k x = F_0\cos\left(\omega t\right).

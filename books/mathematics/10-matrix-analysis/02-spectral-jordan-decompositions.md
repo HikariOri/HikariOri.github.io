@@ -35,7 +35,6 @@ $$ {numbered=false}
 
 ::: example {#exa-ma-diag-power title="利用特征分解求高次矩阵幂"}
 考虑对称矩阵 $\mathbf{A} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$。其特征方程为 $\left(\lambda - 2\right)^2 - 1 = 0$，得特征值 $\lambda_1 = 3$、$\lambda_2 = 1$，对应的单位正交特征向量为 $\mathbf{v}_1 = \frac{1}{\sqrt{2}}\left(1, 1\right)^{\mathsf{T}}$ 与 $\mathbf{v}_2 = \frac{1}{\sqrt{2}}\left(1, -1\right)^{\mathsf{T}}$。由正交对角化 $\mathbf{A} = \mathbf{Q}\diag\left(3, 1\right)\mathbf{Q}^{\mathsf{T}}$，对任意正整数 $k$ 立得封闭表达式：
-  
 
 $$
 \mathbf{A}^k = \mathbf{Q}\diag\left(3^k, 1\right)\mathbf{Q}^{\mathsf{T}}
@@ -49,7 +48,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-jordan title="若尔当标准形定理（Jordan Canonical Form）"}
 对任意复方阵 $\mathbf{A} \in \CC^{n \times n}$，存在可逆矩阵 $\mathbf{P} \in \CC^{n \times n}$ 使得
-  
 
 $$
 \mathbf{A} = \mathbf{P}\mathbf{J}\mathbf{P}^{-1}, \qquad
@@ -57,7 +55,6 @@ $$
 $$ {#eq-ma-jordan}
 
   其中每个 $m$ 阶若尔当块（Jordan Block）形如
-  
 
 $$
 \mathbf{J}_m\left(\lambda\right) = \begin{bmatrix}
@@ -87,8 +84,6 @@ $$ {#eq-ma-jordan-power}
 
 ::: theorem {#thm-ma-cayley-hamilton title="Cayley–Hamilton 定理"}
 任意方阵 $\mathbf{A} \in \CC^{n \times n}$ 均满足自身的特征方程，即
-  
-    
 
 $$
 p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{0}.
@@ -119,20 +114,16 @@ $$ {#eq-ma-gevp}
 
 ::: theorem {#thm-ma-gershgorin title="Gershgorin 盖尔圆定理"}
 设 $\mathbf{A} = \left(a_{ij}\right) \in \CC^{n \times n}$，记第 $i$ 行非对角元模长之和为 $R_i \coloneqq \sum_{j \neq i} \left\lvert a_{ij} \right\rvert$，构造闭圆盘 $D_i \coloneqq \left\{z \in \CC \mid \left\lvert z - a_{ii} \right\rvert \leq R_i\right\}$。则 $\mathbf{A}$ 的全部特征值均位于这 $n$ 个盖尔圆盘的并集中：
-  
-    
 
 $$
 \sigma\left(\mathbf{A}\right) \subseteq \bigcup_{i=1}^{n} D_i.
 $$ {#eq-ma-gershgorin}
 
-  
   此外，若其中 $k$ 个圆盘的并集与其余 $n - k$ 个圆盘不相交，则该连通区域内按代数重数计恰好包含 $k$ 个特征值。对 $\mathbf{A}^{\mathsf{T}}$ 应用同一结论可知，所有特征值亦同时落于列盖尔圆盘的并集中。
 :::
 
 ::: proof
 设 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$（$\mathbf{x} \neq \mathbf{0}$），选取模长最大的分量下标 $p$，使 $\left\lvert x_p \right\rvert = \max_{1 \leq j \leq n}\left\lvert x_j \right\rvert > 0$。考察 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$ 的第 $p$ 行分量方程 $\left(\lambda - a_{pp}\right)x_p = \sum_{j \neq p} a_{pj} x_j$，两端取模并应用三角不等式得
-  
 
 $$
 \left\lvert \lambda - a_{pp} \right\rvert\left\lvert x_p \right\rvert
@@ -159,7 +150,6 @@ $$ {numbered=false}
 
 ::: definition {#def-ma-rayleigh title="瑞利商（Rayleigh Quotient）"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，对任意非零向量 $\mathbf{x} \in \CC^n$，定义瑞利商为
-  
 
 $$
 R_{\mathbf{A}}\left(\mathbf{x}\right) \coloneqq \frac{\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}}{\mathbf{x}^{\mathrm{H}}\mathbf{x}}.
@@ -174,8 +164,6 @@ $$ {numbered=false}
 
 并且极端特征值具有变分刻画：
 
-  
-
 $$
 \lambda_{\max}\left(\mathbf{A}\right) = \max_{\left\lVert \mathbf{x} \right\rVert_2 = 1} \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}, \qquad
     \lambda_{\min}\left(\mathbf{A}\right) = \min_{\left\lVert \mathbf{x} \right\rVert_2 = 1} \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}.
@@ -185,8 +173,6 @@ $$ {#eq-ma-rayleigh-extrema}
 
 ::: theorem {#thm-ma-courant-fischer title="Courant–Fischer 极小极大定理"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，其特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n$。则对每个 $k \in \left\{1, 2, \dots, n\right\}$，均有
-  
-    
 
 $$
 \lambda_k\left(\mathbf{A}\right)
@@ -199,7 +185,6 @@ $$ {#eq-ma-courant-fischer}
 取 $\mathbf{A}$ 的标准正交特征基 $\mathbf{u}_1, \dots, \mathbf{u}_n$，对应 $\lambda_1 \geq \dots \geq \lambda_n$。一方面，选定 $k$ 维子空间 $S_0 \coloneqq \Span\left\{\mathbf{u}_1, \dots, \mathbf{u}_k\right\}$，对任意单位向量 $\mathbf{x} = \sum_{i=1}^{k} c_i \mathbf{u}_i \in S_0$ 有 $\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} = \sum_{i=1}^{k} \lambda_i \left\lvert c_i \right\rvert^2 \geq \lambda_k$，故极大极小值至少为 $\lambda_k$。
 
   另一方面，任取 $k$ 维子空间 $S \subseteq \CC^n$，考察 $\left(n - k + 1\right)$ 维子空间 $T_0 \coloneqq \Span\left\{\mathbf{u}_k, \dots, \mathbf{u}_n\right\}$。由维数公式
-  
 
 $$
 \dim\left(S \cap T_0\right) = \dim\left(S\right) + \dim\left(T_0\right) - \dim\left(S + T_0\right) \geq k + \left(n - k + 1\right) - n = 1,
@@ -212,7 +197,6 @@ $$ {numbered=false}
 
 ::: example {#exa-ma-nonnormal-transient title="非正规稳定系统的显著瞬态增长"}
 考虑二维线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$，其中 $\mathbf{A} = \left[\begin{smallmatrix} -1 & 100 \\ 0 & -2 \end{smallmatrix}\right]$，初始状态 $\mathbf{x}_0 = \left(0, 1\right)^{\mathsf{T}}$。虽然特征值 $\lambda_1 = -1$、$\lambda_2 = -2$ 均严格为负且系统渐近稳定，但直接求解矩阵指数可得
-  
 
 $$
 \mathrm{e}^{\mathbf{A}t} = \begin{bmatrix} \mathrm{e}^{-t} & 100\left(\mathrm{e}^{-t} - \mathrm{e}^{-2t}\right) \\ 0 & \mathrm{e}^{-2t} \end{bmatrix}, \qquad
@@ -268,20 +252,16 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-schur title="Schur 酉三角化定理"}
 对任意复方阵 $\mathbf{A} \in \CC^{n \times n}$，存在酉矩阵 $\mathbf{U} \in \CC^{n \times n}$ 与上三角矩阵 $\mathbf{T} \in \CC^{n \times n}$，使得
-  
-    
 
 $$
 \mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}},
 $$ {#eq-ma-schur}
 
-  
   其中 $\mathbf{T}$ 的主对角元素恰为 $\mathbf{A}$ 的全部特征值（可按任意给定顺序排列）。对实方阵 $\mathbf{A} \in \RR^{n \times n}$，存在实正交矩阵 $\mathbf{Q}$ 使 $\mathbf{Q}^{\mathsf{T}}\mathbf{A}\mathbf{Q}$ 为拟上三角的实 Schur 形式，其对角块为 $1 \times 1$ 实块（实特征值）或 $2 \times 2$ 实块（共轭复特征值对）。
 :::
 
 ::: proof
 对矩阵阶数 $n$ 施数学归纳法。$n = 1$ 时结论平凡。假设对 $n - 1$ 阶复方阵成立。对 $n$ 阶矩阵 $\mathbf{A}$，由代数基本定理存在特征值 $\lambda_1$ 与单位特征向量 $\mathbf{u}_1$。将 $\mathbf{u}_1$ 扩充为 $\CC^n$ 的一组标准正交基，记为酉矩阵 $\mathbf{U}_1 = \left[\mathbf{u}_1, \mathbf{V}_1\right]$，则
-  
 
 $$
 \mathbf{U}_1^{\mathrm{H}}\mathbf{A}\mathbf{U}_1 = \begin{bmatrix} \lambda_1 & \mathbf{w}^{\mathrm{H}} \\ \mathbf{0} & \mathbf{A}_1 \end{bmatrix},
@@ -296,16 +276,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-svd title="奇异值分解定理（SVD）"}
 对任意复矩阵 $\mathbf{A} \in \CC^{m \times n}$，存在酉矩阵 $\mathbf{U} \in \CC^{m \times m}$、$\mathbf{V} \in \CC^{n \times n}$ 以及非负矩形对角矩阵 $\boldsymbol{\Sigma} \in \RR^{m \times n}$，使得
-  
-    
 
 $$
 \mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}},
 $$ {#eq-ma-svd}
 
-  
   其中主对角元 $\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r > 0 = \sigma_{r+1} = \dots = \sigma_{\min\left(m,n\right)}$ 为唯一确定的奇异值，$r = \rank\left(\mathbf{A}\right)$，且 $\sigma_i = \sqrt{\lambda_i\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)}$。记 $\mathbf{U} = \left[\mathbf{u}_1, \dots, \mathbf{u}_m\right]$、$\mathbf{V} = \left[\mathbf{v}_1, \dots, \mathbf{v}_n\right]$，则满足 $\mathbf{A}\mathbf{v}_i = \sigma_i\mathbf{u}_i$、$\mathbf{A}^{\mathrm{H}}\mathbf{u}_i = \sigma_i\mathbf{v}_i$ 以及秩一展开式
-  
 
 $$
 \mathbf{A} = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathrm{H}}.
@@ -314,7 +290,6 @@ $$ {numbered=false}
 
 ::: proof
 因 $\mathbf{A}^{\mathrm{H}}\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特半正定矩阵，存在标准正交特征基 $\mathbf{v}_1, \dots, \mathbf{v}_n$ 对应降序特征值 $\sigma_1^2 \geq \dots \geq \sigma_r^2 > 0 = \sigma_{r+1}^2 = \dots = \sigma_n^2$。对 $1 \leq i \leq r$ 定义 $\mathbf{u}_i \coloneqq \sigma_i^{-1}\mathbf{A}\mathbf{v}_i$，则
-  
 
 $$
 \mathbf{u}_i^{\mathrm{H}}\mathbf{u}_j = \frac{1}{\sigma_i\sigma_j}\mathbf{v}_i^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{A}\mathbf{v}_j = \frac{\sigma_j^2}{\sigma_i\sigma_j}\delta_{ij} = \delta_{ij}.
@@ -327,8 +302,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-eckart-young title="Eckart–Young–Mirsky 最佳低秩近似定理"}
 设 $\mathbf{A} \in \CC^{m \times n}$ 的秩为 $r$，奇异值为 $\sigma_1 \geq \dots \geq \sigma_r > 0$。对任意 $1 \leq k < r$，截断奇异值分解 $\mathbf{A}_k = \sum_{i=1}^{k}\sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$ 同时达到如下两个极小值：
-  
-    
 
 $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2  = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1},
@@ -338,7 +311,6 @@ $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}  = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}} = \sqrt{\sum_{i=k+1}^{r} \sigma_i^2}.
 $$ {#eq-ma-eym-frob}
 
-  
   当且仅当 $\sigma_k > \sigma_{k+1}$ 时，Frobenius 范数意义下的最佳秩-$k$ 近似唯一。
 :::
 
@@ -346,7 +318,6 @@ $$ {#eq-ma-eym-frob}
 首先直接计算知 $\mathbf{A} - \mathbf{A}_k = \sum_{i=k+1}^{r}\sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$，故 $\left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}$ 且 $\left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2 = \sum_{i=k+1}^{r}\sigma_i^2$。
 
   对任意满足 $\rank\left(\mathbf{B}\right) \leq k$ 的矩阵 $\mathbf{B}$，由秩–零度定理知 $\dim\ker\left(\mathbf{B}\right) \geq n - k$。考察 $\left(k + 1\right)$ 维子空间 $W \coloneqq \Span\left\{\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\right\}$，由维数公式 $\dim\left(\ker\left(\mathbf{B}\right) \cap W\right) \geq 1$，故存在单位向量 $\mathbf{x} = \sum_{i=1}^{k+1} c_i\mathbf{v}_i \in \ker\left(\mathbf{B}\right) \cap W$。于是
-  
 
 $$
 \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2^2
@@ -365,14 +336,11 @@ $$ {numbered=false}
 
 ::: definition {#def-ma-pinv title="Moore–Penrose 伪逆"}
 设 $\mathbf{A} \in \CC^{m \times n}$ 的奇异值分解为 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$，定义其 Moore–Penrose 伪逆为
-  
-    
 
 $$
 \mathbf{A}^+ \coloneqq \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^{\mathrm{H}},
 $$ {#eq-ma-pinv}
 
-  
   其中 $\boldsymbol{\Sigma}^+ \in \RR^{n \times m}$ 由将 $\boldsymbol{\Sigma}$ 的非零奇异值取倒数并转置得到，零奇异值保持为零。
 :::
 
@@ -398,7 +366,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ma-polar title="极分解定理（Polar Decomposition）"}
 任意复方阵 $\mathbf{A} \in \CC^{n \times n}$ 均可分解为
-  
 
 $$
 \mathbf{A} = \mathbf{U}\mathbf{H},

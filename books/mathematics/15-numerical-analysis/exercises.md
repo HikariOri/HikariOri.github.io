@@ -63,7 +63,6 @@ title: "数值分析综合习题与参考答案"
 
 ::: exercise {#ex-na-13 title="矩阵条件数计算"}
 计算下列矩阵的 $2$-范数条件数：
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix}, \qquad
@@ -80,7 +79,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-15 title="小残差与大误差"}
 考虑线性系统
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & 10^{-10} \end{bmatrix}, \qquad
@@ -92,7 +90,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-16 title="前向误差与后向误差关系"}
 设 $\mathbf{A}$ 可逆且 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{b} \neq \mathbf{0}$）。证明对任意近似解 $\hat{\mathbf{x}}$ 成立
-  
 
 $$
 \frac{\left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert}{\left\lVert \mathbf{x} \right\rVert} \leq \kappa\left(\mathbf{A}\right)\frac{\left\lVert \mathbf{b} - \mathbf{A}\hat{\mathbf{x}} \right\rVert}{\left\lVert \mathbf{b} \right\rVert},
@@ -153,7 +150,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-29 title="多元牛顿法求解非线性方程组"}
 求解二维非线性方程组
-  
 
 $$
 \begin{cases}
@@ -173,7 +169,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-31 title="高斯消元法手工求解"}
 使用高斯消元法求解线性方程组
-  
 
 $$
 \begin{cases}
@@ -188,7 +183,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-32 title="部分选主元的必要性"}
 考虑二阶系统
-  
 
 $$
 \begin{bmatrix} 10^{-5} & 1 \\ 1 & 1 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
@@ -199,7 +193,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-33 title="LU 分解与三角代换"}
 对矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 & 1 \\ 4 & -6 & 0 \\ -2 & 7 & 2 \end{bmatrix}
@@ -210,7 +203,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-34 title="Cholesky 分解与正定性验证"}
 给定实对称矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 2 & 2 \\ 2 & 5 & 1 \\ 2 & 1 & 3 \end{bmatrix},
@@ -221,7 +213,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-35 title="Gram–Schmidt 薄 QR 分解"}
 使用 Gram–Schmidt 正交化计算
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{bmatrix}
@@ -236,7 +227,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-37 title="SVD、Moore–Penrose 伪逆与最小二乘"}
 求矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 0 \\ 0 & 2 \\ 0 & 0 \end{bmatrix}
@@ -247,7 +237,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-38 title="秩亏最小二乘与最小范数解"}
 给定
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \end{bmatrix}, \qquad
@@ -269,7 +258,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-41 title="Jacobi 迭代法手工计算"}
 考虑三对角系统
-  
 
 $$
 \begin{bmatrix} 4 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 4 \end{bmatrix}\mathbf{x} = \begin{bmatrix} 15 \\ 10 \\ 10 \end{bmatrix}.
@@ -284,7 +272,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-43 title="迭代矩阵谱半径与收敛性证明"}
 给定迭代矩阵
-  
 
 $$
 \mathbf{B} = \begin{bmatrix} 0 & 0.5 \\ 0.4 & 0 \end{bmatrix},
@@ -299,7 +286,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-45 title="共轭梯度法两步手工求解"}
 考虑对称正定系统
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix}, \qquad
@@ -319,7 +305,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-48 title="Krylov 子空间与 Arnoldi 提前终止"}
 给定上三角矩阵与初始向量
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 4 \end{bmatrix}, \qquad
@@ -341,7 +326,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-51 title="幂迭代与瑞利商估计"}
 对实对称矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix},
@@ -360,7 +344,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-54 title="瑞利商迭代的三次收敛实验"}
 对对称三对角矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 2 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 4 \end{bmatrix}
@@ -379,7 +362,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-57 title="广义特征值与双自由度振动模态"}
 给定刚度矩阵与质量矩阵
-  
 
 $$
 \mathbf{K} = \begin{bmatrix} 4 & -2 \\ -2 & 4 \end{bmatrix}, \qquad
@@ -497,7 +479,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-83 title="四阶一阶导数差分公式推导"}
 利用 Taylor 展开与待定系数法推导四阶中心差分公式
-  
 
 $$
 f'\left(x\right) \approx \frac{f\left(x - 2h\right) - 8 f\left(x - h\right) + 8 f\left(x + h\right) - f\left(x + 2h\right)}{12 h},
@@ -612,7 +593,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-109 title="零稳定性与 Dahlquist 根条件判别"}
 检验以下三个多步格式的相容性与零稳定性：
-  
+
 1. $y_{n+2} - y_{n+1} = h f_{n+1}$；
 2. $y_{n+2} - 2 y_{n+1} + y_n = h^2 f_{n+1}$；
 3. $y_{n+2} - y_n = 2 h f_{n+1}$。
@@ -622,7 +603,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-110 title="Lorenz 混沌吸引子与敏感依赖"}
 求解三维 Lorenz 系统
-  
 
 $$
 \dot{x} = 10\left(y - x\right), \qquad
@@ -649,7 +629,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-114 title="Robertson 刚性化学动力学基准"}
 求解 Robertson 刚性 ODE 组
-  
 
 $$
 \begin{cases}
@@ -947,7 +926,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-na-182 title="稀疏矩阵 COO、CSR 与 CSC 存储构造"}
 对稀疏矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix}

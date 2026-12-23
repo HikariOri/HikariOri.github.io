@@ -81,8 +81,6 @@ $$ {numbered=false}
 ::: example {#exa-gt-pd title="囚徒困境与个体理性–集体理性冲突"}
 考虑经典的囚徒困境（Prisoner's Dilemma），两位参与者均可选择合作（$C$）或背叛（$D$），收益双矩阵为
 
-  
-
 | **参与者 1 \textbackslash{} 参与者 2** | **合作 $C$** | **背叛 $D$** |
 | --- | --- | --- |
 | 合作 $C$ | $(3, 3)$ | $(0, 5)$ |
@@ -187,14 +185,12 @@ $$ {#eq-gt-lp-dual}
 设 $\mu \in \Delta(S)$ 是有限策略式博弈的联合策略概率分布。
 
 **(1)** 称 $\mu$ 为相关均衡（Correlated Equilibrium，CE），若对任意参与者 $i \in N$ 及任意纯策略 $a_i, a_i' \in S_i$ 均有
-  
 
 $$
 \sum_{s_{-i} \in S_{-i}} \mu\left(a_i, s_{-i}\right) \left[u_i\left(a_i, s_{-i}\right) - u_i\left(a_i', s_{-i}\right)\right] \geq 0.
 $$ {#eq-gt-ce}
 
 **(2)** 称 $\mu$ 为粗相关均衡（Coarse Correlated Equilibrium，CCE），若对任意 $i \in N$ 及任意固定的事前偏离策略 $a_i' \in S_i$ 均有
-  
 
 $$
 \mathbb{E}_{s \sim \mu}\left[u_i(s)\right] \geq \mathbb{E}_{s \sim \mu}\left[u_i\left(a_i', s_{-i}\right)\right].

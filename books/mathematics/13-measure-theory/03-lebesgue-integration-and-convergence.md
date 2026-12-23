@@ -30,10 +30,8 @@ title: "勒贝格积分与三大收敛定理"
 
 ::: definition {#def-mt-lebesgue-integral title="勒贝格积分"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间。
-  
 
 **(1)** 非负简单函数：若非负简单函数 $\phi = \sum_{i=1}^{n} a_i \mathbf{1}_{A_i}$（$a_i \geq 0$，$A_i \in \mathcal{F}$ 两两不交），定义其勒贝格积分为
-    
 
 $$
 \int_X \phi \dif\mu \coloneqq \sum_{i=1}^{n} a_i \mu\left(A_i\right) \in \left[0, +\infty\right].
@@ -42,14 +40,12 @@ $$ {#eq-mt-simple-integral}
     特别地，对任意可测集 $A \in \mathcal{F}$ 有 $\int_X \mathbf{1}_{A} \dif\mu = \mu\left(A\right)$。可以验证，@ref(eq-mt-simple-integral)的值不依赖于简单函数的具体表示方式。
 
 **(2)** 非负可测函数：对任意非负可测函数 $f \colon X \to \left[0, +\infty\right]$，定义其勒贝格积分为全部下方逼近非负简单函数积分的上确界：
-    
 
 $$
 \int_X f \dif\mu \coloneqq \sup\left\{\int_X \phi \dif\mu \mid 0 \leq \phi \leq f,\ \phi\text{ 为非负简单函数}\right\} \in \left[0, +\infty\right].
 $$ {#eq-mt-nonneg-integral}
 
 **(3)** 一般广义实值可测函数：记 $f$ 的正部与负部为 $f^+ \coloneqq \max\left(f, 0\right) \geq 0$ 与 $f^- \coloneqq \max\left(-f, 0\right) \geq 0$，则 $f = f^+ - f^-$ 且 $\left\lvert f \right\rvert = f^+ + f^-$。只要 $\int_X f^+ \dif\mu$ 与 $\int_X f^- \dif\mu$ 不同时为 $+\infty$，即称 $f$ 的勒贝格积分存在，定义为
-    
 
 $$
 \int_X f \dif\mu \coloneqq \int_X f^+ \dif\mu - \int_X f^- \dif\mu.
@@ -66,7 +62,7 @@ $$ {#eq-mt-general-integral}
 
 ::: proposition {#prop-mt-integral-basic title="勒贝格积分的基本性质"}
 设 $f, g \in L^1\left(\mu\right)$，$a, b \in \RR$（或 $\CC$），则：
-  
+
 1. 线性性：$af + bg \in L^1\left(\mu\right)$ 且 $\int_X \left(af + bg\right) \dif\mu = a \int_X f \dif\mu + b \int_X g \dif\mu$；
 2. 单调性：若 $f \leq g$ $\mu$-a.e.，则 $\int_X f \dif\mu \leq \int_X g \dif\mu$；
 3. 积分三角不等式：$\left\lvert \int_X f \dif\mu \right\rvert \leq \int_X \left\lvert f \right\rvert \dif\mu$；
@@ -81,7 +77,6 @@ $$ {#eq-mt-general-integral}
 
 ::: example {#exa-mt-dirichlet title="狄利克雷函数的勒贝格积分"}
 考察定义在 $\left[0, 1\right]$ 上的狄利克雷函数 $f\left(x\right) = \mathbf{1}_{\QQ}\left(x\right)$。由于有理数与无理数在每个非退化子区间内均稠密，该函数的黎曼下积分为 $0$ 而黎曼上积分为 $1$，故处处不连续且黎曼不可积。然而 $\QQ \cap \left[0, 1\right]$ 是可数集，满足 $\lambda\left(\QQ \cap \left[0, 1\right]\right) = 0$，于是 $f = 0$ $\lambda$-a.e.，其勒贝格积分立即给出
-  
 
 $$
 \int_{\left[0, 1\right]} \mathbf{1}_{\QQ} \dif\lambda = \lambda\left(\QQ \cap \left[0, 1\right]\right) = 0.
@@ -92,7 +87,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-mt-layer-cake title="分层积分公式（Layer Cake Representation）"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为 $\sigma$-有限测度空间，$f \colon X \to \left[0, +\infty\right]$ 为非负可测函数。则对任意 $p > 0$，均有
-  
 
 $$
 \int_X f^p \dif\mu = p \int_0^\infty t^{p-1} \mu\bigl(\left\{x \in X \mid f\left(x\right) > t\right\}\bigr) \dif t.
@@ -119,14 +113,12 @@ $$ {#eq-mt-limit-integral-q}
 
 ::: theorem {#thm-mt-mct title="单调收敛定理（Monotone Convergence Theorem / Beppo Levi 定理）"}
 设 $\left\{f_n\right\}_{n=1}^{\infty}$ 是 $\left(X, \mathcal{F}, \mu\right)$ 上的非负可测函数列，且单调递增趋于 $f$，即
-  
 
 $$
 0 \leq f_1\left(x\right) \leq f_2\left(x\right) \leq \dots, \qquad f\left(x\right) = \lim_{n \to \infty} f_n\left(x\right) \quad \forall x \in X
 $$ {numbered=false}
 
   （或 $\mu$-a.e. 成立）。则
-  
 
 $$
 \lim_{n \to \infty} \int_X f_n \dif\mu = \int_X f \dif\mu,
@@ -137,21 +129,18 @@ $$ {#eq-mt-mct}
 
 ::: proof
 由 $f_n \leq f_{n+1} \leq f$ 及积分单调性知数列 $\int_X f_n \dif\mu$ 单调递增且有上界 $\int_X f \dif\mu$，故极限 $L \coloneqq \lim_{n \to \infty} \int_X f_n \dif\mu \leq \int_X f \dif\mu$ 存在。为证反向不等式，任取满足 $0 \leq \phi \leq f$ 的非负简单函数 $\phi = \sum_{i=1}^{m} a_i \mathbf{1}_{A_i}$ 以及常数 $c \in \left(0, 1\right)$。定义递增可测集列
-  
 
 $$
 E_n \coloneqq \left\{x \in X \mid f_n\left(x\right) \geq c\phi\left(x\right)\right\}, \qquad n = 1, 2, \dots
 $$ {numbered=false}
 
   因 $f_n\left(x\right) \uparrow f\left(x\right) \geq \phi\left(x\right)$ 且 $c < 1$，无论 $f\left(x\right) = 0$ 还是 $f\left(x\right) > 0$，必存在足够大的 $n$ 使 $f_n\left(x\right) \geq c\phi\left(x\right)$，因此 $E_n \uparrow X$。由单调性与简单函数积分定义，对每个 $n$ 有
-  
 
 $$
 \int_X f_n \dif\mu \geq \int_{E_n} f_n \dif\mu \geq c \int_{E_n} \phi \dif\mu = c \sum_{i=1}^{m} a_i \mu\left(A_i \cap E_n\right).
 $$ {numbered=false}
 
   因 $A_i \cap E_n \uparrow A_i$，由测度的从下连续性（@ref(thm-mt-measure-continuity)）令 $n \to \infty$ 得
-  
 
 $$
 L = \lim_{n \to \infty} \int_X f_n \dif\mu \geq c \sum_{i=1}^{m} a_i \mu\left(A_i\right) = c \int_X \phi \dif\mu.
@@ -168,7 +157,6 @@ MCT 无需假设存在可积控制函数，仅凭非负性与单调递增即可�
 
 ::: theorem {#thm-mt-fatou title="法图引理（Fatou's Lemma）"}
 设 $\left\{f_n\right\}_{n=1}^{\infty}$ 为 $\left(X, \mathcal{F}, \mu\right)$ 上的任意非负可测函数列，则
-  
 
 $$
 \int_X \liminf_{n \to \infty} f_n \dif\mu \leq \liminf_{n \to \infty} \int_X f_n \dif\mu.
@@ -177,7 +165,6 @@ $$ {#eq-mt-fatou}
 
 ::: proof
 对每个 $n \geq 1$，定义 $g_n\left(x\right) \coloneqq \inf_{k \geq n} f_k\left(x\right)$。则 $\left\{g_n\right\}$ 是非负可测函数列，单调递增且逐点收敛于 $\liminf_{n \to \infty} f_n$。对每个 $k \geq n$ 均有 $g_n \leq f_k$，故 $\int_X g_n \dif\mu \leq \inf_{k \geq n} \int_X f_k \dif\mu$。两边令 $n \to \infty$ 并对左侧应用单调收敛@ref(thm-mt-mct)，即得
-  
 
 $$
 \int_X \liminf_{n \to \infty} f_n \dif\mu = \lim_{n \to \infty} \int_X g_n \dif\mu \leq \lim_{n \to \infty} \inf_{k \geq n} \int_X f_k \dif\mu = \liminf_{n \to \infty} \int_X f_n \dif\mu.
@@ -192,14 +179,12 @@ Fatou 引理不仅给出了极限函数积分的可靠上界，还在变分法�
 
 ::: theorem {#thm-mt-dct title="控制收敛定理（Dominated Convergence Theorem，DCT）"}
 设 $\left\{f_n\right\}_{n=1}^{\infty}$ 为 $\left(X, \mathcal{F}, \mu\right)$ 上的实值（或复值）可测函数列，满足 $f_n \to f$ $\mu$-a.e.。若存在非负可积函数 $g \in L^1\left(\mu\right)$ 使得对一切 $n \geq 1$ 均有
-  
 
 $$
 \left\lvert f_n\left(x\right) \right\rvert \leq g\left(x\right) \quad \mu\text{-a.e.},
 $$ {numbered=false}
 
   则 $f \in L^1\left(\mu\right)$，且
-  
 
 $$
 \lim_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu = 0, \qquad
@@ -209,7 +194,6 @@ $$ {#eq-mt-dct}
 
 ::: proof
 由 $\left\lvert f_n \right\rvert \leq g$ $\mu$-a.e. 与 $f_n \to f$ $\mu$-a.e. 立得 $\left\lvert f \right\rvert \leq g$ $\mu$-a.e.，故 $f \in L^1\left(\mu\right)$ 且 $\left\lvert f_n - f \right\rvert \leq 2g$ $\mu$-a.e.。令 $h_n \coloneqq 2g - \left\lvert f_n - f \right\rvert$，则 $h_n \geq 0$ $\mu$-a.e. 且 $h_n \to 2g$ $\mu$-a.e.。对非负函数列 $\left\{h_n\right\}$ 应用法图@ref(thm-mt-fatou)：
-  
 
 $$
 \int_X 2g \dif\mu = \int_X \liminf_{n \to \infty} h_n \dif\mu \leq \liminf_{n \to \infty} \int_X \left(2g - \left\lvert f_n - f \right\rvert\right) \dif\mu = \int_X 2g \dif\mu - \limsup_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu.
@@ -236,7 +220,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-mt-integral-ac title="积分的绝对连续性"}
 若 $f \in L^1\left(X, \mathcal{F}, \mu\right)$，则对任意 $\varepsilon > 0$，存在 $\delta > 0$，使得对一切可测集 $A \in \mathcal{F}$，
-  
 
 $$
 \mu\left(A\right) < \delta \implies \int_A \left\lvert f \right\rvert \dif\mu < \varepsilon.
@@ -245,7 +228,6 @@ $$ {#eq-mt-integral-ac}
 
 ::: proof
 运用截断技巧，令 $g_M \coloneqq \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert > M\right\}}$（$M \in \NN^+$）。因 $0 \leq g_M \leq \left\lvert f \right\rvert \in L^1\left(\mu\right)$ 且 $\left\lvert f \right\rvert < \infty$ $\mu$-a.e.，故 $g_M \to 0$ $\mu$-a.e.。由控制收敛@ref(thm-mt-dct) 得 $\lim_{M \to \infty} \int_X g_M \dif\mu = 0$，于是存在 $M_0 > 0$ 使得 $\int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu < \varepsilon / 2$。取 $\delta \coloneqq \varepsilon / \left(2 M_0\right)$，则对任意满足 $\mu\left(A\right) < \delta$ 的可测集 $A$，均有
-  
 
 $$
 \int_A \left\lvert f \right\rvert \dif\mu = \int_{A \cap \left\{\left\lvert f \right\rvert \leq M_0\right\}} \left\lvert f \right\rvert \dif\mu + \int_{A \cap \left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu \leq M_0 \mu\left(A\right) + \int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
@@ -258,10 +240,8 @@ $$ {numbered=false}
 
 ::: corollary {#cor-mt-sum-integral title="积分与无穷级数的交换"}
 设 $\left\{f_n\right\}_{n=1}^{\infty}$ 为测度空间 $\left(X, \mathcal{F}, \mu\right)$ 上的可测函数列。
-  
 
 **(1)** 若 $f_n \geq 0$ 对一切 $n$ 成立，则由 MCT 立得
-    
 
 $$
 \int_X \left(\sum_{n=1}^{\infty} f_n\right) \dif\mu = \sum_{n=1}^{\infty} \int_X f_n \dif\mu.
@@ -276,13 +256,12 @@ $$ {#eq-mt-mct-sum}
 
 ::: theorem {#thm-mt-diff-under-int title="积分号下求导（Leibniz 积分规则）"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间，$I \subseteq \RR$ 为开区间，$f \colon X \times I \to \RR$ 满足：
-  
+
 1. 对每个 $t \in I$，$x \mapsto f\left(x, t\right)$ 属于 $L^1\left(\mu\right)$；
 2. 对 $\mu$-a.e. 的 $x \in X$，$t \mapsto f\left(x, t\right)$ 在 $I$ 上可微；
 3. 存在非负可积函数 $g \in L^1\left(\mu\right)$，使得对一切 $t \in I$ 与 $\mu$-a.e. 的 $x \in X$ 均有 $\left\lvert \frac{\partial f}{\partial t}\left(x, t\right) \right\rvert \leq g\left(x\right)$。
 
   则函数 $F\left(t\right) \coloneqq \int_X f\left(x, t\right) \dif\mu\left(x\right)$ 在 $I$ 上处处可微，且
-  
 
 $$
 F'\left(t\right) = \frac{\mathrm{d} }{\mathrm{d} t} \int_X f\left(x, t\right) \dif\mu\left(x\right) = \int_X \frac{\partial f}{\partial t}\left(x, t\right) \dif\mu\left(x\right).

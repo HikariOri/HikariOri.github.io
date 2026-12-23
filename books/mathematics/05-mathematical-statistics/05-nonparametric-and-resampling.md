@@ -32,7 +32,6 @@ title: "非参数统计与重抽样方法"
 **(3)** Kruskal–Wallis 检验与 Friedman 检验：前者将单因素 ANOVA 推广至多组独立样本的合并秩比较，统计量 $H = \frac{12}{N\left(N + 1\right)}\sum_{j=1}^k \frac{R_j^2}{n_j} - 3\left(N + 1\right)$ 在原假设下大样本渐近服从 $\chi_{k-1}^2$；后者对应重复测量或随机区组设计下的多组相关样本秩比较。
 
 **(4)** Kolmogorov–Smirnov（KS）检验：直接度量经验分布函数 $\widehat{F}_n\left(x\right)$（@ref(def-stat-ecdf)）与理论连续分布 $F_0\left(x\right)$ 之间的一致上确界距离
-  
 
 $$
 D_n = \sup_{x \in \RR}\left\lvert \widehat{F}_n\left(x\right) - F_0\left(x\right) \right\rvert.
@@ -50,7 +49,6 @@ $$ {#eq-stat-ks}
 
 ::: definition {#def-stat-kde title="核密度估计（Kernel Density Estimation，KDE）"}
 设核函数 $K \colon \RR \to \RR$ 满足非负性 $K\left(u\right) \geq 0$、归一性 $\int_{-\infty}^{+\infty} K\left(u\right)\dif u = 1$、对称性 $\int_{-\infty}^{+\infty} u K\left(u\right)\dif u = 0$ 及有限二阶矩 $\mu_2\left(K\right) = \int_{-\infty}^{+\infty} u^2 K\left(u\right)\dif u < \infty$。给定带宽（Bandwidth）$h > 0$，样本 $X_1, \dots, X_n$ 对应的核密度估计定义为
-  
 
 $$
 \hat{f}_h\left(x\right) = \frac{1}{n h}\sum_{i=1}^{n} K\left(\frac{x - X_i}{h}\right).
@@ -63,7 +61,6 @@ $$ {#eq-stat-kde}
 
 ::: proposition {#prop-stat-kde-mse title="核密度估计的归一化与渐近均方误差"}
 按@ref(def-stat-kde) 构造的 $\hat{f}_h\left(x\right)$ 恒为合法概率密度函数，即 $\hat{f}_h\left(x\right) \geq 0$ 且 $\int_{-\infty}^{+\infty}\hat{f}_h\left(x\right)\dif x = 1$。进一步假设真实密度 $f$ 二阶连续可微、$f''$ 平方可积，记 $R\left(K\right) = \int_{-\infty}^{+\infty} K\left(u\right)^2\dif u < \infty$。当 $n \to \infty$、$h \to 0$ 且 $nh \to \infty$ 时，在任意点 $x$ 处有
-  
 
 $$
 \operatorname{Bias}\left(\hat{f}_h\left(x\right)\right) = \frac{1}{2} h^2 \mu_2\left(K\right) f''\left(x\right) + o\left(h^2\right), \qquad
@@ -75,14 +72,12 @@ $$ {#eq-stat-kde-bias-var}
 
 ::: proof
 非负性由 $K \geq 0$ 与 $h > 0$ 直接保证。作变量替换 $u = \left(x - X_i\right)/h$（$\mathrm{d}x = h\dif u$），得
-  
 
 $$
 \int_{-\infty}^{+\infty} \hat{f}_h\left(x\right)\dif x = \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} \frac{1}{h} K\left(\frac{x - X_i}{h}\right)\dif x = \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} K\left(u\right)\dif u = 1.
 $$ {numbered=false}
 
   下计算逐点期望与方差。利用样本同分布性及代换 $u = \left(x - y\right)/h$（$y = x - hu$），结合 $f$ 在 $x$ 处的二阶泰勒展开：
-  
 
 $$
 \begin{aligned}
@@ -95,7 +90,6 @@ $$
 $$ {numbered=false}
 
   其中一次项因 $\int u K\left(u\right)\dif u = 0$ 而消去，由此得渐近偏差表达式。对逐点方差，由独立性有
-  
 
 $$
 \begin{aligned}
@@ -108,7 +102,6 @@ $$
 $$ {numbered=false}
 
   最后将偏差平方与方差对 $x$ 积分得 $\operatorname{AMISE}\left(h\right) = \frac{1}{4} h^4 \mu_2\left(K\right)^2 R\left(f''\right) + \frac{R\left(K\right)}{n h}$（其中 $R\left(f''\right) = \int \left[f''\left(x\right)\right]^2\dif x$）。对 $h$ 求导令之为零，解得最优带宽
-  
 
 $$
 h^* = \left(\frac{R\left(K\right)}{\mu_2\left(K\right)^2 R\left(f''\right)}\right)^{1/5} n^{-1/5},
@@ -162,7 +155,6 @@ $$ {#eq-stat-perm-p}
 
 ::: proposition {#prop-stat-perm-exact title="置换检验的有限样本精确有效性"}
 若在原假设 $H_0$ 下样本联合分布对置换群 $G$ 不变（即对一切 $\pi \in G$ 均有 $\pi\mathbf{Z} \stackrel{d}{=} \mathbf{Z}$），则按@ref(eq-stat-perm-p)定义的置换 $p$ 值对任意显著性水平 $\alpha \in \left(0, 1\right)$ 严格满足
-  
 
 $$
 \PP_{H_0}\left(p_{\mathrm{perm}} \leq \alpha\right) \leq \alpha.
@@ -171,7 +163,6 @@ $$ {numbered=false}
 
 ::: proof
 给定无序观测集合（即轨道 $\mathcal{O}\left(\mathbf{Z}\right) = \left\{\pi\mathbf{Z} \mid \pi \in G\right\}$），由可交换性知条件于轨道 $\mathcal{O}\left(\mathbf{Z}\right)$ 时，实际观测排列 $\mathbf{Z}$ 等概率地取遍 $G$ 中的全部 $M$ 个状态。将轨道上的 $M$ 个统计量值从大到小排序为 $t_{\left(1\right)} \geq t_{\left(2\right)} \geq \dots \geq t_{\left(M\right)}$。要使 $p_{\mathrm{perm}} \leq \alpha$，必须至多有 $k = \left\lfloor \alpha M \right\rfloor$ 个置换的统计量大于等于 $T\left(\mathbf{Z}\right)$，这要求 $T\left(\mathbf{Z}\right)$ 落在最大的至多 $k$ 个取值之中。故条件概率满足
-  
 
 $$
 \PP_{H_0}\left(p_{\mathrm{perm}} \leq \alpha \mid \mathcal{O}\left(\mathbf{Z}\right)\right) \leq \frac{\left\lfloor \alpha M \right\rfloor}{M} \leq \alpha.
@@ -192,4 +183,4 @@ $$ {#eq-stat-cv}
 
 当 $K = n$ 时特化为留一交叉验证（LOOCV），其偏差极小但各折训练集高度重叠，方差往往高于 $5$-折或 $10$-折 CV。面对分类不平衡数据时宜采用保持类别比例的分层 $K$-折交叉验证（Stratified $K$-Fold）；若同时执行超参数调优与最终模型性能评估，须采用外层评估、内层调参的嵌套交叉验证（Nested CV）以防选择偏差；而在时间序列预测中，严禁随机打乱时间顺序使用普通 $K$-折 CV（会造成未来信息泄漏），而应采用严格遵守因果时序的滚动窗口验证（Walk-forward Validation）。
 
-此外，蒙特卡洛模拟（Monte Carlo Simulation）与重要性抽样（Importance Sampling）构成计算统计的数值基础：对难解积分 $I = \int g\left(x\right) p\left(x\right)\dif x$，从易采样的提议分布 $q\left(x\right)$（要求 $p\left(x\right) > 0 \Rightarrow q\left(x\right) > 0$）抽取样本 $X_1, \dots, X_n$，构造无偏估计 $\hat{I}_{\mathrm{IS}} = \frac{1}{n}\sum_{i=1}^n g\left(X_i\right)\frac{p\left(X_i\right)}{q\left(X_i\right)}$。当提议密度 $q\left(x\right)$ 近似正比于 $\left\lvert g\left(x\right) \right\rvertp\left(x\right)$ 时方差显著下降，反之若 $q\left(x\right)$ 尾部比 $p\left(x\right)$ 更轻，似然比权重可能剧烈爆炸甚至导致估计量方差无穷大。
+此外，蒙特卡洛模拟（Monte Carlo Simulation）与重要性抽样（Importance Sampling）构成计算统计的数值基础：对难解积分 $I = \int g\left(x\right) p\left(x\right)\dif x$，从易采样的提议分布 $q\left(x\right)$（要求 $p\left(x\right) > 0 \Rightarrow q\left(x\right) > 0$）抽取样本 $X_1, \dots, X_n$，构造无偏估计 $\hat{I}_{\mathrm{IS}} = \frac{1}{n}\sum_{i=1}^n g\left(X_i\right)\frac{p\left(X_i\right)}{q\left(X_i\right)}$。当提议密度 $q\left(x\right)$ 近似正比于 $\left\lvert g\left(x\right) \right\rvert p\left(x\right)$ 时方差显著下降，反之若 $q\left(x\right)$ 尾部比 $p\left(x\right)$ 更轻，似然比权重可能剧烈爆炸甚至导致估计量方差无穷大。

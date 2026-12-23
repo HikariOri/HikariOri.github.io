@@ -93,8 +93,6 @@ $$ {numbered=false}
 
 对标量值矩阵函数 $f \colon \RR^{m \times n} \to \RR$，其矩阵梯度 $\nabla_{\mathbf{X}} f \in \RR^{m \times n}$ 按分量定义为 $\left(\nabla_{\mathbf{X}} f\right)_{ij} = \frac{\partial f}{\partial X_{ij}}$。与逐分量求偏导的繁琐展开相比，利用弗罗贝尼乌斯内积 $\left\langle \mathbf{A}, \mathbf{B} \right\rangle_{\mathrm{F}} = \tr\left(\mathbf{A}^{\mathsf{T}} \mathbf{B}\right)$，将一阶全微分改写为标准内积形态，便能一步直接读出矩阵梯度：
 
-  
-
 $$
 \mathrm{d}f = \sum_{i,j} \frac{\partial f}{\partial X_{ij}} \dif X_{ij} = \tr\left(\left(\nabla_{\mathbf{X}} f\right)^{\mathsf{T}} \dif \mathbf{X}\right) = \left\langle \nabla_{\mathbf{X}} f, \mathrm{d}\mathbf{X} \right\rangle_{\mathrm{F}}.
 $$ {#eq-la-mat-grad-def}
@@ -103,7 +101,6 @@ $$ {#eq-la-mat-grad-def}
 
 ::: example {#ex-la-trace-trick title="利用迹技巧求矩阵最小二乘梯度"}
 设 $f\left(\mathbf{X}\right) = \left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 = \tr\left(\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)^{\mathsf{T}} \left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)\right)$。对两端取微分并利用 $\tr\left(\mathbf{M}^{\mathsf{T}}\right) = \tr\left(\mathbf{M}\right)$ 与循环不变性：
-  
 
 $$
 \begin{aligned}
@@ -119,8 +116,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-la-logdet-diff title="逆矩阵与对数行列式的微分及梯度公式"}
 设 $\mathbf{X} \in \RR^{n \times n}$ 为可逆方阵（对数行列式公式假设 $\det\left(\mathbf{X}\right) > 0$）。则有
-  
-    
 
 $$
 \mathrm{d}\left(\mathbf{X}^{-1}\right) = -\mathbf{X}^{-1}\left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{-1}, \qquad
@@ -133,21 +128,18 @@ $$ {#eq-la-logdet-diff}
 对恒等式 $\mathbf{X} \mathbf{X}^{-1} = \mathbf{I}_n$ 两端取全微分，应用乘积法则得 $\left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{-1} + \mathbf{X}\,\mathrm{d}\left(\mathbf{X}^{-1}\right) = \mathbf{0}$，移项并左乘 $\mathbf{X}^{-1}$ 立得 $\mathrm{d}\left(\mathbf{X}^{-1}\right) = -\mathbf{X}^{-1}\left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{-1}$。
 
   对于对数行列式，先证明在单位矩阵处的一阶展开：对任意方阵 $\mathbf{E}$ 与微小实数 $\varepsilon$，由莱布尼茨展开@ref(eq-la-det)可见，$\det\left(\mathbf{I}_n + \varepsilon \mathbf{E}\right)$ 中 $\varepsilon$ 的一次项仅来源于主对角线乘积 $\prod_{i=1}^n \left(1 + \varepsilon E_{ii}\right) = 1 + \varepsilon \sum_{i=1}^n E_{ii} + O\left(\varepsilon^2\right)$（任何非恒等置换至少选取两个非对角元，贡献 $O\left(\varepsilon^2\right)$），故
-  
 
 $$
 \det\left(\mathbf{I}_n + \varepsilon \mathbf{E}\right) = 1 + \varepsilon \tr\left(\mathbf{E}\right) + O\left(\varepsilon^2\right).
 $$ {numbered=false}
 
   由此对可逆矩阵 $\mathbf{X}$ 及扰动 $\varepsilon \mathbf{H}$ 计算行列式：
-  
 
 $$
 \det\left(\mathbf{X} + \varepsilon \mathbf{H}\right) = \det\left(\mathbf{X}\right)\det\left(\mathbf{I}_n + \varepsilon \mathbf{X}^{-1} \mathbf{H}\right) = \det\left(\mathbf{X}\right)\left(1 + \varepsilon \tr\left(\mathbf{X}^{-1} \mathbf{H}\right) + O\left(\varepsilon^2\right)\right),
 $$ {numbered=false}
 
   即雅可比行列式微分公式 $\mathrm{d}\det\left(\mathbf{X}\right) = \det\left(\mathbf{X}\right)\tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$。再由复合微分法则得
-  
 
 $$
 \mathrm{d}\log\det\left(\mathbf{X}\right) = \frac{\mathrm{d}\det\left(\mathbf{X}\right)}{\det\left(\mathbf{X}\right)} = \tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right) = \tr\left(\left(\mathbf{X}^{-\mathsf{T}}\right)^{\mathsf{T}} \dif \mathbf{X}\right).

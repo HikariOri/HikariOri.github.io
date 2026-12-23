@@ -15,7 +15,6 @@ title: "公理化集合论与现代专题导引"
 
 ::: theorem {#thm-sets-russell title="罗素悖论（Russell's Paradox）"}
 在允许无限制概括原则的体系中，令 $R \coloneqq \left\{x \mid x \notin x\right\}$ 为“一切不属于自身的集合所组成的集合”，则导出逻辑矛盾：
-  
 
 $$
 R \in R \iff R \notin R.
@@ -68,7 +67,6 @@ $$ {#eq-sets-cumulative}
 
 ::: definition {#def-sets-ac title="选择公理（Axiom of Choice, AC）"}
 对任意一族非空集合 $\left\{A_i\right\}_{i \in I}$，均存在选择函数 $f \colon I \to \bigcup_{i \in I} A_i$ 使 $\forall i \in I,\, f\left(i\right) \in A_i$；等价地，非空集合族的笛卡尔积非空：
-  
 
 $$
 \left(\forall i \in I,\, A_i \neq \emptyset\right) \implies \prod_{i \in I} A_i \neq \emptyset.
@@ -79,7 +77,7 @@ $$ {#eq-sets-ac}
 
 ::: theorem {#thm-sets-ac-equiv title="选择公理的三大等价形式"}
 在 ZF 公理基础上，以下三条命题彼此等价：
-  
+
 1. 选择公理（AC）：任意非空集合族存在选择函数；
 2. 佐恩引理（Zorn's Lemma）：若非空偏序集 $\left(P, \preceq\right)$ 中每条全序链在 $P$ 中均有上界，则 $P$ 至少存在一个极大元素；
 3. 良序定理（Well-ordering Theorem）：任意集合皆可赋予某种良序关系。
@@ -103,12 +101,11 @@ $$ {#eq-sets-ac}
 
 ::: theorem {#thm-sets-ch-independence title="连续统假设对 ZFC 的独立性（Gödel 1940, Cohen 1963）"}
 若 ZF 相容，则：
-  
+
 1. （Gödel）存在满足 ZFC 与 GCH 的内模型（可构造宇宙 $L$），从而 $\mathrm{ZFC} + \mathrm{GCH}$ 相对相容；
 2. （Cohen）通过迫使法可构造满足 ZFC 与 $\neg\mathrm{CH}$ 的泛型扩张模型，从而 $\mathrm{ZFC} + \neg\mathrm{CH}$ 相对相容。
 
   因此，在 ZFC 相容的前提下，CH（及 GCH）既不可由 ZFC 证明，也不可由 ZFC 证伪：
-  
 
 $$
 \mathrm{ZFC} \nvdash \mathrm{CH}, \qquad \mathrm{ZFC} \nvdash \neg\mathrm{CH}.
@@ -127,7 +124,6 @@ $$ {#eq-sets-ch-indep}
 现代集合论沿着两条主线向纵深推进（系统专著参见[@jech-set-theory]）：
 
 **·** 内模型与迫使法：哥德尔定义的可构造宇宙 $L$ 将累积层级 @ref(eq-sets-cumulative)中的全体幂集算子替换为“一阶可定义子集算子” $\Def$：
-  
 
 $$
 L_0 = \emptyset, \quad L_{\alpha+1} = \Def\left(L_\alpha\right), \quad L_\lambda = \bigcup_{\alpha < \lambda} L_\alpha, \quad L = \bigcup_{\alpha \in \Ord} L_\alpha.
@@ -147,14 +143,13 @@ $$ {#eq-sets-constructible}
 
 ::: example {#ex-sets-cantor-set title="康托尔三分集（Cantor Set）"}
 令 $C_0 = \left[0, 1\right]$。对每个 $n \geq 0$，将 $C_n$ 中每个闭区间三等分并移去中间的开区间，记剩余部分为 $C_{n+1}$（例如 $C_1 = \left[0, 1/3\right] \cup \left[2/3, 1\right]$，迭代过程见@ref(fig-sets-cantor)左图），定义康托尔三分集为
-  
 
 $$
 C \coloneqq \bigcap_{n=0}^\infty C_n.
 $$ {#eq-sets-cantor-set}
 
   作为闭集的交，$C$ 为紧致闭集，且兼具以下看似矛盾的深刻性质：
-  
+
 1. 勒贝格测度为零：第 $n$ 步剩余 $2^n$ 个长度为 $3^{-n}$ 的闭区间，故 $\mu\left(C\right) \leq \lim_{n \to \infty} \left(2/3\right)^n = 0$，即 $\mu\left(C\right) = 0$。
 2. 基数为连续统 $\mathfrak{c}$：将 $\left[0, 1\right]$ 中的实数作三进制展开，$x \in C$ 当且仅当 $x$ 存在仅由数字 $0$ 和 $2$ 构成的三进制展开 $x = \sum_{k=1}^\infty a_k 3^{-k}$（$a_k \in \left\{0, 2\right\}$）。映射 $\left(a_k\right) \mapsto \left(a_k / 2\right)$ 建立了 $C$ 到 $\left\{0, 1\right\}^\NN$ 的双射，故 $\left\lvert C \right\rvert = 2^{\aleph_0} = \mathfrak{c}$。
 3. 无处稠密且豪斯多夫维数为分数：$C$ 不含任何非空开区间（内部为空），却无孤立点（为完美集），且其自相似维数为 $\dim_H C = \ln 2 / \ln 3 \approx 0.63093$。
@@ -164,12 +159,11 @@ $$ {#eq-sets-cantor-set}
 
 ::: example {#ex-sets-vitali-set title="维塔利不可测集（Vitali Set）"}
 在区间 $\left[0, 1\right)$ 上定义等价关系 $x \sim y \iff x - y \in \QQ$。由选择公理，从每个等价类中各选取唯一代表元，汇集构成集合 $V \subseteq \left[0, 1\right)$。下证 $V$ 不是勒贝格可测集：假设 $V$ 可测且测度为 $\mu\left(V\right)$。列举有理数集 $Q_0 \coloneqq \QQ \cap \left(-1, 1\right) = \left\{q_1, q_2, \dots\right\}$，考察平移族 $V_n \coloneqq V + q_n = \left\{v + q_n \mid v \in V\right\}$。
-  
+
 - 若 $V_m \cap V_n \neq \emptyset$，则存在 $v_1, v_2 \in V$ 使 $v_1 + q_m = v_2 + q_n$，即 $v_1 - v_2 = q_n - q_m \in \QQ$，故 $v_1 \sim v_2$；由 $V$ 每类仅取一代表知 $v_1 = v_2$，从而 $q_m = q_n$。因此 $\left\{V_n\right\}$ 两两不相交。
 - 一方面，对任意 $x \in \left[0, 1\right)$，存在唯一代表 $v \in V$ 使 $q \coloneqq x - v \in \QQ \cap \left(-1, 1\right)$，故 $x \in V + q$，即 $\left[0, 1\right) \subseteq \bigcup_{n=1}^\infty V_n$；另一方面，因 $V \subseteq \left[0, 1\right)$ 且 $q_n \in \left(-1, 1\right)$，恒有 $\bigcup_{n=1}^\infty V_n \subseteq \left(-1, 2\right)$。
 
   由勒贝格测度的单调性、可数可加性与平移不变性（$\mu\left(V_n\right) = \mu\left(V\right)$），立即得到
-  
 
 $$
 1 = \mu\left(\left[0, 1\right)\right) \leq \sum_{n=1}^\infty \mu\left(V\right) \leq \mu\left(\left(-1, 2\right)\right) = 3.
@@ -190,12 +184,10 @@ $$ {numbered=false}
 
 ::: definition {#def-sets-convex-minkowski title="凸集、凸包与闵可夫斯基和"}
 设 $C, A, B \subseteq \RR^n$。
-  
 
 **(1)** 若对任意 $x, y \in C$ 与任意 $\lambda \in \left[0, 1\right]$ 均有 $\lambda x + \left(1 - \lambda\right) y \in C$，称 $C$ 为凸集（Convex Set）。
 
 **(2)** 包含 $A$ 的最小凸集称为 $A$ 的凸包（Convex Hull），等价于 $A$ 中所有有限凸组合构成的集合：
-    
 
 $$
 \conv\left(A\right) = \left\{\sum_{i=1}^k \lambda_i x_i \mid k \geq 1,\, x_i \in A,\, \lambda_i \geq 0,\, \sum_{i=1}^k \lambda_i = 1\right\}.

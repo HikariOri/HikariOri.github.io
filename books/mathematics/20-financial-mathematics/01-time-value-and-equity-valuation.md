@@ -15,14 +15,12 @@ title: "资金时间价值与股票估值数学"
 **(1)** 单利（Simple Interest）：仅本金计息，$\mathrm{FV} = \mathrm{PV}\left(1 + rt\right)$，呈线性增长。
 
 **(2)** 离散复利（Compound Interest）：每年复利 $m$ 次，利息滚动计入本金：
-  
 
 $$
 \mathrm{FV} = \mathrm{PV}\left(1 + \frac{r}{m}\right)^{mt}.
 $$ {#eq-fin-compound}
 
 **(3)** 连续复利（Continuous Compounding）：令 $m \to \infty$，由极限 $\lim_{m\to\infty}(1 + r/m)^m = \mathrm{e}^r$ 得
-  
 
 $$
 \mathrm{FV} = \mathrm{PV}\,\mathrm{e}^{rt}, \qquad \mathrm{PV} = \mathrm{FV}\,\mathrm{e}^{-rt}.
@@ -59,7 +57,6 @@ $$ {#eq-fin-npv-irr}
 设每期贴现率为 $r > 0$，总期数为 $n$：
 
 **(1)** 普通年金（每期期末支付 $\mathrm{PMT}$）：
-  
 
 $$
 \mathrm{PV} = \mathrm{PMT}\,\frac{1 - (1 + r)^{-n}}{r}, \qquad
@@ -69,7 +66,6 @@ $$ {#eq-fin-ordinary-annuity}
   先付年金（每期期初支付）的现值与终值均为普通年金的 $(1 + r)$ 倍。
 
 **(2)** 增长年金（首期现金流 $C_1$，每期按 $g$ 增长）：当 $r \neq g$ 时
-  
 
 $$
 \mathrm{PV} = \frac{C_1}{r - g}\left[1 - \left(\frac{1 + g}{1 + r}\right)^n\right];

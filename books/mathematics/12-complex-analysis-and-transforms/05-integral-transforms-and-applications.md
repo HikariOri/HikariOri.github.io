@@ -57,7 +57,6 @@ $$ {numbered=false}
 
 ::: definition {#def-ca-fourier-transform title="傅里叶变换与逆变换"}
 在角频率约定下，函数 $f \colon \RR \to \CC$ 的傅里叶变换（Fourier Transform）与逆变换（Inverse Fourier Transform）分别定义为
-  
 
 $$
 F\left(\omega\right) = \mathcal{F}\left\{f\right\}\left(\omega\right) \coloneqq \int_{-\infty}^{\infty} f\left(t\right)\mathrm{e}^{-\mathrm{i}\omega t} \dif t, \qquad f\left(t\right) = \mathcal{F}^{-1}\left\{F\right\}\left(t\right) \coloneqq \frac{1}{2\pi}\int_{-\infty}^{\infty} F\left(\omega\right)\mathrm{e}^{\mathrm{i}\omega t} \dif\omega,
@@ -148,7 +147,6 @@ $$ {#eq-ca-wiener-khinchin}
 
 ::: definition {#def-ca-laplace title="单边与双边拉普拉斯变换"}
 对定义在 $\left[0, \infty\right)$ 上的函数 $f\left(t\right)$，其单边拉普拉斯变换（Unilateral Laplace Transform）定义为
-  
 
 $$
 F\left(s\right) = \mathcal{L}\left\{f\right\}\left(s\right) \coloneqq \int_0^\infty f\left(t\right)\mathrm{e}^{-st} \dif t, \qquad s = \sigma + \mathrm{i}\omega \in \CC.
@@ -166,7 +164,6 @@ $$ {#eq-ca-laplace-uni}
 单边拉普拉斯变换将初值问题中的导数与因果卷积自然吸收为代数项，其主要性质包括：
 
 **(1)** 时域微分（自动纳入初始条件）：
-  
 
 $$
 \mathcal{L}\left\{f'\right\}\left(s\right) = s F\left(s\right) - f\left(0^-\right), \qquad \mathcal{L}\left\{f^{\left(n\right)}\right\}\left(s\right) = s^n F\left(s\right) - \sum_{k=0}^{n-1} s^{n-1-k} f^{\left(k\right)}\left(0^-\right).
@@ -244,7 +241,6 @@ $$ {#eq-ca-dft}
 
 ::: definition {#def-ca-z-transform title="双边与单边 $Z$ 变换"}
 序列 $x\left[n\right]$ 的双边 $Z$ 变换定义为
-  
 
 $$
 X\left(z\right) = \mathcal{Z}\left\{x\left[n\right]\right\}\left(z\right) \coloneqq \sum_{n=-\infty}^{\infty} x\left[n\right] z^{-n},

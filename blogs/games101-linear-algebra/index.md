@@ -37,11 +37,7 @@ $$
 
 向量的加法可以用两种方法求出：**平行四边形法则**（Parallelogram law）和**三角形法则**（Triangle law）。
 
-
-
 ![](assets/img-001.png)
-
-
 
 两个向量相加时，以表示这两个向量的线段为邻边作平行四边形，这两个邻边之间的对角线就代表向量和的大小和方向，这就叫做平行四边形定则。
 
@@ -99,11 +95,11 @@ $$
 点乘的性质：
 
 $$
-\begin{align*} 
+\begin{aligned} 
 \vec{a} \cdot \vec{b} &= \vec{b} \cdot \vec{a} \text{ (交换律)} \\
 \vec{a} \cdot (\vec{b} + \vec{c}) &= \vec{a} \cdot \vec{b} + \vec{a} \cdot \vec{c} \text{ (分配律)} \\
 (k \vec{a}) \cdot \vec{b} &= \vec{a} \cdot (k\vec{b}) = k(\vec{a} \cdot \vec{b})
-\end{align*}
+\end{aligned}
 $$
 
 点乘的应用：
@@ -143,11 +139,7 @@ $$
 3. 计算两个向量的接近程度：根据 $\cos$ 在角度 $\left[0, \pi \right]$ 之间的值可以得出结论，越接近（夹角比较小）的两个向量的单位向量点乘结果越接近于 $1$，反之越远离（夹角比较大）的两个向量的单位向量点乘结果越接近于 $-1$.
 4. 计算两个向量的方向是相同还是相反的：首先我们定义两个向量的方向相同或者相反。如图所示，向量 $\vec{a}$ 以其垂线为分界，在上半部分（上半圆）的向量认为和向量 $\vec{a}$ 方向基本相同，在下半部分（下半圆）的向量认为和向量 $\vec{a}$ 方向基本相反。
 
-
-
 ![](assets/img-002.png)
-
-
 
 如果两个向量方向基本相同，那么点乘的结果大于 $0$；如果两个向量的方向基本相反，点乘的结果小于 $0$；如果两个向量是垂直的，那么点乘的结果等于 $0$.
 
@@ -161,23 +153,19 @@ $$
 
 结果向量的方向满足**右手定则**。叉乘不满足交换律。
 
-
-
 ![](assets/img-003.png)
-
-
 
 > 叉乘在右手坐标系中满足右手定则，在左手坐标系中满足左手定则，但其代数运算在右手坐标系和左手坐标系的是一样的。
 
 叉乘的性质：
 
 $$
-\begin{align*}
+\begin{aligned}
 \vec{a} \times \vec{b} &= - \vec{b} \times \vec{a} \\
 \vec{a} \times \vec{a} &= \vec{0} \\
 \vec{a} \times (\vec{b} + \vec{c}) &= \vec{a} \times \vec{b} + \vec{a} \times \vec{c} \\
 \vec{a} \times {k \vec{b}} &= k (\vec{a} \times \vec{b}) \\
-\end{align*}
+\end{aligned}
 $$
 
 在笛卡尔坐标系的表示下进行叉乘计算的结果可以写作：
@@ -212,22 +200,18 @@ $$
 1. 判断一个向量在另一个向量的左边还是右边：如果 $\vec{a} \times \vec{b}$ 的方向与 $z$ 轴正方向相同，则说明 $\vec{b}$ 在 $\vec{a}$ 的左侧；如果相反，则说明 $\vec{b}$ 在 $\vec{a}$ 的右侧。将 $\vec{a}$ 和 $\vec{b}$ 的起点移动到重合到一起，如果 $\vec{b}$ 在 $\vec{a}$ 的左侧，则 $\vec{b}$ 的终点在 $\vec{a}$ 的左侧；如果 $\vec{b}$ 在 $\vec{a}$ 的右侧，则 $\vec{b}$ 的终点在 $\vec{a}$ 的右侧。
 2. 判定一个点在三角形的内部还是外部：如果 点 $P$ 在点 $\overrightarrow{AB}$，$\overrightarrow{BC}$，$\overrightarrow{CA}$ 的同一侧，则说明点 $P$ 在 $\triangle ABC$ 的内部。即可以判断 $\overrightarrow{AB} \times \overrightarrow{AP}$，$\overrightarrow{BC} \times \overrightarrow{BP}$，$\overrightarrow{CA} \times \overrightarrow{CP}$ 的方向是否全部相同。
 
-
-
 ![](assets/img-004.png)
-
-
 
 ## 正交基和笛卡尔坐标系（Orthonormal bases and coordinate frames）
 
 对于任意的 3 个 3 维向量，满足：
 
 $$
-\begin{align*}
+\begin{aligned}
 & \left\| \vec{u} \right\| = \left\| \vec{v} \right\| = \left\| \vec{w} \right\| = 1 \\ 
 & \vec{u} \cdot \vec{v}=\vec{v} \cdot \vec{w}=\vec{u} \cdot \vec{w}=0 \\
 & \vec{w}=\vec{u} \times \vec{v} \quad \text {(right-handed)} \\
-\end{align*}
+\end{aligned}
 $$
 
 则向量 $\vec{u}$、$\vec{v}$、$\vec{w}$ 定义了一个右手坐标系，对于任意一个向量 $\vec{p}$，在这个坐标系中的表示为：
@@ -263,12 +247,12 @@ $$
 乘法性质：
 
 $$
-\begin{align*}
+\begin{aligned}
 AB &\neq BA \text{ (一般来说不满足交换律)}. \\
 (AB)C &= A(BC) \\
 (A + B)C &= AC + BC \\
 (AB)^{\mathrm{T}} &= B^{\mathrm{T}} A^{\mathrm{T}} \\
-\end{align*}
+\end{aligned}
 $$
 
 矩阵和向量相乘时，认为向量是一个列向量并乘在矩阵的右边。
@@ -288,11 +272,11 @@ $$
 单位矩阵定义了矩阵的逆运算。对于矩阵 $A$ 来说，矩阵的逆 $A^{-1}$ 满足：
 
 $$
-\begin{align*}
+\begin{aligned}
 AA^{-1} &= A^{-1}A = I \\
 (AB)^{-1} &= B^{-1} A^{-1} \\
 (A^\mathrm{T})^{-1} &= (A^{-1})^\mathrm{T} = A^{-\mathrm{T}}
-\end{align*}
+\end{aligned}
 $$
 
 ### 向量乘法的矩阵形式（Vector Multiplication In Matrix form）

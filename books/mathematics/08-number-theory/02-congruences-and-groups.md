@@ -13,14 +13,12 @@ title: "同余理论、经典定理与模乘法群"
 
 ::: definition {#def-nt-congruence title="同余关系与剩余类环"}
 设正整数 $m \in \NN^+$。若 $m \mid \left(a - b\right)$，则称整数 $a$ 与 $b$ 关于模 $m$ 同余（Congruent Modulo $m$），记作
-  
 
 $$
 a \equiv b \pmod{m}.
 $$ {#eq-nt-congruence}
 
   同余关系是 $\ZZ$ 上的等价关系，它将 $\ZZ$ 划分为 $m$ 个互不相交的剩余类（Residue Classes），记作
-  
 
 $$
 \ZZ / m\ZZ = \left\{\left[0\right], \left[1\right], \dots, \left[m - 1\right]\right\}, \qquad \left[a\right] = \left\{a + km \mid k \in \ZZ\right\}.
@@ -37,7 +35,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-nt-cancellation title="同余约分律"}
 若 $ac \equiv bc \pmod{m}$，则
-  
 
 $$
 a \equiv b \pmod{\frac{m}{\gcd\left(c, m\right)}}.
@@ -60,7 +57,6 @@ $$ {#eq-nt-cancellation}
 
 ::: proposition {#prop-nt-linear-congruence title="线性同余方程的可解性"}
 设 $a, b \in \ZZ$，$m \in \NN^+$，$d = \gcd\left(a, m\right)$。线性同余方程
-  
 
 $$
 ax \equiv b \pmod{m}
@@ -79,7 +75,6 @@ $$ {#eq-nt-linear-congruence}
 
 ::: theorem {#thm-nt-crt title="中国剩余定理（CRT，孙子定理）"}
 设正整数 $m_1, m_2, \dots, m_k$ 两两互素，令 $M = \prod_{i=1}^{k} m_i$。对任意整数 $a_1, \dots, a_k$，同余方程组
-  
 
 $$
 \begin{cases}
@@ -91,8 +86,6 @@ $$
 $$ {#eq-nt-crt-system}
 
   在模 $M$ 意义下存在唯一解。令 $M_i \coloneqq M / m_i$ 并取 $t_i \equiv M_i^{-1} \pmod{m_i}$，则该唯一解显式给出为
-  
-  
 
 $$
 x \equiv \sum_{i=1}^{k} a_i M_i t_i \pmod{M}.
@@ -105,7 +98,6 @@ $$ {#eq-nt-crt-formula}
 
 ::: example {#exa-nt-sunzi title="《孙子算经》“物不知数”问题"}
 求解同余方程组 $x \equiv 2 \pmod{3}$，$x \equiv 3 \pmod{5}$，$x \equiv 2 \pmod{7}$。这里 $M = 105$，$M_1 = 35$，$M_2 = 21$，$M_3 = 15$。易求逆元 $35^{-1} \equiv 2 \pmod{3}$，$21^{-1} \equiv 1 \pmod{5}$，$15^{-1} \equiv 1 \pmod{7}$。代入@ref(eq-nt-crt-formula)得
-  
 
 $$
 x \equiv 2 \times 35 \times 2 + 3 \times 21 \times 1 + 2 \times 15 \times 1 = 233 \equiv 23 \pmod{105}.
@@ -128,8 +120,6 @@ $$ {#eq-nt-crt-iso}
 
 ::: theorem {#thm-nt-euler-theorem title="欧拉定理"}
 设 $n \in \NN^+$，记 $\varphi\left(n\right) \coloneqq \left\lvert \left\{k \in \left\{1, \dots, n\right\} \mid \gcd\left(k, n\right) = 1\right\} \right\rvert$ 为欧拉函数（Euler's Totient Function）。对任意满足 $\gcd\left(a, n\right) = 1$ 的整数 $a$，恒有
-  
-  
 
 $$
 a^{\varphi\left(n\right)} \equiv 1 \pmod{n}.
@@ -138,7 +128,6 @@ $$ {#eq-nt-euler-theorem}
 
 ::: proof
 设 $r_1, r_2, \dots, r_{\varphi\left(n\right)}$ 为模 $n$ 的一个既约剩余系（即全体与 $n$ 互素的剩余类代表）。因 $\gcd\left(a, n\right) = 1$，由同余约分律（@ref(prop-nt-cancellation)）可知 $a r_1, a r_2, \dots, a r_{\varphi\left(n\right)}$ 仍两两互不同余且与 $n$ 互素，故它们只是原既约剩余系的一个重排。将所有元素相乘，得
-  
 
 $$
 a^{\varphi\left(n\right)} \prod_{i=1}^{\varphi\left(n\right)} r_i \equiv \prod_{i=1}^{\varphi\left(n\right)} \left(a r_i\right) \equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}.
@@ -151,7 +140,6 @@ $$ {numbered=false}
 
 ::: corollary {#cor-nt-fermat-little title="费马小定理"}
 设 $p$ 为素数。若 $p \nmid a$，则 $a^{p-1} \equiv 1 \pmod{p}$；对任意整数 $a \in \ZZ$，恒有
-  
 
 $$
 a^p \equiv a \pmod{p}.
@@ -162,7 +150,6 @@ $$ {#eq-nt-fermat-little}
 
 ::: theorem {#thm-nt-wilson title="威尔逊定理"}
 对于整数 $p > 1$，$p$ 为素数当且仅当
-  
 
 $$
 \left(p - 1\right)! \equiv -1 \pmod{p}.
@@ -171,7 +158,6 @@ $$ {#eq-nt-wilson}
 
 ::: proof
 当 $p = 2$ 或 $p = 3$ 时直接验算成立。设 $p \geq 5$ 为素数。在有限域 $\FF_p$ 中，方程 $x^2 \equiv 1 \pmod{p}$ 等价于 $\left(x - 1\right)\left(x + 1\right) \equiv 0 \pmod{p}$，仅有 $x \equiv \pm 1$ 两解。因此集合 $\left\{2, 3, \dots, p - 2\right\}$ 中的每个元素均与其不同的乘法逆元两两配对，每对乘积同余于 $1$，从而
-  
 
 $$
 \left(p - 1\right)! \equiv 1 \cdot \left(p - 1\right) \cdot 1^{\left(p-3\right)/2} \equiv -1 \pmod{p}.
@@ -204,7 +190,6 @@ $$ {numbered=false}
 
 ::: definition {#def-nt-order-primitive-root title="乘法阶与原根"}
 设 $\gcd\left(a, n\right) = 1$。称满足 $a^k \equiv 1 \pmod{n}$ 的最小正整数 $k$ 为 $a$ 模 $n$ 的乘法阶（Multiplicative Order），记作
-  
 
 $$
 \ord_n\left(a\right) \coloneqq \min\left\{k \in \NN^+ \mid a^k \equiv 1 \pmod{n}\right\}.
@@ -217,7 +202,6 @@ $$ {#eq-nt-ord}
 
 ::: theorem {#thm-nt-primitive-root-thm title="原根存在定理（高斯）"}
 对整数 $n \geq 2$，模乘法群 $\left(\ZZ / n\ZZ\right)^\times$ 是循环群（即模 $n$ 存在原根），当且仅当
-  
 
 $$
 n \in \left\{2,\, 4,\, p^k,\, 2p^k\right\},

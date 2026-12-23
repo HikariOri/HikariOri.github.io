@@ -13,7 +13,6 @@ title: "复变函数与积分变换综合习题与参考答案"
 
 ::: exercise {#ex-ca-1 title="复数四则运算"}
 计算下列各式，并化为 $a + b\mathrm{i}$ 的代数形式：
-  
 
 $$
 \text{(1) } \left(3 + 4\mathrm{i}\right) + \left(2 - 5\mathrm{i}\right), \quad \text{(2) } \left(2 + 3\mathrm{i}\right)\left(4 - \mathrm{i}\right), \quad \text{(3) } \frac{3 + 4\mathrm{i}}{1 - 2\mathrm{i}}, \quad \text{(4) } \frac{1}{2 + 3\mathrm{i}}.
@@ -22,7 +21,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-2 title="模、辐角与共轭"}
 求下列复数的模、辐角主值与共轭复数：
-  
 
 $$
 z_1 = 1 + \mathrm{i}, \qquad z_2 = -\sqrt{3} + \mathrm{i}, \qquad z_3 = -2 - 2\mathrm{i}, \qquad z_4 = -3\mathrm{i}.
@@ -35,7 +33,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-4 title="棣莫弗公式"}
 计算：
-  
 
 $$
 \left(1 + \mathrm{i}\right)^{10}, \qquad \left(\sqrt{3} - \mathrm{i}\right)^{12}, \qquad \left(\frac{1 + \mathrm{i}}{1 - \mathrm{i}}\right)^7.
@@ -52,7 +49,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-7 title="复数几何轨迹"}
 确定下列方程在复平面上表示的几何图形：
-  
 
 $$
 \text{(1) } \left\lvert z - 2 - \mathrm{i} \right\rvert = 3, \quad \text{(2) } \left\lvert z - 1 \right\rvert = \left\lvert z + 1 \right\rvert, \quad \text{(3) } \left\lvert z - 1 \right\rvert + \left\lvert z + 1 \right\rvert = 4, \quad \text{(4) } \operatorname{Re}\left(z^2\right) = 1.
@@ -73,7 +69,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-11 title="复平面区域与拓扑分类"}
 判断以下集合是否为开集、闭集、有界集、连通集、单连通区域或紧集：
-  
 
 $$
 \begin{aligned}
@@ -91,7 +86,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-13 title="复函数实部与虚部"}
 求下列函数的实部 $u\left(x, y\right)$ 与虚部 $v\left(x, y\right)$：
-  
 
 $$
 f\left(z\right) = z^3, \qquad g\left(z\right) = \frac{1}{z} \quad \left(z \neq 0\right), \qquad h\left(z\right) = \mathrm{e}^z.
@@ -100,7 +94,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-14 title="复极限判断"}
 判断以下极限是否存在，若存在则求值：
-  
 
 $$
 \lim_{z \to 0} \frac{\bar{z}}{z}, \qquad \lim_{z \to 0} \frac{\left\lvert z \right\rvert^2}{z}, \qquad \lim_{z \to 0} \frac{z^2}{\left\lvert z \right\rvert}.
@@ -121,7 +114,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-18 title="柯西–黎曼方程判别解析性"}
 利用柯西–黎曼方程判断下列函数的可微性与解析性：
-  
 
 $$
 \text{(1) } f\left(z\right) = z^4, \quad \text{(2) } f\left(z\right) = \bar{z}^2, \quad \text{(3) } f\left(z\right) = \mathrm{e}^x\left(\cos y + \mathrm{i}\sin y\right), \quad \text{(4) } f\left(z\right) = x^2 + y^2 + 2\mathrm{i}xy, \quad \text{(5) } f\left(z\right) = x^2 - y^2 + 2\mathrm{i}xy.
@@ -134,7 +126,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-20 title="调和函数判断"}
 判断下列函数是否满足二维拉普拉斯方程：
-  
 
 $$
 u_1 = x^2 - y^2, \qquad u_2 = x^2 + y^2, \qquad u_3 = \mathrm{e}^x\cos y, \qquad u_4 = \ln\left(x^2 + y^2\right) \quad \bigl(\left(x, y\right) \neq \left(0, 0\right)\bigr).
@@ -155,7 +146,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-24 title="C–R 方程的充分性反例"}
 设
-  
 
 $$
 f\left(z\right) =
@@ -174,7 +164,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-26 title="Wirtinger 导数"}
 分别计算以下函数关于 $z$ 与 $\bar{z}$ 的 Wirtinger 导数（其中 $a, b \in \CC$）：
-  
 
 $$
 f_1\left(z\right) = z^2\bar{z}, \qquad f_2\left(z\right) = \left\lvert z \right\rvert^4, \qquad f_3\left(z\right) = \mathrm{e}^{z\bar{z}}, \qquad f_4\left(z\right) = \left\lvert az - b \right\rvert^2.
@@ -215,7 +204,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-34 title="多值函数的分支点与支割线"}
 确定下列多值函数的全部有限分支点，并选取使其单值解析的支割线：
-  
 
 $$
 \sqrt{z}, \qquad \log\left(z - 2\right), \qquad \sqrt{z^2 - 1}, \qquad z^{1 / 3}.
@@ -230,7 +218,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-36 title="主值运算的恒等式陷阱"}
 判断下列等式是否恒成立：
-  
 
 $$
 \operatorname{Log}\left(z_1 z_2\right) = \operatorname{Log} z_1 + \operatorname{Log} z_2, \qquad \sqrt{z_1 z_2} = \sqrt{z_1}\sqrt{z_2}, \qquad \operatorname{Log}\left(\mathrm{e}^z\right) = z.
@@ -255,7 +242,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-40 title="ML 不等式估计"}
 设 $C_R$ 为半径 $R > 1$ 的上半圆弧，证明
-  
 
 $$
 \left\lvert \int_{C_R} \frac{\mathrm{d}z}{z^2 + 1} \right\rvert \leq \frac{\pi R}{R^2 - 1},
@@ -308,7 +294,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-51 title="幂级数收敛半径"}
 求以下四个幂级数的收敛半径：
-  
 
 $$
 \sum_{n=1}^{\infty} n z^n, \qquad \sum_{n=0}^{\infty} \frac{z^n}{n!}, \qquad \sum_{n=0}^{\infty} n!\, z^n, \qquad \sum_{n=1}^{\infty} \frac{z^n}{n^2}.
@@ -371,7 +356,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-65 title="零点及其阶数"}
 求下列函数的全部零点及重数：
-  
 
 $$
 f\left(z\right) = z^3\left(z - 1\right)^2\left(z + 2\right), \qquad g\left(z\right) = \sin^3 z, \qquad h\left(z\right) = \mathrm{e}^z - 1.
@@ -380,7 +364,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-66 title="孤立奇点分类"}
 判断下列函数在原点 $z = 0$ 处的孤立奇点类型：
-  
 
 $$
 \frac{\sin z}{z}, \qquad \frac{1 - \cos z}{z^3}, \qquad \frac{1}{z^5}, \qquad \mathrm{e}^{1 / z}, \qquad \sin\left(\frac{1}{z}\right).
@@ -389,7 +372,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-67 title="可去奇点补定义"}
 求下列函数在原点 $z = 0$ 处补定义后应取的值以使其解析：
-  
 
 $$
 \frac{\mathrm{e}^z - 1}{z}, \qquad \frac{1 - \cos z}{z^2}, \qquad \frac{\sin z - z}{z^3}.
@@ -402,7 +384,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-69 title="高阶极点留数"}
 计算下列留数：
-  
 
 $$
 \Res\left(\frac{\mathrm{e}^z}{z^3}, 0\right), \qquad \Res\left(\frac{\cos z}{z^5}, 0\right), \qquad \Res\left(\frac{1}{z\left(z - 1\right)^2}, 1\right).
@@ -431,7 +412,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-75 title="无穷远奇点分类"}
 判断下列函数在无穷远点 $z = \infty$ 处的奇点类型：
-  
 
 $$
 z^3 + 2z, \qquad \frac{1}{z^2 + 1}, \qquad \mathrm{e}^z, \qquad \frac{z^2 + 1}{z^2 - 1}.
@@ -440,7 +420,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-76 title="无穷远留数计算"}
 求下列函数的无穷远留数 $\Res\left(f, \infty\right)$：
-  
 
 $$
 \frac{z + 2}{z^2 - 1}, \qquad \frac{1}{z^2 + 1}, \qquad \frac{z^2}{z - 1}.
@@ -557,7 +536,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-103 title="共形性与雅可比矩阵"}
 设 $f\left(z\right) = u + \mathrm{i}v$ 为解析函数，其二维实雅可比矩阵为
-  
 
 $$
 \mathbf{J}_f = \begin{bmatrix} u_x & u_y \\ v_x & v_y \end{bmatrix}.
@@ -610,7 +588,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-113 title="三角函数正交性"}
 证明对任意正整数 $m, n$ 有
-  
 
 $$
 \int_{-\pi}^{\pi} \sin\left(nx\right)\cos\left(mx\right) \dif x = 0, \quad \int_{-\pi}^{\pi} \cos\left(nx\right)\cos\left(mx\right) \dif x = \pi\delta_{nm}, \quad \int_{-\pi}^{\pi} \sin\left(nx\right)\sin\left(mx\right) \dif x = \pi\delta_{nm}.
@@ -627,7 +604,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-116 title="方波的傅里叶级数"}
 求 $2\pi$-周期方波
-  
 
 $$
 f\left(x\right) =
@@ -646,7 +622,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-118 title="非对称分段函数与间断点收敛"}
 求 $2\pi$-周期函数
-  
 
 $$
 f\left(x\right) =
@@ -773,7 +748,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-146 title="狄拉克 $\\delta$ 积分计算"}
 计算下列广义积分：
-  
 
 $$
 \int_{\RR} \left(t^2 + 3t\right)\delta\left(t - 2\right) \dif t, \qquad \int_{\RR} \mathrm{e}^t \delta\left(2t - 4\right) \dif t, \qquad \int_{\RR} \cos t\,\delta'\left(t - \frac{\pi}{2}\right) \dif t.
@@ -816,7 +790,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-155 title="分段函数的拉普拉斯变换"}
 设
-  
 
 $$
 f\left(t\right) =
@@ -832,7 +805,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-156 title="周期函数的拉普拉斯变换"}
 设 $f\left(t\right)$ 为周期 $T > 0$ 的函数（$t \geq 0$），证明
-  
 
 $$
 \mathcal{L}\left\{f\right\}\left(s\right) = \frac{1}{1 - \mathrm{e}^{-sT}} \int_0^T \mathrm{e}^{-st} f\left(t\right) \dif t,
@@ -1055,7 +1027,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-208 title="拉东变换计算"}
 对二维高斯函数 $f\left(x, y\right) = \mathrm{e}^{-a\left(x^2 + y^2\right)}$（$a > 0$），计算拉东变换
-  
 
 $$
 Rf\left(\theta, p\right) = \int_{-\infty}^{\infty} f\left(p\cos\theta - q\sin\theta,\, p\sin\theta + q\cos\theta\right) \dif q,
@@ -1150,7 +1121,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-ca-229 title="莱维过程的特征指数"}
 设 $X_t = \mu t + \sigma W_t + J_t$，其中 $J_t$ 是与布朗运动 $W_t$ 独立的复合泊松过程（到达率 $\lambda$，跳跃大小特征函数 $\phi_Y\left(u\right)$）。证明
-  
 
 $$
 \phi_{X_t}\left(u\right) = \exp\left[t\left(\mathrm{i}\mu u - \frac{1}{2}\sigma^2 u^2 + \lambda\left(\phi_Y\left(u\right) - 1\right)\right)\right],
@@ -1698,7 +1668,7 @@ $$ {numbered=false}
 
 **@ref(ex-ca-223)**：频域解 $\widehat{G}\left(\omega\right) = \frac{1}{\omega^2 + a^2}$，逆变换得格林函数 $G\left(x\right) = \frac{1}{2a}\mathrm{e}^{-a\left\lvert x \right\rvert}$，原方程的衰减解为 $u\left(x\right) = \frac{1}{2a}\int_{\RR} \mathrm{e}^{-a\left\lvert x - y \right\rvert} f\left(y\right)\dif y$。
 
-**@ref(ex-ca-224)**：对 $x$ 取傅里叶变换得 $\widehat{u}_{yy} - \omega^2\widehat{u} = 0$，选取在 $y \to +\infty$ 有界的衰减分支 $\widehat{u}\left(\omega, y\right) = \widehat{f}\left(\omega\right)\mathrm{e}^{-\left\lvert \omega \right\rverty}$；由 $\mathcal{F}^{-1}\left\{\mathrm{e}^{-\left\lvert \omega \right\rverty}\right\}\left(x\right) = \frac{1}{\pi}\frac{y}{x^2 + y^2} = P_y\left(x\right)$ 及卷积定理即证@ref(eq-ca-poisson-uhp)。
+**@ref(ex-ca-224)**：对 $x$ 取傅里叶变换得 $\widehat{u}_{yy} - \omega^2\widehat{u} = 0$，选取在 $y \to +\infty$ 有界的衰减分支 $\widehat{u}\left(\omega, y\right) = \widehat{f}\left(\omega\right)\mathrm{e}^{-\left\lvert \omega \right\rvert y}$；由 $\mathcal{F}^{-1}\left\{\mathrm{e}^{-\left\lvert \omega \right\rvert y}\right\}\left(x\right) = \frac{1}{\pi}\frac{y}{x^2 + y^2} = P_y\left(x\right)$ 及卷积定理即证@ref(eq-ca-poisson-uhp)。
 
 **@ref(ex-ca-225)**：特征函数依次为：$\frac{\sin t}{t}$（$t = 0$ 取 $1$）；$\mathrm{e}^{\mathrm{i}\mu t - \sigma^2 t^2 / 2}$；$\frac{\lambda}{\lambda - \mathrm{i}t}$；$\exp\bigl(\lambda\left(\mathrm{e}^{\mathrm{i}t} - 1\right)\bigr)$。特征函数对一切实数 $t$ 恒存在，相当于将矩生成函数 $M_X\left(s\right)$ 解析延拓至虚轴 $s = \mathrm{i}t$。
 

@@ -44,14 +44,12 @@ $$ {#eq-stat-power-func}
 
 ::: definition {#def-stat-pvalue title="p 值（p-value）"}
 设 $\left\{R_\alpha\right\}_{\alpha \in \left(0, 1\right)}$ 是一族随 $\alpha$ 单调递增的水平 $\alpha$ 嵌套拒绝域。观测样本 $\mathbf{x}$ 对应的 $p$ 值定义为能够拒绝 $H_0$ 的最小显著性水平：
-  
 
 $$
 p\left(\mathbf{x}\right) = \inf\left\{\alpha \in \left(0, 1\right) \mid \mathbf{x} \in R_\alpha\right\}.
 $$ {#eq-stat-pvalue-def}
 
   等价地，在由检验统计量 $T\left(\mathbf{X}\right)$ 定义的检验中，$p$ 值是在 $H_0$ 成立条件下观测到当前统计量或更加极端结果的尾部概率。例如对标准正态双侧检验，
-  
 
 $$
 p = 2\left[1 - \Phi\left(\left\lvert z_{\mathrm{obs}} \right\rvert\right)\right].
@@ -70,7 +68,6 @@ $p$ 值愈小，表明观测数据与原假设及模型假定愈不相容。然�
 
 ::: theorem {#thm-stat-neyman-pearson title="Neyman–Pearson 基本引理（Neyman–Pearson Fundamental Lemma）"}
 考虑简单假设检验 $H_0: \theta = \theta_0$ 对 $H_1: \theta = \theta_1$，对应联合密度（或概率质量函数）为 $f_0\left(\mathbf{x}\right)$ 与 $f_1\left(\mathbf{x}\right)$。设检验函数 $\phi^*\left(\mathbf{x}\right)$ 满足 $\EE_{\theta_0}\left[\phi^*\left(\mathbf{X}\right)\right] = \alpha$，且存在常数 $k \geq 0$ 使得
-  
 
 $$
 \phi^*\left(\mathbf{x}\right) =
@@ -81,8 +78,6 @@ $$
 $$ {#eq-stat-np-rule}
 
   （在边界 $f_1\left(\mathbf{x}\right) = k f_0\left(\mathbf{x}\right)$ 上可取任意 $\left[0, 1\right]$ 中的值以精确达到水平 $\alpha$）。则 $\phi^*$ 是所有水平 $\alpha$ 检验中的最强力检验（Most Powerful Test），即对任意满足 $\EE_{\theta_0}\left[\phi\left(\mathbf{X}\right)\right] \leq \alpha$ 的检验 $\phi$，均有
-  
-    
 
 $$
 \EE_{\theta_1}\left[\phi^*\left(\mathbf{X}\right)\right] \geq \EE_{\theta_1}\left[\phi\left(\mathbf{X}\right)\right].
@@ -91,20 +86,18 @@ $$ {#eq-stat-np-power}
 
 ::: proof
 任取满足 $\EE_{\theta_0}\left[\phi\left(\mathbf{X}\right)\right] \leq \alpha$ 的检验函数 $\phi \colon \mathcal{X} \to \left[0, 1\right]$。对样本空间中的任意点 $\mathbf{x}$，考察乘积
-  
 
 $$
 D\left(\mathbf{x}\right) = \left(\phi^*\left(\mathbf{x}\right) - \phi\left(\mathbf{x}\right)\right)\left(f_1\left(\mathbf{x}\right) - k f_0\left(\mathbf{x}\right)\right).
 $$ {numbered=false}
 
   按 $f_1\left(\mathbf{x}\right)$ 与 $k f_0\left(\mathbf{x}\right)$ 的大小关系分三种情形检验其符号：
-  
+
 1. 若 $f_1\left(\mathbf{x}\right) > k f_0\left(\mathbf{x}\right)$，由@ref(eq-stat-np-rule)知 $\phi^*\left(\mathbf{x}\right) = 1 \geq \phi\left(\mathbf{x}\right)$，两因子均非负，故 $D\left(\mathbf{x}\right) \geq 0$；
 2. 若 $f_1\left(\mathbf{x}\right) < k f_0\left(\mathbf{x}\right)$，由@ref(eq-stat-np-rule)知 $\phi^*\left(\mathbf{x}\right) = 0 \leq \phi\left(\mathbf{x}\right)$，两因子均非正，故 $D\left(\mathbf{x}\right) \geq 0$；
 3. 若 $f_1\left(\mathbf{x}\right) = k f_0\left(\mathbf{x}\right)$，第二因子为零，故 $D\left(\mathbf{x}\right) = 0$。
 
   因此 $D\left(\mathbf{x}\right) \geq 0$ 对一切 $\mathbf{x} \in \mathcal{X}$ 恒成立。对其关于支配测度（连续型为积分，离散型为求和）积分，得
-  
 
 $$
 \begin{aligned}
@@ -114,7 +107,6 @@ $$
 $$ {numbered=false}
 
   移项并利用 $k \geq 0$、$\EE_{\theta_0}\left[\phi^*\left(\mathbf{X}\right)\right] = \alpha$ 与 $\EE_{\theta_0}\left[\phi\left(\mathbf{X}\right)\right] \leq \alpha$，立得
-  
 
 $$
 \EE_{\theta_1}\left[\phi^*\left(\mathbf{X}\right)\right] - \EE_{\theta_1}\left[\phi\left(\mathbf{X}\right)\right] \geq k\left(\alpha - \EE_{\theta_0}\left[\phi\left(\mathbf{X}\right)\right]\right) \geq 0,
@@ -139,7 +131,6 @@ $$ {#eq-stat-lrt-def}
 
 ::: theorem {#thm-stat-wilks title="Wilks 定理（Wilks' Theorem）"}
 设样本独立同分布，参数空间 $\Theta \subseteq \RR^p$，原假设 $\Theta_0$ 对参数施加 $q$ 个光滑独立约束（即 $\dim\Theta - \dim\Theta_0 = q$），且真值 $\boldsymbol{\theta}_0$ 位于 $\Theta_0$ 的内点。在标准正则条件与 $H_0$ 成立下，对数似然比统计量满足
-  
 
 $$
 -2\ln\Lambda\left(\mathbf{X}\right) = 2\left[\ell\left(\hat{\boldsymbol{\theta}}\right) - \ell\left(\hat{\boldsymbol{\theta}}_0\right)\right] \xrightarrow{d} \chi_q^2.
@@ -182,14 +173,12 @@ $$ {#eq-stat-z-test}
 **(3)** 独立样本 $t$ 检验（等方差假定）：设两独立正态总体方差相等，以合并方差 $S_p^2 = \frac{\left(n_1 - 1\right)S_1^2 + \left(n_2 - 1\right)S_2^2}{n_1 + n_2 - 2}$ 构造统计量 $T = \left(\overline{X}_1 - \overline{X}_2\right) / \left(S_p\sqrt{1/n_1 + 1/n_2}\right) \sim t_{n_1 + n_2 - 2}$。
 
 **(4)** Welch $t$ 检验（异方差情形）：不假定两总体等方差，统计量为
-  
 
 $$
 T_{\mathrm{Welch}} = \frac{\overline{X}_1 - \overline{X}_2}{\sqrt{S_1^2 / n_1 + S_2^2 / n_2}},
 $$ {#eq-stat-t-test}
 
   其抽样分布由 Welch–Satterthwaite 近似自由度
-  
 
 $$
 \nu \approx \frac{\left(S_1^2 / n_1 + S_2^2 / n_2\right)^2}{\dfrac{\left(S_1^2 / n_1\right)^2}{n_1 - 1} + \dfrac{\left(S_2^2 / n_2\right)^2}{n_2 - 1}}
@@ -256,14 +245,12 @@ $$ {numbered=false}
 
 ::: proposition {#prop-stat-anova-decomp title="单因素方差分析的平方和正交分解"}
 对任意分组观测数据，恒有分解恒等式
-  
 
 $$
 \operatorname{SS}_T = \operatorname{SS}_B + \operatorname{SS}_W.
 $$ {#eq-stat-anova-decomp}
 
   在独立正态等方差假定及原假设 $H_0$ 下，$\operatorname{SS}_B/\sigma^2 \sim \chi_{k-1}^2$ 与 $\operatorname{SS}_W/\sigma^2 \sim \chi_{N-k}^2$ 相互独立，从而
-  
 
 $$
 F = \frac{\operatorname{MS}_B}{\operatorname{MS}_W} = \frac{\operatorname{SS}_B / \left(k - 1\right)}{\operatorname{SS}_W / \left(N - k\right)} \sim F_{k-1,\, N-k}.
@@ -272,7 +259,6 @@ $$ {#eq-stat-anova-f}
 
 ::: proof
 将每个总离差拆分为组内离差与组间离差之和：$X_{ij} - \overline{X}_{\cdot\cdot} = \left(X_{ij} - \overline{X}_{\cdot j}\right) + \left(\overline{X}_{\cdot j} - \overline{X}_{\cdot\cdot}\right)$。平方后对所有 $i, j$ 求和得
-  
 
 $$
 \begin{aligned}

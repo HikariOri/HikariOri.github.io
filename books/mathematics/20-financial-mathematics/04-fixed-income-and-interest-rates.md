@@ -39,14 +39,12 @@ $$ {#eq-fin-forward-rate}
 设每年付息一次且市场收益率为 $y$，记第 $t$ 期现金流现值权重 $w_t \coloneqq \frac{\mathrm{CF}_t / (1 + y)^t}{P}$：
 
 **(1)** 麦考利久期（Macaulay Duration）为现金流的现值加权平均回收期：
-  
 
 $$
 D_M \coloneqq \sum_{t=1}^{n} t\, w_t = \frac{1}{P}\sum_{t=1}^{n} \frac{t\,\mathrm{CF}_t}{(1 + y)^t}.
 $$ {#eq-fin-mac-dur}
 
 **(2)** 修正久期（Modified Duration）与基点价值（$\mathrm{DV01}$）：
-  
 
 $$
 D_{\mathrm{mod}} \coloneqq -\frac{1}{P}\frac{\dif P}{\dif y} = \frac{D_M}{1 + y}, \qquad
@@ -54,7 +52,6 @@ D_{\mathrm{mod}} \coloneqq -\frac{1}{P}\frac{\dif P}{\dif y} = \frac{D_M}{1 + y}
 $$ {#eq-fin-mod-dur}
 
 **(3)** 凸性（Convexity）：
-  
 
 $$
 \mathcal{C} \coloneqq \frac{1}{P}\frac{\dif^2 P}{\dif y^2}

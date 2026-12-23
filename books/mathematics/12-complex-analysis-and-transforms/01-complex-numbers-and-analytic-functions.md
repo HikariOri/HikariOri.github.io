@@ -30,14 +30,12 @@ title: "复数、复平面与解析函数"
 
 ::: definition {#def-ca-complex-number title="复数与复数域"}
 形如
-  
 
 $$
 z = x + \mathrm{i}y, \qquad x, y \in \RR
 $$ {#eq-ca-complex-form}
 
   的数称为复数（Complex Number），其中虚数单位 $\mathrm{i}$ 满足 $\mathrm{i}^2 = -1$。实数 $x = \operatorname{Re}\left(z\right)$ 称为 $z$ 的实部（Real Part），$y = \operatorname{Im}\left(z\right)$ 称为 $z$ 的虚部（Imaginary Part）。全体复数在通常的复数加法与乘法下构成复数域（Complex Field）：
-  
 
 $$
 \CC \coloneqq \left\{x + \mathrm{i}y \mid x, y \in \RR\right\}.
@@ -83,7 +81,6 @@ $$ {#eq-ca-argument}
 连接指数函数、三角函数与复数几何的核心桥梁是欧拉公式。
 
   对任意实数 $\theta \in \RR$，欧拉公式（Euler's Formula）给出
-  
 
 $$
 \mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta.
@@ -107,14 +104,12 @@ $$ {#eq-ca-polar-mul-div}
 
 ::: proposition {#prop-ca-demoivre title="棣莫弗公式与复数开方"}
 对任意实数 $\theta \in \RR$ 与整数 $n \in \ZZ$，有棣莫弗公式（De Moivre's Formula）：
-  
 
 $$
 \left(\cos\theta + \mathrm{i}\sin\theta\right)^n = \cos\left(n\theta\right) + \mathrm{i}\sin\left(n\theta\right), \qquad z^n = r^n \mathrm{e}^{\mathrm{i}n\theta}.
 $$ {#eq-ca-demoivre}
 
   对任意非零复数 $z = r\mathrm{e}^{\mathrm{i}\theta}$ 与正整数 $n \geq 1$，方程 $w^n = z$ 在 $\CC$ 中恰有 $n$ 个互异的 $n$ 次方根：
-  
 
 $$
 w_k = \sqrt[n]{r}\exp\left(\mathrm{i}\frac{\theta + 2k\pi}{n}\right), \qquad k = 0, 1, \dots, n - 1.
@@ -160,7 +155,6 @@ $$ {#eq-ca-real-imag-decomp}
 
 ::: definition {#def-ca-complex-derivative title="复导数与全纯函数"}
 设函数 $f$ 在 $z_0$ 的某个邻域内有定义。若极限
-  
 
 $$
 f'\left(z_0\right) \coloneqq \lim_{\Delta z \to 0} \frac{f\left(z_0 + \Delta z\right) - f\left(z_0\right)}{\Delta z}
@@ -187,17 +181,14 @@ $$ {numbered=false}
 
 ::: theorem {#thm-ca-cr title="柯西–黎曼方程（Cauchy–Riemann Equations）"}
 设 $f\left(z\right) = u\left(x, y\right) + \mathrm{i}v\left(x, y\right)$ 定义在 $z_0 = x_0 + \mathrm{i}y_0$ 的邻域内。
-  
 
 **(1)** 必要性：若 $f$ 在 $z_0$ 处复可微，则 $u, v$ 在 $\left(x_0, y_0\right)$ 处的一阶偏导数存在，且满足柯西–黎曼方程（简称 C–R 方程）：
-    
 
 $$
 \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x},
 $$ {#eq-ca-cr}
 
     同时复导数可表示为
-    
 
 $$
 f'\left(z_0\right) = u_x\left(x_0, y_0\right) + \mathrm{i}v_x\left(x_0, y_0\right) = v_y\left(x_0, y_0\right) - \mathrm{i}u_y\left(x_0, y_0\right).
@@ -208,14 +199,12 @@ $$ {#eq-ca-cr-deriv}
 
 ::: proof
 必要性：若 $f'\left(z_0\right)$ 存在，则令 $\Delta z = \Delta x \to 0$（$\Delta x \in \RR$）得
-  
 
 $$
 f'\left(z_0\right) = \lim_{\Delta x \to 0} \frac{u\left(x_0 + \Delta x, y_0\right) - u\left(x_0, y_0\right)}{\Delta x} + \mathrm{i}\lim_{\Delta x \to 0}\frac{v\left(x_0 + \Delta x, y_0\right) - v\left(x_0, y_0\right)}{\Delta x} = u_x + \mathrm{i}v_x.
 $$ {numbered=false}
 
   再令 $\Delta z = \mathrm{i}\Delta y \to 0$（$\Delta y \in \RR$），利用 $1 / \mathrm{i} = -\mathrm{i}$ 得
-  
 
 $$
 f'\left(z_0\right) = \lim_{\Delta y \to 0} \frac{u\left(x_0, y_0 + \Delta y\right) - u\left(x_0, y_0\right)}{\mathrm{i}\Delta y} + \mathrm{i}\lim_{\Delta y \to 0}\frac{v\left(x_0, y_0 + \Delta y\right) - v\left(x_0, y_0\right)}{\mathrm{i}\Delta y} = v_y - \mathrm{i}u_y.
@@ -224,7 +213,6 @@ $$ {numbered=false}
   比较两式的实部与虚部，即得@ref(eq-ca-cr)与@ref(eq-ca-cr-deriv)。
 
   充分性：由 $u, v$ 在 $\left(x_0, y_0\right)$ 处实可微，对 $\Delta z = \Delta x + \mathrm{i}\Delta y$ 有
-  
 
 $$
 \begin{aligned}
@@ -234,7 +222,6 @@ $$
 $$ {numbered=false}
 
   代入 C–R 方程 $v_y = u_x$ 与 $u_y = -v_x$，重组得
-  
 
 $$
 \Delta f = \Delta u + \mathrm{i}\Delta v = u_x\left(\Delta x + \mathrm{i}\Delta y\right) + \mathrm{i}v_x\left(\Delta x + \mathrm{i}\Delta y\right) + o\left(\left\lvert \Delta z \right\rvert\right) = \left(u_x + \mathrm{i}v_x\right)\Delta z + o\left(\left\lvert \Delta z \right\rvert\right).
@@ -259,7 +246,6 @@ $$ {numbered=false}
 
 ::: definition {#def-ca-harmonic title="调和函数与调和共轭"}
 设 $u \colon \Omega \to \RR$ 在区域 $\Omega \subseteq \RR^2$ 内具有连续二阶偏导数。若 $u$ 满足二维拉普拉斯方程（Laplace's Equation）
-  
 
 $$
 \Delta u \coloneqq \frac{\partial^{2} u}{\partial x^{2}} + \frac{\partial^{2} u}{\partial y^{2}} = 0,
@@ -298,7 +284,6 @@ $$ {#eq-ca-wirtinger-cr}
 
 ::: definition {#def-ca-exp title="复指数函数"}
 对任意复数 $z = x + \mathrm{i}y \in \CC$，定义复指数函数（Complex Exponential）为
-  
 
 $$
 \mathrm{e}^z = \exp\left(z\right) \coloneqq \mathrm{e}^x\left(\cos y + \mathrm{i}\sin y\right).
@@ -333,14 +318,12 @@ $$ {#eq-ca-trig-hyp-rel}
 
 ::: definition {#def-ca-log-power title="复对数与复幂函数"}
 对任意非零复数 $z = r\mathrm{e}^{\mathrm{i}\theta} \in \CC \setminus \left\{0\right\}$，定义多值复对数函数（Complex Logarithm）及其主值（Principal Branch）分别为
-  
 
 $$
 \log z \coloneqq \ln\left\lvert z \right\rvert + \mathrm{i}\arg z = \ln r + \mathrm{i}\left(\theta + 2k\pi\right) \quad \left(k \in \ZZ\right), \qquad \operatorname{Log} z \coloneqq \ln\left\lvert z \right\rvert + \mathrm{i}\operatorname{Arg} z.
 $$ {#eq-ca-log}
 
   对任意复常数 $\alpha \in \CC$，定义一般复幂函数（Complex Power Function）为
-  
 
 $$
 z^\alpha \coloneqq \exp\left(\alpha \log z\right).

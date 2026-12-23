@@ -31,14 +31,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-la-pca title="主成分分析的谱解与 SVD 等价性"}
 设 $\mathbf{X} \in \RR^{N \times d}$ 为中心化数据矩阵，$\mathbf{S} = \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X}$ 为其样本协方差矩阵，特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_d \geq 0$，对应标准正交特征向量为 $\mathbf{v}_1, \dots, \mathbf{v}_d$。则：
-  
 
 **(1)** 逐次最大化投影方差：在约束 $\left\lVert \mathbf{w} \right\rVert_2 = 1$ 且 $\mathbf{w} \perp \mathbf{v}_1, \dots, \mathbf{v}_{j-1}$ 下，使样本投影方差 $\mathbf{w}^{\mathsf{T}} \mathbf{S} \mathbf{w}$ 达到最大的单位方向恰为 $\mathbf{v}_j$，对应最大方差为 $\lambda_j$；
 
 **(2)** 最小化重构误差：在所有 $k$ 维正交投影矩阵 $\mathbf{P} = \mathbf{W} \mathbf{W}^{\mathsf{T}}$（$\mathbf{W} \in \RR^{d \times k},\; \mathbf{W}^{\mathsf{T}} \mathbf{W} = \mathbf{I}_k$）中，极小化总平方重构误差 $\sum_{i=1}^N \left\lVert \tilde{\mathbf{x}}_i - \mathbf{P} \tilde{\mathbf{x}}_i \right\rVert_2^2 = \left\lVert \mathbf{X} - \mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}} \right\rVert_{\mathrm{F}}^2$ 的最优子空间由 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 张成，最小重构误差为 $\left(N - 1\right)\sum_{j=k+1}^d \lambda_j$；
 
 **(3)** 与 SVD 的等价性：若中心化数据矩阵的 SVD 为 $\mathbf{X} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}}$（非零奇异值 $\sigma_1 \geq \dots \geq \sigma_r > 0$），则
-    
 
 $$
 \mathbf{S} = \frac{1}{N - 1} \mathbf{V} \left(\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}\right) \mathbf{V}^{\mathsf{T}},
@@ -90,7 +88,6 @@ $$ {numbered=false}
 
 ::: definition {#def-la-pq-tensor title="$\\left(p, q\\right)$ 型张量"}
 设 $V$ 为有限维实向量空间，$V^*$ 为其对偶空间。空间
-  
 
 $$
 T^p_q\left(V\right) = \underbrace{V \otimes \cdots \otimes V}_{p \text{ 个}} \otimes \underbrace{V^* \otimes \cdots \otimes V^*}_{q \text{ 个}}
@@ -142,7 +139,6 @@ $$ {numbered=false}
 二维矩阵仅有一种“秩”的概念，而三阶及以上张量则衍生出多种互不等价的秩，并对应各自的低秩分解形式（务必牢记张量的阶数、形状与秩是三个独立概念）：
 
 **(1)** CP 分解（Canonical Polyadic / PARAFAC Decomposition）：将三阶张量近似表示为 $R$ 个秩一张量（三向量外积）之和：
-  
 
 $$
 \mathcal{T} \approx \sum_{r=1}^R \mathbf{a}_r \otimes \mathbf{b}_r \otimes \mathbf{c}_r.
@@ -151,7 +147,6 @@ $$ {#eq-la-cp-decomp}
   使上式精确成立所需的最小项数 $R$ 称为张量的 CP 秩（CP Rank）。与矩阵不同，高阶张量的最佳低秩 CP 近似未必存在（低秩张量集合未必闭），且判定 CP 秩一般是 NP 难问题。
 
 **(2)** Tucker 分解：将张量分解为一个小型核心张量 $\mathcal{G} \in \RR^{R_1 \times R_2 \times R_3}$ 与三个因子矩阵 $\mathbf{A}, \mathbf{B}, \mathbf{C}$ 的多模式乘积：
-  
 
 $$
 \mathcal{T} \approx \mathcal{G} \times_1 \mathbf{A} \times_2 \mathbf{B} \times_3 \mathbf{C}.

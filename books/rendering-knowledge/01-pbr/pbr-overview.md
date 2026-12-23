@@ -210,7 +210,9 @@ $$
 D(h)=
 \frac{\alpha^2}
 {\pi((n\cdot h)^2(\alpha^2-1)+1)^2}
+$$
 
+$$
 \alpha = roughness^2
 $$
 

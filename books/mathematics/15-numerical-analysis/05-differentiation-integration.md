@@ -24,8 +24,6 @@ $$ {numbered=false}
 **(2)** 后向差分（Backward Difference）：$D_- f\left(x\right) \coloneqq \frac{f\left(x\right) - f\left(x - h\right)}{h} = f'\left(x\right) - \frac{h}{2}f''\left(x\right) + O\left(h^2\right)$，一阶精度 $O\left(h\right)$；
 
 **(3)** 中心差分（Central Difference）：因偶次导数项精确抵消，达到二阶精度 $O\left(h^2\right)$：
-  
-    
 
 $$
 f'\left(x\right) = \frac{f\left(x + h\right) - f\left(x - h\right)}{2h} - \frac{h^2}{6}f'''\left(x\right) + O\left(h^4\right).
@@ -65,8 +63,6 @@ $$ {numbered=false}
 对一阶导数（$q = 1$）：前向差分（$p = 1$）的最优步长量级为 $h_{\mathrm{forward}} \sim u^{1/2}$（双精度下约 $10^{-8}$），最低误差仅约 $10^{-8}$；中心差分（$p = 2$）的最优步长量级为 $h_{\mathrm{central}} \sim u^{1/3}$（双精度下约 $10^{-5} \text{--} 10^{-6}$），最低误差可达约 $10^{-11}$。对于二阶导数中心差分（$p = 2, q = 2$），则有 $h_{\mathrm{opt}} \sim u^{1/4}$（双精度下约 $10^{-4}$）。一旦步长继续缩小至低于 $h_{\mathrm{opt}}$，灾难性消去将占据主导，总误差迅速恶化。
 
 若已知近似量 $A\left(h\right)$ 关于步长 $h$ 具有渐近展开 $A\left(h\right) = A + C h^p + O\left(h^q\right)$（$q > p$），则可在步长 $h$ 与 $h / 2$ 上分别求值并线性组合消去主导误差项 $C h^p$，这便是通用的理查森外推（Richardson Extrapolation）：
-
-  
 
 $$
 A_{\mathrm{R}}\left(h\right) \coloneqq \frac{2^p A\left(h / 2\right) - A\left(h\right)}{2^p - 1} = A + O\left(h^q\right).
@@ -124,8 +120,6 @@ $$ {#eq-na-quad-gen}
 **(1)** 矩形法与中点法：左端点矩形法 $h\sum_{i=0}^{n-1} f_i$ 与右端点矩形法 $h\sum_{i=1}^{n} f_i$ 具有一阶全局精度 $O\left(h\right)$；复合中点法（Midpoint Rule）$h\sum_{i=0}^{n-1} f\left(x_i + h/2\right)$ 因区间对称抵消一次误差项，达到二阶全局精度 $O\left(h^2\right)$（代数精度 $1$）。
 
 **(2)** 复合梯形法（Composite Trapezoidal Rule）：单区间公式为 $\frac{b-a}{2}\left[f\left(a\right) + f\left(b\right)\right]$（余项 $-\frac{\left(b-a\right)^3}{12}f''\left(\xi\right)$），复合形式与误差为
-  
-    
 
 $$
 T_n = h\left[\frac{f_0 + f_n}{2} + \sum_{i=1}^{n-1} f_i\right], \qquad
@@ -133,8 +127,6 @@ T_n = h\left[\frac{f_0 + f_n}{2} + \sum_{i=1}^{n-1} f_i\right], \qquad
 $$ {#eq-na-trapezoid}
 
 **(3)** 复合辛普森法（Composite Simpson's Rule）：单区间用三点二次插值给出 $\frac{b-a}{6}\bigl[f\left(a\right) + 4 f\bigl(\frac{a+b}{2}\bigr) + f\left(b\right)\bigr]$，因对称性代数精度意外升至 $3$；当 $n$ 为偶数时，复合形式与四阶全局误差为
-  
-    
 
 $$
 S_n = \frac{h}{3}\left(f_0 + 4 f_1 + 2 f_2 + 4 f_3 + \cdots + 4 f_{n-1} + f_n\right), \qquad
@@ -149,7 +141,7 @@ $$ {#eq-na-simpson}
 
 ::: theorem {#thm-na-gauss-quad title="高斯求积的正交多项式刻画"}
 设 $w\left(x\right) > 0$ 为区间 $\left(a, b\right)$ 上的可积权函数，$\left\{P_k\right\}$ 为关于权 $w$ 的正交多项式族。求积公式 $\int_a^b w\left(x\right) f\left(x\right)\dif x \approx \sum_{i=1}^{n} w_i f\left(x_i\right)$ 具有最高代数精度 $2n - 1$，当且仅当：
-  
+
 1. 节点 $x_1, \dots, x_n$ 恰为 $n$ 次正交多项式 $P_n\left(x\right)$ 在 $\left(a, b\right)$ 内的 $n$ 个互异实零点；
 2. 权重取插值型积分 $w_i = \int_a^b w\left(x\right) L_i\left(x\right)\dif x = \int_a^b w\left(x\right) \left[L_i\left(x\right)\right]^2 \dif x > 0$（全体权重严格为正，因而天然数值稳定）。
 :::
@@ -168,8 +160,6 @@ $$ {numbered=false}
 仅用 $2$ 个与 $3$ 个节点即可分别精确积分三次与五次多项式。对应@ref(tab-na-orth-poly)中的各类权函数，即可衍生 Gauss–Legendre、Gauss–Hermite（$\int_{\RR} \mathrm{e}^{-x^2} f\left(x\right)\dif x$，在正态期望与贝叶斯推断中极为常用）、Gauss–Laguerre（$\int_0^{\infty} \mathrm{e}^{-x} f\left(x\right)\dif x$）、Gauss–Chebyshev 与 Gauss–Jacobi 求积族；计算节点与权重则可通过 Golub–Welsch 算法转化为对称三对角 Jacobi 矩阵的特征值问题高效求解。
 
 龙贝格积分（Romberg Integration）另辟蹊径：利用 Euler–Maclaurin 展开指出复合梯形公式 $T_n$ 对充分光滑函数仅含步长偶次幂误差 $T\left(h\right) = I + c_1 h^2 + c_2 h^4 + c_3 h^6 + \cdots$。定义第 $0$ 列 $R_{k, 0} \coloneqq T_{2^k}$（每次区间折半恰好完全复用上一级全部函数值），反复应用理查森外推构造龙贝格三角表：
-
-  
 
 $$
 R_{k, j} = R_{k, j-1} + \frac{R_{k, j-1} - R_{k-1, j-1}}{4^j - 1}, \qquad j = 1, 2, \dots, k,

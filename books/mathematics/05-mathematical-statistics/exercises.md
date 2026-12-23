@@ -13,7 +13,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-1 title="算术平均数与集中趋势"}
 已知观测样本 $x = \left(2, 4, 4, 5, 7, 8, 12, 14\right)$。
-  
+
 1. 求算术平均数（Arithmetic Mean）、中位数（Median）、众数（Mode）与极差（Range）。
 2. 若将最大值 $14$ 替换为 $140$，重新计算以上统计量。
 3. 比较不同统计量对极端异常值的敏感程度。
@@ -21,7 +21,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-2 title="几何平均数、调和平均数与均方根"}
 已知正数样本 $x = \left(1, 2, 4, 8, 16\right)$。
-  
+
 1. 求算术平均数 $A$、几何平均数 $G$、调和平均数 $H$ 与均方根 $Q$。
 2. 验证不等式链 $H \leq G \leq A \leq Q$。
 3. 证明对任意正实数组，算术平均数不小于几何平均数。
@@ -29,8 +29,6 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-3 title="加权平均数与复利收益率"}
 某投资组合包含四种资产，其权重与当期收益率如下表所示：
-  
-    
 
 | **资产** | **权重** | **当期收益率** |
 | --- | --- | --- |
@@ -39,8 +37,6 @@ title: "数理统计综合习题与参考答案"
 | C | $20\%$ | $8\%$ |
 | D | $10\%$ | $20\%$ |
 
-  
-  
 1. 求该投资组合的当期收益率。
 2. 另有一项资产连续五年的收益率分别为 $20\%, -15\%, 30\%, -10\%, 12\%$，求五年算术平均收益率、五年累计收益率与几何平均年收益率；若初始本金为 $100000$，求最终本金。
 3. 解释为何算术平均收益率一般不等于实际复合年化增长率。
@@ -48,7 +44,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-4 title="方差、标准差与标准误"}
 给定样本 $x = \left(3, 5, 7, 9, 11\right)$。
-  
+
 1. 求样本均值、以 $n$ 为分母的经验方差、以 $n - 1$ 为分母的无偏样本方差与样本标准差。
 2. 假定样本独立同分布，估计样本均值的标准误，并求变异系数（CV）。
 3. 若线性变换为 $y_i = 3x_i + 5$，求变换后样本的均值、无偏方差与标准差。
@@ -56,7 +52,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-5 title="分位数、四分位距与异常值"}
 给定已排序的数据 $x = \left(1, 3, 4, 5, 7, 8, 9, 12, 15, 30\right)$，采用上下半部分别取中位数的方法计算四分位数。
-  
+
 1. 求第一四分位数 $Q_1$、第二四分位数 $Q_2$、第三四分位数 $Q_3$ 与四分位距 $\operatorname{IQR}$。
 2. 计算箱线图异常值判定边界 $L = Q_1 - 1.5\operatorname{IQR}$ 与 $U = Q_3 + 1.5\operatorname{IQR}$，判断哪些数据属于异常值。
 3. 绘制该样本的 Tukey 箱线图。
@@ -64,7 +60,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-6 title="偏度、峰度与中心矩"}
 已知样本 $x = \left(1, 2, 2, 3, 4, 8, 15\right)$，定义经验中心矩 $m_k = \frac{1}{n}\sum_{i=1}^n \left(x_i - \overline{x}\right)^k$。
-  
+
 1. 求一至四阶经验中心矩。
 2. 求未校正的样本偏度 $g_1 = m_3 / m_2^{3/2}$、样本峰度 $b_2 = m_4 / m_2^2$ 与超额峰度 $g_2 = b_2 - 3$。
 3. 判断分布的偏斜方向；删除最大值 $15$ 后重新计算偏度与超额峰度并比较。
@@ -72,16 +68,12 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-7 title="协方差与相关系数"}
 已知两组配对观测数据：
-  
-    
 
 | **变量** | **1** | **2** | **3** | **4** | **5** |
 | --- | --- | --- | --- | --- | --- |
 | $X$ | $1$ | $2$ | $3$ | $4$ | $5$ |
 | $Y$ | $2$ | $5$ | $4$ | $8$ | $11$ |
 
-  
-  
 1. 求两变量的样本均值、样本方差、样本协方差、Pearson 相关系数与 Spearman 秩相关系数。
 2. 若 $U = 2X + 10$、$V = -3Y + 5$，求 $\left(U, V\right)$ 的样本协方差与相关系数。
 3. 证明相关系数的取值恒落于 $\left[-1, 1\right]$。
@@ -89,14 +81,14 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-8 title="数据标准化与尺度变换"}
 给定数据 $x = \left(10, 20, 30, 40, 50\right)$。
-  
+
 1. 分别进行以下变换：使用样本标准差的 Z-score 标准化、Min-Max 归一化至 $\left[0, 1\right]$、Min-Max 归一化至 $\left[-1, 1\right]$、自然对数变换，以及采用含端点线性插值分位数计算 IQR 的 Robust Scaling。
 2. 比较向样本加入异常值 $1000$ 后上述各种变换结果的稳健性差异。
 :::
 
 ::: exercise {#ex-stat-9 title="稳健统计量与经验分布函数"}
 给定数据 $x = \left(1, 2, 3, 4, 5, 6, 7, 8, 9, 100\right)$。
-  
+
 1. 求算术平均数、中位数、$10\%$ 截尾平均数（每端删除 $10\%$）与中位数绝对偏差 $\operatorname{MAD}$。
 2. 写出经验分布函数 $\widehat{F}_n\left(x\right)$，并计算 $\widehat{F}_n\left(3\right)$、$\widehat{F}_n\left(5.5\right)$ 与 $\widehat{F}_n\left(90\right)$。
 3. 讨论均值、中位数与截尾均值的稳健性权衡。
@@ -112,7 +104,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-11 title="抽样方法与抽样偏差"}
 某大学共有 $10000$ 名学生：大一 $3000$ 人、大二 $2800$ 人、大三 $2300$ 人、大四 $1900$ 人。现需抽取 $500$ 名学生调查平均学习时间。
-  
+
 1. 分别设计简单随机抽样方案、系统抽样方案以及按比例分层抽样方案（计算各年级应抽样本量）。
 2. 若以班级为单位抽取学生，属于何种抽样？若只调查图书馆中的学生，可能引入何种偏差？
 3. 将有偏调查的样本量扩大至 $5000$，是否一定能够消除偏差？
@@ -120,7 +112,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-12 title="有限总体不放回抽样"}
 从有限总体 $\left\{2, 4, 6, 8, 10\right\}$ 中简单随机、不放回地抽取两个观测值。
-  
+
 1. 列出全部可能的样本组合，计算每个样本的均值，写出样本均值 $\overline{X}$ 的精确概率分布。
 2. 计算 $\mathbb{E}\left[\overline{X}\right]$ 与 $\operatorname{Var}\left(\overline{X}\right)$，验证样本均值是总体均值的无偏估计。
 3. 推导有限总体修正因子的作用，并与有放回抽样下的样本均值方差比较。
@@ -128,7 +120,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-13 title="正态样本均值的抽样分布"}
 设 $X_i \iid \mathcal{N}\left(100, 15^2\right)$，分别抽取样本量 $n = 9, 25, 100$。
-  
+
 1. 写出三种情形下样本均值 $\overline{X}$ 的精确分布及其标准误。
 2. 计算 $\mathbb{P}\left(95 \leq \overline{X} \leq 105\right)$ 与 $\mathbb{P}\left(\overline{X} > 110\right)$。
 3. 解释样本量对估计精度的影响规律。
@@ -136,7 +128,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-14 title="大数定律与切比雪夫界"}
 设 $X_i \iid \operatorname{Bernoulli}\left(0.6\right)$，令 $\hat{p}_n = \frac{1}{n}\sum_{i=1}^n X_i$。
-  
+
 1. 求 $\mathbb{E}\left[\hat{p}_n\right]$ 与 $\operatorname{Var}\left(\hat{p}_n\right)$。
 2. 利用切比雪夫不等式计算 $\mathbb{P}\left(\left\lvert \hat{p}_n - 0.6 \right\rvert \geq 0.05\right)$ 的概率上界；若要求该上界不超过 $0.05$，至少需要多少样本？
 3. 证明 $\hat{p}_n \xrightarrow{\PP} 0.6$。
@@ -144,7 +136,7 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-15 title="中心极限定理及其适用边界"}
 设 $X_i \iid U\left(0, 10\right)$，抽取 $n = 100$ 个样本。
-  
+
 1. 求总体均值与方差，并用中心极限定理近似样本均值 $\overline{X}$ 的分布。
 2. 近似计算 $\mathbb{P}\left(4.5 \leq \overline{X} \leq 5.5\right)$ 与 $\mathbb{P}\left(\sum_{i=1}^{100} X_i > 530\right)$。
 3. 若总体改为指数分布，中心极限定理是否仍适用？若改为标准柯西分布呢？
@@ -152,35 +144,35 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-16 title="卡方分布与正态样本方差"}
 设 $X_i \iid \mathcal{N}\left(20, 4^2\right)$，$n = 16$。
-  
+
 1. 求 $\overline{X}$ 的抽样分布、$\left(15 S^2\right)/16$ 的分布、$\mathbb{E}\left[S^2\right]$、$\operatorname{Var}\left(S^2\right)$ 以及 $\mathbb{P}\left(S^2 > 25\right)$。
 2. $\overline{X}$ 与 $S^2$ 是否相互独立？若总体不服从正态分布，该结论是否普遍成立？
 :::
 
 ::: exercise {#ex-stat-17 title="Student's $t$ 分布"}
 设 $X_1, \dots, X_{10}$ 为来自未知均值与方差正态总体的独立样本，观测得 $\overline{x} = 52$，$s = 6$。
-  
+
 1. 构造用于检验 $H_0: \mu = 50$ 的 $t$ 统计量，求其观测值、自由度与双侧 $p$ 值。
 2. 比较自由度为 $2, 9, 30$ 的 $t$ 分布与标准正态分布，解释小样本且方差未知时为何应使用 $t$ 分布。
 :::
 
 ::: exercise {#ex-stat-18 title="$F$ 分布与方差比"}
 两个相互独立的正态总体样本满足 $n_1 = 12, s_1^2 = 25$ 与 $n_2 = 18, s_2^2 = 10$，在原假设 $\sigma_1^2 = \sigma_2^2$ 下：
-  
+
 1. 构造 $F$ 统计量，求分子与分母自由度、观测值及双侧等尾方差检验的 $p$ 值。
 2. 证明若 $F \sim F_{d_1, d_2}$，则 $1/F \sim F_{d_2, d_1}$。
 :::
 
 ::: exercise {#ex-stat-19 title="均匀分布的次序统计量"}
 设 $X_1, \dots, X_n \iid U\left(0, 1\right)$，定义 $X_{\left(1\right)} = \min_i X_i$ 与 $X_{\left(n\right)} = \max_i X_i$。
-  
+
 1. 分别推导最小值与最大值的分布函数、密度函数、数学期望与方差。
 2. 推导第 $k$ 个次序统计量 $X_{\left(k\right)}$ 的概率密度函数，并证明 $X_{\left(k\right)} \sim \operatorname{Beta}\left(k, n - k + 1\right)$。
 :::
 
 ::: exercise {#ex-stat-20 title="样本方差无偏性与偏差分析"}
 设独立同分布样本具有均值 $\mu$ 与有限方差 $\sigma^2$。
-  
+
 1. 证明代数恒等式 $\sum_{i=1}^n \left(X_i - \overline{X}\right)^2 = \sum_{i=1}^n \left(X_i - \mu\right)^2 - n\left(\overline{X} - \mu\right)^2$，并由此证明 $\mathbb{E}\left[S^2\right] = \sigma^2$。
 2. 该证明是否依赖正态假设？以 $n$ 为分母的经验方差有多大偏差？无偏方差估计量的平方根 $S$ 是否一定是总体标准差 $\sigma$ 的无偏估计量？
 :::
@@ -189,27 +181,25 @@ title: "数理统计综合习题与参考答案"
 
 ::: exercise {#ex-stat-21 title="估计量的无偏性与一致性"}
 设独立同分布样本的总体均值为 $\mu$、方差为 $\sigma^2 > 0$，考虑三种均值估计量：
-  
 
 $$
 T_1 = \overline{X}, \qquad T_2 = \frac{n - 1}{n}\overline{X}, \qquad T_3 = X_1.
 $$ {numbered=false}
 
-  
 1. 求三个估计量的期望、偏差、方差与均方误差（MSE）。
 2. 判断哪些估计量无偏、哪些一致，并阐明无偏性与一致性的本质区别。
 :::
 
 ::: exercise {#ex-stat-22 title="Gamma 分布的矩估计"}
 设总体服从 Gamma 分布 $X \sim \operatorname{Gamma}\left(\alpha, \beta\right)$（$\beta$ 为尺度参数），满足 $\mathbb{E}\left[X\right] = \alpha\beta$、$\operatorname{Var}\left(X\right) = \alpha\beta^2$。给定观测样本 $x = \left(2, 4, 6, 8, 10\right)$。
-  
+
 1. 计算一阶与二阶样本原点矩，建立矩估计方程并推导 $\alpha, \beta$ 的矩估计量与具体估计值。
 2. 若 $\beta$ 改写为速率参数，矩估计公式将如何变化？
 :::
 
 ::: exercise {#ex-stat-23 title="伯努利分布的最大似然估计"}
 进行了 $20$ 次独立伯努利试验，其中 $13$ 次成功、$7$ 次失败。
-  
+
 1. 写出似然函数 $L\left(p\right)$ 与对数似然函数 $\ell\left(p\right)$，求其一阶与二阶导数。
 2. 推导 $p$ 的最大似然估计量，计算估计值，并求其期望与方差。
 3. 讨论全部试验均成功或均失败时，MLE 是否落于参数空间边界。
@@ -217,28 +207,28 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-24 title="泊松分布的参数估计"}
 已知独立样本 $X_i \iid \operatorname{Poisson}\left(\lambda\right)$ 的观测数据为 $\left(3, 5, 2, 4, 6, 1, 3, 5\right)$。
-  
+
 1. 写出联合概率质量函数与对数似然函数，推导 $\lambda$ 的 MLE 并计算估计值。
 2. 推导 $\lambda$ 的矩估计量并与 MLE 比较，求 MLE 的 Fisher 信息与渐近方差。
 :::
 
 ::: exercise {#ex-stat-25 title="正态分布参数的最大似然估计"}
 设 $X_i \iid \mathcal{N}\left(\mu, \sigma^2\right)$，观测样本为 $\left(12, 15, 14, 18, 16, 20\right)$。
-  
+
 1. 写出联合似然函数，推导 $\mu$ 与 $\sigma^2$ 的 MLE 并计算具体估计值。
 2. 判断两个估计量是否无偏，对 $\hat{\sigma}_{\mathrm{MLE}}^2$ 作无偏校正，并比较 $S^2$ 与 $\hat{\sigma}_{\mathrm{MLE}}^2$ 的均方误差。
 :::
 
 ::: exercise {#ex-stat-26 title="指数分布的 MLE 与无偏修正"}
 设密度 $f\left(x; \lambda\right) = \lambda \mathrm{e}^{-\lambda x}$（$x \geq 0, \lambda > 0$），给定样本 $\left(0.5, 1.2, 0.8, 2.1, 1.4\right)$。
-  
+
 1. 推导 $\lambda$ 的矩估计量与 MLE，计算具体估计值并检验其无偏性。
 2. 利用 $\sum_{i=1}^n X_i$ 的 Gamma 分布性质构造 $\lambda$ 的无偏估计量，并比较两种估计量的方差。
 :::
 
 ::: exercise {#ex-stat-27 title="均匀分布的非正则最大似然估计"}
 设 $X_i \iid U\left(0, \theta\right)$（$\theta > 0$）。
-  
+
 1. 写出含参数依赖支集的似然函数，推导 $\theta$ 的 MLE 与矩估计量。
 2. 计算 MLE 的期望与方差，构造无偏修正估计量，并比较矩估计与修正 MLE 的 MSE。
 3. 解释为何不能直接套用常规 Cramér–Rao 下界，并求 $n\left(\theta - \hat{\theta}_{\mathrm{MLE}}\right)$ 的极限分布。
@@ -246,14 +236,14 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-28 title="Fisher 信息与 Cramér–Rao 下界"}
 设 $X_i \iid \operatorname{Bernoulli}\left(p\right)$（$0 < p < 1$）。
-  
+
 1. 推导得分函数，证明其期望为零，求单次观测与 $n$ 个样本的 Fisher 信息。
 2. 推导任意无偏估计量的 Cramér–Rao 下界，判断样本比例 $\hat{p}$ 是否达到该下界，并讨论 $p \to 0$ 或 $p \to 1$ 时 Fisher 信息的变化。
 :::
 
 ::: exercise {#ex-stat-29 title="充分统计量、完备性与 UMVUE"}
 设 $X_i \iid \operatorname{Poisson}\left(\lambda\right)$，令 $T = \sum_{i=1}^n X_i$。
-  
+
 1. 用 Fisher–Neyman 因子分解定理证明 $T$ 是充分统计量，写出 $T$ 的分布并证明其完备性。
 2. 用 Lehmann–Scheffé 定理证明 $T/n$ 是 $\lambda$ 的 UMVUE。
 3. 构造 $\mathrm{e}^{-\lambda}$ 的一个简单无偏估计量，并用 Rao–Blackwell 定理将其改进为 UMVUE。
@@ -261,7 +251,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-30 title="MLE 渐近理论与 Delta 方法"}
 设 $X_i \iid \operatorname{Bernoulli}\left(p\right)$（$0 < p < 1$），$\hat{p} = \overline{X}$，定义对数优势参数 $\theta = \ln\left(p/\left(1 - p\right)\right)$。
-  
+
 1. 证明 $\hat{p}$ 的一致性并推导其渐近正态分布。
 2. 利用 MLE 的不变性写出 $\theta$ 的 MLE，并用 Delta 方法推导 $\hat{\theta}$ 的渐近分布与近似置信区间。
 3. 推导以 $\theta$ 重新参数化后的 Fisher 信息，并讨论参数化变换对统计推断的影响。
@@ -271,28 +261,28 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-31 title="已知总体方差的置信区间"}
 某零件长度服从正态分布，总体标准差已知为 $4\,\mathrm{mm}$。随机抽取 $64$ 个零件，样本平均长度为 $102\,\mathrm{mm}$。
-  
+
 1. 求总体均值的 $90\%$、$95\%$ 与 $99\%$ 置信区间，并比较三者宽度。
 2. 若样本量增加至 $256$，$95\%$ 置信区间宽度变为原来的多少？
 :::
 
 ::: exercise {#ex-stat-32 title="未知总体方差的置信区间与预测区间"}
 从正态总体随机抽取 $25$ 个样本，测得 $\overline{x} = 50$，$s = 10$。
-  
+
 1. 构造总体均值的 $95\%$ 与 $99\%$ 置信区间，并比较误用标准正态临界值时的误差。
 2. 计算同一总体未来单个新观测值的 $95\%$ 预测区间，解释预测区间与置信区间的差异。
 :::
 
 ::: exercise {#ex-stat-33 title="总体比例的 Wald 与 Wilson 区间"}
 某二分类模型在 $400$ 个独立代表性测试样本中正确预测了 $340$ 个。
-  
+
 1. 估计总体准确率，分别构造 $95\%$ Wald 置信区间与 Wilson 置信区间并比较。
 2. 若测试样本仅有 $20$ 个且正确预测 $19$ 个，重新计算两种区间，解释为何 Wald 区间在小样本和极端比例附近覆盖率失真。
 :::
 
 ::: exercise {#ex-stat-34 title="正态总体方差的置信区间"}
 从正态总体抽取 $20$ 个独立样本，得样本方差 $s^2 = 16$。
-  
+
 1. 构造总体方差 $\sigma^2$ 与总体标准差 $\sigma$ 的 $95\%$ 置信区间。
 2. 解释为何方差置信区间通常不关于 $s^2$ 对称；若总体严重厚尾，直接使用卡方置信区间是否可靠？
 :::
@@ -304,14 +294,14 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-36 title="$Z$ 检验与 $p$ 值解读"}
 已知总体标准差 $\sigma = 10$，$n = 100$，$\overline{x} = 53$，检验 $H_0: \mu = 50$ 对 $H_1: \mu \neq 50$。
-  
+
 1. 计算 $Z$ 统计量与双侧 $p$ 值，并在 $5\%$、$1\%$、$0.1\%$ 显著性水平下分别作出检验结论。
 2. 若备择假设改为单侧 $H_1: \mu > 50$，求单侧 $p$ 值，标出拒绝域与 $p$ 值区域，并说明为何不能将 $p$ 值解释为原假设为真的概率。
 :::
 
 ::: exercise {#ex-stat-37 title="两类错误、功效函数与样本量"}
 设 $X_i \iid \mathcal{N}\left(\mu, 10^2\right)$，$n = 25$，在 $\alpha = 0.05$ 下检验 $H_0: \mu = 100$ 对 $H_1: \mu > 100$。
-  
+
 1. 构造右侧拒绝域并求样本均值的临界值。
 2. 分别计算 $\mu = 102$ 时的第二类错误概率，以及 $\mu = 105$、$\mu = 110$ 时的统计功效，并描绘功效函数 $\pi\left(\mu\right) = \PP_\mu\left(\text{拒绝 } H_0\right)$。
 3. 若希望在 $\mu = 105$ 时统计功效达到 $90\%$，至少需要多少样本？
@@ -324,14 +314,14 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-39 title="似然比检验与三大渐近检验"}
 设 $X_i \iid \operatorname{Poisson}\left(\lambda\right)$，观测 $n = 20$ 个样本且总和为 $70$，检验 $H_0: \lambda = 2$ 对 $H_1: \lambda \neq 2$。
-  
+
 1. 求无约束 MLE，构造似然比 $\Lambda$，计算 $-2\ln\Lambda$ 并由 Wilks 定理求近似 $p$ 值。
 2. 分别构造 Wald 检验与 Score 检验，比较三种检验统计量的数值及大样本渐近等价关系。
 :::
 
 ::: exercise {#ex-stat-40 title="Neyman–Pearson 引理与应用"}
 设单个观测 $X \sim \mathcal{N}\left(\mu, 1\right)$，检验简单假设 $H_0: \mu = 0$ 对 $H_1: \mu = 2$。
-  
+
 1. 写出似然比，由 Neyman–Pearson 基本引理构造最强力检验，确定 $\alpha = 0.05$ 的拒绝域并计算功效。
 2. 将问题推广至 $n$ 个独立同分布样本，并讨论当备择假设为复合假设 $H_1: \mu > 0$ 时是否存在一致最强力（UMP）检验。
 :::
@@ -344,7 +334,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-42 title="独立样本 $t$ 检验与 Welch 检验"}
 两种算法的运行时间分别为 $A = \left(12, 15, 13, 14, 16, 12, 11, 15\right)$ 与 $B = \left(17, 18, 14, 20, 16, 19, 15, 22\right)$，假定两样本独立且分别来自正态总体。
-  
+
 1. 分别计算样本均值与方差，在等方差假定下执行独立样本 $t$ 检验。
 2. 执行 Welch $t$ 检验，计算 Welch–Satterthwaite 近似自由度，比较两种检验的 $p$ 值。
 3. 计算效应量 Cohen's $d$，讨论差异的统计显著性与实际意义。
@@ -352,39 +342,29 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-43 title="配对样本 $t$ 检验"}
 对同一组 $8$ 台设备进行性能优化，耗时观测如下（假定设备间独立且配对差值服从正态分布）：
-  
-    
 
 | **设备** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 优化前耗时 | $100$ | $120$ | $110$ | $95$ | $130$ | $115$ | $105$ | $125$ |
 | 优化后耗时 | $90$ | $108$ | $105$ | $88$ | $115$ | $110$ | $98$ | $112$ |
 
-  
-  
 1. 计算每台设备的耗时下降量及其均值与标准差，检验平均耗时是否显著下降，并构造下降量的 $95\%$ 置信区间。
 2. 解释为何此处必须采用配对检验而非普通独立样本检验。
 :::
 
 ::: exercise {#ex-stat-44 title="卡方拟合优度检验"}
 某骰子独立投掷 $120$ 次，各点数出现频数如下：
-  
-    
 
 | **点数** | **1** | **2** | **3** | **4** | **5** | **6** |
 | --- | --- | --- | --- | --- | --- | --- |
 | 频数 | $12$ | $18$ | $24$ | $30$ | $16$ | $20$ |
 
-  
-  
 1. 建立骰子均匀的原假设，计算期望频数、Pearson 卡方统计量、自由度与 $p$ 值，判断是否拒绝原假设。
 2. 若理论概率分布包含两个由样本极大似然估计的独立参数，常规正则条件下自由度应如何调整？
 :::
 
 ::: exercise {#ex-stat-45 title="卡方独立性检验"}
 调查不同设备类型与软件崩溃情况，得 $3 \times 2$ 列联表：
-  
-    
 
 | **设备** | **崩溃** | **未崩溃** | **合计** |
 | --- | --- | --- | --- |
@@ -392,24 +372,18 @@ $$ {numbered=false}
 | Laptop | $35$ | $165$ | $200$ |
 | Mobile | $50$ | $150$ | $200$ |
 
-  
-  
 1. 写出独立性原假设，计算各单元格期望频数、卡方统计量、自由度、$p$ 值与 Cramér's $V$。
 2. 是否能据此断定设备类型“导致”了软件崩溃？说明理由。
 :::
 
 ::: exercise {#ex-stat-46 title="Fisher 精确检验"}
 有如下小样本 $2 \times 2$ 实验结果：
-  
-    
 
 | **分组** | **成功** | **失败** |
 | --- | --- | --- |
 | A | $8$ | $2$ |
 | B | $2$ | $8$ |
 
-  
-  
 1. 计算优势比（OR）与相对风险（RR）。
 2. 在固定边际总数条件下写出超几何分布，按概率不大于观测表的精确准则计算 Fisher 精确检验的双侧 $p$ 值。
 3. 比较 Fisher 精确检验与 Pearson 卡方检验的适用条件。
@@ -417,15 +391,13 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-47 title="单因素方差分析"}
 三种算法的性能得分为 $A = \left(70, 72, 68, 75, 71\right)$、$B = \left(80, 78, 82, 79, 81\right)$ 与 $C = \left(88, 85, 90, 87, 89\right)$（假定观测独立、组内误差正态且等方差）。
-  
+
 1. 计算各组均值、总均值、$\operatorname{SS}_B$、$\operatorname{SS}_W$ 与 $\operatorname{SS}_T$，编制完整方差分析表。
 2. 计算 $F$ 统计量、$p$ 值与效应量 $\eta^2$，并用 Tukey HSD 进行两两事后比较。
 :::
 
 ::: exercise {#ex-stat-48 title="双因素方差分析与交互效应"}
 研究渲染算法与图像分辨率对帧率（FPS）的影响，实验重复测得如下数据：
-  
-    
 
 | **算法** | **1080p FPS** | **4K FPS** |
 | --- | --- | --- |
@@ -433,15 +405,13 @@ $$ {numbered=false}
 | B | $140, 145, 135$ | $75, 70, 80$ |
 | C | $160, 155, 165$ | $80, 85, 75$ |
 
-  
-  
 1. 建立含两个主效应与交互效应的双因素模型，计算各单元格均值及算法、分辨率、交互作用与误差的平方和。
 2. 编制双因素 ANOVA 表，判断两主效应及交互效应是否显著，并绘制交互效应图。
 :::
 
 ::: exercise {#ex-stat-49 title="正态性与方差齐性诊断"}
 给定两组数据 $A = \left(10, 11, 12, 13, 14, 15, 16, 17, 18, 19\right)$ 与 $B = \left(1, 2, 2, 3, 3, 4, 5, 8, 20, 50\right)$（可借助统计计算工具完成）。
-  
+
 1. 计算两组样本偏度与超额峰度，绘制直方图与 Q-Q 图。
 2. 分别采用 Shapiro–Wilk 与 Jarque–Bera 检验正态性，采用 Levene 与 Brown–Forsythe 检验方差齐性。
 3. 若需比较两总体均值，应如何选择稳健统计方法并阐述理由？
@@ -449,7 +419,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-50 title="A/B 测试与序贯偷窥问题"}
 某网站开展随机对照 A/B 测试比较转化率：版本 A 在 $5000$ 名用户中有 $400$ 人转化；版本 B 在 $5000$ 名用户中有 $460$ 人转化。
-  
+
 1. 计算两组转化率、绝对提升与相对提升，执行双样本比例 $Z$ 检验，构造转化率差异的 $95\%$ 置信区间，并计算相对风险与优势比。
 2. 判断差异是否统计显著；若单用户转化收益相同，如何评价其业务实际效应？
 3. 若每天查看 $p$ 值并在首次出现 $p < 0.05$ 时提前停止实验，会产生何种统计谬误？请设计更可靠的 A/B 测试流程。
@@ -459,32 +429,27 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-51 title="简单线性回归"}
 给定成对观测数据：
-  
-    
 
 | **变量** | **1** | **2** | **3** | **4** | **5** |
 | --- | --- | --- | --- | --- | --- |
 | $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |
 | $y$ | $3$ | $5$ | $4$ | $8$ | $10$ |
 
-  
   拟合模型 $Y = \beta_0 + \beta_1 X + \varepsilon$。
-  
+
 1. 用 OLS 求解回归系数、各点拟合值与残差，计算 $\operatorname{RSS}$、$\operatorname{MSE}$、$\operatorname{RMSE}$ 与 $R^2$。
 2. 预测 $x = 6$ 对应的响应值，并说明该预测是否属于样本外推及其潜在风险。
 :::
 
 ::: exercise {#ex-stat-52 title="最小二乘法的矩阵推导与奇异情形"}
 考虑线性模型 $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$ 与目标函数 $J\left(\boldsymbol{\beta}\right) = \left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta}\right)^{\mathsf{T}}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta}\right)$。
-  
+
 1. 展开 $J\left(\boldsymbol{\beta}\right)$，求梯度 $\nabla J\left(\boldsymbol{\beta}\right)$ 与 Hessian 矩阵 $\nabla^2 J\left(\boldsymbol{\beta}\right)$，推导正规方程与 OLS 解析解。
 2. 证明 Hessian 半正定；说明 $\mathbf{X}$ 不满列秩时解是否唯一，并用奇异值分解给出最小欧氏范数解。
 :::
 
 ::: exercise {#ex-stat-53 title="多元线性回归计算"}
 给定三维观测数据：
-  
-    
 
 | $x_1$ | $x_2$ | $y$ |
 | --- | --- | --- |
@@ -494,16 +459,15 @@ $$ {numbered=false}
 | $1$ | $1$ | $9$ |
 | $2$ | $1$ | $12$ |
 
-  
   拟合 $y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \varepsilon$。
-  
+
 1. 写出设计矩阵 $\mathbf{X}$，计算 $\mathbf{X}^{\mathsf{T}}\mathbf{X}$、$\mathbf{X}^{\mathsf{T}}\mathbf{y}$、回归系数向量、残差与 $R^2$。
 2. 预测 $\left(x_1, x_2\right) = \left(3, 2\right)$ 处的响应值，并解释各偏回归系数的统计含义。
 :::
 
 ::: exercise {#ex-stat-54 title="回归系数的统计推断"}
 沿用@ref(ex-stat-51) 的数据，并假定误差项独立、正态且同方差。
-  
+
 1. 计算误差方差的无偏估计 $\hat{\sigma}^2 = \operatorname{RSS}/\left(n - 2\right)$，求截距与斜率估计量的标准误。
 2. 检验 $H_0: \beta_1 = 0$，并构造斜率 $\beta_1$ 的 $95\%$ 置信区间。
 3. 构造 $x = 3.5$ 处条件均值的置信区间与新观测值的预测区间，并证明简单线性回归中斜率 $t$ 检验与整体 $F$ 检验恒满足 $F = t^2$。
@@ -511,7 +475,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-55 title="Gauss–Markov 定理证明与推广"}
 设 $\mathbb{E}\left[\boldsymbol{\varepsilon} \mid \mathbf{X}\right] = \mathbf{0}$，$\operatorname{Cov}\left(\boldsymbol{\varepsilon} \mid \mathbf{X}\right) = \sigma^2 \mathbf{I}_n$，且设计矩阵 $\mathbf{X}$ 满列秩。
-  
+
 1. 证明 $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$ 无偏，并推导其条件协方差矩阵。
 2. 设任意另一线性无偏估计量为 $\mathbf{A}\mathbf{y}$，导出无偏性矩阵约束，证明 $\operatorname{Cov}\left(\mathbf{A}\mathbf{y} \mid \mathbf{X}\right) - \operatorname{Cov}\left(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \mid \mathbf{X}\right) \succeq \mathbf{0}$，完成 BLUE 证明。
 3. 说明该定理是否需要误差正态假设；若存在已知结构的异方差或相关性，应如何推广？
@@ -519,30 +483,25 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-56 title="逻辑回归与二元交叉熵"}
 设逻辑回归模型为 $p\left(Y = 1 \mid x\right) = \left(1 + \mathrm{e}^{-\left(-2 + 0.8x\right)}\right)^{-1}$，观测数据如下：
-  
-    
 
 | **样本指标** | **1** | **2** | **3** | **4** | **5** |
 | --- | --- | --- | --- | --- | --- |
 | $x$ | $0$ | $1$ | $2$ | $3$ | $4$ |
 | 真实标签 $y$ | $0$ | $0$ | $1$ | $1$ | $1$ |
 
-  
-  
 1. 计算各样本的预测概率；在分类阈值 $0.5$ 与 $0.7$ 下分别求预测标签及 Accuracy、Precision、Recall 与 $F_1$。
 2. 计算平均二元交叉熵损失，求 $p = 0.5$ 对应的决策边界，并阐释 $\mathrm{e}^{0.8}$ 的优势比意义。
 :::
 
 ::: exercise {#ex-stat-57 title="逻辑回归的凸性与 IRLS"}
 设 $p_i = \sigma\left(\mathbf{x}_i^{\mathsf{T}}\boldsymbol{\beta}\right)$，损失函数为 $\mathcal{L}\left(\boldsymbol{\beta}\right) = -\sum_{i=1}^n \left[y_i\ln p_i + \left(1 - y_i\right)\ln\left(1 - p_i\right)\right]$。
-  
+
 1. 推导 Sigmoid 导数、$\mathcal{L}\left(\boldsymbol{\beta}\right)$ 的梯度与 Hessian 矩阵，并证明 $\mathcal{L}$ 为凸函数。
 2. 写出梯度下降与牛顿法更新公式，阐述 IRLS 的数学结构，并讨论数据线性完全可分时有限 MLE 不存在的现象。
 :::
 
 ::: exercise {#ex-stat-58 title="正交设计下的 Ridge、Lasso 与弹性网络"}
 设标准化设计矩阵满足 $\mathbf{X}^{\mathsf{T}}\mathbf{X} = \mathbf{I}_3$ 且 $\mathbf{X}^{\mathsf{T}}\mathbf{y} = \left(4, -2, 0.5\right)^{\mathsf{T}}$。考虑
-  
 
 $$
 J_{\mathrm{Ridge}}\left(\boldsymbol{\beta}\right) = \frac{1}{2}\left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \frac{\lambda}{2}\left\lVert \boldsymbol{\beta} \right\rVert_2^2, \qquad
@@ -550,14 +509,14 @@ J_{\mathrm{Ridge}}\left(\boldsymbol{\beta}\right) = \frac{1}{2}\left\lVert \math
 $$ {numbered=false}
 
   取 $\lambda = 1$：
-  
+
 1. 求 OLS 解与 Ridge 解析解，推导 Lasso 的软阈值公式并求 Lasso 解。
 2. 推导正交设计下 Elastic Net 的解析解，解释 $L_1$ 正则化产生稀疏解的几何机理，并讨论高维情形下两类正则化的互补作用。
 :::
 
 ::: exercise {#ex-stat-59 title="异方差、多重共线性与稳健回归"}
 考虑模型 $Y = 2 + 3X_1 + 4X_2 + \varepsilon$，其中 $X_2 = 2X_1 + \eta$（$\eta \sim \mathcal{N}\left(0, 0.01\right)$），且 $\operatorname{Var}\left(\varepsilon \mid X_1\right) = 1 + X_1^2$。
-  
+
 1. 解释该模型为何存在严重多重共线性，给出 VIF 的数学定义，并辨析多重共线性是否必然导致 OLS 估计有偏。
 2. 说明异方差对 OLS 系数无偏性与普通标准误有效性的不同影响，阐述 Breusch–Pagan 检验与 WLS 构造方法。
 3. 区分异方差稳健标准误、WLS 与 Ridge 回归各自针对的统计问题。
@@ -565,17 +524,14 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-60 title="广义线性模型与泊松回归"}
 某网站在不同广告投入水平 $x$ 下观测到的访问人数 $y$ 如下：
-  
-    
 
 | **观测** | **1** | **2** | **3** | **4** | **5** |
 | --- | --- | --- | --- | --- | --- |
 | $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |
 | $y$ | $4$ | $7$ | $10$ | $16$ | $24$ |
 
-  
   建立泊松回归模型 $Y_i \sim \operatorname{Poisson}\left(\lambda_i\right)$，$\ln\lambda_i = \beta_0 + \beta_1 x_i$。
-  
+
 1. 写出联合对数似然函数，求梯度与 Hessian 矩阵，导出牛顿法迭代更新规则并数值求解 MLE。
 2. 预测 $x = 6$ 时的期望访问人数，解释 $\mathrm{e}^{\beta_1}$ 的含义；若数据存在显著过度离散（Overdispersion）应如何改进模型？
 :::
@@ -584,31 +540,29 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-61 title="Mann–Whitney $U$ 检验"}
 给定两组独立观测样本 $A = \left(12, 15, 18, 20, 22\right)$ 与 $B = \left(8, 10, 11, 14, 16\right)$。
-  
+
 1. 合并排序并求各组秩和与 Mann–Whitney $U$ 统计量，执行双侧精确检验。
 2. 与独立样本 $t$ 检验比较，并阐明为何 Mann–Whitney $U$ 检验并不总是单纯的中位数检验。
 :::
 
 ::: exercise {#ex-stat-62 title="Wilcoxon 符号秩检验"}
 某模型优化前后的配对性能得分差值为 $D = \left(2, 5, -1, 4, 0, 3, -2, 6\right)$。
-  
+
 1. 剔除零差值后对绝对差值排序并赋平均秩，计算正秩和、负秩和与 Wilcoxon 符号秩统计量。
 2. 在符号可交换的原假设下枚举符号排列计算双侧精确 $p$ 值，并比较 Wilcoxon 符号秩检验、符号检验与配对 $t$ 检验的适用前提。
 :::
 
 ::: exercise {#ex-stat-63 title="Kruskal–Wallis 检验"}
 给定三组独立样本 $A = \left(3, 5, 6, 8\right)$、$B = \left(7, 9, 10, 12\right)$ 与 $C = \left(13, 15, 16, 18\right)$。
-  
+
 1. 合并排序计算各组秩和与 Kruskal–Wallis $H$ 统计量，利用卡方近似求 $p$ 值并判断结论。
 2. 若拒绝原假设应如何实施事后两两比较？小样本时如何借助置换检验提高 $p$ 值精度？
 :::
 
 ::: exercise {#ex-stat-64 title="经验分布与 Kolmogorov–Smirnov 检验"}
 从连续总体抽取样本 $x = \left(0.1, 0.2, 0.4, 0.45, 0.8, 0.9\right)$，检验总体是否服从 $U\left(0, 1\right)$。
-  
 
 **(1)** 构造经验分布函数与理论分布函数，计算
-    
 
 $$
 D_n^+ = \max_{1 \leq i \leq n}\left(\frac{i}{n} - F\left(x_{\left(i\right)}\right)\right), \qquad
@@ -622,20 +576,18 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-65 title="核密度估计与带宽选择"}
 给定样本 $x = \left(-2, -1, 0, 1, 2\right)$，采用高斯核 $K\left(u\right) = \frac{1}{\sqrt{2\pi}}\mathrm{e}^{-u^2/2}$ 与带宽 $h = 1$。
-  
+
 1. 写出完整 KDE 表达式，计算 $\hat{f}\left(0\right)$ 与 $\hat{f}\left(1\right)$，并证明 $\int_{-\infty}^{+\infty}\hat{f}\left(x\right)\dif x = 1$。
 2. 将带宽分别调整为 $h = 0.2$ 与 $h = 2$ 比较估计曲线形态，分析带宽对偏差与方差的影响。
 :::
 
 ::: exercise {#ex-stat-66 title="核回归与非参数分位数回归"}
 给定数据 $\left(x_i, y_i\right) = \left(0, 1\right), \left(1, 2\right), \left(2, 5\right), \left(3, 10\right), \left(4, 17\right)$，采用 Nadaraya–Watson 核回归估计量：
-  
 
 $$
 \hat{m}\left(x\right) = \frac{\sum_{i=1}^n K\left(\left(x - x_i\right)/h\right) y_i}{\sum_{i=1}^n K\left(\left(x - x_i\right)/h\right)}.
 $$ {numbered=false}
 
-  
 1. 取高斯核与 $h = 1$ 计算 $\hat{m}\left(2.5\right)$，分析 $h \to 0$ 与 $h \to +\infty$ 时的极限行为，并区分核回归与 KDE。
 2. 写出 $\tau$-分位数回归的 Pinball（弹球）损失函数，证明当 $\tau = 0.5$ 时它等价于绝对误差损失的常数倍。
 :::
@@ -643,17 +595,15 @@ $$ {numbered=false}
 ::: exercise {#ex-stat-67 title="Bootstrap 标准误与置信区间"}
 原始样本为 $x = \left(2, 4, 6, 8, 10\right)$，五次有放回自助重抽样结果为：
   $x_1^* = \left(2, 2, 4, 8, 10\right)$，$x_2^* = \left(4, 6, 6, 8, 10\right)$，$x_3^* = \left(2, 4, 4, 4, 6\right)$，$x_4^* = \left(6, 8, 8, 10, 10\right)$，$x_5^* = \left(2, 4, 6, 6, 8\right)$。
-  
+
 1. 计算每个自助样本的均值、自助均值的平均值、偏差估计与 Bootstrap 标准误。
 2. 借助计算程序将重抽样次数提高至 $B = 10000$，构造均值与中位数的百分位 Bootstrap 置信区间，并解释仅用五次重抽样为何不可靠。
 :::
 
 ::: exercise {#ex-stat-68 title="Jackknife 与观测影响度"}
 给定样本 $x = \left(1, 2, 3, 4, 20\right)$。
-  
 
 **(1)** 计算原始样本均值、五个 Jackknife 留一均值估计、Jackknife 偏差估计与标准误：
-    
 
 $$
 \operatorname{SE}_{\mathrm{jack}} = \sqrt{\frac{n - 1}{n}\sum_{i=1}^n \left(\hat{\theta}_{\left(-i\right)} - \overline{\theta}_{\left(\cdot\right)}\right)^2}.
@@ -664,14 +614,14 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-69 title="精确置换检验"}
 两个随机分组得到 $A = \left(1, 2, 3\right)$ 与 $B = \left(5, 6, 7\right)$，取检验统计量 $T = \left\lvert \overline{X}_A - \overline{X}_B \right\rvert$。
-  
+
 1. 计算观测统计量，枚举全部可能标签划分构造精确置换分布，并求双侧精确 $p$ 值。
 2. 比较置换检验与独立样本 $t$ 检验的结果，并讨论两组均值相同但方差不同时直接置换标签的问题。
 :::
 
 ::: exercise {#ex-stat-70 title="蒙特卡洛积分与重要性抽样"}
 考虑定积分 $I = \int_0^1 \mathrm{e}^{-x^2}\dif x$。
-  
+
 1. 将其表示为随机变量期望，构造普通蒙特卡洛估计量，证明其无偏性并推导方差与渐近置信区间。
 2. 选取提议密度 $q\left(x\right) = 2\left(1 - x\right)$（$x \in \left[0, 1\right]$）构造重要性抽样估计量并判别其方差是否有限，再构造一个方差有限且低方差的替代提议分布。
 3. 数值比较普通蒙特卡洛、重要性抽样与对偶变量法（Antithetic Variates）的均方根误差，验证 $O\left(n^{-1/2}\right)$ 收敛阶。
@@ -681,35 +631,34 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-71 title="贝叶斯公式与基础发生率"}
 某异常检测系统满足 $\mathbb{P}\left(\text{真实异常}\right) = 0.02$，$\mathbb{P}\left(\text{报警} \mid \text{真实异常}\right) = 0.95$，$\mathbb{P}\left(\text{报警} \mid \text{正常}\right) = 0.05$。
-  
+
 1. 求报警总概率、报警条件下确实异常的后验概率，以及未报警条件下仍异常的概率。
 2. 若真实异常先验概率升至 $10\%$，重新计算并阐释基础发生率（Base Rate）对后验概率的支配作用。
 :::
 
 ::: exercise {#ex-stat-72 title="Beta–Bernoulli 共轭推断"}
 设先验 $p \sim \operatorname{Beta}\left(2, 3\right)$，在 $20$ 次独立伯努利试验中观测到 $14$ 次成功、$6$ 次失败。
-  
+
 1. 求先验均值与方差，写出似然函数，推导后验分布及其均值、方差、MAP、MLE 与 $95\%$ 等尾可信区间。
 2. 计算下一次独立试验成功的后验预测概率。
 :::
 
 ::: exercise {#ex-stat-73 title="Gamma–Poisson 共轭推断"}
 设 $X_i \mid \lambda \iid \operatorname{Poisson}\left(\lambda\right)$，先验 $\lambda \sim \operatorname{Gamma}\left(2, 1\right)$（第二参数为速率参数），观测样本为 $x = \left(3, 5, 4, 6, 2\right)$。
-  
+
 1. 写出似然函数，推导后验分布、后验均值与方差、MAP 与 MLE。
 2. 推导单个新观测的后验预测分布，并证明其隶属负二项分布族。
 :::
 
 ::: exercise {#ex-stat-74 title="Normal–Normal 共轭推断"}
 设 $X_i \mid \mu \iid \mathcal{N}\left(\mu, 4\right)$，先验 $\mu \sim \mathcal{N}\left(0, 9\right)$，观测样本为 $x = \left(2, 4, 3, 5, 6\right)$。
-  
+
 1. 写出似然函数，推导后验分布、后验均值与方差、MAP、平方损失 Bayes 估计与 $95\%$ 可信区间。
 2. 推导未来新观测 $X_{\mathrm{new}}$ 的后验预测分布，并讨论先验方差趋于无穷大时后验均值的极限。
 :::
 
 ::: exercise {#ex-stat-75 title="损失函数与最优贝叶斯决策"}
 设后验分布为 $\theta \mid X \sim \operatorname{Exponential}\left(2\right)$（速率参数化）。分别求以下三种损失函数下的最优贝叶斯估计与后验众数：
-  
 
 $$
 L_1\left(a, \theta\right) = \left(a - \theta\right)^2, \qquad
@@ -726,35 +675,35 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-76 title="贝叶斯因子与模型比较"}
 观测到 $10$ 次独立伯努利试验中 $8$ 次成功，比较点原假设模型 $M_0: p = 0.5$ 与连续先验模型 $M_1: p \sim \operatorname{Beta}\left(1, 1\right)$。
-  
+
 1. 计算 $M_0$ 与 $M_1$ 的边缘似然以及贝叶斯因子 $\operatorname{BF}_{10} = p\left(X \mid M_1\right) / p\left(X \mid M_0\right)$。
 2. 若两模型先验概率各为 $0.5$，求后验模型概率；比较贝叶斯因子与频率 $p$ 值的差异，并讨论调整 $M_1$ 先验时的敏感性。
 :::
 
 ::: exercise {#ex-stat-77 title="层次贝叶斯模型与部分合并"}
 三个服务器集群的故障统计为：集群 A（$20$ 次请求，$5$ 次失败）、集群 B（$100$ 次请求，$12$ 次失败）、集群 C（$1000$ 次请求，$80$ 次失败）。建立层次模型 $Y_j \mid p_j \sim \operatorname{Binomial}\left(n_j, p_j\right)$，$p_j \mid \alpha, \beta \sim \operatorname{Beta}\left(\alpha, \beta\right)$。
-  
+
 1. 计算各集群独立 MLE、完全合并估计，以及固定 $\alpha = 2, \beta = 18$ 时各集群的后验均值。
 2. 比较无合并、完全合并与部分合并策略，解释小样本集群为何向总体均值收缩更强；进一步为 $\left(\alpha, \beta\right)$ 赋予超先验并写出完整联合后验表达式。
 :::
 
 ::: exercise {#ex-stat-78 title="Metropolis–Hastings 抽样算法"}
 考虑一维双峰未归一化目标密度 $\tilde{\pi}\left(x\right) = \exp\left(-x^4/4 + x^2\right)$ 与对称正态随机游走提议分布 $q\left(x' \mid x\right) = \mathcal{N}\left(x, \tau^2\right)$。
-  
+
 1. 写出 MH 接受概率并说明对称提议如何化简该公式。
 2. 分别取步长 $\tau = 0.1, 1, 10$ 编程实现抽样，绘制轨迹图（Trace Plot），估计目标均值、方差与 $95\%$ 可信区间，计算接受率、自相关函数与有效样本量 ESS，并运行多条独立链诊断收敛性。
 :::
 
 ::: exercise {#ex-stat-79 title="EM 算法与高斯混合模型"}
 设一维两分量高斯混合模型 $p\left(x\right) = \pi \mathcal{N}\left(x; \mu_1, \sigma_1^2\right) + \left(1 - \pi\right)\mathcal{N}\left(x; \mu_2, \sigma_2^2\right)$，观测样本为 $x = \bigl(-3, -2.5, -2, -1.5, 2, 2.5, 3, 3.5\bigr)$，初值取 $\pi = 0.5, \mu_1 = -1, \mu_2 = 1, \sigma_1^2 = \sigma_2^2 = 2$。
-  
+
 1. 引入隐类别指示变量写出完整数据对数似然，推导 E 步责任度公式与 M 步参数更新公式。
 2. 手工计算首次 E 步与 M 步更新，再数值迭代至收敛；证明 EM 迭代保证观测对数似然单调不降，并讨论局部极值与方差坍缩退化现象。
 :::
 
 ::: exercise {#ex-stat-80 title="变分推断与 ELBO"}
 使用变分分布 $q_\phi\left(z\right)$ 近似后验分布 $p\left(z \mid x\right) = p\left(x, z\right)/p\left(x\right)$。
-  
+
 1. 从 KL 散度出发推导证据下界 $\mathcal{L}\left(\phi\right) = \EE_q\left[\ln p\left(x, z\right)\right] - \EE_q\left[\ln q_\phi\left(z\right)\right]$，证明 $\ln p\left(x\right) = \mathcal{L}\left(\phi\right) + D_{\mathrm{KL}}\left(q_\phi \,\|\, p\left(z \mid x\right)\right)$，说明最大化 ELBO 与最小化反向 KL 散度的等价性。
 2. 推导两个一维正态分布之间的 KL 散度闭式公式；设目标后验为 $\mathcal{N}\left(3, 4\right)$、变分族为 $\mathcal{N}\left(m, 1\right)$，求最优均值 $m$。
 3. 推导平均场变分推断（Mean-field VI）的坐标上升更新公式，并比较 VI、MCMC 与 Laplace 近似的适用场景与权衡。
@@ -764,14 +713,13 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-81 title="多重检验中的假阳性膨胀"}
 假设同时检验 $100$ 个相互独立且全部为真的原假设，单次检验的第一类错误概率均为 $0.05$。
-  
+
 1. 计算预期假阳性数量、零假阳性的概率、至少出现一次假阳性的概率，以及假阳性数量的精确概率分布。
 2. 若同时检验数增至 $1000$ 次重新计算，并解释为何在历史数据上大量回测交易策略极易筛出虚假的显著收益。
 :::
 
 ::: exercise {#ex-stat-82 title="Bonferroni、Holm 与 BH 校正计算"}
 十次假设检验所得已升序排列的 $p$ 值为
-  
 
 $$
 \left(0.001,\, 0.004,\, 0.009,\, 0.015,\, 0.021,\, 0.035,\, 0.048,\, 0.070,\, 0.120,\, 0.300\right).
@@ -782,7 +730,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-83 title="FWER 与 FDR 的理论性质"}
 设同时检验 $m$ 个原假设，其中 $m_0$ 个为真，错误拒绝数为 $V$，总拒绝数为 $R$。
-  
+
 1. 用概率并集上界证明 Bonferroni 校正严格控制 FWER，且不依赖各检验的独立性。
 2. 证明对任意多重检验过程恒有 $\operatorname{FDR} \leq \operatorname{FWER}$，且当 $m_0 = m$ 时精确取等号。
 3. 结合具体科研或工程案例，说明控制 FDR 与控制 FWER 的不同适用场景。
@@ -790,48 +738,43 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-84 title="样本协方差矩阵与半正定性"}
 给定五个二维观测点 $\left(1, 2\right), \left(2, 1\right), \left(3, 4\right), \left(4, 3\right), \left(5, 6\right)$。
-  
+
 1. 计算样本均值向量、无偏样本协方差矩阵、样本相关系数矩阵，以及协方差矩阵的迹、行列式、特征值与特征向量。
 2. 证明任意样本协方差矩阵恒为对称半正定矩阵，并说明在何种条件下样本协方差矩阵不可逆。
 :::
 
 ::: exercise {#ex-stat-85 title="二元正态分布的边缘、条件与独立性"}
 设二维随机向量 $\mathbf{X} = \left(X_1, X_2\right)^{\mathsf{T}} \sim \mathcal{N}_2\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，其中
-  
 
 $$
 \boldsymbol{\mu} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}, \qquad
     \boldsymbol{\Sigma} = \begin{bmatrix} 4 & 1.5 \\ 1.5 & 9 \end{bmatrix}.
 $$ {numbered=false}
 
-  
 1. 求 $X_1, X_2$ 的边缘分布、相关系数、线性组合 $Y = 2X_1 - X_2$ 的分布、条件分布 $X_1 \mid \left(X_2 = 6\right)$，以及联合密度在均值向量处的值。
 2. 写出马氏距离等于 $2$ 的等密度椭圆方程，并证明多元正态分布中分量不相关必蕴含相互独立。
 :::
 
 ::: exercise {#ex-stat-86 title="马氏距离与多元异常检测"}
 设二维总体均值 $\boldsymbol{\mu} = \left(0, 0\right)^{\mathsf{T}}$，协方差矩阵为
-  
 
 $$
 \boldsymbol{\Sigma} = \begin{bmatrix} 4 & 3 \\ 3 & 4 \end{bmatrix},
 $$ {numbered=false}
 
   现有三个观测点 $A = \left(3, 3\right)^{\mathsf{T}}$、$B = \left(3, -3\right)^{\mathsf{T}}$ 与 $C = \left(1, 1\right)^{\mathsf{T}}$。
-  
+
 1. 计算三点到原点的欧氏距离、$\boldsymbol{\Sigma}^{-1}$ 以及三点的马氏距离，解释为何 $A$ 与 $B$ 欧氏距离相同而马氏距离悬殊。
 2. 若总体服从二维正态分布，利用 $\chi_2^2$ 分布 $95\%$ 分位数构造异常检测阈值并判别三点是否异常。
 :::
 
 ::: exercise {#ex-stat-87 title="主成分分析（PCA）计算与理论"}
 已知二维协方差矩阵为
-  
 
 $$
 \boldsymbol{\Sigma} = \begin{bmatrix} 4 & 3 \\ 3 & 4 \end{bmatrix}.
 $$ {numbered=false}
 
-  
 1. 求特征值、单位特征向量、第一与第二主成分方向以及各自解释方差比例。
 2. 将中心化观测 $\mathbf{x} = \left(2, 1\right)^{\mathsf{T}}$ 投影至第一主成分并执行低维重构，计算重构平方误差。
 3. 用拉格朗日乘子法证明第一主成分对应最大投影方差方向，并阐明 PCA 与中心化数据矩阵 SVD 的等价关系。
@@ -839,21 +782,20 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-88 title="线性判别分析（LDA）"}
 已知两类别均值为 $\boldsymbol{\mu}_0 = \left(0, 0\right)^{\mathsf{T}}$、$\boldsymbol{\mu}_1 = \left(3, 2\right)^{\mathsf{T}}$，共享协方差矩阵为
-  
 
 $$
 \boldsymbol{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix},
 $$ {numbered=false}
 
   两类别先验概率相等且类条件分布均为二元正态分布。
-  
+
 1. 推导最优线性判别方向 $\mathbf{w} = \boldsymbol{\Sigma}^{-1}\left(\boldsymbol{\mu}_1 - \boldsymbol{\mu}_0\right)$，求 $\mathbf{w}$ 与线性分类决策边界，并判别点 $\left(1, 1\right), \left(2, 2\right), \left(3, 0\right)$ 的归属类别。
 2. 从 Fisher 判别准则推导 LDA，并比较 LDA、QDA 与逻辑回归的模型假设与适用场景。
 :::
 
 ::: exercise {#ex-stat-89 title="Copula 函数与尾部依赖"}
 设两个连续随机变量的联合分布函数表示为 $F_{X,Y}\left(x, y\right) = C\left(F_X\left(x\right), F_Y\left(y\right)\right)$。
-  
+
 1. 阐述 Sklar 定理，证明连续随机变量经概率积分变换 $F_X\left(X\right)$ 后服从 $U\left(0, 1\right)$，写出独立 Copula 与 Gaussian Copula 表达式。
 2. 比较 Gaussian Copula 与 Student-$t$ Copula 的渐近尾部依赖系数，解释 Pearson 相关系数为何难以捕捉金融危机中的联合极端风险。
 3. 数值模拟两组边缘分布与 Kendall's $\tau$ 相同但 Copula 不同的二元样本，比较联合极端下跌事件的发生概率。
@@ -861,14 +803,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-90 title="Wishart 分布与 Hotelling's $T^2$ 检验"}
 设 $\mathbf{X}_1, \dots, \mathbf{X}_n \iid \mathcal{N}_p\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$。
-  
 
 **(1)** 推导样本均值向量 $\overline{\mathbf{X}}$ 的分布，说明 $\left(n - 1\right)\mathbf{S}$ 与 Wishart 分布的联系，并指出 $\overline{\mathbf{X}}$ 与 $\mathbf{S}$ 相互独立的前提条件。
 
 **(2)** 构造单样本 Hotelling's $T^2 = n\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)^{\mathsf{T}} \mathbf{S}^{-1}\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)$，并写出其在 $H_0$ 下与 $F$ 分布的精确变换关系。
 
 **(3)** 当 $n = 20, p = 2$，$\overline{\mathbf{X}} = \left(2, 3\right)^{\mathsf{T}}$，$\boldsymbol{\mu}_0 = \left(1, 2\right)^{\mathsf{T}}$ 及样本协方差矩阵
-    
 
 $$
 \mathbf{S} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix}
@@ -881,12 +821,10 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-91 title="时间序列基础统计量与样本自相关"}
 给定时间序列观测 $x_t = \left(10, 12, 11, 14, 13, 16, 15, 18, 17, 20\right)$（$t = 1, \dots, 10$）。
-  
 
 **(1)** 计算样本均值、无偏样本方差、三期滚动平均序列与一阶差分序列。
 
 **(2)** 按公式
-    
 
 $$
 \hat{\rho}\left(k\right) = \frac{\sum_{t=k+1}^n \left(x_t - \overline{x}\right)\left(x_{t-k} - \overline{x}\right)}{\sum_{t=1}^n \left(x_t - \overline{x}\right)^2}
@@ -899,70 +837,69 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-92 title="$\\operatorname{AR}\\left(1\\right)$ 模型的平稳性与多步预测"}
 设平稳时间序列满足 $X_t = 2 + 0.8 X_{t-1} + \varepsilon_t$，其中 $\varepsilon_t$ 为零均值、方差 $4$ 的独立同分布白噪声。
-  
+
 1. 验证平稳条件，求无条件均值、无条件方差、自协方差函数 $\gamma\left(k\right)$ 与自相关函数 $\rho\left(k\right)$。
 2. 已知当前值 $X_t = 15$，求未来 $1, 2, 5$ 期条件期望预测值及 $h$ 步预测误差方差，并求 $h \to \infty$ 时的极限。
 :::
 
 ::: exercise {#ex-stat-93 title="$\\operatorname{MA}\\left(1\\right)$ 与 ARMA 模型识别"}
 设 $X_t = 3 + \varepsilon_t + 0.6 \varepsilon_{t-1}$，其中 $\mathbb{E}\left[\varepsilon_t\right] = 0$、$\operatorname{Var}\left(\varepsilon_t\right) = 9$ 且跨期不相关。
-  
+
 1. 求 $\mathbb{E}\left[X_t\right]$、$\operatorname{Var}\left(X_t\right)$、一阶自协方差以及各阶自相关系数 $\rho\left(k\right)$，并判断模型可逆性。
 2. 系统比较 AR、MA 与 ARMA 模型的理论 ACF 与 PACF 截尾/拖尾特征，说明 Box–Jenkins 初步定阶方法。
 :::
 
 ::: exercise {#ex-stat-94 title="随机游走、单位根与伪回归"}
 设随机游走 $X_t = X_{t-1} + \varepsilon_t$（$X_0 = 0$），其中 $\varepsilon_t$ 为零均值、方差 $\sigma^2$ 的独立同分布白噪声。
-  
+
 1. 将 $X_t$ 表示为历史冲击累积和，求 $\mathbb{E}\left[X_t\right]$、$\operatorname{Var}\left(X_t\right)$ 与 $\operatorname{Cov}\left(X_t, X_s\right)$，证明 $\left\{X_t\right\}$ 非弱平稳而其一阶差分弱平稳。
 2. 写出 ADF 检验的基本回归方程，比较 ADF 与 KPSS 检验的对立原假设，并数值模拟两条独立随机游走之间的伪回归（Spurious Regression）现象。
 :::
 
 ::: exercise {#ex-stat-95 title="$\\operatorname{GARCH}\\left(1, 1\\right)$ 动态波动率模型"}
 设 $\operatorname{GARCH}\left(1, 1\right)$ 模型 $\varepsilon_t = \sigma_t z_t$（$z_t \iid \mathcal{N}\left(0, 1\right)$），条件方差方程为
-  
 
 $$
 \sigma_t^2 = 0.0001 + 0.1\varepsilon_{t-1}^2 + 0.85\sigma_{t-1}^2,
 $$ {numbered=false}
 
   已知 $\varepsilon_{t-1} = 0.03$，$\sigma_{t-1} = 0.02$。
-  
+
 1. 计算当前条件方差 $\sigma_t^2$ 与条件标准差 $\sigma_t$，检验有限无条件方差条件，求长期无条件方差与长期波动率。
 2. 推导未来 $h$ 期条件方差预测公式，计算波动率冲击半衰期，并比较 ARCH、GARCH、EGARCH 与 GJR-GARCH 对非对称杠杆效应的刻画能力。
 :::
 
 ::: exercise {#ex-stat-96 title="协整、VAR 与格兰杰因果"}
 设 $X_t = X_{t-1} + u_t$（$X_0 = 0$），$Y_t = 2X_t + v_t$，其中 $u_t, v_t$ 为相互独立、零均值有限方差的独立同分布白噪声。
-  
+
 1. 判断 $X_t, Y_t$ 的平稳性与单整阶数，构造平稳线性组合与协整向量，并推导误差修正表达形式。
 2. 阐述 Engle–Granger 两步法，比较 VAR 与 VECM 的适用范围，写出 Granger 因果检验原假设并辨析其与结构因果的区别。
 :::
 
 ::: exercise {#ex-stat-97 title="样本最大值分布与极值极限定理"}
 设 $X_1, \dots, X_n \iid \operatorname{Exponential}\left(\lambda\right)$，令 $M_n = \max\left(X_1, \dots, X_n\right)$。
-  
+
 1. 推导 $M_n$ 的分布函数、密度函数、尾概率 $\mathbb{P}\left(M_n > x\right)$ 与中位数。
 2. 证明 $\lambda M_n - \ln n \xrightarrow{d} G$（标准 Gumbel 分布）；对帕累托分布与均匀分布重复归一化极限推导，比较三类极值吸引域。
 :::
 
 ::: exercise {#ex-stat-98 title="广义帕累托分布与超阈值尾部风险"}
 某损失随机变量 $L$ 超过阈值 $u = 100$ 后的超额损失 $Y = L - u \mid \left(L > u\right)$ 服从 $\operatorname{GPD}\left(\xi = 0.25, \sigma = 20\right)$，已知超阈概率 $\mathbb{P}\left(L > 100\right) = 0.05$。
-  
+
 1. 写出超额损失分布函数，计算 $\mathbb{P}\left(Y > 40\right)$、$\mathbb{P}\left(L > 140\right)$ 以及原损失 $L$ 的 $99\%$ VaR 与 $99\%$ ES。
 2. 推导 GPD 具有有限期望与有限方差的形状参数条件；比较 Block Maxima 与 POT 方法，说明如何利用平均超额函数图（Mean Excess Plot）选取阈值 $u$。
 :::
 
 ::: exercise {#ex-stat-99 title="金融收益率、最大回撤与夏普比率"}
 某资产连续十期简单收益率为 $\left(2\%, -1\%, 3\%, -4\%, 2\%, 1\%, -2\%, 5\%, -3\%, 2\%\right)$，每期无风险收益率为 $0.1\%$，一年按 $252$ 个交易期计。
-  
+
 1. 计算算术平均收益率、几何平均收益率、累计收益率、各期对数收益率、样本波动率、年化波动率以及单期与年化 Sharpe Ratio。
 2. 以初始净值 $1$ 计算净值曲线与最大回撤（Maximum Drawdown），并解释收益率存在显著自相关时按 $\sqrt{252}$ 简单年化造成的偏差。
 :::
 
 ::: exercise {#ex-stat-100 title="VaR、期望损失与 Kupiec 风险回测"}
 设单日资产损失率 $L \sim \mathcal{N}\left(0.001, 0.02^2\right)$。
-  
+
 1. 计算 $95\%$ 与 $99\%$ VaR；推导正态损失期望损失公式 $\operatorname{ES}_\alpha = \mu + \sigma\,\varphi\left(\Phi^{-1}\left(\alpha\right)\right)/\left(1 - \alpha\right)$，并求 $95\%$ 与 $99\%$ ES。
 2. 改用相同均值与方差、自由度为 $5$ 的 Student-$t$ 损失分布重新计算并比较尾部风险估计。
 3. 若在 $250$ 个独立交易日内 $99\%$ VaR 被突破 $7$ 次，用二项精确检验判断模型是否低估风险，推导 Kupiec 无条件覆盖率似然比检验统计量，并解释为何还须检验突破事件的时间独立性。
@@ -972,14 +909,14 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-101 title="经验风险与真实风险"}
 设真实数据生成过程为 $Y = 2X + 1 + \varepsilon$，其中 $X \sim U\left(-1, 1\right)$ 与 $\varepsilon \sim \mathcal{N}\left(0, 1\right)$ 相互独立。考虑三个候选预测器 $f_1\left(x\right) = 2x + 1$、$f_2\left(x\right) = x$ 与 $f_3\left(x\right) = 3x + 2$。
-  
+
 1. 在平方损失下解析计算三个模型的真实风险，并确定贝叶斯最优预测器。
 2. 数值生成 $n = 20, 100, 1000, 10000$ 组样本，观察经验风险向真实风险的收敛行为。
 :::
 
 ::: exercise {#ex-stat-102 title="回归预测误差的偏差–方差分解"}
 设 $Y = f^*\left(X\right) + \varepsilon$，$\mathbb{E}\left[\varepsilon \mid X\right] = 0$，$\operatorname{Var}\left(\varepsilon \mid X\right) = \sigma^2$，测试噪声与训练集独立。
-  
+
 1. 证明给定测试点处的期望平方预测误差等于偏差平方、预测器方差与不可约噪声方差之和。
 2. 若模型 A 偏差为 $2$、方差为 $1$，模型 B 偏差为 $0.5$、方差为 $5$，不可约噪声方差为 $2$，比较两模型的期望预测误差。
 3. 分析正则化对偏差与方差的调节方向，并讨论现代过参数化模型为何会出现双下降（Double Descent）现象。
@@ -987,33 +924,26 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-103 title="交叉验证与过拟合诊断"}
 不同次数多项式回归的训练与验证误差如下表：
-  
-    
 
 | **多项式次数** | **1** | **2** | **3** | **5** | **10** | **20** |
 | --- | --- | --- | --- | --- | --- | --- |
 | 训练 MSE | $8.2$ | $4.5$ | $2.1$ | $1.3$ | $0.4$ | $0.01$ |
 | 验证 MSE | $8.5$ | $4.8$ | $2.7$ | $2.2$ | $5.9$ | $16.8$ |
 
-  
-  
 1. 指出训练误差最小与验证误差最小的模型，识别欠拟合与过拟合区域，解释为何不能依据训练误差选模。
 2. 设计 $5$-折交叉验证流程，阐述嵌套交叉验证的必要性，以及时间序列数据随机划分 $K$-折导致未来信息泄漏的原因。
 :::
 
 ::: exercise {#ex-stat-104 title="分类指标、ROC-AUC 与成本敏感阈值"}
 某二分类器在 $10$ 个测试样本上的预测概率与真实标签如下（预测概率大于等于阈值时判为正类）：
-  
+
     \setlength{\tabcolsep}{4pt}
-    
 
 | **样本** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 预测概率 | $0.95$ | $0.90$ | $0.85$ | $0.72$ | $0.60$ | $0.45$ | $0.30$ | $0.20$ | $0.15$ | $0.05$ |
 | 真实标签 | $1$ | $0$ | $1$ | $1$ | $0$ | $1$ | $0$ | $0$ | $1$ | $0$ |
 
-  
-  
 1. 在阈值 $0.5$（以及 $0.3, 0.7, 0.9$）下分别构造混淆矩阵并计算 Accuracy、Precision、Recall、Specificity 与 $F_1$ 分数。
 2. 绘制完整 ROC 曲线与 PR 曲线，计算 ROC-AUC、平均 Log Loss 与 Brier Score。
 3. 若假阴性代价是假阳性的 $5$ 倍，求当前样本上使总误分类成本最小的分类阈值范围。
@@ -1021,42 +951,42 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-105 title="信息熵、交叉熵与 KL 散度"}
 设两个离散分布 $P = \left(0.5, 0.3, 0.2\right)$ 与 $Q = \left(0.4, 0.4, 0.2\right)$，对数均取自然对数。
-  
+
 1. 计算 $H\left(P\right)$、$H\left(Q\right)$、$H\left(P, Q\right)$、$D_{\mathrm{KL}}\left(P \,\|\, Q\right)$、$D_{\mathrm{KL}}\left(Q \,\|\, P\right)$ 与 Jensen–Shannon 散度，验证恒等式 $H\left(P, Q\right) = H\left(P\right) + D_{\mathrm{KL}}\left(P \,\|\, Q\right)$。
 2. 证明 KL 散度恒非负，并说明其为何不构成严格意义上的距离度量。
 :::
 
 ::: exercise {#ex-stat-106 title="VC 维计算与理解"}
 考虑四类二分类假设空间：(1) 一维阈值分类器 $h_a\left(x\right) = \mathbf{1}_{\left\{x > a\right\}}$；(2) 一维区间分类器 $h_{a,b}\left(x\right) = \mathbf{1}_{\left\{a < x < b\right\}}$；(3) 二维平面带截距线性分类器；(4) $\RR^d$ 中带截距线性分类器。
-  
+
 1. 分别求各假设空间的 VC 维，给出可被打散的样本点构造并证明增加一点后无法被打散。
 2. 讨论 VC 维与模型参数个数之间的联系及反例，说明 VC 维越大是否必然意味着泛化性能更好。
 :::
 
 ::: exercise {#ex-stat-107 title="集中不等式与有限类一致泛化界"}
 设 $X_1, \dots, X_n \in \left[0, 1\right]$ 独立同分布。
-  
+
 1. 由马尔可夫不等式推导切比雪夫不等式并写出 Hoeffding 不等式；当 $n = 1000$ 时求 $\mathbb{P}\left(\left\lvert \overline{X} - \mathbb{E}\left[X\right] \right\rvert \geq 0.05\right)$ 的 Hoeffding 上界，以及使该上界不超过 $0.01$ 所需的最小样本量。
 2. 对包含 $1000$ 个候选模型的有限假设空间，结合并集上界推导一致收敛界；在 $\left[0, 1\right]$ 损失与 $95\%$ 置信水平下，求保证一致偏差不超过 $0.05$ 的充分样本量，并比较 Hoeffding、Bernstein 与切比雪夫界。
 :::
 
 ::: exercise {#ex-stat-108 title="PAC 学习与样本复杂度"}
 设有限假设空间满足 $\left\lvert \mathcal{H} \right\rvert = 1000$，考虑可实现（Realizable）独立同分布二分类问题与零训练误差 ERM 学习器 $\hat{h}$。
-  
+
 1. 解释精度参数 $\varepsilon$ 与置信参数 $\delta$ 的含义；证明真实错误率超过 $\varepsilon$ 的单个固定假设在 $n$ 个样本上零错误的概率不超过 $\left(1 - \varepsilon\right)^n$，并用并集上界证得 $\mathbb{P}\left(R\left(\hat{h}\right) > \varepsilon\right) \leq \left\lvert \mathcal{H} \right\rvert \mathrm{e}^{-n\varepsilon}$。
 2. 求满足 $\varepsilon = 0.05, \delta = 0.01$ 的充分样本量，并比较可实现情形与不可知（Agnostic）情形样本复杂度关于 $\varepsilon$ 的依赖阶数。
 :::
 
 ::: exercise {#ex-stat-109 title="AIC、BIC 与信息准则选模"}
 在样本量 $n = 200$ 下，三个候选模型的自由参数个数 $k$ 与最大对数似然值 $\ell$ 分别为：模型 A（$k = 2, \ell = -120$）、模型 B（$k = 5, \ell = -108$）、模型 C（$k = 10, \ell = -103$）。
-  
+
 1. 计算各模型的 AIC 与 BIC 并据此选择模型，解释两准则结论差异的数学原因。
 2. 若样本量增至 $n = 10000$（保持对数似然不变以单纯比较复杂度惩罚），重算 BIC，并说明跨模型比较信息准则时对同一数据集与似然常数项的一致性要求。
 :::
 
 ::: exercise {#ex-stat-110 title="统计决策理论与最优贝叶斯分类器"}
 设二分类问题满足后验正类概率 $\mathbb{P}\left(Y = 1 \mid X = x\right) = \eta\left(x\right)$，假阳性成本为 $C_{\mathrm{FP}}$，假阴性成本为 $C_{\mathrm{FN}}$，正确分类成本为 $0$。
-  
+
 1. 写出预测正类与负类的条件期望风险，证明最优贝叶斯分类器为 $h^*\left(x\right) = \mathbf{1}_{\left\{\eta\left(x\right) \geq C_{\mathrm{FP}} / \left(C_{\mathrm{FP}} + C_{\mathrm{FN}}\right)\right\}}$。
 2. 求等成本情形及 $C_{\mathrm{FN}} = 9 C_{\mathrm{FP}}$ 情形的最优分类阈值，推导 $0\text{–}1$ 损失下的贝叶斯错误率，并阐述概率校准对成本敏感决策的关键作用。
 :::
@@ -1065,33 +995,26 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-111 title="生存分析与 Kaplan–Meier 估计"}
 某批次 $8$ 台设备的寿命追踪数据如下（未故障表示右删失观测）：
-  
+
     \setlength{\tabcolsep}{5pt}
-    
 
 | **设备** | **A** | **B** | **C** | **D** | **E** | **F** | **G** | **H** |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 观测时间 | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |
 | 是否故障 | 是 | 是 | 否 | 是 | 否 | 是 | 否 | 是 |
 
-  
-  
 1. 列出各故障时刻的风险集大小，用 Kaplan–Meier 乘积极限法估计生存函数 $\widehat{S}\left(t\right)$ 并求中位生存时间。
 2. 定义风险函数（Hazard Function），推导指数寿命分布在含右删失数据下的似然函数与速率参数 MLE，并阐释 Cox 比例风险模型的半参数思想。
 :::
 
 ::: exercise {#ex-stat-112 title="因果推断与辛普森悖论"}
 某职业培训项目的就业统计按学历分层汇总如下：
-  
-    
 
 | **学历层次** | **参加并就业** | **参加总数** | **未参加但就业** | **未参加总数** |
 | --- | --- | --- | --- | --- |
 | 高学历 | $81$ | $90$ | $19$ | $20$ |
 | 低学历 | $2$ | $10$ | $24$ | $80$ |
 
-  
-  
 1. 分别计算总体就业率与分学历层次的就业率，检验是否存在辛普森悖论（Simpson's Paradox）并绘制对应因果有向无环图（DAG）。
 2. 严格定义潜在结果、平均处理效应（ATE）与处理组平均效应（ATT），在条件可交换性假定下用分层标准化计算 ATE，并简述倾向得分匹配、逆概率加权（IPW）与双重稳健估计的核心思想。
 :::
@@ -1102,21 +1025,21 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-114 title="高维随机矩阵与协方差收缩"}
 生成独立标准正态元素矩阵 $\mathbf{X} \in \RR^{n \times p}$，分别考察 $\left(n, p\right) = \left(1000, 20\right), \left(100, 100\right), \left(100, 500\right)$ 三种尺度比。
-  
+
 1. 计算中心化样本协方差矩阵 $\mathbf{S}$ 的秩、特征值经验谱分布与条件数，分析 $p/n$ 增大时经验谱相对真实协方差 $\mathbf{I}_p$ 的系统发散，并阐述 Marchenko–Pastur 定律。
 2. 构造线性收缩估计量 $\widehat{\boldsymbol{\Sigma}}_\lambda = \left(1 - \lambda\right)\mathbf{S} + \lambda\mathbf{I}_p$，比较不同 $\lambda \in \left[0, 1\right]$ 下的 Frobenius 误差与条件数，说明其对马科维茨投资组合优化的稳健化价值。
 :::
 
 ::: exercise {#ex-stat-115 title="污染分布模型与稳健估计"}
 考虑位置污染混合分布 $X \sim \left(1 - \varepsilon\right)\mathcal{N}\left(0, 1\right) + \varepsilon\mathcal{N}\left(20, 1\right)$，污染比例取 $\varepsilon \in \left\{0, 0.01, 0.05, 0.1, 0.2\right\}$。
-  
+
 1. 解析推导该污染分布的总体均值与总体方差；蒙特卡洛模拟比较样本均值、样本中位数、截尾均值与 Huber M-估计量在估计主成分中心 $0$ 时的偏差、方差与 MSE。
 2. 定义影响函数（Influence Function）与崩溃点（Breakdown Point），从理论上阐明均值（崩溃点 $0$）与中位数（崩溃点 $50\%$）稳健性的本质差异。
 :::
 
 ::: exercise {#ex-stat-116 title="序贯概率比检验（SPRT）"}
 对独立伯努利试验序列检验 $H_0: p = 0.5$ 对 $H_1: p = 0.7$，设定近似错误率控制 $\alpha \approx 0.05$、$\beta \approx 0.1$。
-  
+
 1. 推导单步与累积对数似然比及 Wald 近似上下停止边界，数值模拟 $p = 0.5, 0.6, 0.7$ 三种真实参数下的平均停止样本量（ASN）与实际错误率。
 2. 比较固定样本量检验与序贯检验的平均样本效率，并解释传统固定样本 $p$ 值在任意时刻窥视停止时为何严重失效。
 :::
@@ -1127,7 +1050,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-118 title="蒙特卡洛积分在物理渲染中的方差缩减"}
 考虑简化半球光照积分 $I = \int_{\Omega^+} L\left(\omega\right)\cos\theta\dif\omega$（$\theta$ 为入射方向 $\omega$ 与表面法线夹角，$\mathrm{d}\omega = \sin\theta\dif\theta\dif\phi$）。
-  
+
 1. 当辐射亮度 $L\left(\omega\right) \equiv 1$ 时化为球坐标求解析积分值，并推导半球均匀采样估计量（密度 $p\left(\omega\right) = 1/\left(2\pi\right)$）的期望与方差。
 2. 改用余弦加权半球重要性采样 $p\left(\omega\right) = \left(\cos\theta\right)/\pi$，证明恒定光照下估计量方差严格为零。
 3. 令 $L\left(\omega\right) = 1 + \cos^8\theta$ 数值比较两种采样的估计方差，绘制误差对样本量的双对数图，并分析多重重要性采样（MIS）中平衡启发式（Balance Heuristic）的组合原理。
@@ -1139,7 +1062,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-stat-120 title="全流程统计建模与分布漂移评估"}
 构建规模为 $n = 10000, p = 50$ 的标准正态特征数据集，真实生成模型为
-  
 
 $$
 Y = 2X_1 - 3X_2 + 0.5X_3 + 4X_4 - X_5 + \varepsilon, \qquad \varepsilon \sim \mathcal{N}\left(0, 4\right),

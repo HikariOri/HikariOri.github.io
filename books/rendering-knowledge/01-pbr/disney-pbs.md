@@ -313,7 +313,9 @@ f_d =
 \frac{baseColor}{\pi}
 \left(1+(F_{D90}-1)(1-\cos\theta_l)^5\right)
 \left(1+(F_{D90}-1)(1-\cos\theta_v)^5\right)
+$$
 
+$$
 F_{D90}=0.5+2\,roughness\,\cos^2\theta_d
 $$
 
@@ -368,9 +370,13 @@ $$
 
 $$
 aspect=\sqrt{1-0.9\,anisotropic}
+$$
 
+$$
 \alpha_x=\frac{roughness^2}{aspect}
+$$
 
+$$
 \alpha_y=roughness^2\,aspect
 $$
 

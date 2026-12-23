@@ -29,7 +29,6 @@ title: "优化理论综合习题与参考答案"
 
 ::: exercise {#ex-opt-5 title="可行域与活跃约束"}
 考虑约束优化问题
-  
 
 $$
 \min_{x, y} \; x^2 + y^2
@@ -45,7 +44,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-7 title="优化问题的适定性状态"}
 判断下列四个优化问题分别属于存在最优解、不可行、目标无界，还是存在有限下确界但无法取得最优解：
-  
+
 1. $\min_{x \geq 0} x^2$；
 2. $\min_{x \geq 0} \left(-x\right)$；
 3. $\min_x x^2$，受限于 $x \geq 2,\; x \leq 1$；
@@ -54,7 +53,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-8 title="最优解存在性证明"}
 设 $f \colon \RR^n \to \RR$ 为连续函数，$C \subseteq \RR^n$ 为非空紧集。证明 $\min_{\mathbf{x} \in C} f\left(\mathbf{x}\right)$ 必然存在至少一个全局最优解。进一步证明：若连续函数 $f$ 在 $\RR^n$ 上满足强制性（Coercivity）条件
-  
 
 $$
 \lim_{\left\lVert \mathbf{x} \right\rVert_2 \to +\infty} f\left(\mathbf{x}\right) = +\infty,
@@ -69,7 +67,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-10 title="雅可比矩阵与链式法则"}
 设残差向量函数为
-  
 
 $$
 \mathbf{r}\left(x, y\right) = \begin{bmatrix} x^2 + y - 3 \\ xy - 2 \end{bmatrix},
@@ -82,7 +79,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-11 title="凸集判别"}
 判断以下五个平面点集是否为凸集并说明理由：
-  
 
 $$
 \begin{aligned}
@@ -105,7 +101,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-14 title="二次函数的凸性判别"}
 考虑二次函数 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{Q}\mathbf{x} + \mathbf{c}^{\mathsf{T}}\mathbf{x} + d$，分别对以下三个对称矩阵求其特征值，并判别对应二次函数的凸性、严格凸性与强凸性：
-  
 
 $$
 \mathbf{Q}_1 = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
@@ -116,7 +111,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-15 title="詹森不等式"}
 设 $f$ 为凸函数，权重满足 $\lambda_i \geq 0$ 且 $\sum_{i=1}^n \lambda_i = 1$。证明有限和形式的詹森不等式：
-  
 
 $$
 f\left(\sum_{i=1}^n \lambda_i \mathbf{x}_i\right) \leq \sum_{i=1}^n \lambda_i f\left(\mathbf{x}_i\right).
@@ -143,7 +137,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-20 title="Log-Sum-Exp 函数与 Softmax"}
 考虑函数 $f\left(\mathbf{x}\right) = \log\left(\sum_{i=1}^n \mathrm{e}^{x_i}\right)$。求其梯度与海森矩阵，证明
-  
 
 $$
 \nabla^2 f\left(\mathbf{x}\right) = \diag\left(\mathbf{p}\right) - \mathbf{p}\mathbf{p}^{\mathsf{T}},
@@ -157,7 +150,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-21 title="线性规划图解法"}
 求解二维线性规划问题
-  
 
 $$
 \max_{x, y} \; 5x + 3y
@@ -169,7 +161,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-22 title="线性规划标准化"}
 使用松弛变量（Slack Variable）、剩余变量（Surplus Variable）与自由变量分解技巧，将下列线性规划转化为标准形式 $\min \mathbf{c}^{\mathsf{T}}\mathbf{z}\;\text{s.t.}\;\mathbf{A}\mathbf{z} = \mathbf{b},\;\mathbf{z} \geq \mathbf{0}$：
-  
 
 $$
 \max \; 3x_1 - 2x_2
@@ -179,7 +170,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-23 title="单纯形法手算"}
 使用单纯形法（Simplex Method）求解线性规划
-  
 
 $$
 \max \; 3x_1 + 5x_2
@@ -191,7 +181,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-24 title="无约束二次规划"}
 考虑无约束二次规划 $\min_{\mathbf{x}} \frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{Q}\mathbf{x} + \mathbf{c}^{\mathsf{T}}\mathbf{x}$，其中
-  
 
 $$
 \mathbf{Q} = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
@@ -203,7 +192,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-25 title="约束二次规划"}
 求解带线性不等式约束的二次规划问题
-  
 
 $$
 \min_{x, y} \; \left(x - 3\right)^2 + \left(y - 2\right)^2
@@ -215,7 +203,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-26 title="非线性规划求解"}
 求解非线性规划问题
-  
 
 $$
 \min_{x, y} \; x^2 + y^2
@@ -231,7 +218,6 @@ $$ {numbered=false}
 
 :::: exercise {#ex-opt-28 title="混合整数规划生产建模"}
 某工厂拥有三台设备，各设备的启动固定成本、单位可变生产成本与最大产能如@ref(tab-opt-ex28)所示。工厂需要生产至少 $120$ 单位产品。引入二元变量控制设备是否启动，并建立设备启停状态与产量之间的关联约束（Linking Constraint），构建总成本最小的 MILP 模型并求出最优生产方案。
-  
 
 ::: table {#tab-opt-ex28 caption="@ref(ex-opt-28) 三台设备的成本与产能参数"}
 | **设备** | **启动成本** | **单位生产成本** | **最大产量** |
@@ -244,7 +230,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-29 title="二阶锥规划（SOCP）"}
 考虑优化问题 $\min_{\mathbf{x}, t} t\;\text{s.t.}\;\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2 \leq t$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{bmatrix}, \qquad
@@ -256,7 +241,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-30 title="半定规划（SDP）"}
 求解半定规划问题
-  
 
 $$
 \min_t \; t \qquad \text{s.t.} \quad \begin{bmatrix} t & 2 \\ 2 & t \end{bmatrix} \succeq \mathbf{0},
@@ -327,7 +311,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-45 title="BFGS 矩阵秩二更新"}
 已知当前海森近似矩阵与步差、梯度差分别为
-  
 
 $$
 \mathbf{B}_k = \mathbf{I}_2, \qquad
@@ -370,7 +353,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-53 title="多重等式约束优化"}
 求解带两个等式约束的优化问题
-  
 
 $$
 \min_{x, y, z} \; x^2 + y^2 + z^2
@@ -390,7 +372,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-56 title="线性规划对偶与互补松弛"}
 给定线性规划原始问题
-  
 
 $$
 \max_{x, y} \; 3x + 2y
@@ -406,7 +387,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-58 title="多不等式约束 KKT 求解"}
 求解约束二次优化问题
-  
 
 $$
 \min_{x, y} \; \left(x - 4\right)^2 + \left(y - 3\right)^2
@@ -418,7 +398,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-59 title="Slater 条件与对偶可达性"}
 判断以下三个凸优化问题是否满足严格可行形式的 Slater 条件：
-  
+
 1. 问题 A：$\min_x x^2$，受限于 $x \geq 1$；
 2. 问题 B：$\min_x x$，受限于 $x^2 \leq 0$；
 3. 问题 C：$\min_{x, y} \left(x^2 + y^2\right)$，受限于 $x + y = 1,\; x \geq 0,\; y \geq 0$。
@@ -454,7 +434,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-66 title="岭回归（$L_2$ 正则化）"}
 给定矩阵与向量
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \\ 1 & 1 \end{bmatrix}, \qquad
@@ -466,7 +445,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-67 title="LASSO 与软阈值算子"}
 求解一维 $L_1$ 正则化问题 $\min_x \frac{1}{2}\left(x - a\right)^2 + \lambda\left\lvert x \right\rvert$（$\lambda > 0$）。证明其唯一最优解由软阈值公式给出：
-  
 
 $$
 x^* = \begin{cases}
@@ -485,7 +463,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-69 title="交替方向乘子法（ADMM）手算"}
 考虑一致性分裂优化问题
-  
 
 $$
 \min_{x, z} \; \frac{1}{2}\left(x - 3\right)^2 + \left\lvert z \right\rvert \qquad \text{s.t.} \quad x = z.
@@ -496,7 +473,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-70 title="结构化与约束优化方法综合"}
 针对目标函数 $f\left(x, y\right) = 3x^2 + 2xy + 2y^2 - 4x - 6y$，完成以下五项任务：
-  
+
 1. 从原点出发使用坐标下降法（Coordinate Descent）交替精确优化 $x$ 与 $y$，计算两轮更新；
 2. 使用共轭梯度法（Conjugate Gradient）求解其一阶最优性正定线性方程组；
 3. 追加单位圆盘约束 $x^2 + y^2 \leq 1$，写出 Frank–Wolfe 法的线性化子问题及其闭式解；
@@ -520,7 +497,6 @@ $$ {numbered=false}
 
 :::: exercise {#ex-opt-74 title="多项目资源分配动态规划"}
 现有 $5$ 单位不可分资源需分配给三个项目 A、B、C，各项目在不同资源投入下的收益如@ref(tab-opt-ex74)所示。建立动态规划模型，写出贝尔曼递推关系，并求出最大总收益与所有最优资源分配方案。
-  
 
 ::: table {#tab-opt-ex74 caption="@ref(ex-opt-74) 三项目在不同资源投入下的收益"}
 | **投入资源数** | **项目 A 收益** | **项目 B 收益** | **项目 C 收益** |
@@ -544,7 +520,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-77 title="分支定界法求解整数规划"}
 考虑二维整数线性规划问题
-  
 
 $$
 \max_{x, y} \; 3x + 2y
@@ -556,7 +531,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-78 title="指派问题（Assignment Problem）"}
 三名员工完成三项任务的成本矩阵为
-  
 
 $$
 \mathbf{C} = \begin{bmatrix} 9 & 2 & 7 \\ 6 & 4 & 3 \\ 5 & 8 & 1 \end{bmatrix}.
@@ -567,7 +541,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-79 title="旅行商问题（TSP）"}
 四个城市之间的对称距离矩阵为
-  
 
 $$
 \mathbf{D} = \begin{bmatrix}
@@ -621,7 +594,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-89 title="分布鲁棒优化（DRO）对比"}
 设两点随机变量 $\xi \in \left\{0, 10\right\}$ 满足 $\mathbb{P}\left(\xi = 10\right) = p$，其中概率参数落于模糊区间 $p \in \left[0.2, 0.4\right]$。求解分布鲁棒优化问题
-  
 
 $$
 \min_x \max_{p \in \left[0.2, 0.4\right]} \mathbb{E}_p\left[\left(x - \xi\right)^2\right],
@@ -632,7 +604,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-90 title="均值–方差投资组合优化"}
 给定两项假设资产的期望收益率向量与协方差矩阵：
-  
 
 $$
 \boldsymbol{\mu} = \begin{bmatrix} 0.08 \\ 0.12 \end{bmatrix}, \qquad
@@ -640,7 +611,6 @@ $$
 $$ {numbered=false}
 
   考虑不允许卖空的均值–方差优化模型
-  
 
 $$
 \min_{\mathbf{w}} \; \frac{\lambda}{2}\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w} - \boldsymbol{\mu}^{\mathsf{T}}\mathbf{w}
@@ -662,7 +632,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-93 title="期望改进（EI）采集函数推导"}
 设某候选点目标值后验分布为 $f\left(x\right) \sim \mathcal{N}\left(\mu, \sigma^2\right)$（$\sigma > 0$），当前最优观测值为 $f_{\min}$，定义改进量 $I\left(x\right) = \max\left(f_{\min} - f\left(x\right), 0\right)$。推导其数学期望的闭式表达式：
-  
 
 $$
 \operatorname{EI}\left(x\right) = \left(f_{\min} - \mu\right)\Phi\left(z\right) + \sigma \phi\left(z\right),
@@ -698,7 +667,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-100 title="全局优化基准测试函数综合比较"}
 考察四类经典无约束测试函数（$\mathbf{x} \in \RR^n$）：
-  
 
 **(1)** Sphere 函数：$f\left(\mathbf{x}\right) = \sum_{i=1}^n x_i^2$；
 
@@ -707,7 +675,6 @@ $$ {numbered=false}
 **(3)** Rastrigin 函数：$f\left(\mathbf{x}\right) = 10n + \sum_{i=1}^n \left[x_i^2 - 10\cos\left(2\pi x_i\right)\right]$；
 
 **(4)** Ackley 函数：
-    
 
 $$
 f\left(\mathbf{x}\right) = -20\exp\left(-0.2\sqrt{\frac{1}{n}\sum_{i=1}^n x_i^2}\right)
@@ -721,7 +688,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-101 title="下降引理证明"}
 设 $f \colon \RR^n \to \RR$ 满足梯度 $L$-利普希茨连续条件 $\left\lVert \nabla f\left(\mathbf{x}\right) - \nabla f\left(\mathbf{y}\right) \right\rVert_2 \leq L\left\lVert \mathbf{x} - \mathbf{y} \right\rVert_2$。定义辅助一元函数 $\varphi\left(t\right) = f\left(\mathbf{x} + t\left(\mathbf{y} - \mathbf{x}\right)\right)$，利用微积分基本定理证明下降引理：
-  
 
 $$
 f\left(\mathbf{y}\right) \leq f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}}\left(\mathbf{y} - \mathbf{x}\right) + \frac{L}{2}\left\lVert \mathbf{y} - \mathbf{x} \right\rVert_2^2.
@@ -730,7 +696,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-102 title="梯度下降的充分下降条件"}
 利用@ref(ex-opt-101) 的结论，证明对 $L$-光滑函数执行梯度下降 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta \nabla f\left(\mathbf{x}_k\right)$ 时，有
-  
 
 $$
 f\left(\mathbf{x}_{k+1}\right) \leq f\left(\mathbf{x}_k\right) - \eta\left(1 - \frac{L\eta}{2}\right)\left\lVert \nabla f\left(\mathbf{x}_k\right) \right\rVert_2^2.
@@ -741,7 +706,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-103 title="光滑凸优化的 $O\\left(1/k\\right)$ 收敛率"}
 设 $f$ 为 $L$-光滑凸函数且存在全局最优解 $\mathbf{x}^*$。采用固定步长 $\eta = 1/L$ 的梯度下降法，证明对任意 $k \geq 1$ 有
-  
 
 $$
 f\left(\mathbf{x}_k\right) - f\left(\mathbf{x}^*\right) \leq \frac{L\left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_2^2}{2k}.
@@ -752,7 +716,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-104 title="强凸优化的线性收敛与条件数复杂度"}
 设 $f$ 为 $\mu$-强凸且 $L$-光滑函数，证明取学习率 $\eta = 1/L$ 时梯度下降满足
-  
 
 $$
 f\left(\mathbf{x}_k\right) - f^* \leq \left(1 - \frac{\mu}{L}\right)^k \left[f\left(\mathbf{x}_0\right) - f^*\right].
@@ -763,7 +726,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-105 title="非凸光滑函数的梯度下降收敛分析"}
 设 $f$ 为 $L$-光滑函数且存在有限下界 $f_{\inf}$，但不要求 $f$ 凸。使用步长 $\eta = 1/L$ 的梯度下降，证明经 $T$ 次迭代后满足
-  
 
 $$
 \min_{0 \leq k < T} \left\lVert \nabla f\left(\mathbf{x}_k\right) \right\rVert_2^2 \leq \frac{2L\left(f\left(\mathbf{x}_0\right) - f_{\inf}\right)}{T},
@@ -786,7 +748,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-109 title="平面两点间最短光滑曲线"}
 连接平面两点 $\left(0, 0\right)$ 与 $\left(1, 2\right)$ 的光滑函数曲线弧长泛函为
-  
 
 $$
 J\left[y\right] = \int_0^1 \sqrt{1 + \left(y'\left(x\right)\right)^2} \dif x.
@@ -797,7 +758,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-110 title="离散线性二次调节器（LQR）与黎卡提递推"}
 考虑标量离散动态系统 $x_{t+1} = x_t + u_t$，初始状态 $x_0 = 5$，控制时域 $T = 2$，最小化代价函数
-  
 
 $$
 \min_{u_0, u_1} \; \sum_{t=0}^1 \left(x_t^2 + u_t^2\right) + x_2^2.
@@ -822,7 +782,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-114 title="工厂–仓库运输规划建模与求解"}
 两家工厂向三个仓库调运货物，单位运输成本矩阵、工厂最大供给量与仓库需求量分别为
-  
 
 $$
 \mathbf{C} = \begin{bmatrix} 4 & 6 & 8 \\ 5 & 3 & 7 \end{bmatrix}, \qquad
@@ -839,7 +798,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-116 title="正则化逻辑回归的凸性与优化"}
 设二分类概率模型为 $p_i = \sigma\left(\mathbf{w}^{\mathsf{T}}\mathbf{x}_i + b\right)$，其中 $\sigma\left(z\right) = \left(1 + \mathrm{e}^{-z}\right)^{-1}$，带 $L_2$ 正则项的负对数似然目标为
-  
 
 $$
 L\left(\mathbf{w}, b\right) = -\frac{1}{N}\sum_{i=1}^N \left[y_i \log p_i + \left(1 - y_i\right)\log\left(1 - p_i\right)\right] + \frac{\lambda}{2}\left\lVert \mathbf{w} \right\rVert_2^2.
@@ -854,7 +812,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-118 title="弹簧质点系统能量最小化与接触 KKT"}
 一维双弹簧–外力系统的总势能为
-  
 
 $$
 E\left(x_1, x_2\right) = \frac{1}{2} k_1 x_1^2 + \frac{1}{2} k_2 \left(x_2 - x_1\right)^2 - F x_2,
@@ -865,7 +822,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-opt-119 title="双积分器系统的模型预测控制（MPC）"}
 考虑离散线性动态系统 $\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B} u_t$，其中
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0.1 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -897,7 +853,7 @@ $$ {numbered=false}
 
 其特征值为 $\lambda_{1,2} = 3 \pm \sqrt{2} > 0$，故 $\mathbf{H} \succ \mathbf{0}$，函数严格凸且强凸。令 $\nabla f = \mathbf{0}$ 解得唯一全局最优解 $x^* = \frac{10}{7},\; y^* = \frac{8}{7}$，最优值 $f^* = -\frac{44}{7}$。
 
-**@ref(ex-opt-4)**：（1）海森矩阵 $\mathbf{H} = \begin{bsmallmatrix} 2 & 2 \\ 2 & -2 \end{bsmallmatrix}$ 的特征值为 $\pm 2\sqrt{2}$，一正一负，矩阵不定，故原点为鞍点。（2）沿 $x$ 轴（$y = 0$）有 $f\left(x, 0\right) = x^2 > 0$，沿 $y$ 轴（$x = 0$）有 $f\left(0, y\right) = -y^2 < 0$，原点任意邻域内同时存在高于和低于 $f\left(0, 0\right) = 0$ 的点，故原点不是局部极小点。
+**@ref(ex-opt-4)**：（1）海森矩阵 $\mathbf{H} = \left[\begin{smallmatrix} 2 & 2 \\ 2 & -2 \end{smallmatrix}\right]$ 的特征值为 $\pm 2\sqrt{2}$，一正一负，矩阵不定，故原点为鞍点。（2）沿 $x$ 轴（$y = 0$）有 $f\left(x, 0\right) = x^2 > 0$，沿 $y$ 轴（$x = 0$）有 $f\left(0, y\right) = -y^2 < 0$，原点任意邻域内同时存在高于和低于 $f\left(0, 0\right) = 0$ 的点，故原点不是局部极小点。
 
 **@ref(ex-opt-5)**：可行域为第一象限中位于直线 $x + y = 2$ 上方（含边界）的无界区域；$\left(1, 1\right)$ 与 $\left(2, 0\right)$ 为可行解，$\left(0, 0\right)$ 违反 $x + y \geq 2$、$\left(-1, 4\right)$ 违反 $x \geq 0$ 故不可行。全局最优解为 $\left(1, 1\right)$，最优值为 $2$，最优点处唯一活跃约束为 $x + y = 2$。
 
@@ -907,7 +863,7 @@ $$ {numbered=false}
 
 **@ref(ex-opt-8)**：紧集情形直接由多元魏尔斯特拉斯极值定理得证。对强制连续函数，任取参考点 $\mathbf{x}_0$ 构造子水平集 $S = \left\{\mathbf{x} \in \RR^n \mid f\left(\mathbf{x}\right) \leq f\left(\mathbf{x}_0\right)\right\}$：由连续性知 $S$ 为闭集，由强制性知存在 $R > 0$ 使 $\left\lVert \mathbf{x} \right\rVert_2 > R$ 时 $f\left(\mathbf{x}\right) > f\left(\mathbf{x}_0\right)$，故 $S$ 有界且非空（含 $\mathbf{x}_0$），因而是紧集；在 $S$ 上取到的全局最小点亦为 $\RR^n$ 上的全局最小点。
 
-**@ref(ex-opt-9)**：在 $\left(0, 1\right)$ 处 $f = 2$，$\nabla f = \left(2, 2\right)^{\mathsf{T}}$，$\mathbf{H} = \begin{bsmallmatrix} 1 & 1 \\ 1 & 2 \end{bsmallmatrix}$。令 $\Delta x = 0.1,\; \Delta y = 0.2$，一阶近似为 $2 + 2\left(0.1\right) + 2\left(0.2\right) = 2.6$；二阶近似为 $2.6 + \frac{1}{2}\left(0.01 + 0.04 + 0.08\right) = 2.665$；真实值 $f\left(0.1, 1.2\right) = \mathrm{e}^{0.1} + 1.44 + 0.12 \approx 2.665170$，一阶与二阶绝对误差分别约 $0.065170$ 与 $0.000170$。
+**@ref(ex-opt-9)**：在 $\left(0, 1\right)$ 处 $f = 2$，$\nabla f = \left(2, 2\right)^{\mathsf{T}}$，$\mathbf{H} = \left[\begin{smallmatrix} 1 & 1 \\ 1 & 2 \end{smallmatrix}\right]$。令 $\Delta x = 0.1,\; \Delta y = 0.2$，一阶近似为 $2 + 2\left(0.1\right) + 2\left(0.2\right) = 2.6$；二阶近似为 $2.6 + \frac{1}{2}\left(0.01 + 0.04 + 0.08\right) = 2.665$；真实值 $f\left(0.1, 1.2\right) = \mathrm{e}^{0.1} + 1.44 + 0.12 \approx 2.665170$，一阶与二阶绝对误差分别约 $0.065170$ 与 $0.000170$。
 
 **@ref(ex-opt-10)**：雅可比矩阵为
 
@@ -997,7 +953,7 @@ $$ {numbered=false}
 
 **@ref(ex-opt-42)**：$\nabla f\left(\mathbf{x}_0\right) = \mathbf{Q}\mathbf{x}_0 + \mathbf{b}$，$\nabla^2 f\left(\mathbf{x}_0\right) = \mathbf{Q}$，代入纯牛顿公式得 $\mathbf{x}_1 = \mathbf{x}_0 - \mathbf{Q}^{-1}\left(\mathbf{Q}\mathbf{x}_0 + \mathbf{b}\right) = -\mathbf{Q}^{-1}\mathbf{b}$，恰为唯一全局最优解。
 
-**@ref(ex-opt-43)**：在 $\left(0, 0\right)$ 处 $\nabla f = \left(-2, -4\right)^{\mathsf{T}}$，$\mathbf{H} = \begin{bsmallmatrix} 2 & 1 \\ 1 & 6 \end{bsmallmatrix} \succ \mathbf{0}$。解 $\mathbf{H}\mathbf{p}_0 = -\nabla f$ 得牛顿步与更新位置均为 $\left(\frac{8}{11},\; \frac{6}{11}\right)^{\mathsf{T}}$，代入验证梯度为零，一步即达全局最优点。
+**@ref(ex-opt-43)**：在 $\left(0, 0\right)$ 处 $\nabla f = \left(-2, -4\right)^{\mathsf{T}}$，$\mathbf{H} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 6 \end{smallmatrix}\right] \succ \mathbf{0}$。解 $\mathbf{H}\mathbf{p}_0 = -\nabla f$ 得牛顿步与更新位置均为 $\left(\frac{8}{11},\; \frac{6}{11}\right)^{\mathsf{T}}$，代入验证梯度为零，一步即达全局最优点。
 
 **@ref(ex-opt-44)**：$f'\left(x\right) = 4x^3 - 4x,\; f''\left(x\right) = 12x^2 - 4$。在 $x_0 = 0.1$ 处 $f''\left(0.1\right) = -3.88 < 0$，牛顿步反指向局部极大点 $0$（$x_1 \approx -0.00206$）并二次收敛于极大点 $0$；从 $x_0 = 2$（$f'' > 0$）出发则收敛至极小点 $1$。由此可见非凸区域纯牛顿方向未必下降，必须引入海森正定修正、线搜索或信赖域加以保护。
 
@@ -1054,9 +1010,9 @@ $$ {numbered=false}
 
 **@ref(ex-opt-64)**：由 $f'\left(x\right) = 2\left(x - 4\right)$，$x_0 - 0.25\left(-8\right) = 2 \implies x_1 = \Pi_{\left[0, 2\right]}\left(2\right) = 2$；此后每步梯度步均落于 $3$，经投影拉回区间右端，故 $x_1 = x_2 = x_3 = 2$。投影算子将越界的梯度更新拉回可行域内距其最近的可行点。
 
-**@ref(ex-opt-65)**：记 $\mathbf{A} = \begin{bsmallmatrix} 1 & 1 \\ 2 & 1 \\ 3 & 1 \\ 4 & 1 \end{bsmallmatrix},\; \mathbf{y} = \left(2, 3, 5, 4\right)^{\mathsf{T}}$，正规方程 $\begin{bsmallmatrix} 30 & 10 \\ 10 & 4 \end{bsmallmatrix}\begin{bsmallmatrix} a \\ b \end{bsmallmatrix} = \begin{bsmallmatrix} 39 \\ 14 \end{bsmallmatrix}$ 解得 $a = 0.8,\; b = 1.5$，残差平方和 $\mathrm{RSS} = 1.8$。显式构造 $\mathbf{A}^{\mathsf{T}}\mathbf{A}$ 会使条件数平方，故数值计算常优先采用 QR 或 SVD。
+**@ref(ex-opt-65)**：记 $\mathbf{A} = \left[\begin{smallmatrix} 1 & 1 \\ 2 & 1 \\ 3 & 1 \\ 4 & 1 \end{smallmatrix}\right],\; \mathbf{y} = \left(2, 3, 5, 4\right)^{\mathsf{T}}$，正规方程 $\left[\begin{smallmatrix} 30 & 10 \\ 10 & 4 \end{smallmatrix}\right]\left[\begin{smallmatrix} a \\ b \end{smallmatrix}\right] = \left[\begin{smallmatrix} 39 \\ 14 \end{smallmatrix}\right]$ 解得 $a = 0.8,\; b = 1.5$，残差平方和 $\mathrm{RSS} = 1.8$。显式构造 $\mathbf{A}^{\mathsf{T}}\mathbf{A}$ 会使条件数平方，故数值计算常优先采用 QR 或 SVD。
 
-**@ref(ex-opt-66)**：令梯度 $2\mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{x} - \mathbf{b}\right) + 2\lambda\mathbf{x} = \mathbf{0}$ 立得闭式解。计算 $\mathbf{A}^{\mathsf{T}}\mathbf{A} = \begin{bsmallmatrix} 6 & 5 \\ 5 & 6 \end{bsmallmatrix},\; \mathbf{A}^{\mathsf{T}}\mathbf{b} = \left(7, 6\right)^{\mathsf{T}}$，对应最优解依次为：$\lambda = 0$ 时 $\left(1.090909,\; 0.090909\right)^{\mathsf{T}}$；$\lambda = 1$ 时 $\left(0.791667,\; 0.291667\right)^{\mathsf{T}}$；$\lambda = 10$ 时 $\left(0.354978,\; 0.264069\right)^{\mathsf{T}}$。随着 $\lambda$ 增大，解的 $L_2$ 范数单调收缩向原点。
+**@ref(ex-opt-66)**：令梯度 $2\mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{x} - \mathbf{b}\right) + 2\lambda\mathbf{x} = \mathbf{0}$ 立得闭式解。计算 $\mathbf{A}^{\mathsf{T}}\mathbf{A} = \left[\begin{smallmatrix} 6 & 5 \\ 5 & 6 \end{smallmatrix}\right],\; \mathbf{A}^{\mathsf{T}}\mathbf{b} = \left(7, 6\right)^{\mathsf{T}}$，对应最优解依次为：$\lambda = 0$ 时 $\left(1.090909,\; 0.090909\right)^{\mathsf{T}}$；$\lambda = 1$ 时 $\left(0.791667,\; 0.291667\right)^{\mathsf{T}}$；$\lambda = 10$ 时 $\left(0.354978,\; 0.264069\right)^{\mathsf{T}}$。随着 $\lambda$ 增大，解的 $L_2$ 范数单调收缩向原点。
 
 **@ref(ex-opt-67)**：对 $x > 0$、$x < 0$ 及 $0 \in \partial\left(\lambda\left\lvert x \right\rvert\right) + \left(x - a\right)$ 分类应用次微分最优性条件 @ref(eq-opt-subgrad-opt)即证软阈值闭式解。当 $\lambda = 1.5$、$a \in \left\{-3, -1, 0, 1, 3\right\}$ 时，最优解依次为 $-1.5,\; 0,\; 0,\; 0,\; 1.5$。
 
@@ -1072,7 +1028,7 @@ $$ {numbered=false}
 
 取 $\rho = 1,\; z_0 = u_0 = 0$ 手算前三步得：$\left(x_1, z_1, u_1\right) = \left(1.5, 0.5, 1\right)$；$\left(x_2, z_2, u_2\right) = \left(1.25, 1.25, 1\right)$；$\left(x_3, z_3, u_3\right) = \left(1.625, 1.625, 1\right)$，逐轮逼近 $x^* = z^* = 2$。
 
-**@ref(ex-opt-70)**：无约束最优解为 $\left(0.2, 1.4\right)^{\mathsf{T}}$。（1）坐标下降交替令 $x \leftarrow \frac{2 - y}{3},\; y \leftarrow \frac{3 - x}{2}$，两轮依次得 $\left(\frac{2}{3}, \frac{7}{6}\right) \to \left(\frac{5}{18}, \frac{49}{36}\right)$；（2）对正定系统 $\begin{bsmallmatrix} 6 & 2 \\ 2 & 4 \end{bsmallmatrix}\mathbf{x} = \begin{bsmallmatrix} 4 \\ 6 \end{bsmallmatrix}$ 执行共轭梯度法，二维下至多两步精确到达 $\left(0.2, 1.4\right)^{\mathsf{T}}$；（3）Frank–Wolfe 线性子问题 $\min_{\left\lVert \mathbf{s} \right\rVert_2 \leq 1} \nabla f\left(\mathbf{x}_k\right)^{\mathsf{T}}\mathbf{s}$ 的解析解为 $\mathbf{s}_k = -\nabla f\left(\mathbf{x}_k\right) / \left\lVert \nabla f\left(\mathbf{x}_k\right) \right\rVert_2$；（4）负熵镜像下降导出指数权重更新 $x_{k+1, i} \propto x_{k, i} \exp\left(-\eta_k g_{k, i}\right)$ 再归一化；（5）SQP 每步最小化拉格朗日二阶近似并线性化约束；活跃集法沿可行域边界切换有效约束面，内点法则经由对数障碍始终在严格内部逼近边界。
+**@ref(ex-opt-70)**：无约束最优解为 $\left(0.2, 1.4\right)^{\mathsf{T}}$。（1）坐标下降交替令 $x \leftarrow \frac{2 - y}{3},\; y \leftarrow \frac{3 - x}{2}$，两轮依次得 $\left(\frac{2}{3}, \frac{7}{6}\right) \to \left(\frac{5}{18}, \frac{49}{36}\right)$；（2）对正定系统 $\left[\begin{smallmatrix} 6 & 2 \\ 2 & 4 \end{smallmatrix}\right]\mathbf{x} = \left[\begin{smallmatrix} 4 \\ 6 \end{smallmatrix}\right]$ 执行共轭梯度法，二维下至多两步精确到达 $\left(0.2, 1.4\right)^{\mathsf{T}}$；（3）Frank–Wolfe 线性子问题 $\min_{\left\lVert \mathbf{s} \right\rVert_2 \leq 1} \nabla f\left(\mathbf{x}_k\right)^{\mathsf{T}}\mathbf{s}$ 的解析解为 $\mathbf{s}_k = -\nabla f\left(\mathbf{x}_k\right) / \left\lVert \nabla f\left(\mathbf{x}_k\right) \right\rVert_2$；（4）负熵镜像下降导出指数权重更新 $x_{k+1, i} \propto x_{k, i} \exp\left(-\eta_k g_{k, i}\right)$ 再归一化；（5）SQP 每步最小化拉格朗日二阶近似并线性化约束；活跃集法沿可行域边界切换有效约束面，内点法则经由对数障碍始终在严格内部逼近边界。
 
 ### 动态规划与组合优化解答
 
@@ -1120,7 +1076,7 @@ $$ {numbered=false}
 
 ### 贝叶斯优化与智能优化算法解答
 
-**@ref(ex-opt-91)**：核矩阵 $\mathbf{K} = \begin{bsmallmatrix} 1 & \mathrm{e}^{-2} \\ \mathrm{e}^{-2} & 1 \end{bsmallmatrix}$，测试协方差向量 $\mathbf{K}_* = \left(\mathrm{e}^{-1/2}, \mathrm{e}^{-1/2}\right)^{\mathsf{T}}$。由对称性得后验均值 $\mu_* = 0$，后验方差 $\sigma_*^2 = 1 - \frac{2\mathrm{e}^{-1}}{1 + \mathrm{e}^{-2}} \approx 0.351946$。随着测试点远离观测点，RBF 核协方差 $\mathbf{K}_* \to \mathbf{0}$，方差项回升至先验方差 $k\left(x_*, x_*\right) = 1$，体现数据稀疏区的高不确定性。
+**@ref(ex-opt-91)**：核矩阵 $\mathbf{K} = \left[\begin{smallmatrix} 1 & \mathrm{e}^{-2} \\ \mathrm{e}^{-2} & 1 \end{smallmatrix}\right]$，测试协方差向量 $\mathbf{K}_* = \left(\mathrm{e}^{-1/2}, \mathrm{e}^{-1/2}\right)^{\mathsf{T}}$。由对称性得后验均值 $\mu_* = 0$，后验方差 $\sigma_*^2 = 1 - \frac{2\mathrm{e}^{-1}}{1 + \mathrm{e}^{-2}} \approx 0.351946$。随着测试点远离观测点，RBF 核协方差 $\mathbf{K}_* \to \mathbf{0}$，方差项回升至先验方差 $k\left(x_*, x_*\right) = 1$，体现数据稀疏区的高不确定性。
 
 **@ref(ex-opt-92)**：$\kappa = 0$ 时三点 LCB 依次为 $1.0, 1.5, 2.0$，选 A（纯利用）；$\kappa = 1$ 时依次为 $0.9, 0.7, 0.5$，选 C；$\kappa = 2$ 时依次为 $0.8, -0.1, -1.0$，选 C（强探索）。
 
@@ -1192,7 +1148,7 @@ $$ {numbered=false}
 
 限制为二维刚体旋转平移后，残差关于 $\theta$ 非线性，对每个点对的 $2 \times 3$ 雅可比块以 $\frac{\mathrm{d} \mathbf{R}\left(\theta\right)}{\mathrm{d} \theta}\mathbf{p}_i$ 为首列、$\mathbf{I}_2$ 为后两列，代入 Gauss–Newton 或 LM 迭代求解（亦可用 SVD Procrustes 解析解校验全局最优性）。
 
-**@ref(ex-opt-118)**：梯度 $\nabla E = \left(30 x_1 - 20 x_2,\; -20 x_1 + 20 x_2 - 5\right)^{\mathsf{T}}$，海森 $\mathbf{H} = \begin{bsmallmatrix} 30 & -20 \\ -20 & 20 \end{bsmallmatrix}$，主子式 $30 > 0,\; \det = 200 > 0$ 故强凸。无约束平衡点 $\left(0.5, 0.75\right)^{\mathsf{T}}$（牛顿法一步直达）。加入障碍 $x_2 - 0.5 \leq 0$ 后约束活跃，由 KKT 解得新平衡位置 $x_1^* = \frac{1}{3},\; x_2^* = \frac{1}{2}$，乘子 $\lambda^* = \frac{5}{3}$，其物理意义恰为刚性墙面对第二质点施加的向左接触反力大小。
+**@ref(ex-opt-118)**：梯度 $\nabla E = \left(30 x_1 - 20 x_2,\; -20 x_1 + 20 x_2 - 5\right)^{\mathsf{T}}$，海森 $\mathbf{H} = \left[\begin{smallmatrix} 30 & -20 \\ -20 & 20 \end{smallmatrix}\right]$，主子式 $30 > 0,\; \det = 200 > 0$ 故强凸。无约束平衡点 $\left(0.5, 0.75\right)^{\mathsf{T}}$（牛顿法一步直达）。加入障碍 $x_2 - 0.5 \leq 0$ 后约束活跃，由 KKT 解得新平衡位置 $x_1^* = \frac{1}{3},\; x_2^* = \frac{1}{2}$，乘子 $\lambda^* = \frac{5}{3}$，其物理意义恰为刚性墙面对第二质点施加的向左接触反力大小。
 
 **@ref(ex-opt-119)**：验证要点：每步求解的 $N$ 步凸 QP 中所有控制量均严格满足 $-2 \leq u_t \leq 2$，位置平滑收敛至 $0$、速度先负后回零。对比可见，在存在模型误差或外部扰动时，单次开环控制会产生累积漂移，而滚动时域闭环 MPC 借助实时状态反馈显著抑制误差。
 

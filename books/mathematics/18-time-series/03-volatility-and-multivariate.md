@@ -19,7 +19,6 @@ $$ {numbered=false}
 
 ::: definition {#def-ts-garch title="ARCH 与 GARCH 模型"}
 Engle 提出的 $\mathrm{ARCH}\left(q\right)$ 模型将条件方差建模为过去冲击平方的线性组合：$\sigma_t^2 = \omega + \sum_{i = 1}^{q} \alpha_i \varepsilon_{t-i}^2$。Bollerslev 推广的 $\mathrm{GARCH}\left(p, q\right)$ 模型进一步引入历史条件方差自回归项：
-  
 
 $$
 \sigma_t^2 = \omega + \sum_{i = 1}^{q} \alpha_i \varepsilon_{t-i}^2 + \sum_{j = 1}^{p} \beta_j \sigma_{t-j}^2,
@@ -40,7 +39,6 @@ $$ {#eq-ts-garch-forecast}
 由于股票等资产存在显著的杠杆效应（负向冲击比等幅正向冲击引发更大的后续波动），对称 $\mathrm{GARCH}$ 可拓展为两类经典非对称模型：
 
 **(1)** 指数 GARCH（$\mathrm{EGARCH}\left(1, 1\right)$）：对对数方差建模，自动保证 $\sigma_t^2 > 0$ 而无需非负系数约束，
-  
 
 $$
 \ln\sigma_t^2 = \omega + \beta \ln\sigma_{t-1}^2 + \alpha\left(\left\lvert z_{t-1} \right\rvert - \mathbb{E}\left[\left\lvert z_{t-1} \right\rvert\right]\right) + \gamma z_{t-1},
@@ -49,7 +47,6 @@ $$ {numbered=false}
   当 $\gamma < 0$ 时负冲击显著推高条件方差。
 
 **(2)** $\mathrm{GJR\text{-}GARCH}\left(1, 1\right)$：通过示性函数直接对负冲击平方附加权重 $\gamma > 0$：
-  
 
 $$
 \sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \gamma \mathbf{1}_{\left\{\varepsilon_{t-1} < 0\right\}} \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2.
@@ -75,7 +72,6 @@ $$ {#eq-ts-var}
 
 ::: definition {#def-ts-coint-vecm title="协整与向量误差修正模型（VECM）"}
 设 $X_t, Y_t \sim I\left(1\right)$。若存在非零协整向量使得线性组合 $Z_t = Y_t - \beta X_t - c \sim I\left(0\right)$ 平稳，则称 $X_t$ 与 $Y_t$ 协整。在多元情形下，由 Granger 表示定理，协整 $\mathrm{VAR}\left(p\right)$ 等价于向量误差修正模型（VECM）：
-  
 
 $$
 \Delta \mathbf{X}_t = \boldsymbol{\Pi} \mathbf{X}_{t-1} + \sum_{i = 1}^{p - 1} \boldsymbol{\Gamma}_i \Delta \mathbf{X}_{t-i} + \boldsymbol{\varepsilon}_t, \qquad \boldsymbol{\Pi} = \boldsymbol{\alpha}\boldsymbol{\beta}^{\mathsf{T}},

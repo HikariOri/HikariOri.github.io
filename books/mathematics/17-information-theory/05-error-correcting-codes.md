@@ -15,14 +15,12 @@ title: "纠错编码理论与现代译码算法"
 
 ::: definition {#def-it-hamming-dist title="汉明距离、汉明重量与最小距离"}
 设有限字母表 $\mathcal{A}$ 上的两个长为 $n$ 的序列 $\mathbf{x} = \left(x_1, \dots, x_n\right)$ 与 $\mathbf{y} = \left(y_1, \dots, y_n\right)$，其汉明距离（Hamming Distance）定义为对应分量不同的位置个数：
-  
 
 $$
 d_{\mathrm{H}}\left(\mathbf{x}, \mathbf{y}\right) \coloneqq \sum_{i=1}^n \mathbf{1}_{\left\{x_i \neq y_i\right\}}.
 $$ {#eq-it-hamming-dist}
 
   当 $\mathcal{A}$ 包含零元 $0$ 时，序列 $\mathbf{x}$ 的汉明重量定义为 $w_{\mathrm{H}}\left(\mathbf{x}\right) \coloneqq d_{\mathrm{H}}\left(\mathbf{x}, \mathbf{0}\right)$。对于码本 $\mathcal{C} \subseteq \mathcal{A}^n$（$\left\lvert \mathcal{C} \right\rvert \geq 2$），其最小汉明距离定义为
-  
 
 $$
 d_{\min}\left(\mathcal{C}\right) \coloneqq \min_{\substack{\mathbf{c}, \mathbf{c}' \in \mathcal{C} \\ \mathbf{c} \neq \mathbf{c}'}} d_{\mathrm{H}}\left(\mathbf{c}, \mathbf{c}'\right).
@@ -34,7 +32,6 @@ $$ {#eq-it-dmin}
 **·** 检错能力：码本 $\mathcal{C}$ 保证可检测任意至多 $s$ 个符号错误，当且仅当 $d_{\min} \geq s + 1$（即至多可检测 $d_{\min} - 1$ 个错误）；
 
 **·** 纠错能力：码本 $\mathcal{C}$ 保证可纠正任意至多 $t$ 个未知位置符号错误，当且仅当各码字周围半径为 $t$ 的汉明球互不相交，等价于 $d_{\min} \geq 2 t + 1$，即最大可纠错误数为
-  
 
 $$
 t = \left\lfloor \frac{d_{\min} - 1}{2} \right\rfloor;
@@ -48,13 +45,10 @@ $$ {#eq-it-ecc-t}
 
 ::: definition {#def-it-linear-code title="线性分组码、生成矩阵与校验矩阵"}
 设 $\FF_q$ 为 $q$ 元有限域。若码本 $\mathcal{C} \subseteq \FF_q^n$ 是 $n$ 维向量空间 $\FF_q^n$ 的一个 $k$ 维线性子空间，则称 $\mathcal{C}$ 为 $\FF_q$ 上的 $\left[n, k\right]$（或标注最小距离的 $\left[n, k, d_{\min}\right]$）线性分组码，其编码率为 $R = k / n$。
-  
 
 **(1)** 生成矩阵（Generator Matrix）：任意以 $\mathcal{C}$ 的一组基为行向量的矩阵 $\mathbf{G} \in \FF_q^{k \times n}$，将行信息向量 $\mathbf{u} \in \FF_q^{1 \times k}$ 线性编码为码字 $\mathbf{c} = \mathbf{u}\mathbf{G} \in \mathcal{C}$；
 
 **(2)** 校验矩阵（Parity-Check Matrix）：任意秩为 $n - k$ 且满足 $\mathbf{G}\mathbf{H}^{\mathsf{T}} = \mathbf{0}$ 的矩阵 $\mathbf{H} \in \FF_q^{\left(n - k\right) \times n}$，从而合法码字集合精确刻画为 $\mathbf{H}$ 的右零空间：
-    
-      
 
 $$
 \mathbf{c} \in \mathcal{C} \iff \mathbf{H}\mathbf{c}^{\mathsf{T}} = \mathbf{0}.
@@ -71,10 +65,8 @@ $$ {#eq-it-syndrome}
 
 ::: proposition {#prop-it-code-bounds title="汉明界与辛格尔顿界"}
 设 $\mathcal{C} \subseteq \FF_q^n$ 为码字数 $\left\lvert \mathcal{C} \right\rvert = M$、最小距离 $d_{\min}$ 的分组码（若为线性码则 $M = q^k$），记纠错能力 $t = \lfloor \left(d_{\min} - 1\right)/2 \rfloor$，则：
-  
 
 **(1)** 汉明界（球堆积界，Sphere-Packing Bound）：
-    
 
 $$
 M \sum_{j=0}^t \binom{n}{j}\left(q - 1\right)^j \leq q^n,
@@ -83,7 +75,6 @@ $$ {#eq-it-hamming-bound}
     等号成立的码称为完备码（Perfect Code）；
 
 **(2)** 辛格尔顿界（Singleton Bound）：
-    
 
 $$
 M \leq q^{n - d_{\min} + 1}, \qquad \text{对线性码即 } d_{\min} \leq n - k + 1,
@@ -100,7 +91,6 @@ $$ {#eq-it-singleton-bound}
 最简单的纠错码是 $n = 2 m + 1$ 次二元重复码 $\left[2 m + 1, 1, 2 m + 1\right]$：将单比特重复发送 $2 m + 1$ 次并作多数投票，在翻转概率 $p < 0.5$ 的 BSC 上译码错误率为 $\sum_{j = m + 1}^{2 m + 1} \binom{2 m + 1}{j} p^j\left(1 - p\right)^{2 m + 1 - j}$。虽然随 $m \to \infty$ 错误率趋于零，但其编码率 $R = 1/\left(2 m + 1\right) \to 0$，远未达到信道容量。
 
   相比之下，二元汉明 $\left[7, 4, 3\right]$ 码（更一般为 $\left[2^r - 1, 2^r - 1 - r, 3\right]$）将 $r = 3$ 维空间 $\FF_2^3$ 的全部 $2^3 - 1 = 7$ 个非零列向量依次排作校验矩阵：
-  
 
 $$
 \mathbf{H} = \begin{bmatrix} 0 & 0 & 0 & 1 & 1 & 1 & 1 \\ 0 & 1 & 1 & 0 & 0 & 1 & 1 \\ 1 & 0 & 1 & 0 & 1 & 0 & 1 \end{bmatrix}.
@@ -119,7 +109,6 @@ BCH 码是一类通过在扩域 $\FF_{q^m}$ 中指定生成多项式具有连续
 
 ::: proposition {#prop-it-rs-code title="里德–所罗门码的 MDS 性质"}
 设 $\alpha$ 为有限域 $\FF_q$ 的本原元，$n = q - 1$，$1 \leq k \leq n$。将消息多项式 $m\left(x\right) = \sum_{j=0}^{k - 1} m_j x^j \in \FF_q\left[x\right]$ 在 $n$ 个非零域元素处求值，得到码字
-  
 
 $$
 \mathbf{c} = \bigl(m\left(1\right),\, m\left(\alpha\right),\, m\left(\alpha^2\right),\, \dots,\, m\left(\alpha^{n - 1}\right)\bigr) \in \FF_q^n.

@@ -15,20 +15,16 @@ title: "渐近均分性与无损信源编码"
 
 ::: theorem {#thm-it-aep title="渐近均分性（AEP）"}
 设离散随机变量序列 $X_1, X_2, \dots, X_n \iid p\left(x\right)$，记联合概率 $p\left(X_1, \dots, X_n\right) = \prod_{i=1}^n p\left(X_i\right)$。若 $H\left(X\right) < +\infty$，则随着块长 $n \to \infty$，有
-  
-    
 
 $$
 -\frac{1}{n}\log_2 p\left(X_1, X_2, \dots, X_n\right) \xrightarrow{\mathrm{a.s.}} H\left(X\right),
 $$ {#eq-it-aep}
 
-  
   从而亦依概率收敛于 $H\left(X\right)$。
 :::
 
 ::: proof
 由独立同分布假设，随机变量 $Z_i \coloneqq -\log_2 p\left(X_i\right)$（$i = 1, 2, \dots$）相互独立同分布，且其数学期望为 $\mathbb{E}\left[Z_i\right] = -\sum_x p\left(x\right)\log_2 p\left(x\right) = H\left(X\right) < +\infty$。将联合概率的对数拆分为和：
-  
 
 $$
 -\frac{1}{n}\log_2 p\left(X_1, \dots, X_n\right) = -\frac{1}{n}\sum_{i=1}^n \log_2 p\left(X_i\right) = \frac{1}{n}\sum_{i=1}^n Z_i.
@@ -43,7 +39,6 @@ AEP 揭示了一个惊人的高维概率集中现象：对于长度足够大的�
 
 ::: definition {#def-it-typical-set title="典型集（Typical Set）"}
 给定 $\varepsilon > 0$ 与块长 $n \geq 1$，关于分布 $p\left(x\right)$ 的 $\varepsilon$-典型集 $A_\varepsilon^{\left(n\right)} \subseteq \mathcal{X}^n$ 定义为
-  
 
 $$
 A_\varepsilon^{\left(n\right)} \coloneqq \left\{\left(x_1, \dots, x_n\right) \in \mathcal{X}^n \mid 2^{-n\left(H\left(X\right) + \varepsilon\right)} \leq p\left(x_1, \dots, x_n\right) \leq 2^{-n\left(H\left(X\right) - \varepsilon\right)}\right\}.
@@ -54,14 +49,12 @@ $$ {#eq-it-typical-set}
 
 ::: theorem {#thm-it-typical-props title="典型集的三大性质"}
 对任意 $\varepsilon > 0$，典型集 $A_\varepsilon^{\left(n\right)}$ 满足：
-  
 
 **(1)** 若 $x^n \in A_\varepsilon^{\left(n\right)}$，则 $H\left(X\right) - \varepsilon \leq -\frac{1}{n}\log_2 p\left(x^n\right) \leq H\left(X\right) + \varepsilon$；
 
 **(2)** 概率集中性：当 $n$ 充分大时，$\mathbb{P}\left(X^n \in A_\varepsilon^{\left(n\right)}\right) > 1 - \varepsilon$；
 
 **(3)** 集合势的指数刻画：对一切 $n \geq 1$ 有 $\left\lvert A_\varepsilon^{\left(n\right)} \right\rvert \leq 2^{n\left(H\left(X\right) + \varepsilon\right)}$；且当 $n$ 充分大时，
-    
 
 $$
 \left(1 - \varepsilon\right) 2^{n\left(H\left(X\right) - \varepsilon\right)} \leq \left\lvert A_\varepsilon^{\left(n\right)} \right\rvert \leq 2^{n\left(H\left(X\right) + \varepsilon\right)}.
@@ -70,14 +63,12 @@ $$ {#eq-it-typical-size}
 
 ::: proof
 性质 1 即为定义的直接重述；性质 2 直接来自@ref(thm-it-aep) 的依概率收敛性。为证性质 3，对典型集内所有序列的概率求和：
-  
 
 $$
 1 = \sum_{x^n \in \mathcal{X}^n} p\left(x^n\right) \geq \sum_{x^n \in A_\varepsilon^{\left(n\right)}} p\left(x^n\right) \geq \sum_{x^n \in A_\varepsilon^{\left(n\right)}} 2^{-n\left(H\left(X\right) + \varepsilon\right)} = \left\lvert A_\varepsilon^{\left(n\right)} \right\rvert 2^{-n\left(H\left(X\right) + \varepsilon\right)},
 $$ {numbered=false}
 
   移项即得上界 $\left\lvert A_\varepsilon^{\left(n\right)} \right\rvert \leq 2^{n\left(H\left(X\right) + \varepsilon\right)}$。另一方面，当 $n$ 充分大使得 $\mathbb{P}\left(A_\varepsilon^{\left(n\right)}\right) > 1 - \varepsilon$ 时，
-  
 
 $$
 1 - \varepsilon < \sum_{x^n \in A_\varepsilon^{\left(n\right)}} p\left(x^n\right) \leq \left\lvert A_\varepsilon^{\left(n\right)} \right\rvert 2^{-n\left(H\left(X\right) - \varepsilon\right)},
@@ -88,7 +79,6 @@ $$ {numbered=false}
 
 ::: example {#exa-it-aep-bernoulli title="偏置伯努利序列的典型集压缩"}
 考虑长度为 $n = 1000$ 的独立同分布序列 $X^n \iid \operatorname{Bernoulli}\left(0.1\right)$。单符号熵为 $H\left(X\right) = h_2\left(0.1\right) \approx 0.4690$ bit。虽然全部可能的二元序列总数高达 $2^{1000}$，但典型集的元素个数在指数尺度上仅约为 $2^{n H\left(X\right)} \approx 2^{469}$，占全空间的微不足道比例 $2^{-531}$，却几乎承载了全部概率质量。因此，若只对典型集内的序列按索引编排（至多需 $\lceil n\left(H\left(X\right) + \varepsilon\right) \rceil + 1$ 比特，并加 $1$ 比特前缀标志区分典型与非典型序列，非典型序列仍用原长 $n\log_2\left\lvert \mathcal{X} \right\rvert$ 比特编码），则期望每符号码长满足
-  
 
 $$
 \frac{1}{n}\mathbb{E}\left[\ell\left(X^n\right)\right] \leq \left(1 - \varepsilon\right)\left(H\left(X\right) + \varepsilon\right) + \varepsilon \log_2\left\lvert \mathcal{X} \right\rvert + \frac{2}{n},
@@ -111,11 +101,8 @@ $$ {numbered=false}
 
 ::: theorem {#thm-it-kraft title="克拉夫特–麦克米伦不等式（Kraft–McMillan Inequality）"}
 设字母表大小为 $m$，码字长度为正整数 $l_1, l_2, \dots, l_m$：
-  
 
 **(1)** 若存在码长为 $l_1, \dots, l_m$ 的 $D$ 进制唯一可译码（特别是前缀码），则必满足
-    
-      
 
 $$
 \sum_{i=1}^m D^{-l_i} \leq 1;
@@ -128,14 +115,12 @@ $$ {#eq-it-kraft}
 先证前缀码的充要性。将 $D$ 进制编码对应于高度为 $l_{\max} = \max_i l_i$ 的满 $D$ 叉树：第 $l$ 层的节点对应长度为 $l$ 的码字。若某个长度为 $l_i$ 的节点被选为码字，由前缀条件其子树中全部 $D^{l_{\max} - l_i}$ 个底层叶节点都不能再被其他码字占用；各码字占用的底层叶节点集合互不相交，且总叶节点数为 $D^{l_{\max}}$，故 $\sum_{i=1}^m D^{l_{\max} - l_i} \leq D^{l_{\max}}$，两端同除以 $D^{l_{\max}}$ 即得@ref(eq-it-kraft)。反之，将满足@ref(eq-it-kraft)的码长按升序 $l_1 \leq l_2 \leq \cdots \leq l_m$ 排列，贪心地从左至右依次在第 $l_i$ 层选取尚未被禁用子树覆盖的第一个节点即可构造出合法前缀码（因在选取第 $j$ 个节点前，已占用的深度 $l_j$ 节点比例为 $\sum_{i=1}^{j - 1} D^{l_j - l_i} < D^{l_j}$，必存在可用节点）。
 
   再证唯一可译码的必要性（麦克米伦定理）。对任意正整数 $k$，展开 $k$ 次幂：
-  
 
 $$
 \left(\sum_{i=1}^m D^{-l_i}\right)^k = \sum_{i_1, \dots, i_k} D^{-\left(l_{i_1} + \cdots + l_{i_k}\right)} = \sum_{l = k}^{k l_{\max}} N\left(l\right) D^{-l},
 $$ {numbered=false}
 
   其中 $N\left(l\right)$ 表示长度为 $l$ 的 $k$ 符号拼接码字总数。由唯一可译性，所有拼接码字互不相同，故 $N\left(l\right) \leq D^l$，于是
-  
 
 $$
 \left(\sum_{i=1}^m D^{-l_i}\right)^k \leq \sum_{l = k}^{k l_{\max}} D^l D^{-l} \leq k l_{\max}.
@@ -150,15 +135,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-it-source-coding title="香农信源编码定理（无损变长编码界）"}
 设离散随机变量 $X$ 的概率分布为 $p_1, \dots, p_m$。任何 $D$ 进制唯一可译码的平均码长 $L$ 均满足下界
-  
 
 $$
 L \geq H_D\left(X\right) \coloneqq -\sum_{i=1}^m p_i \log_D p_i,
 $$ {#eq-it-shannon-lower}
 
   等号成立当且仅当对一切 $i$ 有 $p_i = D^{-l_i}$。另一方面，最优 $D$ 进制前缀码的平均码长 $L^*$ 满足
-  
-    
 
 $$
 H_D\left(X\right) \leq L^* < H_D\left(X\right) + 1.
@@ -167,7 +149,6 @@ $$ {#eq-it-shannon-bounds}
 
 ::: proof
 对任意唯一可译码，记 $c \coloneqq \sum_{i=1}^m D^{-l_i} \leq 1$，并构造辅助概率分布 $q_i \coloneqq D^{-l_i} / c$。由吉布斯不等式 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$（以 $D$ 为底），有
-  
 
 $$
 L - H_D\left(X\right) = \sum_{i=1}^m p_i \log_D\frac{p_i}{D^{-l_i}} = \sum_{i=1}^m p_i \log_D\frac{p_i}{q_i} + \log_D\frac{1}{c} = D_{\mathrm{KL}}\left(P \,\|\, Q\right) + \log_D\frac{1}{c} \geq 0,
@@ -204,7 +185,6 @@ $$ {#eq-it-wrong-code-cost}
 
 ::: example {#exa-it-huffman-dyadic title="霍夫曼编码的精确达熵情形"}
 考虑四符号信源 $\left\{A, B, C, D\right\}$，概率分别为 $0.5, 0.25, 0.125, 0.125$。按霍夫曼算法先合并 $C, D$（得 $0.25$），再与 $B$ 合并（得 $0.5$），最后与 $A$ 合并，得到码字：$A \mapsto 0$（长 $1$）、$B \mapsto 10$（长 $2$）、$C \mapsto 110$（长 $3$）、$D \mapsto 111$（长 $3$）。平均码长为
-  
 
 $$
 L = 0.5\left(1\right) + 0.25\left(2\right) + 0.125\left(3\right) + 0.125\left(3\right) = 1.75\text{ bit}.

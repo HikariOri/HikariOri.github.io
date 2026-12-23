@@ -34,7 +34,6 @@ title: "浮点算术、误差分析与数值稳定性"
 
 ::: definition {#def-na-fp-system title="浮点数系统"}
 设基数 $\beta \in \NN$（$\beta \geq 2$，现代计算机普遍取 $\beta = 2$），有效数位宽 $t \in \NN$，指数范围满足 $e_{\min} \leq e \leq e_{\max}$。规范化浮点数的标准形式定义为
-  
 
 $$
 x = \left(-1\right)^s \cdot m \cdot \beta^e,
@@ -63,14 +62,12 @@ $$ {#eq-na-fp-form}
 
 ::: definition {#def-na-mach-eps title="机器精度与单位舍入误差"}
 在 IEEE 754 二进制规范化浮点系统中，机器精度（Machine Epsilon）$\varepsilon_{\mathrm{mach}}$ 定义为数字 $1$ 与其严格大于 $1$ 的最小相邻浮点数之间的间距，即
-  
 
 $$
 \varepsilon_{\mathrm{mach}} = 2^{1-t},
 $$ {numbered=false}
 
   其中 $t$ 为包含隐藏位在内的二进制有效位数。在默认“舍入到最近偶数”（Round-to-Nearest-Even）规则下，单位舍入误差（Unit Roundoff）定义为
-  
 
 $$
 u \coloneqq \frac{\varepsilon_{\mathrm{mach}}}{2} = 2^{-t}.
@@ -80,8 +77,6 @@ $$ {#eq-na-unit-roundoff}
 具体而言，对于单精度 Float32（$t = 24$），有 $\varepsilon_{\mathrm{mach}} = 2^{-23} \approx 1.192093 \times 10^{-7}$，$u = 2^{-24} \approx 5.96 \times 10^{-8}$；对于双精度 Float64（$t = 53$），有 $\varepsilon_{\mathrm{mach}} = 2^{-52} \approx 2.220446 \times 10^{-16}$，$u = 2^{-53} \approx 1.11 \times 10^{-16}$。应当区分机器精度与最小正浮点数：前者刻画 $1$ 附近的相对间距，后者则由指数下界 $e_{\min}$ 及次正规数（Subnormal Number）决定（Float64 最小正规范化数约为 $2.225 \times 10^{-308}$）。
 
 在精确运算结果落入规范化浮点数范围、既不上溢也不下溢的条件下，IEEE 754 标准保证四则基本运算 $\circ \in \left\{+, -, \times, /\right\}$ 与开方运算满足标准浮点误差模型（Fundamental Axiom of Floating-point Arithmetic）[@trefethen-bau]：
-
-  
 
 $$
 \operatorname{fl}\left(x \circ y\right) = \left(x \circ y\right)\left(1 + \delta\right), \qquad \left\lvert \delta \right\rvert \leq u,
@@ -117,7 +112,6 @@ $$ {#eq-na-mixed-tol}
 
 ::: lemma {#lem-na-gamma-n title="浮点乘积误差累积引理"}
 设 $\left\lvert \delta_k \right\rvert \leq u$（$k = 1, \dots, n$），且满足 $n u < 1$。记 $\prod_{k=1}^{n}\left(1 + \delta_k\right)^{\rho_k} = 1 + \theta_n$（其中 $\rho_k \in \left\{-1, 1\right\}$），则必有
-  
 
 $$
 \left\lvert \theta_n \right\rvert \leq \gamma_n \coloneqq \frac{n u}{1 - n u}.
@@ -126,7 +120,6 @@ $$ {#eq-na-gamma-n}
 
 ::: proof
 对 $n$ 施数学归纳法。当 $n = 1$ 且 $\rho_1 = 1$ 时，$\left\lvert \theta_1 \right\rvert = \left\lvert \delta_1 \right\rvert \leq u \leq \frac{u}{1 - u}$；当 $\rho_1 = -1$ 时，$\left\lvert \frac{1}{1+\delta_1} - 1 \right\rvert = \frac{\left\lvert \delta_1 \right\rvert}{\left\lvert 1+\delta_1 \right\rvert} \leq \frac{u}{1 - u}$。设对 $n - 1$ 成立，即 $\left\lvert \theta_{n-1} \right\rvert \leq \frac{\left(n-1\right)u}{1 - \left(n-1\right)u}$。若 $\rho_n = 1$，则
-  
 
 $$
 \left\lvert \theta_n \right\rvert = \left\lvert \theta_{n-1} + \delta_n + \theta_{n-1}\delta_n \right\rvert
@@ -135,7 +128,6 @@ $$
 $$ {numbered=false}
 
   若 $\rho_n = -1$，则
-  
 
 $$
 \left\lvert \theta_n \right\rvert = \left\lvert \frac{1 + \theta_{n-1}}{1 + \delta_n} - 1 \right\rvert
@@ -152,7 +144,6 @@ $$ {numbered=false}
 
 ::: example {#exa-na-cancellation title="根式差分与一元二次方程的数值稳定变形"}
 考虑计算函数 $f\left(x\right) = \sqrt{x + 1} - \sqrt{x}$ 在大自变量 $x > 0$ 处的函数值。当 $x = 10^{16}$ 时，在 Float64 下 $x + 1$ 舍入为 $x$，直接相减竟返回 $0$（相对误差高达 $100\%$）。通过分子有理化改写为数学上完全等价的形式
-  
 
 $$
 f\left(x\right) = \frac{1}{\sqrt{x + 1} + \sqrt{x}},
@@ -161,7 +152,6 @@ $$ {numbered=false}
   相减转化为同号相加，完全消除了有效数字损失。
 
   类似地，对于实系数一元二次方程 $a x^2 + b x + c = 0$（$a \neq 0$，$\Delta \coloneqq b^2 - 4ac \geq 0$），当 $b^2 \gg 4\left\lvert ac \right\rvert$ 时，标准求根公式 $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$ 在计算与 $-b$ 异号的那个较小根时会遭遇严重消去。稳健的数值算法是先计算避免异号相消的主根，再利用韦达定理求另一根：令
-  
 
 $$
 q \coloneqq -\frac{1}{2}\left(b + \operatorname{copysign}\left(\sqrt{b^2 - 4ac},\, b\right)\right),
@@ -175,8 +165,6 @@ $$ {#eq-na-stable-quad}
 除了消去误差外，当中间结果超过最大可表示浮点数时会发生上溢（Overflow，常返回 $\infty$ 或 `NaN`），小到低于最小正规范化数时会发生下溢（Underflow，进入次正规区甚至被截断为零）。例如在统计最大似然估计中，独立样本的联合似然 $L\left(\theta\right) = \prod_{i=1}^{n} p\left(x_i \mid \theta\right)$ 当样本量 $n$ 较大时极易下溢为零，因此工程实践一律在对数空间中计算对数似然 $\ell\left(\theta\right) = \sum_{i=1}^{n} \ln p\left(x_i \mid \theta\right)$。
 
 在机器学习、贝叶斯推断与统计物理中，频繁需要计算对数配分函数 $L = \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right)$ 及 Softmax 概率分布。当某些分量 $x_i$ 很大（例如 $x_i = 1000$）时，$\mathrm{e}^{x_i}$ 直接上溢；当所有分量均为大负数时，指数项全部下溢为零导致 $\ln 0$。令 $m \coloneqq \max_{1 \leq i \leq n} x_i$，借助平移不变性即可获得完全免疫上溢且抑制全下溢的 Log-Sum-Exp 技巧与稳定 Softmax 公式：
-
-  
 
 $$
 \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right) = m + \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i - m}\right), \qquad
@@ -206,22 +194,18 @@ $$ {#eq-na-lse}
 
 ::: definition {#def-na-cond title="标量函数与可逆矩阵的条件数"}
 **(1)** 设 $y = f\left(x\right)$ 在 $x \neq 0$ 处可微且 $f\left(x\right) \neq 0$，则问题 $f$ 在 $x$ 处的局部相对条件数定义为
-    
 
 $$
 \kappa_f\left(x\right) \coloneqq \lim_{\varepsilon \to 0^+} \sup_{\left\lvert \Delta x \right\rvert \leq \varepsilon \left\lvert x \right\rvert} \frac{\left\lvert f\left(x + \Delta x\right) - f\left(x\right) \right\rvert / \left\lvert f\left(x\right) \right\rvert}{\left\lvert \Delta x \right\rvert / \left\lvert x \right\rvert} = \left\lvert \frac{x f'\left(x\right)}{f\left(x\right)} \right\rvert.
 $$ {#eq-na-scalar-cond}
 
 **(2)** 对于给定诱导矩阵范数 $\left\lVert \cdot \right\rVert$ 与可逆方阵 $\mathbf{A} \in \CC^{n \times n}$，矩阵 $\mathbf{A}$ 的条件数定义为
-    
-      
 
 $$
 \kappa\left(\mathbf{A}\right) \coloneqq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{A}^{-1} \right\rVert, \qquad
         \kappa_2\left(\mathbf{A}\right) = \frac{\sigma_{\max}\left(\mathbf{A}\right)}{\sigma_{\min}\left(\mathbf{A}\right)},
 $$ {#eq-na-mat-cond}
 
-    
     其中 $\sigma_{\max}\left(\mathbf{A}\right)$ 与 $\sigma_{\min}\left(\mathbf{A}\right)$ 分别为 $\mathbf{A}$ 的最大与最小奇异值。若 $\mathbf{A}$ 奇异，约定 $\kappa\left(\mathbf{A}\right) = \infty$。
 :::
 
@@ -229,7 +213,6 @@ $$ {#eq-na-mat-cond}
 
 ::: theorem {#thm-na-rhs-pert title="线性方程组右端项扰动上界"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 非奇异，$\mathbf{b} \neq \mathbf{0}$，精确解为 $\mathbf{x} = \mathbf{A}^{-1}\mathbf{b}$。若右端项受扰动 $\Delta\mathbf{b}$ 变为 $\mathbf{b} + \Delta\mathbf{b}$，相应解记为 $\mathbf{x} + \Delta\mathbf{x}$，则对任意相容范数成立
-  
 
 $$
 \frac{\left\lVert \Delta\mathbf{x} \right\rVert}{\left\lVert \mathbf{x} \right\rVert} \leq \kappa\left(\mathbf{A}\right)\frac{\left\lVert \Delta\mathbf{b} \right\rVert}{\left\lVert \mathbf{b} \right\rVert}.
@@ -263,8 +246,6 @@ Wilkinson 创立的后向误差分析（Backward Error Analysis）是现代数�
 
 若算法对所有合法输入均产生与机器精度同阶的后向误差（$O\left(u\right)$），则称该算法是后向稳定的（Backward Stable）。对于线性系统 $\mathbf{A}\mathbf{x} = \mathbf{b}$，定义近似解 $\hat{\mathbf{x}}$ 的残差（Residual）$\mathbf{r} \coloneqq \mathbf{b} - \mathbf{A}\hat{\mathbf{x}}$，则 $\mathbf{A}\hat{\mathbf{x}} = \mathbf{b} - \mathbf{r}$ 表明 $\hat{\mathbf{x}}$ 恰为右端项扰动 $-\mathbf{r}$ 后的精确解。结合真实误差 $\mathbf{e} \coloneqq \mathbf{x} - \hat{\mathbf{x}} = \mathbf{A}^{-1}\mathbf{r}$ 与@ref(thm-na-rhs-pert)，即得数值分析的核心法则：
 
-  
-
 $$
 \text{前向误差} \lesssim \text{条件数} \times \text{后向误差}, \qquad
     \frac{\left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert}{\left\lVert \mathbf{x} \right\rVert} \leq \kappa\left(\mathbf{A}\right)\frac{\left\lVert \mathbf{b} - \mathbf{A}\hat{\mathbf{x}} \right\rVert}{\left\lVert \mathbf{b} \right\rVert}.
@@ -288,7 +269,6 @@ $$ {#eq-na-fwd-bwd}
 
 ::: definition {#def-na-conv-order title="收敛阶与渐近误差常数"}
 设 $e_k > 0$ 且 $\lim_{k \to \infty} e_k = 0$。若存在实数 $p \geq 1$ 与常数 $C > 0$，使得
-  
 
 $$
 \lim_{k \to \infty} \frac{e_{k+1}}{e_k^p} = C,

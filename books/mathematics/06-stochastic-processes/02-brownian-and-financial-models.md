@@ -15,7 +15,7 @@ title: "布朗运动与连续随机过程模型"
 
 ::: definition {#def-sp-brownian title="标准布朗运动"}
 定义在概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 上的实值随机过程 $\left\{W_t \mid t \geq 0\right\}$ 称为标准布朗运动（Standard Brownian Motion），若满足以下四条公理：
-  
+
 1. 初始为零：$W_0 = 0$（几乎必然）；
 2. 独立增量：对任意 $0 = t_0 < t_1 < \dots < t_n$，增量 $W_{t_1} - W_{t_0}, W_{t_2} - W_{t_1}, \dots, W_{t_n} - W_{t_{n - 1}}$ 相互独立；
 3. 正态平稳增量：对任意 $0 \leq s < t$，增量服从均值为 $0$、方差为 $t - s$ 的正态分布，即 $W_t - W_s \sim \mathcal{N}\left(0, t - s\right)$；
@@ -26,7 +26,6 @@ title: "布朗运动与连续随机过程模型"
 
 ::: proposition {#prop-sp-bm-cov title="布朗运动的协方差函数与高斯性"}
 设 $\left\{W_t \mid t \geq 0\right\}$ 为标准布朗运动，则它是一个零均值高斯过程，其自协方差函数为
-  
 
 $$
 \operatorname{Cov}\left(W_s, W_t\right) = \min\left(s, t\right), \qquad \forall s, t \geq 0.
@@ -39,7 +38,6 @@ $$ {#eq-sp-bm-cov}
 对任意有限递增时刻 $0 < t_1 < t_2 < \dots < t_n$，增量向量 $\Delta \mathbf{W} = \left(W_{t_1}, W_{t_2} - W_{t_1}, \dots, W_{t_n} - W_{t_{n - 1}}\right)^{\mathsf{T}}$ 的各分量相互独立且服从零均值正态分布，故 $\Delta \mathbf{W}$ 服从多元正态分布。由于向量 $\left(W_{t_1}, \dots, W_{t_n}\right)^{\mathsf{T}}$ 是 $\Delta \mathbf{W}$ 的线性变换（部分和矩阵作用），其必仍服从多元正态分布，从而 $W$ 为零均值高斯过程。
 
   不妨设 $0 \leq s \leq t$。将 $W_t$ 写为 $W_t = W_s + \left(W_t - W_s\right)$。由独立增量性知 $W_s = W_s - W_0$ 与 $W_t - W_s$ 相互独立且均值均为 $0$，于是
-  
 
 $$
 \operatorname{Cov}\left(W_s, W_t\right) = \mathbb{E}\left[W_s W_t\right] = \mathbb{E}\left[W_s^2\right] + \mathbb{E}\left[W_s\right]\,\mathbb{E}\left[W_t - W_s\right] = s + 0 = s = \min\left(s, t\right).
@@ -78,7 +76,6 @@ $$ {#eq-sp-bm-discrete}
 
 ::: definition {#def-sp-abm title="算术布朗运动（ABM）"}
 设常数 $\mu \in \RR$ 为漂移率（Drift），$\sigma > 0$ 为扩散系数（Diffusion Coefficient），初始值 $X_0 \in \RR$。过程
-  
 
 $$
 X_t = X_0 + \mu t + \sigma W_t
@@ -93,15 +90,12 @@ $$ {#eq-sp-abm}
 
 ::: definition {#def-sp-gbm title="几何布朗运动（GBM）"}
 设常数 $\mu \in \RR$，$\sigma > 0$，初值 $S_0 > 0$。满足乘性随机微分方程
-  
 
 $$
 \mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t
 $$ {#eq-sp-gbm-sde}
 
   的随机过程 $\left\{S_t \mid t \geq 0\right\}$ 称为几何布朗运动（Geometric Brownian Motion）。应用@ref(ch-sp-ito-calculus)的 Itô 公式（参见@ref(ex-sp-ito-gbm)），可得其唯一显式解析解：
-  
-    
 
 $$
 S_t = S_0 \exp\left[\left(\mu - \frac{1}{2}\sigma^2\right) t + \sigma W_t\right].
@@ -112,12 +106,10 @@ $$ {#eq-sp-gbm-sol}
 
 ::: proposition {#prop-sp-gbm-moments title="GBM 的矩、中位数与波动率拖累效应"}
 设 $S_t$ 由 @ref(eq-sp-gbm-sol)给出（$S_0 > 0$）。则对任意 $t > 0$：
-  
 
 **(1)** 对数收益率服从正态分布 $\ln\left(S_t / S_0\right) \sim \mathcal{N}\left(\left(\mu - \tfrac{1}{2}\sigma^2\right) t,\, \sigma^2 t\right)$，从而 $S_t$ 服从对数正态分布；
 
 **(2)** $S_t$ 的期望、中位数与方差分别为
-    
 
 $$
 \mathbb{E}\left[S_t\right]  = S_0 \mathrm{e}^{\mu t}, \qquad \operatorname{Median}\left(S_t\right) = S_0 \mathrm{e}^{\left(\mu - \frac{1}{2}\sigma^2\right) t},
@@ -128,7 +120,6 @@ $$
 $$ {#eq-sp-gbm-var}
 
 **(3)** 沿几乎每条样本路径，长期年化对数增长率满足
-    
 
 $$
 \lim_{t \to +\infty} \frac{1}{t}\ln\frac{S_t}{S_0} = \mu - \frac{1}{2}\sigma^2 \quad \text{a.s.}
@@ -137,7 +128,6 @@ $$ {#eq-sp-gbm-drag}
 
 ::: proof
 由 $W_t \sim \mathcal{N}\left(0, t\right)$ 知正态随机变量的矩母函数满足 $\mathbb{E}\left[\mathrm{e}^{c W_t}\right] = \mathrm{e}^{c^2 t / 2}$（对任意 $c \in \RR$）。分别取 $c = \sigma$ 与 $c = 2\sigma$，计算一阶与二阶矩：
-  
 
 $$
 \begin{aligned}
@@ -165,14 +155,12 @@ $$ {numbered=false}
 
 ::: definition {#def-sp-ou title="Ornstein–Uhlenbeck（OU）过程"}
 设常数 $\kappa > 0$，$\theta \in \RR$，$\sigma > 0$。满足线性加性噪声随机微分方程
-  
 
 $$
 \mathrm{d}X_t = \kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t
 $$ {#eq-sp-ou-sde}
 
   的随机过程称为 Ornstein–Uhlenbeck（OU）过程。由积分因子法（详见@ref(ch-sp-sde-pde)@ref(prop-sp-ou-sol)）可得其显式解：
-  
 
 $$
 X_t = \theta + \left(X_0 - \theta\right) \mathrm{e}^{-\kappa t} + \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)} \dif W_s.
@@ -183,7 +171,6 @@ OU 过程是唯一同时具备高斯性、马尔可夫性与平稳不变分布�
 
 ::: proposition {#prop-sp-ou-props title="OU 过程的分布、平稳性与半衰期"}
 给定确定初值 $X_0 \in \RR$，OU 过程 @ref(eq-sp-ou-sol)在时刻 $t \geq 0$ 服从正态分布，其均值、方差与任意两时刻 $0 \leq s \leq t$ 的自协方差分别为
-  
 
 $$
 \mathbb{E}\left[X_t\right]  = \theta + \left(X_0 - \theta\right) \mathrm{e}^{-\kappa t},
@@ -202,14 +189,12 @@ $$ {#eq-sp-ou-cov}
 
 ::: proof
 在 @ref(eq-sp-ou-sol)中，随机积分 $I_t = \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)} \dif W_s$ 的被积函数为确定性平方可积函数，故 $I_t$ 服从零均值正态分布（详见@ref(ch-sp-ito-calculus)）。立即得到 $\mathbb{E}\left[X_t\right] = \theta + \left(X_0 - \theta\right)\mathrm{e}^{-\kappa t}$。由 Itô 等距（@ref(thm-sp-ito-integral)）计算方差：
-  
 
 $$
 \operatorname{Var}\left(X_t\right) = \mathbb{E}\left[I_t^2\right] = \sigma^2 \int_0^t \mathrm{e}^{-2\kappa\left(t - s\right)} \dif s = \frac{\sigma^2}{2\kappa}\left(1 - \mathrm{e}^{-2\kappa t}\right).
 $$ {numbered=false}
 
   对 $0 \leq s \leq t$，利用解的流性质 $X_t - \theta = \left(X_s - \theta\right) \mathrm{e}^{-\kappa\left(t - s\right)} + \sigma \int_s^t \mathrm{e}^{-\kappa\left(t - u\right)} \dif W_u$，注意到右端第二项仅依赖区间 $\left[s, t\right]$ 上的布朗增量，与 $X_s$ 相互独立且零均值，从而
-  
 
 $$
 \operatorname{Cov}\left(X_s, X_t\right) = \mathrm{e}^{-\kappa\left(t - s\right)} \operatorname{Var}\left(X_s\right) = \frac{\sigma^2}{2\kappa} \mathrm{e}^{-\kappa\left(t - s\right)}\left(1 - \mathrm{e}^{-2\kappa s}\right).
@@ -232,14 +217,12 @@ OU 过程在物理上对应过阻尼简谐势中的布朗粒子，在金融中�
 
 ::: definition {#def-sp-cir title="Cox–Ingersoll–Ross（CIR）过程"}
 设常数 $\kappa, \theta, \sigma > 0$ 且初值 $X_0 \geq 0$。满足平方根随机微分方程
-  
 
 $$
 \mathrm{d}X_t = \kappa\left(\theta - X_t\right)\dif t + \sigma \sqrt{X_t}\dif W_t
 $$ {#eq-sp-cir-sde}
 
   的非负过程称为 Cox–Ingersoll–Ross（CIR）过程。当 $X_0 > 0$ 且参数满足 Feller 条件
-  
 
 $$
 2\kappa\theta \geq \sigma^2
@@ -266,7 +249,6 @@ $$ {numbered=false}
 
 ::: example {#ex-sp-merton-jd title="Merton 跳跃扩散模型"}
 Merton 将对数正态跳跃引入几何布朗运动，提出资产价格动力学
-  
 
 $$
 \frac{\mathrm{d}S_t}{S_{t-}} = \left(\mu - \lambda k\right)\dif t + \sigma \dif W_t + \left(Y - 1\right)\dif N_t,
@@ -281,7 +263,7 @@ $$ {#eq-sp-merton-jd}
 
 ::: definition {#def-sp-levy title="Lévy 过程"}
 实值随机过程 $\left\{X_t \mid t \geq 0\right\}$ 称为 Lévy 过程（Lévy Process），若满足：
-  
+
 1. $X_0 = 0$（几乎必然）；
 2. 具有独立增量与平稳增量；
 3. 随机连续（Stochastically Continuous）：对任意 $\varepsilon > 0$ 与 $t \geq 0$，均有 $\lim_{s \to t} \mathbb{P}\left(\left\lvert X_t - X_s \right\rvert > \varepsilon\right) = 0$。
@@ -293,7 +275,6 @@ $$ {#eq-sp-merton-jd}
 
 ::: theorem {#thm-sp-levy-khintchine title="Lévy–Khintchine 公式"}
 设 $\left\{X_t \mid t \geq 0\right\}$ 为实值 Lévy 过程，则对任意 $t \geq 0$ 与 $u \in \RR$，其特征函数具有指数形式 $\mathbb{E}\left[\mathrm{e}^{\mathrm{i} u X_t}\right] = \mathrm{e}^{t \psi\left(u\right)}$，其中特征指数为
-  
 
 $$
 \psi\left(u\right) = \mathrm{i} b u - \frac{1}{2}\sigma^2 u^2 + \int_{\RR \setminus \left\{0\right\}} \left(\mathrm{e}^{\mathrm{i} u x} - 1 - \mathrm{i} u x \mathbf{1}_{\left\{\left\lvert x \right\rvert \leq 1\right\}}\right) \nu\left(\mathrm{d}x\right).
@@ -310,14 +291,12 @@ $$ {#eq-sp-levy-khintchine}
 
 ::: definition {#def-sp-hawkes title="Hawkes 自激点过程"}
 设计数过程 $N_t$ 的事件发生时刻序列为 $0 < t_1 < t_2 < \dots$。若其关于自然滤过的条件强度函数（Conditional Intensity）满足
-  
 
 $$
 \lambda\left(t\right) = \mu + \sum_{t_i < t} \phi\left(t - t_i\right),
 $$ {#eq-sp-hawkes}
 
   其中 $\mu > 0$ 为外生基础强度，非负可积函数 $\phi \colon \left(0, +\infty\right) \to \left[0, +\infty\right)$ 为激发核（Excitation Kernel），则称 $N_t$ 为线性 Hawkes 过程（Self-exciting Point Process）。最常用的指数衰减核为 $\phi\left(t\right) = \alpha \mathrm{e}^{-\beta t}$（$\alpha \geq 0, \beta > 0$），对应
-  
 
 $$
 \lambda\left(t\right) = \mu + \sum_{t_i < t} \alpha \mathrm{e}^{-\beta\left(t - t_i\right)}.
@@ -352,7 +331,6 @@ $$ {#eq-sp-fbm-cov}
 
 ::: proposition {#prop-sp-brownian-bridge title="布朗桥的协方差结构与独立性"}
 设 $W_t$ 为 $\left[0, T\right]$ 上的标准布朗运动，定义布朗桥 $B_t = W_t - \frac{t}{T} W_T$（$0 \leq t \leq T$）。则 $B_0 = B_T = 0$，$B_t$ 为零均值连续高斯过程，对任意 $0 \leq s, t \leq T$ 有
-  
 
 $$
 \operatorname{Cov}\left(B_s, B_t\right) = \min\left(s, t\right) - \frac{s t}{T},
@@ -363,14 +341,12 @@ $$ {#eq-sp-bb-cov}
 
 ::: proof
 显然 $B_0 = W_0 = 0$，$B_T = W_T - W_T = 0$，且 $\mathbb{E}\left[B_t\right] = 0$。利用 $\mathbb{E}\left[W_s W_t\right] = \min\left(s, t\right)$ 展开协方差：
-  
 
 $$
 \mathbb{E}\left[B_s B_t\right] = \mathbb{E}\left[W_s W_t\right] - \frac{t}{T}\mathbb{E}\left[W_s W_T\right] - \frac{s}{T}\mathbb{E}\left[W_T W_t\right] + \frac{s t}{T^2}\mathbb{E}\left[W_T^2\right] = \min\left(s, t\right) - \frac{s t}{T} - \frac{s t}{T} + \frac{s t}{T} = \min\left(s, t\right) - \frac{s t}{T}.
 $$ {numbered=false}
 
   进一步，对任意 $t \in \left[0, T\right]$ 计算 $B_t$ 与 $W_T$ 的协方差：
-  
 
 $$
 \operatorname{Cov}\left(B_t, W_T\right) = \mathbb{E}\left[W_t W_T\right] - \frac{t}{T}\mathbb{E}\left[W_T^2\right] = t - \frac{t}{T}\cdot T = 0.

@@ -47,13 +47,13 @@ $$
 ![单位立体角示意](assets/img-002.png)
 
 $$
-\begin{align*}
+\begin{aligned}
 \mathrm{d}A &= \left(r \mathrm{d} \theta \right)\left(r \sin
 {\theta}\mathrm{d}\phi\right) \\
 &=r^2 \sin {\theta} \mathrm{d} \theta \mathrm{d} \phi \\
 \mathrm{d}\omega &= \frac{\mathrm{d} A}{r^2} = \sin \theta
 \mathrm{d} \theta \mathrm{d}\phi
-\end{align*}
+\end{aligned}
 $$
 
 这里的 $\mathrm{d}A$ 是半径为 $r$ 的球面上的面微分。该面积垂直于所考察的方向。
@@ -98,11 +98,11 @@ $$
 如果对 $\mathrm{d}\Omega$ 积分：
 
 $$
-\begin{align*}
+\begin{aligned}
 \Phi & = \int_{S^2} \mathrm{d} \Phi \\
-& = \int_{S^2} I \mathrm{~d} \omega \\
+& = \int_{S^2} I \mathrm{d} \omega \\
 & =4 \pi I \\
-\end{align*}
+\end{aligned}
 $$
 
 也就是说：
@@ -127,10 +127,10 @@ Lambert’s 余弦定理可以使用 Irradiance 来解释。
 假设光线以 Radiant Flux $\Phi$ 均匀向外均匀发出，一个球面上的 Irradiance 和这个球的半径成平方反比。假设在半径为 1 的球面上的 Irradiance 为 $E$，则在半径为 $r$ 的球面上的 Irradiance 为：
 
 $$
-\begin{align*}
+\begin{aligned}
 E' &= \frac{\Phi}{4 \pi r^2} \\
 &= \frac{E} {r^2} \\
-\end{align*}
+\end{aligned}
 $$
 
 ### Radiance
@@ -167,10 +167,10 @@ $$
 对于来自各个方向的入射辐射，有：
 
 $$
-\begin{align*}
+\begin{aligned}
 E\left( \mathbf{p} \right) &=\int_{H^2} L_i\left( \omega_i \right) \cos\theta \mathrm{d} \omega_i  \\ 
 &=\int_{H^2} L_i\left( \omega_i \right) \max\left\{ 0, \mathbf{n} \cdot \omega_i \right\} \mathrm{d} \omega_i 
-\end{align*}
+\end{aligned}
 $$
 
 ![对 L 在半球上的积分](assets/img-004.png)

@@ -23,8 +23,6 @@ $$ {numbered=false}
 
 从矩阵代数视角看，带部分选主元的高斯消元等价于构造置换矩阵 $\mathbf{P}$、单位下三角矩阵 $\mathbf{L}$（主对角元全为 $1$）与上三角矩阵 $\mathbf{U}$，满足 LU 分解：
 
-  
-
 $$
 \mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}.
 $$ {#eq-na-lu}
@@ -32,8 +30,6 @@ $$ {#eq-na-lu}
 一旦完成分解，求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 只需执行两次 $O\left(n^2\right)$ 的三角代换：先前代求解 $\mathbf{L}\mathbf{y} = \mathbf{P}\mathbf{b}$，再回代求解 $\mathbf{U}\mathbf{x} = \mathbf{y}$。当系数矩阵 $\mathbf{A}$ 固定而右端项 $\mathbf{b}$ 多次变化时，只需执行一次 $O\left(n^3\right)$ 的分解并反复复用。在数值编程中，应当严禁为了求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 而显式计算逆矩阵 $\mathbf{A}^{-1}$ 再左乘 $\mathbf{b}$——显式求逆不仅计算量更大（约 $2n^3$ 次浮点运算），且会带来更差的后向误差界。
 
 当系数矩阵具有特殊结构时，应当优先利用结构以成倍降低复杂度并提升稳定性。对于实对称正定（SPD）矩阵 $\mathbf{A} = \mathbf{A}^{\mathsf{T}} \succ \mathbf{0}$，存在唯一主对角元全为正的下三角矩阵 $\mathbf{L}$ 给出 Cholesky 分解（复埃尔米特正定情形为 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathrm{H}}$）：
-
-  
 
 $$
 \mathbf{A} = \mathbf{L}\mathbf{L}^{\mathsf{T}}.
@@ -64,8 +60,6 @@ $$ {#eq-na-qr}
 
 更为一般且数值上最可靠的矩阵分解工具是奇异值分解（Singular Value Decomposition，SVD）：任意实矩阵 $\mathbf{A} \in \RR^{m \times n}$（复矩阵将转置换为共轭转置）均可分解为
 
-  
-
 $$
 \mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}, \qquad
     \mathbf{U}^{\mathsf{T}}\mathbf{U} = \mathbf{I}, \qquad
@@ -76,7 +70,6 @@ $$ {#eq-na-svd}
 
 ::: theorem {#thm-na-eym title="Eckart–Young–Mirsky 最佳低秩逼近定理"}
 设 $\mathbf{A} = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}} \in \RR^{m \times n}$ 为奇异值分解（$r = \rank\left(\mathbf{A}\right)$）。对任意 $1 \leq k < r$，定义截断矩阵 $\mathbf{A}_k \coloneqq \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，则对一切秩不超过 $k$ 的矩阵 $\mathbf{B} \in \RR^{m \times n}$，在谱范数与 Frobenius 范数下均成立
-  
 
 $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}, \qquad
@@ -112,7 +105,6 @@ $$ {#eq-na-eym}
 **(2)** Gauss–Seidel 迭代法：在更新第 $i$ 个分量时即时利用本轮已算出的 $x_1^{\left(k+1\right)}, \dots, x_{i-1}^{\left(k+1\right)}$，矩阵形式为 $\mathbf{x}^{\left(k+1\right)} = \left(\mathbf{D} + \mathbf{L}\right)^{-1}\bigl(\mathbf{b} - \mathbf{U}\mathbf{x}^{\left(k\right)}\bigr)$，在许多椭圆离散问题上收敛速度约为 Jacobi 的两倍。
 
 **(3)** 逐次超松弛法（Successive Over-Relaxation，SOR）：引入松弛因子 $\omega \in \RR$ 对 Gauss–Seidel 增量加权外推：
-  
 
 $$
 \left(\mathbf{D} + \omega\mathbf{L}\right)\mathbf{x}^{\left(k+1\right)} = \omega\mathbf{b} + \bigl[\left(1 - \omega\right)\mathbf{D} - \omega\mathbf{U}\bigr]\mathbf{x}^{\left(k\right)}.
@@ -124,14 +116,11 @@ $$ {#eq-na-sor}
 
 ::: theorem {#thm-na-spectral-conv title="线性定常迭代的谱半径收敛定理"}
 线性迭代 $\mathbf{x}^{\left(k+1\right)} = \mathbf{B}\mathbf{x}^{\left(k\right)} + \mathbf{c}$ 对任意初值 $\mathbf{x}^{\left(0\right)}$ 均收敛于唯一不动点 $\mathbf{x}^*$，当且仅当迭代矩阵 $\mathbf{B}$ 的谱半径严格小于 $1$：
-  
-    
 
 $$
 \rho\left(\mathbf{B}\right) \coloneqq \max_{i} \left\lvert \lambda_i\left(\mathbf{B}\right) \right\rvert < 1.
 $$ {#eq-na-rho-lt-1}
 
-  
   充分条件之一是存在某种诱导矩阵范数使得 $\left\lVert \mathbf{B} \right\rVert < 1$（例如 $\mathbf{A}$ 严格行对角占优时 Jacobi 与 Gauss–Seidel 必收敛）。
 :::
 
@@ -149,8 +138,6 @@ $$ {numbered=false}
 
 最速下降法（负梯度方向）在等高线狭长的病态椭圆谷中会产生剧烈之字形振荡；共轭梯度法（Conjugate Gradient，CG）则构造一组两两关于 $\mathbf{A}$ 共轭的搜索方向 $\mathbf{p}_i^{\mathsf{T}}\mathbf{A}\mathbf{p}_j = 0$（$i \neq j$），使每步一维精确线搜索在已张成的整个子空间上同时达到全局最优。从任意初值 $\mathbf{x}_0$ 出发，设 $\mathbf{r}_0 = \mathbf{b} - \mathbf{A}\mathbf{x}_0$、$\mathbf{p}_0 = \mathbf{r}_0$，第 $k$ 步（$k = 0, 1, \dots$）的核心更新为
 
-  
-
 $$
 \begin{aligned}
       \alpha_k &= \frac{\mathbf{r}_k^{\mathsf{T}}\mathbf{r}_k}{\mathbf{p}_k^{\mathsf{T}}\mathbf{A}\mathbf{p}_k}, &
@@ -163,7 +150,6 @@ $$ {#eq-na-cg-alg}
 
 ::: theorem {#thm-na-cg-conv title="共轭梯度法的正交性、有限步终止与收敛上界"}
 设 $\mathbf{A} \in \RR^{n \times n}$ 对称正定。在精确算术下，只要算法尚未终止（$\mathbf{r}_k \neq \mathbf{0}$），由@ref(eq-na-cg-alg)生成的残差与搜索方向满足两两正交性 $\mathbf{r}_i^{\mathsf{T}}\mathbf{r}_j = 0$（$i \neq j$）与 $\mathbf{A}$-共轭性 $\mathbf{p}_i^{\mathsf{T}}\mathbf{A}\mathbf{p}_j = 0$（$i \neq j$），且至多经过 $n$ 步必得精确解 $\mathbf{x}^*$。此外，记能量范数 $\left\lVert \mathbf{e} \right\rVert_{\mathbf{A}} \coloneqq \sqrt{\mathbf{e}^{\mathsf{T}}\mathbf{A}\mathbf{e}}$，第 $k$ 步近似解在仿射 Krylov 子空间 $\mathbf{x}_0 + \mathcal{K}_k\left(\mathbf{A}, \mathbf{r}_0\right)$ 内极小化 $\left\lVert \mathbf{x} - \mathbf{x}^* \right\rVert_{\mathbf{A}}$，并满足切比雪夫多项式误差界
-  
 
 $$
 \left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert_{\mathbf{A}} \leq 2\left(\frac{\sqrt{\kappa_2\left(\mathbf{A}\right)} - 1}{\sqrt{\kappa_2\left(\mathbf{A}\right)} + 1}\right)^k \left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_{\mathbf{A}}.
@@ -203,8 +189,6 @@ $$ {numbered=false}
 
 并借助瑞利商（Rayleigh Quotient）实时估计特征值：
 
-  
-
 $$
 \lambda_k = \frac{\mathbf{x}_k^{\mathrm{H}}\mathbf{A}\mathbf{x}_k}{\mathbf{x}_k^{\mathrm{H}}\mathbf{x}_k}.
 $$ {#eq-na-rayleigh}
@@ -222,8 +206,6 @@ $$ {numbered=false}
 ### QR 特征值算法与大规模稀疏特征值求解
 
 欲同时求取稠密中小规模矩阵的全部特征值与 Schur 形式，标准算法是 Francis 与 Kublanovskaya 发展的 QR 算法（QR Algorithm）。其基本迭代从 $\mathbf{A}_0 = \mathbf{A}$ 开始，交替执行 QR 分解与逆序相乘：
-
-  
 
 $$
 \mathbf{A}_k = \mathbf{Q}_k \mathbf{R}_k, \qquad \mathbf{A}_{k+1} = \mathbf{R}_k \mathbf{Q}_k.

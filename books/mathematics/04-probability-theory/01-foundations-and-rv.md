@@ -42,14 +42,12 @@ title: "概率论基础、随机变量与联合分布"
 
 ::: definition {#def-prob-kolmogorov title="柯尔莫哥洛夫公理（Kolmogorov Axioms）"}
 设 $\left(\Omega, \mathcal{F}\right)$ 为可测空间。集函数 $\PP \colon \mathcal{F} \to \left[0, 1\right]$ 称为概率测度（Probability Measure），若它满足以下三条公理：
-  
 
 **(1)** 非负性：对任意事件 $A \in \mathcal{F}$，均有 $\mathbb{P}\left(A\right) \geq 0$；
 
 **(2)** 归一性：必然事件的概率为 $\mathbb{P}\left(\Omega\right) = 1$；
 
 **(3)** 可列可加性（Countable Additivity）：对任意两两互斥的事件序列 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}$（即对所有 $i \neq j$ 有 $A_i \cap A_j = \emptyset$），均有
-    
 
 $$
 \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
@@ -62,7 +60,6 @@ $$ {#eq-prob-countable-additivity}
 
 ::: proposition {#prop-prob-basic-rules title="概率测度的基本运算性质"}
 设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$A, B, A_1, A_2, \dots \in \mathcal{F}$，则下列性质成立：
-  
 
 **(1)** 不可能事件概率为零：$\mathbb{P}\left(\emptyset\right) = 0$；
 
@@ -73,7 +70,6 @@ $$ {#eq-prob-countable-additivity}
 **(4)** 单调性与差集公式：若 $A \subseteq B$，则 $\mathbb{P}\left(B \setminus A\right) = \mathbb{P}\left(B\right) - \mathbb{P}\left(A\right)$ 且 $\mathbb{P}\left(A\right) \leq \mathbb{P}\left(B\right)$；
 
 **(5)** 容斥公式与次可加性：
-    
 
 $$
 \mathbb{P}\left(A \cup B\right) = \mathbb{P}\left(A\right) + \mathbb{P}\left(B\right) - \mathbb{P}\left(A \cap B\right), \qquad \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) \leq \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
@@ -86,21 +82,18 @@ $$ {#eq-prob-basic-rules}
   对两两互斥的有限事件 $A_1, \dots, A_n$，令 $A_k = \emptyset$（$k > n$），由可列可加性与 $\mathbb{P}\left(\emptyset\right) = 0$ 即得有限可加性。由于 $A$ 与 $A^c$ 互斥且 $A \cup A^c = \Omega$，由归一性与有限可加性有 $\mathbb{P}\left(A\right) + \mathbb{P}\left(A^c\right) = \mathbb{P}\left(\Omega\right) = 1$，结合非负性立得 $\mathbb{P}\left(A\right) \leq 1$。若 $A \subseteq B$，则 $B = A \cup \left(B \setminus A\right)$ 为不交并，故 $\mathbb{P}\left(B\right) = \mathbb{P}\left(A\right) + \mathbb{P}\left(B \setminus A\right) \geq \mathbb{P}\left(A\right)$。
 
   对任意 $A, B \in \mathcal{F}$，分解 $A \cup B = A \cup \left(B \setminus \left(A \cap B\right)\right)$ 为不交并，结合 $A \cap B \subseteq B$ 得
-  
 
 $$
 \mathbb{P}\left(A \cup B\right) = \mathbb{P}\left(A\right) + \mathbb{P}\left(B \setminus \left(A \cap B\right)\right) = \mathbb{P}\left(A\right) + \mathbb{P}\left(B\right) - \mathbb{P}\left(A \cap B\right).
 $$ {numbered=false}
 
   更一般地，类似第一部分容斥原理（@ref(thm-sets-inclusion-exclusion)），任意有限个事件之并的概率满足
-  
 
 $$
 \mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert + 1} \mathbb{P}\left(\bigcap_{j \in J} A_j\right).
 $$ {numbered=false}
 
   最后，对任意可列事件序列 $\left\{A_n\right\}_{n=1}^\infty$，构造两两互斥化序列 $D_1 = A_1$，$D_n = A_n \setminus \bigcup_{k=1}^{n-1} A_k$（$n \geq 2$）。显然 $\bigcup_{n=1}^\infty D_n = \bigcup_{n=1}^\infty A_n$ 且 $D_n \subseteq A_n$，由可列可加性与单调性即得可列次可加性（Boole 不等式）：
-  
 
 $$
 \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) \leq \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
@@ -111,17 +104,14 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-continuity title="概率测度的连续性"}
 设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}$ 为事件序列。
-  
 
 **(1)** 下连续性（递增序列）：若 $A_1 \subseteq A_2 \subseteq \cdots$（记作 $A_n \uparrow A$，其中 $A = \bigcup_{n=1}^\infty A_n$），则
-    
 
 $$
 \lim_{n \to \infty} \mathbb{P}\left(A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right).
 $$ {#eq-prob-cont-up}
 
 **(2)** 上连续性（递减序列）：若 $A_1 \supseteq A_2 \supseteq \cdots$（记作 $A_n \downarrow A$，其中 $A = \bigcap_{n=1}^\infty A_n$），则
-    
 
 $$
 \lim_{n \to \infty} \mathbb{P}\left(A_n\right) = \mathbb{P}\left(\bigcap_{n=1}^\infty A_n\right).
@@ -130,14 +120,12 @@ $$ {#eq-prob-cont-down}
 
 ::: proof
 先证下连续性。令 $D_1 = A_1$，并对 $n \geq 2$ 令 $D_n = A_n \setminus A_{n-1}$。由于 $\left\{A_n\right\}$ 单调递增，集族 $\left\{D_n\right\}_{n=1}^\infty$ 两两互斥，且对任意 $N \geq 1$ 有 $A_N = \bigcup_{n=1}^N D_n$，同时 $\bigcup_{n=1}^\infty A_n = \bigcup_{n=1}^\infty D_n$。依次应用可列可加性与有限可加性，得
-  
 
 $$
 \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) = \lim_{N \to \infty} \sum_{n=1}^N \mathbb{P}\left(D_n\right) = \lim_{N \to \infty} \mathbb{P}\left(\bigcup_{n=1}^N D_n\right) = \lim_{N \to \infty} \mathbb{P}\left(A_N\right).
 $$ {numbered=false}
 
   再证上连续性。若 $A_1 \supseteq A_2 \supseteq \cdots$，则补集序列满足 $A_1^c \subseteq A_2^c \subseteq \cdots$，且由德摩根定律有 $\bigcup_{n=1}^\infty A_n^c = \left(\bigcap_{n=1}^\infty A_n\right)^c$。对递增序列 $\left\{A_n^c\right\}$ 应用@ref(eq-prob-cont-up)并利用补事件公式，得
-  
 
 $$
 1 - \mathbb{P}\left(\bigcap_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty A_n^c\right) = \lim_{n \to \infty} \mathbb{P}\left(A_n^c\right) = 1 - \lim_{n \to \infty} \mathbb{P}\left(A_n\right),
@@ -152,7 +140,6 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-cond-prob title="条件概率"}
 设 $A, B \in \mathcal{F}$ 且 $\mathbb{P}\left(B\right) > 0$。在已知事件 $B$ 发生的条件下，事件 $A$ 发生的条件概率（Conditional Probability）定义为
-  
 
 $$
 \mathbb{P}\left(A \mid B\right) = \frac{\mathbb{P}\left(A \cap B\right)}{\mathbb{P}\left(B\right)}.
@@ -165,7 +152,6 @@ $$ {#eq-prob-cond-prob}
 
 ::: proposition {#prop-prob-chain-rule title="概率链式法则（Chain Rule of Probability）"}
 设事件 $A_1, A_2, \dots, A_n \in \mathcal{F}$ 满足 $\mathbb{P}\left(A_1 \cap \cdots \cap A_{n-1}\right) > 0$，则
-  
 
 $$
 \mathbb{P}\left(\bigcap_{k=1}^n A_k\right) = \mathbb{P}\left(A_1\right) \mathbb{P}\left(A_2 \mid A_1\right) \mathbb{P}\left(A_3 \mid A_1 \cap A_2\right) \cdots \mathbb{P}\left(A_n \mid \bigcap_{k=1}^{n-1} A_k\right).
@@ -180,14 +166,12 @@ $$ {#eq-prob-chain-rule}
 
 ::: definition {#def-prob-independence title="事件独立性"}
 若事件 $A, B \in \mathcal{F}$ 满足
-  
 
 $$
 \mathbb{P}\left(A \cap B\right) = \mathbb{P}\left(A\right)\mathbb{P}\left(B\right),
 $$ {#eq-prob-independence}
 
   则称 $A$ 与 $B$ 相互独立，记作 $A \perp B$。更一般地，事件族 $\left\{A_i\right\}_{i \in I}$ 称为相互独立（Mutually Independent），若对任意非空有限指标子集 $J \subseteq I$，均有
-  
 
 $$
 \mathbb{P}\left(\bigcap_{j \in J} A_j\right) = \prod_{j \in J} \mathbb{P}\left(A_j\right).
@@ -210,7 +194,6 @@ $$ {#eq-prob-mutual-indep}
 
 ::: theorem {#thm-prob-total-prob title="全概率公式（Law of Total Probability）"}
 设有限或可数事件族 $\left\{B_i\right\}_{i \in I} \subseteq \mathcal{F}$ 构成样本空间 $\Omega$ 的一个划分（两两互斥且 $\bigcup_{i \in I} B_i = \Omega$），且对每个 $i \in I$ 均有 $\mathbb{P}\left(B_i\right) > 0$。则对任意事件 $A \in \mathcal{F}$，有
-  
 
 $$
 \mathbb{P}\left(A\right) = \sum_{i \in I} \mathbb{P}\left(A \mid B_i\right)\mathbb{P}\left(B_i\right).
@@ -219,14 +202,12 @@ $$ {#eq-prob-total-prob}
 
 ::: proof
 因 $\left\{B_i\right\}_{i \in I}$ 为 $\Omega$ 的划分，有
-  
 
 $$
 A = A \cap \Omega = A \cap \left(\bigcup_{i \in I} B_i\right) = \bigcup_{i \in I} \left(A \cap B_i\right).
 $$ {numbered=false}
 
   又对任意 $i \neq j$ 有 $\left(A \cap B_i\right) \cap \left(A \cap B_j\right) = A \cap \left(B_i \cap B_j\right) = \emptyset$，即 $\left\{A \cap B_i\right\}_{i \in I}$ 两两互斥。由概率测度的可列可加性（有限划分时为有限可加性）与条件概率乘法公式，即得
-  
 
 $$
 \mathbb{P}\left(A\right) = \sum_{i \in I} \mathbb{P}\left(A \cap B_i\right) = \sum_{i \in I} \mathbb{P}\left(A \mid B_i\right)\mathbb{P}\left(B_i\right).
@@ -235,8 +216,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-bayes title="贝叶斯定理（Bayes' Theorem）"}
 设 $\left\{B_i\right\}_{i \in I}$ 满足@ref(thm-prob-total-prob) 的划分条件，且事件 $A \in \mathcal{F}$ 满足 $\mathbb{P}\left(A\right) > 0$。则对每个 $i \in I$，已知 $A$ 发生条件下 $B_i$ 发生的后验概率为
-  
-    
 
 $$
 \mathbb{P}\left(B_i \mid A\right) = \frac{\mathbb{P}\left(A \mid B_i\right)\mathbb{P}\left(B_i\right)}{\sum_{j \in I} \mathbb{P}\left(A \mid B_j\right)\mathbb{P}\left(B_j\right)}.
@@ -245,7 +224,6 @@ $$ {#eq-prob-bayes}
 
 ::: proof
 按条件概率定义 @ref(eq-prob-cond-prob)并两次使用乘法公式，有
-  
 
 $$
 \mathbb{P}\left(B_i \mid A\right) = \frac{\mathbb{P}\left(B_i \cap A\right)}{\mathbb{P}\left(A\right)} = \frac{\mathbb{P}\left(A \mid B_i\right)\mathbb{P}\left(B_i\right)}{\mathbb{P}\left(A\right)}.
@@ -264,14 +242,12 @@ $$ {#eq-prob-bayes-stat}
 
 ::: example {#ex-prob-bayes-screening title="罕见病筛查中的基础率谬误"}
 设某疾病在人群中的患病率（先验概率）为 $\mathbb{P}\left(D\right) = 0.01$，某筛查检测的灵敏度为 $\mathbb{P}\left(+ \mid D\right) = 0.99$，特异度为 $\mathbb{P}\left(- \mid D^c\right) = 0.95$（即假阳性率 $\mathbb{P}\left(+ \mid D^c\right) = 0.05$）。由全概率公式，随机受检者呈阳性的概率为
-  
 
 $$
 \mathbb{P}\left(+\right) = 0.99 \times 0.01 + 0.05 \times 0.99 = 0.0594.
 $$ {numbered=false}
 
   进而由贝叶斯定理 @ref(eq-prob-bayes)，检测呈阳性者真正患病的后验概率仅为
-  
 
 $$
 \mathbb{P}\left(D \mid +\right) = \frac{0.99 \times 0.01}{0.0594} = \frac{1}{6} \approx 16.67\%.
@@ -301,7 +277,6 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-rv title="随机变量（Random Variable）"}
 设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间。若实值函数 $X \colon \Omega \to \RR$ 满足对任意 $x \in \RR$ 均有
-  
 
 $$
 \left\{X \leq x\right\} \coloneqq \left\{\omega \in \Omega \mid X\left(\omega\right) \leq x\right\} \in \mathcal{F},
@@ -316,14 +291,12 @@ $$ {#eq-prob-rv}
 
 ::: definition {#def-prob-pmf-pdf title="概率质量函数（PMF）与概率密度函数（PDF）"}
 **(1)** 设 $X$ 为取值于可数集 $\mathcal{X} \subseteq \RR$ 的离散随机变量，其概率质量函数（Probability Mass Function）定义为 $p_X\left(x\right) = \mathbb{P}\left(X = x\right)$，满足非负性与归一化条件
-    
 
 $$
 p_X\left(x\right) \geq 0, \qquad \sum_{x \in \mathcal{X}} p_X\left(x\right) = 1.
 $$ {#eq-prob-pmf}
 
 **(2)** 若存在非负可测函数 $f_X \colon \RR \to \left[0, +\infty\right)$，使得对任意区间 $\left[a, b\right]$（及任意博雷尔集 $B \in \mathcal{B}\left(\RR\right)$）均有
-    
 
 $$
 \mathbb{P}\left(a \leq X \leq b\right) = \int_a^b f_X\left(x\right) \dif x, \qquad \int_{-\infty}^{+\infty} f_X\left(x\right) \dif x = 1,
@@ -340,7 +313,6 @@ PMF 仅适用于离散变量，PDF 仅适用于绝对连续变量；而累积分
 
 ::: definition {#def-prob-cdf title="累积分布函数（CDF）"}
 任意实值随机变量 $X$ 的累积分布函数（Cumulative Distribution Function）定义为
-  
 
 $$
 F_X\left(x\right) = \mathbb{P}\left(X \leq x\right), \qquad x \in \RR.
@@ -351,7 +323,7 @@ $$ {#eq-prob-cdf}
 
 ::: proposition {#prop-prob-cdf-properties title="累积分布函数的特征性质"}
 任意随机变量 $X$ 的累积分布函数 $F_X \colon \RR \to \left[0, 1\right]$ 均满足：
-  
+
 1. 单调不减：若 $x_1 < x_2$，则 $F_X\left(x_1\right) \leq F_X\left(x_2\right)$，且 $\mathbb{P}\left(x_1 < X \leq x_2\right) = F_X\left(x_2\right) - F_X\left(x_1\right)$；
 2. 右连续性：对任意 $x \in \RR$，有 $\lim_{y \to x^+} F_X\left(y\right) = F_X\left(x\right)$；
 3. 边界极限：$\lim_{x \to -\infty} F_X\left(x\right) = 0$，且 $\lim_{x \to +\infty} F_X\left(x\right) = 1$。
@@ -361,7 +333,6 @@ $$ {#eq-prob-cdf}
 
 ::: proof
 单调性直接源于事件包含 $\left\{X \leq x_1\right\} \subseteq \left\{X \leq x_2\right\}$ 与概率测度的单调性，而 $\left\{x_1 < X \leq x_2\right\} = \left\{X \leq x_2\right\} \setminus \left\{X \leq x_1\right\}$。为证右连续性，任取严格递减至 $x$ 的实数列 $y_n \downarrow x$，令 $A_n = \left\{X \leq y_n\right\}$，则 $A_1 \supseteq A_2 \supseteq \cdots$ 且 $\bigcap_{n=1}^\infty A_n = \left\{X \leq x\right\}$。由概率测度的上连续性（@ref(thm-prob-continuity)）即得
-  
 
 $$
 \lim_{n \to \infty} F_X\left(y_n\right) = \lim_{n \to \infty} \mathbb{P}\left(A_n\right) = \mathbb{P}\left(X \leq x\right) = F_X\left(x\right).
@@ -378,24 +349,20 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-survival-quantile-hazard title="生存函数、分位数函数与风险率函数"}
 设 $X$ 为具有累积分布函数 $F_X$ 的随机变量：
-  
 
 **(1)** 生存函数（Survival Function，又称互补累积分布函数）定义为
-    
 
 $$
 S_X\left(x\right) = \mathbb{P}\left(X > x\right) = 1 - F_X\left(x\right);
 $$ {#eq-prob-survival}
 
 **(2)** 分位数函数（Quantile Function，或广义逆分布函数）对任意 $p \in \left(0, 1\right)$ 定义为
-    
 
 $$
 Q_X\left(p\right) = F_X^{-1}\left(p\right) \coloneqq \inf \left\{x \in \RR \mid F_X\left(x\right) \geq p\right\};
 $$ {#eq-prob-quantile}
 
 **(3)** 当 $X$ 为非负绝对连续寿命变量且密度为 $f_X$ 时，在 $S_X\left(t\right) > 0$ 处其风险率函数（Hazard Rate Function）定义为
-    
 
 $$
 h_X\left(t\right) = \frac{f_X\left(t\right)}{S_X\left(t\right)} = \frac{f_X\left(t\right)}{1 - F_X\left(t\right)} = -\frac{\mathrm{d} }{\mathrm{d} t}\ln S_X\left(t\right).
@@ -438,14 +405,12 @@ $$ {#eq-prob-cond-dist}
 
 ::: definition {#def-prob-rv-indep title="随机变量的相互独立性"}
 设 $X_1, X_2, \dots, X_n$ 为定义在同一概率空间上的随机变量。若对任意博雷尔集 $B_1, \dots, B_n \in \mathcal{B}\left(\RR\right)$ 均有
-  
 
 $$
 \mathbb{P}\left(X_1 \in B_1, \dots, X_n \in B_n\right) = \prod_{k=1}^n \mathbb{P}\left(X_k \in B_k\right),
 $$ {#eq-prob-rv-indep-borel}
 
   则称 $X_1, \dots, X_n$ 相互独立。由狄金 $\pi$-$\lambda$ 定理（第一部分@ref(thm-sets-pi-lambda)），该条件等价于联合 CDF 分解为边缘 CDF 之积：对任意 $\left(x_1, \dots, x_n\right) \in \RR^n$，
-  
 
 $$
 F_{X_1, \dots, X_n}\left(x_1, \dots, x_n\right) = \prod_{k=1}^n F_{X_k}\left(x_k\right).
@@ -456,7 +421,6 @@ $$ {#eq-prob-rv-indep}
 
 ::: definition {#def-prob-iid title="独立同分布（IID）"}
 若随机变量序列 $X_1, X_2, \dots, X_n$ 相互独立且各自服从相同的概率分布 $F$，则称其为独立同分布（Independent and Identically Distributed），简记为
-  
 
 $$
 X_1, X_2, \dots, X_n \iid F.

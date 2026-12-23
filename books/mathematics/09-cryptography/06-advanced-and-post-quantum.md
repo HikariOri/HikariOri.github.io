@@ -23,17 +23,14 @@ $$ {#eq-crypto-additive-ss}
 
 ::: theorem {#thm-crypto-shamir title="Shamir $\\left(t, n\\right)$-门限秘密分享与信息论安全性"}
 设有限域 $\FF_p$ 满足 $p > n$。为分享秘密 $s \in \FF_p$，分发者独立均匀选取系数 $a_1, \dots, a_{t-1} \in \FF_p$，构造至多 $t - 1$ 次随机多项式
-  
 
 $$
 f\left(x\right) = s + a_1 x + a_2 x^2 + \cdots + a_{t-1} x^{t-1} \in \FF_p\left[x\right], \qquad f\left(0\right) = s,
 $$ {#eq-crypto-shamir-poly}
 
   并向第 $i$ 个参与者分发互异非零横坐标对应的份额 $\left(x_i, y_i\right) = \left(x_i, f\left(x_i\right)\right)$（$i = 1, \dots, n$）。则：
-  
 
 **(1)** 任意 $t$ 个不同份额均可通过拉格朗日插值唯一恢复秘密：
-    
 
 $$
 s = f\left(0\right) = \sum_{i=1}^t y_i \prod_{\substack{j = 1 \\ j \neq i}}^t \frac{-x_j}{x_i - x_j} \pmod{p};
@@ -44,7 +41,6 @@ $$ {#eq-crypto-shamir-lagrange}
 
 ::: proof
 第 $1$ 项直接源于有限域上过 $t$ 个不同横坐标点的次数至多为 $t - 1$ 的插值多项式的存在唯一性。对第 $2$ 项，任取 $k < t$ 个不同非零点 $x_1, \dots, x_k$ 及观测值向量 $\mathbf{y} \in \FF_p^k$。对任意固定的候选秘密 $s \in \FF_p$，等式 $f\left(x_i\right) = y_i$ 构成关于 $t - 1$ 个未知随机系数 $\left(a_1, \dots, a_{t-1}\right)^{\mathsf{T}}$ 的 $k$ 个线性方程，其系数矩阵为行满秩（秩为 $k$）的广义范德蒙德矩阵。故满足观测的系数向量恰有 $p^{t - 1 - k}$ 个，条件概率为
-  
 
 $$
 \mathbb{P}\left(\left(f\left(x_1\right), \dots, f\left(x_k\right)\right) = \mathbf{y} \mid S = s\right) = \frac{p^{t - 1 - k}}{p^{t - 1}} = p^{-k},
@@ -72,7 +68,6 @@ $$ {numbered=false}
 **(2)** Yao 混淆电路（Garbled Circuit）：将目标函数编译为布尔电路，混淆方为每条电路导线分配对应 $0, 1$ 的两个随机对称密钥标签，并对每个逻辑门真值表加密乱序；求值方借助 OT 获取自身输入对应的导线标签，逐门解密求得最终输出而无法窥探中间明文导线值。
 
 **(3)** Beaver 三元组（Beaver Triple）：在基于秘密分享的算术 MPC 中，线性组合可本地零通信完成，而秘密乘法 $[x] \cdot [y]$ 需借助离线预生成的随机乘法三元组 $\left([a], [b], [c]\right)$（满足 $c = ab$）。在线阶段各方仅需公开掩码差值 $d = x - a$ 与 $e = y - b$（因 $a, b$ 均匀随机故不泄露 $x, y$），再利用代数恒等式
-  
 
 $$
 xy = \left(a + d\right)\left(b + e\right) = c + db + ea + de,
@@ -102,15 +97,13 @@ MPC 安全分析通常按敌手行为（半诚实 Semi-honest 遵循协议但窥
 
 零知识证明（Zero-Knowledge Proof, ZKP）旨在确立一项反直觉却极为深刻的密码学原则：
 
-  
-
 $$
 \text{可验证性} \neq \text{必须公开全部数据}.
 $$ {numbered=false}
 
 ::: definition {#def-crypto-zkp title="零知识证明系统的三大核心性质"}
 设 $R\left(x, w\right) \in \left\{0, 1\right\}$ 为多项式时间可判定关系，其中 $x$ 为公开陈述（Statement），$w$ 为秘密见证（Witness）。证明者 $\mathcal{P}$ 欲向验证者 $\mathcal{V}$ 证明存在 $w$ 使 $R\left(x, w\right) = 1$，协议须满足：
-  
+
 1. 完备性（Completeness）：若陈述为真且双方诚实执行，$\mathcal{V}$ 必以压倒性概率接受；
 2. 可靠性（Soundness）：若陈述为假，任何恶意证明者使 $\mathcal{V}$ 接受的概率均可忽略（进一步地，知识可靠性 Knowledge Soundness 要求可借助提取器从成功证明者处提取出合法见证 $w$）；
 3. 零知识性（Zero-Knowledge）：存在不持有见证 $w$ 的 PPT 模拟器，能生成与真实交互记录不可区分的模拟记录，从而保证 $\mathcal{V}$ 除知晓命题为真外一无所获。
@@ -215,10 +208,8 @@ $$ {numbered=false}
 
 ::: definition {#def-crypto-lwe-sis title="带误差学习问题（LWE）与短整数解问题（SIS）"}
 设模数 $q \in \NN^+$、维度 $n, m \in \NN^+$，误差分布 $\chi$ 集中在模 $q$ 意义下的小整数上。
-  
 
 **(1)** LWE 问题：随机均匀选取矩阵 $\mathbf{A} \in \ZZ_q^{m \times n}$、秘密向量 $\mathbf{s} \in \ZZ_q^n$ 及小噪声向量 $\mathbf{e} \leftarrow \chi^m$，计算
-    
 
 $$
 \mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e} \pmod{q}.
@@ -227,7 +218,6 @@ $$ {#eq-crypto-lwe}
     若无噪声 $\mathbf{e}$，线性系统 $\mathbf{A}\mathbf{s} \equiv \mathbf{b} \pmod{q}$ 可通过高斯消元瞬间求解；注入小噪声后，给定 $\left(\mathbf{A}, \mathbf{b}\right)$ 恢复秘密 $\mathbf{s}$ 的问题称为 Search-LWE，而区分 $\left(\mathbf{A}, \mathbf{b}\right)$ 与 $\ZZ_q^{m \times n} \times \ZZ_q^m$ 上均匀随机样本的问题称为 Decision-LWE。
 
 **(2)** SIS 问题：给定均匀随机矩阵 $\mathbf{A} \in \ZZ_q^{m \times n}$ 与范数界 $\beta$，要求寻找非零短整数向量 $\mathbf{z} \in \ZZ^n \setminus \left\{\mathbf{0}\right\}$，使得
-    
 
 $$
 \mathbf{A}\mathbf{z} \equiv \mathbf{0} \pmod{q}, \qquad \left\lVert \mathbf{z} \right\rVert \leq \beta.

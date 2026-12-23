@@ -183,10 +183,14 @@ UE4 使用 Schlick visibility 近似 Smith GGX，并设置：
 
 $$
 k = \frac{(Roughness + 1)^2}{8}
+$$
 
+$$
 G_1(v) =
 \frac{n \cdot v}{(n \cdot v)(1-k)+k}
+$$
 
+$$
 G(l,v,h)=G_1(l)G_1(v)
 $$
 
@@ -302,11 +306,15 @@ $$
 
 $$
 centerToRay = L - (L \cdot r)r
+$$
 
+$$
 closestPoint =
 L + centerToRay \cdot
 saturate\left(\frac{sourceRadius}{|centerToRay|}\right)
+$$
 
+$$
 l = \|closestPoint\|
 $$
 
@@ -371,7 +379,9 @@ $$
 D(h) =
 \frac{\alpha^2}
 {\pi ((n \cdot h)^2(\alpha^2 - 1) + 1)^2}
+$$
 
+$$
 \alpha = Roughness^2
 $$
 
@@ -379,10 +389,14 @@ $$
 
 $$
 k = \frac{(Roughness + 1)^2}{8}
+$$
 
+$$
 G_1(v) =
 \frac{n \cdot v}{(n \cdot v)(1-k)+k}
+$$
 
+$$
 G(l,v,h)=G_1(l)G_1(v)
 $$
 
@@ -415,11 +429,15 @@ $$
 
 $$
 centerToRay = L - (L \cdot r)r
+$$
 
+$$
 closestPoint =
 L + centerToRay \cdot
 saturate\left(\frac{sourceRadius}{|centerToRay|}\right)
+$$
 
+$$
 SphereNormalization =
 \left(\frac{\alpha}{\alpha'}\right)^2
 $$

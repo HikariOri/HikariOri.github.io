@@ -51,7 +51,6 @@ $$ {#eq-opt-primal}
 
 ::: definition {#def-opt-dual title="拉格朗日函数、对偶函数与对偶问题"}
 为原始问题 @ref(eq-opt-primal)引入不等式约束乘子 $\boldsymbol{\lambda} \in \RR^m$（要求 $\boldsymbol{\lambda} \geq \mathbf{0}$）与等式约束乘子 $\boldsymbol{\nu} \in \RR^p$（无符号限制），定义拉格朗日函数：
-  
 
 $$
 \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu}\right)
@@ -59,14 +58,12 @@ $$
 $$ {#eq-opt-lagrangian}
 
   对 $\mathbf{x} \in \mathcal{D}$ 取下确界，定义拉格朗日对偶函数（Lagrange Dual Function）：
-  
 
 $$
 q\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right) \coloneqq \inf_{\mathbf{x} \in \mathcal{D}} \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu}\right).
 $$ {#eq-opt-dual-func}
 
   在非负约束 $\boldsymbol{\lambda} \geq \mathbf{0}$ 下最大化对偶函数，称为拉格朗日对偶问题（Lagrange Dual Problem）：
-  
 
 $$
 d^* \coloneqq \sup_{\boldsymbol{\lambda} \geq \mathbf{0},\; \boldsymbol{\nu} \in \RR^p} q\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right).
@@ -77,14 +74,12 @@ $$ {#eq-opt-dual-problem}
 
 ::: theorem {#thm-opt-weak-duality title="弱对偶定理（Weak Duality）"}
 对任意优化问题 @ref(eq-opt-primal)（无论其是否凸），任意原始可行解 $\mathbf{x} \in \mathcal{F}$ 与任意对偶可行乘子 $\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right)$（满足 $\boldsymbol{\lambda} \geq \mathbf{0}$）均满足
-  
 
 $$
 q\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right) \leq f\left(\mathbf{x}\right),
 $$ {numbered=false}
 
   从而对偶最优值恒不超过原始最优值：
-  
 
 $$
 d^* \leq p^*.
@@ -93,7 +88,6 @@ $$ {#eq-opt-weak-duality}
 
 ::: proof
 由原始可行性，$g_i\left(\mathbf{x}\right) \leq 0$ 且 $h_j\left(\mathbf{x}\right) = 0$；结合对偶可行性 $\lambda_i \geq 0$，有 $\sum_{i=1}^m \lambda_i g_i\left(\mathbf{x}\right) \leq 0$ 且 $\sum_{j=1}^p \nu_j h_j\left(\mathbf{x}\right) = 0$。于是
-  
 
 $$
 q\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right)
@@ -116,7 +110,6 @@ $$ {#eq-opt-strong-duality}
 
 ::: theorem {#thm-opt-slater title="Slater 条件"}
 考虑标准凸优化问题 @ref(eq-opt-convex-problem)。若在公共定义域的相对内部 $\operatorname{relint}\left(\mathcal{D}\right)$ 中存在严格可行点 $\tilde{\mathbf{x}}$，使得
-  
 
 $$
 g_i\left(\tilde{\mathbf{x}}\right) < 0\;\left(i = 1, \dots, m\right), \qquad \mathbf{A}\tilde{\mathbf{x}} = \mathbf{b},
@@ -146,14 +139,13 @@ $$ {#eq-opt-slater}
 
 ::: theorem {#thm-opt-kkt-nec-suf title="KKT 条件的必要性与充分性"}
 设原始问题 @ref(eq-opt-primal)中的函数 $f, g_i, h_j$ 均连续可微：
-  
+
 1. （一般问题的必要性）若 $\mathbf{x}^*$ 为局部最优解且在 $\mathbf{x}^*$ 处满足适当的约束资格条件（如 LICQ 或 MFCQ），则必然存在乘子 $\left(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 使 $\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 满足@ref(tab-opt-kkt)的全部 KKT 条件；但对非凸问题，KKT 点未必是全局甚至局部最优点。
 2. （凸问题的充分性与充要性）若问题 @ref(eq-opt-primal)为可微凸优化问题，则任何满足 KKT 条件的点 $\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 必然给出原始全局最优解 $\mathbf{x}^*$、对偶全局最优解 $\left(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 且强对偶成立。进一步，若凸问题满足 Slater 条件 @ref(eq-opt-slater)，则 KKT 条件成为 $\mathbf{x}^*$ 为全局最优解的充要条件。
 :::
 
 ::: proof
 此处证明凸优化情形的充分性。设 $\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 满足全部 KKT 条件。由于 $f, g_i$ 为凸函数、$\lambda_i^* \geq 0$ 且 $h_j$ 为仿射函数，拉格朗日函数 $\mathbf{x} \mapsto \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 为凸函数。由驻点条件 $\nabla_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right) = \mathbf{0}$ 可知 $\mathbf{x}^*$ 是 $\mathcal{L}\left(\cdot, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 的全局极小点，故
-  
 
 $$
 q\left(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)
@@ -169,14 +161,13 @@ $$ {numbered=false}
 
 ::: example {#exa-opt-kkt-1d title="利用 KKT 条件求解带不等式约束的二次优化"}
 求解一维凸优化问题 $\min_x \left(x - 2\right)^2\;\text{s.t.}\; x \leq 1$。将约束改写为标准形式 $g\left(x\right) = x - 1 \leq 0$，构造拉格朗日函数：
-  
 
 $$
 \mathcal{L}\left(x, \lambda\right) = \left(x - 2\right)^2 + \lambda\left(x - 1\right).
 $$ {numbered=false}
 
   四组 KKT 条件分别为：驻点条件 $2\left(x - 2\right) + \lambda = 0$，原始可行性 $x \leq 1$，对偶可行性 $\lambda \geq 0$，以及互补松弛 $\lambda\left(x - 1\right) = 0$。分类讨论互补松弛：
-  
+
 1. 若 $\lambda = 0$，驻点条件给出 $x = 2$，违反原始可行性 $x \leq 1$，舍去；
 2. 若 $x - 1 = 0$，即 $x = 1$，代入驻点条件解得 $\lambda = 2\left(2 - 1\right) = 2 \geq 0$，满足全部 KKT 条件。
 

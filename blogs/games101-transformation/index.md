@@ -22,10 +22,10 @@ description: "图形学中的变换"
 伸缩变换中，如果一个图片以原点 $\left(0, 0 \right)$ 为中心缩放 $s$ 倍。那么点 $\left(x, y \right)$ 变换后数学形式可以表示为：
 
 $$
-\begin{align*}
+\begin{aligned}
 x^{\prime} & =s x \\
 y^{\prime} & =s y
-\end{align*}
+\end{aligned}
 $$
 
 写成矩阵形式为：
@@ -66,10 +66,10 @@ $$
 
 反射变换（Reflection）指的是图片对着 $x$ 轴或者 $y$ 轴做对称变换。对于图片上的点 $\left(x, y \right)$ 在经过 $x$ 轴的对称反射变换后，数学形式可以表示为：
 $$
-\begin{align*}
+\begin{aligned}
 & x^{\prime}=-x \\
 & y^{\prime}=y
-\end{align*}
+\end{aligned}
 $$
 
 表示成矩阵形式为：
@@ -125,11 +125,7 @@ $$
 
 #### 错切变换（Shear Transform）
 
-
-
 ![](assets/img-001.png)
-
-
 
 水平方向的错切：
 
@@ -167,16 +163,11 @@ y
 \end{array}\right]
 $$
 
-
 #### 旋转变换（Rotate Transform）
 
 默认情况下，都是考虑绕点 $\left(0, 0\right)$ ，**逆时针（CCW）**旋转。旋转矩阵的推导如下：
 
-
-
 ![](assets/img-002.png)
-
-
 
 我们在直角坐标系中绘制一个边长为 $1$ 的正方形，点 $A$ 坐标为 $\left(1, 0\right)$，点 $B$ 坐标为 $\left(0, 1\right)$。正方形沿着原点 $\left(0, 0\right)$ 旋转的角度为 $\theta$ 角。我们设：
 
@@ -211,10 +202,10 @@ $$
 解方程得到：
 
 $$
-\begin{align*}
+\begin{aligned}
 A &= \cos \theta \\
 C &= \sin \theta
-\end{align*}
+\end{aligned}
 $$
 
 代入点 $B$ 的的值 $\left(0, 1\right)$ 可以得到：
@@ -235,10 +226,10 @@ $$
 解方程得到：
 
 $$
-\begin{align*}
+\begin{aligned}
 B &= -\sin \theta \\
 D &= \cos \theta
-\end{align*}
+\end{aligned}
 $$
 
 即旋转变换的变换矩阵为：
@@ -255,10 +246,10 @@ $$
 对于任何一种变换如果可以写作：
 
 $$
-\begin{align*}
+\begin{aligned}
 x^{\prime} & =a x+b y \\
 y^{\prime} & =c x+d y
-\end{align*}
+\end{aligned}
 $$
 
 矩阵形式可以表示为：
@@ -273,7 +264,7 @@ c & d
 \end{bmatrix} \begin{bmatrix}
 x \\
 y
-\end{bmatrix} 
+\end{bmatrix}
 $$
 
 那么我们认为这种变换是**线性变换**。
@@ -286,7 +277,6 @@ f\left(x + y\right) = f\left(x\right)  + f\left( y\right) \\
 f\left(kx\right) = kf\left(x\right)
 $$
 
-
 ### 齐次坐标（Homogeneous Coordinates）
 
 #### 平移变换（Translation Transform）
@@ -294,10 +284,10 @@ $$
 平移变换（Translation）相比于以上的线性变换有特殊的地方。平移变换的数学形式为：
 
 $$
-\begin{align*}
+\begin{aligned}
 x^{\prime} & =x+t_x \\
 y^{\prime} & =y+t_y
-\end{align*}
+\end{aligned}
 $$
 
 这种数学表示不能写作线性变换的矩阵形式，只能记作：
@@ -344,7 +334,6 @@ y+t_y \\
 \end{bmatrix}
 $$
 
-
 齐次坐标就是在原来的坐标上加上一个**维度（w-coordinate）**：
 
 - 2D point = $\begin{bmatrix}x & y & 1 \\  \end{bmatrix}$.
@@ -383,7 +372,6 @@ $$
 #### 仿射变换（Affine Transformations）
 
 仿射变换 = 线性变换 + 平移变换。
-
 
 对于平移变换：
 
@@ -481,11 +469,7 @@ $$
 2. 旋转；
 3. 平移回去。
 
-
-
 ![](assets/img-003.png)
-
-
 
 变换矩阵为：
 $$
@@ -550,7 +534,7 @@ $$
 考虑绕着 $x, y, z$ CCW 旋转。
 
 $$
-\begin{align*}
+\begin{aligned}
 & {R}_x(\alpha)=\begin{bmatrix}
 1 & 0 & 0 & 0 \\
 0 & \cos \alpha & -\sin \alpha & 0 \\
@@ -569,7 +553,7 @@ $$
 0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
-\end{align*}
+\end{aligned}
 $$
 
 对于一般性的旋转问题，可以用简单的旋转描述复杂的旋转。用 $x$ 轴。$y$ 轴和 $z$ 轴上的旋转来定义旋转：
@@ -656,11 +640,7 @@ $$
 
 在空间中描述一个立方体（立方体中包含了所有需要绘制的模型），将立方体变换到 $\left[-1,1\right]^3$ 的区间范围内。
 
-
-
 ![](assets/img-004.png)
-
-
 
 定义空间中的立方体的左右在 $x$ 轴的坐标，上下在 $y$ 轴的坐标，远近在 $z$ 轴的坐标。这个立方体就可以被描述 $\left[l, r\right] \times  \left[b, t \right] \times \left[f, n\right]$。对于 $z$ 轴来说，越远 $z$ 值更小，越近 $z$ 值更大。远是小于近的，保证了右手坐标系下从 $-z$ 方向看过去 $z$ 值的规律。
 
@@ -687,11 +667,7 @@ $$
 
 透视投影是最为广泛的投影方式。透视投影满足近大远小的性质。接下来我们定义视锥。视锥就是一个透视相机渲染时能看到区域的形状，相机放在平面的中心，一个视锥包含 4 个元素：
 
-
-
 ![](assets/img-005.png)
-
-
 
 1. 近平面：渲染的区域里相机最近的平面；
 2. 远平面：渲染的区域里相机最远的平面；
@@ -700,11 +676,7 @@ $$
 
 从一个点射出的四棱锥定义了远和近两个平面。我们可以把远平面缩小成和近平面一样大的长方形，这样视锥就会变成一个立方体。再做一次正交投影就可以得到最终的投影结果了。
 
-
-
 ![](assets/img-006.png)
-
-
 
 我们需要对处于四棱锥中的点进行变换，变换满足三个条件：
 
@@ -713,11 +685,7 @@ $$
 
 先将四棱锥变换成长方体，然后再做正交投影变换即可，记将四棱锥变换成长方体的矩阵为：$M_{persp \rightarrow ortho}$.
 
-
-
 ![](assets/img-007.png)
-
-
 
 从 $YZ$ 平面看过去，对于远平面上的点 $\left[x, y, z\right]$ 在投影变换后，根据相似三角形的性质，点的位置变为  $\left[\frac{n}{z}x, \frac{n}{z}y, z\right]$. 对于任意一个点点 $\left[x, y, z\right]$ 来说，变化过程为：
 $$
@@ -811,10 +779,10 @@ f \\
 $$
 方程展开后可以得到：
 $$
-\begin{align*}
+\begin{aligned}
 & A n+B=n^2 \\
 & A f+B=f^2
-\end{align*}
+\end{aligned}
 $$
 解得：
 $$
@@ -833,12 +801,11 @@ n & 0 & 0 & 0 \\
 \end{bmatrix}
 $$
 
-
 所以：
 $$
-\begin{align*}
+\begin{aligned}
 M_{persp} &= M_{ortho}M_{persp \rightarrow ortho}\\
-\end{align*}
+\end{aligned}
 $$
 
 ### 透视投影的变换后的正交投影变换矩阵

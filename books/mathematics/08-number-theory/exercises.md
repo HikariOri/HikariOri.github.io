@@ -44,7 +44,6 @@ title: "数论综合习题与参考答案"
 
 ::: exercise {#ex-nt-8 title="欧几里得算法的指数推广"}
 设整数 $a \geq 2$，$m, n \in \NN^+$，证明
-  
 
 $$
 \gcd\left(a^m - 1, a^n - 1\right) = a^{\gcd\left(m, n\right)} - 1,
@@ -105,7 +104,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-nt-20 title="中国剩余定理"}
 分别求满足下列两组同余方程组的最小非负整数解：
-  
 
 $$
 \text{(1)}\;\begin{cases}
@@ -124,7 +122,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-nt-21 title="广义中国剩余定理"}
 判断下列非互素模同余方程组是否有解，若有解则求出通解：
-  
 
 $$
 \text{(1)}\;\begin{cases}
@@ -225,7 +222,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-nt-40 title="莫比乌斯函数与互素整数对计数"}
 证明 $\sum_{d \mid n} \mu\left(d\right) = \varepsilon\left(n\right)$，并据此推导
-  
 
 $$
 \left\lvert \left\{\left(a, b\right) \mid 1 \leq a, b \leq N,\; \gcd\left(a, b\right) = 1\right\} \right\rvert = \sum_{d=1}^{N} \mu\left(d\right) \left\lfloor \frac{N}{d} \right\rfloor^2,

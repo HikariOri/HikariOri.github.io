@@ -13,7 +13,6 @@ title: "对称密码、工作模式与认证加密"
 
 ::: definition {#def-crypto-block-cipher title="分组密码（Block Cipher）"}
 分组长度为 $n$ 比特、密钥空间为 $\mathcal{K}$ 的分组密码是一族由密钥 $k \in \mathcal{K}$ 索引的双向可逆置换：
-  
 
 $$
 E_k \colon \left\{0, 1\right\}^n \to \left\{0, 1\right\}^n, \qquad D_k = E_k^{-1}.
@@ -51,7 +50,6 @@ $$ {#eq-crypto-feistel}
 
 ::: proposition {#prop-crypto-feistel-invertible title="Feistel 网络的无条件可逆性"}
 无论轮函数 $F$ 本身是否可逆，由@ref(eq-crypto-feistel)定义的每一轮 Feistel 变换皆为 $\left\{0, 1\right\}^{2m}$ 上的双射，其显式逆变换为
-  
 
 $$
 R_i = L_{i+1}, \qquad L_i = R_{i+1} \oplus F\left(L_{i+1}, K_i\right).
@@ -60,7 +58,6 @@ $$ {#eq-crypto-feistel-inv}
 
 ::: proof
 将@ref(eq-crypto-feistel)代入@ref(eq-crypto-feistel-inv)右端即得
-  
 
 $$
 R_{i+1} \oplus F\left(L_{i+1}, K_i\right) = \bigl(L_i \oplus F\left(R_i, K_i\right)\bigr) \oplus F\left(R_i, K_i\right) = L_i,
@@ -92,7 +89,6 @@ $$ {#eq-crypto-aes-state}
 **(2)** 行移位（ShiftRows）：第 $r$ 行（$r \in \left\{0, 1, 2, 3\right\}$）循环左移 $r$ 个字节，打破列内字节的局部聚集。
 
 **(3)** 列混合（MixColumns）：将每一列视作 $\GF\left(2^8\right)$ 上的四维向量 $\begin{bmatrix} s_0 & s_1 & s_2 & s_3 \end{bmatrix}^{\mathsf{T}}$，左乘固定的最大距离可分（MDS）循环矩阵实现列内充分扩散：
-  
 
 $$
 \begin{bmatrix}
@@ -110,7 +106,7 @@ $$
     \end{bmatrix},
 $$ {#eq-crypto-aes-mixcol}
 
-  其中矩阵元素以十六进制表示 $\GF\left(2^8\right)$ 中的多项式（如 $`02` \leftrightarrow x$，$`03` \leftrightarrow x + 1$），乘法与加法均在 $\GF\left(2^8\right)$ 内完成。
+  其中矩阵元素以十六进制表示 $\GF\left(2^8\right)$ 中的多项式（如 $\mathtt{02} \leftrightarrow x$，$\mathtt{03} \leftrightarrow x + 1$），乘法与加法均在 $\GF\left(2^8\right)$ 内完成。
 
 **(4)** 轮密钥加（AddRoundKey）：将当前状态矩阵与本轮 $128$ 位轮密钥逐比特异或，将秘密密钥注入每一轮变换。
 
@@ -194,7 +190,6 @@ ARX 运算完全摆脱了查表式 S-box，因而在通用处理器上天然规�
 
 ::: definition {#def-crypto-aead title="AEAD 的形式化接口"}
 一个 AEAD 方案由确定性（在给定 Nonce 后）加密算法 $\operatorname{Enc}$ 与解密验证算法 $\operatorname{Dec}$ 组成：
-  
 
 $$
 \left(C, T\right) = \operatorname{Enc}\left(K, N, M, A\right), \qquad

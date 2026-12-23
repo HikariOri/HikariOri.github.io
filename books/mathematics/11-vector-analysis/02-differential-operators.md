@@ -35,8 +35,6 @@ $$ {#eq-va-nabla}
 
 ::: definition {#def-va-grad-dir title="梯度与方向导数"}
 设标量场 $f \colon \Omega \subseteq \RR^3 \to \RR$ 可微，其梯度（Gradient）定义为矢量场
-  
-    
 
 $$
 \nabla f \coloneqq \begin{bmatrix}
@@ -46,9 +44,7 @@ $$
       \end{bmatrix}.
 $$ {#eq-va-gradient}
 
-  
   对任意单位方向矢量 $\mathbf{u} \in \RR^3$（$\left\lVert \mathbf{u} \right\rVert = 1$），$f$ 在点 $\mathbf{r}$ 沿方向 $\mathbf{u}$ 的方向导数定义为
-  
 
 $$
 D_{\mathbf{u}}f\left(\mathbf{r}\right)
@@ -78,16 +74,12 @@ $$ {numbered=false}
 
 ::: definition {#def-va-divergence title="散度（Divergence）"}
 设可微三维矢量场 $\mathbf{F} = \left(P, Q, R\right)^{\mathsf{T}}$，其散度定义为标量场
-  
-    
 
 $$
 \nabla \cdot \mathbf{F} \coloneqq \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.
 $$ {#eq-va-divergence}
 
-  
   从几何与物理观点看，散度表示某点邻域内单位体积的净向外通量密度，其不依赖特定坐标系的内蕴定义为
-  
 
 $$
 \left(\nabla \cdot \mathbf{F}\right)\left(\mathbf{r}\right)
@@ -106,8 +98,6 @@ $$ {#eq-va-div-intrinsic}
 
 ::: definition {#def-va-curl title="旋度（Curl）"}
 设可微三维矢量场 $\mathbf{F} = \left(P, Q, R\right)^{\mathsf{T}}$，其旋度定义为三维矢量场
-  
-    
 
 $$
 \nabla \times \mathbf{F}
@@ -123,9 +113,7 @@ $$
       \end{bmatrix}.
 $$ {#eq-va-curl}
 
-  
   旋度沿任意单位法向 $\mathbf{n}$ 的投影等于该法平面内单位面积的局部环流密度（内蕴定义）：
-  
 
 $$
 \left(\nabla \times \mathbf{F}\right)\left(\mathbf{r}\right) \cdot \mathbf{n}
@@ -151,11 +139,8 @@ $$ {numbered=false}
 
 ::: definition {#def-va-laplacian title="标量与矢量拉普拉斯算子"}
 设 $f$ 为二阶可微标量场，$\mathbf{F} = \left(F_x, F_y, F_z\right)^{\mathsf{T}}$ 为二阶可微三维矢量场。
-  
 
 **(1)** 标量拉普拉斯算子定义为梯度的散度，在笛卡尔坐标下为
-    
-      
 
 $$
 \Delta f \coloneqq \nabla \cdot \left(\nabla f\right) = \nabla^2 f
@@ -163,14 +148,11 @@ $$
 $$ {#eq-va-scalar-lap}
 
 **(2)** 矢量拉普拉斯算子在坐标无关意义下由二重旋度恒等式定义为
-    
-      
 
 $$
 \Delta\mathbf{F} \coloneqq \nabla\left(\nabla \cdot \mathbf{F}\right) - \nabla \times \left(\nabla \times \mathbf{F}\right).
 $$ {#eq-va-vector-lap}
 
-    
     在笛卡尔坐标系下（因基矢恒定），它恰退化为逐分量作用：$\Delta\mathbf{F} = \left(\Delta F_x, \Delta F_y, \Delta F_z\right)^{\mathsf{T}}$。但在柱坐标、球坐标等曲线坐标系中，由于局部基矢随位置变化，切不可直接对物理分量逐一施加标量拉普拉斯算子，必须依据@ref(eq-va-vector-lap)计算。
 :::
 
@@ -234,8 +216,6 @@ $$ {numbered=false}
 
 其中 $\mathbf{D}$ 称为应变率张量（Rate-of-Strain Tensor），$\mathbf{W}$ 称为旋转张量（Spin Tensor）。进一步从 $\mathbf{D}$ 中分离出各向同性部分（标量迹的均分），即得流体微团局部运动的三重正交分解（Cauchy–Stokes 分解）：
 
-  
-
 $$
 \mathbf{J}_{\mathbf{v}} = \frac{\nabla \cdot \mathbf{v}}{3}\mathbf{I} + \mathbf{D}_0 + \mathbf{W}, \qquad
     \nabla \cdot \mathbf{v} = \tr\left(\mathbf{J}_{\mathbf{v}}\right),
@@ -245,14 +225,12 @@ $$ {#eq-va-vel-grad-decomp}
 
 ::: example {#exa-va-linear-2d title="线性二维矢量场的散度、旋度与相轨线"}
 考察二维线性矢量场 $\mathbf{F}\left(x, y\right) = \left(ax - by, bx + ay\right)^{\mathsf{T}}$（$a, b \in \RR$）。其雅可比矩阵为
-  
 
 $$
 \mathbf{J}_{\mathbf{F}} = \begin{bmatrix} a & -b \\ b & a \end{bmatrix},
 $$ {numbered=false}
 
   故散度 $\nabla \cdot \mathbf{F} = \tr\left(\mathbf{J}_{\mathbf{F}}\right) = 2a$，旋度的 $z$ 分量 $\left(\nabla \times \mathbf{F}\right)_z = 2b$：参数 $a$ 纯粹控制面积膨胀（$a > 0$）或收缩（$a < 0$），参数 $b$ 纯粹控制逆时针（$b > 0$）或顺时针（$b < 0$）旋转。对应的常微分方程 $\dot{\mathbf{x}} = \mathbf{J}_{\mathbf{F}}\mathbf{x}$ 的特征值为 $\lambda_{1,2} = a \pm b\mathrm{i}$，初值 $\mathbf{x}_0 = \left(x_0, y_0\right)^{\mathsf{T}}$ 处的解析轨线为
-  
 
 $$
 \begin{bmatrix} x\left(t\right) \\ y\left(t\right) \end{bmatrix}
@@ -305,12 +283,10 @@ $$ {numbered=false}
 
 ::: proposition {#prop-va-first-order-id title="一阶矢量微分乘积与复合恒等式"}
 对光滑标量场 $f, g$、光滑一元函数 $h$ 与光滑三维矢量场 $\mathbf{A}, \mathbf{B}$，成立：
-  
 
 **(1)** 梯度法则：$\nabla\left(fg\right) = f\nabla g + g\nabla f$，$\nabla h\left(f\right) = h'\left(f\right)\nabla f$，$\nabla\left(f / g\right) = \left(g\nabla f - f\nabla g\right) / g^2$（$g \neq 0$）；
 
 **(2)** 散度法则：
-    
 
 $$
 \nabla \cdot \left(f\mathbf{A}\right)  = f\left(\nabla \cdot \mathbf{A}\right) + \mathbf{A} \cdot \nabla f,
@@ -321,7 +297,6 @@ $$
 $$ {#eq-va-div-cross}
 
 **(3)** 旋度法则：
-    
 
 $$
 \nabla \times \left(f\mathbf{A}\right)  = \nabla f \times \mathbf{A} + f\left(\nabla \times \mathbf{A}\right),
@@ -332,7 +307,6 @@ $$
 $$ {#eq-va-curl-cross}
 
 **(4)** 点积的梯度与对流项分解：
-    
 
 $$
 \nabla\left(\mathbf{A} \cdot \mathbf{B}\right)
@@ -341,8 +315,6 @@ $$
 $$ {#eq-va-grad-dot}
 
     特别地，取 $\mathbf{A} = \mathbf{B} = \mathbf{v}$，立即得到流体力学中的 Lamb 向量恒等式：
-    
-      
 
 $$
 \left(\mathbf{v} \cdot \nabla\right)\mathbf{v}
@@ -352,8 +324,6 @@ $$ {#eq-va-lamb-id}
 
 ::: theorem {#thm-va-second-order-id title="四条核心二阶矢量微分恒等式"}
 设标量场 $f$ 与三维矢量场 $\mathbf{F}$ 均属于 $C^2$ 类，则恒成立：
-  
-    
 
 $$
 \nabla \times \left(\nabla f\right)  = \mathbf{0},
@@ -389,7 +359,6 @@ $$ {numbered=false}
 进一步定义两个基本各向同性张量符号：
 
 **(1)** Kronecker $\delta$ 符号（单位矩阵分量）：
-  
 
 $$
 \delta_{ij} \coloneqq \begin{cases} 1, & i = j, \\ 0, & i \neq j, \end{cases}
@@ -397,7 +366,6 @@ $$
 $$ {numbered=false}
 
 **(2)** 三维 Levi-Civita 全反对称符号：
-  
 
 $$
 \varepsilon_{ijk} \coloneqq \begin{cases}
@@ -418,8 +386,6 @@ $$ {#eq-va-index-cross-curl}
 
 ::: lemma {#lem-va-eps-delta title="Levi-Civita 单指标缩并恒等式（$\\varepsilon$–$\\delta$ 恒等式）"}
 对任意 $j, k, l, m \in \left\{1, 2, 3\right\}$，成立
-  
-    
 
 $$
 \varepsilon_{ijk}\varepsilon_{ilm} = \delta_{jl}\delta_{km} - \delta_{jm}\delta_{kl}.
@@ -434,7 +400,6 @@ $$ {#eq-va-eps-delta}
 
 ::: proof {title="@ref(thm-va-second-order-id) 的证明"}
 由 $C^2$ 光滑性，混合偏导关于指标对称：$\partial_j\partial_k = \partial_k\partial_j$。因 $\varepsilon_{ijk}$ 关于 $\left(j, k\right)$ 反对称，对称张量与反对称张量缩并必为零，故
-  
 
 $$
 \left[\nabla \times \left(\nabla f\right)\right]_i = \varepsilon_{ijk}\partial_j\partial_k f = 0, \qquad
@@ -442,7 +407,6 @@ $$
 $$ {numbered=false}
 
   @ref(eq-va-div-grad)为定义 $\partial_i\partial_i f = \Delta f$。对于二重旋度@ref(eq-va-curl-curl)，先利用轮换性 $\varepsilon_{ijk} = \varepsilon_{kij}$ 并应用@ref(lem-va-eps-delta)：
-  
 
 $$
 \begin{aligned}

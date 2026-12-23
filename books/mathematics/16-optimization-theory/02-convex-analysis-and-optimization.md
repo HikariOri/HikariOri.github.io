@@ -13,7 +13,6 @@ title: "凸分析与凸优化理论"
 
 ::: definition {#def-opt-convex-set title="凸集"}
 设集合 $C \subseteq \RR^n$。若对任意两点 $\mathbf{x}, \mathbf{y} \in C$ 与任意标量 $\theta \in \left[0, 1\right]$，连接二者的闭线段均完全包含于 $C$ 中，即
-  
 
 $$
 \theta \mathbf{x} + \left(1 - \theta\right)\mathbf{y} \in C,
@@ -26,7 +25,6 @@ $$ {#eq-opt-convex-set}
 
 ::: definition {#def-opt-convex-hull title="凸包"}
 给定集合 $S \subseteq \RR^n$，包含 $S$ 的最小凸集（即所有包含 $S$ 的凸集之交）称为 $S$ 的凸包（Convex Hull），等价地可表示为 $S$ 中有限个点的全部凸组合所构成的集合：
-  
 
 $$
 \conv\left(S\right) = \left\{\sum_{i=1}^k \theta_i \mathbf{x}_i \mid k \in \NN_+,\; \mathbf{x}_i \in S,\; \theta_i \geq 0,\; \sum_{i=1}^k \theta_i = 1\right\}.
@@ -39,7 +37,6 @@ $$ {#eq-opt-convex-hull}
 
 ::: definition {#def-opt-convex-func title="凸函数与凹函数"}
 设函数 $f \colon \dom\left(f\right) \to \RR$ 的定义域 $\dom\left(f\right) \subseteq \RR^n$ 为凸集。若对任意 $\mathbf{x}, \mathbf{y} \in \dom\left(f\right)$ 与任意 $\theta \in \left[0, 1\right]$ 均有
-  
 
 $$
 f\left(\theta \mathbf{x} + \left(1 - \theta\right)\mathbf{y}\right) \leq \theta f\left(\mathbf{x}\right) + \left(1 - \theta\right)f\left(\mathbf{y}\right),
@@ -56,10 +53,8 @@ $$ {#eq-opt-convex-func}
 
 ::: proposition {#prop-opt-convex-1st-2nd title="凸函数的一阶与二阶刻画"}
 设 $\dom\left(f\right) \subseteq \RR^n$ 为非空开凸集。
-  
 
 **(1)** （一阶条件）若 $f$ 在 $\dom\left(f\right)$ 上可微，则 $f$ 是凸函数当且仅当对任意 $\mathbf{x}, \mathbf{y} \in \dom\left(f\right)$ 满足
-    
 
 $$
 f\left(\mathbf{y}\right) \geq f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \left(\mathbf{y} - \mathbf{x}\right),
@@ -68,7 +63,6 @@ $$ {#eq-opt-convex-1st}
     即函数图像绝不低于任意一点处的一阶切超平面。
 
 **(2)** （二阶条件）若 $f$ 在 $\dom\left(f\right)$ 上二阶连续可微，则 $f$ 是凸函数当且仅当对任意 $\mathbf{x} \in \dom\left(f\right)$ 满足
-    
 
 $$
 \nabla^2 f\left(\mathbf{x}\right) \succeq \mathbf{0}.
@@ -81,10 +75,8 @@ $$ {#eq-opt-convex-2nd}
 
 ::: definition {#def-opt-strict-strong-convex title="严格凸与强凸函数"}
 设 $f \colon \dom\left(f\right) \to \RR$ 定义在凸集 $\dom\left(f\right)$ 上：
-  
 
 **(1)** 若对任意不同两点 $\mathbf{x} \neq \mathbf{y} \in \dom\left(f\right)$ 与任意 $\theta \in \left(0, 1\right)$ 均有严格不等式
-    
 
 $$
 f\left(\theta \mathbf{x} + \left(1 - \theta\right)\mathbf{y}\right) < \theta f\left(\mathbf{x}\right) + \left(1 - \theta\right)f\left(\mathbf{y}\right),
@@ -93,7 +85,6 @@ $$ {numbered=false}
     则称 $f$ 为严格凸函数（Strictly Convex Function）。
 
 **(2)** 若存在常数 $\mu > 0$，使得函数 $\mathbf{x} \mapsto f\left(\mathbf{x}\right) - \frac{\mu}{2}\left\lVert \mathbf{x} \right\rVert_2^2$ 为凸函数，则称 $f$ 为 $\mu$-强凸函数（$\mu$-Strongly Convex Function），常数 $\mu$ 称为强凸常数。当 $f$ 可微时，这等价于对任意 $\mathbf{x}, \mathbf{y} \in \dom\left(f\right)$ 满足二次下界条件：
-    
 
 $$
 f\left(\mathbf{y}\right) \geq f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \left(\mathbf{y} - \mathbf{x}\right) + \frac{\mu}{2}\left\lVert \mathbf{y} - \mathbf{x} \right\rVert_2^2;
@@ -126,7 +117,6 @@ $$ {numbered=false}
 
 ::: definition {#def-opt-subgradient title="次梯度与次微分"}
 设 $f \colon \RR^n \to \RR \cup \left\{+\infty\right\}$ 为凸函数，且 $\mathbf{x} \in \dom\left(f\right)$。若向量 $\mathbf{g} \in \RR^n$ 满足对所有 $\mathbf{y} \in \RR^n$ 均有全局线性下界不等式
-  
 
 $$
 f\left(\mathbf{y}\right) \geq f\left(\mathbf{x}\right) + \mathbf{g}^{\mathsf{T}} \left(\mathbf{y} - \mathbf{x}\right),
@@ -151,12 +141,10 @@ $$ {#eq-opt-subgrad-opt}
 
 ::: definition {#def-opt-lipschitz-smooth title="利普希茨连续与 $L$-光滑性"}
 设常数 $L > 0$。
-  
 
 **(1)** 若对定义域内任意 $\mathbf{x}, \mathbf{y}$ 均有 $\left\lvert f\left(\mathbf{x}\right) - f\left(\mathbf{y}\right) \right\rvert \leq L\left\lVert \mathbf{x} - \mathbf{y} \right\rVert_2$，则称 $f$ 是 $L$-利普希茨连续（$L$-Lipschitz Continuous）的。
 
 **(2)** 若可微函数 $f$ 的梯度满足利普希茨连续条件：
-    
 
 $$
 \left\lVert \nabla f\left(\mathbf{x}\right) - \nabla f\left(\mathbf{y}\right) \right\rVert_2 \leq L\left\lVert \mathbf{x} - \mathbf{y} \right\rVert_2,
@@ -170,7 +158,6 @@ $$ {#eq-opt-l-smooth}
 
 ::: lemma {#lem-opt-descent title="下降引理（Descent Lemma）"}
 若 $f \colon \RR^n \to \RR$ 为 $L$-光滑函数，则对任意 $\mathbf{x}, \mathbf{y} \in \RR^n$ 恒有
-  
 
 $$
 f\left(\mathbf{y}\right) \leq f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \left(\mathbf{y} - \mathbf{x}\right) + \frac{L}{2}\left\lVert \mathbf{y} - \mathbf{x} \right\rVert_2^2.
@@ -179,7 +166,6 @@ $$ {#eq-opt-descent-lemma}
 
 ::: proof
 定义辅助函数 $\varphi\left(t\right) \coloneqq f\left(\mathbf{x} + t\left(\mathbf{y} - \mathbf{x}\right)\right)$（$t \in \left[0, 1\right]$）。由微积分基本定理与链式法则，
-  
 
 $$
 \begin{aligned}
@@ -202,7 +188,6 @@ $$ {numbered=false}
 
 ::: definition {#def-opt-prox title="近端算子（Proximal Operator）"}
 设 $g \colon \RR^n \to \RR \cup \left\{+\infty\right\}$ 为正常闭凸函数，参数 $\lambda > 0$。定义 $g$ 的近端算子为
-  
 
 $$
 \prox_{\lambda g}\left(\mathbf{v}\right) \coloneqq \argmin_{\mathbf{x} \in \RR^n} \left(g\left(\mathbf{x}\right) + \frac{1}{2\lambda}\left\lVert \mathbf{x} - \mathbf{v} \right\rVert_2^2\right).
@@ -212,7 +197,6 @@ $$ {#eq-opt-prox}
 由于@ref(eq-opt-prox)中的目标函数是 $\left(1/\lambda\right)$-强凸且强制的，其全局最小点存在且唯一，因此 $\prox_{\lambda g}\left(\mathbf{v}\right)$ 是良定义的单值映射，直观上表示在尽量降低 $g\left(\mathbf{x}\right)$ 与保持靠近参考点 $\mathbf{v}$ 之间寻求平衡。近端算子将诸多经典算子纳入统一框架：
 
 **(1)** 当 $g\left(\mathbf{x}\right) = \left\lVert \mathbf{x} \right\rVert_1$ 时，由最优性条件 $\mathbf{0} \in \partial g\left(\mathbf{x}\right) + \frac{1}{\lambda}\left(\mathbf{x} - \mathbf{v}\right)$ 可解得逐分量软阈值算子（Soft Thresholding Operator）：
-  
 
 $$
 \left(\prox_{\lambda\left\lVert \cdot \right\rVert_1}\left(\mathbf{v}\right)\right)_i = \mathcal{S}_\lambda\left(v_i\right) \coloneqq \sgn\left(v_i\right)\max\left(\left\lvert v_i \right\rvert - \lambda, 0\right);
@@ -226,7 +210,6 @@ $$ {#eq-opt-soft-thresh}
 
 ::: definition {#def-opt-convex-problem title="标准凸优化问题"}
 称优化问题
-  
 
 $$
 \begin{aligned}
@@ -243,7 +226,7 @@ $$ {#eq-opt-convex-problem}
 
 ::: theorem {#thm-opt-convex-global title="凸优化的全局最优性定理"}
 设 $f$ 为凸函数，可行域 $\mathcal{F}$ 为非空凸集，考虑问题 $\min_{\mathbf{x} \in \mathcal{F}} f\left(\mathbf{x}\right)$。则：
-  
+
 1. 任意局部最优解 $\mathbf{x}^* \in \mathcal{F}$ 必然也是全局最优解；
 2. 全部全局最优解构成的集合 $\mathcal{X}^* = \argmin_{\mathbf{x} \in \mathcal{F}} f\left(\mathbf{x}\right)$ 是凸集；
 3. 若 $f$ 进一步为严格凸函数，则该问题至多存在一个全局最优解。
@@ -251,7 +234,6 @@ $$ {#eq-opt-convex-problem}
 
 ::: proof
 （1）用反证法。设 $\mathbf{x}^* \in \mathcal{F}$ 为局部极小点（在半径 $\delta > 0$ 的邻域内最优），若存在 $\mathbf{y} \in \mathcal{F}$ 使得 $f\left(\mathbf{y}\right) < f\left(\mathbf{x}^*\right)$，构造凸组合 $\mathbf{x}_\theta \coloneqq \left(1 - \theta\right)\mathbf{x}^* + \theta \mathbf{y}$（$\theta \in \left(0, 1\right)$）。因 $\mathcal{F}$ 为凸集，故 $\mathbf{x}_\theta \in \mathcal{F}$。选取足够小的 $\theta \in \left(0, 1\right)$ 使 $\left\lVert \mathbf{x}_\theta - \mathbf{x}^* \right\rVert_2 = \theta \left\lVert \mathbf{y} - \mathbf{x}^* \right\rVert_2 < \delta$，由 $f$ 的凸性可得
-  
 
 $$
 f\left(\mathbf{x}_\theta\right) \leq \left(1 - \theta\right) f\left(\mathbf{x}^*\right) + \theta f\left(\mathbf{y}\right)

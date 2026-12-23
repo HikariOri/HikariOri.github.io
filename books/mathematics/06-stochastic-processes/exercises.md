@@ -21,14 +21,11 @@ title: "随机过程综合习题与参考答案"
 
 ::: exercise {#ex-sp-2 title="随机变量与概率测度"}
 设随机变量 $X$ 的分布列如下：
-  
-    
 
 | **$X$** | $-2$ | $0$ | $3$ |
 | --- | --- | --- | --- |
 | **概率** | $0.2$ | $0.5$ | $0.3$ |
 
-  
   求 $\mathbb{E}\left[X\right]$、$\mathbb{E}\left[X^2\right]$、$\operatorname{Var}\left(X\right)$ 以及 $\mathbb{P}\left(X \geq 0\right)$。
 :::
 
@@ -42,7 +39,6 @@ title: "随机过程综合习题与参考答案"
 
 ::: exercise {#ex-sp-5 title="全方差公式"}
 设 $Y \sim \mathcal{N}\left(0, 2\right)$（第二个参数为方差），且 $X \mid \left(Y = y\right) \sim \mathcal{N}\left(2y, 3\right)$。要求使用全方差公式
-  
 
 $$
 \operatorname{Var}\left(X\right) = \mathbb{E}\left[\operatorname{Var}\left(X \mid Y\right)\right] + \operatorname{Var}\left(\mathbb{E}\left[X \mid Y\right]\right)
@@ -61,7 +57,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-8 title="概率收敛与矩收敛的区别"}
 定义随机变量序列
-  
 
 $$
 X_n = \begin{cases}
@@ -75,8 +70,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-9 title="Radon–Nikodym 导数"}
 在样本空间 $\Omega = \left\{\omega_1, \omega_2, \omega_3\right\}$ 上定义两种概率测度与随机变量 $X$：
-  
-    
 
 | **结果** | **$\PP$** | **$\QQ$** | **$X$** |
 | --- | --- | --- | --- |
@@ -84,20 +77,17 @@ $$ {numbered=false}
 | $\omega_2$ | $0.3$ | $0.4$ | $20$ |
 | $\omega_3$ | $0.2$ | $0.3$ | $50$ |
 
-  
   求 $Z = \frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$，并验证 $\EE^{\PP}\left[Z\right] = 1$ 及 $\EE^{\QQ}\left[X\right] = \EE^{\PP}\left[Z X\right]$。
 :::
 
 ::: exercise {#ex-sp-10 title="条件期望与最小均方误差"}
 证明对于平方可积随机变量 $X$ 和子 $\sigma$-代数 $\mathcal{G}$，条件期望 $Y^* = \mathbb{E}\left[X \mid \mathcal{G}\right]$ 是优化问题
-  
 
 $$
 \min_{Y \in L^2\left(\mathcal{G}\right)} \mathbb{E}\left[\left(X - Y\right)^2\right]
 $$ {numbered=false}
 
   的解；进一步证明正交分解恒等式
-  
 
 $$
 \mathbb{E}\left[\left(X - Y\right)^2\right] = \mathbb{E}\left[\left(X - Y^*\right)^2\right] + \mathbb{E}\left[\left(Y^* - Y\right)^2\right],
@@ -132,7 +122,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-15 title="随机游走的缩放极限"}
 定义 $W_t^{(n)} = \frac{1}{\sqrt{n}} \sum_{k = 1}^{\lfloor n t \rfloor} \xi_k$，其中 $\xi_k$ 独立同分布，均值为 $0$，方差为 $1$。证明：
-  
 
 $$
 \lim_{n \to \infty} \mathbb{E}\left[W_t^{(n)}\right] = 0, \qquad \lim_{n \to \infty} \operatorname{Cov}\left(W_s^{(n)}, W_t^{(n)}\right) = \min\left(s, t\right),
@@ -143,7 +132,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-16 title="平稳过程判断"}
 设 $\varepsilon_t$ 为均值 $0$、方差 $1$ 的独立同分布白噪声，$W_t$ 为标准布朗运动，$A, B$ 为相互独立的标准正态变量。判断以下过程是否弱平稳并说明理由：
-  
 
 $$
 X_t^{(1)} = \varepsilon_t, \quad X_t^{(2)} = t + \varepsilon_t, \quad X_t^{(3)} = W_t, \quad X_t^{(4)} = A\cos t + B\sin t, \quad X_t^{(5)} = \varepsilon_t + 0.5\varepsilon_{t - 1}.
@@ -170,7 +158,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-21 title="状态转移矩阵"}
 某市场包含牛市和熊市两个状态，一步转移矩阵为
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.8 & 0.2 \\ 0.3 & 0.7 \end{bmatrix}.
@@ -185,7 +172,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-23 title="平稳分布"}
 给定转移矩阵
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.9 & 0.1 \\ 0.4 & 0.6 \end{bmatrix},
@@ -196,7 +182,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-24 title="三状态马尔可夫链"}
 设三状态转移矩阵为
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.7 & 0.2 & 0.1 \\ 0.3 & 0.4 & 0.3 \\ 0.2 & 0.3 & 0.5 \end{bmatrix}.
@@ -207,7 +192,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-25 title="吸收马尔可夫链"}
 给定转移矩阵（状态 3 为吸收状态）
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.5 & 0.3 & 0.2 \\ 0.1 & 0.6 & 0.3 \\ 0 & 0 & 1 \end{bmatrix}.
@@ -218,7 +202,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-26 title="首次到达时间"}
 考虑两状态马尔可夫链
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.75 & 0.25 \\ 0.4 & 0.6 \end{bmatrix},
@@ -233,7 +216,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-28 title="连续时间马尔可夫链"}
 给定生成矩阵
-  
 
 $$
 \mathbf{Q} = \begin{bmatrix} -2 & 2 \\ 3 & -3 \end{bmatrix}.
@@ -244,7 +226,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-29 title="细致平衡与可逆性"}
 给定转移矩阵
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.5 & 0.5 \\ 0.25 & 0.75 \end{bmatrix},
@@ -293,7 +274,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-39 title="更新方程"}
 定义更新函数 $m\left(t\right) = \mathbb{E}\left[N\left(t\right)\right]$，等待时间分布函数为 $F\left(t\right)$。证明更新方程
-  
 
 $$
 m\left(t\right) = F\left(t\right) + \int_0^t m\left(t - s\right)\dif F\left(s\right),
@@ -360,7 +340,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-53 title="GBM 与波动率拖累"}
 设 $S_t = S_0 \exp\left(\left(\mu - \tfrac{1}{2}\sigma^2\right) t + \sigma W_t\right)$。证明
-  
 
 $$
 \lim_{t \to \infty} \frac{1}{t}\ln\frac{S_t}{S_0} = \mu - \frac{1}{2}\sigma^2 \quad \text{a.s.}
@@ -413,7 +392,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-62 title="适应过程"}
 相对于布朗运动的自然滤过，判断以下过程是否为适应过程，并指出哪些过程使用了未来信息：
-  
 
 $$
 X_t = W_t, \quad Y_t = W_{t + 1}, \quad Z_t = \int_0^t W_s \dif s, \quad A_t = \max_{0 \leq s \leq t} W_s, \quad B_t = W_T \;\; \left(0 \leq t \leq T\right).
@@ -426,7 +404,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-64 title="布朗运动的鞅"}
 证明下列四个过程均为鞅（先用条件期望与独立增量证明，再用 Itô 公式重新验证）：
-  
 
 $$
 M_t^{(1)} = W_t, \quad M_t^{(2)} = W_t^2 - t, \quad M_t^{(3)} = \mathrm{e}^{\theta W_t - \frac{1}{2}\theta^2 t}, \quad M_t^{(4)} = W_t^3 - 3 t W_t.
@@ -435,7 +412,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-65 title="上鞅与下鞅"}
 判断以下过程是鞅、上鞅还是下鞅（给出条件期望推导）：
-  
 
 $$
 X_t = W_t^2, \quad Y_t = -W_t^2, \quad Z_t = \mathrm{e}^{W_t}, \quad A_t = W_t + t, \quad B_t = W_t - t.
@@ -444,7 +420,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-66 title="停时判断"}
 用停时定义 $\left\{\tau \leq t\right\} \in \mathcal{F}_t$ 判断以下随机时间是否为自然滤过下的停时（$\tau_2$ 若有多个最大值取最早者）：
-  
 
 $$
 \begin{aligned}
@@ -464,7 +439,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-69 title="二次协变差"}
 设 $W_t, B_t$ 为两个独立的标准布朗运动，$\left\lvert \rho \right\rvert \leq 1$，定义
-  
 
 $$
 X_t = 2t + 3 W_t, \qquad Y_t = 4t + 2\rho W_t + 2\sqrt{1 - \rho^2}\,B_t.
@@ -481,7 +455,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-71 title="确定性被积函数的 Itô 积分"}
 计算下列随机积分的期望、方差与概率分布：
-  
 
 $$
 I_1 = \int_0^T 1\dif W_t, \quad I_2 = \int_0^T t\dif W_t, \quad I_3 = \int_0^T \mathrm{e}^{-t}\dif W_t, \quad I_4 = \int_0^T \sin\left(t\right)\dif W_t.
@@ -494,7 +467,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-73 title="Itô 公式基础练习"}
 使用 Itô 公式计算：
-  
 
 $$
 \mathrm{d}\left(W_t^2\right), \quad \mathrm{d}\left(W_t^3\right), \quad \mathrm{d}\left(W_t^4\right), \quad \mathrm{d}\left(\mathrm{e}^{W_t}\right), \quad \mathrm{d}\left(\sin W_t\right), \quad \mathrm{d}\left(\cos W_t\right), \quad \mathrm{d}\left(t W_t\right).
@@ -519,7 +491,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-78 title="Itô 与 Stratonovich 转换"}
 将下列 Stratonovich 方程转换为等价的 Itô 方程，并求第一个方程的解析解：
-  
 
 $$
 \mathrm{d}X_t = a X_t \dif t + b X_t \circ \mathrm{d}W_t, \quad \mathrm{d}Y_t = -k Y_t \dif t + \sigma Y_t^2 \circ \mathrm{d}W_t, \quad \mathrm{d}Z_t = \sin\left(Z_t\right)\dif t + \cos\left(Z_t\right)\circ \mathrm{d}W_t.
@@ -538,7 +509,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-81 title="SDE 解析求解"}
 分别求下列 SDE 的解析解及 $t = 1$ 时的期望与方差：
-  
 
 $$
 \mathrm{d}X_t = 3\dif t + 2\dif W_t \;\; \left(X_0 = 1\right), \quad \mathrm{d}Y_t = 2 Y_t \dif t + Y_t \dif W_t \;\; \left(Y_0 = 1\right), \quad \mathrm{d}Z_t = -2 Z_t \dif t + 3\dif W_t \;\; \left(Z_0 = 1\right).
@@ -559,14 +529,11 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-84 title="Euler–Maruyama 手算"}
 考虑 $\mathrm{d}X_t = 2\left(5 - X_t\right)\dif t + \mathrm{d}W_t$，$X_0 = 8$，步长 $\Delta t = 0.25$。给定标准正态随机数：
-  
-    
 
 | **$n$** | $0$ | $1$ | $2$ | $3$ |
 | --- | --- | --- | --- | --- |
 | **$Z_n$** | $0.4$ | $-1.2$ | $0.8$ | $-0.3$ |
 
-  
   用 Euler–Maruyama 方法依次计算 $X_{0.25}, X_{0.5}, X_{0.75}, X_1$。
 :::
 
@@ -610,7 +577,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-94 title="指数倾斜与正态测度变换"}
 设在测度 $\PP$ 下 $W_T \sim \mathcal{N}\left(0, T\right)$，定义新概率测度
-  
 
 $$
 \frac{\mathrm{d} \QQ}{\mathrm{d} \PP} = \mathrm{e}^{-\theta W_T - \frac{1}{2}\theta^2 T}.
@@ -625,7 +591,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-96 title="Black–Scholes PDE 推导"}
 假设无股息股票满足 $\mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t$，衍生品价格为 $V\left(t, S_t\right)$。用 Itô 公式计算 $\mathrm{d}V$，构造局部 Delta 对冲组合消除布朗风险，利用自融资与无套利条件推导
-  
 
 $$
 V_t + r S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS} - r V = 0,
@@ -654,7 +619,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-101 title="ODE、PDE、SDE、SPDE 区分"}
 对以下五个方程分类，说明状态变量、驱动项与解的性质，并特别解释最后一式为何虽描述随机系统却不一定是 SPDE：
-  
 
 $$
 \begin{aligned}
@@ -698,7 +662,7 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-110 title="高级随机分析综合题"}
 完成以下四个独立小题：
-  
+
 1. **(A)**  局部时与 Tanaka 公式：利用 $\left\lvert W_t \right\rvert = \int_0^t \operatorname{sgn}\left(W_s\right)\dif W_s + L_t^0$ 求 $\mathbb{E}\left[L_t^0\right]$（标准对称局部时）；
 2. **(B)**  Lévy 刻画定理：陈述莱维布朗运动刻画定理，并说明连续局部鞅与布朗运动的关系；
 3. **(C)**  后向随机微分方程（BSDE）：在平方可积解范围内求 $\mathrm{d}Y_t = Z_t \dif W_t$（终端条件 $Y_T = W_T^2$）的解 $\left(Y_t, Z_t\right)$；
@@ -713,7 +677,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-112 title="马尔可夫链模拟"}
 对转移矩阵
-  
 
 $$
 \mathbf{P} = \begin{bmatrix} 0.8 & 0.1 & 0.1 \\ 0.2 & 0.6 & 0.2 \\ 0.1 & 0.3 & 0.6 \end{bmatrix}
@@ -740,14 +703,12 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-117 title="SDE 数值算法收敛实验"}
 对 GBM $\mathrm{d}X_t = 0.2 X_t \dif t + 0.5 X_t \dif W_t$（$X_0 = 1, T = 1$），在 $\Delta t = 2^{-3}, 2^{-4}, \dots, 2^{-10}$ 上使用共同布朗路径比较 Euler–Maruyama、Milstein 与精确解，计算强误差
-  
 
 $$
 e_{\mathrm{strong}}\left(h\right) = \frac{1}{M}\sum_{i = 1}^M \left\lvert X_T^{(i, h)} - X_T^{(i)} \right\rvert
 $$ {numbered=false}
 
   与弱误差
-  
 
 $$
 e_{\mathrm{weak}}\left(h\right) = \left\lvert \frac{1}{M}\sum_{i = 1}^M \left(\left(X_T^{(i, h)}\right)^2 - \left(X_T^{(i)}\right)^2\right) \right\rvert,
@@ -766,7 +727,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-sp-120 title="完整随机系统建模项目"}
 对假想金融市场构建综合随机模型（含 GBM 价格扩散、CIR 随机方差、Merton 跳跃扩散、Hawkes 自激强度与相关布朗运动）：
-  
 
 $$
 \begin{aligned}
@@ -776,8 +736,6 @@ $$
 $$ {numbered=false}
 
   其中 $\ln Y \sim \mathcal{N}\left(\mu_J, \sigma_J^2\right)$，跳跃标记独立同分布且独立于连续噪声，事件过程从空历史启动。参数设定如下（时间单位：年）：
-  
-    
 
 | **参数** | **数值** | **参数** | **数值** | **参数** | **数值** |
 | --- | --- | --- | --- | --- | --- |
@@ -786,7 +744,6 @@ $$ {numbered=false}
 | $\rho$ | $-0.6$ | $\lambda_0$ | $2$ | $\alpha$ | $0.8$ |
 | $\beta$ | $1.6$ | $\mu_J$ | $-0.03$ | $\sigma_J$ | $0.08$ |
 
-  
   要求完成：(1) 检验 Feller 条件与 Hawkes 平稳条件并计算长期平均跳跃强度；(2) 构造相关布朗运动与正值保持 CIR 离散格式；(3) 模拟价格、方差与跳跃强度路径；(4) 分析对数收益率的均值、方差、偏度、峰度以及收益率与平方收益率的自相关；(5) 与标准 GBM 对照并估计 VaR 与 Expected Shortfall；(6) 讨论厚尾、波动率聚集、跳跃聚集以及参数可识别性与模型风险。
 :::
 
@@ -1052,8 +1009,6 @@ $$ {numbered=false}
 ### SDE、数值求解、生成元与 PDE 解答
 
 **@ref(ex-sp-81)**：三个方程的解析解及 $t = 1$ 处的矩汇总如下：
-
-  
 
 | **过程** | **解析解** | **$t = 1$ 期望** | **$t = 1$ 方差** |
 | --- | --- | --- | --- |

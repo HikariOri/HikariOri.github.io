@@ -9,13 +9,13 @@ tags: ["分析力学", "朗道", "物理"]
 ## E-L 方程
 
 $$
-\frac{\mathrm{d}}{\mathrm{~d}x}\frac{\partial L}{\partial \dot{q}}-\frac{\partial L}{\partial q}=0
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial \dot{q}} - \frac{\partial L}{\partial q} = 0
 $$
 
 ## 能量
 
 $$
-E=\sum_i \dot{q}\frac{\partial L}{\partial \dot{q}}-L
+E = \sum_i \dot{q}_i \frac{\partial L}{\partial \dot{q}_i} - L
 $$
 
 如果 $L$ 中不含 $t$，且只含有 $\dot{q}$ 二次齐次项，则：
@@ -38,7 +38,9 @@ $$
 
 $$
 \boldsymbol{P}=\sum_a \frac{\partial L}{\partial \boldsymbol{v_a}}
+$$
 
+$$
 \boldsymbol{P}=\sum_a m_a \boldsymbol{v_a}
 $$
 
@@ -86,24 +88,24 @@ $$
 E = \frac{1}{2}\mu V^2+E_\mathrm{int}
 $$
 
-其中 $\displaystyle {\mu = \sum_a m_a}$ 为系统的总重量。
+其中 $\mu = \sum_a m_a$ 为系统的总重量。
 
 ### 柯尼希定理
 
-柯尼希定理说明了系统的动能等于质心的动能 $\displaystyle{\frac{\mu V^2}{2}}$（系统整体运动的动能）与相对于质点运动的动能 $\displaystyle T^{\prime}=\frac{1}{2\sum_a m v_a^{\prime ~ 2}}$ 之和，即：
+柯尼希定理说明了系统的动能等于质心的动能 $\frac{\mu V^2}{2}$（系统整体运动的动能）与相对于质心运动的动能 $T^{\prime} = \frac{1}{2}\sum_a m_a v_a^{\prime 2}$ 之和，即：
 
 $$
-T = \frac{1}{2}\mu V^2 + \frac{1}{2}\sum_a m v_a^{\prime~2}
+T = \frac{1}{2}\mu V^2 + \frac{1}{2}\sum_a m_a v_a^{\prime 2}
 $$
 
 其中 $\boldsymbol{V}=\dot{\boldsymbol{R}}$ 为系统质心的速度，$\boldsymbol{v}_a^{\prime}$ 为系统中各质点相对于质心参考系的速度。
 
 上述表述说明：柯尼希定理可以将系统的整体运动的动能与其他运动的动能分离开来。对于角动量，也可分为整体移动的角动量和相对于质心的角动量。
 
-将 $\displaystyle {\frac{1}{2}}\sum_a m v_{a}^{\prime~2}$ 与质点的相互作用势能 $U$ 相加就是内能，即：
+将 $\frac{1}{2}\sum_a m_a v_a^{\prime 2}$ 与质点的相互作用势能 $U$ 相加就是内能，即：
 
 $$
-E_{int}=\frac{1}{2}\sum_a m v_{a}^{\prime~2} + U
+E_{\mathrm{int}} = \frac{1}{2}\sum_a m_a v_a^{\prime 2} + U
 $$
 
 > [!NOTE]
@@ -175,7 +177,7 @@ $$
 设坐标变换关系为：
 
 $$
-\boldsymbol{r}_a=\boldsymbol{r}_a\left( q_1,q_2,\cdots,q_s,t  \right) 
+\boldsymbol{r}_a=\boldsymbol{r}_a\left( q_1,q_2,\cdots,q_s,t  \right)
 $$
 
 则有关系：
@@ -267,12 +269,12 @@ $$
 再对时间做变换 $t\to \beta t$ 则在满足条件 $\beta=\alpha^{1-k/2}$ 时，变换后的拉格朗日函数 $L^{\prime}$ 有关系：
 
 $$
-L^{\prime}=\alpha^k 
+L^{\prime}=\alpha^k
 $$
 
 $L^{\prime}$ 和 $L$ 有相同的运动方程，变换前后的运动轨迹几何上相似
 
-如果力学系统在有限空间中运动，势能时坐标的齐次函数，则动能和势能的时间平均值之间存在关系，称为位力定理：
+如果力学系统在有限空间中运动，势能是坐标的齐次函数，则动能和势能的时间平均值之间存在关系，称为位力定理：
 
 $$
 2 \overline{T} = \sum_a \overline{\boldsymbol{r}_a \cdot \frac{\partial U}{\partial \boldsymbol{r}_a}}
@@ -326,7 +328,7 @@ $$
 
 转折点处能量全部为势能，即速度为 $0$。
 
-如果运动限制在两个转折点之间，运动是有界的，否则是无解的。
+如果运动限制在两个转折点之间，运动是有界的，否则是无界的。
 
 有界运动通常是周期运动，周期为：
 
@@ -338,16 +340,16 @@ $$
 
 ### 根据振动确定势能
 
-对于做有界运动的质点，设 $x_1,x_2$ 是运动的转折点，且在所考虑的区域中势函数 $U$ 仅有一个极小值点，假设位于 $x=0$ 处，则由质点的远动周期可以确定势能 $U(x)$，他是下面方程的解：
+对于做有界运动的质点，设 $x_1,x_2$ 是运动的转折点，且在所考虑的区域中势函数 $U$ 仅有一个极小值点，假设位于 $x=0$ 处，则由质点的运动周期可以确定势能 $U(x)$，它是下面方程的解：
 
 $$
 x_2\left( U \right)-x_1\left( U \right)=\frac{1}{\pi \sqrt{2m}}\int_0^U \frac{T\left( E \right)\mathrm{d}E}{\sqrt{U-E}}
 $$
 
 ::: callout {type="note"}
-上述方程不能唯一地确定势能。可以考虑 $U$ 对称对称的情况，即 $x_2\left( U \right)=-x_1\left( U \right)$，此时势能唯一确定为：
+上述方程不能唯一地确定势能。可以考虑 $U$ 对称的情况，即 $x_2\left( U \right)=-x_1\left( U \right)$，此时势能唯一确定为：
 $$
-x\left( U \right)=\frac{1}{2}\left[ x_2\left( U \right)-x_1\left( U \right) \right] 
+x\left( U \right)=\frac{1}{2}\left[ x_2\left( U \right)-x_1\left( U \right) \right]
 $$
 $x\left( U \right)$ 的单值表达式为：
 $$
@@ -359,7 +361,7 @@ $$
 
 考察相互作用的两个质点组成的系统的运动问题，称为二体问题。
 
-将二体问题等效为系统的质心运动和两质点相对运动的两个部分。相对运动部分又等价于质量为 $\displaystyle m=\frac{m_1m_2}{m_1+m_2}$ 的质点在外场 $U\left( \boldsymbol{r} \right)$ 中的运动这样的单体问题，并且这是有心力问题，相应的拉格朗日量为：
+将二体问题等效为系统的质心运动和两质点相对运动的两个部分。相对运动部分又等价于质量为 $m = \frac{m_1 m_2}{m_1 + m_2}$ 的质点在外场 $U\left( \boldsymbol{r} \right)$ 中的运动这样的单体问题，并且这是有心力问题，相应的拉格朗日量为：
 
 $$
 L=\frac{1}{2}m \boldsymbol{\dot{r}}^2-U\left( \boldsymbol{r} \right)
@@ -424,7 +426,7 @@ $$
 \Delta=2\int_{r_{\operatorname{min}}}^{r_{\operatorname{max}}}\frac{\left( M^2 / r^2 \right)\mathrm{d}r}{\sqrt{2m\left( E-U\left( r \right) \right)}- \frac{M^2}{r^2}}
 $$
 
-等于 $2\pi$的有理数倍，即 $\displaystyle \varphi = \frac{2\pi p}{q}$，其中 $p$ 和 $q$ 都是整数。仅对势能 $\displaystyle \frac{1}{r}$ 或者 $r^2$ 成正比的两种有心力场，其中有界运动的轨道是封闭的。这通常称为 Bertrand 定理。
+等于 $2\pi$的有理数倍，即 $\varphi = \frac{2\pi p}{q}$，其中 $p$ 和 $q$ 都是整数。仅对势能 $\frac{1}{r}$ 或者 $r^2$ 成正比的两种有心力场，其中有界运动的轨道是封闭的。这通常称为 Bertrand 定理。
 
 质点可以坠落至场中心，即 $r$ 可能趋于 $0$ 的条件是：
 
@@ -458,14 +460,14 @@ $$
 $p$ 和 $e$ 分别为半正焦弦和离心率.
 
 1. 当 $E \lt 0$ 时 $e\lt 1$，轨道为椭圆，运动有界. 椭的长半轴和短半轴分别为：
-  
+
 $$
 \begin{aligned}
 a &= \frac{p}{1-e^2}=\frac{\alpha}{2 \left| E \right| }\\b &= \frac{p}{\sqrt{1-e^2}}=\frac{M}{\sqrt{2m \left| E \right| }}
 \end{aligned}
 $$
 
-远动周期 $T$ 与轨道参数和其他参数的关系为：
+运动周期 $T$ 与轨道参数和其他参数的关系为：
 
 $$
 T=2 \pi a^{\frac{3}{2}}\sqrt{\frac{m}{\alpha}}=\pi\alpha\sqrt{\frac{m}{2\left|E \right|^3}}
@@ -499,7 +501,7 @@ $$
 U=\frac{\alpha}{r}, \left( \alpha >0 \right)
 $$
 
-运动总是无界的，轨道式双曲线：
+运动总是无界的，轨道是双曲线：
 
 $$
 r=\frac{p}{-1+e \cos \varphi}
@@ -517,7 +519,7 @@ $$
 U=\frac{\alpha}{r}, \left( \alpha\text{ 的符号任意} \right)
 $$
 
-Runge-Lenz 矢量式一个特有的运动积分, 通常称为 Runge-Lenz 矢量：
+Runge–Lenz 矢量是一个特有的运动积分，通常称为 Runge–Lenz 矢量：
 
 $$
 \boldsymbol{v}\times \boldsymbol{M}+\frac{\alpha \boldsymbol{r}}{r}=\operatorname{const}

@@ -13,14 +13,11 @@ title: "多元分布、分布联系与随机变量变换"
 
 ::: definition {#def-prob-mvn title="多元正态分布（Multivariate Normal Distribution）"}
 设 $\boldsymbol{\mu} \in \RR^d$，$\boldsymbol{\Sigma} \in \RR^{d \times d}$ 为对称正定矩阵。若随机向量 $\mathbf{X} \in \RR^d$ 的联合概率密度函数为
-  
-    
 
 $$
 f\left(\mathbf{x}\right) = \frac{1}{\left(2\pi\right)^{d/2} \left(\det\boldsymbol{\Sigma}\right)^{1/2}} \exp\left(-\frac{1}{2}\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}} \boldsymbol{\Sigma}^{-1} \left(\mathbf{x} - \boldsymbol{\mu}\right)\right), \qquad \mathbf{x} \in \RR^d,
 $$ {#eq-prob-mvn}
 
-  
   则称 $\mathbf{X}$ 服从多元正态分布，记作 $\mathbf{X} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$。更一般地（允许 $\boldsymbol{\Sigma}$ 仅为对称半正定奇异矩阵），称 $\mathbf{X} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，当且仅当对任意确定性向量 $\mathbf{a} \in \RR^d$，一维线性组合 $\mathbf{a}^{\mathsf{T}} \mathbf{X}$ 均服从一元正态分布 $\mathcal{N}\left(\mathbf{a}^{\mathsf{T}} \boldsymbol{\mu}, \mathbf{a}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{a}\right)$（方差为零时理解为退化单点分布）。
 :::
 
@@ -34,12 +31,10 @@ $$ {#eq-prob-mvn-cf}
 
 ::: theorem {#thm-prob-mvn-properties title="多元正态分布的封闭性与条件分布"}
 设 $\mathbf{X} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，则：
-  
 
 **(1)** 仿射封闭性：对任意 $\mathbf{A} \in \RR^{m \times d}$ 与 $\mathbf{b} \in \RR^m$，$\mathbf{Y} = \mathbf{A}\mathbf{X} + \mathbf{b} \sim \mathcal{N}\left(\mathbf{A}\boldsymbol{\mu} + \mathbf{b}, \mathbf{A}\boldsymbol{\Sigma} \mathbf{A}^{\mathsf{T}}\right)$；
 
 **(2)** 独立性判别：将 $\mathbf{X}, \boldsymbol{\mu}, \boldsymbol{\Sigma}$ 兼容分块为
-    
 
 $$
 \mathbf{X} = \begin{bmatrix} \mathbf{X}_1 \\ \mathbf{X}_2 \end{bmatrix}, \qquad
@@ -50,14 +45,12 @@ $$ {numbered=false}
     则 $\mathbf{X}_1$ 与 $\mathbf{X}_2$ 相互独立当且仅当交叉协方差块 $\boldsymbol{\Sigma}_{12} = \mathbf{0}$；
 
 **(3)** 条件分布（舒尔补公式）：当 $\boldsymbol{\Sigma}_{22}$ 正定时，给定 $\mathbf{X}_2 = \mathbf{x}_2$ 下 $\mathbf{X}_1$ 的条件分布仍为多元正态分布：
-    
 
 $$
 \mathbf{X}_1 \mid \left(\mathbf{X}_2 = \mathbf{x}_2\right) \sim \mathcal{N}\left(\boldsymbol{\mu}_{1 \mid 2}, \boldsymbol{\Sigma}_{1 \mid 2}\right),
 $$ {#eq-prob-mvn-cond}
 
     其中条件均值与条件协方差矩阵分别为
-    
 
 $$
 \boldsymbol{\mu}_{1 \mid 2} = \boldsymbol{\mu}_1 + \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\left(\mathbf{x}_2 - \boldsymbol{\mu}_2\right), \qquad
@@ -67,7 +60,6 @@ $$ {#eq-prob-mvn-schur}
 
 ::: proof
 对任意 $\mathbf{s} \in \RR^m$，$\mathbf{s}^{\mathsf{T}} \mathbf{Y} = \left(\mathbf{A}^{\mathsf{T}} \mathbf{s}\right)^{\mathsf{T}} \mathbf{X} + \mathbf{s}^{\mathsf{T}} \mathbf{b}$ 仍是一元正态变量，结合@ref(prop-prob-affine-cov) 即证仿射封闭性。当 $\boldsymbol{\Sigma}_{12} = \mathbf{0}$ 时，将 $\mathbf{t} = \left(\mathbf{t}_1^{\mathsf{T}}, \mathbf{t}_2^{\mathsf{T}}\right)^{\mathsf{T}}$ 代入联合特征函数 @ref(eq-prob-mvn-cf)得
-  
 
 $$
 \varphi_{\mathbf{X}}\left(\mathbf{t}_1, \mathbf{t}_2\right) = \exp\left(\mathrm{i}\mathbf{t}_1^{\mathsf{T}} \boldsymbol{\mu}_1 - \frac{1}{2}\mathbf{t}_1^{\mathsf{T}} \boldsymbol{\Sigma}_{11}\mathbf{t}_1\right) \exp\left(\mathrm{i}\mathbf{t}_2^{\mathsf{T}} \boldsymbol{\mu}_2 - \frac{1}{2}\mathbf{t}_2^{\mathsf{T}} \boldsymbol{\Sigma}_{22}\mathbf{t}_2\right) = \varphi_{\mathbf{X}_1}\left(\mathbf{t}_1\right)\varphi_{\mathbf{X}_2}\left(\mathbf{t}_2\right),
@@ -76,7 +68,6 @@ $$ {numbered=false}
   由特征函数唯一性即知 $\mathbf{X}_1 \perp \mathbf{X}_2$（反之独立必有 $\boldsymbol{\Sigma}_{12} = \mathbf{0}$）。
 
   为证条件分布 @ref(eq-prob-mvn-cond)，构造辅助随机向量 $\mathbf{U} = \mathbf{X}_1 - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\mathbf{X}_2$。因 $\left(\mathbf{U}^{\mathsf{T}}, \mathbf{X}_2^{\mathsf{T}}\right)^{\mathsf{T}}$ 是 $\mathbf{X}$ 的线性变换，故联合服从多元正态分布。直接计算交叉协方差：
-  
 
 $$
 \operatorname{Cov}\left(\mathbf{U}, \mathbf{X}_2\right) = \operatorname{Cov}\left(\mathbf{X}_1, \mathbf{X}_2\right) - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\operatorname{Cov}\left(\mathbf{X}_2, \mathbf{X}_2\right) = \boldsymbol{\Sigma}_{12} - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{22} = \mathbf{0}.
@@ -91,7 +82,6 @@ $$ {numbered=false}
 
 ::: definition {#def-prob-mahalanobis title="马氏距离（Mahalanobis Distance）"}
 设对称正定矩阵 $\boldsymbol{\Sigma} \in \RR^{d \times d}$，点 $\mathbf{x} \in \RR^d$ 到中心 $\boldsymbol{\mu} \in \RR^d$ 的马氏距离定义为
-  
 
 $$
 d_{\mathrm{M}}\left(\mathbf{x}, \boldsymbol{\mu}\right) = \sqrt{\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}} \boldsymbol{\Sigma}^{-1} \left(\mathbf{x} - \boldsymbol{\mu}\right)}.
@@ -113,7 +103,6 @@ $$ {numbered=false}
 为了刻画多模态分布、概率向量先验、随机协方差矩阵与一般非线性相依结构，现代概率论引入下列四大多元模型：
 
 **(1)** 高斯混合模型（Gaussian Mixture Model, GMM）：用 $K$ 个高斯分量的凸组合构造灵活的多模态密度：
-  
 
 $$
 p\left(\mathbf{x}\right) = \sum_{k=1}^K \pi_k \,\mathcal{N}\left(\mathbf{x} \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k\right), \qquad \pi_k \geq 0, \qquad \sum_{k=1}^K \pi_k = 1.
@@ -122,7 +111,6 @@ $$ {#eq-prob-gmm}
   引入隐类别变量 $Z \in \left\{1, \dots, K\right\}$（$\mathbb{P}\left(Z = k\right) = \pi_k$），在一维情形由全期望与全方差公式（@ref(thm-prob-total-exp)、 @ref(thm-prob-total-var)）立得 $\mathbb{E}\left[X\right] = \sum_{k=1}^K \pi_k \mu_k$ 以及 $\operatorname{Var}\left(X\right) = \sum_{k=1}^K \pi_k \sigma_k^2 + \sum_{k=1}^K \pi_k \left(\mu_k - \mathbb{E}\left[X\right]\right)^2$。给定观测 $\mathbf{x}$，其属于第 $k$ 个分量的后验概率（责任度）由贝叶斯定理给出：$\gamma_k\left(\mathbf{x}\right) = \pi_k \mathcal{N}\left(\mathbf{x} \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k\right) / p\left(\mathbf{x}\right)$。
 
 **(2)** 狄利克雷分布（Dirichlet Distribution）：贝塔分布向 $\left(K - 1\right)$ 维概率单纯形 $\Delta_{K - 1} = \left\{\mathbf{p} \in \RR^K \mid p_i \geq 0,\, \sum_{i=1}^K p_i = 1\right\}$ 的推广。给定参数 $\boldsymbol{\alpha} = \left(\alpha_1, \dots, \alpha_K\right)$（$\alpha_i > 0$）并记 $\alpha_0 = \sum_{i=1}^K \alpha_i$，其密度为
-  
 
 $$
 f\left(p_1, \dots, p_K\right) = \frac{\Gamma\left(\alpha_0\right)}{\prod_{i=1}^K \Gamma\left(\alpha_i\right)} \prod_{i=1}^K p_i^{\alpha_i - 1},
@@ -136,7 +124,6 @@ $$ {#eq-prob-dirichlet}
 
 ::: theorem {#thm-prob-sklar title="斯克拉定理（Sklar's Theorem）"}
 设二维随机向量 $\left(X, Y\right)$ 具有联合 CDF $F_{X,Y}\left(x, y\right)$ 及边缘 CDF $F_X\left(x\right), F_Y\left(y\right)$，则存在一个定义在 $\left[0, 1\right]^2$ 上、且边缘均为 $\mathcal{U}\left(0, 1\right)$ 的联合分布函数（称为 Copula）$C \colon \left[0, 1\right]^2 \to \left[0, 1\right]$，使得
-  
 
 $$
 F_{X,Y}\left(x, y\right) = C\left(F_X\left(x\right), F_Y\left(y\right)\right), \qquad \left(x, y\right) \in \RR^2.
@@ -179,7 +166,6 @@ $$ {#eq-prob-sklar}
 
 ::: theorem {#thm-prob-univar-transform title="一元单调变换密度公式"}
 设绝对连续随机变量 $X$ 具有密度 $f_X\left(x\right)$，支撑于开区间 $I \subseteq \RR$。若 $g \colon I \to J$ 为严格单调的 $C^1$ 微分同胚（$g'\left(x\right) \neq 0$），其反函数记为 $h = g^{-1} \colon J \to I$，则 $Y = g\left(X\right)$ 的概率密度函数为
-  
 
 $$
 f_Y\left(y\right) = f_X\left(h\left(y\right)\right) \left\lvert h'\left(y\right) \right\rvert, \qquad y \in J,
@@ -190,14 +176,12 @@ $$ {#eq-prob-univar-transform}
 
 ::: proof
 若 $g$ 严格递增，则反函数 $h$ 亦严格递增且 $h'\left(y\right) > 0$。对任意 $y \in J$，有
-  
 
 $$
 F_Y\left(y\right) = \mathbb{P}\left(g\left(X\right) \leq y\right) = \mathbb{P}\left(X \leq h\left(y\right)\right) = F_X\left(h\left(y\right)\right).
 $$ {numbered=false}
 
   由链式求导法则即得 $f_Y\left(y\right) = F_Y'\left(y\right) = f_X\left(h\left(y\right)\right) h'\left(y\right) = f_X\left(h\left(y\right)\right) \left\lvert h'\left(y\right) \right\rvert$。若 $g$ 严格递减，则 $h$ 严格递减且 $h'\left(y\right) < 0$，此时
-  
 
 $$
 F_Y\left(y\right) = \mathbb{P}\left(g\left(X\right) \leq y\right) = \mathbb{P}\left(X \geq h\left(y\right)\right) = 1 - F_X\left(h\left(y\right)\right),
@@ -210,34 +194,28 @@ $$ {numbered=false}
 
 ::: theorem {#thm-prob-jacobian title="多元变量代换定理（雅可比公式）"}
 设随机向量 $\mathbf{X} \in \RR^d$ 具有联合密度 $f_{\mathbf{X}}\left(\mathbf{x}\right)$ 且几乎必然取值于开区域 $U \subseteq \RR^d$。设 $\mathbf{g} \colon U \to V$ 为 $C^1$ 微分同胚，其逆映射记作 $\mathbf{x} = \mathbf{h}\left(\mathbf{y}\right)$（$\mathbf{y} \in V$），逆映射的雅可比矩阵为
-  
 
 $$
 \mathbf{J}_{\mathbf{h}}\left(\mathbf{y}\right) = \left(\frac{\partial h_i\left(\mathbf{y}\right)}{\partial y_j}\right)_{1 \leq i, j \leq d}.
 $$ {numbered=false}
 
   则变换后的随机向量 $\mathbf{Y} = \mathbf{g}\left(\mathbf{X}\right)$ 的联合概率密度函数在 $V$ 上为
-  
-    
 
 $$
 f_{\mathbf{Y}}\left(\mathbf{y}\right) = f_{\mathbf{X}}\left(\mathbf{h}\left(\mathbf{y}\right)\right) \left\lvert \det \mathbf{J}_{\mathbf{h}}\left(\mathbf{y}\right) \right\rvert, \qquad \mathbf{y} \in V,
 $$ {#eq-prob-jacobian}
 
-  
   而在 $\mathbf{y} \notin V$ 处 $f_{\mathbf{Y}}\left(\mathbf{y}\right) = 0$。
 :::
 
 ::: proof
 任取可测子集 $B \subseteq V$，事件 $\left\{\mathbf{Y} \in B\right\}$ 等价于 $\left\{\mathbf{X} \in \mathbf{h}\left(B\right)\right\}$。因此
-  
 
 $$
 \mathbb{P}\left(\mathbf{Y} \in B\right) = \mathbb{P}\left(\mathbf{X} \in \mathbf{h}\left(B\right)\right) = \int_{\mathbf{h}\left(B\right)} f_{\mathbf{X}}\left(\mathbf{x}\right) \dif \mathbf{x}.
 $$ {numbered=false}
 
   在右端重积分中作 $C^1$ 微分同胚变量代换 $\mathbf{x} = \mathbf{h}\left(\mathbf{y}\right)$，其体积元伸缩因子为雅可比行列式的绝对值 $\mathrm{d}\mathbf{x} = \left\lvert \det \mathbf{J}_{\mathbf{h}}\left(\mathbf{y}\right) \right\rvert \dif \mathbf{y}$，于是对一切博雷尔集 $B \subseteq V$ 均有
-  
 
 $$
 \mathbb{P}\left(\mathbf{Y} \in B\right) = \int_B f_{\mathbf{X}}\left(\mathbf{h}\left(\mathbf{y}\right)\right) \left\lvert \det \mathbf{J}_{\mathbf{h}}\left(\mathbf{y}\right) \right\rvert \dif \mathbf{y}.
@@ -250,14 +228,12 @@ $$ {numbered=false}
 
 ::: example {#ex-prob-gamma-beta title="独立伽马变量之比服从贝塔分布"}
 设 $X \sim \operatorname{Gamma}\left(\alpha, \beta\right)$ 与 $Y \sim \operatorname{Gamma}\left(\gamma, \beta\right)$ 相互独立。令 $U = X + Y$ 与 $V = X / \left(X + Y\right)$，则开象限 $U_0 = \left(0, +\infty\right)^2$ 映为 $V_0 = \left(0, +\infty\right) \times \left(0, 1\right)$，逆变换为 $x = u v$、$y = u\left(1 - v\right)$。逆变换的雅可比行列式为
-  
 
 $$
 \det \mathbf{J}_{\mathbf{h}}\left(u, v\right) = \det\begin{bmatrix} v & u \\ 1 - v & -u \end{bmatrix} = -u.
 $$ {numbered=false}
 
   由@ref(thm-prob-jacobian) 得 $\left(U, V\right)$ 在 $\left(0, +\infty\right) \times \left(0, 1\right)$ 上的联合密度为
-  
 
 $$
 \begin{aligned}

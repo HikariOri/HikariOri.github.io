@@ -49,14 +49,12 @@ title: "密码学基础、数学难题与古典密码"
 
 ::: definition {#def-crypto-encryption-scheme title="加密体制的形式化构成"}
 一个加密体制由五个要素 $\left(\mathcal{M}, \mathcal{C}, \mathcal{K}, E, D\right)$ 组成，其中 $\mathcal{M}$ 为明文空间（Plaintext Space），$\mathcal{C}$ 为密文空间（Ciphertext Space），$\mathcal{K}$ 为密钥空间（Key Space），加密算法 $E$ 与解密算法 $D$ 分别实现映射
-  
 
 $$
 c = E_k\left(m\right), \qquad m = D_k\left(c\right),
 $$ {#eq-crypto-enc-dec}
 
   且对一切合法密钥 $k \in \mathcal{K}$ 与明文 $m \in \mathcal{M}$，须满足正确性条件
-  
 
 $$
 D_k\left(E_k\left(m\right)\right) = m.
@@ -111,7 +109,6 @@ $$ {#eq-crypto-bezout}
 
 ::: definition {#def-crypto-totient title="欧拉函数（Euler's Totient Function）"}
 对正整数 $n$，欧拉函数 $\varphi\left(n\right)$ 定义为集合 $\left\{1, 2, \dots, n\right\}$ 中与 $n$ 互素的整数个数，即 $\varphi\left(n\right) \coloneqq \left\lvert \left\{a \in \left\{1, \dots, n\right\} \mid \gcd\left(a, n\right) = 1\right\} \right\rvert$。若 $n$ 的标准素因数分解为 $n = \prod_{i=1}^r p_i^{a_i}$，则有乘积公式
-  
 
 $$
 \varphi\left(n\right) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right).
@@ -122,14 +119,12 @@ $$ {#eq-crypto-totient}
 
 ::: theorem {#thm-crypto-euler-fermat title="欧拉定理与费马小定理"}
 设 $n \in \NN^+$，$a \in \ZZ$ 且 $\gcd\left(a, n\right) = 1$，则有欧拉定理：
-  
 
 $$
 a^{\varphi\left(n\right)} \equiv 1 \pmod{n}.
 $$ {#eq-crypto-euler}
 
   特别地，当 $n = p$ 为素数且 $p \nmid a$ 时，退化为费马小定理（Fermat's Little Theorem）：
-  
 
 $$
 a^{p - 1} \equiv 1 \pmod{p}, \qquad a^{-1} \equiv a^{p - 2} \pmod{p}.
@@ -138,7 +133,6 @@ $$ {#eq-crypto-fermat}
 
 ::: proof
 令 $\ZZ_n^* = \left\{r \in \left\{1, \dots, n\right\} \mid \gcd\left(r, n\right) = 1\right\} = \left\{r_1, \dots, r_{\varphi\left(n\right)}\right\}$。由于 $\gcd\left(a, n\right) = 1$，映射 $r_i \mapsto ar_i \bmod n$ 为 $\ZZ_n^*$ 上的双射，故全体元素的乘积在模 $n$ 下不变：
-  
 
 $$
 \prod_{i=1}^{\varphi\left(n\right)} \left(ar_i\right) \equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}
@@ -150,7 +144,6 @@ $$ {numbered=false}
 
 ::: theorem {#thm-crypto-crt title="中国剩余定理（Chinese Remainder Theorem, CRT）"}
 设正整数 $n_1, n_2, \dots, n_k$ 两两互素，记 $N = \prod_{i=1}^k n_i$。对任意整数 $a_1, a_2, \dots, a_k$，同余方程组
-  
 
 $$
 \begin{cases}
@@ -162,7 +155,6 @@ $$
 $$ {#eq-crypto-crt-system}
 
   在模 $N$ 意义下存在唯一解，并由如下构造公式给出：
-  
 
 $$
 x \equiv \sum_{i=1}^k a_i N_i M_i \pmod{N}, \qquad N_i = \frac{N}{n_i}, \qquad M_i = N_i^{-1} \bmod n_i.
@@ -195,7 +187,6 @@ $$ {#eq-crypto-crt-solution}
 
 ::: theorem {#thm-crypto-finite-field title="有限域的存在性与构造"}
 阶为 $q$ 的有限域（伽罗瓦域，Galois Field）$\FF_q = \GF\left(q\right)$ 存在且在同构意义下唯一，当且仅当 $q = p^m$，其中 $p$ 为素数，$m \in \NN^+$。当 $m = 1$ 时，$\FF_p \cong \ZZ / p\ZZ$ 为素域；当 $m > 1$ 时，取 $\FF_p\left[x\right]$ 上任意 $m$ 次不可约多项式 $f\left(x\right)$，其商环
-  
 
 $$
 \FF_{p^m} \cong \FF_p\left[x\right] / \left(f\left(x\right)\right)
@@ -226,7 +217,6 @@ $$ {#eq-crypto-advantage}
 
 ::: definition {#def-crypto-negligible title="可忽略函数（Negligible Function）"}
 称函数 $\varepsilon \colon \NN^+ \to \RR_{\geq 0}$ 为可忽略函数（记作 $\varepsilon\left(\lambda\right) = \operatorname{negl}\left(\lambda\right)$），若对任意正多项式 $p\left(\lambda\right)$，均存在阈值 $\lambda_0 \in \NN^+$，使得对一切 $\lambda > \lambda_0$ 皆有
-  
 
 $$
 \varepsilon\left(\lambda\right) < \frac{1}{p\left(\lambda\right)}.
@@ -270,7 +260,6 @@ RSA 陷门置换是陷门函数的经典范例。支撑现代公钥与后量子�
 **(1)** 整数分解问题（Integer Factorization Problem, IFP）：给定两个大素数的乘积 $N = pq$，求因子 $p, q$。已知经典分解算法包括 Pollard's Rho、二次筛法（Quadratic Sieve）与通用数域筛法（GNFS），后者具有亚指数时间复杂度。需注意，分解 $N$ 足以攻破对应 RSA 私钥，但一般 RSA 求逆问题与 IFP 的完全等价性尚未获得普遍证明。
 
 **(2)** 离散对数问题（Discrete Logarithm Problem, DLP）及其变体：在 $q$ 阶循环群 $G = \langle g \rangle$（如 $\ZZ_p^*$ 的素数阶子群）中，给定 $g, h = g^x$，求指数 $x \in \ZZ_q$。由此衍生出两个核心假设：计算性 Diffie-Hellman 问题（CDH），即给定 $\left(g, g^a, g^b\right)$ 求 $g^{ab}$；判定性 Diffie-Hellman 问题（DDH），即给定 $\left(g, g^a, g^b, g^c\right)$ 判定是否满足 $c \equiv ab \pmod{q}$（抑或 $g^c$ 为群中独立随机元）。三者之间恒有如下多项式时间归约链：
-  
 
 $$
 \mathrm{DDH} \leq_P \mathrm{CDH} \leq_P \mathrm{DLP}.
@@ -281,7 +270,6 @@ $$ {#eq-crypto-ddh-cdh-dlp}
 **(3)** 椭圆曲线离散对数问题（ECDLP）：在有限域上的椭圆曲线群 $E\left(\FF_p\right)$ 中，已知基点 $G$ 与标量倍点 $P = kG$，求整数 $k$。由于缺乏类似于素域乘法群的次指数级指标微积分（Index Calculus）算法，ECDLP 在同等安全强度下所需的密钥尺寸远小于 RSA 与有限域 DH。
 
 **(4)** 格上的困难问题（Lattice Problems）：给定线性无关的基向量矩阵 $\mathbf{B} = \begin{bmatrix} \mathbf{b}_1 & \cdots & \mathbf{b}_n \end{bmatrix} \in \RR^{m \times n}$，其生成的格（Lattice）定义为整数线性组合构成的离散加法子群：
-  
 
 $$
 \mathcal{L}\left(\mathbf{B}\right) \coloneqq \left\{\sum_{i=1}^n z_i \mathbf{b}_i \mid z_i \in \ZZ\right\} = \left\{\mathbf{B}\mathbf{z} \mid \mathbf{z} \in \ZZ^n\right\}.
@@ -319,7 +307,7 @@ $$
 c = \left(am + b\right) \bmod 26, \qquad m = a^{-1}\left(c - b\right) \bmod 26,
 $$ {#eq-crypto-affine}
 
-其可逆条件为 $\gcd\left(a, 26\right) = 1$（合法 $a$ 共 $\varphi\left(26\right) = 12$ 个，总密钥数为 $12 \times 26 = 312$）。为抑制单字母频率特征，维吉尼亚密码（Vigen\`{e}re Cipher）采用长度为 $r$ 的周期密钥向量 $\left(k_0, \dots, k_{r-1}\right)$ 实施多表移位：
+其可逆条件为 $\gcd\left(a, 26\right) = 1$（合法 $a$ 共 $\varphi\left(26\right) = 12$ 个，总密钥数为 $12 \times 26 = 312$）。为抑制单字母频率特征，维吉尼亚密码（Vigenère Cipher）采用长度为 $r$ 的周期密钥向量 $\left(k_0, \dots, k_{r-1}\right)$ 实施多表移位：
 
 $$
 c_i = \left(m_i + k_{i \bmod r}\right) \bmod 26.
@@ -337,7 +325,6 @@ $$ {#eq-crypto-hill}
 
 ::: example {#exa-crypto-hill title="希尔密码的矩阵加解密演算"}
 设模 $26$ 下的加密矩阵为 $\mathbf{A} = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$，其行列式 $\det \mathbf{A} = 15 - 6 = 9$ 满足 $\gcd\left(9, 26\right) = 1$，且 $9^{-1} \equiv 3 \pmod{26}$。利用伴随矩阵可得逆矩阵
-  
 
 $$
 \mathbf{A}^{-1} \equiv 3 \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} \equiv \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \pmod{26}.
@@ -352,7 +339,6 @@ $$ {numbered=false}
 
 ::: definition {#def-crypto-perfect-secrecy title="完美保密性（Perfect Secrecy）"}
 设加密体制 $\left(\mathcal{M}, \mathcal{C}, \mathcal{K}, E, D\right)$ 中密钥随机变量 $K$ 独立于明文 $M$。若对任意明文分布、任意 $m \in \mathcal{M}$ 以及任意满足 $\mathbb{P}\left(C = c\right) > 0$ 的密文 $c \in \mathcal{C}$，均有
-  
 
 $$
 \mathbb{P}\left(M = m \mid C = c\right) = \mathbb{P}\left(M = m\right),
@@ -365,7 +351,6 @@ $$ {#eq-crypto-perfect-secrecy}
 **(1)** 设 $M, K \in \left\{0, 1\right\}^n$，若密钥 $K$ 在 $\left\{0, 1\right\}^n$ 上均匀随机分布、独立于明文 $M$、每个密钥仅使用一次且严格保密，则一次一密 $C = M \oplus K$（解密为 $M = C \oplus K$）具有完美保密性。
 
 **(2)** 任何满足完美保密性且能够无错解密（$H\left(M \mid C, K\right) = 0$）的加密体制，其密钥熵必不小于明文熵：
-    
 
 $$
 H\left(K\right) \geq H\left(M\right), \qquad \text{特别地，对均匀明文必有 } \left\lvert \mathcal{K} \right\rvert \geq \left\lvert \mathcal{M} \right\rvert.
@@ -374,14 +359,12 @@ $$ {#eq-crypto-shannon-bound}
 
 ::: proof
 先证第 $1$ 项。对任意 $m, c \in \left\{0, 1\right\}^n$，利用 $K$ 与 $M$ 的独立性及 $K$ 的均匀性，有
-  
 
 $$
 \mathbb{P}\left(C = c \mid M = m\right) = \mathbb{P}\left(m \oplus K = c \mid M = m\right) = \mathbb{P}\left(K = m \oplus c\right) = 2^{-n}.
 $$ {numbered=false}
 
   由全概率公式立得 $\mathbb{P}\left(C = c\right) = \sum_{m'} \mathbb{P}\left(M = m'\right) \mathbb{P}\left(C = c \mid M = m'\right) = 2^{-n}$。再由贝叶斯定理即得
-  
 
 $$
 \mathbb{P}\left(M = m \mid C = c\right) = \frac{\mathbb{P}\left(C = c \mid M = m\right)\mathbb{P}\left(M = m\right)}{\mathbb{P}\left(C = c\right)} = \mathbb{P}\left(M = m\right),
@@ -390,7 +373,6 @@ $$ {numbered=false}
   故 $I\left(M; C\right) = 0$，满足完美保密性。
 
   再证第 $2$ 项。由完美保密性知 $H\left(M \mid C\right) = H\left(M\right)$，结合条件互信息定义与正确解密条件 $H\left(M \mid C, K\right) = 0$，得
-  
 
 $$
 H\left(M\right) = H\left(M \mid C\right) = I\left(M; K \mid C\right) + H\left(M \mid C, K\right) = I\left(M; K \mid C\right) \leq H\left(K \mid C\right) \leq H\left(K\right).
@@ -399,15 +381,12 @@ $$ {numbered=false}
   当 $M$ 均匀分布时，$H\left(M\right) = \log_2 \left\lvert \mathcal{M} \right\rvert$，而 $H\left(K\right) \leq \log_2 \left\lvert \mathcal{K} \right\rvert$，故 $\left\lvert \mathcal{K} \right\rvert \geq \left\lvert \mathcal{M} \right\rvert$。
 :::
 
-  
-
 $$
 I\left(M; C\right) = 0 \implies H\left(K\right) \geq H\left(M\right).
 $$ {numbered=false}
 
 ::: remark
 一次一密在数学上无懈可击，但@ref(thm-crypto-otp-shannon) 同时也揭示了其根本工程瓶颈：密钥长度不能短于明文总长度，且绝不可重复使用。一旦同一密钥 $k$ 被用于加密两条明文 $m_1, m_2$，得到 $c_1 = m_1 \oplus k$ 与 $c_2 = m_2 \oplus k$，则立即泄露明文异或差：
-  
 
 $$
 c_1 \oplus c_2 = \left(m_1 \oplus k\right) \oplus \left(m_2 \oplus k\right) = m_1 \oplus m_2.

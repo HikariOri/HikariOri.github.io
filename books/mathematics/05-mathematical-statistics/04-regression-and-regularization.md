@@ -31,8 +31,6 @@ $$ {numbered=false}
 
 对 $\boldsymbol{\beta}$ 求梯度并令 $\nabla J\left(\boldsymbol{\beta}\right) = 2\mathbf{X}^{\mathsf{T}}\left(\mathbf{X}\boldsymbol{\beta} - \mathbf{y}\right) = \mathbf{0}$，得到正规方程（Normal Equation）$\mathbf{X}^{\mathsf{T}}\mathbf{X}\boldsymbol{\beta} = \mathbf{X}^{\mathsf{T}}\mathbf{y}$（与第二部分最小二乘投影方程 @ref(eq-la-ols)完全一致）。其 Hessian 矩阵为 $2\mathbf{X}^{\mathsf{T}}\mathbf{X} \succeq \mathbf{0}$，保证任何驻点必为全局极小点。当设计矩阵 $\mathbf{X}$ 满列秩（$\rank\left(\mathbf{X}\right) = p + 1$）时，$\mathbf{X}^{\mathsf{T}}\mathbf{X}$ 正定可逆，获得唯一解析解：
 
-  
-
 $$
 \hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathsf{T}}\mathbf{y}.
 $$ {#eq-stat-ols-matrix}
@@ -45,14 +43,13 @@ OLS 并非仅仅是一种几何投影技巧；在经典线性模型的二阶矩�
 
 ::: theorem {#thm-stat-gauss-markov title="高斯–马尔可夫定理（Gauss–Markov Theorem）"}
 考虑线性回归模型 $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$，假设满足以下四项条件：
-  
+
 1. 模型关于参数 $\boldsymbol{\beta}$ 线性；
 2. 设计矩阵 $\mathbf{X} \in \RR^{n \times d}$ 具有满列秩（$\rank\left(\mathbf{X}\right) = d$）；
 3. 严格外生性（零条件均值）：$\mathbb{E}\left[\boldsymbol{\varepsilon} \mid \mathbf{X}\right] = \mathbf{0}$；
 4. 球型误差（同方差且互不相关）：$\operatorname{Cov}\left(\boldsymbol{\varepsilon} \mid \mathbf{X}\right) = \sigma^2 \mathbf{I}_n$（$0 < \sigma^2 < \infty$）。
 
   则普通最小二乘估计量 $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathsf{T}}\mathbf{y}$ 是最佳线性无偏估计量（Best Linear Unbiased Estimator，BLUE）：即对任意其他关于 $\mathbf{y}$ 的线性无偏估计量 $\tilde{\boldsymbol{\beta}} = \mathbf{A}\mathbf{y}$（矩阵 $\mathbf{A} \in \RR^{d \times n}$ 仅依赖 $\mathbf{X}$），其条件协方差矩阵满足半正定序不等式
-  
 
 $$
 \operatorname{Cov}\left(\tilde{\boldsymbol{\beta}} \mid \mathbf{X}\right) - \operatorname{Cov}\left(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \mid \mathbf{X}\right) \succeq \mathbf{0}.
@@ -63,34 +60,28 @@ $$ {#eq-stat-blue}
 
 ::: proof
 记 $\mathbf{A}_0 = \left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathsf{T}}$，则 $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \mathbf{A}_0 \mathbf{y}$ 且 $\mathbf{A}_0 \mathbf{X} = \mathbf{I}_d$。先验证 $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$ 的无偏性与协方差矩阵：
-  
 
 $$
 \mathbb{E}\left[\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \mid \mathbf{X}\right] = \mathbf{A}_0 \mathbb{E}\left[\mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon} \mid \mathbf{X}\right] = \mathbf{A}_0 \mathbf{X}\boldsymbol{\beta} + \mathbf{A}_0\mathbf{0} = \boldsymbol{\beta},
 $$ {numbered=false}
-
-  
 
 $$
 \operatorname{Cov}\left(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \mid \mathbf{X}\right) = \mathbf{A}_0 \operatorname{Cov}\left(\boldsymbol{\varepsilon} \mid \mathbf{X}\right)\mathbf{A}_0^{\mathsf{T}} = \sigma^2 \mathbf{A}_0 \mathbf{A}_0^{\mathsf{T}} = \sigma^2 \left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1}.
 $$ {numbered=false}
 
   现任取另一线性无偏估计量 $\tilde{\boldsymbol{\beta}} = \mathbf{A}\mathbf{y}$，令差矩阵 $\mathbf{D} = \mathbf{A} - \mathbf{A}_0 \in \RR^{d \times n}$。计算 $\tilde{\boldsymbol{\beta}}$ 的条件期望：
-  
 
 $$
 \mathbb{E}\left[\tilde{\boldsymbol{\beta}} \mid \mathbf{X}\right] = \left(\mathbf{A}_0 + \mathbf{D}\right)\mathbf{X}\boldsymbol{\beta} = \boldsymbol{\beta} + \mathbf{D}\mathbf{X}\boldsymbol{\beta}.
 $$ {numbered=false}
 
   因为 $\tilde{\boldsymbol{\beta}}$ 须对一切 $\boldsymbol{\beta} \in \RR^d$ 无偏，所以必然满足正交约束条件 $\mathbf{D}\mathbf{X} = \mathbf{0}$。由此可得
-  
 
 $$
 \mathbf{D}\mathbf{A}_0^{\mathsf{T}} = \mathbf{D}\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1} = \mathbf{0}, \qquad \mathbf{A}_0\mathbf{D}^{\mathsf{T}} = \left(\mathbf{D}\mathbf{A}_0^{\mathsf{T}}\right)^{\mathsf{T}} = \mathbf{0}.
 $$ {numbered=false}
 
   现在计算 $\tilde{\boldsymbol{\beta}}$ 的条件协方差矩阵：
-  
 
 $$
 \begin{aligned}
@@ -117,14 +108,12 @@ Gauss–Markov 定理完全不要求误差项 $\boldsymbol{\varepsilon}$ 服从�
 
 ::: definition {#def-stat-logistic title="逻辑回归（Logistic Regression）"}
 设二分类响应变量 $Y \in \left\{0, 1\right\}$，特征向量 $\mathbf{x} \in \RR^{p+1}$（含常数项 $1$）。逻辑回归借助 Sigmoid（Logistic）函数 $\sigma\left(z\right) = \left(1 + \mathrm{e}^{-z}\right)^{-1}$ 建模条件概率：
-  
 
 $$
 p\left(Y = 1 \mid \mathbf{x}\right) = \sigma\left(\mathbf{x}^{\mathsf{T}}\boldsymbol{\beta}\right) = \frac{1}{1 + \exp\left(-\mathbf{x}^{\mathsf{T}}\boldsymbol{\beta}\right)}.
 $$ {#eq-stat-logistic}
 
   等价地，对数优势（Log-odds / Logit）与特征呈线性关系：
-  
 
 $$
 \ln\frac{p\left(Y = 1 \mid \mathbf{x}\right)}{1 - p\left(Y = 1 \mid \mathbf{x}\right)} = \mathbf{x}^{\mathsf{T}}\boldsymbol{\beta}.
@@ -143,7 +132,6 @@ $$ {#eq-stat-bce}
 
 ::: proposition {#prop-stat-logistic-convex title="逻辑回归负对数似然的梯度、Hessian 与凸性"}
 记 $\mathbf{p} = \left(p_1, \dots, p_n\right)^{\mathsf{T}}$、$\mathbf{y} = \left(y_1, \dots, y_n\right)^{\mathsf{T}}$，以及对角权重矩阵 $\mathbf{W} = \diag\left(p_1\left(1 - p_1\right), \dots, p_n\left(1 - p_n\right)\right)$。则二元交叉熵损失 @ref(eq-stat-bce)满足
-  
 
 $$
 \nabla\mathcal{L}\left(\boldsymbol{\beta}\right) = \mathbf{X}^{\mathsf{T}}\left(\mathbf{p} - \mathbf{y}\right), \qquad \nabla^2\mathcal{L}\left(\boldsymbol{\beta}\right) = \mathbf{X}^{\mathsf{T}}\mathbf{W}\mathbf{X} \succeq \mathbf{0},
@@ -154,14 +142,12 @@ $$ {#eq-stat-logistic-grad-hess}
 
 ::: proof
 直接求导得 Sigmoid 导数恒等式 $\sigma'\left(z\right) = \sigma\left(z\right)\left(1 - \sigma\left(z\right)\right)$。对单样本损失 $\ell_i\left(\boldsymbol{\beta}\right) = -y_i\ln p_i - \left(1 - y_i\right)\ln\left(1 - p_i\right)$ 应用链式法则：
-  
 
 $$
 \nabla\ell_i\left(\boldsymbol{\beta}\right) = \left(-\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\right) p_i\left(1 - p_i\right)\mathbf{x}_i = \left(p_i - y_i\right)\mathbf{x}_i.
 $$ {numbered=false}
 
   对 $i = 1, \dots, n$ 求和即得 $\nabla\mathcal{L}\left(\boldsymbol{\beta}\right) = \sum_{i=1}^n \left(p_i - y_i\right)\mathbf{x}_i = \mathbf{X}^{\mathsf{T}}\left(\mathbf{p} - \mathbf{y}\right)$。再求一次导数，由 $\nabla p_i = p_i\left(1 - p_i\right)\mathbf{x}_i$ 得
-  
 
 $$
 \nabla^2\mathcal{L}\left(\boldsymbol{\beta}\right) = \sum_{i=1}^{n} p_i\left(1 - p_i\right)\mathbf{x}_i\mathbf{x}_i^{\mathsf{T}} = \mathbf{X}^{\mathsf{T}}\mathbf{W}\mathbf{X}.
@@ -181,7 +167,6 @@ $$ {numbered=false}
 **(2)** 系统成分：线性预测子 $\eta = \mathbf{x}^{\mathsf{T}}\boldsymbol{\beta}$；
 
 **(3)** 连接函数（Link Function）：光滑单调函数 $g$，将条件均值与线性预测子相连：
-  
 
 $$
 g\left(\mathbb{E}\left[Y \mid \mathbf{X}\right]\right) = \mathbf{X}\boldsymbol{\beta}.
@@ -208,8 +193,6 @@ $$ {#eq-stat-glm}
 
 在对特征列进行标准化、响应变量进行中心化后（通常不对截距项施加惩罚），三大经典正则化回归目标函数定义如下：
 
-  
-
 $$
 \begin{aligned}
       \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} &= \argmin_{\boldsymbol{\beta} \in \RR^p} \left\{\left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \lambda\left\lVert \boldsymbol{\beta} \right\rVert_2^2\right\}, \\
@@ -229,14 +212,12 @@ $$ {numbered=false}
 
 ::: proposition {#prop-stat-ridge-solution title="岭回归的闭式解、正定性与奇异值收缩"}
 对任意设计矩阵 $\mathbf{X} \in \RR^{n \times p}$（即使秩亏或 $p > n$）与任意 $\lambda > 0$，岭回归目标函数 $J_{\mathrm{Ridge}}\left(\boldsymbol{\beta}\right) = \left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \lambda\left\lVert \boldsymbol{\beta} \right\rVert_2^2$ 具有唯一全局极小解
-  
 
 $$
 \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} = \left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)^{-1}\mathbf{X}^{\mathsf{T}}\mathbf{y}.
 $$ {#eq-stat-ridge-closed}
 
   设 $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}}$ 为 $\mathbf{X}$ 的奇异值分解（@ref(thm-la-svd)），其中 $\mathbf{D} = \diag\left(d_1, \dots, d_r\right)$ 为非零奇异值（$r = \rank\left(\mathbf{X}\right)$），$\mathbf{u}_j, \mathbf{v}_j$ 为对应左右奇异向量，则岭回归拟合向量为
-  
 
 $$
 \hat{\mathbf{y}}_{\mathrm{Ridge}} = \mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} = \sum_{j=1}^{r} \frac{d_j^2}{d_j^2 + \lambda} \left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{u}_j,
@@ -247,7 +228,6 @@ $$ {#eq-stat-ridge-svd}
 
 ::: proof
 展开 $J_{\mathrm{Ridge}}\left(\boldsymbol{\beta}\right) = \mathbf{y}^{\mathsf{T}}\mathbf{y} - 2\boldsymbol{\beta}^{\mathsf{T}}\mathbf{X}^{\mathsf{T}}\mathbf{y} + \boldsymbol{\beta}^{\mathsf{T}}\left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)\boldsymbol{\beta}$，求梯度与 Hessian 矩阵得
-  
 
 $$
 \nabla J_{\mathrm{Ridge}}\left(\boldsymbol{\beta}\right) = 2\left[\left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)\boldsymbol{\beta} - \mathbf{X}^{\mathsf{T}}\mathbf{y}\right], \qquad
@@ -257,14 +237,12 @@ $$ {numbered=false}
   因 $\mathbf{X}^{\mathsf{T}}\mathbf{X} \succeq \mathbf{0}$ 且 $\lambda > 0$，对任意非零向量 $\mathbf{v} \in \RR^p$ 均有 $\mathbf{v}^{\mathsf{T}}\left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)\mathbf{v} = \left\lVert \mathbf{X}\mathbf{v} \right\rVert_2^2 + \lambda\left\lVert \mathbf{v} \right\rVert_2^2 > 0$，故矩阵 $\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p$ 严格正定且必可逆，令梯度为零即得唯一全局极小解 @ref(eq-stat-ridge-closed)。
 
   将紧奇异值分解 $\mathbf{X} = \mathbf{U}_r\mathbf{D}\mathbf{V}_r^{\mathsf{T}}$（$\mathbf{U}_r^{\mathsf{T}}\mathbf{U}_r = \mathbf{V}_r^{\mathsf{T}}\mathbf{V}_r = \mathbf{I}_r$）代入 @ref(eq-stat-ridge-closed)，注意到 $\left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)\mathbf{V}_r = \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)$，故 $\left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)^{-1}\mathbf{V}_r = \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)^{-1}$。从而
-  
 
 $$
 \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} = \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)^{-1}\mathbf{D}\mathbf{U}_r^{\mathsf{T}}\mathbf{y} = \sum_{j=1}^{r}\frac{d_j}{d_j^2 + \lambda}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j,
 $$ {numbered=false}
 
   左乘 $\mathbf{X} = \mathbf{U}_r\mathbf{D}\mathbf{V}_r^{\mathsf{T}}$ 即得@ref(eq-stat-ridge-svd)。当 $\mathbf{X}$ 满列秩（$r = p$）时，OLS 系数为 $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \sum_{j=1}^p \frac{1}{d_j}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j$，由奇异向量正交性立得
-  
 
 $$
 \left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} \right\rVert_2^2 = \sum_{j=1}^{p} \left(\frac{d_j^2}{d_j^2 + \lambda}\right)^2 \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} < \sum_{j=1}^{p} \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} = \left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \right\rVert_2^2,

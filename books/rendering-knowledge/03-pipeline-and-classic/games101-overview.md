@@ -365,9 +365,13 @@ $$
 
 $$
 (x,y)=\alpha A+\beta B+\gamma C
+$$
 
+$$
 \alpha+\beta+\gamma=1,\quad \alpha,\beta,\gamma \ge 0
+$$
 
+$$
 V=\alpha V_A+\beta V_B+\gamma V_C
 $$
 

@@ -52,7 +52,6 @@ title: "微积分综合习题与参考答案"
 
 ::: exercise {#ex-calc-8 title="分段函数的连续性"}
 设
-  
 
 $$
 f\left(x\right) =
@@ -308,7 +307,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-50 title="概率密度与积分"}
 设连续随机变量 $X$ 的概率密度为
-  
 
 $$
 p\left(x\right) =
@@ -383,7 +381,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-60 title="一致收敛与解析性"}
 考虑函数列 $f_n\left(x\right) = x^n$（$x \in \left[0, 1\right]$），求其逐点极限并判断是否一致收敛。再考虑函数
-  
 
 $$
 g\left(x\right) =
@@ -431,7 +428,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-68 title="雅可比矩阵"}
 设
-  
 
 $$
 \mathbf{F}\left(x, y, z\right) = \begin{bmatrix} x^2 + y \\ x y + z \\ \sin\left(x z\right) \end{bmatrix},
@@ -446,7 +442,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-70 title="多元函数的可微性辨析"}
 考虑
-  
 
 $$
 f\left(x, y\right) =
@@ -600,7 +595,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-101 title="三角函数的正交性"}
 对于正整数 $m, n$，证明：
-  
 
 $$
 \int_{-\pi}^\pi \sin\left(m x\right)\cos\left(n x\right)\dif x = 0, \qquad
@@ -618,7 +612,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-103 title="方波的傅里叶展开"}
 设周期为 $2\pi$ 的方波
-  
 
 $$
 f\left(x\right) =
@@ -698,7 +691,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-118 title="线性微分方程组"}
 已知
-  
 
 $$
 \frac{\mathrm{d} }{\mathrm{d} t}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}, \qquad x\left(0\right) = 1,\quad y\left(0\right) = 0,
@@ -806,7 +798,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-139 title="随机微积分与几何布朗运动"}
 给定几何布朗运动 $\mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t$（$S_0 > 0$），令 $X_t = \ln S_t$。利用伊藤引理
-  
 
 $$
 \mathrm{d}f\left(S_t\right) = f'\left(S_t\right)\dif S_t + \frac{1}{2} f''\left(S_t\right)\sigma^2 S_t^2 \dif t

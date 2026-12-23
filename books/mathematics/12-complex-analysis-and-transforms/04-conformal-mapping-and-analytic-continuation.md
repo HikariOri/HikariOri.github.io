@@ -35,7 +35,6 @@ $$ {#eq-ca-jacobian}
 
 ::: definition {#def-ca-mobius title="莫比乌斯变换（分式线性变换）"}
 形如
-  
 
 $$
 w = T\left(z\right) = \frac{az + b}{cz + d}, \qquad a, b, c, d \in \CC,\quad ad - bc \neq 0
@@ -49,7 +48,6 @@ $$ {#eq-ca-mobius}
 **(1)** 保圆性：将扩充复平面上的广义圆（圆周或直线，直线视为过 $\infty$ 的圆）映为广义圆。
 
 **(2)** 保交比性与三点唯一确定性：对扩充复平面上任意两三元组互异点 $\left(z_1, z_2, z_3\right)$ 与 $\left(w_1, w_2, w_3\right)$，存在唯一的莫比乌斯变换将 $z_k \mapsto w_k$（$k = 1, 2, 3$），它由交比（Cross Ratio）不变方程直接给出：
-  
 
 $$
 \frac{\left(w - w_1\right)\left(w_2 - w_3\right)}{\left(w - w_3\right)\left(w_2 - w_1\right)} = \frac{\left(z - z_1\right)\left(z_2 - z_3\right)}{\left(z - z_3\right)\left(z_2 - z_1\right)}.
@@ -139,14 +137,12 @@ $$ {#eq-ca-poisson-uhp}
 
 ::: definition {#def-ca-gamma-beta title="伽马函数与贝塔函数"}
 对右半平面 $\operatorname{Re} z > 0$，定义欧拉伽马函数（Gamma Function）为收敛反常积分：
-  
 
 $$
 \Gamma\left(z\right) \coloneqq \int_0^\infty t^{z - 1} \mathrm{e}^{-t} \dif t, \qquad \operatorname{Re} z > 0.
 $$ {#eq-ca-gamma}
 
   对 $\operatorname{Re} x > 0$ 与 $\operatorname{Re} y > 0$，定义贝塔函数（Beta Function）为
-  
 
 $$
 B\left(x, y\right) \coloneqq \int_0^1 t^{x - 1} \left(1 - t\right)^{y - 1} \dif t.

@@ -57,14 +57,12 @@ $$ {#eq-sets-number-chain}
 
 ::: definition {#def-sets-subset title="子集与集合相等"}
 设 $A, B$ 为集合。若 $A$ 的每个元素都属于 $B$，则称 $A$ 是 $B$ 的子集（Subset），记作 $A \subseteq B$（亦称 $B$ 包含 $A$，记作 $B \supseteq A$），形式化地：
-  
 
 $$
 A \subseteq B \iff \forall x \,\left(x \in A \Rightarrow x \in B\right).
 $$ {#eq-sets-subset}
 
   若 $A \subseteq B$ 且 $A \neq B$，称 $A$ 是 $B$ 的真子集（Proper Subset），记作 $A \subsetneq B$。两集合相等当且仅当它们互为子集：
-  
 
 $$
 A = B \iff \forall x \,\left(x \in A \Leftrightarrow x \in B\right) \iff \left(A \subseteq B \land B \subseteq A\right).
@@ -79,7 +77,6 @@ $$ {#eq-sets-equality}
 
 ::: proposition {#prop-sets-empty-unique title="空集的唯一性与最小性"}
 对任意集合 $A$，均有
-  
 
 $$
 \emptyset \subseteq A,
@@ -104,7 +101,6 @@ $$ {#eq-sets-empty-subset}
 
 ::: definition {#def-sets-powerset title="基数与幂集"}
 集合 $A$ 的基数（Cardinality）记作 $\left\lvert A \right\rvert$ 或 $\operatorname{card}\left(A\right)$；当 $A$ 为有限集时，$\left\lvert A \right\rvert$ 即其所含元素的个数。由 $A$ 的全部子集构成的集合称为 $A$ 的幂集（Power Set），记作
-  
 
 $$
 \mathcal{P}\left(A\right) = \left\{B \mid B \subseteq A\right\}.
@@ -121,7 +117,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-sets-powerset-size title="有限集幂集的基数"}
 若有限集合 $A$ 满足 $\left\lvert A \right\rvert = n$（$n \in \NN$），则其幂集的基数为
-  
 
 $$
 \left\lvert \mathcal{P}\left(A\right) \right\rvert = 2^n.
@@ -142,7 +137,6 @@ $$ {#eq-sets-powerset-size}
 
 ::: definition {#def-sets-basic-ops title="基本集合运算"}
 设 $A, B \subseteq U$。定义如下五种基本运算：
-  
 
 **(1)** 并集（Union）：$A \cup B = \left\{x \in U \mid x \in A \lor x \in B\right\}$；
 
@@ -153,7 +147,6 @@ $$ {#eq-sets-powerset-size}
 **(4)** 补集（Complement）：$A^c = U \setminus A = \left\{x \in U \mid x \notin A\right\}$；
 
 **(5)** 对称差（Symmetric Difference）：
-    
 
 $$
 A \triangle B = \left(A \setminus B\right) \cup \left(B \setminus A\right) = \left(A \cup B\right) \setminus \left(A \cap B\right).
@@ -191,14 +184,12 @@ $$ {#eq-sets-symdiff}
 
 ::: theorem {#thm-sets-demorgan title="德摩根定律（De Morgan's Laws）"}
 设 $U$ 为全集，$A, B \subseteq U$，且 $\left\{A_i\right\}_{i \in I}$ 为 $U$ 中任意非空指标集合族，则
-  
 
 $$
 \left(A \cup B\right)^c = A^c \cap B^c, \qquad \left(A \cap B\right)^c = A^c \cup B^c,
 $$ {#eq-sets-demorgan}
 
   且更一般地，
-  
 
 $$
 \left(\bigcup_{i \in I} A_i\right)^c = \bigcap_{i \in I} A_i^c, \qquad \left(\bigcap_{i \in I} A_i\right)^c = \bigcup_{i \in I} A_i^c.
@@ -207,7 +198,6 @@ $$ {#eq-sets-demorgan-family}
 
 ::: proof
 我们直接证明一般情形 @ref(eq-sets-demorgan-family)的第一式，第二式同理可得（或将第一式应用于族 $\left\{A_i^c\right\}_{i \in I}$ 后两端取补）。对任意 $x \in U$，逐链等价转化得
-  
 
 $$
 \begin{aligned}
@@ -229,14 +219,12 @@ $$ {numbered=false}
 
 ::: theorem {#thm-sets-inclusion-exclusion title="容斥原理（Inclusion-Exclusion Principle）"}
 设 $A_1, A_2, \dots, A_n$ 为任意 $n$ 个有限集合，则其并集的基数满足
-  
 
 $$
 \left\lvert \bigcup_{i=1}^n A_i \right\rvert = \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert+1} \left\lvert \bigcap_{j \in J} A_j \right\rvert.
 $$ {#eq-sets-ie-general}
 
   特别地，当 $n = 2$ 与 $n = 3$ 时分别有
-  
 
 $$
 \left\lvert A_1 \cup A_2 \right\rvert  = \left\lvert A_1 \right\rvert + \left\lvert A_2 \right\rvert - \left\lvert A_1 \cap A_2 \right\rvert,
@@ -249,21 +237,18 @@ $$ {#eq-sets-ie3}
 
 ::: proof
 令 $U = \bigcup_{i=1}^n A_i$，对每个子集 $S \subseteq U$ 引入示性函数 $\mathbf{1}_{S} \colon U \to \left\{0, 1\right\}$（参见@ref(def-sets-indicator)），满足 $\mathbf{1}_{S}\left(x\right) = 1$ 当且仅当 $x \in S$。对任意 $x \in U$，考虑恒等式
-  
 
 $$
 \prod_{i=1}^n \left(1 - \mathbf{1}_{A_i}\left(x\right)\right) = \mathbf{1}_{U \setminus \bigcup_{i=1}^n A_i}\left(x\right) = 0,
 $$ {numbered=false}
 
   这是因为 $x$ 至少属于某个 $A_k$，使对应因子 $1 - \mathbf{1}_{A_k}\left(x\right) = 0$。将左端乘积按子集 $J \subseteq \left\{1, \dots, n\right\}$ 展开，并注意到 $\prod_{j \in J} \mathbf{1}_{A_j}\left(x\right) = \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right)$，得到
-  
 
 $$
 1 + \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right) = 0,
 $$ {numbered=false}
 
   移项即有
-  
 
 $$
 1 = \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert+1} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right).
@@ -274,7 +259,6 @@ $$ {numbered=false}
 
 ::: example {#ex-sets-ie title="错排计数与选课统计"}
 容斥原理的直接应用如：若某班有 $30$ 人选修数学、$25$ 人选修物理、$10$ 人同时选修两科，由 @ref(eq-sets-ie2)知至少选修一科的人数为 $30 + 25 - 10 = 45$。更典型地，在组合数学中设 $A_i$ 为 $n$ 元置换中固定第 $i$ 个位置（即 $\sigma\left(i\right) = i$）的置换集合，则对任意 $\left\lvert J \right\rvert = k$ 有 $\left\lvert \bigcap_{j \in J} A_j \right\rvert = \left(n - k\right)!$，由 @ref(eq-sets-ie-general)立得无不动点置换（错排）的个数为
-  
 
 $$
 D_n = n! - \sum_{k=1}^n \left(-1\right)^{k+1} \binom{n}{k} \left(n - k\right)! = n! \sum_{k=0}^n \frac{\left(-1\right)^k}{k!}.

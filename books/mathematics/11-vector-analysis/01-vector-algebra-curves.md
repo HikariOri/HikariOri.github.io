@@ -47,14 +47,12 @@ $$ {numbered=false}
 
 ::: definition {#def-va-dot-product title="点积与矢量投影"}
 设 $\mathbf{A} = \left(A_x, A_y, A_z\right)^{\mathsf{T}}$ 与 $\mathbf{B} = \left(B_x, B_y, B_z\right)^{\mathsf{T}}$ 为 $\RR^3$ 中任意两矢量，其点积（又称数量积或内积）定义为
-  
 
 $$
 \mathbf{A} \cdot \mathbf{B} \coloneqq A_x B_x + A_y B_y + A_z B_z = \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{B} \right\rVert\cos\theta,
 $$ {#eq-va-dot-product}
 
   其中 $\theta \in \left[0, \pi\right]$ 为两非零矢量的夹角。当 $\mathbf{B} \neq \mathbf{0}$ 时，$\mathbf{A}$ 在 $\mathbf{B}$ 方向上的标量投影与矢量投影分别定义为
-  
 
 $$
 \operatorname{comp}_{\mathbf{B}}\mathbf{A} \coloneqq \frac{\mathbf{A} \cdot \mathbf{B}}{\left\lVert \mathbf{B} \right\rVert}, \qquad
@@ -66,14 +64,12 @@ $$ {numbered=false}
 
 ::: definition {#def-va-cross-product title="叉积（矢量积）"}
 设 $\mathbf{A}, \mathbf{B} \in \RR^3$，其叉积 $\mathbf{A} \times \mathbf{B}$ 是一个同时垂直于 $\mathbf{A}$ 与 $\mathbf{B}$ 的矢量，由右手定则确定方向 $\hat{\mathbf{n}}$，其模长等于两矢量张成的平行四边形面积：
-  
 
 $$
 \mathbf{A} \times \mathbf{B} = \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{B} \right\rVert\sin\theta\,\hat{\mathbf{n}}.
 $$ {#eq-va-cross-geom}
 
   在右手标准正交基下，叉积可用形式三阶行列式展开为
-  
 
 $$
 \mathbf{A} \times \mathbf{B}
@@ -98,10 +94,8 @@ $$ {#eq-va-cross-det}
 
 ::: definition {#def-va-triple-products title="标量三重积与矢量三重积"}
 设 $\mathbf{A}, \mathbf{B}, \mathbf{C} \in \RR^3$。
-  
 
 **(1)** 标量三重积（混合积）定义为
-    
 
 $$
 \mathbf{A} \cdot \left(\mathbf{B} \times \mathbf{C}\right)
@@ -113,7 +107,6 @@ $$
 $$ {#eq-va-scalar-triple}
 
     其绝对值 $V = \left\lvert \mathbf{A} \cdot \left(\mathbf{B} \times \mathbf{C}\right) \right\rvert$ 等于三矢量张成的平行六面体体积，对应的四面体体积为 $V / 6$；三矢量共面（线性相关）当且仅当标量三重积为零。行列式的行轮换不变性立即给出循环对称性：
-    
 
 $$
 \mathbf{A} \cdot \left(\mathbf{B} \times \mathbf{C}\right)
@@ -126,17 +119,13 @@ $$ {numbered=false}
 
 ::: proposition {#prop-va-bac-cab title="矢量三重积展开（BAC–CAB 公式）与 Jacobi 恒等式"}
 对任意 $\mathbf{A}, \mathbf{B}, \mathbf{C} \in \RR^3$，恒成立
-  
-    
 
 $$
 \mathbf{A} \times \left(\mathbf{B} \times \mathbf{C}\right)
       = \mathbf{B}\left(\mathbf{A} \cdot \mathbf{C}\right) - \mathbf{C}\left(\mathbf{A} \cdot \mathbf{B}\right).
 $$ {#eq-va-bac-cab}
 
-  
   由此推出叉积满足 Jacobi 恒等式：
-  
 
 $$
 \mathbf{A} \times \left(\mathbf{B} \times \mathbf{C}\right)
@@ -149,7 +138,6 @@ $$ {numbered=false}
 
 ::: proof
 按@ref(eq-va-cross-det)展开左端第一分量：
-  
 
 $$
 \begin{aligned}
@@ -197,7 +185,6 @@ $$ {#eq-va-dyadic}
 **(1)** 标量场（Scalar Field）：实值函数 $f \colon \Omega \subseteq \RR^n \to \RR$，例如三维空间中的温度分布 $T\left(x, y, z\right) = 100 - x^2 - y^2 - z^2$ 或电势分布。
 
 **(2)** 矢量场（Vector Field）：向量值函数 $\mathbf{F} \colon \Omega \subseteq \RR^n \to \RR^m$。三维经典矢量场通常取 $n = m = 3$，按分量记作
-  
 
 $$
 \mathbf{F}\left(x, y, z\right) = \begin{bmatrix} P\left(x, y, z\right) \\ Q\left(x, y, z\right) \\ R\left(x, y, z\right) \end{bmatrix},
@@ -206,7 +193,6 @@ $$ {numbered=false}
   例如绕 $z$ 轴逆时针匀速旋转的刚体速度场 $\mathbf{v}\left(x, y, z\right) = \left(-y, x, 0\right)^{\mathsf{T}}$。
 
 **(3)** 张量场（Tensor Field）：为区域中每一点赋予一个张量，例如连续介质力学中的柯西应力张量场
-  
 
 $$
 \boldsymbol{\sigma}\left(x, y, z\right) = \begin{bmatrix}
@@ -268,7 +254,6 @@ $$ {numbered=false}
 
 ::: proposition {#prop-va-const-length title="定长矢量的导数正交性"}
 若可微矢量值函数 $\mathbf{A}\left(t\right)$ 具有恒定模长 $\left\lVert \mathbf{A}\left(t\right) \right\rVert \equiv c$，则对所有 $t$ 成立
-  
 
 $$
 \mathbf{A}\left(t\right) \cdot \mathbf{A}'\left(t\right) = 0,
@@ -293,19 +278,16 @@ $$ {#eq-va-arc-length}
 
 ::: definition {#def-va-frenet-frame title="曲率、挠率与 Frenet 活动标架"}
 设空间曲线 $\mathbf{r}$ 具有三阶连续导数且 $\mathbf{r}' \times \mathbf{r}'' \neq \mathbf{0}$，定义以下几何不变量与正交单位标架：
-  
 
 **(1)** 单位切向量（Unit Tangent Vector）：$\mathbf{T} \coloneqq \dfrac{\mathbf{r}'}{\left\lVert \mathbf{r}' \right\rVert} = \frac{\mathrm{d} \mathbf{r}}{\mathrm{d} s}$。
 
 **(2)** 曲率（Curvature）与曲率半径（Radius of Curvature）：度量曲线偏离直线的弯曲程度，
-    
 
 $$
 \kappa \coloneqq \left\lVert \frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s} \right\rVert = \frac{\left\lVert \mathbf{r}' \times \mathbf{r}'' \right\rVert}{\left\lVert \mathbf{r}' \right\rVert^3}, \qquad \rho \coloneqq \frac{1}{\kappa}.
 $$ {#eq-va-curvature}
 
 **(3)** 主法向量（Principal Normal Vector）与副法向量（Binormal Vector）：在 $\kappa > 0$ 处定义
-    
 
 $$
 \mathbf{N} \coloneqq \frac{1}{\kappa}\frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s}, \qquad
@@ -315,7 +297,6 @@ $$ {numbered=false}
     三者 $\left\{\mathbf{T}, \mathbf{N}, \mathbf{B}\right\}$ 在曲线每一点构成右手标准正交标架，称为 Frenet 标架；由 $\mathbf{T}, \mathbf{N}$ 张成的平面称为密切平面。
 
 **(4)** 挠率（Torsion）：度量曲线偏离密切平面的空间扭转程度，定义为 $\tau \coloneqq -\frac{\mathrm{d} \mathbf{B}}{\mathrm{d} s} \cdot \mathbf{N}$。用一般参数 $t$ 表示为
-    
 
 $$
 \tau = \frac{\left(\mathbf{r}' \times \mathbf{r}''\right) \cdot \mathbf{r}'''}{\left\lVert \mathbf{r}' \times \mathbf{r}'' \right\rVert^2}.
@@ -328,8 +309,6 @@ Frenet 标架随弧长 $s$ 的演化完全由曲率 $\kappa$ 与挠率 $\tau$ �
 
 ::: theorem {#thm-va-frenet-serret title="Frenet–Serret 公式"}
 设空间曲线 $\mathbf{r}\left(s\right)$ 按弧长参数化且处处满足 $\kappa\left(s\right) > 0$，则其活动标架满足反对称微分方程组
-  
-    
 
 $$
 \frac{\mathrm{d} }{\mathrm{d} s}\begin{bmatrix} \mathbf{T} \\ \mathbf{N} \\ \mathbf{B} \end{bmatrix}
@@ -341,13 +320,11 @@ $$
       \begin{bmatrix} \mathbf{T} \\ \mathbf{N} \\ \mathbf{B} \end{bmatrix},
 $$ {#eq-va-frenet-serret}
 
-  
   即 $\frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s} = \kappa\mathbf{N}$，$\frac{\mathrm{d} \mathbf{N}}{\mathrm{d} s} = -\kappa\mathbf{T} + \tau\mathbf{B}$ 以及 $\frac{\mathrm{d} \mathbf{B}}{\mathrm{d} s} = -\tau\mathbf{N}$。
 :::
 
 ::: proof
 第一式 $\frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s} = \kappa\mathbf{N}$ 由主法向量的定义直接成立。因为 $\mathbf{B} = \mathbf{T} \times \mathbf{N}$ 是单位矢量，由@ref(prop-va-const-length) 知 $\frac{\mathrm{d} \mathbf{B}}{\mathrm{d} s} \perp \mathbf{B}$；同时对其求导得
-  
 
 $$
 \frac{\mathrm{d} \mathbf{B}}{\mathrm{d} s} = \frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s} \times \mathbf{N} + \mathbf{T} \times \frac{\mathrm{d} \mathbf{N}}{\mathrm{d} s}
@@ -362,20 +339,16 @@ $$ {numbered=false}
 
 ::: proposition {#prop-va-accel-decomp title="加速度的切向与法向分解"}
 设质点沿正则曲线运动的速率为 $v\left(t\right) = \frac{\mathrm{d} s}{\mathrm{d} t} = \left\lVert \mathbf{v}\left(t\right) \right\rVert > 0$，则其加速度满足
-  
-    
 
 $$
 \mathbf{a} = \frac{\mathrm{d} v}{\mathrm{d} t}\mathbf{T} + v^2\kappa\mathbf{N}.
 $$ {#eq-va-accel-decomp}
 
-  
   特别地，对于半径为 $R$ 的圆周运动，$\kappa = 1 / R$，法向（向心）加速度大小为 $v^2 / R$。
 :::
 
 ::: proof
 由 $\mathbf{v} = v\mathbf{T}$ 关于时间 $t$ 求导，并利用链式法则 $\frac{\mathrm{d} \mathbf{T}}{\mathrm{d} t} = \frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s}\frac{\mathrm{d} s}{\mathrm{d} t} = v\kappa\mathbf{N}$，立即得
-  
 
 $$
 \mathbf{a} = \frac{\mathrm{d} \mathbf{v}}{\mathrm{d} t} = \frac{\mathrm{d} v}{\mathrm{d} t}\mathbf{T} + v\frac{\mathrm{d} \mathbf{T}}{\mathrm{d} t} = \frac{\mathrm{d} v}{\mathrm{d} t}\mathbf{T} + v^2\kappa\mathbf{N}.
@@ -386,7 +359,6 @@ $$ {numbered=false}
 
 ::: example {#exa-va-helix title="圆柱螺旋线的曲率、挠率与 Frenet 标架"}
 考察圆柱螺旋线 $\mathbf{r}\left(t\right) = \left(a\cos t, a\sin t, bt\right)^{\mathsf{T}}$（$a > 0$），记 $c \coloneqq \sqrt{a^2 + b^2}$。依次求导得
-  
 
 $$
 \mathbf{r}'\left(t\right) = \begin{bmatrix} -a\sin t \\ a\cos t \\ b \end{bmatrix}, \qquad
@@ -395,7 +367,6 @@ $$
 $$ {numbered=false}
 
   因 $\left\lVert \mathbf{r}'\left(t\right) \right\rVert = c$，故弧长 $s = ct$。计算得 $\mathbf{r}' \times \mathbf{r}'' = \left(ab\sin t, -ab\cos t, a^2\right)^{\mathsf{T}}$，其模长为 $ac$，且 $\left(\mathbf{r}' \times \mathbf{r}''\right) \cdot \mathbf{r}''' = a^2 b$。代入@ref(eq-va-curvature)与@ref(eq-va-torsion)即得常曲率与常挠率：
-  
 
 $$
 \kappa = \frac{a}{a^2 + b^2}, \qquad \tau = \frac{b}{a^2 + b^2}.

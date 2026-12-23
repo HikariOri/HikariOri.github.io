@@ -29,7 +29,6 @@ title: "抽象代数综合习题与参考答案"
 
 ::: exercise {#ex-alg-5 title="模运算计算"}
 计算以下表达式，结果使用最小非负剩余表示：
-  
 
 $$
 \begin{aligned}
@@ -49,7 +48,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-alg-8 title="线性同余方程"}
 求解以下线性同余方程，给出对应模数下的全部不同解：
-  
 
 $$
 \text{(1) } 3x \equiv 7 \pmod{11}, \quad \text{(2) } 5x \equiv 2 \pmod{13}, \quad \text{(3) } 6x \equiv 8 \pmod{14}, \quad \text{(4) } 6x \equiv 5 \pmod{15}.
@@ -58,7 +56,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-alg-9 title="中国剩余定理"}
 求满足以下同余方程组的最小非负整数 $x$，并进一步写出该方程组的全部整数解：
-  
 
 $$
 \begin{cases}
@@ -119,7 +116,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-alg-21 title="群同态判定"}
 判断以下映射是否为群同态：
-  
 
 $$
 \begin{aligned}
@@ -221,7 +217,6 @@ $$ {numbered=false}
 
 ::: exercise {#ex-alg-43 title="非交换矩阵环与零因子"}
 设实矩阵
-  
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, \qquad \mathbf{B} = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}.

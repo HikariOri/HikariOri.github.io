@@ -42,7 +42,6 @@ $$ {#eq-mt-demorgan}
 
 ::: definition {#def-mt-limsup-liminf title="集合列的上极限与下极限"}
 设 $\left\{A_n\right\}_{n=1}^{\infty}$ 为 $X$ 的子集列。定义其上极限（Limit Superior）与下极限（Limit Inferior）分别为
-  
 
 $$
 \limsup_{n \to \infty} A_n \coloneqq \bigcap_{n=1}^{\infty} \bigcup_{k=n}^{\infty} A_k, \qquad
@@ -64,7 +63,7 @@ $$ {#eq-mt-liminf-sub-limsup}
 
 ::: definition {#def-mt-algebra-sigma title="集合代数与 $\\sigma$-代数"}
 设 $X$ 为非空集合，$\mathcal{A}, \mathcal{F} \subseteq \mathcal{P}\left(X\right)$。
-  
+
 1. 若集合族 $\mathcal{A}$ 满足：(i) $X \in \mathcal{A}$；(ii) 若 $A \in \mathcal{A}$，则 $A^c \in \mathcal{A}$；(iii) 若 $A, B \in \mathcal{A}$，则 $A \cup B \in \mathcal{A}$，则称 $\mathcal{A}$ 为 $X$ 上的集合代数（Algebra of Sets）。
 2. 若集合族 $\mathcal{F}$ 满足：
 
@@ -85,7 +84,6 @@ $$ {#eq-mt-liminf-sub-limsup}
 
 ::: definition {#def-mt-generated-borel title="生成的 $\\sigma$-代数与 Borel $\\sigma$-代数"}
 设 $\mathcal{C} \subseteq \mathcal{P}\left(X\right)$ 为任意子集族，由 $\mathcal{C}$ 生成的 $\sigma$-代数定义为包含 $\mathcal{C}$ 的全部 $\sigma$-代数的交集：
-  
 
 $$
 \sigma\left(\mathcal{C}\right) \coloneqq \bigcap_{\substack{\mathcal{F} \supseteq \mathcal{C} \\ \mathcal{F}\text{ 为 }\sigma\text{-代数}}} \mathcal{F}.
@@ -145,12 +143,10 @@ $\pi$-$\lambda$ 定理最经典的应用是判定两个有限测度的相等性�
 
 ::: definition {#def-mt-measure title="测度与测度空间"}
 设 $\left(X, \mathcal{F}\right)$ 为可测空间。映射 $\mu \colon \mathcal{F} \to \left[0, +\infty\right]$ 称为 $\left(X, \mathcal{F}\right)$ 上的一个测度（Measure），如果它满足以下两条公理：
-  
 
 **(1)** 空集零测性：$\mu\left(\varnothing\right) = 0$；
 
 **(2)** 可数可加性（Countable Additivity）：对任意两两互不相交的可测集列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$，均有
-    
 
 $$
 \mu\left(\bigsqcup_{n=1}^{\infty} A_n\right) = \sum_{n=1}^{\infty} \mu\left(A_n\right).
@@ -163,7 +159,6 @@ $$ {#eq-mt-countable-additivity}
 
 ::: proposition {#prop-mt-measure-basic title="测度的基本性质"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间，$A, B, A_1, A_2, \dots \in \mathcal{F}$，则：
-  
 
 **(1)** 有限可加性：若 $A_1, \dots, A_n$ 两两不交，则 $\mu\bigl(\bigsqcup_{k=1}^{n} A_k\bigr) = \sum_{k=1}^{n} \mu\left(A_k\right)$；
 
@@ -172,7 +167,6 @@ $$ {#eq-mt-countable-additivity}
 **(3)** 容斥关系：$\mu\left(A \cup B\right) + \mu\left(A \cap B\right) = \mu\left(A\right) + \mu\left(B\right)$；
 
 **(4)** 可数次可加性（Countable Subadditivity）：
-    
 
 $$
 \mu\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \mu\left(A_n\right).
@@ -189,17 +183,14 @@ $$ {#eq-mt-subadditivity}
 
 ::: theorem {#thm-mt-measure-continuity title="测度的从下连续性与从上连续性"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间，$\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$。
-  
 
 **(1)** 从下连续性（Continuity from Below）：若 $A_1 \subseteq A_2 \subseteq \dots$，记 $A \coloneqq \bigcup_{n=1}^{\infty} A_n$，则
-    
 
 $$
 \mu\left(A\right) = \lim_{n \to \infty} \mu\left(A_n\right).
 $$ {#eq-mt-cont-below}
 
 **(2)** 从上连续性（Continuity from Above）：若 $A_1 \supseteq A_2 \supseteq \dots$ 且存在某个 $n_0$ 使 $\mu\left(A_{n_0}\right) < \infty$（通常要求 $\mu\left(A_1\right) < \infty$），记 $A \coloneqq \bigcap_{n=1}^{\infty} A_n$，则
-    
 
 $$
 \mu\left(A\right) = \lim_{n \to \infty} \mu\left(A_n\right).
@@ -208,14 +199,12 @@ $$ {#eq-mt-cont-above}
 
 ::: proof
 对 (1)，约定 $A_0 \coloneqq \varnothing$，令 $D_n \coloneqq A_n \setminus A_{n-1}$（$n \geq 1$）。则 $\left\{D_n\right\}$ 两两不交，且对每个 $N$ 有 $A_N = \bigsqcup_{n=1}^{N} D_n$，$A = \bigsqcup_{n=1}^{\infty} D_n$。由可数可加性得
-  
 
 $$
 \mu\left(A\right) = \sum_{n=1}^{\infty} \mu\left(D_n\right) = \lim_{N \to \infty} \sum_{n=1}^{N} \mu\left(D_n\right) = \lim_{N \to \infty} \mu\left(A_N\right).
 $$ {numbered=false}
 
   对 (2)，不妨设 $\mu\left(A_1\right) < \infty$。令 $B_n \coloneqq A_1 \setminus A_n$，则 $B_1 \subseteq B_2 \subseteq \dots$ 且 $\bigcup_{n=1}^{\infty} B_n = A_1 \setminus A$。由从下连续性与差集公式得
-  
 
 $$
 \mu\left(A_1\right) - \mu\left(A\right) = \mu\left(A_1 \setminus A\right) = \lim_{n \to \infty} \mu\left(A_1 \setminus A_n\right) = \mu\left(A_1\right) - \lim_{n \to \infty} \mu\left(A_n\right).
@@ -256,14 +245,12 @@ $$ {numbered=false}
 
 ::: definition {#def-mt-outer-measure title="外测度"}
 集合函数 $\mu^* \colon \mathcal{P}\left(X\right) \to \left[0, +\infty\right]$ 称为 $X$ 上的外测度（Outer Measure），若它满足：
-  
 
 **(1)** 空集为零：$\mu^*\left(\varnothing\right) = 0$；
 
 **(2)** 单调性：若 $A \subseteq B \subseteq X$，则 $\mu^*\left(A\right) \leq \mu^*\left(B\right)$；
 
 **(3)** 可数次可加性：对任意子集列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{P}\left(X\right)$，均有
-    
 
 $$
 \mu^*\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \mu^*\left(A_n\right).
@@ -284,7 +271,6 @@ $$ {#eq-mt-lebesgue-outer}
 
 ::: definition {#def-mt-caratheodory-cond title="Carathéodory 可测性条件"}
 设 $\mu^*$ 是 $X$ 上的外测度。若子集 $A \subseteq X$ 对任意测试集合 $E \subseteq X$ 均满足
-  
 
 $$
 \mu^*\left(E\right) = \mu^*\left(E \cap A\right) + \mu^*\left(E \cap A^c\right),
@@ -301,7 +287,6 @@ $$ {#eq-mt-caratheodory}
 
 ::: proof
 显然 $\varnothing \in \mathcal{M}\left(\mu^*\right)$，且@ref(eq-mt-caratheodory)关于 $A$ 与 $A^c$ 对称，故 $\mathcal{M}\left(\mu^*\right)$ 对补集封闭。若 $A, B \in \mathcal{M}\left(\mu^*\right)$，对任意 $E \subseteq X$ 依次用 $A$ 与 $B$ 切分：
-  
 
 $$
 \begin{aligned}
@@ -315,14 +300,12 @@ $$ {numbered=false}
   其中末步应用了 $\left(A \cup B\right) = \left(A \cap B\right) \sqcup \left(A \cap B^c\right) \sqcup \left(A^c \cap B\right)$ 与外测度次可加性，故 $\mathcal{M}\left(\mu^*\right)$ 构成集合代数。
 
   进一步，若 $\left\{A_n\right\}_{n=1}^{\infty}$ 为 $\mathcal{M}\left(\mu^*\right)$ 中两两不交的序列，记 $B_N \coloneqq \bigsqcup_{n=1}^{N} A_n$ 与 $B \coloneqq \bigsqcup_{n=1}^{\infty} A_n$。对任意 $E \subseteq X$，反复以 $A_n$ 切分 $E \cap B_N$ 归纳可得 $\mu^*\left(E \cap B_N\right) = \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right)$。由于 $B_N \in \mathcal{M}\left(\mu^*\right)$ 且 $B^c \subseteq B_N^c$，有
-  
 
 $$
 \mu^*\left(E\right) = \mu^*\left(E \cap B_N\right) + \mu^*\left(E \cap B_N^c\right) \geq \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right).
 $$ {numbered=false}
 
   令 $N \to \infty$ 并结合外测度次可加性，得
-  
 
 $$
 \mu^*\left(E\right) \geq \sum_{n=1}^{\infty} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right) \geq \mu^*\left(E \cap B\right) + \mu^*\left(E \cap B^c\right) \geq \mu^*\left(E\right).
@@ -347,7 +330,7 @@ $$ {#eq-mt-induced-outer}
 
 ::: theorem {#thm-mt-extension title="Carathéodory 扩张定理"}
 设 $\mu_0$ 是集合代数 $\mathcal{A} \subseteq \mathcal{P}\left(X\right)$ 上的预测度，$\mu^*$ 为由@ref(eq-mt-induced-outer)诱导的外测度。则：
-  
+
 1. $\mathcal{A} \subseteq \mathcal{M}\left(\mu^*\right)$，且 $\mu^*\big|_{\mathcal{A}} = \mu_0$；因而 $\mu \coloneqq \mu^*\big|_{\sigma\left(\mathcal{A}\right)}$ 是 $\mu_0$ 到 $\sigma\left(\mathcal{A}\right)$ 上的测度扩张；
 2. 若 $\mu_0$ 是 $\sigma$-有限的（即存在 $\left\{X_n\right\}_{n=1}^{\infty} \subseteq \mathcal{A}$ 使 $X = \bigcup_n X_n$ 且 $\mu_0\left(X_n\right) < \infty$），则 $\mu_0$ 在 $\sigma\left(\mathcal{A}\right)$ 上的测度扩张是唯一的。
 :::

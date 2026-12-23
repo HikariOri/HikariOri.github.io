@@ -16,7 +16,6 @@ title: "数学优化、常微分方程与偏微分方程"
 对无约束光滑最小化问题 $\min_{\mathbf{x} \in \RR^n} f\left(\mathbf{x}\right)$，两种最基本的迭代优化算法分别利用了一阶与二阶泰勒近似 @ref(eq-calc-taylor-multi)：
 
 **·** 梯度下降法（Gradient Descent）：沿最速下降方向 $-\nabla f\left(\mathbf{x}_k\right)$ 按学习率（步长）$\eta > 0$ 更新：
-  
 
 $$
 \mathbf{x}_{k+1} = \mathbf{x}_k - \eta \nabla f\left(\mathbf{x}_k\right).
@@ -25,7 +24,6 @@ $$ {#eq-calc-gd}
   考察强凸二次函数 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} - \mathbf{b}^{\mathsf{T}} \mathbf{x}$（$\mathbf{A} \succ 0$，最小与最大特征值分别为 $\lambda_{\min}, \lambda_{\max} > 0$，最优解 $\mathbf{x}^* = \mathbf{A}^{-1}\mathbf{b}$），迭代误差 $\mathbf{e}_k = \mathbf{x}_k - \mathbf{x}^*$ 满足 $\mathbf{e}_{k+1} = \left(\mathbf{I} - \eta \mathbf{A}\right)\mathbf{e}_k$。由实谱定理（@ref(thm-la-spectral)），收敛当且仅当 $\max_i \left\lvert 1 - \eta\lambda_i \right\rvert < 1$，即 $0 < \eta < \frac{2}{\lambda_{\max}}$；取最优固定步长 $\eta^* = \frac{2}{\lambda_{\min} + \lambda_{\max}}$ 时，收缩因子为 $\frac{\kappa - 1}{\kappa + 1}$，其中条件数 $\kappa = \frac{\lambda_{\max}}{\lambda_{\min}}$ 越大，锯齿震荡越显著、收敛越慢。
 
 **·** 牛顿优化法（Newton's Method）：在当前点极小化二阶泰勒模型，直接利用海森矩阵逆对曲率进行预处理：
-  
 
 $$
 \mathbf{x}_{k+1} = \mathbf{x}_k - \mathbf{H}_f\left(\mathbf{x}_k\right)^{-1} \nabla f\left(\mathbf{x}_k\right).
@@ -52,7 +50,6 @@ $$ {#eq-calc-newton-opt}
 
 ::: theorem {#thm-calc-lagrange title="拉格朗日乘数法（Lagrange Multipliers）"}
 设 $f \colon U \subseteq \RR^n \to \RR$ 与约束映射 $\mathbf{h} = \left(h_1, \dots, h_m\right)^{\mathsf{T}} \colon U \to \RR^m$（$m < n$）均属 $C^1$ 类。若 $\mathbf{x}^*$ 是等式约束问题 $\min f\left(\mathbf{x}\right)$ 满足 $\mathbf{h}\left(\mathbf{x}\right) = \mathbf{0}$ 的局部极值点，且雅可比矩阵 $\mathbf{J}_{\mathbf{h}}\left(\mathbf{x}^*\right)$ 行满秩（即梯度 $\nabla h_1\left(\mathbf{x}^*\right), \dots, \nabla h_m\left(\mathbf{x}^*\right)$ 线性无关，称线性无关约束规范 LICQ），则存在唯一乘数向量 $\boldsymbol{\mu}^* = \left(\mu_1^*, \dots, \mu_m^*\right)^{\mathsf{T}} \in \RR^m$，使得拉格朗日函数 $\mathcal{L}\left(\mathbf{x}, \boldsymbol{\mu}\right) = f\left(\mathbf{x}\right) + \sum_{j=1}^m \mu_j h_j\left(\mathbf{x}\right)$ 在 $\left(\mathbf{x}^*, \boldsymbol{\mu}^*\right)$ 处满足驻点方程：
-  
 
 $$
 \nabla f\left(\mathbf{x}^*\right) + \sum_{j=1}^m \mu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}, \qquad \mathbf{h}\left(\mathbf{x}^*\right) = \mathbf{0}.
@@ -71,14 +68,13 @@ $$ {#eq-calc-lagrange}
 
 ::: theorem {#thm-calc-kkt title="KKT 条件（Karush–Kuhn–Tucker Conditions）"}
 考虑一般光滑约束优化问题：
-  
 
 $$
 \min_{\mathbf{x} \in \RR^n} f\left(\mathbf{x}\right) \qquad \text{满足} \quad g_i\left(\mathbf{x}\right) \leq 0\;\left(i = 1, \dots, p\right), \quad h_j\left(\mathbf{x}\right) = 0\;\left(j = 1, \dots, m\right).
 $$ {numbered=false}
 
   构造拉格朗日函数 $\mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\mu}\right) = f\left(\mathbf{x}\right) + \sum_{i=1}^p \lambda_i g_i\left(\mathbf{x}\right) + \sum_{j=1}^m \mu_j h_j\left(\mathbf{x}\right)$。在满足约束资格条件（如 LICQ 或凸问题下的 Slater 条件）时，局部最优解 $\mathbf{x}^*$ 必存在乘数 $\boldsymbol{\lambda}^* \in \RR^p, \boldsymbol{\mu}^* \in \RR^m$ 满足四条 KKT 条件：
-  
+
 1. 驻点条件（Stationarity）：$\nabla_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) = \nabla f\left(\mathbf{x}^*\right) + \sum_{i=1}^p \lambda_i^* \nabla g_i\left(\mathbf{x}^*\right) + \sum_{j=1}^m \mu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}$；
 2. 原始可行性（Primal Feasibility）：$g_i\left(\mathbf{x}^*\right) \leq 0$，$h_j\left(\mathbf{x}^*\right) = 0$；
 3. 对偶可行性（Dual Feasibility）：$\lambda_i^* \geq 0$（对所有 $i = 1, \dots, p$）；
@@ -89,14 +85,12 @@ $$ {numbered=false}
 
 ::: proof
 以下证明凸情形下的全局充分性（必要性的几何直观在于：负目标梯度 $-\nabla f\left(\mathbf{x}^*\right)$ 必须落于活跃不等式约束梯度生成的非负凸锥与等式约束梯度子空间之和内，否则必存在可行下降方向）。设 $\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right)$ 满足全部 KKT 条件，任取可行点 $\mathbf{x}$。因 $\lambda_i^* \geq 0$、$f$ 与 $g_i$ 凸、$h_j$ 仿射，函数 $\mathbf{y} \mapsto \mathcal{L}\left(\mathbf{y}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right)$ 仍为可微凸函数。由一阶凸性不等式与驻点条件 $\nabla_{\mathbf{x}}\mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) = \mathbf{0}$，有
-  
 
 $$
 \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) \geq \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) + \left\langle \nabla_{\mathbf{x}}\mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right), \mathbf{x} - \mathbf{x}^* \right\rangle = \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right).
 $$ {numbered=false}
 
   再利用互补松弛性 $\lambda_i^* g_i\left(\mathbf{x}^*\right) = 0$、等式约束 $h_j\left(\mathbf{x}\right) = h_j\left(\mathbf{x}^*\right) = 0$ 以及 $\lambda_i^* g_i\left(\mathbf{x}\right) \leq 0$，展开得
-  
 
 $$
 f\left(\mathbf{x}\right) \geq f\left(\mathbf{x}\right) + \sum_{i=1}^p \lambda_i^* g_i\left(\mathbf{x}\right) = \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) \geq \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) = f\left(\mathbf{x}^*\right),
@@ -137,7 +131,6 @@ $$ {#eq-calc-spring-damper}
 
 ::: theorem {#thm-calc-picard title="皮卡–林德勒夫定理（Picard–Lindelöf Existence and Uniqueness Theorem）"}
 考虑一阶常微分方程组初值问题 $\mathbf{y}'\left(t\right) = \mathbf{f}\left(t, \mathbf{y}\left(t\right)\right)$，$\mathbf{y}\left(t_0\right) = \mathbf{y}_0$。设 $\mathbf{f}\left(t, \mathbf{y}\right)$ 在闭矩形域 $R = \left[t_0 - a, t_0 + a\right] \times \overline{B}\left(\mathbf{y}_0, b\right)$ 上连续（设 $\sup_R \left\lVert \mathbf{f} \right\rVert \leq M$），且关于 $\mathbf{y}$ 满足一致利普希茨条件：存在常数 $L > 0$ 使对一切 $\left(t, \mathbf{y}_1\right), \left(t, \mathbf{y}_2\right) \in R$ 均有
-  
 
 $$
 \left\lVert \mathbf{f}\left(t, \mathbf{y}_1\right) - \mathbf{f}\left(t, \mathbf{y}_2\right) \right\rVert \leq L \left\lVert \mathbf{y}_1 - \mathbf{y}_2 \right\rVert.
@@ -148,21 +141,18 @@ $$ {numbered=false}
 
 ::: proof
 核心论证基于等价积分方程与巴拿赫压缩映射原理。由微积分基本@ref(thm-calc-ftc)，初值问题等价于寻找连续函数 $\mathbf{y} \in C\left(I; \RR^n\right)$ 满足皮卡积分算子不动点方程 $\mathbf{y} = T\mathbf{y}$，其中
-  
 
 $$
 \left(T\mathbf{y}\right)\left(t\right) \coloneqq \mathbf{y}_0 + \int_{t_0}^t \mathbf{f}\left(s, \mathbf{y}\left(s\right)\right)\dif s.
 $$ {numbered=false}
 
   定义闭子集 $X = \left\{\mathbf{y} \in C\left(I; \RR^n\right) \mid \left\lVert \mathbf{y} - \mathbf{y}_0 \right\rVert_\infty \leq b\right\}$，配以一致范数 $\left\lVert \mathbf{u} \right\rVert_\infty = \sup_{t \in I}\left\lVert \mathbf{u}\left(t\right) \right\rVert$ 构成完备度量空间。首先验证自映射性：对任意 $\mathbf{y} \in X$ 与 $t \in I$，有
-  
 
 $$
 \left\lVert \left(T\mathbf{y}\right)\left(t\right) - \mathbf{y}_0 \right\rVert \leq \left\lvert \int_{t_0}^t \left\lVert \mathbf{f}\left(s, \mathbf{y}\left(s\right)\right) \right\rVert\dif s \right\rvert \leq M\delta \leq b,
 $$ {numbered=false}
 
   故 $T\left(X\right) \subseteq X$。再验证压缩性：对任意 $\mathbf{y}_1, \mathbf{y}_2 \in X$，利用利普希茨条件得
-  
 
 $$
 \left\lVert \left(T\mathbf{y}_1\right)\left(t\right) - \left(T\mathbf{y}_2\right)\left(t\right) \right\rVert \leq \left\lvert \int_{t_0}^t L\left\lVert \mathbf{y}_1\left(s\right) - \mathbf{y}_2\left(s\right) \right\rVert\dif s \right\rvert \leq \left(L\delta\right)\left\lVert \mathbf{y}_1 - \mathbf{y}_2 \right\rVert_\infty.
@@ -225,7 +215,6 @@ $$ {#eq-calc-ns-pde}
 
 ::: example {#ex-calc-heat-sep title="一维热传导方程的分离变量求解与高频衰减"}
 考虑长度为 $L$ 的细杆上的一维热传导初边值问题：
-  
 
 $$
 \frac{\partial u}{\partial t} = \alpha \frac{\partial^{2} u}{\partial x^{2}}\quad \left(0 < x < L,\; t > 0\right), \qquad
@@ -234,28 +223,24 @@ $$
 $$ {numbered=false}
 
   寻找非平凡分离变量解 $u\left(x, t\right) = X\left(x\right) T\left(t\right)$，代入方程并除以 $\alpha X\left(x\right) T\left(t\right)$ 得
-  
 
 $$
 \frac{T'\left(t\right)}{\alpha T\left(t\right)} = \frac{X''\left(x\right)}{X\left(x\right)} = -\lambda,
 $$ {numbered=false}
 
   其中两侧分别仅依赖 $t$ 与 $x$，故必同等于分离常数 $-\lambda$。由此拆分为两个常微分方程：
-  
 
 $$
 X''\left(x\right) + \lambda X\left(x\right) = 0 \quad \left(X\left(0\right) = X\left(L\right) = 0\right), \qquad T'\left(t\right) + \alpha \lambda T\left(t\right) = 0.
 $$ {numbered=false}
 
   逐一检验 $\lambda \leq 0$ 可知均仅得零解；仅当 $\lambda > 0$ 时，空间通解为 $X\left(x\right) = A\cos\left(\sqrt{\lambda} x\right) + B\sin\left(\sqrt{\lambda} x\right)$。代入 $X\left(0\right) = 0$ 得 $A = 0$；再由 $X\left(L\right) = B\sin\left(\sqrt{\lambda} L\right) = 0$ 且 $B \neq 0$，得特征值与正交特征函数族：
-  
 
 $$
 \lambda_n = \left(\frac{n\pi}{L}\right)^2, \qquad X_n\left(x\right) = \sin\!\left(\frac{n\pi x}{L}\right) \qquad \left(n = 1, 2, 3, \dots\right).
 $$ {numbered=false}
 
   对应时间模态为 $T_n\left(t\right) = \exp\!\left(-\alpha\frac{n^2\pi^2}{L^2} t\right)$。由线性叠加原理并借助傅里叶正弦级数匹配初始条件 $\varphi\left(x\right)$，求得最终级数解：
-  
 
 $$
 u\left(x, t\right) = \sum_{n=1}^\infty c_n \exp\!\left(-\alpha\frac{n^2\pi^2}{L^2} t\right) \sin\!\left(\frac{n\pi x}{L}\right), \qquad
