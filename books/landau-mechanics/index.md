@@ -4,6 +4,7 @@ title: 朗道理论物理第一卷：力学
 subtitle: 力学笔记与 SymPy 习题推导
 author: Lemon
 date: 2025-06-14
+draft: true
 tags:
   - 分析力学
   - 朗道

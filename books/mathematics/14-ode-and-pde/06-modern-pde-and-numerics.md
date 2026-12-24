@@ -168,7 +168,7 @@ $$
 C \coloneqq \frac{\left\lvert c \right\rvert\Delta t}{\Delta x} \leq 1.
 $$ {numbered=false}
 
-（关于从一维线性对流、扩散、Burgers 方程到二维 Navier–Stokes 方程的完整有限差分编程实现与 CFL 稳定性数值实验，参见实践教程 @ref(cfd-python::ch-01-step-1-linear-convection, text="CFD Python: 12 Steps to Navier–Stokes")。）工程实践中，还须统筹控制数值扩散（人为抹平陡峭波前）与数值色散（不同波数产生虚假相速度振荡），并结合网格收敛性验证、Richardson 外推、自适应网格加密（AMR）、后验误差估计、多重网格（Multigrid）预处理与 Krylov 子空间迭代求解大型稀疏离散系统。
+工程实践中，还须统筹控制数值扩散（人为抹平陡峭波前）与数值色散（不同波数产生虚假相速度振荡），并结合网格收敛性验证、Richardson 外推、自适应网格加密（AMR）、后验误差估计、多重网格（Multigrid）预处理与 Krylov 子空间迭代求解大型稀疏离散系统。
 
 ## 随机微分方程、反问题、科学机器学习与建模总览 {#sec-de-frontiers}
 

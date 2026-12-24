@@ -10,7 +10,7 @@ description: "简单介绍 SymPy 库"
 # SymPy 的简单使用
 
 > [!NOTE]
-> SymPy 非常适合辅助物理与数学中的符号推导与验算。站内相关数学与物理笔记可参阅 @ref(landau-mechanics::ch-landau-mechanics-notes, text="朗道力学第一卷核心笔记")、@ref(mathematics::part-calc, text="数学笔记：微积分")、@ref(mathematics::part-la, text="数学笔记：线性代数") 与 @ref(mathematics::ch-de-ode-analytic, text="一阶与高阶常微分方程")。
+> SymPy 非常适合辅助物理与数学中的符号推导与验算。站内相关数学笔记可参阅 @ref(mathematics::part-calc, text="数学笔记：微积分")、@ref(mathematics::part-la, text="数学笔记：线性代数") 与 @ref(mathematics::ch-de-ode-analytic, text="一阶与高阶常微分方程")。
 
 ## `SymPy` 库简介
 

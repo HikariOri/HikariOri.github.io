@@ -12,7 +12,7 @@ description: "动画是如何生成的"
 # 动画
 
 > [!NOTE]
-> 本文梳理关键帧动画、质点弹簧系统、粒子系统、正向 / 逆向运动学（FK / IK）、常微分方程数值积分以及刚体与流体模拟基础。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；骨骼命名规范见 @ref(bone-chain-naming::sec-texel-post, text="骨骼链命名对照表")；ODE 理论基础见 @ref(mathematics::ch-de-ode-analytic, text="一阶与高阶常微分方程")；流体数值求解实战见 @ref(cfd-python::ch-01-step-1-linear-convection, text="CFD Python：一维线性对流")；上一篇为 @ref(games101-cameras-lenses-light-fields::sec-texel-post, text="GAMES101：相机、镜头和光场")。
+> 本文梳理关键帧动画、质点弹簧系统、粒子系统、正向 / 逆向运动学（FK / IK）、常微分方程数值积分以及刚体与流体模拟基础。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；骨骼命名规范见 @ref(bone-chain-naming::sec-texel-post, text="骨骼链命名对照表")；ODE 理论基础见 @ref(mathematics::ch-de-ode-analytic, text="一阶与高阶常微分方程")；上一篇为 @ref(games101-cameras-lenses-light-fields::sec-texel-post, text="GAMES101：相机、镜头和光场")。
 
 动画（Animation）是一门「让物体变活」的技术。可以理解为模型在不同的时间具有不同的几何形状。根据人眼的视觉暂留效应，动画只需要在一定时间内连续播放多张图片就有物体在连续运动的效果。例如电影常见帧率为 24 fps，一般视频为 24–60 fps，而虚拟现实通常需要达到 90 fps 才不易产生眩晕感。
 

@@ -9,8 +9,6 @@ title: 个人学习笔记
 - @ref(rendering-knowledge::ch-rk-pbr-overview, text="图形学与渲染知识库（PBR / 3DGS / 渲染管线）")
 - @ref(notes::ch-notes-ue4-real-shading, text="学习与开发笔记（UE4 / 色彩 / 矩阵速查）")
 - @ref(mathematics::part-la, text="数学笔记（20 篇现代数学专著）")
-- @ref(landau-mechanics::ch-landau-mechanics-notes, text="朗道理论物理第一卷：力学")
-- @ref(cfd-python::ch-01-step-1-linear-convection, text="CFD Python: 12 Steps to Navier–Stokes")
 
 ## 渲染
 
