@@ -1,8 +1,10 @@
 import github from 'texel/themes/github';
 
 export default github.configure({
+  colorScheme: 'system',
+  lineNumbers: true,
   categoryColors: {
-    'GAMES 101': '#f34b7d',
+    'GAMES101': '#f34b7d',
     '计算机图形学': '#e34c26',
     '渲染': '#89e051',
     'CG': '#b07219',
@@ -15,6 +17,7 @@ export default github.configure({
     'Linux': '#3572a5',
     '函数式编程': '#5e5086',
     '工具': '#3572a5',
+    'Hexo': '#0e83cd',
   },
   cards: {
     count: 6,

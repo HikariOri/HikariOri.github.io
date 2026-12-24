@@ -34,19 +34,6 @@ export default defineConfig({
     defaultLocale: 'zh-CN',
   },
   theme: github,
-  reader: {
-    colorScheme: 'system',
-    code: {
-      lineNumbers: true,
-      theme: {
-        light: 'github-light',
-        dark: 'github-dark',
-      },
-    },
-    table: {
-      style: 'three-line',
-    },
-  },
   math: {
     renderer: 'katex',
     strict: false,
@@ -104,6 +91,7 @@ export default defineConfig({
     },
   },
   graph: {
+    enabled: true,
     maxLocalNodes: 300,
   },
 });
