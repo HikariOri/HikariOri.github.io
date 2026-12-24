@@ -140,7 +140,7 @@ $$
 
 **我的理解：**
 
-Footprint 本质上是一个**细节密度代理**。它不直接测量视觉误差，而是通过"单位像素能分到多少 Gaussian"来间接判断层级是否合适。这个假设在 Cluster 包含近似相同数量 Gaussian 的前提下成立。
+Footprint 本质上是一个**细节密度代理**。它不直接测量视觉误差，而是通过「单位像素能分到多少 Gaussian」来间接判断层级是否合适。这个假设在 Cluster 包含近似相同数量 Gaussian 的前提下成立。
 
 **出处：** V3DG 第 5 页 / Section 3.4 / Figure 6
 
@@ -173,72 +173,62 @@ $$
 
 **出处：** V3DG 第 5 页 / Section 3.4 / Figure 6
 
-## 数学表达
+## 数学表达 {#sec-rk-ssf-math}
 
 ### Cluster Group 的中心
 
 $$
-\mathbf c_w =
-\frac{1}{N_G}
-\sum_{g\in G}\mathbf p_g
+\mathbf{c}_w = \frac{1}{N_G} \sum_{g \in G} \mathbf{p}_g
 $$
 
 ### Cluster Group 的半径
 
 $$
-r =
-\max_{g\in G}
-\left|
-\mathbf p_g - \mathbf c_w
-\right|
+r = \max_{g \in G} \left\| \mathbf{p}_g - \mathbf{c}_w \right\|
 $$
 
 ### 屏幕空间 Footprint
 
-$$
-F =
-\frac{a}{4}wh
-$$
-
-在透视投影的近似条件下，也可以写成：
+透视投影与相机模型参见 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") 与 @ref(games101-cameras-lenses-light-fields::sec-texel-post, text="GAMES101：相机、透镜与光场")：
 
 $$
-F\approx
-\pi
-\left(\frac{f_x r}{z_v}\right)
-\left(\frac{f_y r}{z_v}\right)
-=
-\pi\frac{r^2}{z_v^2}f_x f_y
+F = \frac{a}{4} w h
+$$ {#eq-rk-ssf-ndc-area}
+
+在透视投影的小角度近似条件下，使用像素焦距 $f_x, f_y$ 可写为：
+
 $$
+F \approx \pi \left(\frac{f_x r}{z_v}\right) \left(\frac{f_y r}{z_v}\right) = \pi \frac{r^2}{z_v^2} f_x f_y
+$$ {#eq-rk-ssf-pixel-area}
 
 ### LOD 选择条件
 
 $$
 F_c \leq \tau < F_p
-$$
+$$ {#eq-rk-ssf-lod-select}
 
 ### 符号含义
 
-| 符号            | 含义                           |
-| ------------- | ---------------------------- |
-| $G$           | Cluster Group 中的 Gaussian 集合 |
-| $N_G$         | Cluster Group 中的 Gaussian 数量 |
-| $\mathbf p_g$ | Gaussian $g$ 的世界空间中心         |
-| $\mathbf c_w$ | Cluster Group 的世界空间中心        |
-| $r$           | Cluster Group 的包围球半径         |
-| $\mathbf c_v$ | 包围球中心变换到 View Space 后的位置     |
-| $z_v$         | 包围球中心在相机前向方向上的深度             |
-| $f_x, f_y$    | 以像素为单位的水平、垂直焦距               |
-| $w, h$        | 渲染图像的宽度和高度                   |
-| $a$           | 投影椭圆在 NDC 中的近似面积             |
-| $F$           | 投影椭圆覆盖的近似像素数量                |
-| $F_c$         | 当前 Cluster 对应的 Footprint     |
-| $F_p$         | 父层 Cluster 对应的 Footprint     |
-| $\tau$        | 允许的最大 Footprint，即 LOD 容忍阈值   |
+| 符号 | 含义 |
+| --- | --- |
+| $G$ | Cluster Group 中的 Gaussian 集合 |
+| $N_G$ | Cluster Group 中的 Gaussian 数量 |
+| $\mathbf{p}_g$ | Gaussian $g$ 的世界空间中心 |
+| $\mathbf{c}_w$ | Cluster Group 的世界空间中心 |
+| $r$ | Cluster Group 的包围球半径 |
+| $\mathbf{c}_v$ | 包围球中心变换到 View Space 后的位置 |
+| $z_v$ | 包围球中心在相机前向方向上的深度 |
+| $f_x, f_y$ | 以像素为单位的水平、垂直焦距 |
+| $w, h$ | 渲染图像的宽度和高度 |
+| $a$ | 投影椭圆在 NDC 中的近似面积 |
+| $F$ | 投影椭圆覆盖的近似像素数量 |
+| $F_c$ | 当前 Cluster 对应的 Footprint |
+| $F_p$ | 父层 Cluster 对应的 Footprint |
+| $\tau$ | 允许的最大 Footprint，即 LOD 容忍阈值 |
 
-注意：如果 $f_x, f_y$ 使用的是 NDC 焦距，而不是像素焦距，则需要显式乘以 $wh/4$ 完成从 NDC 面积到像素面积的转换。
+注意：如果 $f_x^{\mathrm{ndc}}, f_y^{\mathrm{ndc}}$ 使用的是 NDC 焦距，而不是像素焦距，则需要显式乘以 $\frac{w h}{4}$ 完成从 NDC 面积到像素面积的转换（详见 @ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians")）。
 
-出处：V3DG 第 4–5 页 / Figure 5 / Section 3.3–3.4
+出处：@ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians") 第 4–5 页 / Figure 5 / Section 3.3–3.4
 
 ## 推导过程
 
@@ -293,13 +283,13 @@ $$
 F_c\leq\tau<F_p
 $$
 
-    说明当前 Cluster 是"刚好够用"的层级。
+    说明当前 Cluster 是「刚好够用」的层级。
 
 ## 图示
 
 ![V3DG Screen-Space Footprint](../assets/v3dg-figure-5-screen-space-footprint.png)
 
-建议从论文第 4 页的 Figure 5 截图。图中展示了：
+从世界空间包围球投影到屏幕空间椭圆面积的变换链路如下：
 
 ```text
 世界空间包围球
@@ -311,63 +301,55 @@ $$
 椭圆覆盖像素面积 F
 ```
 
-也可以后续制作一张自己的 Excalidraw 图，专门画出从世界空间包围球到屏幕空间椭圆面积的投影过程。
-
 ## 示例
 
 ### 数值示例
 
 假设一个 Cluster Group：
 
-- 包围球半径 $r=1$ 米；
-- 距离相机 $z=10$ 米；
+- 包围球半径 $r = 1$ 米；
+- 距离相机 $z = 10$ 米；
 - 分辨率为 1920×1080；
 - 垂直 FOV 为 $60^\circ$。
 
-垂直像素焦距约为：
+垂直像素焦距为：
 
 $$
-f_y=
-\frac{1080}
-{2\tan(60^\circ/2)}
-\approx 935
+f_y = \frac{1080}{2 \tan\left(60^\circ / 2\right)} = 540\sqrt{3} \approx 935.31 \approx 935
 $$
 
-假设像素为正方形，可以近似使用 $f_x\approx f_y\approx 935$。
-
-投影半径约为：
+假设像素为正方形，取四舍五入后的近似值 $f_x \approx f_y \approx 935$，则投影半径约为：
 
 $$
-r_x\approx r_y\approx\frac{935\times1}{10}=93.5
+r_x \approx r_y \approx \frac{935 \times 1}{10} = 93.5
 $$
 
-Footprint 为：
+对应的 Footprint 为：
 
 $$
-F\approx\pi\times93.5^2
-\approx 27470
+F \approx \pi \times 93.5^2 \approx 27465
 $$
 
-即这个 Cluster Group 大约覆盖 2.75 万个像素。
+（注：若保留未四舍五入的精确焦距 $f_y = 540\sqrt{3} \approx 935.31$，则 $F \approx \pi \times 93.531^2 \approx 27483$；两者均约为 $2.75$ 万个像素。）
 
-如果距离变为 20 米：$F\approx\frac{27470}{4}\approx 6868$
+如果距离变为 20 米：$F \approx \frac{27465}{4} \approx 6866$
 
-如果距离变为 40 米：$F\approx\frac{27470}{16}\approx 1717$
+如果距离变为 40 米：$F \approx \frac{27465}{16} \approx 1717$
 
 可以看到，距离扩大四倍后，覆盖面积约缩小为原来的十六分之一。
 
 ### 实际 LOD 决策示例
 
-假设在我的 3DGS 插件中设置 $\tau=2048$。
+假设在我的 3DGS 插件中设置 $\tau = 2048$。
 
 同一个树木 Cluster Group：
 
-| 距离 | Footprint | 决策                   |
-| ---: | --------: | ---------------------- |
-| 10 m |     27470 | 当前层太粗，继续细分   |
-| 20 m |      6868 | 当前层太粗，继续细分   |
-| 40 m |      1717 | 当前层已经足够         |
-| 80 m |       429 | 可以考虑使用更粗的父层 |
+| 距离 | Footprint | 决策 |
+| ---: | --------: | --- |
+| 10 m | 27465 | 当前层太粗，继续细分 |
+| 20 m | 6866 | 当前层太粗，继续细分 |
+| 40 m | 1717 | 当前层已经足够 |
+| 80 m | 429 | 可以考虑使用更粗的父层 |
 
 如果当前 Cluster 的 Footprint 为 1717，而父 Cluster 的 Footprint 为 3500：
 
@@ -775,57 +757,8 @@ $$
 - Streaming Page 应按 Footprint、LOD Gap 还是实例请求数量排序？
 - 屏幕外但即将进入视锥体的 Cluster 应如何预取？
 
-## 相关概念
+## 相关概念与延伸导航
 
-### 前置知识
-
-- **透视投影**
-- **View Space**
-- **Screen Space**
-- **Normalized Device Coordinates**
-- **相机焦距与 FOV**
-- **包围球**
-- **3D Gaussian Splatting**
-- **Level of Detail**
-
-### 组成部分
-
-- **Cluster Bounds**
-- **Projected Radius**
-- **Pixel Focal Length**
-- **Footprint Tolerance**
-- **Parent-Child Cluster**
-- **Cluster Cut**
-- **LOD Selection**
-
-### 相似概念
-
-- **Screen-Space Radius**
-- **Screen-Space Error**
-- **Projected Area**
-- **Solid Angle**
-- **距离 LOD**
-- **Geometric Error**
-- **Mip Level Selection**
-
-### 后续知识
-
-- **GPU Cluster Selection**
-- **Virtualized 3D Gaussian**
-- **Gaussian Page Streaming**
-- **Residency-Aware Traversal**
-- **LOD Hysteresis**
-- **LOD Popping**
-- **Page Request Priority**
-- **GPU Driven Rendering**
-- **Nanite Cluster Cut**
-- **Out-of-Core Rendering**
-
-## 所属主题地图
-
-- **3D Gaussian Splatting MOC**
-- **实时渲染 MOC**
-- **Level of Detail MOC**
-- **GPU Driven Rendering MOC**
-- **Virtualized Geometry MOC**
-- **UE 3DGS 插件开发 MOC**
+- **书内 3DGS 专题**：@ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians") · @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster") · @ref(ch-rk-gaussian-pbr, text="Gaussian PBR") · @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians")
+- **投影与相机基础**：@ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(games101-cameras-lenses-light-fields::sec-texel-post, text="GAMES101：相机、透镜与光场") · @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线")
+- **参考文献**：[@kerbl2023gaussians] · [@karis2021nanite] · [@kerbl2024hierarchical] · [@yu2024mipsplatting]

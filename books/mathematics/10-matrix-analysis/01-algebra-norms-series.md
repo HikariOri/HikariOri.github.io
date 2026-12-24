@@ -86,7 +86,7 @@ $$
   \ker\left(\mathbf{A}^{\mathrm{H}}\right)^{\perp} = \im\left(\mathbf{A}\right).
 $$ {numbered=false}
 
-从映射角度看，$\mathbf{A}$ 将 $\im\left(\mathbf{A}^{\mathrm{H}}\right)$ 线性同构地映至 $\im\left(\mathbf{A}\right)$，将 $\ker\left(\mathbf{A}\right)$ 整个压缩为零向量，而 $\ker\left(\mathbf{A}^{\mathrm{H}}\right)$ 恰为值域的正交补。这一几何分解是广义逆、最小二乘与奇异值分解的基石。
+从映射角度看，$\mathbf{A}$ 将 $\im\left(\mathbf{A}^{\mathrm{H}}\right)$ 线性同构地映至 $\im\left(\mathbf{A}\right)$，将 $\ker\left(\mathbf{A}\right)$ 整个压缩为零向量，而 $\ker\left(\mathbf{A}^{\mathrm{H}}\right)$ 恰为值域的正交补（实空间形式见线性代数基本定理 @ref(thm-la-four-subspaces)）。这一几何分解是广义逆、最小二乘与奇异值分解的基石。
 
 矩阵分析按保持的不变量不同，区分四类核心变换，汇总于@ref(tab-ma-equiv-transforms)。区分相似与合同尤为关键：相似变换刻画同一线性算子在不同基底下的矩阵表示，保持全部谱结构与若尔当块结构；合同变换则刻画同一二次型在不同坐标下的表示，一般不保持具体特征值，但由 Sylvester 惯性定律保持正、负、零特征值的个数；酉相似则同时兼顾二者，且不改变欧氏几何度量与奇异值。
 
@@ -115,7 +115,7 @@ $$ {numbered=false}
 | 托普利兹 / 汉克尔 / 循环矩阵 | Toeplitz / Hankel / Circulant | $a_{ij} = t_{i-j}$ / $a_{ij} = h_{i+j}$ / 各行循环移位 |
 :::
 
-埃尔米特矩阵满足 $\mathbf{A} = \mathbf{A}^{\mathrm{H}}$，是实对称矩阵向复数域的自然推广。对任意向量 $\mathbf{x} \in \CC^n$，由于 $\overline{\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}} = \left(\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}\right)^{\mathrm{H}} = \mathbf{x}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{x} = \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$，其二次型恒为实数；由此可得全部特征值为实数，不同特征值对应的特征向量彼此正交，且存在酉矩阵 $\mathbf{U}$ 与实对角矩阵 $\boldsymbol{\Lambda}$ 使得 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$。在量子力学中，物理可观测量正由埃尔米特算子表示，确保测量期望与本征能级均为实数。
+埃尔米特矩阵满足 $\mathbf{A} = \mathbf{A}^{\mathrm{H}}$，是实对称矩阵向复数域的自然推广（实对称谱定理见 @ref(thm-la-spectral)）。对任意向量 $\mathbf{x} \in \CC^n$，由于 $\overline{\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}} = \left(\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}\right)^{\mathrm{H}} = \mathbf{x}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{x} = \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$，其二次型恒为实数；由此可得全部特征值为实数，不同特征值对应的特征向量彼此正交，且存在酉矩阵 $\mathbf{U}$ 与实对角矩阵 $\boldsymbol{\Lambda}$ 使得 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$。在量子力学中，物理可观测量正由埃尔米特算子表示，确保测量期望与本征能级均为实数。
 
 正交矩阵满足 $\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{Q}\mathbf{Q}^{\mathsf{T}} = \mathbf{I}$，酉矩阵满足 $\mathbf{U}^{\mathrm{H}}\mathbf{U} = \mathbf{U}\mathbf{U}^{\mathrm{H}} = \mathbf{I}$，因而 $\mathbf{U}^{-1} = \mathbf{U}^{\mathrm{H}}$。酉变换严格保持欧氏内积、向量长度与夹角：
 
@@ -199,7 +199,7 @@ $$ {#eq-ma-submult}
 需要注意，并非所有把矩阵视作长向量定义的范数都满足次乘性。例如逐元素最大绝对值范数 $\left\lVert \mathbf{A} \right\rVert_{\max} \coloneqq \max_{i,j}\left\lvert a_{ij} \right\rvert$ 便不满足次乘性：取全 $1$ 的二阶矩阵 $\mathbf{J}$，有 $\left\lVert \mathbf{J} \right\rVert_{\max} = 1$，但 $\left\lVert \mathbf{J}^2 \right\rVert_{\max} = 2 > 1 \cdot 1$。与之相对，由向量范数诱导出的算子范数自动满足次乘性。
 
 ::: definition {#def-ma-induced-norm title="诱导矩阵范数（算子范数）"}
-给定 $\CC^n$ 与 $\CC^m$ 上的向量 $p$-范数 $\left\lVert \cdot \right\rVert_p$（$1 \leq p \leq \infty$），矩阵 $\mathbf{A} \in \CC^{m \times n}$ 的诱导矩阵范数（Induced Matrix Norm）定义为
+给定 $\CC^n$ 与 $\CC^m$ 上的向量 $p$-范数 $\left\lVert \cdot \right\rVert_p$（$1 \leq p \leq \infty$，参见 @ref(def-la-vec-norm) 与 @ref(sec-la-norms-cond)），矩阵 $\mathbf{A} \in \CC^{m \times n}$ 的诱导矩阵范数（Induced Matrix Norm）定义为
 
 $$
 \left\lVert \mathbf{A} \right\rVert_p \coloneqq \sup_{\mathbf{x} \neq \mathbf{0}} \frac{\left\lVert \mathbf{A}\mathbf{x} \right\rVert_p}{\left\lVert \mathbf{x} \right\rVert_p}

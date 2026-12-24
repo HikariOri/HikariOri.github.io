@@ -5,9 +5,9 @@ title: "矢量代数、场的概念与空间曲线几何"
 
 # 矢量代数、场的概念与空间曲线几何
 
-矢量分析（Vector Analysis），又称向量微积分（Vector Calculus），是研究欧氏空间与光滑流形上的标量场、矢量场、张量场及其微分运算、积分理论与整体拓扑性质的数学分支[@marsden-tromba; @apostol-calculus]。如果说线性代数侧重于向量空间与线性映射的代数结构，微积分侧重于一元与多元函数的分析性质，那么矢量分析则将代数、分析与空间几何有机融合，构成了经典电磁学、流体力学、连续介质力学、热传导、偏微分方程与现代微分几何的共同语言。
+矢量分析（Vector Analysis），又称向量微积分（Vector Calculus），是研究欧氏空间与光滑流形上的标量场、矢量场、张量场及其微分运算、积分理论与整体拓扑性质的数学分支[@marsden-tromba; @apostol-calculus]。如果说线性代数（@ref(part-la)）侧重于向量空间与线性映射的代数结构，微积分（@ref(part-calc)，参见多元与向量微积分 @ref(ch-calc-multi)、@ref(ch-calc-vector)）侧重于一元与多元函数的分析性质，那么矢量分析则将代数、分析与空间几何有机融合，构成了经典电磁学、流体力学、连续介质力学、热传导、偏微分方程与现代微分几何的共同语言。
 
-全部分除特别说明外，均以配备标准欧氏内积与右手定向的三维空间 $\RR^3$ 为基本舞台，并逐步拓展至一般 $n$ 维欧氏空间、正交曲线坐标系、张量分析与外微分形式。我们将标量场与分量记作斜体字母（如 $f, \phi, P, Q, R$），将拉丁矢量、矢量场与矩阵统一记作正体粗体（如 $\mathbf{r}, \mathbf{F}, \mathbf{v}, \mathbf{J}$），将希腊矢量与张量记作粗体（如 $\boldsymbol{\omega}, \boldsymbol{\tau}, \boldsymbol{\sigma}$）。
+全部分除特别说明外，均以配备标准欧氏内积（@ref(def-la-dot)）与右手定向的三维空间 $\RR^3$ 为基本舞台，并逐步拓展至一般 $n$ 维欧氏空间、正交曲线坐标系、张量分析与外微分形式。我们将标量场与分量记作斜体字母（如 $f, \phi, P, Q, R$），将拉丁矢量、矢量场与矩阵统一记作正体粗体（如 $\mathbf{r}, \mathbf{F}, \mathbf{v}, \mathbf{J}$），将希腊矢量与张量记作粗体（如 $\boldsymbol{\omega}, \boldsymbol{\tau}, \boldsymbol{\sigma}$）。
 
 ## 三维矢量代数与并矢运算 {#sec-va-vector-algebra}
 

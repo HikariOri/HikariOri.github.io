@@ -23,7 +23,7 @@ $$ {#eq-ca-contour-integral}
   当 $C$ 为闭曲线时，常记作 $\oint_C f\left(z\right) \dif z$；若无特别说明，简单闭曲线默认取正向（逆时针方向，使曲线所围内部区域始终位于前进方向的左侧）。
 :::
 
-复曲线积分的值与保持定向的参数化选择无关；若将曲线定向反转（记作 $-C$），则积分变号：$\int_{-C} f\left(z\right) \dif z = -\int_C f\left(z\right) \dif z$。将 $f = u + \mathrm{i}v$ 与 $\mathrm{d}z = \mathrm{d}x + \mathrm{i}\,\mathrm{d}y$ 代入定义 @ref(eq-ca-contour-integral)，复积分可分解为两个实平面第二型曲线积分：
+复曲线积分的值与保持定向的参数化选择无关；若将曲线定向反转（记作 $-C$），则积分变号：$\int_{-C} f\left(z\right) \dif z = -\int_C f\left(z\right) \dif z$。将 $f = u + \mathrm{i}v$ 与 $\mathrm{d}z = \mathrm{d}x + \mathrm{i}\,\mathrm{d}y$ 代入定义 @ref(eq-ca-contour-integral)，复积分可分解为两个实平面第二型曲线积分（@ref(def-va-line-vector)）：
 
 $$
 \int_C f\left(z\right) \dif z = \int_C \left(u \dif x - v \dif y\right) + \mathrm{i}\int_C \left(v \dif x + u \dif y\right).
@@ -71,7 +71,7 @@ $$
 $$ {#eq-ca-cauchy-theorem}
 :::
 
-在早期柯西的证明中，若额外假设 $f'$ 连续（从而 $u, v$ 具有连续一阶偏导数），则对@ref(eq-ca-contour-real-imag)应用格林公式并代入 C–R 方程 @ref(eq-ca-cr)，立得
+在早期柯西的证明中，若额外假设 $f'$ 连续（从而 $u, v$ 具有连续一阶偏导数），则对@ref(eq-ca-contour-real-imag)应用格林公式（@ref(thm-va-green)）并代入 C–R 方程 @ref(eq-ca-cr)，立得
 
 $$
 \oint_C f\left(z\right) \dif z = \iint_{\Omega} \left(-v_x - u_y\right) \dif x \dif y + \mathrm{i}\iint_{\Omega} \left(u_x - v_y\right) \dif x \dif y = 0.

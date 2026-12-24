@@ -42,9 +42,9 @@ $$ {#eq-va-curv-div}
 $$
 \nabla \times \mathbf{A}  = \frac{1}{h_1 h_2 h_3}
         \begin{vmatrix}
-          h_1\mathbf{e}_1   h_2\mathbf{e}_2   h_3\mathbf{e}_3 \\
-          \partial_{q_1}   \partial_{q_2}   \partial_{q_3} \\
-          h_1 A_1   h_2 A_2   h_3 A_3
+          h_1\mathbf{e}_1 & h_2\mathbf{e}_2 & h_3\mathbf{e}_3 \\
+          \partial_{q_1} & \partial_{q_2} & \partial_{q_3} \\
+          h_1 A_1 & h_2 A_2 & h_3 A_3
         \end{vmatrix},
 $$ {#eq-va-curv-curl}
 

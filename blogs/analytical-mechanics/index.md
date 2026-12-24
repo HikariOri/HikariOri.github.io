@@ -3,9 +3,13 @@ title: "分析力学基础"
 date: 2025-06-14
 author: "Lemon"
 tags: ["E-L 方程", "分析力学", "朗道"]
+draft: true
 ---
 
 # 分析力学基础
+
+> [!NOTE]
+> 本文内容已整合至专题笔记，请移步阅读 @ref(landau-mechanics::ch-landau-mechanics-notes, text="朗道力学第一卷核心笔记")。
 
 ## E-L 方程
 

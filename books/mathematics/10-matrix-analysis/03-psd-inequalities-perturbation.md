@@ -11,7 +11,7 @@ title: "正定矩阵、矩阵不等式与扰动理论"
 
 ### 二次型、正定性判据与 Gram 矩阵
 
-对于埃尔米特矩阵 $\mathbf{A} \in \CC^{n \times n}$，实值函数 $q\left(\mathbf{x}\right) \coloneqq \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$ 称为埃尔米特二次型（实数情形写作 $q\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} = \sum_{i,j} a_{ij} x_i x_j$）。对于任意一般实方阵 $\mathbf{B}$，总可唯一拆分为对称部分与反对称部分之和 $\mathbf{B} = \frac{1}{2}\left(\mathbf{B} + \mathbf{B}^{\mathsf{T}}\right) + \frac{1}{2}\left(\mathbf{B} - \mathbf{B}^{\mathsf{T}}\right)$；由于反对称部分恒满足 $\mathbf{x}^{\mathsf{T}}\mathbf{K}\mathbf{x} = 0$，故实二次型完全由对称部分决定。依据二次型的符号特征，埃尔米特矩阵划分为五类，汇总于@ref(tab-ma-definiteness)。几何上，正定矩阵对应向上严格开口的碗状抛物面，而不定矩阵对应鞍点曲面。
+对于埃尔米特矩阵 $\mathbf{A} \in \CC^{n \times n}$，实值函数 $q\left(\mathbf{x}\right) \coloneqq \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$ 称为埃尔米特二次型（实数情形写作 $q\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} = \sum_{i,j} a_{ij} x_i x_j$，实对称二次型定性基础见 @ref(sec-la-quadratic) 与 @ref(def-la-definiteness)）。对于任意一般实方阵 $\mathbf{B}$，总可唯一拆分为对称部分与反对称部分之和 $\mathbf{B} = \frac{1}{2}\left(\mathbf{B} + \mathbf{B}^{\mathsf{T}}\right) + \frac{1}{2}\left(\mathbf{B} - \mathbf{B}^{\mathsf{T}}\right)$；由于反对称部分恒满足 $\mathbf{x}^{\mathsf{T}}\mathbf{K}\mathbf{x} = 0$，故实二次型完全由对称部分决定。依据二次型的符号特征，埃尔米特矩阵划分为五类，汇总于@ref(tab-ma-definiteness)。几何上，正定矩阵对应向上严格开口的碗状抛物面，而不定矩阵对应鞍点曲面。
 
 ::: table {#tab-ma-definiteness caption="埃尔米特矩阵的正定性分类与谱刻画"}
 | **类型** | **二次型定义** | **特征值条件** |
@@ -28,9 +28,9 @@ title: "正定矩阵、矩阵不等式与扰动理论"
 
 1. $\mathbf{A}$ 正定，即对任意非零向量 $\mathbf{x} \in \CC^n$ 有 $\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} > 0$；
 2. $\mathbf{A}$ 的所有特征值均严格大于零，等价地 $\lambda_{\min}\left(\mathbf{A}\right) > 0$；
-3. Sylvester 判据：$\mathbf{A}$ 的所有 $n$ 个顺序主子式（Leading Principal Minors）$\Delta_1, \Delta_2, \dots, \Delta_n$ 均严格大于零；
+3. Sylvester 判据（实对称情形见 @ref(thm-la-sylvester)）：$\mathbf{A}$ 的所有 $n$ 个顺序主子式（Leading Principal Minors）$\Delta_1, \Delta_2, \dots, \Delta_n$ 均严格大于零；
 4. 存在可逆矩阵 $\mathbf{B} \in \CC^{n \times n}$ 使得 $\mathbf{A} = \mathbf{B}^{\mathrm{H}}\mathbf{B}$；
-5. $\mathbf{A}$ 存在唯一的对角元严格为正的下三角 Cholesky 分解 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathrm{H}}$。
+5. $\mathbf{A}$ 存在唯一的对角元严格为正的下三角 Cholesky 分解（@ref(thm-la-cholesky)）$\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathrm{H}}$。
 :::
 
 ::: remark

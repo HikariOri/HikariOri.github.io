@@ -17,7 +17,7 @@
 - [PBR-White-Paper](https://github.com/QianMo/PBR-White-Paper)
 
 <details>
-<summary>RealTime Rendering 4th</summary>
+<summary>Real-Time Rendering 4th</summary>
 
 - [Real-Time Rendering Resources](https://www.realtimerendering.com/)
 - [Real-Time-Rendering-4th-CN](https://github.com/Morakito/Real-Time-Rendering-4th-CN)
@@ -51,7 +51,7 @@
 <details>
 <summary>想看 / 看过</summary>
 
-- [[CEDEC2016] Unreal Engine 4 のレンダリングフロー総おさらい](https://www.youtube.com/watch?v=w1TjKgAX1ks)
+- [[CEDEC 2016] Unreal Engine 4 のレンダリングフロー総おさらい](https://www.youtube.com/watch?v=w1TjKgAX1ks)
 
 </details>
 
@@ -83,7 +83,7 @@
 
 ## GPU 知识
 
-- [深入GPU硬件架构及运行机制](https://zhuanlan.zhihu.com/p/545056819)
+- [深入 GPU 硬件架构及运行机制](https://zhuanlan.zhihu.com/p/545056819)
 
 ## 数学参考
 

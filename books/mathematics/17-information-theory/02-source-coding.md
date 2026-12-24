@@ -11,7 +11,7 @@ title: "渐近均分性与无损信源编码"
 
 ### 渐近均分性定理
 
-大数定律指出，独立同分布随机变量的样本均值依概率（及几乎必然）收敛于其数学期望[@durrett-probability]。将其应用于随机自信息量 $-\log_2 p\left(X_i\right)$，便立即得到信息论中最具洞察力的渐近定律——渐近均分性（Asymptotic Equipartition Property, AEP）。
+大数定律（@ref(thm-prob-lln)、@ref(thm-prob-slln)）指出，独立同分布随机变量（@ref(def-prob-iid)）的样本均值依概率（及几乎必然）收敛于其数学期望[@durrett-probability]。将其应用于随机自信息量 $-\log_2 p\left(X_i\right)$，便立即得到信息论中最具洞察力的渐近定律——渐近均分性（Asymptotic Equipartition Property, AEP）。
 
 ::: theorem {#thm-it-aep title="渐近均分性（AEP）"}
 设离散随机变量序列 $X_1, X_2, \dots, X_n \iid p\left(x\right)$，记联合概率 $p\left(X_1, \dots, X_n\right) = \prod_{i=1}^n p\left(X_i\right)$。若 $H\left(X\right) < +\infty$，则随着块长 $n \to \infty$，有
@@ -30,7 +30,7 @@ $$
 -\frac{1}{n}\log_2 p\left(X_1, \dots, X_n\right) = -\frac{1}{n}\sum_{i=1}^n \log_2 p\left(X_i\right) = \frac{1}{n}\sum_{i=1}^n Z_i.
 $$ {numbered=false}
 
-  直接应用柯尔莫哥洛夫强大数定律，即得上式几乎必然（进而依概率）收敛于 $H\left(X\right)$。
+  直接应用柯尔莫哥洛夫强大数定律（@ref(thm-prob-slln)），即得上式几乎必然（进而依概率）收敛于 $H\left(X\right)$。
 :::
 
 ### 典型集及其概率几何特征

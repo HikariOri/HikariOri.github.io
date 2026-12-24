@@ -94,7 +94,7 @@ $$ {numbered=false}
 许多有限博弈（如硬币匹配、石头剪刀布）不存在纯策略纳什均衡。通过允许参与者在纯策略集上独立随机化，可将策略空间扩充为紧凸的概率单纯形。
 
 ::: definition {#def-gt-mixed title="混合策略与混合策略纳什均衡"}
-对有限纯策略集 $S_i = \{s_{i1}, \dots, s_{im_i}\}$，参与者 $i$ 的混合策略是其上的概率分布 $\sigma_i \in \Delta(S_i) \coloneqq \left\{\mathbf{p} \in \mathbb{R}_{\geq 0}^{m_i} \mid \sum_{k=1}^{m_i} p_k = 1\right\}$。当各参与者独立采用混合策略组合 $\sigma = (\sigma_1, \dots, \sigma_n)$ 时，参与者 $i$ 的期望收益为
+对有限纯策略集 $S_i = \{s_{i1}, \dots, s_{im_i}\}$，参与者 $i$ 的混合策略是其上的概率分布 $\sigma_i \in \Delta(S_i) \coloneqq \left\{\mathbf{p} \in \mathbb{R}_{\geq 0}^{m_i} \mid \sum_{k=1}^{m_i} p_k = 1\right\}$。当各参与者独立采用混合策略组合 $\sigma = (\sigma_1, \dots, \sigma_n)$ 时，由数学期望定义（@ref(def-prob-expectation)），参与者 $i$ 的期望收益为
 
 $$
 U_i(\sigma) \coloneqq \sum_{s \in S} u_i(s) \prod_{j=1}^{n} \sigma_j(s_j).
@@ -134,7 +134,7 @@ $$ {#eq-gt-expected-payoff}
 
 若对所有策略组合 $s \in S$ 均有 $\sum_{i=1}^{n} u_i(s) = 0$，则称该博弈为零和博弈（Zero-sum Game）；若总和恒为常数 $C$，则称为常和博弈，通过平移收益函数可转化为策略等价的零和博弈。在有限双人零和博弈中，$u_2 = -u_1$，只需用单一矩阵 $\mathbf{A} \in \mathbb{R}^{m\times n}$ 描述：参与者 $1$ 试图最大化 $\mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$，参与者 $2$ 试图最小化 $\mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$。
 
-对一般二元函数 $f(x, y)$，弱极小极大不等式恒成立：
+对一般二元函数 $f(x, y)$，弱极小极大不等式恒成立（参见优化理论弱对偶 @ref(thm-opt-weak-duality)）：
 
 $$
 \max_{x} \min_{y} f(x, y) \leq \min_{y} \max_{x} f(x, y).
@@ -154,7 +154,7 @@ $$ {#eq-gt-minimax}
 :::
 
 ::: proof
-对固定 $\mathbf{p} \in \Delta_m$，线性函数 $\mathbf{q} \mapsto \mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$ 在单纯形 $\Delta_n$ 上的最小值必在顶点处取得，即 $\min_{\mathbf{q}\in\Delta_n} \mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q} = \min_{1\leq j\leq n} (\mathbf{A}^{\mathsf{T}}\mathbf{p})_j$。因此参与者 $1$ 的极大极小问题等价于线性规划
+对固定 $\mathbf{p} \in \Delta_m$，线性函数 $\mathbf{q} \mapsto \mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$ 在单纯形 $\Delta_n$ 上的最小值必在顶点处取得，即 $\min_{\mathbf{q}\in\Delta_n} \mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q} = \min_{1\leq j\leq n} (\mathbf{A}^{\mathsf{T}}\mathbf{p})_j$。因此参与者 $1$ 的极大极小问题等价于线性规划（@ref(def-opt-lp)）
 
 $$
 \begin{aligned}
@@ -163,7 +163,7 @@ $$
   \end{aligned}
 $$ {#eq-gt-lp-primal}
 
-其线性规划对偶问题恰好是参与者 $2$ 的极小极大问题：
+其拉格朗日对偶问题（@ref(def-opt-dual)）恰好是参与者 $2$ 的极小极大问题：
 
 $$
 \begin{aligned}
@@ -172,7 +172,7 @@ $$
   \end{aligned}
 $$ {#eq-gt-lp-dual}
 
-原问题与对偶问题均可行（例如取均匀分布及足够小/大的 $v, w$）且有界，由线性规划强对偶定理即得最优值相等 $v^* = w^*$，从而@ref(eq-gt-minimax)成立。
+原问题与对偶问题均可行（例如取均匀分布及足够小/大的 $v, w$）且有界，由线性规划强对偶定理（@ref(thm-opt-slater) 的多面体特例）即得最优值相等 $v^* = w^*$，从而@ref(eq-gt-minimax)成立。
 :::
 
 该证明同时给出了多项式时间内精确求解有限双人零和博弈的线性规划算法。当 $v^* > 0$ 时博弈有利于参与者 $1$，$v^* < 0$ 时有利于参与者 $2$，$v^* = 0$ 时为公平博弈。

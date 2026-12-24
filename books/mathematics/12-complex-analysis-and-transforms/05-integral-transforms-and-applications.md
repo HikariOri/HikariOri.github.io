@@ -17,7 +17,7 @@ $$ {#eq-ca-integral-transform-general}
 
 ### 傅里叶级数、正交性与吉布斯现象
 
-设 $f\left(t\right)$ 是周期为 $T > 0$ 的函数，记基频 $f_0 \coloneqq 1 / T$、基角频率 $\omega_0 \coloneqq 2\pi / T$。在经典狄利克雷条件（周期内绝对可积、仅有有限个第一类间断点与有限个极值点）下，函数可展开为三角形式或复指数形式的傅里叶级数（Fourier Series）[@stein-shakarchi-fourier]：
+设 $f\left(t\right)$ 是周期为 $T > 0$ 的函数，记基频 $f_0 \coloneqq 1 / T$、基角频率 $\omega_0 \coloneqq 2\pi / T$。在经典狄利克雷条件（周期内绝对可积、仅有有限个第一类间断点与有限个极值点）下，函数可展开为三角形式或复指数形式的傅里叶级数（参见微积分篇 @ref(def-calc-fourier-series)）[@stein-shakarchi-fourier]：
 
 $$
 f\left(t\right) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \bigl[a_n \cos\left(n\omega_0 t\right) + b_n \sin\left(n\omega_0 t\right)\bigr] = \sum_{n=-\infty}^{\infty} c_n \mathrm{e}^{\mathrm{i}n\omega_0 t},
@@ -35,7 +35,7 @@ $$
 \frac{1}{T}\int_{-T/2}^{T/2} \mathrm{e}^{\mathrm{i}n\omega_0 t}\mathrm{e}^{-\mathrm{i}m\omega_0 t} \dif t = \delta_{nm}.
 $$ {numbered=false}
 
-在狄利克雷条件下，傅里叶级数在 $f$ 的连续点处逐点收敛于 $f\left(t\right)$，而在跳跃间断点处收敛于左右极限的算术平均值 $\frac{1}{2}\bigl[f\left(t^-\right) + f\left(t^+\right)\bigr]$。对于平方可积函数 $f \in L^2\left(-T/2, T/2\right)$，傅里叶级数均方收敛于 $f$，并满足帕塞瓦尔恒等式（Parseval's Identity）：
+在狄利克雷条件下，傅里叶级数在 $f$ 的连续点处逐点收敛于 $f\left(t\right)$，而在跳跃间断点处收敛于左右极限的算术平均值 $\frac{1}{2}\bigl[f\left(t^-\right) + f\left(t^+\right)\bigr]$。对于平方可积函数 $f \in L^2\left(-T/2, T/2\right)$，傅里叶级数均方收敛于 $f$，并满足帕塞瓦尔恒等式（@ref(thm-calc-parseval)）：
 
 $$
 \frac{1}{T}\int_{-T/2}^{T/2} \left\lvert f\left(t\right) \right\rvert^2 \dif t = \sum_{n=-\infty}^{\infty} \left\lvert c_n \right\rvert^2 = \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^{\infty} \left(a_n^2 + b_n^2\right),
@@ -53,7 +53,7 @@ $$ {numbered=false}
 
 ### 傅里叶变换、基本性质与 Plancherel 定理
 
-令周期 $T \to \infty$，离散谱线 $n\omega_0$ 演化为连续角频率变量 $\omega = 2\pi\nu$，傅里叶级数过渡为适用于非周期函数的傅里叶变换。
+令周期 $T \to \infty$，离散谱线 $n\omega_0$ 演化为连续角频率变量 $\omega = 2\pi\nu$，傅里叶级数过渡为适用于非周期函数的傅里叶变换（初等定义亦见 @ref(def-calc-fourier-transform)）。
 
 ::: definition {#def-ca-fourier-transform title="傅里叶变换与逆变换"}
 在角频率约定下，函数 $f \colon \RR \to \CC$ 的傅里叶变换（Fourier Transform）与逆变换（Inverse Fourier Transform）分别定义为

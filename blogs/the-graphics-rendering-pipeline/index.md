@@ -3,9 +3,13 @@ title: "The Graphics Rendering Pipeline"
 date: 2026-05-04
 author: "Lemon"
 description: "图形渲染管线"
+draft: true
 ---
 
 # The Graphics Rendering Pipeline
+
+> [!NOTE]
+> 本文为嵌入组件测试草稿；完整图形渲染管线文章请阅读 @ref(rendering-knowledge::ch-rk-rendering-pipeline, text="细说图形学渲染管线")。
 
 测试文字
 

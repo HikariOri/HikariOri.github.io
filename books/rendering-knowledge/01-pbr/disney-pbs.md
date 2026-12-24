@@ -8,13 +8,13 @@ tags: ["siggraph-2012"]
 
 ## 一句话总结
 
-Brent Burley 这篇 SIGGRAPH 2012 课程讲义总结了 Disney 如何从 MERL 100 实测 BRDF 中提炼出一套“principled”材质模型：不用追求严格物理参数，而是用少量 0–1 的直觉参数、GTR/GGX specular、经验 diffuse retroreflection、sheen、clearcoat 和材质 layer，得到既稳定、可插值、可艺术指导，又能用于《Wreck-It Ralph》生产的统一 BRDF。
+Brent Burley 这篇 SIGGRAPH 2012 课程讲义 [@burley2012physically] 总结了 Disney 如何从 MERL 100 实测 BRDF [@matusik2003data] 中提炼出一套「principled」材质模型：不用追求严格物理参数，而是用少量 0–1 的直觉参数、GTR/GGX specular、经验 diffuse retroreflection、sheen、clearcoat 和材质 layer，得到既稳定、可插值、可艺术指导，又能用于《Wreck-It Ralph》生产的统一 BRDF。
 
 ## 为什么阅读
 
-- UE4 的 `BaseColor / Metallic / Roughness` 工作流明显受 Disney principled BRDF 启发，读它能理解现代 PBR 材质参数背后的源头。
+- UE4 的 `BaseColor / Metallic / Roughness` 工作流明显受 Disney principled BRDF 启发 [@karis2013real]，读它能理解现代 PBR 材质参数背后的源头。
 - 这篇文章不是只给公式，而是从实测 BRDF、工具、艺术家控制和生产经验出发，解释为什么要这样设计材质模型。
-- 我希望把 Disney BRDF 与 @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") 对照起来，看离线动画电影和实时引擎分别做了哪些取舍。
+- 我希望把 Disney BRDF 与 @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") 及 @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") 对照起来，看离线动画电影和实时引擎分别做了哪些取舍。
 
 ## 文章要解决的问题
 
@@ -54,13 +54,13 @@ Disney 在《Tangled》中已经成功使用了物理化的头发 shading，但�
 1. 先说明为什么 Disney 需要统一的物理化材质模型。
 2. 用 microfacet 框架描述 BRDF，并介绍 MERL 100 与 Disney BRDF Explorer。
 3. 从 MERL 数据中观察 diffuse、specular D/F/G、fabric、iridescence 和数据异常。
-4. 提出 Disney “principled” BRDF 的设计原则、参数和模型细节。
+4. 提出 Disney 「principled」 BRDF 的设计原则、参数和模型细节。
 5. 说明材质 layering 与 parameter blending 如何用于《Wreck-It Ralph》生产。
 6. 在附录中给出 BRDF 模型历史、GTR 分布推导和 v3 addenda。
 
 ## 核心观点
 
-1. “Physically based” 不等于“只暴露物理参数”；生产系统更需要少量、直觉、稳定的 principled 参数。
+1. 「Physically based」 不等于「只暴露物理参数」；生产系统更需要少量、直觉、稳定的 principled 参数。
 2. 实测 BRDF 显示真实材质的 diffuse 和 specular 都比传统模型复杂，尤其是 diffuse retroreflection 和 specular long tail。
 3. 粗糙度是连接 diffuse、specular、layer blending 和艺术控制的关键参数，应使用感知更线性的映射。
 4. 材质模型必须可插值，否则材质 mask、mipmap、layer blending 都会产生不稳定或不 plausible 的中间结果。
@@ -95,7 +95,7 @@ flowchart TD
 1. 将各种 BRDF 放在 microfacet 框架下理解。
 2. 用 image slice、polar plot、albedo plot 等方式观察 MERL 数据。
 3. 归纳真实材质中的 diffuse retroreflection、specular long tail、grazing Fresnel、fabric sheen 等特征。
-4. 基于“principled”原则设计参数，而不是直接暴露严格物理量。
+4. 基于「principled」原则设计参数，而不是直接暴露严格物理量。
 5. 为 diffuse、specular、clearcoat、sheen、anisotropy 等部分分别选择模型。
 6. 让所有参数可以 spatially varying，并支持材质 layer mask 插值。
 7. 在 Wreck-It Ralph 的 look development 和 lighting 中验证生产价值。
@@ -109,7 +109,7 @@ flowchart TD
 
 ## 关键内容
 
-### 1. Disney 选择的是“principled”，不是“strictly physical”
+### 1. Disney 选择的是「principled」，不是「strictly physical」
 
 **作者的观点：**
 
@@ -123,7 +123,7 @@ flowchart TD
 
 **我的理解：**
 
-这正是 Disney BRDF 后来影响巨大的原因。它不是一个“最会拟合 MERL 数据”的模型，而是一个“艺术家可以每天使用”的材质语言。
+这正是 Disney BRDF 后来影响巨大的原因。它不是一个「最会拟合 MERL 数据」的模型，而是一个「艺术家可以每天使用」的材质语言。
 
 严格物理模型可能会暴露 IOR、absorption coefficient、mean free path 等参数，但对普通材质创作来说，这些参数太间接。Principled BRDF 把它们压缩成 baseColor、metallic、roughness、clearcoat 等更接近创作意图的控制。
 
@@ -142,7 +142,7 @@ MERL 数据中很少有材料表现为纯 Lambertian diffuse。很多材料在 g
 
 **我的理解：**
 
-这解释了 Disney diffuse 模型为什么不是简单 Lambert。真实 diffuse 并不是“常数反照率”，它会受表面粗糙结构、Fresnel refraction、次表面散射等影响。
+这解释了 Disney diffuse 模型为什么不是简单 Lambert。真实 diffuse 并不是「常数反照率」，它会受表面粗糙结构、Fresnel refraction、次表面散射等影响。
 
 不过 Disney 没有引入复杂的 full subsurface model，而是用一个 roughness 驱动的经验项去近似这种变化。这个取舍很典型：观察来自实测数据，最终模型服务于生产控制。
 
@@ -191,7 +191,7 @@ $$
 
 **我的理解：**
 
-这是现代 PBR 中非常重要的“小公式”。它不是单纯数学方便，而是为了让 UI slider、材质插值、mask 过滤和 layer blending 更稳定。
+这是现代 PBR 中非常重要的「小公式」。它不是单纯数学方便，而是为了让 UI slider、材质插值、mask 过滤和 layer blending 更稳定。
 
 也就是说，roughness 的语义首先是艺术控制，其次才被映射进微表面模型。
 
@@ -221,7 +221,7 @@ $$
 
 这个参数集比 UE4 的基础材质更丰富：Disney 保留了 `specularTint`、`anisotropic`、`sheen`、`clearcoat` 等创作控制，而 UE4 为了实时 deferred 和 G-Buffer 成本做了更多删减。
 
-这也说明“principled”不是“参数越少越好”，而是在每个参数都有明确生产价值时才加入。
+这也说明「principled」不是「参数越少越好」，而是在每个参数都有明确生产价值时才加入。
 
 **出处：** 第 12–13 页 / Section 5.2
 
@@ -239,7 +239,7 @@ $$
 
 **我的理解：**
 
-Sheen 不是“又一个普通高光”，而是专门补 cloth/fiber 在轮廓处的柔亮反射。它解释了为什么布料材质不能只靠 diffuse + GGX specular 得到自然效果。
+Sheen 不是「又一个普通高光」，而是专门补 cloth/fiber 在轮廓处的柔亮反射。它解释了为什么布料材质不能只靠 diffuse + GGX specular 得到自然效果。
 
 **出处：** 第 10–11 页 / Section 4.5；第 26 页 / Addenda / Sheen details
 
@@ -253,7 +253,7 @@ Clearcoat 表示覆盖在基础材质上的薄涂层，例如 polyurethane。它
 
 **我的理解：**
 
-这是一个很实用的 production lobe。很多真实材质不是单层表面，而是“底材 + 清漆/涂层”。如果只用一个 roughness 和一个 specular lobe，很难同时表现底材的粗糙反射和涂层的清晰反射。
+这是一个很实用的 production lobe。很多真实材质不是单层表面，而是「底材 + 清漆/涂层」。如果只用一个 roughness 和一个 specular lobe，很难同时表现底材的粗糙反射和涂层的清晰反射。
 
 **出处：** 第 15–16 页 / Section 5.4、5.6；第 26–27 页 / Addenda / Specular G revisited
 
@@ -267,7 +267,7 @@ Disney 决定所有参数都需要 spatially varying，因为艺术家需要用 
 
 **我的理解：**
 
-这点和 UE4 文章里的“Perceptually Linear”高度一致。PBR 材质模型不是孤立 shader，而是要服务于贴图、mipmap、mask、材质函数和材质库。
+这点和 UE4 文章里的「Perceptually Linear」高度一致。PBR 材质模型不是孤立 shader，而是要服务于贴图、mipmap、mask、材质函数和材质库。
 
 如果参数混合不稳定，材质 layering 就会变成灾难：中间区域可能能量爆炸、变灰、变黑或出现不符合材质语义的状态。
 
@@ -295,96 +295,94 @@ Lighting 侧也需要 area lights 和 IBL。作者强调，如果用 point light
 
 **出处：** 第 17–19 页 / Section 6.1、6.2
 
-## 关键公式／模型
+## 关键公式／模型 {#sec-rk-disney-formulas}
 
 ### Microfacet BRDF
 
+[@cook1982reflectance; @walter2007microfacet]（组件拆解见 @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项")）：
+
 $$
-f(l,v) =
-diffuse +
-\frac{D(\theta_h)F(\theta_d)G(\theta_l,\theta_v)}
-{4\cos\theta_l\cos\theta_v}
-$$
+f\left(\mathbf{l}, \mathbf{v}\right) = f_d + \frac{D\left(\theta_h\right) F\left(\theta_d\right) G\left(\theta_l, \theta_v\right)}{4 \cos\theta_l \cos\theta_v}
+$$ {#eq-rk-disney-microfacet}
 
 ### Disney Diffuse
 
-$$
-f_d =
-\frac{baseColor}{\pi}
-\left(1+(F_{D90}-1)(1-\cos\theta_l)^5\right)
-\left(1+(F_{D90}-1)(1-\cos\theta_v)^5\right)
-$$
+[@burley2012physically]：
 
 $$
-F_{D90}=0.5+2\,roughness\,\cos^2\theta_d
+f_d = \frac{\mathrm{baseColor}}{\pi} \left[ 1 + \left(F_{D90} - 1\right)\left(1 - \cos\theta_l\right)^5 \right] \left[ 1 + \left(F_{D90} - 1\right)\left(1 - \cos\theta_v\right)^5 \right]
+$$ {#eq-rk-disney-diffuse}
+
+$$
+F_{D90} = 0.5 + 2 \, \mathrm{roughness} \, \cos^2\theta_d
 $$
 
 ### GTR Distribution
 
-$$
-D_{GTR}(\theta_h)=
-\frac{c}
-{(\alpha^2\cos^2\theta_h+\sin^2\theta_h)^\gamma}
-$$
-
-更完整的归一化形式为：
+[@burley2012physically]（NDF 对比见 @ref(ch-rk-pbr-ndf, text="PBR 法线分布函数 NDF")）：
 
 $$
-D_{GTR}(\theta_h)=
-\frac{(\gamma-1)(\alpha^2-1)}
-{\pi(1-(\alpha^2)^{1-\gamma})(1+(\alpha^2-1)\cos^2\theta_h)^\gamma}
+D_{\mathrm{GTR}}\left(\theta_h\right) = \frac{c}{\left(\alpha^2 \cos^2\theta_h + \sin^2\theta_h\right)^\gamma}
 $$
+
+当 $\gamma \neq 1$ 且 $\alpha \neq 1$ 时，其归一化形式为：
+
+$$
+D_{\mathrm{GTR}}\left(\theta_h\right) = \frac{\left(\gamma - 1\right)\left(\alpha^2 - 1\right)}{\pi \left(1 - \left(\alpha^2\right)^{1 - \gamma}\right) \left(1 + \left(\alpha^2 - 1\right)\cos^2\theta_h\right)^\gamma}
+$$ {#eq-rk-disney-gtr}
+
+当 $\gamma = 1$（即 Clearcoat 使用的 GTR1 / Berry 分布，且 $\alpha \neq 1$）时，上式取 $\gamma \to 1$ 的极限得到：
+
+$$
+D_{\mathrm{GTR1}}\left(\theta_h\right) = \frac{\alpha^2 - 1}{\pi \ln\left(\alpha^2\right) \left(1 + \left(\alpha^2 - 1\right)\cos^2\theta_h\right)}
+$$ {#eq-rk-disney-gtr1}
+
+此外，当 $\alpha = 1$（完全均匀粗糙极限）时，对任意 $\gamma$ 均有 $D_{\mathrm{GTR}}\left(\theta_h\right) = \frac{1}{\pi}$。
 
 ### GTR2 / GGX
 
+取 $\gamma = 2$ 即退化为 Trowbridge-Reitz / GGX [@trowbridge1975average; @walter2007microfacet]：
+
 $$
-D_{GTR2}(\theta_h)=
-\frac{\alpha^2}
-{\pi(1+(\alpha^2-1)\cos^2\theta_h)^2}
-$$
+D_{\mathrm{GTR2}}\left(\theta_h\right) = \frac{\alpha^2}{\pi \left(1 + \left(\alpha^2 - 1\right)\cos^2\theta_h\right)^2}
+$$ {#eq-rk-disney-gtr2}
 
 ### Roughness Mapping
 
 $$
-\alpha = roughness^2
+\alpha = \mathrm{roughness}^2
 $$
 
 ### Schlick Fresnel
 
+[@schlick1994inexpensive]（光学推导见 @ref(ch-rk-pbr-optics-fresnel, text="PBR 光学与 Fresnel")）：
+
 $$
-F_{Schlick}
-=
-F_0+(1-F_0)(1-\cos\theta_d)^5
+F_{\mathrm{Schlick}} = F_0 + \left(1 - F_0\right)\left(1 - \cos\theta_d\right)^5
 $$
 
 ### Primary Specular G 的原始 remap
 
 $$
-\alpha_g =
-\left(0.5+\frac{roughness}{2}\right)^2
+\alpha_g = \left(0.5 + \frac{\mathrm{roughness}}{2}\right)^2
 $$
 
-注意：v3 addenda 中作者说明，基于 Heitz 后来的分析，他们已经去掉 primary specular 的这个 ad-hoc Smith G remap，改用更正确的 Smith shadowing。Clearcoat 仍使用特殊的 GTR1 lobe 和 ad-hoc G factor。
+注意：v3 addenda 中作者说明，基于 Heitz 后来的分析 [@heitz2014understanding]，他们已经去掉 primary specular 的这个 ad-hoc Smith G remap，改用更正确的 Smith shadowing（详见 @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G")）。Clearcoat 仍使用特殊的 GTR1 lobe 和 ad-hoc G factor。
 
 ### Anisotropic 参数化
 
 $$
-aspect=\sqrt{1-0.9\,anisotropic}
+\mathrm{aspect} = \sqrt{1 - 0.9 \, \mathrm{anisotropic}}
 $$
 
 $$
-\alpha_x=\frac{roughness^2}{aspect}
-$$
-
-$$
-\alpha_y=roughness^2\,aspect
+\alpha_x = \frac{\mathrm{roughness}^2}{\mathrm{aspect}}, \qquad \alpha_y = \mathrm{roughness}^2 \, \mathrm{aspect}
 $$
 
 ### Sheen
 
 $$
-f_{sheen}\propto
-sheen\,(1-\cos\theta_d)^5
+f_{\mathrm{sheen}} \propto \mathrm{sheen} \, \left(1 - \cos\theta_d\right)^5
 $$
 
 符号含义：
@@ -497,7 +495,7 @@ function EvaluateDisneyBRDF(params, n, l, v):
 
 ### 我的判断
 
-- 这篇文章是现代 PBR 材质工作流的源头之一，比单纯 BRDF 公式更重要的是“参数设计哲学”。
+- 这篇文章是现代 PBR 材质工作流的源头之一，比单纯 BRDF 公式更重要的是「参数设计哲学」。
 - Disney 方案比 UE4 基础材质更接近离线生产需求，保留更多 lobes；UE4 则把它进一步压缩成实时引擎可承受的形式。
 - 对 UE 插件或自研渲染器而言，最值得复用的是：参数可插值、roughness 感知映射、clearcoat/sheen 作为可选 lobe、材质库 layer workflow。
 
@@ -545,7 +543,7 @@ function EvaluateDisneyBRDF(params, n, l, v):
 
 ### 新学到的内容
 
-- Disney BRDF 的设计不是从“物理参数完整性”出发，而是从“可艺术指导且 robust”的原则出发。
+- Disney BRDF 的设计不是从「物理参数完整性」出发，而是从「可艺术指导且 robust」的原则出发。
 - MERL 数据显示 diffuse 也有明显方向性，尤其是 roughness 相关的 grazing retroreflection。
 - GTR 可以看作对 GGX/Trowbridge-Reitz 的推广，clearcoat 使用 GTR1 是为了更宽的尾部。
 - 材质模型能否被 mask/filter/layer 稳定插值，是生产可用性的核心标准。
@@ -553,7 +551,7 @@ function EvaluateDisneyBRDF(params, n, l, v):
 
 ### 这篇文章改变了我哪些认识
 
-- “Principled” 的重点不是把所有物理现象做完，而是把足够多的真实现象封装成少量稳定参数。
+- 「Principled」 的重点不是把所有物理现象做完，而是把足够多的真实现象封装成少量稳定参数。
 - BaseColor/Metallic/Roughness 的流行不是偶然，而是来自 measured material、artist control 和 layer workflow 的共同约束。
 - Clearcoat 和 Sheen 不是高级装饰参数，而是对真实材质中常见额外 lobe 的结构化表达。
 - 真正可用的 PBR 系统要同时解决：BRDF、参数 UI、材质库、lookdev 工具、IBL proofing、lighting workflow。
@@ -600,41 +598,23 @@ function EvaluateDisneyBRDF(params, n, l, v):
 
 ## 产生或更新的概念笔记
 
-- **Disney Principled BRDF**
 - @ref(ch-rk-pbr-overview, text="Physically Based Rendering")
-- **Microfacet BRDF**
-- **MERL 100**
-- **BRDF Explorer**
-- **GTR**
-- **GGX**
-- **Disney Diffuse**
-- **Roughness**
-- **Metallic Workflow**
-- **Clearcoat**
-- **Sheen**
-- **Material Layering**
-- **Image-Based Lighting**
-- **Area Light**
-- **Look Development**
+- @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项")
+- @ref(ch-rk-pbr-ndf, text="PBR 法线分布函数 NDF")（含 GGX / GTR 对比）
+- @ref(ch-rk-pbr-optics-fresnel, text="PBR 光学与 Fresnel")
+- @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G")
+- @ref(ch-rk-pbr-map, text="PBR 白皮书知识地图")
 
-## 相关资料
+## 相关资料与延伸阅读
 
-- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")
-- **Cook-Torrance BRDF**
-- **Schlick Fresnel**
-- **Smith Geometry Term**
-- **Trowbridge-Reitz**
-- **Blender Principled BSDF**
-- **glTF Metallic Roughness**
-- **MERL BRDF Database**
-- **Wreck-It Ralph**
+- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") · @ref(notes::ch-notes-ue4-real-shading, text="UE4 实时着色速查笔记")
+- @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") · @ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观")
+- 参考文献：[@burley2012physically] · [@matusik2003data] · [@cook1982reflectance] · [@trowbridge1975average] · [@walter2007microfacet] · [@schlick1994inexpensive] · [@heitz2014understanding]
 
 ## 后续行动
 
-- [ ] 提取 **Disney Principled BRDF** 概念笔记。
-- [ ] 提取 **GTR** 概念笔记。
-- [ ] 提取 **Clearcoat** 和 **Sheen** 概念笔记。
-- [ ] 对比 @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") 与 @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") 的参数取舍。
+- [ ] 针对 Clearcoat 与 Sheen 多层能量守恒做定量白炉测试实验。
+- [ ] 对照本节与 @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") 的参数取舍，整理实时引擎裁剪对照表。
 - [ ] 查看 Disney BRDF Explorer 的源码和示例 BRDF。
 - [ ] 做一个最小 Disney BRDF shader demo。
-- [ ] 阅读 Blender Principled BSDF 的后续实现变化。
+- [ ] 阅读 Blender Principled BSDF v2 的后续实现变化。

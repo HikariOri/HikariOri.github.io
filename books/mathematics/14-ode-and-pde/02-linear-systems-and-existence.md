@@ -5,7 +5,7 @@ title: "线性常微分方程组、矩阵指数与存在唯一性理论"
 
 # 线性常微分方程组、矩阵指数与存在唯一性理论
 
-将单个高阶常微分方程改写为一阶向量微分方程组，不仅能够把线性代数中的特征值、Jordan 标准形与矩阵指数完整引入微分方程的求解，还为建立适用于一般非线性系统的严格存在唯一性理论和现代数值求解框架提供了统一的数学接口[@coddington-levinson]。本章首先系统阐述常系数与时变线性常微分方程组的矩阵解析理论与状态空间模型，随后建立初值问题的皮亚诺存在性、皮卡–林德勒夫存在唯一性、格朗沃尔不等式与阿达马适定性理论。
+将单个高阶常微分方程改写为一阶向量微分方程组，不仅能够把线性代数（@ref(part-la)）与矩阵分析（@ref(part-ma)）中的特征值（@ref(def-la-eigen)）、Jordan 标准形（@ref(thm-ma-jordan)）与矩阵指数（@ref(prop-ma-expm)）完整引入微分方程的求解，还为建立适用于一般非线性系统的严格存在唯一性理论（亦见微积分篇 @ref(thm-calc-picard)）和现代数值求解框架提供了统一的数学接口[@coddington-levinson]。本章首先系统阐述常系数与时变线性常微分方程组的矩阵解析理论与状态空间模型，随后建立初值问题的皮亚诺存在性、皮卡–林德勒夫存在唯一性、格朗沃尔不等式与阿达马适定性理论。
 
 ## 一阶常微分方程组、矩阵指数与状态空间模型 {#sec-de-linear-systems}
 
@@ -35,7 +35,7 @@ $$
 \dot{\mathbf{x}} = \mathbf{A}\mathbf{x}, \qquad \mathbf{x}\left(0\right) = \mathbf{x}_0,
 $$ {#eq-de-const-linear-sys}
 
-其中 $\mathbf{A} \in \CC^{n \times n}$ 为常矩阵，其解析解由标量指数函数的矩阵推广——矩阵指数（Matrix Exponential）精确给出。
+其中 $\mathbf{A} \in \CC^{n \times n}$ 为常矩阵，其解析解由标量指数函数的矩阵推广——矩阵指数（Matrix Exponential，参见 @ref(prop-ma-expm)）精确给出。
 
 ::: definition {#def-de-matrix-exp title="矩阵指数（Matrix Exponential）"}
 对任意方阵 $\mathbf{A} \in \CC^{n \times n}$ 与 $t \in \RR$（或 $\CC$），定义矩阵指数为绝对收敛的矩阵幂级数：
@@ -57,7 +57,7 @@ $$
 \mathrm{e}^{\mathbf{A}t} = \mathbf{P}\diag\!\left(\mathrm{e}^{\lambda_1 t}, \dots, \mathrm{e}^{\lambda_n t}\right)\mathbf{P}^{-1}.
 $$ {numbered=false}
 
-当 $\mathbf{A}$ 不可对角化时，将其化为 Jordan 标准形 $\mathbf{A} = \mathbf{P}\mathbf{J}\mathbf{P}^{-1}$。对于任一 $m \times m$ 的 Jordan 块 $\mathbf{J}_m\left(\lambda\right) = \lambda\mathbf{I}_m + \mathbf{N}$，其中幂零矩阵 $\mathbf{N}$ 满足 $\mathbf{N}^m = \mathbf{0}$ 且与 $\lambda\mathbf{I}_m$ 可交换，因此幂级数自然截断为有限和：
+当 $\mathbf{A}$ 不可对角化时，将其化为 Jordan 标准形（@ref(thm-ma-jordan)）$\mathbf{A} = \mathbf{P}\mathbf{J}\mathbf{P}^{-1}$。对于任一 $m \times m$ 的 Jordan 块 $\mathbf{J}_m\left(\lambda\right) = \lambda\mathbf{I}_m + \mathbf{N}$，其中幂零矩阵 $\mathbf{N}$ 满足 $\mathbf{N}^m = \mathbf{0}$ 且与 $\lambda\mathbf{I}_m$ 可交换，因此幂级数自然截断为有限和：
 
 $$
 \mathrm{e}^{\mathbf{J}_m\left(\lambda\right) t} = \mathrm{e}^{\lambda t}\sum_{k=0}^{m-1} \frac{t^k}{k!}\mathbf{N}^k = \mathrm{e}^{\lambda t}

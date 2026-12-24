@@ -31,9 +31,7 @@ A = \left\{1, 3, 5, 7, 9, \dots\right\}, \quad B = \left\{1, 4, 9, 16, 25, \dots
 $$ {numbered=false}
 
 $$
-\begin{aligned}
 C = \left\{-6, -3, 0, 3, 6, \dots\right\}, \quad D = \left\{1, 1/2, 1/3, 1/4, \dots\right\}.
-\end{aligned}
 $$ {numbered=false}
 :::
 

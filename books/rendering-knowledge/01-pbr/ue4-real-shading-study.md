@@ -1,18 +1,19 @@
 ---
 id: ch-rk-ue4-real-shading
 title: "Real Shading in Unreal Engine 4（论文精读）"
+tags: ["siggraph-2013", "pbr", "ue4"]
 ---
 
 # Real Shading in Unreal Engine 4（论文精读）
 
 ## 一句话总结
 
-Brian Karis 这篇 SIGGRAPH 2013 课程笔记总结了 UE4 早期 PBR 系统的工程化取舍：用极少的材质参数、Cook-Torrance + GGX 的统一 BRDF、Split-Sum IBL 近似、可在 shader 中混合的材质分层，以及代表点面积光近似，在实时性能、艺术家工作流和物理合理性之间取得平衡。
+Brian Karis 这篇 SIGGRAPH 2013 课程笔记 [@karis2013real] 总结了 UE4 早期 PBR 系统的工程化取舍：用极少的材质参数、Cook-Torrance + GGX 的统一 BRDF、Split-Sum IBL 近似、可在 shader 中混合的材质分层，以及代表点面积光近似，在实时性能、艺术家工作流和物理合理性之间取得平衡。
 
 ## 为什么阅读
 
-- UE4 的 PBR 模型是现代实时渲染里最有影响力的工程基线之一，很多引擎和 DCC 工具都沿用了 BaseColor / Metallic / Roughness 的工作流。
-- 我想理解 UE 如何把离线渲染中的物理着色思想压缩成可实时运行、可被美术稳定使用的材质系统。
+- UE4 的 PBR 模型是现代实时渲染里最有影响力的工程基线之一，很多引擎和 DCC 工具都沿用了 BaseColor / Metallic / Roughness 的工作流（另可对照速查笔记 @ref(notes::ch-notes-ue4-real-shading, text="UE4 实时着色速查笔记") 与综述 @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）")）。
+- 我想理解 UE 如何把离线渲染中的物理着色思想 [@burley2012physically] 压缩成可实时运行、可被美术稳定使用的材质系统。
 - 这篇文章不是论文，而是一篇带有大量工程经验和公式说明的课程讲义，很适合作为 UE4 PBR 设计取舍的来源笔记。
 
 ## 文章要解决的问题
@@ -105,13 +106,13 @@ flowchart TD
 
 ## 关键内容
 
-### 1. UE4 的设计目标不是“最物理”，而是“可实时、可维护、可被美术稳定使用”
+### 1. UE4 的设计目标不是「最物理」，而是「可实时、可维护、可被美术稳定使用」
 
 **作者的观点：**
 
 文章开头列出 UE4 shading/material 系统的目标：实时性能、低复杂度、直觉接口、感知线性、易掌握、鲁棒、表现力和灵活性。
 
-特别关键的是“Perceptually Linear”：UE4 希望支持通过 mask 混合材质层，但每个像素只能 shading 一次，所以混合参数后的 shading 应尽量接近先 shading 再混合的结果。
+特别关键的是「Perceptually Linear」：UE4 希望支持通过 mask 混合材质层，但每个像素只能 shading 一次，所以混合参数后的 shading 应尽量接近先 shading 再混合的结果。
 
 **我的理解：**
 
@@ -169,7 +170,7 @@ $$
 
 **我的理解：**
 
-相比 Blinn-Phong，GGX 的长尾能产生更自然的粗糙反射和掠射角高光。这也是后来“现代 PBR 看起来像 PBR”的关键之一。
+相比 Blinn-Phong，GGX 的长尾能产生更自然的粗糙反射和掠射角高光。这也是后来「现代 PBR 看起来像 PBR」的关键之一。
 
 Roughness 平方的重参数化不是小细节，它让美术滑动 roughness 时的变化更接近感知线性。
 
@@ -179,32 +180,27 @@ Roughness 平方的重参数化不是小细节，它让美术滑动 roughness �
 
 **作者的观点：**
 
-UE4 使用 Schlick visibility 近似 Smith GGX，并设置：
+UE4 使用 Schlick visibility 近似 Smith GGX [@schlick1994inexpensive; @walter2007microfacet; @heitz2014understanding]，并对直接解析光源（analytic lights）与 IBL 分别设置不同的 $k$ 参数：
 
 $$
-k = \frac{(Roughness + 1)^2}{8}
-$$
+k_{\mathrm{direct}} = \frac{\left(\mathrm{Roughness} + 1\right)^2}{8}, \qquad k_{\mathrm{IBL}} = \frac{\mathrm{Roughness}^2}{2}
+$$ {#eq-rk-ue4-k-remap}
 
 $$
-G_1(v) =
-\frac{n \cdot v}{(n \cdot v)(1-k)+k}
-$$
+G_1\left(\mathbf{v}\right) = \frac{\mathbf{n} \cdot \mathbf{v}}{\left(\mathbf{n} \cdot \mathbf{v}\right)\left(1 - k\right) + k}, \qquad G\left(\mathbf{l}, \mathbf{v}, \mathbf{h}\right) = G_1\left(\mathbf{l}\right) G_1\left(\mathbf{v}\right)
+$$ {#eq-rk-ue4-g-schlick}
+
+作者强调 Disney 的 roughness remap（即 $k_{\mathrm{direct}}$）只用于 analytic light sources；对于 IBL 应使用 $k_{\mathrm{IBL}} = \frac{\alpha}{2} = \frac{\mathrm{Roughness}^2}{2}$，否则如果把 $k_{\mathrm{direct}}$ 用于 IBL，会导致 grazing angle 过暗。
+
+Fresnel 使用 Schlick 近似 [@schlick1994inexpensive]，但用 spherical Gaussian 替代五次幂：
 
 $$
-G(l,v,h)=G_1(l)G_1(v)
-$$
-
-作者强调 Disney 的 roughness remap 只用于 analytic light sources；如果用于 IBL，会导致 grazing angle 过暗。
-
-Fresnel 使用 Schlick 近似，但用 spherical Gaussian 替代 power：
-
-$$
-F(v,h)=F_0+(1-F_0)2^{(-5.55473(v \cdot h)-6.98316)(v \cdot h)}
-$$
+F\left(\mathbf{v}, \mathbf{h}\right) = F_0 + \left(1 - F_0\right) 2^{\left(-5.55473\left(\mathbf{v} \cdot \mathbf{h}\right) - 6.98316\right)\left(\mathbf{v} \cdot \mathbf{h}\right)}
+$$ {#eq-rk-ue4-fresnel-sg}
 
 **我的理解：**
 
-这里最值得记住的不是公式本身，而是“同一个近似不一定到处可用”。UE4 为了匹配 direct lighting 和 IBL，必须区分 analytic light 的修正和 IBL 的修正，否则会在掠射角产生系统性错误。
+这里最值得记住的不是公式本身，而是「同一个近似不一定到处可用」。UE4 为了匹配 direct lighting 和 IBL，必须区分 analytic light 的修正和 IBL 的修正，否则会在掠射角产生系统性错误。
 
 **出处：** 第 3 页 / Specular G、Specular F / Equation 4-5
 
@@ -212,23 +208,17 @@ $$
 
 **作者的观点：**
 
-实时重要性采样环境贴图需要很多 sample，但 UE4 每像素可能要混合多个 local reflection environment，只能负担非常少的采样。因此作者把 specular IBL 积分拆成两部分：
+实时重要性采样环境贴图需要很多 sample（蒙特卡洛积分原理参见 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")），但 UE4 每像素可能要混合多个 local reflection environment，只能负担非常少的采样。因此作者把 specular IBL 积分拆成两部分 [@karis2013real]：
 
 $$
-\frac{1}{N}\sum_{k=1}^{N}
-\frac{L_i(l_k)f(l_k,v)\cos\theta_{l_k}}{p(l_k,v)}
-\approx
-\left(\frac{1}{N}\sum_{k=1}^{N}L_i(l_k)\right)
-\left(\frac{1}{N}\sum_{k=1}^{N}
-\frac{f(l_k,v)\cos\theta_{l_k}}{p(l_k,v)}
-\right)
-$$
+\frac{1}{N} \sum_{k=1}^{N} \frac{L_i\left(\mathbf{l}_k\right) f\left(\mathbf{l}_k, \mathbf{v}\right) \cos\theta_{l_k}}{p\left(\mathbf{l}_k, \mathbf{v}\right)} \approx \left( \frac{1}{N} \sum_{k=1}^{N} L_i\left(\mathbf{l}_k\right) \right) \left( \frac{1}{N} \sum_{k=1}^{N} \frac{f\left(\mathbf{l}_k, \mathbf{v}\right) \cos\theta_{l_k}}{p\left(\mathbf{l}_k, \mathbf{v}\right)} \right)
+$$ {#eq-rk-ue4-split-sum}
 
 第一项预计算到不同 roughness 的 cubemap mip 中；第二项在白色环境下积分，存成以 Roughness 和 $n \cdot v$ 为输入的 2D LUT，输出对 $F_0$ 的 scale 和 bias。
 
 **我的理解：**
 
-这是“把复杂积分挪到离线/预计算”的典型实时渲染做法。误差来源主要有两个：
+这是「把复杂积分挪到离线/预计算」的典型实时渲染做法。误差来源主要有两个：
 
 - Split-Sum 假设光照项和 BRDF 项可以近似拆开；
 - 预滤波 cubemap 假设 $n = v = r$，导致 grazing angle 下拉长反射丢失。
@@ -261,7 +251,7 @@ Metallic/Roughness 模型的强大不只是物理合理，而是把常见错误�
 
 **出处：** 第 9 页 / Material Model
 
-### 7. 材质分层依赖“少量且感知近似线性”的参数
+### 7. 材质分层依赖「少量且感知近似线性」的参数
 
 **作者的观点：**
 
@@ -292,7 +282,7 @@ $$
 
 **我的理解：**
 
-这条公式体现了“物理正确 + 实时截断”的混合思路。半径主要用于性能和影响范围，而不应该改变灯的有效亮度，这对已经 art locked 的场景很重要。
+这条公式体现了「物理正确 + 实时截断」的混合思路。半径主要用于性能和影响范围，而不应该改变灯的有效亮度，这对已经 art locked 的场景很重要。
 
 **出处：** 第 12 页 / Lighting Model / Equation 9 / Figure 9
 
@@ -305,24 +295,24 @@ $$
 对 sphere light，寻找到反射射线的最近点：
 
 $$
-centerToRay = L - (L \cdot r)r
-$$
+\mathrm{centerToRay} = \left(\mathbf{L} \cdot \mathbf{r}\right)\mathbf{r} - \mathbf{L}
+$$ {#eq-rk-ue4-center-to-ray}
 
 $$
-closestPoint =
-L + centerToRay \cdot
-saturate\left(\frac{sourceRadius}{|centerToRay|}\right)
-$$
+\mathrm{closestPoint} = \mathbf{L} + \mathrm{centerToRay} \cdot \operatorname{saturate}\left(\frac{\mathrm{sourceRadius}}{\left\|\mathrm{centerToRay}\right\|}\right)
+$$ {#eq-rk-ue4-closest-point}
 
 $$
-l = \|closestPoint\|
-$$
+\mathbf{l} = \operatorname{normalize}\left(\mathrm{closestPoint}\right)
+$$ {#eq-rk-ue4-sphere-l}
+
+> [!NOTE]
+> Karis (2013) 原文 Eq. 11 将 $\mathrm{centerToRay}$ 误写为 $\mathbf{L} - \left(\mathbf{L} \cdot \mathbf{r}\right)\mathbf{r}$（符号相反，会使 $\mathrm{closestPoint}$ 远离反射射线而非指向射线）；实际几何定义及 UE4 源码中均为从球心 $\mathbf{L}$ 指向射线上投影点 $\left(\mathbf{L} \cdot \mathbf{r}\right)\mathbf{r}$ 的向量，即 $\left(\mathbf{L} \cdot \mathbf{r}\right)\mathbf{r} - \mathbf{L}$。同时 $\mathbf{l}$ 是单位化后的代表点方向，而非向量长度。
 
 并用 widened distribution 的归一化因子补偿能量：
 
 $$
-SphereNormalization =
-\left(\frac{\alpha}{\alpha'}\right)^2
+\mathrm{SphereNormalization} = \left(\frac{\alpha}{\alpha'}\right)^2
 $$
 
 **我的理解：**
@@ -340,15 +330,13 @@ Tube light 先从 zero-radius line light 开始。线段 irradiance 在 segment 
 Specular 部分需要在线段上求代表点参数 $t$。作者给出 Picott 的最小角公式，也给出更便宜的最短距离近似：
 
 $$
-t =
-\frac{(r \cdot L_0)(r \cdot L_d) - (L_0 \cdot L_d)}
-{|L_d|^2 - (r \cdot L_d)^2}
-$$
+t = \frac{\left(\mathbf{r} \cdot \mathbf{L}_0\right)\left(\mathbf{r} \cdot \mathbf{L}_d\right) - \left(\mathbf{L}_0 \cdot \mathbf{L}_d\right)}{\left\|\mathbf{L}_d\right\|^2 - \left(\mathbf{r} \cdot \mathbf{L}_d\right)^2}
+$$ {#eq-rk-ue4-tube-t}
 
 由于 tube light 只在一个维度上扩展 specular distribution，能量归一化使用：
 
 $$
-LineNormalization = \frac{\alpha}{\alpha'}
+\mathrm{LineNormalization} = \frac{\alpha}{\alpha'}
 $$
 
 **我的理解：**
@@ -357,95 +345,80 @@ $$
 
 **出处：** 第 16-18 页 / Tube Lights / Equation 15-20 / Figure 13
 
-## 关键公式／模型
+## 关键公式／模型 {#sec-rk-ue4-formulas}
 
 ### Lambert Diffuse
 
 $$
-f(l, v) = \frac{c_{diff}}{\pi}
+f\left(\mathbf{l}, \mathbf{v}\right) = \frac{c_{\mathrm{diff}}}{\pi}
 $$
 
 ### Cook-Torrance Microfacet Specular
 
+[@cook1982reflectance; @walter2007microfacet]：
+
 $$
-f(l, v) =
-\frac{D(h)F(v,h)G(l,v,h)}
-{4(n \cdot l)(n \cdot v)}
+f\left(\mathbf{l}, \mathbf{v}\right) = \frac{D\left(\mathbf{h}\right) F\left(\mathbf{v}, \mathbf{h}\right) G\left(\mathbf{l}, \mathbf{v}, \mathbf{h}\right)}{4\left(\mathbf{n} \cdot \mathbf{l}\right)\left(\mathbf{n} \cdot \mathbf{v}\right)}
 $$
 
 ### GGX / Trowbridge-Reitz NDF
 
-$$
-D(h) =
-\frac{\alpha^2}
-{\pi ((n \cdot h)^2(\alpha^2 - 1) + 1)^2}
-$$
+[@trowbridge1975average; @walter2007microfacet]：
 
 $$
-\alpha = Roughness^2
+D\left(\mathbf{h}\right) = \frac{\alpha^2}{\pi \left[ \left(\mathbf{n} \cdot \mathbf{h}\right)^2\left(\alpha^2 - 1\right) + 1 \right]^2}, \qquad \alpha = \mathrm{Roughness}^2
 $$
 
 ### Schlick-Smith Visibility
 
+[@schlick1994inexpensive; @karis2013real]：
+
 $$
-k = \frac{(Roughness + 1)^2}{8}
+k_{\mathrm{direct}} = \frac{\left(\mathrm{Roughness} + 1\right)^2}{8}, \qquad k_{\mathrm{IBL}} = \frac{\mathrm{Roughness}^2}{2}
 $$
 
 $$
-G_1(v) =
-\frac{n \cdot v}{(n \cdot v)(1-k)+k}
-$$
-
-$$
-G(l,v,h)=G_1(l)G_1(v)
+G_1\left(\mathbf{v}\right) = \frac{\mathbf{n} \cdot \mathbf{v}}{\left(\mathbf{n} \cdot \mathbf{v}\right)\left(1 - k\right) + k}, \qquad G\left(\mathbf{l}, \mathbf{v}, \mathbf{h}\right) = G_1\left(\mathbf{l}\right) G_1\left(\mathbf{v}\right)
 $$
 
 ### Schlick Fresnel 的 Spherical Gaussian 近似
 
 $$
-F(v,h)=F_0+(1-F_0)2^{(-5.55473(v \cdot h)-6.98316)(v \cdot h)}
+F\left(\mathbf{v}, \mathbf{h}\right) = F_0 + \left(1 - F_0\right) 2^{\left(-5.55473\left(\mathbf{v} \cdot \mathbf{h}\right) - 6.98316\right)\left(\mathbf{v} \cdot \mathbf{h}\right)}
 $$
 
 ### Split-Sum Approximation
 
 $$
-\frac{1}{N}\sum_{k=1}^{N}
-\frac{L_i(l_k)f(l_k,v)\cos\theta_{l_k}}{p(l_k,v)}
-\approx
-\left(\frac{1}{N}\sum_{k=1}^{N}L_i(l_k)\right)
-\left(\frac{1}{N}\sum_{k=1}^{N}
-\frac{f(l_k,v)\cos\theta_{l_k}}{p(l_k,v)}
-\right)
+\frac{1}{N}\sum_{k=1}^{N} \frac{L_i\left(\mathbf{l}_k\right) f\left(\mathbf{l}_k, \mathbf{v}\right)\cos\theta_{l_k}}{p\left(\mathbf{l}_k, \mathbf{v}\right)} \approx \left(\frac{1}{N}\sum_{k=1}^{N} L_i\left(\mathbf{l}_k\right)\right) \left(\frac{1}{N}\sum_{k=1}^{N} \frac{f\left(\mathbf{l}_k, \mathbf{v}\right)\cos\theta_{l_k}}{p\left(\mathbf{l}_k, \mathbf{v}\right)}\right)
 $$
 
 ### Inverse-Square Falloff Window
 
 $$
-falloff =
-\frac{saturate(1-(distance/lightRadius)^4)^2}{distance^2+1}
+\mathrm{falloff} = \frac{\operatorname{saturate}\left(1 - \left(\mathrm{distance}/\mathrm{lightRadius}\right)^4\right)^2}{\mathrm{distance}^2 + 1}
 $$
 
 ### Sphere Light Representative Point
 
+修正 Karis (2013) Eq. 11 原文符号笔误后的正确形式：
+
 $$
-centerToRay = L - (L \cdot r)r
+\mathrm{centerToRay} = \left(\mathbf{L} \cdot \mathbf{r}\right)\mathbf{r} - \mathbf{L}
 $$
 
 $$
-closestPoint =
-L + centerToRay \cdot
-saturate\left(\frac{sourceRadius}{|centerToRay|}\right)
+\mathrm{closestPoint} = \mathbf{L} + \mathrm{centerToRay} \cdot \operatorname{saturate}\left(\frac{\mathrm{sourceRadius}}{\left\|\mathrm{centerToRay}\right\|}\right), \qquad \mathbf{l} = \operatorname{normalize}\left(\mathrm{closestPoint}\right)
 $$
 
 $$
-SphereNormalization =
-\left(\frac{\alpha}{\alpha'}\right)^2
+\mathrm{SphereNormalization} = \left(\frac{\alpha}{\alpha'}\right)^2
 $$
 
 ### Tube Light Line Normalization
 
 $$
-LineNormalization = \frac{\alpha}{\alpha'}
+\mathrm{LineNormalization} = \frac{\alpha}{\alpha'}
 $$
 
 符号含义：
@@ -501,7 +474,7 @@ $$
 
 ### 我的判断
 
-- 这篇文章的价值不在“单个公式最新”，而在于它把 PBR 真正变成了游戏引擎默认工作流。
+- 这篇文章的价值不在「单个公式最新」，而在于它把 PBR 真正变成了游戏引擎默认工作流。
 - UE4 的选择普遍遵循：宁愿牺牲少量物理精度，也要让参数稳定、便宜、跨光源一致、适合美术生产。
 - Split-Sum IBL、Metallic/Roughness 参数化和 GGX 是后续实时 PBR 普及的关键组合。
 - 文章对 area light 的处理偏工程近似，不是严格积分解，但目标非常明确：足够快、材质一致、能在生产中到处使用。
@@ -520,7 +493,7 @@ $$
 ### 我发现的局限
 
 - 文中没有提供完整性能数据，很多判断依赖视觉对比和生产经验。
-- 材质分层的“感知线性”更多是工程目标，没有给出系统误差分析。
+- 材质分层的「感知线性」更多是工程目标，没有给出系统误差分析。
 - Cavity 参数把小尺度遮蔽交给美术贴图，可能与 SSAO、bent normal、ray traced AO 等后续系统产生叠加问题。
 - 非金属 $F_0=0.04$ 很适合常见材质，但对水、宝石、特殊塑料等高/低 IOR 材料会欠表达。
 - 各向异性、clearcoat、sheen 在基础模型中被排除，后续仍需要额外 shading model 或 forward path。
@@ -564,11 +537,11 @@ $$
 ### 这篇文章改变了我哪些认识
 
 - 实时 PBR 的难点不是把物理公式搬进 shader，而是让材质参数、IBL、直接光、面积光、G-Buffer、材质分层和美术工作流形成一个闭环。
-- “少参数”不是简化主义，而是生产力和鲁棒性的核心。参数越少，越容易保证 layer blending、跨光照一致性和材质库复用。
+- 「少参数」不是简化主义，而是生产力和鲁棒性的核心。参数越少，越容易保证 layer blending、跨光照一致性和材质库复用。
 - Metallic/Roughness 工作流成功的一个原因，是它把很多容易出错的物理知识封装掉了。
 - IBL 的工业级方案不是实时做完整积分，而是用预滤波 cubemap + BRDF LUT 把大部分成本提前支付。
 - 面积光对 PBR 材质很重要，因为没有面积光时，美术会通过错误提高 roughness 来修正点光产生的针尖高光。
-- UE4 的 PBR 并不是“完全物理”，而是一套非常聪明的近似系统。
+- UE4 的 PBR 并不是「完全物理」，而是一套非常聪明的近似系统。
 
 ### 可以应用到哪里
 
@@ -588,7 +561,7 @@ $$
 - [ ] Disney roughness remap 只用于 analytic lights，那么 UE 中 direct light 与 IBL 在边界 roughness 下的视觉一致性如何校准？
 - [ ] Representative point area light 在现代 UE 的 rect light / tube light 实现中是否仍被使用，还是已被 LTC 等方法替代？
 - [ ] Cavity 在 layer blending 时应该线性混合、相乘，还是按特定遮蔽模型组合？
-- [ ] Metallic 在材质 layer 混合中出现 0 到 1 的中间值时，如何区分“真实混合材料”和“错误半金属”？
+- [ ] Metallic 在材质 layer 混合中出现 0 到 1 的中间值时，如何区分「真实混合材料」和「错误半金属」？
 - [ ] Split-Sum 中 $n=v$ 假设造成的 grazing reflection 误差，有哪些现代补偿方法？
 
 ## 需要实际验证
@@ -605,43 +578,21 @@ $$
 ## 产生或更新的概念笔记
 
 - @ref(ch-rk-pbr-overview, text="Physically Based Rendering")
-- **Cook-Torrance BRDF**
-- **Microfacet BRDF**
-- **GGX**
-- **Trowbridge-Reitz**
-- **Schlick Fresnel**
-- **Smith Geometry Term**
-- **Lambert BRDF**
-- **Split-Sum Approximation**
-- **Specular IBL**
-- **Environment BRDF LUT**
-- **Prefiltered Environment Map**
-- **Metallic Roughness Workflow**
-- **Material Layering**
-- **Cavity Map**
-- **Inverse Square Falloff**
-- **Representative Point Area Light**
-- **Sphere Light**
-- **Tube Light**
-- **UE4 Deferred Shading**
+- @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项")
+- @ref(ch-rk-pbr-ndf, text="PBR 法线分布函数 NDF")
+- @ref(ch-rk-pbr-optics-fresnel, text="PBR 光学与 Fresnel")
+- @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G")
+- @ref(ch-rk-pbr-map, text="PBR 白皮书知识地图")
 
-## 相关资料
+## 相关资料与延伸阅读
 
-- @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney")
-- **Background Physics and Math of Shading**
-- **Getting More Physical in Call of Duty Black Ops II**
-- **Physically Based Shading in Theory and Practice**
-- **UE4 Shading Model**
-- **Unreal Engine Materials**
-- **Image-Based Lighting**
-- **Linearly Transformed Cosines**
-- **Real-Time Rendering**
+- @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(notes::ch-notes-ue4-real-shading, text="UE4 实时着色速查笔记")
+- @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") · @ref(ch-rk-prt, text="Precomputation-Based Rendering")
+- 数学工具：@ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法") · @ref(mathematics::sec-na-quadrature, text="数值积分")
+- 参考文献：[@karis2013real] · [@burley2012physically] · [@cook1982reflectance] · [@trowbridge1975average] · [@walter2007microfacet] · [@schlick1994inexpensive] · [@heitz2014understanding] · [@akenine2018rtr4]
 
 ## 后续行动
 
-- [ ] 提取 **Split-Sum Approximation** 概念笔记。
-- [ ] 提取 **Metallic Roughness Workflow** 概念笔记。
-- [ ] 提取 **Representative Point Area Light** 概念笔记。
-- [ ] 结合 UE 源码整理当前 UE5 BRDF 实现。
+- [ ] 整理 Split-Sum IBL 预滤波与 BRDF LUT 数值精度实验记录。
+- [ ] 结合 UE 源码整理当前 UE5 BRDF 实现与现代 LTC rect light 的差异。
 - [ ] 做一个最小 PBR shader demo：GGX direct light + prefiltered IBL + BRDF LUT。
-- [ ] 对比 UE4 2013 area light 方案与现代 LTC rect light。

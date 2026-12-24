@@ -2,7 +2,7 @@
 title: "变换"
 date: 2023-07-16
 author: "Lemon"
-categories: "GAMES 101"
+categories: "GAMES101"
 tags: ["计算机图形学", "变换"]
 series: "GAMES101"
 seriesOrder: 2
@@ -11,7 +11,10 @@ description: "图形学中的变换"
 
 # 变换
 
-变换是计算机图形学中非常重要的一部分。变换包含**模型变换**（Modeling transform、视图变换（View transform）以及**投影变换**（Projection transformation）。模型变换指的是变换模型（被拍摄物体）的位置，大小和角度；视图变换指的是变换照相机的位置和角度。从相对运动的角度来看，模型变换和投影变换是可以相互转化的。投影变换（Projection transformation）是把 3 维模型投影到 2 维平面的变换。
+> [!NOTE]
+> 本文梳理 GAMES101 的二维 / 三维变换与 MVP（模型—视图—投影）变换体系。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；前置线性代数基础见 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础")；三维旋转的四元数表示见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与 3D 旋转")；下一篇为 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化")。
+
+变换是计算机图形学中非常重要的一部分。变换包含**模型变换**（Modeling transform）、**视图变换**（View transform）以及**投影变换**（Projection transformation）。模型变换指的是变换模型（被拍摄物体）的位置、大小和角度；视图变换指的是变换照相机的位置和角度。从相对运动的角度来看，模型变换和视图变换是可以相互转化的。投影变换（Projection transformation）是把 3 维模型投影到 2 维平面的变换。
 
 ## 模型变换
 
@@ -19,12 +22,12 @@ description: "图形学中的变换"
 
 #### 伸缩变换（Scale Transform）
 
-伸缩变换中，如果一个图片以原点 $\left(0, 0 \right)$ 为中心缩放 $s$ 倍。那么点 $\left(x, y \right)$ 变换后数学形式可以表示为：
+伸缩变换中，如果一个图片以原点 $\left(0, 0\right)$ 为中心缩放 $s$ 倍，那么点 $\left(x, y\right)$ 变换后数学形式可以表示为：
 
 $$
 \begin{aligned}
-x^{\prime} & =s x \\
-y^{\prime} & =s y
+x^{\prime} &= s x \\
+y^{\prime} &= s y
 \end{aligned}
 $$
 
@@ -34,7 +37,7 @@ $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{bmatrix} = 
+\end{bmatrix} =
 \begin{bmatrix}
 s & 0 \\
 0 & s
@@ -51,7 +54,7 @@ $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{bmatrix} = 
+\end{bmatrix} =
 \begin{bmatrix}
 s_x & 0 \\
 0 & s_y
@@ -64,11 +67,12 @@ $$
 
 #### 反射变换（Reflection Transform）
 
-反射变换（Reflection）指的是图片对着 $x$ 轴或者 $y$ 轴做对称变换。对于图片上的点 $\left(x, y \right)$ 在经过 $x$ 轴的对称反射变换后，数学形式可以表示为：
+反射变换（Reflection）指的是图片关于 $x$ 轴或者 $y$ 轴做对称变换。对于图片上的点 $\left(x, y\right)$ 在经过关于 $y$ 轴的对称反射变换后，数学形式可以表示为：
+
 $$
 \begin{aligned}
-& x^{\prime}=-x \\
-& y^{\prime}=y
+x^{\prime} &= -x \\
+y^{\prime} &= y
 \end{aligned}
 $$
 
@@ -78,7 +82,7 @@ $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{bmatrix} = 
+\end{bmatrix} =
 \begin{bmatrix}
 -1 & 0 \\
 0 & 1
@@ -89,13 +93,13 @@ y
 \end{bmatrix}
 $$
 
-同理可以得到 $y$ 轴对称反射变换后的变换矩阵为：
+同理可以得到关于 $x$ 轴对称反射变换后的变换矩阵为：
 
 $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{bmatrix} = 
+\end{bmatrix} =
 \begin{bmatrix}
 1 & 0 \\
 0 & -1
@@ -106,13 +110,13 @@ y
 \end{bmatrix}
 $$
 
-沿原点反射变换的变换矩阵为：
+关于原点反射变换的变换矩阵为：
 
 $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{bmatrix} = 
+\end{bmatrix} =
 \begin{bmatrix}
 -1 & 0 \\
 0 & -1
@@ -129,47 +133,51 @@ $$
 
 水平方向的错切：
 
--   对于 $y = 0$ 上的点来说，其**水平移位**（Horizontal shift）为 0.
--   对于 $y = 1$ 上的点来说，其**水平移位**（Horizontal shift）为 a.
--   **垂直移位**（Vertical shift ）始终为 0.
+- 对于 $y = 0$ 上的点来说，其**水平移位**（Horizontal shift）为 $0$。
+- 对于 $y = 1$ 上的点来说，其**水平移位**（Horizontal shift）为 $a$。
+- **垂直移位**（Vertical shift）始终为 $0$。
 
 变换矩阵为：
 
 $$
-\left[\begin{array}{l}
+\begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{array}\right]=\left[\begin{array}{ll}
+\end{bmatrix} =
+\begin{bmatrix}
 1 & a \\
 0 & 1
-\end{array}\right]\left[\begin{array}{l}
+\end{bmatrix}
+\begin{bmatrix}
 x \\
 y
-\end{array}\right]
+\end{bmatrix}
 $$
 
 垂直方向的错切变换，其变换矩阵为：
 
 $$
-\left[\begin{array}{l}
+\begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{array}\right]=\left[\begin{array}{ll}
+\end{bmatrix} =
+\begin{bmatrix}
 1 & 0 \\
 b & 1
-\end{array}\right]\left[\begin{array}{l}
+\end{bmatrix}
+\begin{bmatrix}
 x \\
 y
-\end{array}\right]
+\end{bmatrix}
 $$
 
 #### 旋转变换（Rotate Transform）
 
-默认情况下，都是考虑绕点 $\left(0, 0\right)$ ，**逆时针（CCW）**旋转。旋转矩阵的推导如下：
+默认情况下，都是考虑绕点 $\left(0, 0\right)$ **逆时针（CCW）**旋转。旋转矩阵的推导如下：
 
 ![](assets/img-002.png)
 
-我们在直角坐标系中绘制一个边长为 $1$ 的正方形，点 $A$ 坐标为 $\left(1, 0\right)$，点 $B$ 坐标为 $\left(0, 1\right)$。正方形沿着原点 $\left(0, 0\right)$ 旋转的角度为 $\theta$ 角。我们设：
+我们在直角坐标系中绘制一个边长为 $1$ 的正方形，点 $A$ 坐标为 $\left(1, 0\right)$，点 $B$ 坐标为 $\left(0, 1\right)$。正方形绕着原点 $\left(0, 0\right)$ 逆时针旋转 $\theta$ 角。我们设：
 
 $$
 \begin{bmatrix}
@@ -178,22 +186,22 @@ y'
 \end{bmatrix} = \begin{bmatrix}
 A & B \\
 C & D
-\end{bmatrix} = \begin{bmatrix}
+\end{bmatrix} \begin{bmatrix}
 x \\
 y
 \end{bmatrix}
 $$
 
-代入点 $A$ 的的值 $\left(1, 0\right)$ 可以得到：
+代入点 $A$ 的坐标 $\left(1, 0\right)$ 可以得到：
 
 $$
 \begin{bmatrix}
-\sin \theta \\
-\cos \theta
+\cos\theta \\
+\sin\theta
 \end{bmatrix} = \begin{bmatrix}
 A & B \\
 C & D
-\end{bmatrix} = \begin{bmatrix}
+\end{bmatrix} \begin{bmatrix}
 1 \\
 0
 \end{bmatrix}
@@ -203,21 +211,21 @@ $$
 
 $$
 \begin{aligned}
-A &= \cos \theta \\
-C &= \sin \theta
+A &= \cos\theta \\
+C &= \sin\theta
 \end{aligned}
 $$
 
-代入点 $B$ 的的值 $\left(0, 1\right)$ 可以得到：
+代入点 $B$ 的坐标 $\left(0, 1\right)$ 可以得到：
 
 $$
 \begin{bmatrix}
--\sin \theta \\
-\cos \theta
+-\sin\theta \\
+\cos\theta
 \end{bmatrix} = \begin{bmatrix}
 A & B \\
 C & D
-\end{bmatrix} = \begin{bmatrix}
+\end{bmatrix} \begin{bmatrix}
 0 \\
 1
 \end{bmatrix}
@@ -227,8 +235,8 @@ $$
 
 $$
 \begin{aligned}
-B &= -\sin \theta \\
-D &= \cos \theta
+B &= -\sin\theta \\
+D &= \cos\theta
 \end{aligned}
 $$
 
@@ -236,19 +244,19 @@ $$
 
 $$
 \mathbf{R}_\theta = \begin{bmatrix}
-\cos \theta & -\sin \theta \\
-\sin \theta & \cos \theta
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta
 \end{bmatrix}
 $$
 
 #### 线性变换（Linear Transformations）
 
-对于任何一种变换如果可以写作：
+对于任何一种变换，如果可以写作：
 
 $$
 \begin{aligned}
-x^{\prime} & =a x+b y \\
-y^{\prime} & =c x+d y
+x^{\prime} &= a x + b y \\
+y^{\prime} &= c x + d y
 \end{aligned}
 $$
 
@@ -269,12 +277,15 @@ $$
 
 那么我们认为这种变换是**线性变换**。
 
-显然，伸缩变换，反射变换，错切变换和旋转变换都是线性变换。
+显然，伸缩变换、反射变换、错切变换和旋转变换都是线性变换。
 
-设 $f$ 为一个线性变换变换，则 $f$ 满足有以下性质：
+设 $f$ 为一个线性变换，则 $f$ 满足以下性质：
+
 $$
-f\left(x + y\right) = f\left(x\right)  + f\left( y\right) \\
-f\left(kx\right) = kf\left(x\right)
+\begin{aligned}
+f\left(x + y\right) &= f\left(x\right) + f\left(y\right) \\
+f\left(kx\right) &= kf\left(x\right)
+\end{aligned}
 $$
 
 ### 齐次坐标（Homogeneous Coordinates）
@@ -285,8 +296,8 @@ $$
 
 $$
 \begin{aligned}
-x^{\prime} & =x+t_x \\
-y^{\prime} & =y+t_y
+x^{\prime} &= x + t_x \\
+y^{\prime} &= y + t_y
 \end{aligned}
 $$
 
@@ -296,13 +307,13 @@ $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{bmatrix}=\begin{bmatrix}
+\end{bmatrix} = \begin{bmatrix}
 a & b \\
 c & d
 \end{bmatrix} \begin{bmatrix}
 x \\
 y
-\end{bmatrix}+ \begin{bmatrix}
+\end{bmatrix} + \begin{bmatrix}
 t_x \\
 t_y
 \end{bmatrix}
@@ -310,9 +321,9 @@ $$
 
 说明平移操作不是线性变换。但是我们不希望把平移操作看作特殊变换，因此需要把这些变换统一起来，就引入了齐次坐标。
 
-#### 齐次坐标（Homogenous Coordinates）
+#### 齐次坐标（Homogeneous Coordinates）
 
-为了统一变换操作，我们引入一个新的维度。对于二维的点 $\left(0, 0\right)$ 我们可以增加一个维度，对于 $2$ 维的点可以表示为 $\left(x, y, 1\right)^{\mathrm{T}}$，2 维向量的 $\left(x, y, 0\right)^{\mathrm{T}}$。因此，一个点的平移可以用矩阵表示为：
+为了统一变换操作，我们引入一个新的维度。对于 2 维的点可以表示为 $\left(x, y, 1\right)^{\mathrm{T}}$，2 维向量可以表示为 $\left(x, y, 0\right)^{\mathrm{T}}$。因此，一个点的平移可以用矩阵表示为：
 
 $$
 \begin{bmatrix}
@@ -327,25 +338,26 @@ w^{\prime}
 x \\
 y \\
 1
-\end{bmatrix}=\begin{bmatrix}
-x+t_x \\
-y+t_y \\
+\end{bmatrix} = \begin{bmatrix}
+x + t_x \\
+y + t_y \\
 1
 \end{bmatrix}
 $$
 
-齐次坐标就是在原来的坐标上加上一个**维度（w-coordinate）**：
+齐次坐标就是在原来的坐标上加上一个**维度（$w$-coordinate）**：
 
-- 2D point = $\begin{bmatrix}x & y & 1 \\  \end{bmatrix}$.
-- 2D vector = $\begin{bmatrix}x & y & 0 \\  \end{bmatrix}$.
+- 2D point = $\begin{bmatrix} x & y & 1 \end{bmatrix}^{\mathrm{T}}$。
+- 2D vector = $\begin{bmatrix} x & y & 0 \end{bmatrix}^{\mathrm{T}}$。
 
-用其次坐标表示平移变换：
+用齐次坐标表示平移变换：
+
 $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime} \\
 w^{\prime}
-\end{bmatrix}=\begin{bmatrix}
+\end{bmatrix} = \begin{bmatrix}
 1 & 0 & t_x \\
 0 & 1 & t_y \\
 0 & 0 & 1
@@ -353,50 +365,52 @@ w^{\prime}
 x \\
 y \\
 1
-\end{bmatrix}=\begin{bmatrix}
-x+t_x \\
-y+t_y \\
+\end{bmatrix} = \begin{bmatrix}
+x + t_x \\
+y + t_y \\
 1
 \end{bmatrix}
 $$
 
-当求出来的 w-coordinate 为 1 或者 0 时才是一个有效的操作：
+齐次坐标下点与向量的有效运算规则如下：
 
-- vector + vector = vector
-- point – point = vector
-- point - vector = point
-- point - point = midpoint
+- `vector + vector = vector`
+- `point - point = vector`
+- `point + vector = point`
+- `point + point = midpoint`（两点的 $w$ 分量相加得 $2$，归一化后即两点的中点）
 
-在齐次坐标中，$\begin{bmatrix}x \\y \\w \end{bmatrix}$ 表示二维空间中的点： $\begin{bmatrix} \frac{x}{w} \\ \frac{y}{w} \\1 \end{bmatrix}$, $w \neq 0$.
+在齐次坐标中，$\begin{bmatrix} x \\ y \\ w \end{bmatrix}$ 表示二维空间中的点：$\begin{bmatrix} \frac{x}{w} \\ \frac{y}{w} \\ 1 \end{bmatrix}$，$w \neq 0$。
 
 #### 仿射变换（Affine Transformations）
 
 仿射变换 = 线性变换 + 平移变换。
 
-对于平移变换：
+对于仿射变换：
 
 $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime}
-\end{bmatrix}=\begin{bmatrix}
+\end{bmatrix} = \begin{bmatrix}
 a & b \\
 c & d
 \end{bmatrix}\begin{bmatrix}
 x \\
 y
-\end{bmatrix}+\begin{bmatrix}
+\end{bmatrix} + \begin{bmatrix}
 t_x \\
 t_y
 \end{bmatrix}
 $$
+
 使用齐次坐标表示如下：
+
 $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime} \\
 1
-\end{bmatrix}=\begin{bmatrix}
+\end{bmatrix} = \begin{bmatrix}
 a & b & t_x \\
 c & d & t_y \\
 0 & 0 & 1
@@ -407,12 +421,12 @@ y \\
 \end{bmatrix}
 $$
 
-二维空间仿射变换的齐次坐标表示：
+二维空间常见仿射变换的齐次坐标表示：
 
-错切变换：
+缩放变换：
 
 $$
-S\left(s_x, s_y\right)=\begin{bmatrix}
+S\left(s_x, s_y\right) = \begin{bmatrix}
 s_x & 0 & 0 \\
 0 & s_y & 0 \\
 0 & 0 & 1
@@ -422,9 +436,9 @@ $$
 旋转变换：
 
 $$
-R(\alpha)=\begin{bmatrix}
-\cos \alpha & -\sin \alpha & 0 \\
-\sin \alpha & \cos \alpha & 0 \\
+R\left(\alpha\right) = \begin{bmatrix}
+\cos\alpha & -\sin\alpha & 0 \\
+\sin\alpha & \cos\alpha & 0 \\
 0 & 0 & 1
 \end{bmatrix}
 $$
@@ -432,7 +446,7 @@ $$
 平移变换：
 
 $$
-T\left(t_x, t_y\right)=\begin{bmatrix}
+T\left(t_x, t_y\right) = \begin{bmatrix}
 1 & 0 & t_x \\
 0 & 1 & t_y \\
 0 & 0 & 1
@@ -441,29 +455,29 @@ $$
 
 ### 逆变换（Inverse Transform）
 
-设 $M$ 为一个变换矩阵，对于 $M$ 来说，${M}^{-1}$ 为其在代数和几何上的逆变换。
+设 $M$ 为一个变换矩阵，对于 $M$ 来说，$M^{-1}$ 为其在代数和几何上的逆变换。
 
 ### 变换的复合和分解（Composing Transforms And Decomposing Complex Transforms）
 
 #### 变换的复合
 
-可以用矩阵的乘法进行变换的组合。变换的先后顺序不同，变换的结果不同。矩阵和向量的乘法是从右到左依次相乘，从右到左依次应用变化。有一个仿射变换序列：$A_{1}, A_{2}, A_{3}, \dots$ ，依次应用到向量上，如下所示：
+可以用矩阵的乘法进行变换的组合。变换的先后顺序不同，变换的结果不同。矩阵和向量的乘法是从右到左依次相乘，从右到左依次应用变换。有一个仿射变换序列：$A_1, A_2, A_3, \dots$，依次应用到向量上，如下所示：
 
 $$
-A_n\left(\ldots A_2\left(A_1(x)\right)\right)=A_n \cdots A_2 \cdot A_1 \cdot \begin{bmatrix}
+A_n\left(\dots A_2\left(A_1\left(x\right)\right)\right) = A_n \cdots A_2 \cdot A_1 \cdot \begin{bmatrix}
 x \\
 y \\
 1
 \end{bmatrix}
 $$
 
-根据矩阵运算的结合律, 我们可以先把变换矩阵乘在一起，接下来把这个矩阵的乘积和向量相乘。可以用一个矩阵表示一个复杂的变换。
+根据矩阵运算的结合律，我们可以先把变换矩阵乘在一起，接下来把这个矩阵的乘积和向量相乘。可以用一个矩阵表示一个复杂的变换。
 
 #### 变换的分解
 
 所有的复杂变换都可以分解成多个普通的变换。
 
-例如，如何绕着容易一个点旋转？
+例如，如何绕着任意一个点 $c$ 旋转？
 
 1. 将旋转中心平移到**原点（origin）**；
 2. 旋转；
@@ -472,27 +486,29 @@ $$
 ![](assets/img-003.png)
 
 变换矩阵为：
+
 $$
-T(c) \cdot R(\alpha) \cdot T(-c)
+T\left(c\right) \cdot R\left(\alpha\right) \cdot T\left(-c\right)
 $$
 
 ### 三维变换（3D Transformations）
 
-用其次坐标表示点和向量：
+用齐次坐标表示点和向量：
 
-- 3D point = $\begin{bmatrix}x & y & z & 1 \\  \end{bmatrix}^{T}$
-- 3D vector = $\begin{bmatrix}x & y & z &  0 \\  \end{bmatrix}^{T}$
+- 3D point = $\begin{bmatrix} x & y & z & 1 \end{bmatrix}^{\mathrm{T}}$
+- 3D vector = $\begin{bmatrix} x & y & z & 0 \end{bmatrix}^{\mathrm{T}}$
 
-一般来说，$\left[\begin{array}{l}x & y & z & 1 \\  \end{array}\right]^{T}(w \neq 0)$ 表示三维空间的点：$\left[\begin{array}{l} \frac{x}{w} & \frac{y}{w} & \frac{z}{w} & 1 \end{array}\right]^{T}$.
+一般来说，$\begin{bmatrix} x & y & z & w \end{bmatrix}^{\mathrm{T}}$（$w \neq 0$）表示三维空间的点 $\begin{bmatrix} \frac{x}{w} & \frac{y}{w} & \frac{z}{w} & 1 \end{bmatrix}^{\mathrm{T}}$。
 
 用 $4 \times 4$ 的矩阵表示仿射变换：
+
 $$
 \begin{bmatrix}
 x^{\prime} \\
 y^{\prime} \\
 z^{\prime} \\
 1
-\end{bmatrix}=\begin{bmatrix}
+\end{bmatrix} = \begin{bmatrix}
 a & b & c & t_x \\
 d & e & f & t_y \\
 g & h & i & t_z \\
@@ -510,7 +526,7 @@ $$
 #### 伸缩变换
 
 $$
-S\left(s_x, s_y, s_z\right)=\begin{bmatrix}
+S\left(s_x, s_y, s_z\right) = \begin{bmatrix}
 s_x & 0 & 0 & 0 \\
 0 & s_y & 0 & 0 \\
 0 & 0 & s_z & 0 \\
@@ -521,7 +537,7 @@ $$
 #### 平移
 
 $$
-T \left(t_x, t_y, t_z\right)=\begin{bmatrix}
+T\left(t_x, t_y, t_z\right) = \begin{bmatrix}
 1 & 0 & 0 & t_x \\
 0 & 1 & 0 & t_y \\
 0 & 0 & 1 & t_z \\
@@ -529,48 +545,51 @@ T \left(t_x, t_y, t_z\right)=\begin{bmatrix}
 \end{bmatrix}
 $$
 
-##### 旋转
+#### 旋转
 
-考虑绕着 $x, y, z$ CCW 旋转。
+考虑绕着 $x, y, z$ 轴 CCW 旋转：
 
 $$
 \begin{aligned}
-& {R}_x(\alpha)=\begin{bmatrix}
+R_x\left(\alpha\right) &= \begin{bmatrix}
 1 & 0 & 0 & 0 \\
-0 & \cos \alpha & -\sin \alpha & 0 \\
-0 & \sin \alpha & \cos \alpha & 0 \\
+0 & \cos\alpha & -\sin\alpha & 0 \\
+0 & \sin\alpha & \cos\alpha & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix} \\
-& R_y(\alpha)=\begin{bmatrix}
-\cos \alpha & 0 & \sin \alpha & 0 \\
+R_y\left(\alpha\right) &= \begin{bmatrix}
+\cos\alpha & 0 & \sin\alpha & 0 \\
 0 & 1 & 0 & 0 \\
--\sin \alpha & 0 & \cos \alpha & 0 \\
+-\sin\alpha & 0 & \cos\alpha & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix} \\
-& R_z(\alpha)=\begin{bmatrix}
-\cos \alpha & -\sin \alpha & 0 & 0 \\
-\sin \alpha & \cos \alpha & 0 & 0 \\
+R_z\left(\alpha\right) &= \begin{bmatrix}
+\cos\alpha & -\sin\alpha & 0 & 0 \\
+\sin\alpha & \cos\alpha & 0 & 0 \\
 0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
 \end{aligned}
 $$
 
-对于一般性的旋转问题，可以用简单的旋转描述复杂的旋转。用 $x$ 轴。$y$ 轴和 $z$ 轴上的旋转来定义旋转：
+对于一般性的旋转问题，可以用简单的旋转描述复杂的旋转。用 $x$ 轴、$y$ 轴和 $z$ 轴上的旋转来定义旋转：
+
 $$
-R_{x y z}(\alpha, \beta, \gamma)=R_x(\alpha) R_y(\beta) R_z(\gamma)
+R_{xyz}\left(\alpha, \beta, \gamma\right) = R_x\left(\alpha\right) R_y\left(\beta\right) R_z\left(\gamma\right)
 $$
+
 称 $\alpha, \beta, \gamma$ 为**欧拉角**（Euler angles）。
 
-#### 罗德里格斯旋转公式（Rodrigues’ Rotation Formula）
+#### 罗德里格斯旋转公式（Rodrigues' Rotation Formula）
 
-绕着旋转轴 $\vec{n}$ 旋转角度 $\alpha$。默认旋转轴是过原点的，对于不过原点的条件可以将图形平移到过原点的旋转轴上，旋转后再平移回去。罗德里格斯旋转公式是：
+绕着单位旋转轴 $\mathbf{n}$ 旋转角度 $\alpha$。默认旋转轴是过原点的，对于不过原点的情况可以将图形平移到过原点的旋转轴上，旋转后再平移回去。罗德里格斯旋转公式是：
+
 $$
-R(\boldsymbol{n}, \alpha)=\cos \alpha \cdot I+ (1-\cos \alpha) \boldsymbol{n} \boldsymbol{n}^T+\sin \alpha \cdot\left[\begin{array}{ccc}
+R\left(\mathbf{n}, \alpha\right) = \cos\alpha \cdot I + \left(1 - \cos\alpha\right) \mathbf{n} \mathbf{n}^{\mathrm{T}} + \sin\alpha \cdot \begin{bmatrix}
 0 & -n_z & n_y \\
 n_z & 0 & -n_x \\
 -n_y & n_x & 0
-\end{array}\right]
+\end{bmatrix}
 $$
 
 ## 视图变换
@@ -579,15 +598,15 @@ $$
 
 我们需要对相机位置进行定义，对于一个相机我们要规定下面三个属性：
 
-- 相机位置（Position）： $\vec{e}$.
-- 相机拍摄方向（Look-at / Gaze direction）：$\hat{g}$.
-- 相机向上方向（Up direction）：$\hat{t}$.
+- 相机位置（Position）：$\vec{e}$。
+- 相机拍摄方向（Look-at / Gaze direction）：$\hat{g}$。
+- 相机向上方向（Up direction）：$\hat{t}$。
 
 根据相对运动我们可以知道，只要相机和被拍摄物体相对位置不变，那么拍摄出来的照片应当是一样的。我们可以通过对被拍摄物体做相同的变换来把相机变换到标准位置。相机的标准位置为：
 
-1. 相机位置在原点：$\left(0, 0\right)$.
-2. 相机拍摄方向是 $-z$ 轴方向.
-3. 相机的向上方向是 $y$ 轴方向.
+1. 相机位置在原点：$\left(0, 0, 0\right)$。
+2. 相机拍摄方向是 $-z$ 轴方向。
+3. 相机的向上方向是 $y$ 轴方向。
 
 将任意位置的相机移动到标准位置需要以下操作：
 
@@ -598,10 +617,10 @@ $$
 
 操作 2～4 只要满足任意两个，另外一个条件就会满足。也就是说我们需要先做一次平移变换，再做一次旋转变换。
 
-通过 $M_{view}$ 来变换相机。令 $M_{view} = R_{view}T_{view}$. $T_{view}$ 表示平移变换，$R_{view}$ 表示旋转变换。$T_{view}$ 的表示如下：
+通过 $M_{\text{view}}$ 来变换相机。令 $M_{\text{view}} = R_{\text{view}} T_{\text{view}}$。$T_{\text{view}}$ 表示平移变换，$R_{\text{view}}$ 表示旋转变换。$T_{\text{view}}$ 的表示如下：
 
 $$
-T_{ view }=\begin{bmatrix}
+T_{\text{view}} = \begin{bmatrix}
 1 & 0 & 0 & -x_e \\
 0 & 1 & 0 & -y_e \\
 0 & 0 & 1 & -z_e \\
@@ -609,14 +628,15 @@ T_{ view }=\begin{bmatrix}
 \end{bmatrix}
 $$
 
-直接求 $R_{view}$ 比较难，可以考虑其逆变换：
+直接求 $R_{\text{view}}$ 比较难，可以考虑其逆变换：
+
 $$
-R_{view }^{-1}=\begin{bmatrix}
+R_{\text{view}}^{-1} = \begin{bmatrix}
 x_{\hat{g} \times \hat{t}} & x_t & x_{-g} & 0 \\
 y_{\hat{g} \times \hat{t}} & y_t & y_{-g} & 0 \\
 z_{\hat{g} \times \hat{t}} & z_t & z_{-g} & 0 \\
 0 & 0 & 0 & 1
-\end{bmatrix}\Leftrightarrow R_{view }=\begin{bmatrix}
+\end{bmatrix} \Leftrightarrow R_{\text{view}} = \begin{bmatrix}
 x_{\hat{g} \times \hat{t}} & y_{\hat{g} \times \hat{t}} & z_{\hat{g} \times \hat{t}} & 0 \\
 x_t & y_t & z_t & 0 \\
 x_{-g} & y_{-g} & z_{-g} & 0 \\
@@ -624,7 +644,7 @@ x_{-g} & y_{-g} & z_{-g} & 0 \\
 \end{bmatrix}
 $$
 
-> 旋转变换矩阵是[正交矩阵](https://en.wikipedia.org/wiki/Orthogonal_matrix)。
+> 旋转变换矩阵是 [正交矩阵](https://en.wikipedia.org/wiki/Orthogonal_matrix)。
 
 ## 投影变换（Projection Transformation）
 
@@ -636,42 +656,43 @@ $$
 
 ### 正交投影
 
-正交投影将相机放在原点上，拍摄方向是 $-z$ 轴方向，向上方向是 $y$ 轴方向。只需要去掉 $z$ 轴后，$xy$ 平面上的图像就是投影结果。为了能够正交投影，我们会把所有模型变换到 $\left[-1,1\right]^3$ 的区间范围内。
+正交投影将相机放在原点上，拍摄方向是 $-z$ 轴方向，向上方向是 $y$ 轴方向。只需要去掉 $z$ 轴后，$xy$ 平面上的图像就是投影结果。为了能够正交投影，我们会把所有模型变换到 $\left[-1, 1\right]^3$ 的区间范围内。
 
-在空间中描述一个立方体（立方体中包含了所有需要绘制的模型），将立方体变换到 $\left[-1,1\right]^3$ 的区间范围内。
+在空间中描述一个立方体（立方体中包含了所有需要绘制的模型），将立方体变换到 $\left[-1, 1\right]^3$ 的区间范围内。
 
 ![](assets/img-004.png)
 
-定义空间中的立方体的左右在 $x$ 轴的坐标，上下在 $y$ 轴的坐标，远近在 $z$ 轴的坐标。这个立方体就可以被描述 $\left[l, r\right] \times  \left[b, t \right] \times \left[f, n\right]$。对于 $z$ 轴来说，越远 $z$ 值更小，越近 $z$ 值更大。远是小于近的，保证了右手坐标系下从 $-z$ 方向看过去 $z$ 值的规律。
+定义空间中的立方体的左右在 $x$ 轴的坐标，上下在 $y$ 轴的坐标，远近在 $z$ 轴的坐标。这个立方体就可以被描述为 $\left[l, r\right] \times \left[b, t\right] \times \left[f, n\right]$。对于 $z$ 轴来说，越远 $z$ 值越小，越近 $z$ 值越大。远是小于近的，保证了右手坐标系下从 $-z$ 方向看过去 $z$ 值的规律。
 
-将这样的立方体映射到正则 / 标准 / 规范（canonical）立方体 $\left[-1, 1\right]$ 中。
+将这样的立方体映射到正则 / 标准 / 规范（canonical）立方体 $\left[-1, 1\right]^3$ 中。
 
-变换方法是先将中心平移到原点，之后对每个边进行缩放到大小为 2。
+变换方法是先将中心平移到原点，之后将每条边缩放到长度为 2。
 
 变换矩阵为：
 
 $$
-M_{\text {ortho }}=\begin{bmatrix}
-\frac{2}{r-l} & 0 & 0 & 0 \\
-0 & \frac{2}{t-b} & 0 & 0 \\
-0 & 0 & \frac{2}{n-f} & 0 \\
+M_{\text{ortho}} = \begin{bmatrix}
+\frac{2}{r - l} & 0 & 0 & 0 \\
+0 & \frac{2}{t - b} & 0 & 0 \\
+0 & 0 & \frac{2}{n - f} & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix} \begin{bmatrix}
-1 & 0 & 0 & -\frac{r+l}{2} \\
-0 & 1 & 0 & -\frac{t+b}{2} \\
-0 & 0 & 1 & -\frac{n+f}{2} \\
+1 & 0 & 0 & -\frac{r + l}{2} \\
+0 & 1 & 0 & -\frac{t + b}{2} \\
+0 & 0 & 1 & -\frac{n + f}{2} \\
 0 & 0 & 0 & 1
 \end{bmatrix}
 $$
+
 ### 透视投影
 
-透视投影是最为广泛的投影方式。透视投影满足近大远小的性质。接下来我们定义视锥。视锥就是一个透视相机渲染时能看到区域的形状，相机放在平面的中心，一个视锥包含 4 个元素：
+透视投影是最为广泛的投影方式。透视投影满足近大远小的性质。接下来我们定义视锥。视锥就是一个透视相机渲染时能看到区域的形状，相机放在锥顶，一个视锥包含 4 个元素：
 
 ![](assets/img-005.png)
 
-1. 近平面：渲染的区域里相机最近的平面；
-2. 远平面：渲染的区域里相机最远的平面；
-3. 视野（Field of view, FOV）：平面顶部和底部中心到相机连线的夹角；
+1. 近平面：渲染区域里离相机最近的平面；
+2. 远平面：渲染区域里离相机最远的平面；
+3. 视野（Field of view，FOV）：平面顶部和底部中心到相机连线的夹角；
 4. 宽高比：平面宽度和高度之比。
 
 从一个点射出的四棱锥定义了远和近两个平面。我们可以把远平面缩小成和近平面一样大的长方形，这样视锥就会变成一个立方体。再做一次正交投影就可以得到最终的投影结果了。
@@ -682,40 +703,46 @@ $$
 
 1. 任何一个在近平面上的点不会发生变化；
 2. 远平面处的点 $z$ 值不发生变化；
+3. 远平面的中心点在变换后位置保持不变。
 
-先将四棱锥变换成长方体，然后再做正交投影变换即可，记将四棱锥变换成长方体的矩阵为：$M_{persp \rightarrow ortho}$.
+先将四棱锥变换成长方体，然后再做正交投影变换即可，记将四棱锥变换成长方体的矩阵为：$M_{\text{persp} \rightarrow \text{ortho}}$。
 
 ![](assets/img-007.png)
 
-从 $YZ$ 平面看过去，对于远平面上的点 $\left[x, y, z\right]$ 在投影变换后，根据相似三角形的性质，点的位置变为  $\left[\frac{n}{z}x, \frac{n}{z}y, z\right]$. 对于任意一个点点 $\left[x, y, z\right]$ 来说，变化过程为：
+从 $YZ$ 平面看过去，对于远平面上的点 $\left[x, y, z\right]^{\mathrm{T}}$ 在挤压变换后，根据相似三角形的性质，点的位置变为 $\left[\frac{n}{z}x, \frac{n}{z}y, z\right]^{\mathrm{T}}$。对于任意一个点 $\left[x, y, z\right]^{\mathrm{T}}$ 来说，变化过程为：
+
 $$
 \begin{bmatrix}
 x \\
 y \\
 z \\
 1
-\end{bmatrix} \Rightarrow\begin{bmatrix}
+\end{bmatrix} \Rightarrow \begin{bmatrix}
 n x / z \\
 n y / z \\
-\text { unknown } \\
+\text{unknown} \\
 1
-\end{bmatrix} \stackrel{\times z}{=}\begin{bmatrix}
+\end{bmatrix} \stackrel{\times z}{=} \begin{bmatrix}
 n x \\
 n y \\
-\text { still unknown } \\
+\text{still unknown} \\
 z
 \end{bmatrix}
 $$
+
 中间点的 $z$ 值变化目前是不确定的。但是对于以上的变化结果我们可以得到变换矩阵的部分结果：
+
 $$
-M_{persp \rightarrow ortho} = \begin{bmatrix}
+M_{\text{persp} \rightarrow \text{ortho}} = \begin{bmatrix}
 n & 0 & 0 & 0 \\
 0 & n & 0 & 0 \\
 ? & ? & ? & ? \\
 0 & 0 & 1 & 0
 \end{bmatrix}
 $$
-接下来求出未知量。对于近平面的上的点，应当满足变换：
+
+接下来求出未知量。对于近平面上的点，应当满足变换：
+
 $$
 \begin{bmatrix}
 x \\
@@ -727,14 +754,16 @@ x \\
 y \\
 n \\
 1
-\end{bmatrix}=\begin{bmatrix}
+\end{bmatrix} = \begin{bmatrix}
 n x \\
 n y \\
 n^2 \\
 n
 \end{bmatrix}
 $$
+
 因此可以得到方程：
+
 $$
 \begin{bmatrix}
 0 & 0 & A & B
@@ -743,11 +772,13 @@ x \\
 y \\
 n \\
 1
-\end{bmatrix}=n^2
+\end{bmatrix} = n^2
 $$
-$n^2$ 显然和 $x$，$y$ 的值没有什么关系，因此 $x$，$y$ 的系数为 $0$。但是方程不能解出，还需要一个方程。
+
+$n^2$ 显然和 $x$、$y$ 的值没有什么关系，因此 $x$、$y$ 的系数为 $0$。但是单个方程不能解出两个未知数，还需要一个方程。
 
 对于远平面，我们选择中心点，变换应当满足：
+
 $$
 \begin{bmatrix}
 0 \\
@@ -759,14 +790,16 @@ f \\
 0 \\
 f \\
 1
-\end{bmatrix} == \begin{bmatrix}
+\end{bmatrix} = \begin{bmatrix}
 0 \\
 0 \\
 f^2 \\
 f
 \end{bmatrix}
 $$
+
 可以得到方程：
+
 $$
 \begin{bmatrix}
 0 & 0 & A & B
@@ -775,25 +808,31 @@ $$
 0 \\
 f \\
 1
-\end{bmatrix}=f^2
+\end{bmatrix} = f^2
 $$
+
 方程展开后可以得到：
+
 $$
 \begin{aligned}
-& A n+B=n^2 \\
-& A f+B=f^2
+A n + B &= n^2 \\
+A f + B &= f^2
 \end{aligned}
 $$
+
 解得：
+
 $$
 \begin{aligned}
-& A=n+f \\
-& B=-n f
+A &= n + f \\
+B &= -n f
 \end{aligned}
 $$
+
 因此我们就解出了变换矩阵：
+
 $$
-M_{persp \rightarrow ortho} = \begin{bmatrix}
+M_{\text{persp} \rightarrow \text{ortho}} = \begin{bmatrix}
 n & 0 & 0 & 0 \\
 0 & n & 0 & 0 \\
 0 & 0 & n + f & -nf \\
@@ -802,12 +841,22 @@ n & 0 & 0 & 0 \\
 $$
 
 所以：
+
+$$
+M_{\text{persp}} = M_{\text{ortho}} M_{\text{persp} \rightarrow \text{ortho}}
+$$
+
+### 透视投影变换后的正交投影变换矩阵
+
+对于定义好的视锥，我们定义垂直视野角度为 $\alpha$，宽高比为 $\text{ratio}$，近平面 $z$ 值为 $n$（在右手坐标系下相机朝向 $-z$，故 $n < 0$），那么近平面对应的长方体边界满足：
+
 $$
 \begin{aligned}
-M_{persp} &= M_{ortho}M_{persp \rightarrow ortho}\\
+t &= \left|n\right|\tan\frac{\alpha}{2} = -n\tan\frac{\alpha}{2} \\
+b &= -t \\
+r &= \text{ratio} \cdot t \\
+l &= -r
 \end{aligned}
 $$
 
-### 透视投影的变换后的正交投影变换矩阵
-
-对于定义好的视锥，我们定义视野角度为 $\alpha$，宽高比为 $radio$，近平面 $z$ 值为 $n$，那么投影变换后的长方体的中 $t = n \tan{\frac{\alpha}{2}}$，$b=-n\tan{\frac{\alpha}{2}}$，$r = radio * n \tan{\frac{\alpha}{2}}$，$l=-radio * n \tan{\frac{\alpha }{2}}$ 代入正交投影变化公式中即可。
+代入正交投影变换矩阵 $M_{\text{ortho}}$ 即可。

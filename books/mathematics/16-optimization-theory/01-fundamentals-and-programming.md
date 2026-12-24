@@ -74,7 +74,7 @@ $$ {numbered=false}
 :::
 
 ::: remark
-即使优化问题可行且目标函数在可行域上有下界，最小值也未必能够达到。例如，问题 $\min_{x \in \RR} \mathrm{e}^x$ 与 $\min_{x > 0} x$ 的下确界均为 $0$，但不存在任何可行点能使函数值等于 $0$，此时最优解集合为空集。根据魏尔斯特拉斯（Weierstrass）极值定理，若 $f$ 在非空紧集（在 $\RR^n$ 中即有界闭集）$\mathcal{F}$ 上连续，则至少存在一个全局最优解；若 $\mathcal{F} = \RR^n$ 且连续函数 $f$ 满足强制性（Coercivity）条件 $\lim_{\left\lVert \mathbf{x} \right\rVert_2 \to +\infty} f\left(\mathbf{x}\right) = +\infty$，则通过选取非空紧子水平集同样可证全局最优解必然存在。
+即使优化问题可行且目标函数在可行域上有下界，最小值也未必能够达到。例如，问题 $\min_{x \in \RR} \mathrm{e}^x$ 与 $\min_{x > 0} x$ 的下确界均为 $0$，但不存在任何可行点能使函数值等于 $0$，此时最优解集合为空集。根据魏尔斯特拉斯（Weierstrass）极值定理（@ref(thm-calc-evt)），若 $f$ 在非空紧集（在 $\RR^n$ 中即有界闭集）$\mathcal{F}$ 上连续，则至少存在一个全局最优解；若 $\mathcal{F} = \RR^n$ 且连续函数 $f$ 满足强制性（Coercivity）条件 $\lim_{\left\lVert \mathbf{x} \right\rVert_2 \to +\infty} f\left(\mathbf{x}\right) = +\infty$，则通过选取非空紧子水平集同样可证全局最优解必然存在。
 :::
 
 ### 局部最优、全局最优与无约束最优性条件
@@ -88,7 +88,7 @@ $$ {numbered=false}
 2. 若存在半径 $\delta > 0$，使得对所有满足 $\left\lVert \mathbf{x} - \mathbf{x}^* \right\rVert_2 < \delta$ 的可行点 $\mathbf{x} \in \mathcal{F}$ 均有 $f\left(\mathbf{x}^*\right) \leq f\left(\mathbf{x}\right)$，则称 $\mathbf{x}^*$ 为局部最优解（Local Optimum / Local Minimizer）；若在去心邻域内严格不等号成立，则称为严格局部最优解。
 :::
 
-在无约束优化问题 $\min_{\mathbf{x} \in \RR^n} f\left(\mathbf{x}\right)$ 中，若 $f$ 足够光滑，可利用一阶梯度与二阶海森矩阵刻画局部最优点的必要条件与充分条件[@nocedal-wright]。
+在无约束优化问题 $\min_{\mathbf{x} \in \RR^n} f\left(\mathbf{x}\right)$ 中，若 $f$ 足够光滑，可利用多元二阶泰勒展开（@ref(thm-calc-taylor-multi)）、一阶梯度与二阶海森矩阵及其定性（@ref(def-la-definiteness)、@ref(sec-la-mat-calc)）刻画局部最优点的必要条件与充分条件[@nocedal-wright]。
 
 ::: theorem {#thm-opt-unconstrained-opt title="无约束优化的一阶与二阶最优性条件"}
 设 $f \colon \RR^n \to \RR$ 在 $\mathbf{x}^*$ 的某邻域内二阶连续可微，则：

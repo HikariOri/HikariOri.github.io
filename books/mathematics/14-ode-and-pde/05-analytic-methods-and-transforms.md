@@ -146,7 +146,7 @@ $$ {#eq-de-radial-laplacian}
 
 积分变换的核心威力在于把微积分中的求导运算转化为变换域中的乘法运算，从而将常微分方程代数化、将偏微分方程降维为常微分方程[@stein-shakarchi-fourier]。
 
-对于半轴 $t \geq 0$ 上的初值问题，单边拉普拉斯变换（Laplace Transform）定义为
+对于半轴 $t \geq 0$ 上的初值问题，单边拉普拉斯变换（Laplace Transform，完整收敛域与复反演理论参见 @ref(def-ca-laplace)）定义为
 
 $$
 \mathcal{L}\left\{f\left(t\right)\right\}\left(s\right) = F\left(s\right) \coloneqq \int_0^{\infty} \mathrm{e}^{-s t} f\left(t\right)\dif t.
@@ -163,7 +163,7 @@ $$ {#eq-de-laplace-def}
 | 单位脉冲 $\delta\left(t - a\right)$ | $\mathrm{e}^{-a s}$（$a \geq 0$） | 卷积 $\left(f * g\right)\left(t\right)$ | $F\left(s\right) G\left(s\right)$ |
 :::
 
-对于全空间 $x \in \RR$（或 $\RR^n$）上的无限域偏微分方程，傅里叶变换（Fourier Transform）及其逆变换写作
+对于全空间 $x \in \RR$（或 $\RR^n$）上的无限域偏微分方程，傅里叶变换（Fourier Transform，详论见 @ref(def-ca-fourier-transform)）及其逆变换写作
 
 $$
 \hat{f}\left(k\right) = \mathcal{F}\left\{f\right\}\left(k\right) \coloneqq \int_{-\infty}^{+\infty} f\left(x\right)\mathrm{e}^{-\mathrm{i} k x}\dif x,
@@ -171,7 +171,7 @@ $$
   f\left(x\right) = \frac{1}{2\pi}\int_{-\infty}^{+\infty} \hat{f}\left(k\right)\mathrm{e}^{\mathrm{i} k x}\dif k.
 $$ {#eq-de-fourier-def}
 
-在适当衰减条件下，空间求导转化为频域乘以 $\mathrm{i} k$：$\mathcal{F}\left\{f'\right\} = \mathrm{i} k\hat{f}$，$\mathcal{F}\left\{f''\right\} = -k^2 \hat{f}$。以无限长杆热方程 $u_t = \alpha u_{xx},\; u\left(x, 0\right) = f\left(x\right)$ 为例，对空间变量作傅里叶变换得一阶常微分方程 $\frac{\partial \hat{u}}{\partial t} = -\alpha k^2 \hat{u}$，解出 $\hat{u}\left(k, t\right) = \hat{f}\left(k\right)\mathrm{e}^{-\alpha k^2 t}$；因 $\mathcal{F}^{-1}\bigl\{\mathrm{e}^{-\alpha k^2 t}\bigr\} = \left(4\pi\alpha t\right)^{-1/2}\mathrm{e}^{-x^2 / \left(4\alpha t\right)}$，由傅里叶卷积定理立即重现热核卷积公@ref(eq-de-heat-kernel)。
+在适当衰减条件下，空间求导转化为频域乘以 $\mathrm{i} k$：$\mathcal{F}\left\{f'\right\} = \mathrm{i} k\hat{f}$，$\mathcal{F}\left\{f''\right\} = -k^2 \hat{f}$。以无限长杆热方程 $u_t = \alpha u_{xx},\; u\left(x, 0\right) = f\left(x\right)$ 为例，对空间变量作傅里叶变换得一阶常微分方程 $\frac{\partial \hat{u}}{\partial t} = -\alpha k^2 \hat{u}$，解出 $\hat{u}\left(k, t\right) = \hat{f}\left(k\right)\mathrm{e}^{-\alpha k^2 t}$；因 $\mathcal{F}^{-1}\bigl\{\mathrm{e}^{-\alpha k^2 t}\bigr\} = \left(4\pi\alpha t\right)^{-1/2}\mathrm{e}^{-x^2 / \left(4\alpha t\right)}$，由傅里叶卷积定理（@ref(thm-calc-conv-theorem)）立即重现热核卷积公式 @ref(eq-de-heat-kernel)。
 
 ### Green 函数与 Duhamel 原理
 

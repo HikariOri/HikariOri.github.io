@@ -11,7 +11,7 @@ title: "经典积分定理、势场理论与亥姆霍兹分解"
 
 ### 梯度定理（线积分基本定理）
 
-将一元微积分基本定理 $\int_a^b f'\left(t\right)\dif t = f\left(b\right) - f\left(a\right)$ 推广至空间曲线上的梯度场，便得到梯度定理。
+将一元微积分基本定理（@ref(thm-calc-ftc)）$\int_a^b f'\left(t\right)\dif t = f\left(b\right) - f\left(a\right)$ 推广至空间曲线上的梯度场，便得到梯度定理。
 
 ::: theorem {#thm-va-gradient-thm title="梯度定理（Fundamental Theorem for Line Integrals）"}
 设标量场 $f$ 在开区域 $\Omega \subseteq \RR^3$ 上连续可微，$C \subset \Omega$ 为起点为 $A$、终点为 $B$ 的分段光滑有向曲线，则
@@ -22,7 +22,7 @@ $$ {#eq-va-gradient-thm}
 :::
 
 ::: proof
-先设 $C$ 光滑并取正则参数化 $\mathbf{r} \colon \left[a, b\right] \to \Omega$（$\mathbf{r}\left(a\right) = A,\; \mathbf{r}\left(b\right) = B$）。由多元链式法则，$\frac{\mathrm{d} }{\mathrm{d} t}f\left(\mathbf{r}\left(t\right)\right) = \nabla f\left(\mathbf{r}\left(t\right)\right) \cdot \mathbf{r}'\left(t\right)$，因此由牛顿–莱布尼茨公式立得
+先设 $C$ 光滑并取正则参数化 $\mathbf{r} \colon \left[a, b\right] \to \Omega$（$\mathbf{r}\left(a\right) = A,\; \mathbf{r}\left(b\right) = B$）。由多元链式法则（@ref(thm-calc-multi-chain-rule)），$\frac{\mathrm{d} }{\mathrm{d} t}f\left(\mathbf{r}\left(t\right)\right) = \nabla f\left(\mathbf{r}\left(t\right)\right) \cdot \mathbf{r}'\left(t\right)$，因此由牛顿–莱布尼茨公式立得
 
 $$
 \int_C \nabla f \cdot \mathrm{d}\mathbf{r}
@@ -40,7 +40,7 @@ $$ {numbered=false}
 ### Green 定理及其面积与鞋带公式应用
 
 ::: theorem {#thm-va-green title="Green 定理（环流形式与通量形式）"}
-设 $D \subset \RR^2$ 为由分段光滑简单闭曲线（或有限条不相交闭曲线）围成的有界区域，其边界 $\partial D$ 取正向（沿边界行走时区域 $D$ 始终位于左侧）。若 $P, Q \in C^1\left(\overline{D}\right)$，则成立环流形式（切向形式）：
+设 $D \subset \RR^2$ 为由分段光滑简单闭曲线（或有限条不相交闭曲线）围成的有界区域，其边界 $\partial D$ 取正向（沿边界行走时区域 $D$ 始终位于左侧）。若 $P, Q \in C^1\left(\overline{D}\right)$，则成立环流形式（切向形式，另见微积分篇 @ref(thm-calc-green)）：
 
 $$
 \oint_{\partial D} \left(P\dif x + Q\dif y\right)
@@ -74,7 +74,7 @@ $$ {numbered=false}
 ### Gauss 散度定理与补面技巧
 
 ::: theorem {#thm-va-gauss title="Gauss 散度定理（Gauss–Ostrogradsky 定理）"}
-设 $V \subset \RR^3$ 为具有分段光滑边界曲面 $\partial V$ 的有界闭区域，取 $\mathbf{n}$ 为 $\partial V$ 的单位外法向量。若矢量场 $\mathbf{F} \in C^1\left(\overline{V}\right)$，则穿出封闭边界的总通量等于区域内部散度的体积分：
+设 $V \subset \RR^3$ 为具有分段光滑边界曲面 $\partial V$ 的有界闭区域，取 $\mathbf{n}$ 为 $\partial V$ 的单位外法向量。若矢量场 $\mathbf{F} \in C^1\left(\overline{V}\right)$，则穿出封闭边界的总通量等于区域内部散度的体积分（亦见 @ref(thm-calc-gauss)）：
 
 $$
 \oiint_{\partial V} \mathbf{F} \cdot \mathbf{n}\dif S
@@ -94,7 +94,7 @@ $$ {numbered=false}
 ### Stokes 定理与换曲面技巧
 
 ::: theorem {#thm-va-stokes title="经典 Stokes 定理"}
-设 $S \subset \RR^3$ 为分段光滑的可定向曲面，其边界 $\partial S$ 为分段光滑闭曲线，且 $S$ 的单位法向量场 $\mathbf{n}$ 与边界 $\partial S$ 的绕行方向满足右手定则（右手四指沿 $\partial S$ 方向弯曲时拇指指向 $\mathbf{n}$）。若矢量场 $\mathbf{F}$ 在包含 $S$ 的某开区域上属于 $C^1$ 类，则
+设 $S \subset \RR^3$ 为分段光滑的可定向曲面，其边界 $\partial S$ 为分段光滑闭曲线，且 $S$ 的单位法向量场 $\mathbf{n}$ 与边界 $\partial S$ 的绕行方向满足右手定则（右手四指沿 $\partial S$ 方向弯曲时拇指指向 $\mathbf{n}$）。若矢量场 $\mathbf{F}$ 在包含 $S$ 的某开区域上属于 $C^1$ 类，则（亦见 @ref(thm-calc-stokes)）
 
 $$
 \oint_{\partial S} \mathbf{F} \cdot \mathrm{d}\mathbf{r}

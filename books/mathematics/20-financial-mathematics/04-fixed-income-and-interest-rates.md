@@ -16,7 +16,7 @@ P(y) = \sum_{t=1}^{n} \frac{C}{(1 + y)^t} + \frac{F}{(1 + y)^n}
        = C\,\frac{1 - (1 + y)^{-n}}{y} + \frac{F}{(1 + y)^n}.
 $$ {#eq-fin-bond-price}
 
-当 $C = 0$ 时退化为零息债券 $P = F/(1 + y)^n$。使@ref(eq-fin-bond-price)等于市场成交价的 $y$ 称为到期收益率（Yield to Maturity，YTM），本质上即债券现金流的内部收益率。票面利率高于、等于或低于 YTM 分别对应债券的溢价、平价与折价交易；当期收益率（Current Yield）则定义为年票息除以现价 $C/P$。
+当 $C = 0$ 时退化为零息债券 $P = F/(1 + y)^n$。使@ref(eq-fin-bond-price)等于市场成交价的 $y$ 称为到期收益率（Yield to Maturity，YTM），本质上即债券现金流的内部收益率（@ref(eq-fin-npv-irr)）。票面利率高于、等于或低于 YTM 分别对应债券的溢价、平价与折价交易；当期收益率（Current Yield）则定义为年票息除以现价 $C/P$。
 
 更精确的无套利定价不应采用单一平直利率 $y$，而应使用与各期限 $t$ 对应的零息即期利率（Spot Rate）$s_t$（对应贴现因子 $D_t = (1 + s_t)^{-t}$）：
 
@@ -33,7 +33,7 @@ $$ {#eq-fin-forward-rate}
 
 ## 久期、凸性与利率风险免疫 {#sec-fin-duration-convexity}
 
-对债券价格函数 $P(y)$ 关于收益率 $y$ 作二阶泰勒展开，直接引出衡量利率风险的一阶与二阶灵敏度指标。
+对债券价格函数 $P(y)$ 关于收益率 $y$ 作二阶泰勒展开（@ref(thm-calc-taylor)），直接引出衡量利率风险的一阶与二阶灵敏度指标。
 
 ::: definition {#def-fin-duration title="麦考利久期、修正久期、DV01 与凸性"}
 设每年付息一次且市场收益率为 $y$，记第 $t$ 期现金流现值权重 $w_t \coloneqq \frac{\mathrm{CF}_t / (1 + y)^t}{P}$：
@@ -85,7 +85,7 @@ $$
 K_{\mathrm{par}} = \frac{1 - D_n}{\sum_{i=1}^{n} \tau_i D_i}.
 $$ {#eq-fin-swap-rate}
 
-当刻画动态随机利率曲线演化时，经典单因子均衡短期利率模型包括均值回复高斯的瓦西切克（Vasicek）模型与保证非负的考克斯–英格索尔–罗斯（CIR）平方根扩散模型：
+当刻画动态随机利率曲线演化时，经典单因子均衡短期利率模型包括均值回复高斯的瓦西切克（Vasicek）模型（即 OU 过程，参见 @ref(def-sp-ou)、@ref(prop-sp-ou-props)）与保证非负的考克斯–英格索尔–罗斯（CIR）平方根扩散模型（参见 @ref(def-sp-cir)）：
 
 $$
 \text{Vasicek：} \quad  \dif r_t = \kappa(\theta - r_t)\dif t + \sigma \dif W_t,
@@ -95,4 +95,4 @@ $$
 \text{CIR：} \quad  \dif r_t = \kappa(\theta - r_t)\dif t + \sigma\sqrt{r_t}\,\dif W_t,
 $$ {#eq-fin-cir}
 
-其中 $\kappa > 0$ 为均值回复速率，$\theta$ 为长期均值；CIR 模型在满足费勒条件（Feller Condition）$2\kappa\theta \geq \sigma^2$ 时严格保持 $r_t > 0$。赫尔–怀特（Hull–White）模型则令漂移项 $\theta(t)$ 随时间变化以精确拟合当前市场零息利率曲线。
+其中 $\kappa > 0$ 为均值回复速率，$\theta$ 为长期均值；@ref(eq-fin-cir) 中的 CIR 模型在满足费勒条件（Feller Condition）$2\kappa\theta \geq \sigma^2$ 时严格保持 $r_t > 0$。赫尔–怀特（Hull–White）模型则在 @ref(eq-fin-vasicek) 基础上令漂移项 $\theta(t)$ 随时间变化以精确拟合当前市场零息利率曲线。

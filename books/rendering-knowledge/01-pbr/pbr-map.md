@@ -6,34 +6,35 @@ tags: ["pbr", "rendering", "whitepaper"]
 
 # PBR 白皮书知识地图
 
-> 以毛星云《PBR 白皮书》公开五章为阅读主线，链接仓库内独立概念笔记。@ref(ch-rk-pbr-whitepaper-index, text="毛星云 PBR 白皮书 - 阅读索引")
+> 以毛星云《PBR 白皮书》公开五章为阅读主线，链接本书内独立概念笔记与论文精读，详见 @ref(ch-rk-pbr-whitepaper-index, text="毛星云《PBR 白皮书》阅读索引")；另可对照博客综述 @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") 与 @ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观")。
 
-## 1. 基础
-- @ref(ch-rk-pbr-overview, text="Physically Based Rendering")：整体渲染框架
-- @ref(ch-rk-pbr-optics-fresnel, text="PBR 光学与 Fresnel")：折射率、F0、Fresnel、金属与电介质
-- 线性空间、能量守恒、渲染方程（后续可拆分为独立笔记）
+## 1. 基础 {#sec-rk-pbr-map-basics}
 
-## 2. 核心微平面 BRDF
-- @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF - DFG")：D、F、G 之间的关系
-- @ref(ch-rk-pbr-ndf, text="PBR 法线分布函数 NDF")：GGX、Beckmann、GTR、各向异性
-- @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G")：Smith、联合遮蔽、白炉测试
+- @ref(ch-rk-pbr-overview, text="Physically Based Rendering")：整体渲染框架、能量守恒、线性空间与渲染方程 [@kajiya1986rendering; @pharr2023pbrt; @akenine2018rtr4]
+- @ref(ch-rk-pbr-optics-fresnel, text="PBR 光学与 Fresnel")：折射率、$F_0$、Fresnel [@schlick1994inexpensive]、金属与电介质
+- @ref(ch-rk-games101, text="GAMES101 核心知识精要")：辐射度量、渲染方程、路径追踪与颜色空间入门
 
-## 3. Disney 与材质工作流
-- Disney Diffuse、GTR、Schlick Fresnel、Smith GGX
-- 金属度/粗糙度参数化、分层材质与多波瓣
-- 待整理：Disney Principled BRDF 的独立深入笔记
+## 2. 核心微平面 BRDF {#sec-rk-pbr-map-dfg}
 
-## 4. 与已有 3DGS 知识的联系
+- @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项")：$D$、$F$、$G$ 之间的关系与微平面反射框架 [@cook1982reflectance; @walter2007microfacet]
+- @ref(ch-rk-pbr-ndf, text="PBR 法线分布函数 NDF")：GGX [@trowbridge1975average; @walter2007microfacet]、Beckmann、GTR [@burley2012physically]、各向异性
+- @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G")：Smith、高度相关联合遮蔽、白炉测试 [@heitz2014understanding]
+
+## 3. Disney、UE4 与材质工作流 {#sec-rk-pbr-map-workflow}
+
+- @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney")：MERL 100 实测数据 [@matusik2003data]、Disney Diffuse、GTR、Clearcoat、Sheen 与材质分层 [@burley2012physically]
+- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")：Metallic-Roughness 参数化、Split-Sum IBL 与代表点面积光 [@karis2013real]（另见实践速查 @ref(notes::ch-notes-ue4-real-shading, text="UE4 实时着色速查笔记")）
+- @ref(ch-rk-prt, text="Precomputation-Based Rendering")：球谐光照与预计算辐射度传输，连接 diffuse IBL 与 light probe [@ramamoorthi2009precomputation]
+
+## 4. 与已有 3DGS 知识的联系 {#sec-rk-pbr-map-3dgs}
+
 - @ref(ch-rk-gaussian-pbr, text="Gaussian PBR")：将 PBR 材质参数映射到 Gaussian primitive
+- @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians")：基于 Gaussian 级 PBR 与 BVH 光线追踪的可重光照 3DGS [@gao2024relightable]
 - @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster")：与材质无关但影响大场景调度和 LOD
-- @ref(ch-rk-gs-normal-rendering, text="gaussian-splat-normal-rendering-note")：法线推导与 shader 工程实现
+- @ref(ch-rk-gs-normal-rendering, text="Gaussian Splat 法线渲染笔记")：从 3D 协方差矩阵推导法线与 shader 工程实现
 
-## 5. 原文
+## 5. 原文与延伸阅读 {#sec-rk-pbr-map-refs}
+
 - [毛星云 PBR 白皮书](https://github.com/QianMo/PBR-White-Paper)
-- @ref(ch-rk-pbr-whitepaper-index, text="毛星云 PBR 白皮书 - 阅读索引")
-
-## 待补充
-- 渲染方程与 BxDF 分类
-- Disney Principled BRDF 参数及实现差异
-- IBL 分割和积分近似
-- White Furnace 数值测试代码
+- @ref(ch-rk-pbr-whitepaper-index, text="毛星云《PBR 白皮书》阅读索引")
+- 进阶主题（待扩展）：多次散射能量补偿、IBL 预积分与 White Furnace 数值验证脚本（数值积分基础可参考 @ref(mathematics::sec-na-quadrature, text="数值积分") 与 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")）

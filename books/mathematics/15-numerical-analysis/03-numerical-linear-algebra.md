@@ -29,7 +29,7 @@ $$ {#eq-na-lu}
 
 一旦完成分解，求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 只需执行两次 $O\left(n^2\right)$ 的三角代换：先前代求解 $\mathbf{L}\mathbf{y} = \mathbf{P}\mathbf{b}$，再回代求解 $\mathbf{U}\mathbf{x} = \mathbf{y}$。当系数矩阵 $\mathbf{A}$ 固定而右端项 $\mathbf{b}$ 多次变化时，只需执行一次 $O\left(n^3\right)$ 的分解并反复复用。在数值编程中，应当严禁为了求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 而显式计算逆矩阵 $\mathbf{A}^{-1}$ 再左乘 $\mathbf{b}$——显式求逆不仅计算量更大（约 $2n^3$ 次浮点运算），且会带来更差的后向误差界。
 
-当系数矩阵具有特殊结构时，应当优先利用结构以成倍降低复杂度并提升稳定性。对于实对称正定（SPD）矩阵 $\mathbf{A} = \mathbf{A}^{\mathsf{T}} \succ \mathbf{0}$，存在唯一主对角元全为正的下三角矩阵 $\mathbf{L}$ 给出 Cholesky 分解（复埃尔米特正定情形为 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathrm{H}}$）：
+当系数矩阵具有特殊结构时，应当优先利用结构以成倍降低复杂度并提升稳定性。对于实对称正定（SPD）矩阵 $\mathbf{A} = \mathbf{A}^{\mathsf{T}} \succ \mathbf{0}$，存在唯一主对角元全为正的下三角矩阵 $\mathbf{L}$ 给出 Cholesky 分解（@ref(thm-la-cholesky)，复埃尔米特正定情形为 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathrm{H}}$）：
 
 $$
 \mathbf{A} = \mathbf{L}\mathbf{L}^{\mathsf{T}}.
@@ -58,7 +58,7 @@ $$ {#eq-na-qr}
 
 在 Householder 反射中，为将非零向量 $\mathbf{x} \in \RR^m$ 映至 $\pm\left\lVert \mathbf{x} \right\rVert_2 \mathbf{e}_1$，取反射向量 $\mathbf{v} = \mathbf{x} + \operatorname{sign}\left(x_1\right)\left\lVert \mathbf{x} \right\rVert_2 \mathbf{e}_1$（符号与 $x_1$ 同号以避免首分量发生灾难性消去），相应反射矩阵 $\mathbf{H} = \mathbf{I} - 2\frac{\mathbf{v}\mathbf{v}^{\mathsf{T}}}{\mathbf{v}^{\mathsf{T}}\mathbf{v}}$ 既对称又正交（$\mathbf{H}^{\mathsf{T}} = \mathbf{H}$ 且 $\mathbf{H}^2 = \mathbf{I}$）。
 
-更为一般且数值上最可靠的矩阵分解工具是奇异值分解（Singular Value Decomposition，SVD）：任意实矩阵 $\mathbf{A} \in \RR^{m \times n}$（复矩阵将转置换为共轭转置）均可分解为
+更为一般且数值上最可靠的矩阵分解工具是奇异值分解（Singular Value Decomposition，SVD；参见 @ref(thm-la-svd) 与 @ref(thm-ma-svd)）：任意实矩阵 $\mathbf{A} \in \RR^{m \times n}$（复矩阵将转置换为共轭转置）均可分解为
 
 $$
 \mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}, \qquad
@@ -66,7 +66,7 @@ $$
     \mathbf{V}^{\mathsf{T}}\mathbf{V} = \mathbf{I},
 $$ {#eq-na-svd}
 
-其中 $\boldsymbol{\Sigma} = \diag\left(\sigma_1, \dots, \sigma_p\right)$（$p = \min\left(m, n\right)$），奇异值按非增序排列 $\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_r > 0 = \sigma_{r+1} = \cdots = \sigma_p$（$r = \rank\left(\mathbf{A}\right)$）。借助 SVD 可立即构造 Moore–Penrose 伪逆 $\mathbf{A}^+ = \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^{\mathsf{T}}$（将 $\boldsymbol{\Sigma}$ 中所有非零奇异值取倒数后转置），从而统一给出任意超定、欠定乃至秩亏线性最小二乘问题的最小范数解 $\mathbf{x}^+ = \mathbf{A}^+\mathbf{b}$。SVD 在降维、主成分分析（PCA）、图像压缩与病态反问题中的理论核心则是最佳低秩逼近定理[@golub-vanloan; @horn-johnson-matrix]。
+其中 $\boldsymbol{\Sigma} = \diag\left(\sigma_1, \dots, \sigma_p\right)$（$p = \min\left(m, n\right)$），奇异值按非增序排列 $\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_r > 0 = \sigma_{r+1} = \cdots = \sigma_p$（$r = \rank\left(\mathbf{A}\right)$）。借助 SVD 可立即构造 Moore–Penrose 伪逆（@ref(def-la-pinv)）$\mathbf{A}^+ = \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^{\mathsf{T}}$（将 $\boldsymbol{\Sigma}$ 中所有非零奇异值取倒数后转置），从而统一给出任意超定、欠定乃至秩亏线性最小二乘问题的最小范数解 $\mathbf{x}^+ = \mathbf{A}^+\mathbf{b}$。SVD 在降维、主成分分析（PCA）、图像压缩与病态反问题中的理论核心则是最佳低秩逼近定理[@golub-vanloan; @horn-johnson-matrix]。
 
 ::: theorem {#thm-na-eym title="Eckart–Young–Mirsky 最佳低秩逼近定理"}
 设 $\mathbf{A} = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}} \in \RR^{m \times n}$ 为奇异值分解（$r = \rank\left(\mathbf{A}\right)$）。对任意 $1 \leq k < r$，定义截断矩阵 $\mathbf{A}_k \coloneqq \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，则对一切秩不超过 $k$ 的矩阵 $\mathbf{B} \in \RR^{m \times n}$，在谱范数与 Frobenius 范数下均成立
@@ -77,7 +77,7 @@ $$
 $$ {#eq-na-eym}
 :::
 
-除 LU、Cholesky、QR 与 SVD 外，现代数值线性代数还频繁使用 $\mathbf{L}\mathbf{D}\mathbf{L}^{\mathsf{T}}$、Schur、极分解（Polar）、Hessenberg 约化、对称三对角化、非负矩阵分解（NMF）及列选主元秩揭示 QR（Rank-revealing QR）。值得强调的是，尽管 Jordan 标准形在纯理论分析中地位重要，但它在数值计算中极不稳定（任意微小扰动都可能破坏亏损块的约当结构），因此实用特征值与矩阵函数算法几乎一律采用酉相似下的 Schur 分解 $\mathbf{A} = \mathbf{Q}\mathbf{T}\mathbf{Q}^{\mathrm{H}}$（$\mathbf{T}$ 上三角）。@ref(tab-na-solver-choice)归纳了面向不同矩阵结构的推荐求解器选择原则。
+除 LU、Cholesky、QR 与 SVD 外，现代数值线性代数还频繁使用 $\mathbf{L}\mathbf{D}\mathbf{L}^{\mathsf{T}}$、Schur、极分解（Polar）、Hessenberg 约化、对称三对角化、非负矩阵分解（NMF）及列选主元秩揭示 QR（Rank-revealing QR）。值得强调的是，尽管 Jordan 标准形（@ref(thm-ma-jordan)）在纯理论分析中地位重要，但它在数值计算中极不稳定（任意微小扰动都可能破坏亏损块的约当结构），因此实用特征值与矩阵函数算法几乎一律采用酉相似下的 Schur 分解（@ref(thm-ma-schur)）$\mathbf{A} = \mathbf{Q}\mathbf{T}\mathbf{Q}^{\mathrm{H}}$（$\mathbf{T}$ 上三角）。@ref(tab-na-solver-choice)归纳了面向不同矩阵结构的推荐求解器选择原则。
 
 ::: table {#tab-na-solver-choice caption="按矩阵代数与稀疏结构选择数值线性代数求解器的实用指南"}
 | **矩阵结构** | **推荐分解或算法** | **主要原因与注意事项** |

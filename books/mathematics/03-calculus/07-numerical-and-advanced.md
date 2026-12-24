@@ -75,7 +75,7 @@ $$
 J\left[y\right] = \int_a^b L\left(x, y\left(x\right), y'\left(x\right)\right)\dif x
 $$ {#eq-calc-functional}
 
-在固定边界条件 $y\left(a\right) = y_a, y\left(b\right) = y_b$ 下取得极值的最优函数 $y\left(x\right)$。从几何中最短测地线、最速降线问题，到经典力学中的哈密顿最小作用量原理，其核心必要条件均归结为欧拉–拉格朗日方程。
+在固定边界条件 $y\left(a\right) = y_a, y\left(b\right) = y_b$ 下取得极值的最优函数 $y\left(x\right)$。从几何中最短测地线、最速降线问题，到经典力学中的哈密顿最小作用量原理（其物理展开与对称性守恒律详见 @ref(landau-mechanics::ch-landau-mechanics-notes, text="朗道力学第一卷核心笔记")），其核心必要条件均归结为欧拉–拉格朗日方程。
 
 ::: theorem {#thm-calc-euler-lagrange title="欧拉–拉格朗日方程（Euler–Lagrange Equation）"}
 设拉格朗日量 $L\left(x, y, p\right)$ 具有连续二阶偏导数。若 $y \in C^2\left(\left[a, b\right]\right)$ 是泛函 @ref(eq-calc-functional)在满足边界条件 $y\left(a\right) = y_a, y\left(b\right) = y_b$ 的所有 $C^2$ 函数中的极值函数，则 $y\left(x\right)$ 必在 $\left[a, b\right]$ 上处处满足二阶常微分方程：

@@ -92,30 +92,30 @@ $$ {#eq-crypto-correctness}
 
 ### 初等数论与高效模运算
 
-设 $n \in \NN^+$ 为正整数。若整数 $a, b \in \ZZ$ 满足 $n \mid \left(a - b\right)$，称 $a$ 与 $b$ 模 $n$ 同余，记作 $a \equiv b \pmod{n}$。模运算与整数加、乘、幂运算相容：
+设 $n \in \NN^+$ 为正整数。若整数 $a, b \in \ZZ$ 满足 $n \mid \left(a - b\right)$，称 $a$ 与 $b$ 模 $n$ 同余（@ref(def-nt-congruence)），记作 $a \equiv b \pmod{n}$。模运算与整数加、乘、幂运算相容：
 
 $$
 \left(a + b\right) \bmod n = \bigl[\left(a \bmod n\right) + \left(b \bmod n\right)\bigr] \bmod n, \qquad
   \left(ab\right) \bmod n = \bigl[\left(a \bmod n\right)\left(b \bmod n\right)\bigr] \bmod n,
 $$ {numbered=false}
 
-且对非负整数 $b, c$ 有 $a^{bc} \equiv \left(a^b\right)^c \pmod{n}$。求两整数最大公约数 $\gcd\left(a, b\right)$ 的经典方法是欧几里得算法（Euclidean Algorithm），其核心递推基于恒等式 $\gcd\left(a, b\right) = \gcd\left(b, a \bmod b\right)$。扩展欧几里得算法（Extended Euclidean Algorithm）进一步回代求出一组整数 $x, y \in \ZZ$，使之满足贝祖恒等式（Bézout's Identity）：
+且对非负整数 $b, c$ 有 $a^{bc} \equiv \left(a^b\right)^c \pmod{n}$。求两整数最大公约数 $\gcd\left(a, b\right)$ 的经典方法是欧几里得算法（@ref(prop-nt-euclidean-alg)），其核心递推基于恒等式 $\gcd\left(a, b\right) = \gcd\left(b, a \bmod b\right)$。扩展欧几里得算法进一步回代求出一组整数 $x, y \in \ZZ$，使之满足贝祖恒等式（@ref(thm-nt-bezout)、@ref(thm-alg-bezout)）：
 
 $$
 ax + by = \gcd\left(a, b\right).
 $$ {#eq-crypto-bezout}
 
-若存在整数 $x$ 使 $ax \equiv 1 \pmod{n}$，则称 $x$ 为 $a$ 模 $n$ 的乘法逆元，记作 $a^{-1} \bmod n$。由@ref(eq-crypto-bezout)立即可知，模逆元存在的充要条件为 $\gcd\left(a, n\right) = 1$；例如 $7 \times 15 = 105 \equiv 1 \pmod{26}$，故 $7^{-1} \equiv 15 \pmod{26}$。
+若存在整数 $x$ 使 $ax \equiv 1 \pmod{n}$，则称 $x$ 为 $a$ 模 $n$ 的乘法逆元（@ref(def-nt-mod-inverse)），记作 $a^{-1} \bmod n$。由@ref(eq-crypto-bezout)立即可知，模逆元存在的充要条件为 $\gcd\left(a, n\right) = 1$；例如 $7 \times 15 = 105 \equiv 1 \pmod{26}$，故 $7^{-1} \equiv 15 \pmod{26}$。
 
 ::: definition {#def-crypto-totient title="欧拉函数（Euler's Totient Function）"}
-对正整数 $n$，欧拉函数 $\varphi\left(n\right)$ 定义为集合 $\left\{1, 2, \dots, n\right\}$ 中与 $n$ 互素的整数个数，即 $\varphi\left(n\right) \coloneqq \left\lvert \left\{a \in \left\{1, \dots, n\right\} \mid \gcd\left(a, n\right) = 1\right\} \right\rvert$。若 $n$ 的标准素因数分解为 $n = \prod_{i=1}^r p_i^{a_i}$，则有乘积公式
+对正整数 $n$，欧拉函数 $\varphi\left(n\right)$ 定义为集合 $\left\{1, 2, \dots, n\right\}$ 中与 $n$ 互素的整数个数，即 $\varphi\left(n\right) \coloneqq \left\lvert \left\{a \in \left\{1, \dots, n\right\} \mid \gcd\left(a, n\right) = 1\right\} \right\rvert$。若 $n$ 的标准素因数分解（@ref(thm-nt-fta)）为 $n = \prod_{i=1}^r p_i^{a_i}$，则有乘积公式
 
 $$
 \varphi\left(n\right) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right).
 $$ {#eq-crypto-totient}
 :::
 
-特别地，当 $p$ 为素数时 $\varphi\left(p\right) = p - 1$；当 $p, q$ 为不同素数时 $\varphi\left(pq\right) = \left(p - 1\right)\left(q - 1\right)$。欧拉函数直接联系着初等数论中三大支撑公钥密码的经典定理。
+特别地，当 $p$ 为素数时 $\varphi\left(p\right) = p - 1$；当 $p, q$ 为不同素数时 $\varphi\left(pq\right) = \left(p - 1\right)\left(q - 1\right)$。欧拉函数（@ref(def-nt-basic-arith-funcs)）直接联系着初等数论中三大支撑公钥密码的经典定理（数论篇详证见 @ref(thm-nt-euler-theorem)、@ref(cor-nt-fermat-little) 与 @ref(thm-nt-crt)）。
 
 ::: theorem {#thm-crypto-euler-fermat title="欧拉定理与费马小定理"}
 设 $n \in \NN^+$，$a \in \ZZ$ 且 $\gcd\left(a, n\right) = 1$，则有欧拉定理：
@@ -167,7 +167,7 @@ $$ {#eq-crypto-crt-solution}
 
 中国剩余定理广泛应用于 RSA 私钥解密加速、大整数并行计算、剩余数系统（RNS）及同态加密中的高效多项式分解。在计算大指数模幂 $a^b \bmod n$ 时，直接求 $a^b$ 会导致指数级位数膨胀；现代实现普遍采用二进制快速幂（Square-and-Multiply）：将指数展开为二进制 $b = \sum_{j=0}^{\ell-1} b_j 2^j$（如 $13 = \left(1101\right)_2$ 对应 $a^{13} = a^8 a^4 a$），借助反复平方与条件模乘，将模乘次数降至 $O\left(\log b\right)$。需要指出，私钥指数运算的分支执行时间可能泄露秘密比特，因此实际实现还需配合常数时间算法（如 Montgomery 阶梯）。
 
-公钥体制常需随机生成数千比特的大素数，主流素性检测方法归纳于@ref(tab-crypto-primality)。工程中最常用的是米勒–拉宾（Miller-Rabin）概率素性检测：对任意奇合数 $n$，将 $n - 1$ 写作 $2^s d$（$d$ 为奇数），随机独立均匀选取底数 $a \in \left\{2, \dots, n - 2\right\}$，每轮将合数误判为素数的概率不超过 $1/4$；经过 $t$ 轮独立测试后，误判概率上界严格不超过 $4^{-t}$。
+公钥体制常需随机生成数千比特的大素数（素数分布渐近规律由素数定理 @ref(thm-nt-pnt) 刻画），主流素性检测方法归纳于@ref(tab-crypto-primality)。工程中最常用的是米勒–拉宾（Miller-Rabin）概率素性检测：对任意奇合数 $n$，将 $n - 1$ 写作 $2^s d$（$d$ 为奇数），随机独立均匀选取底数 $a \in \left\{2, \dots, n - 2\right\}$，每轮将合数误判为素数的概率不超过 $1/4$；经过 $t$ 轮独立测试后，误判概率上界严格不超过 $4^{-t}$。
 
 ::: table {#tab-crypto-primality caption="密码学中常见素性检测方法比较"}
 | **方法名称** | **英文名称** | **算法特点与适用范围** |
@@ -181,12 +181,12 @@ $$ {#eq-crypto-crt-solution}
 
 ### 群、有限域、多项式商环与数论变换
 
-代数结构赋予密码系统严密的运算封闭性与困难问题载体。群 $\left(G, *\right)$ 是配备满足封闭性、结合律、单位元与逆元公理之二元运算的集合；若存在生成元 $g \in G$ 使得 $G = \langle g \rangle = \left\{g^0, g^1, \dots, g^{q-1}\right\}$，则称 $G$ 为 $q$ 阶循环群（Cyclic Group）。密码学中最核心的群包括模加群 $\ZZ_n$（秘密分享）、素数模乘法群 $\ZZ_p^*$（Diffie-Hellman、ElGamal）、椭圆曲线点群 $E\left(\FF_p\right)$（ECC、ECDSA）以及抽象素数阶循环群（Schnorr 协议与零知识证明）。
+代数结构赋予密码系统严密的运算封闭性与困难问题载体。群 $\left(G, *\right)$（@ref(def-alg-group)）是配备满足封闭性、结合律、单位元与逆元公理之二元运算的集合；若存在生成元 $g \in G$ 使得 $G = \langle g \rangle = \left\{g^0, g^1, \dots, g^{q-1}\right\}$，则称 $G$ 为 $q$ 阶循环群（@ref(def-alg-cyclic)）。密码学中最核心的群包括模加群 $\ZZ_n$（秘密分享）、素数模乘法群 $\ZZ_p^*$（Diffie-Hellman、ElGamal，由高斯原根定理 @ref(thm-nt-primitive-root-thm) 保证其为循环群）、椭圆曲线点群 $E\left(\FF_p\right)$（ECC、ECDSA，@ref(def-alg-ec)）以及抽象素数阶循环群（Schnorr 协议与零知识证明）。
 
-环（Ring）配备加法与乘法两种运算（加法成阿贝尔群、乘法结合并对加法分配）；若交换含幺环中所有非零元素均存在乘法逆元，则构成域（Field）。例如 $\ZZ_7 = \left\{0, 1, \dots, 6\right\}$ 在模 $7$ 运算下为有限域，而 $\ZZ_8$ 中元素 $2$ 无逆元故仅构成交换环。
+环（@ref(def-alg-ring)）配备加法与乘法两种运算（加法成阿贝尔群、乘法结合并对加法分配）；若交换含幺环中所有非零元素均存在乘法逆元，则构成域（@ref(def-alg-field)）。例如 $\ZZ_7 = \left\{0, 1, \dots, 6\right\}$ 在模 $7$ 运算下为有限域，而 $\ZZ_8$ 中元素 $2$ 无逆元故仅构成交换环。
 
 ::: theorem {#thm-crypto-finite-field title="有限域的存在性与构造"}
-阶为 $q$ 的有限域（伽罗瓦域，Galois Field）$\FF_q = \GF\left(q\right)$ 存在且在同构意义下唯一，当且仅当 $q = p^m$，其中 $p$ 为素数，$m \in \NN^+$。当 $m = 1$ 时，$\FF_p \cong \ZZ / p\ZZ$ 为素域；当 $m > 1$ 时，取 $\FF_p\left[x\right]$ 上任意 $m$ 次不可约多项式 $f\left(x\right)$，其商环
+阶为 $q$ 的有限域（伽罗瓦域，Galois Field）$\FF_q = \GF\left(q\right)$ 存在且在同构意义下唯一，当且仅当 $q = p^m$，其中 $p$ 为素数，$m \in \NN^+$（抽象代数篇详论见 @ref(thm-alg-finite-field-class) 与 @ref(thm-alg-irred-field)）。当 $m = 1$ 时，$\FF_p \cong \ZZ / p\ZZ$ 为素域；当 $m > 1$ 时，取 $\FF_p\left[x\right]$ 上任意 $m$ 次不可约多项式 $f\left(x\right)$，其商环
 
 $$
 \FF_{p^m} \cong \FF_p\left[x\right] / \left(f\left(x\right)\right)
@@ -197,7 +197,7 @@ $$ {#eq-crypto-ext-field}
 
 例如，高级加密标准 AES 的字节替换与列混合运算建立在二元扩域 $\GF\left(2^8\right)$ 之上，其约简多项式取为不可约多项式 $f\left(x\right) = x^8 + x^4 + x^3 + x + 1$。有限域同时也是椭圆曲线密码、Reed-Solomon 纠错码、Shamir 秘密分享及零知识证明算术电路的共同舞台。
 
-在格密码学与同态加密中，除有限域外，另一类至关重要的代数结构是负循环多项式商环
+在格密码学与同态加密中，除有限域外，另一类至关重要的代数结构是负循环多项式商环（@ref(def-alg-quotient-ring)）
 
 $$
 R_q \coloneqq \ZZ_q\left[x\right] / \left(x^n + 1\right),

@@ -9,11 +9,9 @@ description: "常用骨骼命名对照表"
 
 # 骨骼链命名对照表
 
-## 骨骼链命名对照表
+UE 5.8 的 IK Rig 自动命名本身就会搜索 `head / neck / hip / thigh / calf / knee / foot / ankle / toe / clavicle / shoulder / elbow / wrist / hand` 等常见骨骼词；VRM 也有一套标准化的人形骨骼结构；MMD 则大量使用日文骨骼名（[Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US)）。关于 Unreal Engine 中的角色控制与整体知识体系，可参阅 @ref(notes::ch-notes-ue-add-controller, text="UE 控制器与角色输入") 与 @ref(notes::ch-notes-ue-knowledge-map, text="UE 知识点总结")；骨骼动画与逆向运动学（IK）的基础理论可参阅 @ref(games101-animation::sec-texel-post, text="GAMES101：动画与模拟")。
 
-UE 5.8 的 IK Rig 自动命名本身就会搜索 `head / neck / hip / thigh / calf / knee / foot / ankle / toe / clavicle / shoulder / elbow / wrist / hand` 等常见骨骼词；VRM 也有一套标准化的人形骨骼结构；MMD 则大量使用日文骨骼名。([Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US&utm_source=chatgpt.com))
-
-### 躯干与核心骨骼
+## 躯干与核心骨骼
 
 | 中文   | English       | 日本語        | 常见骨骼名       |
 | ------ | ------------- | ------------- | ---------------- |
@@ -32,9 +30,9 @@ UE 5.8 的 IK Rig 自动命名本身就会搜索 `head / neck / hip / thigh / ca
 
 `hips → spine → chest → upper chest → neck → head`
 
-是非常常见的人形骨骼层级。VRM 官方的人形结构也是以 `hips` 为根，向上连接 `spine / chest / neck / head`。([VRM](https://vrm.dev/univrm/humanoid/humanoid_overview/?utm_source=chatgpt.com))
+是非常常见的人形骨骼层级。VRM 官方的人形结构也是以 `hips` 为根，向上连接 `spine / chest / neck / head`（[VRM](https://vrm.dev/univrm/humanoid/humanoid_overview/)）。
 
-### 肩膀与手臂
+## 肩膀与手臂
 
 | 中文 | English             | 日本語    | 常见骨骼名              |
 | ---- | ------------------- | --------- | ----------------------- |
@@ -47,7 +45,7 @@ UE 5.8 的 IK Rig 自动命名本身就会搜索 `head / neck / hip / thigh / ca
 | 手腕 | Wrist               | 手首      | `wrist`                 |
 | 手   | Hand                | 手        | `hand`                  |
 
-#### UE 里尤其要注意
+### UE 中的注意事项
 
 Epic 的 IK Rig 自动识别会把：
 
@@ -60,7 +58,7 @@ wrist
 hand
 ```
 
-视为手臂相关关键词。([Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US&utm_source=chatgpt.com))
+视为手臂相关关键词（[Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US)）。
 
 典型 UE Mannequin 风格：
 
@@ -80,9 +78,9 @@ leftShoulder
                 └── leftHand
 ```
 
-不同格式之间可以直接对应起来。([みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html?utm_source=chatgpt.com))
+不同格式之间可以直接对应起来（[みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html)）。
 
-### 腿部
+## 腿部
 
 | 中文 | English                 | 日本語        | 常见骨骼名                       |
 | ---- | ----------------------- | ------------- | -------------------------------- |
@@ -111,7 +109,7 @@ Blender Rigify 要求的标准腿部链也是：
 thigh → shin → foot → toe
 ```
 
-并额外考虑 heel pivot。([Blender 文档](https://docs.blender.org/manual/ja/4.5/addons/rigging/rigify/rig_types/limbs.html?utm_source=chatgpt.com))
+并额外考虑 heel pivot（[Blender 文档](https://docs.blender.org/manual/ja/4.5/addons/rigging/rigify/rig_types/limbs.html)）。
 
 VRM 对应：
 
@@ -123,11 +121,11 @@ hips
                 └── leftToes
 ```
 
-([VRM](https://vrm.dev/en/vrm1/humanoid/?utm_source=chatgpt.com))
+（[VRM](https://vrm.dev/en/vrm1/humanoid/)）
 
 ## 手指
 
-这是做 Retargeting 时非常值得记的一组。
+这是做 Retargeting 时非常常用的一组骨骼命名。
 
 | 中文   | English               | 日本語   | 常见骨骼名        |
 | ------ | --------------------- | -------- | ----------------- |
@@ -147,11 +145,11 @@ ring
 pinky
 ```
 
-来识别手指链。([Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US&utm_source=chatgpt.com))
+来识别手指链（[Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US)）。
 
 ### 手指的三节
 
-人体手指通常从靠近手掌到指尖：
+人体手指通常从靠近手掌到指尖依次分为：
 
 | 中文     | English               | 日本語 |
 | -------- | --------------------- | ------ |
@@ -175,11 +173,11 @@ index_01_l
           └── index_03_l
 ```
 
-VRM、Unity Humanoid 和 UE5 Mannequin 的对应关系正是这种结构。([みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html?utm_source=chatgpt.com))
+VRM、Unity Humanoid 和 UE5 Mannequin 的对应关系正是这种结构（[みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html)）。
 
-## MMD 日语骨骼名尤其常见的一套
+## MMD 常见日语骨骼名
 
-如果你以后碰到 MMD / PMX，这几个名字一定要熟：
+在处理 MMD / PMX 模型时，以下标准骨骼名非常常见：
 
 | 中文   | MMD / 日本語        |
 | ------ | ------------------- |
@@ -203,7 +201,7 @@ VRM、Unity Humanoid 和 UE5 Mannequin 的对应关系正是这种结构。([み
 | 无名指 | 左薬指 / 右薬指     |
 | 小指   | 左小指 / 右小指     |
 
-MMD 的标准/必需骨骼里确实普遍使用 `センター、上半身、首、頭、左肩、左腕、左ひじ、左手首、左足、左ひざ、左足首` 这套命名。([Learn MikuMikuDance](https://learnmmd.com/http%3A/learnmmd.com/mmd-bone-reference-charts/?utm_source=chatgpt.com))
+MMD 的标准 / 必需骨骼普遍使用 `センター、上半身、首、頭、左肩、左腕、左ひじ、左手首、左足、左ひざ、左足首` 这套命名（[Learn MikuMikuDance](https://learnmmd.com/mmd-bone-reference-charts/)）。
 
 ## 面部常见骨骼
 
@@ -223,11 +221,11 @@ MMD 的标准/必需骨骼里确实普遍使用 `センター、上半身、首�
 | 左耳   | Left Ear     | 左耳      |
 | 右耳   | Right Ear    | 右耳      |
 
-VRM 的 Humanoid 体系除了身体骨骼之外，也定义了 `head → eye`、`jaw` 等面部相关骨骼。([VRM](https://vrm.dev/univrm/humanoid/humanoid_overview/?utm_source=chatgpt.com))
+VRM 的 Humanoid 体系除了身体骨骼之外，也定义了 `head → eye`、`jaw` 等面部相关骨骼（[VRM](https://vrm.dev/univrm/humanoid/humanoid_overview/)）。
 
 ## Twist / 扭转骨
 
-如果你开始做 UE 重定向，这组词也很重要。
+在进行 UE 动画重定向与蒙皮优化时，扭转骨同样非常重要。
 
 | 中文     | English         | 日本語       |
 | -------- | --------------- | ------------ |
@@ -247,22 +245,22 @@ MMD 中非常典型的就是：
 右手捩
 ```
 
-这类骨骼通常并不是“主要人体关节”，而是为了**改善网格变形、扭转分布**而添加的辅助骨骼。([note（ノート）](https://note.com/fantom1x/n/nca0bf10ce11f?utm_source=chatgpt.com))
+这类骨骼通常并不是「主要人体关节」，而是为了**改善网格变形与扭转分布**而添加的辅助骨骼（[note（ノート）](https://note.com/fantom1x/n/nca0bf10ce11f)）。
 
 ## IK / 辅助骨骼
 
-这部分和你最近 UE 5.8 的问题直接相关。
+在配置 IK Rig 与脚部贴地 / 手部交互时，需要区分真实变形骨骼与 IK 辅助骨骼。
 
-| 中文         | English                 | 日本語   | 典型用途     |
-| ------------ | ----------------------- | -------- | ------------ |
-| IK目标       | IK Goal                 | IKゴール | IK解算目标   |
-| IK骨         | IK Bone                 | IKボーン | IK控制       |
-| 左脚IK       | Left Foot IK            | 左足IK   | 脚部IK       |
-| 右脚IK       | Right Foot IK           | 右足IK   | 脚部IK       |
-| 左手IK       | Left Hand IK            | 左手IK   | 手部IK       |
-| 右手IK       | Right Hand IK           | 右手IK   | 手部IK       |
-| 膝部极向目标 | Knee Pole / Pole Vector | 膝Pole   | 控制膝盖朝向 |
-| 肘部极向目标 | Elbow Pole              | 肘Pole   | 控制肘部朝向 |
+| 中文         | English                 | 日本語    | 典型用途       |
+| ------------ | ----------------------- | --------- | -------------- |
+| IK 目标      | IK Goal                 | IK ゴール | IK 解算目标    |
+| IK 骨        | IK Bone                 | IK ボーン | IK 控制        |
+| 左脚 IK      | Left Foot IK            | 左足 IK   | 脚部 IK        |
+| 右脚 IK      | Right Foot IK           | 右足 IK   | 脚部 IK        |
+| 左手 IK      | Left Hand IK            | 左手 IK   | 手部 IK        |
+| 右手 IK      | Right Hand IK           | 右手 IK   | 手部 IK        |
+| 膝部极向目标 | Knee Pole / Pole Vector | 膝 Pole   | 控制膝盖朝向   |
+| 肘部极向目标 | Elbow Pole              | 肘 Pole   | 控制肘部朝向   |
 
 注意一个很容易混淆的地方：
 
@@ -288,7 +286,7 @@ foot_ik_l
 LeftFootIK
 ```
 
-通常是**控制/辅助骨骼**。
+通常是**控制 / 辅助骨骼**。
 
 MMD 中也有明确的：
 
@@ -299,11 +297,11 @@ MMD 中也有明确的：
 右つま先ＩＫ
 ```
 
-这类 IK 骨骼。([Learn MikuMikuDance](https://learnmmd.com/http%3A/learnmmd.com/mmd-bone-reference-charts/?utm_source=chatgpt.com))
+这类 IK 骨骼（[Learn MikuMikuDance](https://learnmmd.com/mmd-bone-reference-charts/)）。
 
 ## 左右命名
 
-这个基本是所有软件都通用的：
+左右前缀 / 后缀的约定基本在所有软件中通用：
 
 | 含义 | English    | 日本語          |
 | ---- | ---------- | --------------- |
@@ -339,54 +337,54 @@ upperarm_l
 upperarm_r
 ```
 
-UE 的 IK Rig 还会根据骨骼在角色左右侧的位置自动判断 `Left` / `Right` 链。([Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US&utm_source=chatgpt.com))
+UE 的 IK Rig 还会根据骨骼在角色左右侧的位置自动判断 `Left` / `Right` 链（[Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US)）。
 
-## 最值得你记住的一套“跨软件词汇表”
+## 跨软件常用骨骼词汇速查表
 
-如果你的主要目标是 **UE + Blender + VRM + MMD + 动画重定向**，我建议把下面这一套直接当作自己的速查表：
+在 **UE + Blender + VRM + MMD + 动画重定向** 的工作流中，下面这套核心词汇可以直接作为日常速查表：
 
-| 中文   | English        | 日本語        |
-| ------ | -------------- | ------------- |
-| 根骨   | Root           | ルート        |
-| 骨盆   | Pelvis / Hips  | 骨盤 / ヒップ |
-| 脊柱   | Spine          | 脊椎          |
-| 胸     | Chest          | 胸            |
-| 颈     | Neck           | 首            |
-| 头     | Head           | 頭            |
-| 锁骨   | Clavicle       | 鎖骨          |
-| 肩     | Shoulder       | 肩            |
-| 上臂   | Upper Arm      | 上腕          |
-| 前臂   | Forearm        | 前腕          |
-| 肘     | Elbow          | ひじ          |
-| 手腕   | Wrist          | 手首          |
-| 手     | Hand           | 手            |
-| 大腿   | Thigh          | 太もも        |
-| 膝     | Knee           | ひざ          |
-| 小腿   | Calf / Shin    | すね          |
-| 脚踝   | Ankle          | 足首          |
-| 脚     | Foot           | 足            |
-| 脚趾   | Toe            | つま先        |
-| 脚跟   | Heel           | かかと        |
-| 拇指   | Thumb          | 親指          |
-| 食指   | Index          | 人差し指      |
-| 中指   | Middle         | 中指          |
-| 无名指 | Ring           | 薬指          |
-| 小指   | Pinky / Little | 小指          |
-| 下巴   | Jaw            | 顎            |
-| 眼睛   | Eye            | 目            |
-| 舌头   | Tongue         | 舌            |
-| 扭转   | Twist          | 捩            |
-| IK目标 | IK Goal        | IKゴール      |
+| 中文    | English        | 日本語        |
+| ------- | -------------- | ------------- |
+| 根骨    | Root           | ルート        |
+| 骨盆    | Pelvis / Hips  | 骨盤 / ヒップ |
+| 脊柱    | Spine          | 脊椎          |
+| 胸      | Chest          | 胸            |
+| 颈      | Neck           | 首            |
+| 头      | Head           | 頭            |
+| 锁骨    | Clavicle       | 鎖骨          |
+| 肩      | Shoulder       | 肩            |
+| 上臂    | Upper Arm      | 上腕          |
+| 前臂    | Forearm        | 前腕          |
+| 肘      | Elbow          | ひじ          |
+| 手腕    | Wrist          | 手首          |
+| 手      | Hand           | 手            |
+| 大腿    | Thigh          | 太もも        |
+| 膝      | Knee           | ひざ          |
+| 小腿    | Calf / Shin    | すね          |
+| 脚踝    | Ankle          | 足首          |
+| 脚      | Foot           | 足            |
+| 脚趾    | Toe            | つま先        |
+| 脚跟    | Heel           | かかと        |
+| 拇指    | Thumb          | 親指          |
+| 食指    | Index          | 人差し指      |
+| 中指    | Middle         | 中指          |
+| 无名指  | Ring           | 薬指          |
+| 小指    | Pinky / Little | 小指          |
+| 下巴    | Jaw            | 顎            |
+| 眼睛    | Eye            | 目            |
+| 舌头    | Tongue         | 舌            |
+| 扭转    | Twist          | 捩            |
+| IK 目标 | IK Goal        | IK ゴール     |
 
-这套词基本可以覆盖你在 **UE Skeleton / IK Rig / Retargeter、Blender Armature、VRM Humanoid、MMD PMX** 之间来回转换时的大部分骨骼名称。UE、VRM、MMD 和 Blender 的实际命名并不完全一致，但它们的解剖结构对应关系非常稳定。([みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html?utm_source=chatgpt.com))
+这套词汇基本可以覆盖在 **UE Skeleton / IK Rig / Retargeter、Blender Armature、VRM Humanoid、MMD PMX** 之间来回转换时的大部分骨骼名称。UE、VRM、MMD 和 Blender 的实际命名并不完全一致，但它们的解剖结构对应关系非常稳定（[みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html)）。
 
-还有一个很重要的细节：**`leg` 在不同软件里含义不一定相同**。例如 UE 的自动识别会把 `leg / hip / thigh / calf / knee / foot / ankle / toe` 都视为腿部相关关键词，而 VRM 明确使用 `UpperLeg → LowerLeg → Foot → Toes`。所以做 UE Retarget Chain 时，最好不要看到 `leg` 就机械地认为它等于“大腿骨”。([Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US&utm_source=chatgpt.com))
+还有一个很重要的细节：**`leg` 在不同软件里含义不一定相同**。例如 UE 的自动识别会把 `leg / hip / thigh / calf / knee / foot / ankle / toe` 都视为腿部相关关键词，而 VRM 明确使用 `UpperLeg → LowerLeg → Foot → Toes`。因此在做 UE Retarget Chain 时，最好不要看到 `leg` 就机械地认为它等于「大腿骨」（[Epic Games Developers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US)）。
 
 ## 参考
 
-- [IK Rig Animation Retargeting in Unreal Engine | Unreal Engine 5.8 Documentation | Epic Developer Community](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US&utm_source=chatgpt.com)
-- [ヒューマノイド概要 | VRM](https://vrm.dev/univrm/humanoid/humanoid_overview/?utm_source=chatgpt.com)
-- [3Dモデルフォーマット間のボーン名称対応表 | みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html?utm_source=chatgpt.com)
-- [Limbs - Blender 4.5 LTS Manual](https://docs.blender.org/manual/ja/4.5/addons/rigging/rigify/rig_types/limbs.html?utm_source=chatgpt.com)
-- [MMD Bone Reference Charts make MMD Model-making Easier!](https://learnmmd.com/http%3A/learnmmd.com/mmd-bone-reference-charts/?utm_source=chatgpt.com)
-- [VRM(VRoid) - PMX (MMD - Unity Humanoid) ボーン構造 対応表｜Fantom](https://note.com/fantom1x/n/nca0bf10ce11f?utm_source=chatgpt.com)
+- [IK Rig Animation Retargeting in Unreal Engine | Unreal Engine 5.8 Documentation | Epic Developer Community](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?lang=en-US)
+- [ヒューマノイド概要 | VRM](https://vrm.dev/univrm/humanoid/humanoid_overview/)
+- [3Dモデルフォーマット間のボーン名称対応表 | みくだん](https://mikudan.blog.fc2.com/blog-entry-431.html)
+- [Limbs - Blender 4.5 LTS Manual](https://docs.blender.org/manual/ja/4.5/addons/rigging/rigify/rig_types/limbs.html)
+- [MMD Bone Reference Charts make MMD Model-making Easier!](https://learnmmd.com/mmd-bone-reference-charts/)
+- [VRM(VRoid) - PMX (MMD - Unity Humanoid) ボーン構造 対応表｜Fantom](https://note.com/fantom1x/n/nca0bf10ce11f)

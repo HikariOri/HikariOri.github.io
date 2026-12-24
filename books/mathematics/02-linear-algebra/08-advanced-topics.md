@@ -23,7 +23,7 @@ $$ {#eq-la-gen-eigen}
 
 当 $\mathbf{B}$ 可逆时它等价于标准特征值问题 $\mathbf{B}^{-1} \mathbf{A} \mathbf{v} = \lambda \mathbf{v}$；更常见且性质最优良的情形是 $\mathbf{A}$ 实对称且 $\mathbf{B} \succ \mathbf{0}$，此时借助 Cholesky 分解 $\mathbf{B} = \mathbf{L} \mathbf{L}^{\mathsf{T}}$ 与变量替换 $\mathbf{y} = \mathbf{L}^{\mathsf{T}} \mathbf{v}$，@ref(eq-la-gen-eigen)转化为保持对称性的标准问题 $\left(\mathbf{L}^{-1} \mathbf{A} \mathbf{L}^{-\mathsf{T}}\right)\mathbf{y} = \lambda \mathbf{y}$，从而保证全部广义特征值为实数，且广义特征向量满足加权正交性 $\mathbf{v}_i^{\mathsf{T}} \mathbf{B} \mathbf{v}_j = \delta_{ij}$，对应广义瑞利商 $R_{\mathbf{A}, \mathbf{B}}\left(\mathbf{v}\right) = \left(\mathbf{v}^{\mathsf{T}} \mathbf{A} \mathbf{v}\right) / \left(\mathbf{v}^{\mathsf{T}} \mathbf{B} \mathbf{v}\right)$ 的极值。
 
-### 矩阵李群、李代数与四元数
+### 矩阵李群、李代数与四元数 {#sec-la-lie-quaternions}
 
 连续对称变换的全体在矩阵乘法下既构成抽象代数中的群，又构成光滑微分流形，这便是矩阵李群（Matrix Lie Groups）。最经典的七类矩阵李群归纳于@ref(tab-la-lie-groups)。
 
@@ -49,11 +49,11 @@ $$ {numbered=false}
 
 矩阵李群在单位矩阵 $\mathbf{I}$ 处的切空间构成对应的矩阵李代数（Lie Algebra），它是一个配备反对称双线性李括号 $\left[\mathbf{A}, \mathbf{B}\right] = \mathbf{A}\mathbf{B} - \mathbf{B}\mathbf{A}$（满足雅可比恒等式）的线性空间。例如，$\mathrm{SO}\left(3\right)$ 的李代数正是全体 $3 \times 3$ 反对称矩阵空间 $\mathfrak{so}\left(3\right) = \left\{\mathbf{A} \in \RR^{3 \times 3} \mid \mathbf{A}^{\mathsf{T}} = -\mathbf{A}\right\}$。将角速度轴角向量 $\boldsymbol{\omega} = \left(\omega_1, \omega_2, \omega_3\right)^{\mathsf{T}}$ 映为反对称帽矩阵 $\left[\boldsymbol{\omega}\right]_\times$，矩阵指数映射 $\mathbf{R} = \exp\left(\left[\boldsymbol{\omega}\right]_\times\right)$（罗德里格斯旋转公式）将平直线性空间 $\mathfrak{so}\left(3\right)$ 局部微分同胚地映入弯曲流形 $\mathrm{SO}\left(3\right)$，使姿态估计与轨迹优化可在切空间内执行无约束迭代。
 
-与三维旋转密切相关的另一代数工具是哈密顿四元数（Quaternion）$q = w + x i + y j + z k$，虚部基元满足乘法规则 $i^2 = j^2 = k^2 = ijk = -1$。全体单位四元数（$\left\lVert q \right\rVert = 1$）在四元数乘法下同构于 $\mathrm{SU}\left(2\right)$，构成 $\mathrm{SO}\left(3\right)$ 的二重覆盖：绕单位轴 $\mathbf{u}$ 逆时针旋转角 $\theta$ 对应单位四元数 $q = \cos\left(\theta / 2\right) + \sin\left(\theta / 2\right)\left(u_x i + u_y j + u_z k\right)$，三维纯虚四元数向量经共轭作用 $\mathbf{v}' = q \mathbf{v} q^{-1}$ 实现无万向节死锁（Gimbal Lock）且便于球面线性插值（SLERP）的刚体旋转。
+与三维旋转密切相关的另一代数工具是哈密顿四元数（Quaternion）$q = w + x i + y j + z k$，虚部基元满足乘法规则 $i^2 = j^2 = k^2 = ijk = -1$。全体单位四元数（$\left\lVert q \right\rVert = 1$）在四元数乘法下同构于 $\mathrm{SU}\left(2\right)$，构成 $\mathrm{SO}\left(3\right)$ 的二重覆盖：绕单位轴 $\mathbf{u}$ 逆时针旋转角 $\theta$ 对应单位四元数 $q = \cos\left(\theta / 2\right) + \sin\left(\theta / 2\right)\left(u_x i + u_y j + u_z k\right)$，三维纯虚四元数向量经共轭作用 $\mathbf{v}' = q \mathbf{v} q^{-1}$ 实现无万向节死锁（Gimbal Lock）且便于球面线性插值（SLERP）的刚体旋转（关于四元数几何直觉、双重覆盖与三维旋转推导的完整展开，参见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与 3D 旋转")）。
 
 ### 迈向无限维：泛函分析桥梁
 
-将有限维线性代数中的范数、内积与矩阵算子推广至无限维函数空间，便踏入了泛函分析（Functional Analysis）的殿堂。无限维空间的核心新现象在于“完备性”与“拓扑连续性”不再自动满足：配备范数且所有柯西序列均收敛的空间称为巴拿赫空间（Banach Space）；配备内积且关于诱导范数完备的空间称为希尔伯特空间（Hilbert Space），最典型的例子是平方可积函数空间 $L^2\left(\Omega\right)$。在无限维空间中，矩阵被推广为有界线性算子，转置共轭被推广为伴随算子 $T^*$，实对称矩阵被推广为自伴算子（$T^* = T$），而紧自伴算子仍保有与有限维谱@ref(thm-la-spectral) 高度平行的离散实谱与标准正交特征函数展开。经典分析中的傅里叶级数、傅里叶变换、勒让德多项式与球谐函数展开，本质上都是无限维希尔伯特空间中向标准正交基的投影与重构。
+将有限维线性代数中的范数、内积与矩阵算子推广至无限维函数空间，便踏入了泛函分析（Functional Analysis）的殿堂。无限维空间的核心新现象在于“完备性”与“拓扑连续性”不再自动满足：配备范数且所有柯西序列均收敛的空间称为巴拿赫空间（Banach Space）；配备内积且关于诱导范数完备的空间称为希尔伯特空间（Hilbert Space），最典型的例子是平方可积函数空间 $L^2\left(\Omega\right)$。在无限维空间中，矩阵被推广为有界线性算子，转置共轭被推广为伴随算子 $T^*$，实对称矩阵被推广为自伴算子（$T^* = T$），而紧自伴算子仍保有与有限维谱定理（@ref(thm-la-spectral)）高度平行的离散实谱与标准正交特征函数展开。经典分析中的傅里叶级数、傅里叶变换、勒让德多项式与球谐函数展开，本质上都是无限维希尔伯特空间中向标准正交基的投影与重构。
 
 ## 线性代数核心定理体系与可逆矩阵定理 {#sec-la-core-theorems}
 

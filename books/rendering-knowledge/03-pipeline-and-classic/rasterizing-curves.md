@@ -1,19 +1,20 @@
 ---
 id: ch-rk-rasterizing-curves
 title: "A Rasterizing Algorithm for Drawing Curves（论文精读）"
+tags: ["rasterization", "curves", "bezier", "anti-aliasing"]
 ---
 
 # A Rasterizing Algorithm for Drawing Curves（论文精读）
 
 ## 一句话总结
 
-Alois Zingl 这篇 2012 年技术文档把 Bresenham 式的误差增量思想推广到隐式曲线：用 $e=f(x,y)$ 衡量像素到曲线的偏差，通过有限差分和加法/比较选择下一像素，从直线扩展到椭圆、二次/三次 Bézier、有理 Bézier、抗锯齿、粗曲线和样条。
+Alois Zingl 这篇 2012 年技术文档 [@zingl2012rasterizing] 把 Bresenham 式的误差增量思想 [@bresenham1965algorithm] 推广到隐式曲线：用 $e = f\left(x, y\right)$ 衡量像素到曲线的偏差，通过有限差分（数值差分基础参见 @ref(mathematics::sec-na-num-diff, text="数值微分")）和加法/比较选择下一像素，从直线扩展到椭圆、二次/三次 Bézier、有理 Bézier、抗锯齿 [@wu1991efficient]、粗曲线和样条。
 
 ## 为什么阅读
 
-- 这篇文章是理解“软件曲线光栅化”的一个非常实用的来源，比普通 Bresenham 直线教程覆盖更广。
-- 它把隐式方程、前向差分、Bézier、抗锯齿和曲线细分联系到同一个像素级框架里。
-- 刚整理 @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") 时，光栅化章节只介绍了 DDA、Bresenham 和扫描线，这篇可以补上曲线光栅化的细节。
+- 这篇文章是理解「软件曲线光栅化」的一个非常实用的来源，比普通 Bresenham 直线教程覆盖更广。
+- 它把隐式方程、前向差分、Bézier（曲线与几何表示基础参见 @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") 与 @ref(mathematics::sec-na-interpolation, text="插值与逼近")）、抗锯齿和曲线细分联系到同一个像素级框架里。
+- 刚整理 @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") 与 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") 时，光栅化章节只介绍了 DDA、Bresenham 和扫描线，这篇可以补上曲线光栅化的细节。
 
 ## 文章要解决的问题
 
@@ -109,24 +110,26 @@ flowchart LR
 - 对许多曲线可以做到每像素只使用加法、比较和少量分支。
 - 复杂曲线的主要成本转移到初始化、细分和差分系数计算。
 
-## 关键内容
+## 关键内容 {#sec-rk-rc-methods}
 
 ### 1. 通用误差决策来自隐式方程
 
 **作者的观点：**
 
-作者令曲线由隐式方程 $f(x,y)=0$ 定义，并用 $e=f(x,y)$ 表示像素偏离曲线的误差。误差为 0 表示像素在曲线上，正负号表示在曲线两侧。
+作者令曲线由隐式方程 $f\left(x, y\right) = 0$ 定义，并用 $e = f\left(x, y\right)$ 表示像素偏离曲线的误差（隐式曲面梯度基础见 @ref(mathematics::sec-va-grad-div-curl-lap, text="梯度、散度、旋度与拉普拉斯算子")）。误差为 $0$ 表示像素在曲线上，正负号表示在曲线两侧。
 
-在假设梯度为正的情况下，候选误差满足 $e_x \ge e_{xy} \ge e_y$，因此可以避免计算绝对值。增量条件为：
+在假设单调段满足梯度条件 $\frac{\partial f}{\partial x} \ge 0$ 且 $\frac{\partial f}{\partial y} \le 0$ 的情况下（沿 $+x$ 步进使 $f$ 增大、沿 $+y$ 步进使 $f$ 减小），候选像素误差满足单调序 $e_x \ge e_{xy} \ge e_y$，因此可以避免计算绝对值。增量条件为：
 
 ```text
-if ex + exy > 0 then increment x
-if ey + exy < 0 then increment y
+if ey + exy < 0 then increment x
+if ex + exy > 0 then increment y
 ```
+
+直觉校验：因为 $e_y \le e_{xy}$，当 $e_y + e_{xy} < 0$ 时说明仅沿 $y$ 步进误差过于偏负（$\left|e_{xy}\right| < \left|e_y\right|$），需要同时增加 $x$ 将误差拉向 $0$；同理因为 $e_x \ge e_{xy}$，当 $e_x + e_{xy} > 0$ 时说明仅沿 $x$ 步进误差过于偏正（$\left|e_{xy}\right| < \left|e_x\right|$），需要同时增加 $y$ 将误差拉向 $0$。
 
 **我的理解：**
 
-这是整篇文章最关键的抽象。Bresenham 直线算法不再只是“画线的小技巧”，而是一个更一般的隐式曲线追踪方法：
+这是整篇文章最关键的抽象。Bresenham 直线算法不再只是「画线的小技巧」，而是一个更一般的隐式曲线追踪方法：
 
 - 曲线提供误差函数；
 - 差分提供便宜的误差更新；
@@ -170,7 +173,7 @@ $$
 
 **我的理解：**
 
-椭圆章节说明这个算法不是“越数学越干净”。即使每次都选误差最小的像素，视觉上也可能出现不希望的像素。图形算法经常要在“最接近连续曲线”和“人眼认为顺滑”之间折中。
+椭圆章节说明这个算法不是「越数学越干净」。即使每次都选误差最小的像素，视觉上也可能出现不希望的像素。图形算法经常要在「最接近连续曲线」和「人眼认为顺滑」之间折中。
 
 这里也提醒实现时要关注数值范围：椭圆误差可能很大，变量位宽不足会溢出。
 
@@ -192,7 +195,7 @@ $$
 
 **我的理解：**
 
-Bézier 曲线天然是参数形式，但 Bresenham 式误差决策更适合隐式形式。文章的难点就在于“参数曲线隐式化 + 差分化”。
+Bézier 曲线天然是参数形式，但 Bresenham 式误差决策更适合隐式形式。文章的难点就在于「参数曲线隐式化 + 差分化」。
 
 工程上，二次 Bézier 的几个麻烦点是：
 
@@ -211,17 +214,15 @@ Bézier 曲线天然是参数形式，但 Bresenham 式误差决策更适合隐�
 有理 Bézier 给控制点引入权重：
 
 $$
-B_n(t)=
-\frac{\sum_i {n \choose i}(1-t)^{n-i}t^i w_iP_i}
-{\sum_i {n \choose i}(1-t)^{n-i}t^i w_i}
-$$
+B_n\left(t\right) = \frac{\sum_{i=0}^{n} \binom{n}{i} \left(1 - t\right)^{n - i} t^i w_i P_i}{\sum_{i=0}^{n} \binom{n}{i} \left(1 - t\right)^{n - i} t^i w_i}
+$$ {#eq-rk-rc-rational-bezier}
 
-对二次有理 Bézier，可以把端点权重归一化，只保留中间点权重。作者指出：
+对二次有理 Bézier，可以把端点权重归一化（$w_0 = w_2 = 1$），只保留中间点权重 $w = w_1$。作者指出：
 
-- $w=1$：抛物线；
-- $w<1$：椭圆；
-- $w=0$：直线；
-- $w>1$：双曲线。
+- $w = 1$：抛物线；
+- $0 < w < 1$：椭圆；
+- $w = 0$：直线；
+- $w > 1$：双曲线。
 
 旋转椭圆可拆成四段有理二次 Bézier，再复用有理 Bézier 绘制器。
 
@@ -241,7 +242,7 @@ $$
 
 **我的理解：**
 
-三次 Bézier 是本文从“优雅统一”走向“工程复杂”的地方。框架仍然成立，但初始化、特殊情况和数值稳定性迅速变复杂。
+三次 Bézier 是本文从「优雅统一」走向「工程复杂」的地方。框架仍然成立，但初始化、特殊情况和数值稳定性迅速变复杂。
 
 这说明通用曲线光栅化的瓶颈不是像素循环，而是：
 
@@ -255,15 +256,15 @@ $$
 
 **作者的观点：**
 
-抗锯齿需要根据像素到曲线的距离设置强度。精确 offset curve 很复杂，因此作者用误差值和局部差分近似距离。
+抗锯齿需要根据像素到曲线的距离设置强度。精确 offset curve 很复杂，因此作者用隐式误差值 $e$ 与局部一阶差分梯度幅值来近似欧氏距离（即一阶泰勒 / Taubin 近似）。
 
-最大误差距离近似为：
+局部梯度缩放因子（单位距离对应的误差变化量）为：
 
 $$
-e_d=\pm\sqrt{d_x^2+d_y^2}
-$$
+e_d = \pm \sqrt{d_x^2 + d_y^2}, \qquad d \approx \frac{\left|e\right|}{\left|e_d\right|}
+$$ {#eq-rk-rc-aa-dist}
 
-为了避免在像素循环里频繁开方，椭圆和 Bézier 的抗锯齿版本还使用近似公式。作者将这种方法扩展到直线、圆、椭圆、二次/有理二次 Bézier 和三次 Bézier。
+其中 $e_d$ 是局部梯度模长（带符号缩放因子），而非距离本身；像素到曲线的近似欧氏距离为 $d \approx \left|e\right| / \left|e_d\right|$。为了避免在像素循环里频繁开方，椭圆和 Bézier 的抗锯齿版本还使用近似公式。作者将这种方法扩展到直线、圆、椭圆、二次/有理二次 Bézier 和三次 Bézier。
 
 **我的理解：**
 
@@ -277,7 +278,7 @@ $$
 
 **出处：** 第 67-80 页 / Section 7 / Figure 25-32 / Listing 16-21
 
-### 8. 最终通用算法是“隐式多项式 + 有限差分 + 细分”
+### 8. 最终通用算法是「隐式多项式 + 有限差分 + 细分」
 
 **作者的观点：**
 
@@ -292,46 +293,46 @@ $$
 
 **我的理解：**
 
-这就是文章的总纲：像素循环快，是因为高阶复杂性被“有限差分状态”吸收了；但稳定性依赖分段、初始化和特殊情况处理。它不是一个几行代码解决所有曲线的魔法算法，而是一套构造曲线 rasterizer 的方法论。
+这就是文章的总纲：像素循环快，是因为高阶复杂性被「有限差分状态」吸收了；但稳定性依赖分段、初始化和特殊情况处理。它不是一个几行代码解决所有曲线的魔法算法，而是一套构造曲线 rasterizer 的方法论。
 
 **出处：** 第 90-91 页 / Section 10.1-10.4
 
-## 关键公式／模型
+## 关键公式／模型 {#sec-rk-rc-formulas}
 
 ### 隐式曲线误差
 
 $$
-e=f(x,y)
-$$
+e = f\left(x, y\right)
+$$ {#eq-rk-rc-implicit-err}
 
 符号含义：
 
-- $f(x,y)=0$：曲线的隐式方程；
+- $f\left(x, y\right) = 0$：曲线的隐式方程；
 - $e$：当前像素或候选像素相对曲线的误差；
-- $e=0$ 表示位于曲线上；
+- $e = 0$ 表示位于曲线上；
 - $e$ 的正负表示位于曲线两侧。
 
 出处：第 10 页 / Section 1.4
 
-### 通用步进条件
+### 通用步进条件（在 $\frac{\partial f}{\partial x} \ge 0, \, \frac{\partial f}{\partial y} \le 0$ 约定下）
 
 ```text
-if ex + exy > 0 then increment x
-if ey + exy < 0 then increment y
+if ey + exy < 0 then increment x
+if ex + exy > 0 then increment y
 ```
 
 符号含义：
 
-- $e_x$：x 方向候选像素误差；
-- $e_y$：y 方向候选像素误差；
-- $e_{xy}$：对角候选像素误差。
+- $e_x$：$x$ 方向候选像素误差；
+- $e_y$：$y$ 方向候选像素误差；
+- $e_{xy}$：对角候选像素误差（满足 $e_x \ge e_{xy} \ge e_y$）。
 
 出处：第 11 页 / Section 1.4-1.5
 
 ### 直线隐式方程
 
 $$
-(x_1-x_0)(y-y_0)-(x-x_0)(y_1-y_0)=0
+\left(x_1 - x_0\right)\left(y - y_0\right) - \left(x - x_0\right)\left(y_1 - y_0\right) = 0
 $$
 
 出处：第 12 页 / Equation 1
@@ -339,7 +340,7 @@ $$
 ### 椭圆隐式方程
 
 $$
-x^2b^2+y^2a^2-a^2b^2=0
+x^2 b^2 + y^2 a^2 - a^2 b^2 = 0
 $$
 
 出处：第 15 页 / Equation 2
@@ -347,7 +348,7 @@ $$
 ### 二次 Bézier 参数方程
 
 $$
-B_2(t)=(1-t)^2P_0+2(1-t)tP_1+t^2P_2
+B_2\left(t\right) = \left(1 - t\right)^2 P_0 + 2\left(1 - t\right)t P_1 + t^2 P_2
 $$
 
 出处：第 22 页 / Equation 5
@@ -355,26 +356,26 @@ $$
 ### 有理 Bézier 参数方程
 
 $$
-B_n(t)=
-\frac{\sum_i {n \choose i}(1-t)^{n-i}t^i w_iP_i}
-{\sum_i {n \choose i}(1-t)^{n-i}t^i w_i}
+B_n\left(t\right) = \frac{\sum_{i=0}^{n} \binom{n}{i} \left(1 - t\right)^{n - i} t^i w_i P_i}{\sum_{i=0}^{n} \binom{n}{i} \left(1 - t\right)^{n - i} t^i w_i}
 $$
 
 出处：第 36 页 / Equation 11
 
-### 抗锯齿误差距离
+### 抗锯齿梯度缩放因子与近似欧氏距离
 
 $$
-e_d=\pm\sqrt{d_x^2+d_y^2}
+e_d = \pm \sqrt{d_x^2 + d_y^2}, \qquad d \approx \frac{\left|e\right|}{\left|e_d\right|}
 $$
+
+其中 $e_d$ 为局部梯度缩放因子（单位像素位移引起的误差变化量），$d \approx \frac{\left|e\right|}{\left|e_d\right|}$ 为像素到曲线的近似欧氏距离。
 
 出处：第 67 页 / Equation 45
 
 ### 复杂度
 
 $$
-\text{operations per pixel} \sim \frac{n(n+1)}{2}=O(n^2)
-$$
+\text{operations per pixel} \sim \frac{n\left(n + 1\right)}{2} = O\left(n^2\right)
+$$ {#eq-rk-rc-complexity}
 
 符号含义：
 
@@ -437,7 +438,7 @@ function rasterizeImplicitCurve(f, start, end):
 
 说明：
 
-这篇文章大量图表都是“误差场可视化”，非常适合作为理解 Bresenham 扩展算法的辅助材料。源笔记暂不嵌入截图，后续概念笔记可以按需截取 Figure 2、Figure 9、Figure 21。
+这篇文章大量图表都是「误差场可视化」，非常适合作为理解 Bresenham 扩展算法的辅助材料。源笔记暂不嵌入截图，后续概念笔记可以按需截取 Figure 2、Figure 9、Figure 21。
 
 ## 案例与效果
 
@@ -462,7 +463,7 @@ function rasterizeImplicitCurve(f, start, end):
 
 ### 我的判断
 
-这篇文章很适合当“工程算法笔记”而不是纯理论论文读。它给出了大量 C 代码和边界情况讨论，价值在于把数学推导落到实际像素循环。
+这篇文章很适合当「工程算法笔记」而不是纯理论论文读。它给出了大量 C 代码和边界情况讨论，价值在于把数学推导落到实际像素循环。
 
 ## 局限性
 
@@ -505,16 +506,16 @@ function rasterizeImplicitCurve(f, start, end):
 
 ### 新学到的内容
 
-- Bresenham 可以被理解为“隐式方程误差 + 前向差分”的一阶特例。
+- Bresenham 可以被理解为「隐式方程误差 + 前向差分」的一阶特例。
 - 椭圆、Bézier 和有理 Bézier 的差异主要在隐式化和差分初始化，而像素步进框架可以保持相似。
 - 曲线是否好画，很大程度取决于误差场是否单调、是否有另一段曲线靠近。
 - 抗锯齿可以自然地从误差值扩展出来，但误差不是严格距离，奇异点附近会出问题。
 
 ### 这篇文章改变了我哪些认识
 
-- 我以前更容易把 Bresenham 看成“画直线算法”，这篇文章把它提升成一种通用曲线 rasterization 思路。
+- 我以前更容易把 Bresenham 看成「画直线算法」，这篇文章把它提升成一种通用曲线 rasterization 思路。
 - 曲线光栅化真正麻烦的不是每像素循环，而是前处理：隐式化、细分、转折点、自交、位宽、舍入。
-- “误差最小”不一定视觉最好，spurious pixel 和 sharp turn 都说明视觉质量需要额外策略。
+- 「误差最小」不一定视觉最好，spurious pixel 和 sharp turn 都说明视觉质量需要额外策略。
 
 ### 可以应用到哪里
 
@@ -546,31 +547,13 @@ function rasterizeImplicitCurve(f, start, end):
 - [ ] 测试不同整数位宽下椭圆和高阶 Bézier 的溢出边界。
 - [ ] 把核心二次 Bézier 光栅化整理成独立概念笔记和可运行小 demo。
 
-## 产生或更新的概念笔记
+## 相关资料与延伸阅读
 
-- **Bresenham Algorithm**
-- **Rasterization**
-- **Implicit Curve**
-- **Forward Differencing**
-- **Midpoint Algorithm**
-- **Bezier Curve**
-- **Rational Bezier Curve**
-- **Anti-Aliasing**
-- **Xiaolin Wu Line Algorithm**
-- **Spline**
-
-## 相关资料
-
-- @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线")
-- @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
-- **Computer Graphics**
-- **Rendering Pipeline**
-- **Foley Computer Graphics**
-- **The NURBS Book**
+- **书内章节**：@ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(ch-rk-games101, text="GAMES101 核心知识精要") · @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
+- **站内专题与数学基础**：@ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") · @ref(mathematics::sec-na-num-diff, text="数值微分") · @ref(mathematics::sec-na-interpolation, text="插值与逼近") · @ref(mathematics::sec-va-grad-div-curl-lap, text="梯度、散度、旋度与拉普拉斯算子")
+- **参考文献**：[@zingl2012rasterizing] · [@bresenham1965algorithm] · [@wu1991efficient] · [@loop2005resolution]
 
 ## 后续行动
 
-- [ ] 提取 **Bresenham Algorithm** 概念笔记。
-- [ ] 提取 **Forward Differencing** 概念笔记。
-- [ ] 提取 **Bezier Curve Rasterization** 概念笔记。
-- [ ] 查找作者源码并运行最小 demo。
+- [ ] 将核心二次 Bézier 光栅化与抗锯齿距离近似整理为可运行 demo。
+- [ ] 对比 Loop-Blinn [@loop2005resolution] 的 GPU 隐式曲线着色方案与本文 CPU 有限差分方案的边界情况。

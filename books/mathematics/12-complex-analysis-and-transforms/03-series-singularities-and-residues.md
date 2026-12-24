@@ -13,7 +13,7 @@ title: "级数展开、孤立奇点与留数定理"
 
 复数序列 $\left\{z_n\right\}$ 收敛于 $z$（记作 $z_n \to z$）定义为 $\left\lvert z_n - z \right\rvert \to 0$，等价于其实部与虚部分别收敛。对于复数项级数 $\sum_{n=0}^{\infty} a_n$，若 $\sum_{n=0}^{\infty} \left\lvert a_n \right\rvert < \infty$，则称其绝对收敛（Absolute Convergence）；经典实级数的比值判别法、根值判别法、比较判别法与柯西收敛准则均直接适用。
 
-函数列 $\left\{f_n\right\}$ 在集合 $D \subseteq \CC$ 上一致收敛（Uniform Convergence）于 $f$，是指 $\sup_{z \in D} \left\lvert f_n\left(z\right) - f\left(z\right) \right\rvert \to 0$。判断函数项级数一致收敛的常用工具是魏尔斯特拉斯 $M$-判别法（Weierstrass $M$-Test）：若对一切 $z \in D$ 有 $\left\lvert u_n\left(z\right) \right\rvert \leq M_n$ 且正项级数 $\sum M_n < \infty$，则 $\sum u_n\left(z\right)$ 在 $D$ 上绝对且一致收敛。对解析函数列而言，一致收敛具有远比实分析更强的保结构性：若区域 $D$ 上的解析函数列 $\left\{f_n\right\}$ 在 $D$ 的每个紧子集上一致收敛于 $f$，则结合莫雷拉定理与高阶柯西积分公式可证，极限函数 $f$ 必在 $D$ 内解析，且对任意阶数 $k \geq 1$，导函数列 $\left\{f_n^{\left(k\right)}\right\}$ 亦在每个紧子集上一致收敛于 $f^{\left(k\right)}$（魏尔斯特拉斯解析收敛定理）[@stein-shakarchi-complex]。
+函数列 $\left\{f_n\right\}$ 在集合 $D \subseteq \CC$ 上一致收敛（@ref(def-calc-uniform-conv)）于 $f$，是指 $\sup_{z \in D} \left\lvert f_n\left(z\right) - f\left(z\right) \right\rvert \to 0$。判断函数项级数一致收敛的常用工具是魏尔斯特拉斯 $M$-判别法（@ref(thm-calc-weierstrass-m)）：若对一切 $z \in D$ 有 $\left\lvert u_n\left(z\right) \right\rvert \leq M_n$ 且正项级数 $\sum M_n < \infty$，则 $\sum u_n\left(z\right)$ 在 $D$ 上绝对且一致收敛。对解析函数列而言，一致收敛具有远比实分析更强的保结构性：若区域 $D$ 上的解析函数列 $\left\{f_n\right\}$ 在 $D$ 的每个紧子集上一致收敛于 $f$，则结合莫雷拉定理与高阶柯西积分公式可证，极限函数 $f$ 必在 $D$ 内解析，且对任意阶数 $k \geq 1$，导函数列 $\left\{f_n^{\left(k\right)}\right\}$ 亦在每个紧子集上一致收敛于 $f^{\left(k\right)}$（魏尔斯特拉斯解析收敛定理）[@stein-shakarchi-complex]。
 
 ::: theorem {#thm-ca-cauchy-hadamard title="幂级数与柯西–阿达马公式"}
 对于以 $z_0$ 为中心的复幂级数 $\sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n$，定义收敛半径（Radius of Convergence）$R \in \left[0, \infty\right]$ 由柯西–阿达马公式（Cauchy–Hadamard Formula）给出：
@@ -34,7 +34,7 @@ $$ {#eq-ca-cauchy-hadamard}
 ### 泰勒级数
 
 ::: theorem {#thm-ca-taylor title="泰勒展开定理（Taylor's Theorem）"}
-若函数 $f$ 在开圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内解析，则在此圆盘内 $f\left(z\right)$ 可唯一地展开为收敛幂级数（泰勒级数）：
+若函数 $f$ 在开圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内解析，则在此圆盘内 $f\left(z\right)$ 可唯一地展开为收敛幂级数（复泰勒级数，实函数版本见 @ref(thm-calc-taylor)）：
 
 $$
 f\left(z\right) = \sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n, \qquad a_n = \frac{f^{\left(n\right)}\left(z_0\right)}{n!} = \frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert \zeta - z_0 \right\rvert = r} \frac{f\left(\zeta\right)}{\left(\zeta - z_0\right)^{n+1}} \dif\zeta \quad \left(0 < r < R\right).

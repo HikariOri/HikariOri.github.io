@@ -9,6 +9,9 @@ description: "四元数与 3D 旋转"
 
 # 四元数与 3D 旋转
 
+> [!NOTE]
+> 本文结合复数与三维几何推导四元数旋转及其插值方法。关于矩阵变换与线性代数基础，可参阅 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") 与 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习")；更系统的数学背景（复分析、群论及李群 / 特殊正交群）可参阅 @ref(mathematics::ch-ca-analytic, text="复数与解析函数")、@ref(mathematics::ch-alg-groups-basics, text="集合、运算与群基础") 与 @ref(mathematics::ch-la-advanced, text="线性代数进阶专题")。
+
 ## 矩阵表示旋转
 
 绕着 $x$ 轴旋转：
@@ -419,7 +422,7 @@ $$
 \end{aligned}
 $$
 
-叉乘具有结合律：
+叉乘对向量加减法满足分配律：
 
 $$
 \begin{aligned}
@@ -429,7 +432,7 @@ $$
 \end{aligned}
 $$
 
-最后，将 $\mathbf{v}_{\parallel} = (\mathbf{u} \cdot \mathbf{v})\mathbf{u}$ 和 $\mathbf{v}_{\perp} = \mathbf{v} - (\mathbf{u} \cdot \mathbf{v})\mathbf{u}$ 代入得：
+最后，将 $\mathbf{v}_{\parallel} = \left(\mathbf{u} \cdot \mathbf{v}\right)\mathbf{u}$ 和 $\mathbf{v}_{\perp} = \mathbf{v} - \left(\mathbf{u} \cdot \mathbf{v}\right)\mathbf{u}$ 代入得：
 
 $$
 \begin{aligned}
@@ -444,7 +447,7 @@ $$
 \mathbf{v}' = \mathbf{v} \cos \theta + \left(1 - \cos \theta\right) \left(\mathbf{u} \cdot \mathbf{v}\right)\mathbf{u} + \left(\mathbf{u} \times \mathbf{v}\right) \sin \theta
 $$
 
-这个公式叫做 Rodrigues' rotation formula.
+这个公式叫做 Rodrigues' rotation formula。
 
 ## 四元数
 
@@ -456,9 +459,9 @@ $$
 q = a + b \mathrm{i} + c \mathrm{j} + d \mathrm{k}
 $$
 
-其中 $\mathrm{i}^2 = \mathrm{j}^2 = \mathrm{k}^2 = \mathrm{i}\mathrm{j}\mathrm{k} = -1$，且 $a, b, c, d \in \mathbb{R}$.
+其中 $\mathrm{i}^2 = \mathrm{j}^2 = \mathrm{k}^2 = \mathrm{i}\mathrm{j}\mathrm{k} = -1$，且 $a, b, c, d \in \mathbb{R}$。
 
-四元数的集合用 $\mathbb{H}$ 表示，即：$q \in \mathbb{H}$.
+四元数的集合用 $\mathbb{H}$ 表示，即：$q \in \mathbb{H}$。
 
 与复数类似，四元数是对 $\left\{1, \mathrm{i}, \mathrm{j}, \mathrm{k}\right\}$ 这个基的线性组合，四元数可以写成向量形式：
 
@@ -477,7 +480,7 @@ $$
 q = \left[s, \mathbf{v}\right]
 $$
 
-其中：$\mathbf{v} = [x, y, z]^{\mathrm{T}}$，且 $s, x, y, z \in \mathbb{R}$.
+其中：$\mathbf{v} = \left[x, y, z\right]^{\mathrm{T}}$，且 $s, x, y, z \in \mathbb{R}$。
 
 ### 四元数的运算与性质
 
@@ -517,11 +520,11 @@ $$
 kq = ka + kb\mathrm{i} + kc\mathrm{j} + kd\mathrm{k}
 $$
 
-> 四元数的数乘是可交换的，即：$kq = qk$，其中 $k \in \mathbb{R}$ 且 $q \in \mathbb{H}$.
+> 四元数的数乘是可交换的，即：$kq = qk$，其中 $k \in \mathbb{R}$ 且 $q \in \mathbb{H}$。
 
 #### 四元数乘法
 
-四元数乘法是不可交换的。即一般情况下，对于 $q_1, q_2 \in \mathbb{H}$，$q_1q_2 \neq q_2q_1$.
+四元数乘法是不可交换的。即一般情况下，对于 $q_1, q_2 \in \mathbb{H}$，$q_1q_2 \neq q_2q_1$。
 
 对于 $q_1q_2$，称之为「$q_2$ 左乘以 $q_1$」，对于 $q_2q_1$，称之为「$q_2$ 右乘以 $q_1$」。
 
@@ -532,34 +535,30 @@ $$
 $$
 \begin{aligned}
 q_1 q_2 &= \left(a + b\mathrm{i} + c\mathrm{j} + d\mathrm{k}\right)\left(e + f\mathrm{i} + g\mathrm{j} + h\mathrm{k}\right) \\
-&= ae + af\mathrm{i} + ag\mathrm{j} + ah\mathrm{k} + \\
-&\quad be\mathrm{i} + bf\mathrm{i}^2 + bg\mathrm{i}\mathrm{j} + bh\mathrm{i}\mathrm{k} + \\
-&\quad ce\mathrm{j} + cf\mathrm{j}\mathrm{i} + cg\mathrm{j}^2 + ch\mathrm{j}\mathrm{k} + \\
-&\quad de\mathrm{k} + df\mathrm{k}\mathrm{i} + dg\mathrm{k}\mathrm{j} + dh\mathrm{k}^2
+&= ae + af\mathrm{i} + ag\mathrm{j} + ah\mathrm{k} \\
+&\quad + be\mathrm{i} + bf\mathrm{i}^2 + bg\mathrm{i}\mathrm{j} + bh\mathrm{i}\mathrm{k} \\
+&\quad + ce\mathrm{j} + cf\mathrm{j}\mathrm{i} + cg\mathrm{j}^2 + ch\mathrm{j}\mathrm{k} \\
+&\quad + de\mathrm{k} + df\mathrm{k}\mathrm{i} + dg\mathrm{k}\mathrm{j} + dh\mathrm{k}^2
 \end{aligned}
 $$
 
-根据以下表格对上述公式进行简化：
+根据以下乘法表对上述公式进行简化：
 
-$$
-\begin{array}{|c|c|c|c|c|}
-\hline \times & 1 & \mathrm{i} & \mathrm{j} & \mathrm{k} \\
-\hline 1 & 1 & \mathrm{i} & \mathrm{j} & \mathrm{k} \\
-\hline \mathrm{i} & \mathrm{i} & -1 & \mathrm{k} & -\mathrm{j} \\
-\hline \mathrm{j} & \mathrm{j} & -\mathrm{k} & -1 & \mathrm{i} \\
-\hline \mathrm{k} & \mathrm{k} & \mathrm{j} & -\mathrm{i} & -1 \\
-\hline
-\end{array}
-$$
+| $\times$ | $1$ | $\mathrm{i}$ | $\mathrm{j}$ | $\mathrm{k}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $1$ | $1$ | $\mathrm{i}$ | $\mathrm{j}$ | $\mathrm{k}$ |
+| $\mathrm{i}$ | $\mathrm{i}$ | $-1$ | $\mathrm{k}$ | $-\mathrm{j}$ |
+| $\mathrm{j}$ | $\mathrm{j}$ | $-\mathrm{k}$ | $-1$ | $\mathrm{i}$ |
+| $\mathrm{k}$ | $\mathrm{k}$ | $\mathrm{j}$ | $-\mathrm{i}$ | $-1$ |
 
 化简后得：
 
 $$
 \begin{aligned}
-q_1 q_2 &= \left(ae - bf - cg - dh\right) + \\
-&\quad \left(be + af + ch - dg\right)\mathrm{i} + \\
-&\quad \left(ce + dg + ag - bh\right)\mathrm{j} + \\
-&\quad \left(de + bh + bg + ah\right)\mathrm{k}
+q_1 q_2 &= \left(ae - bf - cg - dh\right) \\
+&\quad + \left(be + af + ch - dg\right)\mathrm{i} \\
+&\quad + \left(ce + df + ag - bh\right)\mathrm{j} \\
+&\quad + \left(de - cf + bg + ah\right)\mathrm{k}
 \end{aligned}
 $$
 
@@ -605,10 +604,10 @@ $$
 
 $$
 \begin{aligned}
-q_1 q_2 &= \left(ae - bf - cg - dh\right) + \\
-&\quad \left(be + af + ch - dg\right)\mathrm{i} + \\
-&\quad \left(ce + dg + ag - bh\right)\mathrm{j} + \\
-&\quad \left(de + bh + bg + ah\right)\mathrm{k}
+q_1 q_2 &= \left(ae - bf - cg - dh\right) \\
+&\quad + \left(be + af + ch - dg\right)\mathrm{i} \\
+&\quad + \left(ce + df + ag - bh\right)\mathrm{j} \\
+&\quad + \left(de - cf + bg + ah\right)\mathrm{k}
 \end{aligned}
 $$
 
@@ -617,7 +616,7 @@ $$
 $$
 \begin{aligned}
 \mathbf{v} \cdot \mathbf{u} &= bf + cg + dh \\
-\mathbf{v} \times \mathbf{u} &= \begin{bmatrix}
+\mathbf{v} \times \mathbf{u} &= \det\begin{bmatrix}
 \mathrm{i} & \mathrm{j} & \mathrm{k} \\
 b & c & d \\
 f & g & h
@@ -637,7 +636,7 @@ $$
 q_1q_2 = \left[s_1s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2, s_1\mathbf{v}_2 + s_2\mathbf{v}_1 + \mathbf{v}_1 \times \mathbf{v}_2\right]
 $$
 
-这个结果叫做 Grassmann 积 (Grassmann Product)
+这个结果叫做 Grassmann 积（Grassmann Product）。
 
 #### 纯四元数
 
@@ -702,7 +701,7 @@ $$
 
 ### 四元数与 3D 旋转
 
-在前面已经讨论过如何将一个向量 $\mathbf{v}$ 绕一个用单位向量表示的旋转轴 $\mathbf{u}$ 逆时针旋转旋转 $\theta$ 度，即：将 $\mathbf{v}$ 分解成平行于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\parallel}$ 和正交于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\perp}$，然后分别旋转这两部分，得到 $\mathbf{v}'_{\parallel}$ 和 $\mathbf{v}'_{\perp}$，最后将这两部分加起来得到 $\mathbf{v}'$.
+在前面已经讨论过如何将一个向量 $\mathbf{v}$ 绕一个用单位向量表示的旋转轴 $\mathbf{u}$ 逆时针旋转 $\theta$ 角，即：将 $\mathbf{v}$ 分解成平行于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\parallel}$ 和正交于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\perp}$，然后分别旋转这两部分，得到 $\mathbf{v}'_{\parallel}$ 和 $\mathbf{v}'_{\perp}$，最后将这两部分加起来得到 $\mathbf{v}'$。
 
 我们可以将这些向量定义为纯四元数：
 
@@ -712,8 +711,8 @@ v &= \left[0, \mathbf{v}\right] \\
 v_{\parallel} &= \left[0, \mathbf{v}_{\parallel}\right] \\
 v_{\perp} &= \left[0, \mathbf{v}_{\perp}\right] \\
 v' &= \left[0, \mathbf{v}'\right] \\
-v'_{\parallel} &= [0, \mathbf{v}'_{\parallel}] \\
-v'_{\perp} &= [0, \mathbf{v}'_{\perp}] \\
+v'_{\parallel} &= \left[0, \mathbf{v}'_{\parallel}\right] \\
+v'_{\perp} &= \left[0, \mathbf{v}'_{\perp}\right] \\
 u &= \left[0, \mathbf{u}\right]
 \end{aligned}
 $$
@@ -727,7 +726,7 @@ v' &= v'_{\parallel} + v'_{\perp}
 \end{aligned}
 $$
 
-下面分别讨论 $v_{\parallel}$ 和 $v_{\perp}$.
+下面分别讨论 $v_{\parallel}$ 和 $v_{\perp}$。
 
 #### $v_{\parallel}$ 的旋转
 
@@ -739,20 +738,20 @@ $$
 
 #### $v_{\perp}$ 的旋转
 
-我们正确推导过：
+我们前面推导过：
 
 $$
-\mathbf{v}_{\perp}' = \mathbf{v}_{\perp} \cos \theta + (\mathbf{u} \times \mathbf{v}_{\perp}) \sin \theta
+\mathbf{v}_{\perp}' = \mathbf{v}_{\perp} \cos \theta + \left(\mathbf{u} \times \mathbf{v}_{\perp}\right) \sin \theta
 $$
 
 我们可以非常容易地将 $\mathbf{v}'_{\perp}$ 和 $\mathbf{v}_{\perp}$ 替换为 $v'_{\perp}$ 和 $v_{\perp}$，但 $\mathbf{u} \times \mathbf{v}_{\perp}$ 又当如何？
 
-前面已经得到，对于纯四元数 $v = \left[0, \mathbf{v}\right]$ 和 $u = \left[0, \mathbf{u}\right]$，有：$vu = [-\mathbf{v} \cdot \mathbf{u}, \mathbf{v} \times \mathbf{u}]$. 那么：
+前面已经得到，对于纯四元数 $v = \left[0, \mathbf{v}\right]$ 和 $u = \left[0, \mathbf{u}\right]$，有：$vu = \left[-\mathbf{v} \cdot \mathbf{u}, \mathbf{v} \times \mathbf{u}\right]$。那么：
 
 $$
 \begin{aligned}
-uv_{\perp} &= [-\mathbf{u} \cdot \mathbf{v}_{\perp}, \mathbf{u} \times \mathbf{v}_{\perp}] \\
-&= [0, \mathbf{u} \times \mathbf{v}_{\perp}] \\
+uv_{\perp} &= \left[-\mathbf{u} \cdot \mathbf{v}_{\perp}, \mathbf{u} \times \mathbf{v}_{\perp}\right] \\
+&= \left[0, \mathbf{u} \times \mathbf{v}_{\perp}\right] \\
 &= \mathbf{u} \times \mathbf{v}_{\perp}
 \end{aligned}
 $$
@@ -768,7 +767,7 @@ v'_{\perp} &= v_{\perp} \cos \theta + uv_{\perp} \sin \theta \\
 \end{aligned}
 $$
 
-我们可以将 $\cos \theta + u \sin \theta$ 看作为为一个四元数。令 $q = \cos \theta + u \sin \theta$，则：
+我们可以将 $\cos \theta + u \sin \theta$ 看作一个四元数。令 $q = \cos \theta + u \sin \theta$，则：
 
 $$
 v'_{\perp} = qv_{\perp}
@@ -784,10 +783,10 @@ q &= \cos \theta + u \sin \theta \\
 \end{aligned}
 $$
 
-也就是说，如果 $\mathbf{u} = \begin{bmatrix}u_x, u_y, u_z \end{bmatrix}^{\mathrm{T}}$，旋转角为 $\theta$，那么完成这一旋转所需的四元数 $q$ 为：
+也就是说，如果 $\mathbf{u} = \left[u_x, u_y, u_z\right]^{\mathrm{T}}$，旋转角为 $\theta$，那么完成这一旋转所需的四元数 $q$ 为：
 
 $$
-q = \cos \theta + u_x \sin \theta \mathrm{i} + u_y \sin \theta \mathrm{j} + u_z \sin \theta \mathrm{k}
+q = \cos \theta + u_x \sin \theta \, \mathrm{i} + u_y \sin \theta \, \mathrm{j} + u_z \sin \theta \, \mathrm{k}
 $$
 
 即，对于正交于旋转轴 $\mathbf{u}$ 的向量 $\mathbf{v}_{\perp}$，旋转 $\theta$ 角度之后得到 $\mathbf{v}'_{\perp}$，令 $v_{\perp} = \left[0, \mathbf{v}_{\perp}\right]$，$q = \left[\cos \theta, \mathbf{u} \sin \theta\right]$，那么：
@@ -813,9 +812,9 @@ v' &= v'_{\parallel} + v'_{\perp} \\
 \end{aligned}
 $$
 
-其中 $q = \left[\cos \theta, \mathbf{u} \sin \theta\right]$.
+其中 $q = \left[\cos \theta, \mathbf{u} \sin \theta\right]$。
 
-接下来要对上面的公式进行简化，在简化之前想给出三个引理。
+接下来要对上面的公式进行简化，在简化之前先给出三个引理。
 
 引理 1：如果 $q = \left[\cos \theta, \mathbf{u} \sin \theta\right]$，且 $\left\|\mathbf{u}\right\| = 1$，那么：
 
@@ -835,7 +834,7 @@ q^2 &= \left[\cos \theta, \mathbf{u} \sin \theta\right] \left[\cos \theta, \math
 \end{aligned}
 $$
 
-接下来利用上面的引理，我们可以对 $v'$ 进行简化，先令 $p = \left[\cos \frac{\theta}{2}, \mathbf{u} \sin \frac{\theta}{2}\right]$，显然 $q = p^2$ 且 $\left\|p\right\| = 1$，即 $p^{-1} = p^{\star}$ 那么：
+接下来利用上面的引理，我们可以对 $v'$ 进行简化，先令 $p = \left[\cos \frac{\theta}{2}, \mathbf{u} \sin \frac{\theta}{2}\right]$，显然 $q = p^2$ 且 $\left\|p\right\| = 1$，即 $p^{-1} = p^{\star}$，那么：
 
 $$
 \begin{aligned}
@@ -845,9 +844,9 @@ v' &= v_{\parallel} + qv_{\perp} \\
 \end{aligned}
 $$
 
-引理 2：对于平行于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\parallel}$，其四元数为：$v_{\parallel} = \left[0, \mathbf{v}_{\parallel}\right]$，且 $\left\|\mathbf{u}\right\| = 1$。设 $q = \left[\alpha, \beta \mathbf{u}\right]$，那么：$qv_{\parallel} = v_{\parallel}q$.
+引理 2：对于平行于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\parallel}$，其四元数为：$v_{\parallel} = \left[0, \mathbf{v}_{\parallel}\right]$，且 $\left\|\mathbf{u}\right\| = 1$。设 $q = \left[\alpha, \beta \mathbf{u}\right]$，那么：$qv_{\parallel} = v_{\parallel}q$。
 
-引理 3：对于正交于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\perp}$，其四元数为：$v_{\perp} = \left[0, \mathbf{v}_{\perp}\right]$，且 $\left\|\mathbf{u}\right\| = 1$。设 $q = \left[\alpha, \beta \mathbf{u}\right]$，那么：$qv_{\perp} = v_{\perp}q^{\star}$.
+引理 3：对于正交于 $\mathbf{u}$ 的向量 $\mathbf{v}_{\perp}$，其四元数为：$v_{\perp} = \left[0, \mathbf{v}_{\perp}\right]$，且 $\left\|\mathbf{u}\right\| = 1$。设 $q = \left[\alpha, \beta \mathbf{u}\right]$，那么：$qv_{\perp} = v_{\perp}q^{\star}$。
 
 现在，我们就能对之前的公式做出最后的变形了：
 
@@ -911,7 +910,7 @@ $$
 
 ### 双倍覆盖
 
-四元数与 3D 旋转的关系不是一一对应的。四元数 $q$ 和 $-q$ 表示同一个旋转。如果 $q$ 表示绕着旋转轴 $\mathbf{u}$ 旋转 $\theta$ 度，则 $-q$ 表示沿着旋转轴 $-\mathbf{u}$ 旋转 $2\pi - \theta$ 度。
+四元数与 3D 旋转的关系不是一一对应的。四元数 $q$ 和 $-q$ 表示同一个旋转。如果 $q$ 表示绕着旋转轴 $\mathbf{u}$ 旋转 $\theta$ 角，则 $-q$ 表示沿着旋转轴 $-\mathbf{u}$ 旋转 $2\pi - \theta$ 角。
 
 单位四元数与 3D 旋转有一个「2 对 1（Surjective Homomorphism）」的关系，或者说单位四元数双倍覆盖了 3D 旋转。
 
@@ -923,27 +922,28 @@ $$
 \mathrm{e}^{u\theta} = \cos \theta + u \sin \theta = \cos \theta + \mathbf{u} \sin \theta
 $$
 
-也就是说，四元数 $q = \left[\cos \theta, \mathbf{u} \sin \theta\right]$ 可以使用指数表示为：$\mathrm{e}^{u\theta}$.
+也就是说，四元数 $q = \left[\cos \theta, \mathbf{u} \sin \theta\right]$ 可以使用指数表示为：$\mathrm{e}^{u\theta}$。
 
 ## 四元数插值
 
 在 3D 动画中，我们经常需要在两个旋转之间进行插值。
 
-### 线性插值 (Lerp)
+### 线性插值（Lerp）
 
-最简单的插值方式是线性插值 (Linear Interpolation)：
+最简单的插值方式是线性插值（Linear Interpolation）：
 
 $$
 \mathrm{Lerp}\left(q_0, q_1, t\right) = \left(1 - t\right)q_0 + tq_1
 $$
 
 虽然简单，但 Lerp 有两个问题：
+
 1. 插值得到的结果通常不再是单位四元数，需要再次归一化。
-2. 它的角速度不是恒定的，在旋转过程中会产生“抖动”感。
+2. 它的角速度不是恒定的，在旋转过程中会产生「抖动」感。
 
-### 球面线性插值 (Slerp)
+### 球面线性插值（Slerp）
 
-球面线性插值 (Spherical Linear Interpolation) 可以解决上述问题，它在单位球面上沿着大圆弧进行插值，保证了恒定的角速度。
+球面线性插值（Spherical Linear Interpolation）可以解决上述问题，它在单位球面上沿着大圆弧进行插值，保证了恒定的角速度。
 
 设两个单位四元数的夹角为 $\Omega$，则 Slerp 的公式为：
 
@@ -954,6 +954,7 @@ $$
 其中 $\cos \Omega = q_0 \cdot q_1$（四元数的点积）。
 
 在实现时需要注意：
+
 - 如果 $q_0 \cdot q_1 < 0$，说明 $q_0$ 和 $q_1$ 在球面上处于相反的半球。由于 $q$ 和 $-q$ 表示相同的旋转，为了走最短路径，我们应该将其中一个四元数取反。
 - 当 $\Omega$ 非常小时，为了避免除以 0，可以退化为线性插值。
 

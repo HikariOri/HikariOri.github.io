@@ -26,7 +26,7 @@ $$
 \mathrm{FV} = \mathrm{PV}\,\mathrm{e}^{rt}, \qquad \mathrm{PV} = \mathrm{FV}\,\mathrm{e}^{-rt}.
 $$ {#eq-fin-continuous}
 
-从微分方程视角看，连续复利等价于一阶线性常微分方程 $\frac{\dif V}{\dif t} = rV$ 的初值解 $V(t) = V(0)\mathrm{e}^{rt}$。
+从微分方程视角看，连续复利等价于一阶线性常微分方程（@ref(sec-de-first-order)）$\frac{\dif V}{\dif t} = rV$ 的初值解 $V(t) = V(0)\mathrm{e}^{rt}$。
 :::
 
 在消费借贷与去中心化金融（DeFi）中，常需区分名义年百分率（$\mathrm{APR} = mi$，不含期内复利）与有效年百分收益率（$\mathrm{APY}$）：
@@ -89,7 +89,7 @@ $$
 \mathrm{CAGR} = \left(\frac{V_T}{V_0}\right)^{1/T} - 1.
 $$ {#eq-fin-cagr}
 
-由于 $\ln(1 + x)$ 是严格凹函数，由琴生不等式（Jensen's Inequality）可知，只要各期收益率不全相等，几何平均增长率严格小于算术平均收益率，且波动率越大，“波动率拖累（Volatility Drag）”越显著（近似相差 $\frac{1}{2}\sigma^2$）。
+由于 $\ln(1 + x)$ 是严格凹函数，由琴生不等式（@ref(thm-prob-jensen)）可知，只要各期收益率不全相等，几何平均增长率严格小于算术平均收益率，且波动率越大，“波动率拖累（Volatility Drag）”越显著（近似相差 $\frac{1}{2}\sigma^2$，连续时间对应结论见 @ref(prop-sp-gbm-moments)）。
 
 ## 企业财务指标与相对估值 {#sec-fin-ratios}
 
@@ -149,14 +149,14 @@ $$ {#eq-fin-wacc}
 对于分红稳定的企业，股利贴现模型（DDM）以股权资本成本 $K_e$ 贴现股息，永续增长情形即戈登增长模型（Gordon Growth Model）$P_0 = D_1 / (K_e - g)$，其可持续增长率近似为 $g = \mathrm{ROE} \times (1 - \mathrm{Payout\ Ratio})$。
 
 ::: theorem {#thm-fin-capm-apt title="资本资产定价模型（CAPM）与多因子定价"}
-在无摩擦均衡市场中，资本资产定价模型（CAPM）给出资产 $i$ 的期望收益率与系统性风险敏感度 $\beta_i$ 的线性关系（证券市场线，SML）：
+在无摩擦均衡市场中，资本资产定价模型（CAPM）给出资产 $i$ 的期望收益率与系统性风险敏感度 $\beta_i$（由协方差与相关系数 @ref(def-prob-covariance) 刻画）的线性关系（证券市场线，SML）：
 
 $$
 \mathbb{E}[R_i] = R_f + \beta_i\left(\mathbb{E}[R_m] - R_f\right), \qquad
   \beta_i \coloneqq \frac{\operatorname{Cov}(R_i, R_m)}{\operatorname{Var}(R_m)} = \rho_{im}\frac{\sigma_i}{\sigma_m}.
 $$ {#eq-fin-capm}
 
-罗斯的套利定价理论（APT）在无套利与大样本风险分散条件下将单因子推广为 $K$ 个系统性风险因子 $\mathbb{E}[R_i] = R_f + \sum_{k=1}^{K} \beta_{ik}\lambda_k$。实证金融中常写成线性因子回归模型
+罗斯的套利定价理论（APT）在无套利与大样本风险分散条件下将单因子推广为 $K$ 个系统性风险因子 $\mathbb{E}[R_i] = R_f + \sum_{k=1}^{K} \beta_{ik}\lambda_k$。实证金融中常写成线性因子回归模型（参见多元线性回归 @ref(sec-stat-regression)）
 
 $$
 R_i - R_f = \alpha_i + \sum_{k=1}^{K} \beta_{ik} F_k + \varepsilon_i,

@@ -9,6 +9,9 @@ description: "简单介绍 SymPy 库"
 
 # SymPy 的简单使用
 
+> [!NOTE]
+> SymPy 非常适合辅助物理与数学中的符号推导与验算。站内相关数学与物理笔记可参阅 @ref(landau-mechanics::ch-landau-mechanics-notes, text="朗道力学第一卷核心笔记")、@ref(mathematics::part-calc, text="数学笔记：微积分")、@ref(mathematics::part-la, text="数学笔记：线性代数") 与 @ref(mathematics::ch-de-ode-analytic, text="一阶与高阶常微分方程")。
+
 ## `SymPy` 库简介
 
 [SymPy](https://www.sympy.org/en/index.html) 是一个用于符号数学的 `Python` 库。
@@ -257,8 +260,8 @@ sp.arg(2 + sp.I * 3)
 ### 声明变量
 
 ```python
-a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, r, s, t, u, v, w, x, y, z = sp.symbols('a b c d e f g h i j k l m n o p r s t u v w x y z')
-A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, R, S, T, U, V, W, X, Y, Z = sp.symbols('A B C D E F G H I J K L M N O P R S T U V W X Y Z')
+a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z = sp.symbols('a b c d e f g h i j k l m n o p q r s t u v w x y z')
+A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z = sp.symbols('A B C D E F G H I J K L M N O P Q R S T U V W X Y Z')
 alpha, beta, gamma, delta, epsilon, zeta, eta, theta, iota, kappa, lamda, mu, nu, xi, omicron, pi, rho, sigma, tau, upsilon, phi, chi, psi, omega = sp.symbols('alpha beta gamma delta epsilon zeta eta theta iota kappa lamda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega')
 Alpha, Beta, Gamma, Delta, Epsilon, Zeta, Eta, Theta, Iota, Kappa, Lamda, Mu, Nu, Xi, Omicron, Pi, Rho, Sigma, Tau, Upsilon, Phi, Chi, Psi, Omega = sp.symbols('Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lamda Mu Nu Xi Omicron Pi Rho Sigma Tau Upsilon Phi Chi Psi Omega')
 ```
@@ -266,15 +269,15 @@ Alpha, Beta, Gamma, Delta, Epsilon, Zeta, Eta, Theta, Iota, Kappa, Lamda, Mu, Nu
 ### 算术运算
 
 $$
-x+y+x-y
+x + y + x - y
 $$
 
-```Python
+```python
 x + y + x - y
 ```
 
 $$
-\left(x+y\right)^2
+\left(x + y\right)^2
 $$
 
 ```python
@@ -286,7 +289,7 @@ $$
 ### 质因数分解
 
 $$
-10!=2^8 \cdot 3^4 \cdot 5^2 \cdot 7
+10! = 2^8 \cdot 3^4 \cdot 5^2 \cdot 7
 $$
 
 ```python
@@ -296,24 +299,24 @@ sp.factorint(sp.factorial(10))
 ### 因式分解
 
 $$
-x^2 -4x+3 = \left(x-3\right)\left(x-1\right)
+x^2 - 4x + 3 = \left(x - 3\right)\left(x - 1\right)
 $$
 
 ```python
 sp.factor(x ** 2 - 4 * x + 3)
 ```
 
-[不可约多项式](https://en.wikipedia.org/wiki/Irreducible_polynomial)在整数上的因式分解：
+[不可约多项式](https://en.wikipedia.org/wiki/Irreducible_polynomial) 在整数上的因式分解：
 
 $$
-\left(1+x-x^2\right)\left(1-x-x^2\right)=\left(x^2-x-1\right)\left(x^2+x-1\right)
+\left(1 + x - x^2\right)\left(1 - x - x^2\right) = \left(x^2 - x - 1\right)\left(x^2 + x - 1\right)
 $$
 
 ```python
 sp.factor((1 + x - x ** 2) * (1 - x - x ** 2))
 ```
 
-[分圆多项式](https://en.wikipedia.org/wiki/Cyclotomic_polynomial)的不可约因式分解（模 5）：
+[分圆多项式](https://en.wikipedia.org/wiki/Cyclotomic_polynomial) 的不可约因式分解（模 5）：
 
 ```python
 sp.factor((1 + x - x ** 2) * (1 - x - x ** 2), modulus=5)
@@ -322,7 +325,7 @@ sp.factor((1 + x - x ** 2) * (1 - x - x ** 2), modulus=5)
 ### 化简
 
 $$
-\frac{x+xy}{x}=y+1
+\frac{x + xy}{x} = y + 1
 $$
 
 ```python
@@ -338,19 +341,19 @@ sp.trigsimp(sp.sin(x) / sp.cos(x))
 ```
 
 $$
-\sin^2x + \cos^2x = 1
+\sin^2 x + \cos^2 x = 1
 $$
 
 ```python
-sp.trigsimp((sp.sin(a)) ** 2 + (sp.cos(a)) ** 2)
+sp.trigsimp(sp.sin(x) ** 2 + sp.cos(x) ** 2)
 ```
 
 $$
-\sinh^2a+\cosh^2a = \cosh 2a
+\sinh^2 a + \cosh^2 a = \cosh 2a
 $$
 
 ```python
-sp.trigsimp((sp.sinh(a)) ** 2 + (sp.cosh(a)) ** 2)
+sp.trigsimp(sp.sinh(a) ** 2 + sp.cosh(a) ** 2)
 ```
 
 ### 部分分式分解
@@ -556,17 +559,18 @@ True
 :::
 
 ::: tab {title="例4"}
+
 $$
-50!=50!!\times 49!!\text { ? }
+50! = 50!! \times 49!! \text{ ?}
 $$
 
 ```python
-sp.factorial(10) == sp.product(x, (x, 1, 10))
+sp.factorial(50) == sp.factorial2(50) * sp.factorial2(49)
 ```
 
 输出结果：
 
-```
+```text
 True
 ```
 :::
@@ -575,7 +579,7 @@ True
 对于公式的处理要小心，例如对于如下判断：
 
 $$
-x^2-2x+1=\left(x-1\right)^2 \text {?}
+x^2 - 2x + 1 = \left(x - 1\right)^2 \text{ ?}
 $$
 
 结果应该为 `True`，但如果使用如下代码的话：
@@ -584,7 +588,7 @@ $$
 x ** 2 - 2 * x + 1 == (x - 1) ** 2
 ```
 
-其结果为 `False`，应该显示的将公式进行展开，然后再进行判断：
+其结果为 `False`，应该显式地将公式进行展开，然后再进行判断：
 
 ```python
 x ** 2 - 2 * x + 1 == sp.expand((x - 1) ** 2)
@@ -742,15 +746,15 @@ sp.diff(f(x), x, 1)
 ### 级数展开
 
 $$
-\frac{1}{\cos (x)}=1+\frac{x^2}{2}+\frac{5 x^4}{24}+\mathcal{O}\left(x^6\right)
+\frac{1}{\cos(x)} = 1 + \frac{x^2}{2} + \frac{5 x^4}{24} + \mathcal{O}\left(x^6\right)
 $$
 
 ```python
-sp.series(sp.cos(x), x)
+sp.series(1 / sp.cos(x), x)
 ```
 
 $$
-f(x)=\frac{\log (x+1)}{x}=1-\frac{x}{2}+\frac{x^2}{3}-\frac{x^3}{4}+\frac{x^4}{5}-\frac{x^5}{6}+\frac{x^6}{7}+\mathcal{O}\left(x^7\right)
+f(x) = \frac{\log(x+1)}{x} = 1 - \frac{x}{2} + \frac{x^2}{3} - \frac{x^3}{4} + \frac{x^4}{5} - \frac{x^5}{6} + \frac{x^6}{7} + \mathcal{O}\left(x^7\right)
 $$
 
 ```python
@@ -760,7 +764,7 @@ sp.series(f(x), x, 0, 7)
 ### 积分
 
 $$
-\int\left(x+y\right)\mathrm{d}x = \frac{x^2}{2}+xy
+\int (x+y) \,\mathrm{d}x = \frac{x^2}{2} + xy
 $$
 
 ```python
@@ -768,7 +772,7 @@ sp.integrate(x + y, x)
 ```
 
 $$
-\int(2 x+\sinh x) \mathrm{d} x=x^2+\cosh (x)
+\int (2x + \sinh x) \,\mathrm{d}x = x^2 + \cosh(x)
 $$
 
 ```python
@@ -776,7 +780,7 @@ sp.integrate(2 * x + sp.sinh(x), x)
 ```
 
 $$
-\int_0^6(x+y)^3 \mathrm{d} x=6 y^3+54 y^2+216 y+324
+\int_0^6 (x+y)^3 \,\mathrm{d}x = 6 y^3 + 54 y^2 + 216 y + 324
 $$
 
 ```python
@@ -784,7 +788,7 @@ sp.integrate((x + y) ** 3, (x, 0, 6))
 ```
 
 $$
-\int_{-\infty}^{\infty} \mathrm{e}^{-x^2} \mathrm{d} x=\sqrt{\pi}
+\int_{-\infty}^{\infty} \mathrm{e}^{-x^2} \,\mathrm{d}x = \sqrt{\pi}
 $$
 
 ```python
@@ -792,7 +796,7 @@ sp.integrate(sp.exp(-x ** 2), (x, -sp.oo, sp.oo))
 ```
 
 $$
-\int \mathrm{e}^{-x^2} \operatorname{erf}(x) \mathrm{d} x=\frac{\sqrt{x} \operatorname{erf}^2(x)}{4}
+\int \mathrm{e}^{-x^2} \operatorname{erf}(x) \,\mathrm{d}x = \frac{\sqrt{\pi} \operatorname{erf}^2(x)}{4}
 $$
 
 ```python
@@ -800,7 +804,7 @@ sp.integrate(sp.exp(-x ** 2) * sp.erf(x), x)
 ```
 
 $$
-\int f(x) \mathrm{d}  x=\int \frac{\log (x+1)}{x} \mathrm{d} x=-\operatorname{Li}_2\left(x \mathrm{e}^{i \pi}\right)
+\int f(x) \,\mathrm{d}x = \int \frac{\log(x+1)}{x} \,\mathrm{d}x = -\operatorname{Li}_2\left(x \mathrm{e}^{\mathrm{i}\pi}\right)
 $$
 
 ```python
@@ -814,7 +818,7 @@ sp.integrate(f(x), x)
 解方程：
 
 $$
-x^4-1=0
+x^4 - 1 = 0
 $$
 
 ```python
@@ -825,8 +829,8 @@ sp.solve(x ** 4 - 1, x)
 
 $$
 \begin{aligned}
-x+5y-2=0\\
--3x+6y-15=0
+x + 5y - 2 &= 0 \\
+-3x + 6y - 15 &= 0
 \end{aligned}
 $$
 
@@ -835,7 +839,7 @@ sp.solve([x + 5 * y - 2, -3 * x + 6 * y - 15], [x, y])
 ```
 
 $$
-\mathrm{e}^x + 1= 0
+\mathrm{e}^x + 1 = 0
 $$
 
 ```python
@@ -843,7 +847,7 @@ sp.solve(sp.exp(x) + 1, x)
 ```
 
 $$
-ax^2+bx+c=0
+ax^2 + bx + c = 0
 $$
 
 ```python
@@ -852,9 +856,10 @@ sp.solve(a * x ** 2 + b * x + c, x)
 
 ### 等式
 
-解方程
+解方程：
+
 $$
-x+1=\frac{x+1}{x^2+x-2}
+x + 1 = \frac{x+1}{x^2+x-2}
 $$
 
 ```python
@@ -1038,7 +1043,7 @@ $$
 sp.dsolve(x * f(x).diff(x) + f(x) - f(x) ** 2, f(x), hint='Bernoulli')
 ```
 
-## 输出 LaTex
+## 输出 LaTeX
 
 ```python
 equation = sp.Eq(a * x ** 2 + b * x + c, 0)
@@ -1048,10 +1053,10 @@ print(sp.latex(solution))
 
 ## 小结
 
-尝试使用 `SymPy` 求解下面的积分吧：
+尝试使用 SymPy 求解下面的积分吧：
 
 $$
-\int_0^1\left(x^2+\frac{x}{\sqrt{1+x^2}}\right)\left(1+\frac{x}{\left(1+x^2\right) \sqrt{1+x^2}}\right) \mathrm{d} x
+\int_0^1 \left(x^2 + \frac{x}{\sqrt{1+x^2}}\right)\left(1 + \frac{x}{\left(1+x^2\right) \sqrt{1+x^2}}\right) \,\mathrm{d}x
 $$
 
 参考答案：

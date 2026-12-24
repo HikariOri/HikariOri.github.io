@@ -223,7 +223,7 @@ $$ {numbered=false}
 
 ### 交叉熵与 KL 散度
 
-在实际统计建模与信源编码中，数据服从未知的真实分布 $P$，而建模者只能采用近似分布 $Q$ 来进行概率预测或构造编码。定量评估“用 $Q$ 替代 $P$ 所付出的额外信息代价”，便引出交叉熵与相对熵（KL 散度）。
+在实际统计建模与信源编码中，数据服从未知的真实分布 $P$，而建模者只能采用近似分布 $Q$ 来进行概率预测或构造编码。定量评估“用 $Q$ 替代 $P$ 所付出的额外信息代价”，便引出交叉熵与相对熵（KL 散度，概率论篇初等引入见 @ref(def-prob-kl) 与 @ref(thm-prob-gibbs)）。
 
 ::: definition {#def-it-ce-kl title="交叉熵（Cross Entropy）与 KL 散度（Kullback–Leibler Divergence）"}
 设同一离散空间 $\mathcal{X}$ 上的两个概率分布 $P$ 与 $Q$ 满足支撑条件 $P \ll Q$（即 $Q\left(x\right) = 0 \implies P\left(x\right) = 0$）。定义 $P$ 关于 $Q$ 的交叉熵与 KL 散度（又称相对熵，Relative Entropy）分别为
@@ -313,7 +313,7 @@ $$
 D_f\left(P \,\|\, Q\right) \coloneqq \int q\left(x\right) f\left(\frac{p\left(x\right)}{q\left(x\right)}\right) \dif x.
 $$ {#eq-it-f-div}
 
-由琴生不等式即得 $D_f\left(P \,\|\, Q\right) \geq f\left(\int p\left(x\right) \dif x\right) = f\left(1\right) = 0$。选取 $f\left(t\right) = t\ln t$、$\frac{1}{2}\left\lvert t - 1 \right\rvert$、$\frac{1}{2}\left(\sqrt{t} - 1\right)^2$ 与 $\left(t - 1\right)^2$，依次还原 KL 散度、全变差距离、海林格（Hellinger）距离平方与皮尔逊 $\chi^2$ 散度。@ref(tab-it-div-comparison)总结了现代信息论与机器学习中常用的分布差异度量（其中瓦瑟斯坦距离与最大均值差异 MMD 不属于 $f$-散度，因它们显式利用了样本空间的几何或核空间结构）。
+由琴生不等式（@ref(thm-it-jensen)，概率论形式见 @ref(thm-prob-jensen)）即得 $D_f\left(P \,\|\, Q\right) \geq f\left(\int p\left(x\right) \dif x\right) = f\left(1\right) = 0$。选取 $f\left(t\right) = t\ln t$、$\frac{1}{2}\left\lvert t - 1 \right\rvert$、$\frac{1}{2}\left(\sqrt{t} - 1\right)^2$ 与 $\left(t - 1\right)^2$，依次还原 KL 散度、全变差距离、海林格（Hellinger）距离平方与皮尔逊 $\chi^2$ 散度。@ref(tab-it-div-comparison)总结了现代信息论与机器学习中常用的分布差异度量（其中瓦瑟斯坦距离与最大均值差异 MMD 不属于 $f$-散度，因它们显式利用了样本空间的几何或核空间结构）。
 
 ::: table {#tab-it-div-comparison caption="常见概率分布散度与距离度量对比"}
 | **度量名称** | **离散公式或核心定义** | **主要性质与典型场景** |

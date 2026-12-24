@@ -8,19 +8,19 @@ tags: ["siggraph-2025"]
 
 ## 一句话总结
 
-作者想给 3D Gaussian Splatting 做一套类似于 UE5 Nanite 的 LOD 系统：近处使用更多高斯，远处使用更少但经过优化的高斯，从而让包含上亿高斯的大场景也能实时渲染。其核心是**离线构建多层 Cluster，运行时根据屏幕覆盖面积动态选择合适的层级**。
+作者想给 3D Gaussian Splatting [@kerbl2023gaussians] 做一套类似于 UE5 Nanite [@karis2021nanite] 的 LOD 系统：近处使用更多高斯，远处使用更少但经过优化的高斯，从而让包含上亿高斯的大场景也能实时渲染。其核心是**离线构建多层 Cluster，运行时根据屏幕覆盖面积动态选择合适的层级**（核心概念另拆解见 @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster") 与 @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")）。
 
 ## 为什么阅读
 
 - 我想在 UE 中实现一个渲染 3D Gaussian 点云的插件，目前渲染大场景时遇到了性能瓶颈。
 - 我希望了解如何把传统 3DGS 从「单个场景渲染」扩展为支持大量资产实例的实时场景系统。
-- 论文的方法和 UE5 Nanite 的 Cluster、LOD、虚拟化几何思路高度相似，具有直接的工程参考价值。
+- 论文的方法和 UE5 Nanite [@karis2021nanite] 的 Cluster、LOD、虚拟化几何思路高度相似，具有直接的工程参考价值。
 
 ## 论文要解决的问题
 
 ### 背景
 
-3D Gaussian Splatting 使用大量显式的 3D Gaussian primitive 表示场景。单个高质量资产通常就包含几十万甚至数百万个高斯。
+3D Gaussian Splatting [@kerbl2023gaussians] 使用大量显式的 3D Gaussian primitive 表示场景。单个高质量资产通常就包含几十万甚至数百万个高斯。
 
 3DGS 的显式表示很适合做数字资产：
 
@@ -50,8 +50,8 @@ tags: ["siggraph-2025"]
 - 原始 3DGS 把所有可见 Gaussian 看作近似相同的重要性，只做 visibility filtering，不做层次细节选择。
 - 简单按照屏幕半径裁掉较小高斯，会在资产上形成孔洞，严重时远处物体会整体消失。
 - 已有 3DGS LOD 方法通常面向单个固定的大型 NVS 场景，而不是可以任意平移、旋转、缩放和实例化的独立资产。
-- H3DG 依赖原始采集视图优化层次结构，并在运行时进行层级插值，选择和渲染开销较高。
-- 传统方法缺少一套类似 Nanite 的「资产离线构建 + 运行时 Cluster 选择」流程。
+- H3DG [@kerbl2024hierarchical] 依赖原始采集视图优化层次结构，并在运行时进行层级插值，选择和渲染开销较高。
+- 传统方法缺少一套类似 Nanite [@karis2021nanite] 的「资产离线构建 + 运行时 Cluster 选择」流程。
 
 ## 核心贡献
 
@@ -261,53 +261,53 @@ $$
 
 **出处：** 第 14 页 / Appendix B.1 / Figure 16
 
-## 关键公式
+## 关键公式 {#sec-rk-v3dg-formulas}
 
 ### Cluster Group 的中心
 
 $$
-\mathbf c_w =
-\frac{1}{N_G}
-\sum_{G} \mathbf p_G
+\mathbf{c}_w = \frac{1}{N_G} \sum_{g \in G} \mathbf{p}_g
 $$
 
 ### Cluster Group 的半径
 
 $$
-r =
-\max_G
-\left|
-\mathbf p_G - \mathbf c_w
-\right|
+r = \max_{g \in G} \left\| \mathbf{p}_g - \mathbf{c}_w \right\|
 $$
 
 ### 屏幕空间 Footprint
 
+透视投影变换基础参见 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换")，完整数值推导参见 @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")。根据焦距参数的坐标系单位，屏幕像素面积 $F$ 有两种等价写法（切忌把 $\frac{w h}{4}$ 与像素焦距同时相乘导致重复缩放）：
+
+- **NDC 焦距形式**（$f_x^{\mathrm{ndc}}, f_y^{\mathrm{ndc}}$ 为投影矩阵对角元，即 NDC 单位焦距，$a$ 为投影椭圆在 $[-1, 1]^2$ NDC 中的面积）：
+
 $$
-F =
-\frac{a}{4} w h
-\,
-\pi
-\frac{r^2}{z_v^2}
-f_x f_y
+F = \frac{a}{4} w h \approx \frac{w h}{4} \pi \frac{r^2}{z_v^2} f_x^{\mathrm{ndc}} f_y^{\mathrm{ndc}}
+$$ {#eq-rk-v3dg-footprint-ndc}
+
+- **像素焦距形式**（$f_x = \frac{w}{2} f_x^{\mathrm{ndc}}, \, f_y = \frac{h}{2} f_y^{\mathrm{ndc}}$，已吸收 $\frac{w h}{4}$ 因子）：
+
 $$
+F \approx \pi \frac{r^2}{z_v^2} f_x f_y
+$$ {#eq-rk-v3dg-footprint-px}
 
 ### Cluster 选择条件
 
 $$
 F_c \leq \tau < F_p
-$$
+$$ {#eq-rk-v3dg-select}
 
 符号含义：
 
 | 符号 | 含义 |
-|------|------|
-| $\mathbf p_G$ | 一个 Gaussian 的世界空间位置 |
+| --- | --- |
+| $\mathbf{p}_g$ | 单个 Gaussian 的世界空间位置 |
 | $N_G$ | Cluster Group 中的 Gaussian 数量 |
-| $\mathbf c_w$ | Cluster Group 的世界空间中心 |
+| $\mathbf{c}_w$ | Cluster Group 的世界空间中心 |
 | $r$ | Cluster Group 的包围球半径 |
 | $z_v$ | Cluster Group 中心在相机空间中的深度 |
-| $f_x, f_y$ | 相机在两个方向上的焦距参数 |
+| $f_x^{\mathrm{ndc}}, f_y^{\mathrm{ndc}}$ | NDC 空间焦距参数（投影矩阵缩放项） |
+| $f_x, f_y$ | 像素单位焦距参数（$f_x = \frac{w}{2} f_x^{\mathrm{ndc}}$，$f_y = \frac{h}{2} f_y^{\mathrm{ndc}}$） |
 | $w, h$ | 渲染图像的宽度和高度 |
 | $a$ | 包围球投影到 NDC 后近似椭圆的面积 |
 | $F$ | Cluster Group 在屏幕上占据的近似像素数量 |
@@ -327,9 +327,9 @@ $$
   - Crowd：16 种人物资产，400 个实例，约 1.34 亿个 Gaussian。
   - Temples：1 种塔资产，100 个实例，约 1.35 亿个 Gaussian。
 - 对比方法：
-  - Vanilla 3DGS。
+  - Vanilla 3DGS [@kerbl2023gaussians]。
   - gsplat Radius Clipping。
-  - H3DG。
+  - H3DG [@kerbl2024hierarchical]。
   - 3DGS-SSAA 作为高质量参考结果。
 - 评价指标：
   - 被选择的 Gaussian 数量和比例。
@@ -337,9 +337,9 @@ $$
   - FLIP 感知误差。
   - 部分实验使用 PSNR。
 - 硬件环境：
-  - 单张 NVIDIA A800 80GB。
+  - 单张 NVIDIA A800 80 GB。
   - 渲染分辨率为 1920×1080。
-  - 水平视场角 $fov_x = \pi/4$。
+  - 水平视场角 $\mathrm{fov}_x = \pi / 4$。
   - Rasterizer 使用 gsplat。
 
 ### 主要结果
@@ -367,9 +367,9 @@ $$
 
 - 论文证明了 Cluster-based LOD 对大型组合 3DGS 场景确实有效。
 - 性能提升主要来自减少 Gaussian 的投影、排序和 Rasterization 数量。
-- 论文的优势不只是「删除高斯」，而是先用 Local Splatting 创建经过预滤波的低 LOD 表示，因此同时带来一定的抗锯齿效果。
+- 论文的优势不只是「删除高斯」，而是先用 Local Splatting 创建经过预滤波的低 LOD 表示，因此同时带来一定的抗锯齿效果（3DGS 抗锯齿可对照 Mip-Splatting [@yu2024mipsplatting]）。
 - 近距离下收益较小，甚至可能因为 Cluster Selection 引入额外开销。
-- 论文结果在 A800 80GB 上获得，不能直接推断消费级显卡上的绝对帧率。
+- 论文结果在 A800 80 GB 上获得，不能直接推断消费级显卡上的绝对帧率。
 - 对 UE 插件而言，最值得复用的是架构思路，而不是直接照搬 Python + gsplat 实现。
 
 ## 局限性
@@ -474,40 +474,20 @@ $$
 
 ## 产生或更新的概念笔记
 
-- **3D Gaussian Splatting**
-- **3DGS LOD**
-- **Cluster-based LOD**
 - @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster")
-- **Cluster Group**
-- **Local Splatting**
 - @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
-- **Binary Median Split**
-- **Appearance Prefiltering**
-- **可微渲染**
-- **LOD Popping**
-- **Temporal Artifact**
-- **GPU Driven Rendering**
-- **Virtualized Geometry**
-- **Gaussian Streaming**
 
-## 相关资料
+## 相关资料与延伸阅读
 
-- **3D Gaussian Splatting for Real-Time Radiance Field Rendering**
-- **Nanite Virtualized Geometry**
-- **A Hierarchical 3D Gaussian Representation for Real-Time Rendering of Very Large Datasets**
-- **Mip-Splatting**
-- **Octree-GS**
-- **FLoD**
-- **gsplat**
-- **UE5 Nanite**
-- **UE GPU Driven Rendering**
-- **UE TAA 与 TSR**
+- **书内联动**：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") · @ref(ch-rk-gaussian-pbr, text="Gaussian PBR") · @ref(ch-rk-gs-normal-rendering, text="Gaussian Splat 法线渲染笔记")
+- **变换与投影基础**：@ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(games101-cameras-lenses-light-fields::sec-texel-post, text="GAMES101：相机、透镜与光场") · @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线")
+- **参考文献**：[@kerbl2023gaussians] · [@kerbl2024hierarchical] · [@yu2024mipsplatting] · [@karis2021nanite]
 
 ## 后续行动
 
-- 提取 @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster")、**Local Splatting** 和 @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint") 概念笔记。
-- 阅读 H3DG，比较其层次结构与插值机制。
-- 阅读 Nanite Cluster Build 和 Cluster Cut Selection。
+- 补充 **Local Splatting** 的可微优化细节笔记（@ref(ch-rk-gaussian-cluster, text="Gaussian Cluster") 与 @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint") 已成章）。
+- 阅读 H3DG [@kerbl2024hierarchical]，比较其层次结构与插值机制。
+- 阅读 Nanite Cluster Build 和 Cluster Cut Selection [@karis2021nanite]。
 - 查看 V3DG 官方代码中的 Build 与 Select 流程。
 - 先在 Python 中跑通单资产离线构建。
 - 为 UE 插件设计 Cluster Bundle 文件格式。

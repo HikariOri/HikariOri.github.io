@@ -23,13 +23,13 @@ $$ {#eq-crypto-pke}
   其中公钥 $pk$ 向所有人公开，私钥 $sk$ 由解密者严格保密，且对一切合法密钥对与明文满足正确解密条件 $\operatorname{Dec}\left(sk, \operatorname{Enc}\left(pk, m\right)\right) = m$（或以压倒性概率成立）。
 :::
 
-RSA 体制是初等数论在公钥密码学中最具代表性的构造。其密钥生成过程依次为：选取两个互异大素数 $p, q$，计算模数 $n = pq$ 与欧拉函数 $\varphi\left(n\right) = \left(p - 1\right)\left(q - 1\right)$（工程标准亦常采用卡迈克尔函数 $\lambda\left(n\right) = \lcm\left(p - 1, q - 1\right)$）；选取公钥指数 $e$ 使 $\gcd\left(e, \varphi\left(n\right)\right) = 1$；利用扩展欧几里得算法求私钥指数
+RSA 体制是初等数论在公钥密码学中最具代表性的构造。其密钥生成过程依次为：选取两个互异大素数 $p, q$，计算模数 $n = pq$ 与欧拉函数 $\varphi\left(n\right) = \left(p - 1\right)\left(q - 1\right)$（工程标准亦常采用卡迈克尔函数 $\lambda\left(n\right) = \lcm\left(p - 1, q - 1\right)$）；选取公钥指数 $e$ 使 $\gcd\left(e, \varphi\left(n\right)\right) = 1$；利用扩展欧几里得算法（@ref(thm-nt-bezout)）求私钥指数
 
 $$
 d \equiv e^{-1} \pmod{\varphi\left(n\right)}, \qquad \text{即 } ed \equiv 1 \pmod{\varphi\left(n\right)}.
 $$ {#eq-crypto-rsa-key}
 
-由此公布公钥 $pk = \left(n, e\right)$ 并保密私钥 $sk = \left(n, d\right)$（实际常保存 $p, q, d_p, d_q, q^{-1} \bmod p$ 以借助中国剩余定理加速私钥运算）。教科书形式的加解密映射为
+由此公布公钥 $pk = \left(n, e\right)$ 并保密私钥 $sk = \left(n, d\right)$（实际常保存 $p, q, d_p, d_q, q^{-1} \bmod p$ 以借助中国剩余定理 @ref(thm-nt-crt) 加速私钥运算）。教科书形式的加解密映射为
 
 $$
 c = m^e \bmod n, \qquad m = c^d \bmod n \qquad \left(m \in \ZZ_n\right).
@@ -59,7 +59,7 @@ $$ {numbered=false}
 
 ### Diffie-Hellman 密钥交换与 ElGamal 加密
 
-Diffie-Hellman（DH）协议首次实现了在完全公开的信道上协商共享秘密。选定公开大素数 $p$ 与 $\ZZ_p^*$ 的大素数阶子群生成元 $g$。通信双方各自生成独立秘密指数 $a, b$，计算并公开交换
+Diffie-Hellman（DH）协议首次实现了在完全公开的信道上协商共享秘密。选定公开大素数 $p$ 与 $\ZZ_p^*$ 的大素数阶子群（@ref(def-alg-subgroup)）生成元 $g$。通信双方各自生成独立秘密指数 $a, b$，计算并公开交换
 
 $$
 A = g^a \bmod p, \qquad B = g^b \bmod p.
@@ -73,7 +73,7 @@ $$ {#eq-crypto-dh}
 
 被动窃听者仅见 $\left(p, g, A, B\right)$，恢复 $K$ 等价于求解 CDH 问题。然而原始 DH 协议不包含身份认证，面对可拦截并篡改通信的主动中间人攻击（MITM）毫无防御能力；因此现实协议必须结合数字签名与 PKI 证书认证握手参数，并对共享秘密 $K$ 施加 HKDF 派生实际会话密钥。
 
-ElGamal 加密体制可视作 Diffie-Hellman 思想的公钥加密化。在 $q$ 阶循环群 $G = \langle g \rangle$ 中，接收者选取私钥 $x \in \ZZ_q$ 并公布公钥 $h = g^x$。发送者加密消息 $m \in G$ 时，每次独立均匀选取临时随机数 $r \in \ZZ_q$，输出二元组密文
+ElGamal 加密体制可视作 Diffie-Hellman 思想的公钥加密化。在 $q$ 阶循环群 $G = \langle g \rangle$（@ref(def-alg-cyclic)）中，接收者选取私钥 $x \in \ZZ_q$ 并公布公钥 $h = g^x$。发送者加密消息 $m \in G$ 时，每次独立均匀选取临时随机数 $r \in \ZZ_q$，输出二元组密文
 
 $$
 c = \left(c_1, c_2\right) = \left(g^r, m h^r\right), \qquad m = c_2 \cdot \left(c_1^x\right)^{-1}.
@@ -101,7 +101,7 @@ $$ {#eq-crypto-kem}
 
 ## 椭圆曲线密码学与 ECDH {#sec-crypto-ecc}
 
-椭圆曲线密码学（Elliptic Curve Cryptography, ECC）将有限循环群的构造从整数模乘法群迁移至有限域上的代数曲线点群，凭借显著更高的单位比特安全强度成为当代公钥密码与区块链基础设施的核心支柱。
+椭圆曲线密码学（Elliptic Curve Cryptography, ECC）将有限循环群的构造从整数模乘法群迁移至有限域上的代数曲线点群（抽象代数群结构与哈塞点群阶界参见 @ref(def-alg-ec) 与 @ref(thm-alg-hasse)），凭借显著更高的单位比特安全强度成为当代公钥密码与区块链基础设施的核心支柱。
 
 ### 短 Weierstrass 方程与点群运算
 

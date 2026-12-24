@@ -1,17 +1,18 @@
 ---
 id: ch-rk-rendering-pipeline
 title: "细说图形学渲染管线（阅读笔记）"
+tags: ["rendering-pipeline", "rasterization", "real-time-rendering"]
 ---
 
 # 细说图形学渲染管线（阅读笔记）
 
 ## 一句话总结
 
-这篇中文图形学入门文章把实时渲染管线从顶点输入、坐标变换、图元组装、屏幕映射、光栅化、片段着色，到测试混合串成一条完整链路，并顺带介绍了纹理、法线贴图、抗锯齿、Shadow Map、Early-Z、隐藏面消除、Alpha 混合和颜色空间等常见渲染概念。
+这篇中文图形学入门文章把实时渲染管线 [@akenine2018rtr4] 从顶点输入、坐标变换、图元组装、屏幕映射、光栅化、片段着色，到测试混合串成一条完整链路，并顺带介绍了纹理、法线贴图、抗锯齿、Shadow Map、Early-Z、隐藏面消除、Alpha 混合和颜色空间等常见渲染概念。
 
 ## 为什么阅读
 
-- 我需要一张“3D 场景如何变成 2D 图像”的总地图，把后续 PBR、GPU Driven、LOD、Shadow、MSAA 等主题放回管线中的具体位置。
+- 我需要一张「3D 场景如何变成 2D 图像」的总地图，把后续 PBR、GPU Driven、LOD、Shadow、MSAA 等主题放回管线中的具体位置（配合课程笔记 @ref(ch-rk-games101, text="GAMES101 核心知识精要")、@ref(games101-transformation::sec-texel-post, text="GAMES101：变换") 与 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") 阅读效果更佳）。
 - 文章覆盖面很宽，适合快速建立术语索引：哪些阶段可编程，哪些阶段硬件固定，哪些阶段只是可配置。
 - 这篇文章能帮助区分 fragment 和 pixel、viewport 和 screen、裁剪和裁切、深度测试和 Early-Z 这些容易混在一起的概念。
 
@@ -30,8 +31,8 @@ title: "细说图形学渲染管线（阅读笔记）"
 
 ### 现有做法的不足
 
-- 初学者容易把“渲染管线”背成阶段列表，却不知道每个阶段解决的具体问题。
-- OpenGL、DirectX、《Real-Time Rendering》和不同教程对阶段边界的划分并不完全一致，尤其是透视除法、视口变换、像素处理等位置。
+- 初学者容易把「渲染管线」背成阶段列表，却不知道每个阶段解决的具体问题。
+- OpenGL、DirectX、《Real-Time Rendering》[@akenine2018rtr4] 和不同教程对阶段边界的划分并不完全一致，尤其是透视除法、视口变换、像素处理等位置。
 - 很多概念在工程里相互影响：Alpha Test 会影响 Early-Z，透明排序会影响混合正确性，Depth Buffer 精度会影响 Z-Fighting。
 
 ## 文章结构
@@ -44,11 +45,11 @@ title: "细说图形学渲染管线（阅读笔记）"
 
 ## 核心观点
 
-1. 渲染管线的核心是“数据逐阶段变换”：前一阶段的输出会成为后一阶段的输入。
+1. 渲染管线的核心是「数据逐阶段变换」：前一阶段的输出会成为后一阶段的输入。
 2. 管线的两大任务是几何投影和像素着色；前者决定物体落到哪里，后者决定看到什么颜色。
 3. 并非所有阶段都可编程：顶点、曲面细分、几何、片段着色器可编程；测试混合高度可配置；图元组装、光栅化、透视除法等更多由硬件完成。
 4. 性能优化的基本方向是尽早丢弃无贡献的数据：视锥剔除、背面剔除、裁剪、Early-Z、HiZ、遮挡剔除都服务于这个目标。
-5. 半透明和阴影是管线中最容易暴露“顺序、精度、采样”问题的部分。
+5. 半透明和阴影是管线中最容易暴露「顺序、精度、采样」问题的部分。
 
 ## 内容概述
 
@@ -63,14 +64,14 @@ flowchart TD
     C --> D["几何着色器"]
     D --> E["图元组装：裁剪 / 背面剔除"]
     E --> F["屏幕映射：透视除法 / 视口变换"]
-    F --> G["光栅化：三角形组装 / 遍历 / 插值"]
+    F --> G["光栅化：三角形设置 / 遍历 / 插值"]
     G --> H["片段着色器：光照 / 纹理 / 阴影"]
     H --> I["测试：裁切 / Alpha / 模板 / 深度"]
     I --> J["混合：Alpha Blending / OIT"]
     J --> K["颜色缓冲 / Framebuffer"]
 ```
 
-《Real-Time Rendering》的四阶段划分则更粗：
+《Real-Time Rendering》[@akenine2018rtr4] 的四阶段划分则更粗：
 
 ```mermaid
 flowchart LR
@@ -85,7 +86,7 @@ flowchart LR
 
 - 场景数据：网格顶点、索引、法线、UV、顶点颜色、材质、纹理、光源和相机。
 - 图元类型：点、线、线段条带、三角形等。
-- 变换矩阵：Model、View、Projection、Viewport。
+- 变换矩阵：Model、View、Projection、Viewport（矩阵运算基础参见 @ref(mathematics::sec-la-matrix-ops, text="矩阵运算") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础")）。
 - GPU 状态：剔除、深度测试、模板测试、混合、裁切区域、纹理采样方式等。
 
 ### 处理流程／论述线索
@@ -104,7 +105,7 @@ flowchart LR
 - fragment 只是 pixel 的候选者；只有通过后续测试并写入缓冲后，才成为最终像素。
 - 管线阶段的划分可变，但理解每个阶段的职责比记住某一种划分更重要。
 
-## 关键内容
+## 关键内容 {#sec-rk-rp-stages}
 
 ### 1. 管线是一条职责链，而不是单纯的阶段列表
 
@@ -116,7 +117,7 @@ flowchart LR
 
 **我的理解：**
 
-最重要的不是背阶段名，而是知道每个阶段“改变了什么”：
+最重要的不是背阶段名，而是知道每个阶段「改变了什么」：
 
 - 顶点阶段改变坐标空间；
 - 组装/裁剪阶段改变几何集合；
@@ -138,14 +139,14 @@ flowchart LR
 
 **我的理解：**
 
-坐标空间是管线理解的地基。很多后续技术其实都在问“这个数据现在在哪个空间”：
+坐标空间是管线理解的地基。很多后续技术其实都在问「这个数据现在在哪个空间」：
 
 - Shadow Map 要把片段位置变到光源空间；
 - Normal Map 要决定在切线空间还是世界空间计算光照；
 - Picking 要逆向走投影和视口变换；
 - Culling 要在世界空间、观察空间或裁剪空间做相交测试。
 
-法线不能像位置一样直接用同一个矩阵处理，是因为法线代表的是“垂直关系”而不是点的位置。非均匀缩放会破坏这种垂直关系，所以要用 inverse-transpose 修正。
+法线不能像位置一样直接用同一个矩阵处理，是因为法线代表的是「垂直关系」而不是点的位置。非均匀缩放会破坏这种垂直关系，所以要用 inverse-transpose 修正。
 
 **出处：** 第 6-10 页 / Coordinate Transform；第 13-14 页 / Perspective Division & Viewport Transform
 
@@ -153,15 +154,14 @@ flowchart LR
 
 **作者的观点：**
 
-光栅化是扫描转换过程：把变换到屏幕空间的图元离散化为片段。文章把它拆成三角形组装和三角形遍历：
+光栅化是扫描转换过程：把变换到屏幕空间的图元离散化为片段。在《Real-Time Rendering》[@akenine2018rtr4] 的标准划分中，光栅化由 **Triangle Setup（三角形设置）** 与 **Triangle Traversal（三角形遍历）** 两个子阶段组成：
 
-- 三角形组装插值顶点属性，为片段着色准备数据；
-- 三角形遍历判断图元覆盖了哪些采样点；
-- 对透视投影，需要透视校正插值来正确插值纹理、颜色等属性。
+- **Triangle Setup（三角形设置）**：根据屏幕空间三角形顶点计算边方程（edge equations）、包围盒以及属性插值所需的平面梯度/差分数据（注意区分于光栅化之前的 Primitive Assembly / 图元组装）；
+- **Triangle Traversal（三角形遍历）**：利用边方程测试三角形覆盖了哪些像素/子采样点，为被覆盖的采样点生成片段，并执行顶点属性的透视校正插值（perspective-correct interpolation），为片段着色器准备输入数据。
 
 **我的理解：**
 
-光栅化是从“几何世界”进入“采样世界”的关键边界。锯齿、MSAA、纹理过滤、mipmap、coverage、centroid sampling 都是因为连续图元和离散采样点之间存在落差。
+光栅化是从「几何世界」进入「采样世界」的关键边界。锯齿、MSAA、纹理过滤、mipmap、coverage、centroid sampling 都是因为连续图元和离散采样点之间存在落差（曲线光栅化扩展见 @ref(ch-rk-rasterizing-curves, text="A Rasterizing Algorithm for Drawing Curves")）。
 
 这里也能解释 fragment 和 pixel 的区别：fragment 带着插值后的属性进入片段着色器，但它还可能被深度、模板、Alpha 等测试丢弃。
 
@@ -177,7 +177,7 @@ Phong 光照模型将光照拆为环境光、漫反射和镜面反射；Blinn-Ph
 
 **我的理解：**
 
-片段着色器是“每个候选像素如何被解释”的阶段。一个片段的输入不只是位置，还有法线、UV、材质参数、深度等；输出也不只是颜色，很多现代管线会输出 G-Buffer、法线、速度、材质 ID 等中间结果。
+片段着色器是「每个候选像素如何被解释」的阶段。一个片段的输入不只是位置，还有法线、UV、材质参数、深度等；输出也不只是颜色，很多现代管线会输出 G-Buffer、法线、速度、材质 ID 等中间结果。
 
 这篇文章主要讲传统 forward-style 的入门管线，后续若接 UE4 PBR 或 Disney BRDF，就可以把 BRDF、IBL、Shadow、Normal Map 都放在片段着色器/像素处理这个责任区里理解。
 
@@ -193,7 +193,7 @@ Phong 光照模型将光照拆为环境光、漫反射和镜面反射；Blinn-Ph
 
 **我的理解：**
 
-实时渲染性能很大一部分来自“尽早拒绝”。CPU 端的视锥剔除、GPU 前段的裁剪/背面剔除、像素前的 Early-Z、tile 粒度的 HiZ、场景级遮挡剔除，本质都在减少进入昂贵 shading 的工作量。
+实时渲染性能很大一部分来自「尽早拒绝」。CPU 端的视锥剔除、GPU 前段的裁剪/背面剔除、像素前的 Early-Z、tile 粒度的 HiZ、场景级遮挡剔除，本质都在减少进入昂贵 shading 的工作量。
 
 Alpha Test 是一个很好的反例：它看似只是丢弃透明片段，但因为丢弃逻辑发生在片段着色器里，可能破坏硬件提前深度优化。
 
@@ -209,75 +209,73 @@ Alpha 混合用于实现半透明效果。场景中既有不透明物体又有�
 
 **我的理解：**
 
-不透明物体的深度测试是“谁更近谁赢”，而半透明物体需要“背后的颜色参与计算”，所以不能简单依赖普通 Z-Buffer 完成全部可见性问题。
+不透明物体的深度测试是「谁更近谁赢」，而半透明物体需要「背后的颜色参与计算」，所以不能简单依赖普通 Z-Buffer 完成全部可见性问题。
 
 这也是透明渲染长期麻烦的根源：它同时要求正确的可见性、正确的混合顺序和可接受的性能。
 
 **出处：** 第 4 页 / 管线总览中的透明说明；第 43-44 页 / Alpha Blending / OIT
 
-## 关键公式／模型
+## 关键公式／模型 {#sec-rk-rp-formulas}
 
 ### 坐标变换链
 
 $$
-p_{clip} = PVMp_{local}
-$$
-
-$$
-p_{ndc} = \frac{p_{clip}.xyz}{p_{clip}.w}
-$$
+\mathbf{p}_{\mathrm{clip}} = \mathbf{P}\mathbf{V}\mathbf{M}\mathbf{p}_{\mathrm{local}}, \qquad \mathbf{p}_{\mathrm{ndc}} = \frac{\mathbf{p}_{\mathrm{clip}}.xyz}{\mathbf{p}_{\mathrm{clip}}.w}
+$$ {#eq-rk-rp-mvp}
 
 符号含义：
 
-- $M$：Model Matrix，把局部空间变到世界空间。
-- $V$：View Matrix，把世界空间变到观察空间。
-- $P$：Projection Matrix，把观察空间变到裁剪空间。
-- $p_{ndc}$：标准化设备坐标，随后会经视口变换映射到窗口坐标。
+- $\mathbf{M}$：Model Matrix，把局部空间变到世界空间。
+- $\mathbf{V}$：View Matrix，把世界空间变到观察空间。
+- $\mathbf{P}$：Projection Matrix，把观察空间变到裁剪空间。
+- $\mathbf{p}_{\mathrm{ndc}}$：标准化设备坐标，随后会经视口变换映射到窗口坐标。
 
 出处：第 6-14 页 / Coordinate Transform / Screen Mapping
 
 ### 法线变换
 
 $$
-n' = normalize((M^{-1})^T n)
-$$
+\mathbf{n}' = \operatorname{normalize}\left(\left(\mathbf{M}^{-1}\right)^{\mathrm{T}} \mathbf{n}\right)
+$$ {#eq-rk-rp-normal-transform}
 
 符号含义：
 
-- $M$：参与表面变换的模型矩阵或其线性部分。
-- $n$：原始法线。
-- $n'$：变换后的法线。
+- $\mathbf{M}$：参与表面变换的模型矩阵或其线性 $3 \times 3$ 部分。
+- $\mathbf{n}$：原始法线。
+- $\mathbf{n}'$：变换后的法线。
 
-注意：当模型有非均匀缩放时，不能简单用 $M$ 直接变换法线。
+注意：当模型有非均匀缩放时，不能简单用 $\mathbf{M}$ 直接变换法线。
 
 出处：第 6-7 页 / Coordinate Transform
 
 ### 常见 Alpha 混合
 
 $$
-C_{out} = C_{src} \alpha + C_{dst}(1-\alpha)
-$$
+\mathbf{C}_{\mathrm{out}} = \mathbf{C}_{\mathrm{src}} \alpha + \mathbf{C}_{\mathrm{dst}}\left(1 - \alpha\right)
+$$ {#eq-rk-rp-alpha-blend}
 
 符号含义：
 
-- $C_{src}$：当前片段颜色。
-- $C_{dst}$：颜色缓冲中已有颜色。
+- $\mathbf{C}_{\mathrm{src}}$：当前片段颜色。
+- $\mathbf{C}_{\mathrm{dst}}$：颜色缓冲中已有颜色。
 - $\alpha$：当前片段不透明度。
 
 出处：第 43 页 / Alpha Blending
 
 ### Shadow Map 深度比较
 
+在标准深度约定（近平面深度值更小，如 $[0, 1]$ 或 $[-1, 1]$ 中 $z$ 越大离光源越远）下：
+
 $$
-d(p) > s(p) \Rightarrow p \text{ in shadow}
-$$
+d\left(\mathbf{p}\right) > s\left(\mathbf{p}\right) \Rightarrow \mathbf{p} \text{ in shadow}
+$$ {#eq-rk-rp-shadow-map}
 
 符号含义：
 
-- $d(p)$：当前像素从光源视角得到的深度。
-- $s(p)$：Shadow Map 中该位置记录的最近深度。
+- $d\left(\mathbf{p}\right)$：当前像素从光源视角得到的深度。
+- $s\left(\mathbf{p}\right)$：Shadow Map 中该位置记录的最近深度。
 
-实际工程中通常会加入 bias 来缓解 shadow acne。
+实际工程中通常会加入 bias 来缓解 shadow acne；若管线采用 Reversed-Z 深度约定（近平面为 $1$、远平面为 $0$），上述比较符号反向为 $d\left(\mathbf{p}\right) < s\left(\mathbf{p}\right)$。
 
 出处：第 29-31 页 / Shadows
 
@@ -350,7 +348,7 @@ for each frame:
 
 - 曲面细分：根据距离相机远近动态增加三角形细节，实现 GPU 侧 LOD，并节省高模存储成本。
 - 几何着色器：把点扩展成四边形，可用于 Billboards 等效果。
-- Back-Face Culling：通过 winding order 判断正反面，减少约一部分不必要图元，但半透明或双面材质需要谨慎。
+- Back-Face Culling：通过 winding order 判断正反面，减少约一半不必要图元，但半透明或双面材质需要谨慎。
 - MSAA：多个 coverage sample 判断边缘覆盖率，但片段着色通常只算一次，因此比 SSAA 便宜。
 - Shadow Map：从光源视角渲染深度，再在正常渲染时比较深度判断阴影。
 - Early-Z：在片段着色器前做深度剔除，避免被遮挡片段执行昂贵光照。
@@ -361,7 +359,7 @@ for each frame:
 
 - 渲染管线的每个阶段都在不断减少、变换或解释数据。
 - 坐标空间、采样、可见性和混合顺序是理解实时渲染的四个关键线索。
-- 许多“高级效果”并不是孤立技术，而是插在管线中的特定位置解决特定问题。
+- 许多「高级效果」并不是孤立技术，而是插在管线中的特定位置解决特定问题。
 
 ### 我的判断
 
@@ -378,17 +376,17 @@ for each frame:
 ### 我发现的局限
 
 - 文章覆盖面很广，但很多章节是概念性介绍，没有深入推导，例如透视校正插值、深度精度分布、PCF、OIT 和颜色空间。
-- 文中关于“用索引避免共享顶点重复”处提到 VBO，严格来说索引复用主要对应 Index Buffer / EBO / IBO，VBO 只是顶点数据缓冲。
+- 文中关于「用索引避免共享顶点重复」处提到 VBO，严格来说索引复用主要对应 Index Buffer / EBO / IBO，VBO 只是顶点数据缓冲。
 - 文章更接近 OpenGL 经典管线视角，没有覆盖现代渲染中常见的 mesh shader、compute-driven culling、deferred/clustered/forward+、render graph、ray tracing 等内容。
-- 部分术语有小错字或翻译不统一，例如“透射除法”应理解为“透视除法”，但不影响主旨。
+- 部分术语有小错字或翻译不统一，例如「透射除法」应理解为「透视除法」，但不影响主旨。
 
 ## 重要摘录
 
-> "片段是像素的候选者"
+> 「片段是像素的候选者」
 
 出处：第 5 页 / Rasterization overview
 
-> "渲染管线并非严格这样划分"
+> 「渲染管线并非严格这样划分」
 
 出处：第 4 页 / 管线划分说明
 
@@ -404,7 +402,7 @@ for each frame:
 
 ### 新学到的内容
 
-- 用“数据粒度变化”理解管线很有帮助：顶点到图元，图元到片段，片段到像素。
+- 用「数据粒度变化」理解管线很有帮助：顶点到图元，图元到片段，片段到像素。
 - fragment 与 pixel 的差别来自后续测试；fragment 不是最终屏幕像素。
 - Early-Z 的价值和限制可以和 Alpha Test、discard、深度写入联系起来理解。
 - 透明渲染困难不是因为 Alpha 公式复杂，而是因为混合结果依赖顺序。
@@ -445,37 +443,14 @@ for each frame:
 - [ ] 比较 SSAA、MSAA、FXAA、TAA 在几何边缘和 shader aliasing 上的差异。
 - [ ] 实现一个最简单的 Shadow Map，并观察 bias、PCF、分辨率对 acne 和 peter-panning 的影响。
 
-## 产生或更新的概念笔记
+## 相关资料与延伸阅读
 
-- **Rendering Pipeline**
-- **Vertex Shader**
-- **Fragment Shader**
-- **Rasterization**
-- **Primitive Assembly**
-- **Perspective Division**
-- **Viewport Transform**
-- **Depth Test**
-- **Early-Z**
-- **Hidden Surface Removal**
-- **Alpha Blending**
-- **Normal Mapping**
-- **Shadow Mapping**
-- **MSAA**
-- **Frustum Culling**
-- **Order-Independent Transparency**
-
-## 相关资料
-
-- **Real-Time Rendering**
-- **OpenGL**
-- **DirectX**
-- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")
-- @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney")
-- @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
-- **GPU Driven Rendering**
+- **书内章节**：@ref(ch-rk-games101, text="GAMES101 核心知识精要") · @ref(ch-rk-rasterizing-curves, text="A Rasterizing Algorithm for Drawing Curves") · @ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
+- **站内专题**：@ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") · @ref(mathematics::sec-la-matrix-ops, text="矩阵运算")
+- **参考文献**：[@akenine2018rtr4] · [@pharr2023pbrt]
 
 ## 后续行动
 
-- [ ] 为坐标变换、光栅化、Early-Z、Shadow Mapping、Alpha Blending 单独提取概念笔记。
-- [ ] 查阅 Khronos OpenGL Wiki 的 Rendering Pipeline Overview，对照修正阶段划分。
+- [ ] 结合现代 GPU 架构补充 Mesh Shader、Reversed-Z 与 Deferred / Clustered Shading 对比笔记。
+- [ ] 查阅 Khronos OpenGL Wiki 的 Rendering Pipeline Overview，对照核对不同 API 的裁剪空间深度约定。
 - [ ] 补一张本地管线总览图，把 PBR、Normal Map、Shadow Map、MSAA、OIT 都标到对应阶段。

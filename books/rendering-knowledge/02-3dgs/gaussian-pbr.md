@@ -10,7 +10,7 @@ tags: ["3dgs", "pbr", "rendering"]
 
 **Gaussian PBR 是把 Physically Based Rendering 从传统 Mesh 表面或像素表面，移动到每个 3D Gaussian primitive 上执行的渲染方式。**
 
-在 @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians- Realistic Point Cloud Relighting with BRDF Decomposition and Ray Tracing") 中，每个 Gaussian 不再只保存位置、尺度、不透明度和颜色，而是额外保存 Normal、Albedo、Roughness、Indirect Light 和 Visibility。渲染时先为每个 Gaussian 计算 PBR Color，再通过 3DGS 的 Splatting 和 Alpha Blending 合成最终图像。
+在 @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") [@gao2024relightable] 中，每个 Gaussian 不再只保存位置、尺度、不透明度和颜色 [@kerbl2023gaussians]，而是额外保存 Normal、Albedo、Roughness、Indirect Light 和 Visibility。渲染时先为每个 Gaussian 计算 PBR Color，再通过 3DGS 的 Splatting 和 Alpha Blending 合成最终图像。
 
 ## 直觉理解
 
@@ -161,7 +161,7 @@ Gaussian PBR 把这些信息拆出来，让每个 Gaussian 成为带材质属性
 
 **我的理解：**
 
-这一步是 3DGS 从“图像重建表示”走向“图形资产表示”的关键。
+这一步是 3DGS 从「图像重建表示」走向「图形资产表示」的关键。
 
 原始颜色适合复现图像，但不适合编辑和重光照；材质属性虽然更难估计，但更适合进入传统图形管线。
 
@@ -241,7 +241,7 @@ $$
 
 ### 5. Visibility 是重光照可信度的关键
 
-如果没有 Visibility，Gaussian PBR 只能知道“光从哪里来”，但不知道“这束光是否被遮挡”。
+如果没有 Visibility，Gaussian PBR 只能知道「光从哪里来」，但不知道「这束光是否被遮挡」。
 
 R3DG 使用 Point-based Ray Tracing 预计算每个 Gaussian 在半球方向上的 Visibility。这样在新环境光下：
 
@@ -253,92 +253,49 @@ R3DG 使用 Point-based Ray Tracing 预计算每个 Gaussian 在半球方向上�
 
 BRDF 决定材质怎么反光，Visibility 决定光能不能到达。
 
-如果缺少 Visibility，Gaussian PBR 容易退化成“按材质换个颜色”，很难产生可信阴影。
+如果缺少 Visibility，Gaussian PBR 容易退化成「按材质换个颜色」，很难产生可信阴影。
 
-## 数学表达
+## 数学表达 {#sec-rk-gpbr-math}
 
 ### Gaussian 参数扩展
 
-原始 3DGS：
+原始 3DGS [@kerbl2023gaussians]（四元数旋转见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")，多元高斯分布见 @ref(mathematics::sec-prob-multivariate, text="多维随机变量与多元正态分布")）：
 
 $$
-P_i =
-\{
-\boldsymbol{\mu}_i,
-\boldsymbol{q}_i,
-\boldsymbol{s}_i,
-o_i,
-\boldsymbol{c}_i
-\}
+P_i = \left\{ \boldsymbol{\mu}_i, \boldsymbol{q}_i, \boldsymbol{s}_i, o_i, \boldsymbol{c}_i \right\}
 $$
 
-Relightable / PBR Gaussian：
+Relightable / PBR Gaussian [@gao2024relightable]：
 
 $$
-P_i =
-\{
-\boldsymbol{\mu}_i,
-\boldsymbol{q}_i,
-\boldsymbol{s}_i,
-o_i,
-\boldsymbol{c}_i,
-\boldsymbol{n}_i,
-\boldsymbol{b}_i,
-r_i,
-\boldsymbol{l}_i
-\}
-$$
+P_i = \left\{ \boldsymbol{\mu}_i, \boldsymbol{q}_i, \boldsymbol{s}_i, o_i, \boldsymbol{c}_i, \boldsymbol{n}_i, \boldsymbol{b}_i, r_i, \boldsymbol{l}_i \right\}
+$$ {#eq-rk-gpbr-param}
 
 ### Rendering Equation
 
+[@kajiya1986rendering]：
+
 $$
-L_o(\omega_o,\boldsymbol{x}) =
-\int_{\Omega}
-f(\omega_o,\omega_i,\boldsymbol{x})
-L_i(\omega_i,\boldsymbol{x})
-(\omega_i\cdot\boldsymbol{n})
-d\omega_i
+L_o\left(\omega_o, \boldsymbol{x}\right) = \int_{\Omega} f\left(\omega_o, \omega_i, \boldsymbol{x}\right) L_i\left(\omega_i, \boldsymbol{x}\right) \left(\omega_i \cdot \boldsymbol{n}\right) \, \mathrm{d}\omega_i
 $$
 
 ### Incident Light Decomposition
 
 $$
-L_i(\omega_i)=
-V(\omega_i)\cdot L_{direct}(\omega_i)
-+
-L_{indirect}(\omega_i)
-$$
+L_i\left(\omega_i\right) = V\left(\omega_i\right) \cdot L_{\mathrm{direct}}\left(\omega_i\right) + L_{\mathrm{indirect}}\left(\omega_i\right)
+$$ {#eq-rk-gpbr-incident}
 
 ### Gaussian 级 PBR Color
 
 $$
-\boldsymbol{c}'(\omega_o)=
-\sum_{k=0}^{N_s}
-\left(
-f_d
-+
-f_s(\omega_o,\omega_k)
-\right)
-L_i(\omega_k)
-(\omega_k\cdot\boldsymbol{n})
-\Delta\omega_k
-$$
+\boldsymbol{c}'\left(\omega_o\right) = \sum_{k=1}^{N_s} \left( f_d + f_s\left(\omega_o, \omega_k\right) \right) L_i\left(\omega_k\right) \left(\omega_k \cdot \boldsymbol{n}\right) \Delta\omega_k
+$$ {#eq-rk-gpbr-color}
 
 ### Alpha Blending
 
 $$
-\mathcal C' =
-\sum_{i\in N}
-T_i
-\alpha_i
-\boldsymbol{c}'_i
-$$
-
-$$
-T_i=
-\prod_{j=1}^{i-1}
-(1-\alpha_j)
-$$
+\mathcal{C}' = \sum_{i=1}^{N} T_i \alpha_i \boldsymbol{c}'_i, \qquad T_i = \prod_{j=1}^{i-1} \left(1 - \alpha_j\right)
+$$ {#eq-rk-gpbr-blending}
 
 ### 符号含义
 
@@ -354,25 +311,26 @@ $$
 | $\boldsymbol{b}_i$ | Albedo |
 | $r_i$ | Roughness |
 | $\boldsymbol{l}_i$ | Per-Gaussian Indirect Light |
-| $\boldsymbol{l}_{env}$ | 全局 Environment Map |
+| $\boldsymbol{l}_{\mathrm{env}}$ | 全局 Environment Map |
 | $\omega_o$ | 出射方向 / View Direction |
 | $\omega_i$ | 入射方向 |
-| $f$ | BRDF |
+| $f$ | BRDF（基于简化 Disney BRDF [@burley2012physically]） |
 | $f_d$ | Diffuse BRDF 项 |
 | $f_s$ | Specular BRDF 项 |
 | $L_i$ | 入射 Radiance |
 | $L_o$ | 出射 Radiance |
-| $V(\omega_i)$ | 入射方向上的 Visibility |
-| $L_{direct}$ | 直接光 |
-| $L_{indirect}$ | 间接光 |
+| $V\left(\omega_i\right)$ | 入射方向上的 Visibility |
+| $L_{\mathrm{direct}}$ | 直接光 |
+| $L_{\mathrm{indirect}}$ | 间接光 |
 | $\boldsymbol{c}'_i$ | 第 $i$ 个 Gaussian 的 PBR Color |
 | $N_s$ | 半球采样方向数 |
 | $\Delta\omega_k$ | 第 $k$ 个采样方向对应的立体角权重 |
+| $N$ | 沿射线排序后参与合成的 Gaussian 数量 |
 | $\alpha_i$ | 第 $i$ 个 Gaussian 对当前像素的 Alpha 贡献 |
 | $T_i$ | 前方 Gaussian 累积后的透射率 |
-| $\mathcal C'$ | 最终 PBR 图像颜色 |
+| $\mathcal{C}'$ | 最终 PBR 图像颜色 |
 
-出处：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians- Realistic Point Cloud Relighting with BRDF Decomposition and Ray Tracing") 第 4–10 页 / Section 3–4 / Equation 2、7、9、10
+出处：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") 第 4–10 页 / Section 3–4 / Equation 2、7、9、10
 
 ## 推导过程
 
@@ -381,14 +339,7 @@ $$
     原始 3DGS 中，每个 Gaussian 有位置、旋转、尺度、不透明度和颜色：
 
 $$
-P_i =
-    \{
-    \boldsymbol{\mu}_i,
-    \boldsymbol{q}_i,
-    \boldsymbol{s}_i,
-    o_i,
-    \boldsymbol{c}_i
-    \}
+P_i = \left\{ \boldsymbol{\mu}_i, \boldsymbol{q}_i, \boldsymbol{s}_i, o_i, \boldsymbol{c}_i \right\}
 $$
 
 2. **发现颜色无法支持重光照**
@@ -411,7 +362,7 @@ $$
     使用 Point-based Ray Tracing 得到：
 
 $$
-V_i(\omega)
+V_i\left(\omega\right)
 $$
 
     表示第 $i$ 个 Gaussian 从方向 $\omega$ 接收直接光时是否被遮挡。
@@ -419,10 +370,7 @@ $$
 5. **将入射光拆成直接光和间接光**
 
 $$
-L_i(\omega)=
-    V_i(\omega)L_{direct}(\omega)
-    +
-    L_{indirect,i}(\omega)
+L_i\left(\omega\right) = V_i\left(\omega\right) L_{\mathrm{direct}}\left(\omega\right) + L_{\mathrm{indirect}, i}\left(\omega\right)
 $$
 
 6. **在 Gaussian 上近似渲染方程**
@@ -430,25 +378,13 @@ $$
     对半球方向采样，把积分改成求和：
 
 $$
-\int_{\Omega}
-    \rightarrow
-    \sum_{k=0}^{N_s}
+\int_{\Omega} \rightarrow \sum_{k=1}^{N_s}
 $$
 
 7. **得到每个 Gaussian 的 PBR Color**
 
 $$
-\boldsymbol{c}'_i
-    =
-    \operatorname{PBR}
-    (
-    \boldsymbol{n}_i,
-    \boldsymbol{b}_i,
-    r_i,
-    V_i,
-    L_{direct},
-    L_{indirect,i}
-    )
+\boldsymbol{c}'_i = \operatorname{PBR}\left( \boldsymbol{n}_i, \boldsymbol{b}_i, r_i, V_i, L_{\mathrm{direct}}, L_{\mathrm{indirect}, i} \right)
 $$
 
 8. **回到 3DGS Rasterizer**
@@ -694,7 +630,7 @@ Stage 5: Relighting 和多物体组合阴影
 | 是否必须运行时执行 | 不一定 | R3DG 中主要用于预计算 |
 | 关系 | 需要 Visibility 才能产生可信阴影 | 为 Gaussian PBR 提供 Visibility |
 
-### 与 @ref(ch-rk-gaussian-pbr, text="Gaussian PBR") 和 Deferred PBR 的区别
+### 与 Deferred PBR 的区别
 
 | 对比项 | Gaussian PBR | Deferred PBR |
 |---|---|---|
@@ -807,7 +743,7 @@ R3DG 的 Visibility 依赖静态场景预计算。动态物体、动态拓扑或
 
 ### 来源一
 
-- 来源：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians- Realistic Point Cloud Relighting with BRDF Decomposition and Ray Tracing")
+- 来源：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") [@gao2024relightable]
 - 位置：第 5–8 页 / Section 3.2–3.3 / Figure 2 / Equation 7–10
 - 支持的结论：
   - 每个 Gaussian 会增加 Normal、BRDF 参数和 Incident Light。
@@ -817,7 +753,7 @@ R3DG 的 Visibility 依赖静态场景预计算。动态物体、动态拓扑或
 
 ### 来源二
 
-- 来源：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians- Realistic Point Cloud Relighting with BRDF Decomposition and Ray Tracing")
+- 来源：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") [@gao2024relightable]
 - 位置：第 8–10 页 / Section 4.1–4.3 / Figure 3 / Equation 13–15
 - 支持的结论：
   - Gaussian PBR 需要 Visibility 才能产生可信阴影。
@@ -829,7 +765,7 @@ R3DG 的 Visibility 依赖静态场景预计算。动态物体、动态拓扑或
 - 来源：@ref(ch-rk-pbr-overview, text="Physically Based Rendering")
 - 位置：数学表达 / 核心原理
 - 支持的结论：
-  - PBR 的基础是 Rendering Equation、BRDF、Normal、入射光和出射光。
+  - PBR 的基础是 Rendering Equation [@kajiya1986rendering]、BRDF、Normal、入射光和出射光。
   - Roughness、Albedo、Fresnel、Specular、Diffuse 等参数决定材质光照响应。
   - Gaussian PBR 是把这些 PBR 组件应用到 Gaussian primitive 上，而不是改变 PBR 的基本思想。
 
@@ -854,7 +790,7 @@ R3DG 的 Visibility 依赖静态场景预计算。动态物体、动态拓扑或
 
 - Gaussian PBR 是 3DGS 进入游戏引擎材质系统的重要方向，但它还不是成熟生产方案。
 - 第一阶段工程落地不应追求完整 R3DG，而应先解决：
-  - Normal 输出；
+  - Normal 输出（参见 @ref(ch-rk-gs-normal-rendering, text="Gaussian Splat 法线渲染笔记")）；
   - Albedo / Roughness 存储；
   - 最小 PBR Shader；
   - AO / Visibility 可视化。
@@ -863,7 +799,7 @@ R3DG 的 Visibility 依赖静态场景预计算。动态物体、动态拓扑或
   - Visibility 如何存储和更新；
   - 间接光如何避免残留原场景；
   - 如何在大规模场景中控制每 Gaussian PBR 成本。
-- 长期看，Gaussian PBR 需要和 @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster")、@ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")、**Gaussian Streaming**、**Point-Based Ray Tracing** 结合，才可能成为实时系统。
+- 长期看，Gaussian PBR 需要和 @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster")、@ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")、@ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians") 结合，才可能成为实时系统。
 
 ## 尚未解决的问题
 
@@ -878,59 +814,9 @@ R3DG 的 Visibility 依赖静态场景预计算。动态物体、动态拓扑或
 - Gaussian 的透明 Alpha Blending 与传统 Deferred PBR 的 G-Buffer 写入如何兼容？
 - 如果同时使用 Cluster-based LOD，粗层 Gaussian 的材质属性如何从细层聚合？
 
-## 相关概念
+## 相关概念与延伸导航
 
-### 前置知识
-
-- **3D Gaussian Splatting**
-- **3D Gaussian**
-- @ref(ch-rk-pbr-overview, text="Physically Based Rendering")
-- **BRDF**
-- **Rendering Equation**
-- **Alpha Blending**
-- **Spherical Harmonics**
-- **Environment Map**
-- **Inverse Rendering**
-
-### 组成部分
-
-- **Gaussian Normal**
-- **Gaussian Albedo**
-- **Gaussian Roughness**
-- **Gaussian Visibility**
-- **Gaussian PBR Color**
-- **Point-Based Ray Tracing**
-- **Visibility Pre-computation**
-- **Incident Light Field**
-- **Disney BRDF**
-- **Ambient Occlusion**
-
-### 相似概念
-
-- **Surface PBR**
-- **Deferred Shading**
-- **Forward Shading**
-- **Point-Based Rendering**
-- **Surfel Rendering**
-- **Neural Incident Light Field**
-- @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians")
-
-### 后续知识
-
-- **Point-Based Ray Tracing**
-- **Visibility Pre-computation**
-- **Gaussian Material System**
-- **Gaussian Deferred Rendering**
-- @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster")
-- @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
-- **Gaussian Streaming**
-- **UE 3D Gaussian Splatting 插件**
-
-## 所属主题地图
-
-- **3D Gaussian Splatting MOC**
-- **Rendering MOC**
-- **Real-Time Rendering MOC**
-- **Physically Based Rendering MOC**
-- **Inverse Rendering MOC**
-- **UE 3DGS 插件开发 MOC**
+- **PBR 理论基础**：@ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-pbr-map, text="PBR 白皮书知识地图") · @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）")
+- **3DGS 专题联动**：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") · @ref(ch-rk-gs-normal-rendering, text="Gaussian Splat 法线渲染笔记") · @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster") · @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint") · @ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians")
+- **预计算与数学基础**：@ref(ch-rk-prt, text="Precomputation-Based Rendering") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转") · @ref(mathematics::sec-prob-multivariate, text="多维随机变量与多元正态分布") · @ref(mathematics::ch-opt-numerical, text="数值优化算法")
+- **参考文献**：[@gao2024relightable] · [@kerbl2023gaussians] · [@burley2012physically] · [@kajiya1986rendering]

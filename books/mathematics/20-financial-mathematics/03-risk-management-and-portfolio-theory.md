@@ -9,7 +9,7 @@ title: "风险管理、尾部度量与现代投资组合理论"
 
 ## 波动率、最大回撤与风险调整绩效 {#sec-fin-perf-metrics}
 
-设资产单期收益率为随机变量 $R$，历史样本波动率为样本标准差 $\hat{\sigma} = \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}(R_t - \bar{R})^2}$。在收益独立同分布假设下，由方差可加性导出平方根时间年化法则：$\sigma_{\mathrm{annual}} = \sigma_{\mathrm{daily}}\sqrt{N}$（股票市场常取 $N = 252$，全天候加密资产取 $N = 365$）。
+设资产单期收益率为随机变量 $R$，历史样本波动率为样本标准差 $\hat{\sigma} = \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}(R_t - \bar{R})^2}$（@ref(def-stat-dispersion)）。在收益独立同分布假设下，由方差可加性（@ref(def-prob-variance)）导出平方根时间年化法则：$\sigma_{\mathrm{annual}} = \sigma_{\mathrm{daily}}\sqrt{N}$（股票市场常取 $N = 252$，全天候加密资产取 $N = 365$）；若收益率存在波动率聚集，则需结合条件异方差模型（@ref(def-ts-garch)）动态估计。
 
 记历史累计最高净值为 $H_t \coloneqq \max_{0\leq s\leq t} V_s$，则当前回撤与区间最大回撤（$\mathrm{MDD}$）为
 
@@ -45,7 +45,7 @@ $$ {#eq-fin-recovery}
 ::: definition {#def-fin-var-cvar title="风险价值（$\\VaR$）与预期短缺（$\\CVaR$ / ES）"}
 给定置信水平 $\alpha \in (0, 1)$：
 
-**(1)** 风险价值定义为损失分布的广义逆分位数：
+**(1)** 风险价值定义为损失分布的广义逆分位数（@ref(def-prob-survival-quantile-hazard)）：
 
 $$
 \VaR_\alpha(L) \coloneqq \inf\left\{l \in \mathbb{R} \mid F_L(l) \geq \alpha\right\}.
@@ -73,7 +73,7 @@ $$
 \CVaR_\alpha(L) = \min_{\eta \in \mathbb{R}} \left\{ \eta + \frac{1}{1 - \alpha}\mathbb{E}\left[(L - \eta)^+\right] \right\}
 $$ {#eq-fin-ru-cvar}
 
-直接转化为凸规划或情景线性规划进行组合优化。
+直接转化为凸规划（@ref(def-opt-convex-problem)）或情景线性规划（@ref(def-opt-lp)）进行组合优化。
 
 ## 凯利准则、破产概率与压力测试 {#sec-fin-kelly-ruin}
 
@@ -91,11 +91,11 @@ $$ {#eq-fin-kelly}
 
 由于现实市场中真实胜率与赔率存在估计误差，满凯利（Full Kelly）仓位波动极大且对过估极为敏感，实务中常采用半凯利（$f^*/2$）或四分之一凯利以换取大幅降低的回撤。
 
-若每次交易以概率 $p$ 盈利 $1$ 单位、概率 $q = 1 - p$ 亏损 $1$ 单位，初始资金 $a$ 个风险单位且无财富上限，经典赌徒破产问题（Gambler's Ruin）给出无限期破产概率：当 $p > q$ 时 $P_{\mathrm{ruin}} = (q/p)^a$；当 $p \leq q$ 时必以概率 $1$ 破产。为补充统计模型对罕见黑天鹅事件的盲区，机构风控还需结合情景分析（多概率状态加权）、压力测试（极端冲击重估）与反向压力测试（反推导致组合崩溃的临界市场条件）。
+若每次交易以概率 $p$ 盈利 $1$ 单位、概率 $q = 1 - p$ 亏损 $1$ 单位，初始资金 $a$ 个风险单位且无财富上限，经典赌徒破产问题（Gambler's Ruin，可借随机游走 @ref(def-sp-random-walk) 与可选停止定理 @ref(thm-sp-ost) 严格推导）给出无限期破产概率：当 $p > q$ 时 $P_{\mathrm{ruin}} = (q/p)^a$；当 $p \leq q$ 时必以概率 $1$ 破产。为补充统计模型对罕见黑天鹅事件的盲区，机构风控还需结合极值理论（@ref(thm-stat-evt)）、情景分析（多概率状态加权）、压力测试（极端冲击重估）与反向压力测试（反推导致组合崩溃的临界市场条件）。
 
 ## 马科维茨投资组合理论、风险平价与对冲 {#sec-fin-markowitz}
 
-设有 $n$ 种风险资产，期望收益率向量 $\boldsymbol{\mu} \in \mathbb{R}^n$，对称正定协方差矩阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{n\times n}$，权重向量 $\mathbf{w} \in \mathbb{R}^n$ 满足 $\mathbf{1}^{\mathsf{T}}\mathbf{w} = 1$。组合的预期收益率与方差分别为
+设有 $n$ 种风险资产，期望收益率向量 $\boldsymbol{\mu} \in \mathbb{R}^n$，对称正定协方差矩阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{n\times n}$（@ref(def-prob-cov-matrix)、@ref(def-la-definiteness)），权重向量 $\mathbf{w} \in \mathbb{R}^n$ 满足 $\mathbf{1}^{\mathsf{T}}\mathbf{w} = 1$。组合的预期收益率与方差分别为
 
 $$
 \mu_p = \mathbf{w}^{\mathsf{T}}\boldsymbol{\mu}, \qquad
@@ -105,7 +105,7 @@ $$ {#eq-fin-port-moments}
 对两资产组合，$\sigma_p^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2 w_A w_B \rho_{AB}\sigma_A\sigma_B$。只要相关系数 $\rho_{AB} < 1$，组合波动率便严格小于个体波动率的加权平均，这正是分散化效应的数学根源。
 
 ::: theorem {#thm-fin-markowitz title="马科维茨最小方差组合与切点组合"}
-在允许卖空且协方差矩阵 $\boldsymbol{\Sigma}$ 正定的无约束均值–方差框架下：
+在允许卖空且协方差矩阵 $\boldsymbol{\Sigma}$ 正定的无约束均值–方差框架（本质为等式约束二次规划 @ref(def-opt-qp)，可由拉格朗日乘数法 @ref(thm-calc-lagrange) 与 KKT 条件 @ref(thm-opt-kkt-nec-suf) 精确求解；加入卖空限制 $w_i \geq 0$ 后仍为标准凸 QP）下：
 
 **(1)** 全局最小方差组合（GMVP）的权重与最小方差为
 
@@ -134,7 +134,7 @@ $$ {#eq-fin-risk-parity}
 
 风险平价（Risk Parity）要求所有资产的总风险贡献相等 $\mathrm{RC}_1 = \dots = \mathrm{RC}_n = \sigma_p / n$；当资产互不相关时，其权重恰与各自波动率成反比 $w_i \propto 1/\sigma_i$。
 
-最后，在期货交叉对冲中，若持有现货多头 $\Delta S$ 并做空比例为 $h$ 的期货 $\Delta F$，使组合方差 $\operatorname{Var}(\Delta S - h\Delta F)$ 最小化的最优最小方差对冲比率为
+最后，在期货交叉对冲中，若持有现货多头 $\Delta S$ 并做空比例为 $h$ 的期货 $\Delta F$，使组合方差 $\operatorname{Var}(\Delta S - h\Delta F)$ 最小化的最优最小方差对冲比率（由协方差性质 @ref(def-prob-covariance) 导出）为
 
 $$
 h^* = \frac{\operatorname{Cov}(\Delta S, \Delta F)}{\operatorname{Var}(\Delta F)} = \rho_{SF}\frac{\sigma_S}{\sigma_F},

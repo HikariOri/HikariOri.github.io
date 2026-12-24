@@ -8,7 +8,7 @@ tags: ["course-notes", "computer-graphics"]
 
 ## 一句话总结
 
-这份 GAMES101 汇编笔记是一张计算机图形学入门地图：从线性代数、变换和概率出发，经过光栅化、反走样、着色、纹理、几何表示和网格处理，再进入光线追踪、辐射度量、渲染方程、路径追踪、材质外观，最后补充相机、颜色和动画，把“如何用数学和物理把三维世界生成二维图像”串成完整体系。
+这份 GAMES101 汇编笔记是一张计算机图形学入门地图：从线性代数、变换和概率出发，经过光栅化、反走样、着色、纹理、几何表示和网格处理，再进入光线追踪、辐射度量、渲染方程、路径追踪、材质外观，最后补充相机、颜色和动画，把「如何用数学和物理把三维世界生成二维图像」串成完整体系。
 
 ## 为什么阅读
 
@@ -47,19 +47,19 @@ tags: ["course-notes", "computer-graphics"]
 
 ### 现有做法的不足
 
-- 只学光栅化容易知道“怎么画三角形”，但不理解真实光照和材质的物理意义。
-- 只学路径追踪容易知道“怎么积分”，但不理解实时管线为什么要用采样、Z Buffer、纹理过滤和 shader。
+- 只学光栅化容易知道「怎么画三角形」，但不理解真实光照和材质的物理意义。
+- 只学路径追踪容易知道「怎么积分」，但不理解实时管线为什么要用采样、Z Buffer、纹理过滤和 shader。
 - 只背公式容易失去主线；GAMES101 的价值在于把公式放到从模型到图像的流程里。
 - 课程笔记本身是汇编型材料，适合复习和建立地图，但很多高级主题只概览，需要继续读专项资料。
 
-## 文章结构
+## 文章结构 {#sec-rk-g101-structure}
 
-1. 第一部分数学知识：线性代数、变换、视图/投影和概率基础。
-2. 第二部分光栅化：屏幕空间、三角形光栅化、反走样、采样、Z Buffer。
-3. 第三部分着色：Blinn-Phong、着色频率、实时管线、纹理映射、环境贴图、凹凸贴图、阴影贴图。
-4. 第四部分几何：隐式/显式几何、Bezier 曲线曲面、Loop / Catmull-Clark 细分、网格简化。
-5. 第五部分光线追踪：Shadow Mapping、Whitted-style ray tracing、BVH、辐射度量、渲染方程、路径追踪、材质与高级光传输。
-6. 第六部分其他知识：相机、镜头、光场、颜色系统、关键帧动画、物理模拟、粒子、动力学和流体模拟。
+1. 第一部分数学知识：线性代数、变换、视图/投影和概率基础（分章笔记见 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数")、@ref(games101-transformation::sec-texel-post, text="GAMES101：变换")、@ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")）。
+2. 第二部分光栅化：屏幕空间、三角形光栅化、反走样、采样、Z Buffer（见 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化")）。
+3. 第三部分着色：Blinn-Phong、着色频率、实时管线、纹理映射、环境贴图、凹凸贴图、阴影贴图（见 @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理")）。
+4. 第四部分几何：隐式/显式几何、Bézier 曲线曲面、Loop / Catmull-Clark 细分、网格简化（见 @ref(games101-geometry::sec-texel-post, text="GAMES101：几何")）。
+5. 第五部分光线追踪：Shadow Mapping、Whitted-style ray tracing、BVH、辐射度量、渲染方程 [@kajiya1986rendering]、路径追踪、材质与高级光传输（见 @ref(games101-ray-tracing::sec-texel-post, text="GAMES101：光线追踪")、@ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观")、@ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输")）。
+6. 第六部分其他知识：相机、镜头、光场、颜色系统、关键帧动画、物理模拟、粒子、动力学和流体模拟（见 @ref(games101-cameras-lenses-light-fields::sec-texel-post, text="GAMES101：相机、透镜与光场")、@ref(games101-color-and-perception::sec-texel-post, text="GAMES101：颜色与感知")、@ref(games101-animation::sec-texel-post, text="GAMES101：动画与模拟")）。
 
 ## 核心观点
 
@@ -129,7 +129,7 @@ flowchart TD
 
 **我的理解：**
 
-图形学里的很多操作看起来不同，例如移动模型、旋转相机、投影到屏幕、插值纹理，但底层都是“把一个空间中的量变到另一个空间”。齐次坐标的关键好处是让复杂变换可以组合成一个矩阵。
+图形学里的很多操作看起来不同，例如移动模型、旋转相机、投影到屏幕、插值纹理，但底层都是「把一个空间中的量变到另一个空间」。齐次坐标的关键好处是让复杂变换可以组合成一个矩阵。
 
 **出处：** Chapter 1 / Chapter 2 / Equation 2.20-2.27
 
@@ -141,7 +141,7 @@ flowchart TD
 
 **我的理解：**
 
-这部分是理解渲染管线的骨架。模型变换回答“物体在哪里”，视图变换回答“相机怎么看”，投影变换回答“三维如何压成二维”，视口变换回答“规范坐标如何落到像素”。后面所有光栅化和着色都建立在这个空间转换结果上。
+这部分是理解渲染管线的骨架。模型变换回答「物体在哪里」，视图变换回答「相机怎么看」，投影变换回答「三维如何压成二维」，视口变换回答「规范坐标如何落到像素」。后面所有光栅化和着色都建立在这个空间转换结果上。
 
 **出处：** Chapter 2 / Chapter 4.1 / Equation 2.35-2.40 / Equation 4.1
 
@@ -193,7 +193,7 @@ Blinn-Phong 不追求完整物理正确，而是提供一个直观、便宜、�
 
 **出处：** Chapter 6 / Equation 6.1-6.5
 
-### 7. 纹理是“内存 + 查询 + 过滤”
+### 7. 纹理是「内存 + 查询 + 过滤」
 
 **作者的观点：**
 
@@ -205,7 +205,7 @@ Blinn-Phong 不追求完整物理正确，而是提供一个直观、便宜、�
 
 **出处：** Chapter 8 / Equation 8.1-8.6
 
-### 8. 几何表示在“容易生成”和“容易判断”之间取舍
+### 8. 几何表示在「容易生成」和「容易判断」之间取舍
 
 **作者的观点：**
 
@@ -225,7 +225,7 @@ Blinn-Phong 不追求完整物理正确，而是提供一个直观、便宜、�
 
 **我的理解：**
 
-光线追踪把“看到什么”和“光如何传播”转化成光线与几何的求交问题。它比光栅化更自然地处理反射、折射和阴影，但核心代价也集中在大量求交上，所以 BVH 是实际可用性的关键。
+光线追踪把「看到什么」和「光如何传播」转化成光线与几何的求交问题。它比光栅化更自然地处理反射、折射和阴影，但核心代价也集中在大量求交上，所以 BVH 是实际可用性的关键。
 
 **出处：** Chapter 13 / Equation 13.1-13.12 / BVH pseudo-code
 
@@ -237,7 +237,7 @@ Radiance、Irradiance、Intensity 和 BRDF 为物理光照提供精确定义。�
 
 **我的理解：**
 
-这是从经验模型进入物理模型的关键。Blinn-Phong 是“我给你一个公式算亮度”，渲染方程则是“所有方向来的光经过材质反射后贡献到某个出射方向”。路径追踪就是在求这个积分和递归光传输。
+这是从经验模型进入物理模型的关键。Blinn-Phong 是「我给你一个公式算亮度」，渲染方程则是「所有方向来的光经过材质反射后贡献到某个出射方向」。路径追踪就是在求这个积分和递归光传输。
 
 **出处：** Chapter 14 / Equation 14.11-14.17
 
@@ -249,7 +249,7 @@ Radiance、Irradiance、Intensity 和 BRDF 为物理光照提供精确定义。�
 
 **我的理解：**
 
-路径追踪的核心不是“递归发很多光线”，而是“用随机路径估计光传输积分”。它的质量来自统计收敛，问题也来自统计噪声。光源采样、重要性采样和后续高级采样方法都是围绕降低方差展开。
+路径追踪的核心不是「递归发很多光线」，而是「用随机路径估计光传输积分」。它的质量来自统计收敛，问题也来自统计噪声。光源采样、重要性采样和后续高级采样方法都是围绕降低方差展开。
 
 **出处：** Chapter 15 / Equation 15.1-15.6 / Path tracing pseudo-code
 
@@ -277,86 +277,85 @@ BRDF 描述某个入射方向的光在某个出射方向上反射多少。Lamber
 
 **出处：** Chapter 18 / Chapter 19 / Chapter 20
 
-## 关键公式／模型
+## 关键公式／模型 {#sec-rk-g101-formulas}
 
 ### 齐次坐标下的平移
 
+向量与矩阵运算基础参见 @ref(mathematics::sec-la-vector-ops, text="向量运算")、@ref(mathematics::sec-la-matrix-ops, text="矩阵运算") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础")：
+
 $$
 \begin{bmatrix}
-x'\\
-y'\\
+x' \\
+y' \\
 w'
 \end{bmatrix}
 =
 \begin{bmatrix}
-1 & 0 & t_x\\
-0 & 1 & t_y\\
+1 & 0 & t_x \\
+0 & 1 & t_y \\
 0 & 0 & 1
 \end{bmatrix}
 \begin{bmatrix}
-x\\
-y\\
+x \\
+y \\
 1
 \end{bmatrix}
 $$
 
 符号含义：
 
-- 点用 $(x,y,1)^T$ 表示。
-- 向量用 $(x,y,0)^T$ 表示，因此不受平移影响。
+- 点用 $\left(x, y, 1\right)^{\mathrm{T}}$ 表示。
+- 向量用 $\left(x, y, 0\right)^{\mathrm{T}}$ 表示，因此不受平移影响。
 
 出处：Chapter 2.1.2 / Equation 2.20
 
 ### 视口变换
 
 $$
-M_{viewport} =
+\mathbf{M}_{\mathrm{viewport}} =
 \begin{bmatrix}
-\frac{width}{2} & 0 & 0 & \frac{width}{2}\\
-0 & \frac{height}{2} & 0 & \frac{height}{2}\\
-0 & 0 & 1 & 0\\
+\frac{\mathrm{width}}{2} & 0 & 0 & \frac{\mathrm{width}}{2} \\
+0 & \frac{\mathrm{height}}{2} & 0 & \frac{\mathrm{height}}{2} \\
+0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
 $$
 
 符号含义：
 
-- 将规范坐标 $[-1,1]^2$ 映射到屏幕坐标 $[0,width]\times[0,height]$。
+- 将规范坐标 $\left[-1, 1\right]^2$ 映射到屏幕坐标 $\left[0, \mathrm{width}\right] \times \left[0, \mathrm{height}\right]$。
 
 出处：Chapter 4.1 / Equation 4.1
 
 ### 三角形内部测试
 
 $$
-inside(t,x,y)=
+\mathrm{inside}\left(t, x, y\right) =
 \begin{cases}
-1, & point(x,y)\ in\ triangle\ t\\
-0, & otherwise
+1, & \text{point}\left(x, y\right) \text{ in triangle } t \\
+0, & \text{otherwise}
 \end{cases}
 $$
 
 符号含义：
 
 - 可以用叉乘判断点是否在三角形每条边同侧。
-- 实际光栅化常对像素中心 $(x+0.5,y+0.5)$ 采样。
+- 实际光栅化常对像素中心 $\left(x + 0.5, y + 0.5\right)$ 采样。
 
 出处：Chapter 4.2 / Equation 4.2
 
 ### Blinn-Phong 反射模型
 
 $$
-L = L_a + L_d + L_s
-= k_a I_a
-+ k_d \frac{I}{r^2}\max(0,n\cdot l)
-+ k_s \frac{I}{r^2}\max(0,n\cdot h)^p
-$$
+L = L_a + L_d + L_s = k_a I_a + k_d \frac{I}{r^2} \max\left(0, \mathbf{n} \cdot \mathbf{l}\right) + k_s \frac{I}{r^2} \max\left(0, \mathbf{n} \cdot \mathbf{h}\right)^p
+$$ {#eq-rk-g101-blinn-phong}
 
 符号含义：
 
 - $L_a$：环境光项。
 - $L_d$：漫反射项。
 - $L_s$：高光项。
-- $h=\frac{v+l}{||v+l||}$：半程向量。
+- $\mathbf{h} = \frac{\mathbf{v} + \mathbf{l}}{\left\|\mathbf{v} + \mathbf{l}\right\|}$：半程向量。
 - $p$：高光指数，越大高光越集中。
 
 出处：Chapter 6 / Equation 6.5
@@ -364,34 +363,27 @@ $$
 ### 重心坐标插值
 
 $$
-(x,y)=\alpha A+\beta B+\gamma C
+\left(x, y\right) = \alpha \mathbf{A} + \beta \mathbf{B} + \gamma \mathbf{C}, \qquad \alpha + \beta + \gamma = 1, \quad \alpha, \beta, \gamma \ge 0
 $$
 
 $$
-\alpha+\beta+\gamma=1,\quad \alpha,\beta,\gamma \ge 0
-$$
-
-$$
-V=\alpha V_A+\beta V_B+\gamma V_C
-$$
+V = \alpha V_A + \beta V_B + \gamma V_C
+$$ {#eq-rk-g101-barycentric}
 
 符号含义：
 
-- $(\alpha,\beta,\gamma)$ 是三角形内点的重心坐标。
+- $\left(\alpha, \beta, \gamma\right)$ 是三角形内点的重心坐标。
 - $V$ 可以是颜色、法线、纹理坐标或其他顶点属性。
 
 出处：Chapter 8.2 / Equation 8.1
 
 ### 渲染方程
 
+[@kajiya1986rendering; @pharr2023pbrt]（球面立体角积分参见 @ref(mathematics::sec-va-surface-integrals, text="曲面积分") 与 @ref(mathematics::sec-calc-intn, text="多元积分")）：
+
 $$
-L_o(p,\omega_o)=L_e(p,\omega_o)
-+\int_{\Omega^+}
-L_i(p,\omega_i)
-f_r(p,\omega_i,\omega_o)
-(n\cdot\omega_i)
-d\omega_i
-$$
+L_o\left(\mathbf{p}, \omega_o\right) = L_e\left(\mathbf{p}, \omega_o\right) + \int_{\Omega^+} L_i\left(\mathbf{p}, \omega_i\right) f_r\left(\mathbf{p}, \omega_i, \omega_o\right) \left(\mathbf{n} \cdot \omega_i\right) \, \mathrm{d}\omega_i
+$$ {#eq-rk-g101-rendering-eq}
 
 符号含义：
 
@@ -399,20 +391,21 @@ $$
 - $L_e$：自发光。
 - $L_i$：入射 radiance。
 - $f_r$：BRDF。
-- $n\cdot\omega_i$：余弦项。
+- $\mathbf{n} \cdot \omega_i$：余弦项。
 
 出处：Chapter 14.5 / Equation 14.13
 
 ### 蒙特卡洛积分
 
+数学推导参见 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")：
+
 $$
-\int_a^b f(x)dx \approx
-\frac{1}{N}\sum_{i=1}^{N}\frac{f(X_i)}{p(X_i)}
-$$
+\int_{a}^{b} f\left(x\right) \, \mathrm{d}x \approx \frac{1}{N} \sum_{i=1}^{N} \frac{f\left(X_i\right)}{p\left(X_i\right)}
+$$ {#eq-rk-g101-monte-carlo}
 
 符号含义：
 
-- $X_i \sim p(x)$：按概率密度 $p$ 采样。
+- $X_i \sim p\left(x\right)$：按概率密度 $p$ 采样。
 - 样本越多，估计通常越稳定。
 - 采样必须发生在积分域内。
 
@@ -420,26 +413,26 @@ $$
 
 ### 微表面 BRDF
 
+[@cook1982reflectance; @walter2007microfacet]（展开分析参见 @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项")）：
+
 $$
-f(i,o)=
-\frac{F(i,h)G(i,o,h)D(h)}
-{4(n,i)(n,o)}
-$$
+f\left(\mathbf{i}, \mathbf{o}\right) = \frac{F\left(\mathbf{i}, \mathbf{h}\right) G\left(\mathbf{i}, \mathbf{o}, \mathbf{h}\right) D\left(\mathbf{h}\right)}{4\left(\mathbf{n} \cdot \mathbf{i}\right)\left(\mathbf{n} \cdot \mathbf{o}\right)}
+$$ {#eq-rk-g101-microfacet}
 
 符号含义：
 
 - $F$：菲涅耳项。
 - $G$：几何遮挡项。
 - $D$：微表面法线分布。
-- $h$：半程向量。
+- $\mathbf{h}$：半程向量。
 
 出处：Chapter 16.5 / Equation 16.8
 
 ### 薄透镜方程
 
 $$
-\frac{1}{f}=\frac{1}{z_o}+\frac{1}{z_i}
-$$
+\frac{1}{f} = \frac{1}{z_o} + \frac{1}{z_i}
+$$ {#eq-rk-g101-thin-lens}
 
 符号含义：
 
@@ -552,7 +545,7 @@ shade(p, wo):
 
 - 这份笔记最适合作为总览和复习材料，不适合作为某个专题的最终权威来源。
 - 对于公式推导和工程细节，后续应查原课程讲义、作业代码或专项论文。
-- 它的价值在于帮助我确定“某个概念在图形学地图中的位置”。
+- 它的价值在于帮助我确定「某个概念在图形学地图中的位置」。
 
 ## 局限性
 
@@ -593,7 +586,7 @@ shade(p, wo):
 
 ### 新学到的内容
 
-- GAMES101 的主线不是“渲染算法合集”，而是从数学到图像的完整生成链条。
+- GAMES101 的主线不是「渲染算法合集」，而是从数学到图像的完整生成链条。
 - 采样和滤波贯穿了光栅化、纹理、路径追踪、相机成像和颜色表示。
 - 渲染方程是后半部分的中心，BRDF、路径追踪、材质、全局光照都围绕它展开。
 - 相机和颜色章节提醒我，最终图像质量不仅由渲染算法决定，还由成像模型和人眼感知决定。
@@ -637,44 +630,23 @@ shade(p, wo):
 - [ ] 用薄透镜模型渲染景深，观察光圈、焦距和焦平面的影响。
 - [ ] 做一个质点弹簧布料小实验，对比显式欧拉、隐式欧拉和 PBD 稳定性。
 
-## 产生或更新的概念笔记
+## 站内分章精读与延伸阅读
 
-- **Computer Graphics**
-- **Rendering Pipeline**
-- **Rasterization**
-- **Anti-Aliasing**
-- **Z Buffer**
-- **Barycentric Coordinate**
-- **Texture Mapping**
-- **Mipmap**
-- **Blinn-Phong Reflection Model**
-- **Bezier Curve**
-- **Implicit Geometry**
-- **Explicit Geometry**
-- **BVH**
-- **Radiance**
-- **BRDF**
-- **Rendering Equation**
-- **Path Tracing**
-- **Microfacet BRDF**
-- **Thin Lens**
-- **Color Space**
-- **Animation**
+### GAMES101 完整分章笔记
 
-## 相关资料
+- 基础数学与变换：@ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数") · @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")
+- 光栅化与着色：@ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理")
+- 几何与光线追踪：@ref(games101-geometry::sec-texel-post, text="GAMES101：几何") · @ref(games101-ray-tracing::sec-texel-post, text="GAMES101：光线追踪")
+- 材质与高级光传输：@ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观") · @ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输")
+- 成像、感知与动画：@ref(games101-cameras-lenses-light-fields::sec-texel-post, text="GAMES101：相机、透镜与光场") · @ref(games101-color-and-perception::sec-texel-post, text="GAMES101：颜色与感知") · @ref(games101-animation::sec-texel-post, text="GAMES101：动画与模拟")
 
-- `Games101_note.pdf`
-- @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线")
-- @ref(ch-rk-rasterizing-curves, text="A Rasterizing Algorithm for Drawing Curves")
-- @ref(ch-rk-pbr-overview, text="Physically Based Rendering")
-- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")
-- @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney")
-- @ref(ch-rk-prt, text="Precomputation-Based Rendering")
+### 本书相关章节与数学基础
+
+- **书内专题**：@ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(ch-rk-rasterizing-curves, text="A Rasterizing Algorithm for Drawing Curves") · @ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项") · @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-prt, text="Precomputation-Based Rendering")
+- **数学前置**：@ref(mathematics::sec-la-vector-ops, text="向量运算") · @ref(mathematics::sec-la-matrix-ops, text="矩阵运算") · @ref(mathematics::sec-calc-intn, text="多元积分") · @ref(mathematics::sec-va-surface-integrals, text="曲面积分") · @ref(mathematics::sec-ca-fourier, text="傅里叶分析") · @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础")
+- **参考文献**：[@kajiya1986rendering] · [@pharr2023pbrt] · [@akenine2018rtr4] · [@cook1982reflectance] · [@walter2007microfacet]
 
 ## 后续行动
 
-- [ ] 建立 **Rendering Pipeline** 概念笔记，把 GAMES101、渲染管线文章和 UE4 shading 串起来。
-- [ ] 建立 **Rasterization** 概念笔记，整理三角形覆盖、重心坐标、Z Buffer 和反走样。
-- [ ] 建立 **Rendering Equation** 概念笔记，连接 PBR、BRDF、路径追踪和预计算渲染。
-- [ ] 建立 **Path Tracing** 概念笔记，补充 MIS、重要性采样和 denoising。
-- [ ] 把相机、颜色和动画章节拆成独立概念笔记，避免它们被渲染主线淹没。
+- [ ] 结合 @ref(games101-ray-tracing::sec-texel-post, text="GAMES101：光线追踪") 与 @ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输") 补充 MIS、NEE 与实时降噪实验代码。
+- [ ] 在个人光栅化小项目中补全透视校正插值、Mipmap 与 BVH 加速基准测试。

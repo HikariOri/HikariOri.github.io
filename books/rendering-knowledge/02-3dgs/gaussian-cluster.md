@@ -14,7 +14,7 @@ tags: ["3dgs", "lod"]
 
 ## 直觉理解
 
-不使用复杂术语时，可以把它理解为：**把成千上万个零散的小高斯，打包成一个可以整体管理的“局部块”。**
+不使用复杂术语时，可以把它理解为：**把成千上万个零散的小高斯，打包成一个可以整体管理的「局部块」。**
 
 例如，一棵树可能包含 30 万个 Gaussian。系统不会逐个决定每个 Gaussian 是否应该渲染，而是先把它们划分成几十个局部块：
 
@@ -27,7 +27,7 @@ tags: ["3dgs", "lod"]
 └── ...
 ```
 
-这里的划分只是空间上的局部划分，并不一定理解“树冠”“树干”等语义。
+这里的划分只是空间上的局部划分，并不一定理解「树冠」「树干」等语义。
 
 Cluster 的作用类似于：
 
@@ -70,34 +70,34 @@ Cluster 的作用类似于：
 
 Cluster 将数千个 Gaussian 变成一个逻辑单位，使系统可以先做粗粒度决策，再处理其中的 Gaussian。
 
-## 正式定义
+## 正式定义 {#sec-rk-gc-def}
 
 ### 它是什么
 
-设一个 3DGS 资产中的全部 Gaussian 集合为：
+设一个 3DGS [@kerbl2023gaussians] 资产中的全部 Gaussian 集合为：
 
 $$
-G={g_1,g_2,\ldots,g_{N_G}}
+G = \left\{ g_1, g_2, \ldots, g_{N_G} \right\}
 $$
 
 一个 Gaussian Cluster 可以定义为 Gaussian 集合 $G$ 的一个局部子集：
 
 $$
-C_i\subseteq G
+C_i \subseteq G
 $$
 
 并满足：
 
 $$
-|C_i|\approx n_{G\in C}
+\left| C_i \right| \approx n_{G \in C}
 $$
 
-其中 $n_{G\in C}$ 是目标 Cluster 大小。
+其中 $n_{G \in C}$ 是目标 Cluster 大小。
 
-在 V3DG 的默认配置中：
+在 V3DG（详见 @ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians")）的默认配置中：
 
 $$
-n_{G\in C}=4096
+n_{G \in C} = 4096
 $$
 
 不同 Cluster 之间通常由空间聚类算法生成，使同一个 Cluster 中的 Gaussian 中心尽量空间相邻。
@@ -107,13 +107,13 @@ $$
 最细层 Cluster 集合可以表示为：
 
 $$
-C_0={C_0^1,C_0^2,\ldots,C_0^{N_{C_0}}}
+C_0 = \left\{ C_0^1, C_0^2, \ldots, C_0^{N_{C_0}} \right\}
 $$
 
 随后通过局部简化生成更粗层级：
 
 $$
-C_0\rightarrow C_1\rightarrow C_2\rightarrow\cdots\rightarrow C_m
+C_0 \rightarrow C_1 \rightarrow C_2 \rightarrow \cdots \rightarrow C_m
 $$
 
 其中每向上一层，Cluster 数量和 Gaussian 总数大约减半。
@@ -136,20 +136,18 @@ $$
 
 ### 2. Cluster 是层次结构中的 LOD 节点
 
-在 V3DG 中，Cluster 不只是数据分块，也是 LOD 层次中的节点。
+在 V3DG 中，Cluster 不只是数据分块，也是 LOD 层次中的节点（其工程思想与 Nanite 虚拟化几何集群 [@karis2021nanite] 及 H3DG [@kerbl2024hierarchical] 一脉相承）。
 
 两个相邻的细层 Cluster 可以组成一个 Cluster Group：
 
 $$
-CG={C_a,C_b}
+\mathrm{CG} = \left\{ C_a, C_b \right\}
 $$
 
 然后利用 Local Splatting 生成一个更粗的父 Cluster：
 
 $$
-C_a\cup C_b
-\xrightarrow{\text{Simplification}}
-C_p
+C_a \cup C_b \xrightarrow{\text{Simplification}} C_p
 $$
 
 形成父子关系：
@@ -160,28 +158,28 @@ $$
 Child Cluster A   Child Cluster B
 ```
 
-运行时根据屏幕空间 Footprint 选择父层或子层，而不是始终渲染最细层。
+运行时根据 @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint") 选择父层或子层，而不是始终渲染最细层。
 
-## 数学表达
+## 数学表达 {#sec-rk-gc-math}
 
 ### Cluster 的集合定义
 
 设一个 Cluster 为：
 
 $$
-C_i={g_j\mid j\in I_i}
-$$
+C_i = \left\{ g_j \mid j \in I_i \right\}
+$$ {#eq-rk-gc-set}
 
 其中 Gaussian 数量约为：
 
 $$
-|C_i|\approx n_{G\in C}
+\left| C_i \right| \approx n_{G \in C}
 $$
 
 V3DG 默认：
 
 $$
-n_{G\in C}=4096
+n_{G \in C} = 4096
 $$
 
 ### 最细层 Cluster 数量
@@ -189,11 +187,7 @@ $$
 最细层 Cluster 数量近似为：
 
 $$
-N_{C_0}
-\approx
-\left\lceil
-\frac{N_G}{n_{G\in C}}
-\right\rceil
+N_{C_0} \approx \left\lceil \frac{N_G}{n_{G \in C}} \right\rceil
 $$
 
 ### Cluster Bounds
@@ -201,37 +195,27 @@ $$
 Cluster 或 Cluster Group 的空间中心可以表示为：
 
 $$
-\mathbf c=
-\frac{1}{|C|}
-\sum_{g\in C}\mathbf p_g
-$$
+\mathbf{c} = \frac{1}{\left| C \right|} \sum_{g \in C} \mathbf{p}_g
+$$ {#eq-rk-gc-center}
 
 包围球半径可以表示为：
 
 $$
-r=
-\max_{g\in C}
-\left|
-\mathbf p_g-\mathbf c
-\right|
-$$
+r = \max_{g \in C} \left\| \mathbf{p}_g - \mathbf{c} \right\|
+$$ {#eq-rk-gc-radius}
 
 ### 父 Cluster 简化关系
 
 两个细层 Cluster 简化为一个父 Cluster：
 
 $$
-C_a,C_b
-\xrightarrow{\text{Local Splatting}}
-C_p
+C_a, C_b \xrightarrow{\text{Local Splatting}} C_p
 $$
 
 并满足近似关系：
 
 $$
-| C_p |
-\approx
-\frac{|C_a|+|C_b|}{2}
+\left| C_p \right| \approx \frac{\left| C_a \right| + \left| C_b \right|}{2}
 $$
 
 ### 符号含义
@@ -305,12 +289,7 @@ $$
 
 ![Gaussian Cluster Hierarchy](../assets/gaussian-cluster-hierarchy.png)
 
-建议绘制或截取以下两类图：
-
-- 论文第 4 页 Figure 3：最细层 Cluster 和 Cluster Group 的空间划分。
-- 论文第 4 页 Figure 6：Cluster 的逐层简化和父子关系。
-
-可自行绘制：
+从空间聚类到父子 Cluster 简化的结构示意如下：
 
 ```text
 原始 Gaussian
@@ -631,13 +610,13 @@ function TraverseCluster(Cluster):
 
 错误理解：Cluster 是一个语义完整的物体部分，例如树冠或树干。
 
-正确理解：Cluster 主要由空间聚类得到，不保证具有语义意义。它可能大致落在树冠区域，但算法并不知道”树冠”这个概念。
+正确理解：Cluster 主要由空间聚类得到，不保证具有语义意义。它可能大致落在树冠区域，但算法并不知道「树冠」这个概念。
 
 ### 误解二
 
 错误理解：两个 Cluster 合并，就是把高斯数组拼接起来。
 
-正确理解：直接拼接后 Gaussian 数量不会减少。V3DG 的”合并”指通过 Local Splatting，用更少 Gaussian 重新拟合两个子 Cluster 的整体外观。
+正确理解：直接拼接后 Gaussian 数量不会减少。V3DG 的「合并」指通过 Local Splatting，用更少 Gaussian 重新拟合两个子 Cluster 的整体外观。
 
 ### 误解三
 
@@ -823,89 +802,36 @@ Cluster 大小是性能、画质和管理开销之间的折中。
   - VRAM 使用；
   - LOD 误差。
 - Cluster 和 Page 应分离设计：
-  - Cluster 解决“选什么”；
-  - Page 解决“数据放在哪里、何时加载”。
+  - Cluster 解决「选什么」；
+  - Page 解决「数据放在哪里、何时加载」。
 - 对 Streaming，两个兄弟 Cluster 最好打包进同一个 Refinement Page，或通过 Refinement Group 保证原子驻留。
 - 后续可以根据离线 Local Splatting Error，而不仅是 Gaussian 数量，对 Cluster 的重要性进行加权。
 - 对细长或稀疏资产，可以考虑使用多个 Sphere、AABB 或 OBB 改善 Bounds。
 
 ## 尚未解决的问题
 
--  Binary Median Split 的切分轴在作者代码中如何选择？
--  最细层不足 4096 个 Gaussian 的 Cluster 如何处理？
--  4096 是否适合当前 UE Rasterizer 的线程组和缓存结构？
--  Cluster Bounds 是否应该考虑 Gaussian 本身的尺度？
--  是否应该为每个 Cluster 保存 AABB、Sphere，还是两者都保存？
--  Cluster Group 如何确定“相邻”关系？
--  父 Cluster 的 Gaussian 索引如何在文件中布局？
--  Local Splatting 是否能批量优化多个 Cluster Group？
--  高阶 SH 会对 Cluster 简化质量产生多大影响？
--  Cluster 边界附近是否容易出现不连续或重复覆盖？
--  是否应该为每个父子关系保存离线视觉误差？
--  4096、2048、1024 中哪个对消费级 GPU 更合适？
--  Cluster 是否应该跨 Page？
--  一个 Page 最适合包含多少个 Cluster？
--  多个实例共享 Cluster Payload 时如何聚合 Streaming 请求？
--  动态非均匀缩放如何更新 Cluster Bounds？
--  骨骼动画或非刚性变形下如何更新 Cluster 层次？
--  Cluster 的 Morton 排序是否能改善磁盘和显存局部性？
--  是否需要在 Cluster 内继续进行 Gaussian 级可见性过滤？
+- Binary Median Split 的切分轴在作者代码中如何选择？
+- 最细层不足 4096 个 Gaussian 的 Cluster 如何处理？
+- 4096 是否适合当前 UE Rasterizer 的线程组和缓存结构？
+- Cluster Bounds 是否应该考虑 Gaussian 本身的尺度？
+- 是否应该为每个 Cluster 保存 AABB、Sphere，还是两者都保存？
+- Cluster Group 如何确定「相邻」关系？
+- 父 Cluster 的 Gaussian 索引如何在文件中布局？
+- Local Splatting 是否能批量优化多个 Cluster Group？
+- 高阶 SH 会对 Cluster 简化质量产生多大影响？
+- Cluster 边界附近是否容易出现不连续或重复覆盖？
+- 是否应该为每个父子关系保存离线视觉误差？
+- 4096、2048、1024 中哪个对消费级 GPU 更合适？
+- Cluster 是否应该跨 Page？
+- 一个 Page 最适合包含多少个 Cluster？
+- 多个实例共享 Cluster Payload 时如何聚合 Streaming 请求？
+- 动态非均匀缩放如何更新 Cluster Bounds？
+- 骨骼动画或非刚性变形下如何更新 Cluster 层次？
+- Cluster 的 Morton 排序是否能改善磁盘和显存局部性？
+- 是否需要在 Cluster 内继续进行 Gaussian 级可见性过滤？
 
-## 相关概念
+## 相关概念与延伸导航
 
-### 前置知识
-
-- **3D Gaussian Splatting**
-- **3D Gaussian**
-- **空间聚类**
-- **Binary Median Split**
-- **KD-Tree**
-- **Level of Detail**
-- **包围体**
-- **可微渲染**
-
-### 组成部分
-
-- **Gaussian Primitive**
-- **Cluster Metadata**
-- **Cluster Bounds**
-- **Parent Cluster**
-- **Child Cluster**
-- **Cluster Hierarchy**
-- **Cluster Group**
-- **Local Splatting**
-- **Gaussian Payload**
-
-### 相似概念
-
-- **Nanite Cluster**
-- **Meshlet**
-- **Point Cloud Node**
-- **Octree Node**
-- **BVH Node**
-- **Geometry Cluster**
-- **Surfel Cluster**
-- **Voxel Brick**
-
-### 后续知识
-
-- @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
-- **Cluster-based LOD**
-- **Cluster Cut**
-- **Gaussian Page**
-- **Gaussian Page Streaming**
-- **Residency-Aware Traversal**
-- **GPU Cluster Selection**
-- **Refinement Group**
-- **Out-of-Core Rendering**
-- **Virtualized 3D Gaussian**
-- **GPU Driven Rendering**
-
-## 所属主题地图
-
-- **3D Gaussian Splatting MOC**
-- **Gaussian LOD MOC**
-- **Virtualized 3D Gaussian MOC**
-- **GPU Driven Rendering MOC**
-- **实时渲染 MOC**
-- **UE 3DGS 插件开发 MOC**
+- **书内 3DGS 专题**：@ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians") · @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint") · @ref(ch-rk-gaussian-pbr, text="Gaussian PBR") · @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") · @ref(ch-rk-gs-normal-rendering, text="Gaussian Splat 法线渲染笔记")
+- **空间划分与管线基础**：@ref(games101-ray-tracing::sec-texel-post, text="GAMES101：光线追踪")（BVH / KD-Tree 空间划分） · @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线")
+- **参考文献**：[@kerbl2023gaussians] · [@karis2021nanite] · [@kerbl2024hierarchical] · [@yu2024mipsplatting]

@@ -10,7 +10,7 @@ tags: ["pbr", "rendering"]
 
 **Physically Based Rendering（PBR）是一套用物理上合理的光照、材质和能量约束来生成图像的渲染方法。**
 
-它的目标不是“完全模拟真实世界”，而是让材质在不同灯光、视角和环境下表现稳定、可信，并且让美术参数更接近真实材质属性。
+它的目标不是「完全模拟真实世界」，而是让材质在不同灯光、视角和环境下表现稳定、可信，并且让美术参数更接近真实材质属性。
 
 ## 直觉理解
 
@@ -18,7 +18,7 @@ tags: ["pbr", "rendering"]
 
 **不要为每盏灯、每个场景、每个角度单独调材质，而是让材质像真实物体一样对光做出一致反应。**
 
-传统做法里，一个“塑料球”可能在 A 场景里调得很好，但换一张 HDR 环境贴图、换一个角度或换一个灯光强度后就不对了。PBR 想把材质拆成更稳定的属性：
+传统做法里，一个「塑料球」可能在 A 场景里调得很好，但换一张 HDR 环境贴图、换一个角度或换一个灯光强度后就不对了。PBR 想把材质拆成更稳定的属性：
 
 - 它本身是什么颜色；
 - 它是不是金属；
@@ -26,7 +26,7 @@ tags: ["pbr", "rendering"]
 - 它反射多少光；
 - 光从哪个方向来，又从哪个方向看。
 
-这样，一个材质不再只是“当前截图里看起来对”，而是尽量在各种光照条件下都保持合理。
+这样，一个材质不再只是「当前截图里看起来对」，而是尽量在各种光照条件下都保持合理。
 
 ## 为什么需要它
 
@@ -46,7 +46,7 @@ PBR 解决的是：
 
 ### 现有方法的不足
 
-传统经验模型可以便宜地做出“像高光”的效果，例如 Phong 或 Blinn-Phong，但它们通常缺少这些约束：
+传统经验模型可以便宜地做出「像高光」的效果，例如 Phong 或 Blinn-Phong，但它们通常缺少这些约束：
 
 - 不保证能量守恒，可能反射出比入射光更多的能量。
 - Fresnel 效应不自然，掠射角反射常常不对。
@@ -102,13 +102,13 @@ BRDF 回答的问题是：
 
 ### 3. Microfacet 把粗糙表面看作许多微小镜面
 
-Microfacet 模型把粗糙表面看作大量朝向不同的小镜面。一个粗糙表面不是“没有镜面反射”，而是小镜面朝向分散，导致高光变宽、变暗、尾部更长。
+Microfacet 模型把粗糙表面看作大量朝向不同的小镜面。一个粗糙表面不是「没有镜面反射」，而是小镜面朝向分散，导致高光变宽、变暗、尾部更长。
 
-Cook-Torrance / GGX 是现代实时 PBR 最常见的组合：
+Cook-Torrance / GGX [@cook1982reflectance; @trowbridge1975average; @walter2007microfacet] 是现代实时 PBR 最常见的组合（细节拆解参见 @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项")）：
 
-- $D$：微表面法线分布，决定高光形状；
-- $F$：Fresnel，决定角度相关反射率；
-- $G$：几何遮蔽/阴影，决定微表面之间的遮挡。
+- $D$：微表面法线分布，决定高光形状，见 @ref(ch-rk-pbr-ndf, text="PBR 法线分布函数 NDF")；
+- $F$：Fresnel，决定角度相关反射率，见 @ref(ch-rk-pbr-optics-fresnel, text="PBR 光学与 Fresnel")；
+- $G$：几何遮蔽/阴影，决定微表面之间的遮挡，见 @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G")。
 
 ### 4. Roughness 是表面微结构的主要艺术控制
 
@@ -117,11 +117,11 @@ Roughness 控制微表面法线分布的宽度：
 - roughness 低：小镜面方向集中，高光小而锐利；
 - roughness 高：小镜面方向分散，高光大而柔，反射更模糊。
 
-Disney 和 UE4 都使用类似的重参数化：
+Disney [@burley2012physically] 和 UE4 [@karis2013real] 都使用类似的重参数化：
 
 $$
-\alpha = roughness^2
-$$
+\alpha = \mathrm{roughness}^2
+$$ {#eq-rk-pbr-roughness-remap}
 
 这样 roughness 滑杆在视觉上更接近感知线性，也更适合材质插值和 layer blending。
 
@@ -143,89 +143,88 @@ $$
 
 ### 6. IBL 和面积光是 PBR 材质的重要配套
 
-PBR 材质需要合理的光照环境。一个 plausible shiny material 如果只被点光照亮，高光可能只是一个很小的亮点；美术可能会错误地提高 roughness 去“假装灯变大”，这会破坏材质本身。
+PBR 材质需要合理的光照环境。一个 plausible shiny material 如果只被点光照亮，高光可能只是一个很小的亮点；美术可能会错误地提高 roughness 去「假装灯变大」，这会破坏材质本身。
 
 因此现代 PBR 系统通常需要：
 
 - HDR 环境贴图；
-- diffuse irradiance；
+- diffuse irradiance（常借助低阶球谐表示，见 @ref(ch-rk-prt, text="Precomputation-Based Rendering")）；
 - specular prefiltered environment map；
-- BRDF LUT；
+- BRDF LUT（见 @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")）；
 - 物理衰减或近似物理衰减的光源；
 - 面积光或面积光近似。
 
-## 数学表达
+## 数学表达 {#sec-rk-pbr-math}
 
 ### 渲染方程的表面反射形式
 
+渲染方程由 Kajiya 提出 [@kajiya1986rendering]，球面立体角积分基础可参阅 @ref(mathematics::sec-va-surface-integrals, text="曲面积分") 与 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")：
+
 $$
-L_o(p,\omega_o)=L_e(p,\omega_o)+
-\int_{\Omega}
-f_r(p,\omega_i,\omega_o)
-L_i(p,\omega_i)
-(n\cdot \omega_i)
-d\omega_i
-$$
+L_o\left(\mathbf{p}, \omega_o\right) = L_e\left(\mathbf{p}, \omega_o\right) + \int_{\Omega} f_r\left(\mathbf{p}, \omega_i, \omega_o\right) L_i\left(\mathbf{p}, \omega_i\right) \left(\mathbf{n} \cdot \omega_i\right) \, \mathrm{d}\omega_i
+$$ {#eq-rk-pbr-rendering-eq}
 
 符号含义：
 
-- $L_o$：从点 $p$ 沿观察方向 $\omega_o$ 离开的辐射亮度。
+- $L_o$：从点 $\mathbf{p}$ 沿观察方向 $\omega_o$ 离开的辐射亮度。
 - $L_e$：表面自发光项。
 - $f_r$：BRDF，描述入射光如何反射到观察方向。
 - $L_i$：从入射方向 $\omega_i$ 到达表面的光。
-- $n$：表面法线。
+- $\mathbf{n}$：表面法线。
 - $\Omega$：法线半球方向集合。
 
 ### Lambert Diffuse
 
 $$
-f_d = \frac{c_{diff}}{\pi}
-$$
+f_d = \frac{c_{\mathrm{diff}}}{\pi}
+$$ {#eq-rk-pbr-lambert}
 
 符号含义：
 
-- $c_{diff}$：漫反射颜色或 diffuse albedo。
+- $c_{\mathrm{diff}}$：漫反射颜色或 diffuse albedo。
 - $\pi$：归一化项，使半球积分满足能量约束。
 
 ### Cook-Torrance Microfacet Specular
 
+[@cook1982reflectance; @walter2007microfacet]：
+
 $$
-f_s(l,v)=
-\frac{D(h)F(v,h)G(l,v,h)}
-{4(n\cdot l)(n\cdot v)}
-$$
+f_s\left(\mathbf{l}, \mathbf{v}\right) = \frac{D\left(\mathbf{h}\right) F\left(\mathbf{v}, \mathbf{h}\right) G\left(\mathbf{l}, \mathbf{v}, \mathbf{h}\right)}{4\left(\mathbf{n} \cdot \mathbf{l}\right)\left(\mathbf{n} \cdot \mathbf{v}\right)}
+$$ {#eq-rk-pbr-cook-torrance}
 
 符号含义：
 
-- $l$：光照方向。
-- $v$：观察方向。
-- $h$：半程向量。
+- $\mathbf{l}$：光照方向。
+- $\mathbf{v}$：观察方向。
+- $\mathbf{h}$：半程向量。
 - $D$：Normal Distribution Function。
 - $F$：Fresnel 项。
-- $G$：Geometry / Visibility 项。
+- $G$：Geometry / Masking-Shadowing 项。
 
 ### GGX / Trowbridge-Reitz NDF
 
-$$
-D(h)=
-\frac{\alpha^2}
-{\pi((n\cdot h)^2(\alpha^2-1)+1)^2}
-$$
+[@trowbridge1975average; @walter2007microfacet]：
 
 $$
-\alpha = roughness^2
+D\left(\mathbf{h}\right) = \frac{\alpha^2}{\pi \left[ \left(\mathbf{n} \cdot \mathbf{h}\right)^2 \left(\alpha^2 - 1\right) + 1 \right]^2}
+$$ {#eq-rk-pbr-ggx}
+
+$$
+\alpha = \mathrm{roughness}^2
 $$
 
 ### Schlick Fresnel
 
+[@schlick1994inexpensive]：
+
 $$
-F(v,h)=F_0+(1-F_0)(1-v\cdot h)^5
-$$
+F\left(\mathbf{v}, \mathbf{h}\right) = F_0 + \left(1 - F_0\right)\left(1 - \mathbf{v} \cdot \mathbf{h}\right)^5
+$$ {#eq-rk-pbr-schlick}
 
 符号含义：
 
 - $F_0$：正入射时的反射率。
-- $v\cdot h$：视线与半程向量的夹角余弦。
+- $\mathbf{v} \cdot \mathbf{h}$：视线与半程向量的夹角余弦。
 
 ## 推导过程
 
@@ -284,7 +283,7 @@ UE4 早期 PBR 模型使用：
 
 ### 反例
 
-把一个非金属木头材质的 specular 画成强烈彩色反射，或者让 roughness 和高光颜色一起承担“看起来更亮”的功能，都不是好的 PBR 工作流。
+把一个非金属木头材质的 specular 画成强烈彩色反射，或者让 roughness 和高光颜色一起承担「看起来更亮」的功能，都不是好的 PBR 工作流。
 
 正确做法通常是：
 
@@ -310,10 +309,11 @@ function ShadePBR(surface, light, view):
     F0 = mix(vec3(0.04), baseColor, metallic)
     F = FresnelSchlick(F0, dot(v, h))
     D = GGX(alpha, dot(n, h))
-    G = SmithVisibility(alpha, dot(n, v), dot(n, l))
+    G = SmithGeometry(alpha, dot(n, v), dot(n, l))
 
     specular = D * F * G / max(4 * dot(n, v) * dot(n, l), epsilon)
 
+    # 教学/LearnOpenGL 常见能量分配启发式；UE4/Disney 直接使用 baseColor * (1 - metallic) / PI
     kd = (1 - F) * (1 - metallic)
     diffuse = kd * baseColor / PI
 
@@ -322,6 +322,8 @@ function ShadePBR(surface, light, view):
 
 注意事项：
 
+- 伪代码中调用的是几何遮蔽函数 `SmithGeometry`（即 $G$ 项），随后显式除以 $4\left(\mathbf{n} \cdot \mathbf{v}\right)\left(\mathbf{n} \cdot \mathbf{l}\right)$；若引擎实现使用已经把分母吸收进去的可见性函数 $V = \frac{G}{4\left(\mathbf{n} \cdot \mathbf{l}\right)\left(\mathbf{n} \cdot \mathbf{v}\right)}$（如 `Vis_SmithJointApprox`），则不能再次除以 $4\left(\mathbf{n} \cdot \mathbf{v}\right)\left(\mathbf{n} \cdot \mathbf{l}\right)$，否则会造成双重除法。
+- `kd = (1 - F) * (1 - metallic)` 属于常见教学/实时启发式写法（将单方向微表面 Fresnel $F\left(\mathbf{v}, \mathbf{h}\right)$ 近似用于漫反射能量扣减）；UE4 [@karis2013real] 与 Disney [@burley2012physically] 并未对漫反射项乘以 $1 - F$，而是直接按 `1 - metallic` 抑制金属漫反射，再由粗糙度/Disney Diffuse 单独刻画边缘响应。
 - 这只是直接光的简化伪代码，没有处理 IBL、clearcoat、sheen、subsurface、multiple scattering compensation、tone mapping 等。
 - 实际引擎会对数值稳定性、能量补偿、shadowing、normal map、AO、reflection probe 和 color space 做更多处理。
 
@@ -408,7 +410,7 @@ Disney 明确强调 principled 模型需要直觉参数和艺术指导。生产�
 
 错误理解：
 
-`Metallic = 0.5` 表示一种“半金属”材料。
+`Metallic = 0.5` 表示一种「半金属」材料。
 
 正确理解：
 
@@ -506,7 +508,7 @@ PBR 材质非常依赖合理光照。IBL、面积光、曝光、色彩管理和 
 
 ### 我的判断
 
-PBR 最重要的不是“用了哪条 GGX 公式”，而是把以下几件事合在一起：
+PBR 最重要的不是「用了哪条 GGX 公式」，而是把以下几件事合在一起：
 
 - 合理的 BRDF；
 - 物理语义的材质参数；
@@ -522,57 +524,29 @@ PBR 最重要的不是“用了哪条 GGX 公式”，而是把以下几件事�
 - [ ] 实时引擎中 multiple scattering energy compensation 如何影响高 roughness 金属？
 - [ ] Direct lighting 和 IBL 中 roughness remap 的差异应该怎样统一验证？
 - [ ] Clearcoat、sheen、subsurface、iridescence 在现代 PBR 中应如何组合并保持能量合理？
-- [ ] PBR 材质在 3D Gaussian Splatting 或点基渲染中如何表达和重建？
+- [ ] PBR 材质在 3D Gaussian Splatting 或点基渲染中的进阶表达（基础框架已整理见 @ref(ch-rk-gaussian-pbr, text="Gaussian PBR") 与 @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians")），如何进一步实现实时动态重光照？
 
-## 相关概念
+## 相关概念与延伸阅读
 
 ### 前置知识
 
-- **Rendering Pipeline**
-- **Fragment Shader**
-- **BRDF**
-- **Radiometry**
-- **Linear Color Space**
-- **Texture Mapping**
-- **Normal Mapping**
+- @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理")
+- @ref(ch-rk-games101, text="GAMES101 核心知识精要") · @ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观")
+- @ref(mathematics::sec-va-surface-integrals, text="曲面积分") · @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")
 
 ### 组成部分
 
-- **Microfacet BRDF**
-- **Cook-Torrance BRDF**
-- **GGX**
-- **Schlick Fresnel**
-- **Lambert BRDF**
-- **Roughness**
-- **Metallic Roughness Workflow**
-- **Image-Based Lighting**
-- **Split-Sum Approximation**
-- **Environment BRDF LUT**
-- **Disney Principled BRDF**
-
-### 相似概念
-
-- **Physically Based Shading**
-- **Path Tracing**
-- **Real-Time Rendering**
-- **Photorealistic Rendering**
-- **Non-Photorealistic Rendering**
-
-### 后续知识
-
-- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")
+- @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项")
+- @ref(ch-rk-pbr-ndf, text="PBR 法线分布函数 NDF")
+- @ref(ch-rk-pbr-optics-fresnel, text="PBR 光学与 Fresnel")
+- @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G")
 - @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney")
-- **Specular IBL**
-- **Area Light**
-- **Material Layering**
-- **Subsurface Scattering**
-- **Clearcoat**
-- **Sheen**
-- **Tone Mapping**
+- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")
 
-## 所属主题地图
+### 延伸与专题导航
 
-- **Computer Graphics**
-- **Rendering**
-- **Real-Time Rendering**
-- **Materials**
+- 本书主题地图：@ref(ch-rk-pbr-map, text="PBR 白皮书知识地图") · @ref(ch-rk-pbr-whitepaper-index, text="毛星云《PBR 白皮书》阅读索引")
+- 3DGS 结合：@ref(ch-rk-gaussian-pbr, text="Gaussian PBR") · @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians")
+- 预计算光照：@ref(ch-rk-prt, text="Precomputation-Based Rendering")
+- 站内专题与速查：@ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") · @ref(notes::ch-notes-ue4-real-shading, text="UE4 实时着色速查笔记")
+- 经典教材与论文：[@pharr2023pbrt] · [@akenine2018rtr4] · [@cook1982reflectance] · [@heitz2014understanding]

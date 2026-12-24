@@ -11,7 +11,7 @@ title: "谱理论、若尔当标准形与核心矩阵分解"
 
 ### 特征值、重数与对角化
 
-设方阵 $\mathbf{A} \in \CC^{n \times n}$。若存在标量 $\lambda \in \CC$ 与非零向量 $\mathbf{v} \in \CC^n$ 使得 $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$，则称 $\lambda$ 为 $\mathbf{A}$ 的特征值，$\mathbf{v}$ 为对应的特征向量。特征值恰好是特征多项式（Characteristic Polynomial）$p_{\mathbf{A}}\left(t\right) \coloneqq \det\left(t\mathbf{I} - \mathbf{A}\right)$ 的全部复根，其全体构成的集合称为矩阵的谱（Spectrum）：
+设方阵 $\mathbf{A} \in \CC^{n \times n}$（实空间特征值基础见 @ref(def-la-eigen)）。若存在标量 $\lambda \in \CC$ 与非零向量 $\mathbf{v} \in \CC^n$ 使得 $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$，则称 $\lambda$ 为 $\mathbf{A}$ 的特征值，$\mathbf{v}$ 为对应的特征向量。特征值恰好是特征多项式（Characteristic Polynomial）$p_{\mathbf{A}}\left(t\right) \coloneqq \det\left(t\mathbf{I} - \mathbf{A}\right)$ 的全部复根，其全体构成的集合称为矩阵的谱（Spectrum）：
 
 $$
 \Spec\left(\mathbf{A}\right) = \sigma\left(\mathbf{A}\right) \coloneqq \left\{\lambda \in \CC \mid \det\left(\lambda\mathbf{I} - \mathbf{A}\right) = 0\right\}.
@@ -248,7 +248,7 @@ $$ {numbered=false}
 
 从而完全避免了显式构造正规方程矩阵 $\mathbf{A}^{\mathrm{H}}\mathbf{A}$ 导致的条件数平方恶化。
 
-在谱理论与矩阵方程计算中，兼具普适性与数值稳定性的核心工具是 Schur 酉三角化分解。
+在谱理论与矩阵方程计算中，兼具普适性与数值稳定性的核心工具是 Schur 酉三角化分解（亦见 @ref(thm-la-schur)）。
 
 ::: theorem {#thm-ma-schur title="Schur 酉三角化定理"}
 对任意复方阵 $\mathbf{A} \in \CC^{n \times n}$，存在酉矩阵 $\mathbf{U} \in \CC^{n \times n}$ 与上三角矩阵 $\mathbf{T} \in \CC^{n \times n}$，使得
@@ -272,7 +272,7 @@ $$ {numbered=false}
 
 ### 奇异值分解、最佳低秩近似与广义逆
 
-奇异值分解（Singular Value Decomposition，SVD）适用于任意形状的实矩阵或复矩阵，一次性揭示矩阵的秩、四大基本子空间的标准正交基、各种酉不变范数、条件数、伪逆与最佳低秩近似[@horn-johnson-matrix; @trefethen-bau]。
+奇异值分解（Singular Value Decomposition，SVD；实矩阵几何视角见 @ref(thm-la-svd) 与 @ref(thm-la-eckart-young)）适用于任意形状的实矩阵或复矩阵，一次性揭示矩阵的秩、四大基本子空间的标准正交基、各种酉不变范数、条件数、伪逆与最佳低秩近似[@horn-johnson-matrix; @trefethen-bau]。
 
 ::: theorem {#thm-ma-svd title="奇异值分解定理（SVD）"}
 对任意复矩阵 $\mathbf{A} \in \CC^{m \times n}$，存在酉矩阵 $\mathbf{U} \in \CC^{m \times m}$、$\mathbf{V} \in \CC^{n \times n}$ 以及非负矩形对角矩阵 $\boldsymbol{\Sigma} \in \RR^{m \times n}$，使得

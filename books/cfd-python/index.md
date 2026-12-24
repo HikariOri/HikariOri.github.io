@@ -1,6 +1,6 @@
 ---
 id: cfd-python
-title: CFD Python: 12 Steps to Navier–Stokes
+title: "CFD Python: 12 Steps to Navier–Stokes"
 subtitle: 数值流体力学 Python 实践笔记
 author: Lemon
 lang: en
@@ -32,4 +32,12 @@ chapters:
 
 # CFD Python: 12 Steps to Navier–Stokes
 
-Interactive Jupyter Notebook series implementing the 12 Steps to Navier–Stokes with NumPy, SymPy, and Matplotlib.
+Interactive Jupyter Notebook series implementing Lorena A. Barba's *12 Steps to Navier–Stokes* with NumPy, SymPy, and Matplotlib.
+
+For the underlying PDE theory, finite-difference discretization, and numerical stability (CFL condition), see:
+
+- @ref(mathematics::ch-de-pde-basics, text="PDE Classification & Classical Models (Heat / Wave / Laplace / Burgers)")
+- @ref(mathematics::sec-de-numerics, text="Numerical PDE Methods & Stability Analysis")
+- @ref(mathematics::sec-na-num-diff, text="Finite Difference Approximation") and @ref(mathematics::sec-na-ode-pde, text="Numerical Solvers for ODEs and PDEs")
+- @ref(mathematics::sec-va-grad-div-curl-lap, text="Gradient, Divergence, Curl, and Laplacian")
+- @ref(sympy-intro::sec-texel-post, text="SymPy Usage Guide") (used in Step 4 Burgers analytical solution)

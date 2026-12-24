@@ -60,7 +60,7 @@ $$ {numbered=false}
 
 ## 随机博弈与马尔可夫博弈 {#sec-gt-stochastic}
 
-夏普利（Shapley, 1953）将马尔可夫决策过程（MDP）推广至多决策者情形，奠定了随机博弈（Stochastic Game，又称马尔可夫博弈）的数学框架。一个无限期折现随机博弈记为六元组
+夏普利（Shapley, 1953）将建立在马尔可夫转移结构（@ref(def-sp-markov)）之上的马尔可夫决策过程（MDP）推广至多决策者情形，奠定了随机博弈（Stochastic Game，又称马尔可夫博弈）的数学框架。一个无限期折现随机博弈记为六元组
 
 $$
 G = \left(N, \mathcal{S}, \left(A_i\right)_{i\in N}, P, \left(r_i\right)_{i\in N}, \gamma\right),
@@ -91,11 +91,11 @@ $$ {#eq-gt-shapley-eq}
 则 $\mathcal{T}$ 在 $\left(\mathbb{R}^{\left\lvert \mathcal{S} \right\rvert}, \|\cdot\|_\infty\right)$ 上是压缩率为 $\gamma$ 的压缩映射，故存在唯一不动点（最优博弈价值函数）$V^* = \mathcal{T}V^*$，且双方均存在达到 $V^*$ 的平稳最优策略。
 :::
 
-当参与者无法直接观测完整状态 $s_t$、只能接收含噪观测 $o_{i,t} \sim O_i(\cdot \mid s_t, a_{t-1})$ 时，模型推广为部分可观察随机博弈（POSG），策略需依赖个人观测行动历史 $h_{i,t}$。此外，随机博弈还涵盖长期平均收益博弈、吸收博弈、丁金最优停止博弈（Dynkin Game）、半马尔可夫博弈与风险敏感随机博弈。
+当参与者无法直接观测完整状态 $s_t$、只能接收含噪观测 $o_{i,t} \sim O_i(\cdot \mid s_t, a_{t-1})$ 时，模型推广为部分可观察随机博弈（POSG），策略需依赖个人观测行动历史 $h_{i,t}$。此外，随机博弈还涵盖长期平均收益博弈、吸收博弈、丁金最优停止博弈（Dynkin Game，与停时理论 @ref(def-sp-stopping-time) 相连）、半马尔可夫博弈与风险敏感随机博弈。
 
 ## 连续时间微分博弈 {#sec-gt-differential}
 
-微分博弈（Differential Game）是连续时间最优控制的多决策者推广。设状态 $x_t \in \mathbb{R}^d$ 满足常微分方程（或带布朗运动 $W_t$ 的随机微分方程）
+微分博弈（Differential Game）是连续时间最优控制的多决策者推广。设状态 $x_t \in \mathbb{R}^d$ 满足常微分方程（或带标准布朗运动 $W_t$ @ref(def-sp-brownian) 的随机微分方程 @ref(sec-sp-sde)）
 
 $$
 \dif X_t = b\left(t, X_t, a_{1,t}, \dots, a_{n,t}\right) \dif t + \sigma\left(t, X_t, a_t\right) \dif W_t,
@@ -109,7 +109,7 @@ $$ {#eq-gt-diff-obj}
 
 按信息结构区分：开环策略（Open-loop）预先固定时间函数 $a_{i,t} = \alpha_i(t)$，而闭环马尔可夫反馈策略（Closed-loop Feedback）允许实时依据当前状态决策 $a_{i,t} = \alpha_i(t, X_t)$，前者对应纳什均衡而后者对应时间一致的子博弈精炼均衡。
 
-在确定性双人零和微分博弈 $\dot{x} = f(t, x, a, b)$ 中（最大化方控制 $a$，最小化方控制 $b$），光滑价值函数 $V(t, x)$ 满足哈密顿–雅可比–伊萨克斯方程（Hamilton–Jacobi–Isaacs，HJI）：
+在确定性双人零和微分博弈 $\dot{x} = f(t, x, a, b)$ 中（最大化方控制 $a$，最小化方控制 $b$），光滑价值函数 $V(t, x)$ 满足哈密顿–雅可比–伊萨克斯方程（Hamilton–Jacobi–Isaacs，HJI，单智能体特例即 HJB 方程 @ref(thm-sp-hjb)）：
 
 $$
 \frac{\partial V}{\partial t} + \max_{a} \min_{b} \left[ L(t, x, a, b) + \nabla V^{\mathsf{T}} f(t, x, a, b) \right] = 0, \qquad V(T, x) = \Phi(x).
@@ -121,7 +121,7 @@ $$ {#eq-gt-hji}
 
 ## 平均场博弈与 HJB–Fokker–Planck 系统 {#sec-gt-mfg}
 
-当战略参与者数量 $N \to \infty$ 且个体两两影响微弱（对称匿名）时，拉斯拉–利翁斯与黄–马尔哈梅–凯恩斯分别独立建立了平均场博弈（Mean Field Game，MFG）理论：单个代表性参与者无需追踪所有他人的状态，只需响应群体状态概率分布流 $m_t(\cdot)$。
+当战略参与者数量 $N \to \infty$ 且个体两两影响微弱（对称匿名）时，拉斯拉–利翁斯与黄–马尔哈梅–凯恩斯分别独立建立了平均场博弈（Mean Field Game，MFG）理论：单个代表性参与者无需追踪所有他人的状态，只需响应由 Fokker–Planck 方程（@ref(thm-sp-fokker-planck)）演化的群体状态概率分布流 $m_t(\cdot)$。
 
 设代表性个体状态满足麦克凯恩–弗拉索夫（McKean–Vlasov）型动力学
 

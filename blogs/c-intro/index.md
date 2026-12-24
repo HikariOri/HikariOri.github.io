@@ -11,13 +11,16 @@ description: "介绍 C 语言基础知识"
 
 # C 语言入门
 
+> [!NOTE]
+> 本文是「C 语言基础」系列的第 1 篇。后续内容依次为 @ref(c-arrays::sec-texel-post, text="数组")、@ref(c-functions::sec-texel-post, text="函数")、@ref(c-preprocessing::sec-texel-post, text="预处理") 与 @ref(c-pointers::sec-texel-post, text="指针")。
+
 ## 第一个 C 语言程序
 
 ```c
-#include <stdio.h> //头文件
+#include <stdio.h> // 头文件
 
 int main() {
-    printf("Hello World!\n"); // 使用printf函数输出括号里面的字符串
+    printf("Hello World!\n"); // 使用 printf 函数输出括号里面的字符串
     return 0;
 }
 ```
@@ -31,13 +34,13 @@ int main() {
 |   `char`   |               用来定义字符型变量，占 1 个字节                |    有符号：$-2^{7}\sim2^7-1$<br />无符号：$0 \sim 2^8-1$     |
 |  `short`   |               用来定义短整型变量，占 2 个字节                | 有符号：$-2^{15}\sim2^{15}-1$<br />无符号：$0 \sim 2^{16}-1$ |
 |   `int`    |                用来定义整型变量，占 4 个字节                 | 有符号：$-2^{31}\sim2^{31}-1$<br />无符号：$0 \sim 2^{32}-1$ |
-|   `long`   | 用来定义长整型变量，在 32 位操作系统下占 4 个字节，在 64 位操作系统下占 8 个字节 |                                                              |
+|   `long`   | 用来定义长整型变量，在 32 位平台与 64 位 Windows（LLP64 模型）下占 4 个字节，在 64 位 Linux / macOS（LP64 模型）下占 8 个字节 |                                                              |
 |  `double`  | 用来定义双精度浮点类型，占 8 个字节，在 32 位操作系统上由两个 4 字节组成 |                                                              |
 |  `float`   |             用来定义单精度浮点类型，占 4 个字节              |                                                              |
 |  `struct`  |                    用来定义结构体的关键字                    |                                                              |
 |  `union`   |                    用来定义共用体的关键字                    |                                                              |
 |   `enum`   |                     用来定义枚举的关键字                     |                                                              |
-|  `signed`  | 表示有符号数，用来修饰 `short`、`int`、`long`，默认情况下整形都是有符号数，无需带上此关键字 |                                                              |
+|  `signed`  | 表示有符号数，用来修饰 `short`、`int`、`long`，默认情况下整型都是有符号数，无需带上此关键字 |                                                              |
 | `unsigned` |        表示无符号数，用来修饰 `short`、`int`、`long`         |                                                              |
 |   `void`   | 空类型关键字，可以用来修饰函数返回值、声明万能指针（`void *`） |                                                              |
 
@@ -59,13 +62,13 @@ int main(int argc, char *argv[]) {
     float e;
     double f;
 
-    printf("%lld\n", sizeof(a));
-    printf("%lld\n", sizeof(b));
-    printf("%lld\n", sizeof(c));
-    printf("%lld\n", sizeof(d));
-    printf("%lld\n", sizeof(e));
-    printf("%lld\n", sizeof(f));
-    
+    printf("%zu\n", sizeof(a));
+    printf("%zu\n", sizeof(b));
+    printf("%zu\n", sizeof(c));
+    printf("%zu\n", sizeof(d));
+    printf("%zu\n", sizeof(e));
+    printf("%zu\n", sizeof(f));
+
     return 0;
 }
 ```
@@ -74,57 +77,56 @@ int main(int argc, char *argv[]) {
 
 ![](assets/img-002.png)
 
-#### 存储相关关键字
+### 存储相关关键字
 
-存储相关关键字有：`register`、`static`、`auto`、`extern`.
+存储类说明符有：`register`、`static`、`auto`、`extern`（注：`const` 属于**类型限定符**而非存储类说明符，这里一并介绍）。
 
-#### register
+#### `register`
 
-`register` 是寄存器的意思，用 `register` 修饰的变量是寄存器变量，即：在编译的时候告诉编译器这个变量是寄存器变量，尽量将其存储空间分配在寄存器中。
+`register` 是寄存器的意思，用 `register` 修饰的变量是寄存器变量，即在编译的时候向编译器建议尽量将其存储空间分配在寄存器中（现代编译器会自动进行寄存器分配优化，通常忽略该建议）。
 
 注意：
 
 1. 定义的变量不一定真的存放在寄存器中。
 2. CPU 取数据的时候去寄存器中拿数据比去内存中拿数据要快。
-3. 因为寄存器比较宝贵，所以不能定义寄存器数组。
-4. `register` 只能修饰字符型及整型的，不能修饰浮点型。
-5. 因为 `register` 修饰的变量可能存放在寄存器中不存放在内存中，所以不能对寄存器变量取地址，因为只有存放在内存中的数据才有地址。
+3. C 标准允许 `register` 修饰任意对象类型（包括整型、字符型、浮点型甚至结构体与数组；但早期教材常误称不能修饰浮点型，实际标准并无此限制，只是对寄存器数组无法隐式退化为指针或取元素地址）。
+4. 无论编译器最终是否将其放入寄存器，语言规则都**禁止对 `register` 变量使用取地址运算符 `&`**。
 
-#### static
+#### `static`
 
-`static` 可以修饰全局变量、局部变量、函数，使用 `static` 修饰的变量保存在内存的静态区空间中。
+`static` 可以修饰全局变量、局部变量、函数，使用 `static` 修饰的变量保存在内存的静态存储区中（作用域与生命周期详解见 @ref(c-functions::sec-texel-post, text="函数")）。
 
-#### const
+#### `const`（类型限定符）
 
-用 `const` 修饰的变量是只读的，不能修改它的值。
+`const` 属于类型限定符（type qualifier），用 `const` 修饰的变量是只读的，不能通过该变量名直接修改它的值。
 
-#### auto
+#### `auto`
 
-`auto int a`; 和 `int a;` 是等价的，`auto` 关键字现在基本不用。
+`auto int a;` 和 `int a;` 在 C 语言中是等价的（表示自动存储期），`auto` 关键字在 C 语言中现在基本不用。
 
-#### extern
+#### `extern`
 
-是外部的意思，一般用于函数和全局变量的声明。
+是外部的意思，一般用于跨文件的函数和全局变量的声明。
 
 ### 控制语句相关的关键字
 
-`if` 、`else` 、`break`、`continue`、`for` 、`while`、`do`、`switch`、`case`、`goto`、`default`.
+`if`、`else`、`break`、`continue`、`for`、`while`、`do`、`switch`、`case`、`goto`、`default`。
 
 ### 其他关键字
 
-`sizeof`、`typedef`、`volatile`.
+`sizeof`、`typedef`、`volatile`。
 
-#### sizeof
+#### `sizeof`
 
-使用来测变量、数据类型、数组的占用存储空间的大小（字节数）。
+是用来测变量、数据类型、数组所占用存储空间大小（字节数）的运算符，返回值类型为无符号整型 `size_t`，打印时应使用 `%zu`。
 
 ```c
 #include <stdio.h>
 
 int main(int argc, char *argv[]) {
     int a = 10;
-    printf("%lld\n", sizeof(a));
-    printf("%lld\n", sizeof(double));
+    printf("%zu\n", sizeof(a));
+    printf("%zu\n", sizeof(double));
     return 0;
 }
 ```
@@ -133,14 +135,14 @@ int main(int argc, char *argv[]) {
 
 ![](assets/img-003.png)
 
-#### typedef
+#### `typedef`
 
 给一个已有的类型重新起个类型名，没有创造一个新的类型。
 
 语法：
 
 ```c
-typedef old_type_name new_type_name
+typedef old_type_name new_type_name;
 ```
 
 例如：
@@ -151,17 +153,17 @@ typedef short int INT16;
 
 `INT16` 就和 `short int` 是等价的。
 
-#### volatile
+#### `volatile`
 
-用 `volatile` 定义的变量，是易改变的，即告诉 CPU 每次用 `volatile` 变量的时候，重新去内存中读取，保证用的是最新的值，而不是寄存器中的备份。
+用 `volatile` 定义的变量是易改变的，即告诉编译器不要对该变量的读写做寄存器缓存优化，每次访问都必须直接读写内存，保证获取的是最新的值。
 
-`volatile` 关键字现在较少适用。
+`volatile` 关键字在普通应用开发中较少使用，多用于嵌入式硬件寄存器、中断处理等场景。
 
 ## 数据类型
 
 ### 基本类型
 
-`char`、`short`、`int`、`long`、`float`、`double`.
+`char`、`short`、`int`、`long`、`float`、`double`。
 
 ```c
 #include <stdio.h>
@@ -191,7 +193,7 @@ int main(int argc, char *argv[]) {
 
 ### 构造类型
 
-由若干个相同或不同类型数据构成的集合，包括：数组、结构体、共用体、枚举。
+由若干个相同或不同类型数据构成的集合，包括：数组（见 @ref(c-arrays::sec-texel-post, text="数组")）、结构体、共用体、枚举（见 @ref(c-structs-unions-enums::sec-texel-post, text="结构体、共用体、枚举")）。
 
 ### 常量和变量
 
@@ -199,16 +201,16 @@ int main(int argc, char *argv[]) {
 
 在程序运行过程中，其值不可以改变的量。
 
-例：`100`、`'a'`、`"hello"`.
+例：`100`、`'a'`、`"hello"`。
 
 常量的分类：
 
-- 整型：`100`，`125`，`-100`，`0`
+- 整型：`100`、`125`、`-100`、`0`
 - 实型：`3.14`、`0.125f`、`-3.789`
-- 字符型：'a'、`b`、`2`
+- 字符型：`'a'`、`'b'`、`'2'`
 - 字符串：`"a"`、`"ab"`、`"1232"`
 
-ASCII 码表：对于计算机而言，只能识别二进制数，也就是数字，对于非数值型数据，如果要使用，就需要将其用一个数值型数据进行标识，描述这种映射关系的就是 [ASCII 码表](http://c.biancheng.net/c/ascii/)。
+ASCII 码表：对于计算机而言，只能识别二进制数，也就是数字。对于非数值型数据，如果要使用，就需要将其用一个数值型数据进行标识，描述这种映射关系的就是 [ASCII 码表](http://c.biancheng.net/c/ascii/)。
 
 ```c
 #include <stdio.h>
@@ -245,41 +247,36 @@ int main(int argc, char *argv[]) {
 
 整型：
 
-- 整型常量:（按进制分）
-
-  - 十进制： 以正常数字 1- 9 开头，如 `457`、`789`.
-
-  - 八进制：以数字 0 开头，如 `0123`.
-  - 十六进制：以 0x 开头，如 `0x1e`.
-
+- 整型常量（按进制分）：
+  - 十进制：以正常数字 1–9 开头，如 `457`、`789`。
+  - 八进制：以数字 `0` 开头，如 `0123`。
+  - 十六进制：以 `0x` 开头，如 `0x1e`。
 - 整型变量：
-
   - 短整型：2 个字节。
-  - 整型：4 个字节，
-  - 长整型：32 位平台上位 4 个字节。
+  - 整型：4 个字节。
+  - 长整型：32 位平台与 64 位 Windows 下为 4 个字节，64 位 Linux / macOS 下为 8 个字节。
 
 实型（浮点型）：
 
-- 实型常量：实型常量也称为实数或者浮点数，不以 f 结尾的常量是 `double` 类型，以 f 结尾的常量（如 `3.14f`）是 `float` 类型。
-  - 十进制形式：由数字和小数点组成：`0.0`、`0.12`、`5.0`.
-  - 指数形式：`123e3` 代表 ${123}\times {10}^3$，`123e-3`代表 ${123}\times {10}^{-3}$. 
+- 实型常量：实型常量也称为实数或者浮点数，不以 `f` 结尾的常量是 `double` 类型，以 `f` 结尾的常量（如 `3.14f`）是 `float` 类型。
+  - 十进制形式：由数字和小数点组成：`0.0`、`0.12`、`5.0`。
+  - 指数形式：`123e3` 代表 $123 \times 10^3$，`123e-3` 代表 $123 \times 10^{-3}$。
 - 实型变量：
-  - f`loat` 型：占 4 字节，7 位有效数字，指数 -37 到 38.
-  - double 型：占 8 字节，16 位有效数字，指数 -307 到 308.
+  - `float` 型：占 4 字节，约 6–7 位有效数字，指数范围约 -37 到 38。
+  - `double` 型：占 8 字节，约 15–16 位有效数字，指数范围约 -307 到 308。
 
 字符数据：
 
 - 字符常量：
-  - 直接常量：用单引号括起，如：`'a'`、`'b'`、`'0'`等。
-  - 转义字符：以反斜杠 `\` 开头，后跟一个或几个字符、如 `'\n'`、`\t` 等，分别代表换行、制表符。
-
-- 字符变量：用 char 定义，每个字符变量被分配一个字节的内存空间字符值以 ASCII 码的形式存放在变量的内存单元中。
+  - 直接常量：用单引号括起，如 `'a'`、`'b'`、`'0'` 等。
+  - 转义字符：以反斜杠 `\` 开头，后跟一个或几个字符，如 `'\n'`、`'\t'` 等，分别代表换行、制表符。
+- 字符变量：用 `char` 定义，每个字符变量被分配 1 个字节的内存空间，字符值以 ASCII 码的形式存放在变量的内存单元中。
 
 字符串常量：
 
-是由双引号括起来的字符序列，如：`"CHINA"`、`"哈哈哈"`、`"C program"`，`"$12.5"` 等都是合法的字符串常量。
+是由双引号括起来的字符序列，如 `"CHINA"`、`"哈哈哈"`、`"C program"`、`"$12.5"` 等都是合法的字符串常量（常用字符串操作函数见 @ref(c-string-functions::sec-texel-post, text="字符串处理函数")）。
 
-> 字符串常量与字符常量的不同：`'a'` 为字符常量，`"a"` 为字符串常量，每个字符串的结尾，编译器会为其自动添加一个结束标志位 `\0`，即字符串 `"a"` 包含两个字符：`a` 和 '\0'.
+> 字符串常量与字符常量的不同：`'a'` 为字符常量，`"a"` 为字符串常量。每个字符串的结尾，编译器会为其自动添加一个结束标志位 `'\0'`，即字符串 `"a"` 包含两个字符：`'a'` 和 `'\0'`。
 
 ### 格式化输出字符串
 
@@ -288,6 +285,7 @@ int main(int argc, char *argv[]) {
 |  `%d`  |      十进制有符号整数      |
 | `%ld`  | 十进制 `long` 型有符号整数 |
 |  `%u`  |      十进制无符号整数      |
+| `%zu`  |    `size_t` 无符号整数（如 `sizeof` 返回值） |
 |  `%o`  |     以八进制表示的整数     |
 |  `%x`  |    以十六进制表示的整数    |
 |  `%f`  |      `float` 型浮点数      |
@@ -532,9 +530,11 @@ int main(int argc, char *argv[]) {
 
 ### 位运算符
 
+更多位运算技巧与实战应用可参阅 @ref(bit-manipulation::sec-texel-post, text="位运算")。
+
 `&`：任何值与 0 得 0，与 1 保持不变
 
-```
+```text
 0101 1011
 1011 0100
 0001 0000
@@ -542,7 +542,7 @@ int main(int argc, char *argv[]) {
 
 `|`：任何值或 1 得 1，或 0 保持不变
 
-```
+```text
 0101 0011
 1011 0100
 1111 0111
@@ -550,35 +550,32 @@ int main(int argc, char *argv[]) {
 
 `~`：1 变 0，0 变 1
 
-```
+```text
 0101 1101
 1010 0010
 ```
 
 `^`：相异得 1，相同得 0
 
-```
+```text
 1001 1100
 0101 1010
 1100 0110
 ```
 
-`>>`：右移
+`<<`：左移 —— 高位溢出，低位补 0（注意：对有符号数左移导致溢出属于未定义行为）
 
-高位溢出，低位补 0
+`>>`：右移 —— 低位溢出，高位按逻辑右移或算术右移补位：
 
-`<<`：左移
+> 注意：右移分**逻辑右移**与**算术右移**。
 
-> 注意右移分：逻辑右移、算数右移。
+- 逻辑右移：高位补 0，低位溢出（无符号数右移恒为逻辑右移）。
+- 算术右移：高位补符号位，低位溢出。
 
-逻辑右移：高位补 0，低位溢出。
-
-算数右移：高位补符号位，低位溢出。
-
-在一个编译系统中到底是逻辑右移动，还是算数右移，取决于编译器。
+对于有符号负数的右移，C 标准规定其为实现定义行为（绝大多数现代编译器采用算术右移）。
 
 ```c
-// 判断右移是逻辑右移还是算数右移
+// 判断有符号负数右移是逻辑右移还是算术右移
 #include <stdio.h>
 
 int main(int argc, char *argv[]) {
@@ -587,14 +584,14 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
-// 如果结果还是‐1 证明是算数右移
+// 如果结果还是 -1，证明是算术右移
 ```
 
 输出结果：
 
 ![](assets/img-013.png)
 
-### 条件运算符号
+### 条件运算符
 
 语法：
 
@@ -602,9 +599,9 @@ int main(int argc, char *argv[]) {
 (表达式 A) ? (表达式 B) : (表达式 C)
 ```
 
-相对于：
+相当于：
 
-```	c
+```c
 if (A) {
     B;
 } else {
@@ -638,7 +635,7 @@ int main(int argc, char *argv[]) {
 语法：
 
 ```c
-(表达 A, 表达式 B, 表达式 C, ...)
+(表达式 A, 表达式 B, 表达式 C, ...)
 ```
 
 例如：
@@ -699,7 +696,7 @@ int main(int argc, char *argv[]) {
 
 ### 选择控制语句
 
-#### if 语句
+#### `if` 语句
 
 ```c
 #include <stdio.h>
@@ -715,14 +712,14 @@ int main(int argc, char *argv[]) {
     } else {
         printf("%d < 50\n", n);
     }
-    
+
     return 0;
 }
 ```
 
 ![](assets/img-017.png)
 
-#### switch 语句
+#### `switch` 语句
 
 ```c
 #include <stdio.h>
@@ -749,27 +746,26 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
-
 ```
 
 输出结果：
 
 ![](assets/img-018.png)
 
-运行顺序：将常量表达式的值语句 switch 后面的表达式的值对比，如果表达式的值刚好等于 case 后面的某一个值，就会立即去执行 case 后的语句，如果都不是，则会执行 default 后面的语句。
+运行顺序：将常量表达式的值与 `switch` 后面的表达式的值对比，如果表达式的值刚好等于 `case` 后面的某一个值，就会立即去执行 `case` 后的语句，如果都不是，则会执行 `default` 后面的语句。
 
 注意事项：
 
-1. switch 后面的表达式不能是浮点型，只能是整形的。
-2. 如果 case 后面的常量表达式与 switch 的表达式的值都不同，则执行 default 后面的语句。
-3. 每一个 case 执行结束后理论上必须跟一个 break，作用就是跳出整个 switch.
-4. case 后面如果语句很多，不需要加大括号。
+1. `switch` 后面的表达式不能是浮点型，只能是整型（含字符型、枚举型）。
+2. 如果 `case` 后面的常量表达式与 `switch` 的表达式的值都不同，则执行 `default` 后面的语句。
+3. 每一个 `case` 执行结束后通常应跟一个 `break`，作用是跳出整个 `switch`（避免穿透到下一个 `case`）。
+4. `case` 后面如果语句很多，不需要加大括号（但若要在 `case` 内声明变量，则需用 `{}` 构成独立作用域）。
 
 ### 循环控制语句
 
-#### for 循环
+#### `for` 循环
 
-使用 for 循环求 1 到 100 的累加和：
+使用 `for` 循环求 1 到 100 的累加和：
 
 ```c
 #include <stdio.h>
@@ -792,7 +788,7 @@ int main(int argc, char *argv[]) {
 
 ![](assets/img-019.png)
 
-#### while 循环
+#### `while` 循环
 
 ```c
 #include <stdio.h>
@@ -815,7 +811,7 @@ int main(int argc, char *argv[]) {
 
 ![](assets/img-020.png)
 
-#### do while 循环
+#### `do while` 循环
 
 ```c
 #include <stdio.h>
@@ -837,11 +833,11 @@ int main(int argc, char *argv[]) {
 
 ![](assets/img-021.png)
 
-> do while 至少执行一次循环体。
+> `do while` 至少执行一次循环体。
 
-#### goto
+#### `goto`
 
-goto 主要用于在一个函数里面实现代码的跳转。
+`goto` 主要用于在一个函数里面实现代码的跳转。
 
 ```c
 #include <stdio.h>
@@ -862,7 +858,7 @@ NEXT:
 
 ![](assets/img-022.png)
 
-使用 goto 实现求 1 到 100 的累加和：
+使用 `goto` 实现求 1 到 100 的累加和：
 
 ```c
 #include <stdio.h>
@@ -871,19 +867,24 @@ int main(int argc, char *argv[]) {
     int i = 1;
     int sum = 0;
 
-JOOP:
+LOOP:
     sum += i;
     i++;
     if (i <= 100) {
-        goto JOOP;
+        goto LOOP;
     }
 
     printf("1 + 2 + 3 + ... + 100 = %d\n", sum);
     return 0;
 }
-
 ```
 
 ![](assets/img-023.png)
 
-> 迪杰斯特拉提出了 goto 有害论，所以我们要少用 goto 语句。
+> 迪杰斯特拉提出了 `goto` 有害论，所以我们要少用 `goto` 语句（常见合理用途是在多层嵌套中统一跳转到函数末尾做资源清理）。
+
+## 延伸阅读
+
+- 下一篇：@ref(c-arrays::sec-texel-post, text="数组")
+- 位运算专题进阶：@ref(bit-manipulation::sec-texel-post, text="位运算")
+- 函数、内存分区与编译预处理：@ref(c-functions::sec-texel-post, text="函数")、@ref(c-preprocessing::sec-texel-post, text="预处理")

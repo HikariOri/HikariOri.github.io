@@ -6,152 +6,158 @@ tags: ["矩阵分析", "数学"]
 
 # 矩阵分析笔记
 
-## 基础
+> 本笔记整理自《The Matrix Cookbook》常用恒等式速查。更系统的证明与推导可参阅 @ref(mathematics::part-ma, text="数学笔记：矩阵分析")、@ref(mathematics::sec-ma-matrix-calculus, text="矩阵微分与梯度") 以及基础篇 @ref(ch-notes-la-matrix, text="线性代数与矩阵分析基础")。
+
+## 基础 {#sec-notes-ma-basics}
+
+基本转置、共轭转置与求逆性质（参见 @ref(mathematics::sec-la-matrix-ops, text="矩阵运算与克罗内克积")）：
 
 $$
 \begin{aligned}
-\left( \mathrm{A}\mathrm{B} \right)^{-1}&=\mathrm{B}^{-1}\mathrm{A}^{-1} \\
-\left( \mathrm{A}\mathrm{B}\mathrm{C}\dots \right)^{-1}&=\dots \mathrm{C}^{-1}\mathrm{B}^{-1}\mathrm{A}^{-1} \\
-\left( A^{\mathrm{T}} \right)^{-1}&=\left( A^{-1} \right)^{\mathrm{T}} \\
-\left( \mathrm{A}+\mathrm{B} \right)^{\mathrm{T}}&=\mathrm{A}^{\mathrm{T}}+\mathrm{B}^{\mathrm{T}}\\
-\left( \mathrm{A}\mathrm{B} \right)^{\mathrm{T}}&=\mathrm{B}^{\mathrm{T}}\mathrm{A}^{\mathrm{T}}\\
-\left( \mathrm{A}\mathrm{B}\mathrm{C}\dots \right)^{\mathrm{T}}&=\dots \mathrm{C}^{\mathrm{T}}\mathrm{B}^{\mathrm{T}}\mathrm{A}^{\mathrm{T}}\\
-\left( A^{\mathrm{H}} \right)^{-1}&=\left( \mathrm{A}^{-1} \right)^{\mathrm{H}}\\
-\left( \mathrm{A}+\mathrm{B} \right)^{\mathrm{H}}&=\mathrm{A}^{\mathrm{H}}+\mathrm{B}^{\mathrm{H}}\\
-\left( \mathrm{A}\mathrm{B} \right)^{\mathrm{H}}&=\mathrm{B}^{\mathrm{H}}\mathrm{A}^{\mathrm{H}} \\
-\left( \mathrm{A}\mathrm{B}\mathrm{C}\dots \right)^{\mathrm{H}}&=\dots \mathrm{C}^{\mathrm{H}}\mathrm{B}^{\mathrm{H}}\mathrm{A}^{\mathrm{H}} 
+\left(\mathbf{A}\mathbf{B}\right)^{-1} &= \mathbf{B}^{-1}\mathbf{A}^{-1} \\
+\left(\mathbf{A}\mathbf{B}\mathbf{C}\cdots\right)^{-1} &= \cdots\mathbf{C}^{-1}\mathbf{B}^{-1}\mathbf{A}^{-1} \\
+\left(\mathbf{A}^{\mathrm{T}}\right)^{-1} &= \left(\mathbf{A}^{-1}\right)^{\mathrm{T}} \\
+\left(\mathbf{A} + \mathbf{B}\right)^{\mathrm{T}} &= \mathbf{A}^{\mathrm{T}} + \mathbf{B}^{\mathrm{T}} \\
+\left(\mathbf{A}\mathbf{B}\right)^{\mathrm{T}} &= \mathbf{B}^{\mathrm{T}}\mathbf{A}^{\mathrm{T}} \\
+\left(\mathbf{A}\mathbf{B}\mathbf{C}\cdots\right)^{\mathrm{T}} &= \cdots\mathbf{C}^{\mathrm{T}}\mathbf{B}^{\mathrm{T}}\mathbf{A}^{\mathrm{T}} \\
+\left(\mathbf{A}^{\mathrm{H}}\right)^{-1} &= \left(\mathbf{A}^{-1}\right)^{\mathrm{H}} \\
+\left(\mathbf{A} + \mathbf{B}\right)^{\mathrm{H}} &= \mathbf{A}^{\mathrm{H}} + \mathbf{B}^{\mathrm{H}} \\
+\left(\mathbf{A}\mathbf{B}\right)^{\mathrm{H}} &= \mathbf{B}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}} \\
+\left(\mathbf{A}\mathbf{B}\mathbf{C}\cdots\right)^{\mathrm{H}} &= \cdots\mathbf{C}^{\mathrm{H}}\mathbf{B}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}
 \end{aligned}
 $$
 
-### Trace
+### Trace {#sec-notes-ma-trace}
 
 $$
 \begin{aligned}
-\operatorname{trace}\left( \mathrm{A} \right)&=\sum_i A_{i i} \\
-\operatorname{trace}\left( \mathrm{A} \right)&=\sum_i \lambda_i,\;\;\;\; \lambda_i = \operatorname{eig}\left( \mathrm{A} \right)\\
-\operatorname{trace}\left( \mathrm{A} \right)&=\operatorname{trace}\left( \mathrm{A}^{\mathrm{T}} \right)\\
-\operatorname{trace}\left( \mathrm{A}\mathrm{B} \right)&=\operatorname{trace}\left(\mathrm{B}\mathrm{A}  \right)\\
-\operatorname{trace}\left( \mathrm{A}+\mathrm{B} \right)&=\operatorname{trace}\left( \mathrm{A} \right)+\operatorname{trace}\left( \mathrm{B} \right) \\
-\operatorname{trace}\left( \mathrm{A}\mathrm{B}\mathrm{C} \right)&=\operatorname{trace}\left( \mathrm{B}\mathrm{C}\mathrm{A} \right)=\operatorname{trace}\left( \mathrm{C}\mathrm{A}\mathrm{B} \right)\\
-\mathrm{a}^{\mathrm{T}}\mathrm{a}&=\operatorname{trace}\left( \mathrm{a}\mathrm{a}^{\mathrm{T}} \right)
+\tr\left(\mathbf{A}\right) &= \sum_i A_{ii} \\
+\tr\left(\mathbf{A}\right) &= \sum_i \lambda_i, \qquad \lambda_i \text{ 为 } \mathbf{A} \text{ 的特征值} \\
+\tr\left(\mathbf{A}\right) &= \tr\left(\mathbf{A}^{\mathrm{T}}\right) \\
+\tr\left(\mathbf{A}\mathbf{B}\right) &= \tr\left(\mathbf{B}\mathbf{A}\right) \\
+\tr\left(\mathbf{A} + \mathbf{B}\right) &= \tr\left(\mathbf{A}\right) + \tr\left(\mathbf{B}\right) \\
+\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right) &= \tr\left(\mathbf{B}\mathbf{C}\mathbf{A}\right) = \tr\left(\mathbf{C}\mathbf{A}\mathbf{B}\right) \\
+\mathbf{a}^{\mathrm{T}}\mathbf{a} &= \tr\left(\mathbf{a}\mathbf{a}^{\mathrm{T}}\right)
 \end{aligned}
 $$
 
-### Determinant
+### Determinant {#sec-notes-ma-det}
 
-Let $\mathrm{A}$ be an $n\times n$ matrix.
+设 $\mathbf{A}$ 为 $n \times n$ 方阵（行列式系统理论见 @ref(mathematics::sec-la-rank-det, text="秩、四大基本子空间与行列式")）：
 
 $$
 \begin{aligned}
-\det \left( \mathrm{A} \right)&=\prod_{i} \lambda_i,\;\;\;\;\lambda_i=\operatorname{eig}\left( \mathrm{A} \right)  \\
-\det \left( c \mathrm{A} \right)&=c^n \det\left( \mathrm{A} \right),\;\;\;\; \text{if}\;\mathrm{A} \in \mathbb{R}^{n\times n}\\
-\det\left( \mathrm{A}^{\mathrm{T}} \right)&=\det\left( \mathrm{A} \right)\\
-\det\left( \mathrm{A}\mathrm{B} \right)&=\det\left( \mathrm{A} \right)\det\left( \mathrm{B} \right)\\
-\det\left( \mathrm{A}^{-1} \right)&=\frac{1}{\det\left(  \mathrm{A} \right)}\\
-\det\left( \mathrm{A}^n \right)&=\det\left( \mathrm{A} \right)^n\\
-\det\left( \mathrm{I}+\mathrm{u}\mathrm{v}^{\mathrm{T}} \right)&=1+\mathrm{u}^{\mathrm{T}}\mathrm{v}
+\det\left(\mathbf{A}\right) &= \prod_{i} \lambda_i, \qquad \lambda_i \text{ 为 } \mathbf{A} \text{ 的特征值} \\
+\det\left(c\mathbf{A}\right) &= c^n \det\left(\mathbf{A}\right), \qquad \mathbf{A} \in \mathbb{R}^{n \times n} \\
+\det\left(\mathbf{A}^{\mathrm{T}}\right) &= \det\left(\mathbf{A}\right) \\
+\det\left(\mathbf{A}\mathbf{B}\right) &= \det\left(\mathbf{A}\right)\det\left(\mathbf{B}\right) \\
+\det\left(\mathbf{A}^{-1}\right) &= \frac{1}{\det\left(\mathbf{A}\right)} \\
+\det\left(\mathbf{A}^k\right) &= \left[\det\left(\mathbf{A}\right)\right]^k \\
+\det\left(\mathbf{I} + \mathbf{u}\mathbf{v}^{\mathrm{T}}\right) &= 1 + \mathbf{u}^{\mathrm{T}}\mathbf{v}
 \end{aligned}
-$$
+$$ {#eq-notes-ma-det-props}
 
-For $n=2$:
-
-$$
-\det\left( \mathrm{I}+\mathrm{A} \right)=1+\det\left( \mathrm{A} \right)+\operatorname{trace}\left( \mathrm{A} \right)
-$$
-
-For $n=3$:
+对于 $n = 2$：
 
 $$
-\det\left( \mathrm{I}+\mathrm{A} \right)=1+\det\left( \mathrm{A} \right)+\operatorname{trace}\left( \mathrm{A} \right)+\frac{1}{2}\operatorname{trace}\left( \mathrm{A} \right)^2-\frac{1}{2}\operatorname{trace}\left( \mathrm{A}^2 \right)
+\det\left(\mathbf{I} + \mathbf{A}\right) = 1 + \det\left(\mathbf{A}\right) + \tr\left(\mathbf{A}\right)
 $$
 
-for $n=4$:
+对于 $n = 3$：
+
+$$
+\det\left(\mathbf{I} + \mathbf{A}\right) = 1 + \det\left(\mathbf{A}\right) + \tr\left(\mathbf{A}\right) + \frac{1}{2}\left[\tr\left(\mathbf{A}\right)\right]^2 - \frac{1}{2}\tr\left(\mathbf{A}^2\right)
+$$
+
+对于 $n = 4$：
 
 $$
 \begin{aligned}
-\det\left( \mathrm{I}+\mathrm{A} \right)=1&+\det\left( \mathrm{A} \right)+\operatorname{trace}\left( \mathrm{A} \right)+\frac{1}{2} \\ 
-&+\operatorname{trace}\left( \mathrm{A} \right)^2-\frac{1}{2}\operatorname{trace}\left( \mathrm{A}^2 \right)\\
-&+\frac{1}{6}\operatorname{trace}\left( \mathrm{A} \right)^3-\frac{1}{2}\operatorname{trace}\left( \mathrm{A} \right)\operatorname{trace}\left( \mathrm{A}^2 \right)+\frac{1}{3}\operatorname{trace}\left( \mathrm{A}^3 \right) \\
+\det\left(\mathbf{I} + \mathbf{A}\right) &= 1 + \det\left(\mathbf{A}\right) + \tr\left(\mathbf{A}\right) \\
+&\quad + \frac{1}{2}\left[\tr\left(\mathbf{A}\right)\right]^2 - \frac{1}{2}\tr\left(\mathbf{A}^2\right) \\
+&\quad + \frac{1}{6}\left[\tr\left(\mathbf{A}\right)\right]^3 - \frac{1}{2}\tr\left(\mathbf{A}\right)\tr\left(\mathbf{A}^2\right) + \frac{1}{3}\tr\left(\mathbf{A}^3\right)
 \end{aligned}
 $$
 
-For smalll $\varepsilon$, the following approximation holds
+对于充分小的 $\varepsilon$，有二阶展开近似（$O\left(\varepsilon^3\right)$ 项略去）：
 
 $$
-\det\left( \mathrm{I}+\varepsilon \mathrm{A} \right)\cong 1+\det\left( \mathrm{A} \right)+\varepsilon \operatorname{trace}\left( \mathrm{A} \right)+\frac{1}{2}\varepsilon^2 \operatorname{trace}\left( \mathrm{A} \right)^2-\frac{1}{2}\varepsilon^2\operatorname{trace}\left( \mathrm{A}^2 \right)
+\det\left(\mathbf{I} + \varepsilon \mathbf{A}\right) \approx 1 + \varepsilon \tr\left(\mathbf{A}\right) + \frac{1}{2}\varepsilon^2 \left[\tr\left(\mathbf{A}\right)\right]^2 - \frac{1}{2}\varepsilon^2 \tr\left(\mathbf{A}^2\right)
 $$
 
-### $2\times 2$ 的特例
+### $2 \times 2$ 的特例 {#sec-notes-ma-2x2}
 
-Consider the matrix $\mathrm{A}$
+考虑 $2 \times 2$ 矩阵 $\mathbf{A}$：
 
 $$
-\mathrm{A}=\begin{bmatrix}
-A_{1 1} & A_{12} \\
-A_{21} & A_{22} 
+\mathbf{A} = \begin{bmatrix}
+A_{11} & A_{12} \\
+A_{21} & A_{22}
 \end{bmatrix}
 $$
 
-Determinant and trace
+行列式与迹：
 
 $$
 \begin{aligned}
-\det\left( \mathrm{A} \right)&=A_{11}A_{22}-A_{12}A_{21}\\
-\operatorname{trace}\left( \mathrm{A} \right)&=A_{11}+A_{22}
+\det\left(\mathbf{A}\right) &= A_{11}A_{22} - A_{12}A_{21} \\
+\tr\left(\mathbf{A}\right) &= A_{11} + A_{22}
 \end{aligned}
 $$
 
-Eigenvalues:
+特征值（参见 @ref(mathematics::sec-la-eigenvalues, text="特征值、特征向量与谱定理")）：
 
 $$
 \begin{aligned}
-\lambda^2-\lambda \cdot \operatorname{trace}\left( \mathrm{A} \right)&+\det\left( \mathrm{A} \right)=0 \\
-\lambda_1=\frac{\operatorname{trace}\left( \mathrm{A} \right)+\sqrt{\operatorname{trace}\left( \mathrm{A} \right)^2-4\det\left( \mathrm{A} \right)}}{2}&\;\;\;\;\lambda_2=\frac{\operatorname{trace}\left( \mathrm{A} \right)-\sqrt{\operatorname{trace}\left( \mathrm{A} \right)^2-4\det\left( \mathrm{A} \right)}}{2}\\
-\lambda_1+\lambda_2=\operatorname{trace}\left( \mathrm{A} \right)&\;\;\;\;\lambda_1\lambda_2=\det\left( \mathrm{A} \right)
+\lambda^2 - \lambda\,\tr\left(\mathbf{A}\right) + \det\left(\mathbf{A}\right) &= 0 \\
+\lambda_{1,2} &= \frac{\tr\left(\mathbf{A}\right) \pm \sqrt{\left[\tr\left(\mathbf{A}\right)\right]^2 - 4\det\left(\mathbf{A}\right)}}{2} \\
+\lambda_1 + \lambda_2 = \tr\left(\mathbf{A}\right), &\qquad \lambda_1 \lambda_2 = \det\left(\mathbf{A}\right)
 \end{aligned}
 $$
 
-Inverse
+逆矩阵（当 $\det\left(\mathbf{A}\right) \neq 0$ 时）：
 
 $$
-\mathrm{A}^{-1}=\frac{1}{\det\left( \mathrm{A} \right)}\begin{bmatrix}
-A_{22} &-A_{12}  \\
--A_{21} & A_{11} 
+\mathbf{A}^{-1} = \frac{1}{\det\left(\mathbf{A}\right)}\begin{bmatrix}
+A_{22} & -A_{12} \\
+-A_{21} & A_{11}
 \end{bmatrix}
 $$
 
-## Derivatives
+## Derivatives {#sec-notes-ma-derivatives}
 
-This section is covering differentiation of a number of expressions with respect to a mateix $\mathrm{X}$. Note that it is always assumed that $\mathrm{X}$ has *no special structure*, i.e. that the elements of $\mathrm{X}$ are independent (e.g. not symmetric, Toeplitz, positive definite). The basic assumptions can be written in a formula as
-
-$$
-\frac{\partial X_{kl}}{\partial X_{ij}}=\delta_{ik}\delta_{lj}
-$$
-
-this is for e.g vectir forms,
+本节讨论关于矩阵 $\mathbf{X}$ 求导的基本规则（完整矩阵微积分体系见 @ref(mathematics::sec-la-mat-calc, text="向量与矩阵微积分") 与 @ref(mathematics::sec-ma-matrix-calculus, text="矩阵微分与 Fréchet 导数")）。除非另有说明，均假设 $\mathbf{X}$ 无特殊结构约束，即其各元素相互独立（非对称、非 Toeplitz、非正定等），基本假设写作：
 
 $$
-\left[ \frac{\partial \mathrm{x}}{\partial y} \right]_i=\frac{\partial x_i}{\partial y} \;\;\;\;\left[\frac{\partial x}{\partial \mathrm{y}}  \right]_i=\frac{\partial x}{\partial y_i}\;\;\;\;\left[ \frac{\partial \mathrm{x}}{\partial \mathrm{y}} \right]_{ij}=\frac{\partial x_i}{\partial y_j}
+\frac{\partial X_{kl}}{\partial X_{ij}} = \delta_{ik}\delta_{lj}
+$$
+
+对于向量求导（分子布局），分量形式为
+
+$$
+\left[\frac{\partial \mathbf{x}}{\partial y}\right]_i = \frac{\partial x_i}{\partial y}, \qquad
+\left[\frac{\partial x}{\partial \mathbf{y}}\right]_i = \frac{\partial x}{\partial y_i}, \qquad
+\left[\frac{\partial \mathbf{x}}{\partial \mathbf{y}}\right]_{ij} = \frac{\partial x_i}{\partial y_j}
 $$
 
 > [!NOTE]
 >
-> 上述公式说明，向量对标量求导和标量对向量求导，逐项求，结果是一个新向量。向量对向量求导，分别从从两个向量中选取两个元素进行求导，然后将求导的结果拼成矩阵即可。
+> 上述公式说明：向量对标量求导和标量对向量求导均逐分量求导，结果是一个新向量；向量对向量求导则分别从两个向量中选取元素逐对求偏导，再将结果排成雅可比矩阵。布局约定详见 @ref(ch-notes-la-matrix, text="线性代数与矩阵分析基础")。
 
-The following rules are general and very useful when deriving the differential of an expression:
+推导矩阵微分时常用的基本线性法则（《The Matrix Cookbook》中微分记作 $\partial$，与常规全微分 $\mathrm{d}$ 同义）：
 
 $$
 \begin{aligned}
-\partial \mathrm{A}&=0 \;\;\;\;\left( \mathrm{A}\; \text{is a constant} \right) \\
-\partial\left( \alpha \mathrm{X} \right)&=\alpha\partial \mathrm{X} \\
-\partial\left( \mathrm{X}+\mathrm{Y} \right)&=\partial \mathrm{X}+\partial \mathrm{Y}\\
+\mathrm{d}\mathbf{A} &= \mathbf{0} \qquad \left(\mathbf{A} \text{ 为常矩阵}\right) \\
+\mathrm{d}\left(\alpha \mathbf{X}\right) &= \alpha\,\mathrm{d}\mathbf{X} \\
+\mathrm{d}\left(\mathbf{X} + \mathbf{Y}\right) &= \mathrm{d}\mathbf{X} + \mathrm{d}\mathbf{Y}
 \end{aligned}
 $$
 
-## 特殊矩阵
+## 特殊矩阵 {#sec-notes-ma-special}
 
-### Hermitian 矩阵
+### Hermitian 矩阵 {#sec-notes-ma-hermitian}
 
-对于方阵 $\boldsymbol{A} \in \mathbb{C}^{n\times n}$，若 $\boldsymbol{A}=\boldsymbol{A}^{\operatorname{H}}$，即其元素满足 $a_{ij}=a_{ji}^{*}$. 也就是说 Hermitian 是共轭对称矩阵。
+对于复方阵 $\mathbf{A} \in \mathbb{C}^{n \times n}$，若 $\mathbf{A} = \mathbf{A}^{\mathrm{H}}$，即其元素满足 $a_{ij} = \overline{a_{ji}}$，则称 $\mathbf{A}$ 为 **Hermitian 矩阵**（共轭对称矩阵 / 埃尔米特矩阵，详见 @ref(mathematics::sec-ma-algebra-special, text="矩阵代数与特殊矩阵类")）。
 
-显然，如果矩阵式实矩阵，Hermitian 矩阵与对称矩阵等价.
+显然，如果矩阵是实矩阵，Hermitian 矩阵与实对称矩阵等价。

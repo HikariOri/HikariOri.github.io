@@ -81,7 +81,7 @@ $$
 I \approx Y \sigma \sqrt{\frac{Q}{V}},
 $$ {#eq-fin-sqrt-impact}
 
-其中 $Y$ 为量纲一校准常数，$\sigma$ 为对应时间尺度的波动率，$Q$ 为下单量，$V$ 为同期市场总成交量。由于冲击关于 $Q$ 呈凹增长，机构执行通常采用 TWAP、VWAP、成交量参与率（POV）或阿尔姆格伦–克里斯（Almgren–Chriss）最优执行模型，在临时/永久冲击成本与未执行库存的波动风险之间取得最优平衡。
+其中 $Y$ 为量纲一校准常数，$\sigma$ 为对应时间尺度的波动率，$Q$ 为下单量，$V$ 为同期市场总成交量。由于冲击关于 $Q$ 呈凹增长，机构执行通常采用 TWAP、VWAP（@ref(eq-fin-vwap)）、成交量参与率（POV）或阿尔姆格伦–克里斯（Almgren–Chriss）最优执行模型（离散化二次冲击解见 @ref(eq-fin-opt-exec)），在临时/永久冲击成本与未执行库存的波动风险之间取得最优平衡。
 
 ## 盈亏平衡价格、仓位管理与交易期望 {#sec-fin-sizing-expectancy}
 
@@ -98,11 +98,11 @@ $$
 Q = \frac{\mathrm{AccountEquity} \times f}{\left\lvert P_{\mathrm{entry}} - P_{\mathrm{stop}} \right\rvert}.
 $$ {#eq-fin-position-size}
 
-衡量交易系统长期统计优势的核心指标是单笔交易期望（Expectancy）与利润因子（Profit Factor）。设胜率为 $p$，平均盈利 $W > 0$，平均亏损绝对值 $L > 0$，盈亏比 $b \coloneqq W/L$，单笔均摊成本 $C$，则
+衡量交易系统长期统计优势的核心指标是单笔交易数学期望（@ref(def-prob-expectation)）与利润因子（Profit Factor）。设胜率为 $p$，平均盈利 $W > 0$，平均亏损绝对值 $L > 0$，盈亏比 $b \coloneqq W/L$，单笔均摊成本 $C$，则
 
 $$
 \mathbb{E}[\mathrm{PnL}_{\mathrm{net}}] = pW - (1 - p)L - C, \qquad
   \mathrm{ProfitFactor} = \frac{\mathrm{GrossProfit}}{\left\lvert \mathrm{GrossLoss} \right\rvert}.
 $$ {#eq-fin-expectancy}
 
-忽略费用时，正期望要求胜率超过盈亏平衡阈值 $p_{\mathrm{BE}} = \frac{1}{1 + b}$。高胜率并非盈利的必要条件：只要盈亏比足够大，低于 $50\%$ 胜率的趋势策略依然可以产生显著正期望。
+由大数定律（@ref(thm-prob-lln)）知，大量独立重复交易的平均盈亏收敛于单笔期望 @ref(eq-fin-expectancy)。忽略费用时，正期望要求胜率超过盈亏平衡阈值 $p_{\mathrm{BE}} = \frac{1}{1 + b}$。高胜率并非盈利的必要条件：只要盈亏比足够大，低于 $50\%$ 胜率的趋势策略依然可以产生显著正期望。

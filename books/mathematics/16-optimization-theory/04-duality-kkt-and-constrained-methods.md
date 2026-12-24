@@ -5,7 +5,7 @@ title: "拉格朗日对偶、KKT 条件与约束优化"
 
 # 拉格朗日对偶、KKT 条件与约束优化
 
-当优化问题带有等式或不等式约束时，无约束一阶驻点条件 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 通常不再成立，因为最优解往往落在可行域的边界上。拉格朗日对偶理论与卡鲁什–库恩–塔克（Karush–Kuhn–Tucker, KKT）条件将约束以乘子形式吸收进目标函数，既给出了约束最优解的几何与代数刻画，又导出了极具威力的对偶下界与原始–对偶算法框架[@boyd-vandenberghe-convex; @nocedal-wright]。
+当优化问题带有等式或不等式约束时，无约束一阶驻点条件 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 通常不再成立，因为最优解往往落在可行域的边界上。拉格朗日对偶理论与卡鲁什–库恩–塔克（Karush–Kuhn–Tucker, KKT）条件（初等微积分引入见 @ref(thm-calc-lagrange) 与 @ref(thm-calc-kkt)）将约束以乘子形式吸收进目标函数，既给出了约束最优解的几何与代数刻画，又导出了极具威力的对偶下界与原始–对偶算法框架[@boyd-vandenberghe-convex; @nocedal-wright]。
 
 ## 拉格朗日乘数法与对偶理论 {#sec-opt-lagrange-duality}
 

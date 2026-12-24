@@ -2,7 +2,7 @@
 title: "颜色与感知"
 date: 2023-07-16
 author: "Lemon"
-categories: "GAMES 101"
+categories: "GAMES101"
 tags: ["计算机图形学", "颜色", "感知"]
 series: "GAMES101"
 seriesOrder: 8
@@ -11,9 +11,12 @@ description: "介绍人眼是如何看到颜色的，以及色彩空间"
 
 # 颜色与感知
 
+> [!NOTE]
+> 本文梳理颜色的物理与生理基础、同色异谱现象以及常见色彩空间（RGB / CIE XYZ / HSV / CIELAB / CMYK）。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；图像后处理中的色彩调整原理见 @ref(notes::ch-notes-bcs, text="亮度、对比度与饱和度")；前后篇分别为 @ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观") 与 @ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级渲染话题")。
+
 ## Physical Basis of Color
 
-牛顿通过实验认识到，白光是由多种颜色的光线混合起来得到的。而我们在生活中可以看到的光在波长约 400 nm–700 nm 之间。
+牛顿通过实验认识到，白光是由多种颜色的光线混合起来得到的。而我们在生活中可以看到的可见光波长约在 400 nm–700 nm 之间。
 
 ![](assets/img-001.png)
 
@@ -34,7 +37,7 @@ SPD 具有叠加性：
 人的眼睛通过视网膜感受光线，在视网膜上存在着两种细胞：
 
 - 杆细胞（Rods）感受光线的明暗（也就是灰度值）；
-- 锥细胞（Cones）感受颜色。锥细胞分为三种类型，对不同的波长的光线的响应不同。
+- 锥细胞（Cones）感受颜色。锥细胞分为三种类型，对不同波长的光线的响应不同。
 
 ![](assets/img-005.png)
 
@@ -42,22 +45,23 @@ SPD 具有叠加性：
 
 ## Tristimulus Theory of Color
 
-锥细胞可以分为 S、M、L 三种，分别对短波，中波以及长波有更强的响应。
+锥细胞可以分为 S、M、L 三种，分别对短波、中波以及长波有更强的响应。
 
 ![](assets/img-006.png)
 
-对于这三条谱功率密度曲线，我们记为 $r_S\left(\lambda\right)$、$r_M\left(\lambda\right)$、$r_L\left(\lambda\right)$ 那么对应的细胞感受到的能量是：
+对于这三条谱响应曲线，我们记为 $r_S\left(\lambda\right)$、$r_M\left(\lambda\right)$、$r_L\left(\lambda\right)$，那么对应的细胞感受到的响应量是：
+
 $$
 \begin{aligned}
-S & =\int r_S(\lambda) s(\lambda) d \lambda \\
-M & =\int r_M(\lambda) s(\lambda) d \lambda \\
-L & =\int r_L(\lambda) s(\lambda) d \lambda
+S &= \int r_S\left(\lambda\right) s\left(\lambda\right) \, \mathrm{d}\lambda \\
+M &= \int r_M\left(\lambda\right) s\left(\lambda\right) \, \mathrm{d}\lambda \\
+L &= \int r_L\left(\lambda\right) s\left(\lambda\right) \, \mathrm{d}\lambda
 \end{aligned}
 $$
 
 ### The Human Visual System
 
-对于人眼来说，我们并不关注每一种波长的分布，我们只关心三个响应量 （S, M, L）。即使是不同的光谱，也有可能有相同的响应，这就是同色异谱现象。
+对于人眼来说，我们并不关注每一种波长的分布，我们只关心三个响应量 $\left(S, M, L\right)$。即使是不同的光谱，也有可能有相同的响应，这就是同色异谱现象。
 
 ![](assets/img-007.png)
 
@@ -71,66 +75,69 @@ $$
 
 常见的加色系统为 RGB 系统，在加色系统中，越多的颜色混合，得到的颜色越白。在 RGB 系统中我们只要得到 RGB 的谱密度 $s_R\left(\lambda\right)$、$s_G\left(\lambda\right)$、$s_B\left(\lambda\right)$，就可以通过 $s_R\left(\lambda\right) + s_G\left(\lambda\right) + s_B\left(\lambda\right)$ 得到对应的颜色。
 
-每一种波长的颜色通过人眼的方式进行匹配，当两种颜色看上去一致的时候，对应的 RGB 能量就是对应的结果。但是可能存在某些颜色，使用 RGB 不可以调整出来，这个时候通过在原来的颜色上加入某些颜色使得颜色看上去一致。这个时候对应的颜色分量能量我们视为负数。
+每一种波长的颜色通过人眼的方式进行匹配，当两种颜色看上去一致的时候，对应的 RGB 能量就是对应的结果。但是可能存在某些颜色，使用 RGB 不能直接调整出来，这个时候通过在原来的颜色上加入某些原色使得两侧颜色看上去一致，此时对应的颜色分量能量视为负数。
 
 #### CIE RGB 匹配方程
 
-CIE RGB 使用红色（波长 700 nm），绿色（波长 546.1 nm）以及蓝色（波长 435.8 nm）三种颜色的光进行实验，最终得到如下的结果：
+CIE RGB 使用红色（波长 700 nm）、绿色（波长 546.1 nm）以及蓝色（波长 435.8 nm）三种颜色的光进行实验，最终得到如下的结果：
 
 ![](assets/img-008.png)
 
 对应颜色的计算方式为：
+
 $$
 \begin{aligned}
-R_{\mathrm{CIE} \mathrm{RGB}} & =\int_\lambda s(\lambda) \bar{r}(\lambda) d \lambda \\
-G_{\mathrm{CIE} \mathrm{RGB}} & =\int_\lambda s(\lambda) \bar{g}(\lambda) d \lambda \\
-B_{\mathrm{CIE} \mathrm{RGB}} & =\int_\lambda s(\lambda) \bar{b}(\lambda) d \lambda
+R_{\mathrm{CIE\,RGB}} &= \int_{\lambda} s\left(\lambda\right) \bar{r}\left(\lambda\right) \, \mathrm{d}\lambda \\
+G_{\mathrm{CIE\,RGB}} &= \int_{\lambda} s\left(\lambda\right) \bar{g}\left(\lambda\right) \, \mathrm{d}\lambda \\
+B_{\mathrm{CIE\,RGB}} &= \int_{\lambda} s\left(\lambda\right) \bar{b}\left(\lambda\right) \, \mathrm{d}\lambda
 \end{aligned}
 $$
-目前还会广泛使用 sRGB（standardized RGB）色彩空间，通过一个标准的屏幕来调整其他的屏幕色彩。这种方式被广泛使用，但是其色域比较窄。
+
+目前还会广泛使用 sRGB（standard RGB）色彩空间，通过一个标准的屏幕来校准其他设备的显示色彩。这种方式被广泛使用，但是其色域比较窄。
 
 ## 色彩空间
 
 ### CIE XYZ 色彩空间
 
-XYZ 色彩匹配函数是人造的函数。其中 Y 的结果可以大致反应图片的亮度。这样的设计不仅所有颜色能量都是正值，同时可以表示出所有的颜色。
+XYZ 色彩匹配函数是人造的函数。其中 $Y$ 的结果可以大致反映图片的亮度。这样的设计不仅保证所有颜色能量都是非负值，同时可以表示出所有的可见颜色。
 
 ![](assets/img-009.png)
 
-我们令 $x+y+z=1$，通过归一化的方式，我们可以将 XYZ 三维空间变成一个二维的空间进行表示：
+我们令 $x + y + z = 1$，通过归一化的方式，我们可以将 XYZ 三维空间变成一个二维的色度图进行表示：
+
 $$
 \begin{aligned}
-x & =\frac{X}{X+Y+Z} \\
-y & =\frac{Y}{X+Y+Z} \\
-z & =\frac{Z}{X+Y+Z}
+x &= \frac{X}{X + Y + Z} \\
+y &= \frac{Y}{X + Y + Z} \\
+z &= \frac{Z}{X + Y + Z}
 \end{aligned}
 $$
 
 ![](assets/img-010.png)
 
-对于 XYZ 颜色的分布，我们可以得到以下结果：
+对于 CIE xy 色度图的分布，我们可以得到以下结论：
 
-- 分布图的边缘都是纯色；
+- 分布图的边缘都是纯色（单色光谱）；
 - 中间的颜色没有那么纯；
-- 白色是最不纯的颜色，位置在 $\left(\frac{1}{3},\frac{1}{3}\right)$ 处。
+- 白色是最不纯的颜色，位置在 $\left(\frac{1}{3}, \frac{1}{3}\right)$ 处。
 
-色域指的是一系列颜色集所能得到的颜色的集合。不同的颜色空间能够得到不同的色域。
+色域指的是一系列原色所能混合表示出的颜色集合。不同的颜色空间能够覆盖不同的色域。
 
 ## 感知颜色系统
 
 ### HSV 色彩空间
 
-HSV 色彩空间由**色调**（Hue），**饱和度**（Saturation）以及**亮度**（Lightness）三个部分组成。其中：
+HSV 色彩空间由**色调**（Hue）、**饱和度**（Saturation）以及**明度**（Value）三个部分组成。其中：
 
 - 色调表示颜色的种类；
 - 饱和度表示颜色的纯度（饱和度越低，颜色越白）；
-- 亮度表示颜色的亮度（亮度越低，颜色越黑）。
+- 明度表示颜色的明亮程度（明度越低，颜色越黑）。
 
 ![](assets/img-011.png)
 
-### CIELAB 空间（L\*a\*b）
+### CIELAB 空间（L\*a\*b\*）
 
-Lab 颜色空间也是根据人的感知建立的颜色空间。共包含了 3 个方向，L\* 方向指的是亮度，a\* 方向指的是红绿互补色对，b\* 方向是蓝黄互补色对。之所以会选择这样的互补色对是因为黑白色，红绿色以及黄蓝色是三对互补色。
+Lab 颜色空间也是根据人的感知建立的颜色空间。共包含了 3 个维度：$L^*$ 方向指的是亮度，$a^*$ 方向指的是红绿互补色对，$b^*$ 方向是黄蓝互补色对。之所以选择这样的互补色对，是因为黑白色、红绿色以及黄蓝色是视觉感知中的三对互补色。
 
 ![](assets/img-012.png)
 
@@ -138,6 +145,6 @@ Lab 颜色空间也是根据人的感知建立的颜色空间。共包含了 3 �
 
 #### CMYK 颜色空间
 
-CMYK 颜色空间是一种减色系统，当混合的颜色越多，得到的颜色越黑。CMYK 广泛应用于打印中。CMYK 包含 4 种基础色，分别是青色（Cyan），品红（Magenta），黄色（Yellow）和黑色（Key）。使用前三种颜色就可以得到黑色，但是基于成本原因，还是加入了 K 降低成本。
+CMYK 颜色空间是一种减色系统，当混合的油墨颜色越多，得到的颜色越黑。CMYK 广泛应用于印刷中。CMYK 包含 4 种基础色，分别是青色（Cyan）、品红（Magenta）、黄色（Yellow）和黑色（Key）。理论上使用前三种颜色就可以混合得到黑色，但基于成本与纯度原因，实际印刷中额外加入了 K（黑色）油墨。
 
 ![](assets/img-013.png)

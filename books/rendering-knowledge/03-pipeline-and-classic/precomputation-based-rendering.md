@@ -8,13 +8,13 @@ tags: ["survey"]
 
 ## 一句话总结
 
-Ravi Ramamoorthi 这篇综述把预计算渲染和 Precomputed Radiance Transfer（PRT）整理成一套统一视角：利用光传输对光照的线性性，把固定几何、材质或视角下昂贵的阴影、互反射和环境光响应离线算成传输函数或矩阵，再在运行时把动态光照投影到球谐、wavelet、PCA 等基底中，用点积或矩阵向量乘法快速重建画面。
+Ravi Ramamoorthi 这篇综述 [@ramamoorthi2009precomputation] 把预计算渲染和 Precomputed Radiance Transfer（PRT）[@sloan2002precomputed] 整理成一套统一视角：利用光传输对光照的线性性，把固定几何、材质或视角下昂贵的阴影、互反射和环境光响应离线算成传输函数或矩阵，再在运行时把动态光照投影到球谐、wavelet [@ng2003allfrequency]、PCA [@sloan2003clustered] 等基底中，用点积或矩阵向量乘法快速重建画面。
 
 ## 为什么阅读
 
-- 这篇文章把 @ref(ch-rk-pbr-overview, text="Physically Based Rendering")、渲染方程、环境光照、球谐光照和实时全局光照联系到同一个框架中。
-- PRT 是理解 light probe、irradiance volume、baked lighting、relighting 和实时 GI 近似的重要历史来源。
-- 它不是只讲某个算法，而是讲“哪些量可以固定、哪些量可以动态变化、预计算能换来什么、又会牺牲什么”。
+- 这篇文章把 @ref(ch-rk-pbr-overview, text="Physically Based Rendering")、渲染方程 [@kajiya1986rendering]、环境光照、球谐光照和实时全局光照联系到同一个框架中（高级光传输对照见 @ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输")）。
+- PRT 是理解 light probe、irradiance volume、baked lighting、relighting 和实时 GI 近似的重要历史来源，也与 @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") 中的预计算可见性与 SH 间接光照一脉相承。
+- 它不是只讲某个算法，而是讲「哪些量可以固定、哪些量可以动态变化、预计算能换来什么、又会牺牲什么」。
 - 对我理解现代实时渲染中的预积分、预过滤、缓存、压缩和动态更新边界很有帮助。
 
 ## 文章要解决的问题
@@ -63,7 +63,7 @@ Ravi Ramamoorthi 这篇综述把预计算渲染和 Precomputed Radiance Transfer
 ## 核心观点
 
 1. 预计算渲染的基础是光传输对入射光照的线性性：不同光源或光照基函数的响应可以先算出来，运行时再线性组合。
-2. PRT 的本质是把渲染问题拆成“离线求传输”和“在线组合光照”，用存储和固定假设换取实时高质量光照。
+2. PRT 的本质是把渲染问题拆成「离线求传输」和「在线组合光照」，用存储和固定假设换取实时高质量光照。
 3. 基底选择决定了能表示的频率范围：球谐适合低频漫反射，wavelet 适合稀疏和高频光照，PCA/CPCA 适合压缩相干的传输数据。
 4. PRT 最困难的地方不是单个公式，而是自由度组合爆炸；光照、视角、材质和几何越动态，预计算越难复用。
 5. PRT 虽然不能解决所有实时渲染问题，但它把很多离线效果第一次带入实时域，也推动了后来的球谐光照、光照缓存和预计算思想。
@@ -102,7 +102,7 @@ flowchart TD
 3. 对每个基函数离线计算图像、顶点或像素的响应。
 4. 运行时使用同一组系数把这些响应线性组合起来。
 5. 为了减少运行时和存储成本，引入球谐、wavelet、矩阵压缩、PCA 和 clustered PCA。
-6. 在此基础上逐步放宽“固定光照之外其他都固定”的假设，支持变化视角、BRDF 编辑、局部变形、刚体运动和体积/次表面效果。
+6. 在此基础上逐步放宽「固定光照之外其他都固定」的假设，支持变化视角、BRDF 编辑、局部变形、刚体运动和体积/次表面效果。
 
 ### 输出／结论
 
@@ -121,7 +121,7 @@ flowchart TD
 
 **我的理解：**
 
-这相当于把渲染器看成一个“光照输入 -> 图像输出”的线性系统。离线阶段对一组 basis light 分别渲染，运行时只要知道当前光照在这些 basis 上的系数，就可以把预渲染结果混合出来。
+这相当于把渲染器看成一个「光照输入 -> 图像输出」的线性系统。离线阶段对一组 basis light 分别渲染，运行时只要知道当前光照在这些 basis 上的系数，就可以把预渲染结果混合出来。
 
 这个思想和很多现代实时渲染做法很像：不是每次都算完整积分，而是先把系统响应表格化、基底化或纹理化。
 
@@ -135,9 +135,9 @@ flowchart TD
 
 **我的理解：**
 
-PRT 预计算的不是“某一张光照贴图”这么简单，而是在固定条件下把渲染方程中的传输关系打包起来。这个传输关系包含 BRDF、法线余弦、可见性、阴影，甚至多次互反射。
+PRT 预计算的不是「某一张光照贴图」这么简单，而是在固定条件下把渲染方程中的传输关系打包起来。这个传输关系包含 BRDF、法线余弦、可见性、阴影，甚至多次互反射。
 
-所以 PRT 更接近“把渲染方程的一部分离线求成一个可查询的线性算子”，而不是单纯的烘焙贴图。
+所以 PRT 更接近「把渲染方程的一部分离线求成一个可查询的线性算子」，而不是单纯的烘焙贴图。
 
 **出处：** Section 2.1 / Section 2.2 / Equation 2.1-2.4
 
@@ -145,11 +145,11 @@ PRT 预计算的不是“某一张光照贴图”这么简单，而是在固定�
 
 **作者的观点：**
 
-自然光照往往来自大范围环境，而不是少数点光源。Environment map 可以表示远处光照的方向分布；对漫反射物体而言，表面 irradiance 等价于环境光与 half-cosine kernel 在球面上的卷积。这个卷积是强低通的，因此低阶球谐已经能近似大部分漫反射光照。
+自然光照往往来自大范围环境，而不是少数点光源。Environment map 可以表示远处光照的方向分布；对漫反射物体而言，表面 irradiance 等价于环境光与 half-cosine kernel 在球面上的卷积（正交函数展开与频域卷积数学基础参见 @ref(mathematics::sec-ca-fourier, text="傅里叶分析") 与 @ref(mathematics::sec-de-series-sl, text="级数解与 Sturm-Liouville 理论")）。这个卷积是强低通的，因此低阶球谐已经能近似大部分漫反射光照。
 
 **我的理解：**
 
-球谐光照的直觉是：漫反射表面本身会把高频光照“糊掉”。如果只关心漫反射或很宽的光泽反射，不需要完整保存环境贴图的每个像素，只要保存低频形状。文章提到 Lambertian half-cosine kernel 的能量主要集中在前三阶，也就是常见的 9 个 SH 系数。
+球谐光照的直觉是：漫反射表面本身会把高频光照「糊掉」。如果只关心漫反射或很宽的光泽反射，不需要完整保存环境贴图的每个像素，只要保存低频形状。文章提到 Lambertian half-cosine kernel 的能量主要集中在前 3 个频带（$l = 0, 1, 2$，即 2 阶 SH，共 9 个系数）。
 
 这也是为什么很多引擎中的 diffuse IBL、light probe、irradiance volume 都使用低阶 SH。
 
@@ -159,13 +159,13 @@ PRT 预计算的不是“某一张光照贴图”这么简单，而是在固定�
 
 **作者的观点：**
 
-经典 PRT 在每个顶点或表面点存储 transfer coefficient。运行时把环境光投影到同一组球谐基底中，再对每个点做一次光照系数和传输系数的点积，即可得到包含阴影和互反射影响的结果。
+经典 PRT [@sloan2002precomputed] 在每个顶点或表面点存储 transfer coefficient。运行时把环境光投影到同一组球谐基底中，再对每个点做一次光照系数和传输系数的点积，即可得到包含阴影和互反射影响的结果。
 
 **我的理解：**
 
-在普通 SH irradiance 中，SH 主要表示光照和漫反射卷积；在 PRT 中，每个点的 transfer 还可以包含该点的遮挡、局部几何、自阴影和多次反弹。也就是说，PRT 把“某个点从各方向接收光的能力”做成了一个方向函数。
+在普通 SH irradiance 中，SH 主要表示光照和漫反射卷积；在 PRT 中，每个点的 transfer 还可以包含该点的遮挡、局部几何、自阴影和多次反弹。也就是说，PRT 把「某个点从各方向接收光的能力」做成了一个方向函数。
 
-这很像为每个顶点存一个“方向性的可见性/传输指纹”。动态环境光来了以后，只要问：当前环境光和这个指纹有多匹配？
+这很像为每个顶点存一个「方向性的可见性/传输指纹」。动态环境光来了以后，只要问：当前环境光和这个指纹有多匹配？
 
 **出处：** Section 4.1-4.2 / Equation 4.1-4.6 / Figure 4.1
 
@@ -173,17 +173,17 @@ PRT 预计算的不是“某一张光照贴图”这么简单，而是在固定�
 
 **作者的观点：**
 
-如果把光照离散成向量 $L$，把图像像素或模型顶点的输出亮度写成向量 $B$，固定场景的传输可以写成矩阵 $T$。于是 relighting 就变成：
+如果把光照离散成向量 $\mathbf{L}$，把图像像素或模型顶点的输出亮度写成向量 $\mathbf{B}$，固定场景的传输可以写成矩阵 $\mathbf{T}$。于是 relighting 就变成：
 
 $$
-B = T L
-$$
+\mathbf{B} = \mathbf{T} \mathbf{L}
+$$ {#eq-rk-prt-matrix}
 
 **我的理解：**
 
-这个抽象非常重要。它把 PRT 从“某个 SH shader 技巧”提升为一个普遍框架：只要能把渲染结果写成固定传输矩阵乘动态输入，就可以讨论基底、稀疏性、低秩、矩阵压缩、局部聚类和采样重建。
+这个抽象非常重要。它把 PRT 从「某个 SH shader 技巧」提升为一个普遍框架：只要能把渲染结果写成固定传输矩阵乘动态输入，就可以讨论基底、稀疏性、低秩、矩阵压缩、局部聚类和采样重建（SVD 与 PCA 降维基础参见 @ref(mathematics::sec-la-svd, text="奇异值分解") 与 @ref(mathematics::sec-la-pca, text="主成分分析")）。
 
-运行时快不快，取决于 $T$ 的表示是否足够小、足够稀疏，或者能不能被分块低秩近似。
+运行时快不快，取决于 $\mathbf{T}$ 的表示是否足够小、足够稀疏，或者能不能被分块低秩近似。
 
 **出处：** Section 5.1 / Equation 5.1
 
@@ -191,7 +191,7 @@ $$
 
 **作者的观点：**
 
-球谐适合低频环境光和漫反射；wavelet 更适合 all-frequency relighting，因为它能同时处理小光源、尖锐阴影和较大范围光照的稀疏表示；传输矩阵本身也需要压缩，clustered PCA 利用局部区域内传输函数的相干性来降低存储和计算量。
+球谐适合低频环境光和漫反射；wavelet [@ng2003allfrequency] 更适合 all-frequency relighting，因为它能同时处理小光源、尖锐阴影和较大范围光照的稀疏表示；传输矩阵本身也需要压缩，clustered PCA（CPCA）[@sloan2003clustered] 利用局部区域内传输函数的相干性来降低存储和计算量。
 
 **我的理解：**
 
@@ -199,7 +199,7 @@ $$
 
 - SH：系数少、运行快、适合低频，不适合尖锐阴影和镜面高光。
 - Wavelet：能抓住局部高频，适合 all-frequency，但数据结构和 GPU 实现更复杂。
-- PCA/CPCA：不改变物理问题，而是压缩“很多点的传输函数很像”这一事实。
+- PCA/CPCA：不改变物理问题，而是压缩「很多点的传输函数很像」这一事实。
 
 这也说明 PRT 的瓶颈往往不在单点公式，而在整个模型的传输数据规模。
 
@@ -213,7 +213,7 @@ $$
 
 **我的理解：**
 
-PRT 最核心的限制就是“必须有东西不变”。如果什么都变，预计算就没有复用对象。作者在讨论中说得很直接：当场景每帧完全不同且没有相干性时，预计算基本就失去意义。
+PRT 最核心的限制就是「必须有东西不变」。如果什么都变，预计算就没有复用对象。作者在讨论中说得很直接：当场景每帧完全不同且没有相干性时，预计算基本就失去意义。
 
 这也解释了为什么 PRT 更适合静态环境、固定材质、可控动画模式、lighting design 或低频探针，而不是完全动态开放世界里的所有光照问题。
 
@@ -227,77 +227,63 @@ PRT 方法被扩展到电影 lighting design、局部光源、近场光照、体
 
 **我的理解：**
 
-这说明 PRT 的价值不只是“某个 2000 年代实时算法”。它提供了一种思维方式：把高成本物理过程拆成可重用的线性或近似线性模块，再用合适的基底、压缩和运行时组合恢复结果。
+这说明 PRT 的价值不只是「某个 2000 年代实时算法」。它提供了一种思维方式：把高成本物理过程拆成可重用的线性或近似线性模块，再用合适的基底、压缩和运行时组合恢复结果。
 
 这个思想仍然能迁移到今天的实时 GI、神经表示、预过滤材质、缓存式光照和交互式设计工具中。
 
 **出处：** Section 7
 
-## 关键公式／模型
+## 关键公式／模型 {#sec-rk-prt-formulas}
 
 ### 反射方程
 
+曲面积分与球面积分基础参见 @ref(mathematics::sec-va-surface-integrals, text="曲面积分")：
+
 $$
-B(x, \omega_o)
-= E(x, \omega_o)
-+ \int_{\Omega_{2\pi}}
-\rho(x, \omega_i, \omega_o)
-L_i(x, \omega_i)
-(\omega_i \cdot n)
-d\omega_i
-$$
+B\left(\mathbf{x}, \omega_o\right) = E\left(\mathbf{x}, \omega_o\right) + \int_{\Omega_{2\pi}} \rho\left(\mathbf{x}, \omega_i, \omega_o\right) L_i\left(\mathbf{x}, \omega_i\right) \left(\omega_i \cdot \mathbf{n}\right) \, \mathrm{d}\omega_i
+$$ {#eq-rk-prt-reflectance}
 
 符号含义：
 
-- $B(x,\omega_o)$：从位置 $x$ 沿观察方向 $\omega_o$ 出射的辐射亮度。
-- $E(x,\omega_o)$：表面自身发光。
-- $\rho(x,\omega_i,\omega_o)$：BRDF。
-- $L_i(x,\omega_i)$：从方向 $\omega_i$ 入射到点 $x$ 的光。
-- $(\omega_i \cdot n)$：入射方向与法线的余弦项。
+- $B\left(\mathbf{x}, \omega_o\right)$：从位置 $\mathbf{x}$ 沿观察方向 $\omega_o$ 出射的辐射亮度。
+- $E\left(\mathbf{x}, \omega_o\right)$：表面自身发光。
+- $\rho\left(\mathbf{x}, \omega_i, \omega_o\right)$：BRDF。
+- $L_i\left(\mathbf{x}, \omega_i\right)$：从方向 $\omega_i$ 入射到点 $\mathbf{x}$ 的光。
+- $\left(\omega_i \cdot \mathbf{n}\right)$：入射方向与法线的余弦项。
 
 出处：Section 2.1 / Equation 2.1
 
 ### 渲染方程的算子形式
 
+[@kajiya1986rendering]：
+
 $$
-B(x,\omega_o)=E(x,\omega_o)
-+\int_S
-\rho(x,\omega_i,\omega_o)
-B(y,-\omega_i)
-G(x,y)
-V(x,y)
-dA
-$$
+B\left(\mathbf{x}, \omega_o\right) = E\left(\mathbf{x}, \omega_o\right) + \int_{S} \rho\left(\mathbf{x}, \omega_i, \omega_o\right) B\left(\mathbf{y}, -\omega_i\right) G\left(\mathbf{x}, \mathbf{y}\right) V\left(\mathbf{x}, \mathbf{y}\right) \, \mathrm{d}A
+$$ {#eq-rk-prt-rendering-area}
 
 可以写成：
 
 $$
-B = E + K(\rho)GB
+B = E + K\left(\rho\right) G B
 $$
 
 进一步有：
 
 $$
-B = (I - K(\rho)G)^{-1}E
+B = \left(I - K\left(\rho\right) G\right)^{-1} E
 $$
 
 作者把其中的全局传输写成传输算子：
 
 $$
-T = (I - K(\rho)G)^{-1}
-$$
-
-所以：
-
-$$
-B = TE
-$$
+T = \left(I - K\left(\rho\right) G\right)^{-1}, \qquad B = T E
+$$ {#eq-rk-prt-operator}
 
 符号含义：
 
-- $G(x,y)$：几何项，描述两点之间的距离和方向余弦影响。
-- $V(x,y)$：可见性项，判断两点之间是否被遮挡。
-- $K(\rho)$：由 BRDF 决定的反射算子。
+- $G\left(\mathbf{x}, \mathbf{y}\right)$：几何项，描述两点之间的距离和方向余弦影响。
+- $V\left(\mathbf{x}, \mathbf{y}\right)$：可见性项，判断两点之间是否被遮挡。
+- $K\left(\rho\right)$：由 BRDF 决定的反射算子。
 - $T$：包含多次反射的光传输算子。
 
 出处：Section 2.2 / Equation 2.2-2.4
@@ -313,7 +299,7 @@ $$
 运行时若动态光照可写为：
 
 $$
-L(\omega_i) \approx \sum_j \alpha_j L_j(\omega_i)
+L\left(\omega_i\right) \approx \sum_j \alpha_j L_j\left(\omega_i\right)
 $$
 
 则最终图像可写为：
@@ -332,60 +318,49 @@ $$
 
 ### PRT transfer coefficient
 
-在远场环境光和可见性函数下，Lambertian PRT 可写为：
+在远场环境光和可见性函数下，Lambertian PRT [@sloan2002precomputed] 可写为：
 
 $$
-B(x)=\int
-L(\omega_i)
-V(x,\omega_i)
-\rho
-\max(\omega_i \cdot n(x),0)
-d\omega_i
+B\left(\mathbf{x}\right) = \int L\left(\omega_i\right) V\left(\mathbf{x}, \omega_i\right) \rho \max\left(\omega_i \cdot \mathbf{n}\left(\mathbf{x}\right), 0\right) \, \mathrm{d}\omega_i
 $$
 
 将光照展开到球谐基：
 
 $$
-L(\omega_i)=\sum_j \alpha_j Y_j(\omega_i)
+L\left(\omega_i\right) = \sum_j \alpha_j Y_j\left(\omega_i\right)
 $$
 
 每个点的传输系数为：
 
 $$
-T_j(x)=
-\int
-Y_j(\omega_i)
-V(x,\omega_i)
-\rho
-\max(\omega_i \cdot n(x),0)
-d\omega_i
-$$
+T_j\left(\mathbf{x}\right) = \int Y_j\left(\omega_i\right) V\left(\mathbf{x}, \omega_i\right) \rho \max\left(\omega_i \cdot \mathbf{n}\left(\mathbf{x}\right), 0\right) \, \mathrm{d}\omega_i
+$$ {#eq-rk-prt-transfer}
 
 运行时：
 
 $$
-B(x)=\sum_j \alpha_j T_j(x)
-$$
+B\left(\mathbf{x}\right) = \sum_j \alpha_j T_j\left(\mathbf{x}\right)
+$$ {#eq-rk-prt-dot}
 
 符号含义：
 
 - $Y_j$：第 $j$ 个球谐基函数。
-- $T_j(x)$：点 $x$ 对该光照基函数的预计算响应。
-- $V(x,\omega_i)$：点 $x$ 朝方向 $\omega_i$ 的可见性。
+- $T_j\left(\mathbf{x}\right)$：点 $\mathbf{x}$ 对该光照基函数的预计算响应。
+- $V\left(\mathbf{x}, \omega_i\right)$：点 $\mathbf{x}$ 朝方向 $\omega_i$ 的可见性。
 
 出处：Section 4.2 / Equation 4.2-4.6
 
 ### Relighting 矩阵形式
 
 $$
-B = T L
+\mathbf{B} = \mathbf{T} \mathbf{L}
 $$
 
 符号含义：
 
-- $L$：离散化后的光照向量。
-- $B$：所有像素或顶点的输出亮度向量。
-- $T$：固定场景属性下的 light transport matrix。
+- $\mathbf{L}$：离散化后的光照向量。
+- $\mathbf{B}$：所有像素或顶点的输出亮度向量。
+- $\mathbf{T}$：固定场景属性下的 light transport matrix。
 
 出处：Section 5.1
 
@@ -466,8 +441,8 @@ runtime_render(dynamic_environment):
 
 ### 我的判断
 
-- 这篇综述非常适合作为 PRT 的总入口；它比单篇 Sloan PRT 论文更适合建立全局地图。
-- 文章写于 2007 年，技术语境早于现代硬件 ray tracing、DDGI、ReSTIR、neural rendering 等方法，因此“未来方向”需要结合今天技术重新评估。
+- 这篇综述非常适合作为 PRT 的总入口；它比单篇 Sloan PRT 论文 [@sloan2002precomputed] 更适合建立全局地图。
+- 文章归属 *Foundations and Trends in Computer Graphics and Vision* 2007 卷期并于 2009 年正式出版（2007/2009）[@ramamoorthi2009precomputation]，技术语境早于现代硬件 ray tracing、DDGI、ReSTIR、neural rendering 等方法，因此「未来方向」需要结合今天技术重新评估。
 - 但核心抽象仍然有效：只要系统存在可复用的固定部分，就可以考虑预计算、基底化、压缩和运行时重组。
 
 ## 局限性
@@ -483,7 +458,7 @@ runtime_render(dynamic_environment):
 
 ### 我发现的局限
 
-- 文章的“实时”标准和硬件背景属于 2000 年代中后期，不能直接代表今天的实时 ray tracing 和 GPU compute 条件。
+- 文章的「实时」标准和硬件背景属于 2000 年代中后期，不能直接代表今天的实时 ray tracing 和 GPU compute 条件。
 - 文章主要从传统基函数和矩阵压缩角度讨论，没有覆盖后来神经辐射场、神经 light transport、DDGI、RTX path tracing 等方向。
 - PRT 强调线性光传输，但很多现代材质、后处理、参与介质和时域重建管线中会混入非线性步骤，需要额外判断是否还能套用这个框架。
 
@@ -510,15 +485,15 @@ runtime_render(dynamic_environment):
 ### 新学到的内容
 
 - PRT 可以从三个层级理解：基图像组合、每点 transfer function、全局 transport matrix。
-- SH 漫反射有效，不只是因为“方便”，而是因为 Lambertian convolution 本身强低通。
-- All-frequency PRT 的主要挑战不是“不会算”，而是传输数据太大，且变化视角/材质/几何会让压缩和复用变难。
+- SH 漫反射有效，不只是因为「方便」，而是因为 Lambertian convolution 本身强低通。
+- All-frequency PRT 的主要挑战不是「不会算」，而是传输数据太大，且变化视角/材质/几何会让压缩和复用变难。
 - CPCA 的关键直觉是局部表面上的传输函数往往相似，可以聚类后做低维表示。
 
 ### 这篇文章改变了我哪些认识
 
-- 以前容易把 PRT 理解成一种旧式实时阴影技术；读完后更像是一个通用的“线性系统预计算”框架。
+- 以前容易把 PRT 理解成一种旧式实时阴影技术；读完后更像是一个通用的「线性系统预计算」框架。
 - 预计算不是和实时 ray tracing 对立，而是和硬件实时计算一起构成取舍空间。
-- 渲染中的很多“缓存”和“预过滤”都可以回到同一个问题：哪些自由度固定，哪些自由度动态，剩下的维度能否被压缩。
+- 渲染中的很多「缓存」和「预过滤」都可以回到同一个问题：哪些自由度固定，哪些自由度动态，剩下的维度能否被压缩。
 
 ### 可以应用到哪里
 
@@ -544,33 +519,17 @@ runtime_render(dynamic_environment):
 ## 需要实际验证
 
 - [ ] 实现一个最小 SH PRT demo：固定模型、动态 HDR environment map、每顶点 9 或 25 个 transfer coefficient。
-- [ ] 对比 9 阶、16 阶、25 阶 SH 在环境光和软阴影上的误差。
+- [ ] 对比 9 系数（$l \le 2$）、16 系数（$l \le 3$）、25 系数（$l \le 4$）SH 在环境光和软阴影上的误差。
 - [ ] 做一个小实验：同一模型的 transfer matrix 用 PCA / clustered PCA 压缩，看存储和误差如何变化。
 - [ ] 观察尖锐太阳光下 SH PRT 的 artifacts，再与 wavelet 或 shadow map 方案对比。
 
-## 产生或更新的概念笔记
+## 相关资料与延伸阅读
 
-- **Precomputed Radiance Transfer**
-- **Light Transport**
-- **Spherical Harmonics**
-- **Environment Map**
-- **Global Illumination**
-- **Relighting**
-- **Wavelet Lighting**
-- **Transport Matrix**
-- **Clustered PCA**
-
-## 相关资料
-
-- @ref(ch-rk-pbr-overview, text="Physically Based Rendering")
-- @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4")
-- @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney")
-- @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线")
-- `prtsurvey.pdf`
+- **书内章节**：@ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians")
+- **站内专题与数学基础**：@ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输") · @ref(mathematics::sec-ca-fourier, text="傅里叶分析") · @ref(mathematics::sec-de-series-sl, text="级数解与 Sturm-Liouville 理论") · @ref(mathematics::sec-la-svd, text="奇异值分解") · @ref(mathematics::sec-la-pca, text="主成分分析") · @ref(mathematics::sec-va-surface-integrals, text="曲面积分")
+- **参考文献**：[@ramamoorthi2009precomputation] · [@sloan2002precomputed] · [@ng2003allfrequency] · [@sloan2003clustered] · [@kajiya1986rendering]
 
 ## 后续行动
 
-- [ ] 建立 **Precomputed Radiance Transfer** 概念笔记。
-- [ ] 建立 **Spherical Harmonics** 概念笔记，并单独整理 diffuse irradiance 的 9 系数近似。
-- [ ] 查找 Sloan et al. 2002 PRT 原始论文，与这篇综述对照。
-- [ ] 查找 Ng et al. all-frequency relighting 和 CPCA 的原文，补全 wavelet / compression 细节。
+- [ ] 单独整理球谐基函数与 diffuse irradiance 的 9 系数（$l \le 2$）闭式推导。
+- [ ] 对照 Sloan et al. (2002) [@sloan2002precomputed]、Ng et al. (2003) [@ng2003allfrequency] 与 CPCA (2003) [@sloan2003clustered] 原文补全 wavelet / compression 实现细节。

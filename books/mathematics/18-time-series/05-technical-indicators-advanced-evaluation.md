@@ -25,7 +25,7 @@ title: "金融技术指标数学、高级时序理论与样本外评估"
 | 通道与资金流 | 唐奇安 $\left[LL_n, HH_n\right]$、肯特纳 $\mathrm{EMA} \pm k\,\mathrm{ATR}$、MFI、CMF、一目均衡表 | 极值/ATR 边界与量价加权 |
 :::
 
-从数字信号处理（DSP）视角审视，均线类指标均是离散线性时不变滤波器：$\mathrm{SMA}\left(N\right)$ 为线性相位 FIR 低通滤波器，传递函数与群延迟为
+从数字信号处理（DSP）与 $Z$ 变换（@ref(def-ca-z-transform)）视角审视，均线类指标（@ref(sec-ts-smoothing-returns)）均是离散线性时不变滤波器：$\mathrm{SMA}\left(N\right)$ 为线性相位 FIR 低通滤波器，传递函数与群延迟为
 
 $$
 H_{\mathrm{SMA}}\left(z\right) = \frac{1}{N} \frac{1 - z^{-N}}{1 - z^{-1}}, \qquad
@@ -33,18 +33,18 @@ H_{\mathrm{SMA}}\left(z\right) = \frac{1}{N} \frac{1 - z^{-N}}{1 - z^{-1}}, \qqu
   \tau_{\mathrm{g}} = \frac{N - 1}{2};
 $$ {numbered=false}
 
-$\mathrm{EMA}$ 是一阶 IIR 低通滤波器，$H_{\mathrm{EMA}}\left(z\right) = \frac{\alpha}{1 - \left(1 - \alpha\right) z^{-1}}$，幅频响应单调衰减而无零点；$\mathrm{MACD}$ 的传递函数 $H_{\mathrm{EMA,fast}}\left(z\right) - H_{\mathrm{EMA,slow}}\left(z\right)$ 直流增益为零，等效于带通滤波器。同样，斐波那契回撤比例 $23.6\% = \varphi^{-3}$、$38.2\% = \varphi^{-2}$、$61.8\% = \varphi^{-1}$ 与 $78.6\% = \sqrt{\varphi^{-1}}$ 源于黄金比例 $\varphi = \left(1 + \sqrt{5}\right) / 2$，但市场价格是否在回撤位反转属于经验统计问题而非数学必然。
+$\mathrm{EMA}$（@ref(eq-ts-ema)）是一阶 IIR 低通滤波器，$H_{\mathrm{EMA}}\left(z\right) = \frac{\alpha}{1 - \left(1 - \alpha\right) z^{-1}}$，幅频响应单调衰减而无零点；$\mathrm{MACD}$ 的传递函数 $H_{\mathrm{EMA,fast}}\left(z\right) - H_{\mathrm{EMA,slow}}\left(z\right)$ 直流增益为零，等效于带通滤波器。同样，斐波那契回撤比例 $23.6\% = \varphi^{-3}$、$38.2\% = \varphi^{-2}$、$61.8\% = \varphi^{-1}$ 与 $78.6\% = \sqrt{\varphi^{-1}}$ 源于黄金比例 $\varphi = \left(1 + \sqrt{5}\right) / 2$，但市场价格是否在回撤位反转属于经验统计问题而非数学必然。
 
 ## 长记忆、结构突变、非线性与深度学习模型 {#sec-ts-advanced}
 
-1. 长记忆与 $\mathrm{ARFIMA}\left(p, d, q\right)$：平稳 ARMA 自相关呈指数衰减，而长记忆过程的自相关按幂律 $\rho\left(k\right) \sim C k^{2H - 2}$ 缓慢衰减（$H \in \left(0.5, 1\right)$ 为赫斯特指数，重标极差满足 $\mathbb{E}\left[R\left(n\right) / S\left(n\right)\right] \propto n^H$）。$\mathrm{ARFIMA}$ 利用广义二项式展开引入分数阶差分算子 $\left(1 - B\right)^d = \sum_{k = 0}^{\infty} \left(-1\right)^k \binom{d}{k} B^k$，在 $0 < d < 0.5$ 时兼顾平稳性与历史记忆。
+1. 长记忆与 $\mathrm{ARFIMA}\left(p, d, q\right)$：平稳 ARMA（@ref(def-ts-arma)）自相关呈指数衰减，而长记忆过程的自相关按幂律 $\rho\left(k\right) \sim C k^{2H - 2}$ 缓慢衰减（$H \in \left(0.5, 1\right)$ 为赫斯特指数，重标极差满足 $\mathbb{E}\left[R\left(n\right) / S\left(n\right)\right] \propto n^H$）。$\mathrm{ARFIMA}$ 利用广义二项式展开引入分数阶差分算子 $\left(1 - B\right)^d = \sum_{k = 0}^{\infty} \left(-1\right)^k \binom{d}{k} B^k$，在 $0 < d < 0.5$ 时兼顾平稳性与历史记忆。
 2. 结构突变与变点检测：当数据生成机制在未知时刻 $\tau$ 发生参数跳变（如均值从 $\mu_1$ 跃迁至 $\mu_2$）时，可用 Chow 检验（已知断点）、累积和 CUSUM（$S_t = \sum_{i = 1}^{t}\left(X_i - \mu_0\right)$）、Bai–Perron 多断点检验、PELT 与贝叶斯变点推断加以识别。
-3. 非线性度量与形态匹配：熵率 $h\left(X\right) = \lim_{n \to \infty} \frac{1}{n} H\left(X_1, \dots, X_n\right)$（及样本熵、排列熵）与滞后互信息 $I\left(X_t; X_{t-k}\right)$ 可捕获 ACF 无法识别的非线性依赖；动态时间规整（DTW）通过动态规划 $D(i, j) = d(i, j) + \min\bigl\{D(i-1, j),\, D(i, j-1),\, D(i-1, j-1)\bigr\}$ 对齐速率失真的形态序列；高频已实现方差 $\mathrm{RV}_t = \sum_{i = 1}^{M} r_{t, i}^2$ 在无微观结构噪声极限下收敛于连续过程的二次变差 $\left[X\right]_t$。
+3. 非线性度量与形态匹配：熵率 $h\left(X\right) = \lim_{n \to \infty} \frac{1}{n} H\left(X_1, \dots, X_n\right)$（@ref(def-it-entropy-rate)，及样本熵、排列熵）与滞后互信息 $I\left(X_t; X_{t-k}\right)$（@ref(def-it-mi-cmi)）可捕获 ACF（@ref(eq-ts-acf)）无法识别的非线性依赖；动态时间规整（DTW）通过动态规划 $D(i, j) = d(i, j) + \min\bigl\{D(i-1, j),\, D(i, j-1),\, D(i-1, j-1)\bigr\}$ 对齐速率失真的形态序列；高频已实现方差 $\mathrm{RV}_t = \sum_{i = 1}^{M} r_{t, i}^2$ 在无微观结构噪声极限下收敛于连续过程的二次变差 $\left[X\right]_t$（@ref(def-sp-variation)）。
 4. 非线性与深度学习时序模型：阈值自回归（TAR/SETAR/STAR）、高斯过程、梯度提升树（XGBoost/LightGBM）、循环网络（RNN/LSTM/GRU）、因果空洞卷积（TCN）及 Transformer / N-BEATS / N-HiTS / TFT 均极大拓展了非线性表达力，但依然受制于非平稳性、样本有限性与分布漂移。
 
 ## 预测评价指标、信息准则与防泄漏验证 {#sec-ts-evaluation}
 
-记预测误差 $e_t = X_t - \hat{X}_t$。常用点预测指标包括平均绝对误差 $\mathrm{MAE} = \frac{1}{n}\sum \left\lvert e_t \right\rvert$、均方根误差 $\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum e_t^2}$、对称百分比误差 sMAPE、尺度无关误差 $\mathrm{MASE} = \bigl(\frac{1}{h}\sum_{t=1}^h \left\lvert e_t \right\rvert\bigr) / \bigl(\frac{1}{n-1}\sum_{t=2}^n \left\lvert X_t - X_{t-1} \right\rvert\bigr)$ 以及方向准确率 $\mathrm{DA} = \frac{1}{n}\sum \mathbf{1}_{\left\{\sgn\left(r_t\right) = \sgn\left(\hat{r}_t\right)\right\}}$（注意 MAPE 在真实值接近零时失效）。在相同数据与似然定义下，模型复杂度与拟合度通过信息准则权衡：
+记预测误差 $e_t = X_t - \hat{X}_t$。常用点预测指标包括平均绝对误差 $\mathrm{MAE} = \frac{1}{n}\sum \left\lvert e_t \right\rvert$、均方根误差 $\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum e_t^2}$、对称百分比误差 sMAPE、尺度无关误差 $\mathrm{MASE} = \bigl(\frac{1}{h}\sum_{t=1}^h \left\lvert e_t \right\rvert\bigr) / \bigl(\frac{1}{n-1}\sum_{t=2}^n \left\lvert X_t - X_{t-1} \right\rvert\bigr)$ 以及方向准确率 $\mathrm{DA} = \frac{1}{n}\sum \mathbf{1}_{\left\{\sgn\left(r_t\right) = \sgn\left(\hat{r}_t\right)\right\}}$（注意 MAPE 在真实值接近零时失效）。在相同数据与极大似然（@ref(def-stat-mle)）定义下，模型复杂度与拟合度通过信息准则权衡：
 
 $$
 \mathrm{AIC} = 2k - 2\ln\hat{L}, \qquad
@@ -52,8 +52,8 @@ $$
   \mathrm{BIC} = k\ln n - 2\ln\hat{L}.
 $$ {numbered=false}
 
-点预测之外，在近似正态误差下 $h$ 步预测区间为 $\hat{X}_{t+h \mid t} \pm z_{1 - \alpha/2}\sqrt{\operatorname{Var}\left(e_{t+h \mid t}\right)}$（例如随机游走为 $X_t \pm 1.96\sigma\sqrt{h}$，区间宽度随 $\sqrt{h}$ 扩张）。
+点预测之外，在近似正态误差下 $h$ 步预测区间为 $\hat{X}_{t+h \mid t} \pm z_{1 - \alpha/2}\sqrt{\operatorname{Var}\left(e_{t+h \mid t}\right)}$（例如随机游走 @ref(def-ts-wn-rw) 为 $X_t \pm 1.96\sigma\sqrt{h}$，区间宽度随 $\sqrt{h}$ 扩张）。
 
 ::: remark
-严谨的样本外评估必须采用保持时间先后顺序的扩展窗口（Expanding Window）或滚动向前验证（Walk-forward Validation），严禁随机打乱划分，并始终与朴素预测（$\hat{X}_{t+h} = X_t$）、季节朴素或零收益率等基准模型对照。任何时刻 $t$ 的特征 $\mathbf{F}_t$ 均须满足 $\mathcal{F}_t$-可测性：全样本标准化、中心移动平均、事后协整估计、用卡尔曼平滑或一目均衡表迟行线生成实时信号以及幸存者偏差均会造成严重的前视偏差（Look-ahead Bias）与虚假回测绩效。
+严谨的样本外评估必须采用保持时间先后顺序的扩展窗口（Expanding Window）或滚动向前验证（Walk-forward Validation），严禁随机打乱划分，并始终与朴素预测（$\hat{X}_{t+h} = X_t$）、季节朴素或零收益率等基准模型对照。任何时刻 $t$ 的特征 $\mathbf{F}_t$ 均须满足 $\mathcal{F}_t$-可测性（@ref(def-sp-filtration)）：全样本标准化、中心移动平均、事后协整估计（@ref(sec-ts-cointegration)）、用卡尔曼平滑（@ref(sec-ts-kalman)）或一目均衡表迟行线生成实时信号以及幸存者偏差均会造成严重的前视偏差（Look-ahead Bias）与虚假回测绩效。
 :::

@@ -77,7 +77,7 @@ $$ {numbered=false}
 
 ### 偏微分方程离散框架：FDM、FEM、FVM、谱方法与多重网格
 
-二阶线性偏微分方程按特征结构分为椭圆型（如 Poisson 方程 $-\Delta u = f$，稳态场）、抛物型（如热传导方程 $u_t = \alpha\Delta u$，扩散过程）与双曲型（如波动方程 $u_{tt} = c^2\Delta u$ 或输运方程 $u_t + c u_x = 0$，波传播）。针对不同几何与物理守恒需求，发展了四大主流离散方法：
+二阶线性偏微分方程按特征结构分为椭圆型（如 Poisson 方程 $-\Delta u = f$，稳态场）、抛物型（如热传导方程 $u_t = \alpha\Delta u$，扩散过程）与双曲型（如波动方程 $u_{tt} = c^2\Delta u$ 或输运方程 $u_t + c u_x = 0$，波传播；解析分类与经典模型详论见 @ref(ch-de-pde-basics)，数值求解总览见 @ref(sec-de-numerics)）。针对不同几何与物理守恒需求，发展了四大主流离散方法：
 
 第一类是有限差分法（Finite Difference Method，FDM）：在规则网格上以差商直接替换偏导数。例如二维等距网格上的五点拉普拉斯差分格式为
 
@@ -87,13 +87,13 @@ $$ {numbered=false}
 
 对一维热方程 $u_t = \alpha u_{xx}$，记扩散网格数 $r \coloneqq \frac{\alpha\Delta t}{\left(\Delta x\right)^2}$：显式 FTCS 格式 $u_i^{n+1} = u_i^n + r\left(u_{i+1}^n - 2 u_i^n + u_{i-1}^n\right)$ 经冯·诺依曼（Von Neumann）傅里叶模态分析（代入 $e_j^n = G^n \mathrm{e}^{\mathrm{i} k j \Delta x}$ 得放大因子 $G = 1 - 4r\sin^2\left(k\Delta x / 2\right)$，要求 $\left\lvert G \right\rvert \leq 1$）受限于严格稳定性条件 $0 \leq r \leq \frac{1}{2}$；隐式 BTCS 格式 $-r u_{i-1}^{n+1} + \left(1 + 2r\right) u_i^{n+1} - r u_{i+1}^{n+1} = u_i^n$ 无条件线性稳定且每步仅需解三对角系统；Crank–Nicolson 格式将显隐式平均，达到时空二阶精度 $O\bigl(\left(\Delta t\right)^2 + \left(\Delta x\right)^2\bigr)$ 且无条件稳定，但在极大步长或非光滑初值下可能引发高频振荡。对双曲型输运方程 $u_t + c u_x = 0$，一阶迎风等显式格式须满足 Courant–Friedrichs–Lewy（CFL）条件 $C \coloneqq \frac{\left\lvert c \right\rvert\Delta t}{\Delta x} \leq 1$，其物理本质是数值依赖域必须包含真实特征线的物理依赖域。对于适定线性初值问题的相容线性差分格式，Lax–Richtmyer 等价定理给出了与 ODE Dahlquist 定理遥相呼应的基石结论：相容性 $+$ 稳定性 $\iff$ 收敛性。
 
-第二类是有限元法（Finite Element Method，FEM）：不再直接逼近强形式微分算子，而是乘以测试函数 $v$ 并分部积分建立变分弱形式（Weak Form）。以齐次 Dirichlet 边值的 Poisson 方程 $-\Delta u = f$（$u|_{\partial\Omega} = 0$）为例，弱形式要求在 Sobolev 空间 $H_0^1\left(\Omega\right)$ 中寻找 $u$ 使对一切 $v \in H_0^1\left(\Omega\right)$ 满足
+第二类是有限元法（Finite Element Method，FEM）：不再直接逼近强形式微分算子，而是乘以测试函数 $v$ 并分部积分建立变分弱形式（Weak Form，参见 @ref(sec-de-weak-sobolev)）。以齐次 Dirichlet 边值的 Poisson 方程 $-\Delta u = f$（$u|_{\partial\Omega} = 0$）为例，弱形式要求在 Sobolev 空间 $H_0^1\left(\Omega\right)$ 中寻找 $u$ 使对一切 $v \in H_0^1\left(\Omega\right)$ 满足
 
 $$
 a\left(u, v\right) \coloneqq \int_{\Omega} \nabla u \cdot \nabla v\dif\mathbf{x} = \int_{\Omega} f v\dif\mathbf{x} \eqqcolon L\left(v\right).
 $$ {#eq-na-fem-weak}
 
-借助非结构网格上的局部紧支形函数 $\left\{\phi_j\right\}_{j=1}^{N}$ 展开 $u_h = \sum_{j=1}^{N} U_j \phi_j$ 并取 $v = \phi_i$（Galerkin 投影），即得大型稀疏对称正定线性方程组 $\mathbf{K}\mathbf{U} = \mathbf{F}$，其中刚度矩阵 $K_{ij} = \int_{\Omega} \nabla\phi_i \cdot \nabla\phi_j\dif\mathbf{x}$，载荷向量 $F_i = \int_{\Omega} f\phi_i\dif\mathbf{x}$。由 Lax–Milgram 定理确保弱解唯一存在，由 Céa 引理 $\left\lVert u - u_h \right\rVert_V \leq \frac{M}{\alpha}\inf_{v_h \in V_h}\left\lVert u - v_h \right\rVert_V$ 将有限元误差完全归结为子空间逼近误差。
+借助非结构网格上的局部紧支形函数 $\left\{\phi_j\right\}_{j=1}^{N}$ 展开 $u_h = \sum_{j=1}^{N} U_j \phi_j$ 并取 $v = \phi_i$（Galerkin 投影），即得大型稀疏对称正定线性方程组 $\mathbf{K}\mathbf{U} = \mathbf{F}$，其中刚度矩阵 $K_{ij} = \int_{\Omega} \nabla\phi_i \cdot \nabla\phi_j\dif\mathbf{x}$，载荷向量 $F_i = \int_{\Omega} f\phi_i\dif\mathbf{x}$。由 Lax–Milgram 定理（@ref(thm-de-lax-milgram)）确保弱解唯一存在，由 Céa 引理 $\left\lVert u - u_h \right\rVert_V \leq \frac{M}{\alpha}\inf_{v_h \in V_h}\left\lVert u - v_h \right\rVert_V$ 将有限元误差完全归结为子空间逼近误差。
 
 第三类是有限体积法（Finite Volume Method，FVM）：面向守恒律 $\frac{\partial u}{\partial t} + \nabla\cdot\mathbf{F}\left(u\right) = S$，在每个控制体积 $V_i$ 上积分并应用散度定理，将体积散度转化为界面数值通量之差，一维格式为 $U_i^{n+1} = U_i^n - \frac{\Delta t}{\Delta x}\left(F_{i+1/2} - F_{i-1/2}\right)$。由于相邻单元共享同一界面通量且符号相反，整体离散质量/动量/能量严格守恒。结合 Godunov、Lax–Friedrichs、Roe、HLLC 黎曼求解器以及 MUSCL、通量限制器（TVD）和 ENO/WENO 高阶重构，FVM 成为计算流体力学（CFD）捕捉激波与间断的标准利器。
 
