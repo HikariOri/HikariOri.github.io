@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "相机", "镜头", "光场"]
 series: "GAMES101"
-seriesOrder: 10
+seriesOrder: 9
 description: "什么是相机、镜头的基本原理，光场是什么？以及由此开发的光场相机"
 ---
 

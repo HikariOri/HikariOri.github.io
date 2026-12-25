@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "颜色", "感知"]
 series: "GAMES101"
-seriesOrder: 8
+seriesOrder: 7
 description: "介绍人眼是如何看到颜色的，以及色彩空间"
 ---
 

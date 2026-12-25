@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "高级渲染"]
 series: "GAMES101"
-seriesOrder: 9
+seriesOrder: 8
 description: "简单介绍下一些较高级的渲染方法"
 ---
 

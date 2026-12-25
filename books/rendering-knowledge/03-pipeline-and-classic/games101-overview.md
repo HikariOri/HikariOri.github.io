@@ -54,7 +54,7 @@ tags: ["course-notes", "computer-graphics"]
 
 ## 文章结构 {#sec-rk-g101-structure}
 
-1. 第一部分数学知识：线性代数、变换、视图/投影和概率基础（分章笔记见 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数")、@ref(games101-transformation::sec-texel-post, text="GAMES101：变换")、@ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")）。
+1. 第一部分数学知识：线性代数、变换、视图/投影和概率基础（分章笔记见 @ref(math-algebra::part-la, text="代数学：线性代数")、@ref(games101-transformation::sec-texel-post, text="GAMES101：变换")、@ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")）。
 2. 第二部分光栅化：屏幕空间、三角形光栅化、反走样、采样、Z Buffer（见 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化")）。
 3. 第三部分着色：Blinn-Phong、着色频率、实时管线、纹理映射、环境贴图、凹凸贴图、阴影贴图（见 @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理")）。
 4. 第四部分几何：隐式/显式几何、Bézier 曲线曲面、Loop / Catmull-Clark 细分、网格简化（见 @ref(games101-geometry::sec-texel-post, text="GAMES101：几何")）。
@@ -634,7 +634,7 @@ shade(p, wo):
 
 ### GAMES101 完整分章笔记
 
-- 基础数学与变换：@ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数") · @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")
+- 基础数学与变换：@ref(math-algebra::part-la, text="代数学：线性代数") · @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")
 - 光栅化与着色：@ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理")
 - 几何与光线追踪：@ref(games101-geometry::sec-texel-post, text="GAMES101：几何") · @ref(games101-ray-tracing::sec-texel-post, text="GAMES101：光线追踪")
 - 材质与高级光传输：@ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观") · @ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输")

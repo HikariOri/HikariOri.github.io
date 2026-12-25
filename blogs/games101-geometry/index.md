@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "几何", "贝塞尔曲线"]
 series: "GAMES101"
-seriesOrder: 5
+seriesOrder: 4
 description: "图形学中进行几何绘制的基本方法"
 ---
 

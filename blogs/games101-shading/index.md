@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "着色"]
 series: "GAMES101"
-seriesOrder: 4
+seriesOrder: 3
 description: "什么是 Shading"
 ---
 

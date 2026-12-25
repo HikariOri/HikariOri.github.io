@@ -6,7 +6,7 @@ tags: ["线性代数", "矩阵分析", "图形学"]
 
 # 线性代数与矩阵分析基础
 
-> 本章为面向计算机图形学的线性代数与矩阵分析速查笔记。严格公理化推导与习题可参阅 @ref(math-algebra::part-la, text="代数学：线性代数") 与 @ref(math-algebra::part-ma, text="代数学：矩阵分析")；图形学几何变换实战参见 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习") 与 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换")；常用矩阵恒等式速查参见 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")。
+> 本章为面向计算机图形学的线性代数与矩阵分析速查笔记。严格公理化推导与习题可参阅 @ref(math-algebra::part-la, text="代数学：线性代数") 与 @ref(math-algebra::part-ma, text="代数学：矩阵分析")；图形学几何变换实战参见 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换")；常用矩阵恒等式速查参见 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")。
 
 ## 向量空间（Vector Space） {#sec-notes-la-vector-space}
 

@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "光栅化"]
 series: "GAMES101"
-seriesOrder: 3
+seriesOrder: 2
 description: "光栅图形学"
 ---
 

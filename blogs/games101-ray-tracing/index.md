@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "光线追踪"]
 series: "GAMES101"
-seriesOrder: 6
+seriesOrder: 5
 description: "光线追踪基本方法"
 ---
 

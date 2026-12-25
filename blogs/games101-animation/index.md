@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "动画"]
 series: "GAMES101"
-seriesOrder: 11
+seriesOrder: 10
 description: "动画是如何生成的"
 ---
 

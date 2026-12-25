@@ -86,7 +86,7 @@ $$
   \lambda \mathbf{v} = \begin{bmatrix} \lambda v_1 \\ \lambda v_2 \\ \vdots \\ \lambda v_n \end{bmatrix}.
 $$ {numbered=false}
 
-几何上，加法将两个位移首尾相接合成总位移；数乘沿原直线缩放向量长度，并在 $\lambda < 0$ 时反转其方向。
+几何上，自由向量仅由**大小**与**方向**唯一确定，具有平移不变性（与起点位置无关）；空间中从点 $A$ 指向点 $B$ 的位移向量记作 $\overrightarrow{AB} = B - A$。向量加法可等价地由**平行四边形法则**（以两向量为邻边作平行四边形，对角线即为和向量）或**三角形法则**（将各向量依次首尾相接，由首起点指向末终点，直接推广至多向量求和）给出；数乘沿原直线缩放向量长度，并在 $\lambda < 0$ 时反转其方向。
 
 向量之间存在四种性质迥异的乘积，各自服务于不同的代数与几何目的。
 
@@ -100,13 +100,36 @@ $$ {#eq-la-dot}
   当 $\mathbf{a}, \mathbf{b}$ 均非零时，点积满足几何表示 $\mathbf{a} \cdot \mathbf{b} = \left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2 \cos\theta$，其中 $\theta \in \left[0, \pi\right]$ 为两向量的夹角。
 :::
 
-点积将两个向量映射为一个标量，是计算夹角、正交投影、方向相似度与物理做功的基础。在三维欧氏空间 $\RR^3$ 中，还可以定义保持向量输出的叉积（Cross Product）：
+欧氏点积将两个向量映射为一个标量，满足交换律 $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$、分配律 $\mathbf{a} \cdot \left(\mathbf{b} + \mathbf{c}\right) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}$ 与数乘相容性 $\left(k\mathbf{a}\right) \cdot \mathbf{b} = \mathbf{a} \cdot \left(k\mathbf{b}\right) = k\left(\mathbf{a} \cdot \mathbf{b}\right)$。在几何建模、物理做功与计算机图形学中，点积的核心应用包括：
+
+1. **夹角与方向相似度计算**：由 $\cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2} = \hat{\mathbf{a}} \cdot \hat{\mathbf{b}}$ 直接求得两非零向量的夹角；单位向量点积取值于 $\left[-1, 1\right]$，越接近 $1$ 方向越一致，越接近 $-1$ 方向越相反。
+2. **前后向与半空间判定**：以垂直于 $\mathbf{a}$ 的超平面为界，$\mathbf{a} \cdot \mathbf{b} > 0$ 表明夹角为锐角（两向量基本同向，位于前半空间），$\mathbf{a} \cdot \mathbf{b} = 0$ 表明二者正交，$\mathbf{a} \cdot \mathbf{b} < 0$ 表明夹角为钝角（两向量基本反向，位于后半空间），常用于着色光照项与可见性判定。
+3. **正交投影与分解**：直接给出某向量沿指定单位方向的带符号投影长度，详见下文的@ref(eq-la-vec-proj)。
+
+在三维欧氏空间 $\RR^3$ 中，还可以定义保持向量输出的叉积（Cross Product）：
 
 $$
 \mathbf{a} \times \mathbf{b} = \begin{bmatrix} a_2 b_3 - a_3 b_2 \\ a_3 b_1 - a_1 b_3 \\ a_1 b_2 - a_2 b_1 \end{bmatrix}.
 $$ {#eq-la-cross}
 
-直接计算可知 $\mathbf{a}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = \mathbf{b}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = 0$，即叉积同时垂直于两个输入向量；其方向遵循右手定则，欧氏模长为 $\left\lVert \mathbf{a} \times \mathbf{b} \right\rVert_2 = \left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2 \sin\theta$，恰等于两向量所张平行四边形的面积。叉积广泛用于三维曲面法线、切线空间构造以及力学中的力矩与角动量分析。
+直接计算可知 $\mathbf{a}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = \mathbf{b}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = 0$，即叉积同时垂直于两个输入向量；其欧氏模长为 $\left\lVert \mathbf{a} \times \mathbf{b} \right\rVert_2 = \left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2 \sin\theta$，恰等于两向量所张平行四边形的面积。方向在右手坐标系中遵循右手定则（在左手坐标系中遵循左手定则，但坐标分量展开式@ref(eq-la-cross) 在两种坐标系下完全相同）。代数上，叉积不满足交换律，而满足反交换律 $\mathbf{a} \times \mathbf{b} = -\mathbf{b} \times \mathbf{a}$、自乘为零 $\mathbf{a} \times \mathbf{a} = \mathbf{0}$、分配律 $\mathbf{a} \times \left(\mathbf{b} + \mathbf{c}\right) = \mathbf{a} \times \mathbf{b} + \mathbf{a} \times \mathbf{c}$ 及数乘相容性 $\mathbf{a} \times \left(k\mathbf{b}\right) = k\left(\mathbf{a} \times \mathbf{b}\right)$。
+
+将左因子 $\mathbf{a} = \left(a_1, a_2, a_3\right)^{\mathsf{T}}$ 写作反对称矩阵（亦称对偶矩阵或帽矩阵）$\left[\mathbf{a}\right]_{\times}$，三维叉积即可等价表示为矩阵–向量乘法：
+
+$$
+\mathbf{a} \times \mathbf{b} = \left[\mathbf{a}\right]_{\times}\mathbf{b}
+= \begin{bmatrix}
+  0 & -a_3 & a_2 \\
+  a_3 & 0 & -a_1 \\
+  -a_2 & a_1 & 0
+\end{bmatrix}
+\begin{bmatrix} b_1 \\ b_2 \\ b_3 \end{bmatrix}.
+$$ {#eq-la-cross-matrix}
+
+叉积除广泛用于三维曲面法线、切线空间构造以及力学中的力矩与角动量分析外，在计算几何与图形光栅化中还承担两项基础判定：
+
+1. **左右侧判定**：将共面向量 $\mathbf{a}, \mathbf{b}$ 置于 $xy$ 平面并令其共起点，若 $\mathbf{a} \times \mathbf{b}$ 与 $z$ 轴正方向同向（即 $a_1 b_2 - a_2 b_1 > 0$），则 $\mathbf{b}$ 位于 $\mathbf{a}$ 的左侧；若反向，则位于右侧。
+2. **点在三角形内外判定**：在平面内判断点 $P$ 是否位于 $\triangle ABC$ 内部，只需按固定绕序检验 $\overrightarrow{AB} \times \overrightarrow{AP}$、$\overrightarrow{BC} \times \overrightarrow{BP}$ 与 $\overrightarrow{CA} \times \overrightarrow{CP}$ 的方向是否全部一致（即点 $P$ 均落在三条有向边的同一侧）。
 
 需注意区分三维叉积与适用于任意维度的外积（Outer Product，亦称张量积）。对任意 $\mathbf{a} \in \RR^m$ 与 $\mathbf{b} \in \RR^n$，二者的外积生成一个 $m \times n$ 矩阵：
 
@@ -154,10 +177,10 @@ $$ {#eq-la-lp-norm}
 
 ![二维空间中 L_1, L_2, L_4, L_∞ 范数的单位球轮廓](../assets/figures/la_lp_balls.png) {#fig-la-lp-balls caption="二维空间中 L_1, L_2, L_4, L_∞ 范数的单位球轮廓"}
 
-对任意非零向量 $\mathbf{v} \in \RR^n$，将其除以自身欧氏长度得到归一化（单位化）向量 $\hat{\mathbf{v}} = \mathbf{v} / \left\lVert \mathbf{v} \right\rVert_2$，它保留了 $\mathbf{v}$ 的方向而将长度规范为 $1$。在几何分解中，将向量 $\mathbf{a}$ 正交投影到非零向量 $\mathbf{b}$ 所张直线上的公式为
+对任意非零向量 $\mathbf{v} \in \RR^n$，将其除以自身欧氏长度得到归一化（单位化）向量 $\hat{\mathbf{v}} = \mathbf{v} / \left\lVert \mathbf{v} \right\rVert_2$，它保留了 $\mathbf{v}$ 的方向而将长度规范为 $1$，常用于纯粹表征方向（零向量方向任意，不存在对应的单位向量）。在几何分解中，向量 $\mathbf{a}$ 沿非零向量 $\mathbf{b}$（其单位向量记为 $\hat{\mathbf{b}} = \mathbf{b} / \left\lVert \mathbf{b} \right\rVert_2$）的带符号标量投影长度为 $k = \left\lVert \mathbf{a} \right\rVert_2 \cos\theta = \mathbf{a} \cdot \hat{\mathbf{b}}$，对应的正交投影向量为
 
 $$
-\proj_{\mathbf{b}} \mathbf{a} = \frac{\mathbf{a}^{\mathsf{T}} \mathbf{b}}{\mathbf{b}^{\mathsf{T}} \mathbf{b}} \mathbf{b},
+\proj_{\mathbf{b}} \mathbf{a} = \left(\mathbf{a} \cdot \hat{\mathbf{b}}\right)\hat{\mathbf{b}} = \frac{\mathbf{a}^{\mathsf{T}} \mathbf{b}}{\mathbf{b}^{\mathsf{T}} \mathbf{b}} \mathbf{b},
 $$ {#eq-la-vec-proj}
 
 容易验证残差向量 $\mathbf{a} - \proj_{\mathbf{b}}\mathbf{a}$ 与 $\mathbf{b}$ 正交：$\mathbf{b}^{\mathsf{T}} \left(\mathbf{a} - \proj_{\mathbf{b}}\mathbf{a}\right) = 0$。

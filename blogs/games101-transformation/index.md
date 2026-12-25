@@ -5,14 +5,14 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "变换"]
 series: "GAMES101"
-seriesOrder: 2
+seriesOrder: 1
 description: "图形学中的变换"
 ---
 
 # 变换
 
 > [!NOTE]
-> 本文梳理 GAMES101 的二维 / 三维变换与 MVP（模型—视图—投影）变换体系。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；前置线性代数基础见 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础")；三维旋转的四元数表示见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与 3D 旋转")；下一篇为 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化")。
+> 本文梳理 GAMES101 的二维 / 三维变换与 MVP（模型—视图—投影）变换体系。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；前置线性代数基础见 @ref(math-algebra::part-la, text="代数学：线性代数") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础")；三维旋转的四元数表示见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与 3D 旋转")；下一篇为 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化")。
 
 变换是计算机图形学中非常重要的一部分。变换包含**模型变换**（Modeling transform）、**视图变换**（View transform）以及**投影变换**（Projection transformation）。模型变换指的是变换模型（被拍摄物体）的位置、大小和角度；视图变换指的是变换照相机的位置和角度。从相对运动的角度来看，模型变换和视图变换是可以相互转化的。投影变换（Projection transformation）是把 3 维模型投影到 2 维平面的变换。
 

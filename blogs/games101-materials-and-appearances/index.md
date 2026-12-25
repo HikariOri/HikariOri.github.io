@@ -5,7 +5,7 @@ author: "Lemon"
 categories: "GAMES101"
 tags: ["计算机图形学", "材质", "外观"]
 series: "GAMES101"
-seriesOrder: 7
+seriesOrder: 6
 description: "介绍什么是材质，什么是外观，以及它们的决定因素是什么"
 ---
 
