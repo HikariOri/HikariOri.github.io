@@ -176,6 +176,29 @@ $$ {#eq-va-dyadic}
 | 矢量三重积 | $\mathbf{A} \times \left(\mathbf{B} \times \mathbf{C}\right)$ | 矢量 |
 :::
 
+### 空间解析几何：平面、直线、距离与二次曲面
+
+三维矢量代数为空间解析几何提供了最简洁的坐标无关表达：
+
+1. **平面与直线方程**：过点 $P_0\left(x_0, y_0, z_0\right)$ 且法向量为 $\mathbf{n} = \left(A, B, C\right)^{\mathsf{T}}$ 的平面具有点法式 $A\left(x - x_0\right) + B\left(y - y_0\right) + C\left(z - z_0\right) = 0$（一般式 $Ax + By + Cz + D = 0$；截距式 $\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1$）。过点 $M_0\left(x_0, y_0, z_0\right)$ 且方向向量为 $\mathbf{s} = \left(l, m, n\right)^{\mathsf{T}}$ 的空间直线具有对称式 $\frac{x - x_0}{l} = \frac{y - y_0}{m} = \frac{z - z_0}{n}$ 与参数式 $\mathbf{r}\left(t\right) = \mathbf{r}_0 + t\mathbf{s}$；若直线由两非平行平面交线给出，其方向向量直接由法向量叉积给出：$\mathbf{s} = \mathbf{n}_1 \times \mathbf{n}_2$。
+2. **三大经典矢量距离公式**：
+   - 点 $P_0\left(x_0, y_0, z_0\right)$ 到平面 $Ax + By + Cz + D = 0$ 的距离：$\displaystyle d = \frac{\left\lvert A x_0 + B y_0 + C z_0 + D \right\rvert}{\sqrt{A^2 + B^2 + C^2}}$（两平行平面间距离为 $\frac{\left\lvert D_2 - D_1 \right\rvert}{\sqrt{A^2 + B^2 + C^2}}$）；
+   - 点 $M_1$ 到过 $M_0$、方向向量为 $\mathbf{s}$ 的空间直线距离（平行四边形面积除以底边长）：$\displaystyle d = \frac{\left\lVert \overrightarrow{M_0 M_1} \times \mathbf{s} \right\rVert}{\left\lVert \mathbf{s} \right\rVert}$；
+   - 两条异面直线（分别过 $M_1, M_2$，方向向量为 $\mathbf{s}_1, \mathbf{s}_2$）之间的公垂线距离（平行六面体体积除以底面积）：$\displaystyle d = \frac{\left\lvert \overrightarrow{M_1 M_2} \cdot \left(\mathbf{s}_1 \times \mathbf{s}_2\right) \right\rvert}{\left\lVert \mathbf{s}_1 \times \mathbf{s}_2 \right\rVert}$。
+3. **旋转曲面与常见二次曲面**：将坐标面曲线 $f\left(x, y\right) = 0$ 绕 $x$ 轴旋转一周所得旋转曲面方程只需保留旋转轴变量 $x$、将另一变量替换为 $\pm\sqrt{y^2 + z^2}$，即 $f\left(x, \pm\sqrt{y^2 + z^2}\right) = 0$。空间中最常见的二次曲面与柱面标准方程汇总于@ref(tab-va-quadrics)。
+
+::: table {#tab-va-quadrics caption="空间解析几何常见二次曲面与柱面标准方程（$a, b, c, p, q > 0$）"}
+| **曲面名称** | **标准方程** | **核心几何特征** |
+| --- | --- | --- |
+| 椭球面（含球面） | $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1$ | 有界封闭曲面；$a = b = c$ 时为球面 |
+| 单叶双曲面 | $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} - \dfrac{z^2}{c^2} = 1$ | 连通直纹面（含两族直母线） |
+| 双叶双曲面 | $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} - \dfrac{z^2}{c^2} = 1$ | 沿 $x$ 轴分离为两支（$\left\lvert x \right\rvert \geq a$） |
+| 椭圆锥面 | $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = \dfrac{z^2}{c^2}$ | 过原点的二次锥面；$a = b$ 为圆锥面 |
+| 椭圆抛物面 | $z = \dfrac{x^2}{2p} + \dfrac{y^2}{2q}$ | 向上开口的碗状曲面（对应正定二次型） |
+| 双曲抛物面（马鞍面） | $z = \dfrac{x^2}{2p} - \dfrac{y^2}{2q}$ | 典型鞍面（旋转 $45^\circ$ 后亦写作 $z = xy$） |
+| 椭圆/双曲/抛物柱面 | $\dfrac{x^2}{a^2} \pm \dfrac{y^2}{b^2} = 1$ 或 $y = a x^2$ | 方程不含 $z$，母线平行于 $z$ 轴 |
+:::
+
 ## 标量场、矢量场、张量场与几何直观 {#sec-va-fields}
 
 ### 场的数学定义

@@ -142,6 +142,18 @@ $$ {#eq-la-det}
 仅从上述三条公理即可逻辑推出全部常用性质：存在两行相等或全零行时行列式为零；将某行倍数加到另一行不改变行列式（因此上/下三角阵的行列式等于主对角元之积，一般方阵行列式等于无行交换消元主元之积乘以行交换奇偶符号）；奇异当且仅当 $\det\left(\mathbf{A}\right) = 0$；乘积律 $\det\left(\mathbf{A}\mathbf{B}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{B}\right)$；倒数律 $\det\left(\mathbf{A}^{-1}\right) = 1 / \det\left(\mathbf{A}\right)$；以及转置不变性 $\det\left(\mathbf{A}^{\mathsf{T}}\right) = \det\left(\mathbf{A}\right)$（将 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$ 转置并逐项取行列式即证）。
 :::
 
+在理论推导与解析计算中，若干具有规则结构的特殊行列式拥有直接封闭公式，汇总于@ref(tab-la-special-dets)。
+
+::: table {#tab-la-special-dets caption="常见特殊结构行列式封闭计算公式"}
+| **行列式类型** | **矩阵结构说明** | **行列式结果** |
+| --- | --- | --- |
+| 副对角线三角阵 | 仅副对角线及其单侧非零，副对角元为 $a_{1n}, \dots, a_{n1}$ | $\displaystyle \left(-1\right)^{n\left(n-1\right)/2} \prod_{i=1}^{n} a_{i,\, n+1-i}$ |
+| 范德蒙德行列式 | $V_{ij} = x_j^{i-1}$（$1 \leq i, j \leq n$） | $\displaystyle \prod_{1 \leq i < j \leq n} \left(x_j - x_i\right)$ |
+| 爪形（箭形）行列式 | 仅首行、首列与主对角线非零（对角元 $a_0, a_1, \dots, a_n$，首行 $b_i$、首列 $c_i$，$a_i \neq 0$） | $\displaystyle \left(a_0 - \sum_{i=1}^{n} \frac{b_i c_i}{a_i}\right)\prod_{i=1}^{n} a_i$ |
+| 副对角分块行列式 | $\left[\begin{smallmatrix} \mathbf{0} & \mathbf{A}_{m \times m} \\ \mathbf{B}_{n \times n} & \mathbf{0} \end{smallmatrix}\right]$ | $\left(-1\right)^{mn}\det\left(\mathbf{A}\right)\det\left(\mathbf{B}\right)$ |
+| 等行和对称阵 | 主对角元全为 $a$，其余元素全为 $b$（即 $\left(a - b\right)\mathbf{I}_n + b\mathbf{1}\mathbf{1}^{\mathsf{T}}$） | $\left(a + \left(n - 1\right)b\right)\left(a - b\right)^{n-1}$ |
+:::
+
 删去 $\mathbf{A}$ 的第 $i$ 行与第 $j$ 列所得 $\left(n - 1\right)$ 阶子方阵的行列式称为余子式（Minor）$M_{ij}$，赋予棋盘符号得到代数余子式（Cofactor）$C_{ij} = \left(-1\right)^{i+j} M_{ij}$。将代数余子式矩阵 $\mathbf{C} = \left(C_{ij}\right)$ 转置，即得经典伴随矩阵（Adjugate Matrix）$\adj\left(\mathbf{A}\right) = \mathbf{C}^{\mathsf{T}}$。沿第 $i$ 行的拉普拉斯展开为 $\displaystyle \det\left(\mathbf{A}\right) = \sum_{j=1}^n a_{ij} C_{ij}$，且当 $i \neq k$ 时 $\displaystyle \sum_{j=1}^n a_{ij} C_{kj} = 0$（等价于某矩阵有两行相同故行列式为零），合写成基本恒等式
 
 $$

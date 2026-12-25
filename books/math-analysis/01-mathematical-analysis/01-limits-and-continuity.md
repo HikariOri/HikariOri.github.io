@@ -122,7 +122,25 @@ $$ {numbered=false}
   即 $\left\lvert f\left(x\right) - L \right\rvert < \varepsilon$，从而 $\displaystyle \lim_{x \to a} f\left(x\right) = L$。
 :::
 
-在极限运算中，若 $\displaystyle \lim_{x \to a} f\left(x\right) = 0$，称 $f\left(x\right)$ 为当 $x \to a$ 时的无穷小量（Infinitesimal）；若两无穷小量满足 $\displaystyle \lim_{x \to a} f\left(x\right) / g\left(x\right) = 1$，称它们为等价无穷小（记作 $f\left(x\right) \sim g\left(x\right)$），在乘除因子中可安全互换。当分式或幂指式直接代入出现 $0/0$、$\infty/\infty$、$0 \cdot \infty$、$\infty - \infty$、$1^\infty$、$0^0$、$\infty^0$ 等情形时称为未定式（Indeterminate Form），通常需借助恒等变形、等价无穷小、洛必达法则（@ref(thm-calc-lhopital)）或泰勒展开（@ref(thm-calc-taylor)）求解。
+::: theorem {#thm-calc-heine-bridge title="海涅定理（归结原则，Heine's Theorem）"}
+设函数 $f$ 在点 $a$ 的某去心邻域 $U^\circ\left(a, r\right)$ 内有定义。则函数极限 $\displaystyle \lim_{x \to a} f\left(x\right) = L$ 存在，当且仅当对**任意**满足 $x_n \in U^\circ\left(a, r\right)$ 且 $\displaystyle \lim_{n \to \infty} x_n = a$ 的数列 $\left\{x_n\right\}$，恒有 $\displaystyle \lim_{n \to \infty} f\left(x_n\right) = L$。
+:::
+
+海涅定理架起了函数极限与数列极限之间的桥梁，尤其常用于**证明函数极限不存在**：只需找到两条趋近于 $a$ 的不同数列 $\left\{x_n\right\}, \left\{y_n\right\}$ 使 $\displaystyle \lim_{n \to \infty} f\left(x_n\right) \neq \lim_{n \to \infty} f\left(y_n\right)$（例如对 $f\left(x\right) = \sin\left(1/x\right)$ 取 $x_n = \frac{1}{2n\pi}$ 与 $y_n = \frac{1}{2n\pi + \pi/2}$，函数值分别恒为 $0$ 与 $1$，故 $x \to 0$ 时极限不存在）。
+
+在极限运算中，若 $\displaystyle \lim_{x \to a} f\left(x\right) = 0$，称 $f\left(x\right)$ 为当 $x \to a$ 时的无穷小量（Infinitesimal）；若两无穷小量满足 $\displaystyle \lim_{x \to a} f\left(x\right) / g\left(x\right) = 1$，称它们为等价无穷小（记作 $f\left(x\right) \sim g\left(x\right)$），在乘除因子中可安全互换。需要特别警惕**加减法中的等价替换陷阱**：当 $\alpha \sim \alpha_1$、$\beta \sim \beta_1$ 时，若 $\displaystyle \lim \frac{\alpha}{\beta} \neq -1$（减法对应 $\displaystyle \lim \frac{\alpha}{\beta} \neq 1$），则 $\alpha + \beta \sim \alpha_1 + \beta_1$ 仍成立；但一旦首项相互抵消（如 $\tan x - \sin x$ 中两项皆等价于 $x$），则不可直接作一阶替换，必须借助高阶等价无穷小或泰勒展开保留至首个非零阶项。常用等价无穷小汇总于@ref(tab-calc-equiv-infinitesimals)。
+
+::: table {#tab-calc-equiv-infinitesimals caption="常用等价无穷小速查表（当 $x \\to 0$ 时）"}
+| **一阶等价无穷小** | **二阶与三阶常用差式等价无穷小** |
+| --- | --- |
+| $\sin x \sim \tan x \sim \arcsin x \sim \arctan x \sim x$ | $1 - \cos x \sim \dfrac{1}{2}x^2$ |
+| $\mathrm{e}^x - 1 \sim x$，$a^x - 1 \sim x\ln a$（$a > 0$） | $x - \sin x \sim \dfrac{1}{6}x^3$，$\arcsin x - x \sim \dfrac{1}{6}x^3$ |
+| $\ln\left(1 + x\right) \sim x$ | $\tan x - x \sim \dfrac{1}{3}x^3$，$x - \arctan x \sim \dfrac{1}{3}x^3$ |
+| $\left(1 + x\right)^\alpha - 1 \sim \alpha x$（$\alpha \in \RR \setminus \left\{0\right\}$） | $\tan x - \sin x \sim \dfrac{1}{2}x^3$ |
+| $\sinh x \sim \tanh x \sim x$ | $x - \ln\left(1 + x\right) \sim \dfrac{1}{2}x^2$，$\mathrm{e}^x - 1 - x \sim \dfrac{1}{2}x^2$ |
+:::
+
+当分式或幂指式直接代入出现 $0/0$、$\infty/\infty$、$0 \cdot \infty$、$\infty - \infty$、$1^\infty$、$0^0$、$\infty^0$ 等情形时称为未定式（Indeterminate Form），通常需借助恒等变形、等价无穷小、洛必达法则（@ref(thm-calc-lhopital)）或泰勒展开（@ref(thm-calc-taylor)）求解。
 
 ::: proposition {#prop-calc-important-limits title="四个基本重要极限"}
 以下四个极限构成初等函数微分与级数展开的计算基石：

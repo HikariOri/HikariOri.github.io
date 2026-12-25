@@ -380,4 +380,33 @@ $$ {numbered=false}
   对 (2)，由独立样本假设知 $U = \left(n_1 - 1\right)S_1^2/\sigma_1^2 \sim \chi_{n_1 - 1}^2$ 与 $V = \left(n_2 - 1\right)S_2^2/\sigma_2^2 \sim \chi_{n_2 - 1}^2$ 相互独立，代入@ref(def-stat-t-f-dist) 即得@ref(eq-stat-f-ratio)。
 :::
 
-由于分母 $S$ 引入了额外的随机性，$t_\nu$ 分布关于零点对称但比标准正态分布具有更厚的尾部（例如 $\nu = 1$ 时退化为不存在数学期望的柯西分布；$\nu > 2$ 时方差为 $\nu/\left(\nu - 2\right) > 1$）。随着自由度 $\nu \to \infty$，由大数定律知 $U/\nu \xrightarrow{\PP} 1$，再由 Slutsky 定理可知 $t_\nu \xrightarrow{d} \mathcal{N}\left(0, 1\right)$。类似地，若 $T \sim t_\nu$，则 $T^2 = Z^2 / \left(U/\nu\right) \sim F_{1, \nu}$，这一联系在方差分析与线性回归的 $t$ 检验和 $F$ 检验等价性中反复出现。
+由于分母 $S$ 引入了额外的随机性，$t_\nu$ 分布关于零点对称但比标准正态分布具有更厚的尾部（例如 $\nu = 1$ 时退化为不存在数学期望的柯西分布；$\nu > 2$ 时方差为 $\nu/\left(\nu - 2\right) > 1$）。随着自由度 $\nu \to \infty$，由大数定律知 $U/\nu \xrightarrow{\PP} 1$，再由 Slutsky 定理可知 $t_\nu \xrightarrow{d} \mathcal{N}\left(0, 1\right)$。类似地，若 $T \sim t_\nu$，则 $T^2 = Z^2 / \left(U/\nu\right) \sim F_{1, \nu}$，这一联系在方差分析与线性回归的 $t$ 检验和 $F$ 检验等价性中反复出现。在查表与构造双侧置信区间时，记分布的上 $\alpha$ 分位点满足 $\PP\left(X > q_\alpha\right) = \alpha$，则 $t$ 分布的对称性与 $F$ 分布的倒数性（$F \sim F_{d_1, d_2} \implies 1/F \sim F_{d_2, d_1}$）给出两条常用换算恒等式：
+
+$$
+t_{1-\alpha}\left(\nu\right) = -t_\alpha\left(\nu\right), \qquad F_{1-\alpha}\left(d_1, d_2\right) = \frac{1}{F_\alpha\left(d_2, d_1\right)}.
+$$ {numbered=false}
+
+除正态均值与方差统计量外，在可靠性工程、极值分析与非参数统计中还频繁研究样本排序后得到的次序统计量分布。
+
+::: proposition {#prop-stat-order-dist title="次序统计量的精确分布"}
+设 $X_1, \dots, X_n$ 为来自连续型总体（分布函数 $F\left(x\right)$、概率密度 $f\left(x\right)$）的简单随机样本，将其从小到大排为次序统计量 $X_{\left(1\right)} \leq X_{\left(2\right)} \leq \dots \leq X_{\left(n\right)}$。则：
+
+1. **最大与最小次序统计量**：
+
+$$
+F_{\left(n\right)}\left(x\right) = \left[F\left(x\right)\right]^n, \qquad f_{\left(n\right)}\left(x\right) = n\left[F\left(x\right)\right]^{n-1} f\left(x\right),
+$$ {numbered=false}
+
+$$
+F_{\left(1\right)}\left(x\right) = 1 - \left[1 - F\left(x\right)\right]^n, \qquad f_{\left(1\right)}\left(x\right) = n\left[1 - F\left(x\right)\right]^{n-1} f\left(x\right).
+$$ {numbered=false}
+
+2. **一般第 $k$ 次序统计量（$1 \leq k \leq n$）**：由事件 $\left\{X_{\left(k\right)} \leq x\right\}$ 等价于至少有 $k$ 个样本不超过 $x$，得其分布函数与概率密度为
+
+$$
+F_{\left(k\right)}\left(x\right) = \sum_{j=k}^{n} \binom{n}{j} \left[F\left(x\right)\right]^j \left[1 - F\left(x\right)\right]^{n-j},
+\qquad
+f_{\left(k\right)}\left(x\right) = \frac{n!}{\left(k - 1\right)!\left(n - k\right)!}\left[F\left(x\right)\right]^{k-1}\left[1 - F\left(x\right)\right]^{n-k} f\left(x\right).
+$$ {#eq-stat-order-pdf}
+:::
+

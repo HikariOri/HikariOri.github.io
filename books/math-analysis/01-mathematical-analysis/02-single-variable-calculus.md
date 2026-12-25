@@ -119,7 +119,13 @@ $$ {numbered=false}
   当 $x \to x_0$ 时，由@ref(prop-calc-diff-cont) 知 $g\left(x\right) \to g\left(x_0\right) = u_0$，进而由 $\varphi$ 的连续性得 $\varphi\left(g\left(x\right)\right) \to \varphi\left(u_0\right) = f'\left(u_0\right)$。两边取极限即证 $h'\left(x_0\right) = f'\left(g\left(x_0\right)\right) g'\left(x_0\right)$。
 :::
 
-对导函数逐次求导即得高阶导数 $f''\left(x\right) = \frac{\mathrm{d}^{2} f}{\mathrm{d} x^{2}}, \dots, f^{(n)}\left(x\right) = \frac{\mathrm{d}^{n} f}{\mathrm{d} x^{n}}$。例如对 $f\left(x\right) = x^4$ 有 $f' = 4x^3, f'' = 12x^2, f''' = 24x, f^{(4)} = 24$ 且 $f^{(5)} = 0$。在经典运动学中，位移 $s\left(t\right)$ 的一至三阶时间导数依次对应速度（Velocity）、加速度（Acceleration）与加加速度（Jerk），四至六阶导数亦偶称 Snap、Crackle 与 Pop。对于隐式方程 $F\left(x, y\right) = 0$ 或幂指函数 $y = u\left(x\right)^{v\left(x\right)}$，结合链式法则可分别施以隐函数求导法与对数求导法；对于参数曲线 $x = x\left(t\right), y = y\left(t\right)$（$x'\left(t\right) \neq 0$），则有 $\frac{\mathrm{d} y}{\mathrm{d} x} = \frac{y'\left(t\right)}{x'\left(t\right)}$ 与 $\frac{\mathrm{d}^{2} y}{\mathrm{d} x^{2}} = \frac{y'' x' - y' x''}{\left(x'\right)^3}$。
+对导函数逐次求导即得高阶导数 $f''\left(x\right) = \frac{\mathrm{d}^{2} f}{\mathrm{d} x^{2}}, \dots, f^{(n)}\left(x\right) = \frac{\mathrm{d}^{n} f}{\mathrm{d} x^{n}}$。例如对 $f\left(x\right) = x^4$ 有 $f' = 4x^3, f'' = 12x^2, f''' = 24x, f^{(4)} = 24$ 且 $f^{(5)} = 0$。若 $u, v$ 均 $n$ 阶可导，则乘积的 $n$ 阶导数由与二项式定理同构的**莱布尼茨公式（Leibniz Formula）**给出：
+
+$$
+\left(u v\right)^{\left(n\right)} = \sum_{k=0}^{n} \binom{n}{k} u^{\left(n - k\right)} v^{\left(k\right)}.
+$$ {#eq-calc-leibniz-deriv}
+
+在经典运动学中，位移 $s\left(t\right)$ 的一至三阶时间导数依次对应速度（Velocity）、加速度（Acceleration）与加加速度（Jerk），四至六阶导数亦偶称 Snap、Crackle 与 Pop。对于隐式方程 $F\left(x, y\right) = 0$ 或幂指函数 $y = u\left(x\right)^{v\left(x\right)}$，结合链式法则可分别施以隐函数求导法与对数求导法；对于参数曲线 $x = x\left(t\right), y = y\left(t\right)$（$x'\left(t\right) \neq 0$），则有 $\frac{\mathrm{d} y}{\mathrm{d} x} = \frac{y'\left(t\right)}{x'\left(t\right)}$ 与 $\frac{\mathrm{d}^{2} y}{\mathrm{d} x^{2}} = \frac{y'' x' - y' x''}{\left(x'\right)^3}$。
 
 ### 微分中值定理与函数性态分析
 
@@ -211,8 +217,11 @@ $$ {#eq-calc-indef-integral}
 | $x^\alpha\;\left(\alpha \neq -1\right)$ | $\dfrac{x^{\alpha+1}}{\alpha + 1} + C$ | $\sin x$ | $-\cos x + C$ |
 | $\dfrac{1}{x}$ | $\ln\left\lvert x \right\rvert + C$ | $\cos x$ | $\sin x + C$ |
 | $\mathrm{e}^x$ | $\mathrm{e}^x + C$ | $\sec^2 x$ | $\tan x + C$ |
-| $a^x\;\left(a > 0, a \neq 1\right)$ | $\dfrac{a^x}{\ln a} + C$ | $\dfrac{1}{1 + x^2}$ | $\arctan x + C$ |
-| $\dfrac{1}{\sqrt{1 - x^2}}$ | $\arcsin x + C$ | $\dfrac{1}{\sqrt{x^2 + a^2}}$ | $\ln\left(x + \sqrt{x^2 + a^2}\right) + C$ |
+| $a^x\;\left(a > 0, a \neq 1\right)$ | $\dfrac{a^x}{\ln a} + C$ | $\tan x$ | $-\ln\left\lvert \cos x \right\rvert + C$ |
+| $\sec x$ | $\ln\left\lvert \sec x + \tan x \right\rvert + C$ | $\csc x$ | $\ln\left\lvert \csc x - \cot x \right\rvert + C$ |
+| $\dfrac{1}{x^2 + a^2}$ | $\dfrac{1}{a}\arctan\dfrac{x}{a} + C$ | $\dfrac{1}{x^2 - a^2}$ | $\dfrac{1}{2a}\ln\left\lvert \dfrac{x - a}{x + a} \right\rvert + C$ |
+| $\dfrac{1}{\sqrt{a^2 - x^2}}$ | $\arcsin\dfrac{x}{a} + C$（$a > 0$） | $\dfrac{1}{\sqrt{x^2 \pm a^2}}$ | $\ln\left\lvert x + \sqrt{x^2 \pm a^2} \right\rvert + C$ |
+| $\sqrt{a^2 - x^2}$ | $\dfrac{x}{2}\sqrt{a^2 - x^2} + \dfrac{a^2}{2}\arcsin\dfrac{x}{a} + C$ | $\sec x \tan x$ | $\sec x + C$ |
 :::
 
 与作为微分逆运算的不定积分不同，定积分是从几何面积与物理累积直接构造的分析对象。
@@ -285,7 +294,22 @@ $$
 \int_a^b u\left(x\right) v'\left(x\right)\dif x = \left[u\left(x\right) v\left(x\right)\right]_a^b - \int_a^b u'\left(x\right) v\left(x\right)\dif x.
 $$ {#eq-calc-ibp}
 
-在此基础上，结合有理函数的部分分式分解（Partial Fraction Decomposition）、根式问题的三角换元（如 $x = a\sin\theta, a\tan\theta, a\sec\theta$）以及高次三角与幂乘积的递推公式，便可处理绝大多数可解析表达的初等积分。
+在此基础上，结合有理函数的部分分式分解（Partial Fraction Decomposition）、根式问题的三角换元（如 $x = a\sin\theta, a\tan\theta, a\sec\theta$）以及下述定积分对称性与递推公式，可大幅简化高次三角函数与对称区间积分的计算。
+
+::: proposition {#prop-calc-symmetry-wallis title="定积分对称性、区间再现公式、积分中值定理与华里士公式"}
+1. **奇偶性与周期性**：若 $f$ 在对称区间 $\left[-a, a\right]$ 上连续，则偶函数满足 $\displaystyle \int_{-a}^{a} f\left(x\right)\dif x = 2\int_0^a f\left(x\right)\dif x$，奇函数积分为 $0$；若 $f$ 以 $T$ 为周期，则对任意 $a \in \RR$ 有 $\displaystyle \int_a^{a+T} f\left(x\right)\dif x = \int_0^T f\left(x\right)\dif x$。
+2. **区间再现公式（King's Rule）**：作代换 $t = a + b - x$ 立得 $\displaystyle \int_a^b f\left(x\right)\dif x = \int_a^b f\left(a + b - x\right)\dif x$，常用推论为 $\displaystyle \int_0^\pi x f\left(\sin x\right)\dif x = \frac{\pi}{2}\int_0^\pi f\left(\sin x\right)\dif x$。
+3. **积分第一中值定理**：若 $f, g \in C\left(\left[a, b\right]\right)$ 且 $g\left(x\right)$ 在 $\left[a, b\right]$ 上不变号，则存在 $\xi \in \left[a, b\right]$ 使 $\displaystyle \int_a^b f\left(x\right)g\left(x\right)\dif x = f\left(\xi\right)\int_a^b g\left(x\right)\dif x$（特别取 $g \equiv 1$ 得 $\displaystyle \int_a^b f\left(x\right)\dif x = f\left(\xi\right)\left(b - a\right)$）。
+4. **华里士公式（Wallis / 点火公式）**：对任意正整数 $n \geq 1$，由分部积分递推 $I_n = \frac{n - 1}{n}I_{n-2}$ 得
+
+$$
+\int_0^{\pi/2} \sin^n x \dif x = \int_0^{\pi/2} \cos^n x \dif x =
+\begin{cases}
+  \dfrac{\left(n - 1\right)!!}{n!!} \cdot \dfrac{\pi}{2}, & n \text{ 为偶数}, \\[8pt]
+  \dfrac{\left(n - 1\right)!!}{n!!}, & n \text{ 为奇数}.
+\end{cases}
+$$ {#eq-calc-wallis}
+:::
 
 ::: example {#ex-calc-ftc title="牛顿–莱布尼茨公式与分部积分"}
 直接应用@ref(eq-calc-ftc)得 $\displaystyle \int_0^2 x^2 \dif x = \left[x^3 / 3\right]_0^2 = 8 / 3$。对于 $\displaystyle \int_1^{\mathrm{e}} \ln x \dif x$，取 $u = \ln x, \mathrm{d}v = \mathrm{d}x$，由分部积分 @ref(eq-calc-ibp)得
