@@ -40,7 +40,13 @@ $$ {#eq-sp-bm-cov}
   不妨设 $0 \leq s \leq t$。将 $W_t$ 写为 $W_t = W_s + \left(W_t - W_s\right)$。由独立增量性知 $W_s = W_s - W_0$ 与 $W_t - W_s$ 相互独立且均值均为 $0$，于是
 
 $$
-\operatorname{Cov}\left(W_s, W_t\right) = \mathbb{E}\left[W_s W_t\right] = \mathbb{E}\left[W_s^2\right] + \mathbb{E}\left[W_s\right]\,\mathbb{E}\left[W_t - W_s\right] = s + 0 = s = \min\left(s, t\right).
+\begin{aligned}
+\operatorname{Cov}\left(W_s, W_t\right) &= \mathbb{E}\left[W_s W_t\right] \\
+  &= \mathbb{E}\left[W_s^2\right] + \mathbb{E}\left[W_s\right]\,\mathbb{E}\left[W_t - W_s\right] \\
+  &= s + 0 \\
+  &= s \\
+  &= \min\left(s, t\right).
+\end{aligned}
 $$ {numbered=false}
 
   当 $0 < s \leq t$ 时，结合 $\operatorname{Std}\left(W_s\right) = \sqrt{s}$ 与 $\operatorname{Std}\left(W_t\right) = \sqrt{t}$，即得 $\operatorname{Corr}\left(W_s, W_t\right) = s / \sqrt{st} = \sqrt{s / t}$。
@@ -131,8 +137,12 @@ $$ {#eq-sp-gbm-drag}
 
 $$
 \begin{aligned}
-\mathbb{E}\left[S_t\right] &= S_0 \mathrm{e}^{\left(\mu - \frac{1}{2}\sigma^2\right) t}\,\mathbb{E}\left[\mathrm{e}^{\sigma W_t}\right] = S_0 \mathrm{e}^{\left(\mu - \frac{1}{2}\sigma^2\right) t} \mathrm{e}^{\frac{1}{2}\sigma^2 t} = S_0 \mathrm{e}^{\mu t}, \\
-    \mathbb{E}\left[S_t^2\right] &= S_0^2 \mathrm{e}^{\left(2\mu - \sigma^2\right) t}\,\mathbb{E}\left[\mathrm{e}^{2\sigma W_t}\right] = S_0^2 \mathrm{e}^{\left(2\mu - \sigma^2\right) t} \mathrm{e}^{2\sigma^2 t} = S_0^2 \mathrm{e}^{\left(2\mu + \sigma^2\right) t}.
+\mathbb{E}\left[S_t\right] &= S_0 \mathrm{e}^{\left(\mu - \frac{1}{2}\sigma^2\right) t}\,\mathbb{E}\left[\mathrm{e}^{\sigma W_t}\right] \\
+  &= S_0 \mathrm{e}^{\left(\mu - \frac{1}{2}\sigma^2\right) t} \mathrm{e}^{\frac{1}{2}\sigma^2 t} \\
+  &= S_0 \mathrm{e}^{\mu t}, \\
+\mathbb{E}\left[S_t^2\right] &= S_0^2 \mathrm{e}^{\left(2\mu - \sigma^2\right) t}\,\mathbb{E}\left[\mathrm{e}^{2\sigma W_t}\right] \\
+  &= S_0^2 \mathrm{e}^{\left(2\mu - \sigma^2\right) t} \mathrm{e}^{2\sigma^2 t} \\
+  &= S_0^2 \mathrm{e}^{\left(2\mu + \sigma^2\right) t}.
 \end{aligned}
 $$ {numbered=false}
 
@@ -191,13 +201,20 @@ $$ {#eq-sp-ou-cov}
 在 @ref(eq-sp-ou-sol)中，随机积分 $\displaystyle I_t = \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)} \dif W_s$ 的被积函数为确定性平方可积函数，故 $I_t$ 服从零均值正态分布（详见@ref(ch-sp-ito-calculus)）。立即得到 $\mathbb{E}\left[X_t\right] = \theta + \left(X_0 - \theta\right)\mathrm{e}^{-\kappa t}$。由 Itô 等距（@ref(thm-sp-ito-integral)）计算方差：
 
 $$
-\operatorname{Var}\left(X_t\right) = \mathbb{E}\left[I_t^2\right] = \sigma^2 \int_0^t \mathrm{e}^{-2\kappa\left(t - s\right)} \dif s = \frac{\sigma^2}{2\kappa}\left(1 - \mathrm{e}^{-2\kappa t}\right).
+\begin{aligned}
+\operatorname{Var}\left(X_t\right) &= \mathbb{E}\left[I_t^2\right] \\
+  &= \sigma^2 \int_0^t \mathrm{e}^{-2\kappa\left(t - s\right)} \dif s \\
+  &= \frac{\sigma^2}{2\kappa}\left(1 - \mathrm{e}^{-2\kappa t}\right).
+\end{aligned}
 $$ {numbered=false}
 
   对 $0 \leq s \leq t$，利用解的流性质 $\displaystyle X_t - \theta = \left(X_s - \theta\right) \mathrm{e}^{-\kappa\left(t - s\right)} + \sigma \int_s^t \mathrm{e}^{-\kappa\left(t - u\right)} \dif W_u$，注意到右端第二项仅依赖区间 $\left[s, t\right]$ 上的布朗增量，与 $X_s$ 相互独立且零均值，从而
 
 $$
-\operatorname{Cov}\left(X_s, X_t\right) = \mathrm{e}^{-\kappa\left(t - s\right)} \operatorname{Var}\left(X_s\right) = \frac{\sigma^2}{2\kappa} \mathrm{e}^{-\kappa\left(t - s\right)}\left(1 - \mathrm{e}^{-2\kappa s}\right).
+\begin{aligned}
+\operatorname{Cov}\left(X_s, X_t\right) &= \mathrm{e}^{-\kappa\left(t - s\right)} \operatorname{Var}\left(X_s\right) \\
+  &= \frac{\sigma^2}{2\kappa} \mathrm{e}^{-\kappa\left(t - s\right)}\left(1 - \mathrm{e}^{-2\kappa s}\right).
+\end{aligned}
 $$ {numbered=false}
 
   令 $t \to +\infty$，$\mathbb{E}\left[X_t\right] \to \theta$ 且 $\operatorname{Var}\left(X_t\right) \to \sigma^2 / \left(2\kappa\right)$，得平稳极限分布。若 $X_0 \sim \mathcal{N}\left(\theta, \sigma^2 / \left(2\kappa\right)\right)$ 独立于 $W$，则 $\operatorname{Var}\left(X_t\right) = \mathrm{e}^{-2\kappa t}\frac{\sigma^2}{2\kappa} + \frac{\sigma^2}{2\kappa}\left(1 - \mathrm{e}^{-2\kappa t}\right) = \frac{\sigma^2}{2\kappa}$ 恒为常数，故 $\operatorname{Cov}\left(X_s, X_t\right) = \frac{\sigma^2}{2\kappa} \mathrm{e}^{-\kappa\left\lvert t - s \right\rvert}$。最后由 $\mathrm{e}^{-\kappa t_{1/2}} = 1/2$ 解得半衰期 $t_{1/2} = \left(\ln 2\right) / \kappa$。
@@ -343,7 +360,11 @@ $$ {#eq-sp-bb-cov}
 显然 $B_0 = W_0 = 0$，$B_T = W_T - W_T = 0$，且 $\mathbb{E}\left[B_t\right] = 0$。利用 $\mathbb{E}\left[W_s W_t\right] = \min\left(s, t\right)$ 展开协方差：
 
 $$
-\mathbb{E}\left[B_s B_t\right] = \mathbb{E}\left[W_s W_t\right] - \frac{t}{T}\mathbb{E}\left[W_s W_T\right] - \frac{s}{T}\mathbb{E}\left[W_T W_t\right] + \frac{s t}{T^2}\mathbb{E}\left[W_T^2\right] = \min\left(s, t\right) - \frac{s t}{T} - \frac{s t}{T} + \frac{s t}{T} = \min\left(s, t\right) - \frac{s t}{T}.
+\begin{aligned}
+\mathbb{E}\left[B_s B_t\right] &= \mathbb{E}\left[W_s W_t\right] - \frac{t}{T}\mathbb{E}\left[W_s W_T\right] - \frac{s}{T}\mathbb{E}\left[W_T W_t\right] + \frac{s t}{T^2}\mathbb{E}\left[W_T^2\right] \\
+  &= \min\left(s, t\right) - \frac{s t}{T} - \frac{s t}{T} + \frac{s t}{T} \\
+  &= \min\left(s, t\right) - \frac{s t}{T}.
+\end{aligned}
 $$ {numbered=false}
 
   进一步，对任意 $t \in \left[0, T\right]$ 计算 $B_t$ 与 $W_T$ 的协方差：

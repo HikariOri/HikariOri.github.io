@@ -97,7 +97,10 @@ $$ {#eq-sp-linear-sde-sol}
 首先求解 OU 方程。引入确定性光滑积分因子 $\mathrm{e}^{\kappa t}$，对乘积 $Y_t = \mathrm{e}^{\kappa t} X_t$ 应用随机分部积分（@ref(prop-sp-ito-ibp)，因 $\mathrm{e}^{\kappa t}$ 为确定性光滑函数，二次协变差为零）：
 
 $$
-\mathrm{d}\left(\mathrm{e}^{\kappa t} X_t\right) = \kappa \mathrm{e}^{\kappa t} X_t \dif t + \mathrm{e}^{\kappa t}\left(\kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t\right) = \kappa\theta \mathrm{e}^{\kappa t}\dif t + \sigma \mathrm{e}^{\kappa t}\dif W_t.
+\begin{aligned}
+\mathrm{d}\left(\mathrm{e}^{\kappa t} X_t\right) &= \kappa \mathrm{e}^{\kappa t} X_t \dif t + \mathrm{e}^{\kappa t}\left(\kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t\right) \\
+  &= \kappa\theta \mathrm{e}^{\kappa t}\dif t + \sigma \mathrm{e}^{\kappa t}\dif W_t.
+\end{aligned}
 $$ {numbered=false}
 
   两端从 $0$ 到 $t$ 积分：
@@ -111,7 +114,10 @@ $$ {numbered=false}
   其次推导一般线性方程 @ref(eq-sp-linear-sde-sol)。记 $H_t = G_t^{-1} = \exp\left(\left(\tfrac{1}{2} c^2 - a\right) t - c W_t\right)$，应用一维 Itô 公式（@ref(thm-sp-ito)）于 $H_t$，注意到二阶修正项为 $\frac{1}{2}\left(-c\right)^2 H_t \dif t = \frac{1}{2} c^2 H_t \dif t$，故
 
 $$
-\mathrm{d}H_t = \left(\frac{1}{2} c^2 - a + \frac{1}{2} c^2\right) H_t \dif t - c H_t \dif W_t = \left(c^2 - a\right) H_t \dif t - c H_t \dif W_t.
+\begin{aligned}
+\mathrm{d}H_t &= \left(\frac{1}{2} c^2 - a + \frac{1}{2} c^2\right) H_t \dif t - c H_t \dif W_t \\
+  &= \left(c^2 - a\right) H_t \dif t - c H_t \dif W_t.
+\end{aligned}
 $$ {numbered=false}
 
   再对乘积 $H_t X_t$ 应用随机分部积分 @ref(eq-sp-ito-ibp)，其中二次协变差为 $\mathrm{d}\left[H, X\right]_t = \left(-c H_t\right)\left(c X_t + d\right)\dif t = \left(-c^2 H_t X_t - c d H_t\right)\dif t$。合并所有漂移项与扩散项：
@@ -242,7 +248,10 @@ Dynkin 公式描述了测试函数期望的演化；若将期望改写为关于�
 设一维扩散过程满足 $\mathrm{d}X_t = b\left(t, X_t\right)\dif t + \sigma\left(t, X_t\right)\dif W_t$，且 $X_t$ 具有充分光滑的概率密度函数 $p\left(t, x\right)$（在无穷远处及其导数充分快衰减至零）。则 $p\left(t, x\right)$ 满足 Fokker–Planck 偏微分方程：
 
 $$
-\frac{\partial p}{\partial t}\left(t, x\right) = -\frac{\partial }{\partial x}\left(b\left(t, x\right) p\left(t, x\right)\right) + \frac{1}{2}\frac{\partial^{2} }{\partial x^{2}}\left(\sigma^2\left(t, x\right) p\left(t, x\right)\right) = \left(\mathcal{L}_t^* p\right)\left(t, x\right),
+\begin{aligned}
+\frac{\partial p}{\partial t}\left(t, x\right) &= -\frac{\partial }{\partial x}\left(b\left(t, x\right) p\left(t, x\right)\right) + \frac{1}{2}\frac{\partial^{2} }{\partial x^{2}}\left(\sigma^2\left(t, x\right) p\left(t, x\right)\right) \\
+  &= \left(\mathcal{L}_t^* p\right)\left(t, x\right),
+\end{aligned}
 $$ {#eq-sp-fokker-planck}
 
   其中 $\mathcal{L}_t^*$ 称为生成元 $\mathcal{L}_t$ 在 $L^2\left(\RR\right)$ 中的形式伴随算子。特别地，对标准布朗运动（$b = 0, \sigma = 1$），前向方程退化为一维热传导方程 $\frac{\partial p}{\partial t} = \frac{1}{2}\frac{\partial^{2} p}{\partial x^{2}}$。
@@ -252,7 +261,10 @@ $$ {#eq-sp-fokker-planck}
 任取紧支光滑测试函数 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR\right)$。由期望的定义与 Dynkin 公式（对时变系数形式同样成立），有
 
 $$
-\int_\RR \varphi\left(x\right) p\left(t, x\right)\dif x = \mathbb{E}\left[\varphi\left(X_t\right)\right] = \mathbb{E}\left[\varphi\left(X_0\right)\right] + \int_0^t \mathbb{E}\left[\left(\mathcal{L}_s \varphi\right)\left(X_s\right)\right]\dif s.
+\begin{aligned}
+\int_\RR \varphi\left(x\right) p\left(t, x\right)\dif x &= \mathbb{E}\left[\varphi\left(X_t\right)\right] \\
+  &= \mathbb{E}\left[\varphi\left(X_0\right)\right] + \int_0^t \mathbb{E}\left[\left(\mathcal{L}_s \varphi\right)\left(X_s\right)\right]\dif s.
+\end{aligned}
 $$ {numbered=false}
 
   两端对 $t$ 求导，在积分号下求导并将右端期望写成密度积分：

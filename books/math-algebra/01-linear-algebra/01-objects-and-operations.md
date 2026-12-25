@@ -272,8 +272,13 @@ $$ {#eq-la-trace-cyclic}
 直接按矩阵乘法 @ref(eq-la-matmul)与迹的定义展开，交换有限双重求和次序即得：
 
 $$
-\tr\left(\mathbf{A}\mathbf{B}\right) = \sum_{i=1}^m \left(\mathbf{A}\mathbf{B}\right)_{ii} = \sum_{i=1}^m \sum_{k=1}^n A_{ik} B_{ki}
-    = \sum_{k=1}^n \sum_{i=1}^m B_{ki} A_{ik} = \sum_{k=1}^n \left(\mathbf{B}\mathbf{A}\right)_{kk} = \tr\left(\mathbf{B}\mathbf{A}\right).
+\begin{aligned}
+\tr\left(\mathbf{A}\mathbf{B}\right) &= \sum_{i=1}^m \left(\mathbf{A}\mathbf{B}\right)_{ii} \\
+  &= \sum_{i=1}^m \sum_{k=1}^n A_{ik} B_{ki} \\
+  &= \sum_{k=1}^n \sum_{i=1}^m B_{ki} A_{ik} \\
+  &= \sum_{k=1}^n \left(\mathbf{B}\mathbf{A}\right)_{kk} \\
+  &= \tr\left(\mathbf{B}\mathbf{A}\right).
+\end{aligned}
 $$ {numbered=false}
 
   三矩阵情形将 $\mathbf{A}\mathbf{B}$ 视作整体并重复应用@ref(eq-la-trace-cyclic)即证。

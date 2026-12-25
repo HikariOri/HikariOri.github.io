@@ -219,7 +219,10 @@ BRDF 表示从每个方向入射的光有多少反射到每个出射方向 $\ome
 BRDF 的定义如下：
 
 $$
-f_r\left(\omega_i, \omega_o\right) = \frac{\mathrm{d}L_o\left(\omega_o\right)}{\mathrm{d}E_i\left(\omega_i\right)} = \frac{\mathrm{d}L_o\left(\omega_o\right)}{L_i\left(\omega_i\right) \cos\theta_i \, \mathrm{d}\omega_i} \, \left[\frac{1}{\mathrm{sr}}\right]
+\begin{aligned}
+f_r\left(\omega_i, \omega_o\right) &= \frac{\mathrm{d}L_o\left(\omega_o\right)}{\mathrm{d}E_i\left(\omega_i\right)} \\
+  &= \frac{\mathrm{d}L_o\left(\omega_o\right)}{L_i\left(\omega_i\right) \cos\theta_i \, \mathrm{d}\omega_i} \, \left[\frac{1}{\mathrm{sr}}\right]
+\end{aligned}
 $$
 
 #### BRDF 的性质
@@ -259,7 +262,10 @@ $$
   结合可逆性进一步得到对称形式：
 
 $$
-f_r\left(\theta_i, \theta_o, \phi_o - \phi_i\right) = f_r\left(\theta_o, \theta_i, \phi_i - \phi_o\right) = f_r\left(\theta_i, \theta_o, \left|\phi_o - \phi_i\right|\right)
+\begin{aligned}
+f_r\left(\theta_i, \theta_o, \phi_o - \phi_i\right) &= f_r\left(\theta_o, \theta_i, \phi_i - \phi_o\right) \\
+  &= f_r\left(\theta_i, \theta_o, \left|\phi_o - \phi_i\right|\right)
+\end{aligned}
 $$
 
   **各向异性**：材质表面存在方向性微结构（如拉丝金属、丝绸、头发），BRDF 依赖入射与出射的绝对方位角 $\phi_i, \phi_o$，无法化简为仅依赖 $\left|\phi_o - \phi_i\right|$ 的形式，但仍满足基本互易性 $f_r\left(\theta_i, \phi_i; \theta_o, \phi_o\right) = f_r\left(\theta_o, \phi_o; \theta_i, \phi_i\right)$。

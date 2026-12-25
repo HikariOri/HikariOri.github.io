@@ -87,13 +87,21 @@ $$ {numbered=false}
 以下证明凸情形下的全局充分性（必要性的几何直观在于：负目标梯度 $-\nabla f\left(\mathbf{x}^*\right)$ 必须落于活跃不等式约束梯度生成的非负凸锥与等式约束梯度子空间之和内，否则必存在可行下降方向）。设 $\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right)$ 满足全部 KKT 条件，任取可行点 $\mathbf{x}$。因 $\lambda_i^* \geq 0$、$f$ 与 $g_i$ 凸、$h_j$ 仿射，函数 $\mathbf{y} \mapsto \mathcal{L}\left(\mathbf{y}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right)$ 仍为可微凸函数。由一阶凸性不等式与驻点条件 $\nabla_{\mathbf{x}}\mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) = \mathbf{0}$，有
 
 $$
-\mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) \geq \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) + \left\langle \nabla_{\mathbf{x}}\mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right), \mathbf{x} - \mathbf{x}^* \right\rangle = \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right).
+\begin{aligned}
+\mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) &\geq \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) + \left\langle \nabla_{\mathbf{x}}\mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right), \mathbf{x} - \mathbf{x}^* \right\rangle \\
+  &= \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right).
+\end{aligned}
 $$ {numbered=false}
 
   再利用互补松弛性 $\lambda_i^* g_i\left(\mathbf{x}^*\right) = 0$、等式约束 $h_j\left(\mathbf{x}\right) = h_j\left(\mathbf{x}^*\right) = 0$ 以及 $\lambda_i^* g_i\left(\mathbf{x}\right) \leq 0$，展开得
 
 $$
-f\left(\mathbf{x}\right) \geq f\left(\mathbf{x}\right) + \sum_{i=1}^p \lambda_i^* g_i\left(\mathbf{x}\right) = \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) \geq \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) = f\left(\mathbf{x}^*\right),
+\begin{aligned}
+f\left(\mathbf{x}\right) &\geq f\left(\mathbf{x}\right) + \sum_{i=1}^p \lambda_i^* g_i\left(\mathbf{x}\right) \\
+  &= \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) \\
+  &\geq \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) \\
+  &= f\left(\mathbf{x}^*\right),
+\end{aligned}
 $$ {numbered=false}
 
   从而 $\mathbf{x}^*$ 为全局最优解。
@@ -155,7 +163,10 @@ $$ {numbered=false}
   故 $T\left(X\right) \subseteq X$。再验证压缩性：对任意 $\mathbf{y}_1, \mathbf{y}_2 \in X$，利用利普希茨条件得
 
 $$
-\left\lVert \left(T\mathbf{y}_1\right)\left(t\right) - \left(T\mathbf{y}_2\right)\left(t\right) \right\rVert \leq \left\lvert \int_{t_0}^t L\left\lVert \mathbf{y}_1\left(s\right) - \mathbf{y}_2\left(s\right) \right\rVert\dif s \right\rvert \leq \left(L\delta\right)\left\lVert \mathbf{y}_1 - \mathbf{y}_2 \right\rVert_\infty.
+\begin{aligned}
+\left\lVert \left(T\mathbf{y}_1\right)\left(t\right) - \left(T\mathbf{y}_2\right)\left(t\right) \right\rVert &\leq \left\lvert \int_{t_0}^t L\left\lVert \mathbf{y}_1\left(s\right) - \mathbf{y}_2\left(s\right) \right\rVert\dif s \right\rvert \\
+  &\leq \left(L\delta\right)\left\lVert \mathbf{y}_1 - \mathbf{y}_2 \right\rVert_\infty.
+\end{aligned}
 $$ {numbered=false}
 
   因 $q \coloneqq L\delta < 1$，$T$ 为完备空间 $X$ 上的严格压缩映射。从 $\mathbf{y}^{(0)}\left(t\right) \equiv \mathbf{y}_0$ 出发构造皮卡迭代列 $\mathbf{y}^{(k+1)} = T\mathbf{y}^{(k)}$，由几何级数估计 $\left\lVert \mathbf{y}^{(k+1)} - \mathbf{y}^{(k)} \right\rVert_\infty \leq q^k \left\lVert \mathbf{y}^{(1)} - \mathbf{y}^{(0)} \right\rVert_\infty$ 与魏尔斯特拉斯判别法 @ref(thm-calc-weierstrass-m) 知 $\left\{\mathbf{y}^{(k)}\right\}$ 一致收敛于 $T$ 在 $X$ 中的唯一不动点 $\mathbf{y}^*$，它即为初值问题的唯一局部解。
@@ -243,8 +254,10 @@ $$ {numbered=false}
   对应时间模态为 $T_n\left(t\right) = \exp\!\left(-\alpha\frac{n^2\pi^2}{L^2} t\right)$。由线性叠加原理并借助傅里叶正弦级数匹配初始条件 $\varphi\left(x\right)$，求得最终级数解：
 
 $$
-u\left(x, t\right) = \sum_{n=1}^\infty c_n \exp\!\left(-\alpha\frac{n^2\pi^2}{L^2} t\right) \sin\!\left(\frac{n\pi x}{L}\right), \qquad
-    c_n = \frac{2}{L}\int_0^L \varphi\left(x\right)\sin\!\left(\frac{n\pi x}{L}\right)\dif x.
+\begin{aligned}
+u\left(x, t\right) &= \sum_{n=1}^\infty c_n \exp\!\left(-\alpha\frac{n^2\pi^2}{L^2} t\right) \sin\!\left(\frac{n\pi x}{L}\right), \\
+c_n &= \frac{2}{L}\int_0^L \varphi\left(x\right)\sin\!\left(\frac{n\pi x}{L}\right)\dif x.
+\end{aligned}
 $$ {#eq-calc-heat-sol}
 
   @ref(eq-calc-heat-sol)清晰揭示了抛物型方程的本质平滑效应：波数为 $n$ 的高频空间模态以 $\mathrm{e}^{-\alpha \left(n\pi / L\right)^2 t}$ 的速率呈平方指数级衰减（例如 $n = 3$ 模态衰减速度是基模的 $9$ 倍），因此即便初始温度分布存在尖锐跳变，在任意 $t > 0$ 时刻解都会瞬间变得无穷光滑（见@ref(fig-calc-heat-pde)）。

@@ -58,13 +58,20 @@ $$ {#eq-prob-conv-hierarchy}
 首先设 $X_n \xrightarrow{\mathrm{a.s.}} X$。任取 $\varepsilon > 0$，令 $\displaystyle B_m = \bigcup_{n=m}^\infty \left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$。显然 $B_1 \supseteq B_2 \supseteq \cdots$，且 $\displaystyle \bigcap_{m=1}^\infty B_m = \limsup_{n \to \infty}\left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$ 中的每个样本点均不满足 $X_n\left(\omega\right) \to X\left(\omega\right)$，故 $\displaystyle \mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) = 0$。由概率测度的上连续性（@ref(thm-prob-continuity)），
 
 $$
-0 \leq \limsup_{n \to \infty} \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) \leq \lim_{m \to \infty} \mathbb{P}\left(B_m\right) = \mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) = 0,
+\begin{aligned}
+0 \leq \limsup_{n \to \infty} \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) &\leq \lim_{m \to \infty} \mathbb{P}\left(B_m\right) \\
+  &= \mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) \\
+  &= 0,
+\end{aligned}
 $$ {numbered=false}
 
   故 $X_n \xrightarrow{P} X$。其次，若 $X_n \xrightarrow{L^p} X$，由马尔可夫不等式（@ref(thm-prob-markov-chebyshev)）立得
 
 $$
-\mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) = \mathbb{P}\left(\left\lvert X_n - X \right\rvert^p \geq \varepsilon^p\right) \leq \frac{\mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right]}{\varepsilon^p} \to 0.
+\begin{aligned}
+\mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) &= \mathbb{P}\left(\left\lvert X_n - X \right\rvert^p \geq \varepsilon^p\right) \\
+  &\leq \frac{\mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right]}{\varepsilon^p} \to 0.
+\end{aligned}
 $$ {numbered=false}
 
   最后，设 $X_n \xrightarrow{P} X$，$x$ 为 $F_X$ 的连续点。对任意 $\varepsilon > 0$，利用事件包含 $\left\{X_n \leq x\right\} \subseteq \left\{X \leq x + \varepsilon\right\} \cup \left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$ 得 $F_{X_n}\left(x\right) \leq F_X\left(x + \varepsilon\right) + \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right)$；对称地，$F_X\left(x - \varepsilon\right) \leq F_{X_n}\left(x\right) + \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right)$。令 $n \to \infty$ 得 $\displaystyle F_X\left(x - \varepsilon\right) \leq \liminf F_{X_n}\left(x\right) \leq \limsup F_{X_n}\left(x\right) \leq F_X\left(x + \varepsilon\right)$，再令 $\varepsilon \to 0^+$ 并利用 $F_X$ 在 $x$ 处连续即证 $F_{X_n}\left(x\right) \to F_X\left(x\right)$。
@@ -129,7 +136,11 @@ $$ {numbered=false}
   若仅假设 $\mathbb{E}\left[\left\lvert X_1 \right\rvert\right] < +\infty$ 而方差未必有限（辛钦弱大数定律），可利用特征函数证明：由@ref(prop-prob-cf-properties) 的泰勒展开 @ref(eq-prob-cf-taylor)（取 $n = 1$），有 $\varphi_{X_1}\left(u\right) = 1 + \mathrm{i}\mu u + o\left(\left\lvert u \right\rvert\right)$（$u \to 0$）。对任意固定的 $t \in \RR$，样本均值的特征函数为
 
 $$
-\varphi_{\overline{X}_n}\left(t\right) = \left(\varphi_{X_1}\left(t/n\right)\right)^n = \left(1 + \frac{\mathrm{i}\mu t}{n} + o\left(\frac{1}{n}\right)\right)^n \xrightarrow{n \to \infty} \mathrm{e}^{\mathrm{i}\mu t}.
+\begin{aligned}
+\varphi_{\overline{X}_n}\left(t\right) &= \left(\varphi_{X_1}\left(t/n\right)\right)^n \\
+  &= \left(1 + \frac{\mathrm{i}\mu t}{n} + o\left(\frac{1}{n}\right)\right)^n \\
+  &\xrightarrow{n \to \infty} \mathrm{e}^{\mathrm{i}\mu t}.
+\end{aligned}
 $$ {numbered=false}
 
   因为 $\mathrm{e}^{\mathrm{i}\mu t}$ 恰好是常随机变量 $\mu$ 的特征函数，由勒维连续性定理（@ref(thm-prob-levy-cont)）得 $\overline{X}_n \xrightarrow{d} \mu$；由于极限为确定常数，这等价于 $\overline{X}_n \xrightarrow{P} \mu$。
@@ -151,7 +162,12 @@ $$ {numbered=false}
   其中常数 $C = \mathbb{E}\left[X_1^4\right] + 3\left(\mathbb{E}\left[X_1^2\right]\right)^2 < +\infty$。对任意 $\varepsilon > 0$，应用马尔可夫不等式得
 
 $$
-\sum_{n=1}^\infty \mathbb{P}\left(\left\lvert \overline{X}_n \right\rvert \geq \varepsilon\right) = \sum_{n=1}^\infty \mathbb{P}\left(S_n^4 \geq n^4 \varepsilon^4\right) \leq \sum_{n=1}^\infty \frac{\mathbb{E}\left[S_n^4\right]}{n^4 \varepsilon^4} \leq \frac{C}{\varepsilon^4} \sum_{n=1}^\infty \frac{1}{n^2} < +\infty.
+\begin{aligned}
+\sum_{n=1}^\infty \mathbb{P}\left(\left\lvert \overline{X}_n \right\rvert \geq \varepsilon\right) &= \sum_{n=1}^\infty \mathbb{P}\left(S_n^4 \geq n^4 \varepsilon^4\right) \\
+  &\leq \sum_{n=1}^\infty \frac{\mathbb{E}\left[S_n^4\right]}{n^4 \varepsilon^4} \\
+  &\leq \frac{C}{\varepsilon^4} \sum_{n=1}^\infty \frac{1}{n^2} \\
+  &< +\infty.
+\end{aligned}
 $$ {numbered=false}
 
   由第一波莱尔–坎泰利引理（@ref(lem-prob-borel-cantelli)），对任意 $\varepsilon > 0$ 有 $\mathbb{P}\left(\left\lvert \overline{X}_n \right\rvert \geq \varepsilon \text{ 无限次}\right) = 0$。沿有理数 $\varepsilon_k = 1/k$ 取可数并，即得 $\mathbb{P}\left(\overline{X}_n \to 0\right) = 1$。
@@ -173,13 +189,20 @@ $$ {#eq-prob-clt}
 令标准化随机变量 $Y_i = \left(X_i - \mu\right)/\sigma$，则 $Y_1, Y_2, \dots$ 独立同分布，满足 $\mathbb{E}\left[Y_1\right] = 0$ 与 $\mathbb{E}\left[Y_1^2\right] = 1$，且待求统计量为 $\displaystyle S_n = \frac{1}{\sqrt{n}}\sum_{i=1}^n Y_i$。由特征函数的独立乘积与尺度性质（@ref(prop-prob-cf-properties)），对任意固定 $t \in \RR$ 有
 
 $$
-\varphi_{S_n}\left(t\right) = \mathbb{E}\left[\exp\left(\mathrm{i} t \frac{Y_1 + \cdots + Y_n}{\sqrt{n}}\right)\right] = \prod_{k=1}^n \varphi_{Y_k}\left(\frac{t}{\sqrt{n}}\right) = \left[\varphi_{Y_1}\left(\frac{t}{\sqrt{n}}\right)\right]^n.
+\begin{aligned}
+\varphi_{S_n}\left(t\right) &= \mathbb{E}\left[\exp\left(\mathrm{i} t \frac{Y_1 + \cdots + Y_n}{\sqrt{n}}\right)\right] \\
+  &= \prod_{k=1}^n \varphi_{Y_k}\left(\frac{t}{\sqrt{n}}\right) \\
+  &= \left[\varphi_{Y_1}\left(\frac{t}{\sqrt{n}}\right)\right]^n.
+\end{aligned}
 $$ {numbered=false}
 
   由于 $\mathbb{E}\left[Y_1^2\right] = 1 < +\infty$，由@ref(prop-prob-cf-properties) 的二阶泰勒展开 @ref(eq-prob-cf-taylor)，当 $u \to 0$ 时
 
 $$
-\varphi_{Y_1}\left(u\right) = 1 + \mathrm{i} u\,\mathbb{E}\left[Y_1\right] + \frac{\left(\mathrm{i} u\right)^2}{2}\mathbb{E}\left[Y_1^2\right] + o\left(u^2\right) = 1 - \frac{u^2}{2} + o\left(u^2\right).
+\begin{aligned}
+\varphi_{Y_1}\left(u\right) &= 1 + \mathrm{i} u\,\mathbb{E}\left[Y_1\right] + \frac{\left(\mathrm{i} u\right)^2}{2}\mathbb{E}\left[Y_1^2\right] + o\left(u^2\right) \\
+  &= 1 - \frac{u^2}{2} + o\left(u^2\right).
+\end{aligned}
 $$ {numbered=false}
 
   代入 $u = t / \sqrt{n}$（固定 $t$ 令 $n \to \infty$），得
@@ -250,7 +273,11 @@ $$ {#eq-prob-chebyshev}
 因 $X \geq 0$，在事件 $\left\{X \geq a\right\}$ 上有 $X \geq a$，而在其补集上有 $X \geq 0$，故逐点不等式 $X \geq a\,\mathbf{1}_{\left\{X \geq a\right\}}$ 恒成立。两边取数学期望并注意到 $\mathbb{E}\left[\mathbf{1}_{A}\right] = \mathbb{P}\left(A\right)$，得 $\mathbb{E}\left[X\right] \geq a\,\mathbb{P}\left(X \geq a\right)$，除以 $a > 0$ 即证@ref(eq-prob-markov)。将马尔可夫不等式应用于非负随机变量 $\left(X - \mu\right)^2$ 与阈值 $\varepsilon^2 > 0$，立刻得到
 
 $$
-\mathbb{P}\left(\left\lvert X - \mu \right\rvert \geq \varepsilon\right) = \mathbb{P}\left(\left(X - \mu\right)^2 \geq \varepsilon^2\right) \leq \frac{\mathbb{E}\left[\left(X - \mu\right)^2\right]}{\varepsilon^2} = \frac{\operatorname{Var}\left(X\right)}{\varepsilon^2}.
+\begin{aligned}
+\mathbb{P}\left(\left\lvert X - \mu \right\rvert \geq \varepsilon\right) &= \mathbb{P}\left(\left(X - \mu\right)^2 \geq \varepsilon^2\right) \\
+  &\leq \frac{\mathbb{E}\left[\left(X - \mu\right)^2\right]}{\varepsilon^2} \\
+  &= \frac{\operatorname{Var}\left(X\right)}{\varepsilon^2}.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -334,7 +361,10 @@ $$ {numbered=false}
   由独立性与切尔诺夫界（@ref(thm-prob-chernoff)），对任意 $s > 0$ 有
 
 $$
-\mathbb{P}\left(S_n - \mathbb{E}\left[S_n\right] \geq t\right) \leq \mathrm{e}^{-s t} \prod_{i=1}^n \mathbb{E}\left[\mathrm{e}^{s Y_i}\right] \leq \exp\left(-s t + \frac{s^2}{8}\sum_{i=1}^n \left(b_i - a_i\right)^2\right).
+\begin{aligned}
+\mathbb{P}\left(S_n - \mathbb{E}\left[S_n\right] \geq t\right) &\leq \mathrm{e}^{-s t} \prod_{i=1}^n \mathbb{E}\left[\mathrm{e}^{s Y_i}\right] \\
+  &\leq \exp\left(-s t + \frac{s^2}{8}\sum_{i=1}^n \left(b_i - a_i\right)^2\right).
+\end{aligned}
 $$ {numbered=false}
 
   选取使右端指数最小的 $\displaystyle s^* = \frac{4 t}{\sum_{i=1}^n \left(b_i - a_i\right)^2} > 0$，代入即得单侧上界 $\displaystyle \exp\left(-\frac{2 t^2}{\sum_{i=1}^n \left(b_i - a_i\right)^2}\right)$。对 $-Y_i$ 重复相同论证得到另一侧上界，利用并集界相加即证@ref(eq-prob-hoeffding)。

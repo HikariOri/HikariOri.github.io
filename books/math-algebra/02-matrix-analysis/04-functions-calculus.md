@@ -100,9 +100,11 @@ $$ {numbered=false}
 由 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$ 知 $\mathrm{e}^{\mathbf{A}} = \mathbf{U}\mathrm{e}^{\mathbf{T}}\mathbf{U}^{\mathrm{H}}$，而上三角矩阵 $\mathrm{e}^{\mathbf{T}}$ 的对角元为 $\mathrm{e}^{\lambda_i}$，故 $\displaystyle \det\left(\mathrm{e}^{\mathbf{A}}\right) = \prod_{i=1}^{n} \mathrm{e}^{\lambda_i} = \mathrm{e}^{\sum_{i=1}^{n}\lambda_i} = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。当 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 时，Cauchy 乘积与二项式展开给出
 
 $$
-\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}
-    = \sum_{n=0}^{\infty} \sum_{j=0}^{n} \frac{\mathbf{A}^j}{j!}\frac{\mathbf{B}^{n-j}}{\left(n-j\right)!}
-    = \sum_{n=0}^{\infty} \frac{\left(\mathbf{A} + \mathbf{B}\right)^n}{n!} = \mathrm{e}^{\mathbf{A} + \mathbf{B}};
+\begin{aligned}
+\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}} &= \sum_{n=0}^{\infty} \sum_{j=0}^{n} \frac{\mathbf{A}^j}{j!}\frac{\mathbf{B}^{n-j}}{\left(n-j\right)!} \\
+  &= \sum_{n=0}^{\infty} \frac{\left(\mathbf{A} + \mathbf{B}\right)^n}{n!} \\
+  &= \mathrm{e}^{\mathbf{A} + \mathbf{B}};
+\end{aligned}
 $$ {numbered=false}
 
   取 $\mathbf{B} = -\mathbf{A}$ 立得 $\left(\mathrm{e}^{\mathbf{A}}\right)^{-1} = \mathrm{e}^{-\mathbf{A}}$。逐项求导级数即证微分性质与 ODE 解公式。
@@ -229,9 +231,10 @@ $$ {#eq-ma-diff-logdet}
 若记 $\mathbf{W} \coloneqq \mathbf{A}^{-1}$，则对任意可微标量函数 $J\left(\mathbf{A}\right)$ 成立逆矩阵链式法则 $\frac{\partial J}{\partial \mathbf{A}} = -\mathbf{A}^{-\mathsf{T}}\frac{\partial J}{\partial \mathbf{W}}\mathbf{A}^{-\mathsf{T}}$；对一般标量复合函数 $g\left(\mathbf{U}\left(\mathbf{X}\right)\right)$，矩阵链式法则按分量写为 $\frac{\partial g}{\partial X_{ij}} = \tr\left(\left(\frac{\partial g}{\partial \mathbf{U}}\right)^{\mathsf{T}}\frac{\partial \mathbf{U}}{\partial X_{ij}}\right)$[@petersen-matrix-cookbook]。在向量范数与广义瑞利商求导中，常用以下两式（对 $\mathbf{x} \neq \mathbf{a}$ 与 $\mathbf{B}\mathbf{x} \neq \mathbf{0}$）：
 
 $$
-\nabla_{\mathbf{x}}\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2 = \frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}, \qquad
-  \frac{\partial}{\partial \mathbf{x}}\left(\frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\right)
-  = \frac{1}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\left(\mathbf{I} - \frac{\left(\mathbf{x} - \mathbf{a}\right)\left(\mathbf{x} - \mathbf{a}\right)^{\mathsf{T}}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2^2}\right),
+\begin{aligned}
+\nabla_{\mathbf{x}}\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2 &= \frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}, \\
+\frac{\partial}{\partial \mathbf{x}}\left(\frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\right) &= \frac{1}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\left(\mathbf{I} - \frac{\left(\mathbf{x} - \mathbf{a}\right)\left(\mathbf{x} - \mathbf{a}\right)^{\mathsf{T}}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2^2}\right),
+\end{aligned}
 $$ {#eq-ma-norm-jac}
 
 $$
@@ -289,10 +292,10 @@ $$ {#eq-ma-complex-grad}
 例如对 $f\left(\mathbf{X}\right) = \left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2 = \tr\left(\mathbf{X}\mathbf{X}^{\mathrm{H}}\right)$，有 $\frac{\partial f}{\partial \mathbf{X}} = \mathbf{X}^*$、$\frac{\partial f}{\partial \mathbf{X}^*} = \mathbf{X}$，故复梯度为 $\nabla_{\mathbf{X}} \tr\left(\mathbf{X}\mathbf{X}^{\mathrm{H}}\right) = 2\mathbf{X}$；对复二次行列式 $h\left(\mathbf{X}\right) = \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)$（$\mathbf{X} \in \CC^{m \times n}$ 满列秩），直接对 $\mathbf{X}$ 与 $\mathbf{X}^*$ 分别求 Wirtinger 导数得
 
 $$
-\frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}}
-  = \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\left(\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathrm{H}}\mathbf{A}\right)^{\mathsf{T}}, \qquad
-  \frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}^*}
-  = \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\mathbf{A}\mathbf{X}\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}.
+\begin{aligned}
+\frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}} &= \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\left(\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathrm{H}}\mathbf{A}\right)^{\mathsf{T}}, \\
+\frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}^*} &= \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\mathbf{A}\mathbf{X}\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}.
+\end{aligned}
 $$ {#eq-ma-complex-det-deriv}
 
 此外，若需在仅支持实矩阵求逆的环境中计算复方阵 $\mathbf{A} + \mathrm{i}\mathbf{B}$（$\mathbf{A}, \mathbf{B} \in \RR^{n \times n}$）的逆，选取实参数 $t \in \RR$ 使 $\mathbf{E} \coloneqq \mathbf{A} + t\mathbf{B}$ 可逆并令 $\mathbf{F} \coloneqq \mathbf{B} - t\mathbf{A}$，则可借助实矩阵求逆精确给出
@@ -341,10 +344,11 @@ $$ {#eq-ma-frechet-exp}
 设 $\mathbf{A}\left(t\right) \in \RR^{n \times n}$ 为光滑实对称矩阵函数，其标准正交特征系为 $\mathbf{A}\left(t\right)\mathbf{v}_i\left(t\right) = \lambda_i\left(t\right)\mathbf{v}_i\left(t\right)$（$\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_j = \delta_{ij}$）。若 $\lambda_i\left(t\right)$ 为单重特征值，则特征值与特征向量的一阶导数分别为
 
 $$
-\frac{\mathrm{d} \lambda_i}{\mathrm{d} t} = \mathbf{v}_i^{\mathsf{T}} \frac{\mathrm{d} \mathbf{A}}{\mathrm{d} t} \mathbf{v}_i, \qquad
-      \frac{\mathrm{d} \mathbf{v}_i}{\mathrm{d} t}
-      = \sum_{j \neq i} \frac{\mathbf{v}_j^{\mathsf{T}} \mathbf{A}'\left(t\right) \mathbf{v}_i}{\lambda_i - \lambda_j}\mathbf{v}_j
-      = \left(\lambda_i \mathbf{I} - \mathbf{A}\right)^+ \mathbf{A}'\left(t\right)\mathbf{v}_i.
+\begin{aligned}
+\frac{\mathrm{d} \lambda_i}{\mathrm{d} t} &= \mathbf{v}_i^{\mathsf{T}} \frac{\mathrm{d} \mathbf{A}}{\mathrm{d} t} \mathbf{v}_i, \\
+\frac{\mathrm{d} \mathbf{v}_i}{\mathrm{d} t} &= \sum_{j \neq i} \frac{\mathbf{v}_j^{\mathsf{T}} \mathbf{A}'\left(t\right) \mathbf{v}_i}{\lambda_i - \lambda_j}\mathbf{v}_j \\
+  &= \left(\lambda_i \mathbf{I} - \mathbf{A}\right)^+ \mathbf{A}'\left(t\right)\mathbf{v}_i.
+\end{aligned}
 $$ {#eq-ma-eig-diff}
 :::
 

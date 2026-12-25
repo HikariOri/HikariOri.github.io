@@ -191,7 +191,10 @@ $$ {#eq-ca-cr}
 同时复导数可表示为
 
 $$
-f'\left(z_0\right) = u_x\left(x_0, y_0\right) + \mathrm{i}v_x\left(x_0, y_0\right) = v_y\left(x_0, y_0\right) - \mathrm{i}u_y\left(x_0, y_0\right).
+\begin{aligned}
+f'\left(z_0\right) &= u_x\left(x_0, y_0\right) + \mathrm{i}v_x\left(x_0, y_0\right) \\
+  &= v_y\left(x_0, y_0\right) - \mathrm{i}u_y\left(x_0, y_0\right).
+\end{aligned}
 $$ {#eq-ca-cr-deriv}
 
 2. 充分性：若实部 $u$ 与虚部 $v$ 在 $\left(x_0, y_0\right)$ 处实可微（特别地，若 $u, v$ 的一阶偏导数在 $\left(x_0, y_0\right)$ 的邻域内连续），且在该点满足 C–R 方程 @ref(eq-ca-cr)，则 $f$ 在 $z_0$ 处复可微。
@@ -201,13 +204,19 @@ $$ {#eq-ca-cr-deriv}
 必要性：若 $f'\left(z_0\right)$ 存在，则令 $\Delta z = \Delta x \to 0$（$\Delta x \in \RR$）得
 
 $$
-f'\left(z_0\right) = \lim_{\Delta x \to 0} \frac{u\left(x_0 + \Delta x, y_0\right) - u\left(x_0, y_0\right)}{\Delta x} + \mathrm{i}\lim_{\Delta x \to 0}\frac{v\left(x_0 + \Delta x, y_0\right) - v\left(x_0, y_0\right)}{\Delta x} = u_x + \mathrm{i}v_x.
+\begin{aligned}
+f'\left(z_0\right) &= \lim_{\Delta x \to 0} \frac{u\left(x_0 + \Delta x, y_0\right) - u\left(x_0, y_0\right)}{\Delta x} + \mathrm{i}\lim_{\Delta x \to 0}\frac{v\left(x_0 + \Delta x, y_0\right) - v\left(x_0, y_0\right)}{\Delta x} \\
+  &= u_x + \mathrm{i}v_x.
+\end{aligned}
 $$ {numbered=false}
 
   再令 $\Delta z = \mathrm{i}\Delta y \to 0$（$\Delta y \in \RR$），利用 $1 / \mathrm{i} = -\mathrm{i}$ 得
 
 $$
-f'\left(z_0\right) = \lim_{\Delta y \to 0} \frac{u\left(x_0, y_0 + \Delta y\right) - u\left(x_0, y_0\right)}{\mathrm{i}\Delta y} + \mathrm{i}\lim_{\Delta y \to 0}\frac{v\left(x_0, y_0 + \Delta y\right) - v\left(x_0, y_0\right)}{\mathrm{i}\Delta y} = v_y - \mathrm{i}u_y.
+\begin{aligned}
+f'\left(z_0\right) &= \lim_{\Delta y \to 0} \frac{u\left(x_0, y_0 + \Delta y\right) - u\left(x_0, y_0\right)}{\mathrm{i}\Delta y} + \mathrm{i}\lim_{\Delta y \to 0}\frac{v\left(x_0, y_0 + \Delta y\right) - v\left(x_0, y_0\right)}{\mathrm{i}\Delta y} \\
+  &= v_y - \mathrm{i}u_y.
+\end{aligned}
 $$ {numbered=false}
 
   比较两式的实部与虚部，即得@ref(eq-ca-cr)与@ref(eq-ca-cr-deriv)。
@@ -224,7 +233,11 @@ $$ {numbered=false}
   代入 C–R 方程 $v_y = u_x$ 与 $u_y = -v_x$，重组得
 
 $$
-\Delta f = \Delta u + \mathrm{i}\Delta v = u_x\left(\Delta x + \mathrm{i}\Delta y\right) + \mathrm{i}v_x\left(\Delta x + \mathrm{i}\Delta y\right) + o\left(\left\lvert \Delta z \right\rvert\right) = \left(u_x + \mathrm{i}v_x\right)\Delta z + o\left(\left\lvert \Delta z \right\rvert\right).
+\begin{aligned}
+\Delta f &= \Delta u + \mathrm{i}\Delta v \\
+  &= u_x\left(\Delta x + \mathrm{i}\Delta y\right) + \mathrm{i}v_x\left(\Delta x + \mathrm{i}\Delta y\right) + o\left(\left\lvert \Delta z \right\rvert\right) \\
+  &= \left(u_x + \mathrm{i}v_x\right)\Delta z + o\left(\left\lvert \Delta z \right\rvert\right).
+\end{aligned}
 $$ {numbered=false}
 
   两边除以 $\Delta z$ 并令 $\Delta z \to 0$，即证 $f'\left(z_0\right) = u_x + \mathrm{i}v_x$ 存在。

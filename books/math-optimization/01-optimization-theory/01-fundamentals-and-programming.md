@@ -120,8 +120,11 @@ $$ {#eq-opt-sosc}
   反之，若 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 且 $\nabla^2 f\left(\mathbf{x}^*\right) \succ \mathbf{0}$，记 $\nabla^2 f\left(\mathbf{x}^*\right)$ 的最小特征值为 $\lambda_{\min} > 0$。由二阶连续可微性，存在 $\delta > 0$ 使得当 $\left\lVert \mathbf{z} - \mathbf{x}^* \right\rVert_2 < \delta$ 时，对任意 $\mathbf{d} \in \RR^n$ 均有 $\mathbf{d}^{\mathsf{T}} \nabla^2 f\left(\mathbf{z}\right) \mathbf{d} \geq \frac{\lambda_{\min}}{2} \left\lVert \mathbf{d} \right\rVert_2^2$。对满足 $0 < \left\lVert \mathbf{x} - \mathbf{x}^* \right\rVert_2 < \delta$ 的任意点 $\mathbf{x}$，由二阶中值定理，存在 $\xi \in \left(0, 1\right)$ 使 $\mathbf{z} = \mathbf{x}^* + \xi\left(\mathbf{x} - \mathbf{x}^*\right)$ 满足
 
 $$
-f\left(\mathbf{x}\right) = f\left(\mathbf{x}^*\right) + \frac{1}{2}\left(\mathbf{x} - \mathbf{x}^*\right)^{\mathsf{T}} \nabla^2 f\left(\mathbf{z}\right) \left(\mathbf{x} - \mathbf{x}^*\right)
-    \geq f\left(\mathbf{x}^*\right) + \frac{\lambda_{\min}}{4}\left\lVert \mathbf{x} - \mathbf{x}^* \right\rVert_2^2 > f\left(\mathbf{x}^*\right),
+\begin{aligned}
+f\left(\mathbf{x}\right) &= f\left(\mathbf{x}^*\right) + \frac{1}{2}\left(\mathbf{x} - \mathbf{x}^*\right)^{\mathsf{T}} \nabla^2 f\left(\mathbf{z}\right) \left(\mathbf{x} - \mathbf{x}^*\right) \\
+  &\geq f\left(\mathbf{x}^*\right) + \frac{\lambda_{\min}}{4}\left\lVert \mathbf{x} - \mathbf{x}^* \right\rVert_2^2 \\
+  &> f\left(\mathbf{x}^*\right),
+\end{aligned}
 $$ {numbered=false}
 
   故 $\mathbf{x}^*$ 为严格局部极小点。

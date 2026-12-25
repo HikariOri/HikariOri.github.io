@@ -427,7 +427,12 @@ $$ {numbered=false}
   （2）设 $\mathbf{A}\mathbf{v}_1 = \lambda_1 \mathbf{v}_1$，$\mathbf{A}\mathbf{v}_2 = \lambda_2 \mathbf{v}_2$ 且 $\lambda_1 \neq \lambda_2$。利用对称性计算内积：
 
 $$
-\lambda_1 \left(\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2\right) = \left(\mathbf{A}\mathbf{v}_1\right)^{\mathsf{T}} \mathbf{v}_2 = \mathbf{v}_1^{\mathsf{T}} \mathbf{A}^{\mathsf{T}} \mathbf{v}_2 = \mathbf{v}_1^{\mathsf{T}} \mathbf{A} \mathbf{v}_2 = \lambda_2 \left(\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2\right).
+\begin{aligned}
+\lambda_1 \left(\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2\right) &= \left(\mathbf{A}\mathbf{v}_1\right)^{\mathsf{T}} \mathbf{v}_2 \\
+  &= \mathbf{v}_1^{\mathsf{T}} \mathbf{A}^{\mathsf{T}} \mathbf{v}_2 \\
+  &= \mathbf{v}_1^{\mathsf{T}} \mathbf{A} \mathbf{v}_2 \\
+  &= \lambda_2 \left(\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2\right).
+\end{aligned}
 $$ {numbered=false}
 
   整理得 $\left(\lambda_1 - \lambda_2\right)\left(\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2\right) = 0$，因 $\lambda_1 \neq \lambda_2$，故 $\mathbf{v}_1^{\mathsf{T}} \mathbf{v}_2 = 0$。

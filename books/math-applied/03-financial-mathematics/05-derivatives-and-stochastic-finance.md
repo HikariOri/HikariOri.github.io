@@ -118,9 +118,11 @@ $$ {#eq-fin-greeks-taylor}
 **·** 赫斯顿（Heston）随机波动率模型（方差过程遵循 CIR 扩散 @ref(math-probability::def-sp-cir)）：
 
 $$
-\dif S_t = \mu S_t \dif t + \sqrt{v_t} S_t \dif W_t^S, \quad
-    \dif v_t = \kappa(\theta - v_t)\dif t + \xi\sqrt{v_t}\dif W_t^v, \quad
-    \dif W_t^S \dif W_t^v = \rho\,\dif t,
+\begin{aligned}
+\dif S_t &= \mu S_t \dif t + \sqrt{v_t} S_t \dif W_t^S, \\
+\dif v_t &= \kappa(\theta - v_t)\dif t + \xi\sqrt{v_t}\dif W_t^v, \\
+\dif W_t^S \dif W_t^v &= \rho\,\dif t,
+\end{aligned}
 $$ {#eq-fin-heston}
 
   负相关 $\rho < 0$ 自然产生股票市场的杠杆效应（对照离散时间非对称 GARCH @ref(math-statistics::sec-ts-garch)）与左偏隐含波动率曲面，满足费勒条件 $2\kappa\theta > \xi^2$ 时方差严格为正。

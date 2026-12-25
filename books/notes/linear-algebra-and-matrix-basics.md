@@ -214,7 +214,10 @@ $$
 在三维单位正交基底 $\left\{\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3\right\}$ 下，设 $\boldsymbol{u} = u_1 \boldsymbol{e}_1 + u_2 \boldsymbol{e}_2 + u_3 \boldsymbol{e}_3$、$\boldsymbol{v} = v_1 \boldsymbol{e}_1 + v_2 \boldsymbol{e}_2 + v_3 \boldsymbol{e}_3$，则
 
 $$
-\left\langle \boldsymbol{u}, \boldsymbol{v} \right\rangle = \left\langle u_1 \boldsymbol{e}_1 + u_2 \boldsymbol{e}_2 + u_3 \boldsymbol{e}_3, v_1 \boldsymbol{e}_1 + v_2 \boldsymbol{e}_2 + v_3 \boldsymbol{e}_3 \right\rangle = u_1 v_1 + u_2 v_2 + u_3 v_3
+\begin{aligned}
+\left\langle \boldsymbol{u}, \boldsymbol{v} \right\rangle &= \left\langle u_1 \boldsymbol{e}_1 + u_2 \boldsymbol{e}_2 + u_3 \boldsymbol{e}_3, v_1 \boldsymbol{e}_1 + v_2 \boldsymbol{e}_2 + v_3 \boldsymbol{e}_3 \right\rangle \\
+  &= u_1 v_1 + u_2 v_2 + u_3 v_3
+\end{aligned}
 $$
 
 - **正交变换**：保持任意两个向量内积不变的实线性变换（将标准正交基映为标准正交基）。
@@ -445,7 +448,10 @@ $L_0$「范数」不满足绝对齐次性，严格而言不是数学意义上的
 #### 诱导范数（Induced / Operator Norm）
 
 $$
-\left\|\mathbf{A}\right\| = \max\left\{\left\|\mathbf{A}\boldsymbol{x}\right\| : \boldsymbol{x} \in \mathbb{R}^n,\;\left\|\boldsymbol{x}\right\| = 1\right\} = \max\left\{\frac{\left\|\mathbf{A}\boldsymbol{x}\right\|}{\left\|\boldsymbol{x}\right\|} : \boldsymbol{x} \in \mathbb{R}^n,\;\left\|\boldsymbol{x}\right\| \neq 0\right\}
+\begin{aligned}
+\left\|\mathbf{A}\right\| &= \max\left\{\left\|\mathbf{A}\boldsymbol{x}\right\| : \boldsymbol{x} \in \mathbb{R}^n,\;\left\|\boldsymbol{x}\right\| = 1\right\} \\
+  &= \max\left\{\frac{\left\|\mathbf{A}\boldsymbol{x}\right\|}{\left\|\boldsymbol{x}\right\|} : \boldsymbol{x} \in \mathbb{R}^n,\;\left\|\boldsymbol{x}\right\| \neq 0\right\}
+\end{aligned}
 $$
 
 由向量的 $L_p$ 范数可诱导矩阵的算子 $L_p$ 范数：
@@ -524,7 +530,10 @@ $$
 设列向量 $\boldsymbol{x}_{n \times 1} = \begin{bmatrix} x_1 & x_2 & \cdots & x_n \end{bmatrix}^{\mathrm{T}}$，则分母布局下的梯度为
 
 $$
-\nabla_{\boldsymbol{x}} f\left(\boldsymbol{x}\right) = \frac{\partial f\left(\boldsymbol{x}\right)}{\partial \boldsymbol{x}_{n \times 1}} = \begin{bmatrix} \frac{\partial f}{\partial x_1} & \frac{\partial f}{\partial x_2} & \cdots & \frac{\partial f}{\partial x_n} \end{bmatrix}^{\mathrm{T}}
+\begin{aligned}
+\nabla_{\boldsymbol{x}} f\left(\boldsymbol{x}\right) &= \frac{\partial f\left(\boldsymbol{x}\right)}{\partial \boldsymbol{x}_{n \times 1}} \\
+  &= \begin{bmatrix} \frac{\partial f}{\partial x_1} & \frac{\partial f}{\partial x_2} & \cdots & \frac{\partial f}{\partial x_n} \end{bmatrix}^{\mathrm{T}}
+\end{aligned}
 $$
 
 运算法则：
@@ -590,7 +599,8 @@ $$
 $$
 \begin{aligned}
 \mathrm{d}f\left(\boldsymbol{x}\right) &= \begin{bmatrix} \frac{\partial f}{\partial x_1} & \frac{\partial f}{\partial x_2} & \cdots & \frac{\partial f}{\partial x_n} \end{bmatrix}\begin{bmatrix} \mathrm{d}x_1 \\ \mathrm{d}x_2 \\ \vdots \\ \mathrm{d}x_n \end{bmatrix} \\
-&= \tr\left(\begin{bmatrix} \frac{\partial f}{\partial x_1} & \frac{\partial f}{\partial x_2} & \cdots & \frac{\partial f}{\partial x_n} \end{bmatrix}\begin{bmatrix} \mathrm{d}x_1 \\ \mathrm{d}x_2 \\ \vdots \\ \mathrm{d}x_n \end{bmatrix}\right) = \left(\nabla_{\boldsymbol{x}} f\right)^{\mathrm{T}}\,\mathrm{d}\boldsymbol{x}
+  &= \tr\left(\begin{bmatrix} \frac{\partial f}{\partial x_1} & \frac{\partial f}{\partial x_2} & \cdots & \frac{\partial f}{\partial x_n} \end{bmatrix}\begin{bmatrix} \mathrm{d}x_1 \\ \mathrm{d}x_2 \\ \vdots \\ \mathrm{d}x_n \end{bmatrix}\right) \\
+  &= \left(\nabla_{\boldsymbol{x}} f\right)^{\mathrm{T}}\,\mathrm{d}\boldsymbol{x}
 \end{aligned}
 $$
 

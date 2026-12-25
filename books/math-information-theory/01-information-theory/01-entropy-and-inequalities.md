@@ -78,7 +78,11 @@ $$ {#eq-it-entropy-concave}
 常见离散概率分布的香农熵汇总于@ref(tab-it-discrete-entropy)。以几何分布 $X \sim \operatorname{Geometric}\left(p\right)$（$\mathbb{P}\left(X = k\right) = p\left(1 - p\right)^{k - 1}$，$k = 1, 2, \dots$）为例，由 $\mathbb{E}\left[X\right] = 1/p$ 直接计算可得
 
 $$
-H\left(X\right) = -\mathbb{E}\left[\log_2 p + \left(X - 1\right)\log_2\left(1 - p\right)\right] = -\log_2 p - \frac{1 - p}{p}\log_2\left(1 - p\right) = \frac{h_2\left(p\right)}{p}.
+\begin{aligned}
+H\left(X\right) &= -\mathbb{E}\left[\log_2 p + \left(X - 1\right)\log_2\left(1 - p\right)\right] \\
+  &= -\log_2 p - \frac{1 - p}{p}\log_2\left(1 - p\right) \\
+  &= \frac{h_2\left(p\right)}{p}.
+\end{aligned}
 $$ {numbered=false}
 
 ::: table {#tab-it-discrete-entropy caption="常见离散概率分布的香农熵（以 $2$ 为底）"}
@@ -103,7 +107,10 @@ H\left(X, Y\right)  \coloneqq -\sum_{x \in \mathcal{X}}\sum_{y \in \mathcal{Y}} 
 $$ {#eq-it-joint-entropy}
 
 $$
-H\left(X \mid Y\right)  \coloneqq \sum_{y \in \mathcal{Y}} p\left(y\right) H\left(X \mid Y = y\right) = -\sum_{x \in \mathcal{X}}\sum_{y \in \mathcal{Y}} p\left(x, y\right)\log_2 p\left(x \mid y\right).
+\begin{aligned}
+H\left(X \mid Y\right) &\coloneqq \sum_{y \in \mathcal{Y}} p\left(y\right) H\left(X \mid Y = y\right) \\
+  &= -\sum_{x \in \mathcal{X}}\sum_{y \in \mathcal{Y}} p\left(x, y\right)\log_2 p\left(x \mid y\right).
+\end{aligned}
 $$ {#eq-it-cond-entropy}
 :::
 
@@ -123,7 +130,10 @@ $$ {#eq-it-chain-entropy}
 由概率乘法公式 $\displaystyle p\left(x_1, \dots, x_n\right) = \prod_{i=1}^n p\left(x_i \mid x_1, \dots, x_{i - 1}\right)$，两边取负对数再关于联合分布求数学期望：
 
 $$
-H\left(X_1, \dots, X_n\right) = \mathbb{E}\left[-\sum_{i=1}^n \log_2 p\left(X_i \mid X_1, \dots, X_{i - 1}\right)\right] = \sum_{i=1}^n H\left(X_i \mid X_1, \dots, X_{i - 1}\right).
+\begin{aligned}
+H\left(X_1, \dots, X_n\right) &= \mathbb{E}\left[-\sum_{i=1}^n \log_2 p\left(X_i \mid X_1, \dots, X_{i - 1}\right)\right] \\
+  &= \sum_{i=1}^n H\left(X_i \mid X_1, \dots, X_{i - 1}\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -141,13 +151,19 @@ $$ {numbered=false}
 设离散随机变量 $X, Y, Z$ 具有联合分布 $p\left(x, y, z\right)$。$X$ 与 $Y$ 的互信息定义为知道其中一个变量后另一个变量平均不确定性的减少量：
 
 $$
-I\left(X; Y\right) \coloneqq H\left(X\right) - H\left(X \mid Y\right) = \sum_{x \in \mathcal{X}}\sum_{y \in \mathcal{Y}} p\left(x, y\right) \log_2 \frac{p\left(x, y\right)}{p\left(x\right)p\left(y\right)}.
+\begin{aligned}
+I\left(X; Y\right) &\coloneqq H\left(X\right) - H\left(X \mid Y\right) \\
+  &= \sum_{x \in \mathcal{X}}\sum_{y \in \mathcal{Y}} p\left(x, y\right) \log_2 \frac{p\left(x, y\right)}{p\left(x\right)p\left(y\right)}.
+\end{aligned}
 $$ {#eq-it-mi}
 
   类似地，给定 $Z$ 时 $X$ 与 $Y$ 的条件互信息（Conditional Mutual Information）定义为
 
 $$
-I\left(X; Y \mid Z\right) \coloneqq H\left(X \mid Z\right) - H\left(X \mid Y, Z\right) = \sum_{x, y, z} p\left(x, y, z\right) \log_2 \frac{p\left(x, y \mid z\right)}{p\left(x \mid z\right)p\left(y \mid z\right)}.
+\begin{aligned}
+I\left(X; Y \mid Z\right) &\coloneqq H\left(X \mid Z\right) - H\left(X \mid Y, Z\right) \\
+  &= \sum_{x, y, z} p\left(x, y, z\right) \log_2 \frac{p\left(x, y \mid z\right)}{p\left(x \mid z\right)p\left(y \mid z\right)}.
+\end{aligned}
 $$ {#eq-it-cmi}
 :::
 
@@ -190,7 +206,10 @@ $$ {#eq-it-gauss-mi-rho}
 1. 总相关性（Total Correlation，亦称多信息 Multi-Information）：
 
 $$
-TC\left(X_1, \dots, X_n\right) \coloneqq \sum_{i=1}^n H\left(X_i\right) - H\left(X_1, \dots, X_n\right) = D_{\mathrm{KL}}\left(p\left(x_1, \dots, x_n\right) \,\Big\|\, \prod_{i=1}^n p\left(x_i\right)\right),
+\begin{aligned}
+TC\left(X_1, \dots, X_n\right) &\coloneqq \sum_{i=1}^n H\left(X_i\right) - H\left(X_1, \dots, X_n\right) \\
+  &= D_{\mathrm{KL}}\left(p\left(x_1, \dots, x_n\right) \,\Big\|\, \prod_{i=1}^n p\left(x_i\right)\right),
+\end{aligned}
 $$ {#eq-it-total-corr}
 
   衡量多个变量整体偏离相互独立的程度，恒非负且当且仅当各变量相互独立时为零。
@@ -233,7 +252,10 @@ H\left(P, Q\right)  \coloneqq -\sum_{x \in \mathcal{X}} P\left(x\right) \log Q\l
 $$ {#eq-it-cross-entropy}
 
 $$
-D_{\mathrm{KL}}\left(P \,\|\, Q\right)  \coloneqq \sum_{x \in \mathcal{X}} P\left(x\right) \log\frac{P\left(x\right)}{Q\left(x\right)} = \EE_{X \sim P}\left[\log\frac{P\left(X\right)}{Q\left(X\right)}\right].
+\begin{aligned}
+D_{\mathrm{KL}}\left(P \,\|\, Q\right) &\coloneqq \sum_{x \in \mathcal{X}} P\left(x\right) \log\frac{P\left(x\right)}{Q\left(x\right)} \\
+  &= \EE_{X \sim P}\left[\log\frac{P\left(X\right)}{Q\left(X\right)}\right].
+\end{aligned}
 $$ {#eq-it-kl-div}
 
   约定 $0 \log\left(0/q\right) = 0$；若存在 $x$ 使 $P\left(x\right) > 0$ 而 $Q\left(x\right) = 0$，则定义 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = +\infty$ 与 $H\left(P, Q\right) = +\infty$。对于具有密度函数 $p, q$ 的连续分布，将求和换为积分即得 $\displaystyle D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \int p\left(x\right)\log\frac{p\left(x\right)}{q\left(x\right)} \dif x$。
@@ -280,7 +302,10 @@ KL 散度的非对称性在近似推断与概率建模中具有关键行为差�
 设 $P, Q$ 为同一空间上的两个概率分布，令混合分布 $M \coloneqq \frac{1}{2}\left(P + Q\right)$，定义两者的 JS 散度为
 
 $$
-D_{\mathrm{JS}}\left(P, Q\right) \coloneqq \frac{1}{2}D_{\mathrm{KL}}\left(P \,\|\, M\right) + \frac{1}{2}D_{\mathrm{KL}}\left(Q \,\|\, M\right) = H\left(M\right) - \frac{H\left(P\right) + H\left(Q\right)}{2}.
+\begin{aligned}
+D_{\mathrm{JS}}\left(P, Q\right) &\coloneqq \frac{1}{2}D_{\mathrm{KL}}\left(P \,\|\, M\right) + \frac{1}{2}D_{\mathrm{KL}}\left(Q \,\|\, M\right) \\
+  &= H\left(M\right) - \frac{H\left(P\right) + H\left(Q\right)}{2}.
+\end{aligned}
 $$ {#eq-it-js-div}
 :::
 
@@ -357,7 +382,13 @@ $$ {#eq-it-gibbs}
 仅证离散情形（连续情形将求和换为积分即可）。令 $S \coloneqq \left\{x \in \mathcal{X} \mid P\left(x\right) > 0\right\}$。若存在 $x \in S$ 使 $Q\left(x\right) = 0$，则由定义 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = +\infty > 0$，结论平凡成立。否则对一切 $x \in S$ 均有 $Q\left(x\right) > 0$。不妨采用自然对数，利用严格不等式 $\ln u \leq u - 1$（$u > 0$，等号当且仅当 $u = 1$），有
 
 $$
--D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_{x \in S} P\left(x\right)\ln\frac{Q\left(x\right)}{P\left(x\right)} \leq \sum_{x \in S} P\left(x\right)\left(\frac{Q\left(x\right)}{P\left(x\right)} - 1\right) = \sum_{x \in S} Q\left(x\right) - \sum_{x \in S} P\left(x\right) \leq 1 - 1 = 0.
+\begin{aligned}
+-D_{\mathrm{KL}}\left(P \,\|\, Q\right) &= \sum_{x \in S} P\left(x\right)\ln\frac{Q\left(x\right)}{P\left(x\right)} \\
+  &\leq \sum_{x \in S} P\left(x\right)\left(\frac{Q\left(x\right)}{P\left(x\right)} - 1\right) \\
+  &= \sum_{x \in S} Q\left(x\right) - \sum_{x \in S} P\left(x\right) \\
+  &\leq 1 - 1 \\
+  &= 0.
+\end{aligned}
 $$ {numbered=false}
 
   由此立得 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$。第一个不等号取等当且仅当对所有 $x \in S$ 有 $Q\left(x\right) = P\left(x\right)$；此时 $\displaystyle \sum_{x \in S} Q\left(x\right) = \sum_{x \in S} P\left(x\right) = 1$，进而对 $x \notin S$ 必有 $Q\left(x\right) = 0 = P\left(x\right)$，故 $P = Q$。
@@ -399,7 +430,11 @@ $$ {#eq-it-log-sum}
 若 $A = 0$ 则两端皆零；若 $A > 0$ 而 $B = 0$ 则左端为 $+\infty$，不等式平凡成立。设 $A, B > 0$，令归一化分布 $p_i = a_i / A$、$q_i = b_i / B$，直接改写左端得
 
 $$
-\sum_{i=1}^n a_i \log\frac{a_i}{b_i} = A\sum_{i=1}^n p_i \log\left(\frac{p_i}{q_i}\cdot\frac{A}{B}\right) = A\log\frac{A}{B} + A\,D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq A\log\frac{A}{B},
+\begin{aligned}
+\sum_{i=1}^n a_i \log\frac{a_i}{b_i} &= A\sum_{i=1}^n p_i \log\left(\frac{p_i}{q_i}\cdot\frac{A}{B}\right) \\
+  &= A\log\frac{A}{B} + A\,D_{\mathrm{KL}}\left(P \,\|\, Q\right) \\
+  &\geq A\log\frac{A}{B},
+\end{aligned}
 $$ {numbered=false}
 
   最后一步应用了吉布斯不等式，等号成立当且仅当 $p_i = q_i$（即 $a_i / b_i = A / B$）对所有 $i$ 成立。

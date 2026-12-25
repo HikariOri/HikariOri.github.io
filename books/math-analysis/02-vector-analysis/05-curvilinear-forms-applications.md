@@ -23,9 +23,11 @@ $$ {#eq-va-lame-factors}
 由此立即得到位置微元、弧长平方元素与体积微元：
 
 $$
-\mathrm{d}\mathbf{r} = \sum_{i=1}^{3} h_i\mathbf{e}_i\dif q_i, \qquad
-  \mathrm{d}s^2 = \sum_{i=1}^{3} h_i^2\dif q_i^2, \qquad
-  \mathrm{d}V = h_1 h_2 h_3\dif q_1\dif q_2\dif q_3.
+\begin{aligned}
+\mathrm{d}\mathbf{r} &= \sum_{i=1}^{3} h_i\mathbf{e}_i\dif q_i, \\
+\mathrm{d}s^2 &= \sum_{i=1}^{3} h_i^2\dif q_i^2, \\
+\mathrm{d}V &= h_1 h_2 h_3\dif q_1\dif q_2\dif q_3.
+\end{aligned}
 $$ {numbered=false}
 
 ::: theorem {#thm-va-curvilinear-ops title="一般右手正交曲线坐标系中的四大微分算子"}
@@ -158,18 +160,20 @@ $$ {#eq-va-dirac-delta}
 任取光滑紧支撑测试函数 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR^3\right)$。因 $\mathbf{F} = \mathbf{r}/r^3$ 在原点附近局部可积（球坐标下 $\left\lVert \mathbf{F} \right\rVert\dif V = \sin\theta\dif r\dif\theta\dif\phi$），按分布散度的定义并挖去半径 $\varepsilon > 0$ 的小球 $B_\varepsilon$，得
 
 $$
-\left\langle \nabla \cdot \mathbf{F}, \varphi \right\rangle
-    = -\iiint_{\RR^3} \mathbf{F} \cdot \nabla\varphi\dif V
-    = -\lim_{\varepsilon \to 0^+}\iiint_{\RR^3 \setminus B_\varepsilon} \mathbf{F} \cdot \nabla\varphi\dif V.
+\begin{aligned}
+\left\langle \nabla \cdot \mathbf{F}, \varphi \right\rangle &= -\iiint_{\RR^3} \mathbf{F} \cdot \nabla\varphi\dif V \\
+  &= -\lim_{\varepsilon \to 0^+}\iiint_{\RR^3 \setminus B_\varepsilon} \mathbf{F} \cdot \nabla\varphi\dif V.
+\end{aligned}
 $$ {numbered=false}
 
   在正则区域 $\RR^3 \setminus B_\varepsilon$ 内有 $\nabla \cdot \mathbf{F} = 0$，故 $\nabla \cdot \left(\varphi\mathbf{F}\right) = \mathbf{F} \cdot \nabla\varphi$。由紧支撑性，外无穷远边界积分为零，而内球面 $\partial B_\varepsilon$ 相对于 $\RR^3 \setminus B_\varepsilon$ 的单位外法向量指向球心，即 $\mathbf{n} = -\hat{\mathbf{r}}$。应用 Gauss 散度定理得
 
 $$
--\iiint_{\RR^3 \setminus B_\varepsilon} \nabla \cdot \left(\varphi\mathbf{F}\right)\dif V
-    = -\oiint_{\partial B_\varepsilon} \varphi\left(\frac{\hat{\mathbf{r}}}{\varepsilon^2}\right) \cdot \left(-\hat{\mathbf{r}}\right)\dif S
-    = \frac{1}{\varepsilon^2}\oiint_{\partial B_\varepsilon} \varphi\dif S
-    \xrightarrow{\varepsilon \to 0^+} 4\pi\varphi\left(\mathbf{0}\right).
+\begin{aligned}
+-\iiint_{\RR^3 \setminus B_\varepsilon} \nabla \cdot \left(\varphi\mathbf{F}\right)\dif V &= -\oiint_{\partial B_\varepsilon} \varphi\left(\frac{\hat{\mathbf{r}}}{\varepsilon^2}\right) \cdot \left(-\hat{\mathbf{r}}\right)\dif S \\
+  &= \frac{1}{\varepsilon^2}\oiint_{\partial B_\varepsilon} \varphi\dif S \\
+  &\xrightarrow{\varepsilon \to 0^+} 4\pi\varphi\left(\mathbf{0}\right).
+\end{aligned}
 $$ {numbered=false}
 
   由此证得 $\nabla \cdot \left(\mathbf{r}/r^3\right) = 4\pi\delta^{\left(3\right)}\left(\mathbf{r}\right)$。结合 $\nabla\left(1/r\right) = -\mathbf{r}/r^3$，立得 $\Delta\left(1/r\right) = -4\pi\delta^{\left(3\right)}\left(\mathbf{r}\right)$。

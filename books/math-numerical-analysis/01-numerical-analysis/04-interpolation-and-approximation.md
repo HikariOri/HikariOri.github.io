@@ -93,9 +93,11 @@ $$ {numbered=false}
 除满足插值条件 $S_i\left(x_i\right) = y_i$ 与 $S_i\left(x_{i+1}\right) = y_{i+1}$ 外，还在所有内部节点 $x_1, \dots, x_{n-1}$ 处施加 $C^2$ 光滑拼接条件：
 
 $$
-S_i\left(x_{i+1}\right) = S_{i+1}\left(x_{i+1}\right), \qquad
-  S_i'\left(x_{i+1}\right) = S_{i+1}'\left(x_{i+1}\right), \qquad
-  S_i''\left(x_{i+1}\right) = S_{i+1}''\left(x_{i+1}\right).
+\begin{aligned}
+S_i\left(x_{i+1}\right) &= S_{i+1}\left(x_{i+1}\right), \\
+S_i'\left(x_{i+1}\right) &= S_{i+1}'\left(x_{i+1}\right), \\
+S_i''\left(x_{i+1}\right) &= S_{i+1}''\left(x_{i+1}\right).
+\end{aligned}
 $$ {numbered=false}
 
 上述方程共计 $4n - 2$ 个，剩余 $2$ 个自由度由端点边界条件封闭，常见选择见@ref(tab-na-spline-bc)。将各节点二阶导数 $M_i \coloneqq S''\left(x_i\right)$ 视作未知量，整个三次样条系统归结为一个严格对角占优的三对角线性方程组，可借 Thomas 算法在 $O\left(n\right)$ 时间内稳定求得。此外，自然三次样条在所有满足插值条件的 $H^2\left[a, b\right]$ 函数中使总弯曲能量 $\displaystyle \int_a^b \left[S''\left(x\right)\right]^2\dif x$ 达到最小。

@@ -56,7 +56,12 @@ title: "命题演算、结构归纳与关系闭包"
 2. **递归步**：设 $T_1, T_2$ 满足 $\ell\left(T_k\right) = i\left(T_k\right) + 1$（$k = 1, 2$）。构造 $T = T_1 \cdot T_2$ 后，新增根节点为内部节点，故
 
 $$
-\ell\left(T\right) = \ell\left(T_1\right) + \ell\left(T_2\right) = \left(i\left(T_1\right) + 1\right) + \left(i\left(T_2\right) + 1\right) = \left(i\left(T_1\right) + i\left(T_2\right) + 1\right) + 1 = i\left(T\right) + 1.
+\begin{aligned}
+\ell\left(T\right) &= \ell\left(T_1\right) + \ell\left(T_2\right) \\
+  &= \left(i\left(T_1\right) + 1\right) + \left(i\left(T_2\right) + 1\right) \\
+  &= \left(i\left(T_1\right) + i\left(T_2\right) + 1\right) + 1 \\
+  &= i\left(T\right) + 1.
+\end{aligned}
 $$ {numbered=false}
 
 由结构归纳原理，等式对一切满二叉树成立（进而总节点数 $n\left(T\right) = \ell\left(T\right) + i\left(T\right) = 2i\left(T\right) + 1$）。

@@ -64,9 +64,11 @@ $$ {#eq-na-lmm}
 1. 辛积分器（Symplectic Integrators）：面向哈密顿系统 $\dot{\mathbf{q}} = \frac{\partial H}{\partial \mathbf{p}}$、$\dot{\mathbf{p}} = -\frac{\partial H}{\partial \mathbf{q}}$（如可分离情形 $H\left(\mathbf{q}, \mathbf{p}\right) = T\left(\mathbf{p}\right) + V\left(\mathbf{q}\right)$），经典 Störmer–Verlet 方法按半步踢、整步漂移、半步踢更新：
 
 $$
-\mathbf{p}_{n+1/2} = \mathbf{p}_n - \frac{h}{2}\nabla V\left(\mathbf{q}_n\right), \quad
-    \mathbf{q}_{n+1} = \mathbf{q}_n + h\nabla T\left(\mathbf{p}_{n+1/2}\right), \quad
-    \mathbf{p}_{n+1} = \mathbf{p}_{n+1/2} - \frac{h}{2}\nabla V\left(\mathbf{q}_{n+1}\right).
+\begin{aligned}
+\mathbf{p}_{n+1/2} &= \mathbf{p}_n - \frac{h}{2}\nabla V\left(\mathbf{q}_n\right), \\
+\mathbf{q}_{n+1} &= \mathbf{q}_n + h\nabla T\left(\mathbf{p}_{n+1/2}\right), \\
+\mathbf{p}_{n+1} &= \mathbf{p}_{n+1/2} - \frac{h}{2}\nabla V\left(\mathbf{q}_{n+1}\right).
+\end{aligned}
 $$ {numbered=false}
 
   它严格保持相空间辛二形式（$\mathbf{J}^{\mathsf{T}}\boldsymbol{\Omega}\mathbf{J} = \boldsymbol{\Omega}$），虽不逐点精确守恒原能量 $H$，但因精确演化一个邻近修正哈密顿量，能在极长时间尺度上使能量误差有界振荡而不发生系统性漂移，广泛应用于天体力学、分子动力学与哈密顿蒙特卡洛（HMC）。
@@ -196,10 +198,11 @@ SDE 数值误差须严格区分轨道逼近意义下的强收敛 $\EE\lvert X_T 
 抑制噪声放大的核心思想是引入先验结构约束——正则化（Regularization）。最经典的 Tikhonov 正则化（统计学中对应岭回归）求解
 
 $$
-\min_{\mathbf{x}} \left(\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \lambda\left\lVert \mathbf{L}\mathbf{x} \right\rVert_2^2\right)
-    \xrightarrow{\mathbf{L} = \mathbf{I}}
-    \mathbf{x}_\lambda = \left(\mathbf{A}^{\mathsf{T}}\mathbf{A} + \lambda\mathbf{I}\right)^{-1}\mathbf{A}^{\mathsf{T}}\mathbf{b}
-    = \sum_{i=1}^{r} \frac{\sigma_i}{\sigma_i^2 + \lambda}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i.
+\begin{aligned}
+\min_{\mathbf{x}} \left(\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \lambda\left\lVert \mathbf{L}\mathbf{x} \right\rVert_2^2\right) &\xrightarrow{\mathbf{L} = \mathbf{I}} \mathbf{x}_\lambda \\
+  &= \left(\mathbf{A}^{\mathsf{T}}\mathbf{A} + \lambda\mathbf{I}\right)^{-1}\mathbf{A}^{\mathsf{T}}\mathbf{b} \\
+  &= \sum_{i=1}^{r} \frac{\sigma_i}{\sigma_i^2 + \lambda}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i.
+\end{aligned}
 $$ {#eq-na-tikhonov}
 
 由 SVD 展开可见，滤波因子 $\frac{\sigma_i^2}{\sigma_i^2 + \lambda}$ 在 $\sigma_i \gg \sqrt{\lambda}$ 时接近 $1$（保留真实信号），而在 $\sigma_i \ll \sqrt{\lambda}$ 时趋于 $0$（平滑滤除噪声）。同类策略还包括硬截断小奇异值的截断 SVD（TSVD）、促进稀疏重建的 $\ell_1$ 正则化（Lasso 与压缩感知）、保持图像锐利边缘的全变分（Total Variation）正则化、提前停止（Early Stopping）及贝叶斯先验正则化。平衡拟合偏差与噪声方差的正则化参数 $\lambda$ 可通过 L-曲线（L-curve）、Morozov 偏差原理（Discrepancy Principle）、广义交叉验证（GCV）或贝叶斯边际似然（Evidence）选取。

@@ -171,7 +171,12 @@ $$ {numbered=false}
   其中对使 $\mathbb{P}\left(X_m = k \mid X_0 = i\right) = 0$ 的项直接贡献为零，无需定义相应条件概率。由数学归纳法立即得出 $\mathbf{P}^{(n)} = \mathbf{P}^n$。再由全概率公式，对每个 $j \in S$ 有
 
 $$
-\left(\boldsymbol{\pi}_n\right)_j = \mathbb{P}\left(X_n = j\right) = \sum_{i \in S} \mathbb{P}\left(X_0 = i\right) \mathbb{P}\left(X_n = j \mid X_0 = i\right) = \sum_{i \in S} \left(\boldsymbol{\pi}_0\right)_i \left(\mathbf{P}^n\right)_{ij} = \left(\boldsymbol{\pi}_0 \mathbf{P}^n\right)_j,
+\begin{aligned}
+\left(\boldsymbol{\pi}_n\right)_j &= \mathbb{P}\left(X_n = j\right) \\
+  &= \sum_{i \in S} \mathbb{P}\left(X_0 = i\right) \mathbb{P}\left(X_n = j \mid X_0 = i\right) \\
+  &= \sum_{i \in S} \left(\boldsymbol{\pi}_0\right)_i \left(\mathbf{P}^n\right)_{ij} \\
+  &= \left(\boldsymbol{\pi}_0 \mathbf{P}^n\right)_j,
+\end{aligned}
 $$ {numbered=false}
 
   即 $\boldsymbol{\pi}_n = \boldsymbol{\pi}_0 \mathbf{P}^n$。
@@ -225,7 +230,11 @@ $$ {numbered=false}
   此即 $\boldsymbol{\pi} \mathbf{P} = \boldsymbol{\pi}$。进一步，对任意有限路径 $\left(i_0, i_1, \dots, i_n\right)$，反复运用细致平衡条件可得
 
 $$
-\pi_{i_0} P_{i_0 i_1} \cdots P_{i_{n - 1} i_n} = \pi_{i_1} P_{i_1 i_0} P_{i_1 i_2} \cdots P_{i_{n - 1} i_n} = \dots = \pi_{i_n} P_{i_n i_{n - 1}} \cdots P_{i_1 i_0},
+\begin{aligned}
+\pi_{i_0} P_{i_0 i_1} \cdots P_{i_{n - 1} i_n} &= \pi_{i_1} P_{i_1 i_0} P_{i_1 i_2} \cdots P_{i_{n - 1} i_n} \\
+  &= \dots \\
+  &= \pi_{i_n} P_{i_n i_{n - 1}} \cdots P_{i_1 i_0},
+\end{aligned}
 $$ {numbered=false}
 
   说明平稳状态下 $\left(X_0, X_1, \dots, X_n\right)$ 与时间反转序列 $\left(X_n, X_{n - 1}, \dots, X_0\right)$ 具有完全相同的联合分布。

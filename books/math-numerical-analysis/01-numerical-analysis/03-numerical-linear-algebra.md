@@ -72,8 +72,10 @@ $$ {#eq-na-svd}
 设 $\displaystyle \mathbf{A} = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}} \in \RR^{m \times n}$ 为奇异值分解（$r = \rank\left(\mathbf{A}\right)$）。对任意 $1 \leq k < r$，定义截断矩阵 $\displaystyle \mathbf{A}_k \coloneqq \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，则对一切秩不超过 $k$ 的矩阵 $\mathbf{B} \in \RR^{m \times n}$，在谱范数与 Frobenius 范数下均成立
 
 $$
-\min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}, \qquad
-    \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}} = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}} = \sqrt{\sum_{i=k+1}^{r} \sigma_i^2}.
+\begin{aligned}
+\min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 &= \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}, \\
+\min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}} &= \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}} = \sqrt{\sum_{i=k+1}^{r} \sigma_i^2}.
+\end{aligned}
 $$ {#eq-na-eym}
 :::
 

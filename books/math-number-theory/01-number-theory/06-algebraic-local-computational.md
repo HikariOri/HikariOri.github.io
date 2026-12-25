@@ -88,7 +88,10 @@ $$ {#eq-nt-unit-theorem}
 进一步结合伽罗瓦理论（对于有限伽罗瓦扩张 $L / K$，伽罗瓦群 $\Gal\left(L / K\right)$ 描述域扩张的对称性[@dummit-foote]），可通过分解群、惯性群与弗罗贝尼乌斯自同构精细刻画素理想的分裂规律；切博塔廖夫密度定理（Chebotarev Density Theorem）将伽罗瓦群共轭类与素数分裂密度联系起来；类域论（Class Field Theory）则完全刻画了数域的阿贝尔扩张。在解析层面，黎曼 $\zeta$ 函数自然推广为戴德金 $\zeta$ 函数
 
 $$
-\zeta_K\left(s\right) \coloneqq \sum_{\mathfrak{a} \neq 0} \frac{1}{N\left(\mathfrak{a}\right)^s} = \prod_{\mathfrak{p}} \left(1 - N\left(\mathfrak{p}\right)^{-s}\right)^{-1} \qquad \left(\operatorname{Re}\left(s\right) > 1\right),
+\begin{aligned}
+\zeta_K\left(s\right) &\coloneqq \sum_{\mathfrak{a} \neq 0} \frac{1}{N\left(\mathfrak{a}\right)^s} \\
+  &= \prod_{\mathfrak{p}} \left(1 - N\left(\mathfrak{p}\right)^{-s}\right)^{-1} \qquad \left(\operatorname{Re}\left(s\right) > 1\right),
+\end{aligned}
 $$ {numbered=false}
 
 其在 $s = 1$ 处的留数由解析类数公式联系到类数 $h_K$、判别式 $D_K$、单位根个数与调节子（Regulator）。

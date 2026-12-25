@@ -25,11 +25,12 @@ $$ {#eq-va-gradient-thm}
 先设 $C$ 光滑并取正则参数化 $\mathbf{r} \colon \left[a, b\right] \to \Omega$（$\mathbf{r}\left(a\right) = A,\; \mathbf{r}\left(b\right) = B$）。由多元链式法则（@ref(thm-calc-multi-chain-rule)），$\frac{\mathrm{d} }{\mathrm{d} t}f\left(\mathbf{r}\left(t\right)\right) = \nabla f\left(\mathbf{r}\left(t\right)\right) \cdot \mathbf{r}'\left(t\right)$，因此由牛顿–莱布尼茨公式立得
 
 $$
-\int_C \nabla f \cdot \mathrm{d}\mathbf{r}
-    = \int_a^b \nabla f\left(\mathbf{r}\left(t\right)\right) \cdot \mathbf{r}'\left(t\right)\dif t
-    = \int_a^b \frac{\mathrm{d} }{\mathrm{d} t}f\left(\mathbf{r}\left(t\right)\right)\dif t
-    = f\left(\mathbf{r}\left(b\right)\right) - f\left(\mathbf{r}\left(a\right)\right)
-    = f\left(B\right) - f\left(A\right).
+\begin{aligned}
+\int_C \nabla f \cdot \mathrm{d}\mathbf{r} &= \int_a^b \nabla f\left(\mathbf{r}\left(t\right)\right) \cdot \mathbf{r}'\left(t\right)\dif t \\
+  &= \int_a^b \frac{\mathrm{d} }{\mathrm{d} t}f\left(\mathbf{r}\left(t\right)\right)\dif t \\
+  &= f\left(\mathbf{r}\left(b\right)\right) - f\left(\mathbf{r}\left(a\right)\right) \\
+  &= f\left(B\right) - f\left(A\right).
+\end{aligned}
 $$ {numbered=false}
 
   对分段光滑曲线，在各光滑段上逐段相加，中间衔接点的值成对抵消，@ref(eq-va-gradient-thm)依然成立。
@@ -185,9 +186,12 @@ $$ {numbered=false}
   故 $\partial_x Q - \partial_y P \equiv 0$，即 $\mathbf{F}$ 在 $D$ 上处处无旋（同时 $\nabla \cdot \mathbf{F} \equiv 0$）。然而沿包围原点的单位圆 $C \colon \mathbf{r}\left(t\right) = \left(\cos t, \sin t\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$）逆时针计算环流：
 
 $$
-\oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}
-    = \int_0^{2\pi} \left[\left(-\sin t\right)\left(-\sin t\right) + \left(\cos t\right)\left(\cos t\right)\right]\dif t
-    = \int_0^{2\pi} 1\dif t = 2\pi \neq 0.
+\begin{aligned}
+\oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r} &= \int_0^{2\pi} \left[\left(-\sin t\right)\left(-\sin t\right) + \left(\cos t\right)\left(\cos t\right)\right]\dif t \\
+  &= \int_0^{2\pi} 1\dif t \\
+  &= 2\pi \\
+  &\neq 0.
+\end{aligned}
 $$ {numbered=false}
 
   由@ref(thm-va-conservative-equiv) 知，$\mathbf{F}$ 在整个穿孔平面 $D$ 上不存在全局单值势函数。原因在于，虽然在局部单连通子域（如右半平面 $x > 0$）上它是极角函数的梯度 $\mathbf{F} = \nabla\arctan\left(y / x\right)$，但绕原点一周后极角 $\theta$ 跳变 $2\pi$ 而无法单值拼合。无旋是局部微分性质，保守性则是全局积分性质；从局部过渡到全局，定义域的拓扑孔洞构成了不可逾越的障碍。
@@ -230,8 +234,10 @@ $$ {#eq-va-helmholtz}
   其中标量势 $\phi$ 与满足 Coulomb 规范 $\nabla \cdot \mathbf{A} = 0$ 的矢量势 $\mathbf{A}$ 分别由 $\mathbf{F}$ 的散度与旋度经牛顿势积分显式给出：
 
 $$
-\phi\left(\mathbf{r}\right) = \frac{1}{4\pi}\iiint_{\RR^3} \frac{\nabla' \cdot \mathbf{F}\left(\mathbf{r}'\right)}{\left\lVert \mathbf{r} - \mathbf{r}' \right\rVert}\dif V', \qquad
-    \mathbf{A}\left(\mathbf{r}\right) = \frac{1}{4\pi}\iiint_{\RR^3} \frac{\nabla' \times \mathbf{F}\left(\mathbf{r}'\right)}{\left\lVert \mathbf{r} - \mathbf{r}' \right\rVert}\dif V'.
+\begin{aligned}
+\phi\left(\mathbf{r}\right) &= \frac{1}{4\pi}\iiint_{\RR^3} \frac{\nabla' \cdot \mathbf{F}\left(\mathbf{r}'\right)}{\left\lVert \mathbf{r} - \mathbf{r}' \right\rVert}\dif V', \\
+\mathbf{A}\left(\mathbf{r}\right) &= \frac{1}{4\pi}\iiint_{\RR^3} \frac{\nabla' \times \mathbf{F}\left(\mathbf{r}'\right)}{\left\lVert \mathbf{r} - \mathbf{r}' \right\rVert}\dif V'.
+\end{aligned}
 $$ {#eq-va-helmholtz-potentials}
 :::
 

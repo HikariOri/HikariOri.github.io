@@ -89,15 +89,19 @@ $$ {#eq-calc-euler-lagrange}
 任取测试扰动函数 $\eta \in C^2\left(\left[a, b\right]\right)$ 满足边界归零条件 $\eta\left(a\right) = \eta\left(b\right) = 0$，构造单参数函数族 $y_\varepsilon\left(x\right) = y\left(x\right) + \varepsilon\eta\left(x\right)$（$\varepsilon \in \RR$），并定义一元函数 $\Phi\left(\varepsilon\right) = J\left[y + \varepsilon\eta\right]$。因 $y$ 为极值函数，$\varepsilon = 0$ 是 $\Phi$ 的极值点，由费马@ref(lem-calc-fermat) 与莱布尼茨积分法则 @ref(thm-calc-leibniz-rule) 得一阶变分为零：
 
 $$
-0 = \Phi'\left(0\right) = \left.\frac{\mathrm{d} }{\mathrm{d} \varepsilon}\int_a^b L\left(x, y + \varepsilon\eta, y' + \varepsilon\eta'\right)\dif x\right\rvert_{\varepsilon = 0}
-    = \int_a^b \left(\frac{\partial L}{\partial y}\eta\left(x\right) + \frac{\partial L}{\partial y'}\eta'\left(x\right)\right)\dif x.
+\begin{aligned}
+0 = \Phi'\left(0\right) &= \left.\frac{\mathrm{d} }{\mathrm{d} \varepsilon}\int_a^b L\left(x, y + \varepsilon\eta, y' + \varepsilon\eta'\right)\dif x\right\rvert_{\varepsilon = 0} \\
+  &= \int_a^b \left(\frac{\partial L}{\partial y}\eta\left(x\right) + \frac{\partial L}{\partial y'}\eta'\left(x\right)\right)\dif x.
+\end{aligned}
 $$ {numbered=false}
 
   对第二项施用分部积分 @ref(eq-calc-ibp)并代入边界条件 $\eta\left(a\right) = \eta\left(b\right) = 0$：
 
 $$
-\int_a^b \frac{\partial L}{\partial y'}\eta'\left(x\right)\dif x = \left[\frac{\partial L}{\partial y'}\eta\left(x\right)\right]_a^b - \int_a^b \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\eta\left(x\right)\dif x
-    = -\int_a^b \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\eta\left(x\right)\dif x.
+\begin{aligned}
+\int_a^b \frac{\partial L}{\partial y'}\eta'\left(x\right)\dif x &= \left[\frac{\partial L}{\partial y'}\eta\left(x\right)\right]_a^b - \int_a^b \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\eta\left(x\right)\dif x \\
+  &= -\int_a^b \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\eta\left(x\right)\dif x.
+\end{aligned}
 $$ {numbered=false}
 
   回代即得对一切满足 $\eta\left(a\right) = \eta\left(b\right) = 0$ 的 $\eta \in C^2\left(\left[a, b\right]\right)$ 恒成立

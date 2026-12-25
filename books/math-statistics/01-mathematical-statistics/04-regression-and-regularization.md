@@ -66,7 +66,11 @@ $$
 $$ {numbered=false}
 
 $$
-\operatorname{Cov}\left(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \mid \mathbf{X}\right) = \mathbf{A}_0 \operatorname{Cov}\left(\boldsymbol{\varepsilon} \mid \mathbf{X}\right)\mathbf{A}_0^{\mathsf{T}} = \sigma^2 \mathbf{A}_0 \mathbf{A}_0^{\mathsf{T}} = \sigma^2 \left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1}.
+\begin{aligned}
+\operatorname{Cov}\left(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \mid \mathbf{X}\right) &= \mathbf{A}_0 \operatorname{Cov}\left(\boldsymbol{\varepsilon} \mid \mathbf{X}\right)\mathbf{A}_0^{\mathsf{T}} \\
+  &= \sigma^2 \mathbf{A}_0 \mathbf{A}_0^{\mathsf{T}} \\
+  &= \sigma^2 \left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1}.
+\end{aligned}
 $$ {numbered=false}
 
   现任取另一线性无偏估计量 $\tilde{\boldsymbol{\beta}} = \mathbf{A}\mathbf{y}$，令差矩阵 $\mathbf{D} = \mathbf{A} - \mathbf{A}_0 \in \RR^{d \times n}$。计算 $\tilde{\boldsymbol{\beta}}$ 的条件期望：
@@ -144,7 +148,10 @@ $$ {#eq-stat-logistic-grad-hess}
 直接求导得 Sigmoid 导数恒等式 $\sigma'\left(z\right) = \sigma\left(z\right)\left(1 - \sigma\left(z\right)\right)$。对单样本损失 $\ell_i\left(\boldsymbol{\beta}\right) = -y_i\ln p_i - \left(1 - y_i\right)\ln\left(1 - p_i\right)$ 应用链式法则：
 
 $$
-\nabla\ell_i\left(\boldsymbol{\beta}\right) = \left(-\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\right) p_i\left(1 - p_i\right)\mathbf{x}_i = \left(p_i - y_i\right)\mathbf{x}_i.
+\begin{aligned}
+\nabla\ell_i\left(\boldsymbol{\beta}\right) &= \left(-\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\right) p_i\left(1 - p_i\right)\mathbf{x}_i \\
+  &= \left(p_i - y_i\right)\mathbf{x}_i.
+\end{aligned}
 $$ {numbered=false}
 
   对 $i = 1, \dots, n$ 求和即得 $\displaystyle \nabla\mathcal{L}\left(\boldsymbol{\beta}\right) = \sum_{i=1}^n \left(p_i - y_i\right)\mathbf{x}_i = \mathbf{X}^{\mathsf{T}}\left(\mathbf{p} - \mathbf{y}\right)$。再求一次导数，由 $\nabla p_i = p_i\left(1 - p_i\right)\mathbf{x}_i$ 得
@@ -239,13 +246,20 @@ $$ {numbered=false}
   将紧奇异值分解 $\mathbf{X} = \mathbf{U}_r\mathbf{D}\mathbf{V}_r^{\mathsf{T}}$（$\mathbf{U}_r^{\mathsf{T}}\mathbf{U}_r = \mathbf{V}_r^{\mathsf{T}}\mathbf{V}_r = \mathbf{I}_r$）代入 @ref(eq-stat-ridge-closed)，注意到 $\left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)\mathbf{V}_r = \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)$，故 $\left(\mathbf{X}^{\mathsf{T}}\mathbf{X} + \lambda\mathbf{I}_p\right)^{-1}\mathbf{V}_r = \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)^{-1}$。从而
 
 $$
-\hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} = \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)^{-1}\mathbf{D}\mathbf{U}_r^{\mathsf{T}}\mathbf{y} = \sum_{j=1}^{r}\frac{d_j}{d_j^2 + \lambda}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j,
+\begin{aligned}
+\hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} &= \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)^{-1}\mathbf{D}\mathbf{U}_r^{\mathsf{T}}\mathbf{y} \\
+  &= \sum_{j=1}^{r}\frac{d_j}{d_j^2 + \lambda}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j,
+\end{aligned}
 $$ {numbered=false}
 
   左乘 $\mathbf{X} = \mathbf{U}_r\mathbf{D}\mathbf{V}_r^{\mathsf{T}}$ 即得@ref(eq-stat-ridge-svd)。当 $\mathbf{X}$ 满列秩（$r = p$）时，OLS 系数为 $\displaystyle \hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \sum_{j=1}^p \frac{1}{d_j}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j$，由奇异向量正交性立得
 
 $$
-\left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} \right\rVert_2^2 = \sum_{j=1}^{p} \left(\frac{d_j^2}{d_j^2 + \lambda}\right)^2 \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} < \sum_{j=1}^{p} \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} = \left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \right\rVert_2^2,
+\begin{aligned}
+\left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} \right\rVert_2^2 &= \sum_{j=1}^{p} \left(\frac{d_j^2}{d_j^2 + \lambda}\right)^2 \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} \\
+  &< \sum_{j=1}^{p} \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} \\
+  &= \left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \right\rVert_2^2,
+\end{aligned}
 $$ {numbered=false}
 
   其中严格不等式由 $\lambda > 0$ 与 $\mathbf{X}^{\mathsf{T}}\mathbf{y} \neq \mathbf{0}$ 保证。

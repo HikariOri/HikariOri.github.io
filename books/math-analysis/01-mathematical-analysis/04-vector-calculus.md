@@ -53,7 +53,12 @@ $$ {#eq-calc-curl}
 3. 拉普拉斯算子（Laplacian）：定义为梯度的散度，即海森矩阵 @ref(eq-calc-hessian)的迹：
 
 $$
-\Delta f = \nabla^2 f = \nabla \cdot \left(\nabla f\right) = \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}} = \tr\left(\mathbf{H}_f\right).
+\begin{aligned}
+\Delta f &= \nabla^2 f \\
+  &= \nabla \cdot \left(\nabla f\right) \\
+  &= \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}} \\
+  &= \tr\left(\mathbf{H}_f\right).
+\end{aligned}
 $$ {#eq-calc-laplacian}
 :::
 
@@ -81,7 +86,11 @@ $$ {#eq-calc-curl-curl}
 直接由克莱罗–施瓦茨@ref(thm-calc-schwarz) 验证。对于@ref(eq-calc-curl-grad)，将 $\nabla f = \left(f_x, f_y, f_z\right)^{\mathsf{T}}$ 代入@ref(eq-calc-curl)，第一分量为 $\frac{\partial f_z}{\partial y} - \frac{\partial f_y}{\partial z} = f_{zy} - f_{yz} = 0$，其余两分量同理为零。对于@ref(eq-calc-div-curl)，展开得
 
 $$
-\nabla \cdot \left(\nabla \times \mathbf{F}\right) = \frac{\partial}{\partial x}\!\left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right) + \frac{\partial}{\partial y}\!\left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right) + \frac{\partial}{\partial z}\!\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) = \left(R_{yx} - R_{xy}\right) + \left(P_{zy} - P_{yz}\right) + \left(Q_{xz} - Q_{zx}\right) = 0.
+\begin{aligned}
+\nabla \cdot \left(\nabla \times \mathbf{F}\right) &= \frac{\partial}{\partial x}\!\left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right) + \frac{\partial}{\partial y}\!\left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right) + \frac{\partial}{\partial z}\!\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) \\
+  &= \left(R_{yx} - R_{xy}\right) + \left(P_{zy} - P_{yz}\right) + \left(Q_{xz} - Q_{zx}\right) \\
+  &= 0.
+\end{aligned}
 $$ {numbered=false}
 
   @ref(eq-calc-curl-curl)的第一分量经直接展开与加减 $P_{xx}$ 得
@@ -163,14 +172,19 @@ $$ {#eq-calc-green}
 首先对既可表示为 $x$-型区域又可表示为 $y$-型区域的简单区域 $D$ 证明。设 $D = \bigl\{\left(x, y\right) \mid a \leq x \leq b,\; \allowbreak g_1\left(x\right) \leq y \leq g_2\left(x\right)\bigr\}$，其正向边界由下边界 $C_1$（$y = g_1\left(x\right)$，从 $a$ 到 $b$）、右侧竖线段 $C_2$（$x = b$）、上边界 $C_3$（$y = g_2\left(x\right)$，从 $b$ 到 $a$）与左侧竖线段 $C_4$（$x = a$）组成。在竖线段 $C_2, C_4$ 上 $\mathrm{d}x = 0$，故
 
 $$
-\oint_{\partial D} P\dif x = \int_a^b P\left(x, g_1\left(x\right)\right)\dif x + \int_b^a P\left(x, g_2\left(x\right)\right)\dif x
-    = -\int_a^b \left[P\left(x, g_2\left(x\right)\right) - P\left(x, g_1\left(x\right)\right)\right]\dif x.
+\begin{aligned}
+\oint_{\partial D} P\dif x &= \int_a^b P\left(x, g_1\left(x\right)\right)\dif x + \int_b^a P\left(x, g_2\left(x\right)\right)\dif x \\
+  &= -\int_a^b \left[P\left(x, g_2\left(x\right)\right) - P\left(x, g_1\left(x\right)\right)\right]\dif x.
+\end{aligned}
 $$ {numbered=false}
 
   对右侧括号内差值应用微积分基本@ref(thm-calc-ftc) 并结合富比尼@ref(thm-calc-fubini)，得
 
 $$
-\oint_{\partial D} P\dif x = -\int_a^b \left(\int_{g_1\left(x\right)}^{g_2\left(x\right)} \frac{\partial P}{\partial y}\left(x, y\right)\dif y\right)\dif x = -\iint_D \frac{\partial P}{\partial y}\dif A.
+\begin{aligned}
+\oint_{\partial D} P\dif x &= -\int_a^b \left(\int_{g_1\left(x\right)}^{g_2\left(x\right)} \frac{\partial P}{\partial y}\left(x, y\right)\dif y\right)\dif x \\
+  &= -\iint_D \frac{\partial P}{\partial y}\dif A.
+\end{aligned}
 $$ {numbered=false}
 
   对称地，将 $D$ 写为 $y$-型区域 $D = \left\{\left(x, y\right) \mid c \leq y \leq d,\, h_1\left(y\right) \leq x \leq h_2\left(y\right)\right\}$，同理可得 $\displaystyle \oint_{\partial D} Q\dif y = \iint_D \frac{\partial Q}{\partial x}\dif A$。两式相加即得@ref(eq-calc-green)。对于一般可剖分区域（包括含空洞的多连通区域），添加若干辅助切线将其分解为有限个简单区域之和，公共内边界因两侧定向相反使线积分相互抵消，@ref(eq-calc-green)依然成立。

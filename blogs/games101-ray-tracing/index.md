@@ -506,7 +506,10 @@ The BRDF represents how much light is reflected into each outgoing direction $\o
 BRDF 的定义如下：
 
 $$
-f_r\left(\omega_i \rightarrow \omega_r\right) = \frac{\mathrm{d}L_r\left(\omega_r\right)}{\mathrm{d}E_i\left(\omega_i\right)} = \frac{\mathrm{d}L_r\left(\omega_r\right)}{L\left(\omega_i\right) \cos\theta_i \, \mathrm{d}\omega_i} \, \left[\frac{1}{\mathrm{sr}}\right]
+\begin{aligned}
+f_r\left(\omega_i \rightarrow \omega_r\right) &= \frac{\mathrm{d}L_r\left(\omega_r\right)}{\mathrm{d}E_i\left(\omega_i\right)} \\
+  &= \frac{\mathrm{d}L_r\left(\omega_r\right)}{L\left(\omega_i\right) \cos\theta_i \, \mathrm{d}\omega_i} \, \left[\frac{1}{\mathrm{sr}}\right]
+\end{aligned}
 $$
 
 ### 反射方程（The Reflection Equation）

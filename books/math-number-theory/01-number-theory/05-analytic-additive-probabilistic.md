@@ -111,7 +111,10 @@ $$ {#eq-nt-dirichlet-mangoldt}
 为研究等差数列中的素数分布，狄利克雷引入了模 $q$ 狄利克雷特征标（Dirichlet Character）：即映射 $\chi \colon \ZZ \to \CC$，满足周期性 $\chi\left(n + q\right) = \chi\left(n\right)$、完全积性 $\chi\left(mn\right) = \chi\left(m\right) \chi\left(n\right)$，以及 $\chi\left(n\right) = 0 \iff \gcd\left(n, q\right) > 1$（本质上是群同态 $\left(\ZZ / q\ZZ\right)^\times \to \CC^\times$ 的周期延拓）。与之关联的狄利克雷 $L$ 函数定义为
 
 $$
-L\left(s, \chi\right) \coloneqq \sum_{n=1}^{\infty} \frac{\chi\left(n\right)}{n^s} = \prod_{p} \left(1 - \chi\left(p\right) p^{-s}\right)^{-1} \qquad \left(\operatorname{Re}\left(s\right) > 1\right).
+\begin{aligned}
+L\left(s, \chi\right) &\coloneqq \sum_{n=1}^{\infty} \frac{\chi\left(n\right)}{n^s} \\
+  &= \prod_{p} \left(1 - \chi\left(p\right) p^{-s}\right)^{-1} \qquad \left(\operatorname{Re}\left(s\right) > 1\right).
+\end{aligned}
 $$ {#eq-nt-dirichlet-l}
 
 借助非主特征标满足 $L\left(1, \chi\right) \neq 0$ 这一关键解析事实，狄利克雷于 1837 年证明了算术级数定理。
@@ -179,11 +182,13 @@ $$ {numbered=false}
 概率数论将均匀取自 $\left\{1, 2, \dots, N\right\}$ 的随机整数 $n$ 及其算术函数视为随机变量，研究 $N \to +\infty$ 时的渐近统计规律。对固定正整数 $d$，整除事件概率满足 $\mathbb{P}\left(d \mid n\right) = \left\lfloor N / d \right\rfloor / N \to 1 / d$。若独立均匀选取两个整数 $a, b \in \left\{1, \dots, N\right\}$，利用@ref(eq-nt-coprime-count)与控制收敛，即得经典的互素概率定理：
 
 $$
-\lim_{N \to +\infty} \mathbb{P}\left(\gcd\left(a, b\right) = 1\right)
-  = \sum_{d=1}^{\infty} \frac{\mu\left(d\right)}{d^2}
-  = \prod_{p} \left(1 - \frac{1}{p^2}\right)
-  = \frac{1}{\zeta\left(2\right)}
-  = \frac{6}{\pi^2} \approx 60.79\%.
+\begin{aligned}
+\lim_{N \to +\infty} \mathbb{P}\left(\gcd\left(a, b\right) = 1\right) &= \sum_{d=1}^{\infty} \frac{\mu\left(d\right)}{d^2} \\
+  &= \prod_{p} \left(1 - \frac{1}{p^2}\right) \\
+  &= \frac{1}{\zeta\left(2\right)} \\
+  &= \frac{6}{\pi^2} \\
+  &\approx 60.79\%.
+\end{aligned}
 $$ {#eq-nt-coprime-prob}
 
 类似地，独立均匀选取 $k \geq 2$ 个整数时，它们互素的概率极限为 $1 / \zeta\left(k\right)$；无平方因子整数的自然密度亦恰好等于 $6 / \pi^2$。

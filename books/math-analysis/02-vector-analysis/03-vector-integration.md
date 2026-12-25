@@ -65,9 +65,12 @@ $$ {numbered=false}
 计算旋转速度场 $\mathbf{v}\left(x, y, z\right) = \left(-y, x, 0\right)^{\mathsf{T}}$ 沿 $xy$ 平面内半径为 $R$ 的逆时针圆周 $C$ 的环流。取参数化 $\mathbf{r}\left(t\right) = \left(R\cos t, R\sin t, 0\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$），则 $\mathbf{r}'\left(t\right) = \left(-R\sin t, R\cos t, 0\right)^{\mathsf{T}}$，而沿圆周有 $\mathbf{v}\left(\mathbf{r}\left(t\right)\right) = \left(-R\sin t, R\cos t, 0\right)^{\mathsf{T}}$。于是
 
 $$
-\Gamma = \oint_C \mathbf{v} \cdot \mathrm{d}\mathbf{r}
-    = \int_0^{2\pi} \left(R^2\sin^2 t + R^2\cos^2 t\right)\dif t
-    = \int_0^{2\pi} R^2\dif t = 2\pi R^2.
+\begin{aligned}
+\Gamma &= \oint_C \mathbf{v} \cdot \mathrm{d}\mathbf{r} \\
+  &= \int_0^{2\pi} \left(R^2\sin^2 t + R^2\cos^2 t\right)\dif t \\
+  &= \int_0^{2\pi} R^2\dif t \\
+  &= 2\pi R^2.
+\end{aligned}
 $$ {numbered=false}
 
   注意 $\Gamma / \left(\pi R^2\right) = 2$，恰等于该场旋度的 $z$ 分量 $\left(\nabla \times \mathbf{v}\right)_z = 2$。
@@ -170,9 +173,12 @@ $$ {numbered=false}
 求径向场 $\mathbf{F} = \left(x, y, z\right)^{\mathsf{T}}$ 向上穿过开口向下的抛物面 $S \colon z = 4 - x^2 - y^2$（$z \geq 0$）的通量。曲面在 $xy$ 平面上的投影为圆盘 $D = \left\{\left(x, y\right) \mid x^2 + y^2 \leq 4\right\}$。因 $g_x = -2x,\; g_y = -2y$，向上的有向面积微元为 $\mathrm{d}\mathbf{S} = \left(2x, 2y, 1\right)^{\mathsf{T}}\dif x\dif y$。由@ref(prop-va-graph-surface) 并在 $S$ 上代入 $z = 4 - x^2 - y^2$，得
 
 $$
-\Phi = \iint_D \left(2x^2 + 2y^2 + 4 - x^2 - y^2\right)\dif x\dif y
-    = \iint_D \left(4 + x^2 + y^2\right)\dif x\dif y
-    = \int_0^{2\pi}\dif\theta \int_0^2 \left(4 + r^2\right)r\dif r = 24\pi.
+\begin{aligned}
+\Phi &= \iint_D \left(2x^2 + 2y^2 + 4 - x^2 - y^2\right)\dif x\dif y \\
+  &= \iint_D \left(4 + x^2 + y^2\right)\dif x\dif y \\
+  &= \int_0^{2\pi}\dif\theta \int_0^2 \left(4 + r^2\right)r\dif r \\
+  &= 24\pi.
+\end{aligned}
 $$ {numbered=false}
 :::
 

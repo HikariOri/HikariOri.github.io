@@ -85,7 +85,11 @@ $$ {#eq-sp-girsanov}
 令 Itô 过程 $\displaystyle U_t = -\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s$，则 $\mathrm{d}U_t = -\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}$ 且 $\mathrm{d}\left[U\right]_t = \theta_t^2 \dif t$。对 $Z_t = \mathrm{e}^{U_t}$ 应用一维 Itô 公式（@ref(thm-sp-ito)），得
 
 $$
-\mathrm{d}Z_t = Z_t \dif U_t + \frac{1}{2} Z_t \dif \left[U\right]_t = Z_t\left(-\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}\right) + \frac{1}{2} Z_t \theta_t^2 \dif t = -Z_t \theta_t \dif W_t^{\PP}.
+\begin{aligned}
+\mathrm{d}Z_t &= Z_t \dif U_t + \frac{1}{2} Z_t \dif \left[U\right]_t \\
+  &= Z_t\left(-\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}\right) + \frac{1}{2} Z_t \theta_t^2 \dif t \\
+  &= -Z_t \theta_t \dif W_t^{\PP}.
+\end{aligned}
 $$ {numbered=false}
 
   这表明 $Z_t > 0$ 是连续 $\PP$-局部鞅；结合条件 $\EE^{\PP}\left[Z_T\right] = 1 = Z_0$ 与非负局部鞅必为上鞅的性质，可知 $Z_t$ 确为真 $\PP$-鞅，从而 $\QQ\left(A\right) = \EE^{\PP}\left[Z_T \mathbf{1}_{A}\right]$ 良定义了一个等价概率测度 $\QQ \sim \PP$，且密度过程恰为 $Z_t = \EE^{\PP}\left[Z_T \mid \mathcal{F}_t\right]$。
@@ -133,7 +137,10 @@ $$ {#eq-sp-rn-gbm}
 考察以货币市场账户为计价基准（Numéraire）的贴现股票价格 $\tilde{S}_t = \mathrm{e}^{-r t} S_t$。由随机分部积分易得
 
 $$
-\mathrm{d}\tilde{S}_t = -r \mathrm{e}^{-r t} S_t \dif t + \mathrm{e}^{-r t}\left(r S_t \dif t + \sigma S_t \dif W_t^{\QQ}\right) = \sigma \tilde{S}_t \dif W_t^{\QQ},
+\begin{aligned}
+\mathrm{d}\tilde{S}_t &= -r \mathrm{e}^{-r t} S_t \dif t + \mathrm{e}^{-r t}\left(r S_t \dif t + \sigma S_t \dif W_t^{\QQ}\right) \\
+  &= \sigma \tilde{S}_t \dif W_t^{\QQ},
+\end{aligned}
 $$ {numbered=false}
 
 即 $\tilde{S}_t = S_0 \exp\left(\sigma W_t^{\QQ} - \frac{1}{2}\sigma^2 t\right)$，由@ref(prop-sp-bm-martingales) 知其为真正的 $\QQ$-鞅！进而在无套利完备市场中，任何到期日为 $T$、支付函数为 $H \in L^1\left(\mathcal{F}_T, \QQ\right)$ 的欧式衍生品，其贴现价值过程 $\mathrm{e}^{-r t} V_t$ 亦必为 $\QQ$-鞅，从而导出风险中性定价基本公式：
@@ -175,7 +182,10 @@ $$ {#eq-sp-bs-call}
   其中
 
 $$
-d_1 = \frac{\ln\left(S / K\right) + \left(r + \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}, \qquad d_2 = d_1 - \sigma\sqrt{\tau} = \frac{\ln\left(S / K\right) + \left(r - \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}.
+\begin{aligned}
+d_1 &= \frac{\ln\left(S / K\right) + \left(r + \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}, \\
+d_2 &= d_1 - \sigma\sqrt{\tau} = \frac{\ln\left(S / K\right) + \left(r - \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}.
+\end{aligned}
 $$ {numbered=false}
 :::
 

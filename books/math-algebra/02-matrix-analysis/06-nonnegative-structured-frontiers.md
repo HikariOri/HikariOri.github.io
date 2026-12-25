@@ -25,8 +25,10 @@ title: "非负矩阵、结构化矩阵、随机矩阵与现代应用"
 4. 谱半径行和估计与 Collatz–Wielandt 界：对任意严格正向量 $\mathbf{x} > \mathbf{0}$，恒有
 
 $$
-\min_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij} \leq \rho\left(\mathbf{A}\right) \leq \max_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij}, \qquad
-        \min_{1 \leq i \leq n} \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i} \leq \rho\left(\mathbf{A}\right) \leq \max_{1 \leq i \leq n} \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i}.
+\begin{aligned}
+\min_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij} &\leq \rho\left(\mathbf{A}\right) \leq \max_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij}, \\
+\min_{1 \leq i \leq n} \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i} &\leq \rho\left(\mathbf{A}\right) \leq \max_{1 \leq i \leq n} \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i}.
+\end{aligned}
 $$ {#eq-ma-pf-bounds}
 :::
 

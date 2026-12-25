@@ -12,8 +12,10 @@ title: "债券与固定收益数学"
 考虑面值为 $F$、每期票息为 $C$、剩余付息期数为 $n$、单期到期收益率为 $y$ 的附息债券，其理论价格为全部未来现金流的贴现和：
 
 $$
-P(y) = \sum_{t=1}^{n} \frac{C}{(1 + y)^t} + \frac{F}{(1 + y)^n}
-       = C\,\frac{1 - (1 + y)^{-n}}{y} + \frac{F}{(1 + y)^n}.
+\begin{aligned}
+P(y) &= \sum_{t=1}^{n} \frac{C}{(1 + y)^t} + \frac{F}{(1 + y)^n} \\
+  &= C\,\frac{1 - (1 + y)^{-n}}{y} + \frac{F}{(1 + y)^n}.
+\end{aligned}
 $$ {#eq-fin-bond-price}
 
 当 $C = 0$ 时退化为零息债券 $P = F/(1 + y)^n$。使@ref(eq-fin-bond-price)等于市场成交价的 $y$ 称为到期收益率（Yield to Maturity，YTM），本质上即债券现金流的内部收益率（@ref(eq-fin-npv-irr)）。票面利率高于、等于或低于 YTM 分别对应债券的溢价、平价与折价交易；当期收益率（Current Yield）则定义为年票息除以现价 $C/P$。
@@ -27,8 +29,10 @@ $$ {#eq-fin-spot-pricing}
 从短期到长期依次求解市场国债报价方程 @ref(eq-fin-spot-pricing)提取 $\{s_t\}$ 的方法称为息票剥离法（Bootstrapping）。由跨期无套利原则，从时刻 $t$ 延续至时刻 $T$ 的隐含远期利率（Forward Rate）$f_{t,T}$ 满足
 
 $$
-\left(1 + s_T\right)^T = \left(1 + s_t\right)^t \left(1 + f_{t,T}\right)^{T-t}
-  \implies f_{t,T} = \left[\frac{(1 + s_T)^T}{(1 + s_t)^t}\right]^{\frac{1}{T-t}} - 1.
+\begin{aligned}
+\left(1 + s_T\right)^T &= \left(1 + s_t\right)^t \left(1 + f_{t,T}\right)^{T-t} \\
+  \implies f_{t,T} &= \left[\frac{\left(1 + s_T\right)^T}{\left(1 + s_t\right)^t}\right]^{\frac{1}{T-t}} - 1.
+\end{aligned}
 $$ {#eq-fin-forward-rate}
 
 ## 久期、凸性与利率风险免疫 {#sec-fin-duration-convexity}
@@ -54,8 +58,10 @@ $$ {#eq-fin-mod-dur}
 3. 凸性（Convexity）：
 
 $$
-\mathcal{C} \coloneqq \frac{1}{P}\frac{\dif^2 P}{\dif y^2}
-    = \frac{1}{P(1 + y)^2}\sum_{t=1}^{n} \frac{t(t + 1)\,\mathrm{CF}_t}{(1 + y)^t}.
+\begin{aligned}
+\mathcal{C} &\coloneqq \frac{1}{P}\frac{\dif^2 P}{\dif y^2} \\
+  &= \frac{1}{P(1 + y)^2}\sum_{t=1}^{n} \frac{t(t + 1)\,\mathrm{CF}_t}{(1 + y)^t}.
+\end{aligned}
 $$ {#eq-fin-convexity}
 :::
 

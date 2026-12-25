@@ -165,8 +165,11 @@ $$ {numbered=false}
 由此可直接验证诱导范数满足三角不等式：
 
 $$
-\left\lVert \mathbf{u} + \mathbf{v} \right\rVert^2 = \left\lVert \mathbf{u} \right\rVert^2 + 2\operatorname{Re}\left\langle \mathbf{u}, \mathbf{v} \right\rangle + \left\lVert \mathbf{v} \right\rVert^2
-  \leq \left\lVert \mathbf{u} \right\rVert^2 + 2\left\lVert \mathbf{u} \right\rVert\left\lVert \mathbf{v} \right\rVert + \left\lVert \mathbf{v} \right\rVert^2 = \left(\left\lVert \mathbf{u} \right\rVert + \left\lVert \mathbf{v} \right\rVert\right)^2.
+\begin{aligned}
+\left\lVert \mathbf{u} + \mathbf{v} \right\rVert^2 &= \left\lVert \mathbf{u} \right\rVert^2 + 2\operatorname{Re}\left\langle \mathbf{u}, \mathbf{v} \right\rangle + \left\lVert \mathbf{v} \right\rVert^2 \\
+  &\leq \left\lVert \mathbf{u} \right\rVert^2 + 2\left\lVert \mathbf{u} \right\rVert\left\lVert \mathbf{v} \right\rVert + \left\lVert \mathbf{v} \right\rVert^2 \\
+  &= \left(\left\lVert \mathbf{u} \right\rVert + \left\lVert \mathbf{v} \right\rVert\right)^2.
+\end{aligned}
 $$ {numbered=false}
 
 同时，在实内积空间中，@ref(eq-la-cauchy-schwarz)保证了比值 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle / \left(\left\lVert \mathbf{u} \right\rVert\left\lVert \mathbf{v} \right\rVert\right)$ 恒落于 $\left[-1, 1\right]$ 内，从而两非零向量间的夹角 $\theta = \arccos\left(\left\langle \mathbf{u}, \mathbf{v} \right\rangle / \left(\left\lVert \mathbf{u} \right\rVert\left\lVert \mathbf{v} \right\rVert\right)\right)$ 良定义。内积空间中的其余核心恒等式归纳于@ref(tab-la-inner-inequalities)。
@@ -207,8 +210,11 @@ $$ {numbered=false}
   设命题对 $k - 1$ 成立，即 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right\}$ 为 $\Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$ 的标准正交基。首先检验 $\mathbf{u}_k \neq \mathbf{0}$：若 $\mathbf{u}_k = \mathbf{0}$，则 $\displaystyle \mathbf{v}_k = \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\mathbf{q}_i \in \Span\left(\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right) = \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$，这与 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_k\right\}$ 线性无关矛盾，故 $\left\lVert \mathbf{u}_k \right\rVert > 0$ 且 $\mathbf{q}_k$ 良定义并满足 $\left\lVert \mathbf{q}_k \right\rVert = 1$。其次，对任意 $1 \leq j \leq k - 1$，利用归纳假设 $\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \delta_{ij}$ 计算内积：
 
 $$
-\left\langle \mathbf{u}_k, \mathbf{q}_j \right\rangle = \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle
-    = \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle = 0,
+\begin{aligned}
+\left\langle \mathbf{u}_k, \mathbf{q}_j \right\rangle &= \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle \\
+  &= \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle \\
+  &= 0,
+\end{aligned}
 $$ {numbered=false}
 
   从而 $\mathbf{q}_k \perp \mathbf{q}_j$。最后，由@ref(eq-la-gram-schmidt)知 $\mathbf{q}_k$ 是 $\mathbf{v}_k$ 与 $\mathbf{q}_1, \dots, \mathbf{q}_{k-1}$ 的线性组合，故 $\Span\left(\mathbf{q}_1, \dots, \mathbf{q}_k\right) \subseteq \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right)$；反之移项可见 $\mathbf{v}_k$ 亦属于 $\Span\left(\mathbf{q}_1, \dots, \mathbf{q}_k\right)$，故两张成空间相等。归纳完成。
@@ -244,13 +250,21 @@ $$ {numbered=false}
 记 $\hat{\mathbf{x}} = \proj_W\left(\mathbf{x}\right) \in W$。对每个基向量 $\mathbf{q}_j$（$1 \leq j \leq k$），有
 
 $$
-\left\langle \mathbf{x} - \hat{\mathbf{x}}, \mathbf{q}_j \right\rangle = \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \sum_{i=1}^k \left\langle \mathbf{x}, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle = 0,
+\begin{aligned}
+\left\langle \mathbf{x} - \hat{\mathbf{x}}, \mathbf{q}_j \right\rangle &= \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \sum_{i=1}^k \left\langle \mathbf{x}, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle \\
+  &= \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle \\
+  &= 0,
+\end{aligned}
 $$ {numbered=false}
 
   因此 $\mathbf{x} - \hat{\mathbf{x}} \in W^\perp$。对任意 $\mathbf{w} \in W$，由于 $\hat{\mathbf{x}} - \mathbf{w} \in W$，它与 $\mathbf{x} - \hat{\mathbf{x}} \in W^\perp$ 正交。由勾股定理得
 
 $$
-\left\lVert \mathbf{x} - \mathbf{w} \right\rVert^2 = \left\lVert \left(\mathbf{x} - \hat{\mathbf{x}}\right) + \left(\hat{\mathbf{x}} - \mathbf{w}\right) \right\rVert^2 = \left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert^2 + \left\lVert \hat{\mathbf{x}} - \mathbf{w} \right\rVert^2 \geq \left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert^2.
+\begin{aligned}
+\left\lVert \mathbf{x} - \mathbf{w} \right\rVert^2 &= \left\lVert \left(\mathbf{x} - \hat{\mathbf{x}}\right) + \left(\hat{\mathbf{x}} - \mathbf{w}\right) \right\rVert^2 \\
+  &= \left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert^2 + \left\lVert \hat{\mathbf{x}} - \mathbf{w} \right\rVert^2 \\
+  &\geq \left\lVert \mathbf{x} - \hat{\mathbf{x}} \right\rVert^2.
+\end{aligned}
 $$ {numbered=false}
 
   等号成立当且仅当 $\left\lVert \hat{\mathbf{x}} - \mathbf{w} \right\rVert^2 = 0$，即 $\mathbf{w} = \hat{\mathbf{x}}$。又因 $\mathbf{x} = \hat{\mathbf{x}} + \left(\mathbf{x} - \hat{\mathbf{x}}\right) \in W + W^\perp$，且若 $\mathbf{z} \in W \cap W^\perp$ 则 $\left\langle \mathbf{z}, \mathbf{z} \right\rangle = 0 \Rightarrow \mathbf{z} = \mathbf{0}$，故 $V = W \oplus W^\perp$。

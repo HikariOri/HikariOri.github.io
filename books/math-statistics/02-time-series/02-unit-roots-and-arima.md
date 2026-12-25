@@ -52,8 +52,11 @@ $$ {#eq-ts-arma}
 1. 平稳 $\mathrm{AR}\left(1\right)$（$X_t = c + \phi X_{t-1} + \varepsilon_t$，$\left\lvert \phi \right\rvert < 1$）：长期均值 $\mu = c / \left(1 - \phi\right)$，方差 $\gamma\left(0\right) = \sigma_\varepsilon^2 / \left(1 - \phi^2\right)$，自相关 $\rho\left(k\right) = \phi^k$（指数拖尾），而偏自相关在 $k \geq 2$ 处恒为零（$1$ 阶截尾）。由条件期望的最小均方误差最优性（@ref(math-probability::thm-prob-cond-exp-opt)），其最小均方误差 $h$ 步预测与预测误差方差分别为
 
 $$
-\hat{X}_{t+h \mid t} = \mu + \phi^h\left(X_t - \mu\right), \qquad
-    \operatorname{Var}\left(e_{t+h \mid t}\right) = \sigma_\varepsilon^2 \sum_{j = 0}^{h - 1} \phi^{2j} = \sigma_\varepsilon^2 \frac{1 - \phi^{2h}}{1 - \phi^2}.
+\begin{aligned}
+\hat{X}_{t+h \mid t} &= \mu + \phi^h\left(X_t - \mu\right), \\
+\operatorname{Var}\left(e_{t+h \mid t}\right) &= \sigma_\varepsilon^2 \sum_{j = 0}^{h - 1} \phi^{2j} \\
+  &= \sigma_\varepsilon^2 \frac{1 - \phi^{2h}}{1 - \phi^2}.
+\end{aligned}
 $$ {numbered=false}
 
   随预测步长 $h \to \infty$，点预测回归长期均值 $\mu$，预测方差单调收敛至无条件方差 $\gamma\left(0\right)$。一般 $\mathrm{AR}\left(p\right)$ 的自协方差满足 Yule–Walker 递推方程 $\displaystyle \gamma\left(k\right) = \sum_{i = 1}^{p} \phi_i \gamma\left(k - i\right)$（$k \geq 1$），可用 OLS、Yule–Walker 矩估计或极大似然估计（@ref(def-stat-mle)）估计参数。

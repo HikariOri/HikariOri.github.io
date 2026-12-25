@@ -146,10 +146,12 @@ $$ {numbered=false}
 以下四个极限构成初等函数微分与级数展开的计算基石：
 
 $$
-\lim_{x \to 0} \frac{\sin x}{x} = 1, \quad
-    \lim_{x \to 0} \frac{\mathrm{e}^x - 1}{x} = 1, \quad
-    \lim_{x \to 0} \frac{\ln\left(1 + x\right)}{x} = 1, \quad
-    \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = \mathrm{e}.
+\begin{aligned}
+\lim_{x \to 0} \frac{\sin x}{x} &= 1, \\
+\lim_{x \to 0} \frac{\mathrm{e}^x - 1}{x} &= 1, \\
+\lim_{x \to 0} \frac{\ln\left(1 + x\right)}{x} &= 1, \\
+\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n &= \mathrm{e}.
+\end{aligned}
 $$ {#eq-calc-important-limits}
 :::
 

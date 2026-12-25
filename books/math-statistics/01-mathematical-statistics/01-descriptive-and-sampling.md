@@ -73,7 +73,10 @@ $$ {#eq-stat-mean-ineq}
 首先证明 $G \leq A$。函数 $\varphi\left(t\right) = -\ln t$ 在 $\left(0, +\infty\right)$ 上二阶导数 $\varphi''\left(t\right) = t^{-2} > 0$，故为严格凸函数。由琴生（Jensen）不等式得
 
 $$
--\ln\left(\frac{1}{n}\sum_{i=1}^{n} x_i\right) \leq \frac{1}{n}\sum_{i=1}^{n} \left(-\ln x_i\right) = -\ln\left(\prod_{i=1}^{n} x_i\right)^{1/n},
+\begin{aligned}
+-\ln\left(\frac{1}{n}\sum_{i=1}^{n} x_i\right) &\leq \frac{1}{n}\sum_{i=1}^{n} \left(-\ln x_i\right) \\
+  &= -\ln\left(\prod_{i=1}^{n} x_i\right)^{1/n},
+\end{aligned}
 $$ {numbered=false}
 
   整理即得 $G \leq A$；由严格凸性知等号成立当且仅当所有 $x_i$ 相等。
@@ -89,7 +92,10 @@ $$ {numbered=false}
   最后证明 $A \leq Q$。在 $\RR^n$ 中对向量 $\left(x_1, \dots, x_n\right)$ 与 $\left(1, \dots, 1\right)$ 应用柯西–施瓦茨（Cauchy–Schwarz）不等式，有
 
 $$
-\left(\sum_{i=1}^{n} x_i \cdot 1\right)^2 \leq \left(\sum_{i=1}^{n} x_i^2\right)\left(\sum_{i=1}^{n} 1^2\right) = n\sum_{i=1}^{n} x_i^2,
+\begin{aligned}
+\left(\sum_{i=1}^{n} x_i \cdot 1\right)^2 &\leq \left(\sum_{i=1}^{n} x_i^2\right)\left(\sum_{i=1}^{n} 1^2\right) \\
+  &= n\sum_{i=1}^{n} x_i^2,
+\end{aligned}
 $$ {numbered=false}
 
   两边除以 $n^2$ 并开算术平方根即得 $A \leq Q$，等号成立当且仅当 $\left(x_1, \dots, x_n\right)$ 与 $\left(1, \dots, 1\right)$ 线性相关，即 $x_1 = \dots = x_n$。
@@ -326,7 +332,12 @@ $$ {#eq-stat-chisq}
   直接计算第一分量得 $Y_1 = \mathbf{h}_1^{\mathsf{T}} \mathbf{Z} = \sqrt{n}\overline{Z}$，故 $\overline{X} = \mu + \frac{\sigma}{\sqrt{n}}Y_1 \sim \mathcal{N}\left(\mu, \sigma^2/n\right)$，证毕 (1)。进一步，正交变换保持欧氏范数不变，即 $\displaystyle \sum_{i=1}^n Y_i^2 = \left\lVert \mathbf{Y} \right\rVert_2^2 = \left\lVert \mathbf{Z} \right\rVert_2^2 = \sum_{i=1}^n Z_i^2$。结合@ref(eq-stat-ss-identity)（对 $Z_i$ 应用，$\mu_Z = 0$），有
 
 $$
-\frac{\left(n - 1\right)S^2}{\sigma^2} = \sum_{i=1}^{n}\left(Z_i - \overline{Z}\right)^2 = \sum_{i=1}^{n} Z_i^2 - n\overline{Z}^2 = \sum_{i=1}^{n} Y_i^2 - Y_1^2 = \sum_{i=2}^{n} Y_i^2.
+\begin{aligned}
+\frac{\left(n - 1\right)S^2}{\sigma^2} &= \sum_{i=1}^{n}\left(Z_i - \overline{Z}\right)^2 \\
+  &= \sum_{i=1}^{n} Z_i^2 - n\overline{Z}^2 \\
+  &= \sum_{i=1}^{n} Y_i^2 - Y_1^2 \\
+  &= \sum_{i=2}^{n} Y_i^2.
+\end{aligned}
 $$ {numbered=false}
 
   由此立见：$\overline{X}$ 仅是 $Y_1$ 的函数，而 $S^2$ 仅是 $\left(Y_2, \dots, Y_n\right)$ 的函数。因为 $Y_1$ 与 $\left(Y_2, \dots, Y_n\right)$ 相互独立，故 $\overline{X}$ 与 $S^2$ 相互独立，证毕 (2)；同时 $\displaystyle \sum_{i=2}^n Y_i^2$ 是 $n - 1$ 个独立标准正态随机变量的平方和，故服从 $\chi_{n-1}^2$ 分布，证毕 (3)。
@@ -374,7 +385,11 @@ $$ {#eq-stat-f-ratio}
 对 (1)，记 $Z = \frac{\overline{X} - \mu}{\sigma/\sqrt{n}} \sim \mathcal{N}\left(0, 1\right)$ 与 $U = \frac{\left(n - 1\right)S^2}{\sigma^2} \sim \chi_{n-1}^2$。由@ref(thm-stat-chisq) 知 $Z$ 与 $U$ 相互独立，直接化简比值即得
 
 $$
-\frac{Z}{\sqrt{U / \left(n - 1\right)}} = \frac{\left(\overline{X} - \mu\right) / \left(\sigma/\sqrt{n}\right)}{\sqrt{S^2 / \sigma^2}} = \frac{\overline{X} - \mu}{S / \sqrt{n}} \sim t_{n-1}.
+\begin{aligned}
+\frac{Z}{\sqrt{U / \left(n - 1\right)}} &= \frac{\left(\overline{X} - \mu\right) / \left(\sigma/\sqrt{n}\right)}{\sqrt{S^2 / \sigma^2}} \\
+  &= \frac{\overline{X} - \mu}{S / \sqrt{n}} \\
+  &\sim t_{n-1}.
+\end{aligned}
 $$ {numbered=false}
 
   对 (2)，由独立样本假设知 $U = \left(n_1 - 1\right)S_1^2/\sigma_1^2 \sim \chi_{n_1 - 1}^2$ 与 $V = \left(n_2 - 1\right)S_2^2/\sigma_2^2 \sim \chi_{n_2 - 1}^2$ 相互独立，代入@ref(def-stat-t-f-dist) 即得@ref(eq-stat-f-ratio)。
@@ -404,9 +419,10 @@ $$ {numbered=false}
 2. **一般第 $k$ 次序统计量（$1 \leq k \leq n$）**：由事件 $\left\{X_{\left(k\right)} \leq x\right\}$ 等价于至少有 $k$ 个样本不超过 $x$，得其分布函数与概率密度为
 
 $$
-F_{\left(k\right)}\left(x\right) = \sum_{j=k}^{n} \binom{n}{j} \left[F\left(x\right)\right]^j \left[1 - F\left(x\right)\right]^{n-j},
-\qquad
-f_{\left(k\right)}\left(x\right) = \frac{n!}{\left(k - 1\right)!\left(n - k\right)!}\left[F\left(x\right)\right]^{k-1}\left[1 - F\left(x\right)\right]^{n-k} f\left(x\right).
+\begin{aligned}
+F_{\left(k\right)}\left(x\right) &= \sum_{j=k}^{n} \binom{n}{j} \left[F\left(x\right)\right]^j \left[1 - F\left(x\right)\right]^{n-j}, \\
+f_{\left(k\right)}\left(x\right) &= \frac{n!}{\left(k - 1\right)!\left(n - k\right)!}\left[F\left(x\right)\right]^{k-1}\left[1 - F\left(x\right)\right]^{n-k} f\left(x\right).
+\end{aligned}
 $$ {#eq-stat-order-pdf}
 :::
 

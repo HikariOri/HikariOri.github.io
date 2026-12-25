@@ -408,7 +408,10 @@ $$
 $$
 
 $$
-\mathrm{closestPoint} = \mathbf{L} + \mathrm{centerToRay} \cdot \operatorname{saturate}\left(\frac{\mathrm{sourceRadius}}{\left\|\mathrm{centerToRay}\right\|}\right), \qquad \mathbf{l} = \operatorname{normalize}\left(\mathrm{closestPoint}\right)
+\begin{aligned}
+\mathrm{closestPoint} &= \mathbf{L} + \mathrm{centerToRay} \cdot \operatorname{saturate}\left(\frac{\mathrm{sourceRadius}}{\left\|\mathrm{centerToRay}\right\|}\right), \\
+\mathbf{l} &= \operatorname{normalize}\left(\mathrm{closestPoint}\right)
+\end{aligned}
 $$
 
 $$

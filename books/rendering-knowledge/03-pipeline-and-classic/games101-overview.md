@@ -347,7 +347,10 @@ $$
 ### Blinn-Phong 反射模型
 
 $$
-L = L_a + L_d + L_s = k_a I_a + k_d \frac{I}{r^2} \max\left(0, \mathbf{n} \cdot \mathbf{l}\right) + k_s \frac{I}{r^2} \max\left(0, \mathbf{n} \cdot \mathbf{h}\right)^p
+\begin{aligned}
+L &= L_a + L_d + L_s \\
+  &= k_a I_a + k_d \frac{I}{r^2} \max\left(0, \mathbf{n} \cdot \mathbf{l}\right) + k_s \frac{I}{r^2} \max\left(0, \mathbf{n} \cdot \mathbf{h}\right)^p
+\end{aligned}
 $$ {#eq-rk-g101-blinn-phong}
 
 符号含义：

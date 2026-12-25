@@ -29,9 +29,11 @@ $$ {#eq-ma-schur-prod}
 由半正定矩阵的谱分解，可写出 $\displaystyle \mathbf{A} = \sum_{p=1}^{r} \mathbf{u}_p\mathbf{u}_p^{\mathrm{H}}$ 与 $\displaystyle \mathbf{B} = \sum_{q=1}^{s} \mathbf{v}_q\mathbf{v}_q^{\mathrm{H}}$。对任意向量 $\mathbf{x} \in \CC^n$，直接展开二次型得
 
 $$
-\mathbf{x}^{\mathrm{H}}\left(\mathbf{A} \circ \mathbf{B}\right)\mathbf{x}
-    = \sum_{p=1}^{r}\sum_{q=1}^{s} \sum_{i,j=1}^{n} \overline{x_i} \left(u_{pi}\overline{u_{pj}}\right)\left(v_{qi}\overline{v_{qj}}\right) x_j
-    = \sum_{p=1}^{r}\sum_{q=1}^{s} \left\lvert \sum_{i=1}^{n} \overline{x_i} u_{pi} v_{qi} \right\rvert^2 \geq 0,
+\begin{aligned}
+\mathbf{x}^{\mathrm{H}}\left(\mathbf{A} \circ \mathbf{B}\right)\mathbf{x} &= \sum_{p=1}^{r}\sum_{q=1}^{s} \sum_{i,j=1}^{n} \overline{x_i} \left(u_{pi}\overline{u_{pj}}\right)\left(v_{qi}\overline{v_{qj}}\right) x_j \\
+  &= \sum_{p=1}^{r}\sum_{q=1}^{s} \left\lvert \sum_{i=1}^{n} \overline{x_i} u_{pi} v_{qi} \right\rvert^2 \\
+  &\geq 0,
+\end{aligned}
 $$ {numbered=false}
 
   故 $\mathbf{A} \circ \mathbf{B} \succeq \mathbf{0}$。另一种视角是注意到 $\mathbf{A} \circ \mathbf{B}$ 恰为半正定矩阵 $\mathbf{A} \otimes \mathbf{B}$ 的一个主子矩阵。
@@ -70,9 +72,10 @@ $$
 $$ {#eq-ma-vec-id}
 
 $$
-\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{c}
-      = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right)
-      = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B} \otimes \mathbf{a}\mathbf{c}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right).
+\begin{aligned}
+\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{c} &= \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right) \\
+  &= \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B} \otimes \mathbf{a}\mathbf{c}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right).
+\end{aligned}
 $$ {#eq-ma-vec-quad}
 
 4. Kronecker 和：对 $n$ 阶方阵 $\mathbf{A}$ 与 $m$ 阶方阵 $\mathbf{B}$，定义 $\mathbf{A} \oplus \mathbf{B} \coloneqq \mathbf{A} \otimes \mathbf{I}_m + \mathbf{I}_n \otimes \mathbf{B}$。其全部特征值为 $\lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right)$，且矩阵指数满足可分离律 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。
@@ -128,9 +131,11 @@ $$ {#eq-ma-lyap-disc}
 以连续时间情形为例。若 $\mathbf{A}$ 为 Hurwitz 矩阵，则对一切 $i, j$ 有 $\operatorname{Re}\left(\lambda_i + \lambda_j\right) < 0$，故解唯一且积分 $\displaystyle \mathbf{P} = \int_{0}^{\infty}\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\dif t$ 绝对收敛；显然 $\mathbf{P} = \mathbf{P}^{\mathsf{T}} \succ \mathbf{0}$，且直接求导积分得
 
 $$
-\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A}
-    = \int_{0}^{\infty} \frac{\mathrm{d} }{\mathrm{d} t}\left(\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\right)\dif t
-    = \left.\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\right\rvert_{0}^{\infty} = -\mathbf{Q}.
+\begin{aligned}
+\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} &= \int_{0}^{\infty} \frac{\mathrm{d} }{\mathrm{d} t}\left(\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\right)\dif t \\
+  &= \left.\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\right\rvert_{0}^{\infty} \\
+  &= -\mathbf{Q}.
+\end{aligned}
 $$ {numbered=false}
 
   反之，若存在 $\mathbf{P} \succ \mathbf{0}$ 满足@ref(eq-ma-lyap-cont)，则对 $\mathbf{A}$ 的任一复特征对 $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$（$\mathbf{v} \neq \mathbf{0}$），计算 $\mathbf{v}^{\mathrm{H}}\left(\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A}\right)\mathbf{v} = 2\operatorname{Re}\left(\lambda\right)\mathbf{v}^{\mathrm{H}}\mathbf{P}\mathbf{v} = -\mathbf{v}^{\mathrm{H}}\mathbf{Q}\mathbf{v} < 0$，由 $\mathbf{v}^{\mathrm{H}}\mathbf{P}\mathbf{v} > 0$ 立得 $\operatorname{Re}\left(\lambda\right) < 0$。从能量视角看，二次型 Lyapunov 函数 $V\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\mathbf{P}\mathbf{x}$ 沿轨迹的导数 $\dot{V}\left(\mathbf{x}\right) = -\mathbf{x}^{\mathsf{T}}\mathbf{Q}\mathbf{x} < 0$ 严格递减，保证状态渐近趋于原点。
@@ -221,9 +226,11 @@ $$ {numbered=false}
 当面对病态线性逆问题 $\mathbf{A}\mathbf{x} \approx \mathbf{b}$ 且观测 $\mathbf{b}$ 含噪声时，直接求伪逆 $\displaystyle \mathbf{A}^+\mathbf{b} = \sum_{i} \sigma_i^{-1}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i$ 会被极小奇异值 $\sigma_i \ll 1$ 剧烈放大噪声。Tikhonov 正则化（岭回归）通过加入 $\ell_2$ 惩罚项稳定求解：
 
 $$
+\begin{aligned}
 \min_{\mathbf{x}} \left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \alpha\left\lVert \mathbf{x} \right\rVert_2^2
-  \implies \mathbf{x}_\alpha = \left(\mathbf{A}^{\mathsf{T}}\mathbf{A} + \alpha\mathbf{I}\right)^{-1}\mathbf{A}^{\mathsf{T}}\mathbf{b}
-  = \sum_{i=1}^{r} \frac{\sigma_i}{\sigma_i^2 + \alpha}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i.
+  \implies \mathbf{x}_\alpha &= \left(\mathbf{A}^{\mathsf{T}}\mathbf{A} + \alpha\mathbf{I}\right)^{-1}\mathbf{A}^{\mathsf{T}}\mathbf{b} \\
+  &= \sum_{i=1}^{r} \frac{\sigma_i}{\sigma_i^2 + \alpha}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i.
+\end{aligned}
 $$ {#eq-ma-tikhonov}
 
 正则化参数 $\alpha > 0$ 把滤波因子 $\sigma_i^{-1}$ 平滑修正为 $\frac{\sigma_i}{\sigma_i^2 + \alpha}$：对大奇异值（$\sigma_i^2 \gg \alpha$）几乎保持信号不失真，对小奇异值（$\sigma_i^2 \ll \alpha$）则将其压制至趋近于零，在偏差与方差之间取得精确权衡。@ref(tab-ma-algo-guide)总结了根据矩阵结构选择数值算法的核心指南。

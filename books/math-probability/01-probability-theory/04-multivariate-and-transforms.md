@@ -62,7 +62,10 @@ $$ {#eq-prob-mvn-schur}
 对任意 $\mathbf{s} \in \RR^m$，$\mathbf{s}^{\mathsf{T}} \mathbf{Y} = \left(\mathbf{A}^{\mathsf{T}} \mathbf{s}\right)^{\mathsf{T}} \mathbf{X} + \mathbf{s}^{\mathsf{T}} \mathbf{b}$ 仍是一元正态变量，结合@ref(prop-prob-affine-cov) 即证仿射封闭性。当 $\boldsymbol{\Sigma}_{12} = \mathbf{0}$ 时，将 $\mathbf{t} = \left(\mathbf{t}_1^{\mathsf{T}}, \mathbf{t}_2^{\mathsf{T}}\right)^{\mathsf{T}}$ 代入联合特征函数 @ref(eq-prob-mvn-cf)得
 
 $$
-\varphi_{\mathbf{X}}\left(\mathbf{t}_1, \mathbf{t}_2\right) = \exp\left(\mathrm{i}\mathbf{t}_1^{\mathsf{T}} \boldsymbol{\mu}_1 - \frac{1}{2}\mathbf{t}_1^{\mathsf{T}} \boldsymbol{\Sigma}_{11}\mathbf{t}_1\right) \exp\left(\mathrm{i}\mathbf{t}_2^{\mathsf{T}} \boldsymbol{\mu}_2 - \frac{1}{2}\mathbf{t}_2^{\mathsf{T}} \boldsymbol{\Sigma}_{22}\mathbf{t}_2\right) = \varphi_{\mathbf{X}_1}\left(\mathbf{t}_1\right)\varphi_{\mathbf{X}_2}\left(\mathbf{t}_2\right),
+\begin{aligned}
+\varphi_{\mathbf{X}}\left(\mathbf{t}_1, \mathbf{t}_2\right) &= \exp\left(\mathrm{i}\mathbf{t}_1^{\mathsf{T}} \boldsymbol{\mu}_1 - \frac{1}{2}\mathbf{t}_1^{\mathsf{T}} \boldsymbol{\Sigma}_{11}\mathbf{t}_1\right) \exp\left(\mathrm{i}\mathbf{t}_2^{\mathsf{T}} \boldsymbol{\mu}_2 - \frac{1}{2}\mathbf{t}_2^{\mathsf{T}} \boldsymbol{\Sigma}_{22}\mathbf{t}_2\right) \\
+  &= \varphi_{\mathbf{X}_1}\left(\mathbf{t}_1\right)\varphi_{\mathbf{X}_2}\left(\mathbf{t}_2\right),
+\end{aligned}
 $$ {numbered=false}
 
   由特征函数唯一性即知 $\mathbf{X}_1 \perp \mathbf{X}_2$（反之独立必有 $\boldsymbol{\Sigma}_{12} = \mathbf{0}$）。
@@ -70,7 +73,11 @@ $$ {numbered=false}
   为证条件分布 @ref(eq-prob-mvn-cond)，构造辅助随机向量 $\mathbf{U} = \mathbf{X}_1 - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\mathbf{X}_2$。因 $\left(\mathbf{U}^{\mathsf{T}}, \mathbf{X}_2^{\mathsf{T}}\right)^{\mathsf{T}}$ 是 $\mathbf{X}$ 的线性变换，故联合服从多元正态分布。直接计算交叉协方差：
 
 $$
-\operatorname{Cov}\left(\mathbf{U}, \mathbf{X}_2\right) = \operatorname{Cov}\left(\mathbf{X}_1, \mathbf{X}_2\right) - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\operatorname{Cov}\left(\mathbf{X}_2, \mathbf{X}_2\right) = \boldsymbol{\Sigma}_{12} - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{22} = \mathbf{0}.
+\begin{aligned}
+\operatorname{Cov}\left(\mathbf{U}, \mathbf{X}_2\right) &= \operatorname{Cov}\left(\mathbf{X}_1, \mathbf{X}_2\right) - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\operatorname{Cov}\left(\mathbf{X}_2, \mathbf{X}_2\right) \\
+  &= \boldsymbol{\Sigma}_{12} - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{22} \\
+  &= \mathbf{0}.
+\end{aligned}
 $$ {numbered=false}
 
   由第 2 条性质可知 $\mathbf{U}$ 与 $\mathbf{X}_2$ 相互独立！因此给定 $\mathbf{X}_2 = \mathbf{x}_2$ 时，$\mathbf{U}$ 的条件分布等于其无条件分布，即均值 $\boldsymbol{\mu}_1 - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\mu}_2$、协方差矩阵 $\boldsymbol{\Sigma}_{11} - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{21}$ 的正态分布。注意到 $\mathbf{X}_1 = \mathbf{U} + \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\mathbf{X}_2$，在 $\mathbf{X}_2 = \mathbf{x}_2$ 条件下仅对 $\mathbf{U}$ 平移常向量 $\boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\mathbf{x}_2$，即得@ref(eq-prob-mvn-cond)与 @ref(eq-prob-mvn-schur)。

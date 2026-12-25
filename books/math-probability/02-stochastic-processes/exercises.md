@@ -229,7 +229,13 @@ $$ {numbered=false}
 设 $\varepsilon_t$ 为均值 $0$、方差 $1$ 的独立同分布白噪声，$W_t$ 为标准布朗运动，$A, B$ 为相互独立的标准正态变量。判断以下过程是否弱平稳并说明理由：
 
 $$
-X_t^{(1)} = \varepsilon_t, \quad X_t^{(2)} = t + \varepsilon_t, \quad X_t^{(3)} = W_t, \quad X_t^{(4)} = A\cos t + B\sin t, \quad X_t^{(5)} = \varepsilon_t + 0.5\varepsilon_{t - 1}.
+\begin{aligned}
+X_t^{(1)} &= \varepsilon_t, \\
+X_t^{(2)} &= t + \varepsilon_t, \\
+X_t^{(3)} &= W_t, \\
+X_t^{(4)} &= A\cos t + B\sin t, \\
+X_t^{(5)} &= \varepsilon_t + 0.5\varepsilon_{t - 1}.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -847,7 +853,13 @@ $$ {numbered=false}
 相对于布朗运动的自然滤过，判断以下过程是否为适应过程，并指出哪些过程使用了未来信息：
 
 $$
-X_t = W_t, \quad Y_t = W_{t + 1}, \quad Z_t = \int_0^t W_s \dif s, \quad A_t = \max_{0 \leq s \leq t} W_s, \quad B_t = W_T \;\; \left(0 \leq t \leq T\right).
+\begin{aligned}
+X_t &= W_t, \\
+Y_t &= W_{t + 1}, \\
+Z_t &= \int_0^t W_s \dif s, \\
+A_t &= \max_{0 \leq s \leq t} W_s, \\
+B_t &= W_T \;\; \left(0 \leq t \leq T\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -867,7 +879,12 @@ $X_t, Z_t, A_t$ 仅依赖 $\left[0, t\right]$ 上的历史路径故适应；$Y_t
 证明下列四个过程均为鞅（先用条件期望与独立增量证明，再用 Itô 公式重新验证）：
 
 $$
-M_t^{(1)} = W_t, \quad M_t^{(2)} = W_t^2 - t, \quad M_t^{(3)} = \mathrm{e}^{\theta W_t - \frac{1}{2}\theta^2 t}, \quad M_t^{(4)} = W_t^3 - 3 t W_t.
+\begin{aligned}
+M_t^{(1)} &= W_t, \\
+M_t^{(2)} &= W_t^2 - t, \\
+M_t^{(3)} &= \mathrm{e}^{\theta W_t - \frac{1}{2}\theta^2 t}, \\
+M_t^{(4)} &= W_t^3 - 3 t W_t.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -952,7 +969,12 @@ $\left[X\right]_t = 9t$，$\left[Y\right]_t = \left(4\rho^2 + 4\left(1 - \rho^2\
 计算下列随机积分的期望、方差与概率分布：
 
 $$
-I_1 = \int_0^T 1\dif W_t, \quad I_2 = \int_0^T t\dif W_t, \quad I_3 = \int_0^T \mathrm{e}^{-t}\dif W_t, \quad I_4 = \int_0^T \sin\left(t\right)\dif W_t.
+\begin{aligned}
+I_1 &= \int_0^T 1\dif W_t, \\
+I_2 &= \int_0^T t\dif W_t, \\
+I_3 &= \int_0^T \mathrm{e}^{-t}\dif W_t, \\
+I_4 &= \int_0^T \sin\left(t\right)\dif W_t.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -1045,7 +1067,11 @@ $$ {numbered=false}
 将下列 Stratonovich 方程转换为等价的 Itô 方程，并求第一个方程的解析解：
 
 $$
-\mathrm{d}X_t = a X_t \dif t + b X_t \circ \mathrm{d}W_t, \quad \mathrm{d}Y_t = -k Y_t \dif t + \sigma Y_t^2 \circ \mathrm{d}W_t, \quad \mathrm{d}Z_t = \sin\left(Z_t\right)\dif t + \cos\left(Z_t\right)\circ \mathrm{d}W_t.
+\begin{aligned}
+\mathrm{d}X_t &= a X_t \dif t + b X_t \circ \mathrm{d}W_t, \\
+\mathrm{d}Y_t &= -k Y_t \dif t + \sigma Y_t^2 \circ \mathrm{d}W_t, \\
+\mathrm{d}Z_t &= \sin\left(Z_t\right)\dif t + \cos\left(Z_t\right)\circ \mathrm{d}W_t.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -1084,7 +1110,11 @@ $$ {numbered=false}
 分别求下列 SDE 的解析解及 $t = 1$ 时的期望与方差：
 
 $$
-\mathrm{d}X_t = 3\dif t + 2\dif W_t \;\; \left(X_0 = 1\right), \quad \mathrm{d}Y_t = 2 Y_t \dif t + Y_t \dif W_t \;\; \left(Y_0 = 1\right), \quad \mathrm{d}Z_t = -2 Z_t \dif t + 3\dif W_t \;\; \left(Z_0 = 1\right).
+\begin{aligned}
+\mathrm{d}X_t &= 3\dif t + 2\dif W_t \;\; \left(X_0 = 1\right), \\
+\mathrm{d}Y_t &= 2 Y_t \dif t + Y_t \dif W_t \;\; \left(Y_0 = 1\right), \\
+\mathrm{d}Z_t &= -2 Z_t \dif t + 3\dif W_t \;\; \left(Z_0 = 1\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 

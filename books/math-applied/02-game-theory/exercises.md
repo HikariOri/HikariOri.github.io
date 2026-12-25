@@ -297,7 +297,10 @@ title: "博弈论综合习题与参考答案"
 对任意 $s \in \mathcal{S}$ 及任意 $V, W \in \mathbb{R}^{\left\lvert \mathcal{S} \right\rvert}$，利用不等式 $\left\lvert \max_p\min_q f(p,q) - \max_p\min_q g(p,q) \right\rvert \leq \max_{p,q}\left\lvert f(p,q) - g(p,q) \right\rvert$，得
 
 $$
-\left\lvert (\mathcal{T}V)(s) - (\mathcal{T}W)(s) \right\rvert \leq \max_{a} \gamma \sum_{s'} P(s' \mid s, a)\left\lvert V(s') - W(s') \right\rvert \leq \gamma \left\lVert V - W \right\rVert_\infty.
+\begin{aligned}
+\left\lvert (\mathcal{T}V)(s) - (\mathcal{T}W)(s) \right\rvert &\leq \max_{a} \gamma \sum_{s'} P(s' \mid s, a)\left\lvert V(s') - W(s') \right\rvert \\
+  &\leq \gamma \left\lVert V - W \right\rVert_\infty.
+\end{aligned}
 $$ {numbered=false}
 
 对 $s$ 取最大值即得 $\left\lVert \mathcal{T}V - \mathcal{T}W \right\rVert_\infty \leq \gamma \left\lVert V - W \right\rVert_\infty$，压缩率为 $\gamma < 1$。

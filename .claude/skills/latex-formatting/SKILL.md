@@ -227,6 +227,19 @@ S &= a + b + c \\
 \end{aligned}
 $$
 
+### 5.4 Multi-step / chained equalities: break across lines at each relation
+
+When a display formula contains multiple chained relations (`=`, `\leq`, `\geq`, `\equiv`, `\approx`, `\iff`, etc.) or multiple side-by-side equations that would grow wide on a single line, wrap it in `\begin{aligned} ... \end{aligned}` and place each step on its own line aligned at `&=`, `&\leq`, etc.
+
+Correct:
+$$
+\begin{aligned}
+\nabla \cdot \left(\nabla \times \mathbf{F}\right) &= \frac{\partial}{\partial x}\left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right) + \frac{\partial}{\partial y}\left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right) + \frac{\partial}{\partial z}\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) \\
+  &= \left(R_{yx} - R_{xy}\right) + \left(P_{zy} - P_{yz}\right) + \left(Q_{xz} - Q_{zx}\right) \\
+  &= 0.
+\end{aligned}
+$$
+
 ## 6. Punctuation in Math Mode
 
 When a formula is part of a sentence, include trailing punctuation (commas, periods) inside math mode so the spacing is correct.

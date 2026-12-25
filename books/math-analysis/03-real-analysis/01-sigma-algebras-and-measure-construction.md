@@ -95,11 +95,12 @@ $$ {#eq-mt-generated-sigma}
 对于一维欧氏空间 $\RR$，由于每个开集均可表为至多可数个互不相交有理端点开区间的并，而半开区间、闭区间与半无限射线又可通过可数次并交补运算相互转化，因此 $\mathcal{B}\left(\RR\right)$ 具有多种等价生成族：
 
 $$
-\mathcal{B}\left(\RR\right)
-  = \sigma\bigl(\left\{\left(a, b\right) \mid a < b\right\}\bigr)
-  = \sigma\bigl(\left\{\left(a, b\right] \mid a < b\right\}\bigr)
-  = \sigma\bigl(\left\{\left(-\infty, a\right] \mid a \in \RR\right\}\bigr)
-  = \sigma\bigl(\left\{\left(-\infty, q\right] \mid q \in \QQ\right\}\bigr).
+\begin{aligned}
+\mathcal{B}\left(\RR\right) &= \sigma\bigl(\left\{\left(a, b\right) \mid a < b\right\}\bigr) \\
+  &= \sigma\bigl(\left\{\left(a, b\right] \mid a < b\right\}\bigr) \\
+  &= \sigma\bigl(\left\{\left(-\infty, a\right] \mid a \in \RR\right\}\bigr) \\
+  &= \sigma\bigl(\left\{\left(-\infty, q\right] \mid q \in \QQ\right\}\bigr).
+\end{aligned}
 $$ {#eq-mt-borel-generators}
 
 Borel $\sigma$-代数包含一切开集、闭集、单点集、可数集以及 $F_\sigma$ 集（可数个闭集之并）、$G_\delta$ 集（可数个开集之交）等全部经可数次集合运算由开集构造出的集合，是实分析与概率分布理论的标准可测结构。
@@ -201,13 +202,21 @@ $$ {#eq-mt-cont-above}
 对 (1)，约定 $A_0 \coloneqq \varnothing$，令 $D_n \coloneqq A_n \setminus A_{n-1}$（$n \geq 1$）。则 $\left\{D_n\right\}$ 两两不交，且对每个 $N$ 有 $A_N = \bigsqcup_{n=1}^{N} D_n$，$A = \bigsqcup_{n=1}^{\infty} D_n$。由可数可加性得
 
 $$
-\mu\left(A\right) = \sum_{n=1}^{\infty} \mu\left(D_n\right) = \lim_{N \to \infty} \sum_{n=1}^{N} \mu\left(D_n\right) = \lim_{N \to \infty} \mu\left(A_N\right).
+\begin{aligned}
+\mu\left(A\right) &= \sum_{n=1}^{\infty} \mu\left(D_n\right) \\
+  &= \lim_{N \to \infty} \sum_{n=1}^{N} \mu\left(D_n\right) \\
+  &= \lim_{N \to \infty} \mu\left(A_N\right).
+\end{aligned}
 $$ {numbered=false}
 
   对 (2)，不妨设 $\mu\left(A_1\right) < \infty$。令 $B_n \coloneqq A_1 \setminus A_n$，则 $B_1 \subseteq B_2 \subseteq \dots$ 且 $\displaystyle \bigcup_{n=1}^{\infty} B_n = A_1 \setminus A$。由从下连续性与差集公式得
 
 $$
-\mu\left(A_1\right) - \mu\left(A\right) = \mu\left(A_1 \setminus A\right) = \lim_{n \to \infty} \mu\left(A_1 \setminus A_n\right) = \mu\left(A_1\right) - \lim_{n \to \infty} \mu\left(A_n\right).
+\begin{aligned}
+\mu\left(A_1\right) - \mu\left(A\right) &= \mu\left(A_1 \setminus A\right) \\
+  &= \lim_{n \to \infty} \mu\left(A_1 \setminus A_n\right) \\
+  &= \mu\left(A_1\right) - \lim_{n \to \infty} \mu\left(A_n\right).
+\end{aligned}
 $$ {numbered=false}
 
   因 $\mu\left(A_1\right) < \infty$，两边消去 $\mu\left(A_1\right)$ 即得 $\displaystyle \mu\left(A\right) = \lim_{n \to \infty} \mu\left(A_n\right)$。
@@ -302,13 +311,20 @@ $$ {numbered=false}
   进一步，若 $\left\{A_n\right\}_{n=1}^{\infty}$ 为 $\mathcal{M}\left(\mu^*\right)$ 中两两不交的序列，记 $B_N \coloneqq \bigsqcup_{n=1}^{N} A_n$ 与 $B \coloneqq \bigsqcup_{n=1}^{\infty} A_n$。对任意 $E \subseteq X$，反复以 $A_n$ 切分 $E \cap B_N$ 归纳可得 $\displaystyle \mu^*\left(E \cap B_N\right) = \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right)$。由于 $B_N \in \mathcal{M}\left(\mu^*\right)$ 且 $B^c \subseteq B_N^c$，有
 
 $$
-\mu^*\left(E\right) = \mu^*\left(E \cap B_N\right) + \mu^*\left(E \cap B_N^c\right) \geq \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right).
+\begin{aligned}
+\mu^*\left(E\right) &= \mu^*\left(E \cap B_N\right) + \mu^*\left(E \cap B_N^c\right) \\
+  &\geq \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right).
+\end{aligned}
 $$ {numbered=false}
 
   令 $N \to \infty$ 并结合外测度次可加性，得
 
 $$
-\mu^*\left(E\right) \geq \sum_{n=1}^{\infty} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right) \geq \mu^*\left(E \cap B\right) + \mu^*\left(E \cap B^c\right) \geq \mu^*\left(E\right).
+\begin{aligned}
+\mu^*\left(E\right) &\geq \sum_{n=1}^{\infty} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right) \\
+  &\geq \mu^*\left(E \cap B\right) + \mu^*\left(E \cap B^c\right) \\
+  &\geq \mu^*\left(E\right).
+\end{aligned}
 $$ {numbered=false}
 
   因此不等号全取等号：一方面 $B \in \mathcal{M}\left(\mu^*\right)$，由于任意可数并皆可化为不交可数并，故 $\mathcal{M}\left(\mu^*\right)$ 为 $\sigma$-代数；另一方面令 $E = B$ 即得 $\displaystyle \mu^*\left(B\right) = \sum_{n=1}^{\infty} \mu^*\left(A_n\right)$，证得可数可加性。最后，若 $\mu^*\left(N\right) = 0$，则对任意 $E \subseteq X$ 有 $\mu^*\left(E \cap N\right) + \mu^*\left(E \cap N^c\right) \leq \mu^*\left(N\right) + \mu^*\left(E\right) = \mu^*\left(E\right)$，故 $N \in \mathcal{M}\left(\mu^*\right)$，完备性成立。

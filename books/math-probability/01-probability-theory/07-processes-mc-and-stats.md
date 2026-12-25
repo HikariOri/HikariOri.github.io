@@ -37,7 +37,12 @@ $$ {#eq-prob-detailed-balance}
 对@ref(eq-prob-detailed-balance)两边关于指标 $i \in \mathcal{S}$ 求和，并利用转移矩阵行和为 $1$ 的性质 $\displaystyle \sum_i P_{ji} = 1$，立得
 
 $$
-\left(\boldsymbol{\pi} \mathbf{P}\right)_j = \sum_{i \in \mathcal{S}} \pi_i P_{ij} = \sum_{i \in \mathcal{S}} \pi_j P_{ji} = \pi_j \sum_{i \in \mathcal{S}} P_{ji} = \pi_j.
+\begin{aligned}
+\left(\boldsymbol{\pi} \mathbf{P}\right)_j &= \sum_{i \in \mathcal{S}} \pi_i P_{ij} \\
+  &= \sum_{i \in \mathcal{S}} \pi_j P_{ji} \\
+  &= \pi_j \sum_{i \in \mathcal{S}} P_{ji} \\
+  &= \pi_j.
+\end{aligned}
 $$ {numbered=false}
 
   因上式对所有 $j \in \mathcal{S}$ 成立，故 $\boldsymbol{\pi} \mathbf{P} = \boldsymbol{\pi}$。
@@ -83,7 +88,11 @@ $$ {numbered=false}
   故 $\left\{S_n\right\}$ 是鞅。进一步考察 $N_n = S_n^2 - n\sigma^2$：
 
 $$
-\mathbb{E}\left[S_{n+1}^2 \mid \mathcal{F}_n\right] = \mathbb{E}\left[S_n^2 + 2 S_n X_{n+1} + X_{n+1}^2 \mid \mathcal{F}_n\right] = S_n^2 + 2 S_n \mathbb{E}\left[X_{n+1}\right] + \mathbb{E}\left[X_{n+1}^2\right] = S_n^2 + \sigma^2,
+\begin{aligned}
+\mathbb{E}\left[S_{n+1}^2 \mid \mathcal{F}_n\right] &= \mathbb{E}\left[S_n^2 + 2 S_n X_{n+1} + X_{n+1}^2 \mid \mathcal{F}_n\right] \\
+  &= S_n^2 + 2 S_n \mathbb{E}\left[X_{n+1}\right] + \mathbb{E}\left[X_{n+1}^2\right] \\
+  &= S_n^2 + \sigma^2,
+\end{aligned}
 $$ {numbered=false}
 
   从而 $\mathbb{E}\left[N_{n+1} \mid \mathcal{F}_n\right] = S_n^2 + \sigma^2 - \left(n + 1\right)\sigma^2 = N_n$，即 $\left\{S_n^2 - n\sigma^2\right\}$ 亦为鞅（而当 $\sigma^2 > 0$ 时，$S_n^2$ 本身是严格下鞅）。
@@ -129,7 +138,11 @@ $$ {#eq-prob-box-muller}
 令 $R = \sqrt{-2\ln U_1} > 0$ 与 $\Theta = 2\pi U_2 \in \left(0, 2\pi\right)$。显然 $R$ 与 $\Theta$ 独立，且 $\mathbb{P}\left(R \leq r\right) = \mathbb{P}\left(U_1 \geq \mathrm{e}^{-r^2/2}\right) = 1 - \mathrm{e}^{-r^2/2}$，求导得 $f_R\left(r\right) = r \mathrm{e}^{-r^2/2}$；同时 $f_\Theta\left(\theta\right) = \frac{1}{2\pi}$。故联合密度为 $f_{R,\Theta}\left(r, \theta\right) = \frac{r}{2\pi} \mathrm{e}^{-r^2/2}$。在极坐标变换 $\left(z_1, z_2\right) = \left(r\cos\theta, r\sin\theta\right)$ 下，正向雅可比行列式为 $r$，故逆变换雅可比行列式为 $1/r$。由多元变量代换定理（@ref(thm-prob-jacobian)）得
 
 $$
-f_{Z_1, Z_2}\left(z_1, z_2\right) = f_{R,\Theta}\left(r, \theta\right)\cdot \frac{1}{r} = \frac{1}{2\pi} \mathrm{e}^{-\left(z_1^2 + z_2^2\right)/2} = \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-z_1^2/2} \cdot \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-z_2^2/2},
+\begin{aligned}
+f_{Z_1, Z_2}\left(z_1, z_2\right) &= f_{R,\Theta}\left(r, \theta\right)\cdot \frac{1}{r} \\
+  &= \frac{1}{2\pi} \mathrm{e}^{-\left(z_1^2 + z_2^2\right)/2} \\
+  &= \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-z_1^2/2} \cdot \frac{1}{\sqrt{2\pi}} \mathrm{e}^{-z_2^2/2},
+\end{aligned}
 $$ {numbered=false}
 
   恰好分解为两个独立标准正态密度的乘积。
@@ -142,7 +155,12 @@ $$ {numbered=false}
 为降低蒙特卡洛估计方差（或在罕见尾部区域集中采样），重要性采样（Importance Sampling）借助测度变换公@ref(eq-prob-radon-nikodym)改从支撑覆盖被积函数的提议密度 $q\left(\mathbf{x}\right)$ 独立采样：
 
 $$
-I = \int g\left(\mathbf{x}\right) \dif \mathbf{x} = \int \frac{g\left(\mathbf{x}\right)}{q\left(\mathbf{x}\right)} q\left(\mathbf{x}\right) \dif \mathbf{x} \approx \hat{I}_N^{\mathrm{IS}} = \frac{1}{N}\sum_{i=1}^N \frac{g\left(\mathbf{X}_i\right)}{q\left(\mathbf{X}_i\right)}, \qquad \mathbf{X}_i \iid q.
+\begin{aligned}
+I &= \int g\left(\mathbf{x}\right) \dif \mathbf{x} \\
+  &= \int \frac{g\left(\mathbf{x}\right)}{q\left(\mathbf{x}\right)} q\left(\mathbf{x}\right) \dif \mathbf{x} \\
+  &\approx \hat{I}_N^{\mathrm{IS}} \\
+  &= \frac{1}{N}\sum_{i=1}^N \frac{g\left(\mathbf{X}_i\right)}{q\left(\mathbf{X}_i\right)}, \qquad \mathbf{X}_i \iid q.
+\end{aligned}
 $$ {#eq-prob-importance-sampling}
 
 只要 $g\left(\mathbf{x}\right) \neq 0 \implies q\left(\mathbf{x}\right) > 0$，估计量 $\hat{I}_N^{\mathrm{IS}}$ 严格无偏。特别地，当 $g\left(\mathbf{x}\right) \geq 0$ 且选择理想提议密度 $q^*\left(\mathbf{x}\right) = g\left(\mathbf{x}\right) / I \propto g\left(\mathbf{x}\right)$ 时，每个采样项 $g\left(\mathbf{X}_i\right)/q^*\left(\mathbf{X}_i\right) \equiv I$ 恒为常数，理论上达到零方差；反之若提议分布尾部比目标函数更轻，则重要性权重可能出现无穷方差。

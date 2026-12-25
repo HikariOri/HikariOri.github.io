@@ -109,7 +109,10 @@ $$ {#eq-it-maxent-dist}
 对任意满足相同期望约束的分布 $p$，由吉布斯不等式（@ref(thm-it-gibbs)）：
 
 $$
-0 \leq D_{\mathrm{KL}}\left(p \,\|\, p^*\right) = -H_{\mathrm{nat}}\left(p\right) + \ln Z\left(\boldsymbol{\lambda}\right) + \sum_{j=1}^m \lambda_j \EE_p\left[f_j\left(X\right)\right] = H_{\mathrm{nat}}\left(p^*\right) - H_{\mathrm{nat}}\left(p\right),
+\begin{aligned}
+0 \leq D_{\mathrm{KL}}\left(p \,\|\, p^*\right) &= -H_{\mathrm{nat}}\left(p\right) + \ln Z\left(\boldsymbol{\lambda}\right) + \sum_{j=1}^m \lambda_j \EE_p\left[f_j\left(X\right)\right] \\
+  &= H_{\mathrm{nat}}\left(p^*\right) - H_{\mathrm{nat}}\left(p\right),
+\end{aligned}
 $$ {numbered=false}
 
   因 $\EE_p\left[f_j\left(X\right)\right] = c_j = \EE_{p^*}\left[f_j\left(X\right)\right]$，故 $H_{\mathrm{nat}}\left(p\right) \leq H_{\mathrm{nat}}\left(p^*\right)$，等号当且仅当 $p = p^*$。
@@ -161,7 +164,10 @@ $$ {#eq-it-sufficient-stat}
 设正则参数族 $p\left(x \mid \boldsymbol{\theta}\right)$（$\boldsymbol{\theta} \in \Theta \subseteq \RR^d$），定义得分函数（Score Function）为对数似然梯度 $\mathbf{s}_{\boldsymbol{\theta}}\left(X\right) \coloneqq \nabla_{\boldsymbol{\theta}} \ln p\left(X \mid \boldsymbol{\theta}\right)$。其费舍尔信息矩阵（Fisher Information Matrix, FIM）定义为得分向量的协方差矩阵（在正则条件下 $\EE_{\boldsymbol{\theta}}\left[\mathbf{s}_{\boldsymbol{\theta}}\left(X\right)\right] = \mathbf{0}$）：
 
 $$
-\mathbf{F}\left(\boldsymbol{\theta}\right) \coloneqq \EE_{\boldsymbol{\theta}}\bigl[\nabla_{\boldsymbol{\theta}}\ln p\left(X \mid \boldsymbol{\theta}\right)\,\nabla_{\boldsymbol{\theta}}\ln p\left(X \mid \boldsymbol{\theta}\right)^{\mathsf{T}}\bigr] = -\EE_{\boldsymbol{\theta}}\bigl[\nabla_{\boldsymbol{\theta}}^2 \ln p\left(X \mid \boldsymbol{\theta}\right)\bigr] \succeq \mathbf{0}.
+\begin{aligned}
+\mathbf{F}\left(\boldsymbol{\theta}\right) &\coloneqq \EE_{\boldsymbol{\theta}}\bigl[\nabla_{\boldsymbol{\theta}}\ln p\left(X \mid \boldsymbol{\theta}\right)\,\nabla_{\boldsymbol{\theta}}\ln p\left(X \mid \boldsymbol{\theta}\right)^{\mathsf{T}}\bigr] \\
+  &= -\EE_{\boldsymbol{\theta}}\bigl[\nabla_{\boldsymbol{\theta}}^2 \ln p\left(X \mid \boldsymbol{\theta}\right)\bigr] \succeq \mathbf{0}.
+\end{aligned}
 $$ {#eq-it-fim}
 
   单参数时记作标量 $\mathcal{I}\left(\theta\right)$。对 $n$ 个独立同分布样本，费舍尔信息线性可加：$\mathbf{F}_n\left(\boldsymbol{\theta}\right) = n\mathbf{F}_1\left(\boldsymbol{\theta}\right)$。

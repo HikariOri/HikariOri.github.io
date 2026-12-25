@@ -82,7 +82,10 @@ $$ {numbered=false}
   对于对角项，利用 $\xi_i^2$ 为 $\mathcal{F}_{t_i}$-可测与 $\mathbb{E}\left[\left(\Delta W_i\right)^2 \mid \mathcal{F}_{t_i}\right] = \Delta t_i$，得
 
 $$
-\mathbb{E}\left[\xi_i^2 \left(\Delta W_i\right)^2\right] = \mathbb{E}\left[\xi_i^2\,\mathbb{E}\left[\left(\Delta W_i\right)^2 \mid \mathcal{F}_{t_i}\right]\right] = \mathbb{E}\left[\xi_i^2 \Delta t_i\right].
+\begin{aligned}
+\mathbb{E}\left[\xi_i^2 \left(\Delta W_i\right)^2\right] &= \mathbb{E}\left[\xi_i^2\,\mathbb{E}\left[\left(\Delta W_i\right)^2 \mid \mathcal{F}_{t_i}\right]\right] \\
+  &= \mathbb{E}\left[\xi_i^2 \Delta t_i\right].
+\end{aligned}
 $$ {numbered=false}
 
   对于非对角交叉项（$i < j$），注意到 $\xi_i, \xi_j$ 及 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$（因 $t_{i + 1} \leq t_j$）全部为 $\mathcal{F}_{t_j}$-可测，而 $\Delta W_j$ 独立于 $\mathcal{F}_{t_j}$ 且均值为零，故由塔式性质
@@ -188,7 +191,10 @@ $$ {numbered=false}
 记 $\displaystyle \zeta_i = B_i^2 - \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s$。由 Itô 积分的鞅性质与条件 Itô 等距知 $\mathbb{E}\left[\zeta_i \mid \mathcal{F}_{t_i}\right] = 0$，故不同子区间的项两两正交，交叉项期望为零！于是
 
 $$
-\mathbb{E}\left[R_\Pi^2\right] = \sum_{i = 0}^{n - 1} \mathbb{E}\left[c_i^2 \zeta_i^2\right] \leq \left\lVert f_{xx} \right\rVert_\infty^2 \sum_{i = 0}^{n - 1} \mathbb{E}\left[\zeta_i^2\right].
+\begin{aligned}
+\mathbb{E}\left[R_\Pi^2\right] &= \sum_{i = 0}^{n - 1} \mathbb{E}\left[c_i^2 \zeta_i^2\right] \\
+  &\leq \left\lVert f_{xx} \right\rVert_\infty^2 \sum_{i = 0}^{n - 1} \mathbb{E}\left[\zeta_i^2\right].
+\end{aligned}
 $$ {numbered=false}
 
 利用 Burkholder–Davis–Gundy 不等式（或对有界 $\sigma$ 直接估计四阶矩 $\mathbb{E}\left[B_i^4\right] \leq C \left(\Delta t_i\right)^2$），得 $\mathbb{E}\left[\zeta_i^2\right] \leq C' \left(\Delta t_i\right)^2$，进而 $\mathbb{E}\left[R_\Pi^2\right] \leq C'' \left\lvert \Pi \right\rvert\, t \to 0$。同时黎曼和 $\displaystyle \frac{1}{2}\sum_i f_{xx}\left(t_i, X_{t_i}\right)\int_{t_i}^{t_{i + 1}}\sigma_s^2 \dif s$ 几乎必然收敛于 $\displaystyle \frac{1}{2}\int_0^t f_{xx}\left(s, X_s\right)\sigma_s^2 \dif s$。
@@ -218,7 +224,10 @@ $$ {#eq-sp-int-w-dw}
 考虑 GBM 方程 $\mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t$（$S_0 > 0$）。在 $S > 0$ 处取 $f\left(S\right) = \ln S$，则 $f'\left(S\right) = 1 / S$，$f''\left(S\right) = -1 / S^2$。由@ref(thm-sp-ito)，
 
 $$
-\mathrm{d}\left(\ln S_t\right) = \left(\mu S_t \cdot \frac{1}{S_t} + \frac{1}{2}\sigma^2 S_t^2 \cdot \left(-\frac{1}{S_t^2}\right)\right)\dif t + \sigma S_t \cdot \frac{1}{S_t}\dif W_t = \left(\mu - \frac{1}{2}\sigma^2\right)\dif t + \sigma \dif W_t.
+\begin{aligned}
+\mathrm{d}\left(\ln S_t\right) &= \left(\mu S_t \cdot \frac{1}{S_t} + \frac{1}{2}\sigma^2 S_t^2 \cdot \left(-\frac{1}{S_t^2}\right)\right)\dif t + \sigma S_t \cdot \frac{1}{S_t}\dif W_t \\
+  &= \left(\mu - \frac{1}{2}\sigma^2\right)\dif t + \sigma \dif W_t.
+\end{aligned}
 $$ {numbered=false}
 
   两边从 $0$ 到 $t$ 积分得 $\ln S_t - \ln S_0 = \left(\mu - \frac{1}{2}\sigma^2\right) t + \sigma W_t$，两端取指数即严格导出@ref(eq-sp-gbm-sol)。反之，将 $S_t = S_0 \exp\left(\left(\mu - \frac{1}{2}\sigma^2\right) t + \sigma W_t\right)$ 视作 $g\left(t, W_t\right)$ 再次套用 Itô 公式，立即可验证其满足原方程且处处严格为正。

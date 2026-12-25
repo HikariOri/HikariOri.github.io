@@ -147,7 +147,10 @@ $$ {#eq-de-cole-hopf}
 1. 平均值性质（Mean Value Property）：对任意闭球 $\overline{B}_r\left(\mathbf{x}_0\right) \subset \Omega$，球心函数值等于球面平均值（亦等于球体平均值）：
 
 $$
-u\left(\mathbf{x}_0\right) = \frac{1}{\left\lvert \partial B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{\partial B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif S\left(\mathbf{y}\right) = \frac{1}{\left\lvert B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif\mathbf{y}.
+\begin{aligned}
+u\left(\mathbf{x}_0\right) &= \frac{1}{\left\lvert \partial B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{\partial B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif S\left(\mathbf{y}\right) \\
+  &= \frac{1}{\left\lvert B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif\mathbf{y}.
+\end{aligned}
 $$ {numbered=false}
 
 2. 最大值原理（Maximum Principle）：$\max_{\overline{\Omega}} u = \max_{\partial\Omega} u$ 且 $\min_{\overline{\Omega}} u = \min_{\partial\Omega} u$；若 $u$ 在内点 $\mathbf{x}_0 \in \Omega$ 达到最大值或最小值，则 $u$ 在 $\Omega$ 内恒为常数。

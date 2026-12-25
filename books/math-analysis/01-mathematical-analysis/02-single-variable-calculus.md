@@ -59,7 +59,11 @@ $$ {#eq-calc-diff-expansion}
 由@ref(def-calc-derivative) 知当 $h \to 0$ 时，
 
 $$
-\lim_{h \to 0} \left(f\left(x_0 + h\right) - f\left(x_0\right)\right) = \lim_{h \to 0} \left(\frac{f\left(x_0 + h\right) - f\left(x_0\right)}{h} \cdot h\right) = f'\left(x_0\right) \cdot 0 = 0,
+\begin{aligned}
+\lim_{h \to 0} \left(f\left(x_0 + h\right) - f\left(x_0\right)\right) &= \lim_{h \to 0} \left(\frac{f\left(x_0 + h\right) - f\left(x_0\right)}{h} \cdot h\right) \\
+  &= f'\left(x_0\right) \cdot 0 \\
+  &= 0,
+\end{aligned}
 $$ {numbered=false}
 
   故 $\displaystyle \lim_{x \to x_0} f\left(x\right) = f\left(x_0\right)$，即 $f$ 在 $x_0$ 连续。反例取 $f\left(x\right) = \left\lvert x \right\rvert$，它在 $x = 0$ 处连续，但左导数为 $-1$、右导数为 $+1$，因而在原点不可导。

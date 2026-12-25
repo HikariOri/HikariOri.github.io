@@ -63,8 +63,10 @@ $$ {#eq-stat-kde}
 按@ref(def-stat-kde) 构造的 $\hat{f}_h\left(x\right)$ 恒为合法概率密度函数，即 $\hat{f}_h\left(x\right) \geq 0$ 且 $\displaystyle \int_{-\infty}^{+\infty}\hat{f}_h\left(x\right)\dif x = 1$。进一步假设真实密度 $f$ 二阶连续可微、$f''$ 平方可积，记 $\displaystyle R\left(K\right) = \int_{-\infty}^{+\infty} K\left(u\right)^2\dif u < \infty$。当 $n \to \infty$、$h \to 0$ 且 $nh \to \infty$ 时，在任意点 $x$ 处有
 
 $$
-\operatorname{Bias}\left(\hat{f}_h\left(x\right)\right) = \frac{1}{2} h^2 \mu_2\left(K\right) f''\left(x\right) + o\left(h^2\right), \qquad
-    \operatorname{Var}\left(\hat{f}_h\left(x\right)\right) = \frac{f\left(x\right) R\left(K\right)}{n h} + o\left(\frac{1}{n h}\right).
+\begin{aligned}
+\operatorname{Bias}\left(\hat{f}_h\left(x\right)\right) &= \frac{1}{2} h^2 \mu_2\left(K\right) f''\left(x\right) + o\left(h^2\right), \\
+\operatorname{Var}\left(\hat{f}_h\left(x\right)\right) &= \frac{f\left(x\right) R\left(K\right)}{n h} + o\left(\frac{1}{n h}\right).
+\end{aligned}
 $$ {#eq-stat-kde-bias-var}
 
   最小化渐近均方积分误差 $\displaystyle \operatorname{AMISE}\left(h\right) = \int \operatorname{MSE}\left(\hat{f}_h\left(x\right)\right)\dif x$ 得到最优带宽阶数为 $h^* \asymp n^{-1/5}$，对应的最优收敛速率为 $\operatorname{AMISE}\left(h^*\right) \asymp n^{-4/5}$。
@@ -74,7 +76,11 @@ $$ {#eq-stat-kde-bias-var}
 非负性由 $K \geq 0$ 与 $h > 0$ 直接保证。作变量替换 $u = \left(x - X_i\right)/h$（$\mathrm{d}x = h\dif u$），得
 
 $$
-\int_{-\infty}^{+\infty} \hat{f}_h\left(x\right)\dif x = \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} \frac{1}{h} K\left(\frac{x - X_i}{h}\right)\dif x = \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} K\left(u\right)\dif u = 1.
+\begin{aligned}
+\int_{-\infty}^{+\infty} \hat{f}_h\left(x\right)\dif x &= \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} \frac{1}{h} K\left(\frac{x - X_i}{h}\right)\dif x \\
+  &= \frac{1}{n}\sum_{i=1}^{n}\int_{-\infty}^{+\infty} K\left(u\right)\dif u \\
+  &= 1.
+\end{aligned}
 $$ {numbered=false}
 
   下计算逐点期望与方差。利用样本同分布性及代换 $u = \left(x - y\right)/h$（$y = x - hu$），结合 $f$ 在 $x$ 处的二阶泰勒展开：
@@ -127,9 +133,10 @@ Efron 提出的自助法（Bootstrap）建立在简洁而深刻的代入原则�
 重复抽样 $B$ 次（工程中常取 $B \geq 1000$），依次计算自助统计量 $\hat{\theta}_1^*, \dots, \hat{\theta}_B^*$ 及其均值 $\displaystyle \overline{\theta}^* = \frac{1}{B}\sum_{b=1}^B \hat{\theta}_b^*$，由此得到 Bootstrap 标准误估计、偏差估计以及 $1 - \alpha$ 百分位置信区间：
 
 $$
-\widehat{\operatorname{SE}}_{\mathrm{boot}} = \sqrt{\frac{1}{B - 1}\sum_{b=1}^{B}\left(\hat{\theta}_b^* - \overline{\theta}^*\right)^2}, \qquad
-  \widehat{\operatorname{Bias}}_{\mathrm{boot}} = \overline{\theta}^* - \hat{\theta}, \qquad
-  \left[Q^*\left(\alpha/2\right),\; Q^*\left(1 - \alpha/2\right)\right],
+\begin{aligned}
+\widehat{\operatorname{SE}}_{\mathrm{boot}} &= \sqrt{\frac{1}{B - 1}\sum_{b=1}^{B}\left(\hat{\theta}_b^* - \overline{\theta}^*\right)^2}, \\
+\widehat{\operatorname{Bias}}_{\mathrm{boot}} &= \overline{\theta}^* - \hat{\theta}, \qquad \left[Q^*\left(\alpha/2\right),\; Q^*\left(1 - \alpha/2\right)\right],
+\end{aligned}
 $$ {#eq-stat-bootstrap}
 
 其中 $Q^*\left(q\right)$ 为 $\left\{\hat{\theta}_b^*\right\}_{b=1}^B$ 的经验 $q$ 分位数。面对偏态分布或有限样本偏差时，可采用二阶精确的偏差校正与加速区间（BCa Bootstrap）；若数据来自拟合好的参数模型，可从拟合参数分布抽样（参数自助法）；若观测存在时间或空间自相关，则应以连续数据块为单位重抽样（Block Bootstrap）以保留局部相依结构。需要留意，普通 i.i.d. Bootstrap 并非万能——对于支持集边界极值（如 $U\left(0, \theta\right)$ 的样本最大值 $X_{\left(n\right)}$）或重尾无穷方差统计量，标准自助法可能不具一致性。
@@ -137,8 +144,10 @@ $$ {#eq-stat-bootstrap}
 早于 Bootstrap 提出的刀切法（Jackknife）采取确定性的留一策略：每次剔除第 $i$ 个观测，在剩余 $n - 1$ 个样本上计算统计量 $\hat{\theta}_{\left(-i\right)}$（均值记为 $\displaystyle \overline{\theta}_{\left(\cdot\right)} = \frac{1}{n}\sum_{i=1}^n \hat{\theta}_{\left(-i\right)}$），从而构造刀切法偏差估计与标准误估计：
 
 $$
-\widehat{\operatorname{Bias}}_{\mathrm{jack}} = \left(n - 1\right)\left(\overline{\theta}_{\left(\cdot\right)} - \hat{\theta}\right), \qquad
-  \widehat{\operatorname{SE}}_{\mathrm{jack}} = \sqrt{\frac{n - 1}{n}\sum_{i=1}^{n}\left(\hat{\theta}_{\left(-i\right)} - \overline{\theta}_{\left(\cdot\right)}\right)^2}.
+\begin{aligned}
+\widehat{\operatorname{Bias}}_{\mathrm{jack}} &= \left(n - 1\right)\left(\overline{\theta}_{\left(\cdot\right)} - \hat{\theta}\right), \\
+\widehat{\operatorname{SE}}_{\mathrm{jack}} &= \sqrt{\frac{n - 1}{n}\sum_{i=1}^{n}\left(\hat{\theta}_{\left(-i\right)} - \overline{\theta}_{\left(\cdot\right)}\right)^2}.
+\end{aligned}
 $$ {#eq-stat-jackknife}
 
 刀切法本质上是 Bootstrap 的一阶线性泰勒近似，对光滑泛函（如均值、方差、回归系数）非常准确且计算量仅为 $n$ 次，同时能顺带识别强影响观测点；但对非光滑统计量（如样本中位数），刀切法标准误并不一致。

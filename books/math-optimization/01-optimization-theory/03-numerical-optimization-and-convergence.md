@@ -286,9 +286,11 @@ $$ {numbered=false}
   将上式从 $t = 0$ 至 $k - 1$ 作望远镜求和，并利用@ref(eq-opt-gd-one-step)所蕴含的序列单调非增性 $f\left(\mathbf{x}_k\right) \leq f\left(\mathbf{x}_{t+1}\right)$，得
 
 $$
-k\left[f\left(\mathbf{x}_k\right) - f^*\right] \leq \sum_{t=0}^{k-1}\left[f\left(\mathbf{x}_{t+1}\right) - f^*\right]
-    \leq \frac{L}{2}\left(\left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_2^2 - \left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert_2^2\right)
-    \leq \frac{L}{2}\left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_2^2,
+\begin{aligned}
+k\left[f\left(\mathbf{x}_k\right) - f^*\right] &\leq \sum_{t=0}^{k-1}\left[f\left(\mathbf{x}_{t+1}\right) - f^*\right] \\
+  &\leq \frac{L}{2}\left(\left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_2^2 - \left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert_2^2\right) \\
+  &\leq \frac{L}{2}\left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_2^2,
+\end{aligned}
 $$ {numbered=false}
 
   两边同除以 $k$ 即证@ref(eq-opt-gd-convex-rate)。

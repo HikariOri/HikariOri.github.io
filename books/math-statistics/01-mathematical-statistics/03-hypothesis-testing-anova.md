@@ -124,7 +124,10 @@ $$ {numbered=false}
 面对一般高维复合假设 $H_0: \boldsymbol{\theta} \in \Theta_0$ 对 $H_1: \boldsymbol{\theta} \in \Theta \setminus \Theta_0$，最普适的构造方法是将 Neyman–Pearson 似然比思想推广至广义似然比检验（Likelihood Ratio Test，LRT）。定义似然比统计量
 
 $$
-\Lambda\left(\mathbf{X}\right) = \frac{\sup_{\boldsymbol{\theta} \in \Theta_0} L\left(\boldsymbol{\theta}\right)}{\sup_{\boldsymbol{\theta} \in \Theta} L\left(\boldsymbol{\theta}\right)} = \frac{L\left(\hat{\boldsymbol{\theta}}_0\right)}{L\left(\hat{\boldsymbol{\theta}}\right)} \in \left[0, 1\right],
+\begin{aligned}
+\Lambda\left(\mathbf{X}\right) &= \frac{\sup_{\boldsymbol{\theta} \in \Theta_0} L\left(\boldsymbol{\theta}\right)}{\sup_{\boldsymbol{\theta} \in \Theta} L\left(\boldsymbol{\theta}\right)} \\
+  &= \frac{L\left(\hat{\boldsymbol{\theta}}_0\right)}{L\left(\hat{\boldsymbol{\theta}}\right)} \in \left[0, 1\right],
+\end{aligned}
 $$ {#eq-stat-lrt-def}
 
 其中 $\hat{\boldsymbol{\theta}}$ 与 $\hat{\boldsymbol{\theta}}_0$ 分别为无约束与受限于 $\Theta_0$ 的最大似然估计。$\Lambda$ 越小说明数据越不支持原假设。
@@ -238,9 +241,11 @@ $$ {numbered=false}
 记第 $j$ 组样本均值为 $\displaystyle \overline{X}_{\cdot j} = \frac{1}{n_j}\sum_{i=1}^{n_j} X_{ij}$，总样本均值为 $\displaystyle \overline{X}_{\cdot\cdot} = \frac{1}{N}\sum_{j=1}^k \sum_{i=1}^{n_j} X_{ij}$。定义总平方和 $\operatorname{SS}_T$、组间平方和 $\operatorname{SS}_B$ 与组内（误差）平方和 $\operatorname{SS}_W$ 分别为
 
 $$
-\operatorname{SS}_T = \sum_{j=1}^{k}\sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot\cdot}\right)^2, \quad
-  \operatorname{SS}_B = \sum_{j=1}^{k} n_j \left(\overline{X}_{\cdot j} - \overline{X}_{\cdot\cdot}\right)^2, \quad
-  \operatorname{SS}_W = \sum_{j=1}^{k}\sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot j}\right)^2.
+\begin{aligned}
+\operatorname{SS}_T &= \sum_{j=1}^{k}\sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot\cdot}\right)^2, \\
+\operatorname{SS}_B &= \sum_{j=1}^{k} n_j \left(\overline{X}_{\cdot j} - \overline{X}_{\cdot\cdot}\right)^2, \\
+\operatorname{SS}_W &= \sum_{j=1}^{k}\sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot j}\right)^2.
+\end{aligned}
 $$ {numbered=false}
 
 ::: proposition {#prop-stat-anova-decomp title="单因素方差分析的平方和正交分解"}

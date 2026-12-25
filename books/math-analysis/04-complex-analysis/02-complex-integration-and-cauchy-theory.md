@@ -55,7 +55,12 @@ $$ {#eq-ca-ml}
 由复值积分的模长不等式直接得到
 
 $$
-\left\lvert \int_C f\left(z\right) \dif z \right\rvert = \left\lvert \int_a^b f\left(z\left(t\right)\right) z'\left(t\right) \dif t \right\rvert \leq \int_a^b \left\lvert f\left(z\left(t\right)\right) \right\rvert \left\lvert z'\left(t\right) \right\rvert \dif t \leq M \int_a^b \left\lvert z'\left(t\right) \right\rvert \dif t = M L.
+\begin{aligned}
+\left\lvert \int_C f\left(z\right) \dif z \right\rvert &= \left\lvert \int_a^b f\left(z\left(t\right)\right) z'\left(t\right) \dif t \right\rvert \\
+  &\leq \int_a^b \left\lvert f\left(z\left(t\right)\right) \right\rvert \left\lvert z'\left(t\right) \right\rvert \dif t \\
+  &\leq M \int_a^b \left\lvert z'\left(t\right) \right\rvert \dif t \\
+  &= M L.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -115,7 +120,11 @@ $$ {#eq-ca-cauchy-formula}
 取充分小的半径 $\rho > 0$，使正向圆周 $C_\rho \colon \left\lvert z - z_0 \right\rvert = \rho$ 完全落在 $D$ 内。函数 $g\left(z\right) \coloneqq f\left(z\right) / \left(z - z_0\right)$ 在 $C$ 与 $C_\rho$ 围成的双连通区域内解析，由多连通区域变形公@ref(eq-ca-multiply-connected)与基本圆周积分 @ref(eq-ca-circle-power)得
 
 $$
-\oint_C \frac{f\left(z\right)}{z - z_0} \dif z = \oint_{C_\rho} \frac{f\left(z\right)}{z - z_0} \dif z = f\left(z_0\right) \oint_{C_\rho} \frac{\mathrm{d}z}{z - z_0} + \oint_{C_\rho} \frac{f\left(z\right) - f\left(z_0\right)}{z - z_0} \dif z = 2\pi\mathrm{i} f\left(z_0\right) + I_\rho.
+\begin{aligned}
+\oint_C \frac{f\left(z\right)}{z - z_0} \dif z &= \oint_{C_\rho} \frac{f\left(z\right)}{z - z_0} \dif z \\
+  &= f\left(z_0\right) \oint_{C_\rho} \frac{\mathrm{d}z}{z - z_0} + \oint_{C_\rho} \frac{f\left(z\right) - f\left(z_0\right)}{z - z_0} \dif z \\
+  &= 2\pi\mathrm{i} f\left(z_0\right) + I_\rho.
+\end{aligned}
 $$ {numbered=false}
 
   因 $f$ 在 $z_0$ 处连续，对任意 $\varepsilon > 0$，当 $\rho$ 充分小时，在 $C_\rho$ 上有 $\left\lvert f\left(z\right) - f\left(z_0\right) \right\rvert < \varepsilon$。由 ML 不等@ref(eq-ca-ml)得
@@ -244,7 +253,10 @@ $$ {numbered=false}
 作为施瓦茨引理的重要推广，结合单位圆盘的莫比乌斯自同构 $\varphi_a\left(z\right) = \frac{z - a}{1 - \bar{a}z}$（$\left\lvert a \right\rvert < 1$），可导出对任意全纯自映射 $f \colon \mathbb{D} \to \mathbb{D}$ 均成立的施瓦茨–皮克不等式（Schwarz–Pick Inequality）：
 
 $$
-\left\lvert \frac{f\left(z\right) - f\left(w\right)}{1 - \overline{f\left(w\right)} f\left(z\right)} \right\rvert \leq \left\lvert \frac{z - w}{1 - \bar{w}z} \right\rvert, \qquad \frac{\left\lvert f'\left(z\right) \right\rvert}{1 - \left\lvert f\left(z\right) \right\rvert^2} \leq \frac{1}{1 - \left\lvert z \right\rvert^2} \qquad \left(z, w \in \mathbb{D}\right),
+\begin{aligned}
+\left\lvert \frac{f\left(z\right) - f\left(w\right)}{1 - \overline{f\left(w\right)} f\left(z\right)} \right\rvert &\leq \left\lvert \frac{z - w}{1 - \bar{w}z} \right\rvert, \\
+\frac{\left\lvert f'\left(z\right) \right\rvert}{1 - \left\lvert f\left(z\right) \right\rvert^2} &\leq \frac{1}{1 - \left\lvert z \right\rvert^2} \qquad \left(z, w \in \mathbb{D}\right),
+\end{aligned}
 $$ {#eq-ca-schwarz-pick}
 
 这从几何上表明单位圆盘上的全纯自映射在庞加莱双曲度量下必为压缩映射[@ahlfors-complex]。

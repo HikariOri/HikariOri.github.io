@@ -27,10 +27,10 @@ $$ {numbered=false}
 在满足正则性条件（如约束梯度 $\nabla h_1\left(\mathbf{x}^*\right), \dots, \nabla h_p\left(\mathbf{x}^*\right)$ 线性无关，即 LICQ）的局部最优点 $\mathbf{x}^*$ 处，存在唯一乘子向量 $\boldsymbol{\nu}^*$ 使得
 
 $$
-\nabla_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\nu}^*\right)
-  = \nabla f\left(\mathbf{x}^*\right) + \sum_{j=1}^p \nu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0},
-  \qquad
-  \nabla_{\boldsymbol{\nu}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\nu}^*\right) = \mathbf{h}\left(\mathbf{x}^*\right) = \mathbf{0}.
+\begin{aligned}
+\nabla_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\nu}^*\right) &= \nabla f\left(\mathbf{x}^*\right) + \sum_{j=1}^p \nu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}, \\
+\nabla_{\boldsymbol{\nu}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\nu}^*\right) &= \mathbf{h}\left(\mathbf{x}^*\right) = \mathbf{0}.
+\end{aligned}
 $$ {#eq-opt-lagrange-mult}
 
 @ref(eq-opt-lagrange-mult)具有鲜明的几何直观：在单等式约束 $h\left(\mathbf{x}\right) = 0$ 下，最优点处目标函数的梯度 $\nabla f\left(\mathbf{x}^*\right)$ 与约束曲面的法向量 $\nabla h\left(\mathbf{x}^*\right)$ 共线，意味着目标函数的等值面与约束曲面恰好相切；若不相切，则沿约束曲面切线方向总存在使 $f$ 进一步下降的可行位移。例如在约束 $x + y - 4 = 0$ 下最小化 $x^2 + y^2$，同心圆等值线 $x^2 + y^2 = r^2$ 与直线 $x + y = 4$ 在点 $\left(2, 2\right)$ 处相切，对应乘子 $\lambda^* = -4$，最优值为 $8$。
@@ -90,11 +90,12 @@ $$ {#eq-opt-weak-duality}
 由原始可行性，$g_i\left(\mathbf{x}\right) \leq 0$ 且 $h_j\left(\mathbf{x}\right) = 0$；结合对偶可行性 $\lambda_i \geq 0$，有 $\displaystyle \sum_{i=1}^m \lambda_i g_i\left(\mathbf{x}\right) \leq 0$ 且 $\displaystyle \sum_{j=1}^p \nu_j h_j\left(\mathbf{x}\right) = 0$。于是
 
 $$
-q\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right)
-    = \inf_{\mathbf{z} \in \mathcal{D}} \mathcal{L}\left(\mathbf{z}, \boldsymbol{\lambda}, \boldsymbol{\nu}\right)
-    \leq \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu}\right)
-    = f\left(\mathbf{x}\right) + \sum_{i=1}^m \lambda_i g_i\left(\mathbf{x}\right) + \sum_{j=1}^p \nu_j h_j\left(\mathbf{x}\right)
-    \leq f\left(\mathbf{x}\right).
+\begin{aligned}
+q\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right) &= \inf_{\mathbf{z} \in \mathcal{D}} \mathcal{L}\left(\mathbf{z}, \boldsymbol{\lambda}, \boldsymbol{\nu}\right) \\
+  &\leq \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu}\right) \\
+  &= f\left(\mathbf{x}\right) + \sum_{i=1}^m \lambda_i g_i\left(\mathbf{x}\right) + \sum_{j=1}^p \nu_j h_j\left(\mathbf{x}\right) \\
+  &\leq f\left(\mathbf{x}\right).
+\end{aligned}
 $$ {numbered=false}
 
   左端对 $\boldsymbol{\lambda} \geq \mathbf{0},\; \boldsymbol{\nu} \in \RR^p$ 取上确界，右端对 $\mathbf{x} \in \mathcal{F}$ 取下确界，即得 $d^* \leq p^*$。整个推导完全不依赖 $f, g_i, h_j$ 的凸性。
@@ -148,12 +149,12 @@ $$ {#eq-opt-slater}
 此处证明凸优化情形的充分性。设 $\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 满足全部 KKT 条件。由于 $f, g_i$ 为凸函数、$\lambda_i^* \geq 0$ 且 $h_j$ 为仿射函数，拉格朗日函数 $\mathbf{x} \mapsto \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 为凸函数。由驻点条件 $\nabla_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right) = \mathbf{0}$ 可知 $\mathbf{x}^*$ 是 $\mathcal{L}\left(\cdot, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)$ 的全局极小点，故
 
 $$
-q\left(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)
-    = \inf_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)
-    = \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right)
-    = f\left(\mathbf{x}^*\right) + \sum_{i=1}^m \underbrace{\lambda_i^* g_i\left(\mathbf{x}^*\right)}_{=\,0}
-    + \sum_{j=1}^p \nu_j^* \underbrace{h_j\left(\mathbf{x}^*\right)}_{=\,0}
-    = f\left(\mathbf{x}^*\right).
+\begin{aligned}
+q\left(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right) &= \inf_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right) \\
+  &= \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right) \\
+  &= f\left(\mathbf{x}^*\right) + \sum_{i=1}^m \underbrace{\lambda_i^* g_i\left(\mathbf{x}^*\right)}_{=\,0} + \sum_{j=1}^p \nu_j^* \underbrace{h_j\left(\mathbf{x}^*\right)}_{=\,0} \\
+  &= f\left(\mathbf{x}^*\right).
+\end{aligned}
 $$ {numbered=false}
 
   结合弱对偶定理 $q\left(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right) \leq d^* \leq p^* \leq f\left(\mathbf{x}^*\right)$，立得 $q\left(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*\right) = d^* = p^* = f\left(\mathbf{x}^*\right)$，从而 $\mathbf{x}^*$ 为原始全局最优解且对偶间隙为零。

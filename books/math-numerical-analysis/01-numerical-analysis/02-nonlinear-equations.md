@@ -78,7 +78,10 @@ $$ {#eq-na-newton-quad}
 将牛顿法视作不动点迭代 $g\left(x\right) = x - f\left(x\right)/f'\left(x\right)$。对单根情形，直接求导得
 
 $$
-g'\left(x\right) = 1 - \frac{\left[f'\left(x\right)\right]^2 - f\left(x\right)f''\left(x\right)}{\left[f'\left(x\right)\right]^2} = \frac{f\left(x\right)f''\left(x\right)}{\left[f'\left(x\right)\right]^2}.
+\begin{aligned}
+g'\left(x\right) &= 1 - \frac{\left[f'\left(x\right)\right]^2 - f\left(x\right)f''\left(x\right)}{\left[f'\left(x\right)\right]^2} \\
+  &= \frac{f\left(x\right)f''\left(x\right)}{\left[f'\left(x\right)\right]^2}.
+\end{aligned}
 $$ {numbered=false}
 
   在 $x^*$ 处因 $f\left(x^*\right) = 0$ 且 $f'\left(x^*\right) \neq 0$，故 $g'\left(x^*\right) = 0$，由@ref(thm-na-fixed-point) 知局部收敛。进一步由 Taylor 展开
@@ -90,7 +93,10 @@ $$ {numbered=false}
   两边除以 $f'\left(x_k\right)$ 并移项，得 $e_{k+1} = e_k - \frac{f\left(x_k\right)}{f'\left(x_k\right)} = \frac{f''\left(\xi_k\right)}{2 f'\left(x_k\right)} e_k^2$，令 $k \to \infty$ 即得@ref(eq-na-newton-quad)。对于 $m$ 重根，代入 $f\left(x\right) = \left(x - x^*\right)^m h\left(x\right)$ 得
 
 $$
-\frac{f\left(x\right)}{f'\left(x\right)} = \frac{\left(x - x^*\right) h\left(x\right)}{m h\left(x\right) + \left(x - x^*\right) h'\left(x\right)} = \frac{x - x^*}{m} + O\left(\left(x - x^*\right)^2\right),
+\begin{aligned}
+\frac{f\left(x\right)}{f'\left(x\right)} &= \frac{\left(x - x^*\right) h\left(x\right)}{m h\left(x\right) + \left(x - x^*\right) h'\left(x\right)} \\
+  &= \frac{x - x^*}{m} + O\left(\left(x - x^*\right)^2\right),
+\end{aligned}
 $$ {numbered=false}
 
   因此标准牛顿法满足 $e_{k+1} = \left(1 - \frac{1}{m}\right) e_k + O\left(e_k^2\right)$，而乘以系数 $m$ 后一次项精确消去，恢复 $e_{k+1} = O\left(e_k^2\right)$。

@@ -754,7 +754,10 @@ sp.series(1 / sp.cos(x), x)
 ```
 
 $$
-f(x) = \frac{\log(x+1)}{x} = 1 - \frac{x}{2} + \frac{x^2}{3} - \frac{x^3}{4} + \frac{x^4}{5} - \frac{x^5}{6} + \frac{x^6}{7} + \mathcal{O}\left(x^7\right)
+\begin{aligned}
+f(x) &= \frac{\log(x+1)}{x} \\
+  &= 1 - \frac{x}{2} + \frac{x^2}{3} - \frac{x^3}{4} + \frac{x^4}{5} - \frac{x^5}{6} + \frac{x^6}{7} + \mathcal{O}\left(x^7\right)
+\end{aligned}
 $$
 
 ```python

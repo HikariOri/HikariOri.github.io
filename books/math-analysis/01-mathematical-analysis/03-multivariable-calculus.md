@@ -129,9 +129,10 @@ $$ {numbered=false}
   记 $\mathbf{q}_k = \mathbf{p}_{k-1} + \theta_k h_k \mathbf{e}_k$，则 $\left\lVert \mathbf{q}_k - \mathbf{x} \right\rVert \leq \left\lVert \mathbf{h} \right\rVert$，因此余项满足
 
 $$
-\left\lvert f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) - \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{h} \right\rangle \right\rvert
-    \leq \sum_{k=1}^n \left\lvert \frac{\partial f}{\partial x_k}\left(\mathbf{q}_k\right) - \frac{\partial f}{\partial x_k}\left(\mathbf{x}\right) \right\rvert \left\lvert h_k \right\rvert
-    \leq \left\lVert \mathbf{h} \right\rVert \sum_{k=1}^n \left\lvert \frac{\partial f}{\partial x_k}\left(\mathbf{q}_k\right) - \frac{\partial f}{\partial x_k}\left(\mathbf{x}\right) \right\rvert.
+\begin{aligned}
+\left\lvert f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) - \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{h} \right\rangle \right\rvert &\leq \sum_{k=1}^n \left\lvert \frac{\partial f}{\partial x_k}\left(\mathbf{q}_k\right) - \frac{\partial f}{\partial x_k}\left(\mathbf{x}\right) \right\rvert \left\lvert h_k \right\rvert \\
+  &\leq \left\lVert \mathbf{h} \right\rVert \sum_{k=1}^n \left\lvert \frac{\partial f}{\partial x_k}\left(\mathbf{q}_k\right) - \frac{\partial f}{\partial x_k}\left(\mathbf{x}\right) \right\rvert.
+\end{aligned}
 $$ {numbered=false}
 
   当 $\mathbf{h} \to \mathbf{0}$ 时，由各偏导数在 $\mathbf{x}$ 处的连续性知上式右侧求和因子趋于 $0$，从而余项为 $o\left(\left\lVert \mathbf{h} \right\rVert\right)$，证得 $f$ 在 $\mathbf{x}$ 处可微。
@@ -218,7 +219,10 @@ $$ {#eq-calc-hessian}
 设 $f\left(x, y\right)$ 在矩形 $R = \left[a, b\right] \times \left[c, d\right]$ 上连续（更一般地，在勒贝格积分框架下绝对可积 $\displaystyle \iint_R \left\lvert f \right\rvert\dif A < \infty$），则二重积分等于任意次序的累次积分：
 
 $$
-\iint_R f\left(x, y\right)\dif A = \int_a^b \left(\int_c^d f\left(x, y\right)\dif y\right)\dif x = \int_c^d \left(\int_a^b f\left(x, y\right)\dif x\right)\dif y.
+\begin{aligned}
+\iint_R f\left(x, y\right)\dif A &= \int_a^b \left(\int_c^d f\left(x, y\right)\dif y\right)\dif x \\
+  &= \int_c^d \left(\int_a^b f\left(x, y\right)\dif x\right)\dif y.
+\end{aligned}
 $$ {#eq-calc-fubini}
 
   对于 $x$-型简单区域 $D = \left\{\left(x, y\right) \mid a \leq x \leq b,\, g_1\left(x\right) \leq y \leq g_2\left(x\right)\right\}$，相应有 $\displaystyle \iint_D f\left(x, y\right)\dif A = \int_a^b \left[\int_{g_1\left(x\right)}^{g_2\left(x\right)} f\left(x, y\right)\dif y\right]\dif x$。
@@ -263,7 +267,10 @@ $$ {#eq-calc-gaussian-int}
 令 $\displaystyle I = \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x$。当 $\left\lvert x \right\rvert \geq 1$ 时 $\mathrm{e}^{-x^2} \leq \mathrm{e}^{-\left\lvert x \right\rvert}$，故该反常积分收敛且 $I > 0$。对任意半径 $R > 0$，记正方形 $S_R = \left[-R, R\right]^2$ 与圆盘 $D_R = \left\{\left(x, y\right) \mid x^2 + y^2 \leq R^2\right\}$，显然满足包含关系 $D_R \subseteq S_R \subseteq D_{\sqrt{2}R}$。因被积函数 $\mathrm{e}^{-\left(x^2 + y^2\right)} > 0$，由单调性及极坐标换元（@ref(tab-calc-coord-jacobians)）得
 
 $$
-\iint_{D_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A = \int_0^{2\pi}\!\!\int_0^R \mathrm{e}^{-r^2} r\dif r\dif\theta = \pi\left(1 - \mathrm{e}^{-R^2}\right).
+\begin{aligned}
+\iint_{D_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A &= \int_0^{2\pi}\!\!\int_0^R \mathrm{e}^{-r^2} r\dif r\dif\theta \\
+  &= \pi\left(1 - \mathrm{e}^{-R^2}\right).
+\end{aligned}
 $$ {numbered=false}
 
   与此同时，在正方形上按富比尼@ref(thm-calc-fubini) 分离变量得 $\displaystyle \iint_{S_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A = \left(\int_{-R}^R \mathrm{e}^{-x^2}\dif x\right)^2$。于是
@@ -293,8 +300,10 @@ $$ {#eq-calc-leibniz-rule}
 引入三元辅助函数 $\displaystyle G\left(u, v, w\right) = \int_u^v f\left(x, w\right)\dif x$，则 $F\left(t\right) = G\left(a\left(t\right), b\left(t\right), t\right)$。由微积分基本@ref(thm-calc-ftc) 立得 $\frac{\partial G}{\partial u} = -f\left(u, w\right)$ 且 $\frac{\partial G}{\partial v} = f\left(v, w\right)$。对第三个变量 $w$，利用拉格朗日中值定理与偏导数 $\frac{\partial f}{\partial t}$ 在紧矩形上的一致连续性（@ref(thm-calc-heine-cantor)），得
 
 $$
-\frac{G\left(u, v, w + h\right) - G\left(u, v, w\right)}{h} - \int_u^v \frac{\partial f}{\partial t}\left(x, w\right)\dif x
-    = \int_u^v \left(\frac{\partial f}{\partial t}\left(x, w + \theta_x h\right) - \frac{\partial f}{\partial t}\left(x, w\right)\right)\dif x \xrightarrow{h \to 0} 0,
+\begin{aligned}
+\frac{G\left(u, v, w + h\right) - G\left(u, v, w\right)}{h} - \int_u^v \frac{\partial f}{\partial t}\left(x, w\right)\dif x &= \int_u^v \left(\frac{\partial f}{\partial t}\left(x, w + \theta_x h\right) - \frac{\partial f}{\partial t}\left(x, w\right)\right)\dif x \\
+  &\xrightarrow{h \to 0} 0,
+\end{aligned}
 $$ {numbered=false}
 
   故 $\displaystyle \frac{\partial G}{\partial w} = \int_u^v \frac{\partial f}{\partial t}\left(x, w\right)\dif x$ 且各偏导连续。最后对 $G\left(a\left(t\right), b\left(t\right), t\right)$ 应用多元链式法则 @ref(thm-calc-multi-chain-rule) 即证@ref(eq-calc-leibniz-rule)。

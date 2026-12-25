@@ -126,7 +126,13 @@ $$ {numbered=false}
 辗转相除得 $252 = 1 \times 198 + 54$，$198 = 3 \times 54 + 36$，$54 = 1 \times 36 + 18$，$36 = 2 \times 18 + 0$，故 $\gcd\left(252, 198\right) = 18$。反向代入：
 
 $$
-18 = 54 - 36 = 54 - \left(198 - 3 \times 54\right) = 4 \times 54 - 198 = 4\left(252 - 198\right) - 198 = 4 \times 252 - 5 \times 198,
+\begin{aligned}
+18 &= 54 - 36 \\
+  &= 54 - \left(198 - 3 \times 54\right) \\
+  &= 4 \times 54 - 198 \\
+  &= 4\left(252 - 198\right) - 198 \\
+  &= 4 \times 252 - 5 \times 198,
+\end{aligned}
 $$ {numbered=false}
 
 故可取整数解 $x = 4, y = -5$。
@@ -275,7 +281,14 @@ $$ {numbered=false}
 在 $\left(\ZZ_{12}, +\right)$ 中，
 
 $$
-\langle 1 \rangle = \ZZ_{12}, \quad \langle 2 \rangle = \left\{0, 2, 4, 6, 8, 10\right\}, \quad \langle 3 \rangle = \left\{0, 3, 6, 9\right\}, \quad \langle 4 \rangle = \left\{0, 4, 8\right\}, \quad \langle 6 \rangle = \left\{0, 6\right\}, \quad \langle 7 \rangle = \ZZ_{12}.
+\begin{aligned}
+\langle 1 \rangle &= \ZZ_{12}, \\
+\langle 2 \rangle &= \left\{0, 2, 4, 6, 8, 10\right\}, \\
+\langle 3 \rangle &= \left\{0, 3, 6, 9\right\}, \\
+\langle 4 \rangle &= \left\{0, 4, 8\right\}, \\
+\langle 6 \rangle &= \left\{0, 6\right\}, \\
+\langle 7 \rangle &= \ZZ_{12}.
+\end{aligned}
 $$ {numbered=false}
 
 全部生成元为与 $12$ 互素的元素集合 $\left\{1, 5, 7, 11\right\}$。

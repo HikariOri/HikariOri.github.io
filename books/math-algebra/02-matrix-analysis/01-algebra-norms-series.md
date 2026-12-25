@@ -238,9 +238,11 @@ $$ {#eq-ma-schatten}
 2. Frobenius 范数（$p = 2$）：
 
 $$
-\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \coloneqq \sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert^2}
-      = \sqrt{\tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)}
-      = \sqrt{\sum_{i} \sigma_i\left(\mathbf{A}\right)^2};
+\begin{aligned}
+\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} &\coloneqq \sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert^2} \\
+  &= \sqrt{\tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)} \\
+  &= \sqrt{\sum_{i} \sigma_i\left(\mathbf{A}\right)^2};
+\end{aligned}
 $$ {#eq-ma-frob}
 
 3. 谱范数（$p = \infty$）：$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = \left\lVert \mathbf{A} \right\rVert_2 = \sigma_{\max}\left(\mathbf{A}\right)$。
@@ -269,19 +271,22 @@ $$ {#eq-ma-norm-frob-prod}
 @ref(eq-ma-norm-equiv)直接由 $r$ 个非零奇异值上的向量 $\ell_\infty, \ell_2, \ell_1$ 范数不等式得出。对@ref(eq-ma-norm-1inf)，因 $\mathbf{A}^{\mathrm{H}}\mathbf{A}$ 的最大特征值不超过其任何次乘性范数，故
 
 $$
-\left\lVert \mathbf{A} \right\rVert_2^2 = \rho\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)
-    \leq \left\lVert \mathbf{A}^{\mathrm{H}}\mathbf{A} \right\rVert_1
-    \leq \left\lVert \mathbf{A}^{\mathrm{H}} \right\rVert_1 \left\lVert \mathbf{A} \right\rVert_1
-    = \left\lVert \mathbf{A} \right\rVert_\infty \left\lVert \mathbf{A} \right\rVert_1,
+\begin{aligned}
+\left\lVert \mathbf{A} \right\rVert_2^2 &= \rho\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) \\
+  &\leq \left\lVert \mathbf{A}^{\mathrm{H}}\mathbf{A} \right\rVert_1 \\
+  &\leq \left\lVert \mathbf{A}^{\mathrm{H}} \right\rVert_1 \left\lVert \mathbf{A} \right\rVert_1 \\
+  &= \left\lVert \mathbf{A} \right\rVert_\infty \left\lVert \mathbf{A} \right\rVert_1,
+\end{aligned}
 $$ {numbered=false}
 
   开方即得。对@ref(eq-ma-norm-frob-prod)，将 $\mathbf{B}$ 按列写作 $\left[\mathbf{b}_1, \dots, \mathbf{b}_p\right]$，则
 
 $$
-\left\lVert \mathbf{A}\mathbf{B} \right\rVert_{\mathrm{F}}^2
-    = \sum_{j=1}^{p} \left\lVert \mathbf{A}\mathbf{b}_j \right\rVert_2^2
-    \leq \sum_{j=1}^{p} \left\lVert \mathbf{A} \right\rVert_2^2 \left\lVert \mathbf{b}_j \right\rVert_2^2
-    = \left\lVert \mathbf{A} \right\rVert_2^2 \left\lVert \mathbf{B} \right\rVert_{\mathrm{F}}^2;
+\begin{aligned}
+\left\lVert \mathbf{A}\mathbf{B} \right\rVert_{\mathrm{F}}^2 &= \sum_{j=1}^{p} \left\lVert \mathbf{A}\mathbf{b}_j \right\rVert_2^2 \\
+  &\leq \sum_{j=1}^{p} \left\lVert \mathbf{A} \right\rVert_2^2 \left\lVert \mathbf{b}_j \right\rVert_2^2 \\
+  &= \left\lVert \mathbf{A} \right\rVert_2^2 \left\lVert \mathbf{B} \right\rVert_{\mathrm{F}}^2;
+\end{aligned}
 $$ {numbered=false}
 
   对 $\left(\mathbf{A}\mathbf{B}\right)^{\mathrm{H}} = \mathbf{B}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}$ 应用同一不等式即得另一半上界。

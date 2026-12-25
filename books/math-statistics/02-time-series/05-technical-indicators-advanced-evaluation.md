@@ -28,9 +28,11 @@ title: "金融技术指标数学、高级时序理论与样本外评估"
 从数字信号处理（DSP）与 $Z$ 变换（@ref(math-analysis::def-ca-z-transform)）视角审视，均线类指标（@ref(sec-ts-smoothing-returns)）均是离散线性时不变滤波器：$\mathrm{SMA}\left(N\right)$ 为线性相位 FIR 低通滤波器，传递函数与群延迟为
 
 $$
-H_{\mathrm{SMA}}\left(z\right) = \frac{1}{N} \frac{1 - z^{-N}}{1 - z^{-1}}, \qquad
-  H_{\mathrm{SMA}}\left(\mathrm{e}^{\mathrm{i}\omega}\right) = \mathrm{e}^{-\mathrm{i}\omega\left(N - 1\right)/2} \frac{\sin\left(N\omega / 2\right)}{N\sin\left(\omega / 2\right)}, \qquad
-  \tau_{\mathrm{g}} = \frac{N - 1}{2};
+\begin{aligned}
+H_{\mathrm{SMA}}\left(z\right) &= \frac{1}{N} \frac{1 - z^{-N}}{1 - z^{-1}}, \\
+H_{\mathrm{SMA}}\left(\mathrm{e}^{\mathrm{i}\omega}\right) &= \mathrm{e}^{-\mathrm{i}\omega\left(N - 1\right)/2} \frac{\sin\left(N\omega / 2\right)}{N\sin\left(\omega / 2\right)}, \\
+\tau_{\mathrm{g}} &= \frac{N - 1}{2};
+\end{aligned}
 $$ {numbered=false}
 
 $\mathrm{EMA}$（@ref(eq-ts-ema)）是一阶 IIR 低通滤波器，$H_{\mathrm{EMA}}\left(z\right) = \frac{\alpha}{1 - \left(1 - \alpha\right) z^{-1}}$，幅频响应单调衰减而无零点；$\mathrm{MACD}$ 的传递函数 $H_{\mathrm{EMA,fast}}\left(z\right) - H_{\mathrm{EMA,slow}}\left(z\right)$ 直流增益为零，等效于带通滤波器。同样，斐波那契回撤比例 $23.6\% = \varphi^{-3}$、$38.2\% = \varphi^{-2}$、$61.8\% = \varphi^{-1}$ 与 $78.6\% = \sqrt{\varphi^{-1}}$ 源于黄金比例 $\varphi = \left(1 + \sqrt{5}\right) / 2$，但市场价格是否在回撤位反转属于经验统计问题而非数学必然。

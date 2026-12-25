@@ -27,7 +27,10 @@ $$ {#eq-it-aep}
 由独立同分布假设，随机变量 $Z_i \coloneqq -\log_2 p\left(X_i\right)$（$i = 1, 2, \dots$）相互独立同分布，且其数学期望为 $\displaystyle \mathbb{E}\left[Z_i\right] = -\sum_x p\left(x\right)\log_2 p\left(x\right) = H\left(X\right) < +\infty$。将联合概率的对数拆分为和：
 
 $$
--\frac{1}{n}\log_2 p\left(X_1, \dots, X_n\right) = -\frac{1}{n}\sum_{i=1}^n \log_2 p\left(X_i\right) = \frac{1}{n}\sum_{i=1}^n Z_i.
+\begin{aligned}
+-\frac{1}{n}\log_2 p\left(X_1, \dots, X_n\right) &= -\frac{1}{n}\sum_{i=1}^n \log_2 p\left(X_i\right) \\
+  &= \frac{1}{n}\sum_{i=1}^n Z_i.
+\end{aligned}
 $$ {numbered=false}
 
   直接应用柯尔莫哥洛夫强大数定律（@ref(math-probability::thm-prob-slln)），即得上式几乎必然（进而依概率）收敛于 $H\left(X\right)$。
@@ -65,7 +68,11 @@ $$ {#eq-it-typical-size}
 性质 1 即为定义的直接重述；性质 2 直接来自@ref(thm-it-aep) 的依概率收敛性。为证性质 3，对典型集内所有序列的概率求和：
 
 $$
-1 = \sum_{x^n \in \mathcal{X}^n} p\left(x^n\right) \geq \sum_{x^n \in A_\varepsilon^{\left(n\right)}} p\left(x^n\right) \geq \sum_{x^n \in A_\varepsilon^{\left(n\right)}} 2^{-n\left(H\left(X\right) + \varepsilon\right)} = \left\lvert A_\varepsilon^{\left(n\right)} \right\rvert 2^{-n\left(H\left(X\right) + \varepsilon\right)},
+\begin{aligned}
+1 = \sum_{x^n \in \mathcal{X}^n} p\left(x^n\right) &\geq \sum_{x^n \in A_\varepsilon^{\left(n\right)}} p\left(x^n\right) \\
+  &\geq \sum_{x^n \in A_\varepsilon^{\left(n\right)}} 2^{-n\left(H\left(X\right) + \varepsilon\right)} \\
+  &= \left\lvert A_\varepsilon^{\left(n\right)} \right\rvert 2^{-n\left(H\left(X\right) + \varepsilon\right)},
+\end{aligned}
 $$ {numbered=false}
 
   移项即得上界 $\left\lvert A_\varepsilon^{\left(n\right)} \right\rvert \leq 2^{n\left(H\left(X\right) + \varepsilon\right)}$。另一方面，当 $n$ 充分大使得 $\mathbb{P}\left(A_\varepsilon^{\left(n\right)}\right) > 1 - \varepsilon$ 时，
@@ -117,7 +124,10 @@ $$ {#eq-it-kraft}
   再证唯一可译码的必要性（麦克米伦定理）。对任意正整数 $k$，展开 $k$ 次幂：
 
 $$
-\left(\sum_{i=1}^m D^{-l_i}\right)^k = \sum_{i_1, \dots, i_k} D^{-\left(l_{i_1} + \cdots + l_{i_k}\right)} = \sum_{l = k}^{k l_{\max}} N\left(l\right) D^{-l},
+\begin{aligned}
+\left(\sum_{i=1}^m D^{-l_i}\right)^k &= \sum_{i_1, \dots, i_k} D^{-\left(l_{i_1} + \cdots + l_{i_k}\right)} \\
+  &= \sum_{l = k}^{k l_{\max}} N\left(l\right) D^{-l},
+\end{aligned}
 $$ {numbered=false}
 
   其中 $N\left(l\right)$ 表示长度为 $l$ 的 $k$ 符号拼接码字总数。由唯一可译性，所有拼接码字互不相同，故 $N\left(l\right) \leq D^l$，于是
@@ -151,7 +161,12 @@ $$ {#eq-it-shannon-bounds}
 对任意唯一可译码，记 $\displaystyle c \coloneqq \sum_{i=1}^m D^{-l_i} \leq 1$，并构造辅助概率分布 $q_i \coloneqq D^{-l_i} / c$。由吉布斯不等式 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$（以 $D$ 为底），有
 
 $$
-L - H_D\left(X\right) = \sum_{i=1}^m p_i \log_D\frac{p_i}{D^{-l_i}} = \sum_{i=1}^m p_i \log_D\frac{p_i}{q_i} + \log_D\frac{1}{c} = D_{\mathrm{KL}}\left(P \,\|\, Q\right) + \log_D\frac{1}{c} \geq 0,
+\begin{aligned}
+L - H_D\left(X\right) &= \sum_{i=1}^m p_i \log_D\frac{p_i}{D^{-l_i}} \\
+  &= \sum_{i=1}^m p_i \log_D\frac{p_i}{q_i} + \log_D\frac{1}{c} \\
+  &= D_{\mathrm{KL}}\left(P \,\|\, Q\right) + \log_D\frac{1}{c} \\
+  &\geq 0,
+\end{aligned}
 $$ {numbered=false}
 
   等号当且仅当 $c = 1$ 且 $p_i = q_i = D^{-l_i}$。为证上界，令香农码长为 $l_i \coloneqq \lceil -\log_D p_i \rceil$，则满足 $-\log_D p_i \leq l_i < -\log_D p_i + 1$。验证克拉夫特和：$\displaystyle \sum_i D^{-l_i} \leq \sum_i D^{\log_D p_i} = \sum_i p_i = 1$，故存在对应前缀码，其平均码长满足 $\displaystyle L^* \leq \sum_i p_i l_i < \sum_i p_i\left(-\log_D p_i + 1\right) = H_D\left(X\right) + 1$。

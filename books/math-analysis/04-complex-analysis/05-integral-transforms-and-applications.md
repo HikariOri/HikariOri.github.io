@@ -20,13 +20,20 @@ $$ {#eq-ca-integral-transform-general}
 设 $f\left(t\right)$ 是周期为 $T > 0$ 的函数，记基频 $f_0 \coloneqq 1 / T$、基角频率 $\omega_0 \coloneqq 2\pi / T$。在经典狄利克雷条件（周期内绝对可积、仅有有限个第一类间断点与有限个极值点）下，函数可展开为三角形式或复指数形式的傅里叶级数（参见微积分篇 @ref(def-calc-fourier-series)）[@stein-shakarchi-fourier]：
 
 $$
-f\left(t\right) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \bigl[a_n \cos\left(n\omega_0 t\right) + b_n \sin\left(n\omega_0 t\right)\bigr] = \sum_{n=-\infty}^{\infty} c_n \mathrm{e}^{\mathrm{i}n\omega_0 t},
+\begin{aligned}
+f\left(t\right) &\sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \bigl[a_n \cos\left(n\omega_0 t\right) + b_n \sin\left(n\omega_0 t\right)\bigr] \\
+  &= \sum_{n=-\infty}^{\infty} c_n \mathrm{e}^{\mathrm{i}n\omega_0 t},
+\end{aligned}
 $$ {#eq-ca-fourier-series}
 
 其中三角傅里叶系数与复傅里叶系数分别由内积投影给出：
 
 $$
-a_n = \frac{2}{T}\int_{-T/2}^{T/2} f\left(t\right)\cos\left(n\omega_0 t\right)\dif t, \quad b_n = \frac{2}{T}\int_{-T/2}^{T/2} f\left(t\right)\sin\left(n\omega_0 t\right)\dif t, \quad c_n = \frac{1}{T}\int_{-T/2}^{T/2} f\left(t\right)\mathrm{e}^{-\mathrm{i}n\omega_0 t}\dif t.
+\begin{aligned}
+a_n &= \frac{2}{T}\int_{-T/2}^{T/2} f\left(t\right)\cos\left(n\omega_0 t\right)\dif t, \\
+b_n &= \frac{2}{T}\int_{-T/2}^{T/2} f\left(t\right)\sin\left(n\omega_0 t\right)\dif t, \\
+c_n &= \frac{1}{T}\int_{-T/2}^{T/2} f\left(t\right)\mathrm{e}^{-\mathrm{i}n\omega_0 t}\dif t.
+\end{aligned}
 $$ {#eq-ca-fourier-coeffs}
 
 对于实值函数，有共轭对称性 $c_{-n} = \overline{c_n}$ 且对 $n > 0$ 有 $c_n = \left(a_n - \mathrm{i}b_n\right) / 2$；常数项 $a_0 / 2 = c_0$ 表示直流分量（周期平均值）。上述系数公式之所以成立，源于复指数函数族在 $L^2\left(-T/2, T/2\right)$ 上的标准正交性：
@@ -38,7 +45,10 @@ $$ {numbered=false}
 在狄利克雷条件下，傅里叶级数在 $f$ 的连续点处逐点收敛于 $f\left(t\right)$，而在跳跃间断点处收敛于左右极限的算术平均值 $\frac{1}{2}\bigl[f\left(t^-\right) + f\left(t^+\right)\bigr]$。对于平方可积函数 $f \in L^2\left(-T/2, T/2\right)$，傅里叶级数均方收敛于 $f$，并满足帕塞瓦尔恒等式（@ref(thm-calc-parseval)）：
 
 $$
-\frac{1}{T}\int_{-T/2}^{T/2} \left\lvert f\left(t\right) \right\rvert^2 \dif t = \sum_{n=-\infty}^{\infty} \left\lvert c_n \right\rvert^2 = \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^{\infty} \left(a_n^2 + b_n^2\right),
+\begin{aligned}
+\frac{1}{T}\int_{-T/2}^{T/2} \left\lvert f\left(t\right) \right\rvert^2 \dif t &= \sum_{n=-\infty}^{\infty} \left\lvert c_n \right\rvert^2 \\
+  &= \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^{\infty} \left(a_n^2 + b_n^2\right),
+\end{aligned}
 $$ {#eq-ca-parseval-series}
 
 表明信号在时域的平均功率等于各次谐波频率分量功率之和。
@@ -59,7 +69,10 @@ $$ {numbered=false}
 在角频率约定下，函数 $f \colon \RR \to \CC$ 的傅里叶变换（Fourier Transform）与逆变换（Inverse Fourier Transform）分别定义为
 
 $$
-F\left(\omega\right) = \mathcal{F}\left\{f\right\}\left(\omega\right) \coloneqq \int_{-\infty}^{\infty} f\left(t\right)\mathrm{e}^{-\mathrm{i}\omega t} \dif t, \qquad f\left(t\right) = \mathcal{F}^{-1}\left\{F\right\}\left(t\right) \coloneqq \frac{1}{2\pi}\int_{-\infty}^{\infty} F\left(\omega\right)\mathrm{e}^{\mathrm{i}\omega t} \dif\omega,
+\begin{aligned}
+F\left(\omega\right) &= \mathcal{F}\left\{f\right\}\left(\omega\right) \coloneqq \int_{-\infty}^{\infty} f\left(t\right)\mathrm{e}^{-\mathrm{i}\omega t} \dif t, \\
+f\left(t\right) &= \mathcal{F}^{-1}\left\{F\right\}\left(t\right) \coloneqq \frac{1}{2\pi}\int_{-\infty}^{\infty} F\left(\omega\right)\mathrm{e}^{\mathrm{i}\omega t} \dif\omega,
+\end{aligned}
 $$ {#eq-ca-fourier-transform}
 
   在适当的函数空间或广义函数意义下成立（常简记为 $f\left(t\right) \longleftrightarrow F\left(\omega\right)$ 或 $\widehat{f}\left(\omega\right)$）。
@@ -68,7 +81,10 @@ $$ {#eq-ca-fourier-transform}
 当 $f \in L^1\left(\RR\right)$（即 $\displaystyle \int_{-\infty}^{\infty} \left\lvert f\left(t\right) \right\rvert \dif t < \infty$）时，傅里叶变换 $F\left(\omega\right)$ 处处存在、连续且有界，并满足黎曼–勒贝格引理（Riemann–Lebesgue Lemma）：$\displaystyle \lim_{\left\lvert \omega \right\rvert \to \infty} F\left(\omega\right) = 0$。进一步，傅里叶变换可连续延拓到平方可积空间 $L^2\left(\RR\right)$，成为经 $\left(2\pi\right)^{-1/2}$ 归一化后的酉算子，满足普朗歇雷尔定理（Plancherel's Theorem）：
 
 $$
-\int_{-\infty}^{\infty} \left\lvert f\left(t\right) \right\rvert^2 \dif t = \frac{1}{2\pi}\int_{-\infty}^{\infty} \left\lvert F\left(\omega\right) \right\rvert^2 \dif\omega, \qquad \int_{-\infty}^{\infty} f\left(t\right)\overline{g\left(t\right)} \dif t = \frac{1}{2\pi}\int_{-\infty}^{\infty} F\left(\omega\right)\overline{G\left(\omega\right)} \dif\omega.
+\begin{aligned}
+\int_{-\infty}^{\infty} \left\lvert f\left(t\right) \right\rvert^2 \dif t &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \left\lvert F\left(\omega\right) \right\rvert^2 \dif\omega, \\
+\int_{-\infty}^{\infty} f\left(t\right)\overline{g\left(t\right)} \dif t &= \frac{1}{2\pi}\int_{-\infty}^{\infty} F\left(\omega\right)\overline{G\left(\omega\right)} \dif\omega.
+\end{aligned}
 $$ {#eq-ca-plancherel}
 
 @ref(tab-ca-ft-props) 与@ref(tab-ca-ft-pairs) 汇总了傅里叶变换的核心运算性质与常用变换对（其中 $\operatorname{sinc}\left(x\right) \coloneqq \frac{\sin x}{x}$，$H\left(t\right)$ 为亥维赛单位阶跃函数，$\delta\left(t\right)$ 为狄拉克 $\delta$ 广义函数）。
@@ -131,7 +147,10 @@ $$ {#eq-ca-convolution}
 与卷积密切相关的是度量信号相似度的互相关（Cross-correlation）$\displaystyle R_{xy}\left(\tau\right) \coloneqq \int_{-\infty}^{\infty} \overline{x\left(t\right)} y\left(t + \tau\right) \dif t$（满足 $\mathcal{F}\left\{R_{xy}\right\}\left(\omega\right) = \overline{X\left(\omega\right)} Y\left(\omega\right)$）与自相关（Autocorrelation）$R_{xx}\left(\tau\right)$。对于宽平稳随机过程 $\left\{X_t\right\}$，其自相关函数为 $R_X\left(\tau\right) \coloneqq \EE\bigl[\overline{X_t} X_{t+\tau}\bigr]$，而维纳–辛钦定理（Wiener–Khinchin Theorem）指出，功率谱密度（Power Spectral Density）$S_X\left(\omega\right)$ 与自相关函数构成傅里叶变换对：
 
 $$
-S_X\left(\omega\right) = \int_{-\infty}^{\infty} R_X\left(\tau\right)\mathrm{e}^{-\mathrm{i}\omega\tau} \dif\tau, \qquad R_X\left(\tau\right) = \frac{1}{2\pi}\int_{-\infty}^{\infty} S_X\left(\omega\right)\mathrm{e}^{\mathrm{i}\omega\tau} \dif\omega.
+\begin{aligned}
+S_X\left(\omega\right) &= \int_{-\infty}^{\infty} R_X\left(\tau\right)\mathrm{e}^{-\mathrm{i}\omega\tau} \dif\tau, \\
+R_X\left(\tau\right) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} S_X\left(\omega\right)\mathrm{e}^{\mathrm{i}\omega\tau} \dif\omega.
+\end{aligned}
 $$ {#eq-ca-wiener-khinchin}
 
 为了严格处理点源、冲激信号以及常数或纯正弦波的傅里叶变换，需要引入施瓦茨空间（Schwartz Space）$\mathcal{S}\left(\RR\right)$——由无穷次可微且自身及各阶导数均快于任意多项式倒数衰减的速降函数构成——及其连续线性泛函对偶空间，即缓增广义函数空间（Tempered Distributions）$\mathcal{S}'\left(\RR\right)$[@stein-shakarchi-fourier]。其中最基本的两个广义函数是：
@@ -228,7 +247,10 @@ $$ {#eq-ca-dtft}
 对长度为 $N$ 的有限序列 $x\left[0\right], \dots, x\left[N - 1\right]$，离散傅里叶变换（DFT）及其逆变换（IDFT）定义为
 
 $$
-X\left[k\right] = \sum_{n=0}^{N-1} x\left[n\right]\mathrm{e}^{-2\pi\mathrm{i}kn / N}, \qquad x\left[n\right] = \frac{1}{N}\sum_{k=0}^{N-1} X\left[k\right]\mathrm{e}^{2\pi\mathrm{i}kn / N} \qquad \left(k, n = 0, \dots, N - 1\right).
+\begin{aligned}
+X\left[k\right] &= \sum_{n=0}^{N-1} x\left[n\right]\mathrm{e}^{-2\pi\mathrm{i}kn / N}, \\
+x\left[n\right] &= \frac{1}{N}\sum_{k=0}^{N-1} X\left[k\right]\mathrm{e}^{2\pi\mathrm{i}kn / N} \qquad \left(k, n = 0, \dots, N - 1\right).
+\end{aligned}
 $$ {#eq-ca-dft}
 
 记 DFT 矩阵元素为 $W_{kn} = \mathrm{e}^{-2\pi\mathrm{i}kn / N}$，由 $N$ 次单位根正交性有 $\mathbf{W}^* \mathbf{W} = N\mathbf{I}$，从而归一化矩阵 $N^{-1/2}\mathbf{W}$ 是酉矩阵，直接给出离散帕塞瓦尔恒等式 $\displaystyle \sum_{n=0}^{N-1} \left\lvert x\left[n\right] \right\rvert^2 = \frac{1}{N}\sum_{k=0}^{N-1} \left\lvert X\left[k\right] \right\rvert^2$。DFT 将频域逐点乘积对应于时域的 $N$ 点循环卷积；若需用 DFT 实现长度分别为 $L_1, L_2$ 的两序列的线性卷积，必须至少零填充至长度 $N \geq L_1 + L_2 - 1$。直接按@ref(eq-ca-dft)计算 DFT 的复杂度为 $O\left(N^2\right)$，而库利–图基（Cooley–Tukey）基 $2$ 快速傅里叶变换（FFT）利用单位根对称性与周期性将 $N$ 点 DFT 递归拆分为偶下标与奇下标两个 $N / 2$ 点 DFT（满足 $T\left(N\right) = 2T\left(N / 2\right) + O\left(N\right)$），将计算复杂度骤降至 $O\left(N \log N\right)$。

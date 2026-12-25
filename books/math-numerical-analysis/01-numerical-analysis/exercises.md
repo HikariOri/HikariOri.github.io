@@ -924,8 +924,10 @@ $$ {numbered=false}
 引入中间节点 $v_1 = xy = 2$，$v_2 = \mathrm{e}^{v_1} = \mathrm{e}^2$，$v_3 = \ln\left(1 + v_2\right)$，$v_4 = x^2 + y = 3$，$v_5 = \sin v_4$，$f = v_3 + v_5$。正反向 AD 均精确给出
 
 $$
-\frac{\partial f}{\partial x}\left(1, 2\right) = \frac{2\mathrm{e}^2}{1 + \mathrm{e}^2} + 2\cos 3 \approx -0.218391, \qquad
-  \frac{\partial f}{\partial y}\left(1, 2\right) = \frac{\mathrm{e}^2}{1 + \mathrm{e}^2} + \cos 3 \approx -0.109196.
+\begin{aligned}
+\frac{\partial f}{\partial x}\left(1, 2\right) &= \frac{2\mathrm{e}^2}{1 + \mathrm{e}^2} + 2\cos 3 \approx -0.218391, \\
+\frac{\partial f}{\partial y}\left(1, 2\right) &= \frac{\mathrm{e}^2}{1 + \mathrm{e}^2} + \cos 3 \approx -0.109196.
+\end{aligned}
 $$ {numbered=false}
 :::
 

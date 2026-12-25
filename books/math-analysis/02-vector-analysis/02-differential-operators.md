@@ -143,8 +143,11 @@ $$ {numbered=false}
 1. 标量拉普拉斯算子定义为梯度的散度，在笛卡尔坐标下为
 
 $$
-\Delta f \coloneqq \nabla \cdot \left(\nabla f\right) = \nabla^2 f
-        = \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}}.
+\begin{aligned}
+\Delta f &\coloneqq \nabla \cdot \left(\nabla f\right) \\
+  &= \nabla^2 f \\
+  &= \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}}.
+\end{aligned}
 $$ {#eq-va-scalar-lap}
 
 2. 矢量拉普拉斯算子在坐标无关意义下由二重旋度恒等式定义为
@@ -426,10 +429,11 @@ $$ {numbered=false}
 类似地，利用@ref(lem-va-eps-delta) 亦可瞬间验证@ref(prop-va-first-order-id) 的全部一阶恒等式，例如叉积的散度@ref(eq-va-div-cross)：
 
 $$
-\partial_i\left(\varepsilon_{ijk} A_j B_k\right)
-  = \varepsilon_{ijk}\left(\partial_i A_j\right)B_k + \varepsilon_{ijk} A_j\left(\partial_i B_k\right)
-  = B_k\left(\varepsilon_{kij}\partial_i A_j\right) - A_j\left(\varepsilon_{jik}\partial_i B_k\right)
-  = \mathbf{B} \cdot \left(\nabla \times \mathbf{A}\right) - \mathbf{A} \cdot \left(\nabla \times \mathbf{B}\right).
+\begin{aligned}
+\partial_i\left(\varepsilon_{ijk} A_j B_k\right) &= \varepsilon_{ijk}\left(\partial_i A_j\right)B_k + \varepsilon_{ijk} A_j\left(\partial_i B_k\right) \\
+  &= B_k\left(\varepsilon_{kij}\partial_i A_j\right) - A_j\left(\varepsilon_{jik}\partial_i B_k\right) \\
+  &= \mathbf{B} \cdot \left(\nabla \times \mathbf{A}\right) - \mathbf{A} \cdot \left(\nabla \times \mathbf{B}\right).
+\end{aligned}
 $$ {numbered=false}
 
 掌握指标记号后，处理连续介质力学、张量分析与规范场论中的高阶微积分将如履平地。

@@ -98,9 +98,10 @@ $$ {#eq-de-liouville-formula}
 进一步考虑非齐次线性系统 $\dot{\mathbf{x}} = \mathbf{A}\left(t\right)\mathbf{x} + \mathbf{b}\left(t\right)$，初值 $\mathbf{x}\left(t_0\right) = \mathbf{x}_0$。令 $\mathbf{x}\left(t\right) = \boldsymbol{\Phi}\left(t, t_0\right)\mathbf{c}\left(t\right)$，代入系统得 $\boldsymbol{\Phi}\left(t, t_0\right)\mathbf{c}'\left(t\right) = \mathbf{b}\left(t\right)$，即 $\mathbf{c}'\left(t\right) = \boldsymbol{\Phi}\left(t_0, t\right)\mathbf{b}\left(t\right)$。两端积分并回代即得矩阵常数变易公式（在常系数情形 $\boldsymbol{\Phi}\left(t, s\right) = \mathrm{e}^{\mathbf{A}\left(t - s\right)}$ 下亦是杜哈梅尔原理的有限维原型）：
 
 $$
-\mathbf{x}\left(t\right) = \boldsymbol{\Phi}\left(t, t_0\right)\mathbf{x}_0 + \int_{t_0}^t \boldsymbol{\Phi}\left(t, s\right)\mathbf{b}\left(s\right)\dif s
-    \;\xrightarrow{\text{常系数}}\;
-    \mathrm{e}^{\mathbf{A}\left(t - t_0\right)}\mathbf{x}_0 + \int_{t_0}^t \mathrm{e}^{\mathbf{A}\left(t - s\right)}\mathbf{b}\left(s\right)\dif s.
+\begin{aligned}
+\mathbf{x}\left(t\right) &= \boldsymbol{\Phi}\left(t, t_0\right)\mathbf{x}_0 + \int_{t_0}^t \boldsymbol{\Phi}\left(t, s\right)\mathbf{b}\left(s\right)\dif s \; \\
+  &\xrightarrow{\text{常系数}} \; \mathrm{e}^{\mathbf{A}\left(t - t_0\right)}\mathbf{x}_0 + \int_{t_0}^t \mathrm{e}^{\mathbf{A}\left(t - s\right)}\mathbf{b}\left(s\right)\dif s.
+\end{aligned}
 $$ {#eq-de-duhamel-ode}
 
 ### 现代控制论中的状态空间模型

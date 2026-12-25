@@ -129,8 +129,10 @@ $$ {#eq-na-trapezoid}
 3. 复合辛普森法（Composite Simpson's Rule）：单区间用三点二次插值给出 $\frac{b-a}{6}\bigl[f\left(a\right) + 4 f\bigl(\frac{a+b}{2}\bigr) + f\left(b\right)\bigr]$，因对称性代数精度意外升至 $3$；当 $n$ 为偶数时，复合形式与四阶全局误差为
 
 $$
-S_n = \frac{h}{3}\left(f_0 + 4 f_1 + 2 f_2 + 4 f_3 + \cdots + 4 f_{n-1} + f_n\right), \qquad
-      I - S_n = -\frac{b - a}{180} h^4 f^{\left(4\right)}\left(\xi\right) = O\left(h^4\right).
+\begin{aligned}
+S_n &= \frac{h}{3}\left(f_0 + 4 f_1 + 2 f_2 + 4 f_3 + \cdots + 4 f_{n-1} + f_n\right), \\
+I - S_n &= -\frac{b - a}{180} h^4 f^{\left(4\right)}\left(\xi\right) = O\left(h^4\right).
+\end{aligned}
 $$ {#eq-na-simpson}
 
 上述公式（连同四点 Simpson $3/8$ 公式与五点 Boole 公式）均属于等距节点插值型求积——牛顿–柯特斯（Newton–Cotes）公式族。与高次等距插值遭遇龙格现象同源，当阶数 $n \geq 8$ 时闭型牛顿–柯特斯公式开始出现负权重，导致 $\displaystyle \sum \left\lvert w_i \right\rvert$ 急剧膨胀、舍入误差剧烈放大。因此实际计算中绝不使用单区间高阶牛顿–柯特斯公式，而是采用低阶复合公式、龙贝格外推或高斯求积。
@@ -153,8 +155,10 @@ $$ {#eq-na-simpson}
 例如在标准区间 $\left[-1, 1\right]$ 上（一般有限区间 $\left[a, b\right]$ 可经仿射变换 $x = \frac{b-a}{2}t + \frac{a+b}{2}$ 归约），二点与三点 Gauss–Legendre 求积公式分别为
 
 $$
-\int_{-1}^{1} f\left(x\right)\dif x \approx f\left(-\frac{1}{\sqrt{3}}\right) + f\left(\frac{1}{\sqrt{3}}\right), \qquad
-  \int_{-1}^{1} f\left(x\right)\dif x \approx \frac{5}{9}f\left(-\sqrt{\frac{3}{5}}\right) + \frac{8}{9}f\left(0\right) + \frac{5}{9}f\left(\sqrt{\frac{3}{5}}\right),
+\begin{aligned}
+\int_{-1}^{1} f\left(x\right)\dif x &\approx f\left(-\frac{1}{\sqrt{3}}\right) + f\left(\frac{1}{\sqrt{3}}\right), \\
+\int_{-1}^{1} f\left(x\right)\dif x &\approx \frac{5}{9}f\left(-\sqrt{\frac{3}{5}}\right) + \frac{8}{9}f\left(0\right) + \frac{5}{9}f\left(\sqrt{\frac{3}{5}}\right),
+\end{aligned}
 $$ {numbered=false}
 
 仅用 $2$ 个与 $3$ 个节点即可分别精确积分三次与五次多项式。对应@ref(tab-na-orth-poly)中的各类权函数，即可衍生 Gauss–Legendre、Gauss–Hermite（$\displaystyle \int_{\RR} \mathrm{e}^{-x^2} f\left(x\right)\dif x$，在正态期望与贝叶斯推断中极为常用）、Gauss–Laguerre（$\displaystyle \int_0^{\infty} \mathrm{e}^{-x} f\left(x\right)\dif x$）、Gauss–Chebyshev 与 Gauss–Jacobi 求积族；计算节点与权重则可通过 Golub–Welsch 算法转化为对称三对角 Jacobi 矩阵的特征值问题高效求解。

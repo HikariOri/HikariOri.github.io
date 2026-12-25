@@ -135,8 +135,10 @@ $$ {#eq-crypto-fermat}
 令 $\ZZ_n^* = \left\{r \in \left\{1, \dots, n\right\} \mid \gcd\left(r, n\right) = 1\right\} = \left\{r_1, \dots, r_{\varphi\left(n\right)}\right\}$。由于 $\gcd\left(a, n\right) = 1$，映射 $r_i \mapsto ar_i \bmod n$ 为 $\ZZ_n^*$ 上的双射，故全体元素的乘积在模 $n$ 下不变：
 
 $$
-\prod_{i=1}^{\varphi\left(n\right)} \left(ar_i\right) \equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}
-    \implies a^{\varphi\left(n\right)} \prod_{i=1}^{\varphi\left(n\right)} r_i \equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}.
+\begin{aligned}
+\prod_{i=1}^{\varphi\left(n\right)} \left(ar_i\right) &\equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n} \\
+  \implies a^{\varphi\left(n\right)} \prod_{i=1}^{\varphi\left(n\right)} r_i &\equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}.
+\end{aligned}
 $$ {numbered=false}
 
   因 $\displaystyle \gcd\bigl(\prod_{i} r_i, n\bigr) = 1$，两边消去该乘积即得@ref(eq-crypto-euler)。取 $n = p$ 即得@ref(eq-crypto-fermat)。

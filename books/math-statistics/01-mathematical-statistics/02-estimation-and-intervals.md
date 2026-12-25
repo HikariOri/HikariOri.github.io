@@ -153,7 +153,10 @@ $$ {#eq-stat-factorization}
   必要性：设 $T\left(\mathbf{X}\right)$ 是充分统计量。对任意 $\mathbf{x}$，记 $t = T\left(\mathbf{x}\right)$，并令 $g\left(t; \theta\right) = \PP_\theta\left(T\left(\mathbf{X}\right) = t\right)$。由于事件 $\left\{\mathbf{X} = \mathbf{x}\right\} \subseteq \left\{T\left(\mathbf{X}\right) = t\right\}$，由条件概率定义得
 
 $$
-f\left(\mathbf{x}; \theta\right) = \PP_\theta\left(\mathbf{X} = \mathbf{x},\, T\left(\mathbf{X}\right) = t\right) = \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right)\, \PP_\theta\left(T\left(\mathbf{X}\right) = t\right).
+\begin{aligned}
+f\left(\mathbf{x}; \theta\right) &= \PP_\theta\left(\mathbf{X} = \mathbf{x},\, T\left(\mathbf{X}\right) = t\right) \\
+  &= \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right)\, \PP_\theta\left(T\left(\mathbf{X}\right) = t\right).
+\end{aligned}
 $$ {numbered=false}
 
   由充分性定义，条件概率 $h\left(\mathbf{x}\right) \coloneqq \PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = T\left(\mathbf{x}\right)\right)$ 与 $\theta$ 无关，于是 $f\left(\mathbf{x}; \theta\right) = g\left(T\left(\mathbf{x}\right); \theta\right) h\left(\mathbf{x}\right)$。
@@ -161,13 +164,20 @@ $$ {numbered=false}
   充分性：假设@ref(eq-stat-factorization)成立。对任意使 $\PP_\theta\left(T\left(\mathbf{X}\right) = t\right) > 0$ 的取值 $t$，将 $f\left(\mathbf{x}'; \theta\right)$ 在水平集 $A_t = \left\{\mathbf{x}' \mid T\left(\mathbf{x}'\right) = t\right\}$ 上求和，得
 
 $$
-\PP_\theta\left(T\left(\mathbf{X}\right) = t\right) = \sum_{\mathbf{x}' \in A_t} g\left(t; \theta\right) h\left(\mathbf{x}'\right) = g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right).
+\begin{aligned}
+\PP_\theta\left(T\left(\mathbf{X}\right) = t\right) &= \sum_{\mathbf{x}' \in A_t} g\left(t; \theta\right) h\left(\mathbf{x}'\right) \\
+  &= g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right).
+\end{aligned}
 $$ {numbered=false}
 
   从而对任意 $\mathbf{x} \in A_t$，有
 
 $$
-\PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right) = \frac{f\left(\mathbf{x}; \theta\right)}{\PP_\theta\left(T\left(\mathbf{X}\right) = t\right)} = \frac{g\left(t; \theta\right) h\left(\mathbf{x}\right)}{g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)} = \frac{h\left(\mathbf{x}\right)}{\sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)},
+\begin{aligned}
+\PP_\theta\left(\mathbf{X} = \mathbf{x} \mid T\left(\mathbf{X}\right) = t\right) &= \frac{f\left(\mathbf{x}; \theta\right)}{\PP_\theta\left(T\left(\mathbf{X}\right) = t\right)} \\
+  &= \frac{g\left(t; \theta\right) h\left(\mathbf{x}\right)}{g\left(t; \theta\right) \sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)} \\
+  &= \frac{h\left(\mathbf{x}\right)}{\sum_{\mathbf{x}' \in A_t} h\left(\mathbf{x}'\right)},
+\end{aligned}
 $$ {numbered=false}
 
   当 $\mathbf{x} \notin A_t$ 时条件概率恒为 $0$。无论何种情形，条件分布均不依赖于 $\theta$，故 $T\left(\mathbf{X}\right)$ 是充分统计量。
@@ -199,7 +209,10 @@ $$ {numbered=false}
   即 $\varphi\left(T\right)$ 保持无偏性。最后应用全方差公式（条件方差分解）：
 
 $$
-\operatorname{Var}_\theta\left(W\right) = \operatorname{Var}_\theta\left(\mathbb{E}\left[W \mid T\right]\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right] = \operatorname{Var}_\theta\left(\varphi\left(T\right)\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right].
+\begin{aligned}
+\operatorname{Var}_\theta\left(W\right) &= \operatorname{Var}_\theta\left(\mathbb{E}\left[W \mid T\right]\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right] \\
+  &= \operatorname{Var}_\theta\left(\varphi\left(T\right)\right) + \EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right].
+\end{aligned}
 $$ {numbered=false}
 
   由于条件方差几乎必然非负，故 $\EE_\theta\left[\operatorname{Var}\left(W \mid T\right)\right] \geq 0$，立得@ref(eq-stat-rao-blackwell)；等号成立当且仅当 $\operatorname{Var}\left(W \mid T\right) = 0$ 几乎必然成立，即 $W = \mathbb{E}\left[W \mid T\right] = \varphi\left(T\right)$ 几乎必然成立。
@@ -234,7 +247,10 @@ $$ {#eq-stat-score}
 对归一化恒等式 $\displaystyle \int f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = 1$ 两端关于 $\theta$ 求导并交换积分与求导次序，得
 
 $$
-0 = \int \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} = \int \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = \EE_\theta\left[U\left(\theta\right)\right],
+\begin{aligned}
+0 = \int \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} &= \int \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} \\
+  &= \EE_\theta\left[U\left(\theta\right)\right],
+\end{aligned}
 $$ {numbered=false}
 
 即得分函数的期望恒为零。再对上式关于 $\theta$ 求导一次：
@@ -246,7 +262,11 @@ $$ {numbered=false}
 由此导出 Fisher 信息（Fisher Information）的两种等价刻画：
 
 $$
-I\left(\theta\right) = \operatorname{Var}_\theta\left(U\left(\theta\right)\right) = \EE_\theta\left[\left(\frac{\partial \ell\left(\theta\right)}{\partial \theta}\right)^2\right] = -\EE_\theta\left[\frac{\partial^{2} \ell\left(\theta\right)}{\partial \theta^{2}}\right].
+\begin{aligned}
+I\left(\theta\right) &= \operatorname{Var}_\theta\left(U\left(\theta\right)\right) \\
+  &= \EE_\theta\left[\left(\frac{\partial \ell\left(\theta\right)}{\partial \theta}\right)^2\right] \\
+  &= -\EE_\theta\left[\frac{\partial^{2} \ell\left(\theta\right)}{\partial \theta^{2}}\right].
+\end{aligned}
 $$ {#eq-stat-fisher-info}
 
 几何上，$I\left(\theta\right)$ 度量对数似然曲线在真值附近的平均曲率（尖锐程度）：曲率越大，似然峰值越尖锐，样本所携带的参数信息越多。对独立同分布样本，对数似然为各样本对数密度之和，由独立得分函数的方差可加性立得 $I\left(\theta\right) = n I_1\left(\theta\right)$，其中 $I_1\left(\theta\right)$ 为单个观测的 Fisher 信息。
@@ -269,13 +289,21 @@ $$ {#eq-stat-crlb}
 对无偏性等式 $\displaystyle \tau\left(\theta\right) = \int W\left(\mathbf{x}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x}$ 两端关于 $\theta$ 求导，利用求导与积分可交换性得
 
 $$
-\tau'\left(\theta\right) = \int W\left(\mathbf{x}\right) \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} = \int W\left(\mathbf{x}\right) \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = \EE_\theta\left[W U\left(\theta\right)\right].
+\begin{aligned}
+\tau'\left(\theta\right) &= \int W\left(\mathbf{x}\right) \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} \\
+  &= \int W\left(\mathbf{x}\right) \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} \\
+  &= \EE_\theta\left[W U\left(\theta\right)\right].
+\end{aligned}
 $$ {numbered=false}
 
   因 $\EE_\theta\left[U\left(\theta\right)\right] = 0$，故 $\operatorname{Cov}\left(W, U\left(\theta\right)\right) = \EE_\theta\left[W U\left(\theta\right)\right] - \EE_\theta\left[W\right]\EE_\theta\left[U\left(\theta\right)\right] = \tau'\left(\theta\right)$。对随机变量 $W$ 与 $U\left(\theta\right)$ 应用柯西–施瓦茨不等式：
 
 $$
-\left[\tau'\left(\theta\right)\right]^2 = \left[\operatorname{Cov}\left(W, U\left(\theta\right)\right)\right]^2 \leq \operatorname{Var}_\theta\left(W\right)\,\operatorname{Var}_\theta\left(U\left(\theta\right)\right) = \operatorname{Var}_\theta\left(W\right)\, I\left(\theta\right).
+\begin{aligned}
+\left[\tau'\left(\theta\right)\right]^2 &= \left[\operatorname{Cov}\left(W, U\left(\theta\right)\right)\right]^2 \\
+  &\leq \operatorname{Var}_\theta\left(W\right)\,\operatorname{Var}_\theta\left(U\left(\theta\right)\right) \\
+  &= \operatorname{Var}_\theta\left(W\right)\, I\left(\theta\right).
+\end{aligned}
 $$ {numbered=false}
 
   两边除以正数 $I\left(\theta\right)$ 即得@ref(eq-stat-crlb-general)。令 $\tau\left(\theta\right) = \theta$（$\tau'\left(\theta\right) = 1$）并代入独立同分布情形 $I\left(\theta\right) = n I_1\left(\theta\right)$，即证@ref(eq-stat-crlb)。
@@ -317,13 +345,19 @@ $$ {numbered=false}
   观察分母：由于 $\hat{\theta}_n \xrightarrow{\PP} \theta_0$，夹逼于二者之间的 $\tilde{\theta}_n \xrightarrow{\PP} \theta_0$。结合弱大数定律（@ref(math-probability::thm-prob-lln)）与二阶导数的局部一致连续性，有
 
 $$
--\frac{1}{n}\ell''\left(\tilde{\theta}_n\right) \xrightarrow{\PP} -\EE_{\theta_0}\left[\frac{\partial^{2} \ln f\left(X_1; \theta_0\right)}{\partial \theta^{2}}\right] = I_1\left(\theta_0\right).
+\begin{aligned}
+-\frac{1}{n}\ell''\left(\tilde{\theta}_n\right) &\xrightarrow{\PP} -\EE_{\theta_0}\left[\frac{\partial^{2} \ln f\left(X_1; \theta_0\right)}{\partial \theta^{2}}\right] \\
+  &= I_1\left(\theta_0\right).
+\end{aligned}
 $$ {numbered=false}
 
   最后对分子与分母应用 Slutsky 定理，即得
 
 $$
-\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) \xrightarrow{d} \frac{\mathcal{N}\left(0, I_1\left(\theta_0\right)\right)}{I_1\left(\theta_0\right)} \sim \mathcal{N}\left(0,\, \frac{1}{I_1\left(\theta_0\right)}\right).
+\begin{aligned}
+\sqrt{n}\left(\hat{\theta}_n - \theta_0\right) &\xrightarrow{d} \frac{\mathcal{N}\left(0, I_1\left(\theta_0\right)\right)}{I_1\left(\theta_0\right)} \\
+  &\sim \mathcal{N}\left(0,\, \frac{1}{I_1\left(\theta_0\right)}\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 

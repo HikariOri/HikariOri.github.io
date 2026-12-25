@@ -50,7 +50,12 @@ title: "无穷级数、泰勒展开与积分变换"
 由 $\displaystyle \sum_{n=1}^\infty M_n$ 收敛及实数柯西准则，对任意 $\varepsilon > 0$，存在 $N \in \NN^+$ 使得当 $m > n > N$ 时有 $\displaystyle \sum_{k=n+1}^m M_k < \varepsilon$。于是对一切 $x \in E$ 与任意 $m > n > N$，部分和 $\displaystyle S_n\left(x\right) = \sum_{k=1}^n u_k\left(x\right)$ 满足
 
 $$
-\left\lvert S_m\left(x\right) - S_n\left(x\right) \right\rvert = \left\lvert \sum_{k=n+1}^m u_k\left(x\right) \right\rvert \leq \sum_{k=n+1}^m \left\lvert u_k\left(x\right) \right\rvert \leq \sum_{k=n+1}^m M_k < \varepsilon.
+\begin{aligned}
+\left\lvert S_m\left(x\right) - S_n\left(x\right) \right\rvert &= \left\lvert \sum_{k=n+1}^m u_k\left(x\right) \right\rvert \\
+  &\leq \sum_{k=n+1}^m \left\lvert u_k\left(x\right) \right\rvert \\
+  &\leq \sum_{k=n+1}^m M_k \\
+  &< \varepsilon.
+\end{aligned}
 $$ {numbered=false}
 
   首先对每个固定 $x \in E$，$\left\{S_n\left(x\right)\right\}$ 为柯西列，故逐点收敛于某极限函数 $S\left(x\right)$（且由比较判别法绝对收敛）。在上述不等式中固定 $n > N$ 并令 $m \to \infty$，得对一切 $x \in E$ 与 $n > N$ 均有 $\left\lvert S\left(x\right) - S_n\left(x\right) \right\rvert \leq \varepsilon$，从而证明一致收敛性。
@@ -118,7 +123,10 @@ $$ {numbered=false}
   直接验证得 $\varphi\left(x\right) = 0$ 且由 $M$ 的选取有 $\varphi\left(a\right) = 0$。对 $\varphi\left(t\right)$ 逐项求导，利用乘积法则展开后相邻项形成裂项相消：
 
 $$
-\varphi'\left(t\right) = -\frac{f^{(n+1)}\left(t\right)}{n!}\left(x - t\right)^n + \left(n + 1\right) M \left(x - t\right)^n = \left(\left(n + 1\right) M - \frac{f^{(n+1)}\left(t\right)}{n!}\right)\left(x - t\right)^n.
+\begin{aligned}
+\varphi'\left(t\right) &= -\frac{f^{(n+1)}\left(t\right)}{n!}\left(x - t\right)^n + \left(n + 1\right) M \left(x - t\right)^n \\
+  &= \left(\left(n + 1\right) M - \frac{f^{(n+1)}\left(t\right)}{n!}\right)\left(x - t\right)^n.
+\end{aligned}
 $$ {numbered=false}
 
   对 $\varphi$ 在 $a$ 与 $x$ 构成的闭区间上应用罗尔@ref(thm-calc-rolle)，存在严格介于 $a$ 与 $x$ 之间的 $\xi$ 使 $\varphi'\left(\xi\right) = 0$。因 $x - \xi \neq 0$，立即解得 $M = \frac{f^{(n+1)}\left(\xi\right)}{\left(n + 1\right)!}$，即证@ref(eq-calc-lagrange-rem)。
@@ -126,8 +134,10 @@ $$ {numbered=false}
   再证积分余项 @ref(eq-calc-integral-rem)。对 $n$ 施数学归纳法：当 $n = 0$ 时，由牛顿–莱布尼茨公@ref(eq-calc-ftc)有 $\displaystyle f\left(x\right) - f\left(a\right) = \int_a^x f'\left(t\right)\dif t$，成立。假设对 $n - 1$ 成立，对余项 $\displaystyle R_{n-1}\left(x\right) = \frac{1}{\left(n - 1\right)!}\int_a^x \left(x - t\right)^{n-1} f^{(n)}\left(t\right)\dif t$ 施用分部积分 @ref(eq-calc-ibp)（取 $u = f^{(n)}\left(t\right)$，$\mathrm{d}v = \frac{\left(x - t\right)^{n-1}}{\left(n - 1\right)!}\dif t$，对应 $v = -\frac{\left(x - t\right)^n}{n!}$），得
 
 $$
-R_{n-1}\left(x\right) = \left[-\frac{\left(x - t\right)^n}{n!} f^{(n)}\left(t\right)\right]_{t=a}^{t=x} + \frac{1}{n!}\int_a^x \left(x - t\right)^n f^{(n+1)}\left(t\right)\dif t
-    = \frac{f^{(n)}\left(a\right)}{n!}\left(x - a\right)^n + R_n\left(x\right),
+\begin{aligned}
+R_{n-1}\left(x\right) &= \left[-\frac{\left(x - t\right)^n}{n!} f^{(n)}\left(t\right)\right]_{t=a}^{t=x} + \frac{1}{n!}\int_a^x \left(x - t\right)^n f^{(n+1)}\left(t\right)\dif t \\
+  &= \frac{f^{(n)}\left(a\right)}{n!}\left(x - a\right)^n + R_n\left(x\right),
+\end{aligned}
 $$ {numbered=false}
 
   移项即完成归纳。
@@ -172,15 +182,20 @@ $$ {#eq-calc-taylor-multi}
 设 $f$ 是以 $2\pi$ 为周期的绝对可积函数，其傅里叶级数定义为
 
 $$
-f\left(x\right) \sim \frac{a_0}{2} + \sum_{n=1}^\infty \left(a_n \cos\left(nx\right) + b_n \sin\left(nx\right)\right) = \sum_{k=-\infty}^{\infty} \hat{f}_k \mathrm{e}^{\mathrm{i} k x},
+\begin{aligned}
+f\left(x\right) &\sim \frac{a_0}{2} + \sum_{n=1}^\infty \left(a_n \cos\left(nx\right) + b_n \sin\left(nx\right)\right) \\
+  &= \sum_{k=-\infty}^{\infty} \hat{f}_k \mathrm{e}^{\mathrm{i} k x},
+\end{aligned}
 $$ {#eq-calc-fourier-series}
 
   其中实系数与复系数分别由正交投影积分给出：
 
 $$
-a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f\left(x\right)\cos\left(nx\right)\dif x, \quad
-    b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f\left(x\right)\sin\left(nx\right)\dif x, \quad
-    \hat{f}_k = \frac{1}{2\pi}\int_{-\pi}^{\pi} f\left(x\right) \mathrm{e}^{-\mathrm{i} k x}\dif x.
+\begin{aligned}
+a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f\left(x\right)\cos\left(nx\right)\dif x, \\
+b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f\left(x\right)\sin\left(nx\right)\dif x, \\
+\hat{f}_k &= \frac{1}{2\pi}\int_{-\pi}^{\pi} f\left(x\right) \mathrm{e}^{-\mathrm{i} k x}\dif x.
+\end{aligned}
 $$ {#eq-calc-fourier-coeff}
 :::
 
@@ -190,8 +205,10 @@ $$ {#eq-calc-fourier-coeff}
 设 $f$ 在 $\left[-\pi, \pi\right]$ 上平方可积（即 $\displaystyle \int_{-\pi}^{\pi} \left\lvert f\left(x\right) \right\rvert^2 \dif x < \infty$），其傅里叶系数由@ref(eq-calc-fourier-coeff)给出，则时域（空域）总能量等于各频率分量平方和：
 
 $$
-\frac{1}{2\pi}\int_{-\pi}^{\pi} \left\lvert f\left(x\right) \right\rvert^2 \dif x = \sum_{k=-\infty}^{\infty} \left\lvert \hat{f}_k \right\rvert^2
-    = \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^\infty \left(a_n^2 + b_n^2\right).
+\begin{aligned}
+\frac{1}{2\pi}\int_{-\pi}^{\pi} \left\lvert f\left(x\right) \right\rvert^2 \dif x &= \sum_{k=-\infty}^{\infty} \left\lvert \hat{f}_k \right\rvert^2 \\
+  &= \frac{a_0^2}{4} + \frac{1}{2}\sum_{n=1}^\infty \left(a_n^2 + b_n^2\right).
+\end{aligned}
 $$ {#eq-calc-parseval}
 :::
 
@@ -199,8 +216,10 @@ $$ {#eq-calc-parseval}
 记第 $N$ 阶傅里叶部分和 $\displaystyle S_N\left(x\right) = \sum_{k=-N}^N \hat{f}_k \mathrm{e}^{\mathrm{i} k x}$。由 $\left\{\mathrm{e}^{\mathrm{i} k x}\right\}$ 的标准正交性与 $\hat{f}_k = \left\langle f, \mathrm{e}^{\mathrm{i} k x} \right\rangle_{L^2}$，直接展开余项的 $L^2$ 范数平方得
 
 $$
-0 \leq \left\lVert f - S_N \right\rVert_{L^2}^2 = \left\lVert f \right\rVert_{L^2}^2 - 2\operatorname{Re}\left\langle f, S_N \right\rangle_{L^2} + \left\lVert S_N \right\rVert_{L^2}^2
-    = \left\lVert f \right\rVert_{L^2}^2 - \sum_{k=-N}^N \left\lvert \hat{f}_k \right\rvert^2.
+\begin{aligned}
+0 \leq \left\lVert f - S_N \right\rVert_{L^2}^2 &= \left\lVert f \right\rVert_{L^2}^2 - 2\operatorname{Re}\left\langle f, S_N \right\rangle_{L^2} + \left\lVert S_N \right\rVert_{L^2}^2 \\
+  &= \left\lVert f \right\rVert_{L^2}^2 - \sum_{k=-N}^N \left\lvert \hat{f}_k \right\rvert^2.
+\end{aligned}
 $$ {numbered=false}
 
   该式首先表明对一切 $N$ 均成立贝塞尔不等式（Bessel's Inequality）$\displaystyle \sum_{k=-N}^N \left\lvert \hat{f}_k \right\rvert^2 \leq \left\lVert f \right\rVert_{L^2}^2$，且在所有阶数不超过 $N$ 的三角多项式中，$S_N$ 是 $f$ 的最佳均方逼近。进一步地，由费耶尔定理（Fejér's Theorem）可知三角多项式在连续周期函数空间中按一致范数稠密，进而在 $L^2\left(\left[-\pi, \pi\right]\right)$ 中按 $L^2$ 范数稠密：对任意 $\varepsilon > 0$，存在阶数为 $M$ 的三角多项式 $P_M$ 使 $\left\lVert f - P_M \right\rVert_{L^2} < \varepsilon$。由最佳逼近性质，对一切 $N \geq M$ 有 $\left\lVert f - S_N \right\rVert_{L^2} \leq \left\lVert f - P_M \right\rVert_{L^2} < \varepsilon$，故 $\displaystyle \lim_{N \to \infty}\left\lVert f - S_N \right\rVert_{L^2}^2 = 0$，移项即得帕塞瓦尔恒等@ref(eq-calc-parseval)。实系数形式由 $\hat{f}_0 = a_0 / 2$ 与 $\left\lvert \hat{f}_n \right\rvert^2 + \left\lvert \hat{f}_{-n} \right\rvert^2 = \left(a_n^2 + b_n^2\right) / 2$ 换算即得。
@@ -258,9 +277,11 @@ $$ {#eq-calc-conv-theorem}
 首先由托内利定理估算绝对积分：
 
 $$
-\int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty} \left\lvert f\left(\tau\right) g\left(t - \tau\right) \right\rvert\dif t\dif\tau
-    = \int_{-\infty}^{+\infty}\left\lvert f\left(\tau\right) \right\rvert\left(\int_{-\infty}^{+\infty}\left\lvert g\left(u\right) \right\rvert\dif u\right)\dif\tau
-    = \left\lVert f \right\rVert_{L^1}\left\lVert g \right\rVert_{L^1} < \infty,
+\begin{aligned}
+\int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty} \left\lvert f\left(\tau\right) g\left(t - \tau\right) \right\rvert\dif t\dif\tau &= \int_{-\infty}^{+\infty}\left\lvert f\left(\tau\right) \right\rvert\left(\int_{-\infty}^{+\infty}\left\lvert g\left(u\right) \right\rvert\dif u\right)\dif\tau \\
+  &= \left\lVert f \right\rVert_{L^1}\left\lVert g \right\rVert_{L^1} \\
+  &< \infty,
+\end{aligned}
 $$ {numbered=false}
 
   故 $f * g \in L^1\left(\RR\right)$ 且满足富比尼@ref(thm-calc-fubini) 交换积分次序的条件。展开定义@ref(eq-calc-fourier)并令 $u = t - \tau$：

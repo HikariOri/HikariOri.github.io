@@ -96,7 +96,11 @@ $$ {numbered=false}
   最后，对任意可列事件序列 $\left\{A_n\right\}_{n=1}^\infty$，构造两两互斥化序列 $D_1 = A_1$，$\displaystyle D_n = A_n \setminus \bigcup_{k=1}^{n-1} A_k$（$n \geq 2$）。显然 $\displaystyle \bigcup_{n=1}^\infty D_n = \bigcup_{n=1}^\infty A_n$ 且 $D_n \subseteq A_n$，由可列可加性与单调性即得可列次可加性（Boole 不等式）：
 
 $$
-\mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) \leq \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
+\begin{aligned}
+\mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) &= \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) \\
+  &= \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) \\
+  &\leq \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -122,13 +126,23 @@ $$ {#eq-prob-cont-down}
 先证下连续性。令 $D_1 = A_1$，并对 $n \geq 2$ 令 $D_n = A_n \setminus A_{n-1}$。由于 $\left\{A_n\right\}$ 单调递增，集族 $\left\{D_n\right\}_{n=1}^\infty$ 两两互斥，且对任意 $N \geq 1$ 有 $\displaystyle A_N = \bigcup_{n=1}^N D_n$，同时 $\displaystyle \bigcup_{n=1}^\infty A_n = \bigcup_{n=1}^\infty D_n$。依次应用可列可加性与有限可加性，得
 
 $$
-\mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) = \lim_{N \to \infty} \sum_{n=1}^N \mathbb{P}\left(D_n\right) = \lim_{N \to \infty} \mathbb{P}\left(\bigcup_{n=1}^N D_n\right) = \lim_{N \to \infty} \mathbb{P}\left(A_N\right).
+\begin{aligned}
+\mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) &= \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) \\
+  &= \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) \\
+  &= \lim_{N \to \infty} \sum_{n=1}^N \mathbb{P}\left(D_n\right) \\
+  &= \lim_{N \to \infty} \mathbb{P}\left(\bigcup_{n=1}^N D_n\right) \\
+  &= \lim_{N \to \infty} \mathbb{P}\left(A_N\right).
+\end{aligned}
 $$ {numbered=false}
 
   再证上连续性。若 $A_1 \supseteq A_2 \supseteq \cdots$，则补集序列满足 $A_1^c \subseteq A_2^c \subseteq \cdots$，且由德摩根定律有 $\displaystyle \bigcup_{n=1}^\infty A_n^c = \left(\bigcap_{n=1}^\infty A_n\right)^c$。对递增序列 $\left\{A_n^c\right\}$ 应用@ref(eq-prob-cont-up)并利用补事件公式，得
 
 $$
-1 - \mathbb{P}\left(\bigcap_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty A_n^c\right) = \lim_{n \to \infty} \mathbb{P}\left(A_n^c\right) = 1 - \lim_{n \to \infty} \mathbb{P}\left(A_n\right),
+\begin{aligned}
+1 - \mathbb{P}\left(\bigcap_{n=1}^\infty A_n\right) &= \mathbb{P}\left(\bigcup_{n=1}^\infty A_n^c\right) \\
+  &= \lim_{n \to \infty} \mathbb{P}\left(A_n^c\right) \\
+  &= 1 - \lim_{n \to \infty} \mathbb{P}\left(A_n\right),
+\end{aligned}
 $$ {numbered=false}
 
   两端消去 $1$ 即证@ref(eq-prob-cont-down)。

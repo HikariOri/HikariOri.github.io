@@ -732,8 +732,10 @@ $\hat{\sigma}^2 = 5.1/3 = 1.7$，$\operatorname{SE}\left(\hat{\beta}_1\right) = 
 设标准化设计矩阵满足 $\mathbf{X}^{\mathsf{T}}\mathbf{X} = \mathbf{I}_3$ 且 $\mathbf{X}^{\mathsf{T}}\mathbf{y} = \left(4, -2, 0.5\right)^{\mathsf{T}}$。考虑
 
 $$
-J_{\mathrm{Ridge}}\left(\boldsymbol{\beta}\right) = \frac{1}{2}\left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \frac{\lambda}{2}\left\lVert \boldsymbol{\beta} \right\rVert_2^2, \qquad
-    J_{\mathrm{Lasso}}\left(\boldsymbol{\beta}\right) = \frac{1}{2}\left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \lambda\left\lVert \boldsymbol{\beta} \right\rVert_1.
+\begin{aligned}
+J_{\mathrm{Ridge}}\left(\boldsymbol{\beta}\right) &= \frac{1}{2}\left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \frac{\lambda}{2}\left\lVert \boldsymbol{\beta} \right\rVert_2^2, \\
+J_{\mathrm{Lasso}}\left(\boldsymbol{\beta}\right) &= \frac{1}{2}\left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \lambda\left\lVert \boldsymbol{\beta} \right\rVert_1.
+\end{aligned}
 $$ {numbered=false}
 
   取 $\lambda = 1$：

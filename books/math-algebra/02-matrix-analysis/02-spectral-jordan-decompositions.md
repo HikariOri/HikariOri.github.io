@@ -126,9 +126,11 @@ $$ {#eq-ma-gershgorin}
 设 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$（$\mathbf{x} \neq \mathbf{0}$），选取模长最大的分量下标 $p$，使 $\left\lvert x_p \right\rvert = \max_{1 \leq j \leq n}\left\lvert x_j \right\rvert > 0$。考察 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$ 的第 $p$ 行分量方程 $\displaystyle \left(\lambda - a_{pp}\right)x_p = \sum_{j \neq p} a_{pj} x_j$，两端取模并应用三角不等式得
 
 $$
-\left\lvert \lambda - a_{pp} \right\rvert\left\lvert x_p \right\rvert
-    \leq \sum_{j \neq p} \left\lvert a_{pj} \right\rvert\left\lvert x_j \right\rvert
-    \leq \left\lvert x_p \right\rvert\sum_{j \neq p} \left\lvert a_{pj} \right\rvert = R_p \left\lvert x_p \right\rvert.
+\begin{aligned}
+\left\lvert \lambda - a_{pp} \right\rvert\left\lvert x_p \right\rvert &\leq \sum_{j \neq p} \left\lvert a_{pj} \right\rvert\left\lvert x_j \right\rvert \\
+  &\leq \left\lvert x_p \right\rvert\sum_{j \neq p} \left\lvert a_{pj} \right\rvert \\
+  &= R_p \left\lvert x_p \right\rvert.
+\end{aligned}
 $$ {numbered=false}
 
   约去 $\left\lvert x_p \right\rvert > 0$ 即得 $\lambda \in D_p$。至于孤立连通分支中的特征值计数，令 $\mathbf{A}\left(t\right) = \diag\left(\mathbf{A}\right) + t\left(\mathbf{A} - \diag\left(\mathbf{A}\right)\right)$（$t \in \left[0, 1\right]$），随 $t$ 从 $0$ 连续增至 $1$，特征值作为多项式根连续移动且始终处于半径收缩为 $t R_i$ 的盖尔圆盘内，故无法跨越不交区域的间隙，从而各连通分支内特征值总数保持与 $t = 0$ 时的对角元个数相同。
@@ -292,7 +294,11 @@ $$ {numbered=false}
 因 $\mathbf{A}^{\mathrm{H}}\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特半正定矩阵，存在标准正交特征基 $\mathbf{v}_1, \dots, \mathbf{v}_n$ 对应降序特征值 $\sigma_1^2 \geq \dots \geq \sigma_r^2 > 0 = \sigma_{r+1}^2 = \dots = \sigma_n^2$。对 $1 \leq i \leq r$ 定义 $\mathbf{u}_i \coloneqq \sigma_i^{-1}\mathbf{A}\mathbf{v}_i$，则
 
 $$
-\mathbf{u}_i^{\mathrm{H}}\mathbf{u}_j = \frac{1}{\sigma_i\sigma_j}\mathbf{v}_i^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{A}\mathbf{v}_j = \frac{\sigma_j^2}{\sigma_i\sigma_j}\delta_{ij} = \delta_{ij}.
+\begin{aligned}
+\mathbf{u}_i^{\mathrm{H}}\mathbf{u}_j &= \frac{1}{\sigma_i\sigma_j}\mathbf{v}_i^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{A}\mathbf{v}_j \\
+  &= \frac{\sigma_j^2}{\sigma_i\sigma_j}\delta_{ij} \\
+  &= \delta_{ij}.
+\end{aligned}
 $$ {numbered=false}
 
   将 $\left\{\mathbf{u}_1, \dots, \mathbf{u}_r\right\}$ 扩充为 $\CC^m$ 的标准正交基，排成酉矩阵 $\mathbf{U}$，并将 $\mathbf{v}_1, \dots, \mathbf{v}_n$ 排成酉矩阵 $\mathbf{V}$。对 $j > r$，由 $\left\lVert \mathbf{A}\mathbf{v}_j \right\rVert_2^2 = \mathbf{v}_j^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{A}\mathbf{v}_j = 0$ 知 $\mathbf{A}\mathbf{v}_j = \mathbf{0}$。由此 $\mathbf{U}^{\mathrm{H}}\mathbf{A}\mathbf{V} = \boldsymbol{\Sigma}$，即证 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$。
@@ -320,11 +326,13 @@ $$ {#eq-ma-eym-frob}
   对任意满足 $\rank\left(\mathbf{B}\right) \leq k$ 的矩阵 $\mathbf{B}$，由秩–零度定理知 $\dim\ker\left(\mathbf{B}\right) \geq n - k$。考察 $\left(k + 1\right)$ 维子空间 $W \coloneqq \Span\left\{\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\right\}$，由维数公式 $\dim\left(\ker\left(\mathbf{B}\right) \cap W\right) \geq 1$，故存在单位向量 $\displaystyle \mathbf{x} = \sum_{i=1}^{k+1} c_i\mathbf{v}_i \in \ker\left(\mathbf{B}\right) \cap W$。于是
 
 $$
-\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2^2
-    \geq \left\lVert \left(\mathbf{A} - \mathbf{B}\right)\mathbf{x} \right\rVert_2^2
-    = \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2
-    = \sum_{i=1}^{k+1} \sigma_i^2 \left\lvert c_i \right\rvert^2
-    \geq \sigma_{k+1}^2 \sum_{i=1}^{k+1}\left\lvert c_i \right\rvert^2 = \sigma_{k+1}^2,
+\begin{aligned}
+\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2^2 &\geq \left\lVert \left(\mathbf{A} - \mathbf{B}\right)\mathbf{x} \right\rVert_2^2 \\
+  &= \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2 \\
+  &= \sum_{i=1}^{k+1} \sigma_i^2 \left\lvert c_i \right\rvert^2 \\
+  &\geq \sigma_{k+1}^2 \sum_{i=1}^{k+1}\left\lvert c_i \right\rvert^2 \\
+  &= \sigma_{k+1}^2,
+\end{aligned}
 $$ {numbered=false}
 
   从而证得谱范数版本 @ref(eq-ma-eym-2)。对于 Frobenius 范数版本 @ref(eq-ma-eym-frob)，结合奇异值 Weyl 扰动不等式（@ref(prop-ma-sv-pert)）可得对任意 $1 \leq j \leq r - k$ 均有 $\sigma_j\left(\mathbf{A} - \mathbf{B}\right) \geq \sigma_{j+k}\left(\mathbf{A}\right) - \sigma_{k+1}\left(\mathbf{B}\right) = \sigma_{j+k}\left(\mathbf{A}\right)$（因 $\rank\left(\mathbf{B}\right) \leq k$ 故 $\sigma_{k+1}\left(\mathbf{B}\right) = 0$），平方求和立得 $\displaystyle \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 \geq \sum_{i=k+1}^{r} \sigma_i^2$。

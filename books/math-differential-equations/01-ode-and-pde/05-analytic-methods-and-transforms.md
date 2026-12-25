@@ -104,7 +104,10 @@ $$ {numbered=false}
   由此化为空间 Sturm–Liouville 边值问题 $X'' + \lambda X = 0,\; X\left(0\right) = X\left(L\right) = 0$ 与时间一阶方程 $T' + \alpha\lambda T = 0$；第三步，求得空间特征值与特征函数 $\lambda_n = \left(n\pi / L\right)^2$、$X_n\left(x\right) = \sin\left(n\pi x / L\right)$（$n = 1, 2, \dots$）；第四步，解出时间衰减因子 $T_n\left(t\right) = \mathrm{e}^{-\alpha\left(n\pi / L\right)^2 t}$；第五步，按线性叠加原理构造级数形式解；第六步，令 $t = 0$ 利用傅里叶正弦级数正交性定出展开系数：
 
 $$
-u\left(x, t\right) = \sum_{n=1}^{\infty} b_n \sin\!\left(\frac{n\pi x}{L}\right) \mathrm{e}^{-\alpha\left(n\pi / L\right)^2 t}, \qquad b_n = \frac{2}{L}\int_0^L f\left(x\right)\sin\!\left(\frac{n\pi x}{L}\right)\dif x.
+\begin{aligned}
+u\left(x, t\right) &= \sum_{n=1}^{\infty} b_n \sin\!\left(\frac{n\pi x}{L}\right) \mathrm{e}^{-\alpha\left(n\pi / L\right)^2 t}, \\
+b_n &= \frac{2}{L}\int_0^L f\left(x\right)\sin\!\left(\frac{n\pi x}{L}\right)\dif x.
+\end{aligned}
 $$ {#eq-de-heat-fourier-sol}
 :::
 

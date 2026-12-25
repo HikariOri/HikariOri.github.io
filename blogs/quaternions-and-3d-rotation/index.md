@@ -903,7 +903,11 @@ $$
 假设有两个表示旋转的四元数 $q_1$、$q_2$，先对 $v$ 进行 $q_1$ 变换，再对 $v$ 进行 $q_2$ 变换，其结果为：
 
 $$
-v'' = q_2\left(q_1vq_1^{\star}\right)q_2^{\star} = \left(q_2q_1\right)v\left(q_1^{\star}q_2^{\star}\right) = \left(q_2q_1\right)v\left(q_2q_1\right)^{\star}
+\begin{aligned}
+v'' &= q_2\left(q_1vq_1^{\star}\right)q_2^{\star} \\
+  &= \left(q_2q_1\right)v\left(q_1^{\star}q_2^{\star}\right) \\
+  &= \left(q_2q_1\right)v\left(q_2q_1\right)^{\star}
+\end{aligned}
 $$
 
 也就是说，两次旋转可以先计算两个四元数的乘积，然后再对 $v$ 进行变换。需要注意的是，由于四元数乘法不可交换，旋转的顺序很重要。

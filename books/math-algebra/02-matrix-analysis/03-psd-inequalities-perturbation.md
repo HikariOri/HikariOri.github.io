@@ -260,9 +260,10 @@ $$ {#eq-ma-golden-thompson}
 设 $\mathbf{A}$ 非奇异且存在相容次乘性范数满足 $\left\lVert \mathbf{A}^{-1}\mathbf{E} \right\rVert < 1$。将 $\left(\mathbf{A} + \mathbf{E}\right)^{-1} = \left(\mathbf{I} + \mathbf{A}^{-1}\mathbf{E}\right)^{-1}\mathbf{A}^{-1}$ 按 Neumann 级数（@ref(thm-ma-neumann-gelfand)）展开，即得
 
 $$
-\left(\mathbf{A} + \mathbf{E}\right)^{-1}
-  = \sum_{k=0}^{\infty} \left(-1\right)^k \left(\mathbf{A}^{-1}\mathbf{E}\right)^k \mathbf{A}^{-1}
-  = \mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1} + O\left(\left\lVert \mathbf{E} \right\rVert^2\right),
+\begin{aligned}
+\left(\mathbf{A} + \mathbf{E}\right)^{-1} &= \sum_{k=0}^{\infty} \left(-1\right)^k \left(\mathbf{A}^{-1}\mathbf{E}\right)^k \mathbf{A}^{-1} \\
+  &= \mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1} + O\left(\left\lVert \mathbf{E} \right\rVert^2\right),
+\end{aligned}
 $$ {numbered=false}
 
 其一阶项与@ref(ch-ma-functions-calculus)逆矩阵的微分公式完全吻合。对于同时受到系数扰动 $\Delta\mathbf{A}$ 与右端扰动 $\Delta\mathbf{b}$ 的线性方程组 $\left(\mathbf{A} + \Delta\mathbf{A}\right)\left(\mathbf{x} + \Delta\mathbf{x}\right) = \mathbf{b} + \Delta\mathbf{b}$，将误差方程整理为 $\left(\mathbf{I} + \mathbf{A}^{-1}\Delta\mathbf{A}\right)\Delta\mathbf{x} = \mathbf{A}^{-1}\left(\Delta\mathbf{b} - \Delta\mathbf{A}\mathbf{x}\right)$；只要满足 $\kappa\left(\mathbf{A}\right)\frac{\left\lVert \Delta\mathbf{A} \right\rVert}{\left\lVert \mathbf{A} \right\rVert} < 1$，对任意相容诱导范数即得经典相对误差界：
@@ -293,8 +294,9 @@ $$ {#eq-ma-bauer-fike}
 若 $\mu \in \sigma\left(\mathbf{A}\right)$，不等式平凡。设 $\mu \notin \sigma\left(\mathbf{A}\right)$，则 $\boldsymbol{\Lambda} - \mu\mathbf{I}$ 可逆。因 $\mathbf{A} + \mathbf{E} - \mu\mathbf{I} = \mathbf{V}\left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)\left(\mathbf{I} + \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V}\right)\mathbf{V}^{-1}$ 奇异，必有矩阵 $\mathbf{I} + \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V}$ 奇异。由 Neumann 级数定理的逆否命题，必有
 
 $$
-1 \leq \left\lVert \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V} \right\rVert_p
-    \leq \left\lVert \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1} \right\rVert_p \left\lVert \mathbf{V}^{-1} \right\rVert_p \left\lVert \mathbf{E} \right\rVert_p \left\lVert \mathbf{V} \right\rVert_p.
+\begin{aligned}
+1 \leq \left\lVert \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V} \right\rVert_p &\leq \left\lVert \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1} \right\rVert_p \left\lVert \mathbf{V}^{-1} \right\rVert_p \left\lVert \mathbf{E} \right\rVert_p \left\lVert \mathbf{V} \right\rVert_p.
+\end{aligned}
 $$ {numbered=false}
 
   注意到对角矩阵的诱导 $p$-范数等于主对角元绝对值的最大值，即 $\left\lVert \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1} \right\rVert_p = \max_i \left\lvert \mu - \lambda_i \right\rvert^{-1} = \left(\min_i\left\lvert \mu - \lambda_i \right\rvert\right)^{-1}$，移项即证@ref(eq-ma-bauer-fike)。
@@ -335,9 +337,10 @@ $$ {#eq-ma-hoffman-wielandt}
 当矩阵高度非正规甚至亏损（不可对角化）时，传统谱 $\sigma\left(\mathbf{A}\right)$ 不足以反映其真实数值稳定性。为此引入 $\varepsilon$-伪谱（$\varepsilon$-Pseudospectrum）[@trefethen-bau]：对任意 $\varepsilon > 0$，定义
 
 $$
-\sigma_{\varepsilon}\left(\mathbf{A}\right)
-  \coloneqq \sigma\left(\mathbf{A}\right) \cup \left\{z \in \CC \mid \left\lVert \left(z\mathbf{I} - \mathbf{A}\right)^{-1} \right\rVert_2 > \frac{1}{\varepsilon}\right\}
-  = \bigcup_{\left\lVert \mathbf{E} \right\rVert_2 < \varepsilon} \sigma\left(\mathbf{A} + \mathbf{E}\right).
+\begin{aligned}
+\sigma_{\varepsilon}\left(\mathbf{A}\right) &\coloneqq \sigma\left(\mathbf{A}\right) \cup \left\{z \in \CC \mid \left\lVert \left(z\mathbf{I} - \mathbf{A}\right)^{-1} \right\rVert_2 > \frac{1}{\varepsilon}\right\} \\
+  &= \bigcup_{\left\lVert \mathbf{E} \right\rVert_2 < \varepsilon} \sigma\left(\mathbf{A} + \mathbf{E}\right).
+\end{aligned}
 $$ {#eq-ma-pseudospectrum}
 
 伪谱直观描绘了在谱范数小于 $\varepsilon$ 的一切复扰动下特征值可能扩散到的复平面区域。对于正规矩阵，$\sigma_{\varepsilon}\left(\mathbf{A}\right)$ 仅仅是各特征值周围半径为 $\varepsilon$ 的开圆盘之并；而对于亏损矩阵，伪谱扩张会远大于 $\varepsilon$。例如对二阶幂零若尔当块 $\mathbf{A} = \left[\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right]$ 施加扰动 $\mathbf{E} = \left[\begin{smallmatrix} 0 & 0 \\ \varepsilon & 0 \end{smallmatrix}\right]$，原特征值全为 $0$，扰动后特征值却跃变为 $\lambda_{\pm} = \pm\sqrt{\varepsilon}$；对于 $n$ 阶幂零若尔当块，量级为 $\varepsilon$ 的微扰甚至引发 $\varepsilon^{1/n}$ 量级的谱分裂。

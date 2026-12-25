@@ -137,7 +137,11 @@ $$ {numbered=false}
   因 $f_n\left(x\right) \uparrow f\left(x\right) \geq \phi\left(x\right)$ 且 $c < 1$，无论 $f\left(x\right) = 0$ 还是 $f\left(x\right) > 0$，必存在足够大的 $n$ 使 $f_n\left(x\right) \geq c\phi\left(x\right)$，因此 $E_n \uparrow X$。由单调性与简单函数积分定义，对每个 $n$ 有
 
 $$
-\int_X f_n \dif\mu \geq \int_{E_n} f_n \dif\mu \geq c \int_{E_n} \phi \dif\mu = c \sum_{i=1}^{m} a_i \mu\left(A_i \cap E_n\right).
+\begin{aligned}
+\int_X f_n \dif\mu &\geq \int_{E_n} f_n \dif\mu \\
+  &\geq c \int_{E_n} \phi \dif\mu \\
+  &= c \sum_{i=1}^{m} a_i \mu\left(A_i \cap E_n\right).
+\end{aligned}
 $$ {numbered=false}
 
   因 $A_i \cap E_n \uparrow A_i$，由测度的从下连续性（@ref(thm-mt-measure-continuity)）令 $n \to \infty$ 得
@@ -167,7 +171,11 @@ $$ {#eq-mt-fatou}
 对每个 $n \geq 1$，定义 $g_n\left(x\right) \coloneqq \inf_{k \geq n} f_k\left(x\right)$。则 $\left\{g_n\right\}$ 是非负可测函数列，单调递增且逐点收敛于 $\displaystyle \liminf_{n \to \infty} f_n$。对每个 $k \geq n$ 均有 $g_n \leq f_k$，故 $\displaystyle \int_X g_n \dif\mu \leq \inf_{k \geq n} \int_X f_k \dif\mu$。两边令 $n \to \infty$ 并对左侧应用单调收敛@ref(thm-mt-mct)，即得
 
 $$
-\int_X \liminf_{n \to \infty} f_n \dif\mu = \lim_{n \to \infty} \int_X g_n \dif\mu \leq \lim_{n \to \infty} \inf_{k \geq n} \int_X f_k \dif\mu = \liminf_{n \to \infty} \int_X f_n \dif\mu.
+\begin{aligned}
+\int_X \liminf_{n \to \infty} f_n \dif\mu &= \lim_{n \to \infty} \int_X g_n \dif\mu \\
+  &\leq \lim_{n \to \infty} \inf_{k \geq n} \int_X f_k \dif\mu \\
+  &= \liminf_{n \to \infty} \int_X f_n \dif\mu.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -196,7 +204,11 @@ $$ {#eq-mt-dct}
 由 $\left\lvert f_n \right\rvert \leq g$ $\mu$-a.e. 与 $f_n \to f$ $\mu$-a.e. 立得 $\left\lvert f \right\rvert \leq g$ $\mu$-a.e.，故 $f \in L^1\left(\mu\right)$ 且 $\left\lvert f_n - f \right\rvert \leq 2g$ $\mu$-a.e.。令 $h_n \coloneqq 2g - \left\lvert f_n - f \right\rvert$，则 $h_n \geq 0$ $\mu$-a.e. 且 $h_n \to 2g$ $\mu$-a.e.。对非负函数列 $\left\{h_n\right\}$ 应用法图@ref(thm-mt-fatou)：
 
 $$
-\int_X 2g \dif\mu = \int_X \liminf_{n \to \infty} h_n \dif\mu \leq \liminf_{n \to \infty} \int_X \left(2g - \left\lvert f_n - f \right\rvert\right) \dif\mu = \int_X 2g \dif\mu - \limsup_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu.
+\begin{aligned}
+\int_X 2g \dif\mu &= \int_X \liminf_{n \to \infty} h_n \dif\mu \\
+  &\leq \liminf_{n \to \infty} \int_X \left(2g - \left\lvert f_n - f \right\rvert\right) \dif\mu \\
+  &= \int_X 2g \dif\mu - \limsup_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu.
+\end{aligned}
 $$ {numbered=false}
 
   由于 $\displaystyle \int_X 2g \dif\mu < \infty$，两边消去 $\displaystyle \int_X 2g \dif\mu$ 得 $\displaystyle \limsup_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu \leq 0$，从而 $\displaystyle \lim_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu = 0$。最后由积分三角不等式 $\displaystyle \left\lvert \int_X f_n \dif\mu - \int_X f \dif\mu \right\rvert \leq \int_X \left\lvert f_n - f \right\rvert \dif\mu \to 0$ 即得极限与积分交换。
@@ -230,7 +242,12 @@ $$ {#eq-mt-integral-ac}
 运用截断技巧，令 $g_M \coloneqq \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert > M\right\}}$（$M \in \NN^+$）。因 $0 \leq g_M \leq \left\lvert f \right\rvert \in L^1\left(\mu\right)$ 且 $\left\lvert f \right\rvert < \infty$ $\mu$-a.e.，故 $g_M \to 0$ $\mu$-a.e.。由控制收敛@ref(thm-mt-dct) 得 $\displaystyle \lim_{M \to \infty} \int_X g_M \dif\mu = 0$，于是存在 $M_0 > 0$ 使得 $\displaystyle \int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu < \varepsilon / 2$。取 $\delta \coloneqq \varepsilon / \left(2 M_0\right)$，则对任意满足 $\mu\left(A\right) < \delta$ 的可测集 $A$，均有
 
 $$
-\int_A \left\lvert f \right\rvert \dif\mu = \int_{A \cap \left\{\left\lvert f \right\rvert \leq M_0\right\}} \left\lvert f \right\rvert \dif\mu + \int_{A \cap \left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu \leq M_0 \mu\left(A\right) + \int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\begin{aligned}
+\int_A \left\lvert f \right\rvert \dif\mu &= \int_{A \cap \left\{\left\lvert f \right\rvert \leq M_0\right\}} \left\lvert f \right\rvert \dif\mu + \int_{A \cap \left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu \\
+  &\leq M_0 \mu\left(A\right) + \int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu \\
+  &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \\
+  &= \varepsilon.
+\end{aligned}
 $$ {numbered=false}
 :::
 

@@ -62,7 +62,12 @@ $$ {#eq-prob-io-event}
 先证第一引理。令尾事件 $\displaystyle B_n = \bigcup_{k=n}^\infty A_k$，则 $B_1 \supseteq B_2 \supseteq \cdots$ 且 $\displaystyle \bigcap_{n=1}^\infty B_n = \left\{A_n \text{ i.o.}\right\}$。由概率测度的上连续性（@ref(thm-prob-continuity)）与可列次可加性（@ref(prop-prob-basic-rules)），得
 
 $$
-0 \leq \mathbb{P}\left(A_n \text{ i.o.}\right) = \lim_{n \to \infty} \mathbb{P}\left(B_n\right) = \lim_{n \to \infty} \mathbb{P}\left(\bigcup_{k=n}^\infty A_k\right) \leq \lim_{n \to \infty} \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) = 0,
+\begin{aligned}
+0 \leq \mathbb{P}\left(A_n \text{ i.o.}\right) &= \lim_{n \to \infty} \mathbb{P}\left(B_n\right) \\
+  &= \lim_{n \to \infty} \mathbb{P}\left(\bigcup_{k=n}^\infty A_k\right) \\
+  &\leq \lim_{n \to \infty} \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) \\
+  &= 0,
+\end{aligned}
 $$ {numbered=false}
 
   最后一步用到了收敛正项级数的余项趋于零，故 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$。
@@ -70,7 +75,11 @@ $$ {numbered=false}
   再证第二引理。取补事件并用德摩根定律，需证 $\displaystyle \mathbb{P}\left(\left\{A_n \text{ i.o.}\right\}^c\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k^c\right) = 0$。由可列次可加性，只需对每个固定的 $n \geq 1$ 证明 $\displaystyle \mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right) = 0$。对任意 $N \geq n$，由于 $\left\{A_k\right\}$ 相互独立（从而 $\left\{A_k^c\right\}$ 亦相互独立）且初等不等式 $1 - x \leq \mathrm{e}^{-x}$ 对一切 $x \in \RR$ 成立，有
 
 $$
-\mathbb{P}\left(\bigcap_{k=n}^N A_k^c\right) = \prod_{k=n}^N \left(1 - \mathbb{P}\left(A_k\right)\right) \leq \prod_{k=n}^N \exp\left(-\mathbb{P}\left(A_k\right)\right) = \exp\left(-\sum_{k=n}^N \mathbb{P}\left(A_k\right)\right).
+\begin{aligned}
+\mathbb{P}\left(\bigcap_{k=n}^N A_k^c\right) &= \prod_{k=n}^N \left(1 - \mathbb{P}\left(A_k\right)\right) \\
+  &\leq \prod_{k=n}^N \exp\left(-\mathbb{P}\left(A_k\right)\right) \\
+  &= \exp\left(-\sum_{k=n}^N \mathbb{P}\left(A_k\right)\right).
+\end{aligned}
 $$ {numbered=false}
 
   令 $N \to \infty$，因 $\displaystyle \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) = +\infty$，右端趋于 $0$；而左端由上连续性趋于 $\displaystyle \mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right)$。因此对所有 $n \geq 1$ 均有 $\displaystyle \mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right) = 0$，从而 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
@@ -158,7 +167,13 @@ $$ {#eq-prob-gibbs}
 令集合 $S = \left\{x \mid P\left(x\right) > 0\right\}$（连续情形用密度 $p\left(x\right) > 0$ 的支撑集替代）。由 $P \ll Q$ 知在 $S$ 上 $Q\left(x\right) > 0$。注意到实函数 $\varphi\left(u\right) = -\ln u$ 在 $\left(0, +\infty\right)$ 上严格凸（二阶导数 $\varphi''\left(u\right) = u^{-2} > 0$），且有等价初等切线不等式 $-\ln u \geq 1 - u$（等号当且仅当 $u = 1$）。对随机变量 $U = Q\left(X\right) / P\left(X\right)$（$X \sim P$）应用琴生不等式（@ref(thm-prob-jensen)）：
 
 $$
-D_{\mathrm{KL}}\left(P \| Q\right) = \sum_{x \in S} P\left(x\right) \left(-\ln \frac{Q\left(x\right)}{P\left(x\right)}\right) \geq -\ln\left(\sum_{x \in S} P\left(x\right) \frac{Q\left(x\right)}{P\left(x\right)}\right) = -\ln\left(\sum_{x \in S} Q\left(x\right)\right) \geq -\ln 1 = 0,
+\begin{aligned}
+D_{\mathrm{KL}}\left(P \| Q\right) &= \sum_{x \in S} P\left(x\right) \left(-\ln \frac{Q\left(x\right)}{P\left(x\right)}\right) \\
+  &\geq -\ln\left(\sum_{x \in S} P\left(x\right) \frac{Q\left(x\right)}{P\left(x\right)}\right) \\
+  &= -\ln\left(\sum_{x \in S} Q\left(x\right)\right) \\
+  &\geq -\ln 1 \\
+  &= 0,
+\end{aligned}
 $$ {numbered=false}
 
   其中最后一步用到了 $\displaystyle \sum_{x \in S} Q\left(x\right) \leq \sum_x Q\left(x\right) = 1$。由 $-\ln u$ 的严格凸性，第一个等号成立当且仅当 $Q\left(x\right)/P\left(x\right)$ 在 $S$ 上为常数 $c$；结合第二个等号 $\displaystyle \sum_{x \in S} Q\left(x\right) = 1$ 得 $c = 1$ 且在 $S^c$ 上 $Q\left(x\right) = 0$，即 $P = Q$。连续情形将求和替换为积分，证明完全相同。

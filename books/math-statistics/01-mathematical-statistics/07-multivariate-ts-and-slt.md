@@ -207,19 +207,20 @@ $$ {numbered=false}
   对全部 $M$ 个假设应用概率并集上界：
 
 $$
-\mathbb{P}\left(\sup_{f \in \mathcal{H}} \left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \geq \varepsilon\right)
-    \leq \sum_{f \in \mathcal{H}} \mathbb{P}\left(\left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \geq \varepsilon\right)
-    \leq 2 M \mathrm{e}^{-2 n \varepsilon^2}.
+\begin{aligned}
+\mathbb{P}\left(\sup_{f \in \mathcal{H}} \left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \geq \varepsilon\right) &\leq \sum_{f \in \mathcal{H}} \mathbb{P}\left(\left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \geq \varepsilon\right) \\
+  &\leq 2 M \mathrm{e}^{-2 n \varepsilon^2}.
+\end{aligned}
 $$ {numbered=false}
 
   令右端等于 $\delta$，解出 $\varepsilon = \sqrt{\frac{\ln\left(2M/\delta\right)}{2n}}$，即证@ref(eq-stat-finite-gen-bound)以至少 $1 - \delta$ 的概率一致成立。在该高概率事件上，由 $\widehat{R}_n\left(\hat{f}\right) \leq \widehat{R}_n\left(f^*\right)$ 立得
 
 $$
-R\left(\hat{f}\right) - R\left(f^*\right)
-    = \left[R\left(\hat{f}\right) - \widehat{R}_n\left(\hat{f}\right)\right]
-      + \left[\widehat{R}_n\left(\hat{f}\right) - \widehat{R}_n\left(f^*\right)\right]
-      + \left[\widehat{R}_n\left(f^*\right) - R\left(f^*\right)\right]
-    \leq \varepsilon + 0 + \varepsilon = 2\varepsilon.
+\begin{aligned}
+R\left(\hat{f}\right) - R\left(f^*\right) &= \left[R\left(\hat{f}\right) - \widehat{R}_n\left(\hat{f}\right)\right] + \left[\widehat{R}_n\left(\hat{f}\right) - \widehat{R}_n\left(f^*\right)\right] + \left[\widehat{R}_n\left(f^*\right) - R\left(f^*\right)\right] \\
+  &\leq \varepsilon + 0 + \varepsilon \\
+  &= 2\varepsilon.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -253,13 +254,22 @@ $$ {#eq-stat-ce-kl}
 直接展开定义即得恒等@ref(eq-stat-ce-kl)：
 
 $$
-H\left(P\right) + D_{\mathrm{KL}}\left(P \,\|\, Q\right) = -\sum_{x} p_x \ln p_x + \sum_{x} p_x \left(\ln p_x - \ln q_x\right) = -\sum_{x} p_x \ln q_x = H\left(P, Q\right).
+\begin{aligned}
+H\left(P\right) + D_{\mathrm{KL}}\left(P \,\|\, Q\right) &= -\sum_{x} p_x \ln p_x + \sum_{x} p_x \left(\ln p_x - \ln q_x\right) \\
+  &= -\sum_{x} p_x \ln q_x \\
+  &= H\left(P, Q\right).
+\end{aligned}
 $$ {numbered=false}
 
   为证非负性，利用基本初等不等式 $\ln t \leq t - 1$（$t > 0$，等号成立当且仅当 $t = 1$）。对所有 $p_x > 0$ 的点应用该不等式于 $t = q_x / p_x$：
 
 $$
--D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_{x: p_x > 0} p_x \ln\frac{q_x}{p_x} \leq \sum_{x: p_x > 0} p_x \left(\frac{q_x}{p_x} - 1\right) = \sum_{x: p_x > 0} q_x - 1 \leq 0,
+\begin{aligned}
+-D_{\mathrm{KL}}\left(P \,\|\, Q\right) &= \sum_{x: p_x > 0} p_x \ln\frac{q_x}{p_x} \\
+  &\leq \sum_{x: p_x > 0} p_x \left(\frac{q_x}{p_x} - 1\right) \\
+  &= \sum_{x: p_x > 0} q_x - 1 \\
+  &\leq 0,
+\end{aligned}
 $$ {numbered=false}
 
   故 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$；等号成立当且仅当对所有 $p_x > 0$ 有 $q_x / p_x = 1$ 且 $\displaystyle \sum_{x: p_x > 0} q_x = 1$，即 $P = Q$。

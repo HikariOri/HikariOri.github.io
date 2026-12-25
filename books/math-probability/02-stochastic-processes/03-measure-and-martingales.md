@@ -176,7 +176,11 @@ $$ {numbered=false}
 3. 提出 $\mathcal{F}_s$-可测因子 $M_s^{(3)}$：
 
 $$
-\mathbb{E}\left[M_t^{(3)} \mid \mathcal{F}_s\right] = M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)}\,\mathbb{E}\left[\mathrm{e}^{\theta \Delta W} \mid \mathcal{F}_s\right] = M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)} \mathrm{e}^{\frac{1}{2}\theta^2\left(t - s\right)} = M_s^{(3)}.
+\begin{aligned}
+\mathbb{E}\left[M_t^{(3)} \mid \mathcal{F}_s\right] &= M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)}\,\mathbb{E}\left[\mathrm{e}^{\theta \Delta W} \mid \mathcal{F}_s\right] \\
+  &= M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)} \mathrm{e}^{\frac{1}{2}\theta^2\left(t - s\right)} \\
+  &= M_s^{(3)}.
+\end{aligned}
 $$ {numbered=false}
 
   因此三者均为鞅。
@@ -360,13 +364,21 @@ $$ {numbered=false}
   因布朗增量相互独立，且 $\Delta W_i \sim \mathcal{N}\left(0, \Delta t_i\right)$，令 $Z_i = \Delta W_i / \sqrt{\Delta t_i} \iid \mathcal{N}\left(0, 1\right)$，有 $\mathbb{E}\left[\left(\Delta W_i\right)^2 - \Delta t_i\right] = 0$ 以及四阶矩 $\mathbb{E}\left[Z_i^4\right] = 3$，从而单项方差为
 
 $$
-\mathbb{E}\left[\left(\left(\Delta W_i\right)^2 - \Delta t_i\right)^2\right] = \left(\Delta t_i\right)^2\,\mathbb{E}\left[\left(Z_i^2 - 1\right)^2\right] = \left(\Delta t_i\right)^2 \left(3 - 2 + 1\right) = 2\left(\Delta t_i\right)^2.
+\begin{aligned}
+\mathbb{E}\left[\left(\left(\Delta W_i\right)^2 - \Delta t_i\right)^2\right] &= \left(\Delta t_i\right)^2\,\mathbb{E}\left[\left(Z_i^2 - 1\right)^2\right] \\
+  &= \left(\Delta t_i\right)^2 \left(3 - 2 + 1\right) \\
+  &= 2\left(\Delta t_i\right)^2.
+\end{aligned}
 $$ {numbered=false}
 
   利用独立性消去所有交叉项，得
 
 $$
-\mathbb{E}\left[\left(Q_\Pi\left(W\right) - t\right)^2\right] = \sum_{i = 0}^{n - 1} 2\left(\Delta t_i\right)^2 \leq 2\left\lvert \Pi \right\rvert \sum_{i = 0}^{n - 1} \Delta t_i = 2 t \left\lvert \Pi \right\rvert.
+\begin{aligned}
+\mathbb{E}\left[\left(Q_\Pi\left(W\right) - t\right)^2\right] &= \sum_{i = 0}^{n - 1} 2\left(\Delta t_i\right)^2 \\
+  &\leq 2\left\lvert \Pi \right\rvert \sum_{i = 0}^{n - 1} \Delta t_i \\
+  &= 2 t \left\lvert \Pi \right\rvert.
+\end{aligned}
 $$ {numbered=false}
 
   当 $\left\lvert \Pi \right\rvert \to 0$ 时右端趋于 $0$，即证 $Q_\Pi\left(W\right) \xrightarrow{L^2} t$（进而依概率收敛于 $t$）。
@@ -374,13 +386,19 @@ $$ {numbered=false}
   若划分列满足 $\displaystyle \sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty$，则由切比雪夫不等式，对任意 $\varepsilon > 0$ 有
 
 $$
-\sum_{k = 1}^\infty \mathbb{P}\left(\left\lvert Q_{\Pi_k}\left(W\right) - t \right\rvert > \varepsilon\right) \leq \frac{2t}{\varepsilon^2} \sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty.
+\begin{aligned}
+\sum_{k = 1}^\infty \mathbb{P}\left(\left\lvert Q_{\Pi_k}\left(W\right) - t \right\rvert > \varepsilon\right) &\leq \frac{2t}{\varepsilon^2} \sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert \\
+  &< +\infty.
+\end{aligned}
 $$ {numbered=false}
 
   由第一 Borel–Cantelli 引理，对任意有理数 $\varepsilon > 0$，事件 $\left\{\left\lvert Q_{\Pi_k}\left(W\right) - t \right\rvert > \varepsilon\right\}$ 几乎必然仅发生有限次，故 $Q_{\Pi_k}\left(W\right) \to t$ 几乎必然成立。最后，注意到不等式
 
 $$
-Q_{\Pi_k}\left(W\right) \leq \left(\max_{0 \leq i < n_k} \left\lvert \Delta W_i \right\rvert\right) \cdot \sum_{i = 0}^{n_k - 1} \left\lvert \Delta W_i \right\rvert \leq \left(\max_{0 \leq i < n_k} \left\lvert \Delta W_i \right\rvert\right) \cdot V_t\left(W\right).
+\begin{aligned}
+Q_{\Pi_k}\left(W\right) &\leq \left(\max_{0 \leq i < n_k} \left\lvert \Delta W_i \right\rvert\right) \cdot \sum_{i = 0}^{n_k - 1} \left\lvert \Delta W_i \right\rvert \\
+  &\leq \left(\max_{0 \leq i < n_k} \left\lvert \Delta W_i \right\rvert\right) \cdot V_t\left(W\right).
+\end{aligned}
 $$ {numbered=false}
 
   因布朗路径在闭区间 $\left[0, t\right]$ 上几乎必然一致连续，当 $\left\lvert \Pi_k \right\rvert \to 0$ 时最大增量趋于 $0$；而左端几乎必然收敛于 $t > 0$，故必有 $V_t\left(W\right) = +\infty$ 几乎必然成立。

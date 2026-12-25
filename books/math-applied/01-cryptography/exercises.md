@@ -928,7 +928,10 @@ $$ {numbered=false}
 记 $\mathrm{Game}_i$ 中敌手猜中挑战比特的概率为 $P_i$，理想随机情形概率为 $P_{\mathrm{rand}} = 1/2$。由三角不等式得
 
 $$
-\left\lvert P_0 - P_{\mathrm{rand}} \right\rvert \leq \left\lvert P_0 - P_1 \right\rvert + \left\lvert P_1 - P_2 \right\rvert + \left\lvert P_2 - P_{\mathrm{rand}} \right\rvert \leq \epsilon_{\mathrm{KEM}} + \epsilon_{\mathrm{KDF}} + \epsilon_{\mathrm{AEAD}}.
+\begin{aligned}
+\left\lvert P_0 - P_{\mathrm{rand}} \right\rvert &\leq \left\lvert P_0 - P_1 \right\rvert + \left\lvert P_1 - P_2 \right\rvert + \left\lvert P_2 - P_{\mathrm{rand}} \right\rvert \\
+  &\leq \epsilon_{\mathrm{KEM}} + \epsilon_{\mathrm{KDF}} + \epsilon_{\mathrm{AEAD}}.
+\end{aligned}
 $$ {numbered=false}
 
   三步跳跃依次依赖 KEM 共享秘密不可区分性、KDF 伪随机性（或熵提取性）以及 AEAD 在均匀随机密钥与合规 Nonce 下的机密性。该简化框架仅刻画被动机密性，未自动涵盖实体认证、防重放、密钥泄露及侧信道防护，若要证明完整 IND-CCA 还须细化解密/解封装预言机的模拟。
@@ -1104,9 +1107,11 @@ $$ {numbered=false}
 在 $\FF_{17}$ 中计算三个拉格朗日基系数：
 
 $$
-L_1\left(0\right) = \frac{\left(-2\right)\left(-4\right)}{\left(1 - 2\right)\left(1 - 4\right)} = \frac{8}{3} \equiv 8 \times 6 \equiv 14, \quad
-    L_2\left(0\right) = \frac{\left(-1\right)\left(-4\right)}{\left(2 - 1\right)\left(2 - 4\right)} = -2 \equiv 15, \quad
-    L_3\left(0\right) = \frac{\left(-1\right)\left(-2\right)}{\left(4 - 1\right)\left(4 - 2\right)} = \frac{1}{3} \equiv 6.
+\begin{aligned}
+L_1\left(0\right) &= \frac{\left(-2\right)\left(-4\right)}{\left(1 - 2\right)\left(1 - 4\right)} = \frac{8}{3} \equiv 8 \times 6 \equiv 14, \\
+L_2\left(0\right) &= \frac{\left(-1\right)\left(-4\right)}{\left(2 - 1\right)\left(2 - 4\right)} = -2 \equiv 15, \\
+L_3\left(0\right) &= \frac{\left(-1\right)\left(-2\right)}{\left(4 - 1\right)\left(4 - 2\right)} = \frac{1}{3} \equiv 6.
+\end{aligned}
 $$ {numbered=false}
 
   代入得 $s = \left(10 \times 14 + 2 \times 15 + 15 \times 6\right) \bmod 17 = 260 \bmod 17 = 5$，与@ref(ex-crypto-82) 一致。
@@ -1428,7 +1433,10 @@ $$ {numbered=false}
 代入 $\mathbf{b} \equiv \mathbf{A}\mathbf{s} + \mathbf{e} \pmod{q}$ 得
 
 $$
-v - \mathbf{s}^\top \mathbf{u} \equiv \left(\mathbf{A}\mathbf{s} + \mathbf{e}\right)^\top \mathbf{r} + \left\lfloor \frac{q}{2} \right\rfloor \mu - \mathbf{s}^\top \mathbf{A}^\top \mathbf{r} = \mathbf{e}^\top \mathbf{r} + \left\lfloor \frac{q}{2} \right\rfloor \mu \pmod{q}.
+\begin{aligned}
+v - \mathbf{s}^\top \mathbf{u} &\equiv \left(\mathbf{A}\mathbf{s} + \mathbf{e}\right)^\top \mathbf{r} + \left\lfloor \frac{q}{2} \right\rfloor \mu - \mathbf{s}^\top \mathbf{A}^\top \mathbf{r} \\
+  &= \mathbf{e}^\top \mathbf{r} + \left\lfloor \frac{q}{2} \right\rfloor \mu \pmod{q}.
+\end{aligned}
 $$ {numbered=false}
 
   只要累积噪声的绝对值未跨越 $0$ 与 $\left\lfloor q/2 \right\rfloor$ 在模 $q$ 环上的中点（偶数模数下充分条件为 $\left\lvert \mathbf{e}^\top \mathbf{r} \right\rvert < q/4$，奇数模数下可取保守充分条件 $\left\lvert \mathbf{e}^\top \mathbf{r} \right\rvert < \left\lfloor q/2 \right\rfloor / 2$），判决即可准确恢复 $\mu$。噪声太小易遭格攻击破解，噪声太大则引发解密失败；标准 LWE 基于无结构模整数矩阵，Ring-LWE 借助商环多项式大幅压缩密钥并用 NTT 加速，Module-LWE 则采用商环上的小维矩阵与向量，在效率与安全灵活性间取得折中。

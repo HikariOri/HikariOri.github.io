@@ -94,7 +94,11 @@ $$ {numbered=false}
 对标量值矩阵函数 $f \colon \RR^{m \times n} \to \RR$，其矩阵梯度 $\nabla_{\mathbf{X}} f \in \RR^{m \times n}$ 按分量定义为 $\left(\nabla_{\mathbf{X}} f\right)_{ij} = \frac{\partial f}{\partial X_{ij}}$。与逐分量求偏导的繁琐展开相比，利用弗罗贝尼乌斯内积 $\left\langle \mathbf{A}, \mathbf{B} \right\rangle_{\mathrm{F}} = \tr\left(\mathbf{A}^{\mathsf{T}} \mathbf{B}\right)$，将一阶全微分改写为标准内积形态，便能一步直接读出矩阵梯度：
 
 $$
-\mathrm{d}f = \sum_{i,j} \frac{\partial f}{\partial X_{ij}} \dif X_{ij} = \tr\left(\left(\nabla_{\mathbf{X}} f\right)^{\mathsf{T}} \dif \mathbf{X}\right) = \left\langle \nabla_{\mathbf{X}} f, \mathrm{d}\mathbf{X} \right\rangle_{\mathrm{F}}.
+\begin{aligned}
+\mathrm{d}f &= \sum_{i,j} \frac{\partial f}{\partial X_{ij}} \dif X_{ij} \\
+  &= \tr\left(\left(\nabla_{\mathbf{X}} f\right)^{\mathsf{T}} \dif \mathbf{X}\right) \\
+  &= \left\langle \nabla_{\mathbf{X}} f, \mathrm{d}\mathbf{X} \right\rangle_{\mathrm{F}}.
+\end{aligned}
 $$ {#eq-la-mat-grad-def}
 
 配合迹的线性性与循环不变性（@ref(prop-la-trace-cyclic)），这套方法常被称为“迹技巧（Trace Trick）”。
@@ -136,7 +140,10 @@ $$ {numbered=false}
   由此对可逆矩阵 $\mathbf{X}$ 及扰动 $\varepsilon \mathbf{H}$ 计算行列式：
 
 $$
-\det\left(\mathbf{X} + \varepsilon \mathbf{H}\right) = \det\left(\mathbf{X}\right)\det\left(\mathbf{I}_n + \varepsilon \mathbf{X}^{-1} \mathbf{H}\right) = \det\left(\mathbf{X}\right)\left(1 + \varepsilon \tr\left(\mathbf{X}^{-1} \mathbf{H}\right) + O\left(\varepsilon^2\right)\right),
+\begin{aligned}
+\det\left(\mathbf{X} + \varepsilon \mathbf{H}\right) &= \det\left(\mathbf{X}\right)\det\left(\mathbf{I}_n + \varepsilon \mathbf{X}^{-1} \mathbf{H}\right) \\
+  &= \det\left(\mathbf{X}\right)\left(1 + \varepsilon \tr\left(\mathbf{X}^{-1} \mathbf{H}\right) + O\left(\varepsilon^2\right)\right),
+\end{aligned}
 $$ {numbered=false}
 
   即雅可比行列式微分公式 $\mathrm{d}\det\left(\mathbf{X}\right) = \det\left(\mathbf{X}\right)\tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$。再由复合微分法则得

@@ -57,7 +57,12 @@ $$ {#eq-prob-geom-memoryless}
 事件 $\left\{X > k\right\}$ 等价于前 $k$ 次独立试验全部失败，故 $\mathbb{P}\left(X > k\right) = \left(1 - p\right)^k$。按条件概率定义有
 
 $$
-\mathbb{P}\left(X > m + n \mid X > m\right) = \frac{\mathbb{P}\left(X > m + n\right)}{\mathbb{P}\left(X > m\right)} = \frac{\left(1 - p\right)^{m + n}}{\left(1 - p\right)^m} = \left(1 - p\right)^n = \mathbb{P}\left(X > n\right).
+\begin{aligned}
+\mathbb{P}\left(X > m + n \mid X > m\right) &= \frac{\mathbb{P}\left(X > m + n\right)}{\mathbb{P}\left(X > m\right)} \\
+  &= \frac{\left(1 - p\right)^{m + n}}{\left(1 - p\right)^m} \\
+  &= \left(1 - p\right)^n \\
+  &= \mathbb{P}\left(X > n\right).
+\end{aligned}
 $$ {numbered=false}
 
   反之，若 $\NN^+$ 上随机变量 $X$ 满足@ref(eq-prob-geom-memoryless)，记 $q = \mathbb{P}\left(X > 1\right) \in \left[0, 1\right)$，由归纳法立得 $\mathbb{P}\left(X > k\right) = q^k$，从而 $\mathbb{P}\left(X = k\right) = \mathbb{P}\left(X > k - 1\right) - \mathbb{P}\left(X > k\right) = q^{k - 1}\left(1 - q\right)$，即 $X \sim \operatorname{Geometric}\left(1 - q\right)$。
@@ -103,8 +108,10 @@ $$ {#eq-prob-poisson-limit}
 令 $\lambda_n = n p_n$，则 $\lambda_n \to \lambda$ 且 $p_n = \lambda_n / n \to 0$。对固定的 $k \in \NN$ 与充分大的 $n \geq k$，展开二项概率质量函数：
 
 $$
-\mathbb{P}\left(X_n = k\right) = \frac{n\left(n - 1\right)\cdots\left(n - k + 1\right)}{k!} \left(\frac{\lambda_n}{n}\right)^k \left(1 - \frac{\lambda_n}{n}\right)^{n - k}
-    = \frac{\lambda_n^k}{k!} \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right) \cdot \left(1 - \frac{\lambda_n}{n}\right)^n \left(1 - \frac{\lambda_n}{n}\right)^{-k}.
+\begin{aligned}
+\mathbb{P}\left(X_n = k\right) &= \frac{n\left(n - 1\right)\cdots\left(n - k + 1\right)}{k!} \left(\frac{\lambda_n}{n}\right)^k \left(1 - \frac{\lambda_n}{n}\right)^{n - k} \\
+  &= \frac{\lambda_n^k}{k!} \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right) \cdot \left(1 - \frac{\lambda_n}{n}\right)^n \left(1 - \frac{\lambda_n}{n}\right)^{-k}.
+\end{aligned}
 $$ {numbered=false}
 
   当 $n \to \infty$ 时，$\lambda_n^k \to \lambda^k$，有限乘积 $\displaystyle \prod_{j=0}^{k-1}\left(1 - j/n\right) \to 1$，$\left(1 - \lambda_n / n\right)^{-k} \to 1$，同时由重要极限有 $\left(1 - \lambda_n / n\right)^n = \exp\left(n\ln\left(1 - \lambda_n / n\right)\right) \to \mathrm{e}^{-\lambda}$。将四项极限相乘即证@ref(eq-prob-poisson-limit)。
@@ -150,7 +157,11 @@ $$ {#eq-prob-normal-mgf-cf}
 若正随机变量 $X > 0$ 满足 $\ln X \sim \mathcal{N}\left(\mu, \sigma^2\right)$，则称 $X$ 服从对数正态分布 $\operatorname{LogNormal}\left(\mu, \sigma^2\right)$：
 
 $$
-f\left(x\right) = \frac{1}{x\sigma\sqrt{2\pi}}\exp\left(-\frac{\left(\ln x - \mu\right)^2}{2\sigma^2}\right), \qquad \mathbb{E}\left[X\right] = \mathrm{e}^{\mu + \sigma^2 / 2}, \qquad \operatorname{Var}\left(X\right) = \left(\mathrm{e}^{\sigma^2} - 1\right)\mathrm{e}^{2\mu + \sigma^2}.
+\begin{aligned}
+f\left(x\right) &= \frac{1}{x\sigma\sqrt{2\pi}}\exp\left(-\frac{\left(\ln x - \mu\right)^2}{2\sigma^2}\right), \\
+\mathbb{E}\left[X\right] &= \mathrm{e}^{\mu + \sigma^2 / 2}, \\
+\operatorname{Var}\left(X\right) &= \left(\mathrm{e}^{\sigma^2} - 1\right)\mathrm{e}^{2\mu + \sigma^2}.
+\end{aligned}
 $$ {#eq-prob-lognormal}
 
 对数正态分布自然产生于大量微小独立正因子的乘积（取对数后适用中心极限定理），广泛用于资产价格几何布朗运动模型与颗粒尺寸建模。
@@ -198,7 +209,11 @@ $$ {#eq-prob-chi2}
 2. 学生 $t$ 分布（Student's $t$-Distribution）：若 $Z \sim \mathcal{N}\left(0, 1\right)$ 与 $V \sim \chi_\nu^2$ 相互独立，则 $T = Z / \sqrt{V / \nu} \sim t_\nu$，其密度、均值与方差为
 
 $$
-f\left(t\right) = \frac{\Gamma\left(\frac{\nu + 1}{2}\right)}{\sqrt{\nu\pi}\,\Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{t^2}{\nu}\right)^{-\left(\nu + 1\right)/2}, \qquad \mathbb{E}\left[T\right] = 0 \;\; \left(\nu > 1\right), \qquad \operatorname{Var}\left(T\right) = \frac{\nu}{\nu - 2} \;\; \left(\nu > 2\right).
+\begin{aligned}
+f\left(t\right) &= \frac{\Gamma\left(\frac{\nu + 1}{2}\right)}{\sqrt{\nu\pi}\,\Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{t^2}{\nu}\right)^{-\left(\nu + 1\right)/2}, \\
+\mathbb{E}\left[T\right] &= 0 \;\; \left(\nu > 1\right), \\
+\operatorname{Var}\left(T\right) &= \frac{\nu}{\nu - 2} \;\; \left(\nu > 2\right).
+\end{aligned}
 $$ {#eq-prob-t-dist}
 
   当自由度 $\nu$ 较小时，$t_\nu$ 具有显著厚于正态分布的多项式尾部 $\left\lvert t \right\rvert^{-\left(\nu + 1\right)}$；当 $\nu \to \infty$ 时，由大数定律 $V / \nu \to 1$ 与斯卢茨基定理知 $t_\nu$ 依分布收敛至 $\mathcal{N}\left(0, 1\right)$。
@@ -206,7 +221,10 @@ $$ {#eq-prob-t-dist}
 3. $F$ 分布（$F$-Distribution）：若 $U \sim \chi_{d_1}^2$ 与 $V \sim \chi_{d_2}^2$ 相互独立，则 $F = \left(U / d_1\right) / \left(V / d_2\right) \sim F\left(d_1, d_2\right)$，其密度（$x > 0$）与矩为
 
 $$
-f\left(x\right) = \frac{\left(d_1 / d_2\right)^{d_1 / 2} x^{d_1 / 2 - 1}}{B\left(d_1 / 2, d_2 / 2\right)\,\left(1 + d_1 x / d_2\right)^{\left(d_1 + d_2\right)/2}}, \qquad \mathbb{E}\left[F\right] = \frac{d_2}{d_2 - 2} \;\; \left(d_2 > 2\right),
+\begin{aligned}
+f\left(x\right) &= \frac{\left(d_1 / d_2\right)^{d_1 / 2} x^{d_1 / 2 - 1}}{B\left(d_1 / 2, d_2 / 2\right)\,\left(1 + d_1 x / d_2\right)^{\left(d_1 + d_2\right)/2}}, \\
+\mathbb{E}\left[F\right] &= \frac{d_2}{d_2 - 2} \;\; \left(d_2 > 2\right),
+\end{aligned}
 $$ {#eq-prob-f-dist}
 
   且当 $d_2 > 4$ 时 $\operatorname{Var}\left(F\right) = \frac{2 d_2^2 \left(d_1 + d_2 - 2\right)}{d_1 \left(d_2 - 2\right)^2 \left(d_2 - 4\right)}$。显然 $T_\nu^2 \sim F\left(1, \nu\right)$。

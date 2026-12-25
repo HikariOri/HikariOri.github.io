@@ -52,9 +52,10 @@ $$ {#eq-mt-cavalieri}
 1. （Tonelli 定理）若 $f \geq 0$，则 $\displaystyle x \mapsto \int_Y f\left(x, y\right) \dif\nu\left(y\right)$ 为 $\mathcal{F}$-可测，$\displaystyle y \mapsto \int_X f\left(x, y\right) \dif\mu\left(x\right)$ 为 $\mathcal{G}$-可测，且（两侧均允许取 $+\infty$）：
 
 $$
-\int_{X \times Y} f \dif\left(\mu \otimes \nu\right)
-      = \int_X \left(\int_Y f\left(x, y\right) \dif\nu\left(y\right)\right) \dif\mu\left(x\right)
-      = \int_Y \left(\int_X f\left(x, y\right) \dif\mu\left(x\right)\right) \dif\nu\left(y\right).
+\begin{aligned}
+\int_{X \times Y} f \dif\left(\mu \otimes \nu\right) &= \int_X \left(\int_Y f\left(x, y\right) \dif\nu\left(y\right)\right) \dif\mu\left(x\right) \\
+  &= \int_Y \left(\int_X f\left(x, y\right) \dif\mu\left(x\right)\right) \dif\nu\left(y\right).
+\end{aligned}
 $$ {#eq-mt-tonelli}
 
 2. （Fubini 定理）若 $f \in L^1\left(\mu \otimes \nu\right)$（即 $\displaystyle \int_{X \times Y} \left\lvert f \right\rvert \dif\left(\mu \otimes \nu\right) < \infty$），则对 $\mu$-a.e. 的 $x$ 有 $f_x \in L^1\left(\nu\right)$、对 $\nu$-a.e. 的 $y$ 有 $f^y \in L^1\left(\mu\right)$，相应的内层积分函数分别属于 $L^1\left(\mu\right)$ 与 $L^1\left(\nu\right)$，且@ref(eq-mt-tonelli)在有限值意义下成立。
@@ -73,8 +74,10 @@ $$ {#eq-mt-tonelli}
 在单位开正方形 $\left(0, 1\right)^2$ 上考虑 $f\left(x, y\right) = \left(x^2 - y^2\right) / \left(x^2 + y^2\right)^2$。注意到 $\frac{\partial }{\partial y}\bigl(y / \left(x^2 + y^2\right)\bigr) = \left(x^2 - y^2\right) / \left(x^2 + y^2\right)^2$，直接计算两个累次积分得
 
 $$
-\int_0^1 \left(\int_0^1 f\left(x, y\right) \dif y\right) \dif x = \int_0^1 \frac{1}{1 + x^2} \dif x = \frac{\pi}{4}, \qquad
-    \int_0^1 \left(\int_0^1 f\left(x, y\right) \dif x\right) \dif y = -\int_0^1 \frac{1}{1 + y^2} \dif y = -\frac{\pi}{4}.
+\begin{aligned}
+\int_0^1 \left(\int_0^1 f\left(x, y\right) \dif y\right) \dif x &= \int_0^1 \frac{1}{1 + x^2} \dif x = \frac{\pi}{4}, \\
+\int_0^1 \left(\int_0^1 f\left(x, y\right) \dif x\right) \dif y &= -\int_0^1 \frac{1}{1 + y^2} \dif y = -\frac{\pi}{4}.
+\end{aligned}
 $$ {numbered=false}
 
   两个有限累次积分并不相等，原因恰在于 $\displaystyle \int_{\left(0, 1\right)^2} \left\lvert f\left(x, y\right) \right\rvert \dif x \dif y = +\infty$，不满足 Fubini 定理的绝对可积前提。
@@ -128,7 +131,10 @@ $$ {#eq-mt-lp-norm}
 2. 对 $p = \infty$，定义可测函数 $f$ 的本质上确界（Essential Supremum）与 $L^\infty$ 范数为
 
 $$
-\left\lVert f \right\rVert_\infty \coloneqq \operatorname{ess\,sup}_{x \in X} \left\lvert f\left(x\right) \right\rvert \coloneqq \inf\left\{M \geq 0 \mid \left\lvert f\left(x\right) \right\rvert \leq M\ \mu\text{-a.e.}\right\},
+\begin{aligned}
+\left\lVert f \right\rVert_\infty &\coloneqq \operatorname{ess\,sup}_{x \in X} \left\lvert f\left(x\right) \right\rvert \\
+  &\coloneqq \inf\left\{M \geq 0 \mid \left\lvert f\left(x\right) \right\rvert \leq M\ \mu\text{-a.e.}\right\},
+\end{aligned}
 $$ {#eq-mt-linf-norm}
 
 称满足 $\left\lVert f \right\rVert_\infty < \infty$ 的等价类全体为本质有界函数空间 $L^\infty\left(X, \mathcal{F}, \mu\right)$。
@@ -200,9 +206,10 @@ $$ {numbered=false}
   对 (2)，$p = 1$ 与 $p = \infty$ 直接由实数三角不等式得出。当 $1 < p < \infty$ 时，由 $\left\lvert f + g \right\rvert^p \leq 2^p \left(\left\lvert f \right\rvert^p + \left\lvert g \right\rvert^p\right)$ 知 $f + g \in L^p\left(\mu\right)$。若 $\left\lVert f + g \right\rVert_p = 0$ 则平凡；否则利用 $\left\lvert f + g \right\rvert^p \leq \left(\left\lvert f \right\rvert + \left\lvert g \right\rvert\right) \left\lvert f + g \right\rvert^{p-1}$ 并对右侧两项分别应用 Hölder 不等式（注意 $\left(p - 1\right) q = p$）：
 
 $$
-\int_X \left\lvert f + g \right\rvert^p \dif\mu
-    \leq \left(\left\lVert f \right\rVert_p + \left\lVert g \right\rVert_p\right) \left(\int_X \left\lvert f + g \right\rvert^{\left(p-1\right) q} \dif\mu\right)^{1 / q}
-    = \left(\left\lVert f \right\rVert_p + \left\lVert g \right\rVert_p\right) \left\lVert f + g \right\rVert_p^{p / q}.
+\begin{aligned}
+\int_X \left\lvert f + g \right\rvert^p \dif\mu &\leq \left(\left\lVert f \right\rVert_p + \left\lVert g \right\rVert_p\right) \left(\int_X \left\lvert f + g \right\rvert^{\left(p-1\right) q} \dif\mu\right)^{1 / q} \\
+  &= \left(\left\lVert f \right\rVert_p + \left\lVert g \right\rVert_p\right) \left\lVert f + g \right\rVert_p^{p / q}.
+\end{aligned}
 $$ {numbered=false}
 
   两边除以 $\left\lVert f + g \right\rVert_p^{p / q}$ 并利用 $p - p / q = 1$ 即证得@ref(eq-mt-minkowski)。

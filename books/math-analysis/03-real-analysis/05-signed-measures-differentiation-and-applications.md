@@ -85,7 +85,11 @@ $$ {#eq-mt-rn-derivative}
   令有限测度 $\rho \coloneqq \mu + \nu$，在希尔伯特空间 $L^2\left(\rho\right)$ 上定义线性泛函 $\displaystyle T\left(g\right) \coloneqq \int_X g \dif\nu$。由 Cauchy–Schwarz 不等式与 $\nu \leq \rho$ 得
 
 $$
-\left\lvert T\left(g\right) \right\rvert \leq \int_X \left\lvert g \right\rvert \dif\nu \leq \sqrt{\nu\left(X\right)} \left(\int_X \left\lvert g \right\rvert^2 \dif\nu\right)^{1 / 2} \leq \sqrt{\nu\left(X\right)} \left\lVert g \right\rVert_{L^2\left(\rho\right)},
+\begin{aligned}
+\left\lvert T\left(g\right) \right\rvert &\leq \int_X \left\lvert g \right\rvert \dif\nu \\
+  &\leq \sqrt{\nu\left(X\right)} \left(\int_X \left\lvert g \right\rvert^2 \dif\nu\right)^{1 / 2} \\
+  &\leq \sqrt{\nu\left(X\right)} \left\lVert g \right\rVert_{L^2\left(\rho\right)},
+\end{aligned}
 $$ {numbered=false}
 
   故 $T$ 有界。由希尔伯特空间 Riesz 表示定理，存在 $h \in L^2\left(\rho\right)$ 使得对一切 $g \in L^2\left(\rho\right)$ 有 $\displaystyle \int_X g \dif\nu = \int_X g h \dif\rho$。取 $g = \mathbf{1}_{A}$ 即得 $\displaystyle \nu\left(A\right) = \int_A h \dif\rho$，进而 $\displaystyle \mu\left(A\right) = \int_A \left(1 - h\right) \dif\rho$。考察 $A = \left\{h < 0\right\}$ 与 $A = \left\{h > 1\right\}$ 立推 $0 \leq h \leq 1$ $\rho$-a.e.。令 $S \coloneqq \left\{h = 1\right\}$ 与 $R \coloneqq \left\{0 \leq h < 1\right\}$，则 $\displaystyle \mu\left(S\right) = \int_S \left(1 - h\right) \dif\rho = 0$。定义 $\nu_{\mathrm{s}}\left(A\right) \coloneqq \nu\left(A \cap S\right)$ 与 $\nu_{\mathrm{ac}}\left(A\right) \coloneqq \nu\left(A \cap R\right)$，即得 $\nu_{\mathrm{s}} \perp \mu$。对一切非负可测函数 $\varphi$，由 $\displaystyle \int \varphi \left(1 - h\right) \dif\rho = \int \varphi \dif\mu$ 及 $\displaystyle \int \varphi h \dif\rho = \int \varphi \dif\nu$，在 $R$ 上令 $\displaystyle \varphi = \mathbf{1}_{A \cap R} \sum_{k=0}^{N} h^k$（或直接取 $f \coloneqq \frac{h}{1 - h} \mathbf{1}_{R}$），借助单调收敛定理即得

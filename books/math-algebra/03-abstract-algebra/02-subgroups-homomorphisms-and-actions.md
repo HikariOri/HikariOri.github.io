@@ -179,7 +179,12 @@ $$ {numbered=false}
   向右的蕴含表明 $\bar{f}$ 不依赖于陪集代表元的选取（良定义），向左的蕴含表明 $\bar{f}$ 为单射。对任意 $y \in \im f$，存在 $g \in G$ 使 $y = f\left(g\right) = \bar{f}\left(gK\right)$，故 $\bar{f}$ 为满射。最后，由
 
 $$
-\bar{f}\left(\left(g_1 K\right)\left(g_2 K\right)\right) = \bar{f}\left(\left(g_1 g_2\right)K\right) = f\left(g_1 g_2\right) = f\left(g_1\right) f\left(g_2\right) = \bar{f}\left(g_1 K\right) \bar{f}\left(g_2 K\right)
+\begin{aligned}
+\bar{f}\left(\left(g_1 K\right)\left(g_2 K\right)\right) &= \bar{f}\left(\left(g_1 g_2\right)K\right) \\
+  &= f\left(g_1 g_2\right) \\
+  &= f\left(g_1\right) f\left(g_2\right) \\
+  &= \bar{f}\left(g_1 K\right) \bar{f}\left(g_2 K\right)
+\end{aligned}
 $$ {numbered=false}
 
   知 $\bar{f}$ 为群同态，因此 $\bar{f}$ 是群同构。

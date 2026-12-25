@@ -64,7 +64,10 @@ $$ {numbered=false}
 在后验分布的基础上，贝叶斯统计提供了直观的区间估计与模型比较工具：若区间 $C$ 满足 $\PP\left(\theta \in C \mid X\right) = 1 - \alpha$，则称为 $1 - \alpha$ 可信区间（Credible Interval）——它直接允许陈述“给定观测数据，参数落入 $C$ 的后验概率为 $1 - \alpha$”；其中长度最短（包含后验密度最高区域）的可信区域称为最高后验密度区域（Highest Posterior Density，HPD）。比较两个竞争模型 $M_1, M_0$ 时，采用边缘似然之比——贝叶斯因子（Bayes Factor）：
 
 $$
-\operatorname{BF}_{10} = \frac{p\left(X \mid M_1\right)}{p\left(X \mid M_0\right)} = \frac{\int p\left(X \mid \theta_1, M_1\right) p\left(\theta_1 \mid M_1\right)\dif\theta_1}{\int p\left(X \mid \theta_0, M_0\right) p\left(\theta_0 \mid M_0\right)\dif\theta_0}.
+\begin{aligned}
+\operatorname{BF}_{10} &= \frac{p\left(X \mid M_1\right)}{p\left(X \mid M_0\right)} \\
+  &= \frac{\int p\left(X \mid \theta_1, M_1\right) p\left(\theta_1 \mid M_1\right)\dif\theta_1}{\int p\left(X \mid \theta_0, M_0\right) p\left(\theta_0 \mid M_0\right)\dif\theta_0}.
+\end{aligned}
 $$ {numbered=false}
 
 由于边缘似然在参数空间上取积分平均，过度复杂的模型会将先验质量分散到与数据不符的区域，因此贝叶斯因子天然内置奥卡姆剃刀惩罚。在分组或面板数据中，还可为先验超参数继续设定超先验构建层次贝叶斯模型（Hierarchical Bayesian Model），借由各组间的信息共享实现部分合并（Partial Pooling），对小样本组产生更强的统计收缩；若直接用样本边缘似然估计超参数，则称为经验贝叶斯（Empirical Bayes）。
@@ -171,10 +174,13 @@ $$ {#eq-stat-fdr}
 (1) 记真实原假设指标集为 $\mathcal{H}_0$（$\left\lvert \mathcal{H}_0 \right\rvert = m_0$）。由概率的布尔并集上界（次可加性）得
 
 $$
-\operatorname{FWER} = \mathbb{P}\left(\bigcup_{i \in \mathcal{H}_0} \left\{p_i \leq \frac{\alpha}{m}\right\}\right)
-    \leq \sum_{i \in \mathcal{H}_0} \mathbb{P}\left(p_i \leq \frac{\alpha}{m}\right)
-    \leq \sum_{i \in \mathcal{H}_0} \frac{\alpha}{m}
-    = \frac{m_0}{m}\alpha \leq \alpha.
+\begin{aligned}
+\operatorname{FWER} &= \mathbb{P}\left(\bigcup_{i \in \mathcal{H}_0} \left\{p_i \leq \frac{\alpha}{m}\right\}\right) \\
+  &\leq \sum_{i \in \mathcal{H}_0} \mathbb{P}\left(p_i \leq \frac{\alpha}{m}\right) \\
+  &\leq \sum_{i \in \mathcal{H}_0} \frac{\alpha}{m} \\
+  &= \frac{m_0}{m}\alpha \\
+  &\leq \alpha.
+\end{aligned}
 $$ {numbered=false}
 
   注意并集上界不要求事件独立。
@@ -214,10 +220,11 @@ $$ {numbered=false}
   关键观察在于：一旦 $H_{0,i}$ 被 BH 过程拒绝（设总拒绝数为 $R = k$），则必有 $p_i \leq \frac{k}{m}q$，此时把 $p_i$ 进一步压低至 $0$ 不会改变排在 $p_{\left(k\right)}$ 之后的任何 $p$ 值之秩，也不会使 $p_{\left(k\right)}$ 变大，故总拒绝数不变，即在事件 $\left\{H_{0,i} \text{ 被拒绝}\right\}$ 上恒有 $R = R_{-i}^+$ 且 $p_i \leq \frac{R_{-i}^+}{m} q$。由此可得
 
 $$
-\mathbb{E}\left[\frac{\mathbf{1}_{\left\{H_{0,i} \text{ 被拒绝}\right\}}}{\max\left(R, 1\right)} \,\middle|\, \mathbf{p}_{-i}\right]
-    \leq \mathbb{E}\left[\frac{\mathbf{1}_{\left\{p_i \leq R_{-i}^+ q / m\right\}}}{R_{-i}^+} \,\middle|\, \mathbf{p}_{-i}\right]
-    = \frac{1}{R_{-i}^+}\cdot \frac{R_{-i}^+ q}{m}
-    = \frac{q}{m},
+\begin{aligned}
+\mathbb{E}\left[\frac{\mathbf{1}_{\left\{H_{0,i} \text{ 被拒绝}\right\}}}{\max\left(R, 1\right)} \,\middle|\, \mathbf{p}_{-i}\right] &\leq \mathbb{E}\left[\frac{\mathbf{1}_{\left\{p_i \leq R_{-i}^+ q / m\right\}}}{R_{-i}^+} \,\middle|\, \mathbf{p}_{-i}\right] \\
+  &= \frac{1}{R_{-i}^+}\cdot \frac{R_{-i}^+ q}{m} \\
+  &= \frac{q}{m},
+\end{aligned}
 $$ {numbered=false}
 
   其中倒数第二步利用了 $p_i \sim U\left(0, 1\right)$ 与 $R_{-i}^+$ 相互独立且 $R_{-i}^+ q/m \leq q < 1$。对上式取全期望并对全部 $m_0$ 个 $i \in \mathcal{H}_0$ 求和，立得

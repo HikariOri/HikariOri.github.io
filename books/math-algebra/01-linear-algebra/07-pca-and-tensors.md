@@ -14,7 +14,10 @@ title: "统计线性代数与张量代数"
 考虑 $N$ 个 $d$ 维实值观测样本 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \in \RR^d$。样本均值向量为 $\displaystyle \bar{\mathbf{x}} = \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i$。将各样本减去均值后按行排成中心化数据矩阵 $\mathbf{X} \in \RR^{N \times d}$（第 $i$ 行为 $\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$），则无偏样本协方差矩阵为
 
 $$
-\mathbf{S} = \frac{1}{N - 1} \sum_{i=1}^N \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}} = \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X} \in \RR^{d \times d}.
+\begin{aligned}
+\mathbf{S} &= \frac{1}{N - 1} \sum_{i=1}^N \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}} \\
+  &= \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X} \in \RR^{d \times d}.
+\end{aligned}
 $$ {#eq-la-sample-cov}
 
 在概率论层面，若 $\mathbf{x}$ 为具有均值 $\boldsymbol{\mu} = \mathbb{E}\left[\mathbf{x}\right]$ 的随机向量，其总体协方差矩阵定义为 $\boldsymbol{\Sigma} = \mathbb{E}\left[\left(\mathbf{x} - \boldsymbol{\mu}\right)\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}}\right]$，第 $\left(j, k\right)$ 元素为 $\Sigma_{jk} = \operatorname{Cov}\left(x_j, x_k\right)$，主对角线为各分量方差 $\sigma_j^2$。对任意非零向量 $\mathbf{w} \in \RR^d$，线性投影 $\mathbf{w}^{\mathsf{T}} \mathbf{x}$ 的方差满足

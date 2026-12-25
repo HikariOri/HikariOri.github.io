@@ -87,7 +87,11 @@ $$ {#eq-sets-indicator-ops}
 2. 原像算子完整保持并、交与补运算：
 
 $$
-f^{-1}\left(\bigcup_{j \in J} T_j\right) = \bigcup_{j \in J} f^{-1}\left(T_j\right), \quad f^{-1}\left(\bigcap_{j \in J} T_j\right) = \bigcap_{j \in J} f^{-1}\left(T_j\right), \quad f^{-1}\left(T^c\right) = \left(f^{-1}\left(T\right)\right)^c.
+\begin{aligned}
+f^{-1}\left(\bigcup_{j \in J} T_j\right) &= \bigcup_{j \in J} f^{-1}\left(T_j\right), \\
+f^{-1}\left(\bigcap_{j \in J} T_j\right) &= \bigcap_{j \in J} f^{-1}\left(T_j\right), \\
+f^{-1}\left(T^c\right) &= \left(f^{-1}\left(T\right)\right)^c.
+\end{aligned}
 $$ {#eq-sets-preimage-ops}
 :::
 
@@ -97,7 +101,11 @@ $$ {#eq-sets-preimage-ops}
   (2) 对任意 $x \in A$，由原像定义直接等价转换：
 
 $$
-x \in f^{-1}\left(\bigcup_{j \in J} T_j\right) \iff f\left(x\right) \in \bigcup_{j \in J} T_j \iff \exists j \in J,\, f\left(x\right) \in T_j \iff x \in \bigcup_{j \in J} f^{-1}\left(T_j\right).
+\begin{aligned}
+x \in f^{-1}\left(\bigcup_{j \in J} T_j\right) &\iff f\left(x\right) \in \bigcup_{j \in J} T_j \\
+  &\iff \exists j \in J,\, f\left(x\right) \in T_j \\
+  &\iff x \in \bigcup_{j \in J} f^{-1}\left(T_j\right).
+\end{aligned}
 $$ {numbered=false}
 
   交集情形将存在量词换为全称量词即得；补集情形由 $x \in f^{-1}\left(T^c\right) \Leftrightarrow f\left(x\right) \notin T \Leftrightarrow x \notin f^{-1}\left(T\right) \Leftrightarrow x \in \left(f^{-1}\left(T\right)\right)^c$ 得证。
@@ -189,11 +197,12 @@ $$ {#eq-sets-limsup-liminf}
   (2) 反复应用无限德摩根定律 @ref(eq-sets-demorgan-family)：
 
 $$
-\left(\limsup_{n \to \infty} A_n\right)^c
-    = \left(\bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k\right)^c
-    = \bigcup_{n=1}^\infty \left(\bigcup_{k=n}^\infty A_k\right)^c
-    = \bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k^c
-    = \liminf_{n \to \infty} A_n^c.
+\begin{aligned}
+\left(\limsup_{n \to \infty} A_n\right)^c &= \left(\bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k\right)^c \\
+  &= \bigcup_{n=1}^\infty \left(\bigcup_{k=n}^\infty A_k\right)^c \\
+  &= \bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k^c \\
+  &= \liminf_{n \to \infty} A_n^c.
+\end{aligned}
 $$ {numbered=false}
 
   第二式对序列 $\left\{A_n^c\right\}$ 运用上式后两端取补即得。

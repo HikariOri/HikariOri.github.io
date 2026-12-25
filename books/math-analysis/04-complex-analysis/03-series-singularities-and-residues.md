@@ -37,7 +37,11 @@ $$ {#eq-ca-cauchy-hadamard}
 若函数 $f$ 在开圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内解析，则在此圆盘内 $f\left(z\right)$ 可唯一地展开为收敛幂级数（复泰勒级数，实函数版本见 @ref(thm-calc-taylor)）：
 
 $$
-f\left(z\right) = \sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n, \qquad a_n = \frac{f^{\left(n\right)}\left(z_0\right)}{n!} = \frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert \zeta - z_0 \right\rvert = r} \frac{f\left(\zeta\right)}{\left(\zeta - z_0\right)^{n+1}} \dif\zeta \quad \left(0 < r < R\right).
+\begin{aligned}
+f\left(z\right) &= \sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n, \\
+a_n &= \frac{f^{\left(n\right)}\left(z_0\right)}{n!} \\
+  &= \frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert \zeta - z_0 \right\rvert = r} \frac{f\left(\zeta\right)}{\left(\zeta - z_0\right)^{n+1}} \dif\zeta \quad \left(0 < r < R\right).
+\end{aligned}
 $$ {#eq-ca-taylor}
 
   当 $z_0 = 0$ 时称为麦克劳林级数（Maclaurin Series）。
@@ -64,7 +68,10 @@ $$ {#eq-ca-taylor}
 设函数 $f$ 在圆环域 $A = \left\{z \in \CC \mid R_1 < \left\lvert z - z_0 \right\rvert < R_2\right\}$（允许 $R_1 = 0$ 或 $R_2 = \infty$）内解析。则在 $A$ 内 $f\left(z\right)$ 可唯一地展开为双边洛朗级数（Laurent Series）：
 
 $$
-f\left(z\right) = \sum_{n=-\infty}^{\infty} a_n \left(z - z_0\right)^n = \underbrace{\sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n}_{\text{正则部分（解析部分）}} + \underbrace{\sum_{n=1}^{\infty} \frac{a_{-n}}{\left(z - z_0\right)^n}}_{\text{主要部分（主部）}},
+\begin{aligned}
+f\left(z\right) &= \sum_{n=-\infty}^{\infty} a_n \left(z - z_0\right)^n \\
+  &= \underbrace{\sum_{n=0}^{\infty} a_n \left(z - z_0\right)^n}_{\text{正则部分（解析部分）}} + \underbrace{\sum_{n=1}^{\infty} \frac{a_{-n}}{\left(z - z_0\right)^n}}_{\text{主要部分（主部）}},
+\end{aligned}
 $$ {#eq-ca-laurent}
 
   级数在 $A$ 的任意紧子环上绝对且一致收敛，其洛朗系数由围道积分确定：
@@ -90,7 +97,11 @@ $$ {numbered=false}
 2. 在单位圆外部 $\left\lvert z \right\rvert > 1$ 内，有 $\left\lvert 1 / z \right\rvert < 1$，将分母改写为 $1 - z = -z\left(1 - 1 / z\right)$，得
 
 $$
-f\left(z\right) = -\frac{1}{z^2} \cdot \frac{1}{1 - z^{-1}} = -\sum_{n=0}^{\infty} z^{-n-2} = -\frac{1}{z^2} - \frac{1}{z^3} - \frac{1}{z^4} - \dots.
+\begin{aligned}
+f\left(z\right) &= -\frac{1}{z^2} \cdot \frac{1}{1 - z^{-1}} \\
+  &= -\sum_{n=0}^{\infty} z^{-n-2} \\
+  &= -\frac{1}{z^2} - \frac{1}{z^3} - \frac{1}{z^4} - \dots.
+\end{aligned}
 $$ {numbered=false}
 
   这一多圆环展开结构将在@ref(ch-ca-transforms)双边 $Z$ 变换的收敛域分析中再次出现。
@@ -149,7 +160,11 @@ $$ {#eq-ca-res-quotient}
 通过反演代换 $w = 1 / z$ 可将扩充复平面上的无穷远点 $\infty$ 移至原点 $w = 0$。若 $f$ 在某个圆外区域 $\left\lvert z \right\rvert > R$ 内解析，则称 $\infty$ 为 $f$ 的孤立奇点，其在 $\infty$ 处的奇点类型定义为 $f\left(1 / w\right)$ 在 $w = 0$ 处的奇点类型，而无穷远留数定义为围绕所有有限奇点的顺时针大圆周积分除以 $2\pi\mathrm{i}$：
 
 $$
-\Res\left(f, \infty\right) \coloneqq -\frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert z \right\rvert = R_1} f\left(z\right) \dif z = -\Res\left(\frac{1}{w^2} f\left(\frac{1}{w}\right), 0\right) = -a_{-1},
+\begin{aligned}
+\Res\left(f, \infty\right) &\coloneqq -\frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert z \right\rvert = R_1} f\left(z\right) \dif z \\
+  &= -\Res\left(\frac{1}{w^2} f\left(\frac{1}{w}\right), 0\right) \\
+  &= -a_{-1},
+\end{aligned}
 $$ {#eq-ca-res-inf}
 
 其中 $a_{-1}$ 是 $f\left(z\right)$ 在 $\left\lvert z \right\rvert > R$ 内的洛朗展开中 $z^{-1}$ 项的系数。由此可见，若 $f$ 在扩充复平面 $\widehat{\CC}$ 上仅有有限个孤立奇点 $z_1, \dots, z_n$ 与 $\infty$，则全部留数（含无穷远留数）之和恒为零：

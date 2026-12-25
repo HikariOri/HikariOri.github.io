@@ -96,7 +96,10 @@ $$ {#eq-ca-schwarz-christoffel}
 借助@ref(prop-ca-harmonic-invariance)，求解复杂区域 $D$ 上的二维狄利克雷问题（已知边界 $\partial D$ 上的电势或温度分布求内部调和函数）可按“映射–求解–回拉”三步完成：首先构造共形映射 $w = f\left(z\right)$ 将 $D$ 映为上半平面 $\mathbb{H}$ 或单位圆盘 $\mathbb{D}$，将边界条件同步转移至新边界；随后在标准区域上利用泊松积分公式写出解析解——例如对于上半平面 $y > 0$ 上满足边界条件 $U\left(x, 0\right) = g\left(x\right)$ 的有界调和函数，泊松积分公式给出
 
 $$
-U\left(x, y\right) = \left(P_y * g\right)\left(x\right) = \frac{1}{\pi} \int_{-\infty}^{\infty} \frac{y\, g\left(\xi\right)}{\left(x - \xi\right)^2 + y^2} \dif\xi, \qquad P_y\left(x\right) \coloneqq \frac{1}{\pi}\frac{y}{x^2 + y^2};
+\begin{aligned}
+U\left(x, y\right) &= \left(P_y * g\right)\left(x\right) = \frac{1}{\pi} \int_{-\infty}^{\infty} \frac{y\, g\left(\xi\right)}{\left(x - \xi\right)^2 + y^2} \dif\xi, \\
+P_y\left(x\right) &\coloneqq \frac{1}{\pi}\frac{y}{x^2 + y^2};
+\end{aligned}
 $$ {#eq-ca-poisson-uhp}
 
 最后将 $w = f\left(z\right)$ 回代，即得原区域 $D$ 上的精确调和解。

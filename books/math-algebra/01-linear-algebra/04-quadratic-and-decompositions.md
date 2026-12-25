@@ -75,8 +75,10 @@ $$ {#eq-la-rayleigh}
 设实对称矩阵 $\mathbf{A} \in \RR^{n \times n}$ 的特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n$。则对每个 $k \in \left\{1, 2, \dots, n\right\}$，有
 
 $$
-\lambda_k = \max_{\dim\left(W\right) = k} \min_{\mathbf{x} \in W \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right)
-              = \min_{\dim\left(U\right) = n - k + 1} \max_{\mathbf{x} \in U \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right).
+\begin{aligned}
+\lambda_k &= \max_{\dim\left(W\right) = k} \min_{\mathbf{x} \in W \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right) \\
+  &= \min_{\dim\left(U\right) = n - k + 1} \max_{\mathbf{x} \in U \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right).
+\end{aligned}
 $$ {#eq-la-courant-fischer}
 
   特别地，取 $k = 1$ 与 $k = n$ 得瑞利商极值定理：
@@ -112,8 +114,11 @@ $$ {numbered=false}
   故存在非零向量 $\mathbf{x}_0 \in W \cap V_k$。由于 $\mathbf{x}_0 \in V_k$，其前 $k - 1$ 个系数为零，于是
 
 $$
-\min_{\mathbf{x} \in W \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right) \leq R_{\mathbf{A}}\left(\mathbf{x}_0\right)
-    = \frac{\sum_{i=k}^n \lambda_i c_i^2}{\sum_{i=k}^n c_i^2} \leq \lambda_k.
+\begin{aligned}
+\min_{\mathbf{x} \in W \setminus \left\{\mathbf{0}\right\}} R_{\mathbf{A}}\left(\mathbf{x}\right) &\leq R_{\mathbf{A}}\left(\mathbf{x}_0\right) \\
+  &= \frac{\sum_{i=k}^n \lambda_i c_i^2}{\sum_{i=k}^n c_i^2} \\
+  &\leq \lambda_k.
+\end{aligned}
 $$ {numbered=false}
 
   因 $W$ 任意，对所有 $k$ 维子空间取最大值仍不超过 $\lambda_k$。结合两方向不等式，@ref(eq-la-courant-fischer)得证。
@@ -187,7 +192,10 @@ $$ {numbered=false}
   其中舒尔补 $\mathbf{S} = \mathbf{C} - \mathbf{l}\mathbf{l}^{\mathsf{T}} = \mathbf{C} - \frac{1}{a_{11}} \mathbf{w}\mathbf{w}^{\mathsf{T}}$ 显然对称。为证 $\mathbf{S} \succ \mathbf{0}$，任取非零向量 $\mathbf{y} \in \RR^{n-1}$，构造非零向量 $\mathbf{z} = \left(-\frac{1}{a_{11}}\mathbf{w}^{\mathsf{T}} \mathbf{y},\; \mathbf{y}^{\mathsf{T}}\right)^{\mathsf{T}} \in \RR^n$，直接展开得
 
 $$
-0 < \mathbf{z}^{\mathsf{T}} \mathbf{A} \mathbf{z} = \frac{\left(\mathbf{w}^{\mathsf{T}} \mathbf{y}\right)^2}{a_{11}} - 2\frac{\left(\mathbf{w}^{\mathsf{T}} \mathbf{y}\right)^2}{a_{11}} + \mathbf{y}^{\mathsf{T}} \mathbf{C} \mathbf{y} = \mathbf{y}^{\mathsf{T}} \mathbf{S} \mathbf{y}.
+\begin{aligned}
+0 < \mathbf{z}^{\mathsf{T}} \mathbf{A} \mathbf{z} &= \frac{\left(\mathbf{w}^{\mathsf{T}} \mathbf{y}\right)^2}{a_{11}} - 2\frac{\left(\mathbf{w}^{\mathsf{T}} \mathbf{y}\right)^2}{a_{11}} + \mathbf{y}^{\mathsf{T}} \mathbf{C} \mathbf{y} \\
+  &= \mathbf{y}^{\mathsf{T}} \mathbf{S} \mathbf{y}.
+\end{aligned}
 $$ {numbered=false}
 
   因此 $\mathbf{S}$ 是 $\left(n - 1\right)$ 阶实对称正定矩阵。由归纳假设，存在主对角元全为正的下三角矩阵 $\mathbf{L}_2 \in \RR^{\left(n - 1\right) \times \left(n - 1\right)}$ 使 $\mathbf{S} = \mathbf{L}_2 \mathbf{L}_2^{\mathsf{T}}$。令
@@ -225,7 +233,11 @@ $$ {#eq-la-svd}
   令 $\sigma_i = \sqrt{\lambda_i} > 0$（$1 \leq i \leq r$）。对任意 $1 \leq i, j \leq n$，计算 $\mathbf{A}\mathbf{v}_i$ 与 $\mathbf{A}\mathbf{v}_j$ 的内积：
 
 $$
-\left(\mathbf{A}\mathbf{v}_i\right)^{\mathsf{T}} \left(\mathbf{A}\mathbf{v}_j\right) = \mathbf{v}_i^{\mathsf{T}} \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{v}_j\right) = \lambda_j \left(\mathbf{v}_i^{\mathsf{T}} \mathbf{v}_j\right) = \lambda_j \delta_{ij}.
+\begin{aligned}
+\left(\mathbf{A}\mathbf{v}_i\right)^{\mathsf{T}} \left(\mathbf{A}\mathbf{v}_j\right) &= \mathbf{v}_i^{\mathsf{T}} \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{v}_j\right) \\
+  &= \lambda_j \left(\mathbf{v}_i^{\mathsf{T}} \mathbf{v}_j\right) \\
+  &= \lambda_j \delta_{ij}.
+\end{aligned}
 $$ {numbered=false}
 
   由此可见：当 $i > r$ 时 $\left\lVert \mathbf{A}\mathbf{v}_i \right\rVert_2 = 0$，即 $\mathbf{A}\mathbf{v}_i = \mathbf{0}$；当 $1 \leq i \leq r$ 时 $\left\lVert \mathbf{A}\mathbf{v}_i \right\rVert_2 = \sigma_i > 0$，定义
@@ -290,9 +302,14 @@ $$ {numbered=false}
   故存在单位向量 $\mathbf{x} \in \ker \mathbf{B} \cap V_{k+1}$（满足 $\left\lVert \mathbf{x} \right\rVert_2 = 1$ 与 $\mathbf{B}\mathbf{x} = \mathbf{0}$）。将其展开为 $\displaystyle \mathbf{x} = \sum_{i=1}^{k+1} c_i \mathbf{v}_i$（$\displaystyle \sum_{i=1}^{k+1} c_i^2 = 1$），则
 
 $$
-\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2^2 \geq \left\lVert \left(\mathbf{A} - \mathbf{B}\right)\mathbf{x} \right\rVert_2^2 = \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2
-    = \left\lVert \sum_{i=1}^{k+1} \sigma_i c_i \mathbf{u}_i \right\rVert_2^2
-    = \sum_{i=1}^{k+1} \sigma_i^2 c_i^2 \geq \sigma_{k+1}^2 \sum_{i=1}^{k+1} c_i^2 = \sigma_{k+1}^2,
+\begin{aligned}
+\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2^2 &\geq \left\lVert \left(\mathbf{A} - \mathbf{B}\right)\mathbf{x} \right\rVert_2^2 \\
+  &= \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2 \\
+  &= \left\lVert \sum_{i=1}^{k+1} \sigma_i c_i \mathbf{u}_i \right\rVert_2^2 \\
+  &= \sum_{i=1}^{k+1} \sigma_i^2 c_i^2 \\
+  &\geq \sigma_{k+1}^2 \sum_{i=1}^{k+1} c_i^2 \\
+  &= \sigma_{k+1}^2,
+\end{aligned}
 $$ {numbered=false}
 
   开方即得 $\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 \geq \sigma_{k+1}$。
@@ -300,13 +317,24 @@ $$ {numbered=false}
   再证 Frobenius 范数下界 @ref(eq-la-eym-f)。对任意 $j \geq 1$，记矩阵 $\mathbf{M}$ 的第 $j$ 大奇异值为 $\sigma_j\left(\mathbf{M}\right)$（当 $j > \rank\left(\mathbf{M}\right)$ 时约定为 $0$）。任取 $\rank\left(\mathbf{B}\right) \leq k$，令 $\mathbf{C} = \mathbf{A} - \mathbf{B}$。对任意 $i \in \left\{1, \dots, r - k\right\}$，取 $\mathbf{C}$ 的截断 SVD 记作 $\mathbf{C}_{i-1}$（秩不超过 $i - 1$），则 $\rank\left(\mathbf{B} + \mathbf{C}_{i-1}\right) \leq k + i - 1$。将刚证完的谱范数最优性应用于秩不超过 $k + i - 1$ 的矩阵 $\mathbf{B} + \mathbf{C}_{i-1}$，得到外尔奇异值不等式（Weyl's Inequality for Singular Values）：
 
 $$
-\sigma_{k+i}\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} - \left(\mathbf{B} + \mathbf{C}_{i-1}\right) \right\rVert_2 = \left\lVert \mathbf{C} - \mathbf{C}_{i-1} \right\rVert_2 = \sigma_i\left(\mathbf{C}\right) = \sigma_i\left(\mathbf{A} - \mathbf{B}\right).
+\begin{aligned}
+\sigma_{k+i}\left(\mathbf{A}\right) &\leq \left\lVert \mathbf{A} - \left(\mathbf{B} + \mathbf{C}_{i-1}\right) \right\rVert_2 \\
+  &= \left\lVert \mathbf{C} - \mathbf{C}_{i-1} \right\rVert_2 \\
+  &= \sigma_i\left(\mathbf{C}\right) \\
+  &= \sigma_i\left(\mathbf{A} - \mathbf{B}\right).
+\end{aligned}
 $$ {numbered=false}
 
   将上述不等式对 $i = 1, \dots, r - k$ 平方求和，并利用 Frobenius 范数等于全体奇异值平方和的平方根，立得
 
 $$
-\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 = \sum_{i=1}^{\min\left(m, n\right)} \sigma_i\left(\mathbf{A} - \mathbf{B}\right)^2 \geq \sum_{i=1}^{r-k} \sigma_i\left(\mathbf{A} - \mathbf{B}\right)^2 \geq \sum_{i=1}^{r-k} \sigma_{k+i}\left(\mathbf{A}\right)^2 = \sum_{j=k+1}^r \sigma_j^2 = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2.
+\begin{aligned}
+\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 &= \sum_{i=1}^{\min\left(m, n\right)} \sigma_i\left(\mathbf{A} - \mathbf{B}\right)^2 \\
+  &\geq \sum_{i=1}^{r-k} \sigma_i\left(\mathbf{A} - \mathbf{B}\right)^2 \\
+  &\geq \sum_{i=1}^{r-k} \sigma_{k+i}\left(\mathbf{A}\right)^2 \\
+  &= \sum_{j=k+1}^r \sigma_j^2 \\
+  &= \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2.
+\end{aligned}
 $$ {numbered=false}
 
   两式均证毕。
@@ -392,15 +420,19 @@ $$ {#eq-la-fft-factor}
 将输入向量 $\mathbf{x} = \left(x_0, x_1, \dots, x_{2m-1}\right)^{\mathsf{T}}$ 经置换分为 $\mathbf{x}_{\mathrm{even}} = \left(x_0, x_2, \dots, x_{2m-2}\right)^{\mathsf{T}}$ 与 $\mathbf{x}_{\mathrm{odd}} = \left(x_1, x_3, \dots, x_{2m-1}\right)^{\mathsf{T}}$。对任意 $0 \leq j \leq m - 1$，将 $\left(\mathbf{F}_{2m}\mathbf{x}\right)_j$ 按奇偶项拆分并代入 $\omega_{2m}^2 = \omega_m$：
 
 $$
-\left(\mathbf{F}_{2m}\mathbf{x}\right)_j = \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r\right)} x_{2r} + \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r+1\right)} x_{2r+1}
-= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j + \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+\begin{aligned}
+\left(\mathbf{F}_{2m}\mathbf{x}\right)_j &= \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r\right)} x_{2r} + \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r+1\right)} x_{2r+1} \\
+  &= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j + \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+\end{aligned}
 $$ {numbered=false}
 
 对后半段下标 $j + m$，利用 $\omega_{2m}^{2mr} = 1$ 与 $\omega_{2m}^m = -1$ 立得
 
 $$
-\left(\mathbf{F}_{2m}\mathbf{x}\right)_{j+m} = \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r} - \omega_{2m}^j \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r+1}
-= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j - \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+\begin{aligned}
+\left(\mathbf{F}_{2m}\mathbf{x}\right)_{j+m} &= \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r} - \omega_{2m}^j \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r+1} \\
+  &= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j - \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+\end{aligned}
 $$ {numbered=false}
 
 将两式合写为分块矩阵即证@ref(eq-la-fft-factor)。

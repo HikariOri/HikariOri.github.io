@@ -242,11 +242,13 @@ $\mathbf{r}_u = \left(\cos v, \sin v, 0\right)^{\mathsf{T}}$、$\mathbf{r}_v = \
 分别计算下列标量场的梯度，并指明各函数的定义域：
 
 $$
-f_1 = x^2 + 3y^2 + 5z^2, \quad
-    f_2 = xyz, \quad
-    f_3 = \mathrm{e}^{xy}\sin z, \quad
-    f_4 = \ln\left(x^2 + y^2 + z^2\right), \quad
-    f_5 = \frac{1}{\sqrt{x^2 + y^2 + z^2}}.
+\begin{aligned}
+f_1 &= x^2 + 3y^2 + 5z^2, \\
+f_2 &= xyz, \\
+f_3 &= \mathrm{e}^{xy}\sin z, \\
+f_4 &= \ln\left(x^2 + y^2 + z^2\right), \\
+f_5 &= \frac{1}{\sqrt{x^2 + y^2 + z^2}}.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -354,11 +356,13 @@ $\nabla T\left(2, 1\right) = \left(-8, -6\right)^{\mathsf{T}}$。上升最快的
 分别计算下列三维矢量场的散度：
 
 $$
-\mathbf{F}_1 = \left(x, y, z\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_2 = \left(x^2, y^2, z^2\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_3 = \left(xy, yz, zx\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_4 = \left(-y, x, 0\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_5 = \left(\mathrm{e}^x, \sin y, \cos z\right)^{\mathsf{T}}.
+\begin{aligned}
+\mathbf{F}_1 &= \left(x, y, z\right)^{\mathsf{T}}, \\
+\mathbf{F}_2 &= \left(x^2, y^2, z^2\right)^{\mathsf{T}}, \\
+\mathbf{F}_3 &= \left(xy, yz, zx\right)^{\mathsf{T}}, \\
+\mathbf{F}_4 &= \left(-y, x, 0\right)^{\mathsf{T}}, \\
+\mathbf{F}_5 &= \left(\mathrm{e}^x, \sin y, \cos z\right)^{\mathsf{T}}.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -370,11 +374,13 @@ $$ {numbered=false}
 分别计算下列三维矢量场的旋度：
 
 $$
-\mathbf{F}_1 = \left(-y, x, 0\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_2 = \left(yz, zx, xy\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_3 = \left(y^2, z^2, x^2\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_4 = \left(0, 0, xy\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_5 = \left(z, x, y\right)^{\mathsf{T}}.
+\begin{aligned}
+\mathbf{F}_1 &= \left(-y, x, 0\right)^{\mathsf{T}}, \\
+\mathbf{F}_2 &= \left(yz, zx, xy\right)^{\mathsf{T}}, \\
+\mathbf{F}_3 &= \left(y^2, z^2, x^2\right)^{\mathsf{T}}, \\
+\mathbf{F}_4 &= \left(0, 0, xy\right)^{\mathsf{T}}, \\
+\mathbf{F}_5 &= \left(z, x, y\right)^{\mathsf{T}}.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -790,11 +796,13 @@ $$ {numbered=false}
 判断下列定义在全空间 $\RR^3$ 上的矢量场是否为保守场；若是，求出其标量势函数：
 
 $$
-\mathbf{F}_1 = \left(2x, 2y, 2z\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_2 = \left(y, x, 0\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_3 = \left(-y, x, 0\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_4 = \left(yz, zx, xy\right)^{\mathsf{T}}, \quad
-    \mathbf{F}_5 = \left(x^2, y^2, z^2\right)^{\mathsf{T}}.
+\begin{aligned}
+\mathbf{F}_1 &= \left(2x, 2y, 2z\right)^{\mathsf{T}}, \\
+\mathbf{F}_2 &= \left(y, x, 0\right)^{\mathsf{T}}, \\
+\mathbf{F}_3 &= \left(-y, x, 0\right)^{\mathsf{T}}, \\
+\mathbf{F}_4 &= \left(yz, zx, xy\right)^{\mathsf{T}}, \\
+\mathbf{F}_5 &= \left(x^2, y^2, z^2\right)^{\mathsf{T}}.
+\end{aligned}
 $$ {numbered=false}
 :::
 

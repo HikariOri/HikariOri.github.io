@@ -53,8 +53,10 @@ $$ {#eq-ts-rw}
 引入后移（滞后）算子 $B$（亦记作 $L$），定义 $B X_t \coloneqq X_{t-1}$ 与 $B^k X_t \coloneqq X_{t-k}$，则一阶差分可写作 $\Delta X_t = \left(1 - B\right) X_t$，季节差分写作 $\Delta_m X_t = \left(1 - B^m\right) X_t$。对弱平稳序列，自协方差函数为 $\gamma\left(k\right) = \operatorname{Cov}\left(X_t, X_{t-k}\right)$，自相关函数（ACF）定义为标准化比值
 
 $$
-\rho\left(k\right) \coloneqq \frac{\gamma\left(k\right)}{\gamma\left(0\right)} \in \left[-1, 1\right], \qquad
-  \hat{\rho}\left(k\right) = \frac{\sum_{t = k + 1}^{n} \left(X_t - \bar{X}\right)\left(X_{t-k} - \bar{X}\right)}{\sum_{t = 1}^{n} \left(X_t - \bar{X}\right)^2}.
+\begin{aligned}
+\rho\left(k\right) &\coloneqq \frac{\gamma\left(k\right)}{\gamma\left(0\right)} \in \left[-1, 1\right], \\
+\hat{\rho}\left(k\right) &= \frac{\sum_{t = k + 1}^{n} \left(X_t - \bar{X}\right)\left(X_{t-k} - \bar{X}\right)}{\sum_{t = 1}^{n} \left(X_t - \bar{X}\right)^2}.
+\end{aligned}
 $$ {#eq-ts-acf}
 
 在大样本独立白噪声下，由中心极限定理（@ref(math-probability::thm-prob-clt)）可知单个非零滞后的样本自相关 @ref(eq-ts-acf) 近似服从 $\mathcal{N}\left(0, 1 / n\right)$，常用 95% 显著性边界为 $\pm 1.96 / \sqrt{n}$。
@@ -85,7 +87,10 @@ $$ {#eq-ts-ljung-box}
 滑动窗口 $W_t = \left\{X_{t-n+1}, \dots, X_t\right\}$ 仅利用最近 $n$ 期历史数据计算滚动均值、滚动方差、极值与分位数。一般因果移动平均写作 $\displaystyle M_t = \sum_{i = 0}^{n - 1} w_i X_{t-i}$（$\displaystyle \sum w_i = 1$）：简单移动平均（SMA）取等权 $w_i = 1 / n$；线性加权移动平均（WMA）令近期权重线性递增；指数移动平均（EMA）按递归公式
 
 $$
-\mathrm{EMA}_t = \alpha X_t + \left(1 - \alpha\right) \mathrm{EMA}_{t-1} = \left(1 - \alpha\right)^t \mathrm{EMA}_0 + \sum_{k = 0}^{t - 1} \alpha\left(1 - \alpha\right)^k X_{t-k}
+\begin{aligned}
+\mathrm{EMA}_t &= \alpha X_t + \left(1 - \alpha\right) \mathrm{EMA}_{t-1} \\
+  &= \left(1 - \alpha\right)^t \mathrm{EMA}_0 + \sum_{k = 0}^{t - 1} \alpha\left(1 - \alpha\right)^k X_{t-k}
+\end{aligned}
 $$ {#eq-ts-ema}
 
 式 @ref(eq-ts-ema) 赋予历史以几何衰减权重，金融实践中常取 $\alpha = 2 / \left(n + 1\right)$，其权重半衰期为 $\ln\left(0.5\right) / \ln\left(1 - \alpha\right)$。

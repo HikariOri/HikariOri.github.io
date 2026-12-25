@@ -80,7 +80,11 @@ $$ {numbered=false}
   其中 $\beta_n\left(t\right)$ 为一列相互独立的一维标准布朗运动。由@ref(prop-sp-ou-props)，第 $n$ 个模态的衰减速率与 $n^2$ 成正比（高频振荡被扩散迅速抹平），其平稳方差为 $\operatorname{Var}\left(a_n\left(\infty\right)\right) = \sigma^2 / \left(2\kappa \lambda_n\right)$。由 Parseval 恒等式及著名的巴塞尔级数 $\displaystyle \sum_{n = 1}^\infty n^{-2} = \pi^2 / 6$，稳态随机场的期望 $L^2$ 总能量有限且等于
 
 $$
-\mathbb{E}\left[\left\lVert u\left(\infty, \cdot\right) \right\rVert_{L^2}^2\right] = \sum_{n = 1}^\infty \frac{\sigma^2 L^2}{2\kappa \pi^2 n^2} = \frac{\sigma^2 L^2}{12\kappa} < +\infty.
+\begin{aligned}
+\mathbb{E}\left[\left\lVert u\left(\infty, \cdot\right) \right\rVert_{L^2}^2\right] &= \sum_{n = 1}^\infty \frac{\sigma^2 L^2}{2\kappa \pi^2 n^2} \\
+  &= \frac{\sigma^2 L^2}{12\kappa} \\
+  &< +\infty.
+\end{aligned}
 $$ {numbered=false}
 
   需要注意，若空间维数 $d \geq 2$，特征值按 $\lambda_{\mathbf{n}} \sim \left\lVert \mathbf{n} \right\rVert^2$ 增长使得级数 $\displaystyle \sum \lambda_{\mathbf{n}}^{-1}$ 发散，此时由时空白噪声驱动的随机热方程不再存在函数值解，而仅能作为广义分布（Schwartz 分布）存在。
@@ -211,7 +215,10 @@ $$ {#eq-sp-langevin}
 方程 @ref(eq-sp-langevin)的漂移为 $\mathbf{b}\left(\mathbf{x}\right) = -\nabla U\left(\mathbf{x}\right)$，扩散协方差矩阵为 $\mathbf{A} = \frac{2}{\beta} \mathbf{I}_d$。高维 Fokker–Planck 方程（@ref(thm-sp-fokker-planck) 的高维推广）的伴随算子作用为
 
 $$
-\mathcal{L}^* p = -\nabla \cdot \left(\mathbf{b} p\right) + \frac{1}{2}\sum_{i = 1}^d \frac{\partial^2}{\partial x_i^2}\left(\frac{2}{\beta} p\right) = \nabla \cdot \left(p \nabla U + \frac{1}{\beta}\nabla p\right).
+\begin{aligned}
+\mathcal{L}^* p &= -\nabla \cdot \left(\mathbf{b} p\right) + \frac{1}{2}\sum_{i = 1}^d \frac{\partial^2}{\partial x_i^2}\left(\frac{2}{\beta} p\right) \\
+  &= \nabla \cdot \left(p \nabla U + \frac{1}{\beta}\nabla p\right).
+\end{aligned}
 $$ {numbered=false}
 
   将 $p_\infty\left(\mathbf{x}\right) = Z^{-1} \mathrm{e}^{-\beta U\left(\mathbf{x}\right)}$ 代入，注意到 $\nabla p_\infty = -\beta p_\infty \nabla U$，括号内的概率流向量恒为零：

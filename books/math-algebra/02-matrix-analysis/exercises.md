@@ -1551,11 +1551,13 @@ $$ {numbered=false}
 假设所有矩阵维数相容且 $\mathbf{A}, \mathbf{B}$ 为常数矩阵，利用微分法与迹技巧分别计算下列函数对 $\mathbf{X}$ 的梯度：
 
 $$
-f_1\left(\mathbf{X}\right) = \tr\left(\mathbf{A}\mathbf{X}\right), \quad
-    f_2\left(\mathbf{X}\right) = \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right), \quad
-    f_3\left(\mathbf{X}\right) = \left\lVert \mathbf{X} - \mathbf{A} \right\rVert_{\mathrm{F}}^2, \quad
-    f_4\left(\mathbf{X}\right) = \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right), \quad
-    f_5\left(\mathbf{X}\right) = \tr\left(\mathbf{A}\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right).
+\begin{aligned}
+f_1\left(\mathbf{X}\right) &= \tr\left(\mathbf{A}\mathbf{X}\right), \\
+f_2\left(\mathbf{X}\right) &= \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right), \\
+f_3\left(\mathbf{X}\right) &= \left\lVert \mathbf{X} - \mathbf{A} \right\rVert_{\mathrm{F}}^2, \\
+f_4\left(\mathbf{X}\right) &= \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right), \\
+f_5\left(\mathbf{X}\right) &= \tr\left(\mathbf{A}\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 

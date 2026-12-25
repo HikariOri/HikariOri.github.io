@@ -150,7 +150,11 @@ $$ {numbered=false}
 观察香农–哈特利公@ref(eq-it-shannon-hartley)在极限带宽下的行为极具启发性：当固定总发射功率 $P$ 与噪声谱密度 $N_0$ 而令带宽 $B \to +\infty$ 时，总噪声功率 $N_0 B$ 同步增长，利用 $\displaystyle \lim_{u \to 0}\frac{\ln\left(1 + u\right)}{u} = 1$ 得无限带宽香农极限：
 
 $$
-C_\infty = \lim_{B \to +\infty} B\log_2\left(1 + \frac{P}{N_0 B}\right) = \frac{P}{N_0 \ln 2} \approx 1.4427\,\frac{P}{N_0}\quad\text{（bit/s）}.
+\begin{aligned}
+C_\infty &= \lim_{B \to +\infty} B\log_2\left(1 + \frac{P}{N_0 B}\right) \\
+  &= \frac{P}{N_0 \ln 2} \\
+  &\approx 1.4427\,\frac{P}{N_0}\quad\text{（bit/s）}.
+\end{aligned}
 $$ {numbered=false}
 
 由此立得可靠通信所需的最低每比特能量噪声比（香农功率极限）：$\frac{E_b}{N_0} = \frac{P / C_\infty}{N_0} \geq \ln 2 \approx -1.59\text{ dB}$。
@@ -243,7 +247,12 @@ $$ {numbered=false}
   对高斯信源，若 $D \geq \sigma^2$，令 $\hat{X} \equiv 0$ 即得 $\mathbb{E}\left[X^2\right] = \sigma^2 \leq D$ 与 $R\left(D\right) = 0$。当 $0 < D < \sigma^2$ 时，由微分熵平移不变性、条件化减熵与高斯最大熵定理（@ref(thm-it-gauss-max-entropy)）：
 
 $$
-I\left(X; \hat{X}\right) = h\left(X\right) - h\left(X - \hat{X} \mid \hat{X}\right) \geq h\left(X\right) - h\left(X - \hat{X}\right) \geq \frac{1}{2}\log_2\left(2\pi\mathrm{e}\sigma^2\right) - \frac{1}{2}\log_2\left(2\pi\mathrm{e} D\right) = \frac{1}{2}\log_2\frac{\sigma^2}{D},
+\begin{aligned}
+I\left(X; \hat{X}\right) &= h\left(X\right) - h\left(X - \hat{X} \mid \hat{X}\right) \\
+  &\geq h\left(X\right) - h\left(X - \hat{X}\right) \\
+  &\geq \frac{1}{2}\log_2\left(2\pi\mathrm{e}\sigma^2\right) - \frac{1}{2}\log_2\left(2\pi\mathrm{e} D\right) \\
+  &= \frac{1}{2}\log_2\frac{\sigma^2}{D},
+\end{aligned}
 $$ {numbered=false}
 
   其中用到了 $\operatorname{Var}\left(X - \hat{X}\right) \leq \mathbb{E}\left[\left(X - \hat{X}\right)^2\right] \leq D$。反向测试信道取独立高斯变量 $\hat{X} \sim \mathcal{N}\left(0, \sigma^2 - D\right)$ 与 $N \sim \mathcal{N}\left(0, D\right)$ 并令 $X = \hat{X} + N$，即可精确达到上述下界。
@@ -256,7 +265,10 @@ $$ {numbered=false}
 对一般离散信源，引入乘子 $\beta \geq 0$（代表斜率 $\beta = -R'\left(D\right)$，以自然对数计）极小化拉格朗日泛函 $\mathcal{L} = I\left(X; \hat{X}\right) + \beta \mathbb{E}\left[d\left(X, \hat{X}\right)\right]$。固定输出边缘分布 $q\left(\hat{x}\right)$ 对条件分布 $p\left(\hat{x} \mid x\right)$ 求变分，得到具有玻尔兹曼–Softmax 形式的最优测试信道：
 
 $$
-p\left(\hat{x} \mid x\right) = \frac{q\left(\hat{x}\right)\,\mathrm{e}^{-\beta d\left(x, \hat{x}\right)}}{\sum_{\hat{x}'} q\left(\hat{x}'\right)\,\mathrm{e}^{-\beta d\left(x, \hat{x}'\right)}}, \qquad q\left(\hat{x}\right) = \sum_x p\left(x\right) p\left(\hat{x} \mid x\right).
+\begin{aligned}
+p\left(\hat{x} \mid x\right) &= \frac{q\left(\hat{x}\right)\,\mathrm{e}^{-\beta d\left(x, \hat{x}\right)}}{\sum_{\hat{x}'} q\left(\hat{x}'\right)\,\mathrm{e}^{-\beta d\left(x, \hat{x}'\right)}}, \\
+q\left(\hat{x}\right) &= \sum_x p\left(x\right) p\left(\hat{x} \mid x\right).
+\end{aligned}
 $$ {#eq-it-rd-ba}
 
 在@ref(eq-it-rd-ba)两式间交替迭代即构成率失真 Blahut–Arimoto 算法，扫描参数 $\beta \in \left(0, +\infty\right)$ 即可描出完整的率失真曲线。

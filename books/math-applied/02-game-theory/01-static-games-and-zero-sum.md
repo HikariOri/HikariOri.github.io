@@ -146,8 +146,10 @@ $$ {#eq-gt-weak-minimax}
 对任意有限双人零和博弈矩阵 $\mathbf{A} \in \mathbb{R}^{m\times n}$，在混合策略空间 $\Delta_m \times \Delta_n$ 上存在唯一的博弈值（Game Value）$v^* \in \mathbb{R}$，使得
 
 $$
-v^* = \max_{\mathbf{p} \in \Delta_m} \min_{\mathbf{q} \in \Delta_n} \mathbf{p}^{\mathsf{T}} \mathbf{A} \mathbf{q}
-      = \min_{\mathbf{q} \in \Delta_n} \max_{\mathbf{p} \in \Delta_m} \mathbf{p}^{\mathsf{T}} \mathbf{A} \mathbf{q}.
+\begin{aligned}
+v^* &= \max_{\mathbf{p} \in \Delta_m} \min_{\mathbf{q} \in \Delta_n} \mathbf{p}^{\mathsf{T}} \mathbf{A} \mathbf{q} \\
+  &= \min_{\mathbf{q} \in \Delta_n} \max_{\mathbf{p} \in \Delta_m} \mathbf{p}^{\mathsf{T}} \mathbf{A} \mathbf{q}.
+\end{aligned}
 $$ {#eq-gt-minimax}
 
 进一步地，$(\mathbf{p}^*, \mathbf{q}^*)$ 是混合策略纳什均衡当且仅当 $\mathbf{p}^*$ 实现极大极小且 $\mathbf{q}^*$ 实现极小极大。

@@ -205,8 +205,10 @@ $$ {numbered=false}
 阶乘 $n!$ 末尾零的个数等于 $v_5\left(n!\right)$，依次为 $v_5\left(10!\right) = 2$，$v_5\left(100!\right) = 24$，$v_5\left(1000!\right) = 200 + 40 + 8 + 1 = 249$，$v_5\left(10000!\right) = 2000 + 400 + 80 + 16 + 3 = 2499$。又 $v_2\left(50!\right) = 47$、$v_5\left(50!\right) = 12$，故
 
 $$
-v_2\binom{100}{50} = v_2\left(100!\right) - 2v_2\left(50!\right) = 97 - 94 = 3, \qquad
-  v_5\binom{100}{50} = v_5\left(100!\right) - 2v_5\left(50!\right) = 24 - 24 = 0.
+\begin{aligned}
+v_2\binom{100}{50} &= v_2\left(100!\right) - 2v_2\left(50!\right) = 97 - 94 = 3, \\
+v_5\binom{100}{50} &= v_5\left(100!\right) - 2v_5\left(50!\right) = 24 - 24 = 0.
+\end{aligned}
 $$ {numbered=false}
 :::
 

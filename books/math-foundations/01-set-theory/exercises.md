@@ -796,7 +796,11 @@ $t \in \left(0, 1\right)$ 时并 $\left[0, 1\right)$、交 $\left\{0\right\}$；
 设 $I \neq \emptyset$，所有集合在固定全集中，证明：
 
 $$
-A \cap \left(\bigcup_{i \in I} B_i\right) = \bigcup_{i \in I} \left(A \cap B_i\right), \quad A \cup \left(\bigcap_{i \in I} B_i\right) = \bigcap_{i \in I} \left(A \cup B_i\right), \quad A \setminus \left(\bigcup_{i \in I} B_i\right) = \bigcap_{i \in I} \left(A \setminus B_i\right).
+\begin{aligned}
+A \cap \left(\bigcup_{i \in I} B_i\right) &= \bigcup_{i \in I} \left(A \cap B_i\right), \\
+A \cup \left(\bigcap_{i \in I} B_i\right) &= \bigcap_{i \in I} \left(A \cup B_i\right), \\
+A \setminus \left(\bigcup_{i \in I} B_i\right) &= \bigcap_{i \in I} \left(A \setminus B_i\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -1532,7 +1536,11 @@ C_1 = \left\{\left(x, y\right) \in \RR^2 \mid x + y \leq 1\right\}, \quad C_2 = 
 $$ {numbered=false}
 
 $$
-C_3 = \left\{\left(x, y\right) \in \RR^2 \mid x^2 + y^2 = 1\right\}, \quad C_4 = \left\{\left(x, y\right) \in \RR^2 \mid x y \geq 0\right\}, \quad C_5 = \left\{x \in \RR \mid \left\lvert x \right\rvert \geq 1\right\}.
+\begin{aligned}
+C_3 &= \left\{\left(x, y\right) \in \RR^2 \mid x^2 + y^2 = 1\right\}, \\
+C_4 &= \left\{\left(x, y\right) \in \RR^2 \mid x y \geq 0\right\}, \\
+C_5 &= \left\{x \in \RR \mid \left\lvert x \right\rvert \geq 1\right\}.
+\end{aligned}
 $$ {numbered=false}
 :::
 

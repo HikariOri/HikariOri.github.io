@@ -122,19 +122,24 @@ $$ {#eq-na-gamma-n}
 对 $n$ 施数学归纳法。当 $n = 1$ 且 $\rho_1 = 1$ 时，$\left\lvert \theta_1 \right\rvert = \left\lvert \delta_1 \right\rvert \leq u \leq \frac{u}{1 - u}$；当 $\rho_1 = -1$ 时，$\left\lvert \frac{1}{1+\delta_1} - 1 \right\rvert = \frac{\left\lvert \delta_1 \right\rvert}{\left\lvert 1+\delta_1 \right\rvert} \leq \frac{u}{1 - u}$。设对 $n - 1$ 成立，即 $\left\lvert \theta_{n-1} \right\rvert \leq \frac{\left(n-1\right)u}{1 - \left(n-1\right)u}$。若 $\rho_n = 1$，则
 
 $$
-\left\lvert \theta_n \right\rvert = \left\lvert \theta_{n-1} + \delta_n + \theta_{n-1}\delta_n \right\rvert
-    \leq \frac{\left(n-1\right)u}{1 - \left(n-1\right)u}\left(1 + u\right) + u
-    = \frac{n u}{1 - \left(n-1\right)u} \leq \frac{n u}{1 - n u}.
+\begin{aligned}
+\left\lvert \theta_n \right\rvert &= \left\lvert \theta_{n-1} + \delta_n + \theta_{n-1}\delta_n \right\rvert \\
+  &\leq \frac{\left(n-1\right)u}{1 - \left(n-1\right)u}\left(1 + u\right) + u \\
+  &= \frac{n u}{1 - \left(n-1\right)u} \\
+  &\leq \frac{n u}{1 - n u}.
+\end{aligned}
 $$ {numbered=false}
 
   若 $\rho_n = -1$，则
 
 $$
-\left\lvert \theta_n \right\rvert = \left\lvert \frac{1 + \theta_{n-1}}{1 + \delta_n} - 1 \right\rvert
-    \leq \frac{\left\lvert \theta_{n-1} \right\rvert + u}{1 - u}
-    \leq \frac{1}{1 - u}\left(\frac{\left(n-1\right)u}{1 - \left(n-1\right)u} + u\right)
-    = \frac{n u - \left(n-1\right)u^2}{\left(1 - u\right)\left(1 - \left(n-1\right)u\right)}
-    \leq \frac{n u}{1 - n u},
+\begin{aligned}
+\left\lvert \theta_n \right\rvert &= \left\lvert \frac{1 + \theta_{n-1}}{1 + \delta_n} - 1 \right\rvert \\
+  &\leq \frac{\left\lvert \theta_{n-1} \right\rvert + u}{1 - u} \\
+  &\leq \frac{1}{1 - u}\left(\frac{\left(n-1\right)u}{1 - \left(n-1\right)u} + u\right) \\
+  &= \frac{n u - \left(n-1\right)u^2}{\left(1 - u\right)\left(1 - \left(n-1\right)u\right)} \\
+  &\leq \frac{n u}{1 - n u},
+\end{aligned}
 $$ {numbered=false}
 
   其中最后一步利用了 $\left(1 - u\right)\left(1 - \left(n-1\right)u\right) = 1 - n u + \left(n-1\right)u^2 \geq 1 - n u$。归纳完成。
@@ -167,8 +172,10 @@ $$ {#eq-na-stable-quad}
 在机器学习、贝叶斯推断与统计物理中，频繁需要计算对数配分函数 $\displaystyle L = \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right)$ 及 Softmax 概率分布。当某些分量 $x_i$ 很大（例如 $x_i = 1000$）时，$\mathrm{e}^{x_i}$ 直接上溢；当所有分量均为大负数时，指数项全部下溢为零导致 $\ln 0$。令 $m \coloneqq \max_{1 \leq i \leq n} x_i$，借助平移不变性即可获得完全免疫上溢且抑制全下溢的 Log-Sum-Exp 技巧与稳定 Softmax 公式：
 
 $$
-\ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right) = m + \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i - m}\right), \qquad
-    \operatorname{softmax}\left(x_i\right) = \frac{\mathrm{e}^{x_i - m}}{\sum_{j=1}^{n} \mathrm{e}^{x_j - m}}.
+\begin{aligned}
+\ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right) &= m + \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i - m}\right), \\
+\operatorname{softmax}\left(x_i\right) &= \frac{\mathrm{e}^{x_i - m}}{\sum_{j=1}^{n} \mathrm{e}^{x_j - m}}.
+\end{aligned}
 $$ {#eq-na-lse}
 
 此时每个指数的自变量满足 $x_i - m \leq 0$，故 $\mathrm{e}^{x_i - m} \in \left(0, 1\right]$ 且至少有一项等于 $1$，从而求和结果必落于 $\left[1, n\right]$ 之间。
@@ -196,7 +203,10 @@ $$ {#eq-na-lse}
 1. 设 $y = f\left(x\right)$ 在 $x \neq 0$ 处可微且 $f\left(x\right) \neq 0$，则问题 $f$ 在 $x$ 处的局部相对条件数定义为
 
 $$
-\kappa_f\left(x\right) \coloneqq \lim_{\varepsilon \to 0^+} \sup_{\left\lvert \Delta x \right\rvert \leq \varepsilon \left\lvert x \right\rvert} \frac{\left\lvert f\left(x + \Delta x\right) - f\left(x\right) \right\rvert / \left\lvert f\left(x\right) \right\rvert}{\left\lvert \Delta x \right\rvert / \left\lvert x \right\rvert} = \left\lvert \frac{x f'\left(x\right)}{f\left(x\right)} \right\rvert.
+\begin{aligned}
+\kappa_f\left(x\right) &\coloneqq \lim_{\varepsilon \to 0^+} \sup_{\left\lvert \Delta x \right\rvert \leq \varepsilon \left\lvert x \right\rvert} \frac{\left\lvert f\left(x + \Delta x\right) - f\left(x\right) \right\rvert / \left\lvert f\left(x\right) \right\rvert}{\left\lvert \Delta x \right\rvert / \left\lvert x \right\rvert} \\
+  &= \left\lvert \frac{x f'\left(x\right)}{f\left(x\right)} \right\rvert.
+\end{aligned}
 $$ {#eq-na-scalar-cond}
 
 2. 对于给定诱导矩阵范数 $\left\lVert \cdot \right\rVert$ 与可逆方阵 $\mathbf{A} \in \CC^{n \times n}$，矩阵 $\mathbf{A}$ 的条件数定义为

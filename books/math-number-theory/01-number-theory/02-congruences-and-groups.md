@@ -130,7 +130,10 @@ $$ {#eq-nt-euler-theorem}
 设 $r_1, r_2, \dots, r_{\varphi\left(n\right)}$ 为模 $n$ 的一个既约剩余系（即全体与 $n$ 互素的剩余类代表）。因 $\gcd\left(a, n\right) = 1$，由同余约分律（@ref(prop-nt-cancellation)）可知 $a r_1, a r_2, \dots, a r_{\varphi\left(n\right)}$ 仍两两互不同余且与 $n$ 互素，故它们只是原既约剩余系的一个重排。将所有元素相乘，得
 
 $$
-a^{\varphi\left(n\right)} \prod_{i=1}^{\varphi\left(n\right)} r_i \equiv \prod_{i=1}^{\varphi\left(n\right)} \left(a r_i\right) \equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}.
+\begin{aligned}
+a^{\varphi\left(n\right)} \prod_{i=1}^{\varphi\left(n\right)} r_i &\equiv \prod_{i=1}^{\varphi\left(n\right)} \left(a r_i\right) \\
+  &\equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}.
+\end{aligned}
 $$ {numbered=false}
 
   由于 $\displaystyle \gcd\bigl(\prod_i r_i, n\bigr) = 1$，两边约去 $\displaystyle \prod_i r_i$ 即得@ref(eq-nt-euler-theorem)。

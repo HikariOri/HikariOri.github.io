@@ -49,7 +49,11 @@ $$ {#eq-prob-lotus}
 我们对离散情形给出直接证明（一般情形本质上是测度论中的推进测度变量代换公式 $\displaystyle \int_\Omega g\left(X\right) \dif \PP = \allowbreak \int_\RR g\left(x\right) \dif \mu_X\left(x\right)$）。设 $Y = g\left(X\right)$ 取值于可数集 $\mathcal{Y}$。因 $\displaystyle \sum_x \left\lvert g\left(x\right) \right\rvert p_X\left(x\right) \allowbreak < +\infty$，绝对收敛级数允许任意分组重排，按 $g\left(x\right) = y$ 的原像纤维将 $x$ 归类得
 
 $$
-\sum_x g\left(x\right) p_X\left(x\right) = \sum_{y \in \mathcal{Y}} \sum_{x:\, g\left(x\right) = y} y \, \mathbb{P}\left(X = x\right) = \sum_{y \in \mathcal{Y}} y \, \mathbb{P}\left(g\left(X\right) = y\right) = \mathbb{E}\left[Y\right].
+\begin{aligned}
+\sum_x g\left(x\right) p_X\left(x\right) &= \sum_{y \in \mathcal{Y}} \sum_{x:\, g\left(x\right) = y} y \, \mathbb{P}\left(X = x\right) \\
+  &= \sum_{y \in \mathcal{Y}} y \, \mathbb{P}\left(g\left(X\right) = y\right) \\
+  &= \mathbb{E}\left[Y\right].
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -84,7 +88,11 @@ $$ {numbered=false}
   在一般概率空间上，@ref(eq-prob-exp-linear)直接源于勒贝格积分的线性性。当 $X \perp Y$ 且联合密度存在时，$f_{X,Y}\left(x, y\right) = f_X\left(x\right) f_Y\left(y\right)$ 几乎处处成立，由托内利–富比尼定理先验得 $\mathbb{E}\left[\left\lvert XY \right\rvert\right] = \mathbb{E}\left[\left\lvert X \right\rvert\right]\mathbb{E}\left[\left\lvert Y \right\rvert\right] < +\infty$，进而分离变量得
 
 $$
-\mathbb{E}\left[XY\right] = \iint_{\RR^2} x y f_X\left(x\right) f_Y\left(y\right) \dif x \dif y = \left(\int_\RR x f_X\left(x\right) \dif x\right)\left(\int_\RR y f_Y\left(y\right) \dif y\right) = \mathbb{E}\left[X\right]\mathbb{E}\left[Y\right].
+\begin{aligned}
+\mathbb{E}\left[XY\right] &= \iint_{\RR^2} x y f_X\left(x\right) f_Y\left(y\right) \dif x \dif y \\
+  &= \left(\int_\RR x f_X\left(x\right) \dif x\right)\left(\int_\RR y f_Y\left(y\right) \dif y\right) \\
+  &= \mathbb{E}\left[X\right]\mathbb{E}\left[Y\right].
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -161,7 +169,12 @@ $$ {#eq-prob-cov-matrix}
 协方差矩阵的对角元为各分量的方差 $\sigma_i^2$，非对角元为两两协方差。显然 $\boldsymbol{\Sigma}^{\mathsf{T}} = \boldsymbol{\Sigma}$ 对称；且对任意确定性向量 $\mathbf{v} \in \RR^n$，有
 
 $$
-\mathbf{v}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{v} = \mathbb{E}\left[\mathbf{v}^{\mathsf{T}} \left(\mathbf{X} - \boldsymbol{\mu}\right)\left(\mathbf{X} - \boldsymbol{\mu}\right)^{\mathsf{T}} \mathbf{v}\right] = \mathbb{E}\left[\left(\mathbf{v}^{\mathsf{T}} \left(\mathbf{X} - \boldsymbol{\mu}\right)\right)^2\right] = \operatorname{Var}\left(\mathbf{v}^{\mathsf{T}} \mathbf{X}\right) \geq 0,
+\begin{aligned}
+\mathbf{v}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{v} &= \mathbb{E}\left[\mathbf{v}^{\mathsf{T}} \left(\mathbf{X} - \boldsymbol{\mu}\right)\left(\mathbf{X} - \boldsymbol{\mu}\right)^{\mathsf{T}} \mathbf{v}\right] \\
+  &= \mathbb{E}\left[\left(\mathbf{v}^{\mathsf{T}} \left(\mathbf{X} - \boldsymbol{\mu}\right)\right)^2\right] \\
+  &= \operatorname{Var}\left(\mathbf{v}^{\mathsf{T}} \mathbf{X}\right) \\
+  &\geq 0,
+\end{aligned}
 $$ {numbered=false}
 
 故协方差矩阵恒为对称半正定矩阵。依据《代数学》实对称矩阵的谱定理（@ref(math-algebra::thm-la-spectral)），任意协方差矩阵均可正交对角化为 $\boldsymbol{\Sigma} = \mathbf{Q} \boldsymbol{\Lambda} \mathbf{Q}^{\mathsf{T}}$，其中 $\mathbf{Q}$ 为正交矩阵，$\boldsymbol{\Lambda} = \diag\left(\lambda_1, \dots, \lambda_n\right)$ 且 $\lambda_i \geq 0$。在几何上，特征向量定义了随机云的主轴方向，特征值的平方根刻画沿各主轴的标准差尺度——这正是主成分分析（PCA）、卡尔曼滤波以及三维高斯泼溅（3D Gaussian Splatting）的几何根基[@deisenroth-mml]。
@@ -178,7 +191,11 @@ $$ {#eq-prob-cov-affine}
 按分量应用期望线性性即得 $\boldsymbol{\mu}_Y = \mathbb{E}\left[\mathbf{A} \mathbf{X} + \mathbf{b}\right] = \mathbf{A} \boldsymbol{\mu}_X + \mathbf{b}$。由此 $\mathbf{Y} - \boldsymbol{\mu}_Y = \mathbf{A}\left(\mathbf{X} - \boldsymbol{\mu}_X\right)$，代入协方差矩阵定义 @ref(eq-prob-cov-matrix)并再次利用矩阵乘法与期望的线性性，得
 
 $$
-\boldsymbol{\Sigma}_Y = \mathbb{E}\left[\mathbf{A}\left(\mathbf{X} - \boldsymbol{\mu}_X\right)\left(\mathbf{X} - \boldsymbol{\mu}_X\right)^{\mathsf{T}} \mathbf{A}^{\mathsf{T}}\right] = \mathbf{A} \, \mathbb{E}\left[\left(\mathbf{X} - \boldsymbol{\mu}_X\right)\left(\mathbf{X} - \boldsymbol{\mu}_X\right)^{\mathsf{T}}\right] \mathbf{A}^{\mathsf{T}} = \mathbf{A} \boldsymbol{\Sigma}_X \mathbf{A}^{\mathsf{T}}.
+\begin{aligned}
+\boldsymbol{\Sigma}_Y &= \mathbb{E}\left[\mathbf{A}\left(\mathbf{X} - \boldsymbol{\mu}_X\right)\left(\mathbf{X} - \boldsymbol{\mu}_X\right)^{\mathsf{T}} \mathbf{A}^{\mathsf{T}}\right] \\
+  &= \mathbf{A} \, \mathbb{E}\left[\left(\mathbf{X} - \boldsymbol{\mu}_X\right)\left(\mathbf{X} - \boldsymbol{\mu}_X\right)^{\mathsf{T}}\right] \mathbf{A}^{\mathsf{T}} \\
+  &= \mathbf{A} \boldsymbol{\Sigma}_X \mathbf{A}^{\mathsf{T}}.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -273,7 +290,10 @@ $$ {numbered=false}
   其中用到了 $\mathbb{E}\left[X - m\left(Y\right) \mid Y\right] = m\left(Y\right) - m\left(Y\right) = 0$。于是
 
 $$
-\mathbb{E}\left[\left(X - g\left(Y\right)\right)^2\right] = \mathbb{E}\left[\left(X - m\left(Y\right)\right)^2\right] + \mathbb{E}\left[\left(m\left(Y\right) - g\left(Y\right)\right)^2\right] \geq \mathbb{E}\left[\left(X - m\left(Y\right)\right)^2\right],
+\begin{aligned}
+\mathbb{E}\left[\left(X - g\left(Y\right)\right)^2\right] &= \mathbb{E}\left[\left(X - m\left(Y\right)\right)^2\right] + \mathbb{E}\left[\left(m\left(Y\right) - g\left(Y\right)\right)^2\right] \\
+  &\geq \mathbb{E}\left[\left(X - m\left(Y\right)\right)^2\right],
+\end{aligned}
 $$ {numbered=false}
 
   且等号成立当且仅当 $\mathbb{E}\left[\left(m\left(Y\right) - g\left(Y\right)\right)^2\right] = 0$，即 $g\left(Y\right) = \mathbb{E}\left[X \mid Y\right]$ 几乎必然成立。
@@ -351,7 +371,10 @@ $$ {#eq-prob-cf-taylor}
 因 $\left\lvert \mathrm{e}^{\mathrm{i} t X} \right\rvert = 1$ 对一切 $t \in \RR$ 与 $\omega \in \Omega$ 恒成立，故 $\varphi_X\left(t\right)$ 恒有限且 $\left\lvert \varphi_X\left(t\right) \right\rvert \leq \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} t X} \right\rvert\right] = 1$，$\varphi_X\left(0\right) = \mathbb{E}\left[1\right] = 1$。对任意 $t, h \in \RR$，有
 
 $$
-\left\lvert \varphi_X\left(t + h\right) - \varphi_X\left(t\right) \right\rvert = \left\lvert \mathbb{E}\left[\mathrm{e}^{\mathrm{i} t X}\left(\mathrm{e}^{\mathrm{i} h X} - 1\right)\right] \right\rvert \leq \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert\right].
+\begin{aligned}
+\left\lvert \varphi_X\left(t + h\right) - \varphi_X\left(t\right) \right\rvert &= \left\lvert \mathbb{E}\left[\mathrm{e}^{\mathrm{i} t X}\left(\mathrm{e}^{\mathrm{i} h X} - 1\right)\right] \right\rvert \\
+  &\leq \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert\right].
+\end{aligned}
 $$ {numbered=false}
 
   右端不依赖 $t$，且被积函数 $\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert \leq 2$ 满足 $h \to 0$ 时逐点趋于 $0$。由控制收敛定理（@ref(thm-prob-integral-limits)）得 $\displaystyle \lim_{h \to 0} \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert\right] = 0$，从而 $\varphi_X$ 在 $\RR$ 上一致连续。仿射性质与独立乘积法则直接源于指数恒等式与@ref(thm-prob-exp-linear)。对于高阶导数与展开 @ref(eq-prob-cf-taylor)，当 $\mathbb{E}\left[\left\lvert X \right\rvert^n\right] < +\infty$ 时，由复指数泰勒余项界 $\displaystyle \left\lvert \mathrm{e}^{\mathrm{i} u} - \sum_{k=0}^{n-1} \frac{\left(\mathrm{i} u\right)^k}{k!} \right\rvert \leq \min\left(\frac{\left\lvert u \right\rvert^n}{n!}, \frac{2\left\lvert u \right\rvert^{n-1}}{\left(n - 1\right)!}\right)$ 结合控制收敛定理可严格逐项求导并证得余项为 $o\left(\left\lvert t \right\rvert^n\right)$（唯一性定理的勒维反演证明详见[@durrett-probability]）。

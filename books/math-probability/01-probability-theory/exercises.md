@@ -913,7 +913,12 @@ $\mathbb{E}\left[X^n\right] = n! / \lambda^n$；$\mu_3 = 2/\lambda^3$，$\mu_4 =
 已知四个随机变量的 MGF 分别为
 
 $$
-M_1\left(t\right) = \left(0.3 + 0.7 \mathrm{e}^t\right)^8, \quad M_2\left(t\right) = \mathrm{e}^{3\left(\mathrm{e}^t - 1\right)}, \quad M_3\left(t\right) = \mathrm{e}^{2 t + 8 t^2}, \quad M_4\left(t\right) = \left(1 - 2 t\right)^{-5}.
+\begin{aligned}
+M_1\left(t\right) &= \left(0.3 + 0.7 \mathrm{e}^t\right)^8, \\
+M_2\left(t\right) &= \mathrm{e}^{3\left(\mathrm{e}^t - 1\right)}, \\
+M_3\left(t\right) &= \mathrm{e}^{2 t + 8 t^2}, \\
+M_4\left(t\right) &= \left(1 - 2 t\right)^{-5}.
+\end{aligned}
 $$ {numbered=false}
 
   识别每个随机变量的概率分布及参数，并求期望与方差。
@@ -1162,10 +1167,12 @@ $\mathbb{E}\left[S_{n+1} \mid \mathcal{F}_n\right] = S_n$；展开平方得 $\ma
 四种逆变换采样公式（数值实现时取 $1 - U$ 或截断以避免对 $0$ 取对数）分别为：
 
 $$
-X_{\mathrm{Exp}} = -\frac{\ln\left(1 - U\right)}{\lambda}, \quad
-  X_{\mathrm{Pareto}} = x_m \left(1 - U\right)^{-1/\alpha}, \quad
-  X_{\mathrm{Weibull}} = \lambda\left(-\ln\left(1 - U\right)\right)^{1/k}, \quad
-  X_{\mathrm{Logistic}} = \mu + s\ln\frac{U}{1 - U}.
+\begin{aligned}
+X_{\mathrm{Exp}} &= -\frac{\ln\left(1 - U\right)}{\lambda}, \\
+X_{\mathrm{Pareto}} &= x_m \left(1 - U\right)^{-1/\alpha}, \\
+X_{\mathrm{Weibull}} &= \lambda\left(-\ln\left(1 - U\right)\right)^{1/k}, \\
+X_{\mathrm{Logistic}} &= \mu + s\ln\frac{U}{1 - U}.
+\end{aligned}
 $$ {numbered=false}
 :::
 

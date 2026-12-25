@@ -194,7 +194,13 @@ $\frac{\left(z + \Delta z\right)^2 - z^2}{\Delta z} = 2z + \Delta z \to 2z$；$\
 利用柯西–黎曼方程判断下列函数的可微性与解析性：
 
 $$
-\text{(1) } f\left(z\right) = z^4, \quad \text{(2) } f\left(z\right) = \bar{z}^2, \quad \text{(3) } f\left(z\right) = \mathrm{e}^x\left(\cos y + \mathrm{i}\sin y\right), \quad \text{(4) } f\left(z\right) = x^2 + y^2 + 2\mathrm{i}xy, \quad \text{(5) } f\left(z\right) = x^2 - y^2 + 2\mathrm{i}xy.
+\begin{aligned}
+\text{(1) } f\left(z\right) &= z^4, \\
+\text{(2) } f\left(z\right) &= \bar{z}^2, \\
+\text{(3) } f\left(z\right) &= \mathrm{e}^x\left(\cos y + \mathrm{i}\sin y\right), \\
+\text{(4) } f\left(z\right) &= x^2 + y^2 + 2\mathrm{i}xy, \\
+\text{(5) } f\left(z\right) &= x^2 - y^2 + 2\mathrm{i}xy.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -1089,7 +1095,11 @@ $$ {numbered=false}
 证明对任意正整数 $m, n$ 有
 
 $$
-\int_{-\pi}^{\pi} \sin\left(nx\right)\cos\left(mx\right) \dif x = 0, \quad \int_{-\pi}^{\pi} \cos\left(nx\right)\cos\left(mx\right) \dif x = \pi\delta_{nm}, \quad \int_{-\pi}^{\pi} \sin\left(nx\right)\sin\left(mx\right) \dif x = \pi\delta_{nm}.
+\begin{aligned}
+\int_{-\pi}^{\pi} \sin\left(nx\right)\cos\left(mx\right) \dif x &= 0, \\
+\int_{-\pi}^{\pi} \cos\left(nx\right)\cos\left(mx\right) \dif x &= \pi\delta_{nm}, \\
+\int_{-\pi}^{\pi} \sin\left(nx\right)\sin\left(mx\right) \dif x &= \pi\delta_{nm}.
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -1276,7 +1286,10 @@ $\frac{\sqrt{\pi}}{2}\bigl[\mathrm{e}^{-\left(\omega - 5\right)^2 / 4} + \mathrm
 由 $\mathcal{F}\left\{t^n f\right\} = \mathrm{i}^n F^{\left(n\right)}\left(\omega\right)$ 及 $\mathcal{F}\left\{\mathrm{e}^{-t^2}\right\} = \sqrt{\pi}\,\mathrm{e}^{-\omega^2 / 4}$ 得
 
 $$
-\mathcal{F}\left\{t\mathrm{e}^{-t^2}\right\}\left(\omega\right) = -\frac{\mathrm{i}\sqrt{\pi}\omega}{2}\mathrm{e}^{-\omega^2 / 4}, \qquad \mathcal{F}\left\{t^2\mathrm{e}^{-t^2}\right\}\left(\omega\right) = \sqrt{\pi}\left(\frac{1}{2} - \frac{\omega^2}{4}\right)\mathrm{e}^{-\omega^2 / 4}.
+\begin{aligned}
+\mathcal{F}\left\{t\mathrm{e}^{-t^2}\right\}\left(\omega\right) &= -\frac{\mathrm{i}\sqrt{\pi}\omega}{2}\mathrm{e}^{-\omega^2 / 4}, \\
+\mathcal{F}\left\{t^2\mathrm{e}^{-t^2}\right\}\left(\omega\right) &= \sqrt{\pi}\left(\frac{1}{2} - \frac{\omega^2}{4}\right)\mathrm{e}^{-\omega^2 / 4}.
+\end{aligned}
 $$ {numbered=false}
 :::
 

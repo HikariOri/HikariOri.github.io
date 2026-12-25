@@ -217,7 +217,11 @@ $$
   对于各向同性，BRDF 仅依赖方位角差，结合可逆性进一步有：
 
 $$
-f_r\left(\theta_i, \phi_i; \theta_r, \phi_r\right) = f_r\left(\theta_i, \theta_r, \phi_r - \phi_i\right) = f_r\left(\theta_r, \theta_i, \phi_i - \phi_r\right) = f_r\left(\theta_i, \theta_r, \left|\phi_r - \phi_i\right|\right)
+\begin{aligned}
+f_r\left(\theta_i, \phi_i; \theta_r, \phi_r\right) &= f_r\left(\theta_i, \theta_r, \phi_r - \phi_i\right) \\
+  &= f_r\left(\theta_r, \theta_i, \phi_i - \phi_r\right) \\
+  &= f_r\left(\theta_i, \theta_r, \left|\phi_r - \phi_i\right|\right)
+\end{aligned}
 $$
 
   对于各向异性，BRDF 依赖绝对方位角 $\phi_i, \phi_r$，无法化简为 $\left|\phi_r - \phi_i\right|$ 的形式，但仍满足基本互易性 $f_r\left(\theta_i, \phi_i; \theta_r, \phi_r\right) = f_r\left(\theta_r, \phi_r; \theta_i, \phi_i\right)$。

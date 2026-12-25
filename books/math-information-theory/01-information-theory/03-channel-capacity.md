@@ -152,7 +152,11 @@ $$ {numbered=false}
   可达性的核心是香农的随机编码（Random Coding）与联合典型译码思想：取实现容量的输入分布 $p^*\left(x\right)$，按独立同分布随机生成 $M = 2^{n R}$ 个长为 $n$ 的码字构成随机码本。发送码字 $X^n\left(w\right)$ 后，由联合 AEP，真实输入输出对 $\left(X^n\left(w\right), Y^n\right)$ 落入联合典型集 $A_\varepsilon^{\left(n\right)}\left(X, Y\right)$ 的概率趋于 $1$；而任一错误码字 $X^n\left(w'\right)$（$w' \neq w$）与 $Y^n$ 相互独立，它们偶然同时落入联合典型集的概率约为
 
 $$
-\frac{\left\lvert A_\varepsilon^{\left(n\right)}\left(X, Y\right) \right\rvert}{\left\lvert A_\varepsilon^{\left(n\right)}\left(X\right) \right\rvert\left\lvert A_\varepsilon^{\left(n\right)}\left(Y\right) \right\rvert} \approx \frac{2^{n H\left(X, Y\right)}}{2^{n H\left(X\right)} 2^{n H\left(Y\right)}} = 2^{-n I\left(X; Y\right)} = 2^{-n C}.
+\begin{aligned}
+\frac{\left\lvert A_\varepsilon^{\left(n\right)}\left(X, Y\right) \right\rvert}{\left\lvert A_\varepsilon^{\left(n\right)}\left(X\right) \right\rvert\left\lvert A_\varepsilon^{\left(n\right)}\left(Y\right) \right\rvert} &\approx \frac{2^{n H\left(X, Y\right)}}{2^{n H\left(X\right)} 2^{n H\left(Y\right)}} \\
+  &= 2^{-n I\left(X; Y\right)} \\
+  &= 2^{-n C}.
+\end{aligned}
 $$ {numbered=false}
 
   对全部 $M - 1 < 2^{n R}$ 个错误码字应用并集界，平均译码错误概率受控于 $\varepsilon + 2^{n\left(R - C + 3\varepsilon\right)}$。只要 $R < C - 3\varepsilon$，该平均错误概率随 $n \to \infty$ 指数衰减至零；由此必存在至少一个确定性码本满足相同界，再剔除错误概率较高的那一半码字即可将平均错误概率转化为最大错误概率趋于零[@cover-thomas]。
@@ -178,7 +182,10 @@ q_t\left(y\right)  = \sum_{x \in \mathcal{X}} p_t\left(x\right) W\left(y \mid x\
 $$ {#eq-it-ba-q}
 
 $$
-d_t\left(x\right)  = D_{\mathrm{KL}}\bigl(W\left(\cdot \mid x\right) \,\|\, q_t\bigr) = \sum_{y \in \mathcal{Y}} W\left(y \mid x\right)\ln\frac{W\left(y \mid x\right)}{q_t\left(y\right)},
+\begin{aligned}
+d_t\left(x\right) &= D_{\mathrm{KL}}\bigl(W\left(\cdot \mid x\right) \,\|\, q_t\bigr) \\
+  &= \sum_{y \in \mathcal{Y}} W\left(y \mid x\right)\ln\frac{W\left(y \mid x\right)}{q_t\left(y\right)},
+\end{aligned}
 $$ {#eq-it-ba-d}
 
 $$
