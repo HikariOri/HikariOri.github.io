@@ -35,7 +35,7 @@ $$
 \mathbf{A} = \mathbf{L}\mathbf{L}^{\mathsf{T}}.
 $$ {#eq-na-cholesky}
 
-Cholesky 分解无需选主元即天然数值稳定（因为 $\sum_{j=1}^{i} l_{ij}^2 = a_{ii}$ 自动约束了因子元素大小），运算量约为 $\frac{1}{3}n^3$，仅为 LU 分解的一半，且只需存储矩阵下三角部分，广泛应用于协方差矩阵分解、高斯过程、卡尔曼滤波、二次规划与有限元刚度方程。对于一维微分方程或三次样条产生的三对角系统 $a_i x_{i-1} + b_i x_i + c_i x_{i+1} = d_i$，采用无选主元 LU 消元特化得到的 Thomas 追赶算法可将时间与存储复杂度均降至 $O\left(n\right)$（需注意：若矩阵不满足对角占优或对称正定，未经选主元的 Thomas 算法仍可能遭遇小主元不稳定）。
+Cholesky 分解无需选主元即天然数值稳定（因为 $\displaystyle \sum_{j=1}^{i} l_{ij}^2 = a_{ii}$ 自动约束了因子元素大小），运算量约为 $\frac{1}{3}n^3$，仅为 LU 分解的一半，且只需存储矩阵下三角部分，广泛应用于协方差矩阵分解、高斯过程、卡尔曼滤波、二次规划与有限元刚度方程。对于一维微分方程或三次样条产生的三对角系统 $a_i x_{i-1} + b_i x_i + c_i x_{i+1} = d_i$，采用无选主元 LU 消元特化得到的 Thomas 追赶算法可将时间与存储复杂度均降至 $O\left(n\right)$（需注意：若矩阵不满足对角占优或对称正定，未经选主元的 Thomas 算法仍可能遭遇小主元不稳定）。
 
 ### QR 分解与奇异值分解
 
@@ -69,7 +69,7 @@ $$ {#eq-na-svd}
 其中 $\boldsymbol{\Sigma} = \diag\left(\sigma_1, \dots, \sigma_p\right)$（$p = \min\left(m, n\right)$），奇异值按非增序排列 $\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_r > 0 = \sigma_{r+1} = \cdots = \sigma_p$（$r = \rank\left(\mathbf{A}\right)$）。借助 SVD 可立即构造 Moore–Penrose 伪逆（@ref(math-algebra::def-la-pinv)）$\mathbf{A}^+ = \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^{\mathsf{T}}$（将 $\boldsymbol{\Sigma}$ 中所有非零奇异值取倒数后转置），从而统一给出任意超定、欠定乃至秩亏线性最小二乘问题的最小范数解 $\mathbf{x}^+ = \mathbf{A}^+\mathbf{b}$。SVD 在降维、主成分分析（PCA）、图像压缩与病态反问题中的理论核心则是最佳低秩逼近定理[@golub-vanloan; @horn-johnson-matrix]。
 
 ::: theorem {#thm-na-eym title="Eckart–Young–Mirsky 最佳低秩逼近定理"}
-设 $\mathbf{A} = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}} \in \RR^{m \times n}$ 为奇异值分解（$r = \rank\left(\mathbf{A}\right)$）。对任意 $1 \leq k < r$，定义截断矩阵 $\mathbf{A}_k \coloneqq \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，则对一切秩不超过 $k$ 的矩阵 $\mathbf{B} \in \RR^{m \times n}$，在谱范数与 Frobenius 范数下均成立
+设 $\displaystyle \mathbf{A} = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}} \in \RR^{m \times n}$ 为奇异值分解（$r = \rank\left(\mathbf{A}\right)$）。对任意 $1 \leq k < r$，定义截断矩阵 $\displaystyle \mathbf{A}_k \coloneqq \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，则对一切秩不超过 $k$ 的矩阵 $\mathbf{B} \in \RR^{m \times n}$，在谱范数与 Frobenius 范数下均成立
 
 $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}, \qquad
@@ -100,11 +100,11 @@ $$ {#eq-na-eym}
 
 将非奇异矩阵 $\mathbf{A}$ 拆分为对角部分 $\mathbf{D}$、严格下三角部分 $\mathbf{L}$ 与严格上三角部分 $\mathbf{U}$，即 $\mathbf{A} = \mathbf{D} + \mathbf{L} + \mathbf{U}$（设 $a_{ii} \neq 0$），可得三类经典定常分裂迭代：
 
-**(1)** Jacobi 迭代法：$\mathbf{x}^{\left(k+1\right)} = \mathbf{D}^{-1}\bigl(\mathbf{b} - \left(\mathbf{L} + \mathbf{U}\right)\mathbf{x}^{\left(k\right)}\bigr)$，分量形式为 $x_i^{\left(k+1\right)} = \frac{1}{a_{ii}}\bigl(b_i - \sum_{j \neq i} a_{ij} x_j^{\left(k\right)}\bigr)$。所有分量仅依赖上一轮向量，天然易于并行化。
+1. Jacobi 迭代法：$\mathbf{x}^{\left(k+1\right)} = \mathbf{D}^{-1}\bigl(\mathbf{b} - \left(\mathbf{L} + \mathbf{U}\right)\mathbf{x}^{\left(k\right)}\bigr)$，分量形式为 $\displaystyle x_i^{\left(k+1\right)} = \frac{1}{a_{ii}}\bigl(b_i - \sum_{j \neq i} a_{ij} x_j^{\left(k\right)}\bigr)$。所有分量仅依赖上一轮向量，天然易于并行化。
 
-**(2)** Gauss–Seidel 迭代法：在更新第 $i$ 个分量时即时利用本轮已算出的 $x_1^{\left(k+1\right)}, \dots, x_{i-1}^{\left(k+1\right)}$，矩阵形式为 $\mathbf{x}^{\left(k+1\right)} = \left(\mathbf{D} + \mathbf{L}\right)^{-1}\bigl(\mathbf{b} - \mathbf{U}\mathbf{x}^{\left(k\right)}\bigr)$，在许多椭圆离散问题上收敛速度约为 Jacobi 的两倍。
+2. Gauss–Seidel 迭代法：在更新第 $i$ 个分量时即时利用本轮已算出的 $x_1^{\left(k+1\right)}, \dots, x_{i-1}^{\left(k+1\right)}$，矩阵形式为 $\mathbf{x}^{\left(k+1\right)} = \left(\mathbf{D} + \mathbf{L}\right)^{-1}\bigl(\mathbf{b} - \mathbf{U}\mathbf{x}^{\left(k\right)}\bigr)$，在许多椭圆离散问题上收敛速度约为 Jacobi 的两倍。
 
-**(3)** 逐次超松弛法（Successive Over-Relaxation，SOR）：引入松弛因子 $\omega \in \RR$ 对 Gauss–Seidel 增量加权外推：
+3. 逐次超松弛法（Successive Over-Relaxation，SOR）：引入松弛因子 $\omega \in \RR$ 对 Gauss–Seidel 增量加权外推：
 
 $$
 \left(\mathbf{D} + \omega\mathbf{L}\right)\mathbf{x}^{\left(k+1\right)} = \omega\mathbf{b} + \bigl[\left(1 - \omega\right)\mathbf{D} - \omega\mathbf{U}\bigr]\mathbf{x}^{\left(k\right)}.
@@ -125,7 +125,7 @@ $$ {#eq-na-rho-lt-1}
 :::
 
 ::: proof
-由矩阵分析中矩阵幂极限的刻画（将 $\mathbf{B}$ 化为 Jordan 标准形，或对任意 $\varepsilon > 0$ 构造诱导范数使 $\left\lVert \mathbf{B} \right\rVert \leq \rho\left(\mathbf{B}\right) + \varepsilon$），$\lim_{k \to \infty} \mathbf{B}^k = \mathbf{0}$ 当且仅当 $\rho\left(\mathbf{B}\right) < 1$[@horn-johnson-matrix]。当 $\rho\left(\mathbf{B}\right) < 1$ 时 $1$ 不是 $\mathbf{B}$ 的特征值，故 $\mathbf{I} - \mathbf{B}$ 非奇异、不动点唯一，且对一切 $\mathbf{e}^{\left(0\right)}$ 有 $\mathbf{e}^{\left(k\right)} = \mathbf{B}^k \mathbf{e}^{\left(0\right)} \to \mathbf{0}$。反之若存在 $\left\lvert \lambda \right\rvert \geq 1$ 及对应特征向量 $\mathbf{v} \neq \mathbf{0}$，取 $\mathbf{e}^{\left(0\right)} = \mathbf{v}$ 得 $\left\lVert \mathbf{e}^{\left(k\right)} \right\rVert = \left\lvert \lambda \right\rvert^k\left\lVert \mathbf{v} \right\rVert \not\to 0$。
+由矩阵分析中矩阵幂极限的刻画（将 $\mathbf{B}$ 化为 Jordan 标准形，或对任意 $\varepsilon > 0$ 构造诱导范数使 $\left\lVert \mathbf{B} \right\rVert \leq \rho\left(\mathbf{B}\right) + \varepsilon$），$\displaystyle \lim_{k \to \infty} \mathbf{B}^k = \mathbf{0}$ 当且仅当 $\rho\left(\mathbf{B}\right) < 1$[@horn-johnson-matrix]。当 $\rho\left(\mathbf{B}\right) < 1$ 时 $1$ 不是 $\mathbf{B}$ 的特征值，故 $\mathbf{I} - \mathbf{B}$ 非奇异、不动点唯一，且对一切 $\mathbf{e}^{\left(0\right)}$ 有 $\mathbf{e}^{\left(k\right)} = \mathbf{B}^k \mathbf{e}^{\left(0\right)} \to \mathbf{0}$。反之若存在 $\left\lvert \lambda \right\rvert \geq 1$ 及对应特征向量 $\mathbf{v} \neq \mathbf{0}$，取 $\mathbf{e}^{\left(0\right)} = \mathbf{v}$ 得 $\left\lVert \mathbf{e}^{\left(k\right)} \right\rVert = \left\lvert \lambda \right\rvert^k\left\lVert \mathbf{v} \right\rVert \not\to 0$。
 :::
 
 ### 共轭梯度法、Krylov 子空间与预条件技术
@@ -228,7 +228,7 @@ $$ {#eq-na-qr-eig}
 
 ### 矩阵函数的数值计算
 
-矩阵函数（如矩阵指数 $\mathrm{e}^{\mathbf{A}} \coloneqq \sum_{k=0}^{\infty} \frac{\mathbf{A}^k}{k!}$、矩阵对数 $\log\mathbf{A}$、矩阵平方根 $\mathbf{A}^{1/2}$ 以及三角函数 $\sin\mathbf{A}$）在常微分方程组 $\frac{\mathrm{d} \mathbf{x}}{\mathrm{d} t} = \mathbf{A}\mathbf{x}$（解析解 $\mathbf{x}\left(t\right) = \mathrm{e}^{t\mathbf{A}}\mathbf{x}\left(0\right)$）、控制论与量子演化中居于中心位置。直接截断幂级数或利用特征分解 $\mathbf{V}\mathrm{e}^{\boldsymbol{\Lambda}}\mathbf{V}^{-1}$ 计算 $\mathrm{e}^{\mathbf{A}}$ 在矩阵范数很大（严重灾难性消去）或矩阵接近亏损（$\kappa_2\left(\mathbf{V}\right)$ 极大）时均可能彻底失败。
+矩阵函数（如矩阵指数 $\displaystyle \mathrm{e}^{\mathbf{A}} \coloneqq \sum_{k=0}^{\infty} \frac{\mathbf{A}^k}{k!}$、矩阵对数 $\log\mathbf{A}$、矩阵平方根 $\mathbf{A}^{1/2}$ 以及三角函数 $\sin\mathbf{A}$）在常微分方程组 $\frac{\mathrm{d} \mathbf{x}}{\mathrm{d} t} = \mathbf{A}\mathbf{x}$（解析解 $\mathbf{x}\left(t\right) = \mathrm{e}^{t\mathbf{A}}\mathbf{x}\left(0\right)$）、控制论与量子演化中居于中心位置。直接截断幂级数或利用特征分解 $\mathbf{V}\mathrm{e}^{\boldsymbol{\Lambda}}\mathbf{V}^{-1}$ 计算 $\mathrm{e}^{\mathbf{A}}$ 在矩阵范数很大（严重灾难性消去）或矩阵接近亏损（$\kappa_2\left(\mathbf{V}\right)$ 极大）时均可能彻底失败。
 
 现代计算矩阵指数的标准方法（如 SciPy 的 `expm`）是缩放与平方法（Scaling and Squaring）结合对角 Padé 逼近：利用恒等式
 

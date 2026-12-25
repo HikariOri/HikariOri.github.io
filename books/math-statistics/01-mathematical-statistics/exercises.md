@@ -79,7 +79,7 @@ $Q_1 = 4$，$Q_2 = 7.5$，$Q_3 = 12$，$\operatorname{IQR} = 8$；异常值判�
 :::
 
 ::: exercise {#ex-stat-6 title="偏度、峰度与中心矩"}
-已知样本 $x = \left(1, 2, 2, 3, 4, 8, 15\right)$，定义经验中心矩 $m_k = \frac{1}{n}\sum_{i=1}^n \left(x_i - \overline{x}\right)^k$。
+已知样本 $x = \left(1, 2, 2, 3, 4, 8, 15\right)$，定义经验中心矩 $\displaystyle m_k = \frac{1}{n}\sum_{i=1}^n \left(x_i - \overline{x}\right)^k$。
 
 1. 求一至四阶经验中心矩。
 2. 求未校正的样本偏度 $g_1 = m_3 / m_2^{3/2}$、样本峰度 $b_2 = m_4 / m_2^2$ 与超额峰度 $g_2 = b_2 - 3$。
@@ -131,13 +131,13 @@ Z-score（以无偏标准差 $s = \sqrt{250}$）结果约为 $\left(-1.2649, -0.
 :::
 
 ::: exercise {#ex-stat-10 title="均值与中位数的最优化性质"}
-1. 证明 $\overline{x} = \argmin_{a \in \RR} \sum_{i=1}^n \left(x_i - a\right)^2$，并进一步证明 $\operatorname{Median}\left(x\right) \in \argmin_{a \in \RR} \sum_{i=1}^n \left\lvert x_i - a \right\rvert$。
+1. 证明 $\displaystyle \overline{x} = \argmin_{a \in \RR} \sum_{i=1}^n \left(x_i - a\right)^2$，并进一步证明 $\displaystyle \operatorname{Median}\left(x\right) \in \argmin_{a \in \RR} \sum_{i=1}^n \left\lvert x_i - a \right\rvert$。
 2. 解释为何平方误差对应均值、绝对误差对应中位数；当样本量 $n$ 为偶数时，绝对误差最小化问题的解是否唯一？
 3. 若改用四次方误差，最优中心位置需满足何种方程？这些性质与机器学习中的 MSE、MAE 损失函数有何联系？
 :::
 
 ::: solution {fold="closed"}
-对平方误差求导并令 $2\sum\left(a - x_i\right) = 0$ 得唯一解 $a = \overline{x}$；对绝对误差考察次梯度 $0 \in \sum \partial\left\lvert a - x_i \right\rvert$，当 $n$ 为偶数时 $\left[x_{\left(n/2\right)}, x_{\left(n/2+1\right)}\right]$ 上任一点均取得全局极小值；四次方误差最优解满足 $\sum_{i=1}^n \left(x_i - a\right)^3 = 0$。
+对平方误差求导并令 $\displaystyle 2\sum\left(a - x_i\right) = 0$ 得唯一解 $a = \overline{x}$；对绝对误差考察次梯度 $\displaystyle 0 \in \sum \partial\left\lvert a - x_i \right\rvert$，当 $n$ 为偶数时 $\left[x_{\left(n/2\right)}, x_{\left(n/2+1\right)}\right]$ 上任一点均取得全局极小值；四次方误差最优解满足 $\displaystyle \sum_{i=1}^n \left(x_i - a\right)^3 = 0$。
 :::
 
 ### 抽样理论与抽样分布
@@ -179,7 +179,7 @@ Z-score（以无偏标准差 $s = \sqrt{250}$）结果约为 $\left(-1.2649, -0.
 :::
 
 ::: exercise {#ex-stat-14 title="大数定律与切比雪夫界"}
-设 $X_i \iid \operatorname{Bernoulli}\left(0.6\right)$，令 $\hat{p}_n = \frac{1}{n}\sum_{i=1}^n X_i$。
+设 $X_i \iid \operatorname{Bernoulli}\left(0.6\right)$，令 $\displaystyle \hat{p}_n = \frac{1}{n}\sum_{i=1}^n X_i$。
 
 1. 求 $\mathbb{E}\left[\hat{p}_n\right]$ 与 $\operatorname{Var}\left(\hat{p}_n\right)$。
 2. 利用切比雪夫不等式计算 $\mathbb{P}\left(\left\lvert \hat{p}_n - 0.6 \right\rvert \geq 0.05\right)$ 的概率上界；若要求该上界不超过 $0.05$，至少需要多少样本？
@@ -194,7 +194,7 @@ $\mathbb{E}\left[\hat{p}_n\right] = 0.6$，$\operatorname{Var}\left(\hat{p}_n\ri
 设 $X_i \iid U\left(0, 10\right)$，抽取 $n = 100$ 个样本。
 
 1. 求总体均值与方差，并用中心极限定理近似样本均值 $\overline{X}$ 的分布。
-2. 近似计算 $\mathbb{P}\left(4.5 \leq \overline{X} \leq 5.5\right)$ 与 $\mathbb{P}\left(\sum_{i=1}^{100} X_i > 530\right)$。
+2. 近似计算 $\mathbb{P}\left(4.5 \leq \overline{X} \leq 5.5\right)$ 与 $\displaystyle \mathbb{P}\left(\sum_{i=1}^{100} X_i > 530\right)$。
 3. 若总体改为指数分布，中心极限定理是否仍适用？若改为标准柯西分布呢？
 :::
 
@@ -249,7 +249,7 @@ $F = 25/10 = 2.5$，自由度 $\left(11, 17\right)$，双侧等尾 $p = 2\mathbb
 ::: exercise {#ex-stat-20 title="样本方差无偏性与偏差分析"}
 设独立同分布样本具有均值 $\mu$ 与有限方差 $\sigma^2$。
 
-1. 证明代数恒等式 $\sum_{i=1}^n \left(X_i - \overline{X}\right)^2 = \sum_{i=1}^n \left(X_i - \mu\right)^2 - n\left(\overline{X} - \mu\right)^2$，并由此证明 $\mathbb{E}\left[S^2\right] = \sigma^2$。
+1. 证明代数恒等式 $\displaystyle \sum_{i=1}^n \left(X_i - \overline{X}\right)^2 = \sum_{i=1}^n \left(X_i - \mu\right)^2 - n\left(\overline{X} - \mu\right)^2$，并由此证明 $\mathbb{E}\left[S^2\right] = \sigma^2$。
 2. 该证明是否依赖正态假设？以 $n$ 为分母的经验方差有多大偏差？无偏方差估计量的平方根 $S$ 是否一定是总体标准差 $\sigma$ 的无偏估计量？
 :::
 
@@ -323,11 +323,11 @@ $\hat{\mu}_{\mathrm{MLE}} = 95/6 \approx 15.8333$（无偏），$\hat{\sigma}_{\
 设密度 $f\left(x; \lambda\right) = \lambda \mathrm{e}^{-\lambda x}$（$x \geq 0, \lambda > 0$），给定样本 $\left(0.5, 1.2, 0.8, 2.1, 1.4\right)$。
 
 1. 推导 $\lambda$ 的矩估计量与 MLE，计算具体估计值并检验其无偏性。
-2. 利用 $\sum_{i=1}^n X_i$ 的 Gamma 分布性质构造 $\lambda$ 的无偏估计量，并比较两种估计量的方差。
+2. 利用 $\displaystyle \sum_{i=1}^n X_i$ 的 Gamma 分布性质构造 $\lambda$ 的无偏估计量，并比较两种估计量的方差。
 :::
 
 ::: solution {fold="closed"}
-$\hat{\lambda}_{\mathrm{MLE}} = \hat{\lambda}_{\mathrm{MoM}} = 1/\overline{x} = 5/6 \approx 0.8333$；由 $\sum X_i \sim \operatorname{Gamma}\left(n, \lambda\right)$ 得 $\mathbb{E}\left[\hat{\lambda}_{\mathrm{MLE}}\right] = \frac{n}{n - 1}\lambda$，故无偏估计为 $\frac{n - 1}{\sum X_i} = 4/6 \approx 0.6667$（当 $n > 2$ 时其方差更小）。
+$\hat{\lambda}_{\mathrm{MLE}} = \hat{\lambda}_{\mathrm{MoM}} = 1/\overline{x} = 5/6 \approx 0.8333$；由 $\displaystyle \sum X_i \sim \operatorname{Gamma}\left(n, \lambda\right)$ 得 $\mathbb{E}\left[\hat{\lambda}_{\mathrm{MLE}}\right] = \frac{n}{n - 1}\lambda$，故无偏估计为 $\displaystyle \frac{n - 1}{\sum X_i} = 4/6 \approx 0.6667$（当 $n > 2$ 时其方差更小）。
 :::
 
 ::: exercise {#ex-stat-27 title="均匀分布的非正则最大似然估计"}
@@ -354,7 +354,7 @@ $\hat{\theta}_{\mathrm{MLE}} = X_{\left(n\right)}$，$\hat{\theta}_{\mathrm{MoM}
 :::
 
 ::: exercise {#ex-stat-29 title="充分统计量、完备性与 UMVUE"}
-设 $X_i \iid \operatorname{Poisson}\left(\lambda\right)$，令 $T = \sum_{i=1}^n X_i$。
+设 $X_i \iid \operatorname{Poisson}\left(\lambda\right)$，令 $\displaystyle T = \sum_{i=1}^n X_i$。
 
 1. 用 Fisher–Neyman 因子分解定理证明 $T$ 是充分统计量，写出 $T$ 的分布并证明其完备性。
 2. 用 Lehmann–Scheffé 定理证明 $T/n$ 是 $\lambda$ 的 UMVUE。
@@ -362,7 +362,7 @@ $\hat{\theta}_{\mathrm{MLE}} = X_{\left(n\right)}$，$\hat{\theta}_{\mathrm{MoM}
 :::
 
 ::: solution {fold="closed"}
-联合分布 $\mathrm{e}^{-n\lambda}\lambda^T / \prod x_i!$ 由因子分解定理知 $T \sim \operatorname{Poisson}\left(n\lambda\right)$ 充分，由幂级数唯一性证完备；$T/n$ 为 $\lambda$ 无偏函数故由 Lehmann–Scheffé 定理为 UMVUE；以 $\mathbf{1}_{\left\{X_1 = 0\right\}}$ 为初估计作 Rao–Blackwell 化得 $\mathbb{E}\left[\mathbf{1}_{\left\{X_1 = 0\right\}} \mid T\right] = \left(1 - 1/n\right)^T$（约定 $0^0 = 1$）。
+联合分布 $\displaystyle \mathrm{e}^{-n\lambda}\lambda^T / \prod x_i!$ 由因子分解定理知 $T \sim \operatorname{Poisson}\left(n\lambda\right)$ 充分，由幂级数唯一性证完备；$T/n$ 为 $\lambda$ 无偏函数故由 Lehmann–Scheffé 定理为 UMVUE；以 $\mathbf{1}_{\left\{X_1 = 0\right\}}$ 为初估计作 Rao–Blackwell 化得 $\mathbb{E}\left[\mathbf{1}_{\left\{X_1 = 0\right\}} \mid T\right] = \left(1 - 1/n\right)^T$（约定 $0^0 = 1$）。
 :::
 
 ::: exercise {#ex-stat-30 title="MLE 渐近理论与 Delta 方法"}
@@ -718,7 +718,7 @@ $\hat{\sigma}^2 = 5.1/3 = 1.7$，$\operatorname{SE}\left(\hat{\beta}_1\right) = 
 :::
 
 ::: exercise {#ex-stat-57 title="逻辑回归的凸性与 IRLS"}
-设 $p_i = \sigma\left(\mathbf{x}_i^{\mathsf{T}}\boldsymbol{\beta}\right)$，损失函数为 $\mathcal{L}\left(\boldsymbol{\beta}\right) = -\sum_{i=1}^n \left[y_i\ln p_i + \left(1 - y_i\right)\ln\left(1 - p_i\right)\right]$。
+设 $p_i = \sigma\left(\mathbf{x}_i^{\mathsf{T}}\boldsymbol{\beta}\right)$，损失函数为 $\displaystyle \mathcal{L}\left(\boldsymbol{\beta}\right) = -\sum_{i=1}^n \left[y_i\ln p_i + \left(1 - y_i\right)\ln\left(1 - p_i\right)\right]$。
 
 1. 推导 Sigmoid 导数、$\mathcal{L}\left(\boldsymbol{\beta}\right)$ 的梯度与 Hessian 矩阵，并证明 $\mathcal{L}$ 为凸函数。
 2. 写出梯度下降与牛顿法更新公式，阐述 IRLS 的数学结构，并讨论数据线性完全可分时有限 MLE 不存在的现象。
@@ -814,16 +814,16 @@ $X_2$ 与 $X_1$ 高度线性相关使 $\operatorname{VIF}$ 极大，导致系数
 ::: exercise {#ex-stat-64 title="经验分布与 Kolmogorov–Smirnov 检验"}
 从连续总体抽取样本 $x = \left(0.1, 0.2, 0.4, 0.45, 0.8, 0.9\right)$，检验总体是否服从 $U\left(0, 1\right)$。
 
-**(1)** 构造经验分布函数与理论分布函数，计算
+1. 构造经验分布函数与理论分布函数，计算
 
 $$
 D_n^+ = \max_{1 \leq i \leq n}\left(\frac{i}{n} - F\left(x_{\left(i\right)}\right)\right), \qquad
       D_n^- = \max_{1 \leq i \leq n}\left(F\left(x_{\left(i\right)}\right) - \frac{i - 1}{n}\right)
 $$ {numbered=false}
 
-    以及 KS 统计量 $D_n = \max\left(D_n^+, D_n^-\right)$ 与 $p$ 值。
+以及 KS 统计量 $D_n = \max\left(D_n^+, D_n^-\right)$ 与 $p$ 值。
 
-**(2)** 若理论分布参数系由当前样本估计得到，传统 KS 临界值是否仍然有效？
+2. 若理论分布参数系由当前样本估计得到，传统 KS 临界值是否仍然有效？
 :::
 
 ::: solution {fold="closed"}
@@ -833,7 +833,7 @@ $D_n^+ = 4/6 - 0.45 \approx 0.2167$，$D_n^- = 0.8 - 4/6 \approx 0.1333$，$D_n 
 ::: exercise {#ex-stat-65 title="核密度估计与带宽选择"}
 给定样本 $x = \left(-2, -1, 0, 1, 2\right)$，采用高斯核 $K\left(u\right) = \frac{1}{\sqrt{2\pi}}\mathrm{e}^{-u^2/2}$ 与带宽 $h = 1$。
 
-1. 写出完整 KDE 表达式，计算 $\hat{f}\left(0\right)$ 与 $\hat{f}\left(1\right)$，并证明 $\int_{-\infty}^{+\infty}\hat{f}\left(x\right)\dif x = 1$。
+1. 写出完整 KDE 表达式，计算 $\hat{f}\left(0\right)$ 与 $\hat{f}\left(1\right)$，并证明 $\displaystyle \int_{-\infty}^{+\infty}\hat{f}\left(x\right)\dif x = 1$。
 2. 将带宽分别调整为 $h = 0.2$ 与 $h = 2$ 比较估计曲线形态，分析带宽对偏差与方差的影响。
 :::
 
@@ -871,13 +871,13 @@ $$ {numbered=false}
 ::: exercise {#ex-stat-68 title="Jackknife 与观测影响度"}
 给定样本 $x = \left(1, 2, 3, 4, 20\right)$。
 
-**(1)** 计算原始样本均值、五个 Jackknife 留一均值估计、Jackknife 偏差估计与标准误：
+1. 计算原始样本均值、五个 Jackknife 留一均值估计、Jackknife 偏差估计与标准误：
 
 $$
 \operatorname{SE}_{\mathrm{jack}} = \sqrt{\frac{n - 1}{n}\sum_{i=1}^n \left(\hat{\theta}_{\left(-i\right)} - \overline{\theta}_{\left(\cdot\right)}\right)^2}.
 $$ {numbered=false}
 
-**(2)** 识别影响最大的单个样本点，并解释 Jackknife 对中位数等非光滑统计量可能失效的原因。
+2. 识别影响最大的单个样本点，并解释 Jackknife 对中位数等非光滑统计量可能失效的原因。
 :::
 
 ::: solution {fold="closed"}
@@ -896,7 +896,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-stat-70 title="蒙特卡洛积分与重要性抽样"}
-考虑定积分 $I = \int_0^1 \mathrm{e}^{-x^2}\dif x$。
+考虑定积分 $\displaystyle I = \int_0^1 \mathrm{e}^{-x^2}\dif x$。
 
 1. 将其表示为随机变量期望，构造普通蒙特卡洛估计量，证明其无偏性并推导方差与渐近置信区间。
 2. 选取提议密度 $q\left(x\right) = 2\left(1 - x\right)$（$x \in \left[0, 1\right]$）构造重要性抽样估计量并判别其方差是否有限，再构造一个方差有限且低方差的替代提议分布。
@@ -904,7 +904,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-积分真值约 $0.746824$；若取 $q\left(x\right) = 2\left(1 - x\right)$，则 $\int_0^1 \frac{\mathrm{e}^{-2x^2}}{2\left(1 - x\right)}\dif x = +\infty$，方差发散；可改取 $q\left(x\right) \propto \mathrm{e}^{-x}$ 或截断正态密度使权函数有界、方差显著小于普通 MC。
+积分真值约 $0.746824$；若取 $q\left(x\right) = 2\left(1 - x\right)$，则 $\displaystyle \int_0^1 \frac{\mathrm{e}^{-2x^2}}{2\left(1 - x\right)}\dif x = +\infty$，方差发散；可改取 $q\left(x\right) \propto \mathrm{e}^{-x}$ 或截断正态密度使权函数有界、方差显著小于普通 MC。
 :::
 
 ### 贝叶斯统计与计算统计
@@ -1076,7 +1076,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-均值向量 $\left(3, 3.2\right)^{\mathsf{T}}$，协方差矩阵 $S_{11} = 2.5, S_{22} = 3.7, S_{12} = 2.5$，迹 $6.2$，行列式 $3.0$，特征值 $3.1 \pm \sqrt{6.61}$；因 $\mathbf{a}^{\mathsf{T}}\mathbf{S}\mathbf{a} = \frac{1}{n - 1}\sum \left(\mathbf{a}^{\mathsf{T}}\left(\mathbf{x}_i - \overline{\mathbf{x}}\right)\right)^2 \geq 0$ 故半正定，当中心化观测共线或 $n - 1 < d$ 时不可逆。
+均值向量 $\left(3, 3.2\right)^{\mathsf{T}}$，协方差矩阵 $S_{11} = 2.5, S_{22} = 3.7, S_{12} = 2.5$，迹 $6.2$，行列式 $3.0$，特征值 $3.1 \pm \sqrt{6.61}$；因 $\displaystyle \mathbf{a}^{\mathsf{T}}\mathbf{S}\mathbf{a} = \frac{1}{n - 1}\sum \left(\mathbf{a}^{\mathsf{T}}\left(\mathbf{x}_i - \overline{\mathbf{x}}\right)\right)^2 \geq 0$ 故半正定，当中心化观测共线或 $n - 1 < d$ 时不可逆。
 :::
 
 ::: exercise {#ex-stat-85 title="二元正态分布的边缘、条件与独立性"}
@@ -1160,17 +1160,17 @@ $\boldsymbol{\Sigma}^{-1} = \frac{1}{3}\left[\begin{smallmatrix} 2 & -1 \\ -1 & 
 ::: exercise {#ex-stat-90 title="Wishart 分布与 Hotelling's $T^2$ 检验"}
 设 $\mathbf{X}_1, \dots, \mathbf{X}_n \iid \mathcal{N}_p\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$。
 
-**(1)** 推导样本均值向量 $\overline{\mathbf{X}}$ 的分布，说明 $\left(n - 1\right)\mathbf{S}$ 与 Wishart 分布的联系，并指出 $\overline{\mathbf{X}}$ 与 $\mathbf{S}$ 相互独立的前提条件。
+1. 推导样本均值向量 $\overline{\mathbf{X}}$ 的分布，说明 $\left(n - 1\right)\mathbf{S}$ 与 Wishart 分布的联系，并指出 $\overline{\mathbf{X}}$ 与 $\mathbf{S}$ 相互独立的前提条件。
 
-**(2)** 构造单样本 Hotelling's $T^2 = n\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)^{\mathsf{T}} \mathbf{S}^{-1}\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)$，并写出其在 $H_0$ 下与 $F$ 分布的精确变换关系。
+2. 构造单样本 Hotelling's $T^2 = n\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)^{\mathsf{T}} \mathbf{S}^{-1}\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)$，并写出其在 $H_0$ 下与 $F$ 分布的精确变换关系。
 
-**(3)** 当 $n = 20, p = 2$，$\overline{\mathbf{X}} = \left(2, 3\right)^{\mathsf{T}}$，$\boldsymbol{\mu}_0 = \left(1, 2\right)^{\mathsf{T}}$ 及样本协方差矩阵
+3. 当 $n = 20, p = 2$，$\overline{\mathbf{X}} = \left(2, 3\right)^{\mathsf{T}}$，$\boldsymbol{\mu}_0 = \left(1, 2\right)^{\mathsf{T}}$ 及样本协方差矩阵
 
 $$
 \mathbf{S} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix}
 $$ {numbered=false}
 
-    时，计算 $T^2$ 统计量与 $p$ 值；并讨论高维情形 $p \geq n$ 下传统 Hotelling's $T^2$ 检验失效的原因。
+时，计算 $T^2$ 统计量与 $p$ 值；并讨论高维情形 $p \geq n$ 下传统 Hotelling's $T^2$ 检验失效的原因。
 :::
 
 ::: solution {fold="closed"}
@@ -1182,17 +1182,17 @@ $T^2 = 20 \times \left(1, 1\right)\mathbf{S}^{-1}\left(1, 1\right)^{\mathsf{T}} 
 ::: exercise {#ex-stat-91 title="时间序列基础统计量与样本自相关"}
 给定时间序列观测 $x_t = \left(10, 12, 11, 14, 13, 16, 15, 18, 17, 20\right)$（$t = 1, \dots, 10$）。
 
-**(1)** 计算样本均值、无偏样本方差、三期滚动平均序列与一阶差分序列。
+1. 计算样本均值、无偏样本方差、三期滚动平均序列与一阶差分序列。
 
-**(2)** 按公式
+2. 按公式
 
 $$
 \hat{\rho}\left(k\right) = \frac{\sum_{t=k+1}^n \left(x_t - \overline{x}\right)\left(x_{t-k} - \overline{x}\right)}{\sum_{t=1}^n \left(x_t - \overline{x}\right)^2}
 $$ {numbered=false}
 
-    计算原序列的一、二阶样本自相关系数以及一阶差分序列的一阶自相关系数。
+计算原序列的一、二阶样本自相关系数以及一阶差分序列的一阶自相关系数。
 
-**(3)** 判断该序列是否具有明显趋势，并解释为何仅凭 $10$ 个观测无法严格断定生成过程的平稳性。
+3. 判断该序列是否具有明显趋势，并解释为何仅凭 $10$ 个观测无法严格断定生成过程的平稳性。
 :::
 
 ::: solution {fold="closed"}
@@ -1229,7 +1229,7 @@ $\left\lvert \phi \right\rvert = 0.8 < 1$ 满足平稳条件；无条件均值 $
 :::
 
 ::: solution {fold="closed"}
-$X_t = \sum_{j=1}^t \varepsilon_j$，$\mathbb{E}\left[X_t\right] = 0$，$\operatorname{Var}\left(X_t\right) = t\sigma^2$，$\operatorname{Cov}\left(X_t, X_s\right) = \min\left(t, s\right)\sigma^2$，方差随 $t$ 增长故非平稳；一阶差分 $\Delta X_t = \varepsilon_t$ 为白噪声故弱平稳。
+$\displaystyle X_t = \sum_{j=1}^t \varepsilon_j$，$\mathbb{E}\left[X_t\right] = 0$，$\operatorname{Var}\left(X_t\right) = t\sigma^2$，$\operatorname{Cov}\left(X_t, X_s\right) = \min\left(t, s\right)\sigma^2$，方差随 $t$ 增长故非平稳；一阶差分 $\Delta X_t = \varepsilon_t$ 为白噪声故弱平稳。
 :::
 
 ::: exercise {#ex-stat-95 title="$\\operatorname{GARCH}\\left(1, 1\\right)$ 动态波动率模型"}
@@ -1522,7 +1522,7 @@ Wald 近似上边界 $A \approx \ln\frac{1 - \beta}{\alpha} = \ln 18 \approx 2.8
 :::
 
 ::: exercise {#ex-stat-118 title="蒙特卡洛积分在物理渲染中的方差缩减"}
-考虑简化半球光照积分 $I = \int_{\Omega^+} L\left(\omega\right)\cos\theta\dif\omega$（$\theta$ 为入射方向 $\omega$ 与表面法线夹角，$\mathrm{d}\omega = \sin\theta\dif\theta\dif\phi$）。
+考虑简化半球光照积分 $\displaystyle I = \int_{\Omega^+} L\left(\omega\right)\cos\theta\dif\omega$（$\theta$ 为入射方向 $\omega$ 与表面法线夹角，$\mathrm{d}\omega = \sin\theta\dif\theta\dif\phi$）。
 
 1. 当辐射亮度 $L\left(\omega\right) \equiv 1$ 时化为球坐标求解析积分值，并推导半球均匀采样估计量（密度 $p\left(\omega\right) = 1/\left(2\pi\right)$）的期望与方差。
 2. 改用余弦加权半球重要性采样 $p\left(\omega\right) = \left(\cos\theta\right)/\pi$，证明恒定光照下估计量方差严格为零。
@@ -1530,7 +1530,7 @@ Wald 近似上边界 $A \approx \ln\frac{1 - \beta}{\alpha} = \ln 18 \approx 2.8
 :::
 
 ::: solution {fold="closed"}
-常量光照解析解 $I = \int_0^{2\pi}\dif\phi \int_0^{\pi/2} \cos\theta\sin\theta\dif\theta = \pi$；均匀半球采样单点估计为 $2\pi\cos\theta$，方差为 $\pi^2/\left(3n\right)$；余弦加权采样单点估计恒为 $\pi$，方差严格为零。
+常量光照解析解 $\displaystyle I = \int_0^{2\pi}\dif\phi \int_0^{\pi/2} \cos\theta\sin\theta\dif\theta = \pi$；均匀半球采样单点估计为 $2\pi\cos\theta$，方差为 $\pi^2/\left(3n\right)$；余弦加权采样单点估计恒为 $\pi$，方差严格为零。
 :::
 
 ::: exercise {#ex-stat-119 title="量化策略多重回测与过拟合模拟"}

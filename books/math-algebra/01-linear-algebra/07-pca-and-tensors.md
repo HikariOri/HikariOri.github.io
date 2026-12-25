@@ -11,7 +11,7 @@ title: "统计线性代数与张量代数"
 
 ### 均值向量、协方差矩阵与相关系数矩阵
 
-考虑 $N$ 个 $d$ 维实值观测样本 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \in \RR^d$。样本均值向量为 $\bar{\mathbf{x}} = \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i$。将各样本减去均值后按行排成中心化数据矩阵 $\mathbf{X} \in \RR^{N \times d}$（第 $i$ 行为 $\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$），则无偏样本协方差矩阵为
+考虑 $N$ 个 $d$ 维实值观测样本 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \in \RR^d$。样本均值向量为 $\displaystyle \bar{\mathbf{x}} = \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i$。将各样本减去均值后按行排成中心化数据矩阵 $\mathbf{X} \in \RR^{N \times d}$（第 $i$ 行为 $\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$），则无偏样本协方差矩阵为
 
 $$
 \mathbf{S} = \frac{1}{N - 1} \sum_{i=1}^N \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}} = \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X} \in \RR^{d \times d}.
@@ -32,23 +32,23 @@ $$ {numbered=false}
 ::: theorem {#thm-la-pca title="主成分分析的谱解与 SVD 等价性"}
 设 $\mathbf{X} \in \RR^{N \times d}$ 为中心化数据矩阵，$\mathbf{S} = \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X}$ 为其样本协方差矩阵，特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_d \geq 0$，对应标准正交特征向量为 $\mathbf{v}_1, \dots, \mathbf{v}_d$。则：
 
-**(1)** 逐次最大化投影方差：在约束 $\left\lVert \mathbf{w} \right\rVert_2 = 1$ 且 $\mathbf{w} \perp \mathbf{v}_1, \dots, \mathbf{v}_{j-1}$ 下，使样本投影方差 $\mathbf{w}^{\mathsf{T}} \mathbf{S} \mathbf{w}$ 达到最大的单位方向恰为 $\mathbf{v}_j$，对应最大方差为 $\lambda_j$；
+1. 逐次最大化投影方差：在约束 $\left\lVert \mathbf{w} \right\rVert_2 = 1$ 且 $\mathbf{w} \perp \mathbf{v}_1, \dots, \mathbf{v}_{j-1}$ 下，使样本投影方差 $\mathbf{w}^{\mathsf{T}} \mathbf{S} \mathbf{w}$ 达到最大的单位方向恰为 $\mathbf{v}_j$，对应最大方差为 $\lambda_j$；
 
-**(2)** 最小化重构误差：在所有 $k$ 维正交投影矩阵 $\mathbf{P} = \mathbf{W} \mathbf{W}^{\mathsf{T}}$（$\mathbf{W} \in \RR^{d \times k},\; \mathbf{W}^{\mathsf{T}} \mathbf{W} = \mathbf{I}_k$）中，极小化总平方重构误差 $\sum_{i=1}^N \left\lVert \tilde{\mathbf{x}}_i - \mathbf{P} \tilde{\mathbf{x}}_i \right\rVert_2^2 = \left\lVert \mathbf{X} - \mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}} \right\rVert_{\mathrm{F}}^2$ 的最优子空间由 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 张成，最小重构误差为 $\left(N - 1\right)\sum_{j=k+1}^d \lambda_j$；
+2. 最小化重构误差：在所有 $k$ 维正交投影矩阵 $\mathbf{P} = \mathbf{W} \mathbf{W}^{\mathsf{T}}$（$\mathbf{W} \in \RR^{d \times k},\; \mathbf{W}^{\mathsf{T}} \mathbf{W} = \mathbf{I}_k$）中，极小化总平方重构误差 $\displaystyle \sum_{i=1}^N \left\lVert \tilde{\mathbf{x}}_i - \mathbf{P} \tilde{\mathbf{x}}_i \right\rVert_2^2 = \left\lVert \mathbf{X} - \mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}} \right\rVert_{\mathrm{F}}^2$ 的最优子空间由 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 张成，最小重构误差为 $\displaystyle \left(N - 1\right)\sum_{j=k+1}^d \lambda_j$；
 
-**(3)** 与 SVD 的等价性：若中心化数据矩阵的 SVD 为 $\mathbf{X} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}}$（非零奇异值 $\sigma_1 \geq \dots \geq \sigma_r > 0$），则
+3. 与 SVD 的等价性：若中心化数据矩阵的 SVD 为 $\mathbf{X} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}}$（非零奇异值 $\sigma_1 \geq \dots \geq \sigma_r > 0$），则
 
 $$
 \mathbf{S} = \frac{1}{N - 1} \mathbf{V} \left(\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}\right) \mathbf{V}^{\mathsf{T}},
 $$ {#eq-la-pca-svd}
 
-    即 PCA 的主成分方向恰好是 $\mathbf{X}$ 的右奇异向量，对应特征值为 $\lambda_j = \sigma_j^2 / \left(N - 1\right)$，降维得分矩阵为 $\mathbf{Z} = \mathbf{X} \mathbf{V}_k = \mathbf{U}_k \boldsymbol{\Sigma}_k$。
+即 PCA 的主成分方向恰好是 $\mathbf{X}$ 的右奇异向量，对应特征值为 $\lambda_j = \sigma_j^2 / \left(N - 1\right)$，降维得分矩阵为 $\mathbf{Z} = \mathbf{X} \mathbf{V}_k = \mathbf{U}_k \boldsymbol{\Sigma}_k$。
 :::
 
 ::: proof
 （1）直接应用库朗–菲舍尔极小极大定理与瑞利商极值（@ref(thm-la-courant-fischer)）：在 $\left\lVert \mathbf{w} \right\rVert_2 = 1$ 下，$\mathbf{w}^{\mathsf{T}} \mathbf{S} \mathbf{w} = R_{\mathbf{S}}\left(\mathbf{w}\right)$ 的最大值为 $\lambda_1$，在 $\mathbf{v}_1$ 处取得；继而限制在正交补子空间 $\Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{j-1}\right)^\perp = \Span\left(\mathbf{v}_j, \dots, \mathbf{v}_d\right)$ 上，瑞利商最大值为 $\lambda_j$，在 $\mathbf{v}_j$ 处取得。
 
-  （2）注意到矩阵 $\mathbf{B} = \mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}}$ 的秩不超过 $k$，由 Eckart–Young–Mirsky 定理（@ref(thm-la-eckart-young)），$\left\lVert \mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ 的全局下界为 $\sum_{j=k+1}^r \sigma_j^2 = \left(N - 1\right)\sum_{j=k+1}^d \lambda_j$，且截断 SVD $\mathbf{X}_k = \mathbf{U}_k \boldsymbol{\Sigma}_k \mathbf{V}_k^{\mathsf{T}} = \mathbf{X} \mathbf{V}_k \mathbf{V}_k^{\mathsf{T}}$ 恰好具有 $\mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}}$ 形态并达到该下界，故取 $\mathbf{W} = \mathbf{V}_k$ 全局最优。
+  （2）注意到矩阵 $\mathbf{B} = \mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}}$ 的秩不超过 $k$，由 Eckart–Young–Mirsky 定理（@ref(thm-la-eckart-young)），$\left\lVert \mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ 的全局下界为 $\displaystyle \sum_{j=k+1}^r \sigma_j^2 = \left(N - 1\right)\sum_{j=k+1}^d \lambda_j$，且截断 SVD $\mathbf{X}_k = \mathbf{U}_k \boldsymbol{\Sigma}_k \mathbf{V}_k^{\mathsf{T}} = \mathbf{X} \mathbf{V}_k \mathbf{V}_k^{\mathsf{T}}$ 恰好具有 $\mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}}$ 形态并达到该下界，故取 $\mathbf{W} = \mathbf{V}_k$ 全局最优。
 
   （3）将 $\mathbf{X} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}}$ 代入@ref(eq-la-sample-cov)并利用 $\mathbf{U}^{\mathsf{T}} \mathbf{U} = \mathbf{I}_N$，直接化简得 $\mathbf{S} = \frac{1}{N - 1} \mathbf{V} \boldsymbol{\Sigma}^{\mathsf{T}} \mathbf{U}^{\mathsf{T}} \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}} = \frac{1}{N - 1} \mathbf{V} \left(\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}\right) \mathbf{V}^{\mathsf{T}}$。由于 $\mathbf{V}$ 正交且 $\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}$ 为对角阵，此即 $\mathbf{S}$ 的谱分解，各项对应关系立得。
 :::
@@ -57,7 +57,7 @@ $$ {#eq-la-pca-svd}
 
 ![主成分分析（PCA）中的最大方差方向与正交投影重构几何示意](../assets/figures/la_pca_projection.png) {#fig-la-pca caption="主成分分析（PCA）中的最大方差方向与正交投影重构几何示意"}
 
-在实际降维中，常用第 $j$ 主成分的解释方差比例 $r_j = \lambda_j / \sum_{l=1}^d \lambda_l$ 及前 $k$ 主成分的累计解释方差比例 $R_k = \left(\sum_{j=1}^k \lambda_j\right) / \left(\sum_{l=1}^d \lambda_l\right)$ 来决定保留维数 $k$。当特征量纲差异悬殊时，应先作 Z-Score 标准化（等价于对相关系数矩阵而非原始协方差矩阵做谱分解）。
+在实际降维中，常用第 $j$ 主成分的解释方差比例 $\displaystyle r_j = \lambda_j / \sum_{l=1}^d \lambda_l$ 及前 $k$ 主成分的累计解释方差比例 $\displaystyle R_k = \left(\sum_{j=1}^k \lambda_j\right) / \left(\sum_{l=1}^d \lambda_l\right)$ 来决定保留维数 $k$。当特征量纲差异悬殊时，应先作 Z-Score 标准化（等价于对相关系数矩阵而非原始协方差矩阵做谱分解）。
 
 利用协方差矩阵的谱分解还可以执行白化（Whitening）变换：若总体协方差矩阵 $\boldsymbol{\Sigma} = \mathbf{V} \boldsymbol{\Lambda} \mathbf{V}^{\mathsf{T}} \succ \mathbf{0}$，令线性变换 $\mathbf{z} = \boldsymbol{\Lambda}^{-1/2} \mathbf{V}^{\mathsf{T}} \left(\mathbf{x} - \boldsymbol{\mu}\right)$（PCA 白化），则变换后随机向量的协方差变为
 
@@ -96,7 +96,7 @@ $$ {numbered=false}
   中的元素称为 $\left(p, q\right)$ 型张量（Type $\left(p, q\right)$ Tensor），其逆变阶数为 $p$、协变阶数为 $q$，总阶数为 $p + q$。等价地，$\left(p, q\right)$ 型张量可视为多线性泛函 $\left(V^*\right)^p \times V^q \to \RR$。
 :::
 
-在基变换 $\tilde{\mathbf{e}}_j = \sum_i P^i{}_j \mathbf{e}_i$ 下，逆变分量（上标）按逆矩阵 $\mathbf{P}^{-1}$ 变换（与基向量变换方向相反，如坐标向量 $\tilde{v}^i = \left(\mathbf{P}^{-1}\right)^i{}_k v^k$），而协变分量（下标）按原矩阵 $\mathbf{P}$ 变换（与基向量变换方向一致，如对偶协向量 $\tilde{\omega}_j = \omega_l P^l{}_j$）。这种配对设计保证了自然缩并 $\tilde{\omega}_i \tilde{v}^i = \omega_j v^j$ 是与坐标系选取完全无关的几何不变量。常见低阶张量类型列于@ref(tab-la-tensor-types)。
+在基变换 $\displaystyle \tilde{\mathbf{e}}_j = \sum_i P^i{}_j \mathbf{e}_i$ 下，逆变分量（上标）按逆矩阵 $\mathbf{P}^{-1}$ 变换（与基向量变换方向相反，如坐标向量 $\tilde{v}^i = \left(\mathbf{P}^{-1}\right)^i{}_k v^k$），而协变分量（下标）按原矩阵 $\mathbf{P}$ 变换（与基向量变换方向一致，如对偶协向量 $\tilde{\omega}_j = \omega_l P^l{}_j$）。这种配对设计保证了自然缩并 $\tilde{\omega}_i \tilde{v}^i = \omega_j v^j$ 是与坐标系选取完全无关的几何不变量。常见低阶张量类型列于@ref(tab-la-tensor-types)。
 
 ::: table {#tab-la-tensor-types caption="常见 $\\left(p, q\\right)$ 型张量的分量记号与几何含义"}
 | **张量类型** | **分量记号** | **几何与代数含义** |
@@ -112,7 +112,7 @@ $$ {numbered=false}
 
 ### 爱因斯坦求和约定、张量缩并及 einsum 记号
 
-在爱因斯坦求和约定（Einstein Summation Convention）下，同一哑指标在同一单项式中成对出现在一个上标和一个下标时自动对该指标求和（在标准欧氏正交坐标系下常不区分上下标）。将一对兼容指标配对求和以将张量阶数降低 $2$ 的运算称为张量缩并（Tensor Contraction）。例如，矩阵–向量乘法 $y^i = A^i{}_j x^j$、矩阵乘法 $C_{ij} = \sum_k A_{ik} B_{kj}$ 与矩阵迹 $\tr\left(\mathbf{A}\right) = A^i{}_i$ 全都是张量缩并的特例。
+在爱因斯坦求和约定（Einstein Summation Convention）下，同一哑指标在同一单项式中成对出现在一个上标和一个下标时自动对该指标求和（在标准欧氏正交坐标系下常不区分上下标）。将一对兼容指标配对求和以将张量阶数降低 $2$ 的运算称为张量缩并（Tensor Contraction）。例如，矩阵–向量乘法 $y^i = A^i{}_j x^j$、矩阵乘法 $\displaystyle C_{ij} = \sum_k A_{ik} B_{kj}$ 与矩阵迹 $\tr\left(\mathbf{A}\right) = A^i{}_i$ 全都是张量缩并的特例。
 
 除缩并外，高阶多维数组运算还包括轴置换（Transpose / Permutation）、将高阶张量沿第 $n$ 轴展开为二维矩阵的模式展开（Matricization / Mode-$n$ Unfolding，记作 $\mathcal{T}_{\left(n\right)}$），以及张量 $\mathcal{T} \in \RR^{I_1 \times \dots \times I_N}$ 与矩阵 $\mathbf{U} \in \RR^{J \times I_n}$ 沿第 $n$ 维缩并的模式乘积（Mode-$n$ Product）$\mathcal{Y} = \mathcal{T} \times_n \mathbf{U}$，其分量为
 
@@ -126,19 +126,19 @@ $$ {numbered=false}
 ::: table {#tab-la-einsum caption="爱因斯坦求和与 `einsum` 记号常见运算对照"}
 | **`einsum` 表达式** | **数学公式** | **运算名称** |
 | --- | --- | --- |
-| `einsum("i,i->", a, b)` | $\sum_i a_i b_i$ | 向量点积 |
+| `einsum("i,i->", a, b)` | $\displaystyle \sum_i a_i b_i$ | 向量点积 |
 | `einsum("i,j->ij", a, b)` | $a_i b_j$ | 向量外积 |
-| `einsum("ik,kj->ij", A, B)` | $\sum_k A_{ik} B_{kj}$ | 矩阵乘法 |
-| `einsum("bik,bkj->bij", A, B)` | $\sum_k A_{bik} B_{bkj}$ | 批量矩阵乘法 |
-| `einsum("ii->", A)` | $\sum_i A_{ii}$ | 矩阵的迹 |
-| `einsum("ijk,kl->ijl", T, A)` | $\sum_k T_{ijk} A_{kl}$ | 三阶张量模式缩并 |
+| `einsum("ik,kj->ij", A, B)` | $\displaystyle \sum_k A_{ik} B_{kj}$ | 矩阵乘法 |
+| `einsum("bik,bkj->bij", A, B)` | $\displaystyle \sum_k A_{bik} B_{bkj}$ | 批量矩阵乘法 |
+| `einsum("ii->", A)` | $\displaystyle \sum_i A_{ii}$ | 矩阵的迹 |
+| `einsum("ijk,kl->ijl", T, A)` | $\displaystyle \sum_k T_{ijk} A_{kl}$ | 三阶张量模式缩并 |
 :::
 
 ### 张量秩与张量分解
 
 二维矩阵仅有一种“秩”的概念，而三阶及以上张量则衍生出多种互不等价的秩，并对应各自的低秩分解形式（务必牢记张量的阶数、形状与秩是三个独立概念）：
 
-**(1)** CP 分解（Canonical Polyadic / PARAFAC Decomposition）：将三阶张量近似表示为 $R$ 个秩一张量（三向量外积）之和：
+1. CP 分解（Canonical Polyadic / PARAFAC Decomposition）：将三阶张量近似表示为 $R$ 个秩一张量（三向量外积）之和：
 
 $$
 \mathcal{T} \approx \sum_{r=1}^R \mathbf{a}_r \otimes \mathbf{b}_r \otimes \mathbf{c}_r.
@@ -146,7 +146,7 @@ $$ {#eq-la-cp-decomp}
 
   使上式精确成立所需的最小项数 $R$ 称为张量的 CP 秩（CP Rank）。与矩阵不同，高阶张量的最佳低秩 CP 近似未必存在（低秩张量集合未必闭），且判定 CP 秩一般是 NP 难问题。
 
-**(2)** Tucker 分解：将张量分解为一个小型核心张量 $\mathcal{G} \in \RR^{R_1 \times R_2 \times R_3}$ 与三个因子矩阵 $\mathbf{A}, \mathbf{B}, \mathbf{C}$ 的多模式乘积：
+2. Tucker 分解：将张量分解为一个小型核心张量 $\mathcal{G} \in \RR^{R_1 \times R_2 \times R_3}$ 与三个因子矩阵 $\mathbf{A}, \mathbf{B}, \mathbf{C}$ 的多模式乘积：
 
 $$
 \mathcal{T} \approx \mathcal{G} \times_1 \mathbf{A} \times_2 \mathbf{B} \times_3 \mathbf{C}.
@@ -154,6 +154,6 @@ $$ {#eq-la-tucker-decomp}
 
   各模式展开矩阵的秩所组成的元组 $\left(\rank\left(\mathcal{T}_{\left(1\right)}\right), \rank\left(\mathcal{T}_{\left(2\right)}\right), \rank\left(\mathcal{T}_{\left(3\right)}\right)\right)$ 称为 Tucker 秩（或多线性秩，Multilinear Rank）。当因子矩阵均取列标准正交矩阵时，可通过高阶奇异值分解（HOSVD，即对每个模式展开做截断 SVD）或高阶正交迭代（HOOI）稳定求解。
 
-**(3)** 张量列（Tensor Train, TT）与张量网络（Tensor Network）：将超高阶张量拆解为一维链式缩并的三阶核张量序列，链节处的辅助维度称为 TT 秩，成功突破了指数级维数灾难，广泛用于量子多体波函数压缩与高维偏微分方程求解。
+3. 张量列（Tensor Train, TT）与张量网络（Tensor Network）：将超高阶张量拆解为一维链式缩并的三阶核张量序列，链节处的辅助维度称为 TT 秩，成功突破了指数级维数灾难，广泛用于量子多体波函数压缩与高维偏微分方程求解。
 
 在物理学与工程力学中，张量提供了书写不依赖于观测者坐标系的自然定律的通用语言：二阶张量的代表包括连续介质中的柯西应力张量与应变张量、刚体力学中的转动惯量张量、黎曼几何中的度量张量、医学影像中的水分子扩散张量以及统计协方差张量；四阶张量的代表则包括各向异性弹性力学的本构弹性张量（连接二阶应力与二阶应变）以及广义相对论中刻画时空弯曲的黎曼曲率张量。

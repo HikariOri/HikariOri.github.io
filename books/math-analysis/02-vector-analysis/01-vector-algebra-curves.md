@@ -95,7 +95,7 @@ $$ {#eq-va-cross-det}
 ::: definition {#def-va-triple-products title="标量三重积与矢量三重积"}
 设 $\mathbf{A}, \mathbf{B}, \mathbf{C} \in \RR^3$。
 
-**(1)** 标量三重积（混合积）定义为
+1. 标量三重积（混合积）定义为
 
 $$
 \mathbf{A} \cdot \left(\mathbf{B} \times \mathbf{C}\right)
@@ -106,7 +106,7 @@ $$
       \end{vmatrix}.
 $$ {#eq-va-scalar-triple}
 
-    其绝对值 $V = \left\lvert \mathbf{A} \cdot \left(\mathbf{B} \times \mathbf{C}\right) \right\rvert$ 等于三矢量张成的平行六面体体积，对应的四面体体积为 $V / 6$；三矢量共面（线性相关）当且仅当标量三重积为零。行列式的行轮换不变性立即给出循环对称性：
+其绝对值 $V = \left\lvert \mathbf{A} \cdot \left(\mathbf{B} \times \mathbf{C}\right) \right\rvert$ 等于三矢量张成的平行六面体体积，对应的四面体体积为 $V / 6$；三矢量共面（线性相关）当且仅当标量三重积为零。行列式的行轮换不变性立即给出循环对称性：
 
 $$
 \mathbf{A} \cdot \left(\mathbf{B} \times \mathbf{C}\right)
@@ -114,7 +114,7 @@ $$
       = \mathbf{C} \cdot \left(\mathbf{A} \times \mathbf{B}\right).
 $$ {numbered=false}
 
-**(2)** 矢量三重积定义为 $\mathbf{A} \times \left(\mathbf{B} \times \mathbf{C}\right)$，其结果仍为矢量，且必位于由 $\mathbf{B}$ 与 $\mathbf{C}$ 张成的平面内。
+2. 矢量三重积定义为 $\mathbf{A} \times \left(\mathbf{B} \times \mathbf{C}\right)$，其结果仍为矢量，且必位于由 $\mathbf{B}$ 与 $\mathbf{C}$ 张成的平面内。
 :::
 
 ::: proposition {#prop-va-bac-cab title="矢量三重积展开（BAC–CAB 公式）与 Jacobi 恒等式"}
@@ -182,9 +182,9 @@ $$ {#eq-va-dyadic}
 
 所谓场（Field），是定义在欧氏空间区域 $\Omega \subseteq \RR^n$（或时空区域 $\Omega \times \RR$）上的映射，它为区域内每一个空间点赋予某种确定类型的数学对象：
 
-**(1)** 标量场（Scalar Field）：实值函数 $f \colon \Omega \subseteq \RR^n \to \RR$，例如三维空间中的温度分布 $T\left(x, y, z\right) = 100 - x^2 - y^2 - z^2$ 或电势分布。
+1. 标量场（Scalar Field）：实值函数 $f \colon \Omega \subseteq \RR^n \to \RR$，例如三维空间中的温度分布 $T\left(x, y, z\right) = 100 - x^2 - y^2 - z^2$ 或电势分布。
 
-**(2)** 矢量场（Vector Field）：向量值函数 $\mathbf{F} \colon \Omega \subseteq \RR^n \to \RR^m$。三维经典矢量场通常取 $n = m = 3$，按分量记作
+2. 矢量场（Vector Field）：向量值函数 $\mathbf{F} \colon \Omega \subseteq \RR^n \to \RR^m$。三维经典矢量场通常取 $n = m = 3$，按分量记作
 
 $$
 \mathbf{F}\left(x, y, z\right) = \begin{bmatrix} P\left(x, y, z\right) \\ Q\left(x, y, z\right) \\ R\left(x, y, z\right) \end{bmatrix},
@@ -192,7 +192,7 @@ $$ {numbered=false}
 
   例如绕 $z$ 轴逆时针匀速旋转的刚体速度场 $\mathbf{v}\left(x, y, z\right) = \left(-y, x, 0\right)^{\mathsf{T}}$。
 
-**(3)** 张量场（Tensor Field）：为区域中每一点赋予一个张量，例如连续介质力学中的柯西应力张量场
+3. 张量场（Tensor Field）：为区域中每一点赋予一个张量，例如连续介质力学中的柯西应力张量场
 
 $$
 \boldsymbol{\sigma}\left(x, y, z\right) = \begin{bmatrix}
@@ -279,24 +279,24 @@ $$ {#eq-va-arc-length}
 ::: definition {#def-va-frenet-frame title="曲率、挠率与 Frenet 活动标架"}
 设空间曲线 $\mathbf{r}$ 具有三阶连续导数且 $\mathbf{r}' \times \mathbf{r}'' \neq \mathbf{0}$，定义以下几何不变量与正交单位标架：
 
-**(1)** 单位切向量（Unit Tangent Vector）：$\mathbf{T} \coloneqq \dfrac{\mathbf{r}'}{\left\lVert \mathbf{r}' \right\rVert} = \frac{\mathrm{d} \mathbf{r}}{\mathrm{d} s}$。
+1. 单位切向量（Unit Tangent Vector）：$\mathbf{T} \coloneqq \dfrac{\mathbf{r}'}{\left\lVert \mathbf{r}' \right\rVert} = \frac{\mathrm{d} \mathbf{r}}{\mathrm{d} s}$。
 
-**(2)** 曲率（Curvature）与曲率半径（Radius of Curvature）：度量曲线偏离直线的弯曲程度，
+2. 曲率（Curvature）与曲率半径（Radius of Curvature）：度量曲线偏离直线的弯曲程度，
 
 $$
 \kappa \coloneqq \left\lVert \frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s} \right\rVert = \frac{\left\lVert \mathbf{r}' \times \mathbf{r}'' \right\rVert}{\left\lVert \mathbf{r}' \right\rVert^3}, \qquad \rho \coloneqq \frac{1}{\kappa}.
 $$ {#eq-va-curvature}
 
-**(3)** 主法向量（Principal Normal Vector）与副法向量（Binormal Vector）：在 $\kappa > 0$ 处定义
+3. 主法向量（Principal Normal Vector）与副法向量（Binormal Vector）：在 $\kappa > 0$ 处定义
 
 $$
 \mathbf{N} \coloneqq \frac{1}{\kappa}\frac{\mathrm{d} \mathbf{T}}{\mathrm{d} s}, \qquad
       \mathbf{B} \coloneqq \mathbf{T} \times \mathbf{N}.
 $$ {numbered=false}
 
-    三者 $\left\{\mathbf{T}, \mathbf{N}, \mathbf{B}\right\}$ 在曲线每一点构成右手标准正交标架，称为 Frenet 标架；由 $\mathbf{T}, \mathbf{N}$ 张成的平面称为密切平面。
+三者 $\left\{\mathbf{T}, \mathbf{N}, \mathbf{B}\right\}$ 在曲线每一点构成右手标准正交标架，称为 Frenet 标架；由 $\mathbf{T}, \mathbf{N}$ 张成的平面称为密切平面。
 
-**(4)** 挠率（Torsion）：度量曲线偏离密切平面的空间扭转程度，定义为 $\tau \coloneqq -\frac{\mathrm{d} \mathbf{B}}{\mathrm{d} s} \cdot \mathbf{N}$。用一般参数 $t$ 表示为
+4. 挠率（Torsion）：度量曲线偏离密切平面的空间扭转程度，定义为 $\tau \coloneqq -\frac{\mathrm{d} \mathbf{B}}{\mathrm{d} s} \cdot \mathbf{N}$。用一般参数 $t$ 表示为
 
 $$
 \tau = \frac{\left(\mathbf{r}' \times \mathbf{r}''\right) \cdot \mathbf{r}'''}{\left\lVert \mathbf{r}' \times \mathbf{r}'' \right\rVert^2}.

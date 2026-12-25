@@ -430,9 +430,9 @@ $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$
 
 设 $\boldsymbol{x} \in \mathbb{R}^{n}$：
 
-- $L_0$「范数」：$\left\|\boldsymbol{x}\right\|_0 = \sum_{i=1}^n \mathbf{1}\left(x_i \neq 0\right)$（非零元素个数）
-- $L_1$ 范数：$\left\|\boldsymbol{x}\right\|_1 = \sum_{i=1}^n \left|x_i\right| = \left|x_1\right| + \left|x_2\right| + \cdots + \left|x_n\right|$
-- $L_2$ 范数：$\left\|\boldsymbol{x}\right\|_2 = \sqrt{\sum_{i=1}^n x_i^2} = \left(x_1^2 + x_2^2 + \cdots + x_n^2\right)^{1/2}$（欧几里得范数）
+- $L_0$「范数」：$\displaystyle \left\|\boldsymbol{x}\right\|_0 = \sum_{i=1}^n \mathbf{1}\left(x_i \neq 0\right)$（非零元素个数）
+- $L_1$ 范数：$\displaystyle \left\|\boldsymbol{x}\right\|_1 = \sum_{i=1}^n \left|x_i\right| = \left|x_1\right| + \left|x_2\right| + \cdots + \left|x_n\right|$
+- $L_2$ 范数：$\displaystyle \left\|\boldsymbol{x}\right\|_2 = \sqrt{\sum_{i=1}^n x_i^2} = \left(x_1^2 + x_2^2 + \cdots + x_n^2\right)^{1/2}$（欧几里得范数）
 - $L_p$ 范数：$\left\|\boldsymbol{x}\right\|_p = \left(\left|x_1\right|^p + \left|x_2\right|^p + \cdots + \left|x_n\right|^p\right)^{1/p} \quad \left(p \geqslant 1\right)$
 - $L_{\infty}$ 范数：$\left\|\boldsymbol{x}\right\|_{\infty} = \max\left\{\left|x_1\right|, \left|x_2\right|, \cdots, \left|x_n\right|\right\}$
 
@@ -464,24 +464,24 @@ $$
 
 常用诱导范数：
 
-- 列和范数：$\left\|\mathbf{A}\right\|_1 = \max_{1 \leqslant j \leqslant n} \sum_{i=1}^m \left|a_{ij}\right|$
+- 列和范数：$\displaystyle \left\|\mathbf{A}\right\|_1 = \max_{1 \leqslant j \leqslant n} \sum_{i=1}^m \left|a_{ij}\right|$
 - 谱范数：$\left\|\mathbf{A}\right\|_2 = \sigma_{\max}\left(\mathbf{A}\right)$（最大奇异值）
-- 行和范数：$\left\|\mathbf{A}\right\|_{\infty} = \max_{1 \leqslant i \leqslant m} \sum_{j=1}^n \left|a_{ij}\right|$
+- 行和范数：$\displaystyle \left\|\mathbf{A}\right\|_{\infty} = \max_{1 \leqslant i \leqslant m} \sum_{j=1}^n \left|a_{ij}\right|$
 
 #### 元素形式范数（Entrywise Norm）
 
 将矩阵按元素拉直为向量并取向量 $L_p$ 范数（注意：元素形式 $L_p$ 范数在 $p > 2$ 时一般不满足矩阵乘积次乘性 / 相容性 $\left\|\mathbf{A}\mathbf{B}\right\| \leqslant \left\|\mathbf{A}\right\|\left\|\mathbf{B}\right\|$）：
 
-- 元素 $L_1$ 范数：$\left\|\mathbf{A}\right\|_{1,1} = \sum_{i=1}^m \sum_{j=1}^n \left|a_{ij}\right|$
-- Frobenius 范数（Schur 范数 / 元素 $L_2$ 范数）：$\left\|\mathbf{A}\right\|_{\mathrm{F}} = \left(\sum_{i=1}^m \sum_{j=1}^n a_{ij}^2\right)^{1/2} = \sqrt{\tr\left(\mathbf{A}^{\mathrm{T}}\mathbf{A}\right)}$
+- 元素 $L_1$ 范数：$\displaystyle \left\|\mathbf{A}\right\|_{1,1} = \sum_{i=1}^m \sum_{j=1}^n \left|a_{ij}\right|$
+- Frobenius 范数（Schur 范数 / 元素 $L_2$ 范数）：$\displaystyle \left\|\mathbf{A}\right\|_{\mathrm{F}} = \left(\sum_{i=1}^m \sum_{j=1}^n a_{ij}^2\right)^{1/2} = \sqrt{\tr\left(\mathbf{A}^{\mathrm{T}}\mathbf{A}\right)}$
 - 最大元素范数：$\left\|\mathbf{A}\right\|_{\max} = \max_{1 \leqslant i \leqslant m} \max_{1 \leqslant j \leqslant n} \left|a_{ij}\right|$
 
 #### 沙滕（Schatten）范数
 
 一类酉不变（不随左右幺正变换而改变）的矩阵范数：
 
-- 一般定义：$\left\|\mathbf{A}\right\|_{S_p} = \left(\sum_{i=1}^{\min\left\{m, n\right\}} \sigma_i^p\right)^{1/p}$（$\sigma_i$ 为 $\mathbf{A}$ 的奇异值）
-- $\left\|\mathbf{A}\right\|_{S_1} = \sum_i \sigma_i$：核范数（nuclear norm）
+- 一般定义：$\displaystyle \left\|\mathbf{A}\right\|_{S_p} = \left(\sum_{i=1}^{\min\left\{m, n\right\}} \sigma_i^p\right)^{1/p}$（$\sigma_i$ 为 $\mathbf{A}$ 的奇异值）
+- $\displaystyle \left\|\mathbf{A}\right\|_{S_1} = \sum_i \sigma_i$：核范数（nuclear norm）
 - $\left\|\mathbf{A}\right\|_{S_2} = \left\|\mathbf{A}\right\|_{\mathrm{F}}$：Frobenius 范数
 - $\left\|\mathbf{A}\right\|_{S_\infty} = \sigma_{\max}\left(\mathbf{A}\right)$：谱范数
 

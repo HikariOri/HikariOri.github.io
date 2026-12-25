@@ -9,7 +9,7 @@ title: "机制设计、拍卖理论与双边匹配"
 
 ## 机制设计、显示原理与 VCG 机制 {#sec-gt-mechanism}
 
-设参与者 $i \in N$ 拥有私有类型 $\theta_i \in \Theta_i$，记类型组合为 $\boldsymbol{\theta} = (\theta_1, \dots, \theta_n) \in \Theta \coloneqq \prod_{i=1}^{n} \Theta_i$。社会选择函数（Social Choice Function）将类型组合映射至结果集 $X$：$f \colon \Theta \to X$。一般机制为 $M = (M_1, \dots, M_n, g)$，参与者提交消息 $m_i \in M_i$，机制输出结果 $g(m_1, \dots, m_n) \in X$。在具有货币转移的准线性效用（Quasilinear Utility）框架下，直接机制写为 $M = \left(x(\hat{\boldsymbol{\theta}}), \mathbf{p}(\hat{\boldsymbol{\theta}})\right)$，参与者效用为
+设参与者 $i \in N$ 拥有私有类型 $\theta_i \in \Theta_i$，记类型组合为 $\displaystyle \boldsymbol{\theta} = (\theta_1, \dots, \theta_n) \in \Theta \coloneqq \prod_{i=1}^{n} \Theta_i$。社会选择函数（Social Choice Function）将类型组合映射至结果集 $X$：$f \colon \Theta \to X$。一般机制为 $M = (M_1, \dots, M_n, g)$，参与者提交消息 $m_i \in M_i$，机制输出结果 $g(m_1, \dots, m_n) \in X$。在具有货币转移的准线性效用（Quasilinear Utility）框架下，直接机制写为 $M = \left(x(\hat{\boldsymbol{\theta}}), \mathbf{p}(\hat{\boldsymbol{\theta}})\right)$，参与者效用为
 
 $$
 u_i\left(\hat{\boldsymbol{\theta}}; \theta_i\right) = v_i\left(x(\hat{\boldsymbol{\theta}}), \theta_i\right) - p_i\left(\hat{\boldsymbol{\theta}}\right).
@@ -17,7 +17,7 @@ $$ {#eq-gt-quasilinear}
 
 机制设计的三大核心约束为：
 
-**(1)** 激励相容（IC）：诚实报告真实类型是最优策略。占优策略激励相容（DSIC）要求对一切 $\theta_i, \hat{\theta}_i, \hat{\boldsymbol{\theta}}_{-i}$ 均有
+1. 激励相容（IC）：诚实报告真实类型是最优策略。占优策略激励相容（DSIC）要求对一切 $\theta_i, \hat{\theta}_i, \hat{\boldsymbol{\theta}}_{-i}$ 均有
 
 $$
 u_i\left(\theta_i, \hat{\boldsymbol{\theta}}_{-i}; \theta_i\right) \geq u_i\left(\hat{\theta}_i, \hat{\boldsymbol{\theta}}_{-i}; \theta_i\right);
@@ -25,9 +25,9 @@ $$ {#eq-gt-dsic}
 
   贝叶斯激励相容（BIC）则放宽为给定自身类型下的条件期望最优：$\mathbb{E}_{\boldsymbol{\theta}_{-i}\mid\theta_i}[u_i(\theta_i, \boldsymbol{\theta}_{-i}; \theta_i)] \geq \mathbb{E}_{\boldsymbol{\theta}_{-i}\mid\theta_i}[u_i(\hat{\theta}_i, \boldsymbol{\theta}_{-i}; \theta_i)]$。
 
-**(2)** 个体理性（IR）：参与机制所得效用不低于外部保留效用 $\bar{u}_i$（常归一化为 $0$），按知晓类型的时间点分为事前（Ex-ante）、事中（Interim）与事后（Ex-post）个体理性。
+2. 个体理性（IR）：参与机制所得效用不低于外部保留效用 $\bar{u}_i$（常归一化为 $0$），按知晓类型的时间点分为事前（Ex-ante）、事中（Interim）与事后（Ex-post）个体理性。
 
-**(3)** 预算平衡（BB）：若 $\sum_{i=1}^{n} p_i(\boldsymbol{\theta}) = 0$ 则为严格预算平衡；若 $\sum_{i=1}^{n} p_i(\boldsymbol{\theta}) \geq 0$（无财政赤字）则为弱预算平衡。
+3. 预算平衡（BB）：若 $\displaystyle \sum_{i=1}^{n} p_i(\boldsymbol{\theta}) = 0$ 则为严格预算平衡；若 $\displaystyle \sum_{i=1}^{n} p_i(\boldsymbol{\theta}) \geq 0$（无财政赤字）则为弱预算平衡。
 
 ::: theorem {#thm-gt-revelation title="显示原理（Revelation Principle）"}
 若社会选择函数 $f$ 可被某个任意复杂的机制 $M$ 在占优策略均衡（或贝叶斯纳什均衡）下实现，则必存在一个满足 DSIC（或 BIC）的直接显示机制，在诚实报告均衡下实现完全相同的社会选择结果 $f(\boldsymbol{\theta})$。
@@ -52,7 +52,7 @@ $$ {#eq-gt-vcg-pay}
 :::
 
 ::: proof
-设参与者 $i$ 的真实估值为 $v_i$，报告为 $\hat{v}_i$，其他人报告为 $\mathbf{v}_{-i}$。记 $x^* = x^*(v_i, \mathbf{v}_{-i})$ 与 $\hat{x} = x^*(\hat{v}_i, \mathbf{v}_{-i})$。注意到枢轴项 $h_i(\mathbf{v}_{-i}) \coloneqq \max_{x \in X} \sum_{j \neq i} v_j(x)$ 与 $\hat{v}_i$ 无关，参与者 $i$ 的净效用为
+设参与者 $i$ 的真实估值为 $v_i$，报告为 $\hat{v}_i$，其他人报告为 $\mathbf{v}_{-i}$。记 $x^* = x^*(v_i, \mathbf{v}_{-i})$ 与 $\hat{x} = x^*(\hat{v}_i, \mathbf{v}_{-i})$。注意到枢轴项 $\displaystyle h_i(\mathbf{v}_{-i}) \coloneqq \max_{x \in X} \sum_{j \neq i} v_j(x)$ 与 $\hat{v}_i$ 无关，参与者 $i$ 的净效用为
 
 $$
 v_i(\hat{x}) - p_i(\hat{v}_i, \mathbf{v}_{-i}) = \left[ v_i(\hat{x}) + \sum_{j \neq i} v_j(\hat{x}) \right] - h_i(\mathbf{v}_{-i}).
@@ -76,9 +76,9 @@ $$ {numbered=false}
 ::: proposition {#prop-gt-first-second-auction title="第二价格占优性与第一价格均衡压价"}
 在独立私人价值（IPV）拍卖中：
 
-**(1)** 在第二价格密封拍卖（VCG 的单物品特例）中，诚实报价 $b_i^* = v_i$ 是弱占优策略。
+1. 在第二价格密封拍卖（VCG 的单物品特例）中，诚实报价 $b_i^* = v_i$ 是弱占优策略。
 
-**(2)** 在 $n$ 位风险中性竞标者估值独立同分布于 $U(0, 1)$ 的第一价格密封拍卖中，唯一的对称递增贝叶斯纳什均衡策略为策略性压价（Bid Shading）：
+2. 在 $n$ 位风险中性竞标者估值独立同分布于 $U(0, 1)$ 的第一价格密封拍卖中，唯一的对称递增贝叶斯纳什均衡策略为策略性压价（Bid Shading）：
 
 $$
 b^*(v) = \frac{n - 1}{n} v.
@@ -108,7 +108,7 @@ $$
 $$ {#eq-gt-virtual-value}
 
 ::: theorem {#thm-gt-myerson title="迈尔森最优拍卖定理（Myerson, 1981）"}
-在独立私人价值且分布满足正则性条件（$\phi_i(v_i)$ 严格递增）的环境中，任何 BIC 机制的期望卖方收入等于期望虚拟福利 $\mathbb{E}\left[\sum_{i=1}^{n} \phi_i(v_i) Q_i(\mathbf{v})\right]$（相差常数项）。因此，最大化卖方收入的最优拍卖将物品分配给虚拟价值最高且非负的竞标者；在对称分布情形下，这等价于设置最优保留价格 $r^*$ 满足 $\phi(r^*) = 0$ 的第二价格拍卖。
+在独立私人价值且分布满足正则性条件（$\phi_i(v_i)$ 严格递增）的环境中，任何 BIC 机制的期望卖方收入等于期望虚拟福利 $\displaystyle \mathbb{E}\left[\sum_{i=1}^{n} \phi_i(v_i) Q_i(\mathbf{v})\right]$（相差常数项）。因此，最大化卖方收入的最优拍卖将物品分配给虚拟价值最高且非负的竞标者；在对称分布情形下，这等价于设置最优保留价格 $r^*$ 满足 $\phi(r^*) = 0$ 的第二价格拍卖。
 :::
 
 例如对 $v \sim U(0, 1)$，有 $\phi(v) = 2v - 1$，最优保留价格为 $r^* = 1/2$。在共同价值拍卖中，还必须防范赢家诅咒（Winner's Curse）：胜出这一事件本身意味着自己的信号高于所有竞争者，因此理性竞标者必须依据条件期望 $\mathbb{E}[V \mid s_i, \text{获胜}]$ 而非 $\mathbb{E}[V \mid s_i]$ 报价。现代拍卖理论进一步涵盖了组合拍卖、双向拍卖、全支付拍卖以及搜索广告中广泛采用的广义第二价格拍卖（GSP）。

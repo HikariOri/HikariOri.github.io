@@ -101,15 +101,15 @@ $$
 \left\lvert x \right\rvert_p \coloneqq p^{-v_p\left(x\right)} \quad \left(x \neq 0\right), \qquad \left\lvert 0 \right\rvert_p \coloneqq 0.
 $$ {#eq-nt-padic-abs}
 
-一切非零有理数 $a \in \QQ^\times$ 满足全局协调的乘积公式：$\left\lvert a \right\rvert_\infty \prod_p \left\lvert a \right\rvert_p = 1$。在 $p$ 进度量 $d_p\left(x, y\right) \coloneqq \left\lvert x - y \right\rvert_p$ 下，若两数之差能被高次 $p$ 的幂整除，则二者极为接近——例如 $d_2\left(1, 9\right) = \left\lvert 8 \right\rvert_2 = 1 / 8 < d_2\left(1, 2\right) = 1$。由@ref(eq-nt-val-props)立得强于三角不等式的超度量不等式（Ultrametric Inequality）：
+一切非零有理数 $a \in \QQ^\times$ 满足全局协调的乘积公式：$\displaystyle \left\lvert a \right\rvert_\infty \prod_p \left\lvert a \right\rvert_p = 1$。在 $p$ 进度量 $d_p\left(x, y\right) \coloneqq \left\lvert x - y \right\rvert_p$ 下，若两数之差能被高次 $p$ 的幂整除，则二者极为接近——例如 $d_2\left(1, 9\right) = \left\lvert 8 \right\rvert_2 = 1 / 8 < d_2\left(1, 2\right) = 1$。由@ref(eq-nt-val-props)立得强于三角不等式的超度量不等式（Ultrametric Inequality）：
 
 $$
 \left\lvert x + y \right\rvert_p \leq \max\left(\left\lvert x \right\rvert_p, \left\lvert y \right\rvert_p\right),
 $$ {#eq-nt-ultrametric}
 
-且当 $\left\lvert x \right\rvert_p \neq \left\lvert y \right\rvert_p$ 时严格取等号。由此直接推知，在完备非阿基米德域中，无穷级数 $\sum_k c_k$ 收敛当且仅当通项 $c_k \to 0$。
+且当 $\left\lvert x \right\rvert_p \neq \left\lvert y \right\rvert_p$ 时严格取等号。由此直接推知，在完备非阿基米德域中，无穷级数 $\displaystyle \sum_k c_k$ 收敛当且仅当通项 $c_k \to 0$。
 
-将 $\QQ$ 按 $d_p$ 完备化即得 $p$ 进数域 $\QQ_p$，其中每个非零元素可唯一展开为洛朗型 $p$ 进级数 $x = \sum_{k=m}^{\infty} a_k p^k$（$m \in \ZZ$，$a_k \in \left\{0, \dots, p - 1\right\}$，$a_m \neq 0$）。满足 $\left\lvert x \right\rvert_p \leq 1$（即 $m \geq 0$）的元素构成 $p$ 进整数环 $\ZZ_p$，它在代数上亦可定义为模 $p^n$ 剩余类环的逆极限（射影极限）：
+将 $\QQ$ 按 $d_p$ 完备化即得 $p$ 进数域 $\QQ_p$，其中每个非零元素可唯一展开为洛朗型 $p$ 进级数 $\displaystyle x = \sum_{k=m}^{\infty} a_k p^k$（$m \in \ZZ$，$a_k \in \left\{0, \dots, p - 1\right\}$，$a_m \neq 0$）。满足 $\left\lvert x \right\rvert_p \leq 1$（即 $m \geq 0$）的元素构成 $p$ 进整数环 $\ZZ_p$，它在代数上亦可定义为模 $p^n$ 剩余类环的逆极限（射影极限）：
 
 $$
 \ZZ_p = \varprojlim_{n} \ZZ / p^n\ZZ.
@@ -177,7 +177,7 @@ $$
 f\left(\frac{az + b}{cz + d}\right) = \left(cz + d\right)^k f\left(z\right),
 $$ {#eq-nt-modular-form}
 
-并在无穷远尖点处有界，因而允许关于 $q \coloneqq \mathrm{e}^{2\pi\mathrm{i} z}$ 的傅里叶展开 $f\left(z\right) = \sum_{n=0}^{\infty} a_n q^n$。傅里叶系数 $a_n$ 蕴含极为丰富的算术信息（例如拉马努金 $\tau$ 函数与二次型表示数）。
+并在无穷远尖点处有界，因而允许关于 $q \coloneqq \mathrm{e}^{2\pi\mathrm{i} z}$ 的傅里叶展开 $\displaystyle f\left(z\right) = \sum_{n=0}^{\infty} a_n q^n$。傅里叶系数 $a_n$ 蕴含极为丰富的算术信息（例如拉马努金 $\tau$ 函数与二次型表示数）。
 
 二十世纪数论最壮丽的成就是模性定理（Modularity Theorem，原谷山–志村猜想，由 Wiles 与 Breuil–Conrad–Diamond–Taylor 最终完全证明）：每条定义在 $\QQ$ 上的椭圆曲线 $E$ 都是模的，即存在相应权 $2$ 尖点新形式 $f$ 使得二者的 $L$ 函数完全一致：$L\left(E, s\right) = L\left(f, s\right)$。费马大定理正是该定理与里贝特（Ribet）水平降低定理结合的直接推论。
 
@@ -256,11 +256,11 @@ $$ {numbered=false}
 
 现代公钥密码学、零知识证明与快速代数计算直接建立在前文确立的数论结构之上[@katz-lindell]：
 
-**(1)** RSA 体制：选取两个大素数 $p, q$，令 $n = pq$，$\varphi\left(n\right) = \left(p - 1\right)\left(q - 1\right)$；选取公钥指数 $e$ 满足 $\gcd\left(e, \varphi\left(n\right)\right) = 1$，由扩展欧几里得算法求私钥 $d \equiv e^{-1} \pmod{\varphi\left(n\right)}$。加密 $c \equiv m^e \pmod{n}$，解密 $m \equiv c^d \pmod{n}$。由费马小定理与中国剩余定理可证，对任意整数 $m$（即便 $\gcd\left(m, n\right) \neq 1$）恒有 $m^{ed} \equiv m \pmod{n}$。实际工程必须配合规范随机填充方案（如 OAEP）并保证足够密钥位数。
+1. RSA 体制：选取两个大素数 $p, q$，令 $n = pq$，$\varphi\left(n\right) = \left(p - 1\right)\left(q - 1\right)$；选取公钥指数 $e$ 满足 $\gcd\left(e, \varphi\left(n\right)\right) = 1$，由扩展欧几里得算法求私钥 $d \equiv e^{-1} \pmod{\varphi\left(n\right)}$。加密 $c \equiv m^e \pmod{n}$，解密 $m \equiv c^d \pmod{n}$。由费马小定理与中国剩余定理可证，对任意整数 $m$（即便 $\gcd\left(m, n\right) \neq 1$）恒有 $m^{ed} \equiv m \pmod{n}$。实际工程必须配合规范随机填充方案（如 OAEP）并保证足够密钥位数。
 
-**(2)** Diffie–Hellman 密钥交换与椭圆曲线密码（ECC）：在素数模乘法群 $\FF_p^\times$ 中，Alice 与 Bob 分别选秘密 $a, b$ 并公开 $A = g^a \bmod p$、$B = g^b \bmod p$，共同算得共享密钥 $K \equiv B^a \equiv A^b \equiv g^{ab} \pmod{p}$（安全性基于 CDH/DLP 假设）。迁移至有限域椭圆曲线群 $E\left(\FF_q\right)$ 后，标量乘法 $Q = dG$ 的逆问题称为椭圆曲线离散对数问题（ECDLP）；因缺少通用次指数指数微积分攻击，ECC 可用短得多的密钥达到同等安全强度，广泛应用于 ECDSA、EdDSA 与 ECDH。
+2. Diffie–Hellman 密钥交换与椭圆曲线密码（ECC）：在素数模乘法群 $\FF_p^\times$ 中，Alice 与 Bob 分别选秘密 $a, b$ 并公开 $A = g^a \bmod p$、$B = g^b \bmod p$，共同算得共享密钥 $K \equiv B^a \equiv A^b \equiv g^{ab} \pmod{p}$（安全性基于 CDH/DLP 假设）。迁移至有限域椭圆曲线群 $E\left(\FF_q\right)$ 后，标量乘法 $Q = dG$ 的逆问题称为椭圆曲线离散对数问题（ECDLP）；因缺少通用次指数指数微积分攻击，ECC 可用短得多的密钥达到同等安全强度，广泛应用于 ECDSA、EdDSA 与 ECDH。
 
-**(3)** 双线性配对与零知识证明：双线性配对 $e \colon G_1 \times G_2 \to G_T$ 满足非退化、高效可算及双线性 $e\left(aP, bQ\right) = e\left(P, Q\right)^{ab}$（典型构造为 Weil、Tate 与 Ate 配对），支撑了 BLS 聚合签名与基于配对的 zk-SNARK。在零知识证明中，算术电路常编码为有限域上的秩一约束系统（R1CS）：
+3. 双线性配对与零知识证明：双线性配对 $e \colon G_1 \times G_2 \to G_T$ 满足非退化、高效可算及双线性 $e\left(aP, bQ\right) = e\left(P, Q\right)^{ab}$（典型构造为 Weil、Tate 与 Ate 配对），支撑了 BLS 聚合签名与基于配对的 zk-SNARK。在零知识证明中，算术电路常编码为有限域上的秩一约束系统（R1CS）：
 
 $$
 \left(\mathbf{A}\mathbf{z}\right) \odot \left(\mathbf{B}\mathbf{z}\right) = \mathbf{C}\mathbf{z},
@@ -268,7 +268,7 @@ $$ {#eq-nt-r1cs}
 
   其中 $\mathbf{A}, \mathbf{B}, \mathbf{C}$ 为有限域矩阵，$\mathbf{z}$ 为含公开输入与秘密见证的向量，$\odot$ 表示逐分量哈达玛乘积；完整的零知识协议进一步结合多项式承诺、纠错码与交互/非交互论证以保障完备性、可靠性与零知识性。
 
-**(4)** 数论变换（Number Theoretic Transform，简称 NTT）：将离散傅里叶变换移植到有限域 $\FF_p$ 上。当 $n \mid \left(p - 1\right)$ 时，存在阶为 $n$ 的原根幂次 $\omega \in \FF_p^\times$，定义正变换与逆变换为
+4. 数论变换（Number Theoretic Transform，简称 NTT）：将离散傅里叶变换移植到有限域 $\FF_p$ 上。当 $n \mid \left(p - 1\right)$ 时，存在阶为 $n$ 的原根幂次 $\omega \in \FF_p^\times$，定义正变换与逆变换为
 
 $$
 X_k \equiv \sum_{j=0}^{n-1} x_j \omega^{jk} \pmod{p}, \qquad
@@ -294,15 +294,15 @@ $$ {#eq-nt-ntt}
 ::: table {#tab-nt-formula-cheat caption="数论核心公式速查表（具体适用条件参见正文相应定理）"}
 | **主题** | **核心公式** | **主题** | **核心公式** |
 | --- | --- | --- | --- |
-| 整除与裴蜀 | $ax + by = \gcd\left(a, b\right)$ | 莫比乌斯反演 | $f\left(n\right) = \sum_{d \mid n} \mu\left(d\right) F\left(n / d\right)$ |
+| 整除与裴蜀 | $ax + by = \gcd\left(a, b\right)$ | 莫比乌斯反演 | $\displaystyle f\left(n\right) = \sum_{d \mid n} \mu\left(d\right) F\left(n / d\right)$ |
 | GCD 与 LCM | $\gcd\left(a, b\right)\lcm\left(a, b\right) = ab$ | 欧拉判别准则 | $\left(\frac{a}{p}\right) \equiv a^{\left(p-1\right)/2} \pmod{p}$ |
-| 算术基本定理 | $n = \prod_i p_i^{a_i}$ | 二次互反律 | $\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = \left(-1\right)^{\left(p-1\right)\left(q-1\right)/4}$ |
-| 勒让德公式 | $v_p\left(n!\right) = \sum_{k \geq 1} \left\lfloor n / p^k \right\rfloor$ | 佩尔方程 | $x^2 - D y^2 = 1$ |
-| 中国剩余定理 | $x \equiv \sum_i a_i M_i t_i \pmod{M}$ | 连分数行列式 | $p_n q_{n-1} - p_{n-1} q_n = \left(-1\right)^{n-1}$ |
+| 算术基本定理 | $\displaystyle n = \prod_i p_i^{a_i}$ | 二次互反律 | $\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = \left(-1\right)^{\left(p-1\right)\left(q-1\right)/4}$ |
+| 勒让德公式 | $\displaystyle v_p\left(n!\right) = \sum_{k \geq 1} \left\lfloor n / p^k \right\rfloor$ | 佩尔方程 | $x^2 - D y^2 = 1$ |
+| 中国剩余定理 | $\displaystyle x \equiv \sum_i a_i M_i t_i \pmod{M}$ | 连分数行列式 | $p_n q_{n-1} - p_{n-1} q_n = \left(-1\right)^{n-1}$ |
 | 费马小定理 | $a^{p-1} \equiv 1 \pmod{p}$ | 素数定理 | $\pi\left(x\right) \sim x / \ln x \sim \operatorname{Li}\left(x\right)$ |
-| 欧拉定理 | $a^{\varphi\left(n\right)} \equiv 1 \pmod{n}$ | 欧拉乘积 | $\zeta\left(s\right) = \prod_p \left(1 - p^{-s}\right)^{-1}$ |
-| 威尔逊定理 | $\left(p - 1\right)! \equiv -1 \pmod{p}$ | 互素概率 | $\lim \mathbb{P}\left(\gcd\left(a, b\right) = 1\right) = 6 / \pi^2$ |
-| 欧拉函数 | $\varphi\left(n\right) = n \prod_{p \mid n} \left(1 - 1 / p\right)$ | 理想类群 | $\operatorname{Cl}\left(K\right) = I_K / P_K$ |
+| 欧拉定理 | $a^{\varphi\left(n\right)} \equiv 1 \pmod{n}$ | 欧拉乘积 | $\displaystyle \zeta\left(s\right) = \prod_p \left(1 - p^{-s}\right)^{-1}$ |
+| 威尔逊定理 | $\left(p - 1\right)! \equiv -1 \pmod{p}$ | 互素概率 | $\displaystyle \lim \mathbb{P}\left(\gcd\left(a, b\right) = 1\right) = 6 / \pi^2$ |
+| 欧拉函数 | $\displaystyle \varphi\left(n\right) = n \prod_{p \mid n} \left(1 - 1 / p\right)$ | 理想类群 | $\operatorname{Cl}\left(K\right) = I_K / P_K$ |
 | 约数个数与和 | $\tau = \mathbf{1} * \mathbf{1},\; \sigma = \operatorname{id} * \mathbf{1}$ | $p$ 进绝对值 | $\left\lvert x \right\rvert_p = p^{-v_p\left(x\right)}$ |
 | 哈塞定理 | $\left\lvert \left\lvert E\left(\FF_q\right) \right\rvert - q - 1 \right\rvert \leq 2\sqrt{q}$ | 莫德尔–韦伊 | $E\left(K\right) \cong E\left(K\right)_{\mathrm{tors}} \oplus \ZZ^r$ |
 | 闵可夫斯基界 | $\operatorname{vol}\left(K\right) > 2^n \det\left(L\right)$ | 双线性配对 | $e\left(aP, bQ\right) = e\left(P, Q\right)^{ab}$ |

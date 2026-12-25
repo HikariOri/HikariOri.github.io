@@ -176,7 +176,7 @@ $$ {#eq-nt-fta}
   唯一性亦用归纳法：设 $n = q_1 q_2 \cdots q_r = s_1 s_2 \cdots s_t$ 为两组素数分解。由 $q_1 \mid s_1 s_2 \cdots s_t$ 反复应用欧几里得引理（@ref(lem-nt-euclid-lemma)），知存在某个 $j$ 使 $q_1 \mid s_j$；因 $s_j$ 为素数，必有 $q_1 = s_j$。约去 $q_1$ 后对更小的整数 $n / q_1$ 运用归纳假设，即证两组素因子在重排意义下完全一致。
 :::
 
-借助算术基本定理，若将正整数 $a, b$ 统一写为 $a = \prod_p p^{\alpha_p}$ 与 $b = \prod_p p^{\beta_p}$（其中仅有限个非负整数指数非零），则最大公约数与最小公倍数分别由逐素数的最小与最大指数刻画：
+借助算术基本定理，若将正整数 $a, b$ 统一写为 $\displaystyle a = \prod_p p^{\alpha_p}$ 与 $\displaystyle b = \prod_p p^{\beta_p}$（其中仅有限个非负整数指数非零），则最大公约数与最小公倍数分别由逐素数的最小与最大指数刻画：
 
 $$
 \gcd\left(a, b\right) = \prod_p p^{\min\left(\alpha_p, \beta_p\right)}, \qquad
@@ -217,7 +217,7 @@ $$ {#eq-nt-legendre-formula}
 :::
 
 ::: proof
-对每个 $k \geq 1$，$1, 2, \dots, n$ 中能被 $p^k$ 整除的整数恰好有 $\left\lfloor n / p^k \right\rfloor$ 个。每个整数 $m \in \left\{1, \dots, n\right\}$ 恰好出现在 $k = 1, 2, \dots, v_p\left(m\right)$ 对应的计数中，因此总和等于 $\sum_{m=1}^{n} v_p\left(m\right) = v_p\left(n!\right)$。该级数仅有有限个非零项。
+对每个 $k \geq 1$，$1, 2, \dots, n$ 中能被 $p^k$ 整除的整数恰好有 $\left\lfloor n / p^k \right\rfloor$ 个。每个整数 $m \in \left\{1, \dots, n\right\}$ 恰好出现在 $k = 1, 2, \dots, v_p\left(m\right)$ 对应的计数中，因此总和等于 $\displaystyle \sum_{m=1}^{n} v_p\left(m\right) = v_p\left(n!\right)$。该级数仅有有限个非零项。
 :::
 
 例如 $v_5\left(100!\right) = \left\lfloor 100 / 5 \right\rfloor + \left\lfloor 100 / 25 \right\rfloor = 20 + 4 = 24$，而 $v_2\left(100!\right) = 97 > 24$，故 $100!$ 在十进制下末尾恰有 $24$ 个零。进一步处理高次幂差的赋值时，升幂引理（Lifting the Exponent Lemma，简称 LTE）指出：设 $p$ 为奇素数，$p \mid \left(a - b\right)$ 且 $p \nmid a, p \nmid b$，则对任意正整数 $n$ 有 $v_p\left(a^n - b^n\right) = v_p\left(a - b\right) + v_p\left(n\right)$；当 $p = 2$、$a, b$ 为奇数且 $n$ 为偶数时，则有 $v_2\left(a^n - b^n\right) = v_2\left(a - b\right) + v_2\left(a + b\right) + v_2\left(n\right) - 1$。

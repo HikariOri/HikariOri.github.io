@@ -9,7 +9,7 @@ title: "风险管理、尾部度量与现代投资组合理论"
 
 ## 波动率、最大回撤与风险调整绩效 {#sec-fin-perf-metrics}
 
-设资产单期收益率为随机变量 $R$，历史样本波动率为样本标准差 $\hat{\sigma} = \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}(R_t - \bar{R})^2}$（@ref(math-statistics::def-stat-dispersion)）。在收益独立同分布假设下，由方差可加性（@ref(math-probability::def-prob-variance)）导出平方根时间年化法则：$\sigma_{\mathrm{annual}} = \sigma_{\mathrm{daily}}\sqrt{N}$（股票市场常取 $N = 252$，全天候加密资产取 $N = 365$）；若收益率存在波动率聚集，则需结合条件异方差模型（@ref(math-statistics::def-ts-garch)）动态估计。
+设资产单期收益率为随机变量 $R$，历史样本波动率为样本标准差 $\displaystyle \hat{\sigma} = \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}(R_t - \bar{R})^2}$（@ref(math-statistics::def-stat-dispersion)）。在收益独立同分布假设下，由方差可加性（@ref(math-probability::def-prob-variance)）导出平方根时间年化法则：$\sigma_{\mathrm{annual}} = \sigma_{\mathrm{daily}}\sqrt{N}$（股票市场常取 $N = 252$，全天候加密资产取 $N = 365$）；若收益率存在波动率聚集，则需结合条件异方差模型（@ref(math-statistics::def-ts-garch)）动态估计。
 
 记历史累计最高净值为 $H_t \coloneqq \max_{0\leq s\leq t} V_s$，则当前回撤与区间最大回撤（$\mathrm{MDD}$）为
 
@@ -30,7 +30,7 @@ $$ {#eq-fin-recovery}
 | **指标** | **数学定义** | **风险刻画视角** |
 | --- | --- | --- |
 | 夏普比率（Sharpe） | $\mathbb{E}[R_p - R_f] / \sigma(R_p - R_f)$ | 单位总波动率的超额收益 |
-| 索提诺比率（Sortino） | $(\mathbb{E}[R_p] - \mathrm{MAR}) / \sqrt{\frac{1}{n}\sum \min(R_t - \mathrm{MAR}, 0)^2}$ | 仅惩罚低于目标的下行波动 |
+| 索提诺比率（Sortino） | $\displaystyle (\mathbb{E}[R_p] - \mathrm{MAR}) / \sqrt{\frac{1}{n}\sum \min(R_t - \mathrm{MAR}, 0)^2}$ | 仅惩罚低于目标的下行波动 |
 | 卡玛比率（Calmar） | $\mathrm{CAGR} / \mathrm{MDD}$ | 复合增长与极端回撤之比 |
 | 特雷诺比率（Treynor） | $(\mathbb{E}[R_p] - R_f) / \beta_p$ | 单位系统性风险 $\beta$ 的超额收益 |
 | 信息比率（IR） | $\mathbb{E}[R_p - R_b] / \sigma(R_p - R_b)$ | 相对基准的主动收益与跟踪误差之比 |
@@ -45,13 +45,13 @@ $$ {#eq-fin-recovery}
 ::: definition {#def-fin-var-cvar title="风险价值（$\\VaR$）与预期短缺（$\\CVaR$ / ES）"}
 给定置信水平 $\alpha \in (0, 1)$：
 
-**(1)** 风险价值定义为损失分布的广义逆分位数（@ref(math-probability::def-prob-survival-quantile-hazard)）：
+1. 风险价值定义为损失分布的广义逆分位数（@ref(math-probability::def-prob-survival-quantile-hazard)）：
 
 $$
 \VaR_\alpha(L) \coloneqq \inf\left\{l \in \mathbb{R} \mid F_L(l) \geq \alpha\right\}.
 $$ {#eq-fin-var}
 
-**(2)** 条件风险价值（又称预期短缺，Expected Shortfall）定义为尾部超过 $\alpha$ 分位数的平均损失：
+2. 条件风险价值（又称预期短缺，Expected Shortfall）定义为尾部超过 $\alpha$ 分位数的平均损失：
 
 $$
 \CVaR_\alpha(L) = \mathrm{ES}_\alpha(L) \coloneqq \frac{1}{1 - \alpha}\int_\alpha^1 \VaR_u(L)\,\dif u.
@@ -107,14 +107,14 @@ $$ {#eq-fin-port-moments}
 ::: theorem {#thm-fin-markowitz title="马科维茨最小方差组合与切点组合"}
 在允许卖空且协方差矩阵 $\boldsymbol{\Sigma}$ 正定的无约束均值–方差框架（本质为等式约束二次规划 @ref(math-optimization::def-opt-qp)，可由拉格朗日乘数法 @ref(math-analysis::thm-calc-lagrange) 与 KKT 条件 @ref(math-optimization::thm-opt-kkt-nec-suf) 精确求解；加入卖空限制 $w_i \geq 0$ 后仍为标准凸 QP）下：
 
-**(1)** 全局最小方差组合（GMVP）的权重与最小方差为
+1. 全局最小方差组合（GMVP）的权重与最小方差为
 
 $$
 \mathbf{w}_{\mathrm{GMV}} = \frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\mathbf{1}}, \qquad
     \sigma_{\min}^2 = \frac{1}{\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\mathbf{1}}.
 $$ {#eq-fin-gmvp}
 
-**(2)** 引入无风险收益率 $R_f$ 后，最大化夏普比率 $(\mathbf{w}^{\mathsf{T}}\boldsymbol{\mu} - R_f) / \sqrt{\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}}$ 的切点组合（Tangency Portfolio）权重为
+2. 引入无风险收益率 $R_f$ 后，最大化夏普比率 $(\mathbf{w}^{\mathsf{T}}\boldsymbol{\mu} - R_f) / \sqrt{\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}}$ 的切点组合（Tangency Portfolio）权重为
 
 $$
 \mathbf{w}_{\mathrm{tan}} = \frac{\boldsymbol{\Sigma}^{-1}\left(\boldsymbol{\mu} - R_f\mathbf{1}\right)}{\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\left(\boldsymbol{\mu} - R_f\mathbf{1}\right)}.

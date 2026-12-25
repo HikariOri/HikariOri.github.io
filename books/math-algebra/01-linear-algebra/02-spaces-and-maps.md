@@ -39,17 +39,17 @@ title: "向量空间、内积与线性映射"
 ::: definition {#def-la-span-indep title="线性组合、张成空间与线性无关"}
 设 $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_k \in V$。
 
-**(1)** 形如 $\sum_{i=1}^k c_i \mathbf{v}_i$（$c_i \in \FF$）的向量称为该向量组的线性组合（Linear Combination）。
+1. 形如 $\displaystyle \sum_{i=1}^k c_i \mathbf{v}_i$（$c_i \in \FF$）的向量称为该向量组的线性组合（Linear Combination）。
 
-**(2)** 全部线性组合构成的集合称为它们的张成空间（Span）：
+2. 全部线性组合构成的集合称为它们的张成空间（Span）：
 
 $$
 \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right) = \left\{\sum_{i=1}^k c_i \mathbf{v}_i \mid c_1, \dots, c_k \in \FF\right\}.
 $$ {numbered=false}
 
-    它是包含 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_k\right\}$ 的最小子空间。
+它是包含 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_k\right\}$ 的最小子空间。
 
-**(3)** 若线性方程 $c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \dots + c_k \mathbf{v}_k = \mathbf{0}$ 仅有零解 $c_1 = c_2 = \dots = c_k = 0$，则称该向量组线性无关（Linearly Independent）；否则称其线性相关（Linearly Dependent）。
+3. 若线性方程 $c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \dots + c_k \mathbf{v}_k = \mathbf{0}$ 仅有零解 $c_1 = c_2 = \dots = c_k = 0$，则称该向量组线性无关（Linearly Independent）；否则称其线性相关（Linearly Dependent）。
 :::
 
 线性无关意味着向量组中没有任何向量是冗余的（即无法被其余向量线性表出），而张成整个空间意味着向量组足以覆盖全部元素。同时具备“无冗余”与“全覆盖”双重品质的向量组便构成空间的坐标系。
@@ -58,7 +58,7 @@ $$ {numbered=false}
 若向量组 $\mathcal{B} = \left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\} \subseteq V$ 既线性无关又满足 $\Span\left(\mathcal{B}\right) = V$，则称 $\mathcal{B}$ 为 $V$ 的一组基（Basis）。有限维向量空间中任意一组基所含向量的个数是唯一不变的，称为 $V$ 的维数（Dimension），记作 $\dim\left(V\right) = n$（约定零空间 $\left\{\mathbf{0}\right\}$ 的维数为 $0$）。
 :::
 
-维数的良定义性由施泰尼茨交换引理（Steinitz Exchange Lemma）保证：在一个由 $m$ 个向量张成的空间中，任意线性无关向量组的长度均不超过 $m$；于是任意两组基彼此的长度都不超过对方，从而必然相等。由线性无关与张成性立即可见：向量组 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\}$ 是 $V$ 的基，当且仅当 $V$ 中每个向量 $\mathbf{v}$ 都能唯一地表示为 $\mathbf{v} = \sum_{i=1}^n c_i \mathbf{v}_i$（若存在两种表示，两式相减即由线性无关推出系数全相等）。对于一般无限维向量空间，任意空间均存在哈梅尔基（Hamel Basis）这一事实依赖于选择公理的等价形式——佐恩引理（参见@ref(math-foundations::thm-sets-ac-equiv) 与@ref(math-foundations::ex-sets-hamel-basis)）。
+维数的良定义性由施泰尼茨交换引理（Steinitz Exchange Lemma）保证：在一个由 $m$ 个向量张成的空间中，任意线性无关向量组的长度均不超过 $m$；于是任意两组基彼此的长度都不超过对方，从而必然相等。由线性无关与张成性立即可见：向量组 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\}$ 是 $V$ 的基，当且仅当 $V$ 中每个向量 $\mathbf{v}$ 都能唯一地表示为 $\displaystyle \mathbf{v} = \sum_{i=1}^n c_i \mathbf{v}_i$（若存在两种表示，两式相减即由线性无关推出系数全相等）。对于一般无限维向量空间，任意空间均存在哈梅尔基（Hamel Basis）这一事实依赖于选择公理的等价形式——佐恩引理（参见@ref(math-foundations::thm-sets-ac-equiv) 与@ref(math-foundations::ex-sets-hamel-basis)）。
 
 例如，$\RR^3$ 的标准基为 $\mathbf{e}_1 = \left(1, 0, 0\right)^{\mathsf{T}}$、$\mathbf{e}_2 = \left(0, 1, 0\right)^{\mathsf{T}}$、$\mathbf{e}_3 = \left(0, 0, 1\right)^{\mathsf{T}}$。常见向量空间的维数归纳于@ref(tab-la-space-dims)。
 
@@ -111,7 +111,7 @@ $$ {numbered=false}
   在复向量空间上，对称性推广为共轭对称性 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = \overline{\left\langle \mathbf{v}, \mathbf{u} \right\rangle}$，通常约定对第一变元共轭线性、对第二变元线性（或反之，如标准复内积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = \mathbf{u}^{\mathrm{H}} \mathbf{v}$）。
 :::
 
-$\RR^n$ 上的标准点积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = \mathbf{u}^{\mathsf{T}} \mathbf{v}$ 是内积最基本的例子；更一般地，对任意对称正定矩阵 $\mathbf{M} \in \RR^{n \times n}$，加权内积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle_{\mathbf{M}} = \mathbf{u}^{\mathsf{T}} \mathbf{M} \mathbf{v}$ 定义了椭球几何下的广义度量；而在函数空间 $C\left(\left[a, b\right]\right)$ 上，$\left\langle f, g \right\rangle = \int_a^b f\left(x\right)g\left(x\right)\dif x$ 定义了 $L^2$ 内积。
+$\RR^n$ 上的标准点积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = \mathbf{u}^{\mathsf{T}} \mathbf{v}$ 是内积最基本的例子；更一般地，对任意对称正定矩阵 $\mathbf{M} \in \RR^{n \times n}$，加权内积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle_{\mathbf{M}} = \mathbf{u}^{\mathsf{T}} \mathbf{M} \mathbf{v}$ 定义了椭球几何下的广义度量；而在函数空间 $C\left(\left[a, b\right]\right)$ 上，$\displaystyle \left\langle f, g \right\rangle = \int_a^b f\left(x\right)g\left(x\right)\dif x$ 定义了 $L^2$ 内积。
 
 ### 柯西–施瓦茨不等式与诱导范数
 
@@ -158,12 +158,12 @@ $$ {numbered=false}
 | 三角不等式 | $\left\lVert \mathbf{u} + \mathbf{v} \right\rVert \leq \left\lVert \mathbf{u} \right\rVert + \left\lVert \mathbf{v} \right\rVert$ |
 | 勾股定理（$\mathbf{u} \perp \mathbf{v}$） | $\left\lVert \mathbf{u} + \mathbf{v} \right\rVert^2 = \left\lVert \mathbf{u} \right\rVert^2 + \left\lVert \mathbf{v} \right\rVert^2$ |
 | 平行四边形恒等式 | $\left\lVert \mathbf{u} + \mathbf{v} \right\rVert^2 + \left\lVert \mathbf{u} - \mathbf{v} \right\rVert^2 = 2\left(\left\lVert \mathbf{u} \right\rVert^2 + \left\lVert \mathbf{v} \right\rVert^2\right)$ |
-| 帕塞瓦尔恒等式（标准正交基 $\left\{\mathbf{e}_i\right\}$） | $\left\lVert \mathbf{v} \right\rVert^2 = \sum_i \left\lvert \left\langle \mathbf{v}, \mathbf{e}_i \right\rangle \right\rvert^2$ |
+| 帕塞瓦尔恒等式（标准正交基 $\left\{\mathbf{e}_i\right\}$） | $\displaystyle \left\lVert \mathbf{v} \right\rVert^2 = \sum_i \left\lvert \left\langle \mathbf{v}, \mathbf{e}_i \right\rangle \right\rvert^2$ |
 :::
 
 ### 标准正交基、Gram–Schmidt 正交化与正交投影
 
-若 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = 0$，称 $\mathbf{u}$ 与 $\mathbf{v}$ 正交（Orthogonal），记作 $\mathbf{u} \perp \mathbf{v}$。两两正交且各自范数为 $1$ 的基 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_n\right\}$ 称为标准正交基（Orthonormal Basis），满足 $\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \delta_{ij}$。在标准正交基下，任意向量的坐标直接由内积读出：$\mathbf{v} = \sum_{i=1}^n \left\langle \mathbf{v}, \mathbf{q}_i \right\rangle\mathbf{q}_i$，无须求解线性方程组；若在 $\RR^m$ 中将标准正交列向量排成矩阵 $\mathbf{Q} = \left[\mathbf{q}_1, \dots, \mathbf{q}_n\right] \in \RR^{m \times n}$，则有 $\mathbf{Q}^{\mathsf{T}} \mathbf{Q} = \mathbf{I}_n$。
+若 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = 0$，称 $\mathbf{u}$ 与 $\mathbf{v}$ 正交（Orthogonal），记作 $\mathbf{u} \perp \mathbf{v}$。两两正交且各自范数为 $1$ 的基 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_n\right\}$ 称为标准正交基（Orthonormal Basis），满足 $\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \delta_{ij}$。在标准正交基下，任意向量的坐标直接由内积读出：$\displaystyle \mathbf{v} = \sum_{i=1}^n \left\langle \mathbf{v}, \mathbf{q}_i \right\rangle\mathbf{q}_i$，无须求解线性方程组；若在 $\RR^m$ 中将标准正交列向量排成矩阵 $\mathbf{Q} = \left[\mathbf{q}_1, \dots, \mathbf{q}_n\right] \in \RR^{m \times n}$，则有 $\mathbf{Q}^{\mathsf{T}} \mathbf{Q} = \mathbf{I}_n$。
 
 ::: theorem {#thm-la-gram-schmidt title="Gram–Schmidt 正交化"}
 设 $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n$ 是内积空间 $V$ 中一组线性无关的向量。按如下递推公式依次定义：
@@ -184,7 +184,7 @@ $$ {numbered=false}
 ::: proof
 对 $k$ 施数学归纳法。当 $k = 1$ 时，由线性无关知 $\mathbf{v}_1 \neq \mathbf{0}$，故 $\mathbf{u}_1 = \mathbf{v}_1 \neq \mathbf{0}$，$\mathbf{q}_1 = \mathbf{v}_1 / \left\lVert \mathbf{v}_1 \right\rVert$ 是单位向量且 $\Span\left(\mathbf{q}_1\right) = \Span\left(\mathbf{v}_1\right)$。
 
-  设命题对 $k - 1$ 成立，即 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right\}$ 为 $\Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$ 的标准正交基。首先检验 $\mathbf{u}_k \neq \mathbf{0}$：若 $\mathbf{u}_k = \mathbf{0}$，则 $\mathbf{v}_k = \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\mathbf{q}_i \in \Span\left(\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right) = \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$，这与 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_k\right\}$ 线性无关矛盾，故 $\left\lVert \mathbf{u}_k \right\rVert > 0$ 且 $\mathbf{q}_k$ 良定义并满足 $\left\lVert \mathbf{q}_k \right\rVert = 1$。其次，对任意 $1 \leq j \leq k - 1$，利用归纳假设 $\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \delta_{ij}$ 计算内积：
+  设命题对 $k - 1$ 成立，即 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right\}$ 为 $\Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$ 的标准正交基。首先检验 $\mathbf{u}_k \neq \mathbf{0}$：若 $\mathbf{u}_k = \mathbf{0}$，则 $\displaystyle \mathbf{v}_k = \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\mathbf{q}_i \in \Span\left(\mathbf{q}_1, \dots, \mathbf{q}_{k-1}\right) = \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k-1}\right)$，这与 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_k\right\}$ 线性无关矛盾，故 $\left\lVert \mathbf{u}_k \right\rVert > 0$ 且 $\mathbf{q}_k$ 良定义并满足 $\left\lVert \mathbf{q}_k \right\rVert = 1$。其次，对任意 $1 \leq j \leq k - 1$，利用归纳假设 $\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \delta_{ij}$ 计算内积：
 
 $$
 \left\langle \mathbf{u}_k, \mathbf{q}_j \right\rangle = \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle
@@ -274,13 +274,13 @@ $$ {#eq-la-rank-nullity-map}
 ::: proof
 记 $n = \dim\left(V\right)$，$k = \dim\left(\ker T\right) \leq n$，取 $\ker\left(T\right)$ 的一组基 $\left\{\mathbf{u}_1, \dots, \mathbf{u}_k\right\}$（若 $k = 0$ 则取空集）。由基扩张定理，可将该线性无关组扩充为 $V$ 的一组基 $\left\{\mathbf{u}_1, \dots, \mathbf{u}_k, \mathbf{v}_1, \dots, \mathbf{v}_r\right\}$，其中 $k + r = n$。下面证明 $\mathcal{S} = \left\{T\left(\mathbf{v}_1\right), \dots, T\left(\mathbf{v}_r\right)\right\}$ 是 $\im\left(T\right)$ 的一组基。
 
-  首先证张成性：任取 $\mathbf{w} = T\left(\mathbf{v}\right) \in \im\left(T\right)$，将 $\mathbf{v} \in V$ 沿上述基展开为 $\mathbf{v} = \sum_{i=1}^k a_i \mathbf{u}_i + \sum_{j=1}^r b_j \mathbf{v}_j$。作用 $T$ 并注意到 $T\left(\mathbf{u}_i\right) = \mathbf{0}_W$，即得
+  首先证张成性：任取 $\mathbf{w} = T\left(\mathbf{v}\right) \in \im\left(T\right)$，将 $\mathbf{v} \in V$ 沿上述基展开为 $\displaystyle \mathbf{v} = \sum_{i=1}^k a_i \mathbf{u}_i + \sum_{j=1}^r b_j \mathbf{v}_j$。作用 $T$ 并注意到 $T\left(\mathbf{u}_i\right) = \mathbf{0}_W$，即得
 
 $$
 \mathbf{w} = T\left(\mathbf{v}\right) = \sum_{j=1}^r b_j T\left(\mathbf{v}_j\right) \in \Span\left(\mathcal{S}\right).
 $$ {numbered=false}
 
-  其次证线性无关性：设 $\sum_{j=1}^r c_j T\left(\mathbf{v}_j\right) = \mathbf{0}_W$。由线性性得 $T\left(\sum_{j=1}^r c_j \mathbf{v}_j\right) = \mathbf{0}_W$，从而 $\sum_{j=1}^r c_j \mathbf{v}_j \in \ker\left(T\right)$。因此存在标量 $d_1, \dots, d_k$ 使
+  其次证线性无关性：设 $\displaystyle \sum_{j=1}^r c_j T\left(\mathbf{v}_j\right) = \mathbf{0}_W$。由线性性得 $\displaystyle T\left(\sum_{j=1}^r c_j \mathbf{v}_j\right) = \mathbf{0}_W$，从而 $\displaystyle \sum_{j=1}^r c_j \mathbf{v}_j \in \ker\left(T\right)$。因此存在标量 $d_1, \dots, d_k$ 使
 
 $$
 \sum_{j=1}^r c_j \mathbf{v}_j = \sum_{i=1}^k d_i \mathbf{u}_i \implies \sum_{i=1}^k d_i \mathbf{u}_i - \sum_{j=1}^r c_j \mathbf{v}_j = \mathbf{0}_V.

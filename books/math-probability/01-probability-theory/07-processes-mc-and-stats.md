@@ -13,7 +13,7 @@ title: "随机过程导论、蒙特卡洛方法与应用衔接"
 
 ### 随机游走、马尔可夫链与细致平衡
 
-离散时间随机过程的最简原型是一维对称随机游走：$S_n = \sum_{i=1}^n X_i$（$S_0 = 0$），其中步长 $X_i$ 独立同分布且 $\mathbb{P}\left(X_i = 1\right) = \mathbb{P}\left(X_i = -1\right) = 1/2$。直接计算可得 $\mathbb{E}\left[S_n\right] = 0$、$\operatorname{Var}\left(S_n\right) = n$，以及对任意 $m, n \in \NN$ 有 $\operatorname{Cov}\left(S_m, S_n\right) = \min\left(m, n\right)$。
+离散时间随机过程的最简原型是一维对称随机游走：$\displaystyle S_n = \sum_{i=1}^n X_i$（$S_0 = 0$），其中步长 $X_i$ 独立同分布且 $\mathbb{P}\left(X_i = 1\right) = \mathbb{P}\left(X_i = -1\right) = 1/2$。直接计算可得 $\mathbb{E}\left[S_n\right] = 0$、$\operatorname{Var}\left(S_n\right) = n$，以及对任意 $m, n \in \NN$ 有 $\operatorname{Cov}\left(S_m, S_n\right) = \min\left(m, n\right)$。
 
 更一般地，取值于可数状态空间 $\mathcal{S}$ 的离散时间马尔可夫链（DTMC）满足马尔可夫性质
 
@@ -34,7 +34,7 @@ $$ {#eq-prob-detailed-balance}
 :::
 
 ::: proof
-对@ref(eq-prob-detailed-balance)两边关于指标 $i \in \mathcal{S}$ 求和，并利用转移矩阵行和为 $1$ 的性质 $\sum_i P_{ji} = 1$，立得
+对@ref(eq-prob-detailed-balance)两边关于指标 $i \in \mathcal{S}$ 求和，并利用转移矩阵行和为 $1$ 的性质 $\displaystyle \sum_i P_{ji} = 1$，立得
 
 $$
 \left(\boldsymbol{\pi} \mathbf{P}\right)_j = \sum_{i \in \mathcal{S}} \pi_i P_{ij} = \sum_{i \in \mathcal{S}} \pi_j P_{ji} = \pi_j \sum_{i \in \mathcal{S}} P_{ji} = \pi_j.
@@ -47,7 +47,7 @@ $$ {numbered=false}
 
 在连续时间随机过程中，泊松过程与布朗运动分别是跳跃型计数过程与连续路径扩散过程的典范：
 
-1. 齐次泊松过程：速率为 $\lambda > 0$ 的计数过程 $\left\{N\left(t\right)\right\}_{t \geq 0}$ 满足 $N\left(0\right) = 0$、独立平稳增量，且任意长度 $t$ 区间内的事件到达数 $N\left(t\right) \sim \operatorname{Poisson}\left(\lambda t\right)$。等价地，相邻事件到达时间间隔 $\tau_i \iid \operatorname{Exponential}\left(\lambda\right)$，第 $k$ 次事件的到达时刻 $S_k = \sum_{i=1}^k \tau_i \sim \operatorname{Gamma}\left(k, \lambda\right)$。
+1. 齐次泊松过程：速率为 $\lambda > 0$ 的计数过程 $\left\{N\left(t\right)\right\}_{t \geq 0}$ 满足 $N\left(0\right) = 0$、独立平稳增量，且任意长度 $t$ 区间内的事件到达数 $N\left(t\right) \sim \operatorname{Poisson}\left(\lambda t\right)$。等价地，相邻事件到达时间间隔 $\tau_i \iid \operatorname{Exponential}\left(\lambda\right)$，第 $k$ 次事件的到达时刻 $\displaystyle S_k = \sum_{i=1}^k \tau_i \sim \operatorname{Gamma}\left(k, \lambda\right)$。
 2. 标准布朗运动（维纳过程）：
 
 ::: definition {#def-prob-brownian title="标准布朗运动（Standard Brownian Motion）"}
@@ -74,7 +74,7 @@ $$ {#eq-prob-martingale}
 :::
 
 ::: example {#ex-prob-rw-martingale title="随机游走及其二次补偿鞅"}
-设 $X_1, X_2, \dots$ 独立同分布，满足 $\mathbb{E}\left[X_i\right] = 0$ 与 $\operatorname{Var}\left(X_i\right) = \sigma^2 < +\infty$，记自然滤子 $\mathcal{F}_n = \sigma\left(X_1, \dots, X_n\right)$ 及部分和 $S_n = \sum_{i=1}^n X_i$。因 $S_n$ 关于 $\mathcal{F}_n$ 可测且 $X_{n+1} \perp \mathcal{F}_n$，有
+设 $X_1, X_2, \dots$ 独立同分布，满足 $\mathbb{E}\left[X_i\right] = 0$ 与 $\operatorname{Var}\left(X_i\right) = \sigma^2 < +\infty$，记自然滤子 $\mathcal{F}_n = \sigma\left(X_1, \dots, X_n\right)$ 及部分和 $\displaystyle S_n = \sum_{i=1}^n X_i$。因 $S_n$ 关于 $\mathcal{F}_n$ 可测且 $X_{n+1} \perp \mathcal{F}_n$，有
 
 $$
 \mathbb{E}\left[S_{n+1} \mid \mathcal{F}_n\right] = S_n + \mathbb{E}\left[X_{n+1} \mid \mathcal{F}_n\right] = S_n + \mathbb{E}\left[X_{n+1}\right] = S_n,
@@ -93,7 +93,7 @@ $$ {numbered=false}
 
 ### 蒙特卡洛积分与维数无关收敛率
 
-当积分维数高达数十乃至数千维时，确定性网格求积法（如梯形法则或高斯求积）的计算复杂度随维数呈指数爆炸（维数灾难）。蒙特卡洛（Monte Carlo）方法将高维积分改写为数学期望 $I = \mathbb{E}\left[g\left(\mathbf{X}\right)\right] = \int g\left(\mathbf{x}\right) p\left(\mathbf{x}\right) \dif \mathbf{x}$，通过从 $p\left(\mathbf{x}\right)$ 独立抽取样本 $\mathbf{X}_1, \dots, \mathbf{X}_N$ 构造无偏估计量
+当积分维数高达数十乃至数千维时，确定性网格求积法（如梯形法则或高斯求积）的计算复杂度随维数呈指数爆炸（维数灾难）。蒙特卡洛（Monte Carlo）方法将高维积分改写为数学期望 $\displaystyle I = \mathbb{E}\left[g\left(\mathbf{X}\right)\right] = \int g\left(\mathbf{x}\right) p\left(\mathbf{x}\right) \dif \mathbf{x}$，通过从 $p\left(\mathbf{x}\right)$ 独立抽取样本 $\mathbf{X}_1, \dots, \mathbf{X}_N$ 构造无偏估计量
 
 $$
 \hat{I}_N = \frac{1}{N}\sum_{i=1}^N g\left(\mathbf{X}_i\right).
@@ -105,7 +105,7 @@ $$ {#eq-prob-mc-estimator}
 
 实现蒙特卡洛模拟的前提是从目标分布高效生成独立样本，一切随机采样算法皆以标准均匀随机数 $U \sim \mathcal{U}\left(0, 1\right)$ 为起点：
 
-**(1)** 逆变换采样（Inverse Transform Sampling）：设目标分布具有连续严格递增的 CDF $F$（或一般情形取分位数函数 $Q\left(u\right) = \inf\left\{x \mid F\left(x\right) \geq u\right\}$）。令 $X = Q\left(U\right)$，因 $Q\left(u\right) \leq x \iff u \leq F\left(x\right)$，立得
+1. 逆变换采样（Inverse Transform Sampling）：设目标分布具有连续严格递增的 CDF $F$（或一般情形取分位数函数 $Q\left(u\right) = \inf\left\{x \mid F\left(x\right) \geq u\right\}$）。令 $X = Q\left(U\right)$，因 $Q\left(u\right) \leq x \iff u \leq F\left(x\right)$，立得
 
 $$
 \mathbb{P}\left(X \leq x\right) = \mathbb{P}\left(Q\left(U\right) \leq x\right) = \mathbb{P}\left(U \leq F\left(x\right)\right) = F\left(x\right),
@@ -113,7 +113,7 @@ $$ {numbered=false}
 
   故 $X$ 精确服从分布 $F$。例如对指数分布 $F\left(x\right) = 1 - \mathrm{e}^{-\lambda x}$，逆变换给出 $X = -\frac{1}{\lambda}\ln\left(1 - U\right) \sim \operatorname{Exponential}\left(\lambda\right)$。
 
-**(2)** Box–Muller 变换：标准正态分布的 CDF $\Phi\left(z\right)$ 无初等反函数，但可通过二维极坐标变换精确采样。
+2. Box–Muller 变换：标准正态分布的 CDF $\Phi\left(z\right)$ 无初等反函数，但可通过二维极坐标变换精确采样。
 
 ::: proposition {#prop-prob-box-muller title="Box–Muller 精确高斯采样"}
 设 $U_1, U_2 \iid \mathcal{U}\left(0, 1\right)$，定义
@@ -147,7 +147,7 @@ $$ {#eq-prob-importance-sampling}
 
 只要 $g\left(\mathbf{x}\right) \neq 0 \implies q\left(\mathbf{x}\right) > 0$，估计量 $\hat{I}_N^{\mathrm{IS}}$ 严格无偏。特别地，当 $g\left(\mathbf{x}\right) \geq 0$ 且选择理想提议密度 $q^*\left(\mathbf{x}\right) = g\left(\mathbf{x}\right) / I \propto g\left(\mathbf{x}\right)$ 时，每个采样项 $g\left(\mathbf{X}_i\right)/q^*\left(\mathbf{X}_i\right) \equiv I$ 恒为常数，理论上达到零方差；反之若提议分布尾部比目标函数更轻，则重要性权重可能出现无穷方差。
 
-在现代贝叶斯推断与统计物理中，目标后验分布往往仅知未归一化密度 $\tilde{p}\left(\mathbf{x}\right) = Z p\left(\mathbf{x}\right)$，而归一化常数 $Z = \int \tilde{p}\left(\mathbf{x}\right) \dif \mathbf{x}$ 难以求积。马尔可夫链蒙特卡洛（MCMC）的核心思想是构造一个以 $p\left(\mathbf{x}\right)$ 为平稳分布的遍历马尔可夫链，无需计算 $Z$ 即可抽取渐近服从 $p\left(\mathbf{x}\right)$ 的样本序列。
+在现代贝叶斯推断与统计物理中，目标后验分布往往仅知未归一化密度 $\tilde{p}\left(\mathbf{x}\right) = Z p\left(\mathbf{x}\right)$，而归一化常数 $\displaystyle Z = \int \tilde{p}\left(\mathbf{x}\right) \dif \mathbf{x}$ 难以求积。马尔可夫链蒙特卡洛（MCMC）的核心思想是构造一个以 $p\left(\mathbf{x}\right)$ 为平稳分布的遍历马尔可夫链，无需计算 $Z$ 即可抽取渐近服从 $p\left(\mathbf{x}\right)$ 的样本序列。
 
 ::: theorem {#thm-prob-mh title="Metropolis–Hastings 算法的细致平衡性"}
 设目标分布 $p\left(\mathbf{x}\right) \propto \tilde{p}\left(\mathbf{x}\right) > 0$，$q\left(\mathbf{y} \mid \mathbf{x}\right)$ 为给定当前状态 $\mathbf{x}$ 时的提议转移密度。每步从 $q\left(\cdot \mid \mathbf{x}\right)$ 生成候选状态 $\mathbf{y}$，并以接受概率
@@ -170,7 +170,7 @@ p\left(\mathbf{x}\right) K\left(\mathbf{x}, \mathbf{y}\right)
 \end{aligned}
 $$ {numbered=false}
 
-  右端关于 $\mathbf{x}$ 与 $\mathbf{y}$ 完全对称，故 $p\left(\mathbf{x}\right) K\left(\mathbf{x}, \mathbf{y}\right) = p\left(\mathbf{y}\right) K\left(\mathbf{y}, \mathbf{x}\right)$。与@ref(prop-prob-detailed-balance) 同理，两边对 $\mathbf{x}$ 积分即证 $\int p\left(\mathbf{x}\right) K\left(\mathbf{x}, \mathbf{y}\right) \dif \mathbf{x} = p\left(\mathbf{y}\right)$。
+  右端关于 $\mathbf{x}$ 与 $\mathbf{y}$ 完全对称，故 $p\left(\mathbf{x}\right) K\left(\mathbf{x}, \mathbf{y}\right) = p\left(\mathbf{y}\right) K\left(\mathbf{y}, \mathbf{x}\right)$。与@ref(prop-prob-detailed-balance) 同理，两边对 $\mathbf{x}$ 积分即证 $\displaystyle \int p\left(\mathbf{x}\right) K\left(\mathbf{x}, \mathbf{y}\right) \dif \mathbf{x} = p\left(\mathbf{y}\right)$。
 :::
 
 当提议分布对称（如高斯随机游走 $q\left(\mathbf{y} \mid \mathbf{x}\right) = q\left(\mathbf{x} \mid \mathbf{y}\right)$）时，接受率简化为 $a\left(\mathbf{x}, \mathbf{y}\right) = \min\left(1, \tilde{p}\left(\mathbf{y}\right)/\tilde{p}\left(\mathbf{x}\right)\right)$（即经典 Metropolis 算法）。实际部署 MCMC 时通常丢弃链初期尚未混合的预烧期（Burn-in）样本，并结合接受率、自相关函数（ACF）与有效样本量（ESS）诊断收敛质量。
@@ -181,18 +181,18 @@ $$ {numbered=false}
 
 ### 极大似然估计与正态抽样分布
 
-给定参数化模型 $p\left(x \mid \theta\right)$，似然函数与对数似然函数定义为 $L\left(\theta\right) = \prod_{i=1}^n p\left(x_i \mid \theta\right)$ 与 $\ell\left(\theta\right) = \sum_{i=1}^n \ln p\left(x_i \mid \theta\right)$，极大似然估计（MLE）选取使观测样本出现概率最大的参数 $\hat{\theta}_{\mathrm{MLE}} = \argmax_\theta \ell\left(\theta\right)$。评价估计量 $\hat{\theta}$ 优劣的核心指标包括无偏性（$\mathbb{E}\left[\hat{\theta}\right] = \theta$）、相合性（$\hat{\theta}_n \xrightarrow{P} \theta$）以及均方误差的偏差–方差分解：
+给定参数化模型 $p\left(x \mid \theta\right)$，似然函数与对数似然函数定义为 $\displaystyle L\left(\theta\right) = \prod_{i=1}^n p\left(x_i \mid \theta\right)$ 与 $\displaystyle \ell\left(\theta\right) = \sum_{i=1}^n \ln p\left(x_i \mid \theta\right)$，极大似然估计（MLE）选取使观测样本出现概率最大的参数 $\hat{\theta}_{\mathrm{MLE}} = \argmax_\theta \ell\left(\theta\right)$。评价估计量 $\hat{\theta}$ 优劣的核心指标包括无偏性（$\mathbb{E}\left[\hat{\theta}\right] = \theta$）、相合性（$\hat{\theta}_n \xrightarrow{P} \theta$）以及均方误差的偏差–方差分解：
 
 $$
 \operatorname{MSE}\left(\hat{\theta}\right) = \mathbb{E}\left[\left(\hat{\theta} - \theta\right)^2\right] = \left(\mathbb{E}\left[\hat{\theta}\right] - \theta\right)^2 + \operatorname{Var}\left(\hat{\theta}\right).
 $$ {numbered=false}
 
-在正则条件下，任何无偏估计量的方差受限于克拉默–拉奥下界（Fisher 信息之逆），而 MLE 具有相合性与渐近正态性；但有限样本下 MLE 可能存在偏差（例如正态方差的 MLE $\hat{\sigma}_{\mathrm{MLE}}^2 = \frac{1}{n}\sum \left(X_i - \overline{X}\right)^2$ 期望为 $\frac{n - 1}{n}\sigma^2$，向下有偏）。
+在正则条件下，任何无偏估计量的方差受限于克拉默–拉奥下界（Fisher 信息之逆），而 MLE 具有相合性与渐近正态性；但有限样本下 MLE 可能存在偏差（例如正态方差的 MLE $\displaystyle \hat{\sigma}_{\mathrm{MLE}}^2 = \frac{1}{n}\sum \left(X_i - \overline{X}\right)^2$ 期望为 $\frac{n - 1}{n}\sigma^2$，向下有偏）。
 
 正态总体下的小样本精确推断建立在如下基本抽样定理之上。
 
 ::: theorem {#thm-prob-normal-sampling title="正态总体基本抽样定理"}
-设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$，定义样本均值 $\overline{X} = \frac{1}{n}\sum_{i=1}^n X_i$ 与无偏样本方差 $S^2 = \frac{1}{n - 1}\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$，则：
+设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$，定义样本均值 $\displaystyle \overline{X} = \frac{1}{n}\sum_{i=1}^n X_i$ 与无偏样本方差 $\displaystyle S^2 = \frac{1}{n - 1}\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$，则：
 
 1. $\overline{X} \sim \mathcal{N}\left(\mu, \sigma^2 / n\right)$；
 2. $\dfrac{\left(n - 1\right) S^2}{\sigma^2} \sim \chi_{n - 1}^2$；
@@ -202,7 +202,7 @@ $$ {numbered=false}
 
 ### 贝叶斯推断、共轭先验与区间检验概览
 
-与将参数视为未知常数的频率派不同，贝叶斯统计将参数 $\theta$ 建模为随机变量，通过贝叶斯定理（@ref(thm-prob-bayes)）将先验分布 $p\left(\theta\right)$ 与似然 $p\left(D \mid \theta\right)$ 融合成后验分布 $p\left(\theta \mid D\right) \propto p\left(D \mid \theta\right) p\left(\theta\right)$。基于后验分布，点估计可取最大后验估计 $\hat{\theta}_{\mathrm{MAP}} = \argmax_\theta p\left(\theta \mid D\right)$（对应带先验正则化的极大似然）或平方损失下最优的后验均值 $\mathbb{E}\left[\theta \mid D\right]$；对新观测的预测则通过对参数后验积分得到后验预测分布 $p\left(x_{\mathrm{new}} \mid D\right) = \int p\left(x_{\mathrm{new}} \mid \theta\right) p\left(\theta \mid D\right) \dif \theta$。
+与将参数视为未知常数的频率派不同，贝叶斯统计将参数 $\theta$ 建模为随机变量，通过贝叶斯定理（@ref(thm-prob-bayes)）将先验分布 $p\left(\theta\right)$ 与似然 $p\left(D \mid \theta\right)$ 融合成后验分布 $p\left(\theta \mid D\right) \propto p\left(D \mid \theta\right) p\left(\theta\right)$。基于后验分布，点估计可取最大后验估计 $\hat{\theta}_{\mathrm{MAP}} = \argmax_\theta p\left(\theta \mid D\right)$（对应带先验正则化的极大似然）或平方损失下最优的后验均值 $\mathbb{E}\left[\theta \mid D\right]$；对新观测的预测则通过对参数后验积分得到后验预测分布 $\displaystyle p\left(x_{\mathrm{new}} \mid D\right) = \int p\left(x_{\mathrm{new}} \mid \theta\right) p\left(\theta \mid D\right) \dif \theta$。
 
 若先验与后验属于同一参数分布族，称该先验为相应似然的共轭先验（Conjugate Prior），其解析更新规则如@ref(tab-prob-conjugate)所示。此外，在频率派统计推断中，置信区间构造随机区间 $\left[L\left(\mathbf{X}\right), U\left(\mathbf{X}\right)\right]$ 使重复抽样覆盖真值 $\theta$ 的概率达到 $1 - \alpha$；假设检验则在原假设 $H_0$ 与备择假设 $H_1$ 间作决策，控制第一类错误（弃真）概率不超过显著性水平 $\alpha$，并尽可能提高检验功效 $1 - \beta$（降低第二类错误存伪概率）。
 
@@ -221,7 +221,7 @@ $$ {numbered=false}
 
 ### 计算机图形学：路径追踪与三维高斯泼溅
 
-在基于物理的渲染（PBR）中，像素亮度由半球反射积分 $I = \int_{\Omega^+} L_i\left(\omega\right) f_r \cos\theta \dif \omega$（立体角元 $\mathrm{d}\omega = \sin\theta \dif \theta \dif \phi$）决定。对于漫反射积分 $\int_{\Omega^+} \cos\theta \dif \omega = \pi$，若采用均匀半球密度 $p_1\left(\omega\right) = 1/\left(2\pi\right)$，蒙特卡洛估计方差为 $\pi^2 / \left(3 N\right)$；而采用余弦加权半球重要性采样 $p_2\left(\omega\right) = \cos\theta / \pi$（经逆变换采样公式 $\phi = 2\pi v$、$\cos\theta = \sqrt{u}$ 实现），估计量在常入射辐射下达到零方差，大幅加速路径追踪收敛。
+在基于物理的渲染（PBR）中，像素亮度由半球反射积分 $\displaystyle I = \int_{\Omega^+} L_i\left(\omega\right) f_r \cos\theta \dif \omega$（立体角元 $\mathrm{d}\omega = \sin\theta \dif \theta \dif \phi$）决定。对于漫反射积分 $\displaystyle \int_{\Omega^+} \cos\theta \dif \omega = \pi$，若采用均匀半球密度 $p_1\left(\omega\right) = 1/\left(2\pi\right)$，蒙特卡洛估计方差为 $\pi^2 / \left(3 N\right)$；而采用余弦加权半球重要性采样 $p_2\left(\omega\right) = \cos\theta / \pi$（经逆变换采样公式 $\phi = 2\pi v$、$\cos\theta = \sqrt{u}$ 实现），估计量在常入射辐射下达到零方差，大幅加速路径追踪收敛。
 
 在三维场景重建领域的三维高斯泼溅（3D Gaussian Splatting, 3DGS）中，每个空间基元由三维高斯分布刻画，其协方差矩阵通过旋转矩阵 $\mathbf{R} \in \mathrm{SO}\left(3\right)$ 与对角尺度矩阵 $\mathbf{S}$ 分解为 $\boldsymbol{\Sigma} = \mathbf{R} \mathbf{S} \mathbf{S}^{\mathsf{T}} \mathbf{R}^{\mathsf{T}}$，在梯度优化过程中天然保证对称正定性。在透视投影至二维成像平面时，利用仿射变换公式（@ref(prop-prob-affine-cov)）与相机投影映射的一阶雅可比矩阵 $\mathbf{J}$，可将三维椭球协方差高效近似投影为屏幕空间二维协方差 $\boldsymbol{\Sigma}_{\mathrm{2D}} \approx \mathbf{J} \mathbf{W} \boldsymbol{\Sigma} \mathbf{W}^{\mathsf{T}} \mathbf{J}^{\mathsf{T}}$（$\mathbf{W}$ 为世界到相机坐标系的旋转矩阵）。
 
@@ -235,7 +235,7 @@ $$ {#eq-prob-var-es}
 
 在正态假设 $L \sim \mathcal{N}\left(0, \sigma^2\right)$ 下可解析求得 $\operatorname{ES}_\alpha = \frac{\sigma\phi\left(\Phi^{-1}\left(\alpha\right)\right)}{1 - \alpha}$；但真实金融收益普遍呈现厚尾特征，若错误采用轻尾高斯假设，将严重低估极端黑天鹅亏损。
 
-在统计力学中，热平衡系统处于能量为 $E_i$ 的微观态的概率服从玻尔兹曼分布 $\mathbb{P}\left(E_i\right) = \mathrm{e}^{-\beta E_i} / Z$，其中 $\beta = 1/\left(k_{\mathrm{B}} T\right)$，配分函数 $Z\left(\beta\right) = \sum_i \mathrm{e}^{-\beta E_i}$ 本质上正是能量分布的拉普拉斯变换；系统平均能量与能量涨落方差直接等于配分函数对数的导数：
+在统计力学中，热平衡系统处于能量为 $E_i$ 的微观态的概率服从玻尔兹曼分布 $\mathbb{P}\left(E_i\right) = \mathrm{e}^{-\beta E_i} / Z$，其中 $\beta = 1/\left(k_{\mathrm{B}} T\right)$，配分函数 $\displaystyle Z\left(\beta\right) = \sum_i \mathrm{e}^{-\beta E_i}$ 本质上正是能量分布的拉普拉斯变换；系统平均能量与能量涨落方差直接等于配分函数对数的导数：
 
 $$
 \mathbb{E}\left[E\right] = -\frac{\partial \ln Z}{\partial \beta}, \qquad \operatorname{Var}\left(E\right) = \frac{\partial^{2} \ln Z}{\partial \beta^{2}}.

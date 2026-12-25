@@ -46,7 +46,7 @@ $$ {#eq-crypto-birthday-half}
 :::
 
 ::: proof
-$q$ 次独立采样互不碰撞的概率为 $\prod_{i=0}^{q-1} \left(1 - i / N\right)$。利用指数不等式 $1 - x \approx \mathrm{e}^{-x}$（当 $x = i / N \ll 1$ 时），有
+$q$ 次独立采样互不碰撞的概率为 $\displaystyle \prod_{i=0}^{q-1} \left(1 - i / N\right)$。利用指数不等式 $1 - x \approx \mathrm{e}^{-x}$（当 $x = i / N \ll 1$ 时），有
 
 $$
 \prod_{i=0}^{q-1} \left(1 - \frac{i}{N}\right) \approx \exp\left(-\frac{1}{N} \sum_{i=0}^{q-1} i\right) = \mathrm{e}^{-q\left(q - 1\right) / \left(2N\right)},
@@ -59,7 +59,7 @@ $$ {numbered=false}
 
 现代密码学哈希函数主要采用两类域扩展结构，主流标准化算法汇总于@ref(tab-crypto-hash-algos)。
 
-**(1)** Merkle-Damg\r{a}rd（MD）迭代结构：将填充后的消息切分为定长块 $M = M_1 \parallel M_2 \parallel \cdots \parallel M_t$，从固定初始链接值 $h_0 = \mathrm{IV}$ 出发，借助抗碰撞压缩函数 $f$ 逐步迭代：
+1. Merkle-Damg\r{a}rd（MD）迭代结构：将填充后的消息切分为定长块 $M = M_1 \parallel M_2 \parallel \cdots \parallel M_t$，从固定初始链接值 $h_0 = \mathrm{IV}$ 出发，借助抗碰撞压缩函数 $f$ 逐步迭代：
 
 $$
 h_i = f\left(h_{i-1}, M_i\right) \quad \left(i = 1, \dots, t\right), \qquad H\left(M\right) = h_t.
@@ -67,7 +67,7 @@ $$ {#eq-crypto-md-construction}
 
   SHA-256 与 SHA-512 均基于 MD 结构。然而未经截断的纯 MD 哈希存在长度扩展性质（Length Extension）：敌手仅知 $H\left(K \parallel M\right)$ 与 $K \parallel M$ 的长度，即可将该摘要作为新的内部状态继续压缩任意后缀，从而在不知 $K$ 的情况下算出 $H\left(K \parallel M \parallel \mathrm{pad} \parallel M'\right)$。因此，绝不可简单将 $H\left(K \parallel M\right)$ 当作安全的消息认证码。
 
-**(2)** 海绵结构（Sponge Construction）：SHA-3（Keccak）采用完全不同的置换式海绵模型，其 $b$ 比特内部状态划分为对外暴露的速率部分（Rate）$r$ 与始终隐藏的容量部分（Capacity）$c$，满足 $b = r + c$。运算分为两阶段：吸收阶段（Absorbing）将消息块逐块异或进速率部分并施加固定无密钥置换 $f$；挤出阶段（Squeezing）交替读取速率部分与施加置换 $f$，输出任意所需长度的比特串。海绵结构天然抵抗长度扩展攻击，并能直接构造可扩展输出函数（Extendable-Output Function, XOF），如 SHAKE128 与 SHAKE256。
+2. 海绵结构（Sponge Construction）：SHA-3（Keccak）采用完全不同的置换式海绵模型，其 $b$ 比特内部状态划分为对外暴露的速率部分（Rate）$r$ 与始终隐藏的容量部分（Capacity）$c$，满足 $b = r + c$。运算分为两阶段：吸收阶段（Absorbing）将消息块逐块异或进速率部分并施加固定无密钥置换 $f$；挤出阶段（Squeezing）交替读取速率部分与施加置换 $f$，输出任意所需长度的比特串。海绵结构天然抵抗长度扩展攻击，并能直接构造可扩展输出函数（Extendable-Output Function, XOF），如 SHAKE128 与 SHAKE256。
 
 ::: table {#tab-crypto-hash-algos caption="常见密码学哈希函数规格与安全现状"}
 | **算法名称** | **输出长度** | **结构特征与安全定位** |
@@ -145,13 +145,13 @@ $$ {#eq-crypto-kdf}
 
 TLS 1.3 与 HPKE 等现代协议标准统一采用基于 HMAC 的提取–扩展密钥派生函数 HKDF（HMAC-based Extract-and-Expand KDF），分为两阶段：
 
-**(1)** 提取阶段（Extract）：利用公开随机盐值 $\mathrm{salt}$ 将原始输入密钥材料（$\mathrm{IKM}$）中分散的熵浓缩为固定长度、近似均匀的伪随机密钥（$\mathrm{PRK}$）：
+1. 提取阶段（Extract）：利用公开随机盐值 $\mathrm{salt}$ 将原始输入密钥材料（$\mathrm{IKM}$）中分散的熵浓缩为固定长度、近似均匀的伪随机密钥（$\mathrm{PRK}$）：
 
 $$
 \mathrm{PRK} = \operatorname{HMAC}\left(\mathrm{salt}, \mathrm{IKM}\right).
 $$ {#eq-crypto-hkdf-extract}
 
-**(2)** 扩展阶段（Expand）：在反馈计数模式下以 $\mathrm{PRK}$ 与上下文信息 $\mathrm{info}$ 迭代派生任意所需长度的输出密钥块（约定 $T_0$ 为空串）：
+2. 扩展阶段（Expand）：在反馈计数模式下以 $\mathrm{PRK}$ 与上下文信息 $\mathrm{info}$ 迭代派生任意所需长度的输出密钥块（约定 $T_0$ 为空串）：
 
 $$
 T_i = \operatorname{HMAC}\left(\mathrm{PRK}, T_{i-1} \parallel \mathrm{info} \parallel i\right) \qquad \left(i = 1, 2, \dots, N\right),

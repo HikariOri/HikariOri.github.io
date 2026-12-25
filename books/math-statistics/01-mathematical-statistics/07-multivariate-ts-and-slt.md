@@ -17,7 +17,7 @@ $$
 \boldsymbol{\mu} = \mathbb{E}\left[\mathbf{X}\right], \qquad \boldsymbol{\Sigma} = \mathbb{E}\left[\left(\mathbf{X} - \boldsymbol{\mu}\right)\left(\mathbf{X} - \boldsymbol{\mu}\right)^{\mathsf{T}}\right],
 $$ {#eq-stat-cov-mat}
 
-其中第 $\left(i, j\right)$ 元素 $\Sigma_{ij} = \operatorname{Cov}\left(X_i, X_j\right)$。对任意向量 $\mathbf{a} \in \RR^d$，有 $\mathbf{a}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{a} = \operatorname{Var}\left(\mathbf{a}^{\mathsf{T}}\mathbf{X}\right) \geq 0$，故任意协方差矩阵必为实对称半正定矩阵。样本均值向量 $\overline{\mathbf{X}} = \frac{1}{n}\sum_{i=1}^n \mathbf{X}_i$ 与无偏样本协方差矩阵 $\mathbf{S} = \frac{1}{n - 1}\sum_{i=1}^n \left(\mathbf{X}_i - \overline{\mathbf{X}}\right)\left(\mathbf{X}_i - \overline{\mathbf{X}}\right)^{\mathsf{T}}$ 亦具有同样对称半正定性，且 $\rank\left(\mathbf{S}\right) \leq \min\left(n - 1, d\right)$。
+其中第 $\left(i, j\right)$ 元素 $\Sigma_{ij} = \operatorname{Cov}\left(X_i, X_j\right)$。对任意向量 $\mathbf{a} \in \RR^d$，有 $\mathbf{a}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{a} = \operatorname{Var}\left(\mathbf{a}^{\mathsf{T}}\mathbf{X}\right) \geq 0$，故任意协方差矩阵必为实对称半正定矩阵。样本均值向量 $\displaystyle \overline{\mathbf{X}} = \frac{1}{n}\sum_{i=1}^n \mathbf{X}_i$ 与无偏样本协方差矩阵 $\displaystyle \mathbf{S} = \frac{1}{n - 1}\sum_{i=1}^n \left(\mathbf{X}_i - \overline{\mathbf{X}}\right)\left(\mathbf{X}_i - \overline{\mathbf{X}}\right)^{\mathsf{T}}$ 亦具有同样对称半正定性，且 $\rank\left(\mathbf{S}\right) \leq \min\left(n - 1, d\right)$。
 
 多元统计的中心模型是多元正态分布 $\mathbf{X} \sim \mathcal{N}_d\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$（其概率论性质详见《概率论》@ref(math-probability::eq-prob-mvn)）。当 $\boldsymbol{\Sigma}$ 正定时，联合概率密度函数为
 
@@ -44,19 +44,19 @@ $$ {#eq-stat-mahalanobis}
 
 1. 使投影方差 $\operatorname{Var}\left(\mathbf{w}^{\mathsf{T}}\mathbf{X}\right) = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}$ 达到最大的单位方向向量 $\mathbf{w}$（$\left\lVert \mathbf{w} \right\rVert_2 = 1$）恰为第一特征向量 $\mathbf{v}_1$，最大方差为 $\lambda_1$；
 2. 逐次在与前 $k - 1$ 个主方向正交的单位向量中最大化投影方差，所得第 $k$ 主方向恰为 $\mathbf{v}_k$，对应方差为 $\lambda_k$；
-3. 前 $k$ 个主成分构成的降维投影矩阵 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 同时最小化线性 $k$ 维子空间重构的均方误差，且累计解释方差比例为 $\sum_{i=1}^k \lambda_i / \sum_{j=1}^d \lambda_j$。
+3. 前 $k$ 个主成分构成的降维投影矩阵 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 同时最小化线性 $k$ 维子空间重构的均方误差，且累计解释方差比例为 $\displaystyle \sum_{i=1}^k \lambda_i / \sum_{j=1}^d \lambda_j$。
 :::
 
 ::: proof
 构造拉格朗日函数 $\mathcal{L}\left(\mathbf{w}, \lambda\right) = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w} - \lambda\left(\mathbf{w}^{\mathsf{T}}\mathbf{w} - 1\right)$。对 $\mathbf{w}$ 求梯度令之为零，得特征值方程 $\boldsymbol{\Sigma}\mathbf{w} = \lambda\mathbf{w}$。左乘 $\mathbf{w}^{\mathsf{T}}$ 并利用 $\mathbf{w}^{\mathsf{T}}\mathbf{w} = 1$ 得目标函数值为 $\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w} = \lambda$，因此极大值必取自最大特征值 $\lambda_1$ 对应的单位特征向量 $\mathbf{v}_1$。
 
-  对一般第 $k$ 主方向，在单位约束 $\mathbf{w}^{\mathsf{T}}\mathbf{w} = 1$ 与正交约束 $\mathbf{w}^{\mathsf{T}}\mathbf{v}_j = 0$（$j = 1, \dots, k - 1$）下将 $\mathbf{w}$ 在全空间标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_d\right\}$ 上展开为 $\mathbf{w} = \sum_{i=k}^d c_i \mathbf{v}_i$（满足 $\sum_{i=k}^d c_i^2 = 1$）。直接代入得
+  对一般第 $k$ 主方向，在单位约束 $\mathbf{w}^{\mathsf{T}}\mathbf{w} = 1$ 与正交约束 $\mathbf{w}^{\mathsf{T}}\mathbf{v}_j = 0$（$j = 1, \dots, k - 1$）下将 $\mathbf{w}$ 在全空间标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_d\right\}$ 上展开为 $\displaystyle \mathbf{w} = \sum_{i=k}^d c_i \mathbf{v}_i$（满足 $\displaystyle \sum_{i=k}^d c_i^2 = 1$）。直接代入得
 
 $$
 \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w} = \sum_{i=k}^{d} \lambda_i c_i^2 \leq \lambda_k \sum_{i=k}^{d} c_i^2 = \lambda_k,
 $$ {numbered=false}
 
-  当取 $\mathbf{w} = \mathbf{v}_k$（即 $c_k = 1$，其余为零）时达到上界 $\lambda_k$。对于重构误差，设 $\mathbf{P} = \mathbf{V}_k\mathbf{V}_k^{\mathsf{T}}$ 为向 $\operatorname{span}\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right)$ 的正交投影，则 $\mathbb{E}\left[\left\lVert \mathbf{X} - \mathbf{P}\mathbf{X} \right\rVert_2^2\right] = \tr\left(\boldsymbol{\Sigma}\right) - \tr\left(\mathbf{V}_k^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{V}_k\right) = \sum_{j=k+1}^d \lambda_j$；由 Ky Fan 极值原理知最大化 $\tr\left(\mathbf{W}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{W}\right)$ 与最小化重构误差完全等价。
+  当取 $\mathbf{w} = \mathbf{v}_k$（即 $c_k = 1$，其余为零）时达到上界 $\lambda_k$。对于重构误差，设 $\mathbf{P} = \mathbf{V}_k\mathbf{V}_k^{\mathsf{T}}$ 为向 $\operatorname{span}\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right)$ 的正交投影，则 $\displaystyle \mathbb{E}\left[\left\lVert \mathbf{X} - \mathbf{P}\mathbf{X} \right\rVert_2^2\right] = \tr\left(\boldsymbol{\Sigma}\right) - \tr\left(\mathbf{V}_k^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{V}_k\right) = \sum_{j=k+1}^d \lambda_j$；由 Ky Fan 极值原理知最大化 $\tr\left(\mathbf{W}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{W}\right)$ 与最小化重构误差完全等价。
 :::
 
 对 $n \times d$ 中心化数据矩阵 $\tilde{\mathbf{X}}$（每行对应一个观测），样本协方差矩阵为 $\mathbf{S} = \frac{1}{n - 1}\tilde{\mathbf{X}}^{\mathsf{T}}\tilde{\mathbf{X}}$。利用奇异值分解 $\tilde{\mathbf{X}} = \mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}}$（@ref(math-algebra::thm-la-svd)），立得 $\mathbf{S} = \mathbf{V}\frac{\mathbf{D}^2}{n - 1}\mathbf{V}^{\mathsf{T}}$，因此右奇异矩阵的列直接给出全部主成分载荷方向，而降维得分矩阵即为 $\mathbf{Z} = \tilde{\mathbf{X}}\mathbf{V}_k = \mathbf{U}_k\mathbf{D}_k$，避免了显式构造 $\tilde{\mathbf{X}}^{\mathsf{T}}\tilde{\mathbf{X}}$ 带来的数值精度损失。
@@ -77,13 +77,13 @@ $$ {numbered=false}
 
 最基础的构建模块是零均值、恒定方差 $\sigma_\varepsilon^2$ 且跨期不相关的白噪声序列 $\left\{\varepsilon_t\right\}$。引入滞后算子 $L X_t = X_{t-1}$ 与差分算子 $\Delta X_t = \left(1 - L\right)X_t = X_t - X_{t-1}$，经典的线性时间序列模型可表述如下：
 
-**(1)** $p$ 阶自回归模型 $\operatorname{AR}\left(p\right)$：$X_t = c + \sum_{i=1}^p \phi_i X_{t-i} + \varepsilon_t$，其平稳性要求特征多项式 $1 - \sum_{i=1}^p \phi_i z^i = 0$ 的全部复根均位于单位圆外。以一阶 $\operatorname{AR}\left(1\right)$ 模型 $X_t = c + \phi X_{t-1} + \varepsilon_t$ 为例，当 $\left\lvert \phi \right\rvert < 1$ 时可展开为收敛无穷和 $X_t = \frac{c}{1 - \phi} + \sum_{j=0}^\infty \phi^j \varepsilon_{t-j}$，直接算得无条件均值 $\mu = \frac{c}{1 - \phi}$、无条件方差 $\gamma\left(0\right) = \frac{\sigma_\varepsilon^2}{1 - \phi^2}$ 以及几何衰减的自相关函数 $\rho\left(k\right) = \phi^{\left\lvert k \right\rvert}$；而当 $\phi = 1, c = 0$ 时退化为非平稳随机游走 $X_t = X_{t-1} + \varepsilon_t$（存在单位根，$\operatorname{Var}\left(X_t\right) = t\sigma_\varepsilon^2$ 随时间线性发散，需经一阶差分才平稳）。
+1. $p$ 阶自回归模型 $\operatorname{AR}\left(p\right)$：$\displaystyle X_t = c + \sum_{i=1}^p \phi_i X_{t-i} + \varepsilon_t$，其平稳性要求特征多项式 $\displaystyle 1 - \sum_{i=1}^p \phi_i z^i = 0$ 的全部复根均位于单位圆外。以一阶 $\operatorname{AR}\left(1\right)$ 模型 $X_t = c + \phi X_{t-1} + \varepsilon_t$ 为例，当 $\left\lvert \phi \right\rvert < 1$ 时可展开为收敛无穷和 $\displaystyle X_t = \frac{c}{1 - \phi} + \sum_{j=0}^\infty \phi^j \varepsilon_{t-j}$，直接算得无条件均值 $\mu = \frac{c}{1 - \phi}$、无条件方差 $\gamma\left(0\right) = \frac{\sigma_\varepsilon^2}{1 - \phi^2}$ 以及几何衰减的自相关函数 $\rho\left(k\right) = \phi^{\left\lvert k \right\rvert}$；而当 $\phi = 1, c = 0$ 时退化为非平稳随机游走 $X_t = X_{t-1} + \varepsilon_t$（存在单位根，$\operatorname{Var}\left(X_t\right) = t\sigma_\varepsilon^2$ 随时间线性发散，需经一阶差分才平稳）。
 
-**(2)** $q$ 阶移动平均模型 $\operatorname{MA}\left(q\right)$：$X_t = \mu + \varepsilon_t + \sum_{j=1}^q \theta_j \varepsilon_{t-j}$。$\operatorname{MA}\left(q\right)$ 天然弱平稳，且其 ACF 在滞后超过 $q$ 后严格截尾为零；当特征根均在单位圆外时具可逆性。
+2. $q$ 阶移动平均模型 $\operatorname{MA}\left(q\right)$：$\displaystyle X_t = \mu + \varepsilon_t + \sum_{j=1}^q \theta_j \varepsilon_{t-j}$。$\operatorname{MA}\left(q\right)$ 天然弱平稳，且其 ACF 在滞后超过 $q$ 后严格截尾为零；当特征根均在单位圆外时具可逆性。
 
-**(3)** 结合二者得 $\operatorname{ARMA}\left(p, q\right)$，对含单位根的非平稳序列经 $d$ 阶差分后建模即得 $\operatorname{ARIMA}\left(p, d, q\right)$（含季节周期则扩展为 $\operatorname{SARIMA}$）。实践中常用 ADF 单位根检验与 KPSS 平稳性检验联合诊断单整阶数；多变量情形推广为向量自回归（VAR），若非平稳向量序列存在某个平稳线性组合则称其具有协整（Cointegration）关系，应采用向量误差修正模型（VECM）刻画长期均衡与短期偏离修正。
+3. 结合二者得 $\operatorname{ARMA}\left(p, q\right)$，对含单位根的非平稳序列经 $d$ 阶差分后建模即得 $\operatorname{ARIMA}\left(p, d, q\right)$（含季节周期则扩展为 $\operatorname{SARIMA}$）。实践中常用 ADF 单位根检验与 KPSS 平稳性检验联合诊断单整阶数；多变量情形推广为向量自回归（VAR），若非平稳向量序列存在某个平稳线性组合则称其具有协整（Cointegration）关系，应采用向量误差修正模型（VECM）刻画长期均衡与短期偏离修正。
 
-**(4)** 条件异方差模型：金融资产收益率往往呈现零均值、近乎无自相关但波动率聚集（Volatility Clustering）的特征。Engle 与 Bollerslev 提出的 $\operatorname{GARCH}\left(1, 1\right)$ 模型以动态条件方差刻画这一现象：
+4. 条件异方差模型：金融资产收益率往往呈现零均值、近乎无自相关但波动率聚集（Volatility Clustering）的特征。Engle 与 Bollerslev 提出的 $\operatorname{GARCH}\left(1, 1\right)$ 模型以动态条件方差刻画这一现象：
 
 $$
 \varepsilon_t = \sigma_t z_t, \qquad \sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2,
@@ -98,21 +98,21 @@ $$ {#eq-stat-garch}
 中心极限定理刻画随机变量之和（平均行为）的极限分布，而极值理论（Extreme Value Theory，EVT）则刻画样本极大值 $M_n = \max\left(X_1, \dots, X_n\right)$ 及超过高阈值的极端尾部事件规律。
 
 ::: theorem {#thm-stat-evt title="广义极值分布（GEV）与广义帕累托分布（GPD）"}
-**(1)** （Fisher–Tippett–Gnedenko 定理）设 $X_1, \dots, X_n$ 独立同分布。若存在归一化常数列 $a_n > 0, b_n \in \RR$ 使 $\left(M_n - b_n\right)/a_n$ 依分布收敛于某非退化分布 $G$，则 $G$ 必属于广义极值分布（GEV）族：
+1. （Fisher–Tippett–Gnedenko 定理）设 $X_1, \dots, X_n$ 独立同分布。若存在归一化常数列 $a_n > 0, b_n \in \RR$ 使 $\left(M_n - b_n\right)/a_n$ 依分布收敛于某非退化分布 $G$，则 $G$ 必属于广义极值分布（GEV）族：
 
 $$
 G\left(x\right) = \exp\left\{-\left(1 + \xi\frac{x - \mu}{\sigma}\right)^{-1/\xi}\right\}, \qquad \sigma > 0,\; 1 + \xi\frac{x - \mu}{\sigma} > 0
 $$ {#eq-stat-gev}
 
-    （$\xi = 0$ 取连续极限 $\exp\left(-\mathrm{e}^{-\left(x - \mu\right)/\sigma}\right)$）。形状参数 $\xi$ 决定尾部类型：$\xi = 0$ 为指数型轻尾的 Gumbel 分布；$\xi > 0$ 为重尾幂律的 Fréchet 分布；$\xi < 0$ 为存在有限上界的 Reverse Weibull 分布。
+（$\xi = 0$ 取连续极限 $\exp\left(-\mathrm{e}^{-\left(x - \mu\right)/\sigma}\right)$）。形状参数 $\xi$ 决定尾部类型：$\xi = 0$ 为指数型轻尾的 Gumbel 分布；$\xi > 0$ 为重尾幂律的 Fréchet 分布；$\xi < 0$ 为存在有限上界的 Reverse Weibull 分布。
 
-**(2)** （Pickands–Balkema–de Haan 定理）对足够高的阈值 $u$，条件超额损失 $Y = X - u \mid \left(X > u\right)$ 的极限分布由广义帕累托分布（GPD）刻画：
+2. （Pickands–Balkema–de Haan 定理）对足够高的阈值 $u$，条件超额损失 $Y = X - u \mid \left(X > u\right)$ 的极限分布由广义帕累托分布（GPD）刻画：
 
 $$
 F\left(y\right) = 1 - \left(1 + \frac{\xi y}{\sigma}\right)^{-1/\xi}, \qquad y \geq 0,\; \sigma > 0,\; 1 + \frac{\xi y}{\sigma} > 0
 $$ {#eq-stat-gpd}
 
-    （$\xi = 0$ 对应指数分布 $1 - \mathrm{e}^{-y/\sigma}$；$\xi < 1$ 时均值有限，$\xi < 1/2$ 时方差有限）。
+（$\xi = 0$ 对应指数分布 $1 - \mathrm{e}^{-y/\sigma}$；$\xi < 1$ 时均值有限，$\xi < 1/2$ 时方差有限）。
 :::
 
 相应地，极值统计建模形成两条标准路径：区块极大值法（Block Maxima）按时间区块提取极大值拟合 GEV，而超阈值法（Peaks Over Threshold，POT）充分利用所有超过高阈值 $u$ 的尾部观测拟合 GPD，数据利用效率通常更高。
@@ -198,7 +198,7 @@ $$ {numbered=false}
 :::
 
 ::: proof
-对任意固定函数 $f \in \mathcal{H}$，令 $Z_i = L\left(Y_i, f\left(X_i\right)\right) \in \left[0, 1\right]$，则 $Z_1, \dots, Z_n$ 独立同分布，均值 $\mathbb{E}\left[Z_i\right] = R\left(f\right)$，样本均值 $\frac{1}{n}\sum_{i=1}^n Z_i = \widehat{R}_n\left(f\right)$。应用 Hoeffding 不等@ref(eq-stat-hoeffding)（取 $a_i = 0, b_i = 1$），得
+对任意固定函数 $f \in \mathcal{H}$，令 $Z_i = L\left(Y_i, f\left(X_i\right)\right) \in \left[0, 1\right]$，则 $Z_1, \dots, Z_n$ 独立同分布，均值 $\mathbb{E}\left[Z_i\right] = R\left(f\right)$，样本均值 $\displaystyle \frac{1}{n}\sum_{i=1}^n Z_i = \widehat{R}_n\left(f\right)$。应用 Hoeffding 不等@ref(eq-stat-hoeffding)（取 $a_i = 0, b_i = 1$），得
 
 $$
 \mathbb{P}\left(\left\lvert R\left(f\right) - \widehat{R}_n\left(f\right) \right\rvert \geq \varepsilon\right) \leq 2 \mathrm{e}^{-2 n \varepsilon^2}.
@@ -237,7 +237,7 @@ $$ {#eq-stat-vc-bound}
 
 ### 信息论基础、模型选择与分类评价
 
-信息论为最大似然估计、逻辑回归与变分推断提供了统一的概率散度语言。对离散概率分布 $P = \left(p_x\right)$ 与 $Q = \left(q_x\right)$（连续情形将求和替换为积分），定义香农信息熵 $H\left(P\right) = -\sum_x p_x \ln p_x$、交叉熵 $H\left(P, Q\right) = -\sum_x p_x \ln q_x$、Kullback–Leibler（KL）散度 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_x p_x \ln\left(p_x / q_x\right)$、对称化的 Jensen–Shannon 散度，以及衡量随机变量联合依赖强度的互信息 $I\left(X; Y\right) = D_{\mathrm{KL}}\left(p\left(x, y\right) \,\|\, p\left(x\right)p\left(y\right)\right)$（此外还有基于最优传输成本的 Wasserstein 距离）。
+信息论为最大似然估计、逻辑回归与变分推断提供了统一的概率散度语言。对离散概率分布 $P = \left(p_x\right)$ 与 $Q = \left(q_x\right)$（连续情形将求和替换为积分），定义香农信息熵 $\displaystyle H\left(P\right) = -\sum_x p_x \ln p_x$、交叉熵 $\displaystyle H\left(P, Q\right) = -\sum_x p_x \ln q_x$、Kullback–Leibler（KL）散度 $\displaystyle D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_x p_x \ln\left(p_x / q_x\right)$、对称化的 Jensen–Shannon 散度，以及衡量随机变量联合依赖强度的互信息 $I\left(X; Y\right) = D_{\mathrm{KL}}\left(p\left(x, y\right) \,\|\, p\left(x\right)p\left(y\right)\right)$（此外还有基于最优传输成本的 Wasserstein 距离）。
 
 ::: proposition {#prop-stat-ce-kl title="交叉熵分解与吉布斯不等式"}
 设概率分布 $P$ 关于 $Q$ 绝对连续（$p_x > 0 \Rightarrow q_x > 0$），则交叉熵与 KL 散度满足恒等式
@@ -262,7 +262,7 @@ $$
 -D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_{x: p_x > 0} p_x \ln\frac{q_x}{p_x} \leq \sum_{x: p_x > 0} p_x \left(\frac{q_x}{p_x} - 1\right) = \sum_{x: p_x > 0} q_x - 1 \leq 0,
 $$ {numbered=false}
 
-  故 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$；等号成立当且仅当对所有 $p_x > 0$ 有 $q_x / p_x = 1$ 且 $\sum_{x: p_x > 0} q_x = 1$，即 $P = Q$。
+  故 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$；等号成立当且仅当对所有 $p_x > 0$ 有 $q_x / p_x = 1$ 且 $\displaystyle \sum_{x: p_x > 0} q_x = 1$，即 $P = Q$。
 :::
 
 由@ref(eq-stat-ce-kl)可见，当真实数据分布 $P$ 固定时，最小化经验交叉熵（即最大化对数似然）等价于在模型族中寻找与真实分布 KL 散度最接近的分布。基于 KL 散度渐近无偏估计与拉普拉斯边缘似然近似，导出模型选择的两大经典信息准则（$k$ 为自由参数个数，$\hat{L}$ 为最大似然值，$n$ 为样本量）：

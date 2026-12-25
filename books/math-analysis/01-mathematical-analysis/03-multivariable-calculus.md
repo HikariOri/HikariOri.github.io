@@ -11,12 +11,12 @@ title: "多元微分学与多元积分学"
 
 ### 多元函数的几何表示与极限
 
-对于多元标量场 $f \colon U \subseteq \RR^n \to \RR$，固定常数 $c \in \RR$ 所得点集 $\left\{\mathbf{x} \in U \mid f\left(\mathbf{x}\right) = c\right\}$ 称为等值集合（Level Set）：在二维情形为等值线（或等高线），在三维情形为等值面。在欧氏范数 $\left\lVert \mathbf{x} - \mathbf{a} \right\rVert = \sqrt{\sum_{i=1}^n \left(x_i - a_i\right)^2}$ 下，多元函数极限与连续性的 $\varepsilon$-$\delta$ 定义与一元情形形式完全一致：$\lim_{\mathbf{x} \to \mathbf{a}} f\left(\mathbf{x}\right) = L$ 意指对任意 $\varepsilon > 0$ 存在 $\delta > 0$，当 $0 < \left\lVert \mathbf{x} - \mathbf{a} \right\rVert < \delta$ 时有 $\left\lvert f\left(\mathbf{x}\right) - L \right\rvert < \varepsilon$。
+对于多元标量场 $f \colon U \subseteq \RR^n \to \RR$，固定常数 $c \in \RR$ 所得点集 $\left\{\mathbf{x} \in U \mid f\left(\mathbf{x}\right) = c\right\}$ 称为等值集合（Level Set）：在二维情形为等值线（或等高线），在三维情形为等值面。在欧氏范数 $\displaystyle \left\lVert \mathbf{x} - \mathbf{a} \right\rVert = \sqrt{\sum_{i=1}^n \left(x_i - a_i\right)^2}$ 下，多元函数极限与连续性的 $\varepsilon$-$\delta$ 定义与一元情形形式完全一致：$\displaystyle \lim_{\mathbf{x} \to \mathbf{a}} f\left(\mathbf{x}\right) = L$ 意指对任意 $\varepsilon > 0$ 存在 $\delta > 0$，当 $0 < \left\lVert \mathbf{x} - \mathbf{a} \right\rVert < \delta$ 时有 $\left\lvert f\left(\mathbf{x}\right) - L \right\rvert < \varepsilon$。
 
 然而，高维空间中趋近目标点的路径不再仅有左右两侧，而是包含无数条直线与曲线路径。只要沿某两条路径趋近所得极限不同，该多元极限即不存在；反之，即使沿所有直线路径的极限一致，也未必保证多元极限存在，证明存在性通常需要借助夹逼不等式或极坐标（球坐标）下关于径向变量 $r$ 的一致估计。
 
 ::: example {#ex-calc-multi-limit title="依赖路径的多元极限"}
-考虑二元函数 $f\left(x, y\right) = \frac{x y}{x^2 + y^2}$（$\left(x, y\right) \neq \left(0, 0\right)$）。沿直线 $y = k x$ 趋近原点时，$f\left(x, k x\right) = \frac{k}{1 + k^2}$，其极限值随斜率 $k$ 变化（例如 $k = 0$ 得 $0$，$k = 1$ 得 $1 / 2$），故 $\lim_{\left(x, y\right) \to \left(0, 0\right)} f\left(x, y\right)$ 不存在。相反，对 $g\left(x, y\right) = \frac{x^2 y}{x^2 + y^2}$，由不等式 $\left\lvert g\left(x, y\right) \right\rvert \leq \frac{x^2}{x^2 + y^2}\left\lvert y \right\rvert \leq \left\lvert y \right\rvert \to 0$ 立知其在原点极限存在且为 $0$。
+考虑二元函数 $f\left(x, y\right) = \frac{x y}{x^2 + y^2}$（$\left(x, y\right) \neq \left(0, 0\right)$）。沿直线 $y = k x$ 趋近原点时，$f\left(x, k x\right) = \frac{k}{1 + k^2}$，其极限值随斜率 $k$ 变化（例如 $k = 0$ 得 $0$，$k = 1$ 得 $1 / 2$），故 $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} f\left(x, y\right)$ 不存在。相反，对 $g\left(x, y\right) = \frac{x^2 y}{x^2 + y^2}$，由不等式 $\left\lvert g\left(x, y\right) \right\rvert \leq \frac{x^2}{x^2 + y^2}\left\lvert y \right\rvert \leq \left\lvert y \right\rvert \to 0$ 立知其在原点极限存在且为 $0$。
 :::
 
 ### 偏导数与混合偏导数的对称性
@@ -80,7 +80,7 @@ $$
 \mathbf{f}\left(\mathbf{x} + \mathbf{h}\right) - \mathbf{f}\left(\mathbf{x}\right) = D\mathbf{f}\left(\mathbf{x}\right)\mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert\right),
 $$ {#eq-calc-frechet}
 
-  即 $\lim_{\mathbf{h} \to \mathbf{0}} \frac{\left\lVert \mathbf{f}\left(\mathbf{x} + \mathbf{h}\right) - \mathbf{f}\left(\mathbf{x}\right) - D\mathbf{f}\left(\mathbf{x}\right)\mathbf{h} \right\rVert}{\left\lVert \mathbf{h} \right\rVert} = 0$，则称 $\mathbf{f}$ 在 $\mathbf{x}$ 处可微（Differentiable），并称唯一的线性映射 $D\mathbf{f}\left(\mathbf{x}\right)$ 为 $\mathbf{f}$ 在 $\mathbf{x}$ 处的弗雷歇导数（或全微分）。
+  即 $\displaystyle \lim_{\mathbf{h} \to \mathbf{0}} \frac{\left\lVert \mathbf{f}\left(\mathbf{x} + \mathbf{h}\right) - \mathbf{f}\left(\mathbf{x}\right) - D\mathbf{f}\left(\mathbf{x}\right)\mathbf{h} \right\rVert}{\left\lVert \mathbf{h} \right\rVert} = 0$，则称 $\mathbf{f}$ 在 $\mathbf{x}$ 处可微（Differentiable），并称唯一的线性映射 $D\mathbf{f}\left(\mathbf{x}\right)$ 为 $\mathbf{f}$ 在 $\mathbf{x}$ 处的弗雷歇导数（或全微分）。
 
   特别地，对标量函数 $f \colon U \subseteq \RR^n \to \RR$，其全微分写作
 
@@ -108,19 +108,19 @@ $$ {#eq-calc-dir-deriv-def}
 ::: theorem {#thm-calc-c1-diff title="可微性充分条件与方向导数公式"}
 设标量函数 $f \colon U \subseteq \RR^n \to \RR$ 定义在开集 $U$ 上，$\mathbf{x} \in U$。
 
-**(1)** 若 $f$ 在 $\mathbf{x}$ 处可微，则 $f$ 在 $\mathbf{x}$ 处连续，且对任意单位向量 $\mathbf{u} \in \RR^n$，方向导数存在并满足
+1. 若 $f$ 在 $\mathbf{x}$ 处可微，则 $f$ 在 $\mathbf{x}$ 处连续，且对任意单位向量 $\mathbf{u} \in \RR^n$，方向导数存在并满足
 
 $$
 D_{\mathbf{u}} f\left(\mathbf{x}\right) = \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{u} \right\rangle.
 $$ {#eq-calc-dir-deriv}
 
-**(2)** 若 $f$ 的全部一阶偏导数 $\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}$ 在 $\mathbf{x}$ 的某邻域内存在且在 $\mathbf{x}$ 处连续（即 $f \in C^1$），则 $f$ 在 $\mathbf{x}$ 处必可微。
+2. 若 $f$ 的全部一阶偏导数 $\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}$ 在 $\mathbf{x}$ 的某邻域内存在且在 $\mathbf{x}$ 处连续（即 $f \in C^1$），则 $f$ 在 $\mathbf{x}$ 处必可微。
 :::
 
 ::: proof
-第一部分：由@ref(eq-calc-frechet)，当 $\mathbf{h} \to \mathbf{0}$ 时 $f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) = D f\left(\mathbf{x}\right)\mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert\right) \to 0$，故连续。取 $\mathbf{h} = t\mathbf{u}$（$t \neq 0$）代入@ref(eq-calc-frechet)并除以 $t$，令 $t \to 0$ 即得 $D_{\mathbf{u}} f\left(\mathbf{x}\right) = D f\left(\mathbf{x}\right)\mathbf{u}$；再取 $\mathbf{u} = \mathbf{e}_i$ 得线性映射 $D f\left(\mathbf{x}\right)$ 在标准基下的分量为 $\frac{\partial f}{\partial x_i}\left(\mathbf{x}\right)$，从而 $D_{\mathbf{u}} f\left(\mathbf{x}\right) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}\left(\mathbf{x}\right) u_i = \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{u} \right\rangle$。
+第一部分：由@ref(eq-calc-frechet)，当 $\mathbf{h} \to \mathbf{0}$ 时 $f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) = D f\left(\mathbf{x}\right)\mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert\right) \to 0$，故连续。取 $\mathbf{h} = t\mathbf{u}$（$t \neq 0$）代入@ref(eq-calc-frechet)并除以 $t$，令 $t \to 0$ 即得 $D_{\mathbf{u}} f\left(\mathbf{x}\right) = D f\left(\mathbf{x}\right)\mathbf{u}$；再取 $\mathbf{u} = \mathbf{e}_i$ 得线性映射 $D f\left(\mathbf{x}\right)$ 在标准基下的分量为 $\frac{\partial f}{\partial x_i}\left(\mathbf{x}\right)$，从而 $\displaystyle D_{\mathbf{u}} f\left(\mathbf{x}\right) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}\left(\mathbf{x}\right) u_i = \left\langle \nabla f\left(\mathbf{x}\right), \mathbf{u} \right\rangle$。
 
-  第二部分：对充分小的增量 $\mathbf{h} = \left(h_1, \dots, h_n\right)^{\mathsf{T}}$，构造逐坐标过渡点列 $\mathbf{p}_0 = \mathbf{x}$、$\mathbf{p}_k = \mathbf{x} + \sum_{j=1}^k h_j \mathbf{e}_j$（$k = 1, \dots, n$），于是 $f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) = \sum_{k=1}^n \left(f\left(\mathbf{p}_k\right) - f\left(\mathbf{p}_{k-1}\right)\right)$。在每一步中仅第 $k$ 个坐标改变 $h_k$，由拉格朗日中值@ref(thm-calc-mvt)，存在 $\theta_k \in \left(0, 1\right)$ 使
+  第二部分：对充分小的增量 $\mathbf{h} = \left(h_1, \dots, h_n\right)^{\mathsf{T}}$，构造逐坐标过渡点列 $\mathbf{p}_0 = \mathbf{x}$、$\displaystyle \mathbf{p}_k = \mathbf{x} + \sum_{j=1}^k h_j \mathbf{e}_j$（$k = 1, \dots, n$），于是 $\displaystyle f\left(\mathbf{x} + \mathbf{h}\right) - f\left(\mathbf{x}\right) = \sum_{k=1}^n \left(f\left(\mathbf{p}_k\right) - f\left(\mathbf{p}_{k-1}\right)\right)$。在每一步中仅第 $k$ 个坐标改变 $h_k$，由拉格朗日中值@ref(thm-calc-mvt)，存在 $\theta_k \in \left(0, 1\right)$ 使
 
 $$
 f\left(\mathbf{p}_k\right) - f\left(\mathbf{p}_{k-1}\right) = h_k \frac{\partial f}{\partial x_k}\left(\mathbf{p}_{k-1} + \theta_k h_k \mathbf{e}_k\right).
@@ -174,7 +174,7 @@ $$
 $$ {#eq-calc-multi-chain}
 :::
 
-特别地，若标量函数 $z = f\left(x_1, \dots, x_n\right)$ 的各变量均为单参数 $t$ 的可导函数，则@ref(eq-calc-multi-chain)退化为全导数公式 $\frac{\mathrm{d} z}{\mathrm{d} t} = \sum_{i=1}^n \frac{\partial f}{\partial x_i}\frac{\mathrm{d} x_i}{\mathrm{d} t}$。在更深的分析层面，雅可比矩阵的可逆性支配着非线性方程的局部可解性：反函数定理断言，若 $C^1$ 映射 $\mathbf{f} \colon U \subseteq \RR^n \to \RR^n$ 在 $\mathbf{a}$ 处满足 $\det \mathbf{J}_{\mathbf{f}}\left(\mathbf{a}\right) \neq 0$，则 $\mathbf{f}$ 在 $\mathbf{a}$ 的某邻域内存在 $C^1$ 逆映射，且 $\mathbf{J}_{\mathbf{f}^{-1}}\left(\mathbf{f}\left(\mathbf{a}\right)\right) = \mathbf{J}_{\mathbf{f}}\left(\mathbf{a}\right)^{-1}$；由此可进一步推出隐函数定理，它在约束优化（@ref(thm-calc-lagrange)）与微分流形理论中居于核心地位[@rudin-pma]。
+特别地，若标量函数 $z = f\left(x_1, \dots, x_n\right)$ 的各变量均为单参数 $t$ 的可导函数，则@ref(eq-calc-multi-chain)退化为全导数公式 $\displaystyle \frac{\mathrm{d} z}{\mathrm{d} t} = \sum_{i=1}^n \frac{\partial f}{\partial x_i}\frac{\mathrm{d} x_i}{\mathrm{d} t}$。在更深的分析层面，雅可比矩阵的可逆性支配着非线性方程的局部可解性：反函数定理断言，若 $C^1$ 映射 $\mathbf{f} \colon U \subseteq \RR^n \to \RR^n$ 在 $\mathbf{a}$ 处满足 $\det \mathbf{J}_{\mathbf{f}}\left(\mathbf{a}\right) \neq 0$，则 $\mathbf{f}$ 在 $\mathbf{a}$ 的某邻域内存在 $C^1$ 逆映射，且 $\mathbf{J}_{\mathbf{f}^{-1}}\left(\mathbf{f}\left(\mathbf{a}\right)\right) = \mathbf{J}_{\mathbf{f}}\left(\mathbf{a}\right)^{-1}$；由此可进一步推出隐函数定理，它在约束优化（@ref(thm-calc-lagrange)）与微分流形理论中居于核心地位[@rudin-pma]。
 
 为了刻画标量函数 $f \colon U \subseteq \RR^n \to \RR$ 的二阶弯曲结构，定义其海森矩阵（Hessian Matrix）为梯度向量的雅可比矩阵 $\mathbf{H}_f = \mathbf{J}_{\nabla f}$：
 
@@ -210,18 +210,18 @@ $$ {#eq-calc-hessian}
 
 ### 多重积分与富比尼定理
 
-一元黎曼积分自然推广至高维有界区域 $D \subseteq \RR^n$：将区域剖分为微小体元 $\Delta V_k$ 并在其内采样求黎曼和极限，即定义二重积分 $\iint_D f\left(x, y\right)\dif A$、三重积分 $\iiint_\Omega f\left(x, y, z\right)\dif V$ 与一般 $n$ 重积分 $\int_D f\left(\mathbf{x}\right)\dif\mathbf{x}$。它们分别描述曲面下方体积、三维介质总质量或高维联合概率密度累积。
+一元黎曼积分自然推广至高维有界区域 $D \subseteq \RR^n$：将区域剖分为微小体元 $\Delta V_k$ 并在其内采样求黎曼和极限，即定义二重积分 $\displaystyle \iint_D f\left(x, y\right)\dif A$、三重积分 $\displaystyle \iiint_\Omega f\left(x, y, z\right)\dif V$ 与一般 $n$ 重积分 $\displaystyle \int_D f\left(\mathbf{x}\right)\dif\mathbf{x}$。它们分别描述曲面下方体积、三维介质总质量或高维联合概率密度累积。
 
 实际计算多重积分的核心工具是将高维积分化归为逐次一元积分，即累次积分（Iterated Integral）。
 
 ::: theorem {#thm-calc-fubini title="富比尼定理（Fubini's Theorem）"}
-设 $f\left(x, y\right)$ 在矩形 $R = \left[a, b\right] \times \left[c, d\right]$ 上连续（更一般地，在勒贝格积分框架下绝对可积 $\iint_R \left\lvert f \right\rvert\dif A < \infty$），则二重积分等于任意次序的累次积分：
+设 $f\left(x, y\right)$ 在矩形 $R = \left[a, b\right] \times \left[c, d\right]$ 上连续（更一般地，在勒贝格积分框架下绝对可积 $\displaystyle \iint_R \left\lvert f \right\rvert\dif A < \infty$），则二重积分等于任意次序的累次积分：
 
 $$
 \iint_R f\left(x, y\right)\dif A = \int_a^b \left(\int_c^d f\left(x, y\right)\dif y\right)\dif x = \int_c^d \left(\int_a^b f\left(x, y\right)\dif x\right)\dif y.
 $$ {#eq-calc-fubini}
 
-  对于 $x$-型简单区域 $D = \left\{\left(x, y\right) \mid a \leq x \leq b,\, g_1\left(x\right) \leq y \leq g_2\left(x\right)\right\}$，相应有 $\iint_D f\left(x, y\right)\dif A = \int_a^b \left[\int_{g_1\left(x\right)}^{g_2\left(x\right)} f\left(x, y\right)\dif y\right]\dif x$。
+  对于 $x$-型简单区域 $D = \left\{\left(x, y\right) \mid a \leq x \leq b,\, g_1\left(x\right) \leq y \leq g_2\left(x\right)\right\}$，相应有 $\displaystyle \iint_D f\left(x, y\right)\dif A = \int_a^b \left[\int_{g_1\left(x\right)}^{g_2\left(x\right)} f\left(x, y\right)\dif y\right]\dif x$。
 :::
 
 在测度论框架下，若被积函数非负可测，托内利定理（Tonelli's Theorem）保证无须事先检验积分有限性即可安全交换积分次序（允许取值为 $+\infty$）。
@@ -260,13 +260,13 @@ $$ {#eq-calc-gaussian-int}
 :::
 
 ::: proof
-令 $I = \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x$。当 $\left\lvert x \right\rvert \geq 1$ 时 $\mathrm{e}^{-x^2} \leq \mathrm{e}^{-\left\lvert x \right\rvert}$，故该反常积分收敛且 $I > 0$。对任意半径 $R > 0$，记正方形 $S_R = \left[-R, R\right]^2$ 与圆盘 $D_R = \left\{\left(x, y\right) \mid x^2 + y^2 \leq R^2\right\}$，显然满足包含关系 $D_R \subseteq S_R \subseteq D_{\sqrt{2}R}$。因被积函数 $\mathrm{e}^{-\left(x^2 + y^2\right)} > 0$，由单调性及极坐标换元（@ref(tab-calc-coord-jacobians)）得
+令 $\displaystyle I = \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x$。当 $\left\lvert x \right\rvert \geq 1$ 时 $\mathrm{e}^{-x^2} \leq \mathrm{e}^{-\left\lvert x \right\rvert}$，故该反常积分收敛且 $I > 0$。对任意半径 $R > 0$，记正方形 $S_R = \left[-R, R\right]^2$ 与圆盘 $D_R = \left\{\left(x, y\right) \mid x^2 + y^2 \leq R^2\right\}$，显然满足包含关系 $D_R \subseteq S_R \subseteq D_{\sqrt{2}R}$。因被积函数 $\mathrm{e}^{-\left(x^2 + y^2\right)} > 0$，由单调性及极坐标换元（@ref(tab-calc-coord-jacobians)）得
 
 $$
 \iint_{D_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A = \int_0^{2\pi}\!\!\int_0^R \mathrm{e}^{-r^2} r\dif r\dif\theta = \pi\left(1 - \mathrm{e}^{-R^2}\right).
 $$ {numbered=false}
 
-  与此同时，在正方形上按富比尼@ref(thm-calc-fubini) 分离变量得 $\iint_{S_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A = \left(\int_{-R}^R \mathrm{e}^{-x^2}\dif x\right)^2$。于是
+  与此同时，在正方形上按富比尼@ref(thm-calc-fubini) 分离变量得 $\displaystyle \iint_{S_R} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif A = \left(\int_{-R}^R \mathrm{e}^{-x^2}\dif x\right)^2$。于是
 
 $$
 \pi\left(1 - \mathrm{e}^{-R^2}\right) \leq \left(\int_{-R}^R \mathrm{e}^{-x^2}\dif x\right)^2 \leq \pi\left(1 - \mathrm{e}^{-2R^2}\right).
@@ -280,22 +280,22 @@ $$ {numbered=false}
 在物理建模、概率特征函数推导与参数优化中，常需对积分限和被积函数均依赖外部参数 $t$ 的积分求导。
 
 ::: theorem {#thm-calc-leibniz-rule title="莱布尼茨积分法则（Leibniz Integral Rule）"}
-设函数 $f\left(x, t\right)$ 及偏导数 $\frac{\partial f}{\partial t}\left(x, t\right)$ 在包含区域 $\left\{\left(x, t\right) \mid t \in \left[t_1, t_2\right],\, x \in \left[a\left(t\right), b\left(t\right)\right]\right\}$ 的开集上连续，且积分限 $a\left(t\right), b\left(t\right)$ 在 $\left[t_1, t_2\right]$ 上连续可导，则含参积分 $F\left(t\right) = \int_{a\left(t\right)}^{b\left(t\right)} f\left(x, t\right)\dif x$ 可导，且
+设函数 $f\left(x, t\right)$ 及偏导数 $\frac{\partial f}{\partial t}\left(x, t\right)$ 在包含区域 $\left\{\left(x, t\right) \mid t \in \left[t_1, t_2\right],\, x \in \left[a\left(t\right), b\left(t\right)\right]\right\}$ 的开集上连续，且积分限 $a\left(t\right), b\left(t\right)$ 在 $\left[t_1, t_2\right]$ 上连续可导，则含参积分 $\displaystyle F\left(t\right) = \int_{a\left(t\right)}^{b\left(t\right)} f\left(x, t\right)\dif x$ 可导，且
 
 $$
 \frac{\mathrm{d} }{\mathrm{d} t}\int_{a\left(t\right)}^{b\left(t\right)} f\left(x, t\right)\dif x = f\left(b\left(t\right), t\right) b'\left(t\right) - f\left(a\left(t\right), t\right) a'\left(t\right) + \int_{a\left(t\right)}^{b\left(t\right)} \frac{\partial f}{\partial t}\left(x, t\right)\dif x.
 $$ {#eq-calc-leibniz-rule}
 
-  特别地，当积分限 $a, b$ 为常数时，直接允许在积分号下对参数求导：$F'\left(t\right) = \int_a^b \frac{\partial f}{\partial t}\left(x, t\right)\dif x$。
+  特别地，当积分限 $a, b$ 为常数时，直接允许在积分号下对参数求导：$\displaystyle F'\left(t\right) = \int_a^b \frac{\partial f}{\partial t}\left(x, t\right)\dif x$。
 :::
 
 ::: proof
-引入三元辅助函数 $G\left(u, v, w\right) = \int_u^v f\left(x, w\right)\dif x$，则 $F\left(t\right) = G\left(a\left(t\right), b\left(t\right), t\right)$。由微积分基本@ref(thm-calc-ftc) 立得 $\frac{\partial G}{\partial u} = -f\left(u, w\right)$ 且 $\frac{\partial G}{\partial v} = f\left(v, w\right)$。对第三个变量 $w$，利用拉格朗日中值定理与偏导数 $\frac{\partial f}{\partial t}$ 在紧矩形上的一致连续性（@ref(thm-calc-heine-cantor)），得
+引入三元辅助函数 $\displaystyle G\left(u, v, w\right) = \int_u^v f\left(x, w\right)\dif x$，则 $F\left(t\right) = G\left(a\left(t\right), b\left(t\right), t\right)$。由微积分基本@ref(thm-calc-ftc) 立得 $\frac{\partial G}{\partial u} = -f\left(u, w\right)$ 且 $\frac{\partial G}{\partial v} = f\left(v, w\right)$。对第三个变量 $w$，利用拉格朗日中值定理与偏导数 $\frac{\partial f}{\partial t}$ 在紧矩形上的一致连续性（@ref(thm-calc-heine-cantor)），得
 
 $$
 \frac{G\left(u, v, w + h\right) - G\left(u, v, w\right)}{h} - \int_u^v \frac{\partial f}{\partial t}\left(x, w\right)\dif x
     = \int_u^v \left(\frac{\partial f}{\partial t}\left(x, w + \theta_x h\right) - \frac{\partial f}{\partial t}\left(x, w\right)\right)\dif x \xrightarrow{h \to 0} 0,
 $$ {numbered=false}
 
-  故 $\frac{\partial G}{\partial w} = \int_u^v \frac{\partial f}{\partial t}\left(x, w\right)\dif x$ 且各偏导连续。最后对 $G\left(a\left(t\right), b\left(t\right), t\right)$ 应用多元链式法则 @ref(thm-calc-multi-chain-rule) 即证@ref(eq-calc-leibniz-rule)。
+  故 $\displaystyle \frac{\partial G}{\partial w} = \int_u^v \frac{\partial f}{\partial t}\left(x, w\right)\dif x$ 且各偏导连续。最后对 $G\left(a\left(t\right), b\left(t\right), t\right)$ 应用多元链式法则 @ref(thm-calc-multi-chain-rule) 即证@ref(eq-calc-leibniz-rule)。
 :::

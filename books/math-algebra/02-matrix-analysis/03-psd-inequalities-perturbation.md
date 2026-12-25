@@ -11,7 +11,7 @@ title: "正定矩阵、矩阵不等式与扰动理论"
 
 ### 二次型、正定性判据与 Gram 矩阵
 
-对于埃尔米特矩阵 $\mathbf{A} \in \CC^{n \times n}$，实值函数 $q\left(\mathbf{x}\right) \coloneqq \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$ 称为埃尔米特二次型（实数情形写作 $q\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} = \sum_{i,j} a_{ij} x_i x_j$，实对称二次型定性基础见 @ref(sec-la-quadratic) 与 @ref(def-la-definiteness)）。对于任意一般实方阵 $\mathbf{B}$，总可唯一拆分为对称部分与反对称部分之和 $\mathbf{B} = \frac{1}{2}\left(\mathbf{B} + \mathbf{B}^{\mathsf{T}}\right) + \frac{1}{2}\left(\mathbf{B} - \mathbf{B}^{\mathsf{T}}\right)$；由于反对称部分恒满足 $\mathbf{x}^{\mathsf{T}}\mathbf{K}\mathbf{x} = 0$，故实二次型完全由对称部分决定。依据二次型的符号特征，埃尔米特矩阵划分为五类，汇总于@ref(tab-ma-definiteness)。几何上，正定矩阵对应向上严格开口的碗状抛物面，而不定矩阵对应鞍点曲面。
+对于埃尔米特矩阵 $\mathbf{A} \in \CC^{n \times n}$，实值函数 $q\left(\mathbf{x}\right) \coloneqq \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$ 称为埃尔米特二次型（实数情形写作 $\displaystyle q\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} = \sum_{i,j} a_{ij} x_i x_j$，实对称二次型定性基础见 @ref(sec-la-quadratic) 与 @ref(def-la-definiteness)）。对于任意一般实方阵 $\mathbf{B}$，总可唯一拆分为对称部分与反对称部分之和 $\mathbf{B} = \frac{1}{2}\left(\mathbf{B} + \mathbf{B}^{\mathsf{T}}\right) + \frac{1}{2}\left(\mathbf{B} - \mathbf{B}^{\mathsf{T}}\right)$；由于反对称部分恒满足 $\mathbf{x}^{\mathsf{T}}\mathbf{K}\mathbf{x} = 0$，故实二次型完全由对称部分决定。依据二次型的符号特征，埃尔米特矩阵划分为五类，汇总于@ref(tab-ma-definiteness)。几何上，正定矩阵对应向上严格开口的碗状抛物面，而不定矩阵对应鞍点曲面。
 
 ::: table {#tab-ma-definiteness caption="埃尔米特矩阵的正定性分类与谱刻画"}
 | **类型** | **二次型定义** | **特征值条件** |
@@ -53,9 +53,9 @@ $$ {numbered=false}
 ::: proposition {#prop-ma-loewner title="Loewner 偏序的合同保持性与求逆逆序律"}
 设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 为埃尔米特矩阵，则：
 
-**(1)** 合同保序性：若 $\mathbf{A} \succeq \mathbf{B}$，则对任意矩阵 $\mathbf{C} \in \CC^{n \times m}$ 成立 $\mathbf{C}^{\mathrm{H}}\mathbf{A}\mathbf{C} \succeq \mathbf{C}^{\mathrm{H}}\mathbf{B}\mathbf{C}$；
+1. 合同保序性：若 $\mathbf{A} \succeq \mathbf{B}$，则对任意矩阵 $\mathbf{C} \in \CC^{n \times m}$ 成立 $\mathbf{C}^{\mathrm{H}}\mathbf{A}\mathbf{C} \succeq \mathbf{C}^{\mathrm{H}}\mathbf{B}\mathbf{C}$；
 
-**(2)** 求逆逆序律：若 $\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}$，则
+2. 求逆逆序律：若 $\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}$，则
 
 $$
 \mathbf{A}^{-1} \preceq \mathbf{B}^{-1}.
@@ -71,13 +71,13 @@ $$ {#eq-ma-loewner-inv}
 合同变换与正定性之间最深刻的桥梁是 Sylvester 惯性定律与舒尔补定理[@horn-johnson-matrix]。记埃尔米特矩阵 $\mathbf{A}$ 的惯性指数（Inertia）为三元组 $\operatorname{In}\left(\mathbf{A}\right) \coloneqq \left(n_+, n_-, n_0\right)$，分别表示其正、负、零特征值的个数。
 
 ::: theorem {#thm-ma-inertia-schur title="Sylvester 惯性定律与舒尔补半正定判据"}
-**(1)** （Sylvester 惯性定律）设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，$\mathbf{P} \in \CC^{n \times n}$ 非奇异，则合同变换保持惯性指数不变：
+1. （Sylvester 惯性定律）设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，$\mathbf{P} \in \CC^{n \times n}$ 非奇异，则合同变换保持惯性指数不变：
 
 $$
 \operatorname{In}\left(\mathbf{P}^{\mathrm{H}}\mathbf{A}\mathbf{P}\right) = \operatorname{In}\left(\mathbf{A}\right).
 $$ {#eq-ma-inertia}
 
-**(2)** （舒尔补定理）设分块矩阵 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{C} & \mathbf{D} \end{smallmatrix}\right]$ 中 $\mathbf{A}$ 可逆，定义 $\mathbf{A}$ 的舒尔补为 $\mathbf{S} \coloneqq \mathbf{D} - \mathbf{C}\mathbf{A}^{-1}\mathbf{B}$。则 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{S}\right)$；当 $\mathbf{S}$ 亦可逆时，分块逆矩阵为
+2. （舒尔补定理）设分块矩阵 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{C} & \mathbf{D} \end{smallmatrix}\right]$ 中 $\mathbf{A}$ 可逆，定义 $\mathbf{A}$ 的舒尔补为 $\mathbf{S} \coloneqq \mathbf{D} - \mathbf{C}\mathbf{A}^{-1}\mathbf{B}$。则 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{S}\right)$；当 $\mathbf{S}$ 亦可逆时，分块逆矩阵为
 
 $$
 \mathbf{M}^{-1} = \begin{bmatrix}
@@ -86,7 +86,7 @@ $$
       \end{bmatrix}.
 $$ {#eq-ma-block-inv}
 
-    特别地，若 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{B}^{\mathrm{H}} & \mathbf{D} \end{smallmatrix}\right]$ 为埃尔米特矩阵且 $\mathbf{A} \succ \mathbf{0}$，则成立惯性可加式 $\operatorname{In}\left(\mathbf{M}\right) = \operatorname{In}\left(\mathbf{A}\right) + \operatorname{In}\left(\mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B}\right)$，从而
+特别地，若 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{B}^{\mathrm{H}} & \mathbf{D} \end{smallmatrix}\right]$ 为埃尔米特矩阵且 $\mathbf{A} \succ \mathbf{0}$，则成立惯性可加式 $\operatorname{In}\left(\mathbf{M}\right) = \operatorname{In}\left(\mathbf{A}\right) + \operatorname{In}\left(\mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B}\right)$，从而
 
 $$
 \mathbf{M} \succeq \mathbf{0} \iff \mathbf{D} - \mathbf{B}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{B} \succeq \mathbf{0}, \qquad
@@ -131,13 +131,13 @@ $$ {numbered=false}
 ::: theorem {#thm-ma-weyl-interlacing title="Weyl 特征值不等式与 Cauchy 特征值交错定理"}
 以下设埃尔米特矩阵的特征值均按降序排列 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n$。
 
-**(1)** （Weyl 不等式）设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 为埃尔米特矩阵，则对满足 $i + j - 1 \leq n$ 的任意正整数 $i, j$，成立
+1. （Weyl 不等式）设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 为埃尔米特矩阵，则对满足 $i + j - 1 \leq n$ 的任意正整数 $i, j$，成立
 
 $$
 \lambda_{i+j-1}\left(\mathbf{A} + \mathbf{B}\right) \leq \lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right).
 $$ {#eq-ma-weyl-gen}
 
-    特别地，对任意 $k \in \left\{1, \dots, n\right\}$ 与埃尔米特扰动 $\mathbf{E}$，有
+特别地，对任意 $k \in \left\{1, \dots, n\right\}$ 与埃尔米特扰动 $\mathbf{E}$，有
 
 $$
 \lambda_k\left(\mathbf{A}\right) + \lambda_{\min}\left(\mathbf{E}\right)
@@ -146,7 +146,7 @@ $$
         \left\lvert \lambda_k\left(\mathbf{A} + \mathbf{E}\right) - \lambda_k\left(\mathbf{A}\right) \right\rvert \leq \left\lVert \mathbf{E} \right\rVert_2.
 $$ {#eq-ma-weyl-pert}
 
-**(2)** （Cauchy 交错定理）设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，$\mathbf{B} \in \CC^{\left(n-1\right) \times \left(n-1\right)}$ 是删去 $\mathbf{A}$ 的同一行与同一列所得的主子矩阵，则二者的特征值严格交错：
+2. （Cauchy 交错定理）设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，$\mathbf{B} \in \CC^{\left(n-1\right) \times \left(n-1\right)}$ 是删去 $\mathbf{A}$ 的同一行与同一列所得的主子矩阵，则二者的特征值严格交错：
 
 $$
 \lambda_1\left(\mathbf{A}\right) \geq \lambda_1\left(\mathbf{B}\right) \geq \lambda_2\left(\mathbf{A}\right) \geq \dots \geq \lambda_{n-1}\left(\mathbf{B}\right) \geq \lambda_n\left(\mathbf{A}\right).
@@ -195,7 +195,7 @@ $$ {#eq-ma-hadamard-psd}
 :::
 
 ::: proof
-若 $\mathbf{A}$ 奇异则@ref(eq-ma-hadamard-gen)平凡。设 $\mathbf{A}$ 非奇异，作 QR 分解 $\mathbf{A} = \mathbf{Q}\mathbf{R}$，因 $\mathbf{Q}$ 酉矩阵故 $\left\lvert \det\left(\mathbf{A}\right) \right\rvert = \prod_{j=1}^{n}\left\lvert r_{jj} \right\rvert$；又因各列满足 $\left\lVert \mathbf{a}_j \right\rVert_2^2 = \left\lVert \mathbf{r}_j \right\rVert_2^2 = \sum_{i=1}^{j}\left\lvert r_{ij} \right\rvert^2 \geq \left\lvert r_{jj} \right\rvert^2$，连乘即证@ref(eq-ma-hadamard-gen)。对半正定矩阵 $\mathbf{H} = \mathbf{B}^{\mathrm{H}}\mathbf{B}$，注意到 $h_{ii} = \left\lVert \mathbf{b}_i \right\rVert_2^2$ 且 $\det\left(\mathbf{H}\right) = \left\lvert \det\left(\mathbf{B}\right) \right\rvert^2$，立即导出@ref(eq-ma-hadamard-psd)。
+若 $\mathbf{A}$ 奇异则@ref(eq-ma-hadamard-gen)平凡。设 $\mathbf{A}$ 非奇异，作 QR 分解 $\mathbf{A} = \mathbf{Q}\mathbf{R}$，因 $\mathbf{Q}$ 酉矩阵故 $\displaystyle \left\lvert \det\left(\mathbf{A}\right) \right\rvert = \prod_{j=1}^{n}\left\lvert r_{jj} \right\rvert$；又因各列满足 $\displaystyle \left\lVert \mathbf{a}_j \right\rVert_2^2 = \left\lVert \mathbf{r}_j \right\rVert_2^2 = \sum_{i=1}^{j}\left\lvert r_{ij} \right\rvert^2 \geq \left\lvert r_{jj} \right\rvert^2$，连乘即证@ref(eq-ma-hadamard-gen)。对半正定矩阵 $\mathbf{H} = \mathbf{B}^{\mathrm{H}}\mathbf{B}$，注意到 $h_{ii} = \left\lVert \mathbf{b}_i \right\rVert_2^2$ 且 $\det\left(\mathbf{H}\right) = \left\lvert \det\left(\mathbf{B}\right) \right\rvert^2$，立即导出@ref(eq-ma-hadamard-psd)。
 :::
 
 几何上，Hadamard 不等式表明平行多面体的体积不超过各棱长之积，仅当列向量两两正交（或含零列）时取等号；在统计意义上，它说明在固定各变量边际方差时，变量间的相关性永远不会增大协方差矩阵的广义方差 $\det\left(\boldsymbol{\Sigma}\right)$。
@@ -216,9 +216,9 @@ $$
 $$ {numbered=false}
 :::
 
-当 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$ 时，取 $\mathbf{B} = \mathbf{U}\mathbf{I}_{m \times n}\mathbf{V}^{\mathrm{H}}$ 满足 $\left\lVert \mathbf{B} \right\rVert_2 = 1$ 且 $\tr\left(\mathbf{B}^{\mathrm{H}}\mathbf{A}\right) = \sum_{i}\sigma_i\left(\mathbf{A}\right) = \left\lVert \mathbf{A} \right\rVert_*$，从而达到对偶上界。von Neumann 迹不等式是低秩矩阵优化、核范数次梯度刻画与正交 Procrustes 问题的核心工具。
+当 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$ 时，取 $\mathbf{B} = \mathbf{U}\mathbf{I}_{m \times n}\mathbf{V}^{\mathrm{H}}$ 满足 $\left\lVert \mathbf{B} \right\rVert_2 = 1$ 且 $\displaystyle \tr\left(\mathbf{B}^{\mathrm{H}}\mathbf{A}\right) = \sum_{i}\sigma_i\left(\mathbf{A}\right) = \left\lVert \mathbf{A} \right\rVert_*$，从而达到对偶上界。von Neumann 迹不等式是低秩矩阵优化、核范数次梯度刻画与正交 Procrustes 问题的核心工具。
 
-在刻画向量分量的均匀程度与特征值分布时，主序理论（Majorization）提供了简洁而强有力的框架。设 $\mathbf{x}, \mathbf{y} \in \RR^n$ 的分量按降序重排后记作 $x_1^\downarrow \geq \dots \geq x_n^\downarrow$ 与 $y_1^\downarrow \geq \dots \geq y_n^\downarrow$。若对一切 $k = 1, \dots, n - 1$ 成立部分和不等式 $\sum_{i=1}^{k} x_i^\downarrow \leq \sum_{i=1}^{k} y_i^\downarrow$，且总和相等 $\sum_{i=1}^{n} x_i^\downarrow = \sum_{i=1}^{n} y_i^\downarrow$，则称 $\mathbf{x}$ 被 $\mathbf{y}$ 主序控制，记作 $\mathbf{x} \prec \mathbf{y}$。直观上，$\mathbf{x}$ 比 $\mathbf{y}$ 分布得更加均匀，例如 $\left(2, 2, 2\right) \prec \left(4, 1, 1\right)$。著名的 Schur–Horn 定理指出：任意埃尔米特矩阵 $\mathbf{A}$ 的对角元向量必然被其特征值向量主序控制，即
+在刻画向量分量的均匀程度与特征值分布时，主序理论（Majorization）提供了简洁而强有力的框架。设 $\mathbf{x}, \mathbf{y} \in \RR^n$ 的分量按降序重排后记作 $x_1^\downarrow \geq \dots \geq x_n^\downarrow$ 与 $y_1^\downarrow \geq \dots \geq y_n^\downarrow$。若对一切 $k = 1, \dots, n - 1$ 成立部分和不等式 $\displaystyle \sum_{i=1}^{k} x_i^\downarrow \leq \sum_{i=1}^{k} y_i^\downarrow$，且总和相等 $\displaystyle \sum_{i=1}^{n} x_i^\downarrow = \sum_{i=1}^{n} y_i^\downarrow$，则称 $\mathbf{x}$ 被 $\mathbf{y}$ 主序控制，记作 $\mathbf{x} \prec \mathbf{y}$。直观上，$\mathbf{x}$ 比 $\mathbf{y}$ 分布得更加均匀，例如 $\left(2, 2, 2\right) \prec \left(4, 1, 1\right)$。著名的 Schur–Horn 定理指出：任意埃尔米特矩阵 $\mathbf{A}$ 的对角元向量必然被其特征值向量主序控制，即
 
 $$
 \diag\left(\mathbf{A}\right) \prec \boldsymbol{\lambda}\left(\mathbf{A}\right),
@@ -310,15 +310,15 @@ $$ {#eq-ma-davis-kahan}
 该结果揭示了一个在高维主成分分析、因子模型与谱聚类中极为深刻的道理：即便特征值本身在 Weyl 不等式下依然非常稳定，只要相邻特征值过于接近（$\delta$ 极小），特征向量仍可能因微小扰动而发生剧烈旋转。针对一般矩形矩阵的奇异值与正规矩阵整体特征值，还有如下紧致结果。
 
 ::: proposition {#prop-ma-sv-pert title="奇异值 Weyl 扰动与 Hoffman–Wielandt 定理"}
-**(1)** 对任意同维矩阵 $\mathbf{A}, \mathbf{E} \in \CC^{m \times n}$，降序排列的奇异值恒满足
+1. 对任意同维矩阵 $\mathbf{A}, \mathbf{E} \in \CC^{m \times n}$，降序排列的奇异值恒满足
 
 $$
 \left\lvert \sigma_i\left(\mathbf{A} + \mathbf{E}\right) - \sigma_i\left(\mathbf{A}\right) \right\rvert \leq \left\lVert \mathbf{E} \right\rVert_2.
 $$ {#eq-ma-sv-weyl}
 
-    更一般地，对任意满足 $i + j - 1 \leq \min\left(m, n\right)$ 的下标，有 $\sigma_{i+j-1}\left(\mathbf{A} + \mathbf{E}\right) \leq \sigma_i\left(\mathbf{A}\right) + \sigma_j\left(\mathbf{E}\right)$。
+更一般地，对任意满足 $i + j - 1 \leq \min\left(m, n\right)$ 的下标，有 $\sigma_{i+j-1}\left(\mathbf{A} + \mathbf{E}\right) \leq \sigma_i\left(\mathbf{A}\right) + \sigma_j\left(\mathbf{E}\right)$。
 
-**(2)** （Hoffman–Wielandt 定理）若 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 均为正规矩阵，则存在特征值的某个排列 $\pi$，使得
+2. （Hoffman–Wielandt 定理）若 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$ 均为正规矩阵，则存在特征值的某个排列 $\pi$，使得
 
 $$
 \sum_{i=1}^{n} \left\lvert \lambda_i\left(\mathbf{A}\right) - \lambda_{\pi\left(i\right)}\left(\mathbf{B}\right) \right\rvert^2
@@ -347,21 +347,21 @@ $$ {#eq-ma-pseudospectrum}
 ::: theorem {#thm-ma-woodbury title="Sherman–Morrison 公式、Woodbury 恒等式与矩阵行列式引理"}
 设 $\mathbf{A} \in \CC^{n \times n}$ 非奇异，且以下各公式中涉及的逆矩阵均存在，则：
 
-**(1)** （Sherman–Morrison 秩一更新公式）对 $\mathbf{u}, \mathbf{v} \in \CC^n$ 且 $1 + \mathbf{v}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{u} \neq 0$，有
+1. （Sherman–Morrison 秩一更新公式）对 $\mathbf{u}, \mathbf{v} \in \CC^n$ 且 $1 + \mathbf{v}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{u} \neq 0$，有
 
 $$
 \left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathrm{H}}\right)^{-1}
       = \mathbf{A}^{-1} - \frac{\mathbf{A}^{-1}\mathbf{u}\mathbf{v}^{\mathrm{H}}\mathbf{A}^{-1}}{1 + \mathbf{v}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{u}}.
 $$ {#eq-ma-sherman-morrison}
 
-**(2)** （Woodbury 矩阵恒等式）对 $\mathbf{U} \in \CC^{n \times k}$、$\mathbf{C} \in \CC^{k \times k}$、$\mathbf{V} \in \CC^{k \times n}$，有
+2. （Woodbury 矩阵恒等式）对 $\mathbf{U} \in \CC^{n \times k}$、$\mathbf{C} \in \CC^{k \times k}$、$\mathbf{V} \in \CC^{k \times n}$，有
 
 $$
 \left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)^{-1}
         = \mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{U}\left(\mathbf{C}^{-1} + \mathbf{V}\mathbf{A}^{-1}\mathbf{U}\right)^{-1}\mathbf{V}\mathbf{A}^{-1}.
 $$ {#eq-ma-woodbury}
 
-**(3)** （矩阵行列式引理）对秩一更新与一般秩-$k$ 更新，分别成立
+3. （矩阵行列式引理）对秩一更新与一般秩-$k$ 更新，分别成立
 
 $$
 \det\left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathrm{H}}\right) = \det\left(\mathbf{A}\right)\left(1 + \mathbf{v}^{\mathrm{H}}\mathbf{A}^{-1}\mathbf{u}\right), \qquad
@@ -388,7 +388,7 @@ $$ {numbered=false}
 ::: proposition {#prop-ma-searle-block-inv title="Searle 求逆恒等式族与分块矩阵显式求逆"}
 在各逆矩阵均存在的前提下，成立如下精确代数恒等式：
 
-**(1)** （Searle 恒等式与推拉恒等式）
+1. （Searle 恒等式与推拉恒等式）
 
 $$
 \left(\mathbf{I} + \mathbf{A}\mathbf{B}\right)^{-1}\mathbf{A} = \mathbf{A}\left(\mathbf{I} + \mathbf{B}\mathbf{A}\right)^{-1}, \qquad
@@ -399,14 +399,14 @@ $$
 \mathbf{A} - \mathbf{A}\left(\mathbf{A} + \mathbf{B}\right)^{-1}\mathbf{A} = \mathbf{B} - \mathbf{B}\left(\mathbf{A} + \mathbf{B}\right)^{-1}\mathbf{B}.
 $$ {numbered=false}
 
-**(2)** （卡尔曼滤波正定等价恒等式）若 $\mathbf{P} \succ \mathbf{0}$、$\mathbf{R} \succ \mathbf{0}$，则信息形式增益与协方差形式增益恒等：
+2. （卡尔曼滤波正定等价恒等式）若 $\mathbf{P} \succ \mathbf{0}$、$\mathbf{R} \succ \mathbf{0}$，则信息形式增益与协方差形式增益恒等：
 
 $$
 \left(\mathbf{P}^{-1} + \mathbf{B}^{\mathsf{T}}\mathbf{R}^{-1}\mathbf{B}\right)^{-1}\mathbf{B}^{\mathsf{T}}\mathbf{R}^{-1}
       = \mathbf{P}\mathbf{B}^{\mathsf{T}}\left(\mathbf{B}\mathbf{P}\mathbf{B}^{\mathsf{T}} + \mathbf{R}\right)^{-1}.
 $$ {#eq-ma-kalman-inv}
 
-**(3)** （分块矩阵双舒尔补显式求逆）设分块矩阵 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A}_{11} & \mathbf{A}_{12} \\ \mathbf{A}_{21} & \mathbf{A}_{22} \end{smallmatrix}\right]$ 及其对角块 $\mathbf{A}_{11}, \mathbf{A}_{22}$ 均非奇异，记两舒尔补为 $\mathbf{S}_1 \coloneqq \mathbf{A}_{11} - \mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21}$ 与 $\mathbf{S}_2 \coloneqq \mathbf{A}_{22} - \mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}$，则
+3. （分块矩阵双舒尔补显式求逆）设分块矩阵 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A}_{11} & \mathbf{A}_{12} \\ \mathbf{A}_{21} & \mathbf{A}_{22} \end{smallmatrix}\right]$ 及其对角块 $\mathbf{A}_{11}, \mathbf{A}_{22}$ 均非奇异，记两舒尔补为 $\mathbf{S}_1 \coloneqq \mathbf{A}_{11} - \mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21}$ 与 $\mathbf{S}_2 \coloneqq \mathbf{A}_{22} - \mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}$，则
 
 $$
 \begin{bmatrix} \mathbf{A}_{11} & \mathbf{A}_{12} \\ \mathbf{A}_{21} & \mathbf{A}_{22} \end{bmatrix}^{-1}

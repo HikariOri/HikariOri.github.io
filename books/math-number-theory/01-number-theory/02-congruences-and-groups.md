@@ -74,7 +74,7 @@ $$ {#eq-nt-linear-congruence}
 ### 中国剩余定理及其环同构刻画
 
 ::: theorem {#thm-nt-crt title="中国剩余定理（CRT，孙子定理）"}
-设正整数 $m_1, m_2, \dots, m_k$ 两两互素，令 $M = \prod_{i=1}^{k} m_i$。对任意整数 $a_1, \dots, a_k$，同余方程组
+设正整数 $m_1, m_2, \dots, m_k$ 两两互素，令 $\displaystyle M = \prod_{i=1}^{k} m_i$。对任意整数 $a_1, \dots, a_k$，同余方程组
 
 $$
 \begin{cases}
@@ -133,7 +133,7 @@ $$
 a^{\varphi\left(n\right)} \prod_{i=1}^{\varphi\left(n\right)} r_i \equiv \prod_{i=1}^{\varphi\left(n\right)} \left(a r_i\right) \equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}.
 $$ {numbered=false}
 
-  由于 $\gcd\bigl(\prod_i r_i, n\bigr) = 1$，两边约去 $\prod_i r_i$ 即得@ref(eq-nt-euler-theorem)。
+  由于 $\displaystyle \gcd\bigl(\prod_i r_i, n\bigr) = 1$，两边约去 $\displaystyle \prod_i r_i$ 即得@ref(eq-nt-euler-theorem)。
 :::
 
 当 $n = p$ 为素数时，$\varphi\left(p\right) = p - 1$，欧拉定理退化为费马小定理。
@@ -238,7 +238,7 @@ $$
 \operatorname{Frob} \colon \FF_{p^n} \to \FF_{p^n}, \qquad \operatorname{Frob}\left(x\right) = x^p
 $$ {#eq-nt-frobenius}
 
-称为弗罗贝尼乌斯自同构（Frobenius Automorphism）。它是保持素域 $\FF_p$ 不动的域自同构，且因一切 $x \in \FF_{p^n}$ 满足 $x^{p^n} = x$（从而 $x^{p^n} - x = \prod_{a \in \FF_{p^n}} \left(x - a\right)$），$\operatorname{Frob}$ 的阶恰为 $n$，生成整个伽罗瓦群：
+称为弗罗贝尼乌斯自同构（Frobenius Automorphism）。它是保持素域 $\FF_p$ 不动的域自同构，且因一切 $x \in \FF_{p^n}$ 满足 $x^{p^n} = x$（从而 $\displaystyle x^{p^n} - x = \prod_{a \in \FF_{p^n}} \left(x - a\right)$），$\operatorname{Frob}$ 的阶恰为 $n$，生成整个伽罗瓦群：
 
 $$
 \Gal\left(\FF_{p^n} / \FF_p\right) = \left\langle \operatorname{Frob} \right\rangle \cong C_n.

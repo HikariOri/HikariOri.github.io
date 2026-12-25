@@ -11,7 +11,7 @@ title: "经典积分定理、势场理论与亥姆霍兹分解"
 
 ### 梯度定理（线积分基本定理）
 
-将一元微积分基本定理（@ref(thm-calc-ftc)）$\int_a^b f'\left(t\right)\dif t = f\left(b\right) - f\left(a\right)$ 推广至空间曲线上的梯度场，便得到梯度定理。
+将一元微积分基本定理（@ref(thm-calc-ftc)）$\displaystyle \int_a^b f'\left(t\right)\dif t = f\left(b\right) - f\left(a\right)$ 推广至空间曲线上的梯度场，便得到梯度定理。
 
 ::: theorem {#thm-va-gradient-thm title="梯度定理（Fundamental Theorem for Line Integrals）"}
 设标量场 $f$ 在开区域 $\Omega \subseteq \RR^3$ 上连续可微，$C \subset \Omega$ 为起点为 $A$、终点为 $B$ 的分段光滑有向曲线，则
@@ -57,15 +57,15 @@ $$ {#eq-va-green-flux}
 
 Green 定理在分析与计算几何中具有三项极为实用的直接推论：
 
-**(1)** 边界积分计算平面面积：在@ref(eq-va-green-circ)中取 $P = -y / 2,\; Q = x / 2$，则 $Q_x - P_y = 1$，从而区域 $D$ 的面积可仅通过沿正向边界的线积分求得：
+1. 边界积分计算平面面积：在@ref(eq-va-green-circ)中取 $P = -y / 2,\; Q = x / 2$，则 $Q_x - P_y = 1$，从而区域 $D$ 的面积可仅通过沿正向边界的线积分求得：
 
 $$
 A\left(D\right) = \frac{1}{2}\oint_{\partial D} \left(x\dif y - y\dif x\right).
 $$ {#eq-va-green-area}
 
-**(2)** 简化复杂闭合线积分：例如沿逆时针单位圆 $C$ 计算 $\oint_C \left(-y\dif x + x\dif y\right)$，直接用 Green 定理得 $\iint_{x^2+y^2\leq 1} \left(1 + 1\right)\dif A = 2\pi$，无需参数化。
+2. 简化复杂闭合线积分：例如沿逆时针单位圆 $C$ 计算 $\displaystyle \oint_C \left(-y\dif x + x\dif y\right)$，直接用 Green 定理得 $\displaystyle \iint_{x^2+y^2\leq 1} \left(1 + 1\right)\dif A = 2\pi$，无需参数化。
 
-**(3)** 多边形鞋带公式（Shoelace Formula）：对顶点按逆时针依次排列为 $\left(x_1, y_1\right), \dots, \left(x_n, y_n\right)$（约定 $\left(x_{n+1}, y_{n+1}\right) = \left(x_1, y_1\right)$）的简单多边形，将每条有向边线性参数化代入@ref(eq-va-green-area)，逐边积分即得计算几何中的鞋带面积公式：
+3. 多边形鞋带公式（Shoelace Formula）：对顶点按逆时针依次排列为 $\left(x_1, y_1\right), \dots, \left(x_n, y_n\right)$（约定 $\left(x_{n+1}, y_{n+1}\right) = \left(x_1, y_1\right)$）的简单多边形，将每条有向边线性参数化代入@ref(eq-va-green-area)，逐边积分即得计算几何中的鞋带面积公式：
 
 $$
 A = \frac{1}{2}\left\lvert \sum_{i=1}^{n}\left(x_i y_{i+1} - x_{i+1} y_i\right) \right\rvert.
@@ -136,14 +136,14 @@ $$ {numbered=false}
 设 $\Omega \subseteq \RR^3$ 为连通开区域，$\mathbf{F} \colon \Omega \to \RR^3$ 为连续矢量场，则下列三条性质彼此等价：
 
 1. 存在定义在整个 $\Omega$ 上的标量势函数 $\phi \in C^1\left(\Omega\right)$，使得 $\mathbf{F} = \nabla\phi$；
-2. 对 $\Omega$ 内任意两点 $A, B$，线积分 $\int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$ 的值与连接 $A, B$ 的分段光滑路径 $C \subset \Omega$ 无关；
-3. 对 $\Omega$ 内任意分段光滑闭曲线 $C$，环流积分恒为零：$\oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r} = 0$。
+2. 对 $\Omega$ 内任意两点 $A, B$，线积分 $\displaystyle \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$ 的值与连接 $A, B$ 的分段光滑路径 $C \subset \Omega$ 无关；
+3. 对 $\Omega$ 内任意分段光滑闭曲线 $C$，环流积分恒为零：$\displaystyle \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r} = 0$。
 
   此外，若 $\mathbf{F} \in C^1\left(\Omega\right)$ 为保守场，则必满足无旋条件 $\nabla \times \mathbf{F} = \mathbf{0}$；反之，若 $\Omega$ 为单连通开区域（$\Omega$ 中任意闭曲线均可连续收缩为一点）且 $\nabla \times \mathbf{F} = \mathbf{0}$，则 $\mathbf{F}$ 必在 $\Omega$ 上全局保守。
 :::
 
 ::: proof
-(1) $\implies$ (2) 由梯度@ref(thm-va-gradient-thm) 立得。(2) $\implies$ (3) 只需将闭曲线在任一点拆为两条同起终点路径相减；反之 (3) $\implies$ (2) 将同起终点两路径 $C_1, C_2$ 拼接为闭路 $C_1 \cup \left(-C_2\right)$，其环流为零即得两路径积分相等。为证 (2) $\implies$ (1)，固定基点 $\mathbf{r}_0 \in \Omega$，由路径无关性良定义函数 $\phi\left(\mathbf{r}\right) \coloneqq \int_{\mathbf{r}_0}^{\mathbf{r}} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。对任意 $\mathbf{r} = \left(x, y, z\right) \in \Omega$，因 $\Omega$ 为开集，对充分小的 $h$ 可取从 $\mathbf{r}$ 沿 $x$ 轴到 $\mathbf{r} + h\mathbf{e}_x$ 的直线段，于是
+(1) $\implies$ (2) 由梯度@ref(thm-va-gradient-thm) 立得。(2) $\implies$ (3) 只需将闭曲线在任一点拆为两条同起终点路径相减；反之 (3) $\implies$ (2) 将同起终点两路径 $C_1, C_2$ 拼接为闭路 $C_1 \cup \left(-C_2\right)$，其环流为零即得两路径积分相等。为证 (2) $\implies$ (1)，固定基点 $\mathbf{r}_0 \in \Omega$，由路径无关性良定义函数 $\displaystyle \phi\left(\mathbf{r}\right) \coloneqq \int_{\mathbf{r}_0}^{\mathbf{r}} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。对任意 $\mathbf{r} = \left(x, y, z\right) \in \Omega$，因 $\Omega$ 为开集，对充分小的 $h$ 可取从 $\mathbf{r}$ 沿 $x$ 轴到 $\mathbf{r} + h\mathbf{e}_x$ 的直线段，于是
 
 $$
 \frac{\phi\left(\mathbf{r} + h\mathbf{e}_x\right) - \phi\left(\mathbf{r}\right)}{h}
@@ -153,7 +153,7 @@ $$ {numbered=false}
   同理 $\phi_y = Q,\; \phi_z = R$，故 $\nabla\phi = \mathbf{F}$。必要条件 $\nabla \times \nabla\phi = \mathbf{0}$ 由@ref(thm-va-second-order-id) 保证；单连通开区域上无旋推出闭路环流为零，则可借助 Stokes 定理（闭曲线张成区域内的可定向曲面，其上旋度为零）严格证得[@marsden-tromba]。
 :::
 
-实际计算势函数常用两种方法：其一是逐分量偏积分法，其二是在已知路径无关时直接沿折线路径（平行于各坐标轴）计算 $\phi\left(\mathbf{r}\right) = \phi\left(\mathbf{r}_0\right) + \int_{\mathbf{r}_0}^{\mathbf{r}} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
+实际计算势函数常用两种方法：其一是逐分量偏积分法，其二是在已知路径无关时直接沿折线路径（平行于各坐标轴）计算 $\displaystyle \phi\left(\mathbf{r}\right) = \phi\left(\mathbf{r}_0\right) + \int_{\mathbf{r}_0}^{\mathbf{r}} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
 
 ::: example {#exa-va-potential-construct title="逐分量偏积分法构造势函数"}
 检验 $\mathbf{F}\left(x, y, z\right) = \left(2xy + z, x^2, x\right)^{\mathsf{T}}$ 在 $\RR^3$ 上是否保守，并求其标量势函数。直接计算得 $\nabla \times \mathbf{F} = \left(0 - 0,\, 1 - 1,\, 2x - 2x\right)^{\mathsf{T}} = \mathbf{0}$，且 $\RR^3$ 单连通，故必存在全局势函数 $\phi$ 满足 $\phi_x = 2xy + z,\; \phi_y = x^2,\; \phi_z = x$。先对第一式关于 $x$ 积分得 $\phi = x^2 y + xz + g\left(y, z\right)$；再对 $y$ 求偏导得 $\phi_y = x^2 + g_y = x^2$，故 $g_y = 0$，即 $g = h\left(z\right)$ 仅依赖 $z$；最后对 $z$ 求偏导得 $\phi_z = x + h'\left(z\right) = x$，故 $h\left(z\right) = C$ 为常数。因此全部势函数为

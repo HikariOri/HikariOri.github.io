@@ -45,7 +45,7 @@ $$ {#eq-opt-convex-func}
   则称 $f$ 为凸函数（Convex Function）。若 $-f$ 为凸函数，则称 $f$ 为凹函数（Concave Function）。
 :::
 
-@ref(eq-opt-convex-func)的几何意义非常直观：凸函数图像上任意两点之间的割线段始终位于函数图像的上方或与之重合；等价地，凸函数的上方图（Epigraph）$\operatorname{epi}\left(f\right) = \left\{\left(\mathbf{x}, t\right) \in \dom\left(f\right) \times \RR \mid f\left(\mathbf{x}\right) \leq t\right\}$ 是 $\RR^{n+1}$ 中的凸集。通过数学归纳法可将@ref(eq-opt-convex-func)推广为詹森不等式（Jensen's Inequality）：对任意非负权重 $\theta_i \geq 0$（$\sum_{i=1}^k \theta_i = 1$），恒有 $f\bigl(\sum_{i=1}^k \theta_i \mathbf{x}_i\bigr) \leq \sum_{i=1}^k \theta_i f\left(\mathbf{x}_i\right)$；在概率论中其期望形式写为 $f\left(\mathbb{E}\left[\mathbf{X}\right]\right) \leq \mathbb{E}\left[f\left(\mathbf{X}\right)\right]$。@ref(fig-opt-convex-vs-nonconvex) 直观对比了凸集与非凸集以及凸函数与非凸函数的几何形态。
+@ref(eq-opt-convex-func)的几何意义非常直观：凸函数图像上任意两点之间的割线段始终位于函数图像的上方或与之重合；等价地，凸函数的上方图（Epigraph）$\operatorname{epi}\left(f\right) = \left\{\left(\mathbf{x}, t\right) \in \dom\left(f\right) \times \RR \mid f\left(\mathbf{x}\right) \leq t\right\}$ 是 $\RR^{n+1}$ 中的凸集。通过数学归纳法可将@ref(eq-opt-convex-func)推广为詹森不等式（Jensen's Inequality）：对任意非负权重 $\theta_i \geq 0$（$\displaystyle \sum_{i=1}^k \theta_i = 1$），恒有 $\displaystyle f\bigl(\sum_{i=1}^k \theta_i \mathbf{x}_i\bigr) \leq \sum_{i=1}^k \theta_i f\left(\mathbf{x}_i\right)$；在概率论中其期望形式写为 $f\left(\mathbb{E}\left[\mathbf{X}\right]\right) \leq \mathbb{E}\left[f\left(\mathbf{X}\right)\right]$。@ref(fig-opt-convex-vs-nonconvex) 直观对比了凸集与非凸集以及凸函数与非凸函数的几何形态。
 
 ![凸集与非凸集的线段判别，以及凸函数与非凸函数极值结构的几何对比](../assets/figures/fig-opt-convex-vs-nonconvex.svg) {#fig-opt-convex-vs-nonconvex caption="凸集与非凸集的线段判别，以及凸函数与非凸函数极值结构的几何对比"}
 
@@ -54,21 +54,21 @@ $$ {#eq-opt-convex-func}
 ::: proposition {#prop-opt-convex-1st-2nd title="凸函数的一阶与二阶刻画"}
 设 $\dom\left(f\right) \subseteq \RR^n$ 为非空开凸集。
 
-**(1)** （一阶条件）若 $f$ 在 $\dom\left(f\right)$ 上可微，则 $f$ 是凸函数当且仅当对任意 $\mathbf{x}, \mathbf{y} \in \dom\left(f\right)$ 满足
+1. （一阶条件）若 $f$ 在 $\dom\left(f\right)$ 上可微，则 $f$ 是凸函数当且仅当对任意 $\mathbf{x}, \mathbf{y} \in \dom\left(f\right)$ 满足
 
 $$
 f\left(\mathbf{y}\right) \geq f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \left(\mathbf{y} - \mathbf{x}\right),
 $$ {#eq-opt-convex-1st}
 
-    即函数图像绝不低于任意一点处的一阶切超平面。
+即函数图像绝不低于任意一点处的一阶切超平面。
 
-**(2)** （二阶条件）若 $f$ 在 $\dom\left(f\right)$ 上二阶连续可微，则 $f$ 是凸函数当且仅当对任意 $\mathbf{x} \in \dom\left(f\right)$ 满足
+2. （二阶条件）若 $f$ 在 $\dom\left(f\right)$ 上二阶连续可微，则 $f$ 是凸函数当且仅当对任意 $\mathbf{x} \in \dom\left(f\right)$ 满足
 
 $$
 \nabla^2 f\left(\mathbf{x}\right) \succeq \mathbf{0}.
 $$ {#eq-opt-convex-2nd}
 
-    对一元函数而言，@ref(eq-opt-convex-2nd)即退化为 $f''\left(x\right) \geq 0$。
+对一元函数而言，@ref(eq-opt-convex-2nd)即退化为 $f''\left(x\right) \geq 0$。
 :::
 
 为了刻画最优解的唯一性与迭代算法的线性收敛速率，还需要进一步细化凸性的强弱层次。
@@ -76,21 +76,21 @@ $$ {#eq-opt-convex-2nd}
 ::: definition {#def-opt-strict-strong-convex title="严格凸与强凸函数"}
 设 $f \colon \dom\left(f\right) \to \RR$ 定义在凸集 $\dom\left(f\right)$ 上：
 
-**(1)** 若对任意不同两点 $\mathbf{x} \neq \mathbf{y} \in \dom\left(f\right)$ 与任意 $\theta \in \left(0, 1\right)$ 均有严格不等式
+1. 若对任意不同两点 $\mathbf{x} \neq \mathbf{y} \in \dom\left(f\right)$ 与任意 $\theta \in \left(0, 1\right)$ 均有严格不等式
 
 $$
 f\left(\theta \mathbf{x} + \left(1 - \theta\right)\mathbf{y}\right) < \theta f\left(\mathbf{x}\right) + \left(1 - \theta\right)f\left(\mathbf{y}\right),
 $$ {numbered=false}
 
-    则称 $f$ 为严格凸函数（Strictly Convex Function）。
+则称 $f$ 为严格凸函数（Strictly Convex Function）。
 
-**(2)** 若存在常数 $\mu > 0$，使得函数 $\mathbf{x} \mapsto f\left(\mathbf{x}\right) - \frac{\mu}{2}\left\lVert \mathbf{x} \right\rVert_2^2$ 为凸函数，则称 $f$ 为 $\mu$-强凸函数（$\mu$-Strongly Convex Function），常数 $\mu$ 称为强凸常数。当 $f$ 可微时，这等价于对任意 $\mathbf{x}, \mathbf{y} \in \dom\left(f\right)$ 满足二次下界条件：
+2. 若存在常数 $\mu > 0$，使得函数 $\mathbf{x} \mapsto f\left(\mathbf{x}\right) - \frac{\mu}{2}\left\lVert \mathbf{x} \right\rVert_2^2$ 为凸函数，则称 $f$ 为 $\mu$-强凸函数（$\mu$-Strongly Convex Function），常数 $\mu$ 称为强凸常数。当 $f$ 可微时，这等价于对任意 $\mathbf{x}, \mathbf{y} \in \dom\left(f\right)$ 满足二次下界条件：
 
 $$
 f\left(\mathbf{y}\right) \geq f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \left(\mathbf{y} - \mathbf{x}\right) + \frac{\mu}{2}\left\lVert \mathbf{y} - \mathbf{x} \right\rVert_2^2;
 $$ {#eq-opt-strong-convex}
 
-    当 $f$ 二阶连续可微时，等价于 $\nabla^2 f\left(\mathbf{x}\right) \succeq \mu \mathbf{I}$。
+当 $f$ 二阶连续可微时，等价于 $\nabla^2 f\left(\mathbf{x}\right) \succeq \mu \mathbf{I}$。
 :::
 
 强凸函数要求函数在所有方向上都具备不小于 $\mu$ 的最小正曲率。三类凸性之间存在严格的蕴含链：
@@ -142,16 +142,16 @@ $$ {#eq-opt-subgrad-opt}
 ::: definition {#def-opt-lipschitz-smooth title="利普希茨连续与 $L$-光滑性"}
 设常数 $L > 0$。
 
-**(1)** 若对定义域内任意 $\mathbf{x}, \mathbf{y}$ 均有 $\left\lvert f\left(\mathbf{x}\right) - f\left(\mathbf{y}\right) \right\rvert \leq L\left\lVert \mathbf{x} - \mathbf{y} \right\rVert_2$，则称 $f$ 是 $L$-利普希茨连续（$L$-Lipschitz Continuous）的。
+1. 若对定义域内任意 $\mathbf{x}, \mathbf{y}$ 均有 $\left\lvert f\left(\mathbf{x}\right) - f\left(\mathbf{y}\right) \right\rvert \leq L\left\lVert \mathbf{x} - \mathbf{y} \right\rVert_2$，则称 $f$ 是 $L$-利普希茨连续（$L$-Lipschitz Continuous）的。
 
-**(2)** 若可微函数 $f$ 的梯度满足利普希茨连续条件：
+2. 若可微函数 $f$ 的梯度满足利普希茨连续条件：
 
 $$
 \left\lVert \nabla f\left(\mathbf{x}\right) - \nabla f\left(\mathbf{y}\right) \right\rVert_2 \leq L\left\lVert \mathbf{x} - \mathbf{y} \right\rVert_2,
       \qquad \forall \mathbf{x}, \mathbf{y} \in \RR^n,
 $$ {#eq-opt-l-smooth}
 
-    则称 $f$ 是 $L$-光滑（$L$-Smooth）的，常数 $L$ 称为光滑常数（亦称梯度利普希茨常数）。
+则称 $f$ 是 $L$-光滑（$L$-Smooth）的，常数 $L$ 称为光滑常数（亦称梯度利普希茨常数）。
 :::
 
 需要注意，优化理论中的“光滑性（Smoothness）”专指梯度满足利普希茨连续条件 @ref(eq-opt-l-smooth)，而非数学分析中的无穷次可微 $C^\infty$。对二阶连续可微凸函数而言，$L$-光滑等价于海森矩阵的最大特征值一致有界，即 $\nabla^2 f\left(\mathbf{x}\right) \preceq L\mathbf{I}$。$L$-光滑性蕴含着优化收敛分析中最常用的二次上界定理——下降引理。
@@ -196,15 +196,15 @@ $$ {#eq-opt-prox}
 
 由于@ref(eq-opt-prox)中的目标函数是 $\left(1/\lambda\right)$-强凸且强制的，其全局最小点存在且唯一，因此 $\prox_{\lambda g}\left(\mathbf{v}\right)$ 是良定义的单值映射，直观上表示在尽量降低 $g\left(\mathbf{x}\right)$ 与保持靠近参考点 $\mathbf{v}$ 之间寻求平衡。近端算子将诸多经典算子纳入统一框架：
 
-**(1)** 当 $g\left(\mathbf{x}\right) = \left\lVert \mathbf{x} \right\rVert_1$ 时，由最优性条件 $\mathbf{0} \in \partial g\left(\mathbf{x}\right) + \frac{1}{\lambda}\left(\mathbf{x} - \mathbf{v}\right)$ 可解得逐分量软阈值算子（Soft Thresholding Operator）：
+1. 当 $g\left(\mathbf{x}\right) = \left\lVert \mathbf{x} \right\rVert_1$ 时，由最优性条件 $\mathbf{0} \in \partial g\left(\mathbf{x}\right) + \frac{1}{\lambda}\left(\mathbf{x} - \mathbf{v}\right)$ 可解得逐分量软阈值算子（Soft Thresholding Operator）：
 
 $$
 \left(\prox_{\lambda\left\lVert \cdot \right\rVert_1}\left(\mathbf{v}\right)\right)_i = \mathcal{S}_\lambda\left(v_i\right) \coloneqq \sgn\left(v_i\right)\max\left(\left\lvert v_i \right\rvert - \lambda, 0\right);
 $$ {#eq-opt-soft-thresh}
 
-**(2)** 当 $g\left(\mathbf{x}\right) = \frac{1}{2}\left\lVert \mathbf{x} \right\rVert_2^2$ 时，直接求导得线性收缩算子 $\prox_{\lambda g}\left(\mathbf{v}\right) = \frac{1}{1 + \lambda}\mathbf{v}$；
+2. 当 $g\left(\mathbf{x}\right) = \frac{1}{2}\left\lVert \mathbf{x} \right\rVert_2^2$ 时，直接求导得线性收缩算子 $\prox_{\lambda g}\left(\mathbf{v}\right) = \frac{1}{1 + \lambda}\mathbf{v}$；
 
-**(3)** 当 $g\left(\mathbf{x}\right) = I_C\left(\mathbf{x}\right)$ 为非空闭凸集 $C$ 的指示函数（在 $C$ 内取 $0$、在 $C$ 外取 $+\infty$）时，近端算子退化为欧氏投影算子 $\prox_{\lambda I_C}\left(\mathbf{v}\right) = \Pi_C\left(\mathbf{v}\right) \coloneqq \argmin_{\mathbf{x} \in C} \left\lVert \mathbf{x} - \mathbf{v} \right\rVert_2^2$。
+3. 当 $g\left(\mathbf{x}\right) = I_C\left(\mathbf{x}\right)$ 为非空闭凸集 $C$ 的指示函数（在 $C$ 内取 $0$、在 $C$ 外取 $+\infty$）时，近端算子退化为欧氏投影算子 $\prox_{\lambda I_C}\left(\mathbf{v}\right) = \Pi_C\left(\mathbf{v}\right) \coloneqq \argmin_{\mathbf{x} \in C} \left\lVert \mathbf{x} - \mathbf{v} \right\rVert_2^2$。
 
 ## 标准凸优化问题与全局最优性 {#sec-opt-convex-opt}
 

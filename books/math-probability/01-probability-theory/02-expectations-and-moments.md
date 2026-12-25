@@ -12,19 +12,19 @@ title: "数字特征、条件期望与生成函数"
 ### 数学期望与无意识统计学家定律
 
 ::: definition {#def-prob-expectation title="数学期望"}
-设 $X$ 为随机变量。在离散情形下，若 $\sum_x \left\lvert x \right\rvert p_X\left(x\right) < +\infty$，定义其数学期望（Expectation 或均值）为
+设 $X$ 为随机变量。在离散情形下，若 $\displaystyle \sum_x \left\lvert x \right\rvert p_X\left(x\right) < +\infty$，定义其数学期望（Expectation 或均值）为
 
 $$
 \mathbb{E}\left[X\right] = \sum_x x p_X\left(x\right);
 $$ {#eq-prob-expectation-disc}
 
-  在绝对连续情形下，若 $\int_{-\infty}^{+\infty} \left\lvert x \right\rvert f_X\left(x\right) \dif x < +\infty$，定义其数学期望为
+  在绝对连续情形下，若 $\displaystyle \int_{-\infty}^{+\infty} \left\lvert x \right\rvert f_X\left(x\right) \dif x < +\infty$，定义其数学期望为
 
 $$
 \mathbb{E}\left[X\right] = \int_{-\infty}^{+\infty} x f_X\left(x\right) \dif x.
 $$ {#eq-prob-expectation-cont}
 
-  更一般地，对定义在概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 上的任意可积随机变量 $X$，其数学期望统一定义为勒贝格积分 $\mathbb{E}\left[X\right] = \int_\Omega X\left(\omega\right) \dif \PP\left(\omega\right)$（详见@ref(sec-prob-measure)）。
+  更一般地，对定义在概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 上的任意可积随机变量 $X$，其数学期望统一定义为勒贝格积分 $\displaystyle \mathbb{E}\left[X\right] = \int_\Omega X\left(\omega\right) \dif \PP\left(\omega\right)$（详见@ref(sec-prob-measure)）。
 :::
 
 上述定义中要求绝对收敛（$\mathbb{E}\left[\left\lvert X \right\rvert\right] < +\infty$）至关重要：若仅条件收敛，则级数重排或广义积分的不同趋近方式可能给出不同极限，导致期望无良定义（例如柯西分布虽关于原点对称，但 $\mathbb{E}\left[\left\lvert X \right\rvert\right] = +\infty$，故数学期望不存在）。
@@ -46,7 +46,7 @@ $$ {#eq-prob-lotus}
 :::
 
 ::: proof
-我们对离散情形给出直接证明（一般情形本质上是测度论中的推进测度变量代换公式 $\int_\Omega g\left(X\right) \dif \PP = \allowbreak \int_\RR g\left(x\right) \dif \mu_X\left(x\right)$）。设 $Y = g\left(X\right)$ 取值于可数集 $\mathcal{Y}$。因 $\sum_x \left\lvert g\left(x\right) \right\rvert p_X\left(x\right) \allowbreak < +\infty$，绝对收敛级数允许任意分组重排，按 $g\left(x\right) = y$ 的原像纤维将 $x$ 归类得
+我们对离散情形给出直接证明（一般情形本质上是测度论中的推进测度变量代换公式 $\displaystyle \int_\Omega g\left(X\right) \dif \PP = \allowbreak \int_\RR g\left(x\right) \dif \mu_X\left(x\right)$）。设 $Y = g\left(X\right)$ 取值于可数集 $\mathcal{Y}$。因 $\displaystyle \sum_x \left\lvert g\left(x\right) \right\rvert p_X\left(x\right) \allowbreak < +\infty$，绝对收敛级数允许任意分组重排，按 $g\left(x\right) = y$ 的原像纤维将 $x$ 归类得
 
 $$
 \sum_x g\left(x\right) p_X\left(x\right) = \sum_{y \in \mathcal{Y}} \sum_{x:\, g\left(x\right) = y} y \, \mathbb{P}\left(X = x\right) = \sum_{y \in \mathcal{Y}} y \, \mathbb{P}\left(g\left(X\right) = y\right) = \mathbb{E}\left[Y\right].
@@ -124,7 +124,7 @@ $$
 \operatorname{Var}\left(a X + b Y\right) = a^2 \operatorname{Var}\left(X\right) + b^2 \operatorname{Var}\left(Y\right) + 2 a b \,\operatorname{Cov}\left(X, Y\right).
 $$ {#eq-prob-var-sum}
 
-更一般地，$\operatorname{Var}\left(\sum_{i=1}^n X_i\right) = \sum_{i=1}^n \operatorname{Var}\left(X_i\right) + 2 \sum_{1 \leq i < j \leq n} \operatorname{Cov}\left(X_i, X_j\right)$。若 $X$ 与 $Y$ 相互独立，由@ref(thm-prob-exp-linear) 知 $\operatorname{Cov}\left(X, Y\right) = 0$（即不相关），此时和的方差等于方差之和。然而逆命题不成立：例如取 $X \sim \mathcal{U}\left(-1, 1\right)$ 与 $Y = X^2$，由对称性易知 $\mathbb{E}\left[X\right] = \mathbb{E}\left[X^3\right] = 0$，故 $\operatorname{Cov}\left(X, Y\right) = 0$，但 $Y$ 完全由 $X$ 确定，二者高度相依。
+更一般地，$\displaystyle \operatorname{Var}\left(\sum_{i=1}^n X_i\right) = \sum_{i=1}^n \operatorname{Var}\left(X_i\right) + 2 \sum_{1 \leq i < j \leq n} \operatorname{Cov}\left(X_i, X_j\right)$。若 $X$ 与 $Y$ 相互独立，由@ref(thm-prob-exp-linear) 知 $\operatorname{Cov}\left(X, Y\right) = 0$（即不相关），此时和的方差等于方差之和。然而逆命题不成立：例如取 $X \sim \mathcal{U}\left(-1, 1\right)$ 与 $Y = X^2$，由对称性易知 $\mathbb{E}\left[X\right] = \mathbb{E}\left[X^3\right] = 0$，故 $\operatorname{Cov}\left(X, Y\right) = 0$，但 $Y$ 完全由 $X$ 确定，二者高度相依。
 
 ::: proposition {#prop-prob-corr-bound title="相关系数的有界性"}
 设 $X, Y$ 具有有限正方差，则 $-1 \leq \rho_{X,Y} \leq 1$；且 $\left\lvert \rho_{X,Y} \right\rvert = 1$ 当且仅当存在常数 $a \neq 0$ 与 $b \in \RR$，使得 $\mathbb{P}\left(Y = a X + b\right) = 1$（正号对应 $a > 0$，负号对应 $a < 0$）。
@@ -186,7 +186,7 @@ $$ {numbered=false}
 
 ### 条件期望与全期望公式
 
-在已知随机变量 $Y$ 取值 $y$ 的条件下，$X$ 的条件期望定义为关于条件分布的数学期望：在离散情形下记为 $\mathbb{E}\left[X \mid Y = y\right] = \sum_x x \, p_{X \mid Y}\left(x \mid y\right)$，在绝对连续情形下为
+在已知随机变量 $Y$ 取值 $y$ 的条件下，$X$ 的条件期望定义为关于条件分布的数学期望：在离散情形下记为 $\displaystyle \mathbb{E}\left[X \mid Y = y\right] = \sum_x x \, p_{X \mid Y}\left(x \mid y\right)$，在绝对连续情形下为
 
 $$
 \mathbb{E}\left[X \mid Y = y\right] = \int_{-\infty}^{+\infty} x \, f_{X \mid Y}\left(x \mid y\right) \dif x.
@@ -311,7 +311,7 @@ M_X\left(t\right) = \mathbb{E}\left[\mathrm{e}^{t X}\right], \qquad t \in \RR.
 $$ {#eq-prob-mgf}
 :::
 
-若存在 $\delta > 0$ 使得 $M_X\left(t\right) < +\infty$ 对所有 $t \in \left(-\delta, \delta\right)$ 成立，则可在期望内逐项展开幂级数 $\mathrm{e}^{t X} = \sum_{n=0}^\infty \frac{t^n}{n!} X^n$ 并任意阶求导，得到 $X$ 的全部各阶原点矩均有限且
+若存在 $\delta > 0$ 使得 $M_X\left(t\right) < +\infty$ 对所有 $t \in \left(-\delta, \delta\right)$ 成立，则可在期望内逐项展开幂级数 $\displaystyle \mathrm{e}^{t X} = \sum_{n=0}^\infty \frac{t^n}{n!} X^n$ 并任意阶求导，得到 $X$ 的全部各阶原点矩均有限且
 
 $$
 \mathbb{E}\left[X^n\right] = M_X^{\left(n\right)}\left(0\right), \qquad n = 1, 2, \dots.
@@ -327,24 +327,24 @@ $$
 $$ {#eq-prob-cf}
 :::
 
-当 $X$ 具有密度函数 $f_X$ 时，$\varphi_X\left(t\right) = \int_{-\infty}^{+\infty} \mathrm{e}^{\mathrm{i} t x} f_X\left(x\right) \dif x$，本质上是概率密度函数的傅里叶变换（正指数约定，参见《分析学》傅里叶变换公式 @ref(math-analysis::eq-calc-fourier)）。
+当 $X$ 具有密度函数 $f_X$ 时，$\displaystyle \varphi_X\left(t\right) = \int_{-\infty}^{+\infty} \mathrm{e}^{\mathrm{i} t x} f_X\left(x\right) \dif x$，本质上是概率密度函数的傅里叶变换（正指数约定，参见《分析学》傅里叶变换公式 @ref(math-analysis::eq-calc-fourier)）。
 
 ::: proposition {#prop-prob-cf-properties title="特征函数的基本性质"}
 设 $X, Y$ 为实值随机变量，其特征函数为 $\varphi_X, \varphi_Y$，则：
 
-**(1)** 恒存在且有界：对任意 $t \in \RR$，$\varphi_X\left(t\right)$ 良定义，且 $\varphi_X\left(0\right) = 1$，$\left\lvert \varphi_X\left(t\right) \right\rvert \leq 1$，$\varphi_X\left(-t\right) = \overline{\varphi_X\left(t\right)}$；
+1. 恒存在且有界：对任意 $t \in \RR$，$\varphi_X\left(t\right)$ 良定义，且 $\varphi_X\left(0\right) = 1$，$\left\lvert \varphi_X\left(t\right) \right\rvert \leq 1$，$\varphi_X\left(-t\right) = \overline{\varphi_X\left(t\right)}$；
 
-**(2)** 一致连续性：$\varphi_X$ 在整个实轴 $\RR$ 上一致连续；
+2. 一致连续性：$\varphi_X$ 在整个实轴 $\RR$ 上一致连续；
 
-**(3)** 仿射与独立性：$\varphi_{a X + b}\left(t\right) = \mathrm{e}^{\mathrm{i} b t}\varphi_X\left(a t\right)$；若 $X \perp Y$，则 $\varphi_{X+Y}\left(t\right) = \varphi_X\left(t\right)\varphi_Y\left(t\right)$；
+3. 仿射与独立性：$\varphi_{a X + b}\left(t\right) = \mathrm{e}^{\mathrm{i} b t}\varphi_X\left(a t\right)$；若 $X \perp Y$，则 $\varphi_{X+Y}\left(t\right) = \varphi_X\left(t\right)\varphi_Y\left(t\right)$；
 
-**(4)** 矩与泰勒展开：若 $\mathbb{E}\left[\left\lvert X \right\rvert^n\right] < +\infty$，则 $\varphi_X \in C^n\left(\RR\right)$，且 $\varphi_X^{\left(k\right)}\left(0\right) = \mathrm{i}^k \mathbb{E}\left[X^k\right]$（$1 \leq k \leq n$），同时有泰勒展开
+4. 矩与泰勒展开：若 $\mathbb{E}\left[\left\lvert X \right\rvert^n\right] < +\infty$，则 $\varphi_X \in C^n\left(\RR\right)$，且 $\varphi_X^{\left(k\right)}\left(0\right) = \mathrm{i}^k \mathbb{E}\left[X^k\right]$（$1 \leq k \leq n$），同时有泰勒展开
 
 $$
 \varphi_X\left(t\right) = \sum_{k=0}^n \frac{\left(\mathrm{i} t\right)^k}{k!} \mathbb{E}\left[X^k\right] + o\left(\left\lvert t \right\rvert^n\right), \qquad t \to 0;
 $$ {#eq-prob-cf-taylor}
 
-**(5)** 唯一性定理：两随机变量同分布当且仅当其特征函数处处相等。
+5. 唯一性定理：两随机变量同分布当且仅当其特征函数处处相等。
 :::
 
 ::: proof
@@ -354,7 +354,7 @@ $$
 \left\lvert \varphi_X\left(t + h\right) - \varphi_X\left(t\right) \right\rvert = \left\lvert \mathbb{E}\left[\mathrm{e}^{\mathrm{i} t X}\left(\mathrm{e}^{\mathrm{i} h X} - 1\right)\right] \right\rvert \leq \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert\right].
 $$ {numbered=false}
 
-  右端不依赖 $t$，且被积函数 $\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert \leq 2$ 满足 $h \to 0$ 时逐点趋于 $0$。由控制收敛定理（@ref(thm-prob-integral-limits)）得 $\lim_{h \to 0} \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert\right] = 0$，从而 $\varphi_X$ 在 $\RR$ 上一致连续。仿射性质与独立乘积法则直接源于指数恒等式与@ref(thm-prob-exp-linear)。对于高阶导数与展开 @ref(eq-prob-cf-taylor)，当 $\mathbb{E}\left[\left\lvert X \right\rvert^n\right] < +\infty$ 时，由复指数泰勒余项界 $\left\lvert \mathrm{e}^{\mathrm{i} u} - \sum_{k=0}^{n-1} \frac{\left(\mathrm{i} u\right)^k}{k!} \right\rvert \leq \min\left(\frac{\left\lvert u \right\rvert^n}{n!}, \frac{2\left\lvert u \right\rvert^{n-1}}{\left(n - 1\right)!}\right)$ 结合控制收敛定理可严格逐项求导并证得余项为 $o\left(\left\lvert t \right\rvert^n\right)$（唯一性定理的勒维反演证明详见[@durrett-probability]）。
+  右端不依赖 $t$，且被积函数 $\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert \leq 2$ 满足 $h \to 0$ 时逐点趋于 $0$。由控制收敛定理（@ref(thm-prob-integral-limits)）得 $\displaystyle \lim_{h \to 0} \mathbb{E}\left[\left\lvert \mathrm{e}^{\mathrm{i} h X} - 1 \right\rvert\right] = 0$，从而 $\varphi_X$ 在 $\RR$ 上一致连续。仿射性质与独立乘积法则直接源于指数恒等式与@ref(thm-prob-exp-linear)。对于高阶导数与展开 @ref(eq-prob-cf-taylor)，当 $\mathbb{E}\left[\left\lvert X \right\rvert^n\right] < +\infty$ 时，由复指数泰勒余项界 $\displaystyle \left\lvert \mathrm{e}^{\mathrm{i} u} - \sum_{k=0}^{n-1} \frac{\left(\mathrm{i} u\right)^k}{k!} \right\rvert \leq \min\left(\frac{\left\lvert u \right\rvert^n}{n!}, \frac{2\left\lvert u \right\rvert^{n-1}}{\left(n - 1\right)!}\right)$ 结合控制收敛定理可严格逐项求导并证得余项为 $o\left(\left\lvert t \right\rvert^n\right)$（唯一性定理的勒维反演证明详见[@durrett-probability]）。
 :::
 
 ### 概率生成函数、累积量与变换对照

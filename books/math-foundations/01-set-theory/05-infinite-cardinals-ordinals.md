@@ -107,7 +107,7 @@ $$
 C_{n+1} \coloneqq g\left(f\left(C_n\right)\right), \qquad C \coloneqq \bigcup_{n=0}^\infty C_n.
 $$ {numbered=false}
 
-  由构造知 $g\left(f\left(C\right)\right) = \bigcup_{n=0}^\infty g\left(f\left(C_n\right)\right) = \bigcup_{n=1}^\infty C_n = C \setminus C_0$。注意到对任意 $x \in A \setminus C$，因 $C_0 \subseteq C$，必有 $x \in g\left(B\right)$，且由 $g$ 的单射性存在唯一的 $g^{-1}\left(x\right) \in B$。据此定义映射 $h \colon A \to B$ 为
+  由构造知 $\displaystyle g\left(f\left(C\right)\right) = \bigcup_{n=0}^\infty g\left(f\left(C_n\right)\right) = \bigcup_{n=1}^\infty C_n = C \setminus C_0$。注意到对任意 $x \in A \setminus C$，因 $C_0 \subseteq C$，必有 $x \in g\left(B\right)$，且由 $g$ 的单射性存在唯一的 $g^{-1}\left(x\right) \in B$。据此定义映射 $h \colon A \to B$ 为
 
 $$
 h\left(x\right) \coloneqq \begin{cases}
@@ -135,21 +135,21 @@ $$ {numbered=false}
 记 $\left\lvert A \right\rvert \leq \left\lvert B \right\rvert$ 表示存在单射 $A \to B$。借助 CSB 定理与选择公理（良序定理），基数关系 $\leq$ 在全体基数上构成良序（基数三分律：任意两集合必满足 $\left\lvert A \right\rvert < \left\lvert B \right\rvert$、$\left\lvert A \right\rvert = \left\lvert B \right\rvert$ 或 $\left\lvert A \right\rvert > \left\lvert B \right\rvert$ 之一）。
 
 ::: definition {#def-sets-aleph title="阿列夫数、连续统基数与贝特数"}
-**(1)** 最小的无限基数记作阿列夫零 $\aleph_0 \coloneqq \left\lvert \NN \right\rvert$。按序数递增排列全体无限基数，得到阿列夫层级
+1. 最小的无限基数记作阿列夫零 $\aleph_0 \coloneqq \left\lvert \NN \right\rvert$。按序数递增排列全体无限基数，得到阿列夫层级
 
 $$
 \aleph_0 < \aleph_1 < \aleph_2 < \dots < \aleph_\omega < \dots,
 $$ {#eq-sets-aleph-chain}
 
-    其中 $\aleph_{\alpha+1}$ 是严格大于 $\aleph_\alpha$ 的最小基数，而对极限序数 $\lambda$ 有 $\aleph_\lambda = \sup_{\alpha < \lambda} \aleph_\alpha$。
+其中 $\aleph_{\alpha+1}$ 是严格大于 $\aleph_\alpha$ 的最小基数，而对极限序数 $\lambda$ 有 $\aleph_\lambda = \sup_{\alpha < \lambda} \aleph_\alpha$。
 
-**(2)** 实数集的基数称为连续统基数，记作 $\mathfrak{c} \coloneqq \left\lvert \RR \right\rvert$，满足
+2. 实数集的基数称为连续统基数，记作 $\mathfrak{c} \coloneqq \left\lvert \RR \right\rvert$，满足
 
 $$
 \mathfrak{c} = \left\lvert \RR \right\rvert = \left\lvert \left(0, 1\right) \right\rvert = \left\lvert \mathcal{P}\left(\NN\right) \right\rvert = \left\lvert \left\{0, 1\right\}^\NN \right\rvert = 2^{\aleph_0}.
 $$ {#eq-sets-continuum}
 
-**(3)** 反复取幂集产生的基数层级称为贝特数（Beth Numbers），按超限递归定义为 $\beth_0 = \aleph_0$、$\beth_{\alpha+1} = 2^{\beth_\alpha}$，以及对非零极限序数 $\lambda$ 有 $\beth_\lambda = \sup_{\alpha < \lambda} \beth_\alpha$。
+3. 反复取幂集产生的基数层级称为贝特数（Beth Numbers），按超限递归定义为 $\beth_0 = \aleph_0$、$\beth_{\alpha+1} = 2^{\beth_\alpha}$，以及对非零极限序数 $\lambda$ 有 $\beth_\lambda = \sup_{\alpha < \lambda} \beth_\alpha$。
 :::
 
 特别地，$\beth_1 = 2^{\aleph_0} = \mathfrak{c} \geq \aleph_1$；但究竟是否有 $\mathfrak{c} = \aleph_1$，正是独立于 ZFC 的连续统假设（@ref(thm-sets-ch-independence)）。另外，利用二进制小数交错编码并结合 CSB 定理容易验证 $\left\lvert \RR^2 \right\rvert = \left\lvert \RR^n \right\rvert = \left\lvert \RR \right\rvert = \mathfrak{c}$——直线与任意有限维欧氏空间在纯集合基数意义下等势（但此类双射不可能保持拓扑连续性）。
@@ -206,7 +206,7 @@ $$ {#eq-sets-successor-ordinal}
 
 ::: definition {#def-sets-ordinal-types title="后继序数、极限序数与初始序数"}
 1. 形如 $\alpha = \beta + 1$ 的序数称为后继序数（Successor Ordinal）（如 $1, 2, \omega + 1$）。
-2. 非零且非后继的序数称为极限序数（Limit Ordinal）（如 $\omega, \omega \cdot 2, \omega^2$），它满足 $\lambda = \bigcup_{\alpha < \lambda} \alpha = \sup_{\alpha < \lambda} \alpha$。
+2. 非零且非后继的序数称为极限序数（Limit Ordinal）（如 $\omega, \omega \cdot 2, \omega^2$），它满足 $\displaystyle \lambda = \bigcup_{\alpha < \lambda} \alpha = \sup_{\alpha < \lambda} \alpha$。
 3. 不与任何严格更小序数等势的序数称为初始序数（Initial Ordinal），如 $\omega_0 = \omega$ 与第一个不可数序数 $\omega_1$。在 ZFC 中，基数 $\aleph_\alpha$ 正式定义为初始序数 $\omega_\alpha$。
 :::
 

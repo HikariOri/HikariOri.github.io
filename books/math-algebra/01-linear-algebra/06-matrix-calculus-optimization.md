@@ -127,7 +127,7 @@ $$ {#eq-la-logdet-diff}
 ::: proof
 对恒等式 $\mathbf{X} \mathbf{X}^{-1} = \mathbf{I}_n$ 两端取全微分，应用乘积法则得 $\left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{-1} + \mathbf{X}\,\mathrm{d}\left(\mathbf{X}^{-1}\right) = \mathbf{0}$，移项并左乘 $\mathbf{X}^{-1}$ 立得 $\mathrm{d}\left(\mathbf{X}^{-1}\right) = -\mathbf{X}^{-1}\left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{-1}$。
 
-  对于对数行列式，先证明在单位矩阵处的一阶展开：对任意方阵 $\mathbf{E}$ 与微小实数 $\varepsilon$，由莱布尼茨展开@ref(eq-la-det)可见，$\det\left(\mathbf{I}_n + \varepsilon \mathbf{E}\right)$ 中 $\varepsilon$ 的一次项仅来源于主对角线乘积 $\prod_{i=1}^n \left(1 + \varepsilon E_{ii}\right) = 1 + \varepsilon \sum_{i=1}^n E_{ii} + O\left(\varepsilon^2\right)$（任何非恒等置换至少选取两个非对角元，贡献 $O\left(\varepsilon^2\right)$），故
+  对于对数行列式，先证明在单位矩阵处的一阶展开：对任意方阵 $\mathbf{E}$ 与微小实数 $\varepsilon$，由莱布尼茨展开@ref(eq-la-det)可见，$\det\left(\mathbf{I}_n + \varepsilon \mathbf{E}\right)$ 中 $\varepsilon$ 的一次项仅来源于主对角线乘积 $\displaystyle \prod_{i=1}^n \left(1 + \varepsilon E_{ii}\right) = 1 + \varepsilon \sum_{i=1}^n E_{ii} + O\left(\varepsilon^2\right)$（任何非恒等置换至少选取两个非对角元，贡献 $O\left(\varepsilon^2\right)$），故
 
 $$
 \det\left(\mathbf{I}_n + \varepsilon \mathbf{E}\right) = 1 + \varepsilon \tr\left(\mathbf{E}\right) + O\left(\varepsilon^2\right).
@@ -161,7 +161,7 @@ $$ {numbered=false}
 | $\tr\left(\mathbf{X}^2\right)$ | $2\mathbf{X}^{\mathsf{T}}$ | $\det\left(\mathbf{X}\right)$ | $\det\left(\mathbf{X}\right)\tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$ |
 | $\tr\left(\mathbf{X}^{\mathsf{T}} \mathbf{A} \mathbf{X}\right)$ | $\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{X}$ | $\log\det\left(\mathbf{X}\right)$ | $\tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$ |
 | $\tr\left(\mathbf{X} \mathbf{A} \mathbf{X}^{\mathsf{T}}\right)$ | $\mathbf{X}\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)$ | $\mathbf{X}^2$ | $\left(\mathrm{d}\mathbf{X}\right)\mathbf{X} + \mathbf{X}\dif \mathbf{X}$ |
-| $\tr\left(\mathbf{X}^{\mathsf{T}} \mathbf{A} \mathbf{X} \mathbf{B}\right)$ | $\mathbf{A}\mathbf{X}\mathbf{B} + \mathbf{A}^{\mathsf{T}} \mathbf{X} \mathbf{B}^{\mathsf{T}}$ | $\mathbf{X}^k$（$k \in \NN^+$） | $\sum_{i=0}^{k-1} \mathbf{X}^i \left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{k-1-i}$ |
+| $\tr\left(\mathbf{X}^{\mathsf{T}} \mathbf{A} \mathbf{X} \mathbf{B}\right)$ | $\mathbf{A}\mathbf{X}\mathbf{B} + \mathbf{A}^{\mathsf{T}} \mathbf{X} \mathbf{B}^{\mathsf{T}}$ | $\mathbf{X}^k$（$k \in \NN^+$） | $\displaystyle \sum_{i=0}^{k-1} \mathbf{X}^i \left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{k-1-i}$ |
 | $\left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ | $2\mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)$ | $\det\left(\mathbf{X}\right)$（梯度） | $\adj\left(\mathbf{X}\right)^{\mathsf{T}} = \det\left(\mathbf{X}\right)\mathbf{X}^{-\mathsf{T}}$ |
 | $\left\lVert \mathbf{X}\mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ | $2\left(\mathbf{X}\mathbf{A} - \mathbf{B}\right)\mathbf{A}^{\mathsf{T}}$ | $\log\det\left(\mathbf{X}\right)$（梯度） | $\mathbf{X}^{-\mathsf{T}}$ |
 | $\tr\left(\mathbf{X}^{-1}\right)$ | $-\left(\mathbf{X}^{-2}\right)^{\mathsf{T}}$ | $\mathbf{A}\mathbf{X}\mathbf{B}$（向量化雅可比） | $\frac{\partial \vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)}{\partial \vecop\left(\mathbf{X}\right)} = \mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$ |

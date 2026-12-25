@@ -138,15 +138,15 @@ $$ {#eq-sets-powerset-size}
 ::: definition {#def-sets-basic-ops title="基本集合运算"}
 设 $A, B \subseteq U$。定义如下五种基本运算：
 
-**(1)** 并集（Union）：$A \cup B = \left\{x \in U \mid x \in A \lor x \in B\right\}$；
+1. 并集（Union）：$A \cup B = \left\{x \in U \mid x \in A \lor x \in B\right\}$；
 
-**(2)** 交集（Intersection）：$A \cap B = \left\{x \in U \mid x \in A \land x \in B\right\}$；
+2. 交集（Intersection）：$A \cap B = \left\{x \in U \mid x \in A \land x \in B\right\}$；
 
-**(3)** 差集（Set Difference）：$A \setminus B = \left\{x \in U \mid x \in A \land x \notin B\right\}$；
+3. 差集（Set Difference）：$A \setminus B = \left\{x \in U \mid x \in A \land x \notin B\right\}$；
 
-**(4)** 补集（Complement）：$A^c = U \setminus A = \left\{x \in U \mid x \notin A\right\}$；
+4. 补集（Complement）：$A^c = U \setminus A = \left\{x \in U \mid x \notin A\right\}$；
 
-**(5)** 对称差（Symmetric Difference）：
+5. 对称差（Symmetric Difference）：
 
 $$
 A \triangle B = \left(A \setminus B\right) \cup \left(B \setminus A\right) = \left(A \cup B\right) \setminus \left(A \cap B\right).
@@ -236,13 +236,13 @@ $$ {#eq-sets-ie3}
 :::
 
 ::: proof
-令 $U = \bigcup_{i=1}^n A_i$，对每个子集 $S \subseteq U$ 引入示性函数 $\mathbf{1}_{S} \colon U \to \left\{0, 1\right\}$（参见@ref(def-sets-indicator)），满足 $\mathbf{1}_{S}\left(x\right) = 1$ 当且仅当 $x \in S$。对任意 $x \in U$，考虑恒等式
+令 $\displaystyle U = \bigcup_{i=1}^n A_i$，对每个子集 $S \subseteq U$ 引入示性函数 $\mathbf{1}_{S} \colon U \to \left\{0, 1\right\}$（参见@ref(def-sets-indicator)），满足 $\mathbf{1}_{S}\left(x\right) = 1$ 当且仅当 $x \in S$。对任意 $x \in U$，考虑恒等式
 
 $$
 \prod_{i=1}^n \left(1 - \mathbf{1}_{A_i}\left(x\right)\right) = \mathbf{1}_{U \setminus \bigcup_{i=1}^n A_i}\left(x\right) = 0,
 $$ {numbered=false}
 
-  这是因为 $x$ 至少属于某个 $A_k$，使对应因子 $1 - \mathbf{1}_{A_k}\left(x\right) = 0$。将左端乘积按子集 $J \subseteq \left\{1, \dots, n\right\}$ 展开，并注意到 $\prod_{j \in J} \mathbf{1}_{A_j}\left(x\right) = \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right)$，得到
+  这是因为 $x$ 至少属于某个 $A_k$，使对应因子 $1 - \mathbf{1}_{A_k}\left(x\right) = 0$。将左端乘积按子集 $J \subseteq \left\{1, \dots, n\right\}$ 展开，并注意到 $\displaystyle \prod_{j \in J} \mathbf{1}_{A_j}\left(x\right) = \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right)$，得到
 
 $$
 1 + \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right) = 0,
@@ -254,11 +254,11 @@ $$
 1 = \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert+1} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right).
 $$ {numbered=false}
 
-  对所有 $x \in U$ 求和，左端恰为 $\left\lvert U \right\rvert$，右端交换有限和次序后每一项 $\sum_{x \in U} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right) = \left\lvert \bigcap_{j \in J} A_j \right\rvert$，从而@ref(eq-sets-ie-general)得证。
+  对所有 $x \in U$ 求和，左端恰为 $\left\lvert U \right\rvert$，右端交换有限和次序后每一项 $\displaystyle \sum_{x \in U} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right) = \left\lvert \bigcap_{j \in J} A_j \right\rvert$，从而@ref(eq-sets-ie-general)得证。
 :::
 
 ::: example {#ex-sets-ie title="错排计数与选课统计"}
-容斥原理的直接应用如：若某班有 $30$ 人选修数学、$25$ 人选修物理、$10$ 人同时选修两科，由 @ref(eq-sets-ie2)知至少选修一科的人数为 $30 + 25 - 10 = 45$。更典型地，在组合数学中设 $A_i$ 为 $n$ 元置换中固定第 $i$ 个位置（即 $\sigma\left(i\right) = i$）的置换集合，则对任意 $\left\lvert J \right\rvert = k$ 有 $\left\lvert \bigcap_{j \in J} A_j \right\rvert = \left(n - k\right)!$，由 @ref(eq-sets-ie-general)立得无不动点置换（错排）的个数为
+容斥原理的直接应用如：若某班有 $30$ 人选修数学、$25$ 人选修物理、$10$ 人同时选修两科，由 @ref(eq-sets-ie2)知至少选修一科的人数为 $30 + 25 - 10 = 45$。更典型地，在组合数学中设 $A_i$ 为 $n$ 元置换中固定第 $i$ 个位置（即 $\sigma\left(i\right) = i$）的置换集合，则对任意 $\left\lvert J \right\rvert = k$ 有 $\displaystyle \left\lvert \bigcap_{j \in J} A_j \right\rvert = \left(n - k\right)!$，由 @ref(eq-sets-ie-general)立得无不动点置换（错排）的个数为
 
 $$
 D_n = n! - \sum_{k=1}^n \left(-1\right)^{k+1} \binom{n}{k} \left(n - k\right)! = n! \sum_{k=0}^n \frac{\left(-1\right)^k}{k!}.

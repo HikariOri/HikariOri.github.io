@@ -16,13 +16,13 @@ title: "非负矩阵、结构化矩阵、随机矩阵与现代应用"
 ::: theorem {#thm-ma-pf title="Perron–Frobenius 定理"}
 设 $\mathbf{A} \in \RR^{n \times n}$ 为非负矩阵（$\mathbf{A} \geq \mathbf{0}$），则：
 
-**(1)** 谱半径 $\rho\left(\mathbf{A}\right)$ 本身必是 $\mathbf{A}$ 的一个非负实特征值，且存在非零非负特征向量 $\mathbf{v} \geq \mathbf{0}$ 满足 $\mathbf{A}\mathbf{v} = \rho\left(\mathbf{A}\right)\mathbf{v}$。
+1. 谱半径 $\rho\left(\mathbf{A}\right)$ 本身必是 $\mathbf{A}$ 的一个非负实特征值，且存在非零非负特征向量 $\mathbf{v} \geq \mathbf{0}$ 满足 $\mathbf{A}\mathbf{v} = \rho\left(\mathbf{A}\right)\mathbf{v}$。
 
-**(2)** 若 $\mathbf{A}$ 不可约，则 $\rho\left(\mathbf{A}\right) > 0$ 是单重（代数重数为 $1$）特征值，对应唯一的（差正标量倍）严格正右特征向量 $\mathbf{v} > \mathbf{0}$（称为 Perron 向量）；其他任何非负特征向量必是 $\mathbf{v}$ 的正标量倍。
+2. 若 $\mathbf{A}$ 不可约，则 $\rho\left(\mathbf{A}\right) > 0$ 是单重（代数重数为 $1$）特征值，对应唯一的（差正标量倍）严格正右特征向量 $\mathbf{v} > \mathbf{0}$（称为 Perron 向量）；其他任何非负特征向量必是 $\mathbf{v}$ 的正标量倍。
 
-**(3)** 若 $\mathbf{A}$ 进一步本原，则对所有其余特征值 $\lambda \neq \rho\left(\mathbf{A}\right)$ 严格成立 $\left\lvert \lambda \right\rvert < \rho\left(\mathbf{A}\right)$。
+3. 若 $\mathbf{A}$ 进一步本原，则对所有其余特征值 $\lambda \neq \rho\left(\mathbf{A}\right)$ 严格成立 $\left\lvert \lambda \right\rvert < \rho\left(\mathbf{A}\right)$。
 
-**(4)** 谱半径行和估计与 Collatz–Wielandt 界：对任意严格正向量 $\mathbf{x} > \mathbf{0}$，恒有
+4. 谱半径行和估计与 Collatz–Wielandt 界：对任意严格正向量 $\mathbf{x} > \mathbf{0}$，恒有
 
 $$
 \min_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij} \leq \rho\left(\mathbf{A}\right) \leq \max_{1 \leq i \leq n} \sum_{j=1}^{n} a_{ij}, \qquad
@@ -30,7 +30,7 @@ $$
 $$ {#eq-ma-pf-bounds}
 :::
 
-行随机矩阵（Row Stochastic Matrix）$\mathbf{P}$ 满足 $p_{ij} \geq 0$ 且每行之和为 $1$，即 $\mathbf{P}\mathbf{1} = \mathbf{1}$。由@ref(eq-ma-pf-bounds)立得 $\rho\left(\mathbf{P}\right) = 1$ 且 $1$ 为特征值。在有限状态马尔可夫链中，行概率分布按 $\mathbf{p}_{t+1} = \mathbf{p}_t\mathbf{P}$ 演化，平稳分布即满足 $\boldsymbol{\pi}\mathbf{P} = \boldsymbol{\pi}$、$\boldsymbol{\pi}\mathbf{1} = 1$ 的非负左特征向量。若链不可约且非周期（等价于 $\mathbf{P}$ 本原），则由 Perron–Frobenius 定理，其余特征值模长严格小于 $1$，从而 $\lim_{k \to \infty}\mathbf{P}^k = \mathbf{1}\boldsymbol{\pi}$，且收敛速率由第二大特征值模长 $\left\lvert \lambda_2 \right\rvert$ 与谱间隔 $1 - \left\lvert \lambda_2 \right\rvert$ 决定。网页排序 PageRank 算法正是通过引入阻尼系数 $\alpha \in \left(0, 1\right)$ 构造严格正的 Google 矩阵 $\mathbf{G} = \alpha\mathbf{P} + \frac{1 - \alpha}{n}\mathbf{1}\mathbf{1}^{\mathsf{T}}$，人为保证本原性与唯一平稳排名。
+行随机矩阵（Row Stochastic Matrix）$\mathbf{P}$ 满足 $p_{ij} \geq 0$ 且每行之和为 $1$，即 $\mathbf{P}\mathbf{1} = \mathbf{1}$。由@ref(eq-ma-pf-bounds)立得 $\rho\left(\mathbf{P}\right) = 1$ 且 $1$ 为特征值。在有限状态马尔可夫链中，行概率分布按 $\mathbf{p}_{t+1} = \mathbf{p}_t\mathbf{P}$ 演化，平稳分布即满足 $\boldsymbol{\pi}\mathbf{P} = \boldsymbol{\pi}$、$\boldsymbol{\pi}\mathbf{1} = 1$ 的非负左特征向量。若链不可约且非周期（等价于 $\mathbf{P}$ 本原），则由 Perron–Frobenius 定理，其余特征值模长严格小于 $1$，从而 $\displaystyle \lim_{k \to \infty}\mathbf{P}^k = \mathbf{1}\boldsymbol{\pi}$，且收敛速率由第二大特征值模长 $\left\lvert \lambda_2 \right\rvert$ 与谱间隔 $1 - \left\lvert \lambda_2 \right\rvert$ 决定。网页排序 PageRank 算法正是通过引入阻尼系数 $\alpha \in \left(0, 1\right)$ 构造严格正的 Google 矩阵 $\mathbf{G} = \alpha\mathbf{P} + \frac{1 - \alpha}{n}\mathbf{1}\mathbf{1}^{\mathsf{T}}$，人为保证本原性与唯一平稳排名。
 
 与非负矩阵密切相关的另一重要类是非奇异 $M$-矩阵，形如 $\mathbf{A} = s\mathbf{I} - \mathbf{B}$，其中 $\mathbf{B} \geq \mathbf{0}$ 且 $s > \rho\left(\mathbf{B}\right)$。由于 $\rho\left(\mathbf{B} / s\right) < 1$，由 Neumann 级数立即推出
 
@@ -51,12 +51,12 @@ $$
     F_{jk} = \frac{1}{\sqrt{n}}\exp\left(-\frac{2\pi\mathrm{i}\left(j - 1\right)\left(k - 1\right)}{n}\right).
 $$ {#eq-ma-circulant-fft}
 
-由此立知任意两个同阶循环矩阵均彼此交换，且循环矩阵–向量乘法（循环卷积）可借助快速傅里叶变换（FFT）在 $O\left(n\log n\right)$ 时间内精确完成。另一类经典结构矩阵是多项式插值导出的 Vandermonde 矩阵 $V_{ij} = x_i^{j-1}$，其行列式满足封闭公式 $\det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$；但高阶实节点 Vandermonde 矩阵条件数呈指数爆炸，因此高次多项式逼近常改用 Chebyshev 等正交多项式基。
+由此立知任意两个同阶循环矩阵均彼此交换，且循环矩阵–向量乘法（循环卷积）可借助快速傅里叶变换（FFT）在 $O\left(n\log n\right)$ 时间内精确完成。另一类经典结构矩阵是多项式插值导出的 Vandermonde 矩阵 $V_{ij} = x_i^{j-1}$，其行列式满足封闭公式 $\displaystyle \det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$；但高阶实节点 Vandermonde 矩阵条件数呈指数爆炸，因此高次多项式逼近常改用 Chebyshev 等正交多项式基。
 
 在网络科学与图机器学习中，谱图理论通过图拉普拉斯矩阵将离散图拓扑转化为线性代数谱问题[@horn-johnson-matrix]。
 
 ::: definition {#def-ma-graph-lap title="图拉普拉斯矩阵与代数连通度"}
-设无向非负权图的加权邻接矩阵为对称矩阵 $\mathbf{W} = \left(w_{ij}\right)$（$w_{ij} = w_{ji} \geq 0$，$w_{ii} = 0$），度矩阵为对角矩阵 $\mathbf{D} = \diag\left(d_1, \dots, d_n\right)$（$d_i = \sum_{j=1}^{n} w_{ij}$），定义图拉普拉斯矩阵（Graph Laplacian）为
+设无向非负权图的加权邻接矩阵为对称矩阵 $\mathbf{W} = \left(w_{ij}\right)$（$w_{ij} = w_{ji} \geq 0$，$w_{ii} = 0$），度矩阵为对角矩阵 $\mathbf{D} = \diag\left(d_1, \dots, d_n\right)$（$\displaystyle d_i = \sum_{j=1}^{n} w_{ij}$），定义图拉普拉斯矩阵（Graph Laplacian）为
 
 $$
 \mathbf{L} \coloneqq \mathbf{D} - \mathbf{W}.
@@ -75,30 +75,30 @@ $$ {numbered=false}
 
 ### 随机矩阵模型、Wigner 半圆律与 Marchenko–Pastur 定律
 
-随机矩阵理论（Random Matrix Theory，RMT）结合概率论与矩阵谱理论，研究当矩阵元素为随机变量时，高维矩阵的经验谱分布 $\mu_n \coloneqq \frac{1}{n}\sum_{i=1}^{n}\delta_{\lambda_i}$ 与极端特征值的确定性极限规律。核心随机矩阵系综包括：对称或埃尔米特独立元素 Wigner 矩阵（经典高斯特例为正交系综 GOE、酉系综 GUE 与辛系综 GSE）、一般非埃尔米特高斯 Ginibre 系综、多元高斯样本 Gram 构成的 Wishart 矩阵、Haar 均匀随机正交矩阵、随机图矩阵以及低秩信号叠加高维噪声的尖峰协方差模型（Spiked Covariance Model）。
+随机矩阵理论（Random Matrix Theory，RMT）结合概率论与矩阵谱理论，研究当矩阵元素为随机变量时，高维矩阵的经验谱分布 $\displaystyle \mu_n \coloneqq \frac{1}{n}\sum_{i=1}^{n}\delta_{\lambda_i}$ 与极端特征值的确定性极限规律。核心随机矩阵系综包括：对称或埃尔米特独立元素 Wigner 矩阵（经典高斯特例为正交系综 GOE、酉系综 GUE 与辛系综 GSE）、一般非埃尔米特高斯 Ginibre 系综、多元高斯样本 Gram 构成的 Wishart 矩阵、Haar 均匀随机正交矩阵、随机图矩阵以及低秩信号叠加高维噪声的尖峰协方差模型（Spiked Covariance Model）。
 
 ::: theorem {#thm-ma-rmt-laws title="Wigner 半圆定律与 Marchenko–Pastur 定律"}
-**(1)** （Wigner 半圆定律）设 $n$ 阶实对称随机矩阵 $\mathbf{W}_n$ 的上三角元素相互独立、均值为零，非对角元方差为 $1/n$ 且满足标准矩条件（例如 GOE 中非对角元服从 $\mathcal{N}\left(0, 1/n\right)$、对角元服从 $\mathcal{N}\left(0, 2/n\right)$）。当 $n \to \infty$ 时，$\mathbf{W}_n$ 的经验谱分布几乎必然弱收敛于 Wigner 半圆分布，其密度函数为
+1. （Wigner 半圆定律）设 $n$ 阶实对称随机矩阵 $\mathbf{W}_n$ 的上三角元素相互独立、均值为零，非对角元方差为 $1/n$ 且满足标准矩条件（例如 GOE 中非对角元服从 $\mathcal{N}\left(0, 1/n\right)$、对角元服从 $\mathcal{N}\left(0, 2/n\right)$）。当 $n \to \infty$ 时，$\mathbf{W}_n$ 的经验谱分布几乎必然弱收敛于 Wigner 半圆分布，其密度函数为
 
 $$
 \rho_{\mathrm{sc}}\left(x\right) = \frac{1}{2\pi}\sqrt{4 - x^2}, \qquad \left\lvert x \right\rvert \leq 2
 $$ {#eq-ma-wigner}
 
-    （区间外为零）。
+（区间外为零）。
 
-**(2)** （Marchenko–Pastur 定律）设数据矩阵 $\mathbf{X} \in \RR^{p \times n}$ 的元素独立同分布、均值为零、方差为 $1$，构造样本协方差矩阵 $\mathbf{S} = \frac{1}{n}\mathbf{X}\mathbf{X}^{\mathsf{T}}$。当维数与样本量同步趋于无穷且长宽比 $p / n \to c > 0$ 时，$\mathbf{S}$ 的经验谱分布几乎必然弱收敛于 Marchenko–Pastur 分布，其连续部分支撑区间为
+2. （Marchenko–Pastur 定律）设数据矩阵 $\mathbf{X} \in \RR^{p \times n}$ 的元素独立同分布、均值为零、方差为 $1$，构造样本协方差矩阵 $\mathbf{S} = \frac{1}{n}\mathbf{X}\mathbf{X}^{\mathsf{T}}$。当维数与样本量同步趋于无穷且长宽比 $p / n \to c > 0$ 时，$\mathbf{S}$ 的经验谱分布几乎必然弱收敛于 Marchenko–Pastur 分布，其连续部分支撑区间为
 
 $$
 \lambda_{\pm} = \left(1 \pm \sqrt{c}\right)^2,
 $$ {#eq-ma-mp-bounds}
 
-    区间 $\left[\lambda_-, \lambda_+\right]$ 上的连续谱密度为
+区间 $\left[\lambda_-, \lambda_+\right]$ 上的连续谱密度为
 
 $$
 f_{\mathrm{MP}}\left(\lambda\right) = \frac{\sqrt{\left(\lambda_+ - \lambda\right)\left(\lambda - \lambda_-\right)}}{2\pi c\lambda};
 $$ {numbered=false}
 
-    此外，当 $c > 1$（维数超过样本数）时，在原点 $\lambda = 0$ 处还存在质量为 $1 - 1/c$ 的概率原子（对应秩亏引起的大量零特征值）。
+此外，当 $c > 1$（维数超过样本数）时，在原点 $\lambda = 0$ 处还存在质量为 $1 - 1/c$ 的概率原子（对应秩亏引起的大量零特征值）。
 :::
 
 Marchenko–Pastur 定律对高维统计与金融风险管理具有震撼性的启示：即便总体真实协方差矩阵是纯粹的单位矩阵 $\mathbf{I}_p$（变量完全独立同方差），只要维数 $p$ 与样本量 $n$ 同阶，样本协方差矩阵的特征值也会从 $1$ 剧烈扩散至整个区间 $\left[\left(1 - \sqrt{c}\right)^2, \left(1 + \sqrt{c}\right)^2\right]$。因此在金融资产组合建模中，绝不能把样本协方差的较大特征值盲目解读为真实经济因子，必须借助收缩估计或随机矩阵谱去噪加以校正。围绕这两大支柱，现代 RMT 还发展出非埃尔米特圆律（Circular Law）、刻画极端特征值涨落的 Tracy–Widom 分布、独立随机矩阵和的矩阵 Bernstein 集中不等式、刻画尖峰信号何时脱离噪声海的 BBP 相变（Baik–Ben Arous–Péché Phase Transition）、自由概率论以及不依赖元素具体分布形态的普适性理论（Universality）。
@@ -133,7 +133,7 @@ $$ {#eq-ma-bch}
 
 矩阵分析的强大之处在于能用统一语言刻画表面截然不同的科学与工程问题。
 
-在多元统计与降维中，设中心化数据矩阵 $\mathbf{X} \in \RR^{n \times p}$ 的样本协方差为 $\mathbf{S} = \frac{1}{n - 1}\mathbf{X}^{\mathsf{T}}\mathbf{X}$。主成分分析（PCA）通过最大化瑞利商 $\max_{\left\lVert \mathbf{v} \right\rVert_2 = 1} \mathbf{v}^{\mathsf{T}}\mathbf{S}\mathbf{v}$ 逐次寻找最大方差正交方向；若直接作奇异值分解 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$，则 $\mathbf{S} = \mathbf{V}\frac{\boldsymbol{\Sigma}^{\mathsf{T}}\boldsymbol{\Sigma}}{n - 1}\mathbf{V}^{\mathsf{T}}$，主成分方向恰为右奇异向量，特征值满足 $\lambda_i\left(\mathbf{S}\right) = \sigma_i\left(\mathbf{X}\right)^2 / \left(n - 1\right)$，解释方差比为 $\lambda_i / \sum_{j}\lambda_j$。对多元高斯分布 $\mathbf{x} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$（$\boldsymbol{\Sigma} \succ \mathbf{0}$），密度函数中的马氏距离 $d_{\mathrm{M}}\left(\mathbf{x}, \boldsymbol{\mu}\right) = \sqrt{\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\left(\mathbf{x} - \boldsymbol{\mu}\right)}$ 刻画等概率椭球，而协方差极大似然估计归结为最小化 $\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$，由@ref(tab-ma-mat-grads)的矩阵梯度立得驻点 $\hat{\boldsymbol{\Sigma}} = \mathbf{S}$。进一步，利用迹技巧与分块舒尔补可得随机向量二次型与高斯贝叶斯融合的三大核心矩阵恒等式[@petersen-matrix-cookbook]：
+在多元统计与降维中，设中心化数据矩阵 $\mathbf{X} \in \RR^{n \times p}$ 的样本协方差为 $\mathbf{S} = \frac{1}{n - 1}\mathbf{X}^{\mathsf{T}}\mathbf{X}$。主成分分析（PCA）通过最大化瑞利商 $\max_{\left\lVert \mathbf{v} \right\rVert_2 = 1} \mathbf{v}^{\mathsf{T}}\mathbf{S}\mathbf{v}$ 逐次寻找最大方差正交方向；若直接作奇异值分解 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$，则 $\mathbf{S} = \mathbf{V}\frac{\boldsymbol{\Sigma}^{\mathsf{T}}\boldsymbol{\Sigma}}{n - 1}\mathbf{V}^{\mathsf{T}}$，主成分方向恰为右奇异向量，特征值满足 $\lambda_i\left(\mathbf{S}\right) = \sigma_i\left(\mathbf{X}\right)^2 / \left(n - 1\right)$，解释方差比为 $\displaystyle \lambda_i / \sum_{j}\lambda_j$。对多元高斯分布 $\mathbf{x} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$（$\boldsymbol{\Sigma} \succ \mathbf{0}$），密度函数中的马氏距离 $d_{\mathrm{M}}\left(\mathbf{x}, \boldsymbol{\mu}\right) = \sqrt{\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\left(\mathbf{x} - \boldsymbol{\mu}\right)}$ 刻画等概率椭球，而协方差极大似然估计归结为最小化 $\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$，由@ref(tab-ma-mat-grads)的矩阵梯度立得驻点 $\hat{\boldsymbol{\Sigma}} = \mathbf{S}$。进一步，利用迹技巧与分块舒尔补可得随机向量二次型与高斯贝叶斯融合的三大核心矩阵恒等式[@petersen-matrix-cookbook]：
 
 1. **随机二次型的期望与方差**：对任意具有均值 $\boldsymbol{\mu}$ 与协方差 $\boldsymbol{\Sigma}$ 的随机向量 $\mathbf{x}$ 及常方阵 $\mathbf{A}$，恒有 $\EE\left[\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right] = \tr\left(\mathbf{A}\boldsymbol{\Sigma}\right) + \boldsymbol{\mu}^{\mathsf{T}}\mathbf{A}\boldsymbol{\mu}$；若 $\mathbf{x} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，则进一步有 $\operatorname{Var}\left(\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right) = \frac{1}{2}\tr\left(\left[\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\boldsymbol{\Sigma}\right]^2\right) + \boldsymbol{\mu}^{\mathsf{T}}\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\boldsymbol{\Sigma}\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\boldsymbol{\mu}$（当 $\mathbf{A}$ 对称时化简为 $2\tr\left(\left(\mathbf{A}\boldsymbol{\Sigma}\right)^2\right) + 4\boldsymbol{\mu}^{\mathsf{T}}\mathbf{A}\boldsymbol{\Sigma}\mathbf{A}\boldsymbol{\mu}$）。
 2. **分块高斯的舒尔补条件分布**：将联合高斯向量分块为 $\left[\mathbf{x}_a^{\mathsf{T}}, \mathbf{x}_b^{\mathsf{T}}\right]^{\mathsf{T}}$，协方差分块为 $\left[\begin{smallmatrix} \boldsymbol{\Sigma}_a & \boldsymbol{\Sigma}_c \\ \boldsymbol{\Sigma}_c^{\mathsf{T}} & \boldsymbol{\Sigma}_b \end{smallmatrix}\right]$，则条件分布 $\mathbf{x}_a \mid \mathbf{x}_b \sim \mathcal{N}\left(\hat{\boldsymbol{\mu}}_a, \hat{\boldsymbol{\Sigma}}_a\right)$ 的条件协方差恰好是 $\boldsymbol{\Sigma}_b$ 的舒尔补 $\hat{\boldsymbol{\Sigma}}_a = \boldsymbol{\Sigma}_a - \boldsymbol{\Sigma}_c\boldsymbol{\Sigma}_b^{-1}\boldsymbol{\Sigma}_c^{\mathsf{T}}$，条件均值为 $\hat{\boldsymbol{\mu}}_a = \boldsymbol{\mu}_a + \boldsymbol{\Sigma}_c\boldsymbol{\Sigma}_b^{-1}\left(\mathbf{x}_b - \boldsymbol{\mu}_b\right)$。
@@ -149,7 +149,7 @@ $$ {numbered=false}
 
 在微分方程与物理建模中，连续线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定当且仅当所有特征值实部严格为负，离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定当且仅当 $\rho\left(\mathbf{A}\right) < 1$；临界情形必须检验若尔当块（虚轴上的非平凡若尔当块会导致多项式增长）。一维 Poisson 方程 $-u''\left(x\right) = f\left(x\right)$ 经中心有限差分离散化为三对角系统 $\mathbf{A}_x\mathbf{u} = \mathbf{f}$，二维离散拉普拉斯算子则优雅地表示为 Kronecker 和 $\mathbf{A}_{2\mathrm{D}} = \mathbf{I} \otimes \mathbf{A}_x + \mathbf{A}_y \otimes \mathbf{I}$。在有限维量子力学中，量子态 $\left\lvert \psi \right\rangle \in \CC^n$ 的时间演化由薛定谔方程 $\mathrm{i}\hbar\frac{\mathrm{d} }{\mathrm{d} t}\left\lvert \psi \right\rangle = \mathbf{H}\left\lvert \psi \right\rangle$ 支配；由于哈密顿量 $\mathbf{H} = \mathbf{H}^{\mathrm{H}}$ 为埃尔米特矩阵，演化算子 $\mathbf{U}\left(t\right) = \mathrm{e}^{-\mathrm{i}\mathbf{H}t/\hbar}$ 必为酉矩阵从而守恒总概率；混态由迹为 $1$ 的半正定密度矩阵 $\boldsymbol{\rho} \succeq \mathbf{0}$ 描述，其信息不确定性由冯·诺依曼熵 $S\left(\boldsymbol{\rho}\right) = -\tr\left(\boldsymbol{\rho}\log\boldsymbol{\rho}\right)$ 刻画。
 
-在深度学习与状态估计中，深度网络 $\mathbf{h}_{l+1} = \phi\left(\mathbf{W}_l\mathbf{h}_l + \mathbf{b}_l\right)$ 的跨层总雅可比矩阵 $\mathbf{J} = \mathbf{J}_{L-1}\cdots\mathbf{J}_1\mathbf{J}_0$（$\mathbf{J}_l = \mathbf{D}_l\mathbf{W}_l$）受范数次乘性约束 $\left\lVert \mathbf{J} \right\rVert_2 \leq \prod_{l}\left\lVert \mathbf{J}_l \right\rVert_2$，这直接解释了梯度消失与梯度爆炸机制，并催生了正交初始化、谱归一化以及大语言模型微调中的低秩适配技术（LoRA：$\mathbf{W}' = \mathbf{W} + \mathbf{B}\mathbf{A}$，$\rank\left(\mathbf{B}\mathbf{A}\right) \leq r$）。在动态系统滤波中，线性高斯状态空间模型 $\mathbf{x}_k = \mathbf{A}\mathbf{x}_{k-1} + \mathbf{w}_k$、$\mathbf{y}_k = \mathbf{H}\mathbf{x}_k + \mathbf{v}_k$（噪声协方差 $\mathbf{Q}, \mathbf{R}$）由卡尔曼滤波递归估计：预测步 $\hat{\mathbf{x}}_k^- = \mathbf{A}\hat{\mathbf{x}}_{k-1}$、$\mathbf{P}_k^- = \mathbf{A}\mathbf{P}_{k-1}\mathbf{A}^{\mathsf{T}} + \mathbf{Q}$；增益 $\mathbf{K}_k = \mathbf{P}_k^-\mathbf{H}^{\mathsf{T}}\left(\mathbf{H}\mathbf{P}_k^-\mathbf{H}^{\mathsf{T}} + \mathbf{R}\right)^{-1}$；状态更新 $\hat{\mathbf{x}}_k = \hat{\mathbf{x}}_k^- + \mathbf{K}_k\left(\mathbf{y}_k - \mathbf{H}\hat{\mathbf{x}}_k^-\right)$；协方差更新采用数值上严格保对称与半正定性的 Joseph 形式：
+在深度学习与状态估计中，深度网络 $\mathbf{h}_{l+1} = \phi\left(\mathbf{W}_l\mathbf{h}_l + \mathbf{b}_l\right)$ 的跨层总雅可比矩阵 $\mathbf{J} = \mathbf{J}_{L-1}\cdots\mathbf{J}_1\mathbf{J}_0$（$\mathbf{J}_l = \mathbf{D}_l\mathbf{W}_l$）受范数次乘性约束 $\displaystyle \left\lVert \mathbf{J} \right\rVert_2 \leq \prod_{l}\left\lVert \mathbf{J}_l \right\rVert_2$，这直接解释了梯度消失与梯度爆炸机制，并催生了正交初始化、谱归一化以及大语言模型微调中的低秩适配技术（LoRA：$\mathbf{W}' = \mathbf{W} + \mathbf{B}\mathbf{A}$，$\rank\left(\mathbf{B}\mathbf{A}\right) \leq r$）。在动态系统滤波中，线性高斯状态空间模型 $\mathbf{x}_k = \mathbf{A}\mathbf{x}_{k-1} + \mathbf{w}_k$、$\mathbf{y}_k = \mathbf{H}\mathbf{x}_k + \mathbf{v}_k$（噪声协方差 $\mathbf{Q}, \mathbf{R}$）由卡尔曼滤波递归估计：预测步 $\hat{\mathbf{x}}_k^- = \mathbf{A}\hat{\mathbf{x}}_{k-1}$、$\mathbf{P}_k^- = \mathbf{A}\mathbf{P}_{k-1}\mathbf{A}^{\mathsf{T}} + \mathbf{Q}$；增益 $\mathbf{K}_k = \mathbf{P}_k^-\mathbf{H}^{\mathsf{T}}\left(\mathbf{H}\mathbf{P}_k^-\mathbf{H}^{\mathsf{T}} + \mathbf{R}\right)^{-1}$；状态更新 $\hat{\mathbf{x}}_k = \hat{\mathbf{x}}_k^- + \mathbf{K}_k\left(\mathbf{y}_k - \mathbf{H}\hat{\mathbf{x}}_k^-\right)$；协方差更新采用数值上严格保对称与半正定性的 Joseph 形式：
 
 $$
 \mathbf{P}_k = \left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)\mathbf{P}_k^-\left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)^{\mathsf{T}} + \mathbf{K}_k\mathbf{R}\mathbf{K}_k^{\mathsf{T}}.

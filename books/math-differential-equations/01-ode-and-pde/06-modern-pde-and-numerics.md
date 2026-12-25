@@ -31,9 +31,9 @@ $$
 \int_\Omega u\left(\mathbf{x}\right)\partial_i \varphi\left(\mathbf{x}\right)\dif\mathbf{x} = -\int_\Omega v\left(\mathbf{x}\right)\varphi\left(\mathbf{x}\right)\dif\mathbf{x},
 $$ {#eq-de-weak-deriv}
 
-则称 $v$ 为 $u$ 关于 $x_i$ 的弱偏导数，记作 $\partial_i u = v$。若 $u$ 在经典意义下连续可微，则由分部积分知其弱导数与经典导数几乎处处一致；反之，不可微函数也可拥有弱导数。例如 $u\left(x\right) = \left\lvert x \right\rvert$ 在原点不可微，但其一阶弱导数为符号函数 $u'\left(x\right) = \sgn\left(x\right)$；再求一阶导数时已不再是局部可积函数，而成为作用于测试函数的狄拉克分布（Dirac Distribution）$u'' = 2\delta_0$，其分布配对定义为 $\left\langle \delta_0, \varphi \right\rangle = \int_{\RR}\delta\left(x\right)\varphi\left(x\right)\dif x = \varphi\left(0\right)$。类似地，阶跃函数 $H\left(x\right)$ 的分布导数为 $H' = \delta_0$。
+则称 $v$ 为 $u$ 关于 $x_i$ 的弱偏导数，记作 $\partial_i u = v$。若 $u$ 在经典意义下连续可微，则由分部积分知其弱导数与经典导数几乎处处一致；反之，不可微函数也可拥有弱导数。例如 $u\left(x\right) = \left\lvert x \right\rvert$ 在原点不可微，但其一阶弱导数为符号函数 $u'\left(x\right) = \sgn\left(x\right)$；再求一阶导数时已不再是局部可积函数，而成为作用于测试函数的狄拉克分布（Dirac Distribution）$u'' = 2\delta_0$，其分布配对定义为 $\displaystyle \left\langle \delta_0, \varphi \right\rangle = \int_{\RR}\delta\left(x\right)\varphi\left(x\right)\dif x = \varphi\left(0\right)$。类似地，阶跃函数 $H\left(x\right)$ 的分布导数为 $H' = \delta_0$。
 
-基于弱导数与勒贝格空间 $L^p\left(\Omega\right)$（范数 $\left\lVert u \right\rVert_{L^p} = \left(\int_\Omega \left\lvert u \right\rvert^p\dif\mathbf{x}\right)^{1/p}$），定义 Sobolev 空间 $W^{k, p}\left(\Omega\right)$ 为所有直到 $k$ 阶弱偏导数均属于 $L^p\left(\Omega\right)$ 的函数构成的巴拿赫空间。当 $p = 2$ 时，记 $H^k\left(\Omega\right) \coloneqq W^{k, 2}\left(\Omega\right)$，其自然构成完备希尔伯特空间；特别地，一阶 Sobolev 空间 $H^1\left(\Omega\right)$ 的范数为
+基于弱导数与勒贝格空间 $L^p\left(\Omega\right)$（范数 $\displaystyle \left\lVert u \right\rVert_{L^p} = \left(\int_\Omega \left\lvert u \right\rvert^p\dif\mathbf{x}\right)^{1/p}$），定义 Sobolev 空间 $W^{k, p}\left(\Omega\right)$ 为所有直到 $k$ 阶弱偏导数均属于 $L^p\left(\Omega\right)$ 的函数构成的巴拿赫空间。当 $p = 2$ 时，记 $H^k\left(\Omega\right) \coloneqq W^{k, 2}\left(\Omega\right)$，其自然构成完备希尔伯特空间；特别地，一阶 Sobolev 空间 $H^1\left(\Omega\right)$ 的范数为
 
 $$
 \left\lVert u \right\rVert_{H^1\left(\Omega\right)} \coloneqq \left(\int_\Omega \left(\left\lvert u \right\rvert^2 + \left\lVert \nabla u \right\rVert^2\right)\dif\mathbf{x}\right)^{1/2}.
@@ -61,7 +61,7 @@ $$
 J\left[u\right] \coloneqq \frac{1}{2}\int_\Omega \left\lVert \nabla u \right\rVert^2\dif\mathbf{x} - \int_\Omega f u\dif\mathbf{x}, \qquad u \in H_0^1\left(\Omega\right).
 $$ {numbered=false}
 
-直接计算表明，对任意变分方向 $v \in H_0^1\left(\Omega\right)$，一阶变分 $\delta J\left[u; v\right] = \left.\frac{\mathrm{d} }{\mathrm{d} \varepsilon} J\left[u + \varepsilon v\right]\right\rvert_{\varepsilon=0} = \int_\Omega \nabla u\cdot\nabla v\dif\mathbf{x} - \int_\Omega f v\dif\mathbf{x}$。由于 $J$ 是严格凸二次泛函，$u^*$ 极小化 $J$ 当且仅当 $\delta J\left[u^*; v\right] = 0$ 对一切 $v \in H_0^1\left(\Omega\right)$ 成立，亦即 $u^*$ 恰好是弱形@ref(eq-de-poisson-weak)的唯一解！更一般地，对于变分泛函 $J\left[y\right] = \int_a^b L\left(x, y, y'\right)\dif x$ 或多元泛函 $J\left[u\right] = \int_\Omega F\left(\mathbf{x}, u, \nabla u\right)\dif\mathbf{x}$，驻点条件导出经典的欧拉–拉格朗日方程（Euler–Lagrange Equation）：
+直接计算表明，对任意变分方向 $v \in H_0^1\left(\Omega\right)$，一阶变分 $\displaystyle \delta J\left[u; v\right] = \left.\frac{\mathrm{d} }{\mathrm{d} \varepsilon} J\left[u + \varepsilon v\right]\right\rvert_{\varepsilon=0} = \int_\Omega \nabla u\cdot\nabla v\dif\mathbf{x} - \int_\Omega f v\dif\mathbf{x}$。由于 $J$ 是严格凸二次泛函，$u^*$ 极小化 $J$ 当且仅当 $\delta J\left[u^*; v\right] = 0$ 对一切 $v \in H_0^1\left(\Omega\right)$ 成立，亦即 $u^*$ 恰好是弱形@ref(eq-de-poisson-weak)的唯一解！更一般地，对于变分泛函 $\displaystyle J\left[y\right] = \int_a^b L\left(x, y, y'\right)\dif x$ 或多元泛函 $\displaystyle J\left[u\right] = \int_\Omega F\left(\mathbf{x}, u, \nabla u\right)\dif\mathbf{x}$，驻点条件导出经典的欧拉–拉格朗日方程（Euler–Lagrange Equation）：
 
 $$
 \frac{\partial L}{\partial y} - \frac{\mathrm{d} }{\mathrm{d} x}\left(\frac{\partial L}{\partial y'}\right) = 0, \qquad F_u - \nabla\cdot F_{\nabla u} = 0.
@@ -98,13 +98,13 @@ $$ {numbered=false}
 
 针对一般常微分方程初值问题 $y' = f\left(t, y\right),\; y\left(t_0\right) = y_0$，在均匀时间网格 $t_n = t_0 + n h$（步长 $h > 0$）上构造离散逼近 $y_n \approx y\left(t_n\right)$。最基本的四类单步方法如下：
 
-**(1)** 显式欧拉法（Explicit Euler）：由一阶泰勒展开得 $y_{n+1} = y_n + h f\left(t_n, y_n\right)$，单步局部截断误差 $O\left(h^2\right)$，全局误差 $O\left(h\right)$；
+1. 显式欧拉法（Explicit Euler）：由一阶泰勒展开得 $y_{n+1} = y_n + h f\left(t_n, y_n\right)$，单步局部截断误差 $O\left(h^2\right)$，全局误差 $O\left(h\right)$；
 
-**(2)** 隐式欧拉法（Backward Euler）：采用右端点斜率 $y_{n+1} = y_n + h f\left(t_{n+1}, y_{n+1}\right)$，同样具有一阶全局精度，每步需用牛顿法求解代数方程，但稳定性极其优越；
+2. 隐式欧拉法（Backward Euler）：采用右端点斜率 $y_{n+1} = y_n + h f\left(t_{n+1}, y_{n+1}\right)$，同样具有一阶全局精度，每步需用牛顿法求解代数方程，但稳定性极其优越；
 
-**(3)** 改进欧拉法（Heun / 显式 RK2）：先作欧拉预测 $\tilde{y}_{n+1} = y_n + h f\left(t_n, y_n\right)$，再以两端点斜率均值修正 $y_{n+1} = y_n + \frac{h}{2}\bigl[f\left(t_n, y_n\right) + f\left(t_{n+1}, \tilde{y}_{n+1}\right)\bigr]$，全局误差 $O\left(h^2\right)$；
+3. 改进欧拉法（Heun / 显式 RK2）：先作欧拉预测 $\tilde{y}_{n+1} = y_n + h f\left(t_n, y_n\right)$，再以两端点斜率均值修正 $y_{n+1} = y_n + \frac{h}{2}\bigl[f\left(t_n, y_n\right) + f\left(t_{n+1}, \tilde{y}_{n+1}\right)\bigr]$，全局误差 $O\left(h^2\right)$；
 
-**(4)** 经典四阶龙格–库塔法（RK4）：通过区间内四次斜率加权平均实现四阶全局精度 $O\left(h^4\right)$（步长减半误差约缩至 $1 / 16$）：
+4. 经典四阶龙格–库塔法（RK4）：通过区间内四次斜率加权平均实现四阶全局精度 $O\left(h^4\right)$（步长减半误差约缩至 $1 / 16$）：
 
 $$
 \begin{gathered}
@@ -116,7 +116,7 @@ $$ {#eq-de-rk4}
 
 现代科学计算普遍采用自适应步长（Adaptive Step Size）的嵌入式方法（如 Dormand–Prince RK45、DOP853 与 Bogacki–Shampine 方法），利用成对高低阶近似之差动态估计局部误差并按容差准则 $\mathrm{atol} + \mathrm{rtol}\left\lvert y \right\rvert$ 自动伸缩步长。
 
-分析数值稳定性时，考察 Dahlquist 测试方程 $y' = \lambda y$（$\operatorname{Re}\left(\lambda\right) < 0$，记复变量 $z = h\lambda$）。单步法导出递推 $y_{n+1} = R\left(z\right) y_n$，称区域 $\left\{z \in \CC \mid \left\lvert R\left(z\right) \right\rvert \leq 1\right\}$ 为绝对稳定域。对显式欧拉法 $R\left(z\right) = 1 + z$，负实特征值要求严格步长限制 $0 < h < 2 / \left\lvert \lambda \right\rvert$；若稳定域包含整个左半复平面 $\operatorname{Re}\left(z\right) \leq 0$，称该方法 A-稳定（如隐式欧拉 $R\left(z\right) = \left(1 - z\right)^{-1}$），若还满足 $\lim_{\operatorname{Re}\left(z\right) \to -\infty}\left\lvert R\left(z\right) \right\rvert = 0$ 则称 L-稳定。当系统包含悬殊的快慢时间尺度（如 $x' = -x,\; y' = -1000y$）时，称为刚性方程（Stiff ODE）：即便快速衰减分量早已消失，显式方法仍被迫取极小步长以防数值爆炸，必须改用隐式或半隐式刚性求解器（如隐式欧拉、后向差分多步法 BDF、隐式龙格–库塔 Radau IIA、线性隐式 Rosenbrock 法或自动切换器 LSODA）。
+分析数值稳定性时，考察 Dahlquist 测试方程 $y' = \lambda y$（$\operatorname{Re}\left(\lambda\right) < 0$，记复变量 $z = h\lambda$）。单步法导出递推 $y_{n+1} = R\left(z\right) y_n$，称区域 $\left\{z \in \CC \mid \left\lvert R\left(z\right) \right\rvert \leq 1\right\}$ 为绝对稳定域。对显式欧拉法 $R\left(z\right) = 1 + z$，负实特征值要求严格步长限制 $0 < h < 2 / \left\lvert \lambda \right\rvert$；若稳定域包含整个左半复平面 $\operatorname{Re}\left(z\right) \leq 0$，称该方法 A-稳定（如隐式欧拉 $R\left(z\right) = \left(1 - z\right)^{-1}$），若还满足 $\displaystyle \lim_{\operatorname{Re}\left(z\right) \to -\infty}\left\lvert R\left(z\right) \right\rvert = 0$ 则称 L-稳定。当系统包含悬殊的快慢时间尺度（如 $x' = -x,\; y' = -1000y$）时，称为刚性方程（Stiff ODE）：即便快速衰减分量早已消失，显式方法仍被迫取极小步长以防数值爆炸，必须改用隐式或半隐式刚性求解器（如隐式欧拉、后向差分多步法 BDF、隐式龙格–库塔 Radau IIA、线性隐式 Rosenbrock 法或自动切换器 LSODA）。
 
 针对特殊结构系统，还有两类不可或缺的算法思想：对于长时间模拟哈密顿系统（如天体轨道与分子动力学），辛积分器（Symplectic Integrator，如辛欧拉与 Velocity Verlet）虽局部阶数不高，却精确保持离散辛结构，使能量误差长期有界振荡而不漂移；此外，多步法（Adams–Bashforth/Moulton）、指数积分器、IMEX 分裂法与事件检测（Event Detection）也广泛应用。而对于常微分方程边值问题，常用方法包括将 BVP 转为含参 IVP 再配以求根的打靶法（Shooting Method）、分段多项式配置法（Collocation Method）以及直接离散为代数方程组的有限差分与有限元法。
 
@@ -138,7 +138,7 @@ $$ {numbered=false}
 
 它在时间与空间上均达二阶精度且对标准热方程无条件稳定（每步仅需解三对角线性系统），但需谨记“无条件稳定”不等于大步长下无振荡或高精度。
 
-第二，有限元法（Finite Element Method, FEM）直接建立在弱形@ref(eq-de-poisson-weak)之上：将复杂计算区域剖分为三角形或四面体单元，在有限维分段多项式基函数 $\left\{\phi_1, \dots, \phi_N\right\}$ 空间中设近似解 $u_h = \sum_{j=1}^N U_j \phi_j$，依次取测试函数 $v = \phi_i$ 即得稀疏对称正定线性方程组
+第二，有限元法（Finite Element Method, FEM）直接建立在弱形@ref(eq-de-poisson-weak)之上：将复杂计算区域剖分为三角形或四面体单元，在有限维分段多项式基函数 $\left\{\phi_1, \dots, \phi_N\right\}$ 空间中设近似解 $\displaystyle u_h = \sum_{j=1}^N U_j \phi_j$，依次取测试函数 $v = \phi_i$ 即得稀疏对称正定线性方程组
 
 $$
 \mathbf{K}\mathbf{U} = \mathbf{F}, \qquad K_{i j} = \int_\Omega \nabla\phi_i\cdot\nabla\phi_j\dif\mathbf{x}, \quad F_i = \int_\Omega f\phi_i\dif\mathbf{x},
@@ -208,7 +208,7 @@ $$ {numbered=false}
 
 从而打通了偏微分方程确定性求解与蒙特卡洛随机模拟两大计算路径。
 
-除随机微分方程外，复杂系统建模还催生了五类高阶微分方程前沿分支：微分代数方程（DAE，$F\left(t, \mathbf{y}, \dot{\mathbf{y}}\right) = \mathbf{0}$，同时耦合微分演化与代数约束，代数变量初值须满足相容性）；时滞微分方程（DDE，$\dot{x}\left(t\right) = f\left(x\left(t\right), x\left(t - \tau\right)\right)$，需指定区间 $\left[-\tau, 0\right]$ 上的完整历史函数，对应无穷维相空间与超越特征方程）；分数阶微分方程（FDE，如 Caputo 导数 ${}^{\mathrm{C}} D_t^\alpha f\left(t\right) = \frac{1}{\Gamma\left(1 - \alpha\right)}\int_0^t \frac{f'\left(s\right)}{\left(t - s\right)^\alpha}\dif s$，$0 < \alpha < 1$，内禀非局部历史记忆效应，衰减解由 Mittag–Leffler 函数 $E_\alpha\left(-k t^\alpha\right)$ 给出）；随机偏微分方程（SPDE，如时空噪声驱动的随机热方程 $\mathrm{d}u = \alpha\Delta u\dif t + \sigma\dif W_t$）；以及同时含微分与卷积积分核的积分微分方程（用于黏弹性与跳跃扩散模型）。
+除随机微分方程外，复杂系统建模还催生了五类高阶微分方程前沿分支：微分代数方程（DAE，$F\left(t, \mathbf{y}, \dot{\mathbf{y}}\right) = \mathbf{0}$，同时耦合微分演化与代数约束，代数变量初值须满足相容性）；时滞微分方程（DDE，$\dot{x}\left(t\right) = f\left(x\left(t\right), x\left(t - \tau\right)\right)$，需指定区间 $\left[-\tau, 0\right]$ 上的完整历史函数，对应无穷维相空间与超越特征方程）；分数阶微分方程（FDE，如 Caputo 导数 $\displaystyle {}^{\mathrm{C}} D_t^\alpha f\left(t\right) = \frac{1}{\Gamma\left(1 - \alpha\right)}\int_0^t \frac{f'\left(s\right)}{\left(t - s\right)^\alpha}\dif s$，$0 < \alpha < 1$，内禀非局部历史记忆效应，衰减解由 Mittag–Leffler 函数 $E_\alpha\left(-k t^\alpha\right)$ 给出）；随机偏微分方程（SPDE，如时空噪声驱动的随机热方程 $\mathrm{d}u = \alpha\Delta u\dif t + \sigma\dif W_t$）；以及同时含微分与卷积积分核的积分微分方程（用于黏弹性与跳跃扩散模型）。
 
 ### 反问题、伴随方法与科学机器学习
 
@@ -222,17 +222,17 @@ $$ {numbered=false}
 
 近年来，微分方程与深度学习的深度融合催生了科学机器学习（SciML）三大核心范式：
 
-**(1)** 神经常微分方程（Neural ODE）与伴随灵敏度法：将残差网络 $h_{n+1} = h_n + f_\theta\left(h_n\right)$ 视为显式欧拉步并取连续深度极限，得到由神经网络参数化的连续动力学 $\frac{\mathrm{d} \mathbf{h}}{\mathrm{d} t} = \mathbf{f}_\theta\left(\mathbf{h}\left(t\right), t\right)$。对终端损失 $J = \ell\bigl(\mathbf{h}\left(T\right)\bigr)$，定义伴随状态 $\mathbf{a}\left(t\right) \coloneqq \nabla_{\mathbf{h}\left(t\right)} J$，通过反向求解伴随方程
+1. 神经常微分方程（Neural ODE）与伴随灵敏度法：将残差网络 $h_{n+1} = h_n + f_\theta\left(h_n\right)$ 视为显式欧拉步并取连续深度极限，得到由神经网络参数化的连续动力学 $\frac{\mathrm{d} \mathbf{h}}{\mathrm{d} t} = \mathbf{f}_\theta\left(\mathbf{h}\left(t\right), t\right)$。对终端损失 $J = \ell\bigl(\mathbf{h}\left(T\right)\bigr)$，定义伴随状态 $\mathbf{a}\left(t\right) \coloneqq \nabla_{\mathbf{h}\left(t\right)} J$，通过反向求解伴随方程
 
 $$
 \dot{\mathbf{a}} = -\left(\frac{\partial \mathbf{f}_\theta}{\partial \mathbf{h}}\right)^{\mathsf{T}}\mathbf{a}, \qquad \mathbf{a}\left(T\right) = \nabla_{\mathbf{h}}\ell\bigl(\mathbf{h}\left(T\right)\bigr),
 $$ {numbered=false}
 
-  即可按 $\nabla_\theta J = \int_0^T \left(\frac{\partial \mathbf{f}_\theta}{\partial \theta}\right)^{\mathsf{T}}\mathbf{a}\left(t\right)\dif t$ 以常数内存开销计算参数梯度。
+  即可按 $\displaystyle \nabla_\theta J = \int_0^T \left(\frac{\partial \mathbf{f}_\theta}{\partial \theta}\right)^{\mathsf{T}}\mathbf{a}\left(t\right)\dif t$ 以常数内存开销计算参数梯度。
 
-**(2)** 物理信息神经网络（PINN）：用神经网络 $u_\theta\left(\mathbf{x}, t\right)$ 直接逼近 PDE 解，借助自动微分计算偏导残差 $R_\theta$，最小化综合损失 $\mathcal{L} = \lambda_r\mathcal{L}_{\mathrm{PDE}} + \lambda_i\mathcal{L}_{\mathrm{IC}} + \lambda_b\mathcal{L}_{\mathrm{BC}} + \lambda_d\mathcal{L}_{\mathrm{Data}}$。PINN 便于融合稀疏观测，但对刚性、激波与高频多尺度问题往往存在训练收敛瓶颈，并不必然优于传统 FEM/FVM。
+2. 物理信息神经网络（PINN）：用神经网络 $u_\theta\left(\mathbf{x}, t\right)$ 直接逼近 PDE 解，借助自动微分计算偏导残差 $R_\theta$，最小化综合损失 $\mathcal{L} = \lambda_r\mathcal{L}_{\mathrm{PDE}} + \lambda_i\mathcal{L}_{\mathrm{IC}} + \lambda_b\mathcal{L}_{\mathrm{BC}} + \lambda_d\mathcal{L}_{\mathrm{Data}}$。PINN 便于融合稀疏观测，但对刚性、激波与高频多尺度问题往往存在训练收敛瓶颈，并不必然优于传统 FEM/FVM。
 
-**(3)** 神经算子（Neural Operator）：突破单实例求解，直接学习无穷维函数空间间的解算子映射 $\mathcal{G}_\theta \colon a\left(\mathbf{x}\right) \mapsto u\left(\mathbf{x}\right)$，代表架构包括 DeepONet（Branch–Trunk 结构）、傅里叶神经算子（FNO）、图神经算子（GNO）以及从数据中稀疏辨识控制方程的 SINDy 框架。
+3. 神经算子（Neural Operator）：突破单实例求解，直接学习无穷维函数空间间的解算子映射 $\mathcal{G}_\theta \colon a\left(\mathbf{x}\right) \mapsto u\left(\mathbf{x}\right)$，代表架构包括 DeepONet（Branch–Trunk 结构）、傅里叶神经算子（FNO）、图神经算子（GNO）以及从数据中稀疏辨识控制方程的 SINDy 框架。
 
 ### 建模方法论、无量纲化与核心公式速查
 
@@ -241,7 +241,7 @@ $$ {numbered=false}
 ::: table {#tab-de-formula-summary caption="常微分方程与偏微分方程核心公式速查表"}
 | **ODE 核心条目** | **数学公式** | **PDE 核心条目** | **数学公式** |
 | --- | --- | --- | --- |
-| 积分因子 | $\mu = \exp\bigl(\int P\dif x\bigr)$ | 拉普拉斯 / 泊松 | $\Delta u = 0$；$-\Delta u = f$ |
+| 积分因子 | $\displaystyle \mu = \exp\bigl(\int P\dif x\bigr)$ | 拉普拉斯 / 泊松 | $\Delta u = 0$；$-\Delta u = f$ |
 | Logistic 方程 | $P' = r P\left(1 - P / K\right)$ | 热传导方程 | $u_t = \alpha\Delta u$ |
 | 常系数特征方程 | $a r^2 + b r + c = 0$ | 波动方程 | $u_{tt} = c^2\Delta u$ |
 | 矩阵指数解 | $\mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0$ | 输运 / Burgers | $u_t + c u_x = 0$；$u_t + u u_x = \nu u_{xx}$ |
@@ -249,5 +249,5 @@ $$ {numbered=false}
 | Lyapunov 导数 | $\dot{V} = \nabla V^{\mathsf{T}}\mathbf{f}$ | 薛定谔方程 | $\mathrm{i}\hbar\psi_t = -\frac{\hbar^2}{2m}\Delta\psi + V\psi$ |
 | Grönwall 估计 | $u\left(t\right) \leq a\mathrm{e}^{L t}$ | 哈密顿–雅可比 | $S_t + H\left(\mathbf{x}, \nabla S, t\right) = 0$ |
 | Sturm–Liouville | $-\left(p y'\right)' + q y = \lambda w y$ | Black–Scholes | $V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} + r S V_S - r V = 0$ |
-| 显式 Euler / RK4 | $y_{n+1} = y_n + h f_n$；@ref(eq-de-rk4) | 泊松弱形式 | $\int_\Omega \nabla u\cdot\nabla v\dif\mathbf{x} = \int_\Omega f v\dif\mathbf{x}$ |
+| 显式 Euler / RK4 | $y_{n+1} = y_n + h f_n$；@ref(eq-de-rk4) | 泊松弱形式 | $\displaystyle \int_\Omega \nabla u\cdot\nabla v\dif\mathbf{x} = \int_\Omega f v\dif\mathbf{x}$ |
 :::

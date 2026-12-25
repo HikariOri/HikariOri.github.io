@@ -53,15 +53,15 @@ $$
 \sum_{j=0}^{k} \alpha_j \mathbf{y}_{n+j} = h\sum_{j=0}^{k} \beta_j \mathbf{f}_{n+j}, \qquad \alpha_k = 1.
 $$ {#eq-na-lmm}
 
-其中 $\beta_k = 0$ 为显式法（如二阶 Adams–Bashforth：$\mathbf{y}_{n+1} = \mathbf{y}_n + \frac{h}{2}\left(3\mathbf{f}_n - \mathbf{f}_{n-1}\right)$），$\beta_k \neq 0$ 为隐式法（如 Adams–Moulton 以及求解刚性问题极为高效的后向差分公式 BDF，二阶 BDF2 为 $\frac{3\mathbf{y}_{n+1} - 4\mathbf{y}_n + \mathbf{y}_{n-1}}{2h} = \mathbf{f}_{n+1}$）。记第一特征多项式 $\rho\left(\zeta\right) \coloneqq \sum_{j=0}^{k} \alpha_j \zeta^j$：若 $\rho\left(\zeta\right)$ 的全部根满足 $\left\lvert \zeta \right\rvert \leq 1$ 且模为 $1$ 的根均为单根（Dahlquist 根条件），则称格式零稳定（Zero-stable）。Dahlquist 等价定理指出：线性多步法收敛的充要条件是它既相容（Consistency）又零稳定。
+其中 $\beta_k = 0$ 为显式法（如二阶 Adams–Bashforth：$\mathbf{y}_{n+1} = \mathbf{y}_n + \frac{h}{2}\left(3\mathbf{f}_n - \mathbf{f}_{n-1}\right)$），$\beta_k \neq 0$ 为隐式法（如 Adams–Moulton 以及求解刚性问题极为高效的后向差分公式 BDF，二阶 BDF2 为 $\frac{3\mathbf{y}_{n+1} - 4\mathbf{y}_n + \mathbf{y}_{n-1}}{2h} = \mathbf{f}_{n+1}$）。记第一特征多项式 $\displaystyle \rho\left(\zeta\right) \coloneqq \sum_{j=0}^{k} \alpha_j \zeta^j$：若 $\rho\left(\zeta\right)$ 的全部根满足 $\left\lvert \zeta \right\rvert \leq 1$ 且模为 $1$ 的根均为单根（Dahlquist 根条件），则称格式零稳定（Zero-stable）。Dahlquist 等价定理指出：线性多步法收敛的充要条件是它既相容（Consistency）又零稳定。
 
-当动力系统同时包含相差悬殊的快慢时间尺度（例如化学动力学与扩散方程空间离散系统），即便慢变分量非常平滑，显式方法的步长也被快衰减模态锁死在极小量级——这就是刚性（Stiffness）现象。以 Dahlquist 标量测试方程 $y' = \lambda y$（$\operatorname{Re}\lambda < 0$）检验单步法，可得 $y_{n+1} = R\left(z\right) y_n$（$z \coloneqq h\lambda$），其中 $R\left(z\right)$ 为稳定函数，绝对稳定域定义为 $\mathcal{S} \coloneqq \left\{z \in \CC \mid \left\lvert R\left(z\right) \right\rvert \leq 1\right\}$。若 $\mathcal{S}$ 包含整个左半复平面 $\left\{z \mid \operatorname{Re}z \leq 0\right\}$，称方法具有 A 稳定性（A-stability）；若进一步满足 $\lim_{\operatorname{Re}z \to -\infty} R\left(z\right) = 0$，称具有 L 稳定性（L-stability），可彻底抑制高频刚性误差振荡。@ref(fig-na-stability-region)对比了显式欧拉法的有界稳定圆盘 $\left\lvert 1 + z \right\rvert \leq 1$（实负轴仅允许 $-2 \leq h\lambda \leq 0$）与 A 稳定方法的整个左半平面区域。隐式欧拉法（$R\left(z\right) = \frac{1}{1 - z}$）兼具 A 稳定与 L 稳定；梯形法（$R\left(z\right) = \frac{1 + z/2}{1 - z/2}$）虽 A 稳定但因 $\lim_{z\to-\infty} R\left(z\right) = -1$ 而不具有 L 稳定，大步长下易对快衰减初值产生符号交替振荡。实用刚性求解器主要采用 Radau IIA、BDF、SDIRK 与 Rosenbrock 方法。
+当动力系统同时包含相差悬殊的快慢时间尺度（例如化学动力学与扩散方程空间离散系统），即便慢变分量非常平滑，显式方法的步长也被快衰减模态锁死在极小量级——这就是刚性（Stiffness）现象。以 Dahlquist 标量测试方程 $y' = \lambda y$（$\operatorname{Re}\lambda < 0$）检验单步法，可得 $y_{n+1} = R\left(z\right) y_n$（$z \coloneqq h\lambda$），其中 $R\left(z\right)$ 为稳定函数，绝对稳定域定义为 $\mathcal{S} \coloneqq \left\{z \in \CC \mid \left\lvert R\left(z\right) \right\rvert \leq 1\right\}$。若 $\mathcal{S}$ 包含整个左半复平面 $\left\{z \mid \operatorname{Re}z \leq 0\right\}$，称方法具有 A 稳定性（A-stability）；若进一步满足 $\displaystyle \lim_{\operatorname{Re}z \to -\infty} R\left(z\right) = 0$，称具有 L 稳定性（L-stability），可彻底抑制高频刚性误差振荡。@ref(fig-na-stability-region)对比了显式欧拉法的有界稳定圆盘 $\left\lvert 1 + z \right\rvert \leq 1$（实负轴仅允许 $-2 \leq h\lambda \leq 0$）与 A 稳定方法的整个左半平面区域。隐式欧拉法（$R\left(z\right) = \frac{1}{1 - z}$）兼具 A 稳定与 L 稳定；梯形法（$R\left(z\right) = \frac{1 + z/2}{1 - z/2}$）虽 A 稳定但因 $\displaystyle \lim_{z\to-\infty} R\left(z\right) = -1$ 而不具有 L 稳定，大步长下易对快衰减初值产生符号交替振荡。实用刚性求解器主要采用 Radau IIA、BDF、SDIRK 与 Rosenbrock 方法。
 
 ![测试方程 y' = λ y 在复平面 z = hλ 上的绝对稳定域对比：显式欧拉法的有界圆盘与 A 稳定方法覆盖的整个左半复平面](../assets/figures/fig-na-stability-region.svg) {#fig-na-stability-region caption="测试方程 y' = λ y 在复平面 z = hλ 上的绝对稳定域对比：显式欧拉法的有界圆盘与 A 稳定方法覆盖的整个左半复平面"}
 
 除一般初值问题外，三类特殊微分方程需要专门结构保持或离散框架：
 
-**(1)** 辛积分器（Symplectic Integrators）：面向哈密顿系统 $\dot{\mathbf{q}} = \frac{\partial H}{\partial \mathbf{p}}$、$\dot{\mathbf{p}} = -\frac{\partial H}{\partial \mathbf{q}}$（如可分离情形 $H\left(\mathbf{q}, \mathbf{p}\right) = T\left(\mathbf{p}\right) + V\left(\mathbf{q}\right)$），经典 Störmer–Verlet 方法按半步踢、整步漂移、半步踢更新：
+1. 辛积分器（Symplectic Integrators）：面向哈密顿系统 $\dot{\mathbf{q}} = \frac{\partial H}{\partial \mathbf{p}}$、$\dot{\mathbf{p}} = -\frac{\partial H}{\partial \mathbf{q}}$（如可分离情形 $H\left(\mathbf{q}, \mathbf{p}\right) = T\left(\mathbf{p}\right) + V\left(\mathbf{q}\right)$），经典 Störmer–Verlet 方法按半步踢、整步漂移、半步踢更新：
 
 $$
 \mathbf{p}_{n+1/2} = \mathbf{p}_n - \frac{h}{2}\nabla V\left(\mathbf{q}_n\right), \quad
@@ -71,9 +71,9 @@ $$ {numbered=false}
 
   它严格保持相空间辛二形式（$\mathbf{J}^{\mathsf{T}}\boldsymbol{\Omega}\mathbf{J} = \boldsymbol{\Omega}$），虽不逐点精确守恒原能量 $H$，但因精确演化一个邻近修正哈密顿量，能在极长时间尺度上使能量误差有界振荡而不发生系统性漂移，广泛应用于天体力学、分子动力学与哈密顿蒙特卡洛（HMC）。
 
-**(2)** 边值问题（Boundary Value Problems，BVP）：给定区间两端条件 $y'' = f\left(x, y, y'\right)$、$y\left(a\right) = \alpha, y\left(b\right) = \beta$，常用方法包括打靶法（Shooting，转化为初值问题与求根）、多重打靶法（缓解指数增长敏感性）、有限差分、配置法（Collocation）与 Galerkin 法。
+2. 边值问题（Boundary Value Problems，BVP）：给定区间两端条件 $y'' = f\left(x, y, y'\right)$、$y\left(a\right) = \alpha, y\left(b\right) = \beta$，常用方法包括打靶法（Shooting，转化为初值问题与求根）、多重打靶法（缓解指数增长敏感性）、有限差分、配置法（Collocation）与 Galerkin 法。
 
-**(3)** 微分代数方程（DAE）：形如 $\mathbf{F}\left(t, \mathbf{y}, \dot{\mathbf{y}}\right) = \mathbf{0}$，同时耦合微分演化与代数约束（如电路与多体机械系统），数值求解需确保一致初始条件、关注微分指数（Differentiation Index）并防止约束漂移。
+3. 微分代数方程（DAE）：形如 $\mathbf{F}\left(t, \mathbf{y}, \dot{\mathbf{y}}\right) = \mathbf{0}$，同时耦合微分演化与代数约束（如电路与多体机械系统），数值求解需确保一致初始条件、关注微分指数（Differentiation Index）并防止约束漂移。
 
 ### 偏微分方程离散框架：FDM、FEM、FVM、谱方法与多重网格
 
@@ -93,11 +93,11 @@ $$
 a\left(u, v\right) \coloneqq \int_{\Omega} \nabla u \cdot \nabla v\dif\mathbf{x} = \int_{\Omega} f v\dif\mathbf{x} \eqqcolon L\left(v\right).
 $$ {#eq-na-fem-weak}
 
-借助非结构网格上的局部紧支形函数 $\left\{\phi_j\right\}_{j=1}^{N}$ 展开 $u_h = \sum_{j=1}^{N} U_j \phi_j$ 并取 $v = \phi_i$（Galerkin 投影），即得大型稀疏对称正定线性方程组 $\mathbf{K}\mathbf{U} = \mathbf{F}$，其中刚度矩阵 $K_{ij} = \int_{\Omega} \nabla\phi_i \cdot \nabla\phi_j\dif\mathbf{x}$，载荷向量 $F_i = \int_{\Omega} f\phi_i\dif\mathbf{x}$。由 Lax–Milgram 定理（@ref(math-differential-equations::thm-de-lax-milgram)）确保弱解唯一存在，由 Céa 引理 $\left\lVert u - u_h \right\rVert_V \leq \frac{M}{\alpha}\inf_{v_h \in V_h}\left\lVert u - v_h \right\rVert_V$ 将有限元误差完全归结为子空间逼近误差。
+借助非结构网格上的局部紧支形函数 $\left\{\phi_j\right\}_{j=1}^{N}$ 展开 $\displaystyle u_h = \sum_{j=1}^{N} U_j \phi_j$ 并取 $v = \phi_i$（Galerkin 投影），即得大型稀疏对称正定线性方程组 $\mathbf{K}\mathbf{U} = \mathbf{F}$，其中刚度矩阵 $\displaystyle K_{ij} = \int_{\Omega} \nabla\phi_i \cdot \nabla\phi_j\dif\mathbf{x}$，载荷向量 $\displaystyle F_i = \int_{\Omega} f\phi_i\dif\mathbf{x}$。由 Lax–Milgram 定理（@ref(math-differential-equations::thm-de-lax-milgram)）确保弱解唯一存在，由 Céa 引理 $\left\lVert u - u_h \right\rVert_V \leq \frac{M}{\alpha}\inf_{v_h \in V_h}\left\lVert u - v_h \right\rVert_V$ 将有限元误差完全归结为子空间逼近误差。
 
 第三类是有限体积法（Finite Volume Method，FVM）：面向守恒律 $\frac{\partial u}{\partial t} + \nabla\cdot\mathbf{F}\left(u\right) = S$，在每个控制体积 $V_i$ 上积分并应用散度定理，将体积散度转化为界面数值通量之差，一维格式为 $U_i^{n+1} = U_i^n - \frac{\Delta t}{\Delta x}\left(F_{i+1/2} - F_{i-1/2}\right)$。由于相邻单元共享同一界面通量且符号相反，整体离散质量/动量/能量严格守恒。结合 Godunov、Lax–Friedrichs、Roe、HLLC 黎曼求解器以及 MUSCL、通量限制器（TVD）和 ENO/WENO 高阶重构，FVM 成为计算流体力学（CFD）捕捉激波与间断的标准利器。
 
-第四类是谱方法（Spectral Method）：采用全局正交基（如周期问题的 Fourier 级数 $u\left(x\right) = \sum_{k=-N}^{N} \hat{u}_k \mathrm{e}^{\mathrm{i} k x}$ 或非周期区间的 Chebyshev 多项式）展开解，使求导在频域退化为简单代数乘法 $\widehat{u_x} = \mathrm{i} k\hat{u}$、$\widehat{u_{xx}} = -k^2\hat{u}$。对光滑乃至解析解，谱方法呈现出惊人的超代数（指数）收敛；但面对间断时会引发吉布斯（Gibbs）过冲现象。
+第四类是谱方法（Spectral Method）：采用全局正交基（如周期问题的 Fourier 级数 $\displaystyle u\left(x\right) = \sum_{k=-N}^{N} \hat{u}_k \mathrm{e}^{\mathrm{i} k x}$ 或非周期区间的 Chebyshev 多项式）展开解，使求导在频域退化为简单代数乘法 $\widehat{u_x} = \mathrm{i} k\hat{u}$、$\widehat{u_{xx}} = -k^2\hat{u}$。对光滑乃至解析解，谱方法呈现出惊人的超代数（指数）收敛；但面对间断时会引发吉布斯（Gibbs）过冲现象。
 
 最后，两项跨越离散方法的统一框架值得铭记：线方法（Method of Lines，MOL）先仅对空间施以 FDM/FEM/谱离散，将含时 PDE 转化为大型常微分方程组 $\frac{\mathrm{d} \mathbf{U}}{\mathrm{d} t} = \mathbf{A}\mathbf{U}$，随后交由成熟的 RK 或 BDF 求解器推进时间；多重网格法（Multigrid Method，如 V-cycle）则洞察到经典松弛迭代（Jacobi / Gauss–Seidel）能迅速抹平高频误差却对低频误差束手无策，通过在细网格平滑高频后将残差限制（Restriction）至粗网格求解低频修正再插值延拓（Prolongation）回细网格，从而将许多椭圆型 PDE 线性系统的求解复杂度降至最优的 $O\left(N\right)$。@ref(tab-na-pde-compare)全景式比较了经典与现代各类 PDE 数值方法。
 
@@ -129,7 +129,7 @@ X_k = \sum_{n=0}^{N-1} x_n \mathrm{e}^{-2\pi\mathrm{i} k n / N}, \qquad
     x_n = \frac{1}{N}\sum_{k=0}^{N-1} X_k \mathrm{e}^{2\pi\mathrm{i} k n / N}.
 $$ {#eq-na-dft}
 
-变换矩阵 $\mathbf{F} = \left(\mathrm{e}^{-2\pi\mathrm{i} k n / N}\right)$ 满足正交关系 $\mathbf{F}^{\mathrm{H}}\mathbf{F} = N\mathbf{I}$，由此立得离散 Parseval 能量恒等式 $\sum_{n=0}^{N-1} \left\lvert x_n \right\rvert^2 = \frac{1}{N}\sum_{k=0}^{N-1} \left\lvert X_k \right\rvert^2$。
+变换矩阵 $\mathbf{F} = \left(\mathrm{e}^{-2\pi\mathrm{i} k n / N}\right)$ 满足正交关系 $\mathbf{F}^{\mathrm{H}}\mathbf{F} = N\mathbf{I}$，由此立得离散 Parseval 能量恒等式 $\displaystyle \sum_{n=0}^{N-1} \left\lvert x_n \right\rvert^2 = \frac{1}{N}\sum_{k=0}^{N-1} \left\lvert X_k \right\rvert^2$。
 
 按定义直接计算 DFT 需要 $O\left(N^2\right)$ 次运算。快速傅里叶变换（Fast Fourier Transform，FFT）并非另一种变换，而是利用单位根的周期性与对称性（如 Cooley–Tukey 基-$2$ 分治蝶形分解，将偶数与奇数索引拆为两个长度为 $N / 2$ 的子 DFT），满足复杂度递推 $T\left(N\right) = 2 T\left(N/2\right) + O\left(N\right)$，从而将总复杂度降至 $O\left(N\log N\right)$。结合离散卷积定理 $\mathcal{F}\left(\mathbf{x} \ast \mathbf{y}\right) = \mathcal{F}\left(\mathbf{x}\right) \odot \mathcal{F}\left(\mathbf{y}\right)$（通过适当零填充即可由循环卷积精确计算线性卷积），FFT 成为信号滤波、大整数乘法、周期 Poisson 方程快速求解、金融期权特征函数定价以及谱方法的核心引擎。
 
@@ -147,7 +147,7 @@ $$ {#eq-na-bfgs}
 
 只要曲率条件 $\mathbf{y}_k^{\mathsf{T}}\mathbf{s}_k > 0$ 成立，即可严格保持对称正定性并实现超线性收敛；仅保存最近若干步向量对 $\left(\mathbf{s}_j, \mathbf{y}_j\right)$ 的有限内存 L-BFGS 更是高维无约束优化的主力算法（同类还有 DFP、允许不定曲率的 SR1 以及 Newton–CG / 截断牛顿法）。
 
-保证非凸与远离极小点处全局收敛的两大框架是线搜索与信赖域：线搜索（Line Search）沿下降方向 $\mathbf{p}_k$ 选择满足 Armijo 充分下降条件 $f\left(\mathbf{x}_k + \alpha\mathbf{p}_k\right) \leq f\left(\mathbf{x}_k\right) + c_1 \alpha \nabla f\left(\mathbf{x}_k\right)^{\mathsf{T}}\mathbf{p}_k$ 及 Wolfe 曲率条件的步长 $\alpha_k$；信赖域方法（Trust Region）则在半径 $\Delta_k$ 的球内直接极小化局部二次模型 $\min_{\left\lVert \mathbf{p} \right\rVert \leq \Delta_k} m_k\left(\mathbf{p}\right)$，依据实际下降量与模型预测下降量之比 $\rho_k = \frac{f\left(\mathbf{x}_k\right) - f\left(\mathbf{x}_k + \mathbf{p}_k\right)}{m_k\left(\mathbf{0}\right) - m_k\left(\mathbf{p}_k\right)}$ 决定是否接受步进并伸缩 $\Delta_k$。对于工程曲线拟合中常见的非线性最小二乘 $\min_{\mathbf{x}} \frac{1}{2}\left\lVert \mathbf{r}\left(\mathbf{x}\right) \right\rVert_2^2$（梯度 $\mathbf{J}^{\mathsf{T}}\mathbf{r}$，精确 Hessian $\mathbf{J}^{\mathsf{T}}\mathbf{J} + \sum_i r_i \nabla^2 r_i$），忽略二阶残差项得 Gauss–Newton 步 $\left(\mathbf{J}^{\mathsf{T}}\mathbf{J}\right)\mathbf{p} = -\mathbf{J}^{\mathsf{T}}\mathbf{r}$，加入信赖域式阻尼即得稳健的 Levenberg–Marquardt 法：
+保证非凸与远离极小点处全局收敛的两大框架是线搜索与信赖域：线搜索（Line Search）沿下降方向 $\mathbf{p}_k$ 选择满足 Armijo 充分下降条件 $f\left(\mathbf{x}_k + \alpha\mathbf{p}_k\right) \leq f\left(\mathbf{x}_k\right) + c_1 \alpha \nabla f\left(\mathbf{x}_k\right)^{\mathsf{T}}\mathbf{p}_k$ 及 Wolfe 曲率条件的步长 $\alpha_k$；信赖域方法（Trust Region）则在半径 $\Delta_k$ 的球内直接极小化局部二次模型 $\min_{\left\lVert \mathbf{p} \right\rVert \leq \Delta_k} m_k\left(\mathbf{p}\right)$，依据实际下降量与模型预测下降量之比 $\rho_k = \frac{f\left(\mathbf{x}_k\right) - f\left(\mathbf{x}_k + \mathbf{p}_k\right)}{m_k\left(\mathbf{0}\right) - m_k\left(\mathbf{p}_k\right)}$ 决定是否接受步进并伸缩 $\Delta_k$。对于工程曲线拟合中常见的非线性最小二乘 $\min_{\mathbf{x}} \frac{1}{2}\left\lVert \mathbf{r}\left(\mathbf{x}\right) \right\rVert_2^2$（梯度 $\mathbf{J}^{\mathsf{T}}\mathbf{r}$，精确 Hessian $\displaystyle \mathbf{J}^{\mathsf{T}}\mathbf{J} + \sum_i r_i \nabla^2 r_i$），忽略二阶残差项得 Gauss–Newton 步 $\left(\mathbf{J}^{\mathsf{T}}\mathbf{J}\right)\mathbf{p} = -\mathbf{J}^{\mathsf{T}}\mathbf{r}$，加入信赖域式阻尼即得稳健的 Levenberg–Marquardt 法：
 
 $$
 \left(\mathbf{J}^{\mathsf{T}}\mathbf{J} + \lambda\mathbf{I}\right)\mathbf{p} = -\mathbf{J}^{\mathsf{T}}\mathbf{r}.
@@ -164,7 +164,7 @@ $$ {numbered=false}
 
 ### 蒙特卡洛方法、方差缩减与随机微分方程数值解
 
-高维积分 $I = \int_{\left[0, 1\right]^d} f\left(\mathbf{x}\right)\dif\mathbf{x}$ 令传统张量积求积遭遇 $O\left(N^d\right)$ 的维数灾难。蒙特卡洛积分（Monte Carlo Integration）生成独立均匀样本 $\mathbf{X}_1, \dots, \mathbf{X}_N$ 并构造样本均值估计量 $\hat{I}_N \coloneqq \frac{1}{N}\sum_{i=1}^{N} f\left(\mathbf{X}_i\right)$。由大数定律与中心极限定理，当方差 $\sigma^2 = \operatorname{Var}\left(f\left(\mathbf{X}\right)\right) < \infty$ 时，均方根误差为
+高维积分 $\displaystyle I = \int_{\left[0, 1\right]^d} f\left(\mathbf{x}\right)\dif\mathbf{x}$ 令传统张量积求积遭遇 $O\left(N^d\right)$ 的维数灾难。蒙特卡洛积分（Monte Carlo Integration）生成独立均匀样本 $\mathbf{X}_1, \dots, \mathbf{X}_N$ 并构造样本均值估计量 $\displaystyle \hat{I}_N \coloneqq \frac{1}{N}\sum_{i=1}^{N} f\left(\mathbf{X}_i\right)$。由大数定律与中心极限定理，当方差 $\sigma^2 = \operatorname{Var}\left(f\left(\mathbf{X}\right)\right) < \infty$ 时，均方根误差为
 
 $$
 \operatorname{RMSE}\left(\hat{I}_N\right) = \frac{\sigma}{\sqrt{N}} = O\left(N^{-1/2}\right).
@@ -174,7 +174,7 @@ $$ {#eq-na-mc-rmse}
 
 1. 方差缩减技术：包括对偶变量（Antithetic Variates，利用负相关配对 $U$ 与 $1 - U$）、控制变量（Control Variates，引入已知期望的相关变量作线性回归修正）、分层采样与拉丁超立方采样（LHS）、条件蒙特卡洛、公共随机数（CRN）以及针对稀有事件与尾部风险至关重要的重要性采样（Importance Sampling）：引入覆盖有效贡献区域的提议密度 $q$，改写为 $I = \EE_q\bigl[f\left(\mathbf{X}\right) p\left(\mathbf{X}\right)/q\left(\mathbf{X}\right)\bigr]$。
 2. 拟蒙特卡洛（Quasi-Monte Carlo，QMC）：以确定性低差异序列（Sobol、Halton、Faure 或格点规则）取代伪随机数，消除局部聚集与空隙。由 Koksma–Hlawka 不等式 $\left\lvert \hat{I}_N - I \right\rvert \leq V_{\mathrm{HK}}\left(f\right) D_N^*$，对有限 Hardy–Krause 变差函数可在适中维度下实现接近 $O\left(\left(\ln N\right)^d / N\right)$ 的快速收敛。
-3. 马尔可夫链蒙特卡洛（MCMC）：针对无法直接采样的复杂未归一化目标分布（如高维贝叶斯后验），构造以目标分布为平稳分布的马尔可夫链（Metropolis–Hastings、Gibbs、HMC、NUTS 与 MALA）。因相邻样本自相关，有效样本量由滞后自相关系数 $\rho_k$ 折减为 $N_{\mathrm{eff}} \approx N / \bigl(1 + 2\sum_{k=1}^{\infty} \rho_k\bigr)$。
+3. 马尔可夫链蒙特卡洛（MCMC）：针对无法直接采样的复杂未归一化目标分布（如高维贝叶斯后验），构造以目标分布为平稳分布的马尔可夫链（Metropolis–Hastings、Gibbs、HMC、NUTS 与 MALA）。因相邻样本自相关，有效样本量由滞后自相关系数 $\rho_k$ 折减为 $\displaystyle N_{\mathrm{eff}} \approx N / \bigl(1 + 2\sum_{k=1}^{\infty} \rho_k\bigr)$。
 
 对于 Itô 随机微分方程（SDE）$\mathrm{d}X_t = a\left(X_t, t\right)\dif t + b\left(X_t, t\right)\dif W_t$，在步长 $\Delta t$ 上令布朗增量 $\Delta W_n = \sqrt{\Delta t}\,Z_n$（$Z_n \iid \mathcal{N}\left(0, 1\right)$），最基本的离散格式为 Euler–Maruyama 法与包含 Itô–Taylor 修正项的一维 Milstein 法：
 
@@ -185,7 +185,7 @@ $$
     \end{aligned}
 $$ {#eq-na-sde-schemes}
 
-SDE 数值误差须严格区分轨道逼近意义下的强收敛 $\EE\lvert X_T - \hat{X}_T\rvert = O(h^p)$ 与分布期望意义下的弱收敛 $\bigl\lvert\EE[\phi(X_T)] - \EE[\phi(\hat{X}_T)]\bigr\rvert = O(h^q)$：在标准光滑与线性增长假设下，Euler–Maruyama 具有强阶 $0.5$、弱阶 $1$，而 Milstein 具有强阶 $1$、弱阶 $1$。进一步结合多分辨率网格伸缩求和 $\EE\left[P_L\right] = \EE\left[P_0\right] + \sum_{\ell=1}^{L}\EE\left[P_\ell - P_{\ell-1}\right]$ 并让相邻层级共享同一布朗运动路径构造强耦合，便得到多层蒙特卡洛方法（Multilevel Monte Carlo，MLMC）：在粗网格抽取海量样本而仅在极细网格抽取少量样本，显著降低求解 SDE、随机 PDE 与金融衍生品期望的总计算复杂度。
+SDE 数值误差须严格区分轨道逼近意义下的强收敛 $\EE\lvert X_T - \hat{X}_T\rvert = O(h^p)$ 与分布期望意义下的弱收敛 $\bigl\lvert\EE[\phi(X_T)] - \EE[\phi(\hat{X}_T)]\bigr\rvert = O(h^q)$：在标准光滑与线性增长假设下，Euler–Maruyama 具有强阶 $0.5$、弱阶 $1$，而 Milstein 具有强阶 $1$、弱阶 $1$。进一步结合多分辨率网格伸缩求和 $\displaystyle \EE\left[P_L\right] = \EE\left[P_0\right] + \sum_{\ell=1}^{L}\EE\left[P_\ell - P_{\ell-1}\right]$ 并让相邻层级共享同一布朗运动路径构造强耦合，便得到多层蒙特卡洛方法（Multilevel Monte Carlo，MLMC）：在粗网格抽取海量样本而仅在极细网格抽取少量样本，显著降低求解 SDE、随机 PDE 与金融衍生品期望的总计算复杂度。
 
 ## 反问题、高性能计算与科学计算工程实践 {#sec-na-inverse-hpc-practice}
 
@@ -230,11 +230,11 @@ $$ {#eq-na-adjoint}
 
 为充分释放现代多核 CPU 与 GPU 算力，高性能科学计算依托六项核心工程与数学技术：
 
-**(1)** 稀疏矩阵存储与无矩阵方法：放弃稠密存储，按场景选用 COO（坐标组装）、CSR（压缩行存储，适配按行 SpMV）、CSC（压缩列存储，适配稀疏分解）、DIA（带状对角）或 BSR（分块稀疏）；更进一步，无矩阵方法（Matrix-free）根本不显式组装矩阵，仅提供线性算子作用 $\mathbf{v} \mapsto \mathbf{A}\mathbf{v}$（如直接套用差分模板），彻底消除矩阵内存占用。
+1. 稀疏矩阵存储与无矩阵方法：放弃稠密存储，按场景选用 COO（坐标组装）、CSR（压缩行存储，适配按行 SpMV）、CSC（压缩列存储，适配稀疏分解）、DIA（带状对角）或 BSR（分块稀疏）；更进一步，无矩阵方法（Matrix-free）根本不显式组装矩阵，仅提供线性算子作用 $\mathbf{v} \mapsto \mathbf{A}\mathbf{v}$（如直接套用差分模板），彻底消除矩阵内存占用。
 
-**(2)** 层次化数值库与混合精度迭代改进：基础线性代数子程序按数据复用率分为 BLAS Level 1（向量–向量）、Level 2（矩阵–向量）与 Level 3（矩阵–矩阵），LAPACK 通过分块算法将核心分解尽可能归约至高缓存命中率的 BLAS-3 运算。混合精度计算在矩阵分解或神经网络前向步采用 Float16 / BFloat16 / Float32 提速，再借迭代改进（Iterative Refinement）在 Float64 下计算残差 $\mathbf{r}_k = \mathbf{b} - \mathbf{A}\mathbf{x}_k$、低精度求解修正 $\mathbf{A}\delta\mathbf{x}_k = \mathbf{r}_k$ 并高精度累加 $\mathbf{x}_{k+1} = \mathbf{x}_k + \delta\mathbf{x}_k$，在条件数允许范围内兼得低精度速度与高精度结果。
+2. 层次化数值库与混合精度迭代改进：基础线性代数子程序按数据复用率分为 BLAS Level 1（向量–向量）、Level 2（矩阵–向量）与 Level 3（矩阵–矩阵），LAPACK 通过分块算法将核心分解尽可能归约至高缓存命中率的 BLAS-3 运算。混合精度计算在矩阵分解或神经网络前向步采用 Float16 / BFloat16 / Float32 提速，再借迭代改进（Iterative Refinement）在 Float64 下计算残差 $\mathbf{r}_k = \mathbf{b} - \mathbf{A}\mathbf{x}_k$、低精度求解修正 $\mathbf{A}\delta\mathbf{x}_k = \mathbf{r}_k$ 并高精度累加 $\mathbf{x}_{k+1} = \mathbf{x}_k + \delta\mathbf{x}_k$，在条件数允许范围内兼得低精度速度与高精度结果。
 
-**(3)** 并行计算与 Amdahl 定律：借助 SIMD 向量指令、OpenMP 共享内存线程、MPI 分布式内存通信与 CUDA/OpenCL GPU 加速扩展算力。固定问题规模下，若程序可并行比例为 $f$、处理器数为 $P$，理论加速比受限于 Amdahl 定律
+3. 并行计算与 Amdahl 定律：借助 SIMD 向量指令、OpenMP 共享内存线程、MPI 分布式内存通信与 CUDA/OpenCL GPU 加速扩展算力。固定问题规模下，若程序可并行比例为 $f$、处理器数为 $P$，理论加速比受限于 Amdahl 定律
 
 $$
 S\left(P\right) = \frac{1}{\left(1 - f\right) + f / P} \leq \frac{1}{1 - f},
@@ -242,11 +242,11 @@ $$ {numbered=false}
 
   现实加速比还进一步受内存带宽、进程通信同步与负载均衡制约。
 
-**(4)** 自适应网格加密（AMR）：针对激波、奇点或边界层，利用后验误差估计器（区别于仅给出理论阶的先验误差估计）动态实施 $h$-加密（局部细化单元尺寸）、$p$-加密（局部提升多项式次数）、$hp$-联合加密或 $r$-加密（移动网格节点）。
+4. 自适应网格加密（AMR）：针对激波、奇点或边界层，利用后验误差估计器（区别于仅给出理论阶的先验误差估计）动态实施 $h$-加密（局部细化单元尺寸）、$p$-加密（局部提升多项式次数）、$hp$-联合加密或 $r$-加密（移动网格节点）。
 
-**(5)** 降阶建模（Reduced-order Modeling，ROM）：对高维状态 $\mathbf{u} \in \RR^N$ 收集快照矩阵并经 SVD 提取低维正交基 $\mathbf{V} \in \RR^{N \times r}$（$r \ll N$，即本征正交分解 POD），将原动力系统 $\dot{\mathbf{u}} = \mathbf{A}\mathbf{u}$ 经 Galerkin 投影压缩为低维方程 $\dot{\mathbf{a}} = \mathbf{V}^{\mathsf{T}}\mathbf{A}\mathbf{V}\mathbf{a}$（同类还有动态模态分解 DMD、降基法与平衡截断），支撑实时数字孪生与多参数查询。
+5. 降阶建模（Reduced-order Modeling，ROM）：对高维状态 $\mathbf{u} \in \RR^N$ 收集快照矩阵并经 SVD 提取低维正交基 $\mathbf{V} \in \RR^{N \times r}$（$r \ll N$，即本征正交分解 POD），将原动力系统 $\dot{\mathbf{u}} = \mathbf{A}\mathbf{u}$ 经 Galerkin 投影压缩为低维方程 $\dot{\mathbf{a}} = \mathbf{V}^{\mathsf{T}}\mathbf{A}\mathbf{V}\mathbf{a}$（同类还有动态模态分解 DMD、降基法与平衡截断），支撑实时数字孪生与多参数查询。
 
-**(6)** 不确定性量化（Uncertainty Quantification，UQ）：当模型输入 $\mathbf{X} = \left(X_1, \dots, X_n\right)$ 具有随机不确定性时，通过 Monte Carlo、随机配置、多项式混沌展开（PCE，$Y\left(\boldsymbol{\xi}\right) \approx \sum_{\boldsymbol{\alpha}} c_{\boldsymbol{\alpha}} \Psi_{\boldsymbol{\alpha}}\left(\boldsymbol{\xi}\right)$，采用与输入分布匹配的正交多项式基）及 Sobol 方差分解敏感性指标量化输出分布的期望、方差与失效概率。
+6. 不确定性量化（Uncertainty Quantification，UQ）：当模型输入 $\mathbf{X} = \left(X_1, \dots, X_n\right)$ 具有随机不确定性时，通过 Monte Carlo、随机配置、多项式混沌展开（PCE，$\displaystyle Y\left(\boldsymbol{\xi}\right) \approx \sum_{\boldsymbol{\alpha}} c_{\boldsymbol{\alpha}} \Psi_{\boldsymbol{\alpha}}\left(\boldsymbol{\xi}\right)$，采用与输入分布匹配的正交多项式基）及 Sobol 方差分解敏感性指标量化输出分布的期望、方差与失效概率。
 
 ### 跨学科应用与科学计算工程验证
 

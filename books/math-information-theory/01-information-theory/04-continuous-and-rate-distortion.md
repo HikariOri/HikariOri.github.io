@@ -18,14 +18,14 @@ $$
 h\left(X\right) \coloneqq -\int_{\supp\left(f\right)} f\left(x\right)\log f\left(x\right) \dif x = \mathbb{E}\left[-\log f\left(X\right)\right].
 $$ {#eq-it-diff-entropy}
 
-  采用自然对数时单位为 nat，采用以 $2$ 为底的对数时单位为 bit。类似地，连续条件微分熵与互信息分别定义为 $h\left(X \mid Y\right) = -\iint f\left(x, y\right)\log f\left(x \mid y\right) \dif x \dif y$ 与 $I\left(X; Y\right) = h\left(X\right) - h\left(X \mid Y\right) = D_{\mathrm{KL}}\bigl(f_{X, Y} \,\|\, f_X f_Y\bigr)$。
+  采用自然对数时单位为 nat，采用以 $2$ 为底的对数时单位为 bit。类似地，连续条件微分熵与互信息分别定义为 $\displaystyle h\left(X \mid Y\right) = -\iint f\left(x, y\right)\log f\left(x \mid y\right) \dif x \dif y$ 与 $I\left(X; Y\right) = h\left(X\right) - h\left(X \mid Y\right) = D_{\mathrm{KL}}\bigl(f_{X, Y} \,\|\, f_X f_Y\bigr)$。
 :::
 
 虽然微分熵在形式上与香农熵极其相似，但两者存在本质差异：
 
-**(1)** 可取负值：因为概率密度函数可以大于 $1$，微分熵没有非负性约束。例如 $X \sim \mathcal{U}\left(0, 0.1\right)$ 的微分熵为 $h\left(X\right) = \log_2 0.1 \approx -3.3219$ bit；
+1. 可取负值：因为概率密度函数可以大于 $1$，微分熵没有非负性约束。例如 $X \sim \mathcal{U}\left(0, 0.1\right)$ 的微分熵为 $h\left(X\right) = \log_2 0.1 \approx -3.3219$ bit；
 
-**(2)** 与离散量化的联系：若将连续变量 $X$ 按步长 $\Delta > 0$ 均匀量化为离散变量 $X_\Delta$，在密度黎曼可积等正则条件下有
+2. 与离散量化的联系：若将连续变量 $X$ 按步长 $\Delta > 0$ 均匀量化为离散变量 $X_\Delta$，在密度黎曼可积等正则条件下有
 
 $$
 H\left(X_\Delta\right) = h\left(X\right) + \log\frac{1}{\Delta} + o\left(1\right) \qquad \left(\Delta \to 0^+\right),
@@ -33,7 +33,7 @@ $$ {#eq-it-quantization-entropy}
 
   表明描述连续随机变量至精度 $\Delta$ 所需的比特数随 $\Delta \to 0^+$ 以 $\log\left(1/\Delta\right)$ 发散，而微分熵恰为其有限偏移常数；
 
-**(3)** 坐标变换法则：对平移不变（$h\left(X + b\right) = h\left(X\right)$），但对缩放敏感。对标量 $a \neq 0$ 有 $h\left(a X + b\right) = h\left(X\right) + \log\left\lvert a \right\rvert$；对可逆矩阵 $\mathbf{A} \in \RR^{d \times d}$ 有 $h\left(\mathbf{A}\mathbf{X} + \mathbf{b}\right) = h\left(\mathbf{X}\right) + \log\left\lvert \det\mathbf{A} \right\rvert$；更一般地，对可微一一映射 $\mathbf{Y} = g\left(\mathbf{X}\right)$，由变量替换密度公式 $f_{\mathbf{Y}}\left(g\left(\mathbf{x}\right)\right) = f_{\mathbf{X}}\left(\mathbf{x}\right)/\left\lvert \det\mathbf{J}_g\left(\mathbf{x}\right) \right\rvert$ 立得
+3. 坐标变换法则：对平移不变（$h\left(X + b\right) = h\left(X\right)$），但对缩放敏感。对标量 $a \neq 0$ 有 $h\left(a X + b\right) = h\left(X\right) + \log\left\lvert a \right\rvert$；对可逆矩阵 $\mathbf{A} \in \RR^{d \times d}$ 有 $h\left(\mathbf{A}\mathbf{X} + \mathbf{b}\right) = h\left(\mathbf{X}\right) + \log\left\lvert \det\mathbf{A} \right\rvert$；更一般地，对可微一一映射 $\mathbf{Y} = g\left(\mathbf{X}\right)$，由变量替换密度公式 $f_{\mathbf{Y}}\left(g\left(\mathbf{x}\right)\right) = f_{\mathbf{X}}\left(\mathbf{x}\right)/\left\lvert \det\mathbf{J}_g\left(\mathbf{x}\right) \right\rvert$ 立得
 
 $$
 h\left(\mathbf{Y}\right) = h\left(\mathbf{X}\right) + \mathbb{E}\left[\log\left\lvert \det\mathbf{J}_g\left(\mathbf{X}\right) \right\rvert\right].
@@ -83,19 +83,19 @@ $$ {numbered=false}
 
 例如在均值 $0$、方差 $1$ 的一维分布中，高斯分布的微分熵约为 $1.4189$ nat，严格高于同方差拉普拉斯分布（约 $1.3466$ nat）与均匀分布 $\mathcal{U}\left(-\sqrt{3}, \sqrt{3}\right)$（约 $1.2425$ nat）。进一步地，利用多元高斯微分熵公式可直接写出多元高斯分布的两大核心信息量公式（均以自然对数计）：
 
-**(1)** 联合高斯随机向量 $\mathbf{X}, \mathbf{Y}$ 的互信息：记拼接向量 $\left(\mathbf{X}^{\mathsf{T}}, \mathbf{Y}^{\mathsf{T}}\right)^{\mathsf{T}}$ 的联合协方差矩阵为 $\boldsymbol{\Sigma}_{\mathbf{X}\mathbf{Y}}$，则
+1. 联合高斯随机向量 $\mathbf{X}, \mathbf{Y}$ 的互信息：记拼接向量 $\left(\mathbf{X}^{\mathsf{T}}, \mathbf{Y}^{\mathsf{T}}\right)^{\mathsf{T}}$ 的联合协方差矩阵为 $\boldsymbol{\Sigma}_{\mathbf{X}\mathbf{Y}}$，则
 
 $$
 I\left(\mathbf{X}; \mathbf{Y}\right) = h\left(\mathbf{X}\right) + h\left(\mathbf{Y}\right) - h\left(\mathbf{X}, \mathbf{Y}\right) = \frac{1}{2}\ln\frac{\det\boldsymbol{\Sigma}_{\mathbf{X}}\det\boldsymbol{\Sigma}_{\mathbf{Y}}}{\det\boldsymbol{\Sigma}_{\mathbf{X}\mathbf{Y}}}.
 $$ {#eq-it-mv-gauss-mi}
 
-**(2)** 两个 $d$ 维正定多元高斯分布 $P = \mathcal{N}\left(\boldsymbol{\mu}_P, \boldsymbol{\Sigma}_P\right)$ 与 $Q = \mathcal{N}\left(\boldsymbol{\mu}_Q, \boldsymbol{\Sigma}_Q\right)$ 之间的 KL 散度：
+2. 两个 $d$ 维正定多元高斯分布 $P = \mathcal{N}\left(\boldsymbol{\mu}_P, \boldsymbol{\Sigma}_P\right)$ 与 $Q = \mathcal{N}\left(\boldsymbol{\mu}_Q, \boldsymbol{\Sigma}_Q\right)$ 之间的 KL 散度：
 
 $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \frac{1}{2}\left[\tr\left(\boldsymbol{\Sigma}_Q^{-1}\boldsymbol{\Sigma}_P\right) + \left(\boldsymbol{\mu}_Q - \boldsymbol{\mu}_P\right)^{\mathsf{T}}\boldsymbol{\Sigma}_Q^{-1}\left(\boldsymbol{\mu}_Q - \boldsymbol{\mu}_P\right) - d + \ln\frac{\det\boldsymbol{\Sigma}_Q}{\det\boldsymbol{\Sigma}_P}\right].
 $$ {#eq-it-mv-gauss-kl}
 
-  当 $d = 1$ 时退化为 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \ln\frac{\sigma_Q}{\sigma_P} + \frac{\sigma_P^2 + \left(\mu_P - \mu_Q\right)^2}{2\sigma_Q^2} - \frac{1}{2}$。在高维数值计算中，应避免显式求逆 $\boldsymbol{\Sigma}_Q^{-1}$ 与直接计算行列式（以防数值溢出与病态放大），而是采用 Cholesky 分解 $\boldsymbol{\Sigma}_P = \mathbf{L}_P \mathbf{L}_P^{\mathsf{T}}$、$\boldsymbol{\Sigma}_Q = \mathbf{L}_Q \mathbf{L}_Q^{\mathsf{T}}$，借由对数行列式 $\ln\det\boldsymbol{\Sigma} = 2\sum_i \ln L_{ii}$ 以及下三角方程组求解 $\mathbf{L}_Q \mathbf{A} = \mathbf{L}_P$（得 $\tr\left(\boldsymbol{\Sigma}_Q^{-1}\boldsymbol{\Sigma}_P\right) = \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2$）与 $\mathbf{L}_Q \mathbf{b} = \boldsymbol{\mu}_Q - \boldsymbol{\mu}_P$（得二次型 $\left\lVert \mathbf{b} \right\rVert_2^2$）来稳定计算。
+  当 $d = 1$ 时退化为 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \ln\frac{\sigma_Q}{\sigma_P} + \frac{\sigma_P^2 + \left(\mu_P - \mu_Q\right)^2}{2\sigma_Q^2} - \frac{1}{2}$。在高维数值计算中，应避免显式求逆 $\boldsymbol{\Sigma}_Q^{-1}$ 与直接计算行列式（以防数值溢出与病态放大），而是采用 Cholesky 分解 $\boldsymbol{\Sigma}_P = \mathbf{L}_P \mathbf{L}_P^{\mathsf{T}}$、$\boldsymbol{\Sigma}_Q = \mathbf{L}_Q \mathbf{L}_Q^{\mathsf{T}}$，借由对数行列式 $\displaystyle \ln\det\boldsymbol{\Sigma} = 2\sum_i \ln L_{ii}$ 以及下三角方程组求解 $\mathbf{L}_Q \mathbf{A} = \mathbf{L}_P$（得 $\tr\left(\boldsymbol{\Sigma}_Q^{-1}\boldsymbol{\Sigma}_P\right) = \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2$）与 $\mathbf{L}_Q \mathbf{b} = \boldsymbol{\mu}_Q - \boldsymbol{\mu}_P$（得二次型 $\left\lVert \mathbf{b} \right\rVert_2^2$）来稳定计算。
 
 对于独立随机向量的和，其方差满足直接可加性，而微分熵却并不直接相加。为了刻画独立和的微分熵下界，香农引入了熵功率的概念。
 
@@ -116,19 +116,19 @@ $$ {#eq-it-epi}
 加性高斯白噪声（AWGN）信道是连续时间与离散时间物理层通信最核心的基准模型。
 
 ::: theorem {#thm-it-awgn-capacity title="离散时间高斯信道容量与香农–哈特利定理"}
-**(1)** 考虑实值离散时间 AWGN 信道 $Y = X + N$，其中加性噪声 $N \sim \mathcal{N}\left(0, \sigma_N^2\right)$ 与输入 $X$ 独立，且输入满足平均功率约束 $\mathbb{E}\left[X^2\right] \leq P$。该信道的容量为
+1. 考虑实值离散时间 AWGN 信道 $Y = X + N$，其中加性噪声 $N \sim \mathcal{N}\left(0, \sigma_N^2\right)$ 与输入 $X$ 独立，且输入满足平均功率约束 $\mathbb{E}\left[X^2\right] \leq P$。该信道的容量为
 
 $$
 C = \max_{\mathbb{E}\left[X^2\right] \leq P} I\left(X; Y\right) = \frac{1}{2}\log_2\left(1 + \frac{P}{\sigma_N^2}\right)\quad\text{（bit/次信道使用）}.
 $$ {#eq-it-awgn-discrete}
 
-**(2)** 对于带宽为 $B$（Hz）、双边噪声功率谱密度为 $N_0 / 2$（总带内噪声功率 $N = N_0 B$）、平均发射功率受限于 $P$ 的连续时间理想带限 AWGN 信道，每秒可传输 $2 B$ 个独立实值采样，由此导出著名的香农–哈特利（Shannon–Hartley）定理：
+2. 对于带宽为 $B$（Hz）、双边噪声功率谱密度为 $N_0 / 2$（总带内噪声功率 $N = N_0 B$）、平均发射功率受限于 $P$ 的连续时间理想带限 AWGN 信道，每秒可传输 $2 B$ 个独立实值采样，由此导出著名的香农–哈特利（Shannon–Hartley）定理：
 
 $$
 C = B\log_2\left(1 + \mathrm{SNR}\right) = B\log_2\left(1 + \frac{P}{N_0 B}\right)\quad\text{（bit/s）},
 $$ {#eq-it-shannon-hartley}
 
-    其中 $\mathrm{SNR}$ 为线性信噪比，与分贝值 $\mathrm{SNR}_{\mathrm{dB}}$ 的换算关系为 $\mathrm{SNR} = 10^{\mathrm{SNR}_{\mathrm{dB}}/10}$。
+其中 $\mathrm{SNR}$ 为线性信噪比，与分贝值 $\mathrm{SNR}_{\mathrm{dB}}$ 的换算关系为 $\mathrm{SNR} = 10^{\mathrm{SNR}_{\mathrm{dB}}/10}$。
 :::
 
 ::: proof
@@ -147,7 +147,7 @@ $$ {numbered=false}
   当取零均值高斯输入 $X \sim \mathcal{N}\left(0, P\right)$ 时，输出 $Y \sim \mathcal{N}\left(0, P + \sigma_N^2\right)$，所有不等式同时取等号，由此证得@ref(eq-it-awgn-discrete)。由奈奎斯特–香农采样定理，带宽 $B$ Hz 的带限信道在时长 $T$ 内具有约 $2 B T$ 个独立实值正交自由度，每个自由度的噪声方差为 $N_0 / 2$、平均分配信号功率为 $P / \left(2 B\right)$，故单位时间容量为 $2 B \cdot \frac{1}{2}\log_2\bigl(1 + \frac{P/\left(2 B\right)}{N_0 / 2}\bigr) = B\log_2\bigl(1 + \frac{P}{N_0 B}\bigr)$。
 :::
 
-观察香农–哈特利公@ref(eq-it-shannon-hartley)在极限带宽下的行为极具启发性：当固定总发射功率 $P$ 与噪声谱密度 $N_0$ 而令带宽 $B \to +\infty$ 时，总噪声功率 $N_0 B$ 同步增长，利用 $\lim_{u \to 0}\frac{\ln\left(1 + u\right)}{u} = 1$ 得无限带宽香农极限：
+观察香农–哈特利公@ref(eq-it-shannon-hartley)在极限带宽下的行为极具启发性：当固定总发射功率 $P$ 与噪声谱密度 $N_0$ 而令带宽 $B \to +\infty$ 时，总噪声功率 $N_0 B$ 同步增长，利用 $\displaystyle \lim_{u \to 0}\frac{\ln\left(1 + u\right)}{u} = 1$ 得无限带宽香农极限：
 
 $$
 C_\infty = \lim_{B \to +\infty} B\log_2\left(1 + \frac{P}{N_0 B}\right) = \frac{P}{N_0 \ln 2} \approx 1.4427\,\frac{P}{N_0}\quad\text{（bit/s）}.
@@ -157,7 +157,7 @@ $$ {numbered=false}
 
 ### 并行高斯信道与注水功率分配
 
-在实际多载波通信（如 OFDM）或带色噪声高斯信道中，系统可分解为 $k$ 个相互独立的并行实值高斯子信道：$Y_j = X_j + N_j$（$j = 1, \dots, k$），其中 $N_j \sim \mathcal{N}\left(0, \sigma_j^2\right)$ 相互独立，且所有子信道共享总功率预算 $\sum_{j=1}^k \mathbb{E}\left[X_j^2\right] = \sum_{j=1}^k P_j \leq P$（$P_j \geq 0$）。此时容量求解化为如下凸优化问题：
+在实际多载波通信（如 OFDM）或带色噪声高斯信道中，系统可分解为 $k$ 个相互独立的并行实值高斯子信道：$Y_j = X_j + N_j$（$j = 1, \dots, k$），其中 $N_j \sim \mathcal{N}\left(0, \sigma_j^2\right)$ 相互独立，且所有子信道共享总功率预算 $\displaystyle \sum_{j=1}^k \mathbb{E}\left[X_j^2\right] = \sum_{j=1}^k P_j \leq P$（$P_j \geq 0$）。此时容量求解化为如下凸优化问题：
 
 $$
 C = \max_{\substack{P_j \geq 0 \\ \sum_{j=1}^k P_j \leq P}} \frac{1}{2}\sum_{j=1}^k \log_2\left(1 + \frac{P_j}{\sigma_j^2}\right).
@@ -170,7 +170,7 @@ $$
 P_j^* = \left(\nu - \sigma_j^2\right)^+ \coloneqq \max\left\{0,\; \nu - \sigma_j^2\right\}, \qquad j = 1, \dots, k,
 $$ {#eq-it-waterfilling}
 
-  其中唯一水位常数 $\nu > 0$ 由总功率平衡方程 $\sum_{j=1}^k \left(\nu - \sigma_j^2\right)^+ = P$ 确定。
+  其中唯一水位常数 $\nu > 0$ 由总功率平衡方程 $\displaystyle \sum_{j=1}^k \left(\nu - \sigma_j^2\right)^+ = P$ 确定。
 :::
 
 ::: proof
@@ -191,7 +191,7 @@ $$ {numbered=false}
 
 对于图像、音频、视频或连续实值信源，无损恢复既不必要也在数学上代价高昂（甚至需无穷比特率）。率失真理论（Rate–Distortion Theory）研究的核心问题是：在允许重建数据 $\hat{X}$ 与原始信源 $X$ 之间的平均失真不超过给定阈值 $D$ 的前提下，描述信源所需的最低渐近信息速率是多少？
 
-设信源字母表为 $\mathcal{X}$，重建字母表为 $\hat{\mathcal{X}}$，单字母非负失真函数记为 $d \colon \mathcal{X} \times \hat{\mathcal{X}} \to \left[0, +\infty\right)$，序列失真取逐符号平均 $d\left(x^n, \hat{x}^n\right) = \frac{1}{n}\sum_{i=1}^n d\left(x_i, \hat{x}_i\right)$。常见失真度量汇总于@ref(tab-it-distortion-measures)。
+设信源字母表为 $\mathcal{X}$，重建字母表为 $\hat{\mathcal{X}}$，单字母非负失真函数记为 $d \colon \mathcal{X} \times \hat{\mathcal{X}} \to \left[0, +\infty\right)$，序列失真取逐符号平均 $\displaystyle d\left(x^n, \hat{x}^n\right) = \frac{1}{n}\sum_{i=1}^n d\left(x_i, \hat{x}_i\right)$。常见失真度量汇总于@ref(tab-it-distortion-measures)。
 
 ::: table {#tab-it-distortion-measures caption="率失真理论中的常见失真度量"}
 | **失真度量名称** | **数学表达式 $d\left(x, \hat{x}\right)$** | **典型应用场景** |
@@ -216,19 +216,19 @@ $$ {#eq-it-rd-func}
 ### 二元与高斯信源的率失真函数
 
 ::: theorem {#thm-it-rd-binary-gauss title="公平二元信源与高斯信源的率失真函数"}
-**(1)** 设 $X \sim \operatorname{Bernoulli}\left(0.5\right)$，失真为汉明失真 $d\left(x, \hat{x}\right) = \mathbf{1}_{\left\{x \neq \hat{x}\right\}}$，则
+1. 设 $X \sim \operatorname{Bernoulli}\left(0.5\right)$，失真为汉明失真 $d\left(x, \hat{x}\right) = \mathbf{1}_{\left\{x \neq \hat{x}\right\}}$，则
 
 $$
 R\left(D\right) = \begin{cases} 1 - h_2\left(D\right), & 0 \leq D \leq 0.5, \\ 0, & D \geq 0.5. \end{cases}
 $$ {#eq-it-rd-binary}
 
-**(2)** 设高斯信源 $X \sim \mathcal{N}\left(0, \sigma^2\right)$，失真为均方误差 $d\left(x, \hat{x}\right) = \left(x - \hat{x}\right)^2$，则
+2. 设高斯信源 $X \sim \mathcal{N}\left(0, \sigma^2\right)$，失真为均方误差 $d\left(x, \hat{x}\right) = \left(x - \hat{x}\right)^2$，则
 
 $$
 R\left(D\right) = \begin{cases} \frac{1}{2}\log_2\frac{\sigma^2}{D}, & 0 < D < \sigma^2, \\ 0, & D \geq \sigma^2. \end{cases}
 $$ {#eq-it-rd-gauss}
 
-    等价地，给定速率 $R \geq 0$ 时的最小可达均方失真为失真率函数 $D\left(R\right) = \sigma^2 2^{-2 R}$。
+等价地，给定速率 $R \geq 0$ 时的最小可达均方失真为失真率函数 $D\left(R\right) = \sigma^2 2^{-2 R}$。
 :::
 
 ::: proof
@@ -261,12 +261,12 @@ $$ {#eq-it-rd-ba}
 
 在@ref(eq-it-rd-ba)两式间交替迭代即构成率失真 Blahut–Arimoto 算法，扫描参数 $\beta \in \left(0, +\infty\right)$ 即可描出完整的率失真曲线。
 
-进一步考虑由 $k$ 个独立高斯分量构成的并行信源 $X_i \sim \mathcal{N}\left(0, \lambda_i\right)$（$i = 1, \dots, k$），在总均方误差约束 $\sum_{i=1}^k D_i \leq D$ 下最小化总速率 $\sum_{i=1}^k \max\left\{0, \frac{1}{2}\log_2\left(\lambda_i / D_i\right)\right\}$。类似@ref(thm-it-waterfilling) 应用 KKT 条件，得到著名的反向注水定理（Reverse Water-Filling）：最优失真分配与总速率由统一失真阈值 $\theta > 0$ 决定：
+进一步考虑由 $k$ 个独立高斯分量构成的并行信源 $X_i \sim \mathcal{N}\left(0, \lambda_i\right)$（$i = 1, \dots, k$），在总均方误差约束 $\displaystyle \sum_{i=1}^k D_i \leq D$ 下最小化总速率 $\displaystyle \sum_{i=1}^k \max\left\{0, \frac{1}{2}\log_2\left(\lambda_i / D_i\right)\right\}$。类似@ref(thm-it-waterfilling) 应用 KKT 条件，得到著名的反向注水定理（Reverse Water-Filling）：最优失真分配与总速率由统一失真阈值 $\theta > 0$ 决定：
 
 $$
 D_i^* = \min\left\{\lambda_i,\; \theta\right\}, \qquad R\left(D\right) = \frac{1}{2}\sum_{i=1}^k \max\left\{0,\; \log_2\frac{\lambda_i}{\theta}\right\},
 $$ {#eq-it-reverse-waterfilling}
 
-其中 $\theta$ 由 $\sum_{i=1}^k \min\left\{\lambda_i, \theta\right\} = D$ 唯一确定。对于协方差矩阵为 $\boldsymbol{\Sigma}$ 的一般相关多元高斯向量，先通过正交特征分解（主成分分析 PCA）解耦为方差等于特征值 $\lambda_1 \geq \cdots \geq \lambda_k$ 的独立主成分，再施加反向注水分配：方差大于 $\theta$ 的高能量主成分均被压缩至统一残差方差 $\theta$，而方差小于 $\theta$ 的微弱主成分则完全丢弃（分配 $0$ 比特速率）。这为变换编码（如 JPEG 的 DCT 变换）与主成分降维提供了严格的信息论基础。@ref(fig-it-waterfilling-rd)直观展示了并行高斯信道容量最大化中的正向注水功率分配与高斯信源率失真函数曲线。
+其中 $\theta$ 由 $\displaystyle \sum_{i=1}^k \min\left\{\lambda_i, \theta\right\} = D$ 唯一确定。对于协方差矩阵为 $\boldsymbol{\Sigma}$ 的一般相关多元高斯向量，先通过正交特征分解（主成分分析 PCA）解耦为方差等于特征值 $\lambda_1 \geq \cdots \geq \lambda_k$ 的独立主成分，再施加反向注水分配：方差大于 $\theta$ 的高能量主成分均被压缩至统一残差方差 $\theta$，而方差小于 $\theta$ 的微弱主成分则完全丢弃（分配 $0$ 比特速率）。这为变换编码（如 JPEG 的 DCT 变换）与主成分降维提供了严格的信息论基础。@ref(fig-it-waterfilling-rd)直观展示了并行高斯信道容量最大化中的正向注水功率分配与高斯信源率失真函数曲线。
 
 ![并行高斯信道的注水功率分配方案与高斯信源率失真函数 R(D)](../assets/figures/it_waterfilling_rd.png) {#fig-it-waterfilling-rd caption="并行高斯信道的注水功率分配方案与高斯信源率失真函数 R(D)"}

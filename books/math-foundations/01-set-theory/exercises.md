@@ -160,7 +160,7 @@ $\mathcal{P}\left(\emptyset\right) = \left\{\emptyset\right\}$（基数 $1$）�
 :::
 
 ::: solution {fold="closed"}
-乘法原理：每元素有选与不选 $2$ 种可能，共 $2^n$。二项式定理：$\sum_{k=0}^n \binom{n}{k} = \left(1 + 1\right)^n = 2^n$。归纳法：$n = 0$ 时 $\left\lvert \mathcal{P}\left(\emptyset\right) \right\rvert = 1 = 2^0$；加入一个新元素后每个旧子集分化为含与不含新元素的两个子集，总数变为 $2^n \cdot 2 = 2^{n+1}$。
+乘法原理：每元素有选与不选 $2$ 种可能，共 $2^n$。二项式定理：$\displaystyle \sum_{k=0}^n \binom{n}{k} = \left(1 + 1\right)^n = 2^n$。归纳法：$n = 0$ 时 $\left\lvert \mathcal{P}\left(\emptyset\right) \right\rvert = 1 = 2^0$；加入一个新元素后每个旧子集分化为含与不含新元素的两个子集，总数变为 $2^n \cdot 2 = 2^{n+1}$。
 :::
 
 ### 集合运算与容斥原理
@@ -248,11 +248,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sets-15 title="德摩根定律"}
-证明 $\left(A \cup B\right)^c = A^c \cap B^c$，并推广至任意指标集合族 $\left(\bigcup_{i \in I} A_i\right)^c = \bigcap_{i \in I} A_i^c$。
+证明 $\left(A \cup B\right)^c = A^c \cap B^c$，并推广至任意指标集合族 $\displaystyle \left(\bigcup_{i \in I} A_i\right)^c = \bigcap_{i \in I} A_i^c$。
 :::
 
 ::: solution {fold="closed"}
-$x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \exists i \in I, x \in A_i \Leftrightarrow \forall i \in I, x \notin A_i \Leftrightarrow x \in \bigcap_{i \in I} A_i^c$；二集合情形为其特例。
+$\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \exists i \in I, x \in A_i \Leftrightarrow \forall i \in I, x \notin A_i \Leftrightarrow x \in \bigcap_{i \in I} A_i^c$；二集合情形为其特例。
 :::
 
 ::: exercise {#ex-sets-16 title="集合表达式化简"}
@@ -432,7 +432,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$n = 1$ 显然成立。假设 $n = k$ 成立，则 $\left(\bigcup_{i=1}^{k+1} A_i\right)^c = \left(\bigcup_{i=1}^k A_i\right)^c \cap A_{k+1}^c = \left(\bigcap_{i=1}^k A_i^c\right) \cap A_{k+1}^c = \bigcap_{i=1}^{k+1} A_i^c$，归纳完成。
+$n = 1$ 显然成立。假设 $n = k$ 成立，则 $\displaystyle \left(\bigcup_{i=1}^{k+1} A_i\right)^c = \left(\bigcup_{i=1}^k A_i\right)^c \cap A_{k+1}^c = \left(\bigcap_{i=1}^k A_i^c\right) \cap A_{k+1}^c = \bigcap_{i=1}^{k+1} A_i^c$，归纳完成。
 :::
 
 ::: exercise {#ex-sets-30 title="反证法"}
@@ -621,7 +621,7 @@ $A$: $\inf = 0, \sup = 1$，无最值；$B$: $\inf = 0, \sup = 1$，无最小，
 :::
 
 ::: solution {fold="closed"}
-$\sup \mathcal{A} = \bigcup_{A \in \mathcal{A}} A$，$\inf \mathcal{A} = \bigcap_{A \in \mathcal{A}} A$。当 $\mathcal{A} = \emptyset$ 时，$\sup \emptyset = \emptyset$，$\inf \emptyset = X$。故为完备格。
+$\displaystyle \sup \mathcal{A} = \bigcup_{A \in \mathcal{A}} A$，$\displaystyle \inf \mathcal{A} = \bigcap_{A \in \mathcal{A}} A$。当 $\mathcal{A} = \emptyset$ 时，$\sup \emptyset = \emptyset$，$\inf \emptyset = X$。故为完备格。
 :::
 
 ::: exercise {#ex-sets-48 title="整除格"}
@@ -641,11 +641,11 @@ $\sup \mathcal{A} = \bigcup_{A \in \mathcal{A}} A$，$\inf \mathcal{A} = \bigcap
 :::
 
 ::: exercise {#ex-sets-50 title="不动点定理"}
-设 $f \colon \mathcal{P}\left(X\right) \to \mathcal{P}\left(X\right)$ 是单调映射（$A \subseteq B \Rightarrow f\left(A\right) \subseteq f\left(B\right)$）。证明至少存在一个 $A \subseteq X$ 使 $f\left(A\right) = A$（提示：考察 $L = \bigcap \left\{A \subseteq X \mid f\left(A\right) \subseteq A\right\}$，即克纳斯特－塔斯基不动点定理的特例）。
+设 $f \colon \mathcal{P}\left(X\right) \to \mathcal{P}\left(X\right)$ 是单调映射（$A \subseteq B \Rightarrow f\left(A\right) \subseteq f\left(B\right)$）。证明至少存在一个 $A \subseteq X$ 使 $f\left(A\right) = A$（提示：考察 $\displaystyle L = \bigcap \left\{A \subseteq X \mid f\left(A\right) \subseteq A\right\}$，即克纳斯特－塔斯基不动点定理的特例）。
 :::
 
 ::: solution {fold="closed"}
-令 $\mathcal{S} = \left\{A \subseteq X \mid f\left(A\right) \subseteq A\right\}$，因 $X \in \mathcal{S}$ 故非空。设 $L = \bigcap \mathcal{S}$。对每个 $A \in \mathcal{S}$，由单调性 $f\left(L\right) \subseteq f\left(A\right) \subseteq A$，故 $f\left(L\right) \subseteq L$。再由单调性 $f\left(f\left(L\right)\right) \subseteq f\left(L\right)$，得 $f\left(L\right) \in \mathcal{S}$，故 $L \subseteq f\left(L\right)$，从而 $f\left(L\right) = L$（实际上是最小不动点）。
+令 $\mathcal{S} = \left\{A \subseteq X \mid f\left(A\right) \subseteq A\right\}$，因 $X \in \mathcal{S}$ 故非空。设 $\displaystyle L = \bigcap \mathcal{S}$。对每个 $A \in \mathcal{S}$，由单调性 $f\left(L\right) \subseteq f\left(A\right) \subseteq A$，故 $f\left(L\right) \subseteq L$。再由单调性 $f\left(f\left(L\right)\right) \subseteq f\left(L\right)$，得 $f\left(L\right) \in \mathcal{S}$，故 $L \subseteq f\left(L\right)$，从而 $f\left(L\right) = L$（实际上是最小不动点）。
 :::
 
 ### 函数、映射与函数空间
@@ -785,7 +785,7 @@ $A_n$: 并 $\RR$、交 $\left[-1, 1\right]$；$B_n$: 并 $\left(0, 1\right)$、�
 :::
 
 ::: exercise {#ex-sets-62 title="不可数指标集"}
-设 $A_t = \left[0, t\right]$（$t \in \left(0, 1\right)$），求 $\bigcup_{t \in \left(0, 1\right)} A_t$ 与 $\bigcap_{t \in \left(0, 1\right)} A_t$；若指标改为 $t \in \left[0, 1\right]$，答案如何变化？
+设 $A_t = \left[0, t\right]$（$t \in \left(0, 1\right)$），求 $\displaystyle \bigcup_{t \in \left(0, 1\right)} A_t$ 与 $\displaystyle \bigcap_{t \in \left(0, 1\right)} A_t$；若指标改为 $t \in \left[0, 1\right]$，答案如何变化？
 :::
 
 ::: solution {fold="closed"}
@@ -817,51 +817,51 @@ $A_n$ 递增，极限 $\left[0, 1\right)$；$B_n$ 递减，极限 $\left(0, 1\ri
 :::
 
 ::: exercise {#ex-sets-65 title="集合上极限与下极限"}
-设 $A_n = \left\{1, 2, 3\right\}$（$n$ 奇）与 $A_n = \left\{2, 3, 4\right\}$（$n$ 偶），求 $\limsup_{n \to \infty} A_n$ 与 $\liminf_{n \to \infty} A_n$，并判断是否存在逐点极限。
+设 $A_n = \left\{1, 2, 3\right\}$（$n$ 奇）与 $A_n = \left\{2, 3, 4\right\}$（$n$ 偶），求 $\displaystyle \limsup_{n \to \infty} A_n$ 与 $\displaystyle \liminf_{n \to \infty} A_n$，并判断是否存在逐点极限。
 :::
 
 ::: solution {fold="closed"}
-$\limsup A_n = \left\{1, 2, 3, 4\right\}$，$\liminf A_n = \left\{2, 3\right\}$，二者不等，无逐点极限。
+$\displaystyle \limsup A_n = \left\{1, 2, 3, 4\right\}$，$\displaystyle \liminf A_n = \left\{2, 3\right\}$，二者不等，无逐点极限。
 :::
 
 ::: exercise {#ex-sets-66 title="区间集合极限"}
-设 $A_n = \left[-1, 1/n\right]$（$n$ 奇）与 $A_n = \left[-1/n, 1\right]$（$n$ 偶），求 $\limsup A_n$ 与 $\liminf A_n$。
+设 $A_n = \left[-1, 1/n\right]$（$n$ 奇）与 $A_n = \left[-1/n, 1\right]$（$n$ 偶），求 $\displaystyle \limsup A_n$ 与 $\displaystyle \liminf A_n$。
 :::
 
 ::: solution {fold="closed"}
-$\limsup A_n = \left[-1, 1\right]$，$\liminf A_n = \left\{0\right\}$（负数在奇数项反复出现，正数在偶数项反复出现，仅 $0$ 恒在所有项中）。
+$\displaystyle \limsup A_n = \left[-1, 1\right]$，$\displaystyle \liminf A_n = \left\{0\right\}$（负数在奇数项反复出现，正数在偶数项反复出现，仅 $0$ 恒在所有项中）。
 :::
 
 ::: exercise {#ex-sets-67 title="倍数集合的极限"}
-设 $A_n = \left\{k n \mid k \in \NN^+\right\}$ 为 $n$ 的全体正倍数集，求 $\limsup_{n \to \infty} A_n$ 与 $\liminf_{n \to \infty} A_n$（提示：每个正整数只有有限个正因数）。
+设 $A_n = \left\{k n \mid k \in \NN^+\right\}$ 为 $n$ 的全体正倍数集，求 $\displaystyle \limsup_{n \to \infty} A_n$ 与 $\displaystyle \liminf_{n \to \infty} A_n$（提示：每个正整数只有有限个正因数）。
 :::
 
 ::: solution {fold="closed"}
-正整数 $m$ 仅当 $n \mid m$ 时属 $A_n$，因数有限，故 $\limsup A_n = \liminf A_n = \emptyset$。
+正整数 $m$ 仅当 $n \mid m$ 时属 $A_n$，因数有限，故 $\displaystyle \limsup A_n = \liminf A_n = \emptyset$。
 :::
 
 ::: exercise {#ex-sets-68 title="集合极限与补集"}
-证明 $\left(\limsup A_n\right)^c = \liminf A_n^c$、$\left(\liminf A_n\right)^c = \limsup A_n^c$，并证明 $\liminf A_n \subseteq \limsup A_n$。
+证明 $\displaystyle \left(\limsup A_n\right)^c = \liminf A_n^c$、$\displaystyle \left(\liminf A_n\right)^c = \limsup A_n^c$，并证明 $\displaystyle \liminf A_n \subseteq \limsup A_n$。
 :::
 
 ::: solution {fold="closed"}
-由德摩根定律 $\left(\limsup A_n\right)^c = \left(\bigcap_n \bigcup_{k \geq n} A_k\right)^c = \bigcup_n \bigcap_{k \geq n} A_k^c = \liminf A_n^c$，另一式同理。从某项起恒属于必属于无穷多项，故 $\liminf A_n \subseteq \limsup A_n$。
+由德摩根定律 $\displaystyle \left(\limsup A_n\right)^c = \left(\bigcap_n \bigcup_{k \geq n} A_k\right)^c = \bigcup_n \bigcap_{k \geq n} A_k^c = \liminf A_n^c$，另一式同理。从某项起恒属于必属于无穷多项，故 $\displaystyle \liminf A_n \subseteq \limsup A_n$。
 :::
 
 ::: exercise {#ex-sets-69 title="集合极限与示性函数"}
-证明 $\mathbf{1}_{\limsup A_n}\left(x\right) = \limsup_{n \to \infty} \mathbf{1}_{A_n}\left(x\right)$ 与 $\mathbf{1}_{\liminf A_n}\left(x\right) = \liminf_{n \to \infty} \mathbf{1}_{A_n}\left(x\right)$，从而证明 $A_n$ 存在逐点极限 $A$ 当且仅当对全集中所有 $x$ 有 $\mathbf{1}_{A_n}\left(x\right) \to \mathbf{1}_{A}\left(x\right)$。
+证明 $\displaystyle \mathbf{1}_{\limsup A_n}\left(x\right) = \limsup_{n \to \infty} \mathbf{1}_{A_n}\left(x\right)$ 与 $\displaystyle \mathbf{1}_{\liminf A_n}\left(x\right) = \liminf_{n \to \infty} \mathbf{1}_{A_n}\left(x\right)$，从而证明 $A_n$ 存在逐点极限 $A$ 当且仅当对全集中所有 $x$ 有 $\mathbf{1}_{A_n}\left(x\right) \to \mathbf{1}_{A}\left(x\right)$。
 :::
 
 ::: solution {fold="closed"}
-对固定 $x$，序列 $\mathbf{1}_{A_n}\left(x\right) \in \left\{0, 1\right\}$：上极限为 $1$ 当且仅当 $1$ 出现无穷多次，下极限为 $1$ 当且仅当从某项起恒为 $1$，恰对应 $\limsup A_n$ 与 $\liminf A_n$，从而推出逐点极限等价性。
+对固定 $x$，序列 $\mathbf{1}_{A_n}\left(x\right) \in \left\{0, 1\right\}$：上极限为 $1$ 当且仅当 $1$ 出现无穷多次，下极限为 $1$ 当且仅当从某项起恒为 $1$，恰对应 $\displaystyle \limsup A_n$ 与 $\displaystyle \liminf A_n$，从而推出逐点极限等价性。
 :::
 
 ::: exercise {#ex-sets-70 title="覆盖与有限交性质"}
-证明集合族 $A_n = \left[n, +\infty\right)$ 具有有限交性质但 $\bigcap_{n=1}^\infty A_n = \emptyset$；再证明开覆盖 $\mathcal{U} = \left\{\left(1/n, 1\right) \mid n \geq 2\right\}$ 覆盖 $\left(0, 1\right)$ 但无有限子覆盖。
+证明集合族 $A_n = \left[n, +\infty\right)$ 具有有限交性质但 $\displaystyle \bigcap_{n=1}^\infty A_n = \emptyset$；再证明开覆盖 $\mathcal{U} = \left\{\left(1/n, 1\right) \mid n \geq 2\right\}$ 覆盖 $\left(0, 1\right)$ 但无有限子覆盖。
 :::
 
 ::: solution {fold="closed"}
-任意有限交 $\bigcap_{i=1}^k \left[n_i, +\infty\right) = \left[\max_i n_i, +\infty\right) \neq \emptyset$，但全体交为空；开覆盖中任意有限子族之并形如 $\left(1/N, 1\right)$，无法覆盖 $\left(0, 1/N\right]$。
+任意有限交 $\displaystyle \bigcap_{i=1}^k \left[n_i, +\infty\right) = \left[\max_i n_i, +\infty\right) \neq \emptyset$，但全体交为空；开覆盖中任意有限子族之并形如 $\left(1/N, 1\right)$，无法覆盖 $\left(0, 1/N\right]$。
 :::
 
 ### 集合代数、σ-代数、滤子与理想
@@ -899,7 +899,7 @@ $\sigma\left(\left\{A\right\}\right) = \left\{\emptyset, A, A^c, \Omega\right\}$
 :::
 
 ::: solution {fold="closed"}
-有限/余有限族对补与有限并封闭，故为集合代数；但 $\bigcup_{n=0}^\infty \left\{2n\right\}$ 既非有限又非余有限，故非 $\sigma$-代数；因含所有单点集且任意 $\NN$ 子集皆为至多可数个单点之并，故 $\sigma\left(\mathcal{A}\right) = \mathcal{P}\left(\NN\right)$。
+有限/余有限族对补与有限并封闭，故为集合代数；但 $\displaystyle \bigcup_{n=0}^\infty \left\{2n\right\}$ 既非有限又非余有限，故非 $\sigma$-代数；因含所有单点集且任意 $\NN$ 子集皆为至多可数个单点之并，故 $\sigma\left(\mathcal{A}\right) = \mathcal{P}\left(\NN\right)$。
 :::
 
 ::: exercise {#ex-sets-75 title="可数－余可数 $\\sigma$-代数"}
@@ -907,7 +907,7 @@ $\sigma\left(\left\{A\right\}\right) = \left\{\emptyset, A, A^c, \Omega\right\}$
 :::
 
 ::: solution {fold="closed"}
-$X \in \mathcal{F}$ 且补集封闭显然；对可数族 $\left\{A_n\right\}$，若全至多可数则其并至多可数，若某 $A_k$ 余可数则 $\left(\bigcup_n A_n\right)^c \subseteq A_k^c$ 亦至多可数，故为 $\sigma$-代数。当 $X = \RR$ 时，$\left[0, 1\right] \notin \mathcal{F}$。
+$X \in \mathcal{F}$ 且补集封闭显然；对可数族 $\left\{A_n\right\}$，若全至多可数则其并至多可数，若某 $A_k$ 余可数则 $\displaystyle \left(\bigcup_n A_n\right)^c \subseteq A_k^c$ 亦至多可数，故为 $\sigma$-代数。当 $X = \RR$ 时，$\left[0, 1\right] \notin \mathcal{F}$。
 :::
 
 ::: exercise {#ex-sets-76 title="$\\sigma$-代数的交与并"}
@@ -947,7 +947,7 @@ $\left(-\infty, a\right] \cap \left(-\infty, b\right] = \left(-\infty, \min\left
 :::
 
 ::: solution {fold="closed"}
-有限子集族对子集与有限并封闭，但 $\bigcup_{n=0}^\infty \left\{n\right\} = \NN$ 非有限，故非 $\sigma$-理想；对偶族即余有限滤子。通过 $A \mapsto \mathbf{1}_{A}$ 将 $\left(\mathcal{P}\left(X\right), \triangle, \cap\right)$ 同构于 $\FF_2^X$ 上的逐点加法与乘法，且 $A \cap A = A$，故构成布尔环。
+有限子集族对子集与有限并封闭，但 $\displaystyle \bigcup_{n=0}^\infty \left\{n\right\} = \NN$ 非有限，故非 $\sigma$-理想；对偶族即余有限滤子。通过 $A \mapsto \mathbf{1}_{A}$ 将 $\left(\mathcal{P}\left(X\right), \triangle, \cap\right)$ 同构于 $\FF_2^X$ 上的逐点加法与乘法，且 $A \cap A = A$，故构成布尔环。
 :::
 
 ### 无穷集合与可数性
@@ -995,7 +995,7 @@ $\left(m, n\right) \mapsto m / n$ 是 $\NN^+ \times \NN^+ \to \QQ^+$ 的满射�
 :::
 
 ::: exercise {#ex-sets-85 title="可数集合的并"}
-证明可数多个至多可数集合的并仍至多可数（$\left\lvert A_n \right\rvert \leq \aleph_0 \Rightarrow \left\lvert \bigcup_{n=1}^\infty A_n \right\rvert \leq \aleph_0$），并说明证明中涉及的选择原则。
+证明可数多个至多可数集合的并仍至多可数（$\displaystyle \left\lvert A_n \right\rvert \leq \aleph_0 \Rightarrow \left\lvert \bigcup_{n=1}^\infty A_n \right\rvert \leq \aleph_0$），并说明证明中涉及的选择原则。
 :::
 
 ::: solution {fold="closed"}
@@ -1003,7 +1003,7 @@ $\left(m, n\right) \mapsto m / n$ 是 $\NN^+ \times \NN^+ \to \QQ^+$ 的满射�
 :::
 
 ::: exercise {#ex-sets-86 title="有限字符串与无限序列"}
-设 $S = \bigcup_{n=0}^\infty \left\{0, 1\right\}^n$ 与 $T = \left\{0, 1\right\}^\NN$。证明 $S$ 可数、$T$ 不可数，并解释二者为何并不矛盾。
+设 $\displaystyle S = \bigcup_{n=0}^\infty \left\{0, 1\right\}^n$ 与 $T = \left\{0, 1\right\}^\NN$。证明 $S$ 可数、$T$ 不可数，并解释二者为何并不矛盾。
 :::
 
 ::: solution {fold="closed"}
@@ -1046,7 +1046,7 @@ $a \mapsto \left\{a\right\}$ 为单射。假设存在满射 $f \colon A \to \mat
 :::
 
 ::: exercise {#ex-sets-90 title="康托尔－施罗德－伯恩斯坦定理"}
-设存在单射 $f \colon A \to B$ 与 $g \colon B \to A$，证明存在双射 $h \colon A \to B$（提示：令 $A_0 = A \setminus g\left(B\right)$，$A_{n+1} = g\left(f\left(A_n\right)\right)$，$A_* = \bigcup_{n=0}^\infty A_n$，分段构造 $h\left(x\right) = f\left(x\right)$ 当 $x \in A_*$，否则 $h\left(x\right) = g^{-1}\left(x\right)$）。
+设存在单射 $f \colon A \to B$ 与 $g \colon B \to A$，证明存在双射 $h \colon A \to B$（提示：令 $A_0 = A \setminus g\left(B\right)$，$A_{n+1} = g\left(f\left(A_n\right)\right)$，$\displaystyle A_* = \bigcup_{n=0}^\infty A_n$，分段构造 $h\left(x\right) = f\left(x\right)$ 当 $x \in A_*$，否则 $h\left(x\right) = g^{-1}\left(x\right)$）。
 :::
 
 ::: solution {fold="closed"}
@@ -1084,7 +1084,7 @@ $\aleph_0 + 100 = \aleph_0 + \aleph_0 = \aleph_0 \cdot \aleph_0 = \aleph_0^2 = \
 :::
 
 ::: solution {fold="closed"}
-示性函数得 $\left\lvert \mathcal{P}\left(\NN\right) \right\rvert = \left\lvert \left\{0, 1\right\}^\NN \right\rvert$。映射 $f\left(\left(a_n\right)_{n \geq 0}\right) = \sum_{n=0}^\infty \left(2 a_n\right) / 3^{n+1}$ 是 $\left\{0, 1\right\}^\NN \to \RR$ 的单射；反方向 $x \mapsto \left\{q \in \QQ \mid q < x\right\}$ 是 $\RR \to \mathcal{P}\left(\QQ\right) \cong \mathcal{P}\left(\NN\right)$ 的单射。由 CSB 定理三者等势。
+示性函数得 $\left\lvert \mathcal{P}\left(\NN\right) \right\rvert = \left\lvert \left\{0, 1\right\}^\NN \right\rvert$。映射 $\displaystyle f\left(\left(a_n\right)_{n \geq 0}\right) = \sum_{n=0}^\infty \left(2 a_n\right) / 3^{n+1}$ 是 $\left\{0, 1\right\}^\NN \to \RR$ 的单射；反方向 $x \mapsto \left\{q \in \QQ \mid q < x\right\}$ 是 $\RR \to \mathcal{P}\left(\QQ\right) \cong \mathcal{P}\left(\NN\right)$ 的单射。由 CSB 定理三者等势。
 :::
 
 ::: exercise {#ex-sets-94 title="实数空间的基数"}
@@ -1282,11 +1282,11 @@ $\operatorname{cf}\left(0\right) = 0$，$\operatorname{cf}\left(5\right) = 1$，
 :::
 
 ::: exercise {#ex-sets-112 title="公理与集合构造"}
-说明以下构造分别主要由哪些 ZF 公理保证：$\left\{a, b\right\}$、$\bigcup A$、$\mathcal{P}\left(A\right)$、$\left\{x \in A \mid x \notin x\right\}$、$\left\{F\left(x\right) \mid x \in A\right\}$ 以及 $\NN$。
+说明以下构造分别主要由哪些 ZF 公理保证：$\left\{a, b\right\}$、$\displaystyle \bigcup A$、$\mathcal{P}\left(A\right)$、$\left\{x \in A \mid x \notin x\right\}$、$\left\{F\left(x\right) \mid x \in A\right\}$ 以及 $\NN$。
 :::
 
 ::: solution {fold="closed"}
-$\left\{a, b\right\}$：配对公理；$\bigcup A$：并集公理；$\mathcal{P}\left(A\right)$：幂集公理；$\left\{x \in A \mid x \notin x\right\}$：分离公理模式；$\left\{F\left(x\right) \mid x \in A\right\}$：替换公理模式；$\NN$：无穷公理（结合分离等公理）。
+$\left\{a, b\right\}$：配对公理；$\displaystyle \bigcup A$：并集公理；$\mathcal{P}\left(A\right)$：幂集公理；$\left\{x \in A \mid x \notin x\right\}$：分离公理模式；$\left\{F\left(x\right) \mid x \in A\right\}$：替换公理模式；$\NN$：无穷公理（结合分离等公理）。
 :::
 
 ::: exercise {#ex-sets-113 title="外延公理与空集"}
@@ -1306,7 +1306,7 @@ $\left\{a, b\right\}$：配对公理；$\bigcup A$：并集公理；$\mathcal{P}
 :::
 
 ::: solution {fold="closed"}
-恒有 $\bigcap \left(a, b\right) = \left\{a\right\}$（即使 $a = b$ 亦成立）且 $\bigcup \left(a, b\right) = \left\{a, b\right\}$。若 $\left(a, b\right) = \left(c, d\right)$，取交得 $\left\{a\right\} = \left\{c\right\} \Rightarrow a = c$，取并得 $\left\{a, b\right\} = \left\{a, d\right\}$：若 $b = a$ 则右边亦为单元素集故 $d = a = b$；若 $b \neq a$ 则必 $b = d$。反方向显然。
+恒有 $\displaystyle \bigcap \left(a, b\right) = \left\{a\right\}$（即使 $a = b$ 亦成立）且 $\displaystyle \bigcup \left(a, b\right) = \left\{a, b\right\}$。若 $\left(a, b\right) = \left(c, d\right)$，取交得 $\left\{a\right\} = \left\{c\right\} \Rightarrow a = c$，取并得 $\left\{a, b\right\} = \left\{a, d\right\}$：若 $b = a$ 则右边亦为单元素集故 $d = a = b$；若 $b \neq a$ 则必 $b = d$。反方向显然。
 :::
 
 ::: exercise {#ex-sets-115 title="不存在包含所有集合的集合"}
@@ -1339,7 +1339,7 @@ AC $\Rightarrow$ 满射有右逆见第 58 题。反之设 $\left\{A_i\right\}_{i
 :::
 
 ::: solution {fold="closed"}
-令 $\mathcal{L} = \left\{S \subseteq V \mid S \text{线性无关}\right\}$ 按包含成偏序。任意链 $\mathcal{C} \subseteq \mathcal{L}$ 之并 $S_* = \bigcup \mathcal{C}$ 仍线性无关（任意有限向量皆落于链中某一成员），故有上界。由佐恩引理存在极大元 $B$；若 $\Span\left(B\right) \neq V$，取 $v \notin \Span\left(B\right)$ 得更大线性无关集 $B \cup \left\{v\right\}$，矛盾，故 $B$ 为基。
+令 $\mathcal{L} = \left\{S \subseteq V \mid S \text{线性无关}\right\}$ 按包含成偏序。任意链 $\mathcal{C} \subseteq \mathcal{L}$ 之并 $\displaystyle S_* = \bigcup \mathcal{C}$ 仍线性无关（任意有限向量皆落于链中某一成员），故有上界。由佐恩引理存在极大元 $B$；若 $\Span\left(B\right) \neq V$，取 $v \notin \Span\left(B\right)$ 得更大线性无关集 $B \cup \left\{v\right\}$，矛盾，故 $B$ 为基。
 :::
 
 ::: exercise {#ex-sets-119 title="累积层级"}
@@ -1408,7 +1408,7 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 1. $\left(\PP, \leq\right)$ 是偏序集；
 2. $\PP$ 可数；
 3. 对每个 $n \in \NN$，$D_n = \left\{p \in \PP \mid n \in \operatorname{dom}\left(p\right)\right\}$ 是稠密集；
-4. 若泛型滤子 $G$ 与所有 $D_n$ 相交，则 $\bigcup G \colon \NN \to \left\{0, 1\right\}$ 是完整的无限二进制序列；
+4. 若泛型滤子 $G$ 与所有 $D_n$ 相交，则 $\displaystyle \bigcup G \colon \NN \to \left\{0, 1\right\}$ 是完整的无限二进制序列；
 5. 对原模型中任意二进制序列 $r$，构造稠密集使泛型序列必不同于 $r$。
 :::
 
@@ -1417,7 +1417,7 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 2. 有限子集可数且每定义域仅有限个二元函数，故 $\PP$ 可数；
 3. 若 $n \notin \operatorname{dom}\left(p\right)$，令 $q = p \cup \left\{\left(n, 0\right)\right\} \leq p$ 则 $q \in D_n$，故 $D_n$ 稠密；
 4. 滤子相容性保证单值性，与所有 $D_n$ 相交保证定义域为整个 $\NN$；
-5. 令 $D_r = \left\{p \in \PP \mid \exists n \in \operatorname{dom}\left(p\right)\, p\left(n\right) \neq r\left(n\right)\right\}$，易验稠密且 $G \cap D_r \neq \emptyset \Rightarrow \bigcup G \neq r$（科恩迫使法加入新实数的核心机制）。
+5. 令 $D_r = \left\{p \in \PP \mid \exists n \in \operatorname{dom}\left(p\right)\, p\left(n\right) \neq r\left(n\right)\right\}$，易验稠密且 $\displaystyle G \cap D_r \neq \emptyset \Rightarrow \bigcup G \neq r$（科恩迫使法加入新实数的核心机制）。
 :::
 
 ::: exercise {#ex-sets-125 title="不可达基数"}
@@ -1461,7 +1461,7 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 :::
 
 ::: solution {fold="closed"}
-$\QQ = \bigcup_{q \in \QQ} \left\{q\right\}$ 为可数闭集之并（$F_\sigma$）；取补得 $\RR \setminus \QQ = \bigcap_{q \in \QQ} \left(\RR \setminus \left\{q\right\}\right)$ 为可数开集之交（$G_\delta$）。若 $\QQ$ 亦为 $G_\delta$，则与 $\RR \setminus \QQ$ 的表示合并得到可数个稠密开集之交为 $\emptyset$，与贝尔纲定理矛盾。
+$\displaystyle \QQ = \bigcup_{q \in \QQ} \left\{q\right\}$ 为可数闭集之并（$F_\sigma$）；取补得 $\displaystyle \RR \setminus \QQ = \bigcap_{q \in \QQ} \left(\RR \setminus \left\{q\right\}\right)$ 为可数开集之交（$G_\delta$）。若 $\QQ$ 亦为 $G_\delta$，则与 $\RR \setminus \QQ$ 的表示合并得到可数个稠密开集之交为 $\emptyset$，与贝尔纲定理矛盾。
 :::
 
 ::: exercise {#ex-sets-130 title="无限博弈与决定性"}
@@ -1493,19 +1493,19 @@ $C_1 = \left[0, 1/3\right] \cup \left[2/3, 1\right]$；$C_2 = \left[0, 1/9\right
 :::
 
 ::: exercise {#ex-sets-132 title="康托尔集的基数与测度"}
-对康托尔集 $C = \bigcap_{n=0}^\infty C_n$，证明 $\mu\left(C\right) = 0$ 且 $\left\lvert C \right\rvert = \mathfrak{c}$，并利用自相似关系求其豪斯多夫维数。
+对康托尔集 $\displaystyle C = \bigcap_{n=0}^\infty C_n$，证明 $\mu\left(C\right) = 0$ 且 $\left\lvert C \right\rvert = \mathfrak{c}$，并利用自相似关系求其豪斯多夫维数。
 :::
 
 ::: solution {fold="closed"}
-由 $0 \leq \mu\left(C\right) \leq \mu\left(C_n\right) = \left(2/3\right)^n \to 0$ 得 $\mu\left(C\right) = 0$。三进制表示 $C = \left\{\sum_{n=1}^\infty \left(2 a_n\right) / 3^n \mid a_n \in \left\{0, 1\right\}\right\}$ 给出 $\left\{0, 1\right\}^\NN \to C$ 的双射，故 $\left\lvert C \right\rvert = \mathfrak{c}$。由自相似方程 $2 \left(1/3\right)^d = 1$ 得 $d = \left(\ln 2\right) / \left(\ln 3\right) \approx 0.63093$。
+由 $0 \leq \mu\left(C\right) \leq \mu\left(C_n\right) = \left(2/3\right)^n \to 0$ 得 $\mu\left(C\right) = 0$。三进制表示 $\displaystyle C = \left\{\sum_{n=1}^\infty \left(2 a_n\right) / 3^n \mid a_n \in \left\{0, 1\right\}\right\}$ 给出 $\left\{0, 1\right\}^\NN \to C$ 的双射，故 $\left\lvert C \right\rvert = \mathfrak{c}$。由自相似方程 $2 \left(1/3\right)^d = 1$ 得 $d = \left(\ln 2\right) / \left(\ln 3\right) \approx 0.63093$。
 :::
 
 ::: exercise {#ex-sets-133 title="维塔利不可测集"}
-在 $\left[0, 1\right]$ 上定义 $x \sim y \iff x - y \in \QQ$，用选择公理每类取一代表得集合 $V$。证明平移族 $\left\{V + q \mid q \in \QQ \cap \left[-1, 1\right]\right\}$ 两两不相交，满足 $\left[0, 1\right] \subseteq \bigcup_{q \in \QQ \cap \left[-1, 1\right]} \left(V + q\right) \subseteq \left[-1, 2\right]$，并据此证明 $V$ 不可测。
+在 $\left[0, 1\right]$ 上定义 $x \sim y \iff x - y \in \QQ$，用选择公理每类取一代表得集合 $V$。证明平移族 $\left\{V + q \mid q \in \QQ \cap \left[-1, 1\right]\right\}$ 两两不相交，满足 $\displaystyle \left[0, 1\right] \subseteq \bigcup_{q \in \QQ \cap \left[-1, 1\right]} \left(V + q\right) \subseteq \left[-1, 2\right]$，并据此证明 $V$ 不可测。
 :::
 
 ::: solution {fold="closed"}
-有理数加减封闭保证等价关系。若 $v_1 + q_1 = v_2 + q_2$，则 $v_1 - v_2 \in \QQ \Rightarrow v_1 = v_2$ 且 $q_1 = q_2$，故平移族两两不交。每个 $x \in \left[0, 1\right]$ 与其类代表 $v \in \left[0, 1\right]$ 相差某 $q \in \QQ \cap \left[-1, 1\right]$，故 $\left[0, 1\right] \subseteq \bigcup_q \left(V + q\right) \subseteq \left[-1, 2\right]$。若 $V$ 可测且 $\mu\left(V\right) = m$，则 $\mu\left(\bigcup_q \left(V + q\right)\right) = \sum_q m$ 为 $0$（$m = 0$）或 $+\infty$（$m > 0$），均与测度介于 $1$ 和 $3$ 之间矛盾。
+有理数加减封闭保证等价关系。若 $v_1 + q_1 = v_2 + q_2$，则 $v_1 - v_2 \in \QQ \Rightarrow v_1 = v_2$ 且 $q_1 = q_2$，故平移族两两不交。每个 $x \in \left[0, 1\right]$ 与其类代表 $v \in \left[0, 1\right]$ 相差某 $q \in \QQ \cap \left[-1, 1\right]$，故 $\displaystyle \left[0, 1\right] \subseteq \bigcup_q \left(V + q\right) \subseteq \left[-1, 2\right]$。若 $V$ 可测且 $\mu\left(V\right) = m$，则 $\displaystyle \mu\left(\bigcup_q \left(V + q\right)\right) = \sum_q m$ 为 $0$（$m = 0$）或 $+\infty$（$m > 0$），均与测度介于 $1$ 和 $3$ 之间矛盾。
 :::
 
 ::: exercise {#ex-sets-134 title="内部、闭包与边界"}
@@ -1592,15 +1592,15 @@ $\Omega = \left\{\text{HHH}, \text{HHT}, \text{HTH}, \text{HTT}, \text{THH}, \te
 :::
 
 ::: solution {fold="closed"}
-令 $D_1 = A_1, D_n = A_n \setminus A_{n-1}$（$n \geq 2$），则 $D_n$ 两两不交且 $A_n = \bigsqcup_{k=1}^n D_k, A = \bigsqcup_{k=1}^\infty D_k$，由可数可加性得 $\lim_{n \to \infty} \mu\left(A_n\right) = \sum_{k=1}^\infty \mu\left(D_k\right) = \mu\left(A\right)$。对递减列令 $C_n = B_1 \setminus B_n \uparrow B_1 \setminus B$，结合 $\mu\left(B_1\right) < +\infty$ 得 $\mu\left(B_n\right) = \mu\left(B_1\right) - \mu\left(C_n\right) \to \mu\left(B\right)$。反例：勒贝格测度下 $B_n = \left[n, +\infty\right)$ 测度恒为 $+\infty$，但交集为空（测度 $0$）。
+令 $D_1 = A_1, D_n = A_n \setminus A_{n-1}$（$n \geq 2$），则 $D_n$ 两两不交且 $A_n = \bigsqcup_{k=1}^n D_k, A = \bigsqcup_{k=1}^\infty D_k$，由可数可加性得 $\displaystyle \lim_{n \to \infty} \mu\left(A_n\right) = \sum_{k=1}^\infty \mu\left(D_k\right) = \mu\left(A\right)$。对递减列令 $C_n = B_1 \setminus B_n \uparrow B_1 \setminus B$，结合 $\mu\left(B_1\right) < +\infty$ 得 $\mu\left(B_n\right) = \mu\left(B_1\right) - \mu\left(C_n\right) \to \mu\left(B\right)$。反例：勒贝格测度下 $B_n = \left[n, +\infty\right)$ 测度恒为 $+\infty$，但交集为空（测度 $0$）。
 :::
 
 ::: exercise {#ex-sets-143 title="博雷尔－坎泰利引理"}
-设 $\left\{A_n\right\}$ 为概率空间中的事件列，且 $\sum_{n=1}^\infty \mathbb{P}\left(A_n\right) < +\infty$。证明 $\mathbb{P}\left(\limsup A_n\right) = 0$，并解释其在随机事件发生次数与随机变量收敛中的意义。
+设 $\left\{A_n\right\}$ 为概率空间中的事件列，且 $\displaystyle \sum_{n=1}^\infty \mathbb{P}\left(A_n\right) < +\infty$。证明 $\displaystyle \mathbb{P}\left(\limsup A_n\right) = 0$，并解释其在随机事件发生次数与随机变量收敛中的意义。
 :::
 
 ::: solution {fold="closed"}
-对任意 $n$ 有 $\limsup A_n \subseteq \bigcup_{k=n}^\infty A_k$，故 $0 \leq \mathbb{P}\left(\limsup A_n\right) \leq \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) \to 0$，即 $\mathbb{P}\left(\limsup A_n\right) = 0$。含义：当事件概率之和收敛时，几乎必然只有有限多个事件发生（无须独立性假设）。
+对任意 $n$ 有 $\displaystyle \limsup A_n \subseteq \bigcup_{k=n}^\infty A_k$，故 $\displaystyle 0 \leq \mathbb{P}\left(\limsup A_n\right) \leq \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) \to 0$，即 $\displaystyle \mathbb{P}\left(\limsup A_n\right) = 0$。含义：当事件概率之和收敛时，几乎必然只有有限多个事件发生（无须独立性假设）。
 :::
 
 ::: exercise {#ex-sets-144 title="随机变量与可测函数"}

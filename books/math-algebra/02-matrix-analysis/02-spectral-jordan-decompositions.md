@@ -91,7 +91,7 @@ $$ {#eq-ma-cayley-hamilton}
 :::
 
 ::: proof
-由@ref(thm-ma-schur)，存在酉矩阵 $\mathbf{U}$ 与上三角矩阵 $\mathbf{T}$ 使 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$，且 $p_{\mathbf{A}}\left(t\right) = \prod_{i=1}^{n}\left(t - t_{ii}\right)$。对任意 $k = 1, \dots, n$，记 $V_k = \Span\left\{\mathbf{e}_1, \dots, \mathbf{e}_k\right\}$，则矩阵 $\mathbf{T} - t_{kk}\mathbf{I}$ 将 $V_k$ 映入 $V_{k-1}$（约定 $V_0 = \left\{\mathbf{0}\right\}$）。逐次作用可知 $\prod_{i=1}^{n}\left(\mathbf{T} - t_{ii}\mathbf{I}\right)$ 将整个 $\CC^n = V_n$ 映入 $V_0 = \left\{\mathbf{0}\right\}$，故 $p_{\mathbf{A}}\left(\mathbf{T}\right) = \mathbf{0}$，从而 $p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{U} p_{\mathbf{A}}\left(\mathbf{T}\right)\mathbf{U}^{\mathrm{H}} = \mathbf{0}$。
+由@ref(thm-ma-schur)，存在酉矩阵 $\mathbf{U}$ 与上三角矩阵 $\mathbf{T}$ 使 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$，且 $\displaystyle p_{\mathbf{A}}\left(t\right) = \prod_{i=1}^{n}\left(t - t_{ii}\right)$。对任意 $k = 1, \dots, n$，记 $V_k = \Span\left\{\mathbf{e}_1, \dots, \mathbf{e}_k\right\}$，则矩阵 $\mathbf{T} - t_{kk}\mathbf{I}$ 将 $V_k$ 映入 $V_{k-1}$（约定 $V_0 = \left\{\mathbf{0}\right\}$）。逐次作用可知 $\displaystyle \prod_{i=1}^{n}\left(\mathbf{T} - t_{ii}\mathbf{I}\right)$ 将整个 $\CC^n = V_n$ 映入 $V_0 = \left\{\mathbf{0}\right\}$，故 $p_{\mathbf{A}}\left(\mathbf{T}\right) = \mathbf{0}$，从而 $p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{U} p_{\mathbf{A}}\left(\mathbf{T}\right)\mathbf{U}^{\mathrm{H}} = \mathbf{0}$。
 :::
 
 对二阶矩阵 $\mathbf{A}$，Cayley–Hamilton 定理给出 $\mathbf{A}^2 - \tr\left(\mathbf{A}\right)\mathbf{A} + \det\left(\mathbf{A}\right)\mathbf{I} = \mathbf{0}$；若 $\mathbf{A}$ 可逆，立得解析求逆公式 $\mathbf{A}^{-1} = \left(\tr\left(\mathbf{A}\right)\mathbf{I} - \mathbf{A}\right) / \det\left(\mathbf{A}\right)$。一般地，任意高次幂 $\mathbf{A}^k$（$k \geq n$）均可化简为 $\mathbf{I}, \mathbf{A}, \dots, \mathbf{A}^{n-1}$ 的线性组合。
@@ -113,7 +113,7 @@ $$ {#eq-ma-gevp}
 无需实际求解高次特征方程，即可直接从矩阵元素给出特征值在复平面上的紧致定位区域，这正是 Gershgorin 盖尔圆定理的威力[@horn-johnson-matrix]。
 
 ::: theorem {#thm-ma-gershgorin title="Gershgorin 盖尔圆定理"}
-设 $\mathbf{A} = \left(a_{ij}\right) \in \CC^{n \times n}$，记第 $i$ 行非对角元模长之和为 $R_i \coloneqq \sum_{j \neq i} \left\lvert a_{ij} \right\rvert$，构造闭圆盘 $D_i \coloneqq \left\{z \in \CC \mid \left\lvert z - a_{ii} \right\rvert \leq R_i\right\}$。则 $\mathbf{A}$ 的全部特征值均位于这 $n$ 个盖尔圆盘的并集中：
+设 $\mathbf{A} = \left(a_{ij}\right) \in \CC^{n \times n}$，记第 $i$ 行非对角元模长之和为 $\displaystyle R_i \coloneqq \sum_{j \neq i} \left\lvert a_{ij} \right\rvert$，构造闭圆盘 $D_i \coloneqq \left\{z \in \CC \mid \left\lvert z - a_{ii} \right\rvert \leq R_i\right\}$。则 $\mathbf{A}$ 的全部特征值均位于这 $n$ 个盖尔圆盘的并集中：
 
 $$
 \sigma\left(\mathbf{A}\right) \subseteq \bigcup_{i=1}^{n} D_i.
@@ -123,7 +123,7 @@ $$ {#eq-ma-gershgorin}
 :::
 
 ::: proof
-设 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$（$\mathbf{x} \neq \mathbf{0}$），选取模长最大的分量下标 $p$，使 $\left\lvert x_p \right\rvert = \max_{1 \leq j \leq n}\left\lvert x_j \right\rvert > 0$。考察 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$ 的第 $p$ 行分量方程 $\left(\lambda - a_{pp}\right)x_p = \sum_{j \neq p} a_{pj} x_j$，两端取模并应用三角不等式得
+设 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$（$\mathbf{x} \neq \mathbf{0}$），选取模长最大的分量下标 $p$，使 $\left\lvert x_p \right\rvert = \max_{1 \leq j \leq n}\left\lvert x_j \right\rvert > 0$。考察 $\mathbf{A}\mathbf{x} = \lambda\mathbf{x}$ 的第 $p$ 行分量方程 $\displaystyle \left(\lambda - a_{pp}\right)x_p = \sum_{j \neq p} a_{pj} x_j$，两端取模并应用三角不等式得
 
 $$
 \left\lvert \lambda - a_{pp} \right\rvert\left\lvert x_p \right\rvert
@@ -156,7 +156,7 @@ R_{\mathbf{A}}\left(\mathbf{x}\right) \coloneqq \frac{\mathbf{x}^{\mathrm{H}}\ma
 $$ {#eq-ma-rayleigh}
 :::
 
-令 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$，设特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n$，作正交坐标变换 $\mathbf{y} = \mathbf{U}^{\mathrm{H}}\mathbf{x}$，则 $R_{\mathbf{A}}\left(\mathbf{x}\right) = \sum_{i=1}^{n} \lambda_i \left\lvert y_i \right\rvert^2 / \sum_{i=1}^{n}\left\lvert y_i \right\rvert^2$ 是特征值的凸组合，立得
+令 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$，设特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n$，作正交坐标变换 $\mathbf{y} = \mathbf{U}^{\mathrm{H}}\mathbf{x}$，则 $\displaystyle R_{\mathbf{A}}\left(\mathbf{x}\right) = \sum_{i=1}^{n} \lambda_i \left\lvert y_i \right\rvert^2 / \sum_{i=1}^{n}\left\lvert y_i \right\rvert^2$ 是特征值的凸组合，立得
 
 $$
 \lambda_{\min}\left(\mathbf{A}\right) \leq R_{\mathbf{A}}\left(\mathbf{x}\right) \leq \lambda_{\max}\left(\mathbf{A}\right),
@@ -182,7 +182,7 @@ $$ {#eq-ma-courant-fischer}
 :::
 
 ::: proof
-取 $\mathbf{A}$ 的标准正交特征基 $\mathbf{u}_1, \dots, \mathbf{u}_n$，对应 $\lambda_1 \geq \dots \geq \lambda_n$。一方面，选定 $k$ 维子空间 $S_0 \coloneqq \Span\left\{\mathbf{u}_1, \dots, \mathbf{u}_k\right\}$，对任意单位向量 $\mathbf{x} = \sum_{i=1}^{k} c_i \mathbf{u}_i \in S_0$ 有 $\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} = \sum_{i=1}^{k} \lambda_i \left\lvert c_i \right\rvert^2 \geq \lambda_k$，故极大极小值至少为 $\lambda_k$。
+取 $\mathbf{A}$ 的标准正交特征基 $\mathbf{u}_1, \dots, \mathbf{u}_n$，对应 $\lambda_1 \geq \dots \geq \lambda_n$。一方面，选定 $k$ 维子空间 $S_0 \coloneqq \Span\left\{\mathbf{u}_1, \dots, \mathbf{u}_k\right\}$，对任意单位向量 $\displaystyle \mathbf{x} = \sum_{i=1}^{k} c_i \mathbf{u}_i \in S_0$ 有 $\displaystyle \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} = \sum_{i=1}^{k} \lambda_i \left\lvert c_i \right\rvert^2 \geq \lambda_k$，故极大极小值至少为 $\lambda_k$。
 
   另一方面，任取 $k$ 维子空间 $S \subseteq \CC^n$，考察 $\left(n - k + 1\right)$ 维子空间 $T_0 \coloneqq \Span\left\{\mathbf{u}_k, \dots, \mathbf{u}_n\right\}$。由维数公式
 
@@ -298,10 +298,10 @@ $$ {numbered=false}
   将 $\left\{\mathbf{u}_1, \dots, \mathbf{u}_r\right\}$ 扩充为 $\CC^m$ 的标准正交基，排成酉矩阵 $\mathbf{U}$，并将 $\mathbf{v}_1, \dots, \mathbf{v}_n$ 排成酉矩阵 $\mathbf{V}$。对 $j > r$，由 $\left\lVert \mathbf{A}\mathbf{v}_j \right\rVert_2^2 = \mathbf{v}_j^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{A}\mathbf{v}_j = 0$ 知 $\mathbf{A}\mathbf{v}_j = \mathbf{0}$。由此 $\mathbf{U}^{\mathrm{H}}\mathbf{A}\mathbf{V} = \boldsymbol{\Sigma}$，即证 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$。
 :::
 
-几何上，SVD 将任意线性变换拆解为输入空间中的正交旋转（$\mathbf{V}^{\mathrm{H}}$）、沿坐标轴的非负伸缩（$\boldsymbol{\Sigma}$）以及输出空间中的正交旋转（$\mathbf{U}$）。若只保留前 $k$ 个最大奇异值构成截断 SVD（Truncated SVD）$\mathbf{A}_k \coloneqq \sum_{i=1}^{k} \sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$（$1 \leq k < r$），它便给出谱范数与 Frobenius 范数意义下的最佳秩-$k$ 近似[@golub-vanloan]。
+几何上，SVD 将任意线性变换拆解为输入空间中的正交旋转（$\mathbf{V}^{\mathrm{H}}$）、沿坐标轴的非负伸缩（$\boldsymbol{\Sigma}$）以及输出空间中的正交旋转（$\mathbf{U}$）。若只保留前 $k$ 个最大奇异值构成截断 SVD（Truncated SVD）$\displaystyle \mathbf{A}_k \coloneqq \sum_{i=1}^{k} \sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$（$1 \leq k < r$），它便给出谱范数与 Frobenius 范数意义下的最佳秩-$k$ 近似[@golub-vanloan]。
 
 ::: theorem {#thm-ma-eckart-young title="Eckart–Young–Mirsky 最佳低秩近似定理"}
-设 $\mathbf{A} \in \CC^{m \times n}$ 的秩为 $r$，奇异值为 $\sigma_1 \geq \dots \geq \sigma_r > 0$。对任意 $1 \leq k < r$，截断奇异值分解 $\mathbf{A}_k = \sum_{i=1}^{k}\sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$ 同时达到如下两个极小值：
+设 $\mathbf{A} \in \CC^{m \times n}$ 的秩为 $r$，奇异值为 $\sigma_1 \geq \dots \geq \sigma_r > 0$。对任意 $1 \leq k < r$，截断奇异值分解 $\displaystyle \mathbf{A}_k = \sum_{i=1}^{k}\sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$ 同时达到如下两个极小值：
 
 $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2  = \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1},
@@ -315,9 +315,9 @@ $$ {#eq-ma-eym-frob}
 :::
 
 ::: proof
-首先直接计算知 $\mathbf{A} - \mathbf{A}_k = \sum_{i=k+1}^{r}\sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$，故 $\left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}$ 且 $\left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2 = \sum_{i=k+1}^{r}\sigma_i^2$。
+首先直接计算知 $\displaystyle \mathbf{A} - \mathbf{A}_k = \sum_{i=k+1}^{r}\sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathrm{H}}$，故 $\left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1}$ 且 $\displaystyle \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2 = \sum_{i=k+1}^{r}\sigma_i^2$。
 
-  对任意满足 $\rank\left(\mathbf{B}\right) \leq k$ 的矩阵 $\mathbf{B}$，由秩–零度定理知 $\dim\ker\left(\mathbf{B}\right) \geq n - k$。考察 $\left(k + 1\right)$ 维子空间 $W \coloneqq \Span\left\{\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\right\}$，由维数公式 $\dim\left(\ker\left(\mathbf{B}\right) \cap W\right) \geq 1$，故存在单位向量 $\mathbf{x} = \sum_{i=1}^{k+1} c_i\mathbf{v}_i \in \ker\left(\mathbf{B}\right) \cap W$。于是
+  对任意满足 $\rank\left(\mathbf{B}\right) \leq k$ 的矩阵 $\mathbf{B}$，由秩–零度定理知 $\dim\ker\left(\mathbf{B}\right) \geq n - k$。考察 $\left(k + 1\right)$ 维子空间 $W \coloneqq \Span\left\{\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\right\}$，由维数公式 $\dim\left(\ker\left(\mathbf{B}\right) \cap W\right) \geq 1$，故存在单位向量 $\displaystyle \mathbf{x} = \sum_{i=1}^{k+1} c_i\mathbf{v}_i \in \ker\left(\mathbf{B}\right) \cap W$。于是
 
 $$
 \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2^2
@@ -327,10 +327,10 @@ $$
     \geq \sigma_{k+1}^2 \sum_{i=1}^{k+1}\left\lvert c_i \right\rvert^2 = \sigma_{k+1}^2,
 $$ {numbered=false}
 
-  从而证得谱范数版本 @ref(eq-ma-eym-2)。对于 Frobenius 范数版本 @ref(eq-ma-eym-frob)，结合奇异值 Weyl 扰动不等式（@ref(prop-ma-sv-pert)）可得对任意 $1 \leq j \leq r - k$ 均有 $\sigma_j\left(\mathbf{A} - \mathbf{B}\right) \geq \sigma_{j+k}\left(\mathbf{A}\right) - \sigma_{k+1}\left(\mathbf{B}\right) = \sigma_{j+k}\left(\mathbf{A}\right)$（因 $\rank\left(\mathbf{B}\right) \leq k$ 故 $\sigma_{k+1}\left(\mathbf{B}\right) = 0$），平方求和立得 $\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 \geq \sum_{i=k+1}^{r} \sigma_i^2$。
+  从而证得谱范数版本 @ref(eq-ma-eym-2)。对于 Frobenius 范数版本 @ref(eq-ma-eym-frob)，结合奇异值 Weyl 扰动不等式（@ref(prop-ma-sv-pert)）可得对任意 $1 \leq j \leq r - k$ 均有 $\sigma_j\left(\mathbf{A} - \mathbf{B}\right) \geq \sigma_{j+k}\left(\mathbf{A}\right) - \sigma_{k+1}\left(\mathbf{B}\right) = \sigma_{j+k}\left(\mathbf{A}\right)$（因 $\rank\left(\mathbf{B}\right) \leq k$ 故 $\sigma_{k+1}\left(\mathbf{B}\right) = 0$），平方求和立得 $\displaystyle \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 \geq \sum_{i=k+1}^{r} \sigma_i^2$。
 :::
 
-奇异值衰减越快，矩阵越易以极低秩紧凑表示，Frobenius 能量保留率 $\sum_{i=1}^{k}\sigma_i^2 / \sum_{i=1}^{r}\sigma_i^2$ 便越高；这一性质是图像压缩、去噪、推荐系统、隐语义分析与低秩矩阵补全的理论基石。
+奇异值衰减越快，矩阵越易以极低秩紧凑表示，Frobenius 能量保留率 $\displaystyle \sum_{i=1}^{k}\sigma_i^2 / \sum_{i=1}^{r}\sigma_i^2$ 便越高；这一性质是图像压缩、去噪、推荐系统、隐语义分析与低秩矩阵补全的理论基石。
 
 借助 SVD 还可对任意矩阵（含矩形与秩亏矩阵）定义唯一的 Moore–Penrose 伪逆，并将复数极坐标分解 $z = r\mathrm{e}^{\mathrm{i}\theta}$ 推广为矩阵的极分解。
 
@@ -367,9 +367,9 @@ $$ {numbered=false}
 ::: proposition {#prop-ma-pinv-props title="Moore–Penrose 伪逆的核心代数性质与满秩分解公式"}
 设 $\mathbf{A} \in \CC^{m \times n}$，$\mathbf{B} \in \CC^{p \times q}$，则伪逆满足如下基本恒等式[@petersen-matrix-cookbook]：
 
-**(1)** 对合、转置、共轭与数乘律：$\left(\mathbf{A}^+\right)^+ = \mathbf{A}$，$\left(\mathbf{A}^{\mathsf{T}}\right)^+ = \left(\mathbf{A}^+\right)^{\mathsf{T}}$，$\left(\mathbf{A}^{\mathrm{H}}\right)^+ = \left(\mathbf{A}^+\right)^{\mathrm{H}}$，且对任意非零标量 $c \neq 0$ 有 $\left(c\mathbf{A}\right)^+ = c^{-1}\mathbf{A}^+$。
+1. 对合、转置、共轭与数乘律：$\left(\mathbf{A}^+\right)^+ = \mathbf{A}$，$\left(\mathbf{A}^{\mathsf{T}}\right)^+ = \left(\mathbf{A}^+\right)^{\mathsf{T}}$，$\left(\mathbf{A}^{\mathrm{H}}\right)^+ = \left(\mathbf{A}^+\right)^{\mathrm{H}}$，且对任意非零标量 $c \neq 0$ 有 $\left(c\mathbf{A}\right)^+ = c^{-1}\mathbf{A}^+$。
 
-**(2)** 正规方程化简律与投影迹律：
+2. 正规方程化简律与投影迹律：
 
 $$
 \mathbf{A}^+ = \left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)^+\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}}\left(\mathbf{A}\mathbf{A}^{\mathrm{H}}\right)^+, \qquad
@@ -377,13 +377,13 @@ $$
       \tr\left(\mathbf{A}\mathbf{A}^+\right) = \tr\left(\mathbf{A}^+\mathbf{A}\right) = \rank\left(\mathbf{A}\right).
 $$ {#eq-ma-pinv-gram}
 
-**(3)** 满秩分解与 Kronecker 积：若 $\rank\left(\mathbf{A}\right) = r$ 且 $\mathbf{A} = \mathbf{C}\mathbf{D}$ 为满秩分解（$\mathbf{C} \in \CC^{m \times r}$ 满列秩、$\mathbf{D} \in \CC^{r \times n}$ 满行秩），则
+3. 满秩分解与 Kronecker 积：若 $\rank\left(\mathbf{A}\right) = r$ 且 $\mathbf{A} = \mathbf{C}\mathbf{D}$ 为满秩分解（$\mathbf{C} \in \CC^{m \times r}$ 满列秩、$\mathbf{D} \in \CC^{r \times n}$ 满行秩），则
 
 $$
 \mathbf{A}^+ = \mathbf{D}^+\mathbf{C}^+ = \mathbf{D}^{\mathrm{H}}\left(\mathbf{D}\mathbf{D}^{\mathrm{H}}\right)^{-1}\left(\mathbf{C}^{\mathrm{H}}\mathbf{C}\right)^{-1}\mathbf{C}^{\mathrm{H}};
 $$ {#eq-ma-pinv-fullrank}
 
-    此外对 Kronecker 积恒有 $\left(\mathbf{A} \otimes \mathbf{B}\right)^+ = \mathbf{A}^+ \otimes \mathbf{B}^+$。
+此外对 Kronecker 积恒有 $\left(\mathbf{A} \otimes \mathbf{B}\right)^+ = \mathbf{A}^+ \otimes \mathbf{B}^+$。
 :::
 
 需要注意两条极易误用的边界条件：第一，一般矩阵乘积**不满足**反序律 $\left(\mathbf{A}\mathbf{B}\right)^+ = \mathbf{B}^+\mathbf{A}^+$（精确通式为 $\left(\mathbf{A}\mathbf{B}\right)^+ = \left(\mathbf{A}^+\mathbf{A}\mathbf{B}\right)^+\left(\mathbf{A}\mathbf{B}\mathbf{B}^+\right)^+$，仅当 $\mathbf{A}$ 满列秩且 $\mathbf{B}$ 满行秩、或 $\mathbf{A}$ 具有标准正交列 / $\mathbf{B}$ 具有标准正交行时退化为 $\mathbf{B}^+\mathbf{A}^+$）；第二，对幂等矩阵（$\mathbf{A}^2 = \mathbf{A}$），仅当 $\mathbf{A}$ 为**埃尔米特正交投影**（$\mathbf{A}^{\mathrm{H}} = \mathbf{A}$）时才有 $\mathbf{A}^+ = \mathbf{A}$，一般斜投影矩阵并不成立。此外，对于顺序主子式非零的方阵，高斯消元还可对称化写作 $\mathbf{L}\mathbf{D}\mathbf{M}^{\mathsf{T}}$ 分解（$\mathbf{L}, \mathbf{M}$ 单位下三角、$\mathbf{D}$ 对角）；当 $\mathbf{A}$ 为埃尔米特矩阵时退化为免开方的 $\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{L}^{\mathrm{H}}$ 分解[@petersen-matrix-cookbook]。

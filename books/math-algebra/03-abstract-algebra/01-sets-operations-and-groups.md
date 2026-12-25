@@ -242,7 +242,7 @@ $$ {#eq-alg-zn-units}
 此外，联立多个互素模数的同余方程组由中国剩余定理刻画。
 
 ::: theorem {#thm-alg-crt title="中国剩余定理（Chinese Remainder Theorem）"}
-设正整数 $n_1, n_2, \dots, n_k$ 两两互素，记 $N = \prod_{i=1}^k n_i$。则对任意整数 $a_1, a_2, \dots, a_k$，同余方程组
+设正整数 $n_1, n_2, \dots, n_k$ 两两互素，记 $\displaystyle N = \prod_{i=1}^k n_i$。则对任意整数 $a_1, a_2, \dots, a_k$，同余方程组
 
 $$
 x \equiv a_i \pmod{n_i}, \qquad i = 1, 2, \dots, k
@@ -278,15 +278,15 @@ $$ {#eq-alg-cyclic-gen}
 ::: proposition {#prop-alg-cyclic-properties title="循环群的结构与元素阶公式"}
 循环群具有以下基本性质：
 
-**(1)** 任意循环群必为阿贝尔群；
+1. 任意循环群必为阿贝尔群；
 
-**(2)** 设 $g \in G$ 为有限阶元素且 $\ord\left(g\right) = n$，则 $g^k = e \iff n \mid k$，且对任意整数 $m$ 有
+2. 设 $g \in G$ 为有限阶元素且 $\ord\left(g\right) = n$，则 $g^k = e \iff n \mid k$，且对任意整数 $m$ 有
 
 $$
 \ord\left(g^m\right) = \frac{n}{\gcd\left(n, m\right)};
 $$ {#eq-alg-cyclic-order}
 
-**(3)** 特别地，在模 $n$ 加法循环群 $\ZZ_n$ 中，$\ord\left(a\right) = n / \gcd\left(n, a\right)$，因此 $a$ 是 $\ZZ_n$ 的生成元当且仅当 $\gcd\left(n, a\right) = 1$，从而 $\ZZ_n$ 恰有 $\varphi\left(n\right)$ 个生成元。
+3. 特别地，在模 $n$ 加法循环群 $\ZZ_n$ 中，$\ord\left(a\right) = n / \gcd\left(n, a\right)$，因此 $a$ 是 $\ZZ_n$ 的生成元当且仅当 $\gcd\left(n, a\right) = 1$，从而 $\ZZ_n$ 恰有 $\varphi\left(n\right)$ 个生成元。
 :::
 
 ::: proof

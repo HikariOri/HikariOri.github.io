@@ -33,7 +33,7 @@ $$ {#eq-sets-russell}
 | 外延公理（Extensionality） | $\forall A\,\forall B,\;\left[\forall x\,\left(x \in A \Leftrightarrow x \in B\right)\right] \Rightarrow A = B$：集合由元素唯一决定 |
 | 空集公理（Empty Set） | $\exists A\,\forall x,\, x \notin A$：保证空集 $\emptyset$ 存在 |
 | 配对公理（Pairing） | 对任意 $a, b$ 存在集合 $\left\{a, b\right\}$（取 $a = b$ 得单元素集 $\left\{a\right\}$） |
-| 并集公理（Union） | 对任意集合 $A$ 存在广义并 $\bigcup A = \left\{x \mid \exists B \in A,\, x \in B\right\}$ |
+| 并集公理（Union） | 对任意集合 $A$ 存在广义并 $\displaystyle \bigcup A = \left\{x \mid \exists B \in A,\, x \in B\right\}$ |
 | 幂集公理（Power Set） | 对任意集合 $A$ 存在幂集 $\mathcal{P}\left(A\right) = \left\{B \mid B \subseteq A\right\}$ |
 | 无穷公理（Infinity） | 存在归纳集 $I$ 满足 $\emptyset \in I$ 且 $x \in I \Rightarrow x \cup \left\{x\right\} \in I$，由此导出 $\omega = \NN$ |
 | 分离公理模式（Separation） | 对给定集合 $A$ 及合法一阶公式 $\varphi$，存在子集 $\left\{x \in A \mid \varphi\left(x\right)\right\}$ |
@@ -66,7 +66,7 @@ $$ {#eq-sets-cumulative}
 ### 选择公理、佐恩引理与良序定理
 
 ::: definition {#def-sets-ac title="选择公理（Axiom of Choice, AC）"}
-对任意一族非空集合 $\left\{A_i\right\}_{i \in I}$，均存在选择函数 $f \colon I \to \bigcup_{i \in I} A_i$ 使 $\forall i \in I,\, f\left(i\right) \in A_i$；等价地，非空集合族的笛卡尔积非空：
+对任意一族非空集合 $\left\{A_i\right\}_{i \in I}$，均存在选择函数 $\displaystyle f \colon I \to \bigcup_{i \in I} A_i$ 使 $\forall i \in I,\, f\left(i\right) \in A_i$；等价地，非空集合族的笛卡尔积非空：
 
 $$
 \left(\forall i \in I,\, A_i \neq \emptyset\right) \implies \prod_{i \in I} A_i \neq \emptyset.
@@ -86,7 +86,7 @@ $$ {#eq-sets-ac}
 在代数学、泛函分析与拓扑学中，佐恩引理是使用频率最高的等价形式。下面以线性代数中最基础的基存在定理为例，演示其标准论证范式。
 
 ::: example {#ex-sets-hamel-basis title="利用佐恩引理证明任意向量空间存在哈梅尔基"}
-设 $V$ 为域 $\FF$ 上的非零向量空间。令 $\mathcal{P}$ 为 $V$ 中所有线性无关子集构成的集合族，按集合包含 $\subseteq$ 构成偏序集。因 $V$ 非零，任取 $v \neq 0$ 有 $\left\{v\right\} \in \mathcal{P}$，故 $\mathcal{P}$ 非空。任取 $\mathcal{P}$ 中一条全序链 $\mathcal{C}$，令 $U \coloneqq \bigcup_{S \in \mathcal{C}} S$。要证 $U \in \mathcal{P}$，任取有限个向量 $u_1, \dots, u_k \in U$；因每个 $u_j$ 属于某 $S_j \in \mathcal{C}$ 且 $\mathcal{C}$ 为链，存在最大成员 $S_m \in \mathcal{C}$ 同时包含 $u_1, \dots, u_k$，故这 $k$ 个向量线性无关。由此 $U$ 线性无关，是链 $\mathcal{C}$ 在 $\mathcal{P}$ 中的上界。由佐恩引理，$\mathcal{P}$ 存在极大元素 $B$。下证 $B$ 张成整个 $V$：对任意 $x \in V \setminus B$，由 $B$ 的极大性知 $B \cup \left\{x\right\}$ 线性相关，从而 $x$ 必可表为 $B$ 中有限个向量的线性组合。故 $B$ 即为 $V$ 的哈梅尔基。
+设 $V$ 为域 $\FF$ 上的非零向量空间。令 $\mathcal{P}$ 为 $V$ 中所有线性无关子集构成的集合族，按集合包含 $\subseteq$ 构成偏序集。因 $V$ 非零，任取 $v \neq 0$ 有 $\left\{v\right\} \in \mathcal{P}$，故 $\mathcal{P}$ 非空。任取 $\mathcal{P}$ 中一条全序链 $\mathcal{C}$，令 $\displaystyle U \coloneqq \bigcup_{S \in \mathcal{C}} S$。要证 $U \in \mathcal{P}$，任取有限个向量 $u_1, \dots, u_k \in U$；因每个 $u_j$ 属于某 $S_j \in \mathcal{C}$ 且 $\mathcal{C}$ 为链，存在最大成员 $S_m \in \mathcal{C}$ 同时包含 $u_1, \dots, u_k$，故这 $k$ 个向量线性无关。由此 $U$ 线性无关，是链 $\mathcal{C}$ 在 $\mathcal{P}$ 中的上界。由佐恩引理，$\mathcal{P}$ 存在极大元素 $B$。下证 $B$ 张成整个 $V$：对任意 $x \in V \setminus B$，由 $B$ 的极大性知 $B \cup \left\{x\right\}$ 线性相关，从而 $x$ 必可表为 $B$ 中有限个向量的线性组合。故 $B$ 即为 $V$ 的哈梅尔基。
 :::
 
 除完整选择公理外，分析学中常考察较弱的选择原则，如可数选择公理（$\mathrm{AC}_\omega$）、依赖选择公理（$\mathrm{DC}$）与超滤子引理。值得注意的是，完整 AC 也会导出若干反直觉结论，其中最著名的是巴拿赫–塔斯基悖论（Banach–Tarski Paradox）：三维实心球可分解为有限多个非勒贝格可测点集，仅经刚体旋转与平移即可重组为两个与原球全等的实心球。这并非逻辑矛盾，而是深刻揭示了抽象存在性与测度可测性之间的边界。
@@ -150,8 +150,8 @@ $$ {#eq-sets-cantor-set}
 
   作为闭集的交，$C$ 为紧致闭集，且兼具以下看似矛盾的深刻性质：
 
-1. 勒贝格测度为零：第 $n$ 步剩余 $2^n$ 个长度为 $3^{-n}$ 的闭区间，故 $\mu\left(C\right) \leq \lim_{n \to \infty} \left(2/3\right)^n = 0$，即 $\mu\left(C\right) = 0$。
-2. 基数为连续统 $\mathfrak{c}$：将 $\left[0, 1\right]$ 中的实数作三进制展开，$x \in C$ 当且仅当 $x$ 存在仅由数字 $0$ 和 $2$ 构成的三进制展开 $x = \sum_{k=1}^\infty a_k 3^{-k}$（$a_k \in \left\{0, 2\right\}$）。映射 $\left(a_k\right) \mapsto \left(a_k / 2\right)$ 建立了 $C$ 到 $\left\{0, 1\right\}^\NN$ 的双射，故 $\left\lvert C \right\rvert = 2^{\aleph_0} = \mathfrak{c}$。
+1. 勒贝格测度为零：第 $n$ 步剩余 $2^n$ 个长度为 $3^{-n}$ 的闭区间，故 $\displaystyle \mu\left(C\right) \leq \lim_{n \to \infty} \left(2/3\right)^n = 0$，即 $\mu\left(C\right) = 0$。
+2. 基数为连续统 $\mathfrak{c}$：将 $\left[0, 1\right]$ 中的实数作三进制展开，$x \in C$ 当且仅当 $x$ 存在仅由数字 $0$ 和 $2$ 构成的三进制展开 $\displaystyle x = \sum_{k=1}^\infty a_k 3^{-k}$（$a_k \in \left\{0, 2\right\}$）。映射 $\left(a_k\right) \mapsto \left(a_k / 2\right)$ 建立了 $C$ 到 $\left\{0, 1\right\}^\NN$ 的双射，故 $\left\lvert C \right\rvert = 2^{\aleph_0} = \mathfrak{c}$。
 3. 无处稠密且豪斯多夫维数为分数：$C$ 不含任何非空开区间（内部为空），却无孤立点（为完美集），且其自相似维数为 $\dim_H C = \ln 2 / \ln 3 \approx 0.63093$。
 :::
 
@@ -161,7 +161,7 @@ $$ {#eq-sets-cantor-set}
 在区间 $\left[0, 1\right)$ 上定义等价关系 $x \sim y \iff x - y \in \QQ$。由选择公理，从每个等价类中各选取唯一代表元，汇集构成集合 $V \subseteq \left[0, 1\right)$。下证 $V$ 不是勒贝格可测集：假设 $V$ 可测且测度为 $\mu\left(V\right)$。列举有理数集 $Q_0 \coloneqq \QQ \cap \left(-1, 1\right) = \left\{q_1, q_2, \dots\right\}$，考察平移族 $V_n \coloneqq V + q_n = \left\{v + q_n \mid v \in V\right\}$。
 
 - 若 $V_m \cap V_n \neq \emptyset$，则存在 $v_1, v_2 \in V$ 使 $v_1 + q_m = v_2 + q_n$，即 $v_1 - v_2 = q_n - q_m \in \QQ$，故 $v_1 \sim v_2$；由 $V$ 每类仅取一代表知 $v_1 = v_2$，从而 $q_m = q_n$。因此 $\left\{V_n\right\}$ 两两不相交。
-- 一方面，对任意 $x \in \left[0, 1\right)$，存在唯一代表 $v \in V$ 使 $q \coloneqq x - v \in \QQ \cap \left(-1, 1\right)$，故 $x \in V + q$，即 $\left[0, 1\right) \subseteq \bigcup_{n=1}^\infty V_n$；另一方面，因 $V \subseteq \left[0, 1\right)$ 且 $q_n \in \left(-1, 1\right)$，恒有 $\bigcup_{n=1}^\infty V_n \subseteq \left(-1, 2\right)$。
+- 一方面，对任意 $x \in \left[0, 1\right)$，存在唯一代表 $v \in V$ 使 $q \coloneqq x - v \in \QQ \cap \left(-1, 1\right)$，故 $x \in V + q$，即 $\displaystyle \left[0, 1\right) \subseteq \bigcup_{n=1}^\infty V_n$；另一方面，因 $V \subseteq \left[0, 1\right)$ 且 $q_n \in \left(-1, 1\right)$，恒有 $\displaystyle \bigcup_{n=1}^\infty V_n \subseteq \left(-1, 2\right)$。
 
   由勒贝格测度的单调性、可数可加性与平移不变性（$\mu\left(V_n\right) = \mu\left(V\right)$），立即得到
 
@@ -185,15 +185,15 @@ $$ {numbered=false}
 ::: definition {#def-sets-convex-minkowski title="凸集、凸包与闵可夫斯基和"}
 设 $C, A, B \subseteq \RR^n$。
 
-**(1)** 若对任意 $x, y \in C$ 与任意 $\lambda \in \left[0, 1\right]$ 均有 $\lambda x + \left(1 - \lambda\right) y \in C$，称 $C$ 为凸集（Convex Set）。
+1. 若对任意 $x, y \in C$ 与任意 $\lambda \in \left[0, 1\right]$ 均有 $\lambda x + \left(1 - \lambda\right) y \in C$，称 $C$ 为凸集（Convex Set）。
 
-**(2)** 包含 $A$ 的最小凸集称为 $A$ 的凸包（Convex Hull），等价于 $A$ 中所有有限凸组合构成的集合：
+2. 包含 $A$ 的最小凸集称为 $A$ 的凸包（Convex Hull），等价于 $A$ 中所有有限凸组合构成的集合：
 
 $$
 \conv\left(A\right) = \left\{\sum_{i=1}^k \lambda_i x_i \mid k \geq 1,\, x_i \in A,\, \lambda_i \geq 0,\, \sum_{i=1}^k \lambda_i = 1\right\}.
 $$ {#eq-sets-convex-hull}
 
-**(3)** 两集合的闵可夫斯基和（Minkowski Sum）定义为 $A + B \coloneqq \left\{a + b \mid a \in A \land b \in B\right\}$，数乘定义为 $\lambda A \coloneqq \left\{\lambda a \mid a \in A\right\}$。
+3. 两集合的闵可夫斯基和（Minkowski Sum）定义为 $A + B \coloneqq \left\{a + b \mid a \in A \land b \in B\right\}$，数乘定义为 $\lambda A \coloneqq \left\{\lambda a \mid a \in A\right\}$。
 :::
 
 在工程与不确定性决策中，集合论还衍生出模糊集合（以连续隶属函数 $\mu_A \colon X \to \left[0, 1\right]$ 替代二值示性函数，并以 $\min, \max, 1 - \mu_A$ 定义交、并、补）与粗糙集（利用等价类 $\left[x\right]_R$ 分别刻画目标集 $A$ 的下近似 $\underline{R}\left(A\right) = \left\{x \mid \left[x\right]_R \subseteq A\right\}$ 与上近似 $\overline{R}\left(A\right) = \left\{x \mid \left[x\right]_R \cap A \neq \emptyset\right\}$）。

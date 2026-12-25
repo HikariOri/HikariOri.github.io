@@ -394,7 +394,7 @@ title: "常微分方程与偏微分方程综合习题与参考答案"
 :::
 
 ::: exercise {#ex-de-28 title="Abel 恒等式证明"}
-设 $y_1, y_2$ 是方程 $y'' + P\left(x\right) y' + Q\left(x\right) y = 0$ 的两个解。证明 $W' = -P\left(x\right) W$，进而推导 $W\left(x\right) = W\left(x_0\right)\exp\!\left(-\int_{x_0}^x P\left(s\right)\dif s\right)$，并解释该结论与解空间线性无关性的关系。
+设 $y_1, y_2$ 是方程 $y'' + P\left(x\right) y' + Q\left(x\right) y = 0$ 的两个解。证明 $W' = -P\left(x\right) W$，进而推导 $\displaystyle W\left(x\right) = W\left(x_0\right)\exp\!\left(-\int_{x_0}^x P\left(s\right)\dif s\right)$，并解释该结论与解空间线性无关性的关系。
 :::
 
 ::: solution {fold="closed"}
@@ -410,9 +410,9 @@ title: "常微分方程与偏微分方程综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-1. 令 $p = y'$ 得 $p = C_1 \mathrm{e}^{x^2}$，故 $y = C_1\int \mathrm{e}^{x^2}\dif x + C_2$；
+1. 令 $p = y'$ 得 $p = C_1 \mathrm{e}^{x^2}$，故 $\displaystyle y = C_1\int \mathrm{e}^{x^2}\dif x + C_2$；
 2. 令 $p = y'$ 得 $p = -1 / \left(x + C_1\right)$ 或 $p \equiv 0$，故 $y = -\ln\left\lvert x + C_1 \right\rvert + C_2$ 及常数解 $y = C$；
-3. 乘以 $y'$ 积分得能量守恒 $\frac{1}{2}\left(y'\right)^2 + \frac{1}{4} y^4 = E$，故 $y' = \pm\sqrt{2E - y^4 / 2}$，隐式积分解为 $\int \frac{\mathrm{d}y}{\sqrt{2E - y^4 / 2}} = \pm x + C$。
+3. 乘以 $y'$ 积分得能量守恒 $\frac{1}{2}\left(y'\right)^2 + \frac{1}{4} y^4 = E$，故 $y' = \pm\sqrt{2E - y^4 / 2}$，隐式积分解为 $\displaystyle \int \frac{\mathrm{d}y}{\sqrt{2E - y^4 / 2}} = \pm x + C$。
 :::
 
 ::: exercise {#ex-de-30 title="Cauchy–Euler 方程"}
@@ -444,11 +444,11 @@ title: "常微分方程与偏微分方程综合习题与参考答案"
 :::
 
 ::: exercise {#ex-de-32 title="幂级数展开构造基本解组"}
-对 $y'' - x y' - y = 0$ 设 $y\left(x\right) = \sum_{n=0}^{\infty} a_n x^n$，推导 $a_n$ 的递推关系并分别构造两个线性无关的级数解。
+对 $y'' - x y' - y = 0$ 设 $\displaystyle y\left(x\right) = \sum_{n=0}^{\infty} a_n x^n$，推导 $a_n$ 的递推关系并分别构造两个线性无关的级数解。
 :::
 
 ::: solution {fold="closed"}
-递推关系 $a_{n+2} = \frac{a_n}{n + 2}$。取 $a_0 = 1, a_1 = 0$ 得 $y_1\left(x\right) = \sum_{k=0}^{\infty} \frac{x^{2k}}{2^k k!} = \mathrm{e}^{x^2 / 2}$；取 $a_0 = 0, a_1 = 1$ 得 $y_2\left(x\right) = \sum_{k=0}^{\infty} \frac{x^{2k+1}}{\left(2k + 1\right)!!}$。
+递推关系 $a_{n+2} = \frac{a_n}{n + 2}$。取 $a_0 = 1, a_1 = 0$ 得 $\displaystyle y_1\left(x\right) = \sum_{k=0}^{\infty} \frac{x^{2k}}{2^k k!} = \mathrm{e}^{x^2 / 2}$；取 $a_0 = 0, a_1 = 1$ 得 $\displaystyle y_2\left(x\right) = \sum_{k=0}^{\infty} \frac{x^{2k+1}}{\left(2k + 1\right)!!}$。
 :::
 
 ::: exercise {#ex-de-33 title="常点与奇点分类"}
@@ -474,7 +474,7 @@ title: "常微分方程与偏微分方程综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-指标方程 $r\left(r - 1\right) + r - 1 = r^2 - 1 = 0$，指标根 $r_1 = 1,\; r_2 = -1$。较大根给出 $J_1\left(x\right) = \sum_{k=0}^{\infty}\frac{\left(-1\right)^k}{k!\left(k + 1\right)!}\left(x / 2\right)^{2k+1}$；因 $r_1 - r_2 = 2 \in \NN$ 为正整数，较小根处递推出现零分母，第二解 $Y_1\left(x\right)$ 必须含对数项 $\ln x$。
+指标方程 $r\left(r - 1\right) + r - 1 = r^2 - 1 = 0$，指标根 $r_1 = 1,\; r_2 = -1$。较大根给出 $\displaystyle J_1\left(x\right) = \sum_{k=0}^{\infty}\frac{\left(-1\right)^k}{k!\left(k + 1\right)!}\left(x / 2\right)^{2k+1}$；因 $r_1 - r_2 = 2 \in \NN$ 为正整数，较小根处递推出现零分母，第二解 $Y_1\left(x\right)$ 必须含对数项 $\ln x$。
 :::
 
 ::: exercise {#ex-de-35 title="Legendre 方程与正交多项式"}
@@ -482,7 +482,7 @@ title: "常微分方程与偏微分方程综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-$P_0\left(x\right) = 1$，$P_1\left(x\right) = x$，$P_2\left(x\right) = \frac{1}{2}\left(3x^2 - 1\right)$，$P_3\left(x\right) = \frac{1}{2}\left(5x^3 - 3x\right)$。直接逐对积分或利用 Sturm–Liouville 自伴形式 $-\bigl(\left(1 - x^2\right) y'\bigr)' = n\left(n + 1\right) y$ 可证 $\int_{-1}^1 P_m P_n\dif x = 0$（$m \neq n$）。
+$P_0\left(x\right) = 1$，$P_1\left(x\right) = x$，$P_2\left(x\right) = \frac{1}{2}\left(3x^2 - 1\right)$，$P_3\left(x\right) = \frac{1}{2}\left(5x^3 - 3x\right)$。直接逐对积分或利用 Sturm–Liouville 自伴形式 $-\bigl(\left(1 - x^2\right) y'\bigr)' = n\left(n + 1\right) y$ 可证 $\displaystyle \int_{-1}^1 P_m P_n\dif x = 0$（$m \neq n$）。
 :::
 
 ::: exercise {#ex-de-36 title="零阶 Bessel 函数"}
@@ -526,7 +526,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$G\left(x, \xi\right) = x\left(1 - \xi\right)$（$x \leq \xi$）及 $\xi\left(1 - x\right)$（$x \geq \xi$）；积分解 $y\left(x\right) = \int_0^1 G\left(x, \xi\right) f\left(\xi\right)\dif\xi$；当 $f \equiv 1$ 时算出 $y\left(x\right) = \frac{1}{2} x\left(1 - x\right)$，满足 $-y'' = 1$ 与零边值。
+$G\left(x, \xi\right) = x\left(1 - \xi\right)$（$x \leq \xi$）及 $\xi\left(1 - x\right)$（$x \geq \xi$）；积分解 $\displaystyle y\left(x\right) = \int_0^1 G\left(x, \xi\right) f\left(\xi\right)\dif\xi$；当 $f \equiv 1$ 时算出 $y\left(x\right) = \frac{1}{2} x\left(1 - x\right)$，满足 $-y'' = 1$ 与零边值。
 :::
 
 ::: exercise {#ex-de-40 title="Sturm–Liouville 特征值问题"}
@@ -635,7 +635,7 @@ $\boldsymbol{\Phi}\left(t\right) = \diag\left(\mathrm{e}^{t^2 / 2}, \mathrm{e}^{
 :::
 
 ::: exercise {#ex-de-48 title="不可交换时变矩阵与 Airy 方程"}
-设 $\mathbf{A}\left(t\right) = \begin{bmatrix} 0 & 1 \\ t & 0 \end{bmatrix}$。计算交换子 $\left[\mathbf{A}\left(t_1\right), \mathbf{A}\left(t_2\right)\right] = \mathbf{A}\left(t_1\right)\mathbf{A}\left(t_2\right) - \mathbf{A}\left(t_2\right)\mathbf{A}\left(t_1\right)$，说明为何不能直接取 $\boldsymbol{\Phi}\left(t, 0\right) = \exp\!\left(\int_0^t \mathbf{A}\left(s\right)\dif s\right)$；再将该系统化为二阶标量 ODE 并识别其对应的特殊函数方程。
+设 $\mathbf{A}\left(t\right) = \begin{bmatrix} 0 & 1 \\ t & 0 \end{bmatrix}$。计算交换子 $\left[\mathbf{A}\left(t_1\right), \mathbf{A}\left(t_2\right)\right] = \mathbf{A}\left(t_1\right)\mathbf{A}\left(t_2\right) - \mathbf{A}\left(t_2\right)\mathbf{A}\left(t_1\right)$，说明为何不能直接取 $\displaystyle \boldsymbol{\Phi}\left(t, 0\right) = \exp\!\left(\int_0^t \mathbf{A}\left(s\right)\dif s\right)$；再将该系统化为二阶标量 ODE 并识别其对应的特殊函数方程。
 :::
 
 ::: solution {fold="closed"}
@@ -655,7 +655,7 @@ $\mathbf{A} = \begin{bmatrix} 0 & 1 \\ -5 / 2 & -3 / 2 \end{bmatrix},\; \mathbf{
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}\left(t\right) = \begin{bmatrix} 0 & 1 \\ 2q\cos 2t - a & 0 \end{bmatrix}$，最小周期 $T = \pi$。由刘维尔公式 $\det\mathbf{M} = \exp\bigl(\int_0^\pi \tr\mathbf{A}\dif t\bigr) = 1$，故两 Floquet 乘子 $\rho_1, \rho_2$ 满足 $\rho_1 \rho_2 = 1$：若 $\left\lvert \tr\mathbf{M} \right\rvert < 2$ 则两乘子位于单位圆上共轭且零解稳定；若 $\left\lvert \tr\mathbf{M} \right\rvert > 2$ 则有一乘子模大于 $1$ 而参数共振失稳。$a = 1,\; q = 0.2$ 处于主共振舌内，数值积分单周期得 $\left\lvert \tr\mathbf{M} \right\rvert > 2$，零解不稳定。
+$\mathbf{A}\left(t\right) = \begin{bmatrix} 0 & 1 \\ 2q\cos 2t - a & 0 \end{bmatrix}$，最小周期 $T = \pi$。由刘维尔公式 $\displaystyle \det\mathbf{M} = \exp\bigl(\int_0^\pi \tr\mathbf{A}\dif t\bigr) = 1$，故两 Floquet 乘子 $\rho_1, \rho_2$ 满足 $\rho_1 \rho_2 = 1$：若 $\left\lvert \tr\mathbf{M} \right\rvert < 2$ 则两乘子位于单位圆上共轭且零解稳定；若 $\left\lvert \tr\mathbf{M} \right\rvert > 2$ 则有一乘子模大于 $1$ 而参数共振失稳。$a = 1,\; q = 0.2$ 处于主共振舌内，数值积分单周期得 $\left\lvert \tr\mathbf{M} \right\rvert > 2$，零解不稳定。
 :::
 
 ### 存在性、唯一性与适定性
@@ -706,7 +706,7 @@ $\mathbf{A}\left(t\right) = \begin{bmatrix} 0 & 1 \\ 2q\cos 2t - a & 0 \end{bmat
 :::
 
 ::: solution {fold="closed"}
-$y_k\left(t\right) = \sum_{m=1}^k \frac{t^m}{m!}$（$k = 1, \dots, 5$），迭代极限为 $y\left(t\right) = \mathrm{e}^t - 1$。
+$\displaystyle y_k\left(t\right) = \sum_{m=1}^k \frac{t^m}{m!}$（$k = 1, \dots, 5$），迭代极限为 $y\left(t\right) = \mathrm{e}^t - 1$。
 :::
 
 ::: exercise {#ex-de-55 title="Banach 不动点定理证明局部存在唯一性"}
@@ -714,7 +714,7 @@ $y_k\left(t\right) = \sum_{m=1}^k \frac{t^m}{m!}$（$k = 1, \dots, 5$），迭�
 :::
 
 ::: solution {fold="closed"}
-定义 $\left(\mathcal{T} y\right)\left(t\right) = y_0 + \int_0^t f\left(s, y\left(s\right)\right)\dif s$，则 $\left\lVert \mathcal{T} u - \mathcal{T} v \right\rVert_\infty \leq L T\left\lVert u - v \right\rVert_\infty$；取 $T < 1 / L$ 使 $L T < 1$，由完备空间 $C\left[0, T\right]$ 上的 Banach 不动点定理即证唯一解存在。
+定义 $\displaystyle \left(\mathcal{T} y\right)\left(t\right) = y_0 + \int_0^t f\left(s, y\left(s\right)\right)\dif s$，则 $\left\lVert \mathcal{T} u - \mathcal{T} v \right\rVert_\infty \leq L T\left\lVert u - v \right\rVert_\infty$；取 $T < 1 / L$ 使 $L T < 1$，由完备空间 $C\left[0, T\right]$ 上的 Banach 不动点定理即证唯一解存在。
 :::
 
 ::: exercise {#ex-de-56 title="有限时间爆破"}
@@ -734,7 +734,7 @@ $p = 1$ 时 $y = \mathrm{e}^t$ 无有限时间爆破；$p \neq 1$ 时 $y\left(t\
 :::
 
 ::: exercise {#ex-de-58 title="Grönwall 不等式及其应用"}
-设连续非负函数 $u\left(t\right)$ 满足 $u\left(t\right) \leq 2 + 3\int_0^t u\left(s\right)\dif s$，求 $u\left(t\right)$ 的显式上界；并证明一般积分形式 Grönwall 不等式，说明其在 ODE 唯一性证明中的作用。
+设连续非负函数 $u\left(t\right)$ 满足 $\displaystyle u\left(t\right) \leq 2 + 3\int_0^t u\left(s\right)\dif s$，求 $u\left(t\right)$ 的显式上界；并证明一般积分形式 Grönwall 不等式，说明其在 ODE 唯一性证明中的作用。
 :::
 
 ::: solution {fold="closed"}
@@ -746,7 +746,7 @@ $u\left(t\right) \leq 2\mathrm{e}^{3t}$。积分形式证明参见@ref(lem-de-gr
 :::
 
 ::: solution {fold="closed"}
-记 $u\left(t\right) = \left\lvert x\left(t\right) - y\left(t\right) \right\rvert$，由积分形式与 Lipschitz 条件得 $u\left(t\right) \leq u\left(0\right) + L\int_0^t u\left(s\right)\dif s$，套用 Grönwall 不等式即证。初值误差最坏按指数 $\mathrm{e}^{L t}$ 放大，但在有限时间区间上对初值一致连续依赖。
+记 $u\left(t\right) = \left\lvert x\left(t\right) - y\left(t\right) \right\rvert$，由积分形式与 Lipschitz 条件得 $\displaystyle u\left(t\right) \leq u\left(0\right) + L\int_0^t u\left(s\right)\dif s$，套用 Grönwall 不等式即证。初值误差最坏按指数 $\mathrm{e}^{L t}$ 放大，但在有限时间区间上对初值一致连续依赖。
 :::
 
 ::: exercise {#ex-de-60 title="线性增长条件与全局存在性"}
@@ -754,7 +754,7 @@ $u\left(t\right) \leq 2\mathrm{e}^{3t}$。积分形式证明参见@ref(lem-de-gr
 :::
 
 ::: solution {fold="closed"}
-由积分形式得 $\left\lvert x\left(t\right) \right\rvert \leq \left\lvert x_0 \right\rvert + a t + b\int_0^t \left\lvert x\left(s\right) \right\rvert\dif s$，在任意有限区间 $\left[0, T\right]$ 上由 Grönwall 得 $\left\lvert x\left(t\right) \right\rvert \leq \left(\left\lvert x_0 \right\rvert + a T\right)\mathrm{e}^{b T} < \infty$。状态在任意有限时间内不逃逸至无穷，由延拓定理知解可延拓至 $\left[0, +\infty\right)$。
+由积分形式得 $\displaystyle \left\lvert x\left(t\right) \right\rvert \leq \left\lvert x_0 \right\rvert + a t + b\int_0^t \left\lvert x\left(s\right) \right\rvert\dif s$，在任意有限区间 $\left[0, T\right]$ 上由 Grönwall 得 $\left\lvert x\left(t\right) \right\rvert \leq \left(\left\lvert x_0 \right\rvert + a T\right)\mathrm{e}^{b T} < \infty$。状态在任意有限时间内不逃逸至无穷，由延拓定理知解可延拓至 $\left[0, +\infty\right)$。
 :::
 
 ### 动力系统、稳定性与混沌
@@ -928,7 +928,7 @@ $A\left(\omega\right) = \bigl[\left(4 - \omega^2\right)^2 + 0.16\omega^2\bigr]^{
 :::
 
 ::: solution {fold="closed"}
-机械能 $E = \frac{1}{2}\dot{\theta}^2 + \frac{g}{l}\left(1 - \cos\theta\right)$ 满足 $\dot{E} = 0$。$E < 2g / l$ 为闭合振荡，$E = 2g / l$ 为连接鞍点 $\left(\pm\pi, 0\right)$ 的异宿分界轨，$E > 2g / l$ 为连续旋转。小角度 $\sin\theta \approx \theta$ 得 $T \approx 2\pi\sqrt{l / g}$；振幅 $\theta_0$ 时的精确周期为 $T = 4\sqrt{\frac{l}{g}}\int_0^{\pi / 2}\frac{\mathrm{d}\varphi}{\sqrt{1 - k^2\sin^2\varphi}}$，其中 $k = \sin\left(\theta_0 / 2\right)$。
+机械能 $E = \frac{1}{2}\dot{\theta}^2 + \frac{g}{l}\left(1 - \cos\theta\right)$ 满足 $\dot{E} = 0$。$E < 2g / l$ 为闭合振荡，$E = 2g / l$ 为连接鞍点 $\left(\pm\pi, 0\right)$ 的异宿分界轨，$E > 2g / l$ 为连续旋转。小角度 $\sin\theta \approx \theta$ 得 $T \approx 2\pi\sqrt{l / g}$；振幅 $\theta_0$ 时的精确周期为 $\displaystyle T = 4\sqrt{\frac{l}{g}}\int_0^{\pi / 2}\frac{\mathrm{d}\varphi}{\sqrt{1 - k^2\sin^2\varphi}}$，其中 $k = \sin\left(\theta_0 / 2\right)$。
 :::
 
 ::: exercise {#ex-de-79 title="Lotka–Volterra 捕食者–猎物模型"}
@@ -1065,7 +1065,7 @@ $\mathbf{A}$ 的特征值为 $5$ 与 $1$，对应单位正交特征向量 $\frac
 :::
 
 ::: solution {fold="closed"}
-由 $\frac{\mathrm{d} }{\mathrm{d} t}\int_a^b \rho\dif x = J\left(a, t\right) - J\left(b, t\right) + \int_a^b s\dif x = \int_a^b \left(-J_x + s\right)\dif x$ 及区间任意性即得 $\rho_t + J_x = s$；分别代入三种通量立得 $\rho_t + c\rho_x = s$、$\rho_t = D\rho_{xx} + s$ 与 $\rho_t + c\rho_x = D\rho_{xx} + s$。
+由 $\displaystyle \frac{\mathrm{d} }{\mathrm{d} t}\int_a^b \rho\dif x = J\left(a, t\right) - J\left(b, t\right) + \int_a^b s\dif x = \int_a^b \left(-J_x + s\right)\dif x$ 及区间任意性即得 $\rho_t + J_x = s$；分别代入三种通量立得 $\rho_t + c\rho_x = s$、$\rho_t = D\rho_{xx} + s$ 与 $\rho_t + c\rho_x = D\rho_{xx} + s$。
 :::
 
 ### 一阶 PDE 与特征线法
@@ -1091,7 +1091,7 @@ $u\left(x, t\right) = \mathrm{e}^{-\left(x - 3t\right)^2}$；高斯波峰以恒�
 :::
 
 ::: solution {fold="closed"}
-$u\left(x, t\right) = \left(x - 2t\right)^2 + 3t$；一般情形沿特征线积分得 $u\left(x, t\right) = u_0\left(x - c t\right) + \int_0^t f\bigl(x - c\left(t - s\right), s\bigr)\dif s$。
+$u\left(x, t\right) = \left(x - 2t\right)^2 + 3t$；一般情形沿特征线积分得 $\displaystyle u\left(x, t\right) = u_0\left(x - c t\right) + \int_0^t f\bigl(x - c\left(t - s\right), s\bigr)\dif s$。
 :::
 
 ::: exercise {#ex-de-94 title="带衰减项的输运方程"}
@@ -1147,7 +1147,7 @@ $u\left(x, t\right) = \mathrm{e}^{-k t}\sin\left(x - c t\right)$；波形以速�
 :::
 
 ::: solution {fold="closed"}
-代入 $u = -2\nu\phi_x / \phi$ 化简得 $u_t + u u_x - \nu u_{xx} = -2\nu\partial_x\bigl(\frac{\phi_t - \nu\phi_{xx}}{\phi}\bigr) = 0$。由初值积分得 $\phi\left(x, 0\right) = \exp\!\left(-\frac{1}{2\nu}\int_0^x f\left(s\right)\dif s\right)$，再与一维热核卷积即得有黏 Burgers 方程的显式积分解。
+代入 $u = -2\nu\phi_x / \phi$ 化简得 $u_t + u u_x - \nu u_{xx} = -2\nu\partial_x\bigl(\frac{\phi_t - \nu\phi_{xx}}{\phi}\bigr) = 0$。由初值积分得 $\displaystyle \phi\left(x, 0\right) = \exp\!\left(-\frac{1}{2\nu}\int_0^x f\left(s\right)\dif s\right)$，再与一维热核卷积即得有黏 Burgers 方程的显式积分解。
 :::
 
 ### Laplace 方程与 Poisson 方程
@@ -1189,7 +1189,7 @@ $u\left(x, y\right) = T_0\frac{\sinh\left(\pi y / L\right)}{\sinh\left(\pi H / L
 :::
 
 ::: solution {fold="closed"}
-$u\left(x, y\right) = \sum_{n=1}^{\infty} b_n\frac{\sinh\left(n\pi y / L\right)}{\sinh\left(n\pi H / L\right)}\sin\frac{n\pi x}{L}$，其中 $b_n = \frac{2}{L}\int_0^L f\left(x\right)\sin\frac{n\pi x}{L}\dif x$。对 $L = H = 1,\; f\left(x\right) = x\left(1 - x\right)$，分部积分得 $b_n = \frac{4\left[1 - \left(-1\right)^n\right]}{n^3 \pi^3}$。
+$\displaystyle u\left(x, y\right) = \sum_{n=1}^{\infty} b_n\frac{\sinh\left(n\pi y / L\right)}{\sinh\left(n\pi H / L\right)}\sin\frac{n\pi x}{L}$，其中 $\displaystyle b_n = \frac{2}{L}\int_0^L f\left(x\right)\sin\frac{n\pi x}{L}\dif x$。对 $L = H = 1,\; f\left(x\right) = x\left(1 - x\right)$，分部积分得 $b_n = \frac{4\left[1 - \left(-1\right)^n\right]}{n^3 \pi^3}$。
 :::
 
 ::: exercise {#ex-de-105 title="单位圆盘内的 Laplace 方程"}
@@ -1225,19 +1225,19 @@ $u\left(x, y\right) = \sum_{n=1}^{\infty} b_n\frac{\sinh\left(n\pi y / L\right)}
 :::
 
 ::: exercise {#ex-de-109 title="Neumann 相容条件"}
-对泊松方程 $-\Delta u = f$（$\Omega$ 内）与 Neumann 边界 $\frac{\partial u}{\partial n} = g$（$\partial\Omega$ 上），利用散度定理推导相容条件 $\int_\Omega f\dif\mathbf{x} = -\int_{\partial\Omega} g\dif S$，并说明连通域上解至多相差一个常数。
+对泊松方程 $-\Delta u = f$（$\Omega$ 内）与 Neumann 边界 $\frac{\partial u}{\partial n} = g$（$\partial\Omega$ 上），利用散度定理推导相容条件 $\displaystyle \int_\Omega f\dif\mathbf{x} = -\int_{\partial\Omega} g\dif S$，并说明连通域上解至多相差一个常数。
 :::
 
 ::: solution {fold="closed"}
-对 $-\Delta u = f$ 在 $\Omega$ 上积分并应用散度定理得 $\int_\Omega f\dif\mathbf{x} = -\int_\Omega \nabla\cdot\left(\nabla u\right)\dif\mathbf{x} = -\int_{\partial\Omega}\frac{\partial u}{\partial n}\dif S = -\int_{\partial\Omega} g\dif S$。若 $u_1, u_2$ 同解，则差函数 $w$ 满足 $\int_\Omega \left\lVert \nabla w \right\rVert^2\dif\mathbf{x} = 0$，连通域上必为常数。
+对 $-\Delta u = f$ 在 $\Omega$ 上积分并应用散度定理得 $\displaystyle \int_\Omega f\dif\mathbf{x} = -\int_\Omega \nabla\cdot\left(\nabla u\right)\dif\mathbf{x} = -\int_{\partial\Omega}\frac{\partial u}{\partial n}\dif S = -\int_{\partial\Omega} g\dif S$。若 $u_1, u_2$ 同解，则差函数 $w$ 满足 $\displaystyle \int_\Omega \left\lVert \nabla w \right\rVert^2\dif\mathbf{x} = 0$，连通域上必为常数。
 :::
 
 ::: exercise {#ex-de-110 title="三维 Poisson 方程的 Green 函数"}
-在分布意义下证明三维牛顿势核 $G\left(\mathbf{x}\right) = \frac{1}{4\pi\left\lVert \mathbf{x} \right\rVert}$ 满足 $-\Delta G = \delta_0$，推导卷积分表示 $u\left(\mathbf{x}\right) = \int_{\RR^3} G\left(\mathbf{x} - \mathbf{y}\right) f\left(\mathbf{y}\right)\dif\mathbf{y}$，并讨论对 $f$ 的衰减、正则性及 $u$ 的远场条件。
+在分布意义下证明三维牛顿势核 $G\left(\mathbf{x}\right) = \frac{1}{4\pi\left\lVert \mathbf{x} \right\rVert}$ 满足 $-\Delta G = \delta_0$，推导卷积分表示 $\displaystyle u\left(\mathbf{x}\right) = \int_{\RR^3} G\left(\mathbf{x} - \mathbf{y}\right) f\left(\mathbf{y}\right)\dif\mathbf{y}$，并讨论对 $f$ 的衰减、正则性及 $u$ 的远场条件。
 :::
 
 ::: solution {fold="closed"}
-在挖去小球 $B_\varepsilon\left(\mathbf{0}\right)$ 的区域上对测试函数 $\varphi \in C_c^\infty\left(\RR^3\right)$ 应用格林第二恒等式，因 $G$ 在原点外调和，体积分为零；球面积分中 $\partial_r G = -\left(4\pi\varepsilon^2\right)^{-1}$ 与球面积 $4\pi\varepsilon^2$ 恰好相消，令 $\varepsilon \to 0^+$ 得 $-\int_{\RR^3} G\Delta\varphi\dif\mathbf{x} = \varphi\left(\mathbf{0}\right)$，即 $-\Delta G = \delta_0$。卷积解要求 $f$ 具足够衰减与局部 Hölder 连续性（如 $f \in C_c^2\left(\RR^3\right)$），并自动满足无穷远衰减 $u\left(\mathbf{x}\right) \to 0$。
+在挖去小球 $B_\varepsilon\left(\mathbf{0}\right)$ 的区域上对测试函数 $\varphi \in C_c^\infty\left(\RR^3\right)$ 应用格林第二恒等式，因 $G$ 在原点外调和，体积分为零；球面积分中 $\partial_r G = -\left(4\pi\varepsilon^2\right)^{-1}$ 与球面积 $4\pi\varepsilon^2$ 恰好相消，令 $\varepsilon \to 0^+$ 得 $\displaystyle -\int_{\RR^3} G\Delta\varphi\dif\mathbf{x} = \varphi\left(\mathbf{0}\right)$，即 $-\Delta G = \delta_0$。卷积解要求 $f$ 具足够衰减与局部 Hölder 连续性（如 $f \in C_c^2\left(\RR^3\right)$），并自动满足无穷远衰减 $u\left(\mathbf{x}\right) \to 0$。
 :::
 
 ### 热传导方程与扩散方程
@@ -1263,7 +1263,7 @@ $u\left(x, t\right) = 2\mathrm{e}^{-t}\sin x + 3\mathrm{e}^{-9t}\sin 3x - 4\math
 :::
 
 ::: solution {fold="closed"}
-$u\left(x, t\right) = \sum_{n=1}^{\infty} b_n\sin\frac{n\pi x}{L}\mathrm{e}^{-\alpha n^2 \pi^2 t / L^2}$，其中 $b_n = \frac{4 L^2\left[1 - \left(-1\right)^n\right]}{n^3 \pi^3}$。
+$\displaystyle u\left(x, t\right) = \sum_{n=1}^{\infty} b_n\sin\frac{n\pi x}{L}\mathrm{e}^{-\alpha n^2 \pi^2 t / L^2}$，其中 $b_n = \frac{4 L^2\left[1 - \left(-1\right)^n\right]}{n^3 \pi^3}$。
 :::
 
 ::: exercise {#ex-de-114 title="非齐次边界热方程"}
@@ -1275,11 +1275,11 @@ $u\left(x, t\right) = \sum_{n=1}^{\infty} b_n\sin\frac{n\pi x}{L}\mathrm{e}^{-\a
 :::
 
 ::: exercise {#ex-de-115 title="绝热边界 Neumann 热方程"}
-对两端绝热杆 $u_t = \alpha u_{xx}$（$0 < x < L$），$u_x\left(0, t\right) = u_x\left(L, t\right) = 0$，$u\left(x, 0\right) = f\left(x\right)$，推导傅里叶余弦级数解，证明总热量（平均温度）守恒，并求 $\lim_{t \to +\infty} u\left(x, t\right)$。
+对两端绝热杆 $u_t = \alpha u_{xx}$（$0 < x < L$），$u_x\left(0, t\right) = u_x\left(L, t\right) = 0$，$u\left(x, 0\right) = f\left(x\right)$，推导傅里叶余弦级数解，证明总热量（平均温度）守恒，并求 $\displaystyle \lim_{t \to +\infty} u\left(x, t\right)$。
 :::
 
 ::: solution {fold="closed"}
-$u\left(x, t\right) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n\cos\frac{n\pi x}{L}\mathrm{e}^{-\alpha n^2 \pi^2 t / L^2}$，$a_n = \frac{2}{L}\int_0^L f\left(\xi\right)\cos\frac{n\pi\xi}{L}\dif\xi$。因 $\frac{\mathrm{d} }{\mathrm{d} t}\int_0^L u\dif x = \alpha\bigl[u_x\bigr]_0^L = 0$，总热量守恒，且 $\lim_{t \to +\infty} u\left(x, t\right) = \frac{a_0}{2} = \frac{1}{L}\int_0^L f\left(\xi\right)\dif\xi$。
+$\displaystyle u\left(x, t\right) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n\cos\frac{n\pi x}{L}\mathrm{e}^{-\alpha n^2 \pi^2 t / L^2}$，$\displaystyle a_n = \frac{2}{L}\int_0^L f\left(\xi\right)\cos\frac{n\pi\xi}{L}\dif\xi$。因 $\displaystyle \frac{\mathrm{d} }{\mathrm{d} t}\int_0^L u\dif x = \alpha\bigl[u_x\bigr]_0^L = 0$，总热量守恒，且 $\displaystyle \lim_{t \to +\infty} u\left(x, t\right) = \frac{a_0}{2} = \frac{1}{L}\int_0^L f\left(\xi\right)\dif\xi$。
 :::
 
 ::: exercise {#ex-de-116 title="周期边界热方程"}
@@ -1307,11 +1307,11 @@ $u\left(x, t\right) = 2 + \mathrm{e}^{-t}\cos x + 3\mathrm{e}^{-4t}\sin 2x$。
 :::
 
 ::: exercise {#ex-de-119 title="热方程能量估计与指数衰减"}
-对有界域零 Dirichlet 边界热方程 $u_t = \alpha\Delta u$，定义能量 $E\left(t\right) = \frac{1}{2}\int_\Omega u^2\dif\mathbf{x}$。证明 $\frac{\mathrm{d} E}{\mathrm{d} t} = -\alpha\int_\Omega \left\lVert \nabla u \right\rVert^2\dif\mathbf{x}$，并结合 Poincaré 不等式推出能量指数衰减估计。
+对有界域零 Dirichlet 边界热方程 $u_t = \alpha\Delta u$，定义能量 $\displaystyle E\left(t\right) = \frac{1}{2}\int_\Omega u^2\dif\mathbf{x}$。证明 $\displaystyle \frac{\mathrm{d} E}{\mathrm{d} t} = -\alpha\int_\Omega \left\lVert \nabla u \right\rVert^2\dif\mathbf{x}$，并结合 Poincaré 不等式推出能量指数衰减估计。
 :::
 
 ::: solution {fold="closed"}
-$\frac{\mathrm{d} E}{\mathrm{d} t} = \int_\Omega u u_t\dif\mathbf{x} = \alpha\int_\Omega u\Delta u\dif\mathbf{x} = -\alpha\int_\Omega \left\lVert \nabla u \right\rVert^2\dif\mathbf{x}$。由 Poincaré 不等式 $\left\lVert \nabla u \right\rVert_{L^2}^2 \geq \lambda_1\left\lVert u \right\rVert_{L^2}^2 = 2\lambda_1 E$ 得 $E'\left(t\right) \leq -2\alpha\lambda_1 E\left(t\right)$，故 $E\left(t\right) \leq E\left(0\right)\mathrm{e}^{-2\alpha\lambda_1 t}$。
+$\displaystyle \frac{\mathrm{d} E}{\mathrm{d} t} = \int_\Omega u u_t\dif\mathbf{x} = \alpha\int_\Omega u\Delta u\dif\mathbf{x} = -\alpha\int_\Omega \left\lVert \nabla u \right\rVert^2\dif\mathbf{x}$。由 Poincaré 不等式 $\left\lVert \nabla u \right\rVert_{L^2}^2 \geq \lambda_1\left\lVert u \right\rVert_{L^2}^2 = 2\lambda_1 E$ 得 $E'\left(t\right) \leq -2\alpha\lambda_1 E\left(t\right)$，故 $E\left(t\right) \leq E\left(0\right)\mathrm{e}^{-2\alpha\lambda_1 t}$。
 :::
 
 ::: exercise {#ex-de-120 title="反向热方程的 Hadamard 不适定性"}
@@ -1337,7 +1337,7 @@ $u\left(x, t\right) = \frac{1}{2}\bigl[\sin\left(x - 2t\right) + \sin\left(x + 2
 :::
 
 ::: solution {fold="closed"}
-$u\left(x, t\right) = \frac{1}{2c}\int_{x - c t}^{x + c t}\cos s\dif s = \frac{1}{c}\cos x\sin c t$。
+$\displaystyle u\left(x, t\right) = \frac{1}{2c}\int_{x - c t}^{x + c t}\cos s\dif s = \frac{1}{c}\cos x\sin c t$。
 :::
 
 ::: exercise {#ex-de-123 title="固定端单模态弦振动"}
@@ -1353,15 +1353,15 @@ $u\left(x, t\right) = \sin\frac{\pi x}{L}\cos\frac{c\pi t}{L}$；角频率 $\ome
 :::
 
 ::: solution {fold="closed"}
-一般解 $u\left(x, t\right) = \sum_{n=1}^{\infty}\left(A_n\cos\frac{n\pi c t}{L} + B_n\sin\frac{n\pi c t}{L}\right)\sin\frac{n\pi x}{L}$，其中 $A_n = \frac{2}{L}\int_0^L f\sin\frac{n\pi x}{L}\dif x$，$B_n = \frac{2}{n\pi c}\int_0^L g\sin\frac{n\pi x}{L}\dif x$；特例解为 $u\left(x, t\right) = 2\sin x\cos t - \sin 3x\cos 3t + 2\sin 2x\sin 2t$。
+一般解 $\displaystyle u\left(x, t\right) = \sum_{n=1}^{\infty}\left(A_n\cos\frac{n\pi c t}{L} + B_n\sin\frac{n\pi c t}{L}\right)\sin\frac{n\pi x}{L}$，其中 $\displaystyle A_n = \frac{2}{L}\int_0^L f\sin\frac{n\pi x}{L}\dif x$，$\displaystyle B_n = \frac{2}{n\pi c}\int_0^L g\sin\frac{n\pi x}{L}\dif x$；特例解为 $u\left(x, t\right) = 2\sin x\cos t - \sin 3x\cos 3t + 2\sin 2x\sin 2t$。
 :::
 
 ::: exercise {#ex-de-125 title="波动方程的能量守恒与唯一性"}
-对 $u_{tt} = c^2\Delta u$ 定义总能量 $E\left(t\right) = \frac{1}{2}\int_\Omega \left(u_t^2 + c^2\left\lVert \nabla u \right\rVert^2\right)\dif\mathbf{x}$。证明在零 Dirichlet 或零 Neumann 边界条件下 $E'\left(t\right) = 0$，并由此证明光滑解的唯一性。
+对 $u_{tt} = c^2\Delta u$ 定义总能量 $\displaystyle E\left(t\right) = \frac{1}{2}\int_\Omega \left(u_t^2 + c^2\left\lVert \nabla u \right\rVert^2\right)\dif\mathbf{x}$。证明在零 Dirichlet 或零 Neumann 边界条件下 $E'\left(t\right) = 0$，并由此证明光滑解的唯一性。
 :::
 
 ::: solution {fold="closed"}
-$E'\left(t\right) = \int_\Omega \left(u_t u_{tt} + c^2\nabla u\cdot\nabla u_t\right)\dif\mathbf{x} = \int_\Omega u_t\left(u_{tt} - c^2\Delta u\right)\dif\mathbf{x} + c^2\int_{\partial\Omega} u_t\frac{\partial u}{\partial n}\dif S = 0$。两同初边值解之差 $w$ 满足 $E_w\left(t\right) \equiv E_w\left(0\right) = 0$，故 $w_t \equiv 0$ 且 $\nabla w \equiv \mathbf{0}$，结合零初值立得 $w \equiv 0$。
+$\displaystyle E'\left(t\right) = \int_\Omega \left(u_t u_{tt} + c^2\nabla u\cdot\nabla u_t\right)\dif\mathbf{x} = \int_\Omega u_t\left(u_{tt} - c^2\Delta u\right)\dif\mathbf{x} + c^2\int_{\partial\Omega} u_t\frac{\partial u}{\partial n}\dif S = 0$。两同初边值解之差 $w$ 满足 $E_w\left(t\right) \equiv E_w\left(0\right) = 0$，故 $w_t \equiv 0$ 且 $\nabla w \equiv \mathbf{0}$，结合零初值立得 $w \equiv 0$。
 :::
 
 ::: exercise {#ex-de-126 title="阻尼波动方程"}
@@ -1385,7 +1385,7 @@ $E'\left(t\right) = \int_\Omega \left(u_t u_{tt} + c^2\nabla u\cdot\nabla u_t\ri
 :::
 
 ::: solution {fold="closed"}
-边界条件 $\psi\left(0\right) = \psi\left(L\right) = 0$ 导出本征态 $\phi_n\left(x\right) = \sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L}$ 与量子化能级 $E_n = \frac{n^2 \pi^2 \hbar^2}{2m L^2}$（$n \in \NN$）；任意归一化初态 $\psi_0 = \sum c_n\phi_n$ 的含时演化为 $\psi\left(x, t\right) = \sum_{n=1}^{\infty} c_n\phi_n\left(x\right)\mathrm{e}^{-\mathrm{i} E_n t / \hbar}$。
+边界条件 $\psi\left(0\right) = \psi\left(L\right) = 0$ 导出本征态 $\phi_n\left(x\right) = \sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L}$ 与量子化能级 $E_n = \frac{n^2 \pi^2 \hbar^2}{2m L^2}$（$n \in \NN$）；任意归一化初态 $\displaystyle \psi_0 = \sum c_n\phi_n$ 的含时演化为 $\displaystyle \psi\left(x, t\right) = \sum_{n=1}^{\infty} c_n\phi_n\left(x\right)\mathrm{e}^{-\mathrm{i} E_n t / \hbar}$。
 :::
 
 ::: exercise {#ex-de-129 title="由 Maxwell 方程组推导电磁波方程"}
@@ -1411,7 +1411,7 @@ $E'\left(t\right) = \int_\Omega \left(u_t u_{tt} + c^2\nabla u\cdot\nabla u_t\ri
 :::
 
 ::: solution {fold="closed"}
-对任意 $\varphi \in C_c^\infty\left(-1, 1\right)$ 分区间 $\left(-1, 0\right)$ 与 $\left(0, 1\right)$ 分部积分得 $\int_{-1}^1 \left\lvert x \right\rvert\varphi'\dif x = -\int_{-1}^1 \sgn\left(x\right)\varphi\dif x$，故弱导数 $u' = \sgn\left(x\right) \in L^2\left(-1, 1\right)$，从而 $u \in H^1\left(-1, 1\right)$。二阶分布导数 $2\delta_0$ 非局部可积函数，故 $u \notin H^2\left(-1, 1\right)$。
+对任意 $\varphi \in C_c^\infty\left(-1, 1\right)$ 分区间 $\left(-1, 0\right)$ 与 $\left(0, 1\right)$ 分部积分得 $\displaystyle \int_{-1}^1 \left\lvert x \right\rvert\varphi'\dif x = -\int_{-1}^1 \sgn\left(x\right)\varphi\dif x$，故弱导数 $u' = \sgn\left(x\right) \in L^2\left(-1, 1\right)$，从而 $u \in H^1\left(-1, 1\right)$。二阶分布导数 $2\delta_0$ 非局部可积函数，故 $u \notin H^2\left(-1, 1\right)$。
 :::
 
 ::: exercise {#ex-de-132 title="分布导数计算"}
@@ -1419,7 +1419,7 @@ $E'\left(t\right) = \int_\Omega \left(u_t u_{tt} + c^2\nabla u\cdot\nabla u_t\ri
 :::
 
 ::: solution {fold="closed"}
-$\left\langle H', \varphi \right\rangle = -\int_0^\infty \varphi'\dif x = \varphi\left(0\right) = \left\langle \delta_0, \varphi \right\rangle$，故 $H' = \delta_0$；由 $\sgn\left(x\right) = 2H\left(x\right) - 1$ 得 $\left(\left\lvert x \right\rvert\right)'' = 2\delta_0$；对 $x_+ = \max\left(x, 0\right)$，一阶弱导数为 $H\left(x\right)$，二阶分布导数为 $\delta_0$。
+$\displaystyle \left\langle H', \varphi \right\rangle = -\int_0^\infty \varphi'\dif x = \varphi\left(0\right) = \left\langle \delta_0, \varphi \right\rangle$，故 $H' = \delta_0$；由 $\sgn\left(x\right) = 2H\left(x\right) - 1$ 得 $\left(\left\lvert x \right\rvert\right)'' = 2\delta_0$；对 $x_+ = \max\left(x, 0\right)$，一阶弱导数为 $H\left(x\right)$，二阶分布导数为 $\delta_0$。
 :::
 
 ::: exercise {#ex-de-133 title="幂函数所属的 $L^p$ 与 Sobolev 空间"}
@@ -1427,7 +1427,7 @@ $\left\langle H', \varphi \right\rangle = -\int_0^\infty \varphi'\dif x = \varph
 :::
 
 ::: solution {fold="closed"}
-由 $\int_0^1 x^{-p\alpha}\dif x < \infty \Leftrightarrow p\alpha < 1$，得 $f \in L^p\left(0, 1\right) \Leftrightarrow \alpha < 1 / p$（特别地，$L^1$ 需 $\alpha < 1$，$L^2$ 需 $\alpha < 1 / 2$）。$f' = -\alpha x^{-\alpha - 1} \in L^2$ 要求 $\alpha = 0$ 或 $2\left(\alpha + 1\right) < 1$，故 $f \in H^1\left(0, 1\right) \Leftrightarrow \alpha < -1 / 2$ 或 $\alpha = 0$。
+由 $\displaystyle \int_0^1 x^{-p\alpha}\dif x < \infty \Leftrightarrow p\alpha < 1$，得 $f \in L^p\left(0, 1\right) \Leftrightarrow \alpha < 1 / p$（特别地，$L^1$ 需 $\alpha < 1$，$L^2$ 需 $\alpha < 1 / 2$）。$f' = -\alpha x^{-\alpha - 1} \in L^2$ 要求 $\alpha = 0$ 或 $2\left(\alpha + 1\right) < 1$，故 $f \in H^1\left(0, 1\right) \Leftrightarrow \alpha < -1 / 2$ 或 $\alpha = 0$。
 :::
 
 ::: exercise {#ex-de-134 title="Sobolev 范数计算"}
@@ -1439,11 +1439,11 @@ $\left\lVert u \right\rVert_{L^1} = \frac{1}{6}$，$\left\lVert u \right\rVert_{
 :::
 
 ::: exercise {#ex-de-135 title="一维 Poincaré 不等式与最佳常数"}
-对 $u \in H_0^1\left(0, L\right)$，证明 $\int_0^L \left\lvert u \right\rvert^2\dif x \leq L^2\int_0^L \left\lvert u' \right\rvert^2\dif x$；进一步借助傅里叶正弦级数导出最佳常数 $\int_0^L \left\lvert u \right\rvert^2\dif x \leq \frac{L^2}{\pi^2}\int_0^L \left\lvert u' \right\rvert^2\dif x$，并指出等号成立条件。
+对 $u \in H_0^1\left(0, L\right)$，证明 $\displaystyle \int_0^L \left\lvert u \right\rvert^2\dif x \leq L^2\int_0^L \left\lvert u' \right\rvert^2\dif x$；进一步借助傅里叶正弦级数导出最佳常数 $\displaystyle \int_0^L \left\lvert u \right\rvert^2\dif x \leq \frac{L^2}{\pi^2}\int_0^L \left\lvert u' \right\rvert^2\dif x$，并指出等号成立条件。
 :::
 
 ::: solution {fold="closed"}
-由 $u\left(x\right) = \int_0^x u'\left(s\right)\dif s$ 与 Cauchy–Schwarz 不等式得 $\left\lvert u\left(x\right) \right\rvert^2 \leq x\int_0^L \left\lvert u' \right\rvert^2\dif s$，再积分得 $\int_0^L \left\lvert u \right\rvert^2\dif x \leq \frac{L^2}{2}\int_0^L \left\lvert u' \right\rvert^2\dif x \leq L^2\int_0^L \left\lvert u' \right\rvert^2\dif x$。按正弦基展开 $u = \sum c_n\sin\frac{n\pi x}{L}$，由 Parseval 恒等式 $\left\lVert u' \right\rVert_{L^2}^2 = \sum \left(\frac{n\pi}{L}\right)^2\frac{L}{2}\left\lvert c_n \right\rvert^2 \geq \frac{\pi^2}{L^2}\left\lVert u \right\rVert_{L^2}^2$ 得最佳常数 $L^2 / \pi^2$，等号当且仅当 $u = C\sin\left(\pi x / L\right)$ 时取到。
+由 $\displaystyle u\left(x\right) = \int_0^x u'\left(s\right)\dif s$ 与 Cauchy–Schwarz 不等式得 $\displaystyle \left\lvert u\left(x\right) \right\rvert^2 \leq x\int_0^L \left\lvert u' \right\rvert^2\dif s$，再积分得 $\displaystyle \int_0^L \left\lvert u \right\rvert^2\dif x \leq \frac{L^2}{2}\int_0^L \left\lvert u' \right\rvert^2\dif x \leq L^2\int_0^L \left\lvert u' \right\rvert^2\dif x$。按正弦基展开 $\displaystyle u = \sum c_n\sin\frac{n\pi x}{L}$，由 Parseval 恒等式 $\displaystyle \left\lVert u' \right\rVert_{L^2}^2 = \sum \left(\frac{n\pi}{L}\right)^2\frac{L}{2}\left\lvert c_n \right\rvert^2 \geq \frac{\pi^2}{L^2}\left\lVert u \right\rVert_{L^2}^2$ 得最佳常数 $L^2 / \pi^2$，等号当且仅当 $u = C\sin\left(\pi x / L\right)$ 时取到。
 :::
 
 ::: exercise {#ex-de-136 title="变系数散度型椭圆方程的弱形式"}
@@ -1451,7 +1451,7 @@ $\left\lVert u \right\rVert_{L^1} = \frac{1}{6}$，$\left\lVert u \right\rVert_{
 :::
 
 ::: solution {fold="closed"}
-弱形式：$a\left(u, v\right) \coloneqq \int_\Omega a\left(\mathbf{x}\right)\nabla u\cdot\nabla v\dif\mathbf{x} = \int_\Omega f v\dif\mathbf{x} \eqqcolon F\left(v\right)$（$\forall v \in H_0^1\left(\Omega\right)$）。连续性：$\left\lvert a\left(u, v\right) \right\rvert \leq a_1\left\lVert \nabla u \right\rVert_{L^2}\left\lVert \nabla v \right\rVert_{L^2} \leq a_1\left\lVert u \right\rVert_{H^1}\left\lVert v \right\rVert_{H^1}$；强制性：结合 Poincaré 不等式 $\left\lVert v \right\rVert_{L^2} \leq C_P\left\lVert \nabla v \right\rVert_{L^2}$ 得 $a\left(v, v\right) \geq \frac{a_0}{1 + C_P^2}\left\lVert v \right\rVert_{H^1}^2$。
+弱形式：$\displaystyle a\left(u, v\right) \coloneqq \int_\Omega a\left(\mathbf{x}\right)\nabla u\cdot\nabla v\dif\mathbf{x} = \int_\Omega f v\dif\mathbf{x} \eqqcolon F\left(v\right)$（$\forall v \in H_0^1\left(\Omega\right)$）。连续性：$\left\lvert a\left(u, v\right) \right\rvert \leq a_1\left\lVert \nabla u \right\rVert_{L^2}\left\lVert \nabla v \right\rVert_{L^2} \leq a_1\left\lVert u \right\rVert_{H^1}\left\lVert v \right\rVert_{H^1}$；强制性：结合 Poincaré 不等式 $\left\lVert v \right\rVert_{L^2} \leq C_P\left\lVert \nabla v \right\rVert_{L^2}$ 得 $a\left(v, v\right) \geq \frac{a_0}{1 + C_P^2}\left\lVert v \right\rVert_{H^1}^2$。
 :::
 
 ::: exercise {#ex-de-137 title="Lax–Milgram 定理应用与先验估计"}
@@ -1459,16 +1459,16 @@ $\left\lVert u \right\rVert_{L^1} = \frac{1}{6}$，$\left\lVert u \right\rVert_{
 :::
 
 ::: solution {fold="closed"}
-双线性形式 $a\left(u, v\right) = \int_\Omega \left(\nabla u\cdot\nabla v + u v\right)\dif\mathbf{x} = \left\langle u, v \right\rangle_{H^1}$ 恰好是 $H_0^1\left(\Omega\right)$ 的标准内积，自动满足连续性（$M = 1$）与强制性（$c = 1$）；且 $\left\lvert F\left(v\right) \right\rvert \leq \left\lVert f \right\rVert_{L^2}\left\lVert v \right\rVert_{L^2} \leq \left\lVert f \right\rVert_{L^2}\left\lVert v \right\rVert_{H^1}$。由 Lax–Milgram 定理存在唯一弱解且 $\left\lVert u \right\rVert_{H^1} \leq \left\lVert f \right\rVert_{L^2}$（$C = 1$）。
+双线性形式 $\displaystyle a\left(u, v\right) = \int_\Omega \left(\nabla u\cdot\nabla v + u v\right)\dif\mathbf{x} = \left\langle u, v \right\rangle_{H^1}$ 恰好是 $H_0^1\left(\Omega\right)$ 的标准内积，自动满足连续性（$M = 1$）与强制性（$c = 1$）；且 $\left\lvert F\left(v\right) \right\rvert \leq \left\lVert f \right\rVert_{L^2}\left\lVert v \right\rVert_{L^2} \leq \left\lVert f \right\rVert_{L^2}\left\lVert v \right\rVert_{H^1}$。由 Lax–Milgram 定理存在唯一弱解且 $\left\lVert u \right\rVert_{H^1} \leq \left\lVert f \right\rVert_{L^2}$（$C = 1$）。
 :::
 
 ::: exercise {#ex-de-138 title="Euler–Lagrange 方程推导"}
 在固定边界条件下，求下列泛函的 Euler–Lagrange 方程并说明其几何或物理含义：
 
-1. $J\left[y\right] = \int_a^b \left(y'\right)^2\dif x$；
-2. $J\left[y\right] = \int_a^b \bigl[\frac{1}{2}\left(y'\right)^2 + \frac{1}{2} y^2 - x y\bigr]\dif x$；
-3. $J\left[y\right] = \int_a^b \sqrt{1 + \left(y'\right)^2}\dif x$；
-4. $J\left[u\right] = \int_\Omega \bigl[\frac{1}{2}\left\lVert \nabla u \right\rVert^2 + \frac{1}{4} u^4 - f u\bigr]\dif\mathbf{x}$。
+1. $\displaystyle J\left[y\right] = \int_a^b \left(y'\right)^2\dif x$；
+2. $\displaystyle J\left[y\right] = \int_a^b \bigl[\frac{1}{2}\left(y'\right)^2 + \frac{1}{2} y^2 - x y\bigr]\dif x$；
+3. $\displaystyle J\left[y\right] = \int_a^b \sqrt{1 + \left(y'\right)^2}\dif x$；
+4. $\displaystyle J\left[u\right] = \int_\Omega \bigl[\frac{1}{2}\left\lVert \nabla u \right\rVert^2 + \frac{1}{4} u^4 - f u\bigr]\dif\mathbf{x}$。
 :::
 
 ::: solution {fold="closed"}
@@ -1479,11 +1479,11 @@ $\left\lVert u \right\rVert_{L^1} = \frac{1}{6}$，$\left\lVert u \right\rVert_{
 :::
 
 ::: exercise {#ex-de-139 title="弱解与变分极小化的等价性"}
-对 $J\left[u\right] = \frac{1}{2}\int_\Omega \left\lVert \nabla u \right\rVert^2\dif\mathbf{x} - \int_\Omega f u\dif\mathbf{x}$（$u \in H_0^1\left(\Omega\right)$），证明 $u^* = \argmin_{u \in H_0^1\left(\Omega\right)} J\left[u\right]$ 等价于 $\int_\Omega \nabla u^*\cdot\nabla v\dif\mathbf{x} = \int_\Omega f v\dif\mathbf{x}$（$\forall v \in H_0^1\left(\Omega\right)$），并说明严格凸性如何保证极小点唯一。
+对 $\displaystyle J\left[u\right] = \frac{1}{2}\int_\Omega \left\lVert \nabla u \right\rVert^2\dif\mathbf{x} - \int_\Omega f u\dif\mathbf{x}$（$u \in H_0^1\left(\Omega\right)$），证明 $u^* = \argmin_{u \in H_0^1\left(\Omega\right)} J\left[u\right]$ 等价于 $\displaystyle \int_\Omega \nabla u^*\cdot\nabla v\dif\mathbf{x} = \int_\Omega f v\dif\mathbf{x}$（$\forall v \in H_0^1\left(\Omega\right)$），并说明严格凸性如何保证极小点唯一。
 :::
 
 ::: solution {fold="closed"}
-展开 $J\left[u^* + \varepsilon v\right] = J\left[u^*\right] + \varepsilon\bigl(\int_\Omega \nabla u^*\cdot\nabla v\dif\mathbf{x} - \int_\Omega f v\dif\mathbf{x}\bigr) + \frac{\varepsilon^2}{2}\int_\Omega \left\lVert \nabla v \right\rVert^2\dif\mathbf{x}$。因最后一项恒非负，一阶项恒零当且仅当 $u^*$ 为全局极小点；又当 $v \neq 0$ 时 $\int_\Omega \left\lVert \nabla v \right\rVert^2\dif\mathbf{x} > 0$（Poincaré 不等式），泛函严格凸故极小点唯一。
+展开 $\displaystyle J\left[u^* + \varepsilon v\right] = J\left[u^*\right] + \varepsilon\bigl(\int_\Omega \nabla u^*\cdot\nabla v\dif\mathbf{x} - \int_\Omega f v\dif\mathbf{x}\bigr) + \frac{\varepsilon^2}{2}\int_\Omega \left\lVert \nabla v \right\rVert^2\dif\mathbf{x}$。因最后一项恒非负，一阶项恒零当且仅当 $u^*$ 为全局极小点；又当 $v \neq 0$ 时 $\displaystyle \int_\Omega \left\lVert \nabla v \right\rVert^2\dif\mathbf{x} > 0$（Poincaré 不等式），泛函严格凸故极小点唯一。
 :::
 
 ::: exercise {#ex-de-140 title="弱解、熵解与黏性解综合比较"}
@@ -1692,7 +1692,7 @@ Rusanov 通量：$F_{i+1/2} = \frac{1}{2}\bigl(f\left(U_L\right) + f\left(U_R\ri
 :::
 
 ::: solution {fold="closed"}
-解为 $X_t = \mu + \left(x_0 - \mu\right)\mathrm{e}^{-\theta t} + \sigma\int_0^t \mathrm{e}^{-\theta\left(t - s\right)}\dif W_s$。条件期望 $\mu + \left(x_0 - \mu\right)\mathrm{e}^{-\theta t}$，条件方差 $\frac{\sigma^2}{2\theta}\left(1 - \mathrm{e}^{-2\theta t}\right)$，平稳分布 $\mathcal{N}\bigl(\mu, \frac{\sigma^2}{2\theta}\bigr)$，平稳自协方差 $\frac{\sigma^2}{2\theta}\mathrm{e}^{-\theta\left\lvert h \right\rvert}$，均值回归半衰期 $t_{1/2} = \frac{\ln 2}{\theta}$。
+解为 $\displaystyle X_t = \mu + \left(x_0 - \mu\right)\mathrm{e}^{-\theta t} + \sigma\int_0^t \mathrm{e}^{-\theta\left(t - s\right)}\dif W_s$。条件期望 $\mu + \left(x_0 - \mu\right)\mathrm{e}^{-\theta t}$，条件方差 $\frac{\sigma^2}{2\theta}\left(1 - \mathrm{e}^{-2\theta t}\right)$，平稳分布 $\mathcal{N}\bigl(\mu, \frac{\sigma^2}{2\theta}\bigr)$，平稳自协方差 $\frac{\sigma^2}{2\theta}\mathrm{e}^{-\theta\left\lvert h \right\rvert}$，均值回归半衰期 $t_{1/2} = \frac{\ln 2}{\theta}$。
 :::
 
 ::: exercise {#ex-de-164 title="Fokker–Planck 方程与平稳密度"}
@@ -1736,7 +1736,7 @@ Fokker–Planck 方程为 $p_t = \theta\left(x p\right)_x + \frac{\sigma^2}{2} p
 :::
 
 ::: exercise {#ex-de-169 title="LQR 最优控制与 HJB 方程"}
-对确定性系统 $\dot{x} = a$ 与代价 $J = \int_t^T \left(x_s^2 + a_s^2\right)\dif s + q x_T^2$（$q \geq 0$），推导 HJB 方程与最优反馈控制 $a^*\left(t, x\right)$；设二次价值函数 $V\left(t, x\right) = P\left(t\right) x^2$，导出 $P\left(t\right)$ 满足的 Riccati 方程及终端条件。
+对确定性系统 $\dot{x} = a$ 与代价 $\displaystyle J = \int_t^T \left(x_s^2 + a_s^2\right)\dif s + q x_T^2$（$q \geq 0$），推导 HJB 方程与最优反馈控制 $a^*\left(t, x\right)$；设二次价值函数 $V\left(t, x\right) = P\left(t\right) x^2$，导出 $P\left(t\right)$ 满足的 Riccati 方程及终端条件。
 :::
 
 ::: solution {fold="closed"}
@@ -1770,21 +1770,21 @@ Euler–Maruyama：$S_{n+1} = S_n + \mu S_n\Delta t + \sigma S_n\Delta W_n$（�
 :::
 
 ::: exercise {#ex-de-173 title="Caputo 分数阶微分方程与 Mittag–Leffler 函数"}
-对 Caputo 分数阶方程 ${}^{\mathrm{C}} D_t^\alpha y = -k y$（$0 < \alpha < 1,\; k > 0$）、$y\left(0\right) = 1$，利用拉普拉斯变换 $\mathcal{L}\bigl\{{}^{\mathrm{C}} D_t^\alpha y\bigr\} = s^\alpha Y\left(s\right) - s^{\alpha - 1} y\left(0\right)$ 推导解 $y\left(t\right) = E_\alpha\left(-k t^\alpha\right) = \sum_{n=0}^{\infty}\frac{\left(-k t^\alpha\right)^n}{\Gamma\left(\alpha n + 1\right)}$，并分析 $\alpha \to 1^-$ 极限与慢衰减记忆效应。
+对 Caputo 分数阶方程 ${}^{\mathrm{C}} D_t^\alpha y = -k y$（$0 < \alpha < 1,\; k > 0$）、$y\left(0\right) = 1$，利用拉普拉斯变换 $\mathcal{L}\bigl\{{}^{\mathrm{C}} D_t^\alpha y\bigr\} = s^\alpha Y\left(s\right) - s^{\alpha - 1} y\left(0\right)$ 推导解 $\displaystyle y\left(t\right) = E_\alpha\left(-k t^\alpha\right) = \sum_{n=0}^{\infty}\frac{\left(-k t^\alpha\right)^n}{\Gamma\left(\alpha n + 1\right)}$，并分析 $\alpha \to 1^-$ 极限与慢衰减记忆效应。
 :::
 
 ::: solution {fold="closed"}
-拉普拉斯变换得 $Y\left(s\right) = \frac{s^{\alpha - 1}}{s^\alpha + k} = \sum_{n=0}^{\infty}\left(-k\right)^n s^{-\alpha n - 1}$，逐项逆变换即得 $y\left(t\right) = E_\alpha\left(-k t^\alpha\right)$。当 $\alpha \to 1^-$ 时 $\Gamma\left(n + 1\right) = n!$，退化为经典指数衰减 $\mathrm{e}^{-k t}$；而 $0 < \alpha < 1$ 时大时间呈幂律拖尾 $t^{-\alpha}$，体现显著长程记忆效应。
+拉普拉斯变换得 $\displaystyle Y\left(s\right) = \frac{s^{\alpha - 1}}{s^\alpha + k} = \sum_{n=0}^{\infty}\left(-k\right)^n s^{-\alpha n - 1}$，逐项逆变换即得 $y\left(t\right) = E_\alpha\left(-k t^\alpha\right)$。当 $\alpha \to 1^-$ 时 $\Gamma\left(n + 1\right) = n!$，退化为经典指数衰减 $\mathrm{e}^{-k t}$；而 $0 < \alpha < 1$ 时大时间呈幂律拖尾 $t^{-\alpha}$，体现显著长程记忆效应。
 :::
 
 ::: exercise {#ex-de-174 title="积分微分方程化归"}
-1. 通过求导求解 $y'\left(t\right) = -\int_0^t y\left(s\right)\dif s,\; y\left(0\right) = 1$；
-2. 对含指数记忆核的方程 $y'\left(t\right) = -a\int_0^t \mathrm{e}^{-b\left(t - s\right)} y\left(s\right)\dif s$（$a, b > 0$），引入辅助变量消去积分项，将其化为二阶常系数 ODE。
+1. 通过求导求解 $\displaystyle y'\left(t\right) = -\int_0^t y\left(s\right)\dif s,\; y\left(0\right) = 1$；
+2. 对含指数记忆核的方程 $\displaystyle y'\left(t\right) = -a\int_0^t \mathrm{e}^{-b\left(t - s\right)} y\left(s\right)\dif s$（$a, b > 0$），引入辅助变量消去积分项，将其化为二阶常系数 ODE。
 :::
 
 ::: solution {fold="closed"}
 1. 求导得 $y'' + y = 0$，且 $y\left(0\right) = 1,\; y'\left(0\right) = 0$，解为 $y\left(t\right) = \cos t$；
-2. 令辅助变量 $z\left(t\right) = \int_0^t \mathrm{e}^{-b\left(t - s\right)} y\left(s\right)\dif s$，则 $y' = -a z,\; z' = y - b z$，消去 $z$ 化为二阶方程 $y'' + b y' + a y = 0$（配初值 $y'\left(0\right) = 0$）。
+2. 令辅助变量 $\displaystyle z\left(t\right) = \int_0^t \mathrm{e}^{-b\left(t - s\right)} y\left(s\right)\dif s$，则 $y' = -a z,\; z' = y - b z$，消去 $z$ 化为二阶方程 $y'' + b y' + a y = 0$（配初值 $y'\left(0\right) = 0$）。
 :::
 
 ::: exercise {#ex-de-175 title="常规摄动与奇异摄动边界层"}
@@ -1806,11 +1806,11 @@ Euler–Maruyama：$S_{n+1} = S_n + \mu S_n\Delta t + \sigma S_n\Delta W_n$（�
 :::
 
 ::: exercise {#ex-de-177 title="一维随机热方程的模态展开"}
-考虑区间 $\left(0, \pi\right)$ 上零 Dirichlet 边界的一维随机热方程 $\mathrm{d}u = \alpha u_{xx}\dif t + \sigma\dif W\left(t, x\right)$（$W$ 为柱状 Wiener 过程，初值为零）。按正交基 $e_n\left(x\right) = \sqrt{2 / \pi}\sin n x$ 展开 $u\left(x, t\right) = \sum_{n=1}^{\infty} X_n\left(t\right) e_n\left(x\right)$，推导各模态 SDE、方差 $\mathbb{E}\left[X_n\left(t\right)^2\right]$，并判断 $\mathbb{E}\left[\left\lVert u\left(\cdot, t\right) \right\rVert_{L^2}^2\right]$ 是否有限。
+考虑区间 $\left(0, \pi\right)$ 上零 Dirichlet 边界的一维随机热方程 $\mathrm{d}u = \alpha u_{xx}\dif t + \sigma\dif W\left(t, x\right)$（$W$ 为柱状 Wiener 过程，初值为零）。按正交基 $e_n\left(x\right) = \sqrt{2 / \pi}\sin n x$ 展开 $\displaystyle u\left(x, t\right) = \sum_{n=1}^{\infty} X_n\left(t\right) e_n\left(x\right)$，推导各模态 SDE、方差 $\mathbb{E}\left[X_n\left(t\right)^2\right]$，并判断 $\mathbb{E}\left[\left\lVert u\left(\cdot, t\right) \right\rVert_{L^2}^2\right]$ 是否有限。
 :::
 
 ::: solution {fold="closed"}
-各模态系数满足独立 OU 型 SDE $\mathrm{d}X_n = -\alpha n^2 X_n\dif t + \sigma\dif W_n\left(t\right)$，零初值下方差 $\mathbb{E}\left[X_n\left(t\right)^2\right] = \frac{\sigma^2}{2\alpha n^2}\left(1 - \mathrm{e}^{-2\alpha n^2 t}\right)$。由 Parseval 等式 $\mathbb{E}\left[\left\lVert u\left(\cdot, t\right) \right\rVert_{L^2}^2\right] = \sum_{n=1}^{\infty}\mathbb{E}\left[X_n\left(t\right)^2\right] < \frac{\sigma^2 \pi^2}{12\alpha} < \infty$，一维随机热方程具良定义 $L^2$ 温和解。
+各模态系数满足独立 OU 型 SDE $\mathrm{d}X_n = -\alpha n^2 X_n\dif t + \sigma\dif W_n\left(t\right)$，零初值下方差 $\mathbb{E}\left[X_n\left(t\right)^2\right] = \frac{\sigma^2}{2\alpha n^2}\left(1 - \mathrm{e}^{-2\alpha n^2 t}\right)$。由 Parseval 等式 $\displaystyle \mathbb{E}\left[\left\lVert u\left(\cdot, t\right) \right\rVert_{L^2}^2\right] = \sum_{n=1}^{\infty}\mathbb{E}\left[X_n\left(t\right)^2\right] < \frac{\sigma^2 \pi^2}{12\alpha} < \infty$，一维随机热方程具良定义 $L^2$ 温和解。
 :::
 
 ::: exercise {#ex-de-178 title="热扩散率反演与正则化优化"}
@@ -1818,7 +1818,7 @@ Euler–Maruyama：$S_{n+1} = S_n + \mu S_n\Delta t + \sigma S_n\Delta W_n$（�
 :::
 
 ::: solution {fold="closed"}
-精确解 $u\left(x, t\right) = \mathrm{e}^{-\alpha\pi^2 t}\sin\pi x$，代入 $u\left(0.5, 1\right) = \mathrm{e}^{-\alpha\pi^2} = 0.4$ 解得 $\alpha = -\frac{\ln 0.4}{\pi^2} \approx 0.09284$。含噪情形下极小化 $\sum_{i=1}^N \left\lvert u_\alpha\left(x_i, t_i\right) - y_i \right\rvert^2 + \lambda\left(\alpha - \alpha_0\right)^2$，可通过解析或伴随梯度执行梯度下降/Gauss–Newton 迭代，适当正则化可抑制高噪声引起的估计方差膨胀。
+精确解 $u\left(x, t\right) = \mathrm{e}^{-\alpha\pi^2 t}\sin\pi x$，代入 $u\left(0.5, 1\right) = \mathrm{e}^{-\alpha\pi^2} = 0.4$ 解得 $\alpha = -\frac{\ln 0.4}{\pi^2} \approx 0.09284$。含噪情形下极小化 $\displaystyle \sum_{i=1}^N \left\lvert u_\alpha\left(x_i, t_i\right) - y_i \right\rvert^2 + \lambda\left(\alpha - \alpha_0\right)^2$，可通过解析或伴随梯度执行梯度下降/Gauss–Newton 迭代，适当正则化可抑制高噪声引起的估计方差膨胀。
 :::
 
 ::: exercise {#ex-de-179 title="Neural ODE 与伴随灵敏度等价性"}
@@ -1826,13 +1826,13 @@ Euler–Maruyama：$S_{n+1} = S_n + \mu S_n\Delta t + \sigma S_n\Delta W_n$（�
 :::
 
 ::: solution {fold="closed"}
-$x\left(T\right) = \mathrm{e}^{\theta T}$，直接求导 $\frac{\partial J}{\partial \theta} = T\mathrm{e}^{\theta T}\left(\mathrm{e}^{\theta T} - y\right)$。伴随方程 $\dot{a} = -\theta a,\; a\left(T\right) = \mathrm{e}^{\theta T} - y$ 解为 $a\left(t\right) = \left(\mathrm{e}^{\theta T} - y\right)\mathrm{e}^{\theta\left(T - t\right)}$，伴随积分 $\int_0^T x\left(t\right) a\left(t\right)\dif t = \int_0^T \mathrm{e}^{\theta T}\left(\mathrm{e}^{\theta T} - y\right)\dif t = T\mathrm{e}^{\theta T}\left(\mathrm{e}^{\theta T} - y\right)$，两者严格一致。当 $T = 2,\; y = 3$ 时 $\theta^* = \frac{\ln 3}{2} \approx 0.549306$；将右端推广为神经网络 $\mathbf{f}_\theta\left(\mathbf{x}, t\right)$ 即得常数显存反传的 Neural ODE。
+$x\left(T\right) = \mathrm{e}^{\theta T}$，直接求导 $\frac{\partial J}{\partial \theta} = T\mathrm{e}^{\theta T}\left(\mathrm{e}^{\theta T} - y\right)$。伴随方程 $\dot{a} = -\theta a,\; a\left(T\right) = \mathrm{e}^{\theta T} - y$ 解为 $a\left(t\right) = \left(\mathrm{e}^{\theta T} - y\right)\mathrm{e}^{\theta\left(T - t\right)}$，伴随积分 $\displaystyle \int_0^T x\left(t\right) a\left(t\right)\dif t = \int_0^T \mathrm{e}^{\theta T}\left(\mathrm{e}^{\theta T} - y\right)\dif t = T\mathrm{e}^{\theta T}\left(\mathrm{e}^{\theta T} - y\right)$，两者严格一致。当 $T = 2,\; y = 3$ 时 $\theta^* = \frac{\ln 3}{2} \approx 0.549306$；将右端推广为神经网络 $\mathbf{f}_\theta\left(\mathbf{x}, t\right)$ 即得常数显存反传的 Neural ODE。
 :::
 
 ::: exercise {#ex-de-180 title="PINN 与神经算子设计"}
-针对热传导方程 $u_t = 0.1 u_{xx}$（$x \in \left(0, 1\right),\; t \in \left(0, 1\right]$）、零边界与初值 $u\left(x, 0\right) = \sin\pi x$，写出 PINN 近似 $u_\theta\left(x, t\right)$ 的 PDE 残差损失、初值损失与边值损失构成，说明自动微分求导、与解析解及 FTCS/Crank–Nicolson 的误差度量指标，以及将单一初值推广为一般初值族 $u\left(x, 0\right) = \sum_{n=1}^N a_n\sin\left(n\pi x\right)$ 上神经算子学习的架构思路。
+针对热传导方程 $u_t = 0.1 u_{xx}$（$x \in \left(0, 1\right),\; t \in \left(0, 1\right]$）、零边界与初值 $u\left(x, 0\right) = \sin\pi x$，写出 PINN 近似 $u_\theta\left(x, t\right)$ 的 PDE 残差损失、初值损失与边值损失构成，说明自动微分求导、与解析解及 FTCS/Crank–Nicolson 的误差度量指标，以及将单一初值推广为一般初值族 $\displaystyle u\left(x, 0\right) = \sum_{n=1}^N a_n\sin\left(n\pi x\right)$ 上神经算子学习的架构思路。
 :::
 
 ::: solution {fold="closed"}
-三项均方损失为 $\mathcal{L}_r = \frac{1}{N_r}\sum\left\lvert u_{\theta, t} - 0.1 u_{\theta, xx} \right\rvert^2$、$\mathcal{L}_i = \frac{1}{N_i}\sum\left\lvert u_\theta\left(x_j, 0\right) - \sin\pi x_j \right\rvert^2$ 与 $\mathcal{L}_b = \frac{1}{N_b}\sum\bigl(\left\lvert u_\theta\left(0, t_k\right) \right\rvert^2 + \left\lvert u_\theta\left(1, t_k\right) \right\rvert^2\bigr)$，偏导借反向自动微分精确求得，并相对精确解 $\mathrm{e}^{-0.1\pi^2 t}\sin\pi x$ 评估 $L^\infty$ 与相对 $L^2$ 误差。面向一般初值函数族时，可采用 DeepONet（Branch 网编码初值采样、Trunk 网编码查询点 $\left(x, t\right)$）或傅里叶神经算子（FNO）直接学习从初值函数到时空解场的算子映射。
+三项均方损失为 $\displaystyle \mathcal{L}_r = \frac{1}{N_r}\sum\left\lvert u_{\theta, t} - 0.1 u_{\theta, xx} \right\rvert^2$、$\displaystyle \mathcal{L}_i = \frac{1}{N_i}\sum\left\lvert u_\theta\left(x_j, 0\right) - \sin\pi x_j \right\rvert^2$ 与 $\displaystyle \mathcal{L}_b = \frac{1}{N_b}\sum\bigl(\left\lvert u_\theta\left(0, t_k\right) \right\rvert^2 + \left\lvert u_\theta\left(1, t_k\right) \right\rvert^2\bigr)$，偏导借反向自动微分精确求得，并相对精确解 $\mathrm{e}^{-0.1\pi^2 t}\sin\pi x$ 评估 $L^\infty$ 与相对 $L^2$ 误差。面向一般初值函数族时，可采用 DeepONet（Branch 网编码初值采样、Trunk 网编码查询点 $\left(x, t\right)$）或傅里叶神经算子（FNO）直接学习从初值函数到时空解场的算子映射。
 :::

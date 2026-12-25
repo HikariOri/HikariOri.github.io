@@ -19,7 +19,7 @@ $$ {#eq-gt-strategic-form}
 构成，其中：
 
 1. $N = \left\{1, 2, \dots, n\right\}$ 为参与者（Player）集合；
-2. $S_i$ 为参与者 $i$ 的纯策略集合，记策略组合空间为 $S \coloneqq \prod_{i=1}^{n} S_i$，策略组合（Strategy Profile）为 $s = \left(s_1, \dots, s_n\right) \in S$，记 $s_{-i} \coloneqq \left(s_1, \dots, s_{i-1}, s_{i+1}, \dots, s_n\right) \in S_{-i} \coloneqq \prod_{j\neq i} S_j$，从而常将 $s$ 记为 $\left(s_i, s_{-i}\right)$；
+2. $S_i$ 为参与者 $i$ 的纯策略集合，记策略组合空间为 $\displaystyle S \coloneqq \prod_{i=1}^{n} S_i$，策略组合（Strategy Profile）为 $s = \left(s_1, \dots, s_n\right) \in S$，记 $\displaystyle s_{-i} \coloneqq \left(s_1, \dots, s_{i-1}, s_{i+1}, \dots, s_n\right) \in S_{-i} \coloneqq \prod_{j\neq i} S_j$，从而常将 $s$ 记为 $\left(s_i, s_{-i}\right)$；
 3. $u_i \colon S \to \mathbb{R}$ 为参与者 $i$ 的收益函数（Payoff Function）或效用函数。
 
 若 $N$ 与每个 $S_i$ 均为有限集，则称 $G$ 为有限博弈。
@@ -34,7 +34,7 @@ $$ {#eq-gt-strategic-form}
 | 行动顺序 | 同时博弈 / 序贯博弈 | 策略式矩阵 / 扩展式博弈树 |
 | 结构知晓度 | 完全信息 / 不完全信息 | 收益结构公开 / 私有类型分布 |
 | 历史可见度 | 完美信息 / 不完美信息 | 单节点信息集 / 非平凡信息集 |
-| 收益总和 | 零和、常和 / 一般和 | $\sum_i u_i = C$ / 收益非严格对立 |
+| 收益总和 | 零和、常和 / 一般和 | $\displaystyle \sum_i u_i = C$ / 收益非严格对立 |
 | 重复与状态 | 单次、重复 / 随机、微分 | 静态、折现重复 / 状态马尔可夫或连续演化 |
 :::
 
@@ -76,7 +76,7 @@ $$
 s^* \in \operatorname{NE}(G) \iff \forall i \in N,\; s_i^* \in \operatorname{BR}_i\left(s_{-i}^*\right).
 $$ {numbered=false}
 
-纳什均衡刻画的是单方面偏离下的战略稳定性，与整体效率有着本质区别。若不存在另一可行结果 $s'$ 使所有 $i \in N$ 满足 $u_i(s') \geq u_i(s)$ 且至少一个不等号严格成立，则称 $s$ 为帕累托最优（Pareto Optimal）。衡量集体绩效的常用指标是社会福利（Social Welfare），包括功利主义社会福利 $W(s) = \sum_{i=1}^{n} u_i(s)$、加权社会福利 $\sum_{i=1}^{n} w_i u_i(s)$ 以及罗尔斯最大最小公平指标 $\min_{i \in N} u_i(s)$。
+纳什均衡刻画的是单方面偏离下的战略稳定性，与整体效率有着本质区别。若不存在另一可行结果 $s'$ 使所有 $i \in N$ 满足 $u_i(s') \geq u_i(s)$ 且至少一个不等号严格成立，则称 $s$ 为帕累托最优（Pareto Optimal）。衡量集体绩效的常用指标是社会福利（Social Welfare），包括功利主义社会福利 $\displaystyle W(s) = \sum_{i=1}^{n} u_i(s)$、加权社会福利 $\displaystyle \sum_{i=1}^{n} w_i u_i(s)$ 以及罗尔斯最大最小公平指标 $\min_{i \in N} u_i(s)$。
 
 ::: example {#exa-gt-pd title="囚徒困境与个体理性–集体理性冲突"}
 考虑经典的囚徒困境（Prisoner's Dilemma），两位参与者均可选择合作（$C$）或背叛（$D$），收益双矩阵为
@@ -94,7 +94,7 @@ $$ {numbered=false}
 许多有限博弈（如硬币匹配、石头剪刀布）不存在纯策略纳什均衡。通过允许参与者在纯策略集上独立随机化，可将策略空间扩充为紧凸的概率单纯形。
 
 ::: definition {#def-gt-mixed title="混合策略与混合策略纳什均衡"}
-对有限纯策略集 $S_i = \{s_{i1}, \dots, s_{im_i}\}$，参与者 $i$ 的混合策略是其上的概率分布 $\sigma_i \in \Delta(S_i) \coloneqq \left\{\mathbf{p} \in \mathbb{R}_{\geq 0}^{m_i} \mid \sum_{k=1}^{m_i} p_k = 1\right\}$。当各参与者独立采用混合策略组合 $\sigma = (\sigma_1, \dots, \sigma_n)$ 时，由数学期望定义（@ref(math-probability::def-prob-expectation)），参与者 $i$ 的期望收益为
+对有限纯策略集 $S_i = \{s_{i1}, \dots, s_{im_i}\}$，参与者 $i$ 的混合策略是其上的概率分布 $\displaystyle \sigma_i \in \Delta(S_i) \coloneqq \left\{\mathbf{p} \in \mathbb{R}_{\geq 0}^{m_i} \mid \sum_{k=1}^{m_i} p_k = 1\right\}$。当各参与者独立采用混合策略组合 $\sigma = (\sigma_1, \dots, \sigma_n)$ 时，由数学期望定义（@ref(math-probability::def-prob-expectation)），参与者 $i$ 的期望收益为
 
 $$
 U_i(\sigma) \coloneqq \sum_{s \in S} u_i(s) \prod_{j=1}^{n} \sigma_j(s_j).
@@ -111,7 +111,7 @@ $$ {#eq-gt-expected-payoff}
 :::
 
 ::: proof
-由于 $U_i(\sigma_i, \sigma_{-i}^*) = \sum_{s_i \in S_i} \sigma_i(s_i) U_i(s_i, \sigma_{-i}^*)$ 是各纯策略期望收益的凸组合，故 $\sigma_i^*$ 使其最大化当且仅当 $\sigma_i^*$ 只在达到最大值 $\max_{a \in S_i} U_i(a, \sigma_{-i}^*)$ 的纯策略上赋予正概率，结论立得。
+由于 $\displaystyle U_i(\sigma_i, \sigma_{-i}^*) = \sum_{s_i \in S_i} \sigma_i(s_i) U_i(s_i, \sigma_{-i}^*)$ 是各纯策略期望收益的凸组合，故 $\sigma_i^*$ 使其最大化当且仅当 $\sigma_i^*$ 只在达到最大值 $\max_{a \in S_i} U_i(a, \sigma_{-i}^*)$ 的纯策略上赋予正概率，结论立得。
 :::
 
 ::: example {#exa-gt-matching-pennies title="硬币匹配与性别之战的混合均衡"}
@@ -125,14 +125,14 @@ $$ {#eq-gt-expected-payoff}
 :::
 
 ::: proof
-记混合策略组合空间 $\Sigma \coloneqq \prod_{i=1}^{n} \Delta(S_i)$，显然 $\Sigma$ 是有限维欧氏空间中的非空紧凸集。定义集合值最优反应映射 $\operatorname{BR} \colon \Sigma \rightrightarrows \Sigma$ 为 $\operatorname{BR}(\sigma) \coloneqq \prod_{i=1}^{n} \operatorname{BR}_i(\sigma_{-i})$。对每个 $\sigma \in \Sigma$，由 $U_i(\sigma_i, \sigma_{-i})$ 关于 $\sigma_i$ 的连续性与线性性，最大化集合 $\operatorname{BR}_i(\sigma_{-i})$ 非空且为凸集。再由 $U_i$ 在 $\Sigma$ 上的联合连续性，若序列 $\sigma^{(k)} \to \sigma$ 且 $\tilde{\sigma}^{(k)} \in \operatorname{BR}(\sigma^{(k)})$ 满足 $\tilde{\sigma}^{(k)} \to \tilde{\sigma}$，则对一切 $\tau_i \in \Delta(S_i)$ 有 $U_i(\tilde{\sigma}_i^{(k)}, \sigma_{-i}^{(k)}) \geq U_i(\tau_i, \sigma_{-i}^{(k)})$，取极限即得 $\tilde{\sigma} \in \operatorname{BR}(\sigma)$，故 $\operatorname{BR}$ 具有闭图（上半连续）。由角谷不动点定理（Kakutani Fixed Point Theorem），存在 $\sigma^* \in \Sigma$ 使 $\sigma^* \in \operatorname{BR}(\sigma^*)$，即混合策略纳什均衡。
+记混合策略组合空间 $\displaystyle \Sigma \coloneqq \prod_{i=1}^{n} \Delta(S_i)$，显然 $\Sigma$ 是有限维欧氏空间中的非空紧凸集。定义集合值最优反应映射 $\operatorname{BR} \colon \Sigma \rightrightarrows \Sigma$ 为 $\displaystyle \operatorname{BR}(\sigma) \coloneqq \prod_{i=1}^{n} \operatorname{BR}_i(\sigma_{-i})$。对每个 $\sigma \in \Sigma$，由 $U_i(\sigma_i, \sigma_{-i})$ 关于 $\sigma_i$ 的连续性与线性性，最大化集合 $\operatorname{BR}_i(\sigma_{-i})$ 非空且为凸集。再由 $U_i$ 在 $\Sigma$ 上的联合连续性，若序列 $\sigma^{(k)} \to \sigma$ 且 $\tilde{\sigma}^{(k)} \in \operatorname{BR}(\sigma^{(k)})$ 满足 $\tilde{\sigma}^{(k)} \to \tilde{\sigma}$，则对一切 $\tau_i \in \Delta(S_i)$ 有 $U_i(\tilde{\sigma}_i^{(k)}, \sigma_{-i}^{(k)}) \geq U_i(\tau_i, \sigma_{-i}^{(k)})$，取极限即得 $\tilde{\sigma} \in \operatorname{BR}(\sigma)$，故 $\operatorname{BR}$ 具有闭图（上半连续）。由角谷不动点定理（Kakutani Fixed Point Theorem），存在 $\sigma^* \in \Sigma$ 使 $\sigma^* \in \operatorname{BR}(\sigma^*)$，即混合策略纳什均衡。
 :::
 
 对于无限连续策略博弈，若每个 $S_i$ 为非空紧凸集，且 $u_i$ 在 $S$ 上连续并关于自身策略 $s_i$ 拟凹（Glicksberg–Debreu–Fan 定理），则同样存在纯策略纳什均衡。在大规模计算博弈中，还常引入近似概念：若对任意 $i \in N$ 有 $U_i(\sigma_i^*, \sigma_{-i}^*) \geq \max_{\sigma_i} U_i(\sigma_i, \sigma_{-i}^*) - \varepsilon$（$\varepsilon \geq 0$），则称 $\sigma^*$ 为 $\varepsilon$-纳什均衡。
 
 ## 双人零和博弈与线性规划对偶 {#sec-gt-zero-sum}
 
-若对所有策略组合 $s \in S$ 均有 $\sum_{i=1}^{n} u_i(s) = 0$，则称该博弈为零和博弈（Zero-sum Game）；若总和恒为常数 $C$，则称为常和博弈，通过平移收益函数可转化为策略等价的零和博弈。在有限双人零和博弈中，$u_2 = -u_1$，只需用单一矩阵 $\mathbf{A} \in \mathbb{R}^{m\times n}$ 描述：参与者 $1$ 试图最大化 $\mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$，参与者 $2$ 试图最小化 $\mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$。
+若对所有策略组合 $s \in S$ 均有 $\displaystyle \sum_{i=1}^{n} u_i(s) = 0$，则称该博弈为零和博弈（Zero-sum Game）；若总和恒为常数 $C$，则称为常和博弈，通过平移收益函数可转化为策略等价的零和博弈。在有限双人零和博弈中，$u_2 = -u_1$，只需用单一矩阵 $\mathbf{A} \in \mathbb{R}^{m\times n}$ 描述：参与者 $1$ 试图最大化 $\mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$，参与者 $2$ 试图最小化 $\mathbf{p}^{\mathsf{T}}\mathbf{A}\mathbf{q}$。
 
 对一般二元函数 $f(x, y)$，弱极小极大不等式恒成立（参见优化理论弱对偶 @ref(math-optimization::thm-opt-weak-duality)）：
 
@@ -184,20 +184,20 @@ $$ {#eq-gt-lp-dual}
 ::: definition {#def-gt-ce-cce title="相关均衡与粗相关均衡"}
 设 $\mu \in \Delta(S)$ 是有限策略式博弈的联合策略概率分布。
 
-**(1)** 称 $\mu$ 为相关均衡（Correlated Equilibrium，CE），若对任意参与者 $i \in N$ 及任意纯策略 $a_i, a_i' \in S_i$ 均有
+1. 称 $\mu$ 为相关均衡（Correlated Equilibrium，CE），若对任意参与者 $i \in N$ 及任意纯策略 $a_i, a_i' \in S_i$ 均有
 
 $$
 \sum_{s_{-i} \in S_{-i}} \mu\left(a_i, s_{-i}\right) \left[u_i\left(a_i, s_{-i}\right) - u_i\left(a_i', s_{-i}\right)\right] \geq 0.
 $$ {#eq-gt-ce}
 
-**(2)** 称 $\mu$ 为粗相关均衡（Coarse Correlated Equilibrium，CCE），若对任意 $i \in N$ 及任意固定的事前偏离策略 $a_i' \in S_i$ 均有
+2. 称 $\mu$ 为粗相关均衡（Coarse Correlated Equilibrium，CCE），若对任意 $i \in N$ 及任意固定的事前偏离策略 $a_i' \in S_i$ 均有
 
 $$
 \mathbb{E}_{s \sim \mu}\left[u_i(s)\right] \geq \mathbb{E}_{s \sim \mu}\left[u_i\left(a_i', s_{-i}\right)\right].
 $$ {#eq-gt-cce}
 :::
 
-将任意混合策略纳什均衡 $\sigma^*$ 视作乘积分布 $\mu(s) = \prod_{i=1}^{n} \sigma_i^*(s_i)$，则有严格的包含层级
+将任意混合策略纳什均衡 $\sigma^*$ 视作乘积分布 $\displaystyle \mu(s) = \prod_{i=1}^{n} \sigma_i^*(s_i)$，则有严格的包含层级
 
 $$
 \mathrm{NE} \subseteq \mathrm{CE} \subseteq \mathrm{CCE}.
@@ -214,5 +214,5 @@ $$ {#eq-gt-eq-hierarchy}
 | 猎鹿博弈 | $(5,5),(0,3),(3,0),(3,3)$ | 收益占优（猎鹿）与风险占优（猎兔）冲突 |
 | 胆小鬼博弈 | $(2,2),(0,4),(4,0),(-5,-5)$ | 两不对称纯均衡与一混合均衡 |
 | 石头剪刀布 | 零和循环支配矩阵 | 无纯均衡，唯一混合均衡 $(1/3,1/3,1/3)$ |
-| 公共品博弈 | $u_i = w_i - c_i + \frac{r}{n}\sum_j c_j$（$1<r<n$） | $\partial u_i/\partial c_i = -1 + r/n < 0$，引发搭便车问题 |
+| 公共品博弈 | $\displaystyle u_i = w_i - c_i + \frac{r}{n}\sum_j c_j$（$1<r<n$） | $\partial u_i/\partial c_i = -1 + r/n < 0$，引发搭便车问题 |
 :::

@@ -145,9 +145,9 @@ $$ {#eq-la-lp-norm}
 ::: table {#tab-la-vector-norms caption="常用向量范数及其定义与几何含义"}
 | **范数名称** | **数学公式** | **几何与统计含义** |
 | --- | --- | --- |
-| $L_1$ 范数 | $\left\lVert \mathbf{x} \right\rVert_1 = \sum_{i=1}^n \left\lvert x_i \right\rvert$ | 曼哈顿范数，促进稀疏性 |
-| $L_2$ 范数 | $\left\lVert \mathbf{x} \right\rVert_2 = \sqrt{\sum_{i=1}^n x_i^2}$ | 欧几里得长度，旋转不变 |
-| $L_p$ 范数 | $\left\lVert \mathbf{x} \right\rVert_p = \left(\sum_{i=1}^n \left\lvert x_i \right\rvert^p\right)^{1/p}$ | 广义 $p$-范数（$p \geq 1$） |
+| $L_1$ 范数 | $\displaystyle \left\lVert \mathbf{x} \right\rVert_1 = \sum_{i=1}^n \left\lvert x_i \right\rvert$ | 曼哈顿范数，促进稀疏性 |
+| $L_2$ 范数 | $\displaystyle \left\lVert \mathbf{x} \right\rVert_2 = \sqrt{\sum_{i=1}^n x_i^2}$ | 欧几里得长度，旋转不变 |
+| $L_p$ 范数 | $\displaystyle \left\lVert \mathbf{x} \right\rVert_p = \left(\sum_{i=1}^n \left\lvert x_i \right\rvert^p\right)^{1/p}$ | 广义 $p$-范数（$p \geq 1$） |
 | $L_\infty$ 范数 | $\left\lVert \mathbf{x} \right\rVert_\infty = \max_{1 \leq i \leq n} \left\lvert x_i \right\rvert$ | 最大分量范数（切比雪夫范数） |
 | $L_0$“范数” | $\left\lVert \mathbf{x} \right\rVert_0 = \left\lvert \left\{i \mid x_i \neq 0\right\} \right\rvert$ | 非零分量个数（违背齐次性，非真范数） |
 :::
@@ -167,9 +167,9 @@ $$ {#eq-la-vec-proj}
 ::: table {#tab-la-distances caption="常见距离度量与相似度公式"}
 | **概念** | **公式** |
 | --- | --- |
-| 欧氏距离（Euclidean Distance） | $\left\lVert \mathbf{a} - \mathbf{b} \right\rVert_2 = \sqrt{\sum_{i=1}^n \left(a_i - b_i\right)^2}$ |
-| 曼哈顿距离（Manhattan Distance） | $\left\lVert \mathbf{a} - \mathbf{b} \right\rVert_1 = \sum_{i=1}^n \left\lvert a_i - b_i \right\rvert$ |
-| 闵可夫斯基距离（Minkowski Distance） | $\left\lVert \mathbf{a} - \mathbf{b} \right\rVert_p = \left(\sum_{i=1}^n \left\lvert a_i - b_i \right\rvert^p\right)^{1/p}$ |
+| 欧氏距离（Euclidean Distance） | $\displaystyle \left\lVert \mathbf{a} - \mathbf{b} \right\rVert_2 = \sqrt{\sum_{i=1}^n \left(a_i - b_i\right)^2}$ |
+| 曼哈顿距离（Manhattan Distance） | $\displaystyle \left\lVert \mathbf{a} - \mathbf{b} \right\rVert_1 = \sum_{i=1}^n \left\lvert a_i - b_i \right\rvert$ |
+| 闵可夫斯基距离（Minkowski Distance） | $\displaystyle \left\lVert \mathbf{a} - \mathbf{b} \right\rVert_p = \left(\sum_{i=1}^n \left\lvert a_i - b_i \right\rvert^p\right)^{1/p}$ |
 | 切比雪夫距离（Chebyshev Distance） | $\left\lVert \mathbf{a} - \mathbf{b} \right\rVert_\infty = \max_i \left\lvert a_i - b_i \right\rvert$ |
 | 余弦相似度（Cosine Similarity） | $\dfrac{\mathbf{a}^{\mathsf{T}} \mathbf{b}}{\left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2}$（$\mathbf{a}, \mathbf{b} \neq \mathbf{0}$） |
 | 马氏距离（Mahalanobis Distance） | $\sqrt{\left(\mathbf{a} - \mathbf{b}\right)^{\mathsf{T}} \boldsymbol{\Sigma}^{-1} \left(\mathbf{a} - \mathbf{b}\right)}$（$\boldsymbol{\Sigma} \succ \mathbf{0}$） |
@@ -185,7 +185,7 @@ $$
 \left(\mathbf{A}\mathbf{B}\right)_{ij} = \sum_{k=1}^n A_{ik} B_{kj}.
 $$ {#eq-la-matmul}
 
-在列向量约定下，$\mathbf{A}\mathbf{B}\mathbf{x} = \mathbf{A}\left(\mathbf{B}\mathbf{x}\right)$ 对应先施加线性变换 $\mathbf{B}$、再施加线性变换 $\mathbf{A}$。除了逐元素点积视角外，矩阵乘法还有另外三种富有洞察力的等价视角[@strang-la]：按列视角中 $\mathbf{A}\mathbf{B}$ 的第 $j$ 列是 $\mathbf{A}$ 各列的线性组合（系数为 $\mathbf{B}$ 的第 $j$ 列）；按行视角中 $\mathbf{A}\mathbf{B}$ 的第 $i$ 行是 $\mathbf{B}$ 各行的线性组合；按外积展开视角中 $\mathbf{A}\mathbf{B} = \sum_{k=1}^n \mathbf{a}_k \mathbf{b}_k^{\mathsf{T}}$（$\mathbf{a}_k$ 为 $\mathbf{A}$ 的第 $k$ 列，$\mathbf{b}_k^{\mathsf{T}}$ 为 $\mathbf{B}$ 的第 $k$ 行），它直接将乘积拆解为 $n$ 个秩一矩阵（$\mathbf{u}\mathbf{v}^{\mathsf{T}}$）之和——正如任何秩为 $r$ 的矩阵皆可视作 $r$ 个秩一「积木」的线性叠加。
+在列向量约定下，$\mathbf{A}\mathbf{B}\mathbf{x} = \mathbf{A}\left(\mathbf{B}\mathbf{x}\right)$ 对应先施加线性变换 $\mathbf{B}$、再施加线性变换 $\mathbf{A}$。除了逐元素点积视角外，矩阵乘法还有另外三种富有洞察力的等价视角[@strang-la]：按列视角中 $\mathbf{A}\mathbf{B}$ 的第 $j$ 列是 $\mathbf{A}$ 各列的线性组合（系数为 $\mathbf{B}$ 的第 $j$ 列）；按行视角中 $\mathbf{A}\mathbf{B}$ 的第 $i$ 行是 $\mathbf{B}$ 各行的线性组合；按外积展开视角中 $\displaystyle \mathbf{A}\mathbf{B} = \sum_{k=1}^n \mathbf{a}_k \mathbf{b}_k^{\mathsf{T}}$（$\mathbf{a}_k$ 为 $\mathbf{A}$ 的第 $k$ 列，$\mathbf{b}_k^{\mathsf{T}}$ 为 $\mathbf{B}$ 的第 $k$ 行），它直接将乘积拆解为 $n$ 个秩一矩阵（$\mathbf{u}\mathbf{v}^{\mathsf{T}}$）之和——正如任何秩为 $r$ 的矩阵皆可视作 $r$ 个秩一「积木」的线性叠加。
 
 将上述行视角与列视角具体用于线性方程组 $\mathbf{A}\mathbf{x} = \mathbf{b}$，便得到 Strang 强调的两幅互补几何图像：
 
@@ -209,8 +209,8 @@ $$ {#eq-la-elim-matrix}
 | --- | --- | --- | --- |
 | 模式 P1（右乘列组合） | $\mathbf{A}\mathbf{B}$ | $\mathbf{A}\mathbf{B}$ 的每一列皆为 $\mathbf{A}$ 各列的线性组合；特例 $\mathbf{A}\mathbf{D}$ 将第 $j$ 列缩放 $d_j$ 倍 | $\mathbf{A} = \mathbf{C}\mathbf{R}$、$\mathbf{A} = \mathbf{Q}\mathbf{R}$ |
 | 模式 P2（左乘行组合） | $\mathbf{E}\mathbf{A}$ | $\mathbf{E}\mathbf{A}$ 的每一行皆为 $\mathbf{A}$ 各行的线性组合；特例 $\mathbf{D}\mathbf{A}$ 将第 $i$ 行缩放 $d_i$ 倍 | 高斯消元 $\mathbf{E}\mathbf{A} = \mathbf{U}$、$\mathbf{A} = \mathbf{C}\mathbf{R}$ |
-| 模式 P3（基–对角–坐标） | $\mathbf{X}\mathbf{D}\mathbf{c}$ | $\sum_{i=1}^n d_i c_i \mathbf{x}_i$：将各基向量按对角倍率与坐标加权叠加 | 差分方程 $\mathbf{A}^k\mathbf{u}_0$、微分方程 $\mathrm{e}^{\mathbf{A}t}\mathbf{u}_0$ |
-| 模式 P4（夹心秩一展开） | $\mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}}$ | $\sum_{i=1}^r d_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$：将矩阵拆解为带权重的秩一外积之和 | 谱分解 $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$、奇异值分解 $\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ |
+| 模式 P3（基–对角–坐标） | $\mathbf{X}\mathbf{D}\mathbf{c}$ | $\displaystyle \sum_{i=1}^n d_i c_i \mathbf{x}_i$：将各基向量按对角倍率与坐标加权叠加 | 差分方程 $\mathbf{A}^k\mathbf{u}_0$、微分方程 $\mathrm{e}^{\mathbf{A}t}\mathbf{u}_0$ |
+| 模式 P4（夹心秩一展开） | $\mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}}$ | $\displaystyle \sum_{i=1}^r d_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$：将矩阵拆解为带权重的秩一外积之和 | 谱分解 $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$、奇异值分解 $\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ |
 :::
 
 矩阵乘法满足结合律 $\left(\mathbf{A}\mathbf{B}\right)\mathbf{C} = \mathbf{A}\left(\mathbf{B}\mathbf{C}\right)$、左右分配律 $\mathbf{A}\left(\mathbf{B} + \mathbf{C}\right) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ 与 $\left(\mathbf{A} + \mathbf{B}\right)\mathbf{C} = \mathbf{A}\mathbf{C} + \mathbf{B}\mathbf{C}$，以及数乘相容性 $\lambda\left(\mathbf{A}\mathbf{B}\right) = \left(\lambda \mathbf{A}\right)\mathbf{B} = \mathbf{A}\left(\lambda \mathbf{B}\right)$。然而，与实数乘法存在两项根本差异：其一，矩阵乘法一般不满足交换律，即通常 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$（甚至一侧有定义而另一侧无定义）；其二，消去律一般不成立，非零矩阵之积可能为零矩阵（称为零因子），故由 $\mathbf{A}\mathbf{B} = \mathbf{A}\mathbf{C}$ 不能推出 $\mathbf{B} = \mathbf{C}$，除非 $\mathbf{A}$ 左可逆。
@@ -303,7 +303,7 @@ $$
 \left(\mathbf{A}\mathbf{X}\mathbf{B}\right)_{:, j} = \mathbf{A}\left(\mathbf{X} \mathbf{b}_j\right) = \mathbf{A} \sum_{k=1}^q b_{kj} \mathbf{x}_k = \sum_{k=1}^q \left(b_{kj} \mathbf{A}\right) \mathbf{x}_k.
 $$ {numbered=false}
 
-  另一方面，$\left(\mathbf{B}^{\mathsf{T}}\right)_{jk} = b_{kj}$，故按克罗内克积的定义 @ref(eq-la-kron)，$\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$ 的第 $j$ 个块行恰好为 $\left[b_{1j} \mathbf{A}, \, b_{2j} \mathbf{A}, \, \dots, \, b_{qj} \mathbf{A}\right]$。将该块行右乘长列向量 $\vecop\left(\mathbf{X}\right) = \left(\mathbf{x}_1^{\mathsf{T}}, \dots, \mathbf{x}_q^{\mathsf{T}}\right)^{\mathsf{T}}$，所得第 $j$ 个长度为 $m$ 的子向量恰为 $\sum_{k=1}^q \left(b_{kj} \mathbf{A}\right)\mathbf{x}_k$。由于所有 $j = 1, \dots, n$ 均逐块一致，@ref(eq-la-vec-kron)得证。
+  另一方面，$\left(\mathbf{B}^{\mathsf{T}}\right)_{jk} = b_{kj}$，故按克罗内克积的定义 @ref(eq-la-kron)，$\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$ 的第 $j$ 个块行恰好为 $\left[b_{1j} \mathbf{A}, \, b_{2j} \mathbf{A}, \, \dots, \, b_{qj} \mathbf{A}\right]$。将该块行右乘长列向量 $\vecop\left(\mathbf{X}\right) = \left(\mathbf{x}_1^{\mathsf{T}}, \dots, \mathbf{x}_q^{\mathsf{T}}\right)^{\mathsf{T}}$，所得第 $j$ 个长度为 $m$ 的子向量恰为 $\displaystyle \sum_{k=1}^q \left(b_{kj} \mathbf{A}\right)\mathbf{x}_k$。由于所有 $j = 1, \dots, n$ 均逐块一致，@ref(eq-la-vec-kron)得证。
 :::
 
 类似地，将大型矩阵划分为若干尺寸兼容的子矩阵即得到分块矩阵（Block Matrix），例如

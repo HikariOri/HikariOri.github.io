@@ -92,7 +92,7 @@ $$ {#eq-na-mixed-tol}
 
 其中 $\mathrm{atol}$ 与 $\mathrm{rtol}$ 分别为绝对误差容限与相对误差容限。
 
-从产生机理来看，科学计算中的误差主要分为五类，如@ref(tab-na-error-types)所示。例如将指数级数 $\mathrm{e}^x = \sum_{k=0}^{\infty} x^k / k!$ 截断为 $1 + x + x^2 / 2$ 所产生的偏差即为截断误差；在数值分析的诸多算法（如有限差分微分）中，总误差往往由截断误差与舍入误差相互竞争决定。
+从产生机理来看，科学计算中的误差主要分为五类，如@ref(tab-na-error-types)所示。例如将指数级数 $\displaystyle \mathrm{e}^x = \sum_{k=0}^{\infty} x^k / k!$ 截断为 $1 + x + x^2 / 2$ 所产生的偏差即为截断误差；在数值分析的诸多算法（如有限差分微分）中，总误差往往由截断误差与舍入误差相互竞争决定。
 
 ::: table {#tab-na-error-types caption="科学计算中五类主要误差来源与典型实例"}
 | **误差类型** | **产生原因** | **典型实例** |
@@ -111,7 +111,7 @@ $$ {#eq-na-mixed-tol}
 当连续执行 $n$ 次浮点乘法或内积运算时，每一步引入的相对扰动 $1 + \delta_k$ 会逐级累积。利用标准模型 @ref(eq-na-fp-model)可以给出经典的高斯–威尔金森式累积误差上界[@golub-vanloan]。
 
 ::: lemma {#lem-na-gamma-n title="浮点乘积误差累积引理"}
-设 $\left\lvert \delta_k \right\rvert \leq u$（$k = 1, \dots, n$），且满足 $n u < 1$。记 $\prod_{k=1}^{n}\left(1 + \delta_k\right)^{\rho_k} = 1 + \theta_n$（其中 $\rho_k \in \left\{-1, 1\right\}$），则必有
+设 $\left\lvert \delta_k \right\rvert \leq u$（$k = 1, \dots, n$），且满足 $n u < 1$。记 $\displaystyle \prod_{k=1}^{n}\left(1 + \delta_k\right)^{\rho_k} = 1 + \theta_n$（其中 $\rho_k \in \left\{-1, 1\right\}$），则必有
 
 $$
 \left\lvert \theta_n \right\rvert \leq \gamma_n \coloneqq \frac{n u}{1 - n u}.
@@ -162,9 +162,9 @@ $$ {#eq-na-stable-quad}
 
 ### 上溢、下溢、Log-Sum-Exp 技巧与补偿求和
 
-除了消去误差外，当中间结果超过最大可表示浮点数时会发生上溢（Overflow，常返回 $\infty$ 或 `NaN`），小到低于最小正规范化数时会发生下溢（Underflow，进入次正规区甚至被截断为零）。例如在统计最大似然估计中，独立样本的联合似然 $L\left(\theta\right) = \prod_{i=1}^{n} p\left(x_i \mid \theta\right)$ 当样本量 $n$ 较大时极易下溢为零，因此工程实践一律在对数空间中计算对数似然 $\ell\left(\theta\right) = \sum_{i=1}^{n} \ln p\left(x_i \mid \theta\right)$。
+除了消去误差外，当中间结果超过最大可表示浮点数时会发生上溢（Overflow，常返回 $\infty$ 或 `NaN`），小到低于最小正规范化数时会发生下溢（Underflow，进入次正规区甚至被截断为零）。例如在统计最大似然估计中，独立样本的联合似然 $\displaystyle L\left(\theta\right) = \prod_{i=1}^{n} p\left(x_i \mid \theta\right)$ 当样本量 $n$ 较大时极易下溢为零，因此工程实践一律在对数空间中计算对数似然 $\displaystyle \ell\left(\theta\right) = \sum_{i=1}^{n} \ln p\left(x_i \mid \theta\right)$。
 
-在机器学习、贝叶斯推断与统计物理中，频繁需要计算对数配分函数 $L = \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right)$ 及 Softmax 概率分布。当某些分量 $x_i$ 很大（例如 $x_i = 1000$）时，$\mathrm{e}^{x_i}$ 直接上溢；当所有分量均为大负数时，指数项全部下溢为零导致 $\ln 0$。令 $m \coloneqq \max_{1 \leq i \leq n} x_i$，借助平移不变性即可获得完全免疫上溢且抑制全下溢的 Log-Sum-Exp 技巧与稳定 Softmax 公式：
+在机器学习、贝叶斯推断与统计物理中，频繁需要计算对数配分函数 $\displaystyle L = \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right)$ 及 Softmax 概率分布。当某些分量 $x_i$ 很大（例如 $x_i = 1000$）时，$\mathrm{e}^{x_i}$ 直接上溢；当所有分量均为大负数时，指数项全部下溢为零导致 $\ln 0$。令 $m \coloneqq \max_{1 \leq i \leq n} x_i$，借助平移不变性即可获得完全免疫上溢且抑制全下溢的 Log-Sum-Exp 技巧与稳定 Softmax 公式：
 
 $$
 \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i}\right) = m + \ln\left(\sum_{i=1}^{n} \mathrm{e}^{x_i - m}\right), \qquad
@@ -183,7 +183,7 @@ $$ {#eq-na-lse}
 | $\ln\left(1 + x\right)$（$x \approx 0$） | $1 + x$ 吞噬低位精度 | 标准库函数 `log1p(x)` |
 | $\sqrt{x^2 + y^2}$ | 平方项中间上溢或下溢 | 缩放公式或 `hypot(x, y)` |
 | 大量浮点数顺序累加 | 大数吞噬小数、误差 $O\left(n u\right)$ | Kahan 补偿求和、成对求和或 `math.fsum` |
-| $\ln\sum_{i} \mathrm{e}^{x_i}$ 与 Softmax | 指数上溢或全下溢 | Log-Sum-Exp 平移公@ref(eq-na-lse) |
+| $\displaystyle \ln\sum_{i} \mathrm{e}^{x_i}$ 与 Softmax | 指数上溢或全下溢 | Log-Sum-Exp 平移公@ref(eq-na-lse) |
 :::
 
 ## 条件数、后向误差分析与收敛阶 {#sec-na-conditioning-stability}
@@ -193,20 +193,20 @@ $$ {#eq-na-lse}
 数值误差的放大可能源自问题本身的固有敏感性，也可能源自求解算法的缺陷。条件数（Condition Number）严格刻画数学问题本身（与任何具体算法无关）对输入扰动的放大倍率[@trefethen-bau]。
 
 ::: definition {#def-na-cond title="标量函数与可逆矩阵的条件数"}
-**(1)** 设 $y = f\left(x\right)$ 在 $x \neq 0$ 处可微且 $f\left(x\right) \neq 0$，则问题 $f$ 在 $x$ 处的局部相对条件数定义为
+1. 设 $y = f\left(x\right)$ 在 $x \neq 0$ 处可微且 $f\left(x\right) \neq 0$，则问题 $f$ 在 $x$ 处的局部相对条件数定义为
 
 $$
 \kappa_f\left(x\right) \coloneqq \lim_{\varepsilon \to 0^+} \sup_{\left\lvert \Delta x \right\rvert \leq \varepsilon \left\lvert x \right\rvert} \frac{\left\lvert f\left(x + \Delta x\right) - f\left(x\right) \right\rvert / \left\lvert f\left(x\right) \right\rvert}{\left\lvert \Delta x \right\rvert / \left\lvert x \right\rvert} = \left\lvert \frac{x f'\left(x\right)}{f\left(x\right)} \right\rvert.
 $$ {#eq-na-scalar-cond}
 
-**(2)** 对于给定诱导矩阵范数 $\left\lVert \cdot \right\rVert$ 与可逆方阵 $\mathbf{A} \in \CC^{n \times n}$，矩阵 $\mathbf{A}$ 的条件数定义为
+2. 对于给定诱导矩阵范数 $\left\lVert \cdot \right\rVert$ 与可逆方阵 $\mathbf{A} \in \CC^{n \times n}$，矩阵 $\mathbf{A}$ 的条件数定义为
 
 $$
 \kappa\left(\mathbf{A}\right) \coloneqq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{A}^{-1} \right\rVert, \qquad
         \kappa_2\left(\mathbf{A}\right) = \frac{\sigma_{\max}\left(\mathbf{A}\right)}{\sigma_{\min}\left(\mathbf{A}\right)},
 $$ {#eq-na-mat-cond}
 
-    其中 $\sigma_{\max}\left(\mathbf{A}\right)$ 与 $\sigma_{\min}\left(\mathbf{A}\right)$ 分别为 $\mathbf{A}$ 的最大与最小奇异值。若 $\mathbf{A}$ 奇异，约定 $\kappa\left(\mathbf{A}\right) = \infty$。
+其中 $\sigma_{\max}\left(\mathbf{A}\right)$ 与 $\sigma_{\min}\left(\mathbf{A}\right)$ 分别为 $\mathbf{A}$ 的最大与最小奇异值。若 $\mathbf{A}$ 奇异，约定 $\kappa\left(\mathbf{A}\right) = \infty$。
 :::
 
 由一阶 Taylor 展开，标量问题满足 $\left\lvert \Delta y \right\rvert / \left\lvert y \right\rvert \lesssim \kappa_f\left(x\right) \left\lvert \Delta x \right\rvert / \left\lvert x \right\rvert$。对于线性方程组 $\mathbf{A}\mathbf{x} = \mathbf{b}$，矩阵条件数直接控制解的相对扰动上界。
@@ -268,7 +268,7 @@ $$ {#eq-na-fwd-bwd}
 对于迭代算法生成的近似序列 $\left\{x_k\right\}$（收敛至真解 $x^*$），令误差 $e_k \coloneqq \left\lvert x_k - x^* \right\rvert$（高维情形取范数 $\left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert$）。
 
 ::: definition {#def-na-conv-order title="收敛阶与渐近误差常数"}
-设 $e_k > 0$ 且 $\lim_{k \to \infty} e_k = 0$。若存在实数 $p \geq 1$ 与常数 $C > 0$，使得
+设 $e_k > 0$ 且 $\displaystyle \lim_{k \to \infty} e_k = 0$。若存在实数 $p \geq 1$ 与常数 $C > 0$，使得
 
 $$
 \lim_{k \to \infty} \frac{e_{k+1}}{e_k^p} = C,
@@ -284,7 +284,7 @@ $$ {#eq-na-conv-order}
 | --- | --- | --- |
 | 次线性收敛（Sublinear） | $p = 1$ 且 $C = 1$（如 $e_k = O\left(k^{-\alpha}\right)$） | 一般光滑凸函数的梯度下降 |
 | 线性收敛（Linear） | $p = 1$ 且 $0 < C < 1$ | 二分法区间宽度、压缩不动点迭代、强凸梯度下降 |
-| 超线性收敛（Superlinear） | $\lim_{k\to\infty} e_{k+1}/e_k = 0$ | BFGS 等拟牛顿法 |
+| 超线性收敛（Superlinear） | $\displaystyle \lim_{k\to\infty} e_{k+1}/e_k = 0$ | BFGS 等拟牛顿法 |
 | 黄金分割阶（Order $\varphi$） | $p = \left(1 + \sqrt{5}\right)/2 \approx 1.618$ | 割线法（单根） |
 | 二次收敛（Quadratic） | $p = 2$ | 牛顿–拉夫森法（单根） |
 | 三次收敛（Cubic） | $p = 3$ | Halley 法、埃尔米特矩阵瑞利商迭代 |

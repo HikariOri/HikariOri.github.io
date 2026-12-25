@@ -5,11 +5,11 @@ title: "随机积分与 Ito 微积分"
 
 # 随机积分与 Ito 微积分
 
-上一章@ref(thm-sp-bm-qv) 已经证明，标准布朗运动在任意正长度区间上全变差几乎必然无穷，却具有有限且确定性的非零二次变差 $\left[W\right]_t = t$。这一根本特性意味着经典黎曼–斯蒂尔切斯积分无法直接赋予 $\int_0^T H_t \dif W_t$ 意义，同时也使经典牛顿–莱布尼茨链式法则在随机路径上失效。本章严格构造 Itô 随机积分，证明核心的 Itô 等距与一维 Itô 公式，并将其推广至多维情形、随机分部积分与 Stratonovich 积分[@oksendal-sde; @karatzas-shreve; @shreve-scf2]。
+上一章@ref(thm-sp-bm-qv) 已经证明，标准布朗运动在任意正长度区间上全变差几乎必然无穷，却具有有限且确定性的非零二次变差 $\left[W\right]_t = t$。这一根本特性意味着经典黎曼–斯蒂尔切斯积分无法直接赋予 $\displaystyle \int_0^T H_t \dif W_t$ 意义，同时也使经典牛顿–莱布尼茨链式法则在随机路径上失效。本章严格构造 Itô 随机积分，证明核心的 Itô 等距与一维 Itô 公式，并将其推广至多维情形、随机分部积分与 Stratonovich 积分[@oksendal-sde; @karatzas-shreve; @shreve-scf2]。
 
 ## 随机微积分的动机与 Ito 乘法规则 {#sec-sp-ito-motivation}
 
-在经典多元微积分中，对二阶连续可微函数 $f\left(t, x\right)$ 施用二阶泰勒展开（参见@ref(math-analysis::thm-calc-taylor)），若 $x\left(t\right)$ 为光滑函数，则 $\left(\mathrm{d}x\right)^2 = \left(x'\left(t\right)\right)^2 \left(\mathrm{d}t\right)^2 = o\left(\mathrm{d}t\right)$ 在一阶微分中自动消失，由此得到链式法则 $\mathrm{d}f = f_t \dif t + f_x \dif x$。然而对于标准布朗运动，增量 $\Delta W_t$ 的标准差为 $\sqrt{\Delta t}$，其平方 $\left(\Delta W_t\right)^2$ 具有与 $\Delta t$ 同阶的期望与确定性累积极限 $\sum \left(\Delta W_i\right)^2 \to t$。因此在展开 $\mathrm{d}f\left(t, W_t\right)$ 时，二阶项 $\frac{1}{2} f_{xx}\left(t, W_t\right)\left(\mathrm{d}W_t\right)^2$ 绝不能丢弃，而必须保留为 $\frac{1}{2} f_{xx}\left(t, W_t\right)\dif t$。
+在经典多元微积分中，对二阶连续可微函数 $f\left(t, x\right)$ 施用二阶泰勒展开（参见@ref(math-analysis::thm-calc-taylor)），若 $x\left(t\right)$ 为光滑函数，则 $\left(\mathrm{d}x\right)^2 = \left(x'\left(t\right)\right)^2 \left(\mathrm{d}t\right)^2 = o\left(\mathrm{d}t\right)$ 在一阶微分中自动消失，由此得到链式法则 $\mathrm{d}f = f_t \dif t + f_x \dif x$。然而对于标准布朗运动，增量 $\Delta W_t$ 的标准差为 $\sqrt{\Delta t}$，其平方 $\left(\Delta W_t\right)^2$ 具有与 $\Delta t$ 同阶的期望与确定性累积极限 $\displaystyle \sum \left(\Delta W_i\right)^2 \to t$。因此在展开 $\mathrm{d}f\left(t, W_t\right)$ 时，二阶项 $\frac{1}{2} f_{xx}\left(t, W_t\right)\left(\mathrm{d}W_t\right)^2$ 绝不能丢弃，而必须保留为 $\frac{1}{2} f_{xx}\left(t, W_t\right)\dif t$。
 
 这一二次变差运算规律常简记为@ref(tab-sp-ito-multiplication)所示的 Itô 微分乘法规则：
 
@@ -53,17 +53,17 @@ $$ {#eq-sp-ito-elem-def}
 第二步，借助下述核心的 Itô 等距定理，将线性算子 $I$ 从稠密子空间（初等适应过程）唯一连续延拓至整个希尔伯特空间 $\mathcal{L}^2\left(\left[0, T\right] \times \Omega\right)$。
 
 ::: theorem {#thm-sp-ito-integral title="Ito 等距与随机积分的鞅性质"}
-对任意 $H \in \mathcal{L}^2\left(\left[0, T\right] \times \Omega\right)$，Itô 积分 $I\left(H\right) = \int_0^T H_t \dif W_t$ 在 $L^2\left(\Omega, \mathcal{F}_T, \PP\right)$ 中良定义，且满足：
+对任意 $H \in \mathcal{L}^2\left(\left[0, T\right] \times \Omega\right)$，Itô 积分 $\displaystyle I\left(H\right) = \int_0^T H_t \dif W_t$ 在 $L^2\left(\Omega, \mathcal{F}_T, \PP\right)$ 中良定义，且满足：
 
-**(1)** 线性性与零期望性：对常数 $a, b \in \RR$ 与 $H, K \in \mathcal{L}^2$ 有 $I\left(a H + b K\right) = a I\left(H\right) + b I\left(K\right)$，且 $\mathbb{E}\left[\int_0^T H_t \dif W_t\right] = 0$；
+1. 线性性与零期望性：对常数 $a, b \in \RR$ 与 $H, K \in \mathcal{L}^2$ 有 $I\left(a H + b K\right) = a I\left(H\right) + b I\left(K\right)$，且 $\displaystyle \mathbb{E}\left[\int_0^T H_t \dif W_t\right] = 0$；
 
-**(2)** Itô 等距（Itô Isometry）：随机积分的二阶矩等于被积函数平方时间积分的期望：
+2. Itô 等距（Itô Isometry）：随机积分的二阶矩等于被积函数平方时间积分的期望：
 
 $$
 \mathbb{E}\left[\left(\int_0^T H_t \dif W_t\right)^2\right] = \mathbb{E}\left[\int_0^T H_t^2 \dif t\right];
 $$ {#eq-sp-ito-isometry}
 
-**(3)** 连续平方可积鞅性质：不定随机积分过程 $M_t = \int_0^t H_s \dif W_s = \int_0^T H_s \mathbf{1}_{\left[0, t\right]}\left(s\right)\dif W_s$（$0 \leq t \leq T$）存在几乎必然连续的修改版本，它是关于 $\mathbb{F}$ 的平方可积鞅，其二次变差为 $\left[M\right]_t = \int_0^t H_s^2 \dif s$。
+3. 连续平方可积鞅性质：不定随机积分过程 $\displaystyle M_t = \int_0^t H_s \dif W_s = \int_0^T H_s \mathbf{1}_{\left[0, t\right]}\left(s\right)\dif W_s$（$0 \leq t \leq T$）存在几乎必然连续的修改版本，它是关于 $\mathbb{F}$ 的平方可积鞅，其二次变差为 $\displaystyle \left[M\right]_t = \int_0^t H_s^2 \dif s$。
 :::
 
 ::: proof
@@ -103,12 +103,12 @@ $$
 \mathbb{E}\left[\left(I\left(H^{(k)}\right) - I\left(H^{(m)}\right)\right)^2\right] = \left\lVert H^{(k)} - H^{(m)} \right\rVert_{\mathcal{L}^2}^2 \to 0 \qquad \left(k, m \to \infty\right).
 $$ {numbered=false}
 
-  因此 $\left(I\left(H^{(k)}\right)\right)$ 是完备空间 $L^2\left(\Omega, \mathcal{F}_T, \PP\right)$ 中的柯西列，存在唯一极限记作 $I\left(H\right) = \int_0^T H_t \dif W_t$（且易证该极限不依赖于逼近列的选取）。由于 $L^2$ 收敛保持期望与二阶矩，零期望性、线性性与 Itô 等距 @ref(eq-sp-ito-isometry)在极限下全部保持。
+  因此 $\left(I\left(H^{(k)}\right)\right)$ 是完备空间 $L^2\left(\Omega, \mathcal{F}_T, \PP\right)$ 中的柯西列，存在唯一极限记作 $\displaystyle I\left(H\right) = \int_0^T H_t \dif W_t$（且易证该极限不依赖于逼近列的选取）。由于 $L^2$ 收敛保持期望与二阶矩，零期望性、线性性与 Itô 等距 @ref(eq-sp-ito-isometry)在极限下全部保持。
 
   最后验证鞅性质。对任意 $0 \leq s < t \leq T$，先对初等过程 $H^{(k)}$ 容易直接检验 $\mathbb{E}\left[M_t^{(k)} - M_s^{(k)} \mid \mathcal{F}_s\right] = 0$（因为落在 $\left(s, t\right]$ 上的每一布朗增量关于 $\mathcal{F}_s$ 的条件期望均为零）。再由条件期望在 $L^2$ 上的非扩张性（@ref(prop-sp-cond-exp-l2)），当 $M_u^{(k)} \xrightarrow{L^2} M_u$ 时即有 $\mathbb{E}\left[M_t \mid \mathcal{F}_s\right] = M_s$ 几乎必然成立。利用 Doob 极大不等式对适当子列可构造一致收敛的连续版本，从而 $M_t$ 为连续平方可积鞅。
 :::
 
-当被积函数 $h\left(t\right)$ 为确定性平方可积函数（$h \in L^2\left(\left[0, T\right]\right)$）时，初等逼近和均为零均值正态随机变量，其 $L^2$ 极限仍服从正态分布，故 $\int_0^T h\left(t\right)\dif W_t \sim \mathcal{N}\left(0, \int_0^T h\left(t\right)^2 \dif t\right)$。例如 $\int_0^T t \dif W_t \sim \mathcal{N}\left(0, T^3 / 3\right)$。若通过局部化将条件放宽为几乎必然局部平方可积 $\int_0^T H_t^2 \dif t < +\infty$ a.s.，则 Itô 积分仍可在依概率收敛意义下定义，此时 $M_t = \int_0^t H_s \dif W_s$ 为连续局部鞅（未必是真鞅）。
+当被积函数 $h\left(t\right)$ 为确定性平方可积函数（$h \in L^2\left(\left[0, T\right]\right)$）时，初等逼近和均为零均值正态随机变量，其 $L^2$ 极限仍服从正态分布，故 $\displaystyle \int_0^T h\left(t\right)\dif W_t \sim \mathcal{N}\left(0, \int_0^T h\left(t\right)^2 \dif t\right)$。例如 $\displaystyle \int_0^T t \dif W_t \sim \mathcal{N}\left(0, T^3 / 3\right)$。若通过局部化将条件放宽为几乎必然局部平方可积 $\displaystyle \int_0^T H_t^2 \dif t < +\infty$ a.s.，则 Itô 积分仍可在依概率收敛意义下定义，此时 $\displaystyle M_t = \int_0^t H_s \dif W_s$ 为连续局部鞅（未必是真鞅）。
 
 ## Ito 公式与多维推广 {#sec-sp-ito-formula}
 
@@ -119,7 +119,7 @@ $$
 X_t = X_0 + \int_0^t \mu_s \dif s + \int_0^t \sigma_s \dif W_s, \qquad 0 \leq t \leq T,
 $$ {#eq-sp-ito-process}
 
-  的连续适应过程称为一维 Itô 过程，其中漂移过程 $\mu_s$ 与扩散过程 $\sigma_s$ 渐进可测且几乎必然满足 $\int_0^T \left\lvert \mu_s \right\rvert\dif s < +\infty$ 与 $\int_0^T \sigma_s^2 \dif s < +\infty$。上式通常简写为随机微分形式 $\mathrm{d}X_t = \mu_t \dif t + \sigma_t \dif W_t$。
+  的连续适应过程称为一维 Itô 过程，其中漂移过程 $\mu_s$ 与扩散过程 $\sigma_s$ 渐进可测且几乎必然满足 $\displaystyle \int_0^T \left\lvert \mu_s \right\rvert\dif s < +\infty$ 与 $\displaystyle \int_0^T \sigma_s^2 \dif s < +\infty$。上式通常简写为随机微分形式 $\mathrm{d}X_t = \mu_t \dif t + \sigma_t \dif W_t$。
 :::
 
 Itô 公式（Itô's Formula / Itô's Lemma）是随机微积分的“链式法则”，其核心地位相当于经典微积分中的微积分基本定理与复合函数求导法则。下面我们给出其完整表述与严格推导。
@@ -141,7 +141,7 @@ $$ {#eq-sp-ito-lemma}
 :::
 
 ::: proof
-通过引入停时序列 $\tau_R = \inf\left\{s \geq 0 \mid \left\lvert X_s \right\rvert \geq R \text{ 或 } \int_0^s \left(\left\lvert \mu_u \right\rvert + \sigma_u^2\right)\dif u \geq R\right\} \wedge T$ 作局部化，可以将一般情形归约到 $f, f_t, f_x, f_{xx}$ 一致有界且一致连续，同时 $\mu_s, \sigma_s$ 亦一致有界的情形（为清晰呈现核心分析机制，下面设 $\mu_s, \sigma_s$ 为有界连续适应过程，一般渐进可测情形再由标准 $\mathcal{L}^2$ 稠密逼近完成，参见[@karatzas-shreve; @oksendal-sde]）。
+通过引入停时序列 $\displaystyle \tau_R = \inf\left\{s \geq 0 \mid \left\lvert X_s \right\rvert \geq R \text{ 或 } \int_0^s \left(\left\lvert \mu_u \right\rvert + \sigma_u^2\right)\dif u \geq R\right\} \wedge T$ 作局部化，可以将一般情形归约到 $f, f_t, f_x, f_{xx}$ 一致有界且一致连续，同时 $\mu_s, \sigma_s$ 亦一致有界的情形（为清晰呈现核心分析机制，下面设 $\mu_s, \sigma_s$ 为有界连续适应过程，一般渐进可测情形再由标准 $\mathcal{L}^2$ 稠密逼近完成，参见[@karatzas-shreve; @oksendal-sde]）。
 
   固定 $t \in \left(0, T\right]$，取 $\left[0, t\right]$ 的一列细化划分 $\Pi = \left\{0 = t_0 < t_1 < \dots < t_n = t\right\}$，令网格直径 $\left\lvert \Pi \right\rvert \to 0$。记 $\Delta t_i = t_{i + 1} - t_i$，$\Delta X_i = X_{t_{i + 1}} - X_{t_i}$ 与 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$。将总增量作伸缩和分解，并对每一子区间施用关于时间一阶、关于空间二阶的泰勒中值公式（@ref(math-analysis::thm-calc-taylor)）：
 
@@ -157,41 +157,41 @@ $$ {numbered=false}
 
   其中 $\xi_i \in \left(t_i, t_{i + 1}\right)$，而 $\eta_i$ 介于 $X_{t_i}$ 与 $X_{t_{i + 1}}$ 之间。逐项考察 $\left\lvert \Pi \right\rvert \to 0$ 时的极限：
 
-**(1)** 时间一阶项 $I_1$：因 $f_t$ 与 $X_s$ 均连续，随着 $\left\lvert \Pi \right\rvert \to 0$，黎曼和 $I_1$ 几乎必然收敛于 $\int_0^t f_t\left(s, X_s\right)\dif s$。
+1. 时间一阶项 $I_1$：因 $f_t$ 与 $X_s$ 均连续，随着 $\left\lvert \Pi \right\rvert \to 0$，黎曼和 $I_1$ 几乎必然收敛于 $\displaystyle \int_0^t f_t\left(s, X_s\right)\dif s$。
 
-**(2)** 空间一阶项 $I_2$：将 $\Delta X_i = \int_{t_i}^{t_{i + 1}} \mu_s \dif s + \int_{t_i}^{t_{i + 1}} \sigma_s \dif W_s$ 代入，拆分为漂移和与随机积分和：
+2. 空间一阶项 $I_2$：将 $\displaystyle \Delta X_i = \int_{t_i}^{t_{i + 1}} \mu_s \dif s + \int_{t_i}^{t_{i + 1}} \sigma_s \dif W_s$ 代入，拆分为漂移和与随机积分和：
 
 $$
 I_2 = \sum_{i = 0}^{n - 1} \int_{t_i}^{t_{i + 1}} f_x\left(t_i, X_{t_i}\right)\mu_s \dif s + \sum_{i = 0}^{n - 1} \int_{t_i}^{t_{i + 1}} f_x\left(t_i, X_{t_i}\right)\sigma_s \dif W_s.
 $$ {numbered=false}
 
-    第一项几乎必然收敛于 $\int_0^t f_x\left(s, X_s\right)\mu_s \dif s$；对第二项应用 Itô 等距 @ref(eq-sp-ito-isometry)，因被积函数 $f_x\left(t_i, X_{t_i}\right)\sigma_s \to f_x\left(s, X_s\right)\sigma_s$ 在 $\mathcal{L}^2$ 中收敛（控制收敛定理），该项在 $L^2$ 中收敛于 $\int_0^t f_x\left(s, X_s\right)\sigma_s \dif W_s$。
+第一项几乎必然收敛于 $\displaystyle \int_0^t f_x\left(s, X_s\right)\mu_s \dif s$；对第二项应用 Itô 等距 @ref(eq-sp-ito-isometry)，因被积函数 $f_x\left(t_i, X_{t_i}\right)\sigma_s \to f_x\left(s, X_s\right)\sigma_s$ 在 $\mathcal{L}^2$ 中收敛（控制收敛定理），该项在 $L^2$ 中收敛于 $\displaystyle \int_0^t f_x\left(s, X_s\right)\sigma_s \dif W_s$。
 
-**(3)** 空间二阶项 $I_3$：先将中值点 $\eta_i$ 替换为左端点 $X_{t_i}$，差值绝对值受限于
+3. 空间二阶项 $I_3$：先将中值点 $\eta_i$ 替换为左端点 $X_{t_i}$，差值绝对值受限于
 
 $$
 \frac{1}{2} \max_{0 \leq i < n} \left\lvert f_{xx}\left(t_i, \eta_i\right) - f_{xx}\left(t_i, X_{t_i}\right) \right\rvert \cdot \sum_{i = 0}^{n - 1} \left(\Delta X_i\right)^2.
 $$ {numbered=false}
 
-    由 $X$ 路径的连续性与 $f_{xx}$ 的一致连续性，前面最大偏差因子几乎必然趋于 $0$，而后面 $\sum_i \left(\Delta X_i\right)^2$ 依概率有界，故替换误差依概率趋于 $0$。再将 $\Delta X_i = A_i + B_i$（其中 $A_i = \int_{t_i}^{t_{i + 1}} \mu_s \dif s$，$B_i = \int_{t_i}^{t_{i + 1}} \sigma_s \dif W_s$）平方展开：
+由 $X$ 路径的连续性与 $f_{xx}$ 的一致连续性，前面最大偏差因子几乎必然趋于 $0$，而后面 $\displaystyle \sum_i \left(\Delta X_i\right)^2$ 依概率有界，故替换误差依概率趋于 $0$。再将 $\Delta X_i = A_i + B_i$（其中 $\displaystyle A_i = \int_{t_i}^{t_{i + 1}} \mu_s \dif s$，$\displaystyle B_i = \int_{t_i}^{t_{i + 1}} \sigma_s \dif W_s$）平方展开：
 
 $$
 \left(\Delta X_i\right)^2 = A_i^2 + 2 A_i B_i + B_i^2.
 $$ {numbered=false}
 
-    因 $\mu$ 有界，有 $\left\lvert A_i \right\rvert \leq M \Delta t_i$，于是 $\sum_i A_i^2 \leq M^2 \left\lvert \Pi \right\rvert\, t \to 0$，且由柯西–施瓦茨不等式 $\sum_i \left\lvert A_i B_i \right\rvert \leq M \left\lvert \Pi \right\rvert \sum_i \left\lvert B_i \right\rvert \to 0$（依概率，因为 $\max_i \left\lvert B_i \right\rvert \to 0$ 而 $\sum_i \left\lvert A_i \right\rvert \leq M t$）。最后处理主导项 $\frac{1}{2}\sum_i f_{xx}\left(t_i, X_{t_i}\right) B_i^2$：记 $c_i = f_{xx}\left(t_i, X_{t_i}\right)$（为有界 $\mathcal{F}_{t_i}$-可测变量），考察其与 $\frac{1}{2}\sum_i c_i \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s$ 的差：
+因 $\mu$ 有界，有 $\left\lvert A_i \right\rvert \leq M \Delta t_i$，于是 $\displaystyle \sum_i A_i^2 \leq M^2 \left\lvert \Pi \right\rvert\, t \to 0$，且由柯西–施瓦茨不等式 $\displaystyle \sum_i \left\lvert A_i B_i \right\rvert \leq M \left\lvert \Pi \right\rvert \sum_i \left\lvert B_i \right\rvert \to 0$（依概率，因为 $\max_i \left\lvert B_i \right\rvert \to 0$ 而 $\displaystyle \sum_i \left\lvert A_i \right\rvert \leq M t$）。最后处理主导项 $\displaystyle \frac{1}{2}\sum_i f_{xx}\left(t_i, X_{t_i}\right) B_i^2$：记 $c_i = f_{xx}\left(t_i, X_{t_i}\right)$（为有界 $\mathcal{F}_{t_i}$-可测变量），考察其与 $\displaystyle \frac{1}{2}\sum_i c_i \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s$ 的差：
 
 $$
 R_\Pi = \sum_{i = 0}^{n - 1} c_i \left(B_i^2 - \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s\right).
 $$ {numbered=false}
 
-    记 $\zeta_i = B_i^2 - \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s$。由 Itô 积分的鞅性质与条件 Itô 等距知 $\mathbb{E}\left[\zeta_i \mid \mathcal{F}_{t_i}\right] = 0$，故不同子区间的项两两正交，交叉项期望为零！于是
+记 $\displaystyle \zeta_i = B_i^2 - \int_{t_i}^{t_{i + 1}} \sigma_s^2 \dif s$。由 Itô 积分的鞅性质与条件 Itô 等距知 $\mathbb{E}\left[\zeta_i \mid \mathcal{F}_{t_i}\right] = 0$，故不同子区间的项两两正交，交叉项期望为零！于是
 
 $$
 \mathbb{E}\left[R_\Pi^2\right] = \sum_{i = 0}^{n - 1} \mathbb{E}\left[c_i^2 \zeta_i^2\right] \leq \left\lVert f_{xx} \right\rVert_\infty^2 \sum_{i = 0}^{n - 1} \mathbb{E}\left[\zeta_i^2\right].
 $$ {numbered=false}
 
-    利用 Burkholder–Davis–Gundy 不等式（或对有界 $\sigma$ 直接估计四阶矩 $\mathbb{E}\left[B_i^4\right] \leq C \left(\Delta t_i\right)^2$），得 $\mathbb{E}\left[\zeta_i^2\right] \leq C' \left(\Delta t_i\right)^2$，进而 $\mathbb{E}\left[R_\Pi^2\right] \leq C'' \left\lvert \Pi \right\rvert\, t \to 0$。同时黎曼和 $\frac{1}{2}\sum_i f_{xx}\left(t_i, X_{t_i}\right)\int_{t_i}^{t_{i + 1}}\sigma_s^2 \dif s$ 几乎必然收敛于 $\frac{1}{2}\int_0^t f_{xx}\left(s, X_s\right)\sigma_s^2 \dif s$。
+利用 Burkholder–Davis–Gundy 不等式（或对有界 $\sigma$ 直接估计四阶矩 $\mathbb{E}\left[B_i^4\right] \leq C \left(\Delta t_i\right)^2$），得 $\mathbb{E}\left[\zeta_i^2\right] \leq C' \left(\Delta t_i\right)^2$，进而 $\mathbb{E}\left[R_\Pi^2\right] \leq C'' \left\lvert \Pi \right\rvert\, t \to 0$。同时黎曼和 $\displaystyle \frac{1}{2}\sum_i f_{xx}\left(t_i, X_{t_i}\right)\int_{t_i}^{t_{i + 1}}\sigma_s^2 \dif s$ 几乎必然收敛于 $\displaystyle \frac{1}{2}\int_0^t f_{xx}\left(s, X_s\right)\sigma_s^2 \dif s$。
 
   综上所述，等式右端依概率收敛于所求积分表达式，结合两侧过程样本路径的连续性即知该恒等式对一切 $t \in \left[0, T\right]$ 同时几乎必然成立。
 :::
@@ -239,7 +239,7 @@ $$
 \mathrm{d}f\left(t, \mathbf{X}_t\right) = \left(\frac{\partial f}{\partial t} + \nabla f^{\mathsf{T}} \mathbf{b}_t + \frac{1}{2}\tr\left(\mathbf{A}_t \nabla^2 f\right)\right)\dif t + \nabla f^{\mathsf{T}} \boldsymbol{\Sigma}_t \dif \mathbf{W}_t,
 $$ {#eq-sp-ito-multidim}
 
-  其中 $\nabla f$ 为空间梯度向量，$\nabla^2 f = \left(\partial^2 f / \left(\partial x_i \partial x_j\right)\right)$ 为海森矩阵，$\tr\left(\mathbf{A}_t \nabla^2 f\right) = \sum_{i, j = 1}^n a_{ij}\left(t\right)\frac{\partial^2 f}{\partial x_i \partial x_j}$。
+  其中 $\nabla f$ 为空间梯度向量，$\nabla^2 f = \left(\partial^2 f / \left(\partial x_i \partial x_j\right)\right)$ 为海森矩阵，$\displaystyle \tr\left(\mathbf{A}_t \nabla^2 f\right) = \sum_{i, j = 1}^n a_{ij}\left(t\right)\frac{\partial^2 f}{\partial x_i \partial x_j}$。
 :::
 
 ## 随机分部积分与 Stratonovich 积分 {#sec-sp-ibp-stratonovich}
@@ -255,7 +255,7 @@ $$
 \mathrm{d}\left(X_t Y_t\right) = X_t \dif Y_t + Y_t \dif X_t + \mathrm{d}\left[X, Y\right]_t,
 $$ {#eq-sp-ito-ibp}
 
-  积分形式即 $X_T Y_T - X_0 Y_0 = \int_0^T X_t \dif Y_t + \int_0^T Y_t \dif X_t + \left[X, Y\right]_T$。特别地，若其中之一为确定性光滑函数（如 $X_t = g\left(t\right)$），则 $\left[g, Y\right]_t = 0$，公式退化为经典分部积分形式。
+  积分形式即 $\displaystyle X_T Y_T - X_0 Y_0 = \int_0^T X_t \dif Y_t + \int_0^T Y_t \dif X_t + \left[X, Y\right]_T$。特别地，若其中之一为确定性光滑函数（如 $X_t = g\left(t\right)$），则 $\left[g, Y\right]_t = 0$，公式退化为经典分部积分形式。
 :::
 
 ::: proof
@@ -272,7 +272,7 @@ $$ {numbered=false}
   而二次协变差恰为 $\mathrm{d}\left[X, Y\right]_t = \left(\boldsymbol{\sigma}_t^X\right)^{\mathsf{T}} \boldsymbol{\sigma}_t^Y \dif t$，故 @ref(eq-sp-ito-ibp)得证。
 :::
 
-若过程允许存在跳跃（一般 càdlàg 半鞅），则@ref(eq-sp-ito-ibp)中的被积项须取左极限写作 $X_{t-} \dif Y_t + Y_{t-} \dif X_t + \mathrm{d}\left[X, Y\right]_t$。取 $X_t = t$、$Y_t = W_t$ 可立即得出 $\int_0^T W_t \dif t = T W_T - \int_0^T t \dif W_t = \int_0^T \left(T - t\right)\dif W_t$，由此利用 Itô 等距即轻松求得时间积分布朗运动的方差为 $\int_0^T \left(T - t\right)^2 \dif t = T^3 / 3$。
+若过程允许存在跳跃（一般 càdlàg 半鞅），则@ref(eq-sp-ito-ibp)中的被积项须取左极限写作 $X_{t-} \dif Y_t + Y_{t-} \dif X_t + \mathrm{d}\left[X, Y\right]_t$。取 $X_t = t$、$Y_t = W_t$ 可立即得出 $\displaystyle \int_0^T W_t \dif t = T W_T - \int_0^T t \dif W_t = \int_0^T \left(T - t\right)\dif W_t$，由此利用 Itô 等距即轻松求得时间积分布朗运动的方差为 $\displaystyle \int_0^T \left(T - t\right)^2 \dif t = T^3 / 3$。
 
 ### Stratonovich 积分与两类微积分的转换
 
@@ -288,7 +288,7 @@ $$
 \int_0^T H_t \circ \mathrm{d}W_t = \int_0^T H_t \dif W_t + \frac{1}{2}\left[H, W\right]_T.
 $$ {#eq-sp-stratonovich-conv}
 
-例如取 $H_t = W_t$，因 $\left[W, W\right]_T = T$，结合 @ref(eq-sp-int-w-dw)即得 $\int_0^T W_t \circ \mathrm{d}W_t = \tfrac{1}{2}\left(W_T^2 - T\right) + \tfrac{1}{2} T = \tfrac{1}{2} W_T^2$，恰好恢复了经典微积分公式！更一般地，对于一维单噪声 Stratonovich 随机微分方程
+例如取 $H_t = W_t$，因 $\left[W, W\right]_T = T$，结合 @ref(eq-sp-int-w-dw)即得 $\displaystyle \int_0^T W_t \circ \mathrm{d}W_t = \tfrac{1}{2}\left(W_T^2 - T\right) + \tfrac{1}{2} T = \tfrac{1}{2} W_T^2$，恰好恢复了经典微积分公式！更一般地，对于一维单噪声 Stratonovich 随机微分方程
 
 $$
 \mathrm{d}X_t = a\left(X_t\right)\dif t + b\left(X_t\right) \circ \mathrm{d}W_t

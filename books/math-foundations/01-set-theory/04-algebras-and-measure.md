@@ -61,7 +61,7 @@ $$ {#eq-sets-generated-sigma}
 :::
 
 ::: proof
-首先，幂集 $\mathcal{P}\left(\Omega\right)$ 是包含 $\mathcal{C}$ 的 $\sigma$-代数，故右端交集的指标族非空。记该交集为 $\mathcal{F}_0$。显然 $\mathcal{C} \subseteq \mathcal{F}_0$。下证 $\mathcal{F}_0$ 为 $\sigma$-代数：(1) 每个指标成员 $\mathcal{F}$ 皆含 $\Omega$，故 $\Omega \in \mathcal{F}_0$；(2) 若 $A \in \mathcal{F}_0$，则对每个成员 $\mathcal{F}$ 有 $A \in \mathcal{F}$，从而 $A^c \in \mathcal{F}$，故 $A^c \in \mathcal{F}_0$；(3) 若 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}_0$，则对每个成员 $\mathcal{F}$ 皆有 $\left\{A_n\right\} \subseteq \mathcal{F}$，从而 $\bigcup_{n=1}^\infty A_n \in \mathcal{F}$，故 $\bigcup_{n=1}^\infty A_n \in \mathcal{F}_0$。最小性与唯一性直接由交集定义得出。
+首先，幂集 $\mathcal{P}\left(\Omega\right)$ 是包含 $\mathcal{C}$ 的 $\sigma$-代数，故右端交集的指标族非空。记该交集为 $\mathcal{F}_0$。显然 $\mathcal{C} \subseteq \mathcal{F}_0$。下证 $\mathcal{F}_0$ 为 $\sigma$-代数：(1) 每个指标成员 $\mathcal{F}$ 皆含 $\Omega$，故 $\Omega \in \mathcal{F}_0$；(2) 若 $A \in \mathcal{F}_0$，则对每个成员 $\mathcal{F}$ 有 $A \in \mathcal{F}$，从而 $A^c \in \mathcal{F}$，故 $A^c \in \mathcal{F}_0$；(3) 若 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}_0$，则对每个成员 $\mathcal{F}$ 皆有 $\left\{A_n\right\} \subseteq \mathcal{F}$，从而 $\displaystyle \bigcup_{n=1}^\infty A_n \in \mathcal{F}$，故 $\displaystyle \bigcup_{n=1}^\infty A_n \in \mathcal{F}_0$。最小性与唯一性直接由交集定义得出。
 :::
 
 ::: definition {#def-sets-borel title="博雷尔 $\\sigma$-代数"}
@@ -79,17 +79,17 @@ $$ {#eq-sets-borel}
 ## 测度空间与狄金 π-λ 定理 {#sec-sets-measure-pi-lambda}
 
 ::: definition {#def-sets-measure-space title="可测空间、测度空间与概率空间"}
-**(1)** 配备 $\sigma$-代数 $\mathcal{F}$ 的二元组 $\left(X, \mathcal{F}\right)$ 称为可测空间（Measurable Space），$\mathcal{F}$ 中的成员称为可测集。
+1. 配备 $\sigma$-代数 $\mathcal{F}$ 的二元组 $\left(X, \mathcal{F}\right)$ 称为可测空间（Measurable Space），$\mathcal{F}$ 中的成员称为可测集。
 
-**(2)** 设映射 $\mu \colon \mathcal{F} \to \left[0, +\infty\right]$ 满足 $\mu\left(\emptyset\right) = 0$，且对 $\mathcal{F}$ 中任意两两不相交的集合序列 $\left\{A_n\right\}_{n=1}^\infty$ 满足可数可加性：
+2. 设映射 $\mu \colon \mathcal{F} \to \left[0, +\infty\right]$ 满足 $\mu\left(\emptyset\right) = 0$，且对 $\mathcal{F}$ 中任意两两不相交的集合序列 $\left\{A_n\right\}_{n=1}^\infty$ 满足可数可加性：
 
 $$
 \mu\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \mu\left(A_n\right),
 $$ {#eq-sets-countable-additivity}
 
-    则称 $\mu$ 为 $\left(X, \mathcal{F}\right)$ 上的测度（Measure），三元组 $\left(X, \mathcal{F}, \mu\right)$ 称为测度空间（Measure Space）。
+则称 $\mu$ 为 $\left(X, \mathcal{F}\right)$ 上的测度（Measure），三元组 $\left(X, \mathcal{F}, \mu\right)$ 称为测度空间（Measure Space）。
 
-**(3)** 特别地，当总测度 $\mu\left(\Omega\right) = 1$ 时，称三元组 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间（Probability Space）。
+3. 特别地，当总测度 $\mu\left(\Omega\right) = 1$ 时，称三元组 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间（Probability Space）。
 :::
 
 由于生成 $\sigma$-代数 $\sigma\left(\mathcal{C}\right)$ 难以显式写清其全部成员，验证某性质在 $\sigma\left(\mathcal{C}\right)$ 上处处成立的强力工具是狄金（Eugene Dynkin）的 $\pi$-$\lambda$ 定理。先引入两类辅助集合族（各测度论集合族的封闭性对照见@ref(tab-sets-set-systems)）。
@@ -120,7 +120,7 @@ $$ {#eq-sets-pi-lambda}
 :::
 
 ::: proof
-令 $\mathcal{L}_0$ 为包含 $\mathcal{C}$ 的最小 $\lambda$-系统（其存在唯一性与@ref(prop-sets-generated-sigma) 同理，由包含 $\mathcal{C}$ 的一切 $\lambda$-系统取交给出）。显然 $\mathcal{C} \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。若能证明 $\mathcal{L}_0$ 也是 $\pi$-系统，则它既是 $\pi$-系统又是 $\lambda$-系统，从而是一个 $\sigma$-代数（因对任意 $A_n \in \mathcal{L}_0$ 可将并集改写为递增序列 $B_n = \bigcup_{k=1}^n A_k = \left(\bigcap_{k=1}^n A_k^c\right)^c \in \mathcal{L}_0$ 之并），由此立得 $\sigma\left(\mathcal{C}\right) \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。
+令 $\mathcal{L}_0$ 为包含 $\mathcal{C}$ 的最小 $\lambda$-系统（其存在唯一性与@ref(prop-sets-generated-sigma) 同理，由包含 $\mathcal{C}$ 的一切 $\lambda$-系统取交给出）。显然 $\mathcal{C} \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。若能证明 $\mathcal{L}_0$ 也是 $\pi$-系统，则它既是 $\pi$-系统又是 $\lambda$-系统，从而是一个 $\sigma$-代数（因对任意 $A_n \in \mathcal{L}_0$ 可将并集改写为递增序列 $\displaystyle B_n = \bigcup_{k=1}^n A_k = \left(\bigcap_{k=1}^n A_k^c\right)^c \in \mathcal{L}_0$ 之并），由此立得 $\sigma\left(\mathcal{C}\right) \subseteq \mathcal{L}_0 \subseteq \mathcal{L}$。
 
   为证 $\mathcal{L}_0$ 对有限交封闭，对每个 $A \in \mathcal{L}_0$ 定义辅助族
 

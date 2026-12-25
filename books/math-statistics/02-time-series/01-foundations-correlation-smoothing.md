@@ -59,7 +59,7 @@ $$ {#eq-ts-acf}
 
 在大样本独立白噪声下，由中心极限定理（@ref(math-probability::thm-prob-clt)）可知单个非零滞后的样本自相关 @ref(eq-ts-acf) 近似服从 $\mathcal{N}\left(0, 1 / n\right)$，常用 95% 显著性边界为 $\pm 1.96 / \sqrt{n}$。
 
-为剥离中间滞后 $X_{t-1}, \dots, X_{t-k+1}$ 的间接传递效应，引入偏自相关函数（PACF）：在 $k$ 阶线性自回归 $X_t = c + \sum_{j = 1}^{k} \phi_{k j} X_{t-j} + \varepsilon_t$ 中，末项系数 $\operatorname{PACF}\left(k\right) \coloneqq \phi_{k k}$ 度量 $X_t$ 与 $X_{t-k}$ 的纯线性直接相关。经典平稳线性过程的理论 ACF 与 PACF 识别特征归纳于 @ref(tab-ts-acf-pacf-id)。对双变量平稳序列，互相关函数（CCF）定义为 $\rho_{XY}\left(k\right) = \operatorname{Cov}\left(X_t, Y_{t-k}\right) / \left(\sigma_X \sigma_Y\right)$，可探测领先–滞后结构，但绝不能将高互相关直接等同于因果关系。
+为剥离中间滞后 $X_{t-1}, \dots, X_{t-k+1}$ 的间接传递效应，引入偏自相关函数（PACF）：在 $k$ 阶线性自回归 $\displaystyle X_t = c + \sum_{j = 1}^{k} \phi_{k j} X_{t-j} + \varepsilon_t$ 中，末项系数 $\operatorname{PACF}\left(k\right) \coloneqq \phi_{k k}$ 度量 $X_t$ 与 $X_{t-k}$ 的纯线性直接相关。经典平稳线性过程的理论 ACF 与 PACF 识别特征归纳于 @ref(tab-ts-acf-pacf-id)。对双变量平稳序列，互相关函数（CCF）定义为 $\rho_{XY}\left(k\right) = \operatorname{Cov}\left(X_t, Y_{t-k}\right) / \left(\sigma_X \sigma_Y\right)$，可探测领先–滞后结构，但绝不能将高互相关直接等同于因果关系。
 
 ::: table {#tab-ts-acf-pacf-id caption="经典平稳线性过程的理论 ACF 与 PACF 识别特征"}
 | **模型类别** | **理论 ACF 形态** | **理论 PACF 形态** |
@@ -82,7 +82,7 @@ $$ {#eq-ts-ljung-box}
 
 ## 滑动窗口、平滑预测与收益率变换 {#sec-ts-smoothing-returns}
 
-滑动窗口 $W_t = \left\{X_{t-n+1}, \dots, X_t\right\}$ 仅利用最近 $n$ 期历史数据计算滚动均值、滚动方差、极值与分位数。一般因果移动平均写作 $M_t = \sum_{i = 0}^{n - 1} w_i X_{t-i}$（$\sum w_i = 1$）：简单移动平均（SMA）取等权 $w_i = 1 / n$；线性加权移动平均（WMA）令近期权重线性递增；指数移动平均（EMA）按递归公式
+滑动窗口 $W_t = \left\{X_{t-n+1}, \dots, X_t\right\}$ 仅利用最近 $n$ 期历史数据计算滚动均值、滚动方差、极值与分位数。一般因果移动平均写作 $\displaystyle M_t = \sum_{i = 0}^{n - 1} w_i X_{t-i}$（$\displaystyle \sum w_i = 1$）：简单移动平均（SMA）取等权 $w_i = 1 / n$；线性加权移动平均（WMA）令近期权重线性递增；指数移动平均（EMA）按递归公式
 
 $$
 \mathrm{EMA}_t = \alpha X_t + \left(1 - \alpha\right) \mathrm{EMA}_{t-1} = \left(1 - \alpha\right)^t \mathrm{EMA}_0 + \sum_{k = 0}^{t - 1} \alpha\left(1 - \alpha\right)^k X_{t-k}

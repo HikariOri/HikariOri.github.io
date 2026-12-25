@@ -13,7 +13,7 @@ title: "矩阵代数结构、特殊矩阵与范数理论"
 
 ### 矩阵的算子视角、迹、行列式与秩不等式
 
-给定复矩阵 $\mathbf{A} = \left(a_{ij}\right) \in \CC^{m \times n}$，在矩阵分析中更关键的不是将其视作静态数字表格，而是视作线性映射 $\mathbf{x} \mapsto \mathbf{A}\mathbf{x}$（由 $\CC^n$ 映入 $\CC^m$）、线性算子在选定基底下的坐标表示，或动力系统状态转移与二次型能量的系数矩阵。基本运算包括矩阵加法 $\left(\mathbf{A} + \mathbf{B}\right)_{ij} = a_{ij} + b_{ij}$、数乘 $\left(c\mathbf{A}\right)_{ij} = c a_{ij}$、矩阵乘法 $\left(\mathbf{A}\mathbf{B}\right)_{ij} = \sum_{k} a_{ik} b_{kj}$ 以及非奇异方阵的逆 $\mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}$。
+给定复矩阵 $\mathbf{A} = \left(a_{ij}\right) \in \CC^{m \times n}$，在矩阵分析中更关键的不是将其视作静态数字表格，而是视作线性映射 $\mathbf{x} \mapsto \mathbf{A}\mathbf{x}$（由 $\CC^n$ 映入 $\CC^m$）、线性算子在选定基底下的坐标表示，或动力系统状态转移与二次型能量的系数矩阵。基本运算包括矩阵加法 $\left(\mathbf{A} + \mathbf{B}\right)_{ij} = a_{ij} + b_{ij}$、数乘 $\left(c\mathbf{A}\right)_{ij} = c a_{ij}$、矩阵乘法 $\displaystyle \left(\mathbf{A}\mathbf{B}\right)_{ij} = \sum_{k} a_{ik} b_{kj}$ 以及非奇异方阵的逆 $\mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}$。
 
 矩阵乘法一般不满足交换律，即 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$ 是常态，因而 $\left(\mathbf{A} + \mathbf{B}\right)^2 = \mathbf{A}^2 + \mathbf{A}\mathbf{B} + \mathbf{B}\mathbf{A} + \mathbf{B}^2$ 并不自动等于 $\mathbf{A}^2 + 2\mathbf{A}\mathbf{B} + \mathbf{B}^2$。此外，转置、共轭转置与求逆运算均具有反转乘积顺序的反同态性质：
 
@@ -25,7 +25,7 @@ $$ {numbered=false}
 
 非交换性贯穿整个矩阵分析，它既是算子不等式、矩阵指数与 Fréchet 导数中许多深刻现象的根源，也是将标量直觉误推至矩阵空间时的主要陷阱。
 
-对于方阵 $\mathbf{A} \in \CC^{n \times n}$，其迹（Trace）定义为主对角元素之和 $\tr\left(\mathbf{A}\right) \coloneqq \sum_{i=1}^{n} a_{ii}$。迹不仅是一个线性泛函，还是相似不变量，且与矩阵的谱结构紧密相连。
+对于方阵 $\mathbf{A} \in \CC^{n \times n}$，其迹（Trace）定义为主对角元素之和 $\displaystyle \tr\left(\mathbf{A}\right) \coloneqq \sum_{i=1}^{n} a_{ii}$。迹不仅是一个线性泛函，还是相似不变量，且与矩阵的谱结构紧密相连。
 
 ::: proposition {#prop-ma-trace title="迹的循环不变性与谱关系"}
 设各矩阵乘积维数相容，则迹满足线性性 $\tr\left(\alpha\mathbf{A} + \beta\mathbf{B}\right) = \alpha\tr\left(\mathbf{A}\right) + \beta\tr\left(\mathbf{B}\right)$ 与循环不变性：
@@ -44,7 +44,7 @@ $$ {#eq-ma-trace-eig}
 :::
 
 ::: proof
-直接按分量展开即得 $\tr\left(\mathbf{A}\mathbf{B}\right) = \sum_{i}\sum_{k} a_{ik} b_{ki} = \sum_{k}\sum_{i} b_{ki} a_{ik} = \tr\left(\mathbf{B}\mathbf{A}\right)$。令 $\mathbf{B}$ 替换为 $\mathbf{B}\mathbf{C}$ 可得三矩阵循环不变性；取 $\mathbf{P}^{-1}\mathbf{A}\mathbf{P}$ 令 $\mathbf{P}^{-1}$ 循环至右端即证相似不变性。比较特征多项式 $\det\left(t\mathbf{I} - \mathbf{A}\right) = \prod_{i=1}^{n}\left(t - \lambda_i\right)$ 中 $t^{n-1}$ 项系数与常数项，立得@ref(eq-ma-trace-eig)。
+直接按分量展开即得 $\displaystyle \tr\left(\mathbf{A}\mathbf{B}\right) = \sum_{i}\sum_{k} a_{ik} b_{ki} = \sum_{k}\sum_{i} b_{ki} a_{ik} = \tr\left(\mathbf{B}\mathbf{A}\right)$。令 $\mathbf{B}$ 替换为 $\mathbf{B}\mathbf{C}$ 可得三矩阵循环不变性；取 $\mathbf{P}^{-1}\mathbf{A}\mathbf{P}$ 令 $\mathbf{P}^{-1}$ 循环至右端即证相似不变性。比较特征多项式 $\displaystyle \det\left(t\mathbf{I} - \mathbf{A}\right) = \prod_{i=1}^{n}\left(t - \lambda_i\right)$ 中 $t^{n-1}$ 项系数与常数项，立得@ref(eq-ma-trace-eig)。
 :::
 
 需要警惕的是，迹仅允许循环移位，一般不能随意重排矩阵的相对顺序，例如 $\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right)$ 通常不等于 $\tr\left(\mathbf{A}\mathbf{C}\mathbf{B}\right)$。将标量视作 $1 \times 1$ 矩阵并结合循环不变性，便可得到在矩阵求导、最小二乘、主成分分析与投资组合优化中极为常用的迹技巧（Trace Trick）：
@@ -155,17 +155,17 @@ $$ {numbered=false}
 ::: proposition {#prop-ma-orth-proj title="投影矩阵与正交投影的代数刻画"}
 设 $\mathbf{P} \in \CC^{n \times n}$ 满足 $\mathbf{P}^2 = \mathbf{P}$，则：
 
-**(1)** $\mathbf{P}\left(\mathbf{I} - \mathbf{P}\right) = \mathbf{0}$，且 $\CC^n = \im\left(\mathbf{P}\right) \oplus \ker\left(\mathbf{P}\right)$；当且仅当 $\mathbf{P}^{\mathrm{H}} = \mathbf{P}$ 时，该直和为正交直和。
+1. $\mathbf{P}\left(\mathbf{I} - \mathbf{P}\right) = \mathbf{0}$，且 $\CC^n = \im\left(\mathbf{P}\right) \oplus \ker\left(\mathbf{P}\right)$；当且仅当 $\mathbf{P}^{\mathrm{H}} = \mathbf{P}$ 时，该直和为正交直和。
 
-**(2)** $\mathbf{P}$ 必可对角化，其特征值只能为 $0$ 或 $1$，且 $\rank\left(\mathbf{P}\right) = \tr\left(\mathbf{P}\right)$。
+2. $\mathbf{P}$ 必可对角化，其特征值只能为 $0$ 或 $1$，且 $\rank\left(\mathbf{P}\right) = \tr\left(\mathbf{P}\right)$。
 
-**(3)** 若 $\mathbf{A} \in \CC^{m \times n}$ 满列秩，则向列空间 $\im\left(\mathbf{A}\right)$ 的正交投影矩阵为
+3. 若 $\mathbf{A} \in \CC^{m \times n}$ 满列秩，则向列空间 $\im\left(\mathbf{A}\right)$ 的正交投影矩阵为
 
 $$
 \mathbf{P} = \mathbf{A}\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)^{-1}\mathbf{A}^{\mathrm{H}}.
 $$ {#eq-ma-orth-proj}
 
-    特别地，若 $\mathbf{Q} \in \CC^{m \times n}$ 具有标准正交列向量（$\mathbf{Q}^{\mathrm{H}}\mathbf{Q} = \mathbf{I}_n$），则简化为 $\mathbf{P} = \mathbf{Q}\mathbf{Q}^{\mathrm{H}}$。
+特别地，若 $\mathbf{Q} \in \CC^{m \times n}$ 具有标准正交列向量（$\mathbf{Q}^{\mathrm{H}}\mathbf{Q} = \mathbf{I}_n$），则简化为 $\mathbf{P} = \mathbf{Q}\mathbf{Q}^{\mathrm{H}}$。
 :::
 
 ::: proof
@@ -216,9 +216,9 @@ $$ {numbered=false}
 ::: table {#tab-ma-induced-norms caption="三种最常用诱导矩阵范数的显式计算公式"}
 | **诱导范数** | **计算公式** | **结构含义** |
 | --- | --- | --- |
-| 矩阵 $1$-范数 $\left\lVert \mathbf{A} \right\rVert_1$ | $\max_{1 \leq j \leq n} \sum_{i=1}^{m} \left\lvert a_{ij} \right\rvert$ | 最大绝对列和 |
+| 矩阵 $1$-范数 $\left\lVert \mathbf{A} \right\rVert_1$ | $\displaystyle \max_{1 \leq j \leq n} \sum_{i=1}^{m} \left\lvert a_{ij} \right\rvert$ | 最大绝对列和 |
 | 谱范数（$2$-范数）$\left\lVert \mathbf{A} \right\rVert_2$ | $\sigma_{\max}\left(\mathbf{A}\right) = \sqrt{\lambda_{\max}\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)}$ | 最大欧氏长度放大倍率 |
-| 矩阵 $\infty$-范数 $\left\lVert \mathbf{A} \right\rVert_\infty$ | $\max_{1 \leq i \leq m} \sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert$ | 最大绝对行和 |
+| 矩阵 $\infty$-范数 $\left\lVert \mathbf{A} \right\rVert_\infty$ | $\displaystyle \max_{1 \leq i \leq m} \sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert$ | 最大绝对行和 |
 :::
 
 除诱导范数外，另一大核心家族是由矩阵奇异值 $\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r > 0$（$r = \rank\left(\mathbf{A}\right)$）构造的酉不变范数（Unitarily Invariant Norm）。若范数对任意维数相容的酉矩阵 $\mathbf{U}, \mathbf{V}$ 均满足 $\left\lVert \mathbf{U}\mathbf{A}\mathbf{V} \right\rVert = \left\lVert \mathbf{A} \right\rVert$，则称其酉不变。
@@ -233,9 +233,9 @@ $$ {#eq-ma-schatten}
 
   三个最重要的特例分别为：
 
-**(1)** 核范数（Nuclear Norm / Trace Norm，$p = 1$）：$\left\lVert \mathbf{A} \right\rVert_* \coloneqq \left\lVert \mathbf{A} \right\rVert_{S_1} = \sum_{i} \sigma_i\left(\mathbf{A}\right)$；
+1. 核范数（Nuclear Norm / Trace Norm，$p = 1$）：$\displaystyle \left\lVert \mathbf{A} \right\rVert_* \coloneqq \left\lVert \mathbf{A} \right\rVert_{S_1} = \sum_{i} \sigma_i\left(\mathbf{A}\right)$；
 
-**(2)** Frobenius 范数（$p = 2$）：
+2. Frobenius 范数（$p = 2$）：
 
 $$
 \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \coloneqq \sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert^2}
@@ -243,7 +243,7 @@ $$
       = \sqrt{\sum_{i} \sigma_i\left(\mathbf{A}\right)^2};
 $$ {#eq-ma-frob}
 
-**(3)** 谱范数（$p = \infty$）：$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = \left\lVert \mathbf{A} \right\rVert_2 = \sigma_{\max}\left(\mathbf{A}\right)$。
+3. 谱范数（$p = \infty$）：$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = \left\lVert \mathbf{A} \right\rVert_2 = \sigma_{\max}\left(\mathbf{A}\right)$。
 :::
 
 Frobenius 范数等价于将矩阵按列拉直后计算欧氏 $2$-范数，由矩阵内积 $\left\langle \mathbf{A}, \mathbf{B} \right\rangle_{\mathrm{F}} \coloneqq \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{B}\right)$ 导出，虽然不是由向量范数诱导的算子范数（因 $\left\lVert \mathbf{I}_n \right\rVert_{\mathrm{F}} = \sqrt{n} \neq 1$），却依然满足次乘性与酉不变性，常用于损失函数、低秩逼近与正则化。核范数则在低秩矩阵恢复中扮演着类似稀疏优化中 $\ell_1$-范数的角色：直接最小化 $\rank\left(\mathbf{X}\right)$ 是非凸 NP 难问题，而在谱范数单位球 $\left\{\mathbf{X} \mid \left\lVert \mathbf{X} \right\rVert_2 \leq 1\right\}$ 上，核范数 $\left\lVert \mathbf{X} \right\rVert_*$ 恰好是秩函数的紧凸包络，由此将低秩优化松弛为凸规划 $\min_{\mathbf{X}} \left\lVert \mathbf{X} \right\rVert_*$。
@@ -342,22 +342,22 @@ $$ {#eq-ma-cond-rhs}
 | 数值稳定性（Numerical Stability） | 算法固有性质：有限精度算术下是否不必要地放大舍入误差 |
 :::
 
-在赋范矩阵空间 $\CC^{n \times n}$ 中，无穷级数 $\sum_{k=0}^{\infty} \mathbf{A}_k$ 收敛当且仅当各分量级数收敛；若 $\sum_{k=0}^{\infty} \left\lVert \mathbf{A}_k \right\rVert < \infty$，则级数绝对收敛且收敛于唯一极限矩阵。矩阵幂级数的收敛性由谱半径 $\rho\left(\mathbf{A}\right) \coloneqq \max_{i}\left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$ 精确控制。
+在赋范矩阵空间 $\CC^{n \times n}$ 中，无穷级数 $\displaystyle \sum_{k=0}^{\infty} \mathbf{A}_k$ 收敛当且仅当各分量级数收敛；若 $\displaystyle \sum_{k=0}^{\infty} \left\lVert \mathbf{A}_k \right\rVert < \infty$，则级数绝对收敛且收敛于唯一极限矩阵。矩阵幂级数的收敛性由谱半径 $\rho\left(\mathbf{A}\right) \coloneqq \max_{i}\left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$ 精确控制。
 
 ::: theorem {#thm-ma-neumann-gelfand title="Gelfand 谱半径公式与 Neumann 级数定理"}
 设 $\mathbf{A} \in \CC^{n \times n}$，$\left\lVert \cdot \right\rVert$ 为 $\CC^{n \times n}$ 上任意次乘性矩阵范数，则：
 
-**(1)** 谱半径上界：$\rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert$；且对任意 $\varepsilon > 0$，存在与 $\mathbf{A}, \varepsilon$ 相关的诱导矩阵范数 $\left\lVert \cdot \right\rVert_{\varepsilon}$ 使 $\left\lVert \mathbf{A} \right\rVert_{\varepsilon} \leq \rho\left(\mathbf{A}\right) + \varepsilon$。
+1. 谱半径上界：$\rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert$；且对任意 $\varepsilon > 0$，存在与 $\mathbf{A}, \varepsilon$ 相关的诱导矩阵范数 $\left\lVert \cdot \right\rVert_{\varepsilon}$ 使 $\left\lVert \mathbf{A} \right\rVert_{\varepsilon} \leq \rho\left(\mathbf{A}\right) + \varepsilon$。
 
-**(2)** Gelfand 公式：对任意矩阵范数（甚至不必次乘），恒成立
+2. Gelfand 公式：对任意矩阵范数（甚至不必次乘），恒成立
 
 $$
 \rho\left(\mathbf{A}\right) = \lim_{k \to \infty} \left\lVert \mathbf{A}^k \right\rVert^{1/k}.
 $$ {#eq-ma-gelfand}
 
-**(3)** 矩阵幂收敛准则：$\lim_{k \to \infty} \mathbf{A}^k = \mathbf{0} \iff \rho\left(\mathbf{A}\right) < 1$。
+3. 矩阵幂收敛准则：$\displaystyle \lim_{k \to \infty} \mathbf{A}^k = \mathbf{0} \iff \rho\left(\mathbf{A}\right) < 1$。
 
-**(4)** Neumann 级数：若 $\rho\left(\mathbf{A}\right) < 1$（特别地，若某次乘性范数满足 $\left\lVert \mathbf{A} \right\rVert < 1$），则 $\mathbf{I} - \mathbf{A}$ 非奇异，且
+4. Neumann 级数：若 $\rho\left(\mathbf{A}\right) < 1$（特别地，若某次乘性范数满足 $\left\lVert \mathbf{A} \right\rVert < 1$），则 $\mathbf{I} - \mathbf{A}$ 非奇异，且
 
 $$
 \left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^{\infty} \mathbf{A}^k.
@@ -369,5 +369,5 @@ $$ {#eq-ma-neumann}
 
   另一方面，利用 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$ 与对角缩放矩阵 $\mathbf{D}_t = \diag\left(1, t, \dots, t^{n-1}\right)$（$t > 0$），矩阵 $\mathbf{D}_t^{-1}\mathbf{T}\mathbf{D}_t$ 的第 $\left(i, j\right)$ 项（$j > i$）为 $t^{j-i} t_{ij}$。取足够小的 $t > 0$ 使所有非对角元绝对值行和不超过 $\varepsilon$，则定义相容诱导范数 $\left\lVert \mathbf{B} \right\rVert_{\varepsilon} \coloneqq \left\lVert \mathbf{D}_t^{-1}\mathbf{U}^{\mathrm{H}}\mathbf{B}\mathbf{U}\mathbf{D}_t \right\rVert_\infty$，立得 $\left\lVert \mathbf{A} \right\rVert_{\varepsilon} \leq \rho\left(\mathbf{A}\right) + \varepsilon$。由有限维空间范数等价性，存在常数 $C > 0$ 使 $\left\lVert \mathbf{A}^k \right\rVert \leq C \left\lVert \mathbf{A}^k \right\rVert_{\varepsilon} \leq C\left(\rho\left(\mathbf{A}\right) + \varepsilon\right)^k$，两边开 $k$ 次方取上极限并令 $\varepsilon \to 0^+$ 即证 Gelfand 公@ref(eq-ma-gelfand)。
 
-  若 $\rho\left(\mathbf{A}\right) < 1$，取 $\varepsilon > 0$ 使 $\theta \coloneqq \rho\left(\mathbf{A}\right) + \varepsilon < 1$，则 $\left\lVert \mathbf{A}^k \right\rVert_{\varepsilon} \leq \theta^k \to 0$，且部分和 $\mathbf{S}_N = \sum_{k=0}^{N}\mathbf{A}^k$ 绝对收敛；由恒等式 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{S}_N = \mathbf{I} - \mathbf{A}^{N+1} \to \mathbf{I}$ 令 $N \to \infty$ 即证 $\mathbf{I} - \mathbf{A}$ 可逆且@ref(eq-ma-neumann)成立。反之若 $\rho\left(\mathbf{A}\right) \geq 1$，取对应模长不小于 $1$ 的特征值与特征向量 $\mathbf{v}$，则 $\left\lVert \mathbf{A}^k\mathbf{v} \right\rVert = \left\lvert \lambda \right\rvert^k\left\lVert \mathbf{v} \right\rVert \not\to 0$，故 $\mathbf{A}^k \not\to \mathbf{0}$。
+  若 $\rho\left(\mathbf{A}\right) < 1$，取 $\varepsilon > 0$ 使 $\theta \coloneqq \rho\left(\mathbf{A}\right) + \varepsilon < 1$，则 $\left\lVert \mathbf{A}^k \right\rVert_{\varepsilon} \leq \theta^k \to 0$，且部分和 $\displaystyle \mathbf{S}_N = \sum_{k=0}^{N}\mathbf{A}^k$ 绝对收敛；由恒等式 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{S}_N = \mathbf{I} - \mathbf{A}^{N+1} \to \mathbf{I}$ 令 $N \to \infty$ 即证 $\mathbf{I} - \mathbf{A}$ 可逆且@ref(eq-ma-neumann)成立。反之若 $\rho\left(\mathbf{A}\right) \geq 1$，取对应模长不小于 $1$ 的特征值与特征向量 $\mathbf{v}$，则 $\left\lVert \mathbf{A}^k\mathbf{v} \right\rVert = \left\lvert \lambda \right\rvert^k\left\lVert \mathbf{v} \right\rVert \not\to 0$，故 $\mathbf{A}^k \not\to \mathbf{0}$。
 :::

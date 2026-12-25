@@ -17,7 +17,7 @@ $$
 y'' + P\left(x\right) y' + Q\left(x\right) y = 0.
 $$ {#eq-de-var-coeff-2nd}
 
-若 $P\left(x\right)$ 与 $Q\left(x\right)$ 在 $x_0$ 的某邻域内均为解析函数，则称 $x_0$ 为方程的常点（Ordinary Point）；否则称为奇点（Singular Point）。在常点附近，可设幂级数解 $y\left(x\right) = \sum_{n=0}^{\infty} a_n \left(x - x_0\right)^n$，逐项求导代入方程并令同次幂系数为零，即可导出系数递推关系，所得两个线性无关幂级数解的收敛半径至少等于 $x_0$ 到复平面上 $P, Q$ 最近奇点的距离。例如对 $y'' + y = 0$ 在 $x_0 = 0$ 展开，得 $\left(n + 2\right)\left(n + 1\right) a_{n+2} + a_n = 0$，立即重构出 $a_0 \cos x + a_1 \sin x$。
+若 $P\left(x\right)$ 与 $Q\left(x\right)$ 在 $x_0$ 的某邻域内均为解析函数，则称 $x_0$ 为方程的常点（Ordinary Point）；否则称为奇点（Singular Point）。在常点附近，可设幂级数解 $\displaystyle y\left(x\right) = \sum_{n=0}^{\infty} a_n \left(x - x_0\right)^n$，逐项求导代入方程并令同次幂系数为零，即可导出系数递推关系，所得两个线性无关幂级数解的收敛半径至少等于 $x_0$ 到复平面上 $P, Q$ 最近奇点的距离。例如对 $y'' + y = 0$ 在 $x_0 = 0$ 展开，得 $\left(n + 2\right)\left(n + 1\right) a_{n+2} + a_n = 0$，立即重构出 $a_0 \cos x + a_1 \sin x$。
 
 若 $x_0$ 为奇点，但 $\left(x - x_0\right) P\left(x\right)$ 与 $\left(x - x_0\right)^2 Q\left(x\right)$ 均在 $x_0$ 处解析，则称 $x_0$ 为正则奇点（Regular Singular Point）；否则称为非正则奇点（Irregular Singular Point）。在正则奇点附近，弗罗贝尼乌斯法（Frobenius Method）[@coddington-levinson] 设广义幂级数试探解
 
@@ -25,7 +25,7 @@ $$
 y\left(x\right) = \left(x - x_0\right)^r \sum_{n=0}^{\infty} a_n \left(x - x_0\right)^n \qquad \left(a_0 \neq 0\right).
 $$ {#eq-de-frobenius}
 
-记 $p_0 \coloneqq \lim_{x \to x_0}\left(x - x_0\right) P\left(x\right)$ 与 $q_0 \coloneqq \lim_{x \to x_0}\left(x - x_0\right)^2 Q\left(x\right)$，比较最低次幂系数得二次指标方程（Indicial Equation）
+记 $\displaystyle p_0 \coloneqq \lim_{x \to x_0}\left(x - x_0\right) P\left(x\right)$ 与 $\displaystyle q_0 \coloneqq \lim_{x \to x_0}\left(x - x_0\right)^2 Q\left(x\right)$，比较最低次幂系数得二次指标方程（Indicial Equation）
 
 $$
 r\left(r - 1\right) + p_0 r + q_0 = 0.
@@ -59,15 +59,15 @@ $$ {#eq-de-sl-eq}
 ::: theorem {#thm-de-sl-theorem title="正则 Sturm–Liouville 谱定理"}
 对于上述正则 Sturm–Liouville 问题 @ref(eq-de-sl-eq)，下列核心性质恒成立：
 
-**(1)** 实离散单重谱：所有特征值均为实数，且组成严格递增趋于 $+\infty$ 的可数序列 $\lambda_1 < \lambda_2 < \cdots < \lambda_n \to +\infty$，每个特征值均为单重特征值。
+1. 实离散单重谱：所有特征值均为实数，且组成严格递增趋于 $+\infty$ 的可数序列 $\lambda_1 < \lambda_2 < \cdots < \lambda_n \to +\infty$，每个特征值均为单重特征值。
 
-**(2)** 加权正交性：对应不同特征值 $\lambda_m \neq \lambda_n$ 的特征函数 $y_m, y_n$ 在带权希尔伯特空间 $L^2_w\left(a, b\right)$ 中正交：
+2. 加权正交性：对应不同特征值 $\lambda_m \neq \lambda_n$ 的特征函数 $y_m, y_n$ 在带权希尔伯特空间 $L^2_w\left(a, b\right)$ 中正交：
 
 $$
 \left\langle y_m, y_n \right\rangle_w \coloneqq \int_a^b y_m\left(x\right) y_n\left(x\right) w\left(x\right)\dif x = 0 \qquad \left(m \neq n\right).
 $$ {#eq-de-sl-ortho}
 
-**(3)** 完备展开性：特征函数系 $\left\{y_n\right\}_{n=1}^{\infty}$ 构成 $L^2_w\left(a, b\right)$ 的完备正交基；任意 $f \in L^2_w\left(a, b\right)$ 均可按广义傅里叶级数 $f = \sum_{n=1}^{\infty} c_n y_n$ 在 $L^2_w$ 范数下收敛展开，系数为 $c_n = \left\langle f, y_n \right\rangle_w / \left\lVert y_n \right\rVert_w^2$。
+3. 完备展开性：特征函数系 $\left\{y_n\right\}_{n=1}^{\infty}$ 构成 $L^2_w\left(a, b\right)$ 的完备正交基；任意 $f \in L^2_w\left(a, b\right)$ 均可按广义傅里叶级数 $\displaystyle f = \sum_{n=1}^{\infty} c_n y_n$ 在 $L^2_w$ 范数下收敛展开，系数为 $c_n = \left\langle f, y_n \right\rangle_w / \left\lVert y_n \right\rVert_w^2$。
 :::
 
 ::: proof
@@ -77,10 +77,10 @@ $$
 \int_a^b \left(u\mathcal{L} v - v\mathcal{L} u\right)\dif x = \Bigl[-p\left(x\right)\bigl(u\left(x\right) v'\left(x\right) - u'\left(x\right) v\left(x\right)\bigr)\Bigr]_a^b.
 $$ {numbered=false}
 
-  在端点 $a$ 处，$u$ 与 $v$ 同满足 $\alpha_1 y\left(a\right) + \alpha_2 y'\left(a\right) = 0$，故二阶行列式 $u\left(a\right) v'\left(a\right) - u'\left(a\right) v\left(a\right) = 0$；同理端点 $b$ 处边界项亦为零，从而算子 $\mathcal{L}$ 对称（实内积下 $\left\langle \mathcal{L} u, v \right\rangle = \left\langle u, \mathcal{L} v \right\rangle$）。若 $\mathcal{L} y_m = \lambda_m w y_m$ 且 $\mathcal{L} y_n = \lambda_n w y_n$，代入即得 $\left(\lambda_n - \lambda_m\right)\int_a^b y_m y_n w\dif x = 0$；当 $\lambda_m \neq \lambda_n$ 时立得正交关系 @ref(eq-de-sl-ortho)。同理对复特征值 $\lambda$ 取 $u = \overline{y}, v = y$ 得 $\left(\lambda - \overline{\lambda}\right)\int_a^b \left\lvert y \right\rvert^2 w\dif x = 0$，因 $w > 0$ 且 $y \not\equiv 0$，故 $\lambda = \overline{\lambda} \in \RR$。
+  在端点 $a$ 处，$u$ 与 $v$ 同满足 $\alpha_1 y\left(a\right) + \alpha_2 y'\left(a\right) = 0$，故二阶行列式 $u\left(a\right) v'\left(a\right) - u'\left(a\right) v\left(a\right) = 0$；同理端点 $b$ 处边界项亦为零，从而算子 $\mathcal{L}$ 对称（实内积下 $\left\langle \mathcal{L} u, v \right\rangle = \left\langle u, \mathcal{L} v \right\rangle$）。若 $\mathcal{L} y_m = \lambda_m w y_m$ 且 $\mathcal{L} y_n = \lambda_n w y_n$，代入即得 $\displaystyle \left(\lambda_n - \lambda_m\right)\int_a^b y_m y_n w\dif x = 0$；当 $\lambda_m \neq \lambda_n$ 时立得正交关系 @ref(eq-de-sl-ortho)。同理对复特征值 $\lambda$ 取 $u = \overline{y}, v = y$ 得 $\displaystyle \left(\lambda - \overline{\lambda}\right)\int_a^b \left\lvert y \right\rvert^2 w\dif x = 0$，因 $w > 0$ 且 $y \not\equiv 0$，故 $\lambda = \overline{\lambda} \in \RR$。
 :::
 
-作为最简单的原型，$-y'' = \lambda y$ 在 Dirichlet 条件 $y\left(0\right) = y\left(L\right) = 0$ 下的特征值与特征函数为 $\lambda_n = \left(n\pi / L\right)^2,\; y_n\left(x\right) = \sin\left(n\pi x / L\right)$（$n \in \NN$），这直接孕育了经典傅里叶正弦级数；而 Neumann 条件 $y'\left(0\right) = y'\left(L\right) = 0$ 则允许零特征值 $\lambda_0 = 0$（常数特征函数）并导出余弦级数。任何正则二阶线性方程均可通过乘以积分因子 $p\left(x\right) = \exp\bigl(\int a_1 / a_2\dif x\bigr)$ 化为 Sturm–Liouville 自伴形式，这也统一解释了 Legendre、Bessel、Hermite 与 Laguerre 正交函数族的来源。
+作为最简单的原型，$-y'' = \lambda y$ 在 Dirichlet 条件 $y\left(0\right) = y\left(L\right) = 0$ 下的特征值与特征函数为 $\lambda_n = \left(n\pi / L\right)^2,\; y_n\left(x\right) = \sin\left(n\pi x / L\right)$（$n \in \NN$），这直接孕育了经典傅里叶正弦级数；而 Neumann 条件 $y'\left(0\right) = y'\left(L\right) = 0$ 则允许零特征值 $\lambda_0 = 0$（常数特征函数）并导出余弦级数。任何正则二阶线性方程均可通过乘以积分因子 $\displaystyle p\left(x\right) = \exp\bigl(\int a_1 / a_2\dif x\bigr)$ 化为 Sturm–Liouville 自伴形式，这也统一解释了 Legendre、Bessel、Hermite 与 Laguerre 正交函数族的来源。
 
 ## 分离变量法、坐标变换与对称归约 {#sec-de-separation}
 
@@ -193,7 +193,7 @@ $$
 G\left(\mathbf{x}, \boldsymbol{\xi}\right) = \frac{1}{4\pi\left\lVert \mathbf{x} - \boldsymbol{\xi} \right\rVert},
 $$ {numbered=false}
 
-从而泊松方程 $-\Delta u = f$ 在无穷远衰减条件下的积分解为 $u\left(\mathbf{x}\right) = \frac{1}{4\pi}\int_{\RR^3}\frac{f\left(\boldsymbol{\xi}\right)}{\left\lVert \mathbf{x} - \boldsymbol{\xi} \right\rVert}\dif\boldsymbol{\xi}$。
+从而泊松方程 $-\Delta u = f$ 在无穷远衰减条件下的积分解为 $\displaystyle u\left(\mathbf{x}\right) = \frac{1}{4\pi}\int_{\RR^3}\frac{f\left(\boldsymbol{\xi}\right)}{\left\lVert \mathbf{x} - \boldsymbol{\xi} \right\rVert}\dif\boldsymbol{\xi}$。
 
 最后，对于带时间源项的非齐次线性演化偏微分方程，可将抽象泛函框架下的方程写为
 

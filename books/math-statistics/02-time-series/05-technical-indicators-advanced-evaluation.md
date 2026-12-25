@@ -19,7 +19,7 @@ title: "金融技术指标数学、高级时序理论与样本外评估"
 | KDJ / %R | $\mathrm{RSV}_t = 100\frac{C_t - LL_t}{HH_t - LL_t}$，$K_t, D_t$ 递归平滑，$J_t = 3K_t - 2D_t$ | 区间极值归一化（$\%R = \%K - 100$） |
 | 布林带 | $\mathrm{MB}_t = \mathrm{SMA}_n$，$\mathrm{UB}/\mathrm{LB}_t = \mathrm{MB}_t \pm k\sigma_t$，$\%B_t = \frac{1}{2} + \frac{Z_t}{2k}$ | 滚动均值与标准差通道 |
 | ATR | $\mathrm{TR}_t = \max\left\{H_t - L_t, \left\lvert H_t - C_{t-1} \right\rvert, \left\lvert L_t - C_{t-1} \right\rvert\right\}$，Wilder 平滑 | 含跳空修正的波幅平滑 |
-| VWAP / OBV | $\mathrm{VWAP}_t = \frac{\sum P_i V_i}{\sum V_i}$；$\mathrm{OBV}_t = \mathrm{OBV}_{t-1} + V_t \sgn\left(C_t - C_{t-1}\right)$ | 成交量加权均值与定向累积和 |
+| VWAP / OBV | $\displaystyle \mathrm{VWAP}_t = \frac{\sum P_i V_i}{\sum V_i}$；$\mathrm{OBV}_t = \mathrm{OBV}_{t-1} + V_t \sgn\left(C_t - C_{t-1}\right)$ | 成交量加权均值与定向累积和 |
 | 动量 / ROC | $\mathrm{MOM}_t = C_t - C_{t-n}$；$\mathrm{ROC}_t = 100\left(C_t - C_{t-n}\right) / C_{t-n}$ | 有限差分与跨期简单收益率 |
 | CCI / ADX | $\mathrm{CCI}_t = \frac{TP_t - \mathrm{SMA}\left(TP\right)}{0.015\,\mathrm{MD}_t}$；$\mathrm{ADX}_t = \mathrm{RMA}\left(100\frac{\left\lvert +\mathrm{DI} - (-\mathrm{DI}) \right\rvert}{+\mathrm{DI} + (-\mathrm{DI})}\right)$ | MAD 标准化与方向趋势强度 |
 | 通道与资金流 | 唐奇安 $\left[LL_n, HH_n\right]$、肯特纳 $\mathrm{EMA} \pm k\,\mathrm{ATR}$、MFI、CMF、一目均衡表 | 极值/ATR 边界与量价加权 |
@@ -37,14 +37,14 @@ $\mathrm{EMA}$（@ref(eq-ts-ema)）是一阶 IIR 低通滤波器，$H_{\mathrm{E
 
 ## 长记忆、结构突变、非线性与深度学习模型 {#sec-ts-advanced}
 
-1. 长记忆与 $\mathrm{ARFIMA}\left(p, d, q\right)$：平稳 ARMA（@ref(def-ts-arma)）自相关呈指数衰减，而长记忆过程的自相关按幂律 $\rho\left(k\right) \sim C k^{2H - 2}$ 缓慢衰减（$H \in \left(0.5, 1\right)$ 为赫斯特指数，重标极差满足 $\mathbb{E}\left[R\left(n\right) / S\left(n\right)\right] \propto n^H$）。$\mathrm{ARFIMA}$ 利用广义二项式展开引入分数阶差分算子 $\left(1 - B\right)^d = \sum_{k = 0}^{\infty} \left(-1\right)^k \binom{d}{k} B^k$，在 $0 < d < 0.5$ 时兼顾平稳性与历史记忆。
-2. 结构突变与变点检测：当数据生成机制在未知时刻 $\tau$ 发生参数跳变（如均值从 $\mu_1$ 跃迁至 $\mu_2$）时，可用 Chow 检验（已知断点）、累积和 CUSUM（$S_t = \sum_{i = 1}^{t}\left(X_i - \mu_0\right)$）、Bai–Perron 多断点检验、PELT 与贝叶斯变点推断加以识别。
-3. 非线性度量与形态匹配：熵率 $h\left(X\right) = \lim_{n \to \infty} \frac{1}{n} H\left(X_1, \dots, X_n\right)$（@ref(math-information-theory::def-it-entropy-rate)，及样本熵、排列熵）与滞后互信息 $I\left(X_t; X_{t-k}\right)$（@ref(math-information-theory::def-it-mi-cmi)）可捕获 ACF（@ref(eq-ts-acf)）无法识别的非线性依赖；动态时间规整（DTW）通过动态规划 $D(i, j) = d(i, j) + \min\bigl\{D(i-1, j),\, D(i, j-1),\, D(i-1, j-1)\bigr\}$ 对齐速率失真的形态序列；高频已实现方差 $\mathrm{RV}_t = \sum_{i = 1}^{M} r_{t, i}^2$ 在无微观结构噪声极限下收敛于连续过程的二次变差 $\left[X\right]_t$（@ref(math-probability::def-sp-variation)）。
+1. 长记忆与 $\mathrm{ARFIMA}\left(p, d, q\right)$：平稳 ARMA（@ref(def-ts-arma)）自相关呈指数衰减，而长记忆过程的自相关按幂律 $\rho\left(k\right) \sim C k^{2H - 2}$ 缓慢衰减（$H \in \left(0.5, 1\right)$ 为赫斯特指数，重标极差满足 $\mathbb{E}\left[R\left(n\right) / S\left(n\right)\right] \propto n^H$）。$\mathrm{ARFIMA}$ 利用广义二项式展开引入分数阶差分算子 $\displaystyle \left(1 - B\right)^d = \sum_{k = 0}^{\infty} \left(-1\right)^k \binom{d}{k} B^k$，在 $0 < d < 0.5$ 时兼顾平稳性与历史记忆。
+2. 结构突变与变点检测：当数据生成机制在未知时刻 $\tau$ 发生参数跳变（如均值从 $\mu_1$ 跃迁至 $\mu_2$）时，可用 Chow 检验（已知断点）、累积和 CUSUM（$\displaystyle S_t = \sum_{i = 1}^{t}\left(X_i - \mu_0\right)$）、Bai–Perron 多断点检验、PELT 与贝叶斯变点推断加以识别。
+3. 非线性度量与形态匹配：熵率 $\displaystyle h\left(X\right) = \lim_{n \to \infty} \frac{1}{n} H\left(X_1, \dots, X_n\right)$（@ref(math-information-theory::def-it-entropy-rate)，及样本熵、排列熵）与滞后互信息 $I\left(X_t; X_{t-k}\right)$（@ref(math-information-theory::def-it-mi-cmi)）可捕获 ACF（@ref(eq-ts-acf)）无法识别的非线性依赖；动态时间规整（DTW）通过动态规划 $D(i, j) = d(i, j) + \min\bigl\{D(i-1, j),\, D(i, j-1),\, D(i-1, j-1)\bigr\}$ 对齐速率失真的形态序列；高频已实现方差 $\displaystyle \mathrm{RV}_t = \sum_{i = 1}^{M} r_{t, i}^2$ 在无微观结构噪声极限下收敛于连续过程的二次变差 $\left[X\right]_t$（@ref(math-probability::def-sp-variation)）。
 4. 非线性与深度学习时序模型：阈值自回归（TAR/SETAR/STAR）、高斯过程、梯度提升树（XGBoost/LightGBM）、循环网络（RNN/LSTM/GRU）、因果空洞卷积（TCN）及 Transformer / N-BEATS / N-HiTS / TFT 均极大拓展了非线性表达力，但依然受制于非平稳性、样本有限性与分布漂移。
 
 ## 预测评价指标、信息准则与防泄漏验证 {#sec-ts-evaluation}
 
-记预测误差 $e_t = X_t - \hat{X}_t$。常用点预测指标包括平均绝对误差 $\mathrm{MAE} = \frac{1}{n}\sum \left\lvert e_t \right\rvert$、均方根误差 $\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum e_t^2}$、对称百分比误差 sMAPE、尺度无关误差 $\mathrm{MASE} = \bigl(\frac{1}{h}\sum_{t=1}^h \left\lvert e_t \right\rvert\bigr) / \bigl(\frac{1}{n-1}\sum_{t=2}^n \left\lvert X_t - X_{t-1} \right\rvert\bigr)$ 以及方向准确率 $\mathrm{DA} = \frac{1}{n}\sum \mathbf{1}_{\left\{\sgn\left(r_t\right) = \sgn\left(\hat{r}_t\right)\right\}}$（注意 MAPE 在真实值接近零时失效）。在相同数据与极大似然（@ref(def-stat-mle)）定义下，模型复杂度与拟合度通过信息准则权衡：
+记预测误差 $e_t = X_t - \hat{X}_t$。常用点预测指标包括平均绝对误差 $\displaystyle \mathrm{MAE} = \frac{1}{n}\sum \left\lvert e_t \right\rvert$、均方根误差 $\displaystyle \mathrm{RMSE} = \sqrt{\frac{1}{n}\sum e_t^2}$、对称百分比误差 sMAPE、尺度无关误差 $\displaystyle \mathrm{MASE} = \bigl(\frac{1}{h}\sum_{t=1}^h \left\lvert e_t \right\rvert\bigr) / \bigl(\frac{1}{n-1}\sum_{t=2}^n \left\lvert X_t - X_{t-1} \right\rvert\bigr)$ 以及方向准确率 $\displaystyle \mathrm{DA} = \frac{1}{n}\sum \mathbf{1}_{\left\{\sgn\left(r_t\right) = \sgn\left(\hat{r}_t\right)\right\}}$（注意 MAPE 在真实值接近零时失效）。在相同数据与极大似然（@ref(def-stat-mle)）定义下，模型复杂度与拟合度通过信息准则权衡：
 
 $$
 \mathrm{AIC} = 2k - 2\ln\hat{L}, \qquad

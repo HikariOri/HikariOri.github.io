@@ -19,21 +19,21 @@ $$
 p_X\left(x\right) = p^x \left(1 - p\right)^{1 - x} \quad \left(x \in \left\{0, 1\right\}\right), \qquad \mathbb{E}\left[X\right] = p, \qquad \operatorname{Var}\left(X\right) = p\left(1 - p\right).
 $$ {#eq-prob-bernoulli}
 
-将 $n$ 次相互独立的 $\operatorname{Bernoulli}\left(p\right)$ 试验结果相加，设 $X = \sum_{i=1}^n X_i$ 表示总成功次数，则称 $X$ 服从二项分布（Binomial Distribution），记作 $X \sim \operatorname{Binomial}\left(n, p\right)$：
+将 $n$ 次相互独立的 $\operatorname{Bernoulli}\left(p\right)$ 试验结果相加，设 $\displaystyle X = \sum_{i=1}^n X_i$ 表示总成功次数，则称 $X$ 服从二项分布（Binomial Distribution），记作 $X \sim \operatorname{Binomial}\left(n, p\right)$：
 
 $$
 \mathbb{P}\left(X = k\right) = \binom{n}{k} p^k \left(1 - p\right)^{n - k} \quad \left(k = 0, 1, \dots, n\right), \qquad \mathbb{E}\left[X\right] = n p, \qquad \operatorname{Var}\left(X\right) = n p\left(1 - p\right).
 $$ {#eq-prob-binomial}
 
-利用示性变量分解与期望、方差的可加性，无需展开复杂组合级数即可立刻得出 $\mathbb{E}\left[X\right] = \sum_{i=1}^n \mathbb{E}\left[X_i\right] = n p$ 与 $\operatorname{Var}\left(X\right) = \sum_{i=1}^n \operatorname{Var}\left(X_i\right) = n p\left(1 - p\right)$。
+利用示性变量分解与期望、方差的可加性，无需展开复杂组合级数即可立刻得出 $\displaystyle \mathbb{E}\left[X\right] = \sum_{i=1}^n \mathbb{E}\left[X_i\right] = n p$ 与 $\displaystyle \operatorname{Var}\left(X\right) = \sum_{i=1}^n \operatorname{Var}\left(X_i\right) = n p\left(1 - p\right)$。
 
-若单次试验共有 $K$ 个互斥类别且出现概率满足 $p_k \geq 0$、$\sum_{k=1}^K p_k = 1$，则单次试验结果服从类别分布（Categorical Distribution）$\operatorname{Categorical}\left(p_1, \dots, p_K\right)$；重复独立进行 $n$ 次类别试验，各类别出现次数组成的随机向量 $\left(X_1, \dots, X_K\right)$ 服从多项分布（Multinomial Distribution）$\operatorname{Multinomial}\left(n; p_1, \dots, p_K\right)$：
+若单次试验共有 $K$ 个互斥类别且出现概率满足 $p_k \geq 0$、$\displaystyle \sum_{k=1}^K p_k = 1$，则单次试验结果服从类别分布（Categorical Distribution）$\operatorname{Categorical}\left(p_1, \dots, p_K\right)$；重复独立进行 $n$ 次类别试验，各类别出现次数组成的随机向量 $\left(X_1, \dots, X_K\right)$ 服从多项分布（Multinomial Distribution）$\operatorname{Multinomial}\left(n; p_1, \dots, p_K\right)$：
 
 $$
 \mathbb{P}\left(X_1 = x_1, \dots, X_K = x_K\right) = \frac{n!}{x_1! \cdots x_K!} \prod_{i=1}^K p_i^{x_i}, \qquad \sum_{i=1}^K x_i = n.
 $$ {#eq-prob-multinomial}
 
-每个边缘分量 $X_i \sim \operatorname{Binomial}\left(n, p_i\right)$ 满足 $\mathbb{E}\left[X_i\right] = n p_i$、$\operatorname{Var}\left(X_i\right) = n p_i\left(1 - p_i\right)$；由于总和受约束 $\sum_{i=1}^K X_i = n$，不同类别计数呈负相关：$\operatorname{Cov}\left(X_i, X_j\right) = -n p_i p_j$（$i \neq j$）。
+每个边缘分量 $X_i \sim \operatorname{Binomial}\left(n, p_i\right)$ 满足 $\mathbb{E}\left[X_i\right] = n p_i$、$\operatorname{Var}\left(X_i\right) = n p_i\left(1 - p_i\right)$；由于总和受约束 $\displaystyle \sum_{i=1}^K X_i = n$，不同类别计数呈负相关：$\operatorname{Cov}\left(X_i, X_j\right) = -n p_i p_j$（$i \neq j$）。
 
 ### 几何分布、负二项分布与超几何分布
 
@@ -107,7 +107,7 @@ $$
     = \frac{\lambda_n^k}{k!} \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right) \cdot \left(1 - \frac{\lambda_n}{n}\right)^n \left(1 - \frac{\lambda_n}{n}\right)^{-k}.
 $$ {numbered=false}
 
-  当 $n \to \infty$ 时，$\lambda_n^k \to \lambda^k$，有限乘积 $\prod_{j=0}^{k-1}\left(1 - j/n\right) \to 1$，$\left(1 - \lambda_n / n\right)^{-k} \to 1$，同时由重要极限有 $\left(1 - \lambda_n / n\right)^n = \exp\left(n\ln\left(1 - \lambda_n / n\right)\right) \to \mathrm{e}^{-\lambda}$。将四项极限相乘即证@ref(eq-prob-poisson-limit)。
+  当 $n \to \infty$ 时，$\lambda_n^k \to \lambda^k$，有限乘积 $\displaystyle \prod_{j=0}^{k-1}\left(1 - j/n\right) \to 1$，$\left(1 - \lambda_n / n\right)^{-k} \to 1$，同时由重要极限有 $\left(1 - \lambda_n / n\right)^n = \exp\left(n\ln\left(1 - \lambda_n / n\right)\right) \to \mathrm{e}^{-\lambda}$。将四项极限相乘即证@ref(eq-prob-poisson-limit)。
 :::
 
 典型离散分布（二项、泊松与几何分布）的概率质量函数形态如@ref(fig-prob-discrete)所示，主要离散分布的支撑集与数字特征汇总于@ref(tab-prob-discrete-dists)。此外，在细分应用中还会遇到离散均匀分布（等概率整数采样）、泊松二项分布（不同成功概率的独立伯努利之和）、Beta–二项分布（分层计数模型）、斯凯拉姆分布（两独立泊松变量之差）、零膨胀泊松分布（含额外零点的计数数据）以及齐普夫分布（词频与幂律排名建模）。
@@ -139,7 +139,7 @@ $$
 f\left(x\right) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{\left(x - \mu\right)^2}{2\sigma^2}\right), \qquad x \in \RR.
 $$ {#eq-prob-normal-pdf}
 
-由经典高斯积分 $\int_{-\infty}^{+\infty} \mathrm{e}^{-z^2 / 2} \dif z = \sqrt{2\pi}$ 可验证@ref(eq-prob-normal-pdf)满足归一化条件。当 $\mu = 0, \sigma = 1$ 时称为标准正态分布 $Z \sim \mathcal{N}\left(0, 1\right)$，其密度与分布函数习惯记为 $\phi\left(z\right)$ 与 $\Phi\left(z\right)$。任意正态变量均可表为仿射变换 $X = \mu + \sigma Z$，由此立得 $\mathbb{E}\left[X\right] = \mu$ 与 $\operatorname{Var}\left(X\right) = \sigma^2$。进一步，配方积分给出其矩生成函数与特征函数：
+由经典高斯积分 $\displaystyle \int_{-\infty}^{+\infty} \mathrm{e}^{-z^2 / 2} \dif z = \sqrt{2\pi}$ 可验证@ref(eq-prob-normal-pdf)满足归一化条件。当 $\mu = 0, \sigma = 1$ 时称为标准正态分布 $Z \sim \mathcal{N}\left(0, 1\right)$，其密度与分布函数习惯记为 $\phi\left(z\right)$ 与 $\Phi\left(z\right)$。任意正态变量均可表为仿射变换 $X = \mu + \sigma Z$，由此立得 $\mathbb{E}\left[X\right] = \mu$ 与 $\operatorname{Var}\left(X\right) = \sigma^2$。进一步，配方积分给出其矩生成函数与特征函数：
 
 $$
 M_X\left(t\right) = \exp\left(\mu t + \frac{1}{2}\sigma^2 t^2\right), \qquad \varphi_X\left(t\right) = \exp\left(\mathrm{i}\mu t - \frac{1}{2}\sigma^2 t^2\right).
@@ -175,7 +175,7 @@ $$
 f\left(x\right) = \frac{\beta^\alpha}{\Gamma\left(\alpha\right)} x^{\alpha - 1} \mathrm{e}^{-\beta x}, \qquad \mathbb{E}\left[X\right] = \frac{\alpha}{\beta}, \qquad \operatorname{Var}\left(X\right) = \frac{\alpha}{\beta^2},
 $$ {#eq-prob-gamma}
 
-其中欧拉伽马函数定义为 $\Gamma\left(\alpha\right) = \int_0^{+\infty} t^{\alpha - 1} \mathrm{e}^{-t} \dif t$，满足递推关系 $\Gamma\left(\alpha + 1\right) = \alpha \Gamma\left(\alpha\right)$ 与 $\Gamma\left(1/2\right) = \sqrt{\pi}$。当 $\alpha = 1$ 时 $\operatorname{Gamma}\left(1, \beta\right) = \operatorname{Exponential}\left(\beta\right)$；当 $\alpha \in \NN^+$ 时亦称爱尔朗分布（Erlang Distribution）。
+其中欧拉伽马函数定义为 $\displaystyle \Gamma\left(\alpha\right) = \int_0^{+\infty} t^{\alpha - 1} \mathrm{e}^{-t} \dif t$，满足递推关系 $\Gamma\left(\alpha + 1\right) = \alpha \Gamma\left(\alpha\right)$ 与 $\Gamma\left(1/2\right) = \sqrt{\pi}$。当 $\alpha = 1$ 时 $\operatorname{Gamma}\left(1, \beta\right) = \operatorname{Exponential}\left(\beta\right)$；当 $\alpha \in \NN^+$ 时亦称爱尔朗分布（Erlang Distribution）。
 
 为了对取值于单位区间 $\left[0, 1\right]$ 的未知概率参数建模，引入贝塔分布（Beta Distribution）$X \sim \operatorname{Beta}\left(\alpha, \beta\right)$（$\alpha, \beta > 0$）：
 
@@ -189,13 +189,13 @@ $$ {#eq-prob-beta}
 
 正态总体的统计推断自然导出以下三大经典抽样分布[@casella-berger]：
 
-**(1)** 卡方分布（Chi-squared Distribution）：若 $Z_1, \dots, Z_k \iid \mathcal{N}\left(0, 1\right)$，则平方和 $X = \sum_{i=1}^k Z_i^2 \sim \chi_k^2$，称 $k$ 为自由度。事实上 $\chi_k^2 = \operatorname{Gamma}\left(k/2, 1/2\right)$，其密度（$x > 0$）为
+1. 卡方分布（Chi-squared Distribution）：若 $Z_1, \dots, Z_k \iid \mathcal{N}\left(0, 1\right)$，则平方和 $\displaystyle X = \sum_{i=1}^k Z_i^2 \sim \chi_k^2$，称 $k$ 为自由度。事实上 $\chi_k^2 = \operatorname{Gamma}\left(k/2, 1/2\right)$，其密度（$x > 0$）为
 
 $$
 f\left(x\right) = \frac{x^{k/2 - 1} \mathrm{e}^{-x / 2}}{2^{k/2} \Gamma\left(k/2\right)}, \qquad \mathbb{E}\left[X\right] = k, \qquad \operatorname{Var}\left(X\right) = 2 k.
 $$ {#eq-prob-chi2}
 
-**(2)** 学生 $t$ 分布（Student's $t$-Distribution）：若 $Z \sim \mathcal{N}\left(0, 1\right)$ 与 $V \sim \chi_\nu^2$ 相互独立，则 $T = Z / \sqrt{V / \nu} \sim t_\nu$，其密度、均值与方差为
+2. 学生 $t$ 分布（Student's $t$-Distribution）：若 $Z \sim \mathcal{N}\left(0, 1\right)$ 与 $V \sim \chi_\nu^2$ 相互独立，则 $T = Z / \sqrt{V / \nu} \sim t_\nu$，其密度、均值与方差为
 
 $$
 f\left(t\right) = \frac{\Gamma\left(\frac{\nu + 1}{2}\right)}{\sqrt{\nu\pi}\,\Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{t^2}{\nu}\right)^{-\left(\nu + 1\right)/2}, \qquad \mathbb{E}\left[T\right] = 0 \;\; \left(\nu > 1\right), \qquad \operatorname{Var}\left(T\right) = \frac{\nu}{\nu - 2} \;\; \left(\nu > 2\right).
@@ -203,7 +203,7 @@ $$ {#eq-prob-t-dist}
 
   当自由度 $\nu$ 较小时，$t_\nu$ 具有显著厚于正态分布的多项式尾部 $\left\lvert t \right\rvert^{-\left(\nu + 1\right)}$；当 $\nu \to \infty$ 时，由大数定律 $V / \nu \to 1$ 与斯卢茨基定理知 $t_\nu$ 依分布收敛至 $\mathcal{N}\left(0, 1\right)$。
 
-**(3)** $F$ 分布（$F$-Distribution）：若 $U \sim \chi_{d_1}^2$ 与 $V \sim \chi_{d_2}^2$ 相互独立，则 $F = \left(U / d_1\right) / \left(V / d_2\right) \sim F\left(d_1, d_2\right)$，其密度（$x > 0$）与矩为
+3. $F$ 分布（$F$-Distribution）：若 $U \sim \chi_{d_1}^2$ 与 $V \sim \chi_{d_2}^2$ 相互独立，则 $F = \left(U / d_1\right) / \left(V / d_2\right) \sim F\left(d_1, d_2\right)$，其密度（$x > 0$）与矩为
 
 $$
 f\left(x\right) = \frac{\left(d_1 / d_2\right)^{d_1 / 2} x^{d_1 / 2 - 1}}{B\left(d_1 / 2, d_2 / 2\right)\,\left(1 + d_1 x / d_2\right)^{\left(d_1 + d_2\right)/2}}, \qquad \mathbb{E}\left[F\right] = \frac{d_2}{d_2 - 2} \;\; \left(d_2 > 2\right),
@@ -230,7 +230,7 @@ $$
 f\left(x\right) = \frac{1}{\pi\gamma} \cdot \frac{1}{1 + \left(\left(x - x_0\right)/\gamma\right)^2}, \qquad x \in \RR.
 $$ {#eq-prob-cauchy}
 
-由于 $\int_{-\infty}^{+\infty} \left\lvert x \right\rvert f\left(x\right) \dif x = +\infty$，柯西分布的数学期望与方差均不存在；更令人惊异的是，标准柯西分布的特征函数为 $\varphi\left(t\right) = \mathrm{e}^{-\left\lvert t \right\rvert}$，因此 $n$ 个独立同分布标准柯西变量的样本均值 $\overline{X}_n$ 的特征函数为 $\left(\mathrm{e}^{-\left\lvert t \right\rvert/n}\right)^n = \mathrm{e}^{-\left\lvert t \right\rvert}$，即样本均值与单个样本同分布，永远不会向任何常数收敛——这构成了大数定律需要一阶矩有限的经典反例。
+由于 $\displaystyle \int_{-\infty}^{+\infty} \left\lvert x \right\rvert f\left(x\right) \dif x = +\infty$，柯西分布的数学期望与方差均不存在；更令人惊异的是，标准柯西分布的特征函数为 $\varphi\left(t\right) = \mathrm{e}^{-\left\lvert t \right\rvert}$，因此 $n$ 个独立同分布标准柯西变量的样本均值 $\overline{X}_n$ 的特征函数为 $\left(\mathrm{e}^{-\left\lvert t \right\rvert/n}\right)^n = \mathrm{e}^{-\left\lvert t \right\rvert}$，即样本均值与单个样本同分布，永远不会向任何常数收敛——这构成了大数定律需要一阶矩有限的经典反例。
 
 帕累托分布（Pareto Distribution）$X \sim \operatorname{Pareto}\left(x_m, \alpha\right)$（$x \geq x_m > 0, \alpha > 0$）是最具代表性的幂律分布：
 
@@ -242,7 +242,7 @@ $$ {#eq-prob-pareto}
 
 在极端气象、水文与金融危机分析中，极值理论（Extreme Value Theory, EVT）通过两大极限定理导出两类统一分布族：
 
-**(1)** 广义极值分布（GEV，用于区块最大值 Block Maxima 建模）：对位置 $\mu \in \RR$、尺度 $\sigma > 0$ 与形状参数 $\xi \in \RR$，在支撑区域 $1 + \xi \left(x - \mu\right)/\sigma > 0$ 上，其 CDF 为
+1. 广义极值分布（GEV，用于区块最大值 Block Maxima 建模）：对位置 $\mu \in \RR$、尺度 $\sigma > 0$ 与形状参数 $\xi \in \RR$，在支撑区域 $1 + \xi \left(x - \mu\right)/\sigma > 0$ 上，其 CDF 为
 
 $$
 F\left(x\right) = \exp\left(-\left[1 + \xi \frac{x - \mu}{\sigma}\right]^{-1/\xi}\right).
@@ -250,7 +250,7 @@ $$ {#eq-prob-gev}
 
   当 $\xi > 0$ 时称为弗雷歇（Fréchet）型（多项式重尾、无上界）；当 $\xi \to 0$ 时取极限得耿贝尔（Gumbel）型 $F\left(x\right) = \exp\left(-\mathrm{e}^{-\left(x - \mu\right)/\sigma}\right)$（指数型尾部、支撑为 $\RR$）；当 $\xi < 0$ 时称为反向威布尔（Reverse Weibull）型（具有有限右端点上界 $\mu - \sigma/\xi$）。
 
-**(2)** 广义帕累托分布（GPD，用于超阈值峰值 POT 建模）：描述随机变量超过高阈值后的条件超额量，在 $x \geq 0$ 且 $1 + \xi x/\sigma > 0$ 上的 CDF 为
+2. 广义帕累托分布（GPD，用于超阈值峰值 POT 建模）：描述随机变量超过高阈值后的条件超额量，在 $x \geq 0$ 且 $1 + \xi x/\sigma > 0$ 上的 CDF 为
 
 $$
 F\left(x\right) = 1 - \left(1 + \xi \frac{x}{\sigma}\right)^{-1/\xi}.

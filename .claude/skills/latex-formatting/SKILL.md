@@ -248,6 +248,41 @@ $$
 
 Correct: `\sqrt{x}` not `\sqrt{ x }`
 
+## 8. Inline Large Operators & Ordered Lists (行内大型算子与有序列表)
+
+### 8.1 Use `\displaystyle` for inline `\sum`, `\int`, `\lim`, `\prod`, `\bigcup`, `\bigcap`
+
+Whenever a large operator such as `\sum`, `\prod`, `\int` (`\iint`, `\iiint`, `\oint`), `\lim` (`\limsup`, `\liminf`), `\bigcup`, or `\bigcap` appears inside inline math `$...$`, prepend `\displaystyle` so limits and operator height render cleanly instead of being cramped in textstyle.
+
+Correct: 展开为 $\displaystyle u\left(t, x\right) = \sum_{n=1}^{\infty} a_n\left(t\right) e_n\left(x\right)$，极限为 $\displaystyle \lim_{n \to \infty} a_n = 0$，积分为 $\displaystyle \int_0^1 f\left(x\right)\,\mathrm{d}x$。
+Wrong:   展开为 $u\left(t, x\right) = \sum_{n=1}^{\infty} a_n\left(t\right) e_n\left(x\right)$，极限为 $\lim_{n \to \infty} a_n = 0$，积分为 $\int_0^1 f\left(x\right)\,\mathrm{d}x$。
+
+### 8.2 Use Markdown ordered lists instead of `**(1)**` paragraph prefixes
+
+For sequential numbered items in Markdown prose, definitions, theorems, or examples, always use standard Markdown ordered lists (`1. ...`, `2. ...`, `3. ...`) rather than bold parenthesized paragraph prefixes (`**(1)**`, `**(2)**`, `**(3)**`). When a list item contains a display math block `$$...$$`, keep `$$` at column 0 with blank lines before and after (Texel renders subsequent `2. ...` items with `<ol start="2">` while preserving display equation numbering).
+
+Correct:
+```markdown
+1. 随机热方程：
+
+$$
+\frac{\partial u}{\partial t} = \kappa \Delta u + \sigma \xi\left(t, \mathbf{x}\right).
+$$ {#eq-she}
+
+2. 随机波动方程：
+```
+
+Wrong:
+```markdown
+**(1)** 随机热方程：
+
+$$
+\frac{\partial u}{\partial t} = \kappa \Delta u + \sigma \xi\left(t, \mathbf{x}\right).
+$$ {#eq-she}
+
+**(2)** 随机波动方程：
+```
+
 ## Workflow
 
 When asked to check or format LaTeX in Markdown:
@@ -257,5 +292,7 @@ When asked to check or format LaTeX in Markdown:
 3. Verify matrices use `bmatrix`, column vectors use single-column `bmatrix`.
 4. Check that `d`, `e`, `i` as constants are in `\mathrm{}`, and number fields (`R`, `N`, `Z`, `Q`, `C`) are in `\mathbb{}`.
 5. Check that `sin`, `cos`, `log` etc. use the backslash command form.
-6. For long formulas, ensure reasonable line breaks with `aligned`.
-7. For violations found, show original and corrected versions side by side. Optionally apply fixes directly to the file.
+6. Check inline math containing `\sum`, `\prod`, `\int`/`\oint`, `\lim`/`\limsup`/`\liminf`, `\bigcup`/`\bigcap` for `\displaystyle`.
+7. Check for `**(1)**` / `**(2)**` pseudo-numbered paragraphs that should be standard Markdown ordered lists (`1.` / `2.`).
+8. For long formulas, ensure reasonable line breaks with `aligned`.
+9. For violations found, show original and corrected versions side by side. Optionally apply fixes directly to the file.

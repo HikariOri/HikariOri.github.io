@@ -11,7 +11,7 @@ title: "勒贝格测度、可测函数与收敛模式"
 
 ### 欧氏空间上的勒贝格测度及其不变性
 
-对@ref(eq-mt-lebesgue-outer)定义的勒贝格外测度 $\lambda^*$ 应用 Carathéodory @ref(thm-mt-caratheodory)，所得可测集族 $\mathcal{L}\left(\RR\right) \coloneqq \mathcal{M}\left(\lambda^*\right)$ 称为实数轴上的勒贝格可测集族，其上的限制 $\lambda \coloneqq \lambda^*\big|_{\mathcal{L}\left(\RR\right)}$ 称为一维勒贝格测度（Lebesgue Measure）。类似地，在 $n$ 维欧氏空间 $\RR^n$ 中用可数个开长方体 $\prod_{i=1}^{n} \left(a_i, b_i\right)$ 覆盖子集并对其体积之和取下确界，即可构造 $n$ 维勒贝格外测度与 $n$ 维勒贝格测度 $\lambda^n$（此处上标 $n$ 表示空间维数而非测度值的幂次）。
+对@ref(eq-mt-lebesgue-outer)定义的勒贝格外测度 $\lambda^*$ 应用 Carathéodory @ref(thm-mt-caratheodory)，所得可测集族 $\mathcal{L}\left(\RR\right) \coloneqq \mathcal{M}\left(\lambda^*\right)$ 称为实数轴上的勒贝格可测集族，其上的限制 $\lambda \coloneqq \lambda^*\big|_{\mathcal{L}\left(\RR\right)}$ 称为一维勒贝格测度（Lebesgue Measure）。类似地，在 $n$ 维欧氏空间 $\RR^n$ 中用可数个开长方体 $\displaystyle \prod_{i=1}^{n} \left(a_i, b_i\right)$ 覆盖子集并对其体积之和取下确界，即可构造 $n$ 维勒贝格外测度与 $n$ 维勒贝格测度 $\lambda^n$（此处上标 $n$ 表示空间维数而非测度值的幂次）。
 
 对任意闭长方体，勒贝格测度精确还原初等几何中的长度、面积与体积：
 
@@ -51,9 +51,9 @@ $$
 C \coloneqq \bigcap_{n=0}^{\infty} C_n.
 $$ {#eq-mt-cantor}
 
-  因 $\lambda\left(C_0\right) = 1 < \infty$，由测度的从上连续性得 $\lambda\left(C\right) = \lim_{n \to \infty} \left(2 / 3\right)^n = 0$。另一方面，$C$ 恰好由 $\left[0, 1\right]$ 中允许仅使用数字 $0$ 与 $2$ 作三进制展开的全部实数构成，与无限二进制序列空间 $\left\{0, 1\right\}^{\NN^+}$ 一一对应，故 $\left\lvert C \right\rvert = \left\lvert \RR \right\rvert$ 为不可数集。
+  因 $\lambda\left(C_0\right) = 1 < \infty$，由测度的从上连续性得 $\displaystyle \lambda\left(C\right) = \lim_{n \to \infty} \left(2 / 3\right)^n = 0$。另一方面，$C$ 恰好由 $\left[0, 1\right]$ 中允许仅使用数字 $0$ 与 $2$ 作三进制展开的全部实数构成，与无限二进制序列空间 $\left\{0, 1\right\}^{\NN^+}$ 一一对应，故 $\left\lvert C \right\rvert = \left\lvert \RR \right\rvert$ 为不可数集。
 
-  若改在第 $n$ 步从剩余的 $2^{n-1}$ 个闭区间中各删去长度为 $4^{-n}$ 的中央开区间，则全部被删开区间的总长度为 $\sum_{n=1}^{\infty} 2^{n-1} 4^{-n} = 1 / 2$，所得极限集 $S$（胖康托尔集，Fat Cantor Set）仍是闭集且无处稠密（不含任何非退化区间），但其勒贝格测度却为 $\lambda\left(S\right) = 1 / 2 > 0$。
+  若改在第 $n$ 步从剩余的 $2^{n-1}$ 个闭区间中各删去长度为 $4^{-n}$ 的中央开区间，则全部被删开区间的总长度为 $\displaystyle \sum_{n=1}^{\infty} 2^{n-1} 4^{-n} = 1 / 2$，所得极限集 $S$（胖康托尔集，Fat Cantor Set）仍是闭集且无处稠密（不含任何非退化区间），但其勒贝格测度却为 $\lambda\left(S\right) = 1 / 2 > 0$。
 :::
 
 ### 完备测度、包含层级与 Vitali 不可测集
@@ -79,9 +79,9 @@ $$ {#eq-mt-sigma-chain}
 ::: proof
 在 $\left[0, 1\right]$ 上定义等价关系：$x \sim y \iff x - y \in \QQ$。依据选择公理，从每个等价类中恰好选取一个代表元，组成 Vitali 集 $V \subseteq \left[0, 1\right]$。考察可数有理平移族 $\left\{V + q \mid q \in \QQ \cap \left[-1, 1\right]\right\}$：
 
-**(1)** 两两不交：若 $z \in \left(V + q_1\right) \cap \left(V + q_2\right)$，则存在 $v_1, v_2 \in V$ 使 $v_1 + q_1 = v_2 + q_2$，于是 $v_1 - v_2 = q_2 - q_1 \in \QQ$，即 $v_1 \sim v_2$；由代表元唯一性得 $v_1 = v_2$，从而 $q_1 = q_2$。
+1. 两两不交：若 $z \in \left(V + q_1\right) \cap \left(V + q_2\right)$，则存在 $v_1, v_2 \in V$ 使 $v_1 + q_1 = v_2 + q_2$，于是 $v_1 - v_2 = q_2 - q_1 \in \QQ$，即 $v_1 \sim v_2$；由代表元唯一性得 $v_1 = v_2$，从而 $q_1 = q_2$。
 
-**(2)** 夹逼包含：对任意 $x \in \left[0, 1\right]$，设其所在等价类在 $V$ 中的代表元为 $v \in \left[0, 1\right]$，则 $q \coloneqq x - v \in \QQ \cap \left[-1, 1\right]$ 且 $x \in V + q$；另一方面 $V \subseteq \left[0, 1\right]$ 与 $q \in \left[-1, 1\right]$ 蕴含 $V + q \subseteq \left[-1, 2\right]$。故有
+2. 夹逼包含：对任意 $x \in \left[0, 1\right]$，设其所在等价类在 $V$ 中的代表元为 $v \in \left[0, 1\right]$，则 $q \coloneqq x - v \in \QQ \cap \left[-1, 1\right]$ 且 $x \in V + q$；另一方面 $V \subseteq \left[0, 1\right]$ 与 $q \in \left[-1, 1\right]$ 蕴含 $V + q \subseteq \left[-1, 2\right]$。故有
 
 $$
 \left[0, 1\right] \subseteq \bigsqcup_{q \in \QQ \cap \left[-1, 1\right]} \left(V + q\right) \subseteq \left[-1, 2\right].
@@ -168,11 +168,11 @@ $$ {numbered=false}
 
 1. $f + g$、$f - g$、$fg$、$\left\lvert f \right\rvert$、$\max\left(f, g\right)$、$\min\left(f, g\right)$ 及正负部 $f^+ \coloneqq \max\left(f, 0\right)$、$f^- \coloneqq \max\left(-f, 0\right)$ 均是可测函数；在 $\left\{g \neq 0\right\}$ 上，$f / g$ 亦为可测函数；
 2. 若 $h \colon \RR \to \RR$ 为 Borel 可测函数（特别地，连续函数），则复合函数 $h \circ f$ 可测；
-3. $\sup_n f_n$、$\inf_n f_n$、$\limsup_{n \to \infty} f_n$ 与 $\liminf_{n \to \infty} f_n$ 均为广义实值可测函数；特别地，若 $f_n \to f$ 逐点成立，则极限函数 $f$ 可测，且收敛域 $\left\{x \in X \mid \lim_{n \to \infty} f_n\left(x\right)\text{ 存在且有限}\right\} \in \mathcal{F}$。
+3. $\sup_n f_n$、$\inf_n f_n$、$\displaystyle \limsup_{n \to \infty} f_n$ 与 $\displaystyle \liminf_{n \to \infty} f_n$ 均为广义实值可测函数；特别地，若 $f_n \to f$ 逐点成立，则极限函数 $f$ 可测，且收敛域 $\displaystyle \left\{x \in X \mid \lim_{n \to \infty} f_n\left(x\right)\text{ 存在且有限}\right\} \in \mathcal{F}$。
 :::
 
 ::: proof
-对 (1)，利用有理数稠密性有 $\left\{f + g > a\right\} = \bigcup_{q \in \QQ} \left(\left\{f > q\right\} \cap \left\{g > a - q\right\}\right) \in \mathcal{F}$，故 $f + g$ 可测；因 $f^2$ 可测，由极化恒等式 $fg = \left(\left(f + g\right)^2 - \left(f - g\right)^2\right) / 4$ 知 $fg$ 可测。(2) 直接源于 $\left(h \circ f\right)^{-1}\left(B\right) = f^{-1}\left(h^{-1}\left(B\right)\right) \in \mathcal{F}$。(3) 由 $\left\{\sup_n f_n > a\right\} = \bigcup_{n=1}^{\infty} \left\{f_n > a\right\} \in \mathcal{F}$ 与 $\left\{\inf_n f_n < a\right\} = \bigcup_{n=1}^{\infty} \left\{f_n < a\right\} \in \mathcal{F}$ 推得上下确界可测，再依据 $\limsup_n f_n = \inf_{m \geq 1} \sup_{n \geq m} f_n$ 与 $\liminf_n f_n = \sup_{m \geq 1} \inf_{n \geq m} f_n$ 即得上下极限可测。
+对 (1)，利用有理数稠密性有 $\displaystyle \left\{f + g > a\right\} = \bigcup_{q \in \QQ} \left(\left\{f > q\right\} \cap \left\{g > a - q\right\}\right) \in \mathcal{F}$，故 $f + g$ 可测；因 $f^2$ 可测，由极化恒等式 $fg = \left(\left(f + g\right)^2 - \left(f - g\right)^2\right) / 4$ 知 $fg$ 可测。(2) 直接源于 $\left(h \circ f\right)^{-1}\left(B\right) = f^{-1}\left(h^{-1}\left(B\right)\right) \in \mathcal{F}$。(3) 由 $\displaystyle \left\{\sup_n f_n > a\right\} = \bigcup_{n=1}^{\infty} \left\{f_n > a\right\} \in \mathcal{F}$ 与 $\displaystyle \left\{\inf_n f_n < a\right\} = \bigcup_{n=1}^{\infty} \left\{f_n < a\right\} \in \mathcal{F}$ 推得上下确界可测，再依据 $\displaystyle \limsup_n f_n = \inf_{m \geq 1} \sup_{n \geq m} f_n$ 与 $\displaystyle \liminf_n f_n = \sup_{m \geq 1} \inf_{n \geq m} f_n$ 即得上下极限可测。
 :::
 
 此外，若 $f \colon X \to \RR$ 为任意函数，由 $f$ 生成的 $\sigma$-代数定义为 $\sigma\left(f\right) \coloneqq \left\{f^{-1}\left(B\right) \mid B \in \mathcal{B}\left(\RR\right)\right\}$。著名的 Doob–Dynkin 引理指出：实值函数 $g \colon X \to \RR$ 关于 $\sigma\left(f\right)$ 可测当且仅当存在 Borel 可测函数 $h \colon \RR \to \RR$ 使得 $g = h \circ f$（证明可先对简单函数成立，再借@ref(thm-mt-simple-approx) 推广）。该引理在概率论中确保条件期望 $\EE\left[Y \mid \sigma\left(X\right)\right]$ 必可表示为随机变量 $X$ 的某个 Borel 函数 $h\left(X\right)$。
@@ -183,15 +183,15 @@ $$ {numbered=false}
 
 在测度空间 $\left(X, \mathcal{F}, \mu\right)$ 上，实值可测函数列 $\left\{f_n\right\}_{n=1}^{\infty}$ 逼近可测函数 $f$ 的方式远不止微积分中的逐点收敛与一致收敛。依据考察误差的角度不同，形成六种基本收敛模式：
 
-**(1)** 逐点收敛（Pointwise Convergence）：对一切 $x \in X$，均有 $\lim_{n \to \infty} f_n\left(x\right) = f\left(x\right)$；
+1. 逐点收敛（Pointwise Convergence）：对一切 $x \in X$，均有 $\displaystyle \lim_{n \to \infty} f_n\left(x\right) = f\left(x\right)$；
 
-**(2)** 一致收敛（Uniform Convergence）：$\lim_{n \to \infty} \sup_{x \in X} \left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert = 0$；
+2. 一致收敛（Uniform Convergence）：$\displaystyle \lim_{n \to \infty} \sup_{x \in X} \left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert = 0$；
 
-**(3)** 几乎处处收敛（Almost Everywhere Convergence，记为 $f_n \xrightarrow{\text{a.e.}} f$）：存在零测集 $N \in \mathcal{F}$ 使得对一切 $x \in X \setminus N$ 有 $f_n\left(x\right) \to f\left(x\right)$；
+3. 几乎处处收敛（Almost Everywhere Convergence，记为 $f_n \xrightarrow{\text{a.e.}} f$）：存在零测集 $N \in \mathcal{F}$ 使得对一切 $x \in X \setminus N$ 有 $f_n\left(x\right) \to f\left(x\right)$；
 
-**(4)** 几乎一致收敛（Almost Uniform Convergence，记为 $f_n \xrightarrow{\text{a.u.}} f$）：对任意 $\varepsilon > 0$，存在可测集 $E \in \mathcal{F}$ 满足 $\mu\left(E\right) < \varepsilon$，且 $f_n$ 在 $X \setminus E$ 上一致收敛于 $f$；
+4. 几乎一致收敛（Almost Uniform Convergence，记为 $f_n \xrightarrow{\text{a.u.}} f$）：对任意 $\varepsilon > 0$，存在可测集 $E \in \mathcal{F}$ 满足 $\mu\left(E\right) < \varepsilon$，且 $f_n$ 在 $X \setminus E$ 上一致收敛于 $f$；
 
-**(5)** 依测度收敛（Convergence in Measure，记为 $f_n \xrightarrow{\mu} f$）：对任意 $\varepsilon > 0$，
+5. 依测度收敛（Convergence in Measure，记为 $f_n \xrightarrow{\mu} f$）：对任意 $\varepsilon > 0$，
 
 $$
 \lim_{n \to \infty} \mu\bigl(\left\{x \in X \mid \left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert > \varepsilon\right\}\bigr) = 0;
@@ -199,7 +199,7 @@ $$ {#eq-mt-conv-measure}
 
   在概率空间上即依概率收敛（Convergence in Probability，记为 $X_n \xrightarrow{\PP} X$）；
 
-**(6)** $L^p$ 收敛（$1 \leq p < \infty$，记为 $f_n \xrightarrow{L^p} f$）：
+6. $L^p$ 收敛（$1 \leq p < \infty$，记为 $f_n \xrightarrow{L^p} f$）：
 
 $$
 \lim_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert^p \dif\mu = 0,
@@ -222,25 +222,25 @@ $$
 E_{m, k} \coloneqq \bigcup_{n=m}^{\infty} \left\{x \in X \mid \left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert \geq \frac{1}{k}\right\}.
 $$ {numbered=false}
 
-  固定 $k$，当 $m$ 增大时 $E_{m, k}$ 单调递减，且由逐点收敛知 $\bigcap_{m=1}^{\infty} E_{m, k} = \varnothing$。因 $\mu\left(X\right) < \infty$，由测度的从上连续性（@ref(thm-mt-measure-continuity)）得 $\lim_{m \to \infty} \mu\left(E_{m, k}\right) = 0$。故对给定 $\varepsilon > 0$，对每个 $k \geq 1$ 可选出 $m_k$ 使得 $\mu\left(E_{m_k, k}\right) < \varepsilon 2^{-k}$。令 $E \coloneqq \bigcup_{k=1}^{\infty} E_{m_k, k}$，则由可数次可加性有 $\mu\left(E\right) \leq \sum_{k=1}^{\infty} \varepsilon 2^{-k} = \varepsilon$。而对任意 $k$ 与一切 $x \in X \setminus E \subseteq X \setminus E_{m_k, k}$，只要 $n \geq m_k$ 便有 $\left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert < 1 / k$，证得 $f_n$ 在 $X \setminus E$ 上一致收敛于 $f$。
+  固定 $k$，当 $m$ 增大时 $E_{m, k}$ 单调递减，且由逐点收敛知 $\displaystyle \bigcap_{m=1}^{\infty} E_{m, k} = \varnothing$。因 $\mu\left(X\right) < \infty$，由测度的从上连续性（@ref(thm-mt-measure-continuity)）得 $\displaystyle \lim_{m \to \infty} \mu\left(E_{m, k}\right) = 0$。故对给定 $\varepsilon > 0$，对每个 $k \geq 1$ 可选出 $m_k$ 使得 $\mu\left(E_{m_k, k}\right) < \varepsilon 2^{-k}$。令 $\displaystyle E \coloneqq \bigcup_{k=1}^{\infty} E_{m_k, k}$，则由可数次可加性有 $\displaystyle \mu\left(E\right) \leq \sum_{k=1}^{\infty} \varepsilon 2^{-k} = \varepsilon$。而对任意 $k$ 与一切 $x \in X \setminus E \subseteq X \setminus E_{m_k, k}$，只要 $n \geq m_k$ 便有 $\left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert < 1 / k$，证得 $f_n$ 在 $X \setminus E$ 上一致收敛于 $f$。
 :::
 
 ::: theorem {#thm-mt-riesz-subseq title="Riesz 子列定理与 Markov 蕴含"}
 设 $\left\{f_n\right\}$ 与 $f$ 为测度空间 $\left(X, \mathcal{F}, \mu\right)$ 上的实值可测函数。
 
-**(1)** （Markov 蕴含）对任意 $1 \leq p < \infty$ 与 $\varepsilon > 0$，有广义 Markov 不等式
+1. （Markov 蕴含）对任意 $1 \leq p < \infty$ 与 $\varepsilon > 0$，有广义 Markov 不等式
 
 $$
 \mu\bigl(\left\{\left\lvert f_n - f \right\rvert > \varepsilon\right\}\bigr) \leq \frac{1}{\varepsilon^p} \int_X \left\lvert f_n - f \right\rvert^p \dif\mu,
 $$ {#eq-mt-markov-lp}
 
-    因而 $f_n \xrightarrow{L^p} f$ 必然蕴含 $f_n \xrightarrow{\mu} f$。
+因而 $f_n \xrightarrow{L^p} f$ 必然蕴含 $f_n \xrightarrow{\mu} f$。
 
-**(2)** （Riesz 定理）若 $f_n \xrightarrow{\mu} f$，则存在子列 $\left\{f_{n_k}\right\}_{k=1}^{\infty}$ 使得 $f_{n_k} \xrightarrow{\text{a.e.}} f$（且几乎一致收敛于 $f$）。
+2. （Riesz 定理）若 $f_n \xrightarrow{\mu} f$，则存在子列 $\left\{f_{n_k}\right\}_{k=1}^{\infty}$ 使得 $f_{n_k} \xrightarrow{\text{a.e.}} f$（且几乎一致收敛于 $f$）。
 :::
 
 ::: proof
-(1) 在集合 $A_\varepsilon = \left\{\left\lvert f_n - f \right\rvert > \varepsilon\right\}$ 上有 $\varepsilon^p \mathbf{1}_{A_\varepsilon} \leq \left\lvert f_n - f \right\rvert^p$，两边积分即得 @ref(eq-mt-markov-lp)(具体积分性质见@ref(ch-mt-integration))。(2) 依测度收敛保证了可严格递增选取指标 $n_k$ 使得 $E_k \coloneqq \left\{\left\lvert f_{n_k} - f \right\rvert > 2^{-k}\right\}$ 满足 $\mu\left(E_k\right) < 2^{-k}$。记 $N \coloneqq \limsup_{k \to \infty} E_k = \bigcap_{m=1}^{\infty} \bigcup_{k=m}^{\infty} E_k$，对任意 $m$ 有 $\mu\left(N\right) \leq \sum_{k=m}^{\infty} \mu\left(E_k\right) < 2^{1-m} \to 0$，故 $\mu\left(N\right) = 0$。对任意 $x \notin N$，存在 $m$ 使一切 $k \geq m$ 满足 $\left\lvert f_{n_k}\left(x\right) - f\left(x\right) \right\rvert \leq 2^{-k} \to 0$，即 $f_{n_k} \xrightarrow{\text{a.e.}} f$；且去掉测度任意小的尾并 $\bigcup_{k=m}^{\infty} E_k$ 后一致收敛，故亦几乎一致收敛。
+(1) 在集合 $A_\varepsilon = \left\{\left\lvert f_n - f \right\rvert > \varepsilon\right\}$ 上有 $\varepsilon^p \mathbf{1}_{A_\varepsilon} \leq \left\lvert f_n - f \right\rvert^p$，两边积分即得 @ref(eq-mt-markov-lp)(具体积分性质见@ref(ch-mt-integration))。(2) 依测度收敛保证了可严格递增选取指标 $n_k$ 使得 $E_k \coloneqq \left\{\left\lvert f_{n_k} - f \right\rvert > 2^{-k}\right\}$ 满足 $\mu\left(E_k\right) < 2^{-k}$。记 $\displaystyle N \coloneqq \limsup_{k \to \infty} E_k = \bigcap_{m=1}^{\infty} \bigcup_{k=m}^{\infty} E_k$，对任意 $m$ 有 $\displaystyle \mu\left(N\right) \leq \sum_{k=m}^{\infty} \mu\left(E_k\right) < 2^{1-m} \to 0$，故 $\mu\left(N\right) = 0$。对任意 $x \notin N$，存在 $m$ 使一切 $k \geq m$ 满足 $\left\lvert f_{n_k}\left(x\right) - f\left(x\right) \right\rvert \leq 2^{-k} \to 0$，即 $f_{n_k} \xrightarrow{\text{a.e.}} f$；且去掉测度任意小的尾并 $\displaystyle \bigcup_{k=m}^{\infty} E_k$ 后一致收敛，故亦几乎一致收敛。
 :::
 
 ### 蕴含关系网络与经典反例剖析
@@ -252,9 +252,9 @@ $$ {#eq-mt-markov-lp}
 理解@ref(fig-mt-conv-graph) 中缺失的反向箭头，最有效的方法是掌握测度论中的四组核心反例（@ref(tab-mt-conv-counterexamples)）：
 
 1. 幂函数列 $f_n\left(x\right) = x^n$（$x \in \left[0, 1\right]$）：逐点收敛于 $\mathbf{1}_{\left\{1\right\}}$，且 a.e.、依测度与 $L^p$（$1 \leq p < \infty$）收敛，但由于在 $x = 1$ 附近存在持续峰值，故既不一致收敛也不在 $L^\infty$ 中收敛；
-2. 尖峰函数列 $f_n\left(x\right) = n \mathbf{1}_{\left(0, 1 / n\right)}\left(x\right)$（$x \in \left[0, 1\right]$）：处处收敛于 $0$，从而 a.e.、几乎一致且依测度收敛于 $0$，但 $\int_0^1 f_n \dif\lambda = 1 \not\to 0$，故不在 $L^1$（或任何 $L^p$）中收敛；
+2. 尖峰函数列 $f_n\left(x\right) = n \mathbf{1}_{\left(0, 1 / n\right)}\left(x\right)$（$x \in \left[0, 1\right]$）：处处收敛于 $0$，从而 a.e.、几乎一致且依测度收敛于 $0$，但 $\displaystyle \int_0^1 f_n \dif\lambda = 1 \not\to 0$，故不在 $L^1$（或任何 $L^p$）中收敛；
 3. 平移逃逸函数列 $f_n\left(x\right) = \mathbf{1}_{\left[n, n + 1\right)}\left(x\right)$（$x \in \RR$）：处处收敛于 $0$，但在无限测度空间 $\RR$ 上 $\lambda\left(\left\{\left\lvert f_n \right\rvert > 1 / 2\right\}\right) = 1 \not\to 0$，故既不依测度收敛也不几乎一致收敛，说明 Egorov 定理的有限测度条件不可或缺；
-4. 打字机序列（Typewriter Sequence）：在 $\left[0, 1\right)$ 上依次枚举长度为 $2^{-k}$ 的全部二进子区间 $\bigl[(j - 1) 2^{-k}, j 2^{-k}\bigr)$（$1 \leq j \leq 2^k$，$k = 0, 1, 2, \dots$）的指示函数 $f_n$。由于第 $k$ 轮中每个函数的支撑测度为 $2^{-k} \to 0$，故 $f_n$ 同时依测度且对一切 $1 \leq p < \infty$ 在 $L^p$ 中收敛于 $0$；但对 $\left[0, 1\right)$ 中每一点 $x$，每轮扫描都恰好有一次覆盖 $x$ 且其余时刻为 $0$，故 $\limsup_n f_n\left(x\right) = 1$ 而 $\liminf_n f_n\left(x\right) = 0$，该函数列在任何一点皆不逐点收敛。
+4. 打字机序列（Typewriter Sequence）：在 $\left[0, 1\right)$ 上依次枚举长度为 $2^{-k}$ 的全部二进子区间 $\bigl[(j - 1) 2^{-k}, j 2^{-k}\bigr)$（$1 \leq j \leq 2^k$，$k = 0, 1, 2, \dots$）的指示函数 $f_n$。由于第 $k$ 轮中每个函数的支撑测度为 $2^{-k} \to 0$，故 $f_n$ 同时依测度且对一切 $1 \leq p < \infty$ 在 $L^p$ 中收敛于 $0$；但对 $\left[0, 1\right)$ 中每一点 $x$，每轮扫描都恰好有一次覆盖 $x$ 且其余时刻为 $0$，故 $\displaystyle \limsup_n f_n\left(x\right) = 1$ 而 $\displaystyle \liminf_n f_n\left(x\right) = 0$，该函数列在任何一点皆不逐点收敛。
 
 ::: table {#tab-mt-conv-counterexamples caption="四大经典反例函数列的收敛行为对比（极限函数均为 $0$ 或 $\\mathbf{1}_{\\left\\{1\\right\\}}$）"}
 | **函数列（定义域）** | **逐点** | **一致** | **几乎处处** | **几乎一致** | **依测度** | **$L^1$ 收敛** |

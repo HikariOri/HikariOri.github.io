@@ -151,7 +151,7 @@ $$ {#eq-sets-quotient}
 :::
 
 ::: definition {#def-sets-partition-quotient title="集合划分"}
-非空子集族 $\Pi \subseteq \mathcal{P}\left(A\right)$ 称为集合 $A$ 的一个划分（Partition），若满足：(1) 每个块 $B \in \Pi$ 非空；(2) 任意不同两块 $B_1, B_2 \in \Pi$ 两两不相交；(3) $\bigcup_{B \in \Pi} B = A$。（当 $A = \emptyset$ 时，约定其唯一划分为空族 $\emptyset$。）
+非空子集族 $\Pi \subseteq \mathcal{P}\left(A\right)$ 称为集合 $A$ 的一个划分（Partition），若满足：(1) 每个块 $B \in \Pi$ 非空；(2) 任意不同两块 $B_1, B_2 \in \Pi$ 两两不相交；(3) $\displaystyle \bigcup_{B \in \Pi} B = A$。（当 $A = \emptyset$ 时，约定其唯一划分为空族 $\emptyset$。）
 :::
 
 ::: theorem {#thm-sets-equiv-partition title="等价关系与划分基本定理"}
@@ -162,9 +162,9 @@ $$ {#eq-sets-quotient}
 :::
 
 ::: proof
-(1) 设 $\sim$ 为 $A$ 上等价关系。对任意 $a \in A$，由自反性有 $a \in \left[a\right]$，故每个等价类均非空，且 $\bigcup_{a \in A} \left[a\right] = A$。下证任意两等价类 $\left[a\right], \left[b\right]$ 要么相等、要么不相交。假设 $\left[a\right] \cap \left[b\right] \neq \emptyset$，取 $c \in \left[a\right] \cap \left[b\right]$，则 $c \sim a$ 且 $c \sim b$。由对称性与传递性得 $a \sim b$。于是对任意 $x \in \left[a\right]$，由 $x \sim a$ 及 $a \sim b$ 得 $x \sim b$，即 $\left[a\right] \subseteq \left[b\right]$；同理 $\left[b\right] \subseteq \left[a\right]$，故 $\left[a\right] = \left[b\right]$。由此 $A / {\sim}$ 确为 $A$ 的一个划分。
+(1) 设 $\sim$ 为 $A$ 上等价关系。对任意 $a \in A$，由自反性有 $a \in \left[a\right]$，故每个等价类均非空，且 $\displaystyle \bigcup_{a \in A} \left[a\right] = A$。下证任意两等价类 $\left[a\right], \left[b\right]$ 要么相等、要么不相交。假设 $\left[a\right] \cap \left[b\right] \neq \emptyset$，取 $c \in \left[a\right] \cap \left[b\right]$，则 $c \sim a$ 且 $c \sim b$。由对称性与传递性得 $a \sim b$。于是对任意 $x \in \left[a\right]$，由 $x \sim a$ 及 $a \sim b$ 得 $x \sim b$，即 $\left[a\right] \subseteq \left[b\right]$；同理 $\left[b\right] \subseteq \left[a\right]$，故 $\left[a\right] = \left[b\right]$。由此 $A / {\sim}$ 确为 $A$ 的一个划分。
 
-  (2) 反之，设 $\Pi$ 为 $A$ 的划分，按题设定义 $\sim_\Pi$。因 $\bigcup_{B \in \Pi} B = A$，每个 $a \in A$ 必属某块 $B \in \Pi$，故 $a \sim_\Pi a$（自反）；定义本身关于 $a, b$ 对称（对称）；若 $a, b \in B_1$ 且 $b, c \in B_2$，因 $b \in B_1 \cap B_2$ 且划分块两两不相交，必有 $B_1 = B_2$，故 $a, c \in B_1$，即 $a \sim_\Pi c$（传递）。且易验证对任意 $a \in B \in \Pi$ 有 $\left[a\right]_{\sim_\Pi} = B$，从而 $A / {\sim_\Pi} = \Pi$。上述两个构造互为逆过程，建立了一一对应。
+  (2) 反之，设 $\Pi$ 为 $A$ 的划分，按题设定义 $\sim_\Pi$。因 $\displaystyle \bigcup_{B \in \Pi} B = A$，每个 $a \in A$ 必属某块 $B \in \Pi$，故 $a \sim_\Pi a$（自反）；定义本身关于 $a, b$ 对称（对称）；若 $a, b \in B_1$ 且 $b, c \in B_2$，因 $b \in B_1 \cap B_2$ 且划分块两两不相交，必有 $B_1 = B_2$，故 $a, c \in B_1$，即 $a \sim_\Pi c$（传递）。且易验证对任意 $a \in B \in \Pi$ 有 $\left[a\right]_{\sim_\Pi} = B$，从而 $A / {\sim_\Pi} = \Pi$。上述两个构造互为逆过程，建立了一一对应。
 :::
 
 ::: example {#ex-sets-mod3 title="整数模 $m$ 同余与商集 $\\ZZ / m\\ZZ$"}
@@ -205,4 +205,4 @@ $$ {numbered=false}
 若偏序集 $\left(L, \preceq\right)$ 中任意两个元素 $a, b \in L$ 均存在上确界（称为并 / Join，记作 $a \lor b \coloneqq \sup\left\{a, b\right\}$）与下确界（称为交 / Meet，记作 $a \land b \coloneqq \inf\left\{a, b\right\}$），则称 $\left(L, \preceq\right)$ 为格（Lattice）。若 $L$ 的任意子集 $S \subseteq L$ 均存在 $\sup S$ 与 $\inf S$，则称其为完备格（Complete Lattice）。
 :::
 
-对任意集合 $A$，幂集偏序集 $\left(\mathcal{P}\left(A\right), \subseteq\right)$ 构成典型的完备格，其中任意子族 $\mathcal{S} \subseteq \mathcal{P}\left(A\right)$ 的上确界与下确界分别由并集 $\bigcup \mathcal{S}$ 与交集 $\bigcap \mathcal{S}$ 给出；正整数集配上整除偏序 $\left(\NN^+, \mid\right)$ 则构成格（$a \lor b = \lcm\left(a, b\right)$，$a \land b = \gcd\left(a, b\right)$），但它不是完备格，因为无限子集 $\NN^+$ 无上界。
+对任意集合 $A$，幂集偏序集 $\left(\mathcal{P}\left(A\right), \subseteq\right)$ 构成典型的完备格，其中任意子族 $\mathcal{S} \subseteq \mathcal{P}\left(A\right)$ 的上确界与下确界分别由并集 $\displaystyle \bigcup \mathcal{S}$ 与交集 $\displaystyle \bigcap \mathcal{S}$ 给出；正整数集配上整除偏序 $\left(\NN^+, \mid\right)$ 则构成格（$a \lor b = \lcm\left(a, b\right)$，$a \land b = \gcd\left(a, b\right)$），但它不是完备格，因为无限子集 $\NN^+$ 无上界。

@@ -11,7 +11,7 @@ title: "回归分析与正则化"
 
 ### 简单线性回归与多元线性回归的矩阵表示
 
-最基本的回归模型是简单线性回归 $Y = \beta_0 + \beta_1 X + \varepsilon$，其中 $\beta_0$ 为截距，$\beta_1$ 为斜率，$\varepsilon$ 为零均值随机误差。给定样本 $\left(x_1, y_1\right), \dots, \left(x_n, y_n\right)$，普通最小二乘法（Ordinary Least Squares，OLS）通过最小化残差平方和 $\sum_{i=1}^n \left(y_i - \beta_0 - \beta_1 x_i\right)^2$，令偏导数为零立得解析解：
+最基本的回归模型是简单线性回归 $Y = \beta_0 + \beta_1 X + \varepsilon$，其中 $\beta_0$ 为截距，$\beta_1$ 为斜率，$\varepsilon$ 为零均值随机误差。给定样本 $\left(x_1, y_1\right), \dots, \left(x_n, y_n\right)$，普通最小二乘法（Ordinary Least Squares，OLS）通过最小化残差平方和 $\displaystyle \sum_{i=1}^n \left(y_i - \beta_0 - \beta_1 x_i\right)^2$，令偏导数为零立得解析解：
 
 $$
 \hat{\beta}_1 = \frac{\sum_{i=1}^{n}\left(x_i - \overline{x}\right)\left(y_i - \overline{y}\right)}{\sum_{i=1}^{n}\left(x_i - \overline{x}\right)^2}, \qquad \hat{\beta}_0 = \overline{y} - \hat{\beta}_1 \overline{x}.
@@ -147,13 +147,13 @@ $$
 \nabla\ell_i\left(\boldsymbol{\beta}\right) = \left(-\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\right) p_i\left(1 - p_i\right)\mathbf{x}_i = \left(p_i - y_i\right)\mathbf{x}_i.
 $$ {numbered=false}
 
-  对 $i = 1, \dots, n$ 求和即得 $\nabla\mathcal{L}\left(\boldsymbol{\beta}\right) = \sum_{i=1}^n \left(p_i - y_i\right)\mathbf{x}_i = \mathbf{X}^{\mathsf{T}}\left(\mathbf{p} - \mathbf{y}\right)$。再求一次导数，由 $\nabla p_i = p_i\left(1 - p_i\right)\mathbf{x}_i$ 得
+  对 $i = 1, \dots, n$ 求和即得 $\displaystyle \nabla\mathcal{L}\left(\boldsymbol{\beta}\right) = \sum_{i=1}^n \left(p_i - y_i\right)\mathbf{x}_i = \mathbf{X}^{\mathsf{T}}\left(\mathbf{p} - \mathbf{y}\right)$。再求一次导数，由 $\nabla p_i = p_i\left(1 - p_i\right)\mathbf{x}_i$ 得
 
 $$
 \nabla^2\mathcal{L}\left(\boldsymbol{\beta}\right) = \sum_{i=1}^{n} p_i\left(1 - p_i\right)\mathbf{x}_i\mathbf{x}_i^{\mathsf{T}} = \mathbf{X}^{\mathsf{T}}\mathbf{W}\mathbf{X}.
 $$ {numbered=false}
 
-  因对一切 $i$ 均有 $p_i\left(1 - p_i\right) > 0$，故对任意 $\mathbf{v} \in \RR^{p+1}$ 有 $\mathbf{v}^{\mathsf{T}}\nabla^2\mathcal{L}\left(\boldsymbol{\beta}\right)\mathbf{v} = \sum_{i=1}^n p_i\left(1 - p_i\right)\left(\mathbf{x}_i^{\mathsf{T}}\mathbf{v}\right)^2 \geq 0$，证明了半正定性与凸性；当 $\mathbf{X}$ 满列秩时仅在 $\mathbf{v} = \mathbf{0}$ 处取等号，即严格凸。
+  因对一切 $i$ 均有 $p_i\left(1 - p_i\right) > 0$，故对任意 $\mathbf{v} \in \RR^{p+1}$ 有 $\displaystyle \mathbf{v}^{\mathsf{T}}\nabla^2\mathcal{L}\left(\boldsymbol{\beta}\right)\mathbf{v} = \sum_{i=1}^n p_i\left(1 - p_i\right)\left(\mathbf{x}_i^{\mathsf{T}}\mathbf{v}\right)^2 \geq 0$，证明了半正定性与凸性；当 $\mathbf{X}$ 满列秩时仅在 $\mathbf{v} = \mathbf{0}$ 处取等号，即严格凸。
 :::
 
 采用牛顿–拉夫逊（Newton–Raphson）迭代 $\boldsymbol{\beta}^{\left(t+1\right)} = \boldsymbol{\beta}^{\left(t\right)} - \left(\mathbf{X}^{\mathsf{T}}\mathbf{W}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathsf{T}}\left(\mathbf{p} - \mathbf{y}\right)$ 求解时，整理后可改写为加权最小二乘形式 $\boldsymbol{\beta}^{\left(t+1\right)} = \left(\mathbf{X}^{\mathsf{T}}\mathbf{W}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathsf{T}}\mathbf{W}\mathbf{z}$（其中工作响应 $\mathbf{z} = \mathbf{X}\boldsymbol{\beta}^{\left(t\right)} - \mathbf{W}^{-1}\left(\mathbf{p} - \mathbf{y}\right)$），即著名的迭代加权最小二乘法（IRLS）。需留意，若训练数据线性完全可分，无正则化的逻辑回归 MLE 系数范数将发散至无穷大，此时引入 $L_2$ 或 $L_1$ 正则化可彻底消除解的不存在性。
@@ -162,11 +162,11 @@ $$ {numbered=false}
 
 线性回归与逻辑回归本质上是同一统一框架——广义线性模型（Generalized Linear Model，GLM）的特例。一个 GLM 由三部分构成：
 
-**(1)** 随机成分：给定 $\mathbf{x}$ 时，$Y$ 服从自然指数分散族分布，密度形如 $f\left(y; \theta, \phi\right) = \exp\left(\frac{y\theta - b\left(\theta\right)}{a\left(\phi\right)} + c\left(y, \phi\right)\right)$，其均值满足 $\mu = \mathbb{E}\left[Y \mid \mathbf{x}\right] = b'\left(\theta\right)$，方差满足 $\operatorname{Var}\left(Y \mid \mathbf{x}\right) = a\left(\phi\right)b''\left(\theta\right)$；
+1. 随机成分：给定 $\mathbf{x}$ 时，$Y$ 服从自然指数分散族分布，密度形如 $f\left(y; \theta, \phi\right) = \exp\left(\frac{y\theta - b\left(\theta\right)}{a\left(\phi\right)} + c\left(y, \phi\right)\right)$，其均值满足 $\mu = \mathbb{E}\left[Y \mid \mathbf{x}\right] = b'\left(\theta\right)$，方差满足 $\operatorname{Var}\left(Y \mid \mathbf{x}\right) = a\left(\phi\right)b''\left(\theta\right)$；
 
-**(2)** 系统成分：线性预测子 $\eta = \mathbf{x}^{\mathsf{T}}\boldsymbol{\beta}$；
+2. 系统成分：线性预测子 $\eta = \mathbf{x}^{\mathsf{T}}\boldsymbol{\beta}$；
 
-**(3)** 连接函数（Link Function）：光滑单调函数 $g$，将条件均值与线性预测子相连：
+3. 连接函数（Link Function）：光滑单调函数 $g$，将条件均值与线性预测子相连：
 
 $$
 g\left(\mathbb{E}\left[Y \mid \mathbf{X}\right]\right) = \mathbf{X}\boldsymbol{\beta}.
@@ -242,7 +242,7 @@ $$
 \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} = \mathbf{V}_r\left(\mathbf{D}^2 + \lambda\mathbf{I}_r\right)^{-1}\mathbf{D}\mathbf{U}_r^{\mathsf{T}}\mathbf{y} = \sum_{j=1}^{r}\frac{d_j}{d_j^2 + \lambda}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j,
 $$ {numbered=false}
 
-  左乘 $\mathbf{X} = \mathbf{U}_r\mathbf{D}\mathbf{V}_r^{\mathsf{T}}$ 即得@ref(eq-stat-ridge-svd)。当 $\mathbf{X}$ 满列秩（$r = p$）时，OLS 系数为 $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \sum_{j=1}^p \frac{1}{d_j}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j$，由奇异向量正交性立得
+  左乘 $\mathbf{X} = \mathbf{U}_r\mathbf{D}\mathbf{V}_r^{\mathsf{T}}$ 即得@ref(eq-stat-ridge-svd)。当 $\mathbf{X}$ 满列秩（$r = p$）时，OLS 系数为 $\displaystyle \hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \sum_{j=1}^p \frac{1}{d_j}\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)\mathbf{v}_j$，由奇异向量正交性立得
 
 $$
 \left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{Ridge}} \right\rVert_2^2 = \sum_{j=1}^{p} \left(\frac{d_j^2}{d_j^2 + \lambda}\right)^2 \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} < \sum_{j=1}^{p} \frac{\left(\mathbf{u}_j^{\mathsf{T}}\mathbf{y}\right)^2}{d_j^2} = \left\lVert \hat{\boldsymbol{\beta}}_{\mathrm{OLS}} \right\rVert_2^2,
@@ -251,7 +251,7 @@ $$ {numbered=false}
   其中严格不等式由 $\lambda > 0$ 与 $\mathbf{X}^{\mathsf{T}}\mathbf{y} \neq \mathbf{0}$ 保证。
 :::
 
-@ref(eq-stat-ridge-svd)清楚揭示了岭回归的降方差机制：对应较小奇异值 $d_j$（共线性最严重、噪声放大最剧烈）的主成分方向被收缩因子 $d_j^2/\left(d_j^2 + \lambda\right)$ 强烈压制，而大奇异值方向则几乎无损保留；相应地，岭回归的有效自由度为 $\operatorname{df}\left(\lambda\right) = \sum_{j=1}^r \frac{d_j^2}{d_j^2 + \lambda} \leq r$。
+@ref(eq-stat-ridge-svd)清楚揭示了岭回归的降方差机制：对应较小奇异值 $d_j$（共线性最严重、噪声放大最剧烈）的主成分方向被收缩因子 $d_j^2/\left(d_j^2 + \lambda\right)$ 强烈压制，而大奇异值方向则几乎无损保留；相应地，岭回归的有效自由度为 $\displaystyle \operatorname{df}\left(\lambda\right) = \sum_{j=1}^r \frac{d_j^2}{d_j^2 + \lambda} \leq r$。
 
 与岭回归不同，Lasso（Least Absolute Shrinkage and Selection Operator，$L_1$ 正则化）不仅收缩系数，而且能将不重要特征的回归系数精确压缩为零，从而自动实现稀疏特征选择。其几何根源如@ref(fig-stat-ridge-lasso)所示：由拉格朗日对偶性，惩罚形@ref(eq-stat-ridge-lasso)等价于在约束球 $\left\lVert \boldsymbol{\beta} \right\rVert_2 \leq t$（Ridge）或菱形多胞体 $\left\lVert \boldsymbol{\beta} \right\rVert_1 \leq t$（Lasso）上最小化残差平方和的椭圆等高线；由于 $L_1$ 约束区域在坐标轴处具有尖锐顶点，等高线极易在坐标轴上率先与约束边界相切，导致部分分量严格取零[@hastie-esl]。特别在标准正交设计（$\mathbf{X}^{\mathsf{T}}\mathbf{X} = \mathbf{I}_p$）下，记 $z_j = \mathbf{x}_j^{\mathsf{T}}\mathbf{y}$，最小化 $\frac{1}{2}\left\lVert \mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right\rVert_2^2 + \lambda\left\lVert \boldsymbol{\beta} \right\rVert_1$ 具有显式软阈值（Soft Thresholding）解：
 
@@ -265,7 +265,7 @@ $$ {#eq-stat-soft-threshold}
 
 ## 回归模型诊断与评价指标 {#sec-stat-reg-diagnostics}
 
-拟合回归模型之后，必须检验经典假定是否成立并定量评估拟合优度与预测精度。定义第 $i$ 个观测的残差（Residual）为 $e_i = y_i - \hat{y}_i$，残差平方和为 $\operatorname{RSS} = \sum_{i=1}^n e_i^2$，总平方和为 $\operatorname{TSS} = \sum_{i=1}^n \left(y_i - \overline{y}\right)^2$。常用回归评价指标包括平均绝对误差 $\operatorname{MAE}$、均方误差 $\operatorname{MSE}$、均方根误差 $\operatorname{RMSE}$ 与决定系数 $R^2$：
+拟合回归模型之后，必须检验经典假定是否成立并定量评估拟合优度与预测精度。定义第 $i$ 个观测的残差（Residual）为 $e_i = y_i - \hat{y}_i$，残差平方和为 $\displaystyle \operatorname{RSS} = \sum_{i=1}^n e_i^2$，总平方和为 $\displaystyle \operatorname{TSS} = \sum_{i=1}^n \left(y_i - \overline{y}\right)^2$。常用回归评价指标包括平均绝对误差 $\operatorname{MAE}$、均方误差 $\operatorname{MSE}$、均方根误差 $\operatorname{RMSE}$ 与决定系数 $R^2$：
 
 $$
 \operatorname{MAE} = \frac{1}{n}\sum_{i=1}^{n}\left\lvert e_i \right\rvert, \quad

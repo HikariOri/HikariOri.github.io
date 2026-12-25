@@ -112,11 +112,11 @@ $$ {#eq-alg-ec-nonsing}
 
 这一几何法则转化为纯代数公式后，无需依赖连续几何直觉，可直接推广至任意特征不为 $2, 3$ 的域（特别是有限域 $\FF_q$）：
 
-**(1)** 单位元：无穷远点 $\mathcal{O}$ 满足 $P + \mathcal{O} = \mathcal{O} + P = P$；
+1. 单位元：无穷远点 $\mathcal{O}$ 满足 $P + \mathcal{O} = \mathcal{O} + P = P$；
 
-**(2)** 加法逆元：对任意有限点 $P = \left(x_1, y_1\right)$，其逆元为 $-P = \left(x_1, -y_1\right)$，满足 $P + \left(-P\right) = \mathcal{O}$；
+2. 加法逆元：对任意有限点 $P = \left(x_1, y_1\right)$，其逆元为 $-P = \left(x_1, -y_1\right)$，满足 $P + \left(-P\right) = \mathcal{O}$；
 
-**(3)** 一般点加法与倍点：设 $P = \left(x_1, y_1\right)$、$Q = \left(x_2, y_2\right)$ 且 $P \neq -Q$。斜率 $\lambda$ 定义为
+3. 一般点加法与倍点：设 $P = \left(x_1, y_1\right)$、$Q = \left(x_2, y_2\right)$ 且 $P \neq -Q$。斜率 $\lambda$ 定义为
 
 $$
 \lambda \coloneqq \begin{cases}
@@ -184,17 +184,17 @@ $$ {#eq-alg-pairing-map}
 
   称为一个密码学双线性配对，若它满足以下三条性质：
 
-**(1)** 双线性（Bilinearity）：对任意 $P, P_1, P_2 \in G_1$、$Q, Q_1, Q_2 \in G_2$ 与 $a, b \in \FF_r$，有
+1. 双线性（Bilinearity）：对任意 $P, P_1, P_2 \in G_1$、$Q, Q_1, Q_2 \in G_2$ 与 $a, b \in \FF_r$，有
 
 $$
 e\left(\left[a\right]P, \left[b\right]Q\right) = e\left(P, Q\right)^{ab},
 $$ {#eq-alg-pairing-bilin}
 
-    等价地，$e\left(P_1 + P_2, Q\right) = e\left(P_1, Q\right) e\left(P_2, Q\right)$ 且 $e\left(P, Q_1 + Q_2\right) = e\left(P, Q_1\right) e\left(P, Q_2\right)$；
+等价地，$e\left(P_1 + P_2, Q\right) = e\left(P_1, Q\right) e\left(P_2, Q\right)$ 且 $e\left(P, Q_1 + Q_2\right) = e\left(P, Q_1\right) e\left(P, Q_2\right)$；
 
-**(2)** 非退化性（Non-degeneracy）：对 $G_1, G_2$ 的生成元 $P, Q$，有 $e\left(P, Q\right) \neq 1_{G_T}$（由此 $e\left(P, Q\right)$ 自动成为 $G_T$ 的生成元，排除恒等于 $1$ 的平凡映射）；
+2. 非退化性（Non-degeneracy）：对 $G_1, G_2$ 的生成元 $P, Q$，有 $e\left(P, Q\right) \neq 1_{G_T}$（由此 $e\left(P, Q\right)$ 自动成为 $G_T$ 的生成元，排除恒等于 $1$ 的平凡映射）；
 
-**(3)** 有效可计算性（Efficient Computability）：存在多项式时间算法，可对任意输入 $P \in G_1, Q \in G_2$ 高效计算 $e\left(P, Q\right)$。
+3. 有效可计算性（Efficient Computability）：存在多项式时间算法，可对任意输入 $P \in G_1, Q \in G_2$ 高效计算 $e\left(P, Q\right)$。
 :::
 
 双线性配对的结构转换关系如@ref(fig-alg-pairing-diagram) 所示：源群中的标量乘法被忠实地转化为目标群中的指数乘积。实际工程中的椭圆曲线配对构造包括韦伊配对（Weil Pairing）、泰特配对（Tate Pairing）、阿特配对（Ate Pairing）与最优阿特配对（Optimal Ate Pairing），底层计算均依赖米勒算法（Miller's Algorithm，又称米勒循环）以及随后的最终幂运算（Final Exponentiation）[@boneh-shoup]。
@@ -234,11 +234,11 @@ $$
 e\left(\sigma, Q\right) = e\left(\left[s\right]H\left(m\right), Q\right) = e\left(H\left(m\right), Q\right)^s = e\left(H\left(m\right), \left[s\right]Q\right) = e\left(H\left(m\right), PK\right).
 $$ {numbered=false}
 
-  更令人瞩目的是，若 $k$ 位签名者对各自消息 $m_i$ 生成签名 $\sigma_i = \left[s_i\right]H\left(m_i\right)$，可直接相加得到单点聚合签名 $\sigma_{\mathrm{agg}} = \sum_{i=1}^k \sigma_i$，并由 $e\left(\sigma_{\mathrm{agg}}, Q\right) = \prod_{i=1}^k e\left(H\left(m_i\right), PK_i\right)$ 批量验证（若消息相同则进一步简并为一个配对 $e\left(H\left(m\right), \sum_i PK_i\right)$；工程部署时须结合私钥持有证明以防范流氓公钥攻击）[@boneh-shoup]。
+  更令人瞩目的是，若 $k$ 位签名者对各自消息 $m_i$ 生成签名 $\sigma_i = \left[s_i\right]H\left(m_i\right)$，可直接相加得到单点聚合签名 $\displaystyle \sigma_{\mathrm{agg}} = \sum_{i=1}^k \sigma_i$，并由 $\displaystyle e\left(\sigma_{\mathrm{agg}}, Q\right) = \prod_{i=1}^k e\left(H\left(m_i\right), PK_i\right)$ 批量验证（若消息相同则进一步简并为一个配对 $\displaystyle e\left(H\left(m\right), \sum_i PK_i\right)$；工程部署时须结合私钥持有证明以防范流氓公钥攻击）[@boneh-shoup]。
 :::
 
 ::: example {#exa-alg-kzg title="KZG 多项式承诺"}
-在零知识证明（如 PLONK）与以太坊数据可用性采样中广泛采用的 KZG 多项式承诺方案里，可信初始化生成秘密值 $\tau \in \FF_r$ 及公开结构化参考串 $\left\{P, \left[\tau\right]P, \dots, \left[\tau^d\right]P\right\}$ 与 $\left\{Q, \left[\tau\right]Q\right\}$（随后销毁 $\tau$）。证明者对多项式 $f\left(x\right) = \sum_{i=0}^d a_i x^i \in \FF_r\left[x\right]$ 无需知晓 $\tau$ 即可线性组合算出承诺 $C = \left[f\left(\tau\right)\right]P = \sum_{i=0}^d \left[a_i\right]\left(\left[\tau^i\right]P\right)$。为证明 $f\left(z\right) = y$，利用多项式整除性质 $f\left(x\right) - y = \left(x - z\right) q\left(x\right)$ 计算商多项式承诺 $\pi = \left[q\left(\tau\right)\right]P$。验证者仅需检查
+在零知识证明（如 PLONK）与以太坊数据可用性采样中广泛采用的 KZG 多项式承诺方案里，可信初始化生成秘密值 $\tau \in \FF_r$ 及公开结构化参考串 $\left\{P, \left[\tau\right]P, \dots, \left[\tau^d\right]P\right\}$ 与 $\left\{Q, \left[\tau\right]Q\right\}$（随后销毁 $\tau$）。证明者对多项式 $\displaystyle f\left(x\right) = \sum_{i=0}^d a_i x^i \in \FF_r\left[x\right]$ 无需知晓 $\tau$ 即可线性组合算出承诺 $\displaystyle C = \left[f\left(\tau\right)\right]P = \sum_{i=0}^d \left[a_i\right]\left(\left[\tau^i\right]P\right)$。为证明 $f\left(z\right) = y$，利用多项式整除性质 $f\left(x\right) - y = \left(x - z\right) q\left(x\right)$ 计算商多项式承诺 $\pi = \left[q\left(\tau\right)\right]P$。验证者仅需检查
 
 $$
 e\left(C - \left[y\right]P, Q\right) = e\left(\pi, \left[\tau\right]Q - \left[z\right]Q\right),

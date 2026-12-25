@@ -12,7 +12,7 @@ title: "微积分综合习题与参考答案"
 ### 极限与连续性
 
 ::: exercise {#ex-calc-1 title="基础极限"}
-计算 $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$。
+计算 $\displaystyle \lim_{x \to 3} \frac{x^2 - 9}{x - 3}$。
 :::
 
 ::: solution {fold="closed"}
@@ -20,7 +20,7 @@ $6$。因式分解得 $\frac{x^2 - 9}{x - 3} = x + 3$（$x \neq 3$），令 $x \
 :::
 
 ::: exercise {#ex-calc-2 title="根式极限"}
-要求使用有理化方法求解：$\lim_{x \to 0} \frac{\sqrt{1 + x} - 1}{x}$。
+要求使用有理化方法求解：$\displaystyle \lim_{x \to 0} \frac{\sqrt{1 + x} - 1}{x}$。
 :::
 
 ::: solution {fold="closed"}
@@ -30,9 +30,9 @@ $1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + 
 ::: exercise {#ex-calc-3 title="三角函数极限"}
 分别计算：
 
-- (a) $\lim_{x \to 0} \frac{\sin 5x}{x}$；
-- (b) $\lim_{x \to 0} \frac{1 - \cos x}{x^2}$；
-- (c) $\lim_{x \to 0} \frac{\tan 3x}{\sin 2x}$。
+- (a) $\displaystyle \lim_{x \to 0} \frac{\sin 5x}{x}$；
+- (b) $\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2}$；
+- (c) $\displaystyle \lim_{x \to 0} \frac{\tan 3x}{\sin 2x}$。
 :::
 
 ::: solution {fold="closed"}
@@ -44,9 +44,9 @@ $1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + 
 ::: exercise {#ex-calc-4 title="指数与对数极限"}
 分别计算：
 
-- (a) $\lim_{x \to 0} \frac{\mathrm{e}^{3x} - 1}{x}$；
-- (b) $\lim_{x \to 0} \frac{\ln\left(1 + 2x\right)}{x}$；
-- (c) $\lim_{x \to 0} \left(1 + 3x\right)^{2 / x}$。
+- (a) $\displaystyle \lim_{x \to 0} \frac{\mathrm{e}^{3x} - 1}{x}$；
+- (b) $\displaystyle \lim_{x \to 0} \frac{\ln\left(1 + 2x\right)}{x}$；
+- (c) $\displaystyle \lim_{x \to 0} \left(1 + 3x\right)^{2 / x}$。
 :::
 
 ::: solution {fold="closed"}
@@ -58,8 +58,8 @@ $1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + 
 ::: exercise {#ex-calc-5 title="无穷远处的极限"}
 分别计算：
 
-- (a) $\lim_{x \to \infty} \frac{3x^2 + 2x + 1}{2x^2 - 5}$；
-- (b) $\lim_{x \to +\infty} \left(\sqrt{x^2 + 4x} - x\right)$。
+- (a) $\displaystyle \lim_{x \to \infty} \frac{3x^2 + 2x + 1}{2x^2 - 5}$；
+- (b) $\displaystyle \lim_{x \to +\infty} \left(\sqrt{x^2 + 4x} - x\right)$。
 :::
 
 ::: solution {fold="closed"}
@@ -70,9 +70,9 @@ $1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + 
 ::: exercise {#ex-calc-6 title="洛必达法则"}
 分别利用洛必达法则求解：
 
-- (a) $\lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x}{x^2}$；
-- (b) $\lim_{x \to +\infty} \frac{\ln x}{x}$；
-- (c) $\lim_{x \to 0^+} x \ln x$。
+- (a) $\displaystyle \lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x}{x^2}$；
+- (b) $\displaystyle \lim_{x \to +\infty} \frac{\ln x}{x}$；
+- (c) $\displaystyle \lim_{x \to 0^+} x \ln x$。
 :::
 
 ::: solution {fold="closed"}
@@ -82,7 +82,7 @@ $1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + 
 :::
 
 ::: exercise {#ex-calc-7 title="夹逼定理"}
-证明 $\lim_{x \to 0} x^2 \sin\left(1 / x\right) = 0$，并解释为什么 $\lim_{x \to 0} \sin\left(1 / x\right)$ 不存在，但乘以 $x^2$ 后极限却存在。
+证明 $\displaystyle \lim_{x \to 0} x^2 \sin\left(1 / x\right) = 0$，并解释为什么 $\displaystyle \lim_{x \to 0} \sin\left(1 / x\right)$ 不存在，但乘以 $x^2$ 后极限却存在。
 :::
 
 ::: solution {fold="closed"}
@@ -125,11 +125,11 @@ $a = 3,\; b = -1$。在 $x = 1$ 与 $x = 2$ 处分别令左右极限相等，解
 :::
 
 ::: exercise {#ex-calc-10 title="极限的严格定义与一致连续性"}
-使用 $\varepsilon$-$\delta$ 定义证明 $\lim_{x \to 2} \left(3x + 1\right) = 7$。进一步证明 $f\left(x\right) = x^2$ 在实数域上连续，但在整个实数域上不一致连续。
+使用 $\varepsilon$-$\delta$ 定义证明 $\displaystyle \lim_{x \to 2} \left(3x + 1\right) = 7$。进一步证明 $f\left(x\right) = x^2$ 在实数域上连续，但在整个实数域上不一致连续。
 :::
 
 ::: solution {fold="closed"}
-对 $\lim_{x \to 2}\left(3x + 1\right) = 7$，任取 $\varepsilon > 0$，取 $\delta = \varepsilon / 3$ 即可。对 $f\left(x\right) = x^2$，任定 $x_0$，取 $\delta = \min\left(1, \varepsilon / \left(2\left\lvert x_0 \right\rvert + 1\right)\right)$ 可证逐点连续；取序列 $x_n = n + 1 / n,\; y_n = n$，有 $\left\lvert x_n - y_n \right\rvert = 1 / n \to 0$ 但 $\left\lvert x_n^2 - y_n^2 \right\rvert = 2 + 1 / n^2 > 2$，故在 $\RR$ 上不一致连续。
+对 $\displaystyle \lim_{x \to 2}\left(3x + 1\right) = 7$，任取 $\varepsilon > 0$，取 $\delta = \varepsilon / 3$ 即可。对 $f\left(x\right) = x^2$，任定 $x_0$，取 $\delta = \min\left(1, \varepsilon / \left(2\left\lvert x_0 \right\rvert + 1\right)\right)$ 可证逐点连续；取序列 $x_n = n + 1 / n,\; y_n = n$，有 $\left\lvert x_n - y_n \right\rvert = 1 / n \to 0$ 但 $\left\lvert x_n^2 - y_n^2 \right\rvert = 2 + 1 / n^2 > 2$，故在 $\RR$ 上不一致连续。
 :::
 
 ### 导数、高阶导数与微分
@@ -155,7 +155,7 @@ $a = 3,\; b = -1$。在 $x = 1$ 与 $x = 2$ 处分别令左右极限相等，解
 :::
 
 ::: solution {fold="closed"}
-$f'\left(x\right) = \lim_{h \to 0} \frac{\left(x + h\right)^3 - x^3}{h} = \lim_{h \to 0}\left(3x^2 + 3x h + h^2\right) = 3x^2$。
+$\displaystyle f'\left(x\right) = \lim_{h \to 0} \frac{\left(x + h\right)^3 - x^3}{h} = \lim_{h \to 0}\left(3x^2 + 3x h + h^2\right) = 3x^2$。
 :::
 
 ::: exercise {#ex-calc-13 title="乘积法则求导"}
@@ -389,10 +389,10 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-31 title="基础不定积分"}
 计算下列不定积分：
 
-- (a) $\int \left(3x^2 - 4x + 5\right)\dif x$；
-- (b) $\int \left(\sqrt{x} + 1 / x\right)\dif x$；
-- (c) $\int \left(\mathrm{e}^{2x} + 3^x\right)\dif x$；
-- (d) $\int \left(2\cos x - 3\sin x\right)\dif x$。
+- (a) $\displaystyle \int \left(3x^2 - 4x + 5\right)\dif x$；
+- (b) $\displaystyle \int \left(\sqrt{x} + 1 / x\right)\dif x$；
+- (c) $\displaystyle \int \left(\mathrm{e}^{2x} + 3^x\right)\dif x$；
+- (d) $\displaystyle \int \left(2\cos x - 3\sin x\right)\dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -405,10 +405,10 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-32 title="换元积分法"}
 计算下列不定积分：
 
-- (a) $\int 2x\cos\left(x^2\right)\dif x$；
-- (b) $\int \frac{x}{1 + x^2}\dif x$；
-- (c) $\int x \mathrm{e}^{x^2}\dif x$；
-- (d) $\int \frac{\mathrm{e}^x}{1 + \mathrm{e}^x}\dif x$。
+- (a) $\displaystyle \int 2x\cos\left(x^2\right)\dif x$；
+- (b) $\displaystyle \int \frac{x}{1 + x^2}\dif x$；
+- (c) $\displaystyle \int x \mathrm{e}^{x^2}\dif x$；
+- (d) $\displaystyle \int \frac{\mathrm{e}^x}{1 + \mathrm{e}^x}\dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -421,10 +421,10 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-33 title="分部积分法"}
 计算下列不定积分：
 
-- (a) $\int x \mathrm{e}^x \dif x$；
-- (b) $\int x \sin x \dif x$；
-- (c) $\int \ln x \dif x$；
-- (d) $\int x^2 \mathrm{e}^x \dif x$。
+- (a) $\displaystyle \int x \mathrm{e}^x \dif x$；
+- (b) $\displaystyle \int x \sin x \dif x$；
+- (c) $\displaystyle \int \ln x \dif x$；
+- (d) $\displaystyle \int x^2 \mathrm{e}^x \dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -437,9 +437,9 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-34 title="部分分式分解"}
 计算下列有理函数不定积分：
 
-- (a) $\int \frac{1}{x^2 - 1}\dif x$；
-- (b) $\int \frac{3x + 5}{\left(x + 1\right)\left(x + 2\right)}\dif x$；
-- (c) $\int \frac{1}{x\left(x + 1\right)^2}\dif x$。
+- (a) $\displaystyle \int \frac{1}{x^2 - 1}\dif x$；
+- (b) $\displaystyle \int \frac{3x + 5}{\left(x + 1\right)\left(x + 2\right)}\dif x$；
+- (c) $\displaystyle \int \frac{1}{x\left(x + 1\right)^2}\dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -451,9 +451,9 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-35 title="三角函数积分"}
 计算下列不定积分：
 
-- (a) $\int \sin^2 x \dif x$；
-- (b) $\int \sin^3 x \dif x$；
-- (c) $\int \cos^2 x \sin x \dif x$。
+- (a) $\displaystyle \int \sin^2 x \dif x$；
+- (b) $\displaystyle \int \sin^3 x \dif x$；
+- (c) $\displaystyle \int \cos^2 x \sin x \dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -465,9 +465,9 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-36 title="三角换元积分"}
 计算下列不定积分：
 
-- (a) $\int \sqrt{1 - x^2}\dif x$；
-- (b) $\int \frac{1}{\sqrt{1 + x^2}}\dif x$；
-- (c) $\int \frac{1}{\left(1 + x^2\right)^{3/2}}\dif x$。
+- (a) $\displaystyle \int \sqrt{1 - x^2}\dif x$；
+- (b) $\displaystyle \int \frac{1}{\sqrt{1 + x^2}}\dif x$；
+- (c) $\displaystyle \int \frac{1}{\left(1 + x^2\right)^{3/2}}\dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -479,10 +479,10 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-37 title="定积分计算"}
 计算下列定积分：
 
-- (a) $\int_0^2 \left(x^2 + 1\right)\dif x$；
-- (b) $\int_0^\pi \sin x \dif x$；
-- (c) $\int_0^1 x \mathrm{e}^{x^2}\dif x$；
-- (d) $\int_1^{\mathrm{e}} \ln x \dif x$。
+- (a) $\displaystyle \int_0^2 \left(x^2 + 1\right)\dif x$；
+- (b) $\displaystyle \int_0^\pi \sin x \dif x$；
+- (c) $\displaystyle \int_0^1 x \mathrm{e}^{x^2}\dif x$；
+- (d) $\displaystyle \int_1^{\mathrm{e}} \ln x \dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -495,31 +495,31 @@ $V\left(x\right) = x\left(20 - 2x\right)^2$；
 ::: exercise {#ex-calc-38 title="积分与函数奇偶性"}
 不进行复杂积分，尽可能利用对称性求：
 
-- (a) $\int_{-2}^2 \left(x^3 + 2x\right)\dif x$；
-- (b) $\int_{-1}^1 \left(x^4 + x^3\right)\dif x$；
-- (c) $\int_{-\pi}^\pi x\sin x \dif x$。
+- (a) $\displaystyle \int_{-2}^2 \left(x^3 + 2x\right)\dif x$；
+- (b) $\displaystyle \int_{-1}^1 \left(x^4 + x^3\right)\dif x$；
+- (c) $\displaystyle \int_{-\pi}^\pi x\sin x \dif x$。
 :::
 
 ::: solution {fold="closed"}
 - (a) $0$（奇函数）；
 - (b) $2 / 5$（$x^3$ 项奇函数积分为零）；
-- (c) $2\pi$（$x\sin x$ 为偶函数，化为 $2\int_0^\pi x\sin x\dif x$）。
+- (c) $2\pi$（$x\sin x$ 为偶函数，化为 $\displaystyle 2\int_0^\pi x\sin x\dif x$）。
 :::
 
 ::: exercise {#ex-calc-39 title="变限积分求导"}
-已知 $F\left(x\right) = \int_0^{x^2} \mathrm{e}^{-t^2}\dif t$，求 $F'\left(x\right)$ 与 $F''\left(x\right)$。再计算 $\frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x} \sin\left(t^2\right)\dif t$。
+已知 $\displaystyle F\left(x\right) = \int_0^{x^2} \mathrm{e}^{-t^2}\dif t$，求 $F'\left(x\right)$ 与 $F''\left(x\right)$。再计算 $\displaystyle \frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x} \sin\left(t^2\right)\dif t$。
 :::
 
 ::: solution {fold="closed"}
-$F'\left(x\right) = 2x \mathrm{e}^{-x^4}$，$F''\left(x\right) = \left(2 - 8x^4\right) \mathrm{e}^{-x^4}$；$\frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x}\sin\left(t^2\right)\dif t = 2\sin\left(4x^2\right) - \sin\left(x^2\right)$。
+$F'\left(x\right) = 2x \mathrm{e}^{-x^4}$，$F''\left(x\right) = \left(2 - 8x^4\right) \mathrm{e}^{-x^4}$；$\displaystyle \frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x}\sin\left(t^2\right)\dif t = 2\sin\left(4x^2\right) - \sin\left(x^2\right)$。
 :::
 
 ::: exercise {#ex-calc-40 title="黎曼和计算定积分"}
-不使用牛顿–莱布尼茨公式，通过黎曼和定义证明 $\int_0^1 x^2 \dif x = 1 / 3$。可使用公式 $\sum_{k=1}^n k^2 = \frac{n\left(n + 1\right)\left(2n + 1\right)}{6}$。
+不使用牛顿–莱布尼茨公式，通过黎曼和定义证明 $\displaystyle \int_0^1 x^2 \dif x = 1 / 3$。可使用公式 $\displaystyle \sum_{k=1}^n k^2 = \frac{n\left(n + 1\right)\left(2n + 1\right)}{6}$。
 :::
 
 ::: solution {fold="closed"}
-等分 $\left[0, 1\right]$ 为 $n$ 段，取右端点 $x_k = k / n$，则 $S_n = \sum_{k=1}^n \left(k / n\right)^2 \cdot \frac{1}{n} = \frac{\left(1 + 1 / n\right)\left(2 + 1 / n\right)}{6} \to 1 / 3$。
+等分 $\left[0, 1\right]$ 为 $n$ 段，取右端点 $x_k = k / n$，则 $\displaystyle S_n = \sum_{k=1}^n \left(k / n\right)^2 \cdot \frac{1}{n} = \frac{\left(1 + 1 / n\right)\left(2 + 1 / n\right)}{6} \to 1 / 3$。
 :::
 
 ### 反常积分与积分应用
@@ -527,9 +527,9 @@ $F'\left(x\right) = 2x \mathrm{e}^{-x^4}$，$F''\left(x\right) = \left(2 - 8x^4\
 ::: exercise {#ex-calc-41 title="无穷区间反常积分"}
 判断收敛性，并在收敛时求值：
 
-- (a) $\int_1^{+\infty} \frac{1}{x^2}\dif x$；
-- (b) $\int_1^{+\infty} \frac{1}{x}\dif x$；
-- (c) $\int_0^{+\infty} \mathrm{e}^{-3x}\dif x$。
+- (a) $\displaystyle \int_1^{+\infty} \frac{1}{x^2}\dif x$；
+- (b) $\displaystyle \int_1^{+\infty} \frac{1}{x}\dif x$；
+- (c) $\displaystyle \int_0^{+\infty} \mathrm{e}^{-3x}\dif x$。
 :::
 
 ::: solution {fold="closed"}
@@ -541,31 +541,31 @@ $F'\left(x\right) = 2x \mathrm{e}^{-x^4}$，$F''\left(x\right) = \left(2 - 8x^4\
 ::: exercise {#ex-calc-42 title="含奇点的反常积分"}
 判断以下积分的收敛性，并计算收敛积分的值：
 
-- (a) $\int_0^1 \frac{1}{\sqrt{x}}\dif x$；
-- (b) $\int_0^1 \frac{1}{x^2}\dif x$；
-- (c) $\int_0^1 \ln x \dif x$。
+- (a) $\displaystyle \int_0^1 \frac{1}{\sqrt{x}}\dif x$；
+- (b) $\displaystyle \int_0^1 \frac{1}{x^2}\dif x$；
+- (c) $\displaystyle \int_0^1 \ln x \dif x$。
 :::
 
 ::: solution {fold="closed"}
 - (a) 收敛，$2$；
 - (b) 发散；
-- (c) 收敛，$-1$（由 $\lim_{\varepsilon \to 0^+}\left[x\ln x - x\right]_\varepsilon^1 = -1$）。
+- (c) 收敛，$-1$（由 $\displaystyle \lim_{\varepsilon \to 0^+}\left[x\ln x - x\right]_\varepsilon^1 = -1$）。
 :::
 
 ::: exercise {#ex-calc-43 title="$p$ 型反常积分"}
-讨论参数 $p \in \RR$ 取何值时，反常积分 $\int_1^{+\infty} \frac{1}{x^p}\dif x$ 与 $\int_0^1 \frac{1}{x^p}\dif x$ 收敛。
+讨论参数 $p \in \RR$ 取何值时，反常积分 $\displaystyle \int_1^{+\infty} \frac{1}{x^p}\dif x$ 与 $\displaystyle \int_0^1 \frac{1}{x^p}\dif x$ 收敛。
 :::
 
 ::: solution {fold="closed"}
-$\int_1^{+\infty} x^{-p}\dif x$ 收敛当且仅当 $p > 1$（值为 $\frac{1}{p - 1}$）；$\int_0^1 x^{-p}\dif x$ 收敛当且仅当 $p < 1$（值为 $\frac{1}{1 - p}$）。
+$\displaystyle \int_1^{+\infty} x^{-p}\dif x$ 收敛当且仅当 $p > 1$（值为 $\frac{1}{p - 1}$）；$\displaystyle \int_0^1 x^{-p}\dif x$ 收敛当且仅当 $p < 1$（值为 $\frac{1}{1 - p}$）。
 :::
 
 ::: exercise {#ex-calc-44 title="柯西主值"}
-讨论 $\int_{-1}^1 \frac{1}{x}\dif x$ 作为普通反常积分是否收敛，以及其柯西主值是否存在，并解释两者之间的区别。
+讨论 $\displaystyle \int_{-1}^1 \frac{1}{x}\dif x$ 作为普通反常积分是否收敛，以及其柯西主值是否存在，并解释两者之间的区别。
 :::
 
 ::: solution {fold="closed"}
-作为普通反常积分发散（因 $\int_{-1}^0$ 与 $\int_0^1$ 各自发散）；柯西主值存在且为 $0$（$\lim_{\varepsilon \to 0^+}\left(\int_{-1}^{-\varepsilon} + \int_\varepsilon^1\right)\frac{1}{x}\dif x = 0$）。区别在于柯西主值要求对称挖去奇点邻域使正负无穷抵消，而普通反常积分要求两段各自独立收敛。
+作为普通反常积分发散（因 $\displaystyle \int_{-1}^0$ 与 $\displaystyle \int_0^1$ 各自发散）；柯西主值存在且为 $0$（$\displaystyle \lim_{\varepsilon \to 0^+}\left(\int_{-1}^{-\varepsilon} + \int_\varepsilon^1\right)\frac{1}{x}\dif x = 0$）。区别在于柯西主值要求对称挖去奇点邻域使正负无穷抵消，而普通反常积分要求两段各自独立收敛。
 :::
 
 ::: exercise {#ex-calc-45 title="曲线围成的面积"}
@@ -573,7 +573,7 @@ $\int_1^{+\infty} x^{-p}\dif x$ 收敛当且仅当 $p > 1$（值为 $\frac{1}{p 
 :::
 
 ::: solution {fold="closed"}
-交点 $x = 0, 2$，面积 $A = \int_0^2 \left(2x - x^2\right)\dif x = 4 / 3$。
+交点 $x = 0, 2$，面积 $\displaystyle A = \int_0^2 \left(2x - x^2\right)\dif x = 4 / 3$。
 :::
 
 ::: exercise {#ex-calc-46 title="旋转体体积"}
@@ -584,8 +584,8 @@ $\int_1^{+\infty} x^{-p}\dif x$ 收敛当且仅当 $p > 1$（值为 $\frac{1}{p 
 :::
 
 ::: solution {fold="closed"}
-1. 圆盘法 $V = \pi\int_0^4 x\dif x = 8\pi$；
-2. 圆柱壳法 $V = 2\pi\int_0^1 x \cdot x^2 \dif x = \pi / 2$。
+1. 圆盘法 $\displaystyle V = \pi\int_0^4 x\dif x = 8\pi$；
+2. 圆柱壳法 $\displaystyle V = 2\pi\int_0^1 x \cdot x^2 \dif x = \pi / 2$。
 :::
 
 ::: exercise {#ex-calc-47 title="曲线弧长"}
@@ -593,7 +593,7 @@ $\int_1^{+\infty} x^{-p}\dif x$ 收敛当且仅当 $p > 1$（值为 $\frac{1}{p 
 :::
 
 ::: solution {fold="closed"}
-$y' = \sqrt{x}$，弧长 $L = \int_0^3 \sqrt{1 + x}\dif x = 14 / 3$。
+$y' = \sqrt{x}$，弧长 $\displaystyle L = \int_0^3 \sqrt{1 + x}\dif x = 14 / 3$。
 :::
 
 ::: exercise {#ex-calc-48 title="旋转曲面面积"}
@@ -601,7 +601,7 @@ $y' = \sqrt{x}$，弧长 $L = \int_0^3 \sqrt{1 + x}\dif x = 14 / 3$。
 :::
 
 ::: solution {fold="closed"}
-$S = 2\pi\int_0^2 x\sqrt{2}\dif x = 4\sqrt{2}\pi$。
+$\displaystyle S = 2\pi\int_0^2 x\sqrt{2}\dif x = 4\sqrt{2}\pi$。
 :::
 
 ::: exercise {#ex-calc-49 title="物理应用：变力做功"}
@@ -609,7 +609,7 @@ $S = 2\pi\int_0^2 x\sqrt{2}\dif x = 4\sqrt{2}\pi$。
 :::
 
 ::: solution {fold="closed"}
-$W = \int_0^{0.3} 200x\dif x = 9\;\mathrm{J}$。
+$\displaystyle W = \int_0^{0.3} 200x\dif x = 9\;\mathrm{J}$。
 :::
 
 ::: exercise {#ex-calc-50 title="概率密度与积分"}
@@ -643,9 +643,9 @@ $$ {numbered=false}
 ::: exercise {#ex-calc-51 title="数列极限"}
 求下列数列极限：
 
-- (a) $\lim_{n \to \infty} \frac{2n^2 + 1}{3n^2 + n}$；
-- (b) $\lim_{n \to \infty} \left(1 + \frac{2}{n}\right)^n$；
-- (c) $\lim_{n \to \infty} \frac{n!}{n^n}$。
+- (a) $\displaystyle \lim_{n \to \infty} \frac{2n^2 + 1}{3n^2 + n}$；
+- (b) $\displaystyle \lim_{n \to \infty} \left(1 + \frac{2}{n}\right)^n$；
+- (c) $\displaystyle \lim_{n \to \infty} \frac{n!}{n^n}$。
 :::
 
 ::: solution {fold="closed"}
@@ -657,9 +657,9 @@ $$ {numbered=false}
 ::: exercise {#ex-calc-52 title="等比级数求和"}
 求下列级数的和：
 
-- (a) $\sum_{n=0}^\infty \left(\frac{1}{2}\right)^n$；
-- (b) $\sum_{n=1}^\infty \left(\frac{1}{3}\right)^n$；
-- (c) $\sum_{n=0}^\infty \frac{\left(-1\right)^n}{2^n}$。
+- (a) $\displaystyle \sum_{n=0}^\infty \left(\frac{1}{2}\right)^n$；
+- (b) $\displaystyle \sum_{n=1}^\infty \left(\frac{1}{3}\right)^n$；
+- (c) $\displaystyle \sum_{n=0}^\infty \frac{\left(-1\right)^n}{2^n}$。
 :::
 
 ::: solution {fold="closed"}
@@ -671,10 +671,10 @@ $$ {numbered=false}
 ::: exercise {#ex-calc-53 title="级数收敛判别"}
 判断下列级数是否收敛，并说明使用了哪种判别法：
 
-- (a) $\sum_{n=1}^\infty \frac{1}{n}$；
-- (b) $\sum_{n=1}^\infty \frac{1}{n^2}$；
-- (c) $\sum_{n=1}^\infty \frac{n}{2^n}$；
-- (d) $\sum_{n=1}^\infty \frac{n!}{3^n}$。
+- (a) $\displaystyle \sum_{n=1}^\infty \frac{1}{n}$；
+- (b) $\displaystyle \sum_{n=1}^\infty \frac{1}{n^2}$；
+- (c) $\displaystyle \sum_{n=1}^\infty \frac{n}{2^n}$；
+- (d) $\displaystyle \sum_{n=1}^\infty \frac{n!}{3^n}$。
 :::
 
 ::: solution {fold="closed"}
@@ -687,9 +687,9 @@ $$ {numbered=false}
 ::: exercise {#ex-calc-54 title="绝对收敛与条件收敛"}
 判断以下级数属于绝对收敛、条件收敛还是发散：
 
-- (a) $\sum_{n=1}^\infty \frac{\left(-1\right)^n}{n}$；
-- (b) $\sum_{n=1}^\infty \frac{\left(-1\right)^n}{n^2}$；
-- (c) $\sum_{n=1}^\infty \left(-1\right)^n \frac{n}{n + 1}$。
+- (a) $\displaystyle \sum_{n=1}^\infty \frac{\left(-1\right)^n}{n}$；
+- (b) $\displaystyle \sum_{n=1}^\infty \frac{\left(-1\right)^n}{n^2}$；
+- (c) $\displaystyle \sum_{n=1}^\infty \left(-1\right)^n \frac{n}{n + 1}$。
 :::
 
 ::: solution {fold="closed"}
@@ -701,9 +701,9 @@ $$ {numbered=false}
 ::: exercise {#ex-calc-55 title="幂级数收敛半径"}
 求下列幂级数的收敛半径与完整收敛区间：
 
-- (a) $\sum_{n=1}^\infty \frac{x^n}{n}$；
-- (b) $\sum_{n=1}^\infty \frac{\left(x - 2\right)^n}{n^2}$；
-- (c) $\sum_{n=0}^\infty n! x^n$。
+- (a) $\displaystyle \sum_{n=1}^\infty \frac{x^n}{n}$；
+- (b) $\displaystyle \sum_{n=1}^\infty \frac{\left(x - 2\right)^n}{n^2}$；
+- (c) $\displaystyle \sum_{n=0}^\infty n! x^n$。
 :::
 
 ::: solution {fold="closed"}
@@ -737,9 +737,9 @@ $\mathrm{e}^x = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \frac{x
 ::: exercise {#ex-calc-58 title="利用泰勒展开求极限"}
 利用泰勒展开求解：
 
-- (a) $\lim_{x \to 0} \frac{\sin x - x}{x^3}$；
-- (b) $\lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x - x^2 / 2}{x^3}$；
-- (c) $\lim_{x \to 0} \frac{\ln\left(1 + x\right) - x}{x^2}$。
+- (a) $\displaystyle \lim_{x \to 0} \frac{\sin x - x}{x^3}$；
+- (b) $\displaystyle \lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x - x^2 / 2}{x^3}$；
+- (c) $\displaystyle \lim_{x \to 0} \frac{\ln\left(1 + x\right) - x}{x^2}$。
 :::
 
 ::: solution {fold="closed"}
@@ -779,9 +779,9 @@ $f_n\left(x\right)$ 逐点收敛到分段函数 $f\left(x\right) = 0$（$0 \leq 
 ::: exercise {#ex-calc-61 title="多元极限"}
 尝试使用路径法、夹逼法和极坐标法判断下列极限是否存在：
 
-- (a) $\lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x y}{x^2 + y^2}$；
-- (b) $\lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 y}{x^2 + y^2}$；
-- (c) $\lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 - y^2}{x^2 + y^2}$。
+- (a) $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x y}{x^2 + y^2}$；
+- (b) $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 y}{x^2 + y^2}$；
+- (c) $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 - y^2}{x^2 + y^2}$。
 :::
 
 ::: solution {fold="closed"}
@@ -1028,9 +1028,9 @@ $P_2\left(x, y\right) = 1 + \left(x + y\right) + \frac{1}{2}\left(x + y\right)^2
 ::: exercise {#ex-calc-81 title="矩形区域二重积分"}
 计算下列二重积分：
 
-- (a) $\int_0^1 \int_0^2 \left(x + y\right)\dif y\dif x$；
-- (b) $\int_0^2 \int_0^1 x y \dif x\dif y$；
-- (c) $\int_0^1 \int_0^1 \mathrm{e}^{x + y}\dif x\dif y$。
+- (a) $\displaystyle \int_0^1 \int_0^2 \left(x + y\right)\dif y\dif x$；
+- (b) $\displaystyle \int_0^2 \int_0^1 x y \dif x\dif y$；
+- (c) $\displaystyle \int_0^1 \int_0^1 \mathrm{e}^{x + y}\dif x\dif y$。
 :::
 
 ::: solution {fold="closed"}
@@ -1040,7 +1040,7 @@ $P_2\left(x, y\right) = 1 + \left(x + y\right) + \frac{1}{2}\left(x + y\right)^2
 :::
 
 ::: exercise {#ex-calc-82 title="非矩形区域二重积分"}
-计算 $\iint_D \left(x + y\right)\dif A$，其中区域 $D$ 由 $x = 0,\; y = 0,\; x + y = 1$ 围成。
+计算 $\displaystyle \iint_D \left(x + y\right)\dif A$，其中区域 $D$ 由 $x = 0,\; y = 0,\; x + y = 1$ 围成。
 :::
 
 ::: solution {fold="closed"}
@@ -1048,31 +1048,31 @@ $1 / 3$。
 :::
 
 ::: exercise {#ex-calc-83 title="交换积分次序"}
-已知 $I = \int_0^1 \int_x^1 \mathrm{e}^{y^2}\dif y\dif x$，描述积分区域，交换积分次序并求值。
+已知 $\displaystyle I = \int_0^1 \int_x^1 \mathrm{e}^{y^2}\dif y\dif x$，描述积分区域，交换积分次序并求值。
 :::
 
 ::: solution {fold="closed"}
-区域为 $0 \leq x \leq y \leq 1$，交换次序得 $I = \int_0^1 \int_0^y \mathrm{e}^{y^2}\dif x\dif y = \int_0^1 y \mathrm{e}^{y^2}\dif y = \left(\mathrm{e} - 1\right) / 2$。
+区域为 $0 \leq x \leq y \leq 1$，交换次序得 $\displaystyle I = \int_0^1 \int_0^y \mathrm{e}^{y^2}\dif x\dif y = \int_0^1 y \mathrm{e}^{y^2}\dif y = \left(\mathrm{e} - 1\right) / 2$。
 :::
 
 ::: exercise {#ex-calc-84 title="极坐标二重积分"}
-使用极坐标计算 $\iint_D \left(x^2 + y^2\right)\dif A$，其中 $D = \left\{\left(x, y\right) \mid x^2 + y^2 \leq 4\right\}$。
+使用极坐标计算 $\displaystyle \iint_D \left(x^2 + y^2\right)\dif A$，其中 $D = \left\{\left(x, y\right) \mid x^2 + y^2 \leq 4\right\}$。
 :::
 
 ::: solution {fold="closed"}
-$\int_0^{2\pi}\int_0^2 r^3 \dif r\dif\theta = 8\pi$。
+$\displaystyle \int_0^{2\pi}\int_0^2 r^3 \dif r\dif\theta = 8\pi$。
 :::
 
 ::: exercise {#ex-calc-85 title="高斯积分证明"}
-利用二重积分与极坐标证明 $\int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x = \sqrt{\pi}$（提示：考虑该积分的平方）。
+利用二重积分与极坐标证明 $\displaystyle \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x = \sqrt{\pi}$（提示：考虑该积分的平方）。
 :::
 
 ::: solution {fold="closed"}
-记 $I = \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x > 0$，则 $I^2 = \iint_{\RR^2} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif x\dif y = \int_0^{2\pi}\int_0^{+\infty} \mathrm{e}^{-r^2} r\dif r\dif\theta = \pi$，故 $I = \sqrt{\pi}$。
+记 $\displaystyle I = \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2}\dif x > 0$，则 $\displaystyle I^2 = \iint_{\RR^2} \mathrm{e}^{-\left(x^2 + y^2\right)}\dif x\dif y = \int_0^{2\pi}\int_0^{+\infty} \mathrm{e}^{-r^2} r\dif r\dif\theta = \pi$，故 $I = \sqrt{\pi}$。
 :::
 
 ::: exercise {#ex-calc-86 title="三重积分计算"}
-计算 $\int_0^1 \int_0^2 \int_0^3 x y z \dif z\dif y\dif x$；再计算单位立方体上的积分 $\iiint_{\left[0, 1\right]^3} \left(x + y + z\right)\dif V$。
+计算 $\displaystyle \int_0^1 \int_0^2 \int_0^3 x y z \dif z\dif y\dif x$；再计算单位立方体上的积分 $\displaystyle \iiint_{\left[0, 1\right]^3} \left(x + y + z\right)\dif V$。
 :::
 
 ::: solution {fold="closed"}
@@ -1084,27 +1084,27 @@ $\int_0^{2\pi}\int_0^2 r^3 \dif r\dif\theta = 8\pi$。
 :::
 
 ::: solution {fold="closed"}
-$V = \int_0^{2\pi}\int_0^2 \left(4 - r^2\right) r\dif r\dif\theta = 8\pi$。
+$\displaystyle V = \int_0^{2\pi}\int_0^2 \left(4 - r^2\right) r\dif r\dif\theta = 8\pi$。
 :::
 
 ::: exercise {#ex-calc-88 title="球坐标三重积分"}
-利用球坐标推导半径为 $R$ 的球体体积 $V = \frac{4}{3}\pi R^3$；进一步计算 $\iiint_{x^2 + y^2 + z^2 \leq R^2} \left(x^2 + y^2 + z^2\right)\dif V$。
+利用球坐标推导半径为 $R$ 的球体体积 $V = \frac{4}{3}\pi R^3$；进一步计算 $\displaystyle \iiint_{x^2 + y^2 + z^2 \leq R^2} \left(x^2 + y^2 + z^2\right)\dif V$。
 :::
 
 ::: solution {fold="closed"}
-球体体积 $V = \int_0^{2\pi}\int_0^\pi\int_0^R r^2\sin\theta\dif r\dif\theta\dif\phi = \frac{4}{3}\pi R^3$；第二个积分为 $4\pi\int_0^R r^4 \dif r = \frac{4}{5}\pi R^5$。
+球体体积 $\displaystyle V = \int_0^{2\pi}\int_0^\pi\int_0^R r^2\sin\theta\dif r\dif\theta\dif\phi = \frac{4}{3}\pi R^3$；第二个积分为 $\displaystyle 4\pi\int_0^R r^4 \dif r = \frac{4}{5}\pi R^5$。
 :::
 
 ::: exercise {#ex-calc-89 title="雅可比行列式换元"}
-考虑坐标变换 $u = x + y,\; v = x - y$，求 $\frac{\partial\left(u, v\right)}{\partial\left(x, y\right)}$ 与 $\frac{\partial\left(x, y\right)}{\partial\left(u, v\right)}$，并利用该变换计算 $\iint_D \left(x + y\right)^2 \dif x\dif y$，其中 $0 \leq x + y \leq 2,\; 0 \leq x - y \leq 1$。
+考虑坐标变换 $u = x + y,\; v = x - y$，求 $\frac{\partial\left(u, v\right)}{\partial\left(x, y\right)}$ 与 $\frac{\partial\left(x, y\right)}{\partial\left(u, v\right)}$，并利用该变换计算 $\displaystyle \iint_D \left(x + y\right)^2 \dif x\dif y$，其中 $0 \leq x + y \leq 2,\; 0 \leq x - y \leq 1$。
 :::
 
 ::: solution {fold="closed"}
-$\frac{\partial\left(u, v\right)}{\partial\left(x, y\right)} = -2$，$\frac{\partial\left(x, y\right)}{\partial\left(u, v\right)} = -1 / 2$；积分值为 $\frac{1}{2}\int_0^1\int_0^2 u^2 \dif u\dif v = 4 / 3$。
+$\frac{\partial\left(u, v\right)}{\partial\left(x, y\right)} = -2$，$\frac{\partial\left(x, y\right)}{\partial\left(u, v\right)} = -1 / 2$；积分值为 $\displaystyle \frac{1}{2}\int_0^1\int_0^2 u^2 \dif u\dif v = 4 / 3$。
 :::
 
 ::: exercise {#ex-calc-90 title="积分号下求导"}
-设 $F\left(t\right) = \int_0^t \mathrm{e}^{t x}\dif x$，利用莱布尼茨积分法则求 $F'\left(t\right)$，并通过先积分后求导验证结果（注意单独讨论 $t = 0$ 的情况）。
+设 $\displaystyle F\left(t\right) = \int_0^t \mathrm{e}^{t x}\dif x$，利用莱布尼茨积分法则求 $F'\left(t\right)$，并通过先积分后求导验证结果（注意单独讨论 $t = 0$ 的情况）。
 :::
 
 ::: solution {fold="closed"}
@@ -1154,11 +1154,11 @@ $\nabla \times \mathbf{F} = \left(0, 0, 2\right)^{\mathsf{T}}$，$\nabla \cdot \
 :::
 
 ::: exercise {#ex-calc-95 title="第一类曲线积分"}
-沿曲线 $\mathbf{r}\left(t\right) = \left(t, t^2\right)^{\mathsf{T}}$（$0 \leq t \leq 1$），计算 $\int_C x\dif s$。
+沿曲线 $\mathbf{r}\left(t\right) = \left(t, t^2\right)^{\mathsf{T}}$（$0 \leq t \leq 1$），计算 $\displaystyle \int_C x\dif s$。
 :::
 
 ::: solution {fold="closed"}
-$\int_0^1 t\sqrt{1 + 4t^2}\dif t = \frac{5\sqrt{5} - 1}{12}$。
+$\displaystyle \int_0^1 t\sqrt{1 + 4t^2}\dif t = \frac{5\sqrt{5} - 1}{12}$。
 :::
 
 ::: exercise {#ex-calc-96 title="第二类曲线积分与路径无关性"}
@@ -1174,19 +1174,19 @@ $\int_0^1 t\sqrt{1 + 4t^2}\dif t = \frac{5\sqrt{5} - 1}{12}$。
 :::
 
 ::: exercise {#ex-calc-97 title="格林定理验证"}
-设 $C$ 是逆时针方向的单位圆 $x^2 + y^2 = 1$，使用格林定理计算 $\oint_C \left(-y\dif x + x\dif y\right)$，再利用圆周参数方程直接验证结果。
+设 $C$ 是逆时针方向的单位圆 $x^2 + y^2 = 1$，使用格林定理计算 $\displaystyle \oint_C \left(-y\dif x + x\dif y\right)$，再利用圆周参数方程直接验证结果。
 :::
 
 ::: solution {fold="closed"}
-$2\pi$（格林定理化为 $\iint_{x^2 + y^2 \leq 1} 2\dif A = 2\pi$，参数化 $x = \cos t,\; y = \sin t$ 直接积分亦得 $2\pi$）。
+$2\pi$（格林定理化为 $\displaystyle \iint_{x^2 + y^2 \leq 1} 2\dif A = 2\pi$，参数化 $x = \cos t,\; y = \sin t$ 直接积分亦得 $2\pi$）。
 :::
 
 ::: exercise {#ex-calc-98 title="第一类曲面积分"}
-设曲面 $S$ 为 $z = x + y$（$0 \leq x, y \leq 1$），计算曲面面积以及 $\iint_S z\dif S$。
+设曲面 $S$ 为 $z = x + y$（$0 \leq x, y \leq 1$），计算曲面面积以及 $\displaystyle \iint_S z\dif S$。
 :::
 
 ::: solution {fold="closed"}
-面积微元 $\mathrm{d}S = \sqrt{3}\dif x\dif y$，曲面面积为 $\sqrt{3}$；$\iint_S z\dif S = \sqrt{3}$。
+面积微元 $\mathrm{d}S = \sqrt{3}\dif x\dif y$，曲面面积为 $\sqrt{3}$；$\displaystyle \iint_S z\dif S = \sqrt{3}$。
 :::
 
 ::: exercise {#ex-calc-99 title="高斯散度定理"}
@@ -1198,11 +1198,11 @@ $4\pi R^3$（散度定理：$3 \cdot \frac{4}{3}\pi R^3 = 4\pi R^3$；直接法�
 :::
 
 ::: exercise {#ex-calc-100 title="斯托克斯定理"}
-设 $\mathbf{F} = \left(-y, x, z\right)^{\mathsf{T}}$，曲面 $S$ 为单位球的上半球面并取外法向量。利用斯托克斯定理将 $\iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathbf{n}\dif S$ 转化为边界曲线积分并计算其值。
+设 $\mathbf{F} = \left(-y, x, z\right)^{\mathsf{T}}$，曲面 $S$ 为单位球的上半球面并取外法向量。利用斯托克斯定理将 $\displaystyle \iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathbf{n}\dif S$ 转化为边界曲线积分并计算其值。
 :::
 
 ::: solution {fold="closed"}
-边界 $\partial S$ 为 $xy$ 平面逆时针单位圆，转化为 $\oint_{\partial S} \left(-y\dif x + x\dif y\right) = 2\pi$。
+边界 $\partial S$ 为 $xy$ 平面逆时针单位圆，转化为 $\displaystyle \oint_{\partial S} \left(-y\dif x + x\dif y\right) = 2\pi$。
 :::
 
 ### 傅里叶分析与积分变换
@@ -1229,7 +1229,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-奇函数故 $a_n = 0$，$b_n = \frac{2\left(-1\right)^{n+1}}{n}$，傅里叶级数为 $2\sum_{n=1}^\infty \frac{\left(-1\right)^{n+1}}{n}\sin\left(n x\right)$。
+奇函数故 $a_n = 0$，$b_n = \frac{2\left(-1\right)^{n+1}}{n}$，傅里叶级数为 $\displaystyle 2\sum_{n=1}^\infty \frac{\left(-1\right)^{n+1}}{n}\sin\left(n x\right)$。
 :::
 
 ::: exercise {#ex-calc-103 title="方波的傅里叶展开"}
@@ -1247,19 +1247,19 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$a_n = 0$，$b_{2k} = 0,\; b_{2k-1} = \frac{4}{\left(2k - 1\right)\pi}$，级数为 $\frac{4}{\pi}\sum_{k=1}^\infty \frac{\sin\left(\left(2k - 1\right) x\right)}{2k - 1}$；在间断点 $x = 0$ 处收敛于左右极限均值 $0$。
+$a_n = 0$，$b_{2k} = 0,\; b_{2k-1} = \frac{4}{\left(2k - 1\right)\pi}$，级数为 $\displaystyle \frac{4}{\pi}\sum_{k=1}^\infty \frac{\sin\left(\left(2k - 1\right) x\right)}{2k - 1}$；在间断点 $x = 0$ 处收敛于左右极限均值 $0$。
 :::
 
 ::: exercise {#ex-calc-104 title="帕塞瓦尔恒等式与巴塞尔问题"}
-利用@ref(ex-calc-102) 中 $f\left(x\right) = x$ 的傅里叶级数和帕塞瓦尔恒等式，证明 $\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$。
+利用@ref(ex-calc-102) 中 $f\left(x\right) = x$ 的傅里叶级数和帕塞瓦尔恒等式，证明 $\displaystyle \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$。
 :::
 
 ::: solution {fold="closed"}
-由帕塞瓦尔恒等式 $\frac{1}{\pi}\int_{-\pi}^\pi x^2 \dif x = \sum_{n=1}^\infty b_n^2$，即 $\frac{2\pi^2}{3} = \sum_{n=1}^\infty \frac{4}{n^2}$，两边同除以 $4$ 即证。
+由帕塞瓦尔恒等式 $\displaystyle \frac{1}{\pi}\int_{-\pi}^\pi x^2 \dif x = \sum_{n=1}^\infty b_n^2$，即 $\displaystyle \frac{2\pi^2}{3} = \sum_{n=1}^\infty \frac{4}{n^2}$，两边同除以 $4$ 即证。
 :::
 
 ::: exercise {#ex-calc-105 title="矩形脉冲的傅里叶变换"}
-采用定义 $\hat{f}\left(\omega\right) = \int_{-\infty}^{+\infty} f\left(t\right) \mathrm{e}^{-\mathrm{i}\omega t}\dif t$，计算矩形脉冲 $f\left(t\right) = 1$（$\left\lvert t \right\rvert \leq a$）、$f\left(t\right) = 0$（$\left\lvert t \right\rvert > a$）（$a > 0$）的傅里叶变换。
+采用定义 $\displaystyle \hat{f}\left(\omega\right) = \int_{-\infty}^{+\infty} f\left(t\right) \mathrm{e}^{-\mathrm{i}\omega t}\dif t$，计算矩形脉冲 $f\left(t\right) = 1$（$\left\lvert t \right\rvert \leq a$）、$f\left(t\right) = 0$（$\left\lvert t \right\rvert > a$）（$a > 0$）的傅里叶变换。
 :::
 
 ::: solution {fold="closed"}
@@ -1324,7 +1324,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-110 title="离散傅里叶变换"}
-给定离散序列 $x = \left[1, 0, -1, 0\right]$，采用定义 $X_k = \sum_{n=0}^{N-1} x_n \mathrm{e}^{-\mathrm{i} 2\pi k n / N}$，计算完整的四点 DFT，并判断哪些离散频率分量非零。
+给定离散序列 $x = \left[1, 0, -1, 0\right]$，采用定义 $\displaystyle X_k = \sum_{n=0}^{N-1} x_n \mathrm{e}^{-\mathrm{i} 2\pi k n / N}$，计算完整的四点 DFT，并判断哪些离散频率分量非零。
 :::
 
 ::: solution {fold="closed"}
@@ -1350,11 +1350,11 @@ $y\left(x\right) = 3 \mathrm{e}^{x^2}$。
 :::
 
 ::: exercise {#ex-calc-113 title="逻辑斯蒂方程"}
-求解 $\frac{\mathrm{d} y}{\mathrm{d} t} = r y\left(1 - y / K\right)$，其中 $r > 0,\; K > 0,\; 0 < y\left(0\right) = y_0 < K$，求 $\lim_{t \to +\infty} y\left(t\right)$，并解释参数 $r, K$ 的物理或生物学意义。
+求解 $\frac{\mathrm{d} y}{\mathrm{d} t} = r y\left(1 - y / K\right)$，其中 $r > 0,\; K > 0,\; 0 < y\left(0\right) = y_0 < K$，求 $\displaystyle \lim_{t \to +\infty} y\left(t\right)$，并解释参数 $r, K$ 的物理或生物学意义。
 :::
 
 ::: solution {fold="closed"}
-$y\left(t\right) = \frac{K}{1 + \left(K / y_0 - 1\right) \mathrm{e}^{-r t}}$；$\lim_{t \to +\infty} y\left(t\right) = K$。$r$ 表示内禀增长率，$K$ 表示环境承载力（系统饱和极限）。
+$y\left(t\right) = \frac{K}{1 + \left(K / y_0 - 1\right) \mathrm{e}^{-r t}}$；$\displaystyle \lim_{t \to +\infty} y\left(t\right) = K$。$r$ 表示内禀增长率，$K$ 表示环境承载力（系统饱和极限）。
 :::
 
 ::: exercise {#ex-calc-114 title="恰当微分方程"}
@@ -1551,7 +1551,7 @@ $\nabla d = \mathbf{r} / \left\lVert \mathbf{r} \right\rVert$，在原点以外�
 :::
 
 ::: exercise {#ex-calc-132 title="复化数值积分"}
-计算 $I = \int_0^2 x^2 \dif x$：将区间均匀划分为 $4$ 个子区间，分别使用中点法、梯形法和辛普森法估计积分，并与准确值比较。
+计算 $\displaystyle I = \int_0^2 x^2 \dif x$：将区间均匀划分为 $4$ 个子区间，分别使用中点法、梯形法和辛普森法估计积分，并与准确值比较。
 :::
 
 ::: solution {fold="closed"}
@@ -1559,7 +1559,7 @@ $\nabla d = \mathbf{r} / \left\lVert \mathbf{r} \right\rVert$，在原点以外�
 :::
 
 ::: exercise {#ex-calc-133 title="蒙特卡洛积分"}
-使用四个均匀分布样本观测值 $x_1 = 0.1,\; x_2 = 0.3,\; x_3 = 0.6,\; x_4 = 0.8$ 估计 $I = \int_0^1 x^2 \dif x$ 并计算估计误差。假设独立采样且方差有限，若希望将典型统计误差降低到原来的 $1 / 10$，采样数量需增加多少倍？
+使用四个均匀分布样本观测值 $x_1 = 0.1,\; x_2 = 0.3,\; x_3 = 0.6,\; x_4 = 0.8$ 估计 $\displaystyle I = \int_0^1 x^2 \dif x$ 并计算估计误差。假设独立采样且方差有限，若希望将典型统计误差降低到原来的 $1 / 10$，采样数量需增加多少倍？
 :::
 
 ::: solution {fold="closed"}
@@ -1597,24 +1597,24 @@ $r = \frac{\alpha\Delta t}{\left(\Delta x\right)^2}$；下一时间步分布 $\m
 :::
 
 ::: exercise {#ex-calc-137 title="计算机图形学：半球光照积分"}
-在漫反射光照计算中，考虑半球积分 $I = \int_{\Omega^+} \cos\theta\dif\omega$，其中 $\mathrm{d}\omega = \sin\theta\dif\theta\dif\phi$，$0 \leq \theta \leq \pi / 2,\; 0 \leq \phi \leq 2\pi$。求：
+在漫反射光照计算中，考虑半球积分 $\displaystyle I = \int_{\Omega^+} \cos\theta\dif\omega$，其中 $\mathrm{d}\omega = \sin\theta\dif\theta\dif\phi$，$0 \leq \theta \leq \pi / 2,\; 0 \leq \phi \leq 2\pi$。求：
 
 1. 半球积分 $I$；
 2. 解释朗伯 BRDF 中 $1 / \pi$ 系数的由来；
-3. 证明反射率为 $\rho$ 的朗伯 BRDF 满足 $\int_{\Omega^+} \left(\rho / \pi\right)\cos\theta\dif\omega = \rho$。
+3. 证明反射率为 $\rho$ 的朗伯 BRDF 满足 $\displaystyle \int_{\Omega^+} \left(\rho / \pi\right)\cos\theta\dif\omega = \rho$。
 :::
 
 ::: solution {fold="closed"}
 1. $I = \pi$；
-2. –(3) 朗伯表面向半球各方向均匀反射（BRDF 为常数 $f_r$），能量守恒要求总反射率 $\int_{\Omega^+} f_r \cos\theta\dif\omega = f_r \pi = \rho$，从而 $f_r = \rho / \pi$，由此立得 $\int_{\Omega^+} \left(\rho / \pi\right)\cos\theta\dif\omega = \rho$。
+2. –(3) 朗伯表面向半球各方向均匀反射（BRDF 为常数 $f_r$），能量守恒要求总反射率 $\displaystyle \int_{\Omega^+} f_r \cos\theta\dif\omega = f_r \pi = \rho$，从而 $f_r = \rho / \pi$，由此立得 $\displaystyle \int_{\Omega^+} \left(\rho / \pi\right)\cos\theta\dif\omega = \rho$。
 :::
 
 ::: exercise {#ex-calc-138 title="变分法与欧拉–拉格朗日方程"}
-考虑泛函 $J\left[y\right] = \int_0^1 \left(y'\left(x\right)\right)^2 \dif x$，满足边界条件 $y\left(0\right) = 0,\; y\left(1\right) = 1$。利用欧拉–拉格朗日方程求极小值函数 $y\left(x\right)$，并证明该解是全局最优解。
+考虑泛函 $\displaystyle J\left[y\right] = \int_0^1 \left(y'\left(x\right)\right)^2 \dif x$，满足边界条件 $y\left(0\right) = 0,\; y\left(1\right) = 1$。利用欧拉–拉格朗日方程求极小值函数 $y\left(x\right)$，并证明该解是全局最优解。
 :::
 
 ::: solution {fold="closed"}
-欧拉–拉格朗日方程给出 $y'' = 0$，结合边界条件得 $y^*\left(x\right) = x$。对任意满足相同边界条件的 $y = x + \eta\left(x\right)$（$\eta\left(0\right) = \eta\left(1\right) = 0$），有 $J\left[y\right] = 1 + \int_0^1 \left(\eta'\left(x\right)\right)^2\dif x \geq 1 = J\left[y^*\right]$，故为唯一全局极小值解。
+欧拉–拉格朗日方程给出 $y'' = 0$，结合边界条件得 $y^*\left(x\right) = x$。对任意满足相同边界条件的 $y = x + \eta\left(x\right)$（$\eta\left(0\right) = \eta\left(1\right) = 0$），有 $\displaystyle J\left[y\right] = 1 + \int_0^1 \left(\eta'\left(x\right)\right)^2\dif x \geq 1 = J\left[y^*\right]$，故为唯一全局极小值解。
 :::
 
 ::: exercise {#ex-calc-139 title="随机微积分与几何布朗运动"}
@@ -1638,7 +1638,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-140 title="机器学习：最小二乘法与梯度优化"}
-给定训练数据 $\left(0, 1\right), \left(1, 2\right), \left(2, 2\right)$，构建线性回归模型 $\hat{y} = a x + b$，定义损失函数 $L\left(a, b\right) = \sum_{i=1}^3 \left(a x_i + b - y_i\right)^2$。要求：
+给定训练数据 $\left(0, 1\right), \left(1, 2\right), \left(2, 2\right)$，构建线性回归模型 $\hat{y} = a x + b$，定义损失函数 $\displaystyle L\left(a, b\right) = \sum_{i=1}^3 \left(a x_i + b - y_i\right)^2$。要求：
 
 1. 写出展开后的损失函数；
 2. 求梯度；

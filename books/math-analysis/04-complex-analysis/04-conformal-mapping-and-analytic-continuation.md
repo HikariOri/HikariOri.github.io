@@ -45,15 +45,15 @@ $$ {#eq-ca-mobius}
 
 莫比乌斯变换的导数为 $T'\left(z\right) = \frac{ad - bc}{\left(cz + d\right)^2} \neq 0$，它总可分解为平移（$z + \beta$）、旋转缩放（$\alpha z$）与反演（$1 / z$）三类初等映射的有限复合，并在映射复合下构成同构于射影一般线性群 $\mathrm{PGL}\left(2, \CC\right)$ 的群。其最核心的几何不变性包括：
 
-**(1)** 保圆性：将扩充复平面上的广义圆（圆周或直线，直线视为过 $\infty$ 的圆）映为广义圆。
+1. 保圆性：将扩充复平面上的广义圆（圆周或直线，直线视为过 $\infty$ 的圆）映为广义圆。
 
-**(2)** 保交比性与三点唯一确定性：对扩充复平面上任意两三元组互异点 $\left(z_1, z_2, z_3\right)$ 与 $\left(w_1, w_2, w_3\right)$，存在唯一的莫比乌斯变换将 $z_k \mapsto w_k$（$k = 1, 2, 3$），它由交比（Cross Ratio）不变方程直接给出：
+2. 保交比性与三点唯一确定性：对扩充复平面上任意两三元组互异点 $\left(z_1, z_2, z_3\right)$ 与 $\left(w_1, w_2, w_3\right)$，存在唯一的莫比乌斯变换将 $z_k \mapsto w_k$（$k = 1, 2, 3$），它由交比（Cross Ratio）不变方程直接给出：
 
 $$
 \frac{\left(w - w_1\right)\left(w_2 - w_3\right)}{\left(w - w_3\right)\left(w_2 - w_1\right)} = \frac{\left(z - z_1\right)\left(z_2 - z_3\right)}{\left(z - z_3\right)\left(z_2 - z_1\right)}.
 $$ {#eq-ca-cross-ratio}
 
-**(3)** 保对称性：关于广义圆对称的点对经莫比乌斯变换后仍关于像广义圆对称。
+3. 保对称性：关于广义圆对称的点对经莫比乌斯变换后仍关于像广义圆对称。
 
 莫比乌斯变换中最经典的实例是凯莱变换（Cayley Transform）
 
@@ -111,7 +111,7 @@ $$ {#eq-ca-poisson-uhp}
 设函数 $f_1$ 在区域 $D_1$ 内解析，区域 $D_2$ 与 $D_1$ 有非空交集 $D_1 \cap D_2 \neq \emptyset$。若存在 $D_2$ 上的解析函数 $f_2$ 使得在交集 $D_1 \cap D_2$ 的某个非空开子集上恒有 $f_2\left(z\right) = f_1\left(z\right)$，则称 $f_2$ 是 $f_1$ 到区域 $D_2$ 的直接解析延拓。
 :::
 
-例如，几何级数 $f_1\left(z\right) = \sum_{n=0}^{\infty} z^n$ 仅在单位圆盘 $\left\lvert z \right\rvert < 1$ 内收敛，而有理函数 $f_2\left(z\right) = \frac{1}{1 - z}$ 在整个割点平面 $\CC \setminus \left\{1\right\}$ 上解析且在单位圆盘内与 $f_1$ 重合，故 $1 / \left(1 - z\right)$ 是该幂级数到 $\CC \setminus \left\{1\right\}$ 的解析延拓。由@ref(tab-ca-rigidity-theorems) 中的恒等定理可知，在给定的连通延拓区域上，若解析延拓存在则必然唯一；然而若沿复平面上的不同路径绕过分支点持续解析延拓，则可能抵达不同的函数分支（单值性定理保证在单连通区域内沿任意路径延拓的结果与路径无关）。
+例如，几何级数 $\displaystyle f_1\left(z\right) = \sum_{n=0}^{\infty} z^n$ 仅在单位圆盘 $\left\lvert z \right\rvert < 1$ 内收敛，而有理函数 $f_2\left(z\right) = \frac{1}{1 - z}$ 在整个割点平面 $\CC \setminus \left\{1\right\}$ 上解析且在单位圆盘内与 $f_1$ 重合，故 $1 / \left(1 - z\right)$ 是该幂级数到 $\CC \setminus \left\{1\right\}$ 的解析延拓。由@ref(tab-ca-rigidity-theorems) 中的恒等定理可知，在给定的连通延拓区域上，若解析延拓存在则必然唯一；然而若沿复平面上的不同路径绕过分支点持续解析延拓，则可能抵达不同的函数分支（单值性定理保证在单连通区域内沿任意路径延拓的结果与路径无关）。
 
 为了彻底消除多值函数的不便，黎曼提出将复平面替换为多层粘合而成的几何曲面——黎曼曲面（Riemann Surface），即局部同胚于复平面开集的一维复流形[@ahlfors-complex]。以 $w = \sqrt{z}$ 为例，取两张沿负实轴（或正实轴）剪开的复平面（分别对应 $\operatorname{Arg} z \in \left(-\pi, \pi\right)$ 的正支与负支），将第一叶割线的上岸与第二叶割线的下岸交叉粘合，同时将第一叶的下岸与第二叶的上岸粘合，便得到一个连通的两叶曲面；在此黎曼曲面上，$w = \sqrt{z}$ 成为严格的单值解析函数。类似地，$\log z$ 的黎曼曲面是无穷多叶螺旋上升的螺旋面。黎曼曲面理论是现代复几何、代数几何、弦理论与解析数论的基础舞台。
 
@@ -161,7 +161,7 @@ $$
 \Res\left(\Gamma, -n\right) = \frac{\left(-1\right)^n}{n!}, \qquad n = 0, 1, 2, \dots.
 $$ {#eq-ca-gamma-residue}
 
-伽马函数与贝塔函数由恒等式 $B\left(x, y\right) = \frac{\Gamma\left(x\right)\Gamma\left(y\right)}{\Gamma\left(x + y\right)}$ 紧密相连；令 $x = z, y = 1 - z$（$0 < \operatorname{Re} z < 1$）并结合钥匙孔围道求得的积分 $\int_0^\infty \frac{u^{z-1}}{1 + u} \dif u = \frac{\pi}{\sin\left(\pi z\right)}$，再经解析延拓即得欧拉反射公式（Euler's Reflection Formula）：
+伽马函数与贝塔函数由恒等式 $B\left(x, y\right) = \frac{\Gamma\left(x\right)\Gamma\left(y\right)}{\Gamma\left(x + y\right)}$ 紧密相连；令 $x = z, y = 1 - z$（$0 < \operatorname{Re} z < 1$）并结合钥匙孔围道求得的积分 $\displaystyle \int_0^\infty \frac{u^{z-1}}{1 + u} \dif u = \frac{\pi}{\sin\left(\pi z\right)}$，再经解析延拓即得欧拉反射公式（Euler's Reflection Formula）：
 
 $$
 \Gamma\left(z\right)\Gamma\left(1 - z\right) = \frac{\pi}{\sin\left(\pi z\right)}, \qquad z \in \CC \setminus \ZZ,
@@ -175,7 +175,7 @@ $$
 \zeta\left(s\right) \coloneqq \sum_{n=1}^{\infty} \frac{1}{n^s} = \frac{1}{\Gamma\left(s\right)} \int_0^\infty \frac{x^{s - 1}}{\mathrm{e}^x - 1} \dif x, \qquad \operatorname{Re} s > 1.
 $$ {#eq-ca-zeta}
 
-借助交错的狄利克雷 $\eta$ 函数 $\eta\left(s\right) = \sum_{n=1}^{\infty} \left(-1\right)^{n - 1} n^{-s}$（在 $\operatorname{Re} s > 0$ 上收敛）及恒等式 $\zeta\left(s\right) = \frac{\eta\left(s\right)}{1 - 2^{1 - s}}$，可先将 $\zeta\left(s\right)$ 亚纯延拓至 $\operatorname{Re} s > 0$；进一步通过积分变换与函数方程，可将其亚纯延拓到整个复平面 $\CC$，且仅在 $s = 1$ 处有一个留数为 $1$ 的一阶极点[@stein-shakarchi-complex]。
+借助交错的狄利克雷 $\eta$ 函数 $\displaystyle \eta\left(s\right) = \sum_{n=1}^{\infty} \left(-1\right)^{n - 1} n^{-s}$（在 $\operatorname{Re} s > 0$ 上收敛）及恒等式 $\zeta\left(s\right) = \frac{\eta\left(s\right)}{1 - 2^{1 - s}}$，可先将 $\zeta\left(s\right)$ 亚纯延拓至 $\operatorname{Re} s > 0$；进一步通过积分变换与函数方程，可将其亚纯延拓到整个复平面 $\CC$，且仅在 $s = 1$ 处有一个留数为 $1$ 的一阶极点[@stein-shakarchi-complex]。
 
 ::: remark
 经典单复变函数理论之外，现代复分析还延伸出诸多重要分支：刻画全纯函数族紧性的正规族（Normal Families）与蒙特尔定理（Montel's Theorem）；按指定主部构造亚纯函数的米塔–列夫勒定理（Mittag–Leffler Theorem）与按指定零点用无穷乘积构造整函数的魏尔斯特拉斯因子分解定理（Weierstrass Factorization Theorem）；研究解析函数边界行为与算子理论的哈代空间（Hardy Spaces）与伯格曼空间（Bergman Spaces）；以及揭示高维全纯延拓现象（如哈托格斯定理）的多复变函数理论与复几何。至此，经典单复变函数的完整主线业已确立，为下一章系统展开积分变换理论奠定了坚实的复分析基础。

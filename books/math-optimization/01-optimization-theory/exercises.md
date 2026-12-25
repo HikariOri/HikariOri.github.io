@@ -24,7 +24,7 @@ $f'\left(x\right) = 2x - 6$，$f''\left(x\right) = 2 > 0$；唯一驻点与全�
 :::
 
 ::: solution {fold="closed"}
-驻点由 $f'\left(x\right) = 4x\left(x^2 - 2\right) = 0$ 解得 $x = 0$ 与 $x = \pm\sqrt{2}$。由 $f''\left(x\right) = 12x^2 - 8$ 知 $f''\left(0\right) = -8 < 0$，故 $x = 0$ 为局部极大点；$f''\left(\pm\sqrt{2}\right) = 16 > 0$ 且 $\lim_{\left\lvert x \right\rvert \to \infty} f\left(x\right) = +\infty$，故 $x^* = \pm\sqrt{2}$ 均为全局极小点，全局最优值 $f^* = -4$。
+驻点由 $f'\left(x\right) = 4x\left(x^2 - 2\right) = 0$ 解得 $x = 0$ 与 $x = \pm\sqrt{2}$。由 $f''\left(x\right) = 12x^2 - 8$ 知 $f''\left(0\right) = -8 < 0$，故 $x = 0$ 为局部极大点；$f''\left(\pm\sqrt{2}\right) = 16 > 0$ 且 $\displaystyle \lim_{\left\lvert x \right\rvert \to \infty} f\left(x\right) = +\infty$，故 $x^* = \pm\sqrt{2}$ 均为全局极小点，全局最优值 $f^* = -4$。
 :::
 
 ::: exercise {#ex-opt-3 title="多元函数优化"}
@@ -70,7 +70,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-对一切 $x \in \RR$ 有 $\mathrm{e}^x > 0$ 且 $\lim_{x \to -\infty} \mathrm{e}^x = 0$，故函数不存在最小值，但存在有限下确界 $\inf_{x \in \RR} \mathrm{e}^x = 0$；$\argmin_{x \in \RR} \mathrm{e}^x = \emptyset$。下确界仅保证函数值可无限逼近，但可行域非紧（无界或非闭）时逼近序列未必在可行域内有收敛子列。
+对一切 $x \in \RR$ 有 $\mathrm{e}^x > 0$ 且 $\displaystyle \lim_{x \to -\infty} \mathrm{e}^x = 0$，故函数不存在最小值，但存在有限下确界 $\inf_{x \in \RR} \mathrm{e}^x = 0$；$\argmin_{x \in \RR} \mathrm{e}^x = \emptyset$。下确界仅保证函数值可无限逼近，但可行域非紧（无界或非闭）时逼近序列未必在可行域内有收敛子列。
 :::
 
 ::: exercise {#ex-opt-7 title="优化问题的适定性状态"}
@@ -188,7 +188,7 @@ $\mathbf{Q}_1$ 特征值为 $3, 1$（正定），对应二次函数严格凸且 
 :::
 
 ::: exercise {#ex-opt-15 title="詹森不等式"}
-设 $f$ 为凸函数，权重满足 $\lambda_i \geq 0$ 且 $\sum_{i=1}^n \lambda_i = 1$。证明有限和形式的詹森不等式：
+设 $f$ 为凸函数，权重满足 $\lambda_i \geq 0$ 且 $\displaystyle \sum_{i=1}^n \lambda_i = 1$。证明有限和形式的詹森不等式：
 
 $$
 f\left(\sum_{i=1}^n \lambda_i \mathbf{x}_i\right) \leq \sum_{i=1}^n \lambda_i f\left(\mathbf{x}_i\right).
@@ -238,7 +238,7 @@ $\nabla f\left(x, y\right) = \left(6x, 16y\right)^{\mathsf{T}}$，$\nabla^2 f\le
 :::
 
 ::: exercise {#ex-opt-20 title="Log-Sum-Exp 函数与 Softmax"}
-考虑函数 $f\left(\mathbf{x}\right) = \log\left(\sum_{i=1}^n \mathrm{e}^{x_i}\right)$。求其梯度与海森矩阵，证明
+考虑函数 $\displaystyle f\left(\mathbf{x}\right) = \log\left(\sum_{i=1}^n \mathrm{e}^{x_i}\right)$。求其梯度与海森矩阵，证明
 
 $$
 \nabla^2 f\left(\mathbf{x}\right) = \diag\left(\mathbf{p}\right) - \mathbf{p}\mathbf{p}^{\mathsf{T}},
@@ -457,11 +457,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-opt-36 title="随机梯度的无偏性与方差缩减"}
-设经验风险函数为 $F\left(\mathbf{x}\right) = \frac{1}{N}\sum_{i=1}^N f_i\left(\mathbf{x}\right)$。若等概率随机抽取单个样本指标 $I \in \left\{1, \dots, N\right\}$，证明 $\mathbb{E}\left[\nabla f_I\left(\mathbf{x}\right)\right] = \nabla F\left(\mathbf{x}\right)$。进一步证明：若独立有放回地抽取 $B$ 个样本构成小批量梯度估计，其协方差矩阵恰为单样本梯度协方差矩阵的 $1 / B$。
+设经验风险函数为 $\displaystyle F\left(\mathbf{x}\right) = \frac{1}{N}\sum_{i=1}^N f_i\left(\mathbf{x}\right)$。若等概率随机抽取单个样本指标 $I \in \left\{1, \dots, N\right\}$，证明 $\mathbb{E}\left[\nabla f_I\left(\mathbf{x}\right)\right] = \nabla F\left(\mathbf{x}\right)$。进一步证明：若独立有放回地抽取 $B$ 个样本构成小批量梯度估计，其协方差矩阵恰为单样本梯度协方差矩阵的 $1 / B$。
 :::
 
 ::: solution {fold="closed"}
-由期望线性性，$\mathbb{E}\left[\nabla f_I\left(\mathbf{x}\right)\right] = \sum_{i=1}^N \frac{1}{N}\nabla f_i\left(\mathbf{x}\right) = \nabla F\left(\mathbf{x}\right)$。对独立同分布样本 $I_1, \dots, I_B$，利用独立随机向量和的协方差可加性与数乘平方律，得 $\operatorname{Cov}\!\left(\frac{1}{B}\sum_{b=1}^B \nabla f_{I_b}\right) = \frac{1}{B^2}\sum_{b=1}^B \operatorname{Cov}\left(\nabla f_{I_b}\right) = \frac{1}{B}\operatorname{Cov}\left(\nabla f_I\right)$。
+由期望线性性，$\displaystyle \mathbb{E}\left[\nabla f_I\left(\mathbf{x}\right)\right] = \sum_{i=1}^N \frac{1}{N}\nabla f_i\left(\mathbf{x}\right) = \nabla F\left(\mathbf{x}\right)$。对独立同分布样本 $I_1, \dots, I_B$，利用独立随机向量和的协方差可加性与数乘平方律，得 $\displaystyle \operatorname{Cov}\!\left(\frac{1}{B}\sum_{b=1}^B \nabla f_{I_b}\right) = \frac{1}{B^2}\sum_{b=1}^B \operatorname{Cov}\left(\nabla f_{I_b}\right) = \frac{1}{B}\operatorname{Cov}\left(\nabla f_I\right)$。
 :::
 
 ::: exercise {#ex-opt-37 title="动量法迭代与过冲分析"}
@@ -573,7 +573,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-在 $x_0 = 1$ 处，$\mathbf{r} = \left(-3, 0\right)^{\mathsf{T}},\; \mathbf{J} = \left(2, 1\right)^{\mathsf{T}}$，故 $\mathbf{J}^{\mathsf{T}}\mathbf{J} = 5,\; \mathbf{J}^{\mathsf{T}}\mathbf{r} = -6$。高斯–牛顿方向 $p_{\mathrm{GN}} = \frac{6}{5} = 1.2$，$x_1 = 2.2$；而精确海森 $H = \mathbf{J}^{\mathsf{T}}\mathbf{J} + \sum_i r_i r_i'' = 5 + \left(-3\right)\left(2\right) = -1 < 0$，精确牛顿方向 $p_{\mathrm{N}} = -6$（实为上升方向）。根源在于大残差引起二阶项主导并使精确海森变负，而高斯–牛顿近似 $\mathbf{J}^{\mathsf{T}}\mathbf{J}$ 始终半正定。
+在 $x_0 = 1$ 处，$\mathbf{r} = \left(-3, 0\right)^{\mathsf{T}},\; \mathbf{J} = \left(2, 1\right)^{\mathsf{T}}$，故 $\mathbf{J}^{\mathsf{T}}\mathbf{J} = 5,\; \mathbf{J}^{\mathsf{T}}\mathbf{r} = -6$。高斯–牛顿方向 $p_{\mathrm{GN}} = \frac{6}{5} = 1.2$，$x_1 = 2.2$；而精确海森 $\displaystyle H = \mathbf{J}^{\mathsf{T}}\mathbf{J} + \sum_i r_i r_i'' = 5 + \left(-3\right)\left(2\right) = -1 < 0$，精确牛顿方向 $p_{\mathrm{N}} = -6$（实为上升方向）。根源在于大残差引起二阶项主导并使精确海森变负，而高斯–牛顿近似 $\mathbf{J}^{\mathsf{T}}\mathbf{J}$ 始终半正定。
 :::
 
 ::: exercise {#ex-opt-48 title="Levenberg–Marquardt 阻尼调节"}
@@ -712,19 +712,19 @@ $$ {numbered=false}
 ### 约束优化、正则化与非光滑优化
 
 ::: exercise {#ex-opt-61 title="二次罚函数法"}
-考虑等式约束问题 $\min_x x^2\;\text{s.t.}\;x = 2$，构造二次罚函数 $F_\rho\left(x\right) = x^2 + \rho\left(x - 2\right)^2$。分别求 $\rho \in \left\{1, 10, 100\right\}$ 时的最优解 $x_\rho^*$，证明 $\lim_{\rho \to +\infty} x_\rho^* = 2$，并解释为何有限惩罚系数下通常不能严格满足等式约束。
+考虑等式约束问题 $\min_x x^2\;\text{s.t.}\;x = 2$，构造二次罚函数 $F_\rho\left(x\right) = x^2 + \rho\left(x - 2\right)^2$。分别求 $\rho \in \left\{1, 10, 100\right\}$ 时的最优解 $x_\rho^*$，证明 $\displaystyle \lim_{\rho \to +\infty} x_\rho^* = 2$，并解释为何有限惩罚系数下通常不能严格满足等式约束。
 :::
 
 ::: solution {fold="closed"}
-令 $F_\rho'\left(x\right) = 2x + 2\rho\left(x - 2\right) = 0$ 得 $x_\rho^* = \frac{2\rho}{1 + \rho}$。当 $\rho = 1, 10, 100$ 时依次为 $1,\; \frac{20}{11} \approx 1.818182,\; \frac{200}{101} \approx 1.980198$，显然 $\lim_{\rho \to +\infty} x_\rho^* = 2$。有限 $\rho$ 下原目标梯度非零，必须依靠非零残差 $x_\rho^* - 2 \neq 0$ 产生惩罚梯度与之平衡，故无法严格满足等式约束。
+令 $F_\rho'\left(x\right) = 2x + 2\rho\left(x - 2\right) = 0$ 得 $x_\rho^* = \frac{2\rho}{1 + \rho}$。当 $\rho = 1, 10, 100$ 时依次为 $1,\; \frac{20}{11} \approx 1.818182,\; \frac{200}{101} \approx 1.980198$，显然 $\displaystyle \lim_{\rho \to +\infty} x_\rho^* = 2$。有限 $\rho$ 下原目标梯度非零，必须依靠非零残差 $x_\rho^* - 2 \neq 0$ 产生惩罚梯度与之平衡，故无法严格满足等式约束。
 :::
 
 ::: exercise {#ex-opt-62 title="对数障碍函数法"}
-考虑问题 $\min_{x \geq 1} x^2$，构造对数障碍函数 $F_\mu\left(x\right) = x^2 - \mu \log\left(x - 1\right)$（$x > 1$）。求其闭式最优解 $x_\mu^*$，计算 $\mu \in \left\{1, 0.1, 0.01\right\}$ 时的数值结果，并证明 $\lim_{\mu \to 0^+} x_\mu^* = 1$。
+考虑问题 $\min_{x \geq 1} x^2$，构造对数障碍函数 $F_\mu\left(x\right) = x^2 - \mu \log\left(x - 1\right)$（$x > 1$）。求其闭式最优解 $x_\mu^*$，计算 $\mu \in \left\{1, 0.1, 0.01\right\}$ 时的数值结果，并证明 $\displaystyle \lim_{\mu \to 0^+} x_\mu^* = 1$。
 :::
 
 ::: solution {fold="closed"}
-令 $F_\mu'\left(x\right) = 2x - \frac{\mu}{x - 1} = 0$ 并取 $x > 1$ 一支得 $x_\mu^* = \frac{1 + \sqrt{1 + 2\mu}}{2}$。当 $\mu = 1, 0.1, 0.01$ 时依次约 $1.366025,\; 1.047723,\; 1.004975$，显然 $\lim_{\mu \to 0^+} x_\mu^* = 1$。
+令 $F_\mu'\left(x\right) = 2x - \frac{\mu}{x - 1} = 0$ 并取 $x > 1$ 一支得 $x_\mu^* = \frac{1 + \sqrt{1 + 2\mu}}{2}$。当 $\mu = 1, 0.1, 0.01$ 时依次约 $1.366025,\; 1.047723,\; 1.004975$，显然 $\displaystyle \lim_{\mu \to 0^+} x_\mu^* = 1$。
 :::
 
 ::: exercise {#ex-opt-63 title="增广拉格朗日法迭代"}
@@ -826,7 +826,7 @@ $$ {numbered=false}
 1. 从原点出发使用坐标下降法（Coordinate Descent）交替精确优化 $x$ 与 $y$，计算两轮更新；
 2. 使用共轭梯度法（Conjugate Gradient）求解其一阶最优性正定线性方程组；
 3. 追加单位圆盘约束 $x^2 + y^2 \leq 1$，写出 Frank–Wolfe 法的线性化子问题及其闭式解；
-4. 在概率单纯形约束 $\Delta_n = \left\{\mathbf{x} \geq \mathbf{0} \mid \mathbf{1}^{\mathsf{T}}\mathbf{x} = 1\right\}$ 下，推导基于负熵镜像映射 $\psi\left(\mathbf{x}\right) = \sum_i x_i \log x_i$ 的镜像下降（Mirror Descent）乘法权重更新公式；
+4. 在概率单纯形约束 $\Delta_n = \left\{\mathbf{x} \geq \mathbf{0} \mid \mathbf{1}^{\mathsf{T}}\mathbf{x} = 1\right\}$ 下，推导基于负熵镜像映射 $\displaystyle \psi\left(\mathbf{x}\right) = \sum_i x_i \log x_i$ 的镜像下降（Mirror Descent）乘法权重更新公式；
 5. 写出一般光滑非线性约束问题的一次 SQP 二次规划子问题，并说明活跃集法与内点法在处理约束边界上的本质差异。
 :::
 
@@ -927,7 +927,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-设 $x_{ij} \in \left\{0, 1\right\}$ 且每行每列和均为 $1$，最小化 $\sum_{i,j} C_{ij} x_{ij}$。枚举 $3! = 6$ 种排列或用匈牙利算法行减列减均得唯一最优指派：员工 $1 \to$ 任务 $2$（成本 $2$）、员工 $2 \to$ 任务 $1$（成本 $6$）、员工 $3 \to$ 任务 $3$（成本 $1$），最小总成本为 $9$。
+设 $x_{ij} \in \left\{0, 1\right\}$ 且每行每列和均为 $1$，最小化 $\displaystyle \sum_{i,j} C_{ij} x_{ij}$。枚举 $3! = 6$ 种排列或用匈牙利算法行减列减均得唯一最优指派：员工 $1 \to$ 任务 $2$（成本 $2$）、员工 $2 \to$ 任务 $1$（成本 $6$）、员工 $3 \to$ 任务 $3$（成本 $1$），最小总成本为 $9$。
 :::
 
 ::: exercise {#ex-opt-79 title="旅行商问题（TSP）"}
@@ -1156,13 +1156,13 @@ $$ {numbered=false}
 ::: exercise {#ex-opt-100 title="全局优化基准测试函数综合比较"}
 考察四类经典无约束测试函数（$\mathbf{x} \in \RR^n$）：
 
-**(1)** Sphere 函数：$f\left(\mathbf{x}\right) = \sum_{i=1}^n x_i^2$；
+1. Sphere 函数：$\displaystyle f\left(\mathbf{x}\right) = \sum_{i=1}^n x_i^2$；
 
-**(2)** Rosenbrock 函数：$f\left(\mathbf{x}\right) = \sum_{i=1}^{n-1} \left[100\left(x_{i+1} - x_i^2\right)^2 + \left(1 - x_i\right)^2\right]$；
+2. Rosenbrock 函数：$\displaystyle f\left(\mathbf{x}\right) = \sum_{i=1}^{n-1} \left[100\left(x_{i+1} - x_i^2\right)^2 + \left(1 - x_i\right)^2\right]$；
 
-**(3)** Rastrigin 函数：$f\left(\mathbf{x}\right) = 10n + \sum_{i=1}^n \left[x_i^2 - 10\cos\left(2\pi x_i\right)\right]$；
+3. Rastrigin 函数：$\displaystyle f\left(\mathbf{x}\right) = 10n + \sum_{i=1}^n \left[x_i^2 - 10\cos\left(2\pi x_i\right)\right]$；
 
-**(4)** Ackley 函数：
+4. Ackley 函数：
 
 $$
 f\left(\mathbf{x}\right) = -20\exp\left(-0.2\sqrt{\frac{1}{n}\sum_{i=1}^n x_i^2}\right)
@@ -1251,7 +1251,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-记 $e_k = x_k - x^*$，利用 $f'\left(x^*\right) = 0$ 将分子 $f'\left(x_k\right) - f''\left(x_k\right)e_k$ 写成积分余项 $\int_0^1 \left[f''\left(x^* + t e_k\right) - f''\left(x_k\right)\right]e_k \dif t$，结合 $f''$ 的局部利普希茨常数 $M$ 与充分小邻域内 $\left\lvert f''\left(x_k\right) \right\rvert \geq \frac{1}{2}f''\left(x^*\right)$，即得 $\left\lvert e_{k+1} \right\rvert \leq \frac{M}{f''\left(x^*\right)} e_k^2$。线性收敛每步增加固定位数有效数字，而二次收敛进入局部收敛域后每步有效数字位数翻倍。
+记 $e_k = x_k - x^*$，利用 $f'\left(x^*\right) = 0$ 将分子 $f'\left(x_k\right) - f''\left(x_k\right)e_k$ 写成积分余项 $\displaystyle \int_0^1 \left[f''\left(x^* + t e_k\right) - f''\left(x_k\right)\right]e_k \dif t$，结合 $f''$ 的局部利普希茨常数 $M$ 与充分小邻域内 $\left\lvert f''\left(x_k\right) \right\rvert \geq \frac{1}{2}f''\left(x^*\right)$，即得 $\left\lvert e_{k+1} \right\rvert \leq \frac{M}{f''\left(x^*\right)} e_k^2$。线性收敛每步增加固定位数有效数字，而二次收敛进入局部收敛域后每步有效数字位数翻倍。
 :::
 
 ::: exercise {#ex-opt-107 title="条件数与预条件加速"}
@@ -1263,11 +1263,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-opt-108 title="欧拉–拉格朗日方程求解变分问题"}
-在所有满足固定边界条件 $y\left(0\right) = 0,\; y\left(1\right) = 1$ 的光滑函数中，求使能量泛函 $J\left[y\right] = \int_0^1 \left(y'\left(x\right)\right)^2 \dif x$ 最小的函数。先由变分法导出欧拉–拉格朗日方程求驻点函数，再利用直接变分分解证明所得函数确为全局极小解。
+在所有满足固定边界条件 $y\left(0\right) = 0,\; y\left(1\right) = 1$ 的光滑函数中，求使能量泛函 $\displaystyle J\left[y\right] = \int_0^1 \left(y'\left(x\right)\right)^2 \dif x$ 最小的函数。先由变分法导出欧拉–拉格朗日方程求驻点函数，再利用直接变分分解证明所得函数确为全局极小解。
 :::
 
 ::: solution {fold="closed"}
-因 $F\left(x, y, y'\right) = \left(y'\right)^2$ 不显含 $y$，欧拉–拉格朗日方程化为 $\frac{\mathrm{d} }{\mathrm{d} x}\left(2y'\right) = 0 \implies y'' = 0$，结合边界条件得 $y^*\left(x\right) = x$，泛函值 $J\left[y^*\right] = 1$。对任意满足同边界条件的光滑扰动 $y = x + \eta$（$\eta\left(0\right) = \eta\left(1\right) = 0$），展开 $J\left[x + \eta\right] = 1 + 2\int_0^1 \eta'\dif x + \int_0^1 \left(\eta'\right)^2\dif x = 1 + \int_0^1 \left(\eta'\right)^2\dif x \geq 1$，严格证明全局最优。
+因 $F\left(x, y, y'\right) = \left(y'\right)^2$ 不显含 $y$，欧拉–拉格朗日方程化为 $\frac{\mathrm{d} }{\mathrm{d} x}\left(2y'\right) = 0 \implies y'' = 0$，结合边界条件得 $y^*\left(x\right) = x$，泛函值 $J\left[y^*\right] = 1$。对任意满足同边界条件的光滑扰动 $y = x + \eta$（$\eta\left(0\right) = \eta\left(1\right) = 0$），展开 $\displaystyle J\left[x + \eta\right] = 1 + 2\int_0^1 \eta'\dif x + \int_0^1 \left(\eta'\right)^2\dif x = 1 + \int_0^1 \left(\eta'\right)^2\dif x \geq 1$，严格证明全局最优。
 :::
 
 ::: exercise {#ex-opt-109 title="平面两点间最短光滑曲线"}
@@ -1343,7 +1343,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-以决策矩阵 $\mathbf{X} \in \RR_{\geq 0}^{2 \times 3}$ 表示运量，约束为行和 $\leq \mathbf{s}$、列和 $= \mathbf{d}$，最小化 $\sum_{i,j} C_{ij} X_{ij}$。两个求解器均应得到最小运输总成本 $1000$（例如工厂 1 运往仓库 $1, 2, 3$ 分别为 $60, 0, 30$，工厂 2 运往仓库 $1, 2, 3$ 分别为 $0, 80, 40$）。
+以决策矩阵 $\mathbf{X} \in \RR_{\geq 0}^{2 \times 3}$ 表示运量，约束为行和 $\leq \mathbf{s}$、列和 $= \mathbf{d}$，最小化 $\displaystyle \sum_{i,j} C_{ij} X_{ij}$。两个求解器均应得到最小运输总成本 $1000$（例如工厂 1 运往仓库 $1, 2, 3$ 分别为 $60, 0, 30$，工厂 2 运往仓库 $1, 2, 3$ 分别为 $0, 80, 40$）。
 :::
 
 ::: exercise {#ex-opt-115 title="压缩感知稀疏信号重建（ISTA 与 FISTA）"}
@@ -1365,11 +1365,11 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-梯度 $\nabla_{\mathbf{w}} L = \frac{1}{N}\sum_i \left(p_i - y_i\right)\mathbf{x}_i + \lambda \mathbf{w}$、$\frac{\partial L}{\partial b} = \frac{1}{N}\sum_i \left(p_i - y_i\right)$；海森矩阵关于 $\left(\mathbf{w}, b\right)$ 含权对角阵 $\mathbf{W} = \diag\left(p_i\left(1 - p_i\right)\right) \succeq \mathbf{0}$，故恒半正定，目标为凸函数。当 $\lambda = 0$ 且数据严格线性可分时参数范数趋向 $+\infty$ 致无有限最优解；加入 $\lambda > 0$ 使目标关于 $\mathbf{w}$ 强凸，保证有限唯一最优解。数值实现可用 $\log\left(1 + \mathrm{e}^z\right) = \max\left(z, 0\right) + \log\left(1 + \mathrm{e}^{-\left\lvert z \right\rvert}\right)$ 避免溢出。
+梯度 $\displaystyle \nabla_{\mathbf{w}} L = \frac{1}{N}\sum_i \left(p_i - y_i\right)\mathbf{x}_i + \lambda \mathbf{w}$、$\displaystyle \frac{\partial L}{\partial b} = \frac{1}{N}\sum_i \left(p_i - y_i\right)$；海森矩阵关于 $\left(\mathbf{w}, b\right)$ 含权对角阵 $\mathbf{W} = \diag\left(p_i\left(1 - p_i\right)\right) \succeq \mathbf{0}$，故恒半正定，目标为凸函数。当 $\lambda = 0$ 且数据严格线性可分时参数范数趋向 $+\infty$ 致无有限最优解；加入 $\lambda > 0$ 使目标关于 $\mathbf{w}$ 强凸，保证有限唯一最优解。数值实现可用 $\log\left(1 + \mathrm{e}^z\right) = \max\left(z, 0\right) + \log\left(1 + \mathrm{e}^{-\left\lvert z \right\rvert}\right)$ 避免溢出。
 :::
 
 ::: exercise {#ex-opt-117 title="图形学二维配准与非线性最小二乘"}
-考虑二维仿射变换 $\mathbf{q}_i = \mathbf{A}\mathbf{p}_i + \mathbf{t}$，已知三组对应点对：$\left(0, 0\right) \mapsto \left(1, 2\right)$、$\left(1, 0\right) \mapsto \left(3, 2\right)$、$\left(0, 1\right) \mapsto \left(2, 5\right)$。建立线性最小二乘问题 $\min_{\mathbf{A}, \mathbf{t}} \sum_i \left\lVert \mathbf{A}\mathbf{p}_i + \mathbf{t} - \mathbf{q}_i \right\rVert_2^2$ 求解 $\mathbf{A}$ 与 $\mathbf{t}$。进一步将变换限制为二维刚体旋转与平移 $\mathbf{q}_i = \mathbf{R}\left(\theta\right)\mathbf{p}_i + \mathbf{t}$，建立关于 $\left(\theta, t_x, t_y\right)$ 的非线性最小二乘模型，推导雅可比矩阵并使用 Gauss–Newton 与 LM 求解。
+考虑二维仿射变换 $\mathbf{q}_i = \mathbf{A}\mathbf{p}_i + \mathbf{t}$，已知三组对应点对：$\left(0, 0\right) \mapsto \left(1, 2\right)$、$\left(1, 0\right) \mapsto \left(3, 2\right)$、$\left(0, 1\right) \mapsto \left(2, 5\right)$。建立线性最小二乘问题 $\displaystyle \min_{\mathbf{A}, \mathbf{t}} \sum_i \left\lVert \mathbf{A}\mathbf{p}_i + \mathbf{t} - \mathbf{q}_i \right\rVert_2^2$ 求解 $\mathbf{A}$ 与 $\mathbf{t}$。进一步将变换限制为二维刚体旋转与平移 $\mathbf{q}_i = \mathbf{R}\left(\theta\right)\mathbf{p}_i + \mathbf{t}$，建立关于 $\left(\theta, t_x, t_y\right)$ 的非线性最小二乘模型，推导雅可比矩阵并使用 Gauss–Newton 与 LM 求解。
 :::
 
 ::: solution {fold="closed"}
@@ -1405,7 +1405,7 @@ $$
     \mathbf{B} = \begin{bmatrix} 0.005 \\ 0.1 \end{bmatrix},
 $$ {numbered=false}
 
-  状态 $\mathbf{x}_t$ 表示位置与速度，控制量 $u_t \in \left[-2, 2\right]$ 表示加速度，初始状态 $\mathbf{x}_0 = \left(5, 0\right)^{\mathsf{T}}$。设预测时域 $N = 20$，阶段与终端权重矩阵 $\mathbf{Q} = \mathbf{Q}_f = \diag\left(10, 1\right),\; R = 0.1$，每步最小化 $\sum_{t=0}^{N-1} \left(\mathbf{x}_t^{\mathsf{T}}\mathbf{Q}\mathbf{x}_t + R u_t^2\right) + \mathbf{x}_N^{\mathsf{T}}\mathbf{Q}_f\mathbf{x}_N$。使用 CVXPY 或凸 QP 求解器实现滚动时域闭环 MPC（每次仅执行首步控制量并更新状态），绘制位置、速度与控制曲线，并与单次开环轨迹优化对比。
+  状态 $\mathbf{x}_t$ 表示位置与速度，控制量 $u_t \in \left[-2, 2\right]$ 表示加速度，初始状态 $\mathbf{x}_0 = \left(5, 0\right)^{\mathsf{T}}$。设预测时域 $N = 20$，阶段与终端权重矩阵 $\mathbf{Q} = \mathbf{Q}_f = \diag\left(10, 1\right),\; R = 0.1$，每步最小化 $\displaystyle \sum_{t=0}^{N-1} \left(\mathbf{x}_t^{\mathsf{T}}\mathbf{Q}\mathbf{x}_t + R u_t^2\right) + \mathbf{x}_N^{\mathsf{T}}\mathbf{Q}_f\mathbf{x}_N$。使用 CVXPY 或凸 QP 求解器实现滚动时域闭环 MPC（每次仅执行首步控制量并更新状态），绘制位置、速度与控制曲线，并与单次开环轨迹优化对比。
 :::
 
 ::: solution {fold="closed"}

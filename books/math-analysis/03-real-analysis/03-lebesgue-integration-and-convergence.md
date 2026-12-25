@@ -31,48 +31,48 @@ title: "勒贝格积分与三大收敛定理"
 ::: definition {#def-mt-lebesgue-integral title="勒贝格积分"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间。
 
-**(1)** 非负简单函数：若非负简单函数 $\phi = \sum_{i=1}^{n} a_i \mathbf{1}_{A_i}$（$a_i \geq 0$，$A_i \in \mathcal{F}$ 两两不交），定义其勒贝格积分为
+1. 非负简单函数：若非负简单函数 $\displaystyle \phi = \sum_{i=1}^{n} a_i \mathbf{1}_{A_i}$（$a_i \geq 0$，$A_i \in \mathcal{F}$ 两两不交），定义其勒贝格积分为
 
 $$
 \int_X \phi \dif\mu \coloneqq \sum_{i=1}^{n} a_i \mu\left(A_i\right) \in \left[0, +\infty\right].
 $$ {#eq-mt-simple-integral}
 
-    特别地，对任意可测集 $A \in \mathcal{F}$ 有 $\int_X \mathbf{1}_{A} \dif\mu = \mu\left(A\right)$。可以验证，@ref(eq-mt-simple-integral)的值不依赖于简单函数的具体表示方式。
+特别地，对任意可测集 $A \in \mathcal{F}$ 有 $\displaystyle \int_X \mathbf{1}_{A} \dif\mu = \mu\left(A\right)$。可以验证，@ref(eq-mt-simple-integral)的值不依赖于简单函数的具体表示方式。
 
-**(2)** 非负可测函数：对任意非负可测函数 $f \colon X \to \left[0, +\infty\right]$，定义其勒贝格积分为全部下方逼近非负简单函数积分的上确界：
+2. 非负可测函数：对任意非负可测函数 $f \colon X \to \left[0, +\infty\right]$，定义其勒贝格积分为全部下方逼近非负简单函数积分的上确界：
 
 $$
 \int_X f \dif\mu \coloneqq \sup\left\{\int_X \phi \dif\mu \mid 0 \leq \phi \leq f,\ \phi\text{ 为非负简单函数}\right\} \in \left[0, +\infty\right].
 $$ {#eq-mt-nonneg-integral}
 
-**(3)** 一般广义实值可测函数：记 $f$ 的正部与负部为 $f^+ \coloneqq \max\left(f, 0\right) \geq 0$ 与 $f^- \coloneqq \max\left(-f, 0\right) \geq 0$，则 $f = f^+ - f^-$ 且 $\left\lvert f \right\rvert = f^+ + f^-$。只要 $\int_X f^+ \dif\mu$ 与 $\int_X f^- \dif\mu$ 不同时为 $+\infty$，即称 $f$ 的勒贝格积分存在，定义为
+3. 一般广义实值可测函数：记 $f$ 的正部与负部为 $f^+ \coloneqq \max\left(f, 0\right) \geq 0$ 与 $f^- \coloneqq \max\left(-f, 0\right) \geq 0$，则 $f = f^+ - f^-$ 且 $\left\lvert f \right\rvert = f^+ + f^-$。只要 $\displaystyle \int_X f^+ \dif\mu$ 与 $\displaystyle \int_X f^- \dif\mu$ 不同时为 $+\infty$，即称 $f$ 的勒贝格积分存在，定义为
 
 $$
 \int_X f \dif\mu \coloneqq \int_X f^+ \dif\mu - \int_X f^- \dif\mu.
 $$ {#eq-mt-general-integral}
 
-    若 $\int_X \left\lvert f \right\rvert \dif\mu = \int_X f^+ \dif\mu + \int_X f^- \dif\mu < \infty$，则称 $f$ 是勒贝格可积（Lebesgue Integrable）的，记作 $f \in L^1\left(X, \mathcal{F}, \mu\right)$ 或 $f \in L^1\left(\mu\right)$。
+若 $\displaystyle \int_X \left\lvert f \right\rvert \dif\mu = \int_X f^+ \dif\mu + \int_X f^- \dif\mu < \infty$，则称 $f$ 是勒贝格可积（Lebesgue Integrable）的，记作 $f \in L^1\left(X, \mathcal{F}, \mu\right)$ 或 $f \in L^1\left(\mu\right)$。
 
-**(4)** 复值可测函数与可测子集积分：若 $f = u + \mathrm{i}v$（$u, v$ 为实值可测函数）满足 $\int_X \left\lvert f \right\rvert \dif\mu < \infty$，则定义 $\int_X f \dif\mu \coloneqq \int_X u \dif\mu + \mathrm{i}\int_X v \dif\mu$。对任意可测子集 $A \in \mathcal{F}$，定义 $f$ 在 $A$ 上的积分为 $\int_A f \dif\mu \coloneqq \int_X f \mathbf{1}_{A} \dif\mu$。
+4. 复值可测函数与可测子集积分：若 $f = u + \mathrm{i}v$（$u, v$ 为实值可测函数）满足 $\displaystyle \int_X \left\lvert f \right\rvert \dif\mu < \infty$，则定义 $\displaystyle \int_X f \dif\mu \coloneqq \int_X u \dif\mu + \mathrm{i}\int_X v \dif\mu$。对任意可测子集 $A \in \mathcal{F}$，定义 $f$ 在 $A$ 上的积分为 $\displaystyle \int_A f \dif\mu \coloneqq \int_X f \mathbf{1}_{A} \dif\mu$。
 :::
 
-需要特别警惕的是：若 $\int_X f^+ \dif\mu = \int_X f^- \dif\mu = +\infty$，则勒贝格积分不存在（未定义）。这解释了勒贝格积分与微积分中条件收敛反常积分或柯西主值的本质分野：例如 $f\left(x\right) = \sin x / x$ 在 $\left(1, +\infty\right)$ 上反常黎曼积分条件收敛，但由于 $\int_1^\infty \left\lvert \sin x \right\rvert / x \dif x = +\infty$，其正部与负部积分皆发散，因而不具备勒贝格积分；类似地，$1 / x$ 在 $\left(-1, 1\right) \setminus \left\{0\right\}$ 上对称柯西主值为 $0$，但勒贝格积分同样未定义。
+需要特别警惕的是：若 $\displaystyle \int_X f^+ \dif\mu = \int_X f^- \dif\mu = +\infty$，则勒贝格积分不存在（未定义）。这解释了勒贝格积分与微积分中条件收敛反常积分或柯西主值的本质分野：例如 $f\left(x\right) = \sin x / x$ 在 $\left(1, +\infty\right)$ 上反常黎曼积分条件收敛，但由于 $\displaystyle \int_1^\infty \left\lvert \sin x \right\rvert / x \dif x = +\infty$，其正部与负部积分皆发散，因而不具备勒贝格积分；类似地，$1 / x$ 在 $\left(-1, 1\right) \setminus \left\{0\right\}$ 上对称柯西主值为 $0$，但勒贝格积分同样未定义。
 
 ### 勒贝格积分的基本性质与分层积分公式
 
 ::: proposition {#prop-mt-integral-basic title="勒贝格积分的基本性质"}
 设 $f, g \in L^1\left(\mu\right)$，$a, b \in \RR$（或 $\CC$），则：
 
-1. 线性性：$af + bg \in L^1\left(\mu\right)$ 且 $\int_X \left(af + bg\right) \dif\mu = a \int_X f \dif\mu + b \int_X g \dif\mu$；
-2. 单调性：若 $f \leq g$ $\mu$-a.e.，则 $\int_X f \dif\mu \leq \int_X g \dif\mu$；
-3. 积分三角不等式：$\left\lvert \int_X f \dif\mu \right\rvert \leq \int_X \left\lvert f \right\rvert \dif\mu$；
-4. 几乎处处不变性：若 $f = g$ $\mu$-a.e.，则 $\int_X f \dif\mu = \int_X g \dif\mu$；
-5. 非负函数零积分判据：设 $h \geq 0$ 可测，则 $\int_X h \dif\mu = 0 \iff h = 0$ $\mu$-a.e.；
-6. 集合可数可加性：若 $h \geq 0$ 可测且 $\left\{A_n\right\}$ 两两不交，则 $\int_{\bigsqcup_n A_n} h \dif\mu = \sum_{n=1}^{\infty} \int_{A_n} h \dif\mu$。
+1. 线性性：$af + bg \in L^1\left(\mu\right)$ 且 $\displaystyle \int_X \left(af + bg\right) \dif\mu = a \int_X f \dif\mu + b \int_X g \dif\mu$；
+2. 单调性：若 $f \leq g$ $\mu$-a.e.，则 $\displaystyle \int_X f \dif\mu \leq \int_X g \dif\mu$；
+3. 积分三角不等式：$\displaystyle \left\lvert \int_X f \dif\mu \right\rvert \leq \int_X \left\lvert f \right\rvert \dif\mu$；
+4. 几乎处处不变性：若 $f = g$ $\mu$-a.e.，则 $\displaystyle \int_X f \dif\mu = \int_X g \dif\mu$；
+5. 非负函数零积分判据：设 $h \geq 0$ 可测，则 $\displaystyle \int_X h \dif\mu = 0 \iff h = 0$ $\mu$-a.e.；
+6. 集合可数可加性：若 $h \geq 0$ 可测且 $\left\{A_n\right\}$ 两两不交，则 $\displaystyle \int_{\bigsqcup_n A_n} h \dif\mu = \sum_{n=1}^{\infty} \int_{A_n} h \dif\mu$。
 :::
 
 ::: proof
-此处仅证关键的 (5)。若 $h = 0$ $\mu$-a.e.，则任一非负简单函数 $0 \leq \phi \leq h$ 均满足 $\phi = 0$ $\mu$-a.e.，从而 $\int_X \phi \dif\mu = 0$，取上确界得 $\int_X h \dif\mu = 0$。反之，若 $\int_X h \dif\mu = 0$，将 $\left\{h > 0\right\}$ 写作递增并 $\bigcup_{n=1}^{\infty} E_n$，其中 $E_n \coloneqq \left\{h \geq 1 / n\right\}$。因 $\frac{1}{n} \mathbf{1}_{E_n} \leq h$，有 $\frac{1}{n}\mu\left(E_n\right) \leq \int_X h \dif\mu = 0$，故 $\mu\left(E_n\right) = 0$。由可数次可加性得 $\mu\left(\left\{h > 0\right\}\right) \leq \sum_{n=1}^{\infty} \mu\left(E_n\right) = 0$，即 $h = 0$ $\mu$-a.e.。
+此处仅证关键的 (5)。若 $h = 0$ $\mu$-a.e.，则任一非负简单函数 $0 \leq \phi \leq h$ 均满足 $\phi = 0$ $\mu$-a.e.，从而 $\displaystyle \int_X \phi \dif\mu = 0$，取上确界得 $\displaystyle \int_X h \dif\mu = 0$。反之，若 $\displaystyle \int_X h \dif\mu = 0$，将 $\left\{h > 0\right\}$ 写作递增并 $\displaystyle \bigcup_{n=1}^{\infty} E_n$，其中 $E_n \coloneqq \left\{h \geq 1 / n\right\}$。因 $\frac{1}{n} \mathbf{1}_{E_n} \leq h$，有 $\displaystyle \frac{1}{n}\mu\left(E_n\right) \leq \int_X h \dif\mu = 0$，故 $\mu\left(E_n\right) = 0$。由可数次可加性得 $\displaystyle \mu\left(\left\{h > 0\right\}\right) \leq \sum_{n=1}^{\infty} \mu\left(E_n\right) = 0$，即 $h = 0$ $\mu$-a.e.。
 :::
 
 ::: example {#exa-mt-dirichlet title="狄利克雷函数的勒贝格积分"}
@@ -92,7 +92,7 @@ $$
 \int_X f^p \dif\mu = p \int_0^\infty t^{p-1} \mu\bigl(\left\{x \in X \mid f\left(x\right) > t\right\}\bigr) \dif t.
 $$ {#eq-mt-layer-cake}
 
-  特别地，取 $p = 1$ 得 $\int_X f \dif\mu = \int_0^\infty \mu\left(\left\{f > t\right\}\right) \dif t$；在概率空间中，非负随机变量 $X \geq 0$ 的数学期望可通过尾概率积分表示为 $\EE\left[X\right] = \int_0^\infty \PP\left(X > t\right) \dif t$。
+  特别地，取 $p = 1$ 得 $\displaystyle \int_X f \dif\mu = \int_0^\infty \mu\left(\left\{f > t\right\}\right) \dif t$；在概率空间中，非负随机变量 $X \geq 0$ 的数学期望可通过尾概率积分表示为 $\displaystyle \EE\left[X\right] = \int_0^\infty \PP\left(X > t\right) \dif t$。
 :::
 
 @ref(fig-mt-riemann-lebesgue)通过定义域纵切与值域横切的几何对比，直观呈现了黎曼积分与勒贝格积分在构造思想上的根本差异。
@@ -128,7 +128,7 @@ $$ {#eq-mt-mct}
 :::
 
 ::: proof
-由 $f_n \leq f_{n+1} \leq f$ 及积分单调性知数列 $\int_X f_n \dif\mu$ 单调递增且有上界 $\int_X f \dif\mu$，故极限 $L \coloneqq \lim_{n \to \infty} \int_X f_n \dif\mu \leq \int_X f \dif\mu$ 存在。为证反向不等式，任取满足 $0 \leq \phi \leq f$ 的非负简单函数 $\phi = \sum_{i=1}^{m} a_i \mathbf{1}_{A_i}$ 以及常数 $c \in \left(0, 1\right)$。定义递增可测集列
+由 $f_n \leq f_{n+1} \leq f$ 及积分单调性知数列 $\displaystyle \int_X f_n \dif\mu$ 单调递增且有上界 $\displaystyle \int_X f \dif\mu$，故极限 $\displaystyle L \coloneqq \lim_{n \to \infty} \int_X f_n \dif\mu \leq \int_X f \dif\mu$ 存在。为证反向不等式，任取满足 $0 \leq \phi \leq f$ 的非负简单函数 $\displaystyle \phi = \sum_{i=1}^{m} a_i \mathbf{1}_{A_i}$ 以及常数 $c \in \left(0, 1\right)$。定义递增可测集列
 
 $$
 E_n \coloneqq \left\{x \in X \mid f_n\left(x\right) \geq c\phi\left(x\right)\right\}, \qquad n = 1, 2, \dots
@@ -146,10 +146,10 @@ $$
 L = \lim_{n \to \infty} \int_X f_n \dif\mu \geq c \sum_{i=1}^{m} a_i \mu\left(A_i\right) = c \int_X \phi \dif\mu.
 $$ {numbered=false}
 
-  先令 $c \uparrow 1$ 得 $L \geq \int_X \phi \dif\mu$，再对一切满足 $0 \leq \phi \leq f$ 的简单函数 $\phi$ 取上确界即得 $L \geq \int_X f \dif\mu$。合并双向不等式证毕。
+  先令 $c \uparrow 1$ 得 $\displaystyle L \geq \int_X \phi \dif\mu$，再对一切满足 $0 \leq \phi \leq f$ 的简单函数 $\phi$ 取上确界即得 $\displaystyle L \geq \int_X f \dif\mu$。合并双向不等式证毕。
 :::
 
-MCT 无需假设存在可积控制函数，仅凭非负性与单调递增即可保证极限与积分交换，且立刻推出：若 $\phi_n \uparrow f$ 为逼近非负可测函数 $f$ 的简单函数列，则 $\int_X f \dif\mu = \lim_{n \to \infty} \int_X \phi_n \dif\mu$，从而容易验证非负可测函数积分的线性性。
+MCT 无需假设存在可积控制函数，仅凭非负性与单调递增即可保证极限与积分交换，且立刻推出：若 $\phi_n \uparrow f$ 为逼近非负可测函数 $f$ 的简单函数列，则 $\displaystyle \int_X f \dif\mu = \lim_{n \to \infty} \int_X \phi_n \dif\mu$，从而容易验证非负可测函数积分的线性性。
 
 ### 法图引理（Fatou's Lemma）
 
@@ -164,14 +164,14 @@ $$ {#eq-mt-fatou}
 :::
 
 ::: proof
-对每个 $n \geq 1$，定义 $g_n\left(x\right) \coloneqq \inf_{k \geq n} f_k\left(x\right)$。则 $\left\{g_n\right\}$ 是非负可测函数列，单调递增且逐点收敛于 $\liminf_{n \to \infty} f_n$。对每个 $k \geq n$ 均有 $g_n \leq f_k$，故 $\int_X g_n \dif\mu \leq \inf_{k \geq n} \int_X f_k \dif\mu$。两边令 $n \to \infty$ 并对左侧应用单调收敛@ref(thm-mt-mct)，即得
+对每个 $n \geq 1$，定义 $g_n\left(x\right) \coloneqq \inf_{k \geq n} f_k\left(x\right)$。则 $\left\{g_n\right\}$ 是非负可测函数列，单调递增且逐点收敛于 $\displaystyle \liminf_{n \to \infty} f_n$。对每个 $k \geq n$ 均有 $g_n \leq f_k$，故 $\displaystyle \int_X g_n \dif\mu \leq \inf_{k \geq n} \int_X f_k \dif\mu$。两边令 $n \to \infty$ 并对左侧应用单调收敛@ref(thm-mt-mct)，即得
 
 $$
 \int_X \liminf_{n \to \infty} f_n \dif\mu = \lim_{n \to \infty} \int_X g_n \dif\mu \leq \lim_{n \to \infty} \inf_{k \geq n} \int_X f_k \dif\mu = \liminf_{n \to \infty} \int_X f_n \dif\mu.
 $$ {numbered=false}
 :::
 
-Fatou 引理不仅给出了极限函数积分的可靠上界，还在变分法与优化理论中确立了 $L^1$ 积分泛函的下半连续性。注意@ref(eq-mt-fatou)的不等号可以严格成立：例如令 $f_n\left(x\right) = x$（$n$ 为奇）与 $1 - x$（$n$ 为偶）定义于 $\left[0, 1\right]$，则 $\liminf_n f_n\left(x\right) = \min\left(x, 1 - x\right)$ 的积分为 $1 / 4$，而每项积分恒为 $1 / 2$，呈现严格不等式 $1 / 4 < 1 / 2$。
+Fatou 引理不仅给出了极限函数积分的可靠上界，还在变分法与优化理论中确立了 $L^1$ 积分泛函的下半连续性。注意@ref(eq-mt-fatou)的不等号可以严格成立：例如令 $f_n\left(x\right) = x$（$n$ 为奇）与 $1 - x$（$n$ 为偶）定义于 $\left[0, 1\right]$，则 $\displaystyle \liminf_n f_n\left(x\right) = \min\left(x, 1 - x\right)$ 的积分为 $1 / 4$，而每项积分恒为 $1 / 2$，呈现严格不等式 $1 / 4 < 1 / 2$。
 
 ### 控制收敛定理（DCT）与三大定理对比
 
@@ -199,7 +199,7 @@ $$
 \int_X 2g \dif\mu = \int_X \liminf_{n \to \infty} h_n \dif\mu \leq \liminf_{n \to \infty} \int_X \left(2g - \left\lvert f_n - f \right\rvert\right) \dif\mu = \int_X 2g \dif\mu - \limsup_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu.
 $$ {numbered=false}
 
-  由于 $\int_X 2g \dif\mu < \infty$，两边消去 $\int_X 2g \dif\mu$ 得 $\limsup_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu \leq 0$，从而 $\lim_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu = 0$。最后由积分三角不等式 $\left\lvert \int_X f_n \dif\mu - \int_X f \dif\mu \right\rvert \leq \int_X \left\lvert f_n - f \right\rvert \dif\mu \to 0$ 即得极限与积分交换。
+  由于 $\displaystyle \int_X 2g \dif\mu < \infty$，两边消去 $\displaystyle \int_X 2g \dif\mu$ 得 $\displaystyle \limsup_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu \leq 0$，从而 $\displaystyle \lim_{n \to \infty} \int_X \left\lvert f_n - f \right\rvert \dif\mu = 0$。最后由积分三角不等式 $\displaystyle \left\lvert \int_X f_n \dif\mu - \int_X f \dif\mu \right\rvert \leq \int_X \left\lvert f_n - f \right\rvert \dif\mu \to 0$ 即得极限与积分交换。
 :::
 
 @ref(tab-mt-conv-theorems) 对比了三大收敛定理的核心条件与结论。回顾@ref(ch-mt-lebesgue-measurable)的两个经典反例即可洞悉控制函数的必要性：对于 $\left[0, 1\right]$ 上的尖峰函数 $f_n = n \mathbf{1}_{\left(0, 1 / n\right)}$，其质量不断向原点集中坍缩，逐点收敛于 $0$ 但积分恒为 $1$，其逐点上包络 $\sup_n f_n\left(x\right) \geq \frac{1}{2x}$ 在原点附近不可积；对于 $\RR$ 上的平移函数 $f_n = \mathbf{1}_{\left[n, n + 1\right)}$，其质量逃逸至无穷远，逐点收敛于 $0$ 但积分恒为 $1$，其上包络在 $\left[1, +\infty\right)$ 上恒不小于 $1$ 而不可积。这两种“质量集中”与“质量逃逸”正是极限与积分交换失败的根本病灶，而单一可积控制函数 $g \in L^1\left(\mu\right)$ 恰好同时封堵了这两条漏洞。
@@ -207,9 +207,9 @@ $$ {numbered=false}
 ::: table {#tab-mt-conv-theorems caption="测度论三大积分收敛定理对比"}
 | **定理名称** | **核心前提条件** | **主要结论** |
 | --- | --- | --- |
-| 单调收敛定理（MCT） | 非负可测、单调递增 $0 \leq f_n \uparrow f$ | $\lim_n \int f_n \dif\mu = \int f \dif\mu$（允许 $+\infty$） |
-| 法图引理（Fatou） | 非负可测 $f_n \geq 0$（无需单调或收敛） | $\int \liminf_n f_n \dif\mu \leq \liminf_n \int f_n \dif\mu$ |
-| 控制收敛定理（DCT） | $f_n \to f$ a.e. 且存在 $g \in L^1$ 使 $\left\lvert f_n \right\rvert \leq g$ a.e. | $\lim_n \int f_n \dif\mu = \int f \dif\mu$ 且 $\left\lVert f_n - f \right\rVert_1 \to 0$ |
+| 单调收敛定理（MCT） | 非负可测、单调递增 $0 \leq f_n \uparrow f$ | $\displaystyle \lim_n \int f_n \dif\mu = \int f \dif\mu$（允许 $+\infty$） |
+| 法图引理（Fatou） | 非负可测 $f_n \geq 0$（无需单调或收敛） | $\displaystyle \int \liminf_n f_n \dif\mu \leq \liminf_n \int f_n \dif\mu$ |
+| 控制收敛定理（DCT） | $f_n \to f$ a.e. 且存在 $g \in L^1$ 使 $\left\lvert f_n \right\rvert \leq g$ a.e. | $\displaystyle \lim_n \int f_n \dif\mu = \int f \dif\mu$ 且 $\left\lVert f_n - f \right\rVert_1 \to 0$ |
 :::
 
 ## 积分的绝对连续性与极限交换推论 {#sec-mt-integral-corollaries}
@@ -227,7 +227,7 @@ $$ {#eq-mt-integral-ac}
 :::
 
 ::: proof
-运用截断技巧，令 $g_M \coloneqq \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert > M\right\}}$（$M \in \NN^+$）。因 $0 \leq g_M \leq \left\lvert f \right\rvert \in L^1\left(\mu\right)$ 且 $\left\lvert f \right\rvert < \infty$ $\mu$-a.e.，故 $g_M \to 0$ $\mu$-a.e.。由控制收敛@ref(thm-mt-dct) 得 $\lim_{M \to \infty} \int_X g_M \dif\mu = 0$，于是存在 $M_0 > 0$ 使得 $\int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu < \varepsilon / 2$。取 $\delta \coloneqq \varepsilon / \left(2 M_0\right)$，则对任意满足 $\mu\left(A\right) < \delta$ 的可测集 $A$，均有
+运用截断技巧，令 $g_M \coloneqq \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert > M\right\}}$（$M \in \NN^+$）。因 $0 \leq g_M \leq \left\lvert f \right\rvert \in L^1\left(\mu\right)$ 且 $\left\lvert f \right\rvert < \infty$ $\mu$-a.e.，故 $g_M \to 0$ $\mu$-a.e.。由控制收敛@ref(thm-mt-dct) 得 $\displaystyle \lim_{M \to \infty} \int_X g_M \dif\mu = 0$，于是存在 $M_0 > 0$ 使得 $\displaystyle \int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu < \varepsilon / 2$。取 $\delta \coloneqq \varepsilon / \left(2 M_0\right)$，则对任意满足 $\mu\left(A\right) < \delta$ 的可测集 $A$，均有
 
 $$
 \int_A \left\lvert f \right\rvert \dif\mu = \int_{A \cap \left\{\left\lvert f \right\rvert \leq M_0\right\}} \left\lvert f \right\rvert \dif\mu + \int_{A \cap \left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu \leq M_0 \mu\left(A\right) + \int_{\left\{\left\lvert f \right\rvert > M_0\right\}} \left\lvert f \right\rvert \dif\mu < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
@@ -241,17 +241,17 @@ $$ {numbered=false}
 ::: corollary {#cor-mt-sum-integral title="积分与无穷级数的交换"}
 设 $\left\{f_n\right\}_{n=1}^{\infty}$ 为测度空间 $\left(X, \mathcal{F}, \mu\right)$ 上的可测函数列。
 
-**(1)** 若 $f_n \geq 0$ 对一切 $n$ 成立，则由 MCT 立得
+1. 若 $f_n \geq 0$ 对一切 $n$ 成立，则由 MCT 立得
 
 $$
 \int_X \left(\sum_{n=1}^{\infty} f_n\right) \dif\mu = \sum_{n=1}^{\infty} \int_X f_n \dif\mu.
 $$ {#eq-mt-mct-sum}
 
-**(2)** 若 $\left\{f_n\right\}$ 为一般实值或复值可测函数列且满足 $\sum_{n=1}^{\infty} \int_X \left\lvert f_n \right\rvert \dif\mu < \infty$，则级数 $\sum_{n=1}^{\infty} f_n\left(x\right)$ $\mu$-a.e. 绝对收敛于可积函数，且@ref(eq-mt-mct-sum)依然成立。
+2. 若 $\left\{f_n\right\}$ 为一般实值或复值可测函数列且满足 $\displaystyle \sum_{n=1}^{\infty} \int_X \left\lvert f_n \right\rvert \dif\mu < \infty$，则级数 $\displaystyle \sum_{n=1}^{\infty} f_n\left(x\right)$ $\mu$-a.e. 绝对收敛于可积函数，且@ref(eq-mt-mct-sum)依然成立。
 :::
 
 ::: proof
-对 (1)，对递增部分和 $S_N = \sum_{n=1}^{N} f_n$ 应用@ref(thm-mt-mct) 即得。对 (2)，由 (1) 知 $g \coloneqq \sum_{n=1}^{\infty} \left\lvert f_n \right\rvert \in L^1\left(\mu\right)$，从而 $g < \infty$ $\mu$-a.e.，故部分和 $S_N$ $\mu$-a.e. 收敛且满足 $\left\lvert S_N \right\rvert \leq g \in L^1\left(\mu\right)$；应用控制收敛@ref(thm-mt-dct) 即可交换极限与积分。
+对 (1)，对递增部分和 $\displaystyle S_N = \sum_{n=1}^{N} f_n$ 应用@ref(thm-mt-mct) 即得。对 (2)，由 (1) 知 $\displaystyle g \coloneqq \sum_{n=1}^{\infty} \left\lvert f_n \right\rvert \in L^1\left(\mu\right)$，从而 $g < \infty$ $\mu$-a.e.，故部分和 $S_N$ $\mu$-a.e. 收敛且满足 $\left\lvert S_N \right\rvert \leq g \in L^1\left(\mu\right)$；应用控制收敛@ref(thm-mt-dct) 即可交换极限与积分。
 :::
 
 ::: theorem {#thm-mt-diff-under-int title="积分号下求导（Leibniz 积分规则）"}
@@ -261,7 +261,7 @@ $$ {#eq-mt-mct-sum}
 2. 对 $\mu$-a.e. 的 $x \in X$，$t \mapsto f\left(x, t\right)$ 在 $I$ 上可微；
 3. 存在非负可积函数 $g \in L^1\left(\mu\right)$，使得对一切 $t \in I$ 与 $\mu$-a.e. 的 $x \in X$ 均有 $\left\lvert \frac{\partial f}{\partial t}\left(x, t\right) \right\rvert \leq g\left(x\right)$。
 
-  则函数 $F\left(t\right) \coloneqq \int_X f\left(x, t\right) \dif\mu\left(x\right)$ 在 $I$ 上处处可微，且
+  则函数 $\displaystyle F\left(t\right) \coloneqq \int_X f\left(x, t\right) \dif\mu\left(x\right)$ 在 $I$ 上处处可微，且
 
 $$
 F'\left(t\right) = \frac{\mathrm{d} }{\mathrm{d} t} \int_X f\left(x, t\right) \dif\mu\left(x\right) = \int_X \frac{\partial f}{\partial t}\left(x, t\right) \dif\mu\left(x\right).
@@ -269,7 +269,7 @@ $$ {#eq-mt-leibniz-rule}
 :::
 
 ::: proof
-固定 $t \in I$ 并任取趋于 $0$ 的非零实数列 $\left\{h_n\right\}$（使 $t + h_n \in I$）。考察差商 $D_n\left(x\right) \coloneqq \bigl(f\left(x, t + h_n\right) - f\left(x, t\right)\bigr) / h_n$。由拉格朗日中值定理，存在介于 $t$ 与 $t + h_n$ 之间的 $\xi_n$ 使 $\left\lvert D_n\left(x\right) \right\rvert = \left\lvert \frac{\partial f}{\partial t}\left(x, \xi_n\right) \right\rvert \leq g\left(x\right)$ $\mu$-a.e.，且 $D_n\left(x\right) \to \frac{\partial f}{\partial t}\left(x, t\right)$ $\mu$-a.e.。由控制收敛@ref(thm-mt-dct) 得 $\lim_{n \to \infty} \left(F\left(t + h_n\right) - F\left(t\right)\right) / h_n = \int_X \frac{\partial f}{\partial t}\left(x, t\right) \dif\mu\left(x\right)$，因 $\left\{h_n\right\}$ 任意，故@ref(eq-mt-leibniz-rule)成立。
+固定 $t \in I$ 并任取趋于 $0$ 的非零实数列 $\left\{h_n\right\}$（使 $t + h_n \in I$）。考察差商 $D_n\left(x\right) \coloneqq \bigl(f\left(x, t + h_n\right) - f\left(x, t\right)\bigr) / h_n$。由拉格朗日中值定理，存在介于 $t$ 与 $t + h_n$ 之间的 $\xi_n$ 使 $\left\lvert D_n\left(x\right) \right\rvert = \left\lvert \frac{\partial f}{\partial t}\left(x, \xi_n\right) \right\rvert \leq g\left(x\right)$ $\mu$-a.e.，且 $D_n\left(x\right) \to \frac{\partial f}{\partial t}\left(x, t\right)$ $\mu$-a.e.。由控制收敛@ref(thm-mt-dct) 得 $\displaystyle \lim_{n \to \infty} \left(F\left(t + h_n\right) - F\left(t\right)\right) / h_n = \int_X \frac{\partial f}{\partial t}\left(x, t\right) \dif\mu\left(x\right)$，因 $\left\{h_n\right\}$ 任意，故@ref(eq-mt-leibniz-rule)成立。
 :::
 
 ::: remark

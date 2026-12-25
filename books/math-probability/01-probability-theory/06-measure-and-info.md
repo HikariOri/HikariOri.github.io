@@ -15,11 +15,11 @@ title: "测度论概率基础与信息论度量"
 
 在测度论框架下，数学期望不再区分离散与连续，而是按标准三步法统一定义为关于概率测度 $\PP$ 的勒贝格积分：
 
-**(1)** 对非负简单随机变量 $X = \sum_{k=1}^m c_k \mathbf{1}_{A_k}$（$c_k \geq 0$，$A_k \in \mathcal{F}$），定义 $\mathbb{E}\left[X\right] = \sum_{k=1}^m c_k \mathbb{P}\left(A_k\right)$；
+1. 对非负简单随机变量 $\displaystyle X = \sum_{k=1}^m c_k \mathbf{1}_{A_k}$（$c_k \geq 0$，$A_k \in \mathcal{F}$），定义 $\displaystyle \mathbb{E}\left[X\right] = \sum_{k=1}^m c_k \mathbb{P}\left(A_k\right)$；
 
-**(2)** 对一般非负可测随机变量 $X \geq 0$，定义 $\mathbb{E}\left[X\right] = \sup \left\{\mathbb{E}\left[S\right] \mid 0 \leq S \leq X,\; S \text{ 为简单随机变量}\right\}$；
+2. 对一般非负可测随机变量 $X \geq 0$，定义 $\mathbb{E}\left[X\right] = \sup \left\{\mathbb{E}\left[S\right] \mid 0 \leq S \leq X,\; S \text{ 为简单随机变量}\right\}$；
 
-**(3)** 对一般实值随机变量 $X$，分解为正部与负部 $X = X^+ - X^-$（其中 $X^+ = \max\left(X, 0\right)$，$X^- = \max\left(-X, 0\right)$）。当 $\mathbb{E}\left[\left\lvert X \right\rvert\right] = \mathbb{E}\left[X^+\right] + \mathbb{E}\left[X^-\right] < +\infty$ 时，称 $X$ 可积（记作 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$），并定义
+3. 对一般实值随机变量 $X$，分解为正部与负部 $X = X^+ - X^-$（其中 $X^+ = \max\left(X, 0\right)$，$X^- = \max\left(-X, 0\right)$）。当 $\mathbb{E}\left[\left\lvert X \right\rvert\right] = \mathbb{E}\left[X^+\right] + \mathbb{E}\left[X^-\right] < +\infty$ 时，称 $X$ 可积（记作 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$），并定义
 
 $$
 \mathbb{E}\left[X\right] = \int_\Omega X\left(\omega\right) \dif \PP\left(\omega\right) \coloneqq \mathbb{E}\left[X^+\right] - \mathbb{E}\left[X^-\right].
@@ -30,15 +30,15 @@ $$ {#eq-prob-lebesgue-exp}
 ::: theorem {#thm-prob-integral-limits title="勒贝格三大积分极限定理"}
 设 $\left\{X_n\right\}_{n=1}^\infty$ 为定义在概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 上的随机变量序列：
 
-**(1)** 单调收敛定理（MCT）：若 $0 \leq X_1 \leq X_2 \leq \cdots$ 且 $X_n \xrightarrow{\mathrm{a.s.}} X$，则 $\lim_{n \to \infty} \mathbb{E}\left[X_n\right] = \mathbb{E}\left[X\right]$（允许两端同为 $+\infty$）；
+1. 单调收敛定理（MCT）：若 $0 \leq X_1 \leq X_2 \leq \cdots$ 且 $X_n \xrightarrow{\mathrm{a.s.}} X$，则 $\displaystyle \lim_{n \to \infty} \mathbb{E}\left[X_n\right] = \mathbb{E}\left[X\right]$（允许两端同为 $+\infty$）；
 
-**(2)** 法图引理（Fatou's Lemma）：若对一切 $n \geq 1$ 有 $X_n \geq 0$ a.s.，则
+2. 法图引理（Fatou's Lemma）：若对一切 $n \geq 1$ 有 $X_n \geq 0$ a.s.，则
 
 $$
 \mathbb{E}\left[\liminf_{n \to \infty} X_n\right] \leq \liminf_{n \to \infty} \mathbb{E}\left[X_n\right];
 $$ {#eq-prob-fatou}
 
-**(3)** 控制收敛定理（DCT）：若 $X_n \xrightarrow{\mathrm{a.s.}} X$，且存在可积随机变量 $Y \in L^1$ 使得对所有 $n \geq 1$ 有 $\left\lvert X_n \right\rvert \leq Y$ a.s.，则 $X \in L^1$ 且 $\lim_{n \to \infty} \mathbb{E}\left[X_n\right] = \mathbb{E}\left[X\right]$。
+3. 控制收敛定理（DCT）：若 $X_n \xrightarrow{\mathrm{a.s.}} X$，且存在可积随机变量 $Y \in L^1$ 使得对所有 $n \geq 1$ 有 $\left\lvert X_n \right\rvert \leq Y$ a.s.，则 $X \in L^1$ 且 $\displaystyle \lim_{n \to \infty} \mathbb{E}\left[X_n\right] = \mathbb{E}\left[X\right]$。
 :::
 
 ### 波莱尔–坎泰利引理
@@ -54,12 +54,12 @@ $$ {#eq-prob-io-event}
 ::: lemma {#lem-prob-borel-cantelli title="波莱尔–坎泰利第一、第二引理（Borel–Cantelli Lemmas）"}
 设 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}$ 为事件序列：
 
-1. 第一引理：若 $\sum_{n=1}^\infty \mathbb{P}\left(A_n\right) < +\infty$，则 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$（无需任何独立性假设）；
-2. 第二引理：若事件序列 $\left\{A_n\right\}_{n=1}^\infty$ 相互独立且 $\sum_{n=1}^\infty \mathbb{P}\left(A_n\right) = +\infty$，则 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
+1. 第一引理：若 $\displaystyle \sum_{n=1}^\infty \mathbb{P}\left(A_n\right) < +\infty$，则 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$（无需任何独立性假设）；
+2. 第二引理：若事件序列 $\left\{A_n\right\}_{n=1}^\infty$ 相互独立且 $\displaystyle \sum_{n=1}^\infty \mathbb{P}\left(A_n\right) = +\infty$，则 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
 :::
 
 ::: proof
-先证第一引理。令尾事件 $B_n = \bigcup_{k=n}^\infty A_k$，则 $B_1 \supseteq B_2 \supseteq \cdots$ 且 $\bigcap_{n=1}^\infty B_n = \left\{A_n \text{ i.o.}\right\}$。由概率测度的上连续性（@ref(thm-prob-continuity)）与可列次可加性（@ref(prop-prob-basic-rules)），得
+先证第一引理。令尾事件 $\displaystyle B_n = \bigcup_{k=n}^\infty A_k$，则 $B_1 \supseteq B_2 \supseteq \cdots$ 且 $\displaystyle \bigcap_{n=1}^\infty B_n = \left\{A_n \text{ i.o.}\right\}$。由概率测度的上连续性（@ref(thm-prob-continuity)）与可列次可加性（@ref(prop-prob-basic-rules)），得
 
 $$
 0 \leq \mathbb{P}\left(A_n \text{ i.o.}\right) = \lim_{n \to \infty} \mathbb{P}\left(B_n\right) = \lim_{n \to \infty} \mathbb{P}\left(\bigcup_{k=n}^\infty A_k\right) \leq \lim_{n \to \infty} \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) = 0,
@@ -67,13 +67,13 @@ $$ {numbered=false}
 
   最后一步用到了收敛正项级数的余项趋于零，故 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$。
 
-  再证第二引理。取补事件并用德摩根定律，需证 $\mathbb{P}\left(\left\{A_n \text{ i.o.}\right\}^c\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k^c\right) = 0$。由可列次可加性，只需对每个固定的 $n \geq 1$ 证明 $\mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right) = 0$。对任意 $N \geq n$，由于 $\left\{A_k\right\}$ 相互独立（从而 $\left\{A_k^c\right\}$ 亦相互独立）且初等不等式 $1 - x \leq \mathrm{e}^{-x}$ 对一切 $x \in \RR$ 成立，有
+  再证第二引理。取补事件并用德摩根定律，需证 $\displaystyle \mathbb{P}\left(\left\{A_n \text{ i.o.}\right\}^c\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k^c\right) = 0$。由可列次可加性，只需对每个固定的 $n \geq 1$ 证明 $\displaystyle \mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right) = 0$。对任意 $N \geq n$，由于 $\left\{A_k\right\}$ 相互独立（从而 $\left\{A_k^c\right\}$ 亦相互独立）且初等不等式 $1 - x \leq \mathrm{e}^{-x}$ 对一切 $x \in \RR$ 成立，有
 
 $$
 \mathbb{P}\left(\bigcap_{k=n}^N A_k^c\right) = \prod_{k=n}^N \left(1 - \mathbb{P}\left(A_k\right)\right) \leq \prod_{k=n}^N \exp\left(-\mathbb{P}\left(A_k\right)\right) = \exp\left(-\sum_{k=n}^N \mathbb{P}\left(A_k\right)\right).
 $$ {numbered=false}
 
-  令 $N \to \infty$，因 $\sum_{k=n}^\infty \mathbb{P}\left(A_k\right) = +\infty$，右端趋于 $0$；而左端由上连续性趋于 $\mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right)$。因此对所有 $n \geq 1$ 均有 $\mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right) = 0$，从而 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
+  令 $N \to \infty$，因 $\displaystyle \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) = +\infty$，右端趋于 $0$；而左端由上连续性趋于 $\displaystyle \mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right)$。因此对所有 $n \geq 1$ 均有 $\displaystyle \mathbb{P}\left(\bigcap_{k=n}^\infty A_k^c\right) = 0$，从而 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
 :::
 
 ### 关于子 σ-代数的条件期望与拉东–尼科迪姆定理
@@ -83,9 +83,9 @@ $$ {numbered=false}
 ::: definition {#def-prob-measure-cond-exp title="关于子 $\\sigma$-代数的条件期望"}
 设 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数。若随机变量 $Y$ 满足以下两条性质：
 
-**(1)** $Y$ 关于 $\mathcal{G}$ 可测；
+1. $Y$ 关于 $\mathcal{G}$ 可测；
 
-**(2)** 对任意事件 $G \in \mathcal{G}$，均有局部平均守恒
+2. 对任意事件 $G \in \mathcal{G}$，均有局部平均守恒
 
 $$
 \int_G Y \dif \PP = \int_G X \dif \PP,
@@ -161,7 +161,7 @@ $$
 D_{\mathrm{KL}}\left(P \| Q\right) = \sum_{x \in S} P\left(x\right) \left(-\ln \frac{Q\left(x\right)}{P\left(x\right)}\right) \geq -\ln\left(\sum_{x \in S} P\left(x\right) \frac{Q\left(x\right)}{P\left(x\right)}\right) = -\ln\left(\sum_{x \in S} Q\left(x\right)\right) \geq -\ln 1 = 0,
 $$ {numbered=false}
 
-  其中最后一步用到了 $\sum_{x \in S} Q\left(x\right) \leq \sum_x Q\left(x\right) = 1$。由 $-\ln u$ 的严格凸性，第一个等号成立当且仅当 $Q\left(x\right)/P\left(x\right)$ 在 $S$ 上为常数 $c$；结合第二个等号 $\sum_{x \in S} Q\left(x\right) = 1$ 得 $c = 1$ 且在 $S^c$ 上 $Q\left(x\right) = 0$，即 $P = Q$。连续情形将求和替换为积分，证明完全相同。
+  其中最后一步用到了 $\displaystyle \sum_{x \in S} Q\left(x\right) \leq \sum_x Q\left(x\right) = 1$。由 $-\ln u$ 的严格凸性，第一个等号成立当且仅当 $Q\left(x\right)/P\left(x\right)$ 在 $S$ 上为常数 $c$；结合第二个等号 $\displaystyle \sum_{x \in S} Q\left(x\right) = 1$ 得 $c = 1$ 且在 $S^c$ 上 $Q\left(x\right) = 0$，即 $P = Q$。连续情形将求和替换为积分，证明完全相同。
 :::
 
 由@ref(eq-prob-ce-kl)可见，当真实数据分布 $P$ 固定时，最小化交叉熵 $H\left(P, Q_\theta\right)$ 与最小化 KL 散度 $D_{\mathrm{KL}}\left(P \| Q_\theta\right)$ 完全等价——这正是分类神经网络采用交叉熵损失以及极大似然估计（MLE）背后的信息论原理。必须注意的是，KL 散度一般不对称（$D_{\mathrm{KL}}\left(P \| Q\right) \neq D_{\mathrm{KL}}\left(Q \| P\right)$），也不满足三角不等式，因此它是一种统计散度而非严格意义下的度量空间距离。
@@ -181,9 +181,9 @@ $$ {#eq-prob-mutual-info}
 ::: table {#tab-prob-divergences caption="常见概率分布散度与距离度量对照"}
 | **度量 / 散度** | **数学表达式（离散或一般形式）** | **核心性质与典型应用** |
 | --- | --- | --- |
-| KL 散度 | $\sum P\left(x\right)\ln\frac{P\left(x\right)}{Q\left(x\right)}$ | 非对称、非度量；MLE 与变分推断（ELBO） |
+| KL 散度 | $\displaystyle \sum P\left(x\right)\ln\frac{P\left(x\right)}{Q\left(x\right)}$ | 非对称、非度量；MLE 与变分推断（ELBO） |
 | JS 散度 | $\frac{1}{2}D_{\mathrm{KL}}\left(P \Vert M\right) + \frac{1}{2}D_{\mathrm{KL}}\left(Q \Vert M\right)$（$M = \frac{P + Q}{2}$） | 对称、有界于 $\left[0, \ln 2\right]$；原始 GAN 目标 |
-| 全变差距离（TV） | $\sup_{A \in \mathcal{F}} \left\lvert P\left(A\right) - Q\left(A\right) \right\rvert = \frac{1}{2}\sum \left\lvert P\left(x\right) - Q\left(x\right) \right\rvert$ | 严格度量、有界于 $\left[0, 1\right]$；马尔可夫链混合时间 |
-| 海林格距离 | $\sqrt{\frac{1}{2}\sum \left(\sqrt{P\left(x\right)} - \sqrt{Q\left(x\right)}\right)^2}$ | 对称度量、与乘积分布相容、渐近效率分析 |
+| 全变差距离（TV） | $\displaystyle \sup_{A \in \mathcal{F}} \left\lvert P\left(A\right) - Q\left(A\right) \right\rvert = \frac{1}{2}\sum \left\lvert P\left(x\right) - Q\left(x\right) \right\rvert$ | 严格度量、有界于 $\left[0, 1\right]$；马尔可夫链混合时间 |
+| 海林格距离 | $\displaystyle \sqrt{\frac{1}{2}\sum \left(\sqrt{P\left(x\right)} - \sqrt{Q\left(x\right)}\right)^2}$ | 对称度量、与乘积分布相容、渐近效率分析 |
 | 瓦瑟斯坦距离（$W_1$） | $\inf_{\gamma \in \Pi\left(P, Q\right)} \EE_{\left(x, y\right) \sim \gamma}\left[\left\lVert x - y \right\rVert\right]$ | 最优传输严格度量，支撑不交时仍连续（WGAN） |
 :::

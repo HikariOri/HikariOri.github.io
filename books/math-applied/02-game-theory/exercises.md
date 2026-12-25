@@ -84,11 +84,11 @@ title: "博弈论综合习题与参考答案"
 :::
 
 ::: exercise {#ex-gt-10 title="公共品博弈与搭便车问题"}
-在 $n$ 人公共品博弈中，参与者 $i$ 初始禀赋 $w_i = 10$，选择贡献 $c_i \in [0, 10]$，收益为 $u_i(\mathbf{c}) = 10 - c_i + \frac{r}{n}\sum_{j=1}^{n} c_j$（其中 $1 < r < n$）。求唯一纳什均衡与功利主义社会福利最优解，并计算两者福利之比。
+在 $n$ 人公共品博弈中，参与者 $i$ 初始禀赋 $w_i = 10$，选择贡献 $c_i \in [0, 10]$，收益为 $\displaystyle u_i(\mathbf{c}) = 10 - c_i + \frac{r}{n}\sum_{j=1}^{n} c_j$（其中 $1 < r < n$）。求唯一纳什均衡与功利主义社会福利最优解，并计算两者福利之比。
 :::
 
 ::: solution {fold="closed"}
-因 $\partial u_i / \partial c_i = -1 + r/n < 0$，唯一占优与纳什均衡为 $c_i^* = 0$，社会总福利 $W_{\mathrm{NE}} = 10n$。社会总福利 $W(\mathbf{c}) = 10n + (r - 1)\sum c_i$ 因 $r > 1$ 在全贡献 $c_i^{\mathrm{opt}} = 10$ 时最大，$W_{\mathrm{opt}} = 10nr$。两者福利之比为 $W_{\mathrm{NE}} / W_{\mathrm{opt}} = 1/r$。
+因 $\partial u_i / \partial c_i = -1 + r/n < 0$，唯一占优与纳什均衡为 $c_i^* = 0$，社会总福利 $W_{\mathrm{NE}} = 10n$。社会总福利 $\displaystyle W(\mathbf{c}) = 10n + (r - 1)\sum c_i$ 因 $r > 1$ 在全贡献 $c_i^{\mathrm{opt}} = 10$ 时最大，$W_{\mathrm{opt}} = 10nr$。两者福利之比为 $W_{\mathrm{NE}} / W_{\mathrm{opt}} = 1/r$。
 :::
 
 ### 动态博弈、重复博弈与贝叶斯博弈
@@ -166,7 +166,7 @@ title: "博弈论综合习题与参考答案"
 :::
 
 ::: exercise {#ex-gt-20 title="塔洛克竞赛的对称纳什均衡"}
-在 $n$ 人塔洛克竞赛中，奖励价值 $V > 0$，成功概率 $P_i = x_i / \sum_{j=1}^{n} x_j$（$r = 1$），线性投入成本 $c_i(x_i) = x_i$。求对称纳什均衡投入 $x^*$ 与总寻租耗散比例 $n x^* / V$，并分析 $n \to \infty$ 时的极限。
+在 $n$ 人塔洛克竞赛中，奖励价值 $V > 0$，成功概率 $\displaystyle P_i = x_i / \sum_{j=1}^{n} x_j$（$r = 1$），线性投入成本 $c_i(x_i) = x_i$。求对称纳什均衡投入 $x^*$ 与总寻租耗散比例 $n x^* / V$，并分析 $n \to \infty$ 时的极限。
 :::
 
 ::: solution {fold="closed"}
@@ -196,11 +196,11 @@ title: "博弈论综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-若 $\mathbf{x} \in C(v)$，则 $x_1 + x_2 \geq 1$、$x_1 + x_3 \geq 1$、$x_2 + x_3 \geq 1$，三式相加得 $2(x_1 + x_2 + x_3) \geq 3 \implies x(N) \geq 3/2 > 1 = v(N)$，矛盾，故 $C(v) = \varnothing$。用平衡性定理：取 $\lambda_{\{1,2\}} = \lambda_{\{1,3\}} = \lambda_{\{2,3\}} = 1/2$ 满足平衡条件，而 $\sum \lambda_S v(S) = 3/2 > 1 = v(N)$，直接证得核心为空。
+若 $\mathbf{x} \in C(v)$，则 $x_1 + x_2 \geq 1$、$x_1 + x_3 \geq 1$、$x_2 + x_3 \geq 1$，三式相加得 $2(x_1 + x_2 + x_3) \geq 3 \implies x(N) \geq 3/2 > 1 = v(N)$，矛盾，故 $C(v) = \varnothing$。用平衡性定理：取 $\lambda_{\{1,2\}} = \lambda_{\{1,3\}} = \lambda_{\{2,3\}} = 1/2$ 满足平衡条件，而 $\displaystyle \sum \lambda_S v(S) = 3/2 > 1 = v(N)$，直接证得核心为空。
 :::
 
 ::: exercise {#ex-gt-24 title="机场跑道成本分摊博弈"}
-三家航空公司 $1, 2, 3$ 所需跑道建设成本分别为 $c_1 = 3$、$c_2 = 5$、$c_3 = 10$，任意非空联盟 $S$ 共建跑道成本为 $c(S) = \max_{i \in S} c_i$。求各公司按夏普利值应分摊的跑道成本，并验证其属于成本核心（即对任意 $S$ 有 $\sum_{i\in S} x_i \leq c(S)$）。
+三家航空公司 $1, 2, 3$ 所需跑道建设成本分别为 $c_1 = 3$、$c_2 = 5$、$c_3 = 10$，任意非空联盟 $S$ 共建跑道成本为 $c(S) = \max_{i \in S} c_i$。求各公司按夏普利值应分摊的跑道成本，并验证其属于成本核心（即对任意 $S$ 有 $\displaystyle \sum_{i\in S} x_i \leq c(S)$）。
 :::
 
 ::: solution {fold="closed"}
@@ -252,7 +252,7 @@ title: "博弈论综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-由洛必达法则，$\lim_{\Delta \to 0^+} x_1^*(\Delta) = \lim_{\Delta \to 0^+} \frac{1 - \mathrm{e}^{-r_2 \Delta}}{1 - \mathrm{e}^{-(r_1+r_2)\Delta}} = \frac{r_2}{r_1 + r_2}$，同理 $x_2^* \to \frac{r_1}{r_1 + r_2}$。出价间隔趋于零时先动优势消失，贴现率越低（越有耐心）的一方获得越大份额。
+由洛必达法则，$\displaystyle \lim_{\Delta \to 0^+} x_1^*(\Delta) = \lim_{\Delta \to 0^+} \frac{1 - \mathrm{e}^{-r_2 \Delta}}{1 - \mathrm{e}^{-(r_1+r_2)\Delta}} = \frac{r_2}{r_1 + r_2}$，同理 $x_2^* \to \frac{r_1}{r_1 + r_2}$。出价间隔趋于零时先动优势消失，贴现率越低（越有耐心）的一方获得越大份额。
 :::
 
 ### 演化博弈、随机博弈、微分博弈与平均场博弈
@@ -278,7 +278,7 @@ title: "博弈论综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-因 $\mathbf{A}$ 反对称，平均适应度 $\bar{f}(\mathbf{x}) = \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} = 0$，复制动态简化为 $\dot{x}_1 = x_1(x_2 - x_3)$、$\dot{x}_2 = x_2(x_3 - x_1)$、$\dot{x}_3 = x_3(x_1 - x_2)$。对 $\ln H(\mathbf{x}) = \sum_{i=1}^{3} \ln x_i$ 求时间导数得 $\frac{\dif}{\dif t}\ln H = (x_2 - x_3) + (x_3 - x_1) + (x_1 - x_2) = 0$，故 $H(\mathbf{x}) = x_1 x_2 x_3$ 为守恒量，轨线沿 $H = \text{const}$ 闭合振荡，内部均衡为非渐近稳定的中心。
+因 $\mathbf{A}$ 反对称，平均适应度 $\bar{f}(\mathbf{x}) = \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} = 0$，复制动态简化为 $\dot{x}_1 = x_1(x_2 - x_3)$、$\dot{x}_2 = x_2(x_3 - x_1)$、$\dot{x}_3 = x_3(x_1 - x_2)$。对 $\displaystyle \ln H(\mathbf{x}) = \sum_{i=1}^{3} \ln x_i$ 求时间导数得 $\frac{\dif}{\dif t}\ln H = (x_2 - x_3) + (x_3 - x_1) + (x_1 - x_2) = 0$，故 $H(\mathbf{x}) = x_1 x_2 x_3$ 为守恒量，轨线沿 $H = \text{const}$ 闭合振荡，内部均衡为非渐近稳定的中心。
 :::
 
 ::: exercise {#ex-gt-34 title="两状态折现零和随机博弈"}
@@ -312,7 +312,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-gt-37 title="标量线性二次微分博弈的耦合黎卡提方程"}
-考虑标量状态系统 $\dot{x} = u_1 + u_2$，参与者 $i \in \{1, 2\}$ 最小化 $J_i = \frac{1}{2}\int_0^T (q_i x^2 + u_i^2)\dif t + \frac{1}{2} s_i x(T)^2$（$q_i, s_i > 0$）。假设反馈价值函数呈二次形式 $V_i(t, x) = \frac{1}{2} P_i(t) x^2$，代入耦合 HJB 方程导出关于 $(P_1(t), P_2(t))$ 的耦合黎卡提微分方程组与反馈控制律。
+考虑标量状态系统 $\dot{x} = u_1 + u_2$，参与者 $i \in \{1, 2\}$ 最小化 $\displaystyle J_i = \frac{1}{2}\int_0^T (q_i x^2 + u_i^2)\dif t + \frac{1}{2} s_i x(T)^2$（$q_i, s_i > 0$）。假设反馈价值函数呈二次形式 $V_i(t, x) = \frac{1}{2} P_i(t) x^2$，代入耦合 HJB 方程导出关于 $(P_1(t), P_2(t))$ 的耦合黎卡提微分方程组与反馈控制律。
 :::
 
 ::: solution {fold="closed"}
@@ -357,7 +357,7 @@ MFG 中个体固定 $\bar{a}$ 对 $a$ 求导得 $a + \gamma\bar{a} - c = 0$，�
 ### 机制设计、拍卖理论与双边匹配
 
 ::: exercise {#ex-gt-41 title="公共项目决策的 VCG 克拉克枢轴机制"}
-三位居民决定是否共建成本为 $10$ 的公园，各自真实估值分别为 $v_1 = 6$、$v_2 = 5$、$v_3 = 2$（若不建则各得 $0$）。假设按均摊基线每人需承担成本 $10/3$，或直接将建设总成本 $10$ 纳入净社会福利 $\sum v_i - 10$。应用标准 VCG 克拉克枢轴规则，判断公园是否应当建设，并计算三位居民各自的净支付与预算盈余。
+三位居民决定是否共建成本为 $10$ 的公园，各自真实估值分别为 $v_1 = 6$、$v_2 = 5$、$v_3 = 2$（若不建则各得 $0$）。假设按均摊基线每人需承担成本 $10/3$，或直接将建设总成本 $10$ 纳入净社会福利 $\displaystyle \sum v_i - 10$。应用标准 VCG 克拉克枢轴规则，判断公园是否应当建设，并计算三位居民各自的净支付与预算盈余。
 :::
 
 ::: solution {fold="closed"}
@@ -377,7 +377,7 @@ MFG 中个体固定 $\bar{a}$ 对 $a$ 求导得 $a + \gamma\bar{a} - c = 0$，�
 :::
 
 ::: solution {fold="closed"}
-在全支付拍卖对称递增均衡中，估值为 $v$ 的竞标者必支付 $b_{\mathrm{AP}}^*(v)$，而在第一价格拍卖中其期望支付为胜出概率 $v^{n-1}$ 乘以出价 $\frac{n-1}{n}v$。由收入等价定理，两者的期望支付函数必恒等，故 $b_{\mathrm{AP}}^*(v) = \frac{n-1}{n} v^n$。卖方期望总收入为 $n \int_0^1 \frac{n-1}{n} v^n \dif v = \frac{n-1}{n+1}$，与第一、第二价格拍卖完全一致。
+在全支付拍卖对称递增均衡中，估值为 $v$ 的竞标者必支付 $b_{\mathrm{AP}}^*(v)$，而在第一价格拍卖中其期望支付为胜出概率 $v^{n-1}$ 乘以出价 $\frac{n-1}{n}v$。由收入等价定理，两者的期望支付函数必恒等，故 $b_{\mathrm{AP}}^*(v) = \frac{n-1}{n} v^n$。卖方期望总收入为 $\displaystyle n \int_0^1 \frac{n-1}{n} v^n \dif v = \frac{n-1}{n+1}$，与第一、第二价格拍卖完全一致。
 :::
 
 ::: exercise {#ex-gt-44 title="指数分布下的迈尔森最优保留价格"}
@@ -393,7 +393,7 @@ MFG 中个体固定 $\bar{a}$ 对 $a$ 求导得 $a + \gamma\bar{a} - c = 0$，�
 :::
 
 ::: solution {fold="closed"}
-无保留价格时卖方收入为 $0$，社会总期望福利为 $\mathbb{E}[v] = 1/2$。设置迈尔森最优保留价格 $r^* = 1/2$ 时，交易以概率 $1/2$ 成交，卖方期望收入为 $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$；但估值落在 $[0, 1/2)$ 时流拍，社会总期望福利降为 $\int_{1/2}^{1} v \dif v = 3/8 < 1/2$，产生 $1/8$ 的无谓效率损失。
+无保留价格时卖方收入为 $0$，社会总期望福利为 $\mathbb{E}[v] = 1/2$。设置迈尔森最优保留价格 $r^* = 1/2$ 时，交易以概率 $1/2$ 成交，卖方期望收入为 $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$；但估值落在 $[0, 1/2)$ 时流拍，社会总期望福利降为 $\displaystyle \int_{1/2}^{1} v \dif v = 3/8 < 1/2$，产生 $1/8$ 的无谓效率损失。
 :::
 
 ::: exercise {#ex-gt-46 title="线性薪酬合约中的道德风险问题"}
@@ -457,7 +457,7 @@ $M$ 提议：第 1 轮 $m_1, m_3 \to w_1$、$m_2 \to w_2$，$w_1$ 留 $m_1$ 拒 
 :::
 
 ::: exercise {#ex-gt-53 title="对称古诺博弈的精确势函数构造"}
-考虑 $n$ 企业线性古诺博弈，利润 $\pi_i(\mathbf{q}) = \left(a - b\sum_{j=1}^{n} q_j - c\right) q_i$。验证函数
+考虑 $n$ 企业线性古诺博弈，利润 $\displaystyle \pi_i(\mathbf{q}) = \left(a - b\sum_{j=1}^{n} q_j - c\right) q_i$。验证函数
 
 $$
 \Phi(\mathbf{q}) = (a - c)\sum_{i=1}^{n} q_i - b\sum_{i=1}^{n} q_i^2 - b\sum_{1 \leq i < j \leq n} q_i q_j
@@ -467,7 +467,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-直接求偏导：$\frac{\partial \Phi}{\partial q_i} = (a - c) - 2b q_i - b\sum_{j \neq i} q_j = \frac{\partial \pi_i}{\partial q_i}$，故任意单方偏离时 $\Delta \pi_i = \Delta \Phi$，$\Phi$ 为精确势函数。令 $\nabla \Phi = \mathbf{0}$ 且利用对称性得 $(a - c) - b(n + 1)q^* = 0 \implies q_i^* = \frac{a - c}{b(n + 1)}$。
+直接求偏导：$\displaystyle \frac{\partial \Phi}{\partial q_i} = (a - c) - 2b q_i - b\sum_{j \neq i} q_j = \frac{\partial \pi_i}{\partial q_i}$，故任意单方偏离时 $\Delta \pi_i = \Delta \Phi$，$\Phi$ 为精确势函数。令 $\nabla \Phi = \mathbf{0}$ 且利用对称性得 $(a - c) - b(n + 1)q^* = 0 \implies q_i^* = \frac{a - c}{b(n + 1)}$。
 :::
 
 ::: exercise {#ex-gt-54 title="超模博弈的策略互补性判定"}
@@ -495,11 +495,11 @@ GDA 迭代 $x_{t+1} = x_t - \eta y_t, y_{t+1} = y_t + \eta x_t$，平方和 $x_{
 :::
 
 ::: exercise {#ex-gt-57 title="乘法权重更新与无后悔收敛"}
-在 $m$ 行动在线学习中，每轮收益 $r_{i,t} \in [0, 1]$，采用乘法权重更新（MWU）$w_{i,t+1} = w_{i,t} \exp(\eta r_{i,t})$（初值 $w_{i,1} = 1$）。简述利用势函数 $W_t = \sum_{i=1}^{m} w_{i,t}$ 证明其外部后悔上界为 $R(T) \leq \frac{\ln m}{\eta} + \frac{\eta T}{2}$ 的核心步骤，并选择最优步长 $\eta^*$ 给出 $O(\sqrt{T \ln m})$ 无后悔率。
+在 $m$ 行动在线学习中，每轮收益 $r_{i,t} \in [0, 1]$，采用乘法权重更新（MWU）$w_{i,t+1} = w_{i,t} \exp(\eta r_{i,t})$（初值 $w_{i,1} = 1$）。简述利用势函数 $\displaystyle W_t = \sum_{i=1}^{m} w_{i,t}$ 证明其外部后悔上界为 $R(T) \leq \frac{\ln m}{\eta} + \frac{\eta T}{2}$ 的核心步骤，并选择最优步长 $\eta^*$ 给出 $O(\sqrt{T \ln m})$ 无后悔率。
 :::
 
 ::: solution {fold="closed"}
-利用 $\mathrm{e}^{\eta r} \leq 1 + \eta r + \eta^2 r^2$（或霍夫丁引理 $\ln\mathbb{E}[\mathrm{e}^{\eta R}] \leq \eta\mathbb{E}[R] + \eta^2/8$，这里取松弛上界 $\eta^2/2$），可得 $\ln(W_{T+1}/W_1) = \sum_{t=1}^{T} \ln\left(\sum_i p_{i,t}\mathrm{e}^{\eta r_{i,t}}\right) \leq \eta \sum_{t=1}^{T} \bar{r}_t + \frac{\eta^2 T}{2}$；另一方面对任意固定行动 $i^*$ 有 $\ln(W_{T+1}/W_1) \geq \ln(w_{i^*, T+1}/m) = \eta \sum_{t=1}^{T} r_{i^*, t} - \ln m$。联立消去即得 $R(T) \leq \frac{\ln m}{\eta} + \frac{\eta T}{2}$。取 $\eta^* = \sqrt{\frac{2\ln m}{T}}$ 得 $R(T) \leq \sqrt{2 T \ln m} = O(\sqrt{T\ln m})$。
+利用 $\mathrm{e}^{\eta r} \leq 1 + \eta r + \eta^2 r^2$（或霍夫丁引理 $\ln\mathbb{E}[\mathrm{e}^{\eta R}] \leq \eta\mathbb{E}[R] + \eta^2/8$，这里取松弛上界 $\eta^2/2$），可得 $\displaystyle \ln(W_{T+1}/W_1) = \sum_{t=1}^{T} \ln\left(\sum_i p_{i,t}\mathrm{e}^{\eta r_{i,t}}\right) \leq \eta \sum_{t=1}^{T} \bar{r}_t + \frac{\eta^2 T}{2}$；另一方面对任意固定行动 $i^*$ 有 $\displaystyle \ln(W_{T+1}/W_1) \geq \ln(w_{i^*, T+1}/m) = \eta \sum_{t=1}^{T} r_{i^*, t} - \ln m$。联立消去即得 $R(T) \leq \frac{\ln m}{\eta} + \frac{\eta T}{2}$。取 $\eta^* = \sqrt{\frac{2\ln m}{T}}$ 得 $R(T) \leq \sqrt{2 T \ln m} = O(\sqrt{T\ln m})$。
 :::
 
 ::: exercise {#ex-gt-58 title="双人零和博弈的 NashConv 与可利用性"}

@@ -39,7 +39,7 @@ title: "函数、极限与连续性"
 ### 数列极限与实数完备性的等价刻画
 
 ::: definition {#def-calc-seq-limit title="数列极限"}
-设 $\left\{a_n\right\}_{n=1}^\infty$ 为实数列，$L \in \RR$。若对任意 $\varepsilon > 0$，存在正整数 $N \in \NN^+$，使得当 $n > N$ 时恒有 $\left\lvert a_n - L \right\rvert < \varepsilon$，则称数列 $\left\{a_n\right\}$ 收敛（Convergent）于 $L$，记作 $\lim_{n \to \infty} a_n = L$ 或 $a_n \to L$。若不存在这样的实数 $L$，则称该数列发散（Divergent）。
+设 $\left\{a_n\right\}_{n=1}^\infty$ 为实数列，$L \in \RR$。若对任意 $\varepsilon > 0$，存在正整数 $N \in \NN^+$，使得当 $n > N$ 时恒有 $\left\lvert a_n - L \right\rvert < \varepsilon$，则称数列 $\left\{a_n\right\}$ 收敛（Convergent）于 $L$，记作 $\displaystyle \lim_{n \to \infty} a_n = L$ 或 $a_n \to L$。若不存在这样的实数 $L$，则称该数列发散（Divergent）。
 :::
 
 收敛数列必然唯一且有界。更重要的是，基于上确界原理 @ref(ax-calc-completeness)，我们可以建立三条无需事先猜测极限值即可判定收敛性的基本定理。
@@ -55,7 +55,7 @@ $$
 L - \varepsilon < a_N \leq a_n \leq L < L + \varepsilon,
 $$ {numbered=false}
 
-  即 $\left\lvert a_n - L \right\rvert < \varepsilon$。由此证得 $\lim_{n \to \infty} a_n = L$。
+  即 $\left\lvert a_n - L \right\rvert < \varepsilon$。由此证得 $\displaystyle \lim_{n \to \infty} a_n = L$。
 :::
 
 ::: theorem {#thm-calc-bw title="波尔查诺–魏尔斯特拉斯定理（Bolzano–Weierstrass Theorem）"}
@@ -65,7 +65,7 @@ $$ {numbered=false}
 ::: proof
 采用闭区间套构造法。因 $\left\{a_n\right\}$ 有界，存在闭区间 $I_1 = \left[\alpha_1, \beta_1\right]$ 包含数列的全部项。将 $I_1$ 二等分为左半 $\left[\alpha_1, \left(\alpha_1 + \beta_1\right)/2\right]$ 与右半 $\left[\left(\alpha_1 + \beta_1\right)/2, \beta_1\right]$，两者中至少有一个包含 $\left\{a_n\right\}$ 的无穷多项，选取其中之一记为 $I_2 = \left[\alpha_2, \beta_2\right]$。依此递归构造闭区间套 $I_1 \supseteq I_2 \supseteq \cdots \supseteq I_k \supseteq \cdots$，满足：每个 $I_k = \left[\alpha_k, \beta_k\right]$ 均含 $\left\{a_n\right\}$ 的无穷多项，且区间长度 $\beta_k - \alpha_k = \left(\beta_1 - \alpha_1\right) 2^{-\left(k-1\right)} \to 0$。
 
-  序列 $\left\{\alpha_k\right\}$ 单调递增且以 $\beta_1$ 为上界，序列 $\left\{\beta_k\right\}$ 单调递减且以 $\alpha_1$ 为下界。由@ref(thm-calc-mct)，二者分别收敛于 $L_1, L_2 \in \RR$；又因 $\beta_k - \alpha_k \to 0$，必有 $L_1 = L_2 \eqqcolon L$。最后归纳选取子列指标：取 $n_1 = 1$ 使 $a_{n_1} \in I_1$；给定 $n_{k-1}$，由于 $I_k$ 包含无穷多项，总可取 $n_k > n_{k-1}$ 使 $a_{n_k} \in I_k$。于是 $\alpha_k \leq a_{n_k} \leq \beta_k$，由夹逼性立得 $\lim_{k \to \infty} a_{n_k} = L$。
+  序列 $\left\{\alpha_k\right\}$ 单调递增且以 $\beta_1$ 为上界，序列 $\left\{\beta_k\right\}$ 单调递减且以 $\alpha_1$ 为下界。由@ref(thm-calc-mct)，二者分别收敛于 $L_1, L_2 \in \RR$；又因 $\beta_k - \alpha_k \to 0$，必有 $L_1 = L_2 \eqqcolon L$。最后归纳选取子列指标：取 $n_1 = 1$ 使 $a_{n_1} \in I_1$；给定 $n_{k-1}$，由于 $I_k$ 包含无穷多项，总可取 $n_k > n_{k-1}$ 使 $a_{n_k} \in I_k$。于是 $\alpha_k \leq a_{n_k} \leq \beta_k$，由夹逼性立得 $\displaystyle \lim_{k \to \infty} a_{n_k} = L$。
 :::
 
 若数列 $\left\{a_n\right\}$ 满足对任意 $\varepsilon > 0$ 存在 $N$ 使对一切 $m, n > N$ 均有 $\left\lvert a_m - a_n \right\rvert < \varepsilon$，称其为柯西列（Cauchy Sequence）。柯西收敛准则断言：在 $\RR$ 中，数列收敛当且仅当它是柯西列（必要性由三角不等式直接导出；充分性可先证柯西列必有界，再由@ref(thm-calc-bw) 抽出收敛子列，并利用柯西条件推出整个数列收敛于同一极限）。
@@ -81,13 +81,13 @@ $$
 \forall \varepsilon > 0,\quad \exists \delta > 0,\quad \forall x \in \dom\left(f\right) \colon \left(0 < \left\lvert x - a \right\rvert < \delta \implies \left\lvert f\left(x\right) - L \right\rvert < \varepsilon\right),
 $$ {#eq-calc-epsilon-delta}
 
-  则称 $L$ 为函数 $f\left(x\right)$ 当 $x \to a$ 时的极限，记作 $\lim_{x \to a} f\left(x\right) = L$。
+  则称 $L$ 为函数 $f\left(x\right)$ 当 $x \to a$ 时的极限，记作 $\displaystyle \lim_{x \to a} f\left(x\right) = L$。
 :::
 
-在@ref(eq-calc-epsilon-delta)中，若将去心邻域限制为 $a - \delta < x < a$ 或 $a < x < a + \delta$，则分别定义左极限 $\lim_{x \to a^-} f\left(x\right)$ 与右极限 $\lim_{x \to a^+} f\left(x\right)$。双侧极限存在且等于 $L$ 的充要条件是左、右极限均存在且同等于 $L$。类似地，将 $0 < \left\lvert x - a \right\rvert < \delta$ 替换为 $x > M$ 或 $\left\lvert x \right\rvert > M$ 即得无穷远处的极限；将 $\left\lvert f\left(x\right) - L \right\rvert < \varepsilon$ 替换为 $f\left(x\right) > G$（或 $\left\lvert f\left(x\right) \right\rvert > G$）则定义无穷极限。
+在@ref(eq-calc-epsilon-delta)中，若将去心邻域限制为 $a - \delta < x < a$ 或 $a < x < a + \delta$，则分别定义左极限 $\displaystyle \lim_{x \to a^-} f\left(x\right)$ 与右极限 $\displaystyle \lim_{x \to a^+} f\left(x\right)$。双侧极限存在且等于 $L$ 的充要条件是左、右极限均存在且同等于 $L$。类似地，将 $0 < \left\lvert x - a \right\rvert < \delta$ 替换为 $x > M$ 或 $\left\lvert x \right\rvert > M$ 即得无穷远处的极限；将 $\left\lvert f\left(x\right) - L \right\rvert < \varepsilon$ 替换为 $f\left(x\right) > G$（或 $\left\lvert f\left(x\right) \right\rvert > G$）则定义无穷极限。
 
 ::: theorem {#thm-calc-limit-unique title="函数极限的唯一性与局部有界性"}
-设 $\lim_{x \to a} f\left(x\right) = L$ 存在，则：
+设 $\displaystyle \lim_{x \to a} f\left(x\right) = L$ 存在，则：
 
 1. 唯一性：极限值 $L$ 唯一确定；
 2. 局部有界性：存在 $\delta > 0$ 与 $M > 0$，使得当 $0 < \left\lvert x - a \right\rvert < \delta$ 时有 $\left\lvert f\left(x\right) \right\rvert \leq M$；
@@ -95,7 +95,7 @@ $$ {#eq-calc-epsilon-delta}
 :::
 
 ::: proof
-唯一性：反证法。假设同时有 $\lim_{x \to a} f\left(x\right) = L_1$ 与 $\lim_{x \to a} f\left(x\right) = L_2$ 且 $L_1 \neq L_2$。取 $\varepsilon = \left\lvert L_1 - L_2 \right\rvert / 2 > 0$，由@ref(def-calc-limit) 分别存在 $\delta_1, \delta_2 > 0$，使 $0 < \left\lvert x - a \right\rvert < \delta_1 \Rightarrow \left\lvert f\left(x\right) - L_1 \right\rvert < \varepsilon$ 且 $0 < \left\lvert x - a \right\rvert < \delta_2 \Rightarrow \left\lvert f\left(x\right) - L_2 \right\rvert < \varepsilon$。令 $\delta = \min\left(\delta_1, \delta_2\right)$，任取满足 $0 < \left\lvert x - a \right\rvert < \delta$ 的 $x$，由三角不等式得
+唯一性：反证法。假设同时有 $\displaystyle \lim_{x \to a} f\left(x\right) = L_1$ 与 $\displaystyle \lim_{x \to a} f\left(x\right) = L_2$ 且 $L_1 \neq L_2$。取 $\varepsilon = \left\lvert L_1 - L_2 \right\rvert / 2 > 0$，由@ref(def-calc-limit) 分别存在 $\delta_1, \delta_2 > 0$，使 $0 < \left\lvert x - a \right\rvert < \delta_1 \Rightarrow \left\lvert f\left(x\right) - L_1 \right\rvert < \varepsilon$ 且 $0 < \left\lvert x - a \right\rvert < \delta_2 \Rightarrow \left\lvert f\left(x\right) - L_2 \right\rvert < \varepsilon$。令 $\delta = \min\left(\delta_1, \delta_2\right)$，任取满足 $0 < \left\lvert x - a \right\rvert < \delta$ 的 $x$，由三角不等式得
 
 $$
 \left\lvert L_1 - L_2 \right\rvert \leq \left\lvert L_1 - f\left(x\right) \right\rvert + \left\lvert f\left(x\right) - L_2 \right\rvert < \varepsilon + \varepsilon = \left\lvert L_1 - L_2 \right\rvert,
@@ -109,7 +109,7 @@ $$ {numbered=false}
 :::
 
 ::: theorem {#thm-calc-squeeze title="夹逼定理（Squeeze Theorem）"}
-设函数 $g, f, h$ 在点 $a$ 的某去心邻域 $U^\circ\left(a, r\right)$ 内满足 $g\left(x\right) \leq f\left(x\right) \leq h\left(x\right)$，且 $\lim_{x \to a} g\left(x\right) = \lim_{x \to a} h\left(x\right) = L$，则 $\lim_{x \to a} f\left(x\right) = L$。
+设函数 $g, f, h$ 在点 $a$ 的某去心邻域 $U^\circ\left(a, r\right)$ 内满足 $g\left(x\right) \leq f\left(x\right) \leq h\left(x\right)$，且 $\displaystyle \lim_{x \to a} g\left(x\right) = \lim_{x \to a} h\left(x\right) = L$，则 $\displaystyle \lim_{x \to a} f\left(x\right) = L$。
 :::
 
 ::: proof
@@ -119,10 +119,10 @@ $$
 L - \varepsilon < g\left(x\right) \leq f\left(x\right) \leq h\left(x\right) < L + \varepsilon,
 $$ {numbered=false}
 
-  即 $\left\lvert f\left(x\right) - L \right\rvert < \varepsilon$，从而 $\lim_{x \to a} f\left(x\right) = L$。
+  即 $\left\lvert f\left(x\right) - L \right\rvert < \varepsilon$，从而 $\displaystyle \lim_{x \to a} f\left(x\right) = L$。
 :::
 
-在极限运算中，若 $\lim_{x \to a} f\left(x\right) = 0$，称 $f\left(x\right)$ 为当 $x \to a$ 时的无穷小量（Infinitesimal）；若两无穷小量满足 $\lim_{x \to a} f\left(x\right) / g\left(x\right) = 1$，称它们为等价无穷小（记作 $f\left(x\right) \sim g\left(x\right)$），在乘除因子中可安全互换。当分式或幂指式直接代入出现 $0/0$、$\infty/\infty$、$0 \cdot \infty$、$\infty - \infty$、$1^\infty$、$0^0$、$\infty^0$ 等情形时称为未定式（Indeterminate Form），通常需借助恒等变形、等价无穷小、洛必达法则（@ref(thm-calc-lhopital)）或泰勒展开（@ref(thm-calc-taylor)）求解。
+在极限运算中，若 $\displaystyle \lim_{x \to a} f\left(x\right) = 0$，称 $f\left(x\right)$ 为当 $x \to a$ 时的无穷小量（Infinitesimal）；若两无穷小量满足 $\displaystyle \lim_{x \to a} f\left(x\right) / g\left(x\right) = 1$，称它们为等价无穷小（记作 $f\left(x\right) \sim g\left(x\right)$），在乘除因子中可安全互换。当分式或幂指式直接代入出现 $0/0$、$\infty/\infty$、$0 \cdot \infty$、$\infty - \infty$、$1^\infty$、$0^0$、$\infty^0$ 等情形时称为未定式（Indeterminate Form），通常需借助恒等变形、等价无穷小、洛必达法则（@ref(thm-calc-lhopital)）或泰勒展开（@ref(thm-calc-taylor)）求解。
 
 ::: proposition {#prop-calc-important-limits title="四个基本重要极限"}
 以下四个极限构成初等函数微分与级数展开的计算基石：
@@ -136,7 +136,7 @@ $$ {#eq-calc-important-limits}
 :::
 
 ::: proof
-仅证第一式与第四式（第二、三式互为反函数变形，且可由第四式与连续性导出）。对于第一式，考虑 $x \in \left(0, \pi / 2\right)$，在单位圆上比较圆心角为 $x$ 的内接三角形、扇形与外切直角三角形的面积，得 $\frac{1}{2}\sin x < \frac{1}{2} x < \frac{1}{2}\tan x$。同除以 $\frac{1}{2}\sin x > 0$ 并取倒数，有 $\cos x < \frac{\sin x}{x} < 1$。由偶函数对称性，该不等式对 $x \in \left(-\pi / 2, 0\right)$ 亦成立；又 $\lim_{x \to 0} \cos x = 1$，由@ref(thm-calc-squeeze) 即得 $\lim_{x \to 0} \frac{\sin x}{x} = 1$。
+仅证第一式与第四式（第二、三式互为反函数变形，且可由第四式与连续性导出）。对于第一式，考虑 $x \in \left(0, \pi / 2\right)$，在单位圆上比较圆心角为 $x$ 的内接三角形、扇形与外切直角三角形的面积，得 $\frac{1}{2}\sin x < \frac{1}{2} x < \frac{1}{2}\tan x$。同除以 $\frac{1}{2}\sin x > 0$ 并取倒数，有 $\cos x < \frac{\sin x}{x} < 1$。由偶函数对称性，该不等式对 $x \in \left(-\pi / 2, 0\right)$ 亦成立；又 $\displaystyle \lim_{x \to 0} \cos x = 1$，由@ref(thm-calc-squeeze) 即得 $\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$。
 
   对于第四式，记 $a_n = \left(1 + 1 / n\right)^n$。由二项式定理展开得
 
@@ -144,11 +144,11 @@ $$
 a_n = 1 + 1 + \sum_{k=2}^n \frac{1}{k!} \left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right).
 $$ {numbered=false}
 
-  当 $n$ 增大至 $n + 1$ 时，和式中每个括号因子严格增大且新增一项正项，故 $\left\{a_n\right\}$ 严格单调递增；同时每项满足 $\frac{1}{k!} \leq \frac{1}{2^{k-1}}$（$k \geq 2$），从而 $a_n < 2 + \sum_{k=2}^n 2^{-\left(k-1\right)} < 3$。由@ref(thm-calc-mct) 知 $\lim_{n \to \infty} a_n$ 存在，该极限即定义为自然常数 $\mathrm{e} \approx 2.718281828$。
+  当 $n$ 增大至 $n + 1$ 时，和式中每个括号因子严格增大且新增一项正项，故 $\left\{a_n\right\}$ 严格单调递增；同时每项满足 $\frac{1}{k!} \leq \frac{1}{2^{k-1}}$（$k \geq 2$），从而 $\displaystyle a_n < 2 + \sum_{k=2}^n 2^{-\left(k-1\right)} < 3$。由@ref(thm-calc-mct) 知 $\displaystyle \lim_{n \to \infty} a_n$ 存在，该极限即定义为自然常数 $\mathrm{e} \approx 2.718281828$。
 :::
 
 ::: example {#ex-calc-limit-square title="利用 $\\varepsilon$-$\\delta$ 定义验证极限"}
-证明 $\lim_{x \to 2} x^2 = 4$。因 $\left\lvert x^2 - 4 \right\rvert = \left\lvert x - 2 \right\rvert\left\lvert x + 2 \right\rvert$，先限制 $\left\lvert x - 2 \right\rvert < 1$，则 $1 < x < 3$，于是 $\left\lvert x + 2 \right\rvert < 5$。对任意给定 $\varepsilon > 0$，取 $\delta = \min\left(1, \varepsilon / 5\right) > 0$。只要 $0 < \left\lvert x - 2 \right\rvert < \delta$，便有 $\left\lvert x^2 - 4 \right\rvert = \left\lvert x - 2 \right\rvert\left\lvert x + 2 \right\rvert < \left(\varepsilon / 5\right) \cdot 5 = \varepsilon$，按@ref(def-calc-limit) 证毕。
+证明 $\displaystyle \lim_{x \to 2} x^2 = 4$。因 $\left\lvert x^2 - 4 \right\rvert = \left\lvert x - 2 \right\rvert\left\lvert x + 2 \right\rvert$，先限制 $\left\lvert x - 2 \right\rvert < 1$，则 $1 < x < 3$，于是 $\left\lvert x + 2 \right\rvert < 5$。对任意给定 $\varepsilon > 0$，取 $\delta = \min\left(1, \varepsilon / 5\right) > 0$。只要 $0 < \left\lvert x - 2 \right\rvert < \delta$，便有 $\left\lvert x^2 - 4 \right\rvert = \left\lvert x - 2 \right\rvert\left\lvert x + 2 \right\rvert < \left(\varepsilon / 5\right) \cdot 5 = \varepsilon$，按@ref(def-calc-limit) 证毕。
 :::
 
 ## 连续函数与闭区间连续性定理 {#sec-calc-continuity}
@@ -206,7 +206,7 @@ $$ {numbered=false}
 ::: proof
 先证有界性：若 $f$ 在 $\left[a, b\right]$ 上无界，则对每个 $n \in \NN^+$ 存在 $x_n \in \left[a, b\right]$ 使 $\left\lvert f\left(x_n\right) \right\rvert > n$。因 $\left\{x_n\right\}$ 有界，由@ref(thm-calc-bw) 存在收敛子列 $x_{n_k} \to x_0$；由闭区间闭性知 $x_0 \in \left[a, b\right]$。据连续性应有 $f\left(x_{n_k}\right) \to f\left(x_0\right)$，与 $\left\lvert f\left(x_{n_k}\right) \right\rvert > n_k \to \infty$ 矛盾，故 $f$ 有界。
 
-  再证最大值可达（最小值同理）：令 $M = \sup_{x \in \left[a, b\right]} f\left(x\right) \in \RR$。对每个 $n \in \NN^+$，由上确界性质存在 $y_n \in \left[a, b\right]$ 满足 $M - 1 / n < f\left(y_n\right) \leq M$。由@ref(thm-calc-bw) 抽出收敛子列 $y_{n_k} \to x_{\max} \in \left[a, b\right]$；再次利用连续性得 $f\left(x_{\max}\right) = \lim_{k \to \infty} f\left(y_{n_k}\right) = M$。
+  再证最大值可达（最小值同理）：令 $M = \sup_{x \in \left[a, b\right]} f\left(x\right) \in \RR$。对每个 $n \in \NN^+$，由上确界性质存在 $y_n \in \left[a, b\right]$ 满足 $M - 1 / n < f\left(y_n\right) \leq M$。由@ref(thm-calc-bw) 抽出收敛子列 $y_{n_k} \to x_{\max} \in \left[a, b\right]$；再次利用连续性得 $\displaystyle f\left(x_{\max}\right) = \lim_{k \to \infty} f\left(y_{n_k}\right) = M$。
 :::
 
 ::: theorem {#thm-calc-heine-cantor title="海涅–康托尔一致连续性定理（Heine–Cantor Theorem）"}
@@ -214,7 +214,7 @@ $$ {numbered=false}
 :::
 
 ::: proof
-反证法。假设 $f$ 在 $\left[a, b\right]$ 上不一致连续，则存在 $\varepsilon_0 > 0$，使得对任意 $n \in \NN^+$ 均存在 $x_n, y_n \in \left[a, b\right]$ 满足 $\left\lvert x_n - y_n \right\rvert < 1 / n$ 但 $\left\lvert f\left(x_n\right) - f\left(y_n\right) \right\rvert \geq \varepsilon_0$。由@ref(thm-calc-bw)，有界列 $\left\{x_n\right\}$ 存在收敛子列 $x_{n_k} \to x_0 \in \left[a, b\right]$。又由 $\left\lvert y_{n_k} - x_0 \right\rvert \leq \left\lvert y_{n_k} - x_{n_k} \right\rvert + \left\lvert x_{n_k} - x_0 \right\rvert < 1 / n_k + \left\lvert x_{n_k} - x_0 \right\rvert \to 0$，得 $y_{n_k} \to x_0$。因 $f$ 在 $x_0$ 连续，应有 $\lim_{k \to \infty} \left\lvert f\left(x_{n_k}\right) - f\left(y_{n_k}\right) \right\rvert = \left\lvert f\left(x_0\right) - f\left(x_0\right) \right\rvert = 0$，与 $\left\lvert f\left(x_{n_k}\right) - f\left(y_{n_k}\right) \right\rvert \geq \varepsilon_0 > 0$ 矛盾。故 $f$ 一致连续。
+反证法。假设 $f$ 在 $\left[a, b\right]$ 上不一致连续，则存在 $\varepsilon_0 > 0$，使得对任意 $n \in \NN^+$ 均存在 $x_n, y_n \in \left[a, b\right]$ 满足 $\left\lvert x_n - y_n \right\rvert < 1 / n$ 但 $\left\lvert f\left(x_n\right) - f\left(y_n\right) \right\rvert \geq \varepsilon_0$。由@ref(thm-calc-bw)，有界列 $\left\{x_n\right\}$ 存在收敛子列 $x_{n_k} \to x_0 \in \left[a, b\right]$。又由 $\left\lvert y_{n_k} - x_0 \right\rvert \leq \left\lvert y_{n_k} - x_{n_k} \right\rvert + \left\lvert x_{n_k} - x_0 \right\rvert < 1 / n_k + \left\lvert x_{n_k} - x_0 \right\rvert \to 0$，得 $y_{n_k} \to x_0$。因 $f$ 在 $x_0$ 连续，应有 $\displaystyle \lim_{k \to \infty} \left\lvert f\left(x_{n_k}\right) - f\left(y_{n_k}\right) \right\rvert = \left\lvert f\left(x_0\right) - f\left(x_0\right) \right\rvert = 0$，与 $\left\lvert f\left(x_{n_k}\right) - f\left(y_{n_k}\right) \right\rvert \geq \varepsilon_0 > 0$ 矛盾。故 $f$ 一致连续。
 :::
 
 ::: remark

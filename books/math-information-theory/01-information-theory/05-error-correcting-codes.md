@@ -46,9 +46,9 @@ $$ {#eq-it-ecc-t}
 ::: definition {#def-it-linear-code title="线性分组码、生成矩阵与校验矩阵"}
 设 $\FF_q$ 为 $q$ 元有限域。若码本 $\mathcal{C} \subseteq \FF_q^n$ 是 $n$ 维向量空间 $\FF_q^n$ 的一个 $k$ 维线性子空间，则称 $\mathcal{C}$ 为 $\FF_q$ 上的 $\left[n, k\right]$（或标注最小距离的 $\left[n, k, d_{\min}\right]$）线性分组码，其编码率为 $R = k / n$。
 
-**(1)** 生成矩阵（Generator Matrix）：任意以 $\mathcal{C}$ 的一组基为行向量的矩阵 $\mathbf{G} \in \FF_q^{k \times n}$，将行信息向量 $\mathbf{u} \in \FF_q^{1 \times k}$ 线性编码为码字 $\mathbf{c} = \mathbf{u}\mathbf{G} \in \mathcal{C}$；
+1. 生成矩阵（Generator Matrix）：任意以 $\mathcal{C}$ 的一组基为行向量的矩阵 $\mathbf{G} \in \FF_q^{k \times n}$，将行信息向量 $\mathbf{u} \in \FF_q^{1 \times k}$ 线性编码为码字 $\mathbf{c} = \mathbf{u}\mathbf{G} \in \mathcal{C}$；
 
-**(2)** 校验矩阵（Parity-Check Matrix）：任意秩为 $n - k$ 且满足 $\mathbf{G}\mathbf{H}^{\mathsf{T}} = \mathbf{0}$ 的矩阵 $\mathbf{H} \in \FF_q^{\left(n - k\right) \times n}$，从而合法码字集合精确刻画为 $\mathbf{H}$ 的右零空间：
+2. 校验矩阵（Parity-Check Matrix）：任意秩为 $n - k$ 且满足 $\mathbf{G}\mathbf{H}^{\mathsf{T}} = \mathbf{0}$ 的矩阵 $\mathbf{H} \in \FF_q^{\left(n - k\right) \times n}$，从而合法码字集合精确刻画为 $\mathbf{H}$ 的右零空间：
 
 $$
 \mathbf{c} \in \mathcal{C} \iff \mathbf{H}\mathbf{c}^{\mathsf{T}} = \mathbf{0}.
@@ -66,29 +66,29 @@ $$ {#eq-it-syndrome}
 ::: proposition {#prop-it-code-bounds title="汉明界与辛格尔顿界"}
 设 $\mathcal{C} \subseteq \FF_q^n$ 为码字数 $\left\lvert \mathcal{C} \right\rvert = M$、最小距离 $d_{\min}$ 的分组码（若为线性码则 $M = q^k$），记纠错能力 $t = \lfloor \left(d_{\min} - 1\right)/2 \rfloor$，则：
 
-**(1)** 汉明界（球堆积界，Sphere-Packing Bound）：
+1. 汉明界（球堆积界，Sphere-Packing Bound）：
 
 $$
 M \sum_{j=0}^t \binom{n}{j}\left(q - 1\right)^j \leq q^n,
 $$ {#eq-it-hamming-bound}
 
-    等号成立的码称为完备码（Perfect Code）；
+等号成立的码称为完备码（Perfect Code）；
 
-**(2)** 辛格尔顿界（Singleton Bound）：
+2. 辛格尔顿界（Singleton Bound）：
 
 $$
 M \leq q^{n - d_{\min} + 1}, \qquad \text{对线性码即 } d_{\min} \leq n - k + 1,
 $$ {#eq-it-singleton-bound}
 
-    达到等号 $d_{\min} = n - k + 1$ 的线性码称为最大距离可分码（Maximum Distance Separable, MDS 码）。
+达到等号 $d_{\min} = n - k + 1$ 的线性码称为最大距离可分码（Maximum Distance Separable, MDS 码）。
 :::
 
 ::: proof
-半径为 $t$ 的每个汉明球包含 $\sum_{j=0}^t \binom{n}{j}\left(q - 1\right)^j$ 个向量；由 $d_{\min} \geq 2 t + 1$，围绕 $M$ 个码字的汉明球互不相交且总点数不超过全空间大小 $q^n$，即得汉明界。对于辛格尔顿界，删去每个码字的最后 $d_{\min} - 1$ 个坐标，由于任意两不同码字至少在 $d_{\min}$ 个位置相异，截断后的 $M$ 个长度为 $n - d_{\min} + 1$ 的前缀必两两不同，故 $M \leq q^{n - d_{\min} + 1}$。
+半径为 $t$ 的每个汉明球包含 $\displaystyle \sum_{j=0}^t \binom{n}{j}\left(q - 1\right)^j$ 个向量；由 $d_{\min} \geq 2 t + 1$，围绕 $M$ 个码字的汉明球互不相交且总点数不超过全空间大小 $q^n$，即得汉明界。对于辛格尔顿界，删去每个码字的最后 $d_{\min} - 1$ 个坐标，由于任意两不同码字至少在 $d_{\min}$ 个位置相异，截断后的 $M$ 个长度为 $n - d_{\min} + 1$ 的前缀必两两不同，故 $M \leq q^{n - d_{\min} + 1}$。
 :::
 
 ::: example {#exa-it-hamming-74 title="重复码与汉明 $\\left(7, 4\\right)$ 完备码"}
-最简单的纠错码是 $n = 2 m + 1$ 次二元重复码 $\left[2 m + 1, 1, 2 m + 1\right]$：将单比特重复发送 $2 m + 1$ 次并作多数投票，在翻转概率 $p < 0.5$ 的 BSC 上译码错误率为 $\sum_{j = m + 1}^{2 m + 1} \binom{2 m + 1}{j} p^j\left(1 - p\right)^{2 m + 1 - j}$。虽然随 $m \to \infty$ 错误率趋于零，但其编码率 $R = 1/\left(2 m + 1\right) \to 0$，远未达到信道容量。
+最简单的纠错码是 $n = 2 m + 1$ 次二元重复码 $\left[2 m + 1, 1, 2 m + 1\right]$：将单比特重复发送 $2 m + 1$ 次并作多数投票，在翻转概率 $p < 0.5$ 的 BSC 上译码错误率为 $\displaystyle \sum_{j = m + 1}^{2 m + 1} \binom{2 m + 1}{j} p^j\left(1 - p\right)^{2 m + 1 - j}$。虽然随 $m \to \infty$ 错误率趋于零，但其编码率 $R = 1/\left(2 m + 1\right) \to 0$，远未达到信道容量。
 
   相比之下，二元汉明 $\left[7, 4, 3\right]$ 码（更一般为 $\left[2^r - 1, 2^r - 1 - r, 3\right]$）将 $r = 3$ 维空间 $\FF_2^3$ 的全部 $2^3 - 1 = 7$ 个非零列向量依次排作校验矩阵：
 
@@ -103,12 +103,12 @@ $$ {numbered=false}
 
 ### 循环码、BCH 码与里德–所罗门码
 
-为了在较大码长下纠正多个错误并拥有高效的代数译码算法，编码理论引入了多项式环结构。若线性分组码 $\mathcal{C} \subseteq \FF_q^n$ 对循环右移封闭（即 $\left(c_0, c_1, \dots, c_{n - 1}\right) \in \mathcal{C} \implies \left(c_{n - 1}, c_0, \dots, c_{n - 2}\right) \in \mathcal{C}$），则称其为循环码（Cyclic Code）。将码字映射为商环 $\FF_q\left[x\right] / \left(x^n - 1\right)$ 中的多项式 $c\left(x\right) = \sum_{i=0}^{n - 1} c_i x^i$，循环码恰好对应商环中的理想，由唯一的首一生成多项式 $g\left(x\right) \mid \left(x^n - 1\right)$（次数为 $n - k$）所生成，码字编码仅需多项式乘法 $c\left(x\right) = u\left(x\right) g\left(x\right)$，校验则等价于检查 $c\left(x\right) \bmod g\left(x\right) = 0$。
+为了在较大码长下纠正多个错误并拥有高效的代数译码算法，编码理论引入了多项式环结构。若线性分组码 $\mathcal{C} \subseteq \FF_q^n$ 对循环右移封闭（即 $\left(c_0, c_1, \dots, c_{n - 1}\right) \in \mathcal{C} \implies \left(c_{n - 1}, c_0, \dots, c_{n - 2}\right) \in \mathcal{C}$），则称其为循环码（Cyclic Code）。将码字映射为商环 $\FF_q\left[x\right] / \left(x^n - 1\right)$ 中的多项式 $\displaystyle c\left(x\right) = \sum_{i=0}^{n - 1} c_i x^i$，循环码恰好对应商环中的理想，由唯一的首一生成多项式 $g\left(x\right) \mid \left(x^n - 1\right)$（次数为 $n - k$）所生成，码字编码仅需多项式乘法 $c\left(x\right) = u\left(x\right) g\left(x\right)$，校验则等价于检查 $c\left(x\right) \bmod g\left(x\right) = 0$。
 
 BCH 码是一类通过在扩域 $\FF_{q^m}$ 中指定生成多项式具有连续幂次根 $\alpha^b, \alpha^{b + 1}, \dots, \alpha^{b + \delta - 2}$ 来保证设计最小距离 $d_{\min} \geq \delta$ 的强大循环码家族。当取 $m = 1$（即码符号直接取自包含全部根的有限域 $\FF_q$，码长 $n = q - 1$）时，便得到工程应用最广泛的非二元代数分组码——里德–所罗门（Reed–Solomon, RS）码。
 
 ::: proposition {#prop-it-rs-code title="里德–所罗门码的 MDS 性质"}
-设 $\alpha$ 为有限域 $\FF_q$ 的本原元，$n = q - 1$，$1 \leq k \leq n$。将消息多项式 $m\left(x\right) = \sum_{j=0}^{k - 1} m_j x^j \in \FF_q\left[x\right]$ 在 $n$ 个非零域元素处求值，得到码字
+设 $\alpha$ 为有限域 $\FF_q$ 的本原元，$n = q - 1$，$1 \leq k \leq n$。将消息多项式 $\displaystyle m\left(x\right) = \sum_{j=0}^{k - 1} m_j x^j \in \FF_q\left[x\right]$ 在 $n$ 个非零域元素处求值，得到码字
 
 $$
 \mathbf{c} = \bigl(m\left(1\right),\, m\left(\alpha\right),\, m\left(\alpha^2\right),\, \dots,\, m\left(\alpha^{n - 1}\right)\bigr) \in \FF_q^n.
@@ -182,7 +182,7 @@ $$
 R^*\left(n, \varepsilon\right) = C - \sqrt{\frac{V}{n}}\, Q^{-1}\left(\varepsilon\right) + O\left(\frac{\log n}{n}\right),
 $$ {#eq-it-finite-blocklength}
 
-其中 $Q\left(x\right) = \int_x^{+\infty} \frac{1}{\sqrt{2\pi}}\mathrm{e}^{-t^2 / 2} \dif t$ 为标准正态尾概率函数，$V$ 称为信道色散（Channel Dispersion），定义为最优输入分布下信息密度 $i\left(X; Y\right) = \log_2\frac{W\left(Y \mid X\right)}{q^*\left(Y\right)}$ 的方差。对于翻转概率为 $p$ 的 BSC，有
+其中 $\displaystyle Q\left(x\right) = \int_x^{+\infty} \frac{1}{\sqrt{2\pi}}\mathrm{e}^{-t^2 / 2} \dif t$ 为标准正态尾概率函数，$V$ 称为信道色散（Channel Dispersion），定义为最优输入分布下信息密度 $i\left(X; Y\right) = \log_2\frac{W\left(Y \mid X\right)}{q^*\left(Y\right)}$ 的方差。对于翻转概率为 $p$ 的 BSC，有
 
 $$
 V_{\mathrm{BSC}} = p\left(1 - p\right)\left(\log_2\frac{1 - p}{p}\right)^2.

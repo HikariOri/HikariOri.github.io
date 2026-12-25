@@ -144,13 +144,13 @@ $$ {#eq-de-cole-hopf}
 ::: theorem {#thm-de-harmonic-props title="调和函数的平均值性质与最大值原理"}
 设 $\Omega \subset \RR^n$ 为有界连通开区域，$u \in C^2\left(\Omega\right) \cap C\left(\overline{\Omega}\right)$ 在 $\Omega$ 内调和（$\Delta u = 0$）。
 
-**(1)** 平均值性质（Mean Value Property）：对任意闭球 $\overline{B}_r\left(\mathbf{x}_0\right) \subset \Omega$，球心函数值等于球面平均值（亦等于球体平均值）：
+1. 平均值性质（Mean Value Property）：对任意闭球 $\overline{B}_r\left(\mathbf{x}_0\right) \subset \Omega$，球心函数值等于球面平均值（亦等于球体平均值）：
 
 $$
 u\left(\mathbf{x}_0\right) = \frac{1}{\left\lvert \partial B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{\partial B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif S\left(\mathbf{y}\right) = \frac{1}{\left\lvert B_r\left(\mathbf{x}_0\right) \right\rvert}\int_{B_r\left(\mathbf{x}_0\right)} u\left(\mathbf{y}\right)\dif\mathbf{y}.
 $$ {numbered=false}
 
-**(2)** 最大值原理（Maximum Principle）：$\max_{\overline{\Omega}} u = \max_{\partial\Omega} u$ 且 $\min_{\overline{\Omega}} u = \min_{\partial\Omega} u$；若 $u$ 在内点 $\mathbf{x}_0 \in \Omega$ 达到最大值或最小值，则 $u$ 在 $\Omega$ 内恒为常数。
+2. 最大值原理（Maximum Principle）：$\max_{\overline{\Omega}} u = \max_{\partial\Omega} u$ 且 $\min_{\overline{\Omega}} u = \min_{\partial\Omega} u$；若 $u$ 在内点 $\mathbf{x}_0 \in \Omega$ 达到最大值或最小值，则 $u$ 在 $\Omega$ 内恒为常数。
 :::
 
 最大值原理直接推导出 Dirichlet 边值问题解的唯一性与对边界数据的连续依赖性：若 $u_1, u_2$ 同解 $-\Delta u = f$，则差函数 $w = u_1 - u_2$ 调和，故 $\max_{\overline{\Omega}}\left\lvert w \right\rvert = \max_{\partial\Omega}\left\lvert w \right\rvert$。而对于纯 Neumann 泊松问题 $-\Delta u = f$（$\Omega$ 内）、$\frac{\partial u}{\partial n} = g$（$\partial\Omega$ 上），由散度定理立得必要相容条件（通量与总源项平衡）：
@@ -177,7 +177,7 @@ $$
 G\left(x, t\right) = \frac{1}{\sqrt{4\pi\alpha t}}\exp\!\left(-\frac{x^2}{4\alpha t}\right) \qquad \left(t > 0\right).
 $$ {#eq-de-heat-kernel}
 
-对满足适当增长条件的初值 $u\left(x, 0\right) = f\left(x\right)$，全空间解由卷积给出：$u\left(x, t\right) = \int_{-\infty}^{+\infty} G\left(x - \xi, t\right) f\left(\xi\right)\dif\xi$（高维热核为 $\left(4\pi\alpha t\right)^{-n/2}\exp\bigl(-\left\lVert \mathbf{x} \right\rVert^2 / \left(4\alpha t\right)\bigr)$）。
+对满足适当增长条件的初值 $u\left(x, 0\right) = f\left(x\right)$，全空间解由卷积给出：$\displaystyle u\left(x, t\right) = \int_{-\infty}^{+\infty} G\left(x - \xi, t\right) f\left(\xi\right)\dif\xi$（高维热核为 $\left(4\pi\alpha t\right)^{-n/2}\exp\bigl(-\left\lVert \mathbf{x} \right\rVert^2 / \left(4\alpha t\right)\bigr)$）。
 
 热核的解析结构直接揭示了热方程的三项本质特征：其一是强平滑效应（Smoothing Effect），即使初值存在间断，对任意 $t > 0$ 解立刻成为无穷次光滑函数；从傅里叶模态看，空间波数 $k$ 的模态 $\mathrm{e}^{\mathrm{i} k x}$ 按因子 $\mathrm{e}^{-\alpha k^2 t}$ 衰减，高频锯齿被极速抹平（这也是扩散方程用于图像去噪的理论根源）。其二是时间不可逆性，逆向时间求解热方程会令高频噪声按 $\mathrm{e}^{+\alpha k^2 t}$ 爆炸放大，属于典型的 Hadamard 不适定问题。其三是数学意义下的无限传播速度：因 $G\left(x, t\right) > 0$ 处处严格为正，任意非负非零紧支撑初值在任意微小 $t > 0$ 时刻即在全空间处处非零。
 
@@ -201,7 +201,7 @@ $$
 E\left(t\right) \coloneqq \frac{1}{2}\int_\Omega \left(u_t^2 + c^2\left\lVert \nabla u \right\rVert^2\right)\dif\mathbf{x},
 $$ {numbered=false}
 
-在齐次 Dirichlet 或齐次 Neumann 边界条件下分部积分即得 $\frac{\mathrm{d} E}{\mathrm{d} t} = \int_\Omega u_t\left(u_{tt} - c^2\Delta u\right)\dif\mathbf{x} = 0$，能量严格守恒且时间完全可逆，这一能量估计同样直接证明了波动方程初边值解的唯一性。@ref(tab-de-three-pdes) 系统比较了三大经典方程的核心特性。
+在齐次 Dirichlet 或齐次 Neumann 边界条件下分部积分即得 $\displaystyle \frac{\mathrm{d} E}{\mathrm{d} t} = \int_\Omega u_t\left(u_{tt} - c^2\Delta u\right)\dif\mathbf{x} = 0$，能量严格守恒且时间完全可逆，这一能量估计同样直接证明了波动方程初边值解的唯一性。@ref(tab-de-three-pdes) 系统比较了三大经典方程的核心特性。
 
 ::: table {#tab-de-three-pdes caption="拉普拉斯、热传导与波动三大经典偏微分方程系统对比"}
 | **比较维度** | **Laplace / Poisson 方程** | **热传导方程（Heat）** | **波动方程（Wave）** |
@@ -216,9 +216,9 @@ $$ {numbered=false}
 
 在三大基础线性方程之上，现代物理学、连续介质力学与控制论发展出若干里程碑式的偏微分方程模型：
 
-**(1)** 平流扩散与反应扩散方程：平流扩散方程 $u_t + \mathbf{v}\cdot\nabla u = D\Delta u$ 联合描述输运与分子扩散（用于污染物弥散）；反应扩散方程 $u_t = D\Delta u + f\left(u\right)$ 耦合扩散与局部化学/生态反应，其中 Fisher–KPP 方程 $u_t = D u_{xx} + r u\left(1 - u\right)$ 刻画行波入侵，而多组分耦合反应扩散系统在扩散系数差异触发的图灵不稳定性（Turing Instability）下能自发形成条纹、斑点等空间自组织斑图。
+1. 平流扩散与反应扩散方程：平流扩散方程 $u_t + \mathbf{v}\cdot\nabla u = D\Delta u$ 联合描述输运与分子扩散（用于污染物弥散）；反应扩散方程 $u_t = D\Delta u + f\left(u\right)$ 耦合扩散与局部化学/生态反应，其中 Fisher–KPP 方程 $u_t = D u_{xx} + r u\left(1 - u\right)$ 刻画行波入侵，而多组分耦合反应扩散系统在扩散系数差异触发的图灵不稳定性（Turing Instability）下能自发形成条纹、斑点等空间自组织斑图。
 
-**(2)** Navier–Stokes 方程组与雷诺数：描述不可压缩常黏度牛顿流体速度场 $\mathbf{v}$ 与压强 $p$ 的动量守恒与不可压缩约束写作
+2. Navier–Stokes 方程组与雷诺数：描述不可压缩常黏度牛顿流体速度场 $\mathbf{v}$ 与压强 $p$ 的动量守恒与不可压缩约束写作
 
 $$
 \rho\left(\frac{\partial \mathbf{v}}{\partial t} + \left(\mathbf{v}\cdot\nabla\right)\mathbf{v}\right) = -\nabla p + \mu\Delta\mathbf{v} + \mathbf{f}, \qquad \nabla\cdot\mathbf{v} = 0.
@@ -226,11 +226,11 @@ $$ {#eq-de-navier-stokes}
 
   方程左端包含局部加速度与非线性对流加速度，右端为压力梯度、黏性扩散与体积力。惯性力与黏性力之比由无量纲雷诺数 $\mathrm{Re} = \rho U L / \mu = U L / \nu$ 度量：低雷诺数呈层流，高雷诺数易激发失稳与湍流。三维不可压缩 Navier–Stokes 方程光滑解的全局存在性仍是克雷千禧年数学难题之一。
 
-**(3)** 薛定谔方程（Schrödinger Equation）：非相对论量子力学波函数 $\psi\left(\mathbf{x}, t\right)$ 满足含时方程 $\mathrm{i}\hbar\frac{\partial \psi}{\partial t} = -\frac{\hbar^2}{2m}\Delta\psi + V\left(\mathbf{x}\right)\psi$（$\left\lvert \psi \right\rvert^2$ 为位置概率密度）；分离时间因子 $\psi = \phi\left(\mathbf{x}\right)\mathrm{e}^{-\mathrm{i} E t / \hbar}$ 导出定态特征值方程 $-\frac{\hbar^2}{2m}\Delta\phi + V\phi = E\phi$。例如一维无限深势阱 $\left(0, L\right)$ 给出量子化能级 $E_n = \frac{n^2 \pi^2 \hbar^2}{2m L^2}$ 与本征波函数 $\phi_n\left(x\right) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)$。
+3. 薛定谔方程（Schrödinger Equation）：非相对论量子力学波函数 $\psi\left(\mathbf{x}, t\right)$ 满足含时方程 $\mathrm{i}\hbar\frac{\partial \psi}{\partial t} = -\frac{\hbar^2}{2m}\Delta\psi + V\left(\mathbf{x}\right)\psi$（$\left\lvert \psi \right\rvert^2$ 为位置概率密度）；分离时间因子 $\psi = \phi\left(\mathbf{x}\right)\mathrm{e}^{-\mathrm{i} E t / \hbar}$ 导出定态特征值方程 $-\frac{\hbar^2}{2m}\Delta\phi + V\phi = E\phi$。例如一维无限深势阱 $\left(0, L\right)$ 给出量子化能级 $E_n = \frac{n^2 \pi^2 \hbar^2}{2m L^2}$ 与本征波函数 $\phi_n\left(x\right) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)$。
 
-**(4)** 麦克斯韦方程组（Maxwell's Equations）：真空中电场 $\mathbf{E}$ 与磁场 $\mathbf{B}$ 满足耦合一阶偏微分方程组 $\nabla\cdot\mathbf{E} = \rho / \varepsilon_0$、$\nabla\cdot\mathbf{B} = 0$、$\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ 与 $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\partial_t\mathbf{E}$。在无源区域消元立得电磁波方程 $\mathbf{E}_{tt} = c^2\Delta\mathbf{E}$ 及光速关系 $c = 1 / \sqrt{\mu_0\varepsilon_0}$。
+4. 麦克斯韦方程组（Maxwell's Equations）：真空中电场 $\mathbf{E}$ 与磁场 $\mathbf{B}$ 满足耦合一阶偏微分方程组 $\nabla\cdot\mathbf{E} = \rho / \varepsilon_0$、$\nabla\cdot\mathbf{B} = 0$、$\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ 与 $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\partial_t\mathbf{E}$。在无源区域消元立得电磁波方程 $\mathbf{E}_{tt} = c^2\Delta\mathbf{E}$ 及光速关系 $c = 1 / \sqrt{\mu_0\varepsilon_0}$。
 
-**(5)** 哈密顿–雅可比（HJ）与 HJB 方程：经典力学与几何光学中的一阶完全非线性偏微分方程写作 $S_t + H\left(\mathbf{x}, \nabla S, t\right) = 0$（如 $S_t + \frac{1}{2m}\left\lVert \nabla S \right\rVert^2 + V\left(\mathbf{x}\right) = 0$）。在连续时间最优控制 $\dot{\mathbf{x}} = \mathbf{f}\left(t, \mathbf{x}, \mathbf{a}\right)$ 中，最小代价价值函数 $V\left(t, \mathbf{x}\right) = \inf_{\mathbf{a}}\bigl[\int_t^T \ell\left(s, \mathbf{x}_s, \mathbf{a}_s\right)\dif s + g\left(\mathbf{x}_T\right)\bigr]$ 满足动态规划的哈密顿–雅可比–贝尔曼（HJB）方程：
+5. 哈密顿–雅可比（HJ）与 HJB 方程：经典力学与几何光学中的一阶完全非线性偏微分方程写作 $S_t + H\left(\mathbf{x}, \nabla S, t\right) = 0$（如 $S_t + \frac{1}{2m}\left\lVert \nabla S \right\rVert^2 + V\left(\mathbf{x}\right) = 0$）。在连续时间最优控制 $\dot{\mathbf{x}} = \mathbf{f}\left(t, \mathbf{x}, \mathbf{a}\right)$ 中，最小代价价值函数 $\displaystyle V\left(t, \mathbf{x}\right) = \inf_{\mathbf{a}}\bigl[\int_t^T \ell\left(s, \mathbf{x}_s, \mathbf{a}_s\right)\dif s + g\left(\mathbf{x}_T\right)\bigr]$ 满足动态规划的哈密顿–雅可比–贝尔曼（HJB）方程：
 
 $$
 V_t + \inf_{\mathbf{a}}\Bigl\{\ell\left(t, \mathbf{x}, \mathbf{a}\right) + \nabla V\cdot\mathbf{f}\left(t, \mathbf{x}, \mathbf{a}\right)\Bigr\} = 0, \qquad V\left(T, \mathbf{x}\right) = g\left(\mathbf{x}\right).

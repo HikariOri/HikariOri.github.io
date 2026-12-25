@@ -49,7 +49,7 @@ $$
 \hat{I}_N = \frac{1}{N}\sum_{i=1}^N \frac{f\left(\mathbf{X}_i\right)}{p\left(\mathbf{X}_i\right)} \approx \int_\Omega f\left(\mathbf{x}\right)\dif\mathbf{x}
 $$ {#eq-calc-is}
 
-（当在 $\left[a, b\right]$ 上均匀采样 $p\left(x\right) = 1 / \left(b - a\right)$ 时退化为基本蒙特卡洛估计 $\frac{b - a}{N}\sum_{i=1}^N f\left(X_i\right)$）。令 $Y_i = f\left(\mathbf{X}_i\right) / p\left(\mathbf{X}_i\right)$，则 $\mathbb{E}\left[\hat{I}_N\right] = I$（无偏估计），且当 $\sigma^2 = \operatorname{Var}\left(Y_1\right) < \infty$ 时，由独立性有 $\operatorname{Var}\left(\hat{I}_N\right) = \sigma^2 / N$，故均方根误差为
+（当在 $\left[a, b\right]$ 上均匀采样 $p\left(x\right) = 1 / \left(b - a\right)$ 时退化为基本蒙特卡洛估计 $\displaystyle \frac{b - a}{N}\sum_{i=1}^N f\left(X_i\right)$）。令 $Y_i = f\left(\mathbf{X}_i\right) / p\left(\mathbf{X}_i\right)$，则 $\mathbb{E}\left[\hat{I}_N\right] = I$（无偏估计），且当 $\sigma^2 = \operatorname{Var}\left(Y_1\right) < \infty$ 时，由独立性有 $\operatorname{Var}\left(\hat{I}_N\right) = \sigma^2 / N$，故均方根误差为
 
 $$
 \sqrt{\mathbb{E}\left[\left(\hat{I}_N - I\right)^2\right]} = \frac{\sigma}{\sqrt{N}} = O\!\left(\frac{1}{\sqrt{N}}\right).
@@ -106,7 +106,7 @@ $$
 \int_a^b \left[\frac{\partial L}{\partial y} - \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right)\right]\eta\left(x\right)\dif x = 0.
 $$ {numbered=false}
 
-  最后应用变分法基本引理：记方括号内连续函数为 $M\left(x\right)$，若存在某点 $x_0 \in \left(a, b\right)$ 使 $M\left(x_0\right) > 0$（小于零同理），则由连续性存在子区间 $\left[c, d\right] \subseteq \left(a, b\right)$ 上 $M\left(x\right) > 0$；构造在 $\left(c, d\right)$ 上取正值 $\left(x - c\right)^3\left(d - x\right)^3$、在外部恒为零的 $C^2$ 测试函数 $\eta$，将导出 $\int_a^b M\left(x\right)\eta\left(x\right)\dif x > 0$，矛盾。故 $M\left(x\right) \equiv 0$，@ref(eq-calc-euler-lagrange)得证。
+  最后应用变分法基本引理：记方括号内连续函数为 $M\left(x\right)$，若存在某点 $x_0 \in \left(a, b\right)$ 使 $M\left(x_0\right) > 0$（小于零同理），则由连续性存在子区间 $\left[c, d\right] \subseteq \left(a, b\right)$ 上 $M\left(x\right) > 0$；构造在 $\left(c, d\right)$ 上取正值 $\left(x - c\right)^3\left(d - x\right)^3$、在外部恒为零的 $C^2$ 测试函数 $\eta$，将导出 $\displaystyle \int_a^b M\left(x\right)\eta\left(x\right)\dif x > 0$，矛盾。故 $M\left(x\right) \equiv 0$，@ref(eq-calc-euler-lagrange)得证。
 :::
 
 ### 走向现代高阶数学分析
@@ -147,13 +147,13 @@ $$ {#eq-calc-gbm}
 ::: table {#tab-calc-formula-cheat caption="微积分与数学分析核心公式速查"}
 | **核心主题** | **代表公式** |
 | --- | --- |
-| 极限、连续与导数 | $\lim_{x \to a} f\left(x\right) = f\left(a\right)$,  $f'\left(x\right) = \lim_{h \to 0}\dfrac{f\left(x + h\right) - f\left(x\right)}{h}$,  $\frac{\mathrm{d} y}{\mathrm{d} x} = \frac{\mathrm{d} y}{\mathrm{d} u}\frac{\mathrm{d} u}{\mathrm{d} x}$ |
-| 基本定理与分部积分 | $\int_a^b f\left(x\right)\dif x = F\left(b\right) - F\left(a\right)$,  $\int u\dif v = u v - \int v\dif u$ |
+| 极限、连续与导数 | $\displaystyle \lim_{x \to a} f\left(x\right) = f\left(a\right)$,  $\displaystyle f'\left(x\right) = \lim_{h \to 0}\dfrac{f\left(x + h\right) - f\left(x\right)}{h}$,  $\frac{\mathrm{d} y}{\mathrm{d} x} = \frac{\mathrm{d} y}{\mathrm{d} u}\frac{\mathrm{d} u}{\mathrm{d} x}$ |
+| 基本定理与分部积分 | $\displaystyle \int_a^b f\left(x\right)\dif x = F\left(b\right) - F\left(a\right)$,  $\displaystyle \int u\dif v = u v - \int v\dif u$ |
 | 多元微商与链式法则 | $\mathrm{d}f = \left\langle \nabla f, \mathrm{d}\mathbf{x} \right\rangle$,  $D_{\mathbf{u}} f = \left\langle \nabla f, \mathbf{u} \right\rangle$,  $\mathbf{J}_{\mathbf{f} \circ \mathbf{g}} = \mathbf{J}_{\mathbf{f}} \mathbf{J}_{\mathbf{g}}$,  $\mathbf{H}_f = \mathbf{J}_{\nabla f}$ |
-| 向量分析与广义斯托克斯 | $\nabla \cdot \mathbf{F},\;\nabla \times \mathbf{F},\;\Delta f = \tr\left(\mathbf{H}_f\right)$,  $\int_M \mathrm{d}\omega = \int_{\partial M}\omega$ |
-| 泰勒展开（一元与多元） | $f\left(x\right) = \sum_{k=0}^n \dfrac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k + R_n\left(x\right)$,  $f\left(\mathbf{x} + \mathbf{h}\right) = f\left(\mathbf{x}\right) + \nabla f^{\mathsf{T}}\mathbf{h} + \frac{1}{2}\mathbf{h}^{\mathsf{T}} \mathbf{H}_f \mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert^2\right)$ |
-| 傅里叶与拉普拉斯变换 | $\hat{f}\left(\omega\right) = \int_{-\infty}^\infty f\left(t\right) \mathrm{e}^{-\mathrm{i}\omega t}\dif t$,  $\mathcal{F}\left\{f * g\right\} = \hat{f}\hat{g}$,  $\mathcal{L}\left\{f'\right\} = s F\left(s\right) - f\left(0\right)$ |
-| 约束优化与变分法 | $\nabla f + \sum \lambda_i\nabla g_i + \sum \mu_j\nabla h_j = \mathbf{0}$ ($\lambda_i \geq 0,\; \lambda_i g_i = 0$),  $\frac{\partial L}{\partial y} - \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right) = 0$ |
+| 向量分析与广义斯托克斯 | $\nabla \cdot \mathbf{F},\;\nabla \times \mathbf{F},\;\Delta f = \tr\left(\mathbf{H}_f\right)$,  $\displaystyle \int_M \mathrm{d}\omega = \int_{\partial M}\omega$ |
+| 泰勒展开（一元与多元） | $\displaystyle f\left(x\right) = \sum_{k=0}^n \dfrac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k + R_n\left(x\right)$,  $f\left(\mathbf{x} + \mathbf{h}\right) = f\left(\mathbf{x}\right) + \nabla f^{\mathsf{T}}\mathbf{h} + \frac{1}{2}\mathbf{h}^{\mathsf{T}} \mathbf{H}_f \mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert^2\right)$ |
+| 傅里叶与拉普拉斯变换 | $\displaystyle \hat{f}\left(\omega\right) = \int_{-\infty}^\infty f\left(t\right) \mathrm{e}^{-\mathrm{i}\omega t}\dif t$,  $\mathcal{F}\left\{f * g\right\} = \hat{f}\hat{g}$,  $\mathcal{L}\left\{f'\right\} = s F\left(s\right) - f\left(0\right)$ |
+| 约束优化与变分法 | $\displaystyle \nabla f + \sum \lambda_i\nabla g_i + \sum \mu_j\nabla h_j = \mathbf{0}$ ($\lambda_i \geq 0,\; \lambda_i g_i = 0$),  $\frac{\partial L}{\partial y} - \frac{\mathrm{d} }{\mathrm{d} x}\!\left(\frac{\partial L}{\partial y'}\right) = 0$ |
 :::
 
 ::: remark

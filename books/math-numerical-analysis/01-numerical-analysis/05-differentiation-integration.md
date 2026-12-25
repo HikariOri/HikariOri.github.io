@@ -5,7 +5,7 @@ title: "数值微分、自动微分与数值积分"
 
 # 数值微分、自动微分与数值积分
 
-微积分中的求导与定积分是连结连续物理模型与离散算法的核心算子。当被微函数仅以黑箱程序或离散采样给出、或被积函数没有初等原函数（如高斯误差函数 $\int \mathrm{e}^{-x^2}\dif x$）时，需要借助数值微分、自动微分与数值求积公式进行计算[@burden-faires]。与数值积分天然具有“平均平滑效应”不同，数值微分本质上属于轻度病态问题：微小步长下的函数值相减会放大舍入误差与观测噪声，因而对误差平衡和算法选择提出了独特挑战。
+微积分中的求导与定积分是连结连续物理模型与离散算法的核心算子。当被微函数仅以黑箱程序或离散采样给出、或被积函数没有初等原函数（如高斯误差函数 $\displaystyle \int \mathrm{e}^{-x^2}\dif x$）时，需要借助数值微分、自动微分与数值求积公式进行计算[@burden-faires]。与数值积分天然具有“平均平滑效应”不同，数值微分本质上属于轻度病态问题：微小步长下的函数值相减会放大舍入误差与观测噪声，因而对误差平衡和算法选择提出了独特挑战。
 
 ## 有限差分、外推与自动微分 {#sec-na-num-diff}
 
@@ -19,11 +19,11 @@ $$ {numbered=false}
 
 由此立得三类最基础的一阶导数差分近似：
 
-**(1)** 前向差分（Forward Difference）：$D_+ f\left(x\right) \coloneqq \frac{f\left(x + h\right) - f\left(x\right)}{h} = f'\left(x\right) + \frac{h}{2}f''\left(x\right) + O\left(h^2\right)$，一阶精度 $O\left(h\right)$；
+1. 前向差分（Forward Difference）：$D_+ f\left(x\right) \coloneqq \frac{f\left(x + h\right) - f\left(x\right)}{h} = f'\left(x\right) + \frac{h}{2}f''\left(x\right) + O\left(h^2\right)$，一阶精度 $O\left(h\right)$；
 
-**(2)** 后向差分（Backward Difference）：$D_- f\left(x\right) \coloneqq \frac{f\left(x\right) - f\left(x - h\right)}{h} = f'\left(x\right) - \frac{h}{2}f''\left(x\right) + O\left(h^2\right)$，一阶精度 $O\left(h\right)$；
+2. 后向差分（Backward Difference）：$D_- f\left(x\right) \coloneqq \frac{f\left(x\right) - f\left(x - h\right)}{h} = f'\left(x\right) - \frac{h}{2}f''\left(x\right) + O\left(h^2\right)$，一阶精度 $O\left(h\right)$；
 
-**(3)** 中心差分（Central Difference）：因偶次导数项精确抵消，达到二阶精度 $O\left(h^2\right)$：
+3. 中心差分（Central Difference）：因偶次导数项精确抵消，达到二阶精度 $O\left(h^2\right)$：
 
 $$
 f'\left(x\right) = \frac{f\left(x + h\right) - f\left(x - h\right)}{2h} - \frac{h^2}{6}f'''\left(x\right) + O\left(h^4\right).
@@ -117,37 +117,37 @@ $$ {#eq-na-quad-gen}
 
 将 $\left[a, b\right]$ 等分为 $n$ 个步长 $h = \left(b - a\right)/n$ 的子区间（节点 $x_i = a + i h$，$f_i \coloneqq f\left(x_i\right)$），在每个子区间上用低次插值多项式积分并累加，即得经典复合求积公式：
 
-**(1)** 矩形法与中点法：左端点矩形法 $h\sum_{i=0}^{n-1} f_i$ 与右端点矩形法 $h\sum_{i=1}^{n} f_i$ 具有一阶全局精度 $O\left(h\right)$；复合中点法（Midpoint Rule）$h\sum_{i=0}^{n-1} f\left(x_i + h/2\right)$ 因区间对称抵消一次误差项，达到二阶全局精度 $O\left(h^2\right)$（代数精度 $1$）。
+1. 矩形法与中点法：左端点矩形法 $\displaystyle h\sum_{i=0}^{n-1} f_i$ 与右端点矩形法 $\displaystyle h\sum_{i=1}^{n} f_i$ 具有一阶全局精度 $O\left(h\right)$；复合中点法（Midpoint Rule）$\displaystyle h\sum_{i=0}^{n-1} f\left(x_i + h/2\right)$ 因区间对称抵消一次误差项，达到二阶全局精度 $O\left(h^2\right)$（代数精度 $1$）。
 
-**(2)** 复合梯形法（Composite Trapezoidal Rule）：单区间公式为 $\frac{b-a}{2}\left[f\left(a\right) + f\left(b\right)\right]$（余项 $-\frac{\left(b-a\right)^3}{12}f''\left(\xi\right)$），复合形式与误差为
+2. 复合梯形法（Composite Trapezoidal Rule）：单区间公式为 $\frac{b-a}{2}\left[f\left(a\right) + f\left(b\right)\right]$（余项 $-\frac{\left(b-a\right)^3}{12}f''\left(\xi\right)$），复合形式与误差为
 
 $$
 T_n = h\left[\frac{f_0 + f_n}{2} + \sum_{i=1}^{n-1} f_i\right], \qquad
       I - T_n = -\frac{b - a}{12} h^2 f''\left(\xi\right) = O\left(h^2\right).
 $$ {#eq-na-trapezoid}
 
-**(3)** 复合辛普森法（Composite Simpson's Rule）：单区间用三点二次插值给出 $\frac{b-a}{6}\bigl[f\left(a\right) + 4 f\bigl(\frac{a+b}{2}\bigr) + f\left(b\right)\bigr]$，因对称性代数精度意外升至 $3$；当 $n$ 为偶数时，复合形式与四阶全局误差为
+3. 复合辛普森法（Composite Simpson's Rule）：单区间用三点二次插值给出 $\frac{b-a}{6}\bigl[f\left(a\right) + 4 f\bigl(\frac{a+b}{2}\bigr) + f\left(b\right)\bigr]$，因对称性代数精度意外升至 $3$；当 $n$ 为偶数时，复合形式与四阶全局误差为
 
 $$
 S_n = \frac{h}{3}\left(f_0 + 4 f_1 + 2 f_2 + 4 f_3 + \cdots + 4 f_{n-1} + f_n\right), \qquad
       I - S_n = -\frac{b - a}{180} h^4 f^{\left(4\right)}\left(\xi\right) = O\left(h^4\right).
 $$ {#eq-na-simpson}
 
-上述公式（连同四点 Simpson $3/8$ 公式与五点 Boole 公式）均属于等距节点插值型求积——牛顿–柯特斯（Newton–Cotes）公式族。与高次等距插值遭遇龙格现象同源，当阶数 $n \geq 8$ 时闭型牛顿–柯特斯公式开始出现负权重，导致 $\sum \left\lvert w_i \right\rvert$ 急剧膨胀、舍入误差剧烈放大。因此实际计算中绝不使用单区间高阶牛顿–柯特斯公式，而是采用低阶复合公式、龙贝格外推或高斯求积。
+上述公式（连同四点 Simpson $3/8$ 公式与五点 Boole 公式）均属于等距节点插值型求积——牛顿–柯特斯（Newton–Cotes）公式族。与高次等距插值遭遇龙格现象同源，当阶数 $n \geq 8$ 时闭型牛顿–柯特斯公式开始出现负权重，导致 $\displaystyle \sum \left\lvert w_i \right\rvert$ 急剧膨胀、舍入误差剧烈放大。因此实际计算中绝不使用单区间高阶牛顿–柯特斯公式，而是采用低阶复合公式、龙贝格外推或高斯求积。
 
 ### 高斯求积、龙贝格积分与自适应求积
 
 若放开节点必须等距的限制，同时将 $n$ 个节点 $x_1, \dots, x_n$ 与 $n$ 个权重 $w_1, \dots, w_n$ 视作 $2n$ 个自由参数进行优化，便能够达到 $n$ 点求积公式的理论代数精度上限 $2n - 1$，这就是高斯求积（Gaussian Quadrature）[@burden-faires]。
 
 ::: theorem {#thm-na-gauss-quad title="高斯求积的正交多项式刻画"}
-设 $w\left(x\right) > 0$ 为区间 $\left(a, b\right)$ 上的可积权函数，$\left\{P_k\right\}$ 为关于权 $w$ 的正交多项式族。求积公式 $\int_a^b w\left(x\right) f\left(x\right)\dif x \approx \sum_{i=1}^{n} w_i f\left(x_i\right)$ 具有最高代数精度 $2n - 1$，当且仅当：
+设 $w\left(x\right) > 0$ 为区间 $\left(a, b\right)$ 上的可积权函数，$\left\{P_k\right\}$ 为关于权 $w$ 的正交多项式族。求积公式 $\displaystyle \int_a^b w\left(x\right) f\left(x\right)\dif x \approx \sum_{i=1}^{n} w_i f\left(x_i\right)$ 具有最高代数精度 $2n - 1$，当且仅当：
 
 1. 节点 $x_1, \dots, x_n$ 恰为 $n$ 次正交多项式 $P_n\left(x\right)$ 在 $\left(a, b\right)$ 内的 $n$ 个互异实零点；
-2. 权重取插值型积分 $w_i = \int_a^b w\left(x\right) L_i\left(x\right)\dif x = \int_a^b w\left(x\right) \left[L_i\left(x\right)\right]^2 \dif x > 0$（全体权重严格为正，因而天然数值稳定）。
+2. 权重取插值型积分 $\displaystyle w_i = \int_a^b w\left(x\right) L_i\left(x\right)\dif x = \int_a^b w\left(x\right) \left[L_i\left(x\right)\right]^2 \dif x > 0$（全体权重严格为正，因而天然数值稳定）。
 :::
 
 ::: proof
-对任意次数不超过 $2n - 1$ 的多项式 $p\left(x\right)$，作带余除法 $p\left(x\right) = q\left(x\right) P_n\left(x\right) + r\left(x\right)$，其中 $\deg q \leq n - 1$ 且 $\deg r \leq n - 1$。因 $P_n$ 与一切次数低于 $n$ 的多项式正交，有 $\int_a^b w q P_n\dif x = 0$；又因 $P_n\left(x_i\right) = 0$，故 $p\left(x_i\right) = r\left(x_i\right)$。于是当权重为插值型时，$\sum_{i=1}^{n} w_i p\left(x_i\right) = \sum_{i=1}^{n} w_i r\left(x_i\right) = \int_a^b w r\dif x = \int_a^b w p\dif x$。对 $L_i^2 \in \mathcal{P}_{2n-2}$ 应用该精确性即得 $w_i = \int_a^b w L_i^2\dif x > 0$。反之，若对 $\mathcal{P}_{2n-1}$ 精确，令 $p = q P_n$（$\deg q < n$）并取 $P_n\left(x\right) = \prod_{i=1}^{n}\left(x - x_i\right)$，立得 $\int_a^b w q P_n\dif x = \sum w_i q\left(x_i\right) P_n\left(x_i\right) = 0$，即 $P_n$ 必为 $n$ 次正交多项式。
+对任意次数不超过 $2n - 1$ 的多项式 $p\left(x\right)$，作带余除法 $p\left(x\right) = q\left(x\right) P_n\left(x\right) + r\left(x\right)$，其中 $\deg q \leq n - 1$ 且 $\deg r \leq n - 1$。因 $P_n$ 与一切次数低于 $n$ 的多项式正交，有 $\displaystyle \int_a^b w q P_n\dif x = 0$；又因 $P_n\left(x_i\right) = 0$，故 $p\left(x_i\right) = r\left(x_i\right)$。于是当权重为插值型时，$\displaystyle \sum_{i=1}^{n} w_i p\left(x_i\right) = \sum_{i=1}^{n} w_i r\left(x_i\right) = \int_a^b w r\dif x = \int_a^b w p\dif x$。对 $L_i^2 \in \mathcal{P}_{2n-2}$ 应用该精确性即得 $\displaystyle w_i = \int_a^b w L_i^2\dif x > 0$。反之，若对 $\mathcal{P}_{2n-1}$ 精确，令 $p = q P_n$（$\deg q < n$）并取 $\displaystyle P_n\left(x\right) = \prod_{i=1}^{n}\left(x - x_i\right)$，立得 $\displaystyle \int_a^b w q P_n\dif x = \sum w_i q\left(x_i\right) P_n\left(x_i\right) = 0$，即 $P_n$ 必为 $n$ 次正交多项式。
 :::
 
 例如在标准区间 $\left[-1, 1\right]$ 上（一般有限区间 $\left[a, b\right]$ 可经仿射变换 $x = \frac{b-a}{2}t + \frac{a+b}{2}$ 归约），二点与三点 Gauss–Legendre 求积公式分别为
@@ -157,7 +157,7 @@ $$
   \int_{-1}^{1} f\left(x\right)\dif x \approx \frac{5}{9}f\left(-\sqrt{\frac{3}{5}}\right) + \frac{8}{9}f\left(0\right) + \frac{5}{9}f\left(\sqrt{\frac{3}{5}}\right),
 $$ {numbered=false}
 
-仅用 $2$ 个与 $3$ 个节点即可分别精确积分三次与五次多项式。对应@ref(tab-na-orth-poly)中的各类权函数，即可衍生 Gauss–Legendre、Gauss–Hermite（$\int_{\RR} \mathrm{e}^{-x^2} f\left(x\right)\dif x$，在正态期望与贝叶斯推断中极为常用）、Gauss–Laguerre（$\int_0^{\infty} \mathrm{e}^{-x} f\left(x\right)\dif x$）、Gauss–Chebyshev 与 Gauss–Jacobi 求积族；计算节点与权重则可通过 Golub–Welsch 算法转化为对称三对角 Jacobi 矩阵的特征值问题高效求解。
+仅用 $2$ 个与 $3$ 个节点即可分别精确积分三次与五次多项式。对应@ref(tab-na-orth-poly)中的各类权函数，即可衍生 Gauss–Legendre、Gauss–Hermite（$\displaystyle \int_{\RR} \mathrm{e}^{-x^2} f\left(x\right)\dif x$，在正态期望与贝叶斯推断中极为常用）、Gauss–Laguerre（$\displaystyle \int_0^{\infty} \mathrm{e}^{-x} f\left(x\right)\dif x$）、Gauss–Chebyshev 与 Gauss–Jacobi 求积族；计算节点与权重则可通过 Golub–Welsch 算法转化为对称三对角 Jacobi 矩阵的特征值问题高效求解。
 
 龙贝格积分（Romberg Integration）另辟蹊径：利用 Euler–Maclaurin 展开指出复合梯形公式 $T_n$ 对充分光滑函数仅含步长偶次幂误差 $T\left(h\right) = I + c_1 h^2 + c_2 h^4 + c_3 h^6 + \cdots$。定义第 $0$ 列 $R_{k, 0} \coloneqq T_{2^k}$（每次区间折半恰好完全复用上一级全部函数值），反复应用理查森外推构造龙贝格三角表：
 
@@ -174,7 +174,7 @@ $$ {#eq-na-romberg}
 | --- | --- | --- |
 | Gauss–Kronrod / 自适应 Clenshaw–Curtis | 一般分段光滑与局部尖峰积分 | 嵌套节点复用与局部误差递归加密 |
 | Tanh–Sinh（双指数）求积 | 端点代数/对数弱奇异积分 | 通过双指数变量替换使被积函数端点超指数衰减 |
-| Filon 方法与 Levin 配点法 | 高频振荡积分 $\int f\left(x\right)\mathrm{e}^{\mathrm{i}\omega x}\dif x$ | 仅逼近慢变振幅 $f$ 或求解非振荡 ODE，克服 $\omega \gg 1$ 瓶颈 |
+| Filon 方法与 Levin 配点法 | 高频振荡积分 $\displaystyle \int f\left(x\right)\mathrm{e}^{\mathrm{i}\omega x}\dif x$ | 仅逼近慢变振幅 $f$ 或求解非振荡 ODE，克服 $\omega \gg 1$ 瓶颈 |
 | 稀疏网格（Smolyak Sparse Grid） | 中等维数（$d \approx 5 \text{--} 20$）光滑积分 | 缓解张量积求积 $N^d$ 的维数灾难 |
 | Monte Carlo / Quasi-Monte Carlo | 高维积分与金融衍生品期望 | 随机或低差异序列采样，收敛指数不直接依赖维数 $d$ |
 :::

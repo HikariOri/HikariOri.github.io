@@ -19,7 +19,7 @@ $$ {#eq-gt-extensive}
 刻画，其中：$N$ 为参与者集合；$H$ 为非空前缀封闭的行动历史（节点）集合；$Z \subseteq H$ 为终端历史集合；$P \colon H \setminus Z \to N \cup \{0\}$ 指定每个非终端节点的行动者（$0$ 表示“自然”随机节点）；$A(h)$ 为历史 $h$ 处的可选行动集；$\mathcal{I} = (\mathcal{I}_i)_{i\in N}$ 为各参与者的信息集（Information Set）划分，同一信息集 $I \in \mathcal{I}_i$ 内的节点在决策时无法区分且满足 $A(h) = A(I)$；$u_i \colon Z \to \mathbb{R}$ 为终端收益函数；$\rho(\cdot \mid h)$ 为自然节点处的概率分布。
 :::
 
-在扩展式博弈中，参与者 $i$ 的纯策略是一个为每个信息集 $I \in \mathcal{I}_i$ 指定唯一行动的映射 $s_i \colon \mathcal{I}_i \to \bigcup_I A(I)$；而行为策略（Behavioral Strategy）$\beta_i(\cdot \mid I) \in \Delta(A(I))$ 则是在每个信息集上独立随机化。
+在扩展式博弈中，参与者 $i$ 的纯策略是一个为每个信息集 $I \in \mathcal{I}_i$ 指定唯一行动的映射 $\displaystyle s_i \colon \mathcal{I}_i \to \bigcup_I A(I)$；而行为策略（Behavioral Strategy）$\beta_i(\cdot \mid I) \in \Delta(A(I))$ 则是在每个信息集上独立随机化。
 
 ::: theorem {#thm-gt-kuhn title="库恩定理（Kuhn, 1953）"}
 在有限且具有完美记忆（Perfect Recall，即参与者不会遗忘自己曾经知晓的信息和采取过的行动）的扩展式博弈中，任意混合策略均存在与之实现等价（在所有终端节点上诱导相同概率分布）的行为策略，反之亦然。
@@ -84,9 +84,9 @@ $$ {#eq-gt-bne}
 
 对于动态不完全信息博弈，需将策略 $\sigma^*$ 与各信息集上的信念系统 $\mu^*$ 联合刻画为评估 $(\sigma^*, \mu^*)$。若满足以下两条件，则称 $(\sigma^*, \mu^*)$ 为完美贝叶斯均衡（Perfect Bayesian Equilibrium，PBE）：
 
-**(1)** 序贯理性（Sequential Rationality）：在每个信息集上，给定信念 $\mu^*$ 与对手策略 $\sigma_{-i}^*$，参与者选择的后续策略最大化条件期望收益；
+1. 序贯理性（Sequential Rationality）：在每个信息集上，给定信念 $\mu^*$ 与对手策略 $\sigma_{-i}^*$，参与者选择的后续策略最大化条件期望收益；
 
-**(2)** 贝叶斯一致性（Bayesian Consistency）：在均衡路径上以正概率到达的每个信息集处，信念 $\mu^*$ 由贝叶斯公式
+2. 贝叶斯一致性（Bayesian Consistency）：在均衡路径上以正概率到达的每个信息集处，信念 $\mu^*$ 由贝叶斯公式
 
 $$
 P(t \mid s) = \frac{P(s \mid t) P(t)}{\sum_{t'} P(s \mid t') P(t')}
@@ -106,12 +106,12 @@ $$ {#eq-gt-bayes-update}
 
 ## 经典寡头竞争与竞赛模型 {#sec-gt-oligopoly}
 
-产业组织理论中的三类经典竞争博弈展示了同时决策、序贯承诺与战略变量的深刻差异。考虑线性市场逆需求函数 $P(Q) = a - bQ$（其中 $Q = \sum_{i=1}^{n} q_i$，$a > c > 0$，$b > 0$），各企业边际成本均为常数 $c$。
+产业组织理论中的三类经典竞争博弈展示了同时决策、序贯承诺与战略变量的深刻差异。考虑线性市场逆需求函数 $P(Q) = a - bQ$（其中 $\displaystyle Q = \sum_{i=1}^{n} q_i$，$a > c > 0$，$b > 0$），各企业边际成本均为常数 $c$。
 
 ::: proposition {#prop-gt-oligopoly title="古诺均衡、伯特兰均衡与斯塔克尔伯格均衡"}
 在标准线性需求与相同常数边际成本条件下：
 
-**(1)** 古诺竞争（Cournot，$n$ 家企业同时选产量）：企业 $i$ 最大化 $\pi_i = (a - bQ - c)q_i$，一阶条件给出唯一纳什均衡产量与均衡价格
+1. 古诺竞争（Cournot，$n$ 家企业同时选产量）：企业 $i$ 最大化 $\pi_i = (a - bQ - c)q_i$，一阶条件给出唯一纳什均衡产量与均衡价格
 
 $$
 q_i^* = \frac{a - c}{b(n + 1)}, \qquad P^* = \frac{a + nc}{n + 1}.
@@ -119,9 +119,9 @@ $$ {#eq-gt-cournot}
 
   当 $n \to \infty$ 时，均衡价格 $P^*$ 收敛至完全竞争边际成本 $c$。
 
-**(2)** 伯特兰竞争（Bertrand，双寡头同质商品同时定价且无产能约束）：任意高于 $c$ 的报价均可被微幅降价抢占全部市场，从而导致唯一纳什均衡为 $p_1^* = p_2^* = c$（伯特兰悖论）。
+2. 伯特兰竞争（Bertrand，双寡头同质商品同时定价且无产能约束）：任意高于 $c$ 的报价均可被微幅降价抢占全部市场，从而导致唯一纳什均衡为 $p_1^* = p_2^* = c$（伯特兰悖论）。
 
-**(3)** 斯塔克尔伯格竞争（Stackelberg，双寡头序贯选产量）：跟随者最优反应为 $q_F(q_L) = (a - c - bq_L)/(2b)$，领导者代入最大化自身利润 $\pi_L(q_L, q_F(q_L))$，求得唯一 SPNE 为
+3. 斯塔克尔伯格竞争（Stackelberg，双寡头序贯选产量）：跟随者最优反应为 $q_F(q_L) = (a - c - bq_L)/(2b)$，领导者代入最大化自身利润 $\pi_L(q_L, q_F(q_L))$，求得唯一 SPNE 为
 
 $$
 q_L^* = \frac{a - c}{2b}, \qquad q_F^* = \frac{a - c}{4b}.

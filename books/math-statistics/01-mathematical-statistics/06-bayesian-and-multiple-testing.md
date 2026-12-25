@@ -14,7 +14,7 @@ title: "贝叶斯统计与多重假设检验"
 在频率学派眼中，未知参数 $\theta$ 是确定常数，概率只用于刻画数据在重复抽样下的长期频率；而在贝叶斯学派看来，概率是量化一切不确定性的统一数学语言，因此未知参数 $\theta$ 同样可以赋予反映观测前认知的先验分布（Prior Distribution）$p\left(\theta\right)$。将《概率论》的贝叶斯公式（@ref(math-probability::thm-prob-bayes)）应用于参数与样本的联合分布，即可在观测数据 $X$ 后得到完整的后验分布（Posterior Distribution）[@gelman-bda]。
 
 ::: theorem {#thm-stat-bayes title="贝叶斯推断基本定理"}
-设参数 $\theta$ 的先验密度（或质量函数）为 $p\left(\theta\right)$，给定 $\theta$ 下观测数据的似然函数为 $p\left(X \mid \theta\right)$，且边缘似然（Marginal Likelihood / Evidence）$p\left(X\right) = \int_\Theta p\left(X \mid \theta\right) p\left(\theta\right)\dif\theta \in \left(0, \infty\right)$。则给定数据 $X$ 时 $\theta$ 的后验分布为
+设参数 $\theta$ 的先验密度（或质量函数）为 $p\left(\theta\right)$，给定 $\theta$ 下观测数据的似然函数为 $p\left(X \mid \theta\right)$，且边缘似然（Marginal Likelihood / Evidence）$\displaystyle p\left(X\right) = \int_\Theta p\left(X \mid \theta\right) p\left(\theta\right)\dif\theta \in \left(0, \infty\right)$。则给定数据 $X$ 时 $\theta$ 的后验分布为
 
 $$
 p\left(\theta \mid X\right) = \frac{p\left(X \mid \theta\right) p\left(\theta\right)}{p\left(X\right)} \propto p\left(X \mid \theta\right) p\left(\theta\right).
@@ -71,7 +71,7 @@ $$ {numbered=false}
 
 ### 计算贝叶斯：MCMC 与变分推断
 
-在非共轭、高维复杂模型中，边缘似然积分 $p\left(X\right) = \int p\left(X \mid \theta\right) p\left(\theta\right)\dif\theta$ 往往无法解析计算。现代贝叶斯计算主要依托两条互补技术路线：随机抽样（MCMC）与确定性优化（变分推断）。
+在非共轭、高维复杂模型中，边缘似然积分 $\displaystyle p\left(X\right) = \int p\left(X \mid \theta\right) p\left(\theta\right)\dif\theta$ 往往无法解析计算。现代贝叶斯计算主要依托两条互补技术路线：随机抽样（MCMC）与确定性优化（变分推断）。
 
 马尔可夫链蒙特卡洛（Markov Chain Monte Carlo，MCMC）通过构造以目标后验 $\pi\left(\theta\right) = p\left(\theta \mid X\right)$ 为平稳分布的遍历马尔可夫链，仅利用未归一化密度 $\tilde{\pi}\left(\theta\right) = p\left(X \mid \theta\right)p\left(\theta\right)$ 即可采集近似后验样本。最通用的框架是 Metropolis–Hastings（MH）算法：在当前状态 $\theta$ 处按提议分布 $q\left(\theta' \mid \theta\right)$ 提出候选状态 $\theta'$，并以接受概率
 
@@ -94,7 +94,7 @@ $$ {#eq-stat-elbo}
 :::
 
 ::: proof
-利用条件概率关系 $p\left(X, \theta\right) = p\left(\theta \mid X\right)p\left(X\right)$ 及 $\int q_\phi\left(\theta\right)\dif\theta = 1$，将 $\ln p\left(X\right)$ 写成关于 $q_\phi$ 的期望并插入项 $\ln q_\phi\left(\theta\right)$：
+利用条件概率关系 $p\left(X, \theta\right) = p\left(\theta \mid X\right)p\left(X\right)$ 及 $\displaystyle \int q_\phi\left(\theta\right)\dif\theta = 1$，将 $\ln p\left(X\right)$ 写成关于 $q_\phi$ 的期望并插入项 $\ln q_\phi\left(\theta\right)$：
 
 $$
 \begin{aligned}
@@ -139,19 +139,19 @@ $$ {#eq-stat-fwer-indep}
 设同时检验 $m$ 个原假设，其中有 $m_0$ 个原假设为真（$m_0 \leq m$ 未知）。记 $R$ 为检验过程最终拒绝的原假设总数，$V$ 为其中被错误拒绝的真实原假设数（假阳性数），显然 $0 \leq V \leq R$ 且 $V \leq m_0$。
 
 ::: definition {#def-stat-fwer-fdr title="族错误率、错误发现比例与错误发现率"}
-**(1)** 族错误率（Family-wise Error Rate，FWER）定义为至少发生一次第一类错误的概率：
+1. 族错误率（Family-wise Error Rate，FWER）定义为至少发生一次第一类错误的概率：
 
 $$
 \operatorname{FWER} = \mathbb{P}\left(V \geq 1\right).
 $$ {#eq-stat-fwer}
 
-**(2)** 错误发现比例（False Discovery Proportion，FDP）定义为所有拒绝中假阳性所占的随机比例（无拒绝时定义为 $0$）：
+2. 错误发现比例（False Discovery Proportion，FDP）定义为所有拒绝中假阳性所占的随机比例（无拒绝时定义为 $0$）：
 
 $$
 \operatorname{FDP} = \frac{V}{\max\left(R, 1\right)}.
 $$ {numbered=false}
 
-**(3)** 错误发现率（False Discovery Rate，FDR）定义为错误发现比例的数学期望：
+3. 错误发现率（False Discovery Rate，FDR）定义为错误发现比例的数学期望：
 
 $$
 \operatorname{FDR} = \mathbb{E}\left[\frac{V}{\max\left(R, 1\right)}\right].
@@ -227,7 +227,7 @@ $$
 $$ {numbered=false}
 :::
 
-从几何直观上看，BH 过程将有序 $p$ 值散点 $\left(k, p_{\left(k\right)}\right)$ 与过原点的斜线 $y = \frac{q}{m} x$ 对比，找到最后一个落在该斜线下方的点作为截断点：当信号丰富时，大量小 $p$ 值抬高了 $k^*$，使后续检验的门槛自动放宽，从而具备自适应高功效。若各检验之间存在未知的任意负相关或复杂相依结构，可将 BH 阈值收紧因子 $c\left(m\right) = \sum_{j=1}^m \frac{1}{j} \approx \ln m + \gamma$，即采用 Benjamini–Yekutieli（BY）过程 $p_{\left(k\right)} \leq \frac{k}{m c\left(m\right)} q$，它以适度保守为代价在任意相依结构下无条件保证 $\operatorname{FDR} \leq q$。主要多重检验校正方法汇总于@ref(tab-stat-multiple-testing)。
+从几何直观上看，BH 过程将有序 $p$ 值散点 $\left(k, p_{\left(k\right)}\right)$ 与过原点的斜线 $y = \frac{q}{m} x$ 对比，找到最后一个落在该斜线下方的点作为截断点：当信号丰富时，大量小 $p$ 值抬高了 $k^*$，使后续检验的门槛自动放宽，从而具备自适应高功效。若各检验之间存在未知的任意负相关或复杂相依结构，可将 BH 阈值收紧因子 $\displaystyle c\left(m\right) = \sum_{j=1}^m \frac{1}{j} \approx \ln m + \gamma$，即采用 Benjamini–Yekutieli（BY）过程 $p_{\left(k\right)} \leq \frac{k}{m c\left(m\right)} q$，它以适度保守为代价在任意相依结构下无条件保证 $\operatorname{FDR} \leq q$。主要多重检验校正方法汇总于@ref(tab-stat-multiple-testing)。
 
 ::: table {#tab-stat-multiple-testing caption="常见多重假设检验校正方法对比"}
 | **方法** | **控制目标** | **相依假设与特点** |

@@ -53,7 +53,7 @@ $$ {numbered=false}
 :::
 
 ::: remark
-偏差–方差分解揭示了现代统计学与机器学习的核心权衡：无偏估计量未必在 MSE 意义下最优。例如对正态总体方差估计，形如 $c\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$ 的估计量在 $c = 1/\left(n + 1\right)$ 时达到最小 MSE，虽然有偏却严格优于无偏估计 $S^2$（$c = 1/\left(n - 1\right)$）与最大似然估计（$c = 1/n$）。第四章的岭回归与 Lasso 同样以引入适度偏差为代价换取方差的大幅压缩。
+偏差–方差分解揭示了现代统计学与机器学习的核心权衡：无偏估计量未必在 MSE 意义下最优。例如对正态总体方差估计，形如 $\displaystyle c\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$ 的估计量在 $c = 1/\left(n + 1\right)$ 时达到最小 MSE，虽然有偏却严格优于无偏估计 $S^2$（$c = 1/\left(n - 1\right)$）与最大似然估计（$c = 1/n$）。第四章的岭回归与 Lasso 同样以引入适度偏差为代价换取方差的大幅压缩。
 :::
 
 ### 矩估计、最大似然估计与贝叶斯点估计
@@ -98,7 +98,7 @@ $$ {#eq-stat-mle}
 最大似然估计满足极为便利的函数不变性（Equivariance）：若 $\hat{\theta}$ 是 $\theta$ 的 MLE，且 $g\left(\theta\right)$ 是任意单值变换，则 $g\left(\hat{\theta}\right)$ 即为 $g\left(\theta\right)$ 的 MLE（在轮廓似然意义下亦成立）。
 
 ::: example {#ex-stat-mle-examples title="伯努利分布与正态分布的最大似然估计"}
-(1) 设 $X_1, \dots, X_n \iid \operatorname{Bernoulli}\left(p\right)$（$p \in \left(0, 1\right)$），记 $k = \sum_{i=1}^n x_i$。对数似然为 $\ell\left(p\right) = k\ln p + \left(n - k\right)\ln\left(1 - p\right)$，求导令 $\ell'\left(p\right) = k/p - \left(n - k\right)/\left(1 - p\right) = 0$，得唯一驻点 $\hat{p}_{\mathrm{MLE}} = k/n = \overline{x}$；又 $\ell''\left(p\right) = -k/p^2 - \left(n - k\right)/\left(1 - p\right)^2 < 0$，确为全局极大值。
+(1) 设 $X_1, \dots, X_n \iid \operatorname{Bernoulli}\left(p\right)$（$p \in \left(0, 1\right)$），记 $\displaystyle k = \sum_{i=1}^n x_i$。对数似然为 $\ell\left(p\right) = k\ln p + \left(n - k\right)\ln\left(1 - p\right)$，求导令 $\ell'\left(p\right) = k/p - \left(n - k\right)/\left(1 - p\right) = 0$，得唯一驻点 $\hat{p}_{\mathrm{MLE}} = k/n = \overline{x}$；又 $\ell''\left(p\right) = -k/p^2 - \left(n - k\right)/\left(1 - p\right)^2 < 0$，确为全局极大值。
 
   (2) 设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$。对数似然为
 
@@ -117,7 +117,7 @@ $$ {numbered=false}
 
 若进一步将未知参数 $\theta$ 视为服从先验分布 $p\left(\theta\right)$ 的随机变量，则由贝叶斯定理（参见第六章及@ref(math-probability::thm-prob-bayes)）可得后验密度 $p\left(\theta \mid X\right) \propto p\left(X \mid \theta\right)p\left(\theta\right)$。由此引出两类贝叶斯视角下的点估计[@gelman-bda]：
 
-**(1)** 最大后验估计（Maximum A Posteriori，MAP）选取后验密度极大值点：
+1. 最大后验估计（Maximum A Posteriori，MAP）选取后验密度极大值点：
 
 $$
 \hat{\theta}_{\mathrm{MAP}} = \argmax_{\theta} \left[\ln p\left(X \mid \theta\right) + \ln p\left(\theta\right)\right].
@@ -125,7 +125,7 @@ $$ {#eq-stat-map}
 
   从优化角度看，对数先验项 $\ln p\left(\theta\right)$ 恰好起着正则化惩罚的作用（例如高斯先验对应 $L_2$ 惩罚，拉普拉斯先验对应 $L_1$ 惩罚）。
 
-**(2)** 贝叶斯决策估计（Bayes Estimator）在给定损失函数 $L\left(\theta, a\right)$ 下最小化后验期望损失 $\mathbb{E}\left[L\left(\theta, a\right) \mid X\right]$。对平方损失 $L\left(\theta, a\right) = \left(\theta - a\right)^2$，求导 $\frac{\mathrm{d} }{\mathrm{d} a}\mathbb{E}\left[\left(\theta - a\right)^2 \mid X\right] = -2\left(\mathbb{E}\left[\theta \mid X\right] - a\right) = 0$ 得最优估计为后验均值 $\hat{\theta}_{\mathrm{Bayes}} = \mathbb{E}\left[\theta \mid X\right]$；对绝对损失 $L\left(\theta, a\right) = \left\lvert \theta - a \right\rvert$，最优估计为后验中位数。
+2. 贝叶斯决策估计（Bayes Estimator）在给定损失函数 $L\left(\theta, a\right)$ 下最小化后验期望损失 $\mathbb{E}\left[L\left(\theta, a\right) \mid X\right]$。对平方损失 $L\left(\theta, a\right) = \left(\theta - a\right)^2$，求导 $\frac{\mathrm{d} }{\mathrm{d} a}\mathbb{E}\left[\left(\theta - a\right)^2 \mid X\right] = -2\left(\mathbb{E}\left[\theta \mid X\right] - a\right) = 0$ 得最优估计为后验均值 $\hat{\theta}_{\mathrm{Bayes}} = \mathbb{E}\left[\theta \mid X\right]$；对绝对损失 $L\left(\theta, a\right) = \left\lvert \theta - a \right\rvert$，最优估计为后验中位数。
 
 ## 充分统计量与一致最小方差无偏估计 {#sec-stat-sufficiency-umvu}
 
@@ -216,7 +216,7 @@ $$ {numbered=false}
 :::
 
 ::: remark
-在含有不可观测潜变量 $Z$ 的复杂模型（如高斯混合模型与含缺失数据模型）中，边际对数似然 $\ell\left(\theta\right) = \ln\int p\left(X, z; \theta\right)\dif z$ 往往难以直接求导解析最大化。期望最大化算法（Expectation-Maximization，EM）交替执行两步迭代：E 步在当前参数 $\theta^{\left(t\right)}$ 下计算完整数据对数似然的条件期望 $Q\left(\theta \mid \theta^{\left(t\right)}\right) = \allowbreak \EE_{Z \mid X, \theta^{\left(t\right)}}\left[\ln p\left(X, Z; \theta\right)\right]$；M 步最大化 $Q\left(\theta \mid \theta^{\left(t\right)}\right)$ 更新 $\theta^{\left(t+1\right)}$。借由琴生不等式可证每步迭代均保证观测似然单调不降：$\ell\left(\theta^{\left(t+1\right)}\right) \geq \ell\left(\theta^{\left(t\right)}\right)$。
+在含有不可观测潜变量 $Z$ 的复杂模型（如高斯混合模型与含缺失数据模型）中，边际对数似然 $\displaystyle \ell\left(\theta\right) = \ln\int p\left(X, z; \theta\right)\dif z$ 往往难以直接求导解析最大化。期望最大化算法（Expectation-Maximization，EM）交替执行两步迭代：E 步在当前参数 $\theta^{\left(t\right)}$ 下计算完整数据对数似然的条件期望 $Q\left(\theta \mid \theta^{\left(t\right)}\right) = \allowbreak \EE_{Z \mid X, \theta^{\left(t\right)}}\left[\ln p\left(X, Z; \theta\right)\right]$；M 步最大化 $Q\left(\theta \mid \theta^{\left(t\right)}\right)$ 更新 $\theta^{\left(t+1\right)}$。借由琴生不等式可证每步迭代均保证观测似然单调不降：$\ell\left(\theta^{\left(t+1\right)}\right) \geq \ell\left(\theta^{\left(t\right)}\right)$。
 :::
 
 ## 费舍尔信息、克拉美–罗下界与大样本性质 {#sec-stat-crlb-asymptotics}
@@ -231,7 +231,7 @@ $$
 U\left(\theta\right) = \frac{\partial \ell\left(\theta\right)}{\partial \theta} = \frac{\partial}{\partial\theta}\ln f\left(\mathbf{X}; \theta\right).
 $$ {#eq-stat-score}
 
-对归一化恒等式 $\int f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = 1$ 两端关于 $\theta$ 求导并交换积分与求导次序，得
+对归一化恒等式 $\displaystyle \int f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = 1$ 两端关于 $\theta$ 求导并交换积分与求导次序，得
 
 $$
 0 = \int \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} = \int \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = \EE_\theta\left[U\left(\theta\right)\right],
@@ -266,7 +266,7 @@ $$ {#eq-stat-crlb}
 :::
 
 ::: proof
-对无偏性等式 $\tau\left(\theta\right) = \int W\left(\mathbf{x}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x}$ 两端关于 $\theta$ 求导，利用求导与积分可交换性得
+对无偏性等式 $\displaystyle \tau\left(\theta\right) = \int W\left(\mathbf{x}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x}$ 两端关于 $\theta$ 求导，利用求导与积分可交换性得
 
 $$
 \tau'\left(\theta\right) = \int W\left(\mathbf{x}\right) \frac{\partial f\left(\mathbf{x}; \theta\right)}{\partial \theta}\dif\mathbf{x} = \int W\left(\mathbf{x}\right) \left(\frac{\partial \ln f\left(\mathbf{x}; \theta\right)}{\partial \theta}\right) f\left(\mathbf{x}; \theta\right)\dif\mathbf{x} = \EE_\theta\left[W U\left(\theta\right)\right].
@@ -308,7 +308,7 @@ $$
 \sqrt{n}\left(\hat{\theta}_n - \theta_0\right) = \frac{\frac{1}{\sqrt{n}}\ell'\left(\theta_0\right)}{-\frac{1}{n}\ell''\left(\tilde{\theta}_n\right)}.
 $$ {numbered=false}
 
-  观察分子：$\ell'\left(\theta_0\right) = \sum_{i=1}^n \frac{\partial }{\partial \theta}\ln f\left(X_i; \theta_0\right)$ 是 $n$ 个零均值、方差为 $I_1\left(\theta_0\right)$ 的独立同分布随机变量之和，由中心极限定理（@ref(math-probability::thm-prob-clt)）有
+  观察分子：$\displaystyle \ell'\left(\theta_0\right) = \sum_{i=1}^n \frac{\partial }{\partial \theta}\ln f\left(X_i; \theta_0\right)$ 是 $n$ 个零均值、方差为 $I_1\left(\theta_0\right)$ 的独立同分布随机变量之和，由中心极限定理（@ref(math-probability::thm-prob-clt)）有
 
 $$
 \frac{1}{\sqrt{n}}\ell'\left(\theta_0\right) \xrightarrow{d} \mathcal{N}\left(0, I_1\left(\theta_0\right)\right).

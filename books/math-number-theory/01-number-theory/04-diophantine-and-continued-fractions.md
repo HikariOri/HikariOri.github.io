@@ -183,4 +183,4 @@ $$
 \QQ \subsetneq \overline{\QQ} \subsetneq \CC.
 $$ {numbered=false}
 
-因为 $\overline{\QQ}$ 可数而 $\CC$ 不可数，几乎所有实数与复数均为超越数；但具体判定一个自然出现的常数是否为超越数却极为困难。例如 $\sqrt{2}, \sqrt[3]{5}, \mathrm{i}, \sqrt{2} + \sqrt{3}$ 均为非有理代数数（后者满足 $x^4 - 10x^2 + 1 = 0$），而自然对数底 $\mathrm{e}$（Hermite，1873 年）与圆周率 $\pi$（Lindemann，1882 年）均为超越数。利用刘维尔定理可直接构造显式超越数，如刘维尔常数 $L = \sum_{k=1}^{\infty} 10^{-k!}$，其截断逼近误差小于 $2 / q_n^{n+1}$，突破任意固定次数代数数的逼近下界。超越数论的进一步基石包括林德曼–魏尔斯特拉斯定理（Lindemann–Weierstrass Theorem）、格尔丰德–施奈德定理（Gelfond–Schneider Theorem，据此可断定 $2^{\sqrt{2}}$ 为超越数）、贝克（Baker）关于对数线性型的理论，以及尚未解决的沙努尔猜想（Schanuel's Conjecture）。
+因为 $\overline{\QQ}$ 可数而 $\CC$ 不可数，几乎所有实数与复数均为超越数；但具体判定一个自然出现的常数是否为超越数却极为困难。例如 $\sqrt{2}, \sqrt[3]{5}, \mathrm{i}, \sqrt{2} + \sqrt{3}$ 均为非有理代数数（后者满足 $x^4 - 10x^2 + 1 = 0$），而自然对数底 $\mathrm{e}$（Hermite，1873 年）与圆周率 $\pi$（Lindemann，1882 年）均为超越数。利用刘维尔定理可直接构造显式超越数，如刘维尔常数 $\displaystyle L = \sum_{k=1}^{\infty} 10^{-k!}$，其截断逼近误差小于 $2 / q_n^{n+1}$，突破任意固定次数代数数的逼近下界。超越数论的进一步基石包括林德曼–魏尔斯特拉斯定理（Lindemann–Weierstrass Theorem）、格尔丰德–施奈德定理（Gelfond–Schneider Theorem，据此可断定 $2^{\sqrt{2}}$ 为超越数）、贝克（Baker）关于对数线性型的理论，以及尚未解决的沙努尔猜想（Schanuel's Conjecture）。

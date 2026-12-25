@@ -52,14 +52,14 @@ $\mathcal{F}_1$、$\mathcal{F}_3$、$\mathcal{F}_4$ 均为 $\sigma$-代数；$\m
 :::
 
 ::: solution {fold="closed"}
-1. $X^c = \varnothing$ 可数，故 $X \in \mathcal{F}$；定义关于 $A$ 与 $A^c$ 对称，故对补集封闭；设 $\left\{A_n\right\} \subseteq \mathcal{F}$，若全部 $A_n$ 可数，则可数个可数集之并 $\bigcup_n A_n$ 仍可数从而属于 $\mathcal{F}$；若存在 $A_{n_0}$ 使 $A_{n_0}^c$ 可数，则 $\bigl(\bigcup_n A_n\bigr)^c = \bigcap_n A_n^c \subseteq A_{n_0}^c$ 必可数，故 $\bigcup_n A_n \in \mathcal{F}$。
+1. $X^c = \varnothing$ 可数，故 $X \in \mathcal{F}$；定义关于 $A$ 与 $A^c$ 对称，故对补集封闭；设 $\left\{A_n\right\} \subseteq \mathcal{F}$，若全部 $A_n$ 可数，则可数个可数集之并 $\displaystyle \bigcup_n A_n$ 仍可数从而属于 $\mathcal{F}$；若存在 $A_{n_0}$ 使 $A_{n_0}^c$ 可数，则 $\displaystyle \bigl(\bigcup_n A_n\bigr)^c = \bigcap_n A_n^c \subseteq A_{n_0}^c$ 必可数，故 $\displaystyle \bigcup_n A_n \in \mathcal{F}$。
 2. 任一单点集有限（可数），故必属于 $\mathcal{F}$。
 3. 在 $X = \RR$ 上，区间 $\left[0, 1\right]$ 与其补集均不可数，故 $\left[0, 1\right] \notin \mathcal{F}$，从而 $\mathcal{F} \neq \mathcal{P}\left(\RR\right)$。
 4. 任何包含所有单点集的 $\sigma$-代数必包含所有可数集（可数个单点之并）及所有余可数集（可数集之补），因此必包含 $\mathcal{F}$；而 $\mathcal{F}$ 自身已是 $\sigma$-代数，故为最小者。
 :::
 
 ::: exercise {#ex-mt-5 title="集合列的上极限与下极限"}
-分别求下列实数子集列的 $\limsup_{n \to \infty} A_n$ 与 $\liminf_{n \to \infty} A_n$：
+分别求下列实数子集列的 $\displaystyle \limsup_{n \to \infty} A_n$ 与 $\displaystyle \liminf_{n \to \infty} A_n$：
 
 $$
 \begin{aligned}
@@ -72,10 +72,10 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-- (a) 单调递减，故 $\limsup A_n = \liminf A_n = \bigcap_{n=1}^{\infty} \left(0, 1 / n\right) = \varnothing$；
-- (b) 单调递增，故 $\limsup A_n = \liminf A_n = \bigcup_{n=1}^{\infty} \left(-n, n\right) = \RR$；
-- (c) 奇偶交替，故 $\limsup A_n = \left[0, 2\right] \cup \left[1, 3\right] = \left[0, 3\right]$，$\liminf A_n = \left[0, 2\right] \cap \left[1, 3\right] = \left[1, 2\right]$；
-- (d) 对任意 $x \in \RR$，当 $n > x$ 时 $x \notin A_n$，故 $\limsup A_n = \liminf A_n = \varnothing$。
+- (a) 单调递减，故 $\displaystyle \limsup A_n = \liminf A_n = \bigcap_{n=1}^{\infty} \left(0, 1 / n\right) = \varnothing$；
+- (b) 单调递增，故 $\displaystyle \limsup A_n = \liminf A_n = \bigcup_{n=1}^{\infty} \left(-n, n\right) = \RR$；
+- (c) 奇偶交替，故 $\displaystyle \limsup A_n = \left[0, 2\right] \cup \left[1, 3\right] = \left[0, 3\right]$，$\displaystyle \liminf A_n = \left[0, 2\right] \cap \left[1, 3\right] = \left[1, 2\right]$；
+- (d) 对任意 $x \in \RR$，当 $n > x$ 时 $x \notin A_n$，故 $\displaystyle \limsup A_n = \liminf A_n = \varnothing$。
 :::
 
 ::: exercise {#ex-mt-6 title="Borel $\\sigma$-代数的等价生成族"}
@@ -83,7 +83,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-记 $\mathcal{G}_1 = \sigma\bigl(\left\{\left(-\infty, a\right] \mid a \in \RR\right\}\bigr)$ 与 $\mathcal{G}_2 = \sigma\bigl(\left\{\left(-\infty, q\right] \mid q \in \QQ\right\}\bigr)$。每个 $\left(-\infty, a\right]$ 是闭集，故 $\mathcal{G}_2 \subseteq \mathcal{G}_1 \subseteq \mathcal{B}\left(\RR\right)$。反之，由 $\QQ$ 的稠密性，对任意 $a \in \RR$ 可取递减有理数列 $q_n \downarrow a$ 得 $\left(-\infty, a\right] = \bigcap_{n=1}^{\infty} \left(-\infty, q_n\right] \in \mathcal{G}_2$，故 $\mathcal{G}_1 = \mathcal{G}_2$；进一步任意开区间 $\left(a, b\right) = \bigcup_{n=1}^{\infty} \bigl(\left(-\infty, b - 1 / n\right] \setminus \left(-\infty, a\right]\bigr) \in \mathcal{G}_1$，而实数轴上任一开集均为至多可数个开区间之并，故 $\mathcal{B}\left(\RR\right) \subseteq \mathcal{G}_1 = \mathcal{G}_2$。根源在于 $\RR$ 可分（$\QQ$ 可数稠密），任意实数区间都可通过有理端点区间的可数交并逼近。
+记 $\mathcal{G}_1 = \sigma\bigl(\left\{\left(-\infty, a\right] \mid a \in \RR\right\}\bigr)$ 与 $\mathcal{G}_2 = \sigma\bigl(\left\{\left(-\infty, q\right] \mid q \in \QQ\right\}\bigr)$。每个 $\left(-\infty, a\right]$ 是闭集，故 $\mathcal{G}_2 \subseteq \mathcal{G}_1 \subseteq \mathcal{B}\left(\RR\right)$。反之，由 $\QQ$ 的稠密性，对任意 $a \in \RR$ 可取递减有理数列 $q_n \downarrow a$ 得 $\displaystyle \left(-\infty, a\right] = \bigcap_{n=1}^{\infty} \left(-\infty, q_n\right] \in \mathcal{G}_2$，故 $\mathcal{G}_1 = \mathcal{G}_2$；进一步任意开区间 $\displaystyle \left(a, b\right) = \bigcup_{n=1}^{\infty} \bigl(\left(-\infty, b - 1 / n\right] \setminus \left(-\infty, a\right]\bigr) \in \mathcal{G}_1$，而实数轴上任一开集均为至多可数个开区间之并，故 $\mathcal{B}\left(\RR\right) \subseteq \mathcal{G}_1 = \mathcal{G}_2$。根源在于 $\RR$ 可分（$\QQ$ 可数稠密），任意实数区间都可通过有理端点区间的可数交并逼近。
 :::
 
 ::: exercise {#ex-mt-7 title="$\\pi$-$\\lambda$ 定理与分布唯一性"}
@@ -105,7 +105,7 @@ $$ {numbered=false}
 
 ::: solution {fold="closed"}
 1. $\NN^c = \varnothing$ 有限故 $\NN \in \mathcal{A}$；补集运算在有限集与余有限集间互换；两有限集之并有限，含余有限集之并仍余有限，故 $\mathcal{A}$ 是集合代数。
-2. 偶数集 $2\NN = \bigcup_{k=0}^{\infty} \left\{2k\right\}$ 是 $\mathcal{A}$ 中单点集的可数并，但既非有限也非余有限，故 $2\NN \notin \mathcal{A}$，$\mathcal{A}$ 非 $\sigma$-代数。
+2. 偶数集 $\displaystyle 2\NN = \bigcup_{k=0}^{\infty} \left\{2k\right\}$ 是 $\mathcal{A}$ 中单点集的可数并，但既非有限也非余有限，故 $2\NN \notin \mathcal{A}$，$\mathcal{A}$ 非 $\sigma$-代数。
 3. $\sigma\left(\mathcal{A}\right)$ 包含一切单点集，从而包含 $\NN$ 的任意子集（至多可数个单点之并），即 $\sigma\left(\mathcal{A}\right) = \mathcal{P}\left(\NN\right)$。
 4. 由单调类定理（@ref(thm-mt-monotone-class)），包含集合代数 $\mathcal{A}$ 的最小单调类等于 $\sigma\left(\mathcal{A}\right) = \mathcal{P}\left(\NN\right)$。
 :::
@@ -113,7 +113,7 @@ $$ {numbered=false}
 ### 测度、外测度与测度扩张
 
 ::: exercise {#ex-mt-9 title="离散测度计算与归一化"}
-设 $X = \left\{1, 2, 3, 4, 5\right\}$，定义 $\mu\left(A\right) \coloneqq \sum_{k \in A} k^2$。计算 $\mu\left(X\right)$、$\mu\left(\left\{1, 3, 5\right\}\right)$、$\mu\left(\left\{2, 4\right\}\right)$ 与 $\mu\left(\varnothing\right)$，判断 $\mu$ 是否为概率测度，若否，给出将其归一化为概率测度的方法。
+设 $X = \left\{1, 2, 3, 4, 5\right\}$，定义 $\displaystyle \mu\left(A\right) \coloneqq \sum_{k \in A} k^2$。计算 $\mu\left(X\right)$、$\mu\left(\left\{1, 3, 5\right\}\right)$、$\mu\left(\left\{2, 4\right\}\right)$ 与 $\mu\left(\varnothing\right)$，判断 $\mu$ 是否为概率测度，若否，给出将其归一化为概率测度的方法。
 :::
 
 ::: solution {fold="closed"}
@@ -121,19 +121,19 @@ $\mu\left(X\right) = 1 + 4 + 9 + 16 + 25 = 55$，$\mu\left(\left\{1, 3, 5\right\
 :::
 
 ::: exercise {#ex-mt-10 title="几何级数概率测度"}
-在正整数集 $\NN^+$ 上定义 $\mu\left(A\right) \coloneqq \sum_{n \in A} 2^{-n}$（$A \subseteq \NN^+$）。证明 $\mu$ 是概率测度，并计算 $\mu\left(\left\{2, 4, 6, \dots\right\}\right)$、$\mu\left(\left\{1, 3, 5, \dots\right\}\right)$ 与 $\mu\left(\left\{n \in \NN^+ \mid n \geq 5\right\}\right)$。
+在正整数集 $\NN^+$ 上定义 $\displaystyle \mu\left(A\right) \coloneqq \sum_{n \in A} 2^{-n}$（$A \subseteq \NN^+$）。证明 $\mu$ 是概率测度，并计算 $\mu\left(\left\{2, 4, 6, \dots\right\}\right)$、$\mu\left(\left\{1, 3, 5, \dots\right\}\right)$ 与 $\mu\left(\left\{n \in \NN^+ \mid n \geq 5\right\}\right)$。
 :::
 
 ::: solution {fold="closed"}
-总测度 $\mu\left(\NN^+\right) = \sum_{n=1}^{\infty} 2^{-n} = 1$，且非负级数的任意重新分组求和不变保证可数可加性，故 $\mu$ 为概率测度。进一步得 $\mu\left(\left\{2, 4, 6, \dots\right\}\right) = \sum_{k=1}^{\infty} 2^{-2k} = 1 / 3$，$\mu\left(\left\{1, 3, 5, \dots\right\}\right) = 1 - 1 / 3 = 2 / 3$，$\mu\left(\left\{n \mid n \geq 5\right\}\right) = \sum_{n=5}^{\infty} 2^{-n} = 1 / 16$。
+总测度 $\displaystyle \mu\left(\NN^+\right) = \sum_{n=1}^{\infty} 2^{-n} = 1$，且非负级数的任意重新分组求和不变保证可数可加性，故 $\mu$ 为概率测度。进一步得 $\displaystyle \mu\left(\left\{2, 4, 6, \dots\right\}\right) = \sum_{k=1}^{\infty} 2^{-2k} = 1 / 3$，$\mu\left(\left\{1, 3, 5, \dots\right\}\right) = 1 - 1 / 3 = 2 / 3$，$\displaystyle \mu\left(\left\{n \mid n \geq 5\right\}\right) = \sum_{n=5}^{\infty} 2^{-n} = 1 / 16$。
 :::
 
 ::: exercise {#ex-mt-11 title="狄拉克测度线性组合"}
-设 $\mu = 2\delta_0 + 3\delta_1 + 5\delta_2$。求 $\mu\left(\left[0, 1\right]\right)$、$\mu\left(\left(0, 2\right)\right)$、$\mu\left(\RR\right)$、$\mu\left(\QQ\right)$ 以及积分 $\int_{\RR} x^2 \dif\mu\left(x\right)$。
+设 $\mu = 2\delta_0 + 3\delta_1 + 5\delta_2$。求 $\mu\left(\left[0, 1\right]\right)$、$\mu\left(\left(0, 2\right)\right)$、$\mu\left(\RR\right)$、$\mu\left(\QQ\right)$ 以及积分 $\displaystyle \int_{\RR} x^2 \dif\mu\left(x\right)$。
 :::
 
 ::: solution {fold="closed"}
-$\mu\left(\left[0, 1\right]\right) = 2 + 3 = 5$，$\mu\left(\left(0, 2\right)\right) = 3$，$\mu\left(\RR\right) = 2 + 3 + 5 = 10$，$\mu\left(\QQ\right) = 10$（$0, 1, 2$ 皆为有理数），$\int_{\RR} x^2 \dif\mu\left(x\right) = 2 \cdot 0^2 + 3 \cdot 1^2 + 5 \cdot 2^2 = 23$。
+$\mu\left(\left[0, 1\right]\right) = 2 + 3 = 5$，$\mu\left(\left(0, 2\right)\right) = 3$，$\mu\left(\RR\right) = 2 + 3 + 5 = 10$，$\mu\left(\QQ\right) = 10$（$0, 1, 2$ 皆为有理数），$\displaystyle \int_{\RR} x^2 \dif\mu\left(x\right) = 2 \cdot 0^2 + 3 \cdot 1^2 + 5 \cdot 2^2 = 23$。
 :::
 
 ::: exercise {#ex-mt-12 title="有限性与 $\\sigma$-有限性判定"}
@@ -147,11 +147,11 @@ $\mu\left(\left[0, 1\right]\right) = 2 + 3 = 5$，$\mu\left(\left(0, 2\right)\ri
 :::
 
 ::: solution {fold="closed"}
-- (a) 非有限，但 $\sigma$-有限（$\RR = \bigcup_n \left[-n, n\right]$）；
-- (b) 非有限，但 $\sigma$-有限（$\NN = \bigcup_n \left\{0, \dots, n\right\}$）；
+- (a) 非有限，但 $\sigma$-有限（$\displaystyle \RR = \bigcup_n \left[-n, n\right]$）；
+- (b) 非有限，但 $\sigma$-有限（$\displaystyle \NN = \bigcup_n \left\{0, \dots, n\right\}$）；
 - (c) 既非有限也非 $\sigma$-有限（可数个有限集之并至多可数）；
 - (d) 有限（总质量 $1$），从而 $\sigma$-有限；
-- (e) 有限（总质量 $\int_{-\infty}^{\infty} \mathrm{e}^{-\left\lvert x \right\rvert} \dif x = 2$），从而 $\sigma$-有限。
+- (e) 有限（总质量 $\displaystyle \int_{-\infty}^{\infty} \mathrm{e}^{-\left\lvert x \right\rvert} \dif x = 2$），从而 $\sigma$-有限。
 :::
 
 ::: exercise {#ex-mt-13 title="测度的连续性与反例"}
@@ -163,7 +163,7 @@ $\mu\left(\left[0, 1\right]\right) = 2 + 3 = 5$，$\mu\left(\left(0, 2\right)\ri
 :::
 
 ::: solution {fold="closed"}
-完整证明见@ref(thm-mt-measure-continuity)：从下连续通过不交差集 $D_n = A_n \setminus A_{n-1}$ 与可数可加性证得；从上连续通过 $B_n = A_1 \setminus A_n \uparrow A_1 \setminus A$ 转化。反例取 $\left(\RR, \mathcal{L}\left(\RR\right), \lambda\right)$ 上的 $A_n = \left[n, +\infty\right)$，则 $\lambda\left(A_n\right) = +\infty$ 但 $\bigcap_n A_n = \varnothing$。
+完整证明见@ref(thm-mt-measure-continuity)：从下连续通过不交差集 $D_n = A_n \setminus A_{n-1}$ 与可数可加性证得；从上连续通过 $B_n = A_1 \setminus A_n \uparrow A_1 \setminus A$ 转化。反例取 $\left(\RR, \mathcal{L}\left(\RR\right), \lambda\right)$ 上的 $A_n = \left[n, +\infty\right)$，则 $\lambda\left(A_n\right) = +\infty$ 但 $\displaystyle \bigcap_n A_n = \varnothing$。
 :::
 
 ::: exercise {#ex-mt-14 title="二值外测度与 Carathéodory 可测集"}
@@ -175,7 +175,7 @@ $\mu\left(\left[0, 1\right]\right) = 2 + 3 = 5$，$\mu\left(\left(0, 2\right)\ri
 :::
 
 ::: solution {fold="closed"}
-1. 显然 $\mu^*\left(\varnothing\right) = 0$，且单调性成立；若 $\bigcup_n A_n \neq \varnothing$ 则至少有一个 $A_k \neq \varnothing$，从而 $\sum_n \mu^*\left(A_n\right) \geq 1 = \mu^*\bigl(\bigcup_n A_n\bigr)$，次可加性成立。
+1. 显然 $\mu^*\left(\varnothing\right) = 0$，且单调性成立；若 $\displaystyle \bigcup_n A_n \neq \varnothing$ 则至少有一个 $A_k \neq \varnothing$，从而 $\displaystyle \sum_n \mu^*\left(A_n\right) \geq 1 = \mu^*\bigl(\bigcup_n A_n\bigr)$，次可加性成立。
 2. 取两个不交非空子集 $A, B$，则 $\mu^*\left(A \sqcup B\right) = 1 \neq 2 = \mu^*\left(A\right) + \mu^*\left(B\right)$，不满足有限可加性。
 3. 若 $\varnothing \subsetneq A \subsetneq X$，取 $E = X$，则 $\mu^*\left(X\right) = 1 < 2 = \mu^*\left(A\right) + \mu^*\left(A^c\right)$，故 $A$ 不满足 Carathéodory 条件；全部可测集仅为 $\left\{\varnothing, X\right\}$。
 :::
@@ -185,7 +185,7 @@ $\mu\left(\left[0, 1\right]\right) = 2 + 3 = 5$，$\mu\left(\left(0, 2\right)\ri
 :::
 
 ::: solution {fold="closed"}
-若有限个两两不交的集合 $A_1, \dots, A_k \in \mathcal{A}$，则至多有一个是余有限集，其余皆有限，逐一检验两种情形均得 $\mu_0\bigl(\bigsqcup_{i=1}^k A_i\bigr) = \sum_{i=1}^k \mu_0\left(A_i\right)$，故有限可加。然而 $\NN = \bigsqcup_{n=0}^{\infty} \left\{n\right\}$，有 $1 = \mu_0\left(\NN\right) \neq \sum_{n=0}^{\infty} \mu_0\left(\left\{n\right\}\right) = 0$，故不满足可数可加性，因而不存在任何在 $\mathcal{P}\left(\NN\right)$ 上与其一致的概率测度。
+若有限个两两不交的集合 $A_1, \dots, A_k \in \mathcal{A}$，则至多有一个是余有限集，其余皆有限，逐一检验两种情形均得 $\displaystyle \mu_0\bigl(\bigsqcup_{i=1}^k A_i\bigr) = \sum_{i=1}^k \mu_0\left(A_i\right)$，故有限可加。然而 $\NN = \bigsqcup_{n=0}^{\infty} \left\{n\right\}$，有 $\displaystyle 1 = \mu_0\left(\NN\right) \neq \sum_{n=0}^{\infty} \mu_0\left(\left\{n\right\}\right) = 0$，故不满足可数可加性，因而不存在任何在 $\mathcal{P}\left(\NN\right)$ 上与其一致的概率测度。
 :::
 
 ::: exercise {#ex-mt-16 title="半开区间预测度与 Carathéodory 扩张"}
@@ -200,7 +200,7 @@ $\mu\left(\left[0, 1\right]\right) = 2 + 3 = 5$，$\mu\left(\left(0, 2\right)\ri
 ::: solution {fold="closed"}
 1. 若同一集合具有两种有限不交半开区间分解，取所有端点的共同细分即得长度之和相等。
 2. 可数可加性关键在于证明半开区间被可数个半开区间覆盖时长度不超过覆盖长度之和，可微调闭区间 $\left[a + \varepsilon, b\right]$ 与开区间 $\left(a_n, b_n + \varepsilon 2^{-n}\right)$ 并应用 Heine–Borel 有限覆盖定理证得。
-3. $\RR = \bigcup_{n=1}^{\infty} \left(-n, n\right]$ 表明 $\mu_0$ 为 $\sigma$-有限。
+3. $\displaystyle \RR = \bigcup_{n=1}^{\infty} \left(-n, n\right]$ 表明 $\mu_0$ 为 $\sigma$-有限。
 4. 有限不交半开区间之并构成环（加无界情形构成集合代数），由@ref(thm-mt-extension) 立得 $\mathcal{B}\left(\RR\right)$ 上唯一长度测度的存在性与唯一性。
 :::
 
@@ -218,7 +218,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-依次为：$\lambda\left(\left[0, 5\right]\right) = 5$；$\lambda\left(\left[0, 1\right] \cap \QQ\right) = 0$；$\lambda\left(\left[0, 1\right] \setminus \QQ\right) = 1 - 0 = 1$；两两不交开区间之并测度为 $\sum_{n=1}^{\infty} 2^{-n} = 1$。
+依次为：$\lambda\left(\left[0, 5\right]\right) = 5$；$\lambda\left(\left[0, 1\right] \cap \QQ\right) = 0$；$\lambda\left(\left[0, 1\right] \setminus \QQ\right) = 1 - 0 = 1$；两两不交开区间之并测度为 $\displaystyle \sum_{n=1}^{\infty} 2^{-n} = 1$。
 :::
 
 ::: exercise {#ex-mt-18 title="用外测度覆盖定义证明可数集零测"}
@@ -226,11 +226,11 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-对任意 $\varepsilon > 0$，对每个 $n \geq 1$ 用开区间 $I_n \coloneqq \bigl(a_n - \varepsilon 2^{-(n+1)}, a_n + \varepsilon 2^{-(n+1)}\bigr)$ 覆盖 $a_n$，其长度为 $\varepsilon 2^{-n}$。则 $A \subseteq \bigcup_{n=1}^{\infty} I_n$，由外测度定义 @ref(eq-mt-lebesgue-outer)得 $0 \leq \lambda^*\left(A\right) \leq \sum_{n=1}^{\infty} \varepsilon 2^{-n} = \varepsilon$。由 $\varepsilon > 0$ 的任意性即证 $\lambda^*\left(A\right) = 0$。
+对任意 $\varepsilon > 0$，对每个 $n \geq 1$ 用开区间 $I_n \coloneqq \bigl(a_n - \varepsilon 2^{-(n+1)}, a_n + \varepsilon 2^{-(n+1)}\bigr)$ 覆盖 $a_n$，其长度为 $\varepsilon 2^{-n}$。则 $\displaystyle A \subseteq \bigcup_{n=1}^{\infty} I_n$，由外测度定义 @ref(eq-mt-lebesgue-outer)得 $\displaystyle 0 \leq \lambda^*\left(A\right) \leq \sum_{n=1}^{\infty} \varepsilon 2^{-n} = \varepsilon$。由 $\varepsilon > 0$ 的任意性即证 $\lambda^*\left(A\right) = 0$。
 :::
 
 ::: exercise {#ex-mt-19 title="标准康托尔集的测度与基数"}
-设标准康托尔集为 $C = \bigcap_{n=0}^{\infty} C_n$。求：
+设标准康托尔集为 $\displaystyle C = \bigcap_{n=0}^{\infty} C_n$。求：
 
 1. 第 $n$ 步剩余区间个数；
 2. 每个剩余区间的长度；
@@ -244,8 +244,8 @@ $$ {numbered=false}
 1. $2^n$；
 2. $3^{-n}$；
 3. $\lambda\left(C_n\right) = \left(2 / 3\right)^n$；
-4. 被删开区间总长度为 $\sum_{n=1}^{\infty} 2^{n-1} 3^{-n} = 1$；
-5. 由从上连续性得 $\lambda\left(C\right) = \lim_{n \to \infty} \left(2 / 3\right)^n = 0$；
+4. 被删开区间总长度为 $\displaystyle \sum_{n=1}^{\infty} 2^{n-1} 3^{-n} = 1$；
+5. 由从上连续性得 $\displaystyle \lambda\left(C\right) = \lim_{n \to \infty} \left(2 / 3\right)^n = 0$；
 6. $C$ 中元素与仅取数字 $0, 2$ 的无限三进制序列一一对应，从而与 $\left\{0, 1\right\}^{\NN^+}$ 等势，不可数。
 :::
 
@@ -254,7 +254,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-第 $n$ 步删除 $2^{n-1}$ 个长度为 $4^{-n}$ 的互不相交开区间，故被删总长度为 $\sum_{n=1}^{\infty} 2^{n-1} 4^{-n} = \frac{1}{4} \cdot \frac{1}{1 - 1 / 2} = 1 / 2$，于是 $\lambda\left(S\right) = 1 - 1 / 2 = 1 / 2 > 0$。每步剩余集 $S_n$ 为有限个闭区间之并，故 $S = \bigcap_n S_n$ 为闭集；第 $n$ 步每个剩余子区间长度不超过 $2^{-n} \to 0$，故 $S$ 不含任何非空开区间，结合闭集性即知 $S$ 无处稠密。
+第 $n$ 步删除 $2^{n-1}$ 个长度为 $4^{-n}$ 的互不相交开区间，故被删总长度为 $\displaystyle \sum_{n=1}^{\infty} 2^{n-1} 4^{-n} = \frac{1}{4} \cdot \frac{1}{1 - 1 / 2} = 1 / 2$，于是 $\lambda\left(S\right) = 1 - 1 / 2 = 1 / 2 > 0$。每步剩余集 $S_n$ 为有限个闭区间之并，故 $\displaystyle S = \bigcap_n S_n$ 为闭集；第 $n$ 步每个剩余子区间长度不超过 $2^{-n} \to 0$，故 $S$ 不含任何非空开区间，结合闭集性即知 $S$ 无处稠密。
 :::
 
 ::: exercise {#ex-mt-21 title="Borel 集与完备化"}
@@ -311,7 +311,7 @@ $$ {numbered=false}
 在 $\left[0, 1\right]$ 上定义等价关系 $x \sim y \iff x - y \in \QQ$，借助选择公理从每个等价类中取一代表组成集合 $V$。证明：
 
 1. 不同有理数 $q$ 对应的 $V + q$ 两两不交；
-2. 当 $q$ 遍历 $\QQ \cap \left[-1, 1\right]$ 时，并集 $\bigcup_q \left(V + q\right)$ 覆盖 $\left[0, 1\right]$；
+2. 当 $q$ 遍历 $\QQ \cap \left[-1, 1\right]$ 时，并集 $\displaystyle \bigcup_q \left(V + q\right)$ 覆盖 $\left[0, 1\right]$；
 3. 该并集含于 $\left[-1, 2\right]$；
 4. $V$ 不可能是勒贝格可测集。
 :::
@@ -357,11 +357,11 @@ $f$ 与 $h$ 可测，$g$ 不可测（例如 $g^{-1}\left(\left\{1\right\}\right)
 :::
 
 ::: exercise {#ex-mt-27 title="指示函数与集合运算恒等式"}
-证明以下恒等式：$\mathbf{1}_{A \cap B} = \mathbf{1}_{A} \mathbf{1}_{B}$，$\mathbf{1}_{A \cup B} = \mathbf{1}_{A} + \mathbf{1}_{B} - \mathbf{1}_{A} \mathbf{1}_{B}$，$\mathbf{1}_{A^c} = 1 - \mathbf{1}_{A}$，$\mathbf{1}_{A \triangle B} = \left\lvert \mathbf{1}_{A} - \mathbf{1}_{B} \right\rvert$；并进一步证明 $\mathbf{1}_{\limsup_n A_n} = \limsup_{n \to \infty} \mathbf{1}_{A_n}$。
+证明以下恒等式：$\mathbf{1}_{A \cap B} = \mathbf{1}_{A} \mathbf{1}_{B}$，$\mathbf{1}_{A \cup B} = \mathbf{1}_{A} + \mathbf{1}_{B} - \mathbf{1}_{A} \mathbf{1}_{B}$，$\mathbf{1}_{A^c} = 1 - \mathbf{1}_{A}$，$\mathbf{1}_{A \triangle B} = \left\lvert \mathbf{1}_{A} - \mathbf{1}_{B} \right\rvert$；并进一步证明 $\displaystyle \mathbf{1}_{\limsup_n A_n} = \limsup_{n \to \infty} \mathbf{1}_{A_n}$。
 :::
 
 ::: solution {fold="closed"}
-对任一点 $x$ 按 $\left(\mathbf{1}_{A}\left(x\right), \mathbf{1}_{B}\left(x\right)\right) \in \left\{0, 1\right\}^2$ 的四种组合逐一核验前四式即可。对末式，$x \in \limsup_n A_n \iff x$ 属于无穷多个 $A_n \iff \mathbf{1}_{A_n}\left(x\right) = 1$ 无穷多次 $\iff \limsup_{n \to \infty} \mathbf{1}_{A_n}\left(x\right) = 1$，故 $\mathbf{1}_{\limsup_n A_n} = \limsup_n \mathbf{1}_{A_n}$。
+对任一点 $x$ 按 $\left(\mathbf{1}_{A}\left(x\right), \mathbf{1}_{B}\left(x\right)\right) \in \left\{0, 1\right\}^2$ 的四种组合逐一核验前四式即可。对末式，$\displaystyle x \in \limsup_n A_n \iff x$ 属于无穷多个 $A_n \iff \mathbf{1}_{A_n}\left(x\right) = 1$ 无穷多次 $\displaystyle \iff \limsup_{n \to \infty} \mathbf{1}_{A_n}\left(x\right) = 1$，故 $\displaystyle \mathbf{1}_{\limsup_n A_n} = \limsup_n \mathbf{1}_{A_n}$。
 :::
 
 ::: exercise {#ex-mt-28 title="显式简单函数逼近"}
@@ -373,11 +373,11 @@ $f$ 与 $h$ 可测，$g$ 不可测（例如 $g^{-1}\left(\left\{1\right\}\right)
 :::
 
 ::: exercise {#ex-mt-29 title="可测函数列的极限与收敛域"}
-设 $\left\{f_n\right\}_{n=1}^{\infty}$ 为实值可测函数列。证明 $\sup_n f_n$、$\inf_n f_n$、$\limsup_n f_n$ 与 $\liminf_n f_n$ 均为广义实值可测函数，并进一步证明集合 $E \coloneqq \left\{x \in X \mid \lim_{n \to \infty} f_n\left(x\right)\text{ 存在且有限}\right\}$ 是可测集。
+设 $\left\{f_n\right\}_{n=1}^{\infty}$ 为实值可测函数列。证明 $\sup_n f_n$、$\inf_n f_n$、$\displaystyle \limsup_n f_n$ 与 $\displaystyle \liminf_n f_n$ 均为广义实值可测函数，并进一步证明集合 $\displaystyle E \coloneqq \left\{x \in X \mid \lim_{n \to \infty} f_n\left(x\right)\text{ 存在且有限}\right\}$ 是可测集。
 :::
 
 ::: solution {fold="closed"}
-利用 $\left\{\sup_n f_n > a\right\} = \bigcup_n \left\{f_n > a\right\} \in \mathcal{F}$ 与 $\left\{\inf_n f_n < a\right\} = \bigcup_n \left\{f_n < a\right\} \in \mathcal{F}$ 证得上下确界可测，再由 $\limsup_n f_n = \inf_{m \geq 1} \sup_{n \geq m} f_n$ 与 $\liminf_n f_n = \sup_{m \geq 1} \inf_{n \geq m} f_n$ 证得上下极限可测。收敛域可表为 $E = \left\{-\infty < \liminf_n f_n\right\} \cap \left\{\limsup_n f_n < +\infty\right\} \cap \left\{\limsup_n f_n - \liminf_n f_n = 0\right\} \in \mathcal{F}$。
+利用 $\displaystyle \left\{\sup_n f_n > a\right\} = \bigcup_n \left\{f_n > a\right\} \in \mathcal{F}$ 与 $\displaystyle \left\{\inf_n f_n < a\right\} = \bigcup_n \left\{f_n < a\right\} \in \mathcal{F}$ 证得上下确界可测，再由 $\displaystyle \limsup_n f_n = \inf_{m \geq 1} \sup_{n \geq m} f_n$ 与 $\displaystyle \liminf_n f_n = \sup_{m \geq 1} \inf_{n \geq m} f_n$ 证得上下极限可测。收敛域可表为 $\displaystyle E = \left\{-\infty < \liminf_n f_n\right\} \cap \left\{\limsup_n f_n < +\infty\right\} \cap \left\{\limsup_n f_n - \liminf_n f_n = 0\right\} \in \mathcal{F}$。
 :::
 
 ::: exercise {#ex-mt-30 title="由偶函数生成的 $\\sigma$-代数"}
@@ -393,7 +393,7 @@ $f$ 与 $h$ 可测，$g$ 不可测（例如 $g^{-1}\left(\left\{1\right\}\right)
 :::
 
 ::: solution {fold="closed"}
-先证 $g = \mathbf{1}_{A}$（$A \in \sigma\left(f\right)$）：存在 $B \in \mathcal{B}\left(\RR\right)$ 使 $A = f^{-1}\left(B\right)$，取 $h = \mathbf{1}_{B}$ 即可；再线性推广至 $\sigma\left(f\right)$-可测简单函数；对一般非负可测函数 $g$ 取单调递增简单函数列 $g_n = h_n \circ f \uparrow g$，令 $h\left(y\right) \coloneqq \limsup_{n \to \infty} h_n\left(y\right)$（在极限非有限处适当置零）即得 Borel 函数使 $g = h \circ f$；一般实值函数分解为 $g^+ - g^-$ 即可。该引理保证了条件期望 $\EE\left[Y \mid \sigma\left(X\right)\right]$ 必可表示为 $X$ 的某个确定 Borel 函数 $h\left(X\right)$。
+先证 $g = \mathbf{1}_{A}$（$A \in \sigma\left(f\right)$）：存在 $B \in \mathcal{B}\left(\RR\right)$ 使 $A = f^{-1}\left(B\right)$，取 $h = \mathbf{1}_{B}$ 即可；再线性推广至 $\sigma\left(f\right)$-可测简单函数；对一般非负可测函数 $g$ 取单调递增简单函数列 $g_n = h_n \circ f \uparrow g$，令 $\displaystyle h\left(y\right) \coloneqq \limsup_{n \to \infty} h_n\left(y\right)$（在极限非有限处适当置零）即得 Borel 函数使 $g = h \circ f$；一般实值函数分解为 $g^+ - g^-$ 即可。该引理保证了条件期望 $\EE\left[Y \mid \sigma\left(X\right)\right]$ 必可表示为 $X$ 的某个确定 Borel 函数 $h\left(X\right)$。
 :::
 
 ::: exercise {#ex-mt-32 title="完备测度与几乎处处修改"}
@@ -418,11 +418,11 @@ f\left(x\right) = \begin{cases}
     \end{cases}
 $$ {numbered=false}
 
-  求 $\int_{\RR} f \dif\lambda$、$\int_{\RR} \left\lvert f \right\rvert \dif\lambda$、$\int_{\RR} f^+ \dif\lambda$ 与 $\int_{\RR} f^- \dif\lambda$。
+  求 $\displaystyle \int_{\RR} f \dif\lambda$、$\displaystyle \int_{\RR} \left\lvert f \right\rvert \dif\lambda$、$\displaystyle \int_{\RR} f^+ \dif\lambda$ 与 $\displaystyle \int_{\RR} f^- \dif\lambda$。
 :::
 
 ::: solution {fold="closed"}
-$\int_{\RR} f^+ \dif\lambda = 2 \cdot 1 + 4 \cdot 2 = 10$，$\int_{\RR} f^- \dif\lambda = 3 \cdot 2 = 6$，故 $\int_{\RR} f \dif\lambda = 10 - 6 = 4$，$\int_{\RR} \left\lvert f \right\rvert \dif\lambda = 10 + 6 = 16$。
+$\displaystyle \int_{\RR} f^+ \dif\lambda = 2 \cdot 1 + 4 \cdot 2 = 10$，$\displaystyle \int_{\RR} f^- \dif\lambda = 3 \cdot 2 = 6$，故 $\displaystyle \int_{\RR} f \dif\lambda = 10 - 6 = 4$，$\displaystyle \int_{\RR} \left\lvert f \right\rvert \dif\lambda = 10 + 6 = 16$。
 :::
 
 ::: exercise {#ex-mt-34 title="不同测度下的积分计算"}
@@ -435,10 +435,10 @@ $\int_{\RR} f^+ \dif\lambda = 2 \cdot 1 + 4 \cdot 2 = 10$，$\int_{\RR} f^- \dif
 :::
 
 ::: solution {fold="closed"}
-- (a) $\int_0^1 x^2 \dif x = 1 / 3$；
+- (a) $\displaystyle \int_0^1 x^2 \dif x = 1 / 3$；
 - (b) $0^2 + 2 \cdot 1^2 + 3 \cdot 2^2 = 14$；
-- (c) $\sum_{n=1}^{\infty} n^2 2^{-n} = 6$（利用 $\sum_{n=1}^{\infty} n^2 r^n = r\left(1 + r\right) / \left(1 - r\right)^3$ 代入 $r = 1 / 2$）；
-- (d) $\sum_{n=1}^{\infty} n^2 = +\infty$。
+- (c) $\displaystyle \sum_{n=1}^{\infty} n^2 2^{-n} = 6$（利用 $\displaystyle \sum_{n=1}^{\infty} n^2 r^n = r\left(1 + r\right) / \left(1 - r\right)^3$ 代入 $r = 1 / 2$）；
+- (d) $\displaystyle \sum_{n=1}^{\infty} n^2 = +\infty$。
 :::
 
 ::: exercise {#ex-mt-35 title="幂函数的奇点可积性"}
@@ -456,11 +456,11 @@ $\int_{\RR} f^+ \dif\lambda = 2 \cdot 1 + 4 \cdot 2 = 10$，$\int_{\RR} f^- \dif
 :::
 
 ::: exercise {#ex-mt-36 title="借助简单函数逼近求积分"}
-在 $\left[0, 1\right]$ 上定义 $\phi_n\left(x\right) \coloneqq \lfloor 2^n x \rfloor / 2^n$。直接计算 $\int_0^1 \phi_n\left(x\right) \dif x$，再取极限利用简单函数逼近或 MCT 证明 $\int_0^1 x \dif x = 1 / 2$。
+在 $\left[0, 1\right]$ 上定义 $\phi_n\left(x\right) \coloneqq \lfloor 2^n x \rfloor / 2^n$。直接计算 $\displaystyle \int_0^1 \phi_n\left(x\right) \dif x$，再取极限利用简单函数逼近或 MCT 证明 $\displaystyle \int_0^1 x \dif x = 1 / 2$。
 :::
 
 ::: solution {fold="closed"}
-将 $\left[0, 1\right)$ 分为 $2^n$ 个长 $2^{-n}$ 的子区间，得 $\int_0^1 \phi_n\left(x\right) \dif x = \sum_{k=0}^{2^n - 1} \frac{k}{2^n} \cdot \frac{1}{2^n} = \frac{2^n\left(2^n - 1\right)}{2 \cdot 4^n} = \frac{1 - 2^{-n}}{2}$。因 $0 \leq \phi_n \uparrow x$（在 $\left[0, 1\right)$ 上），由 MCT 得 $\int_0^1 x \dif x = \lim_{n \to \infty} \left(1 - 2^{-n}\right) / 2 = 1 / 2$。
+将 $\left[0, 1\right)$ 分为 $2^n$ 个长 $2^{-n}$ 的子区间，得 $\displaystyle \int_0^1 \phi_n\left(x\right) \dif x = \sum_{k=0}^{2^n - 1} \frac{k}{2^n} \cdot \frac{1}{2^n} = \frac{2^n\left(2^n - 1\right)}{2 \cdot 4^n} = \frac{1 - 2^{-n}}{2}$。因 $0 \leq \phi_n \uparrow x$（在 $\left[0, 1\right)$ 上），由 MCT 得 $\displaystyle \int_0^1 x \dif x = \lim_{n \to \infty} \left(1 - 2^{-n}\right) / 2 = 1 / 2$。
 :::
 
 ::: exercise {#ex-mt-37 title="勒贝格积分、反常积分与柯西主值辨析"}
@@ -476,7 +476,7 @@ $$ {numbered=false}
 
 ::: solution {fold="closed"}
 - (a) 非负函数，勒贝格积分存在且等于 $+\infty$，不属于 $L^1$；
-- (b) $\int f^+ = \int f^- = +\infty$，勒贝格积分未定义，但对称柯西主值 $\lim_{\varepsilon \downarrow 0} \bigl(\int_{-1}^{-\varepsilon} + \int_{\varepsilon}^{1}\bigr) = 0$；
+- (b) $\displaystyle \int f^+ = \int f^- = +\infty$，勒贝格积分未定义，但对称柯西主值 $\displaystyle \lim_{\varepsilon \downarrow 0} \bigl(\int_{-1}^{-\varepsilon} + \int_{\varepsilon}^{1}\bigr) = 0$；
 - (c) 反常黎曼积分条件收敛，但正负部积分均发散，勒贝格积分不存在；
 - (d) $\left\lvert \sin x / x^2 \right\rvert \leq x^{-2} \in L^1\left(1, \infty\right)$，故勒贝格可积且积分有限。
 
@@ -484,53 +484,53 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-mt-38 title="黎曼积分与勒贝格积分对比"}
-设 $x \in \left[0, 1\right]$ 时 $f\left(x\right) = x^2$（若 $x \in \QQ$），$f\left(x\right) = x$（若 $x \notin \QQ$）。判断 $f$ 是否黎曼可积，并计算 $\int_{\left[0, 1\right]} f \dif\lambda$ 以及它的黎曼上积分与下积分。
+设 $x \in \left[0, 1\right]$ 时 $f\left(x\right) = x^2$（若 $x \in \QQ$），$f\left(x\right) = x$（若 $x \notin \QQ$）。判断 $f$ 是否黎曼可积，并计算 $\displaystyle \int_{\left[0, 1\right]} f \dif\lambda$ 以及它的黎曼上积分与下积分。
 :::
 
 ::: solution {fold="closed"}
-$f$ 在 $\left(0, 1\right)$ 内处处不连续（因有理点与无理点均稠密且 $x^2 < x$），不黎曼可积。在任意分划子区间上，$f$ 的上确界与 $x$ 一致、下确界与 $x^2$ 一致，故黎曼上积分为 $\int_0^1 x \dif x = 1 / 2$，黎曼下积分为 $\int_0^1 x^2 \dif x = 1 / 3$。由于 $\lambda\left(\QQ \cap \left[0, 1\right]\right) = 0$，$f\left(x\right) = x$ $\lambda$-a.e.，故勒贝格积分为 $\int_{\left[0, 1\right]} f \dif\lambda = 1 / 2$。
+$f$ 在 $\left(0, 1\right)$ 内处处不连续（因有理点与无理点均稠密且 $x^2 < x$），不黎曼可积。在任意分划子区间上，$f$ 的上确界与 $x$ 一致、下确界与 $x^2$ 一致，故黎曼上积分为 $\displaystyle \int_0^1 x \dif x = 1 / 2$，黎曼下积分为 $\displaystyle \int_0^1 x^2 \dif x = 1 / 3$。由于 $\lambda\left(\QQ \cap \left[0, 1\right]\right) = 0$，$f\left(x\right) = x$ $\lambda$-a.e.，故勒贝格积分为 $\displaystyle \int_{\left[0, 1\right]} f \dif\lambda = 1 / 2$。
 :::
 
 ::: exercise {#ex-mt-39 title="分层积分公式应用"}
-设 $f\left(x\right) = x^2$（$x \in \left[0, 1\right]$）。求分布尾测度 $\lambda\left(\left\{f > t\right\}\right)$，再利用分层积分公式计算 $\int_0^1 x^2 \dif x$，以及任意 $p > 0$ 时的 $\int_0^1 f\left(x\right)^p \dif x$。
+设 $f\left(x\right) = x^2$（$x \in \left[0, 1\right]$）。求分布尾测度 $\lambda\left(\left\{f > t\right\}\right)$，再利用分层积分公式计算 $\displaystyle \int_0^1 x^2 \dif x$，以及任意 $p > 0$ 时的 $\displaystyle \int_0^1 f\left(x\right)^p \dif x$。
 :::
 
 ::: solution {fold="closed"}
-对 $t < 0$ 有 $\lambda\left(\left\{f > t\right\}\right) = 1$；对 $0 \leq t \leq 1$ 有 $\lambda\left(\left\{x^2 > t\right\}\right) = 1 - \sqrt{t}$；对 $t > 1$ 为 $0$。于是 $\int_0^1 x^2 \dif x = \int_0^1 \left(1 - \sqrt{t}\right) \dif t = 1 - 2 / 3 = 1 / 3$。一般地，$\int_0^1 f\left(x\right)^p \dif x = p \int_0^1 t^{p-1} \left(1 - \sqrt{t}\right) \dif t = 1 - \frac{p}{p + 1 / 2} = \frac{1}{2p + 1}$。
+对 $t < 0$ 有 $\lambda\left(\left\{f > t\right\}\right) = 1$；对 $0 \leq t \leq 1$ 有 $\lambda\left(\left\{x^2 > t\right\}\right) = 1 - \sqrt{t}$；对 $t > 1$ 为 $0$。于是 $\displaystyle \int_0^1 x^2 \dif x = \int_0^1 \left(1 - \sqrt{t}\right) \dif t = 1 - 2 / 3 = 1 / 3$。一般地，$\displaystyle \int_0^1 f\left(x\right)^p \dif x = p \int_0^1 t^{p-1} \left(1 - \sqrt{t}\right) \dif t = 1 - \frac{p}{p + 1 / 2} = \frac{1}{2p + 1}$。
 :::
 
 ::: exercise {#ex-mt-40 title="积分绝对连续性的证明"}
-证明：对任意 $f \in L^1\left(\mu\right)$ 与 $\varepsilon > 0$，存在 $\delta > 0$ 使 $\mu\left(A\right) < \delta \implies \int_A \left\lvert f \right\rvert \dif\mu < \varepsilon$（提示：采用截断分解 $\left\lvert f \right\rvert = \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert \leq M\right\}} + \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert > M\right\}}$）。进一步证明 $\nu\left(A\right) \coloneqq \int_A \left\lvert f \right\rvert \dif\mu$ 定义了一个关于 $\mu$ 绝对连续的有限测度。
+证明：对任意 $f \in L^1\left(\mu\right)$ 与 $\varepsilon > 0$，存在 $\delta > 0$ 使 $\displaystyle \mu\left(A\right) < \delta \implies \int_A \left\lvert f \right\rvert \dif\mu < \varepsilon$（提示：采用截断分解 $\left\lvert f \right\rvert = \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert \leq M\right\}} + \left\lvert f \right\rvert \mathbf{1}_{\left\{\left\lvert f \right\rvert > M\right\}}$）。进一步证明 $\displaystyle \nu\left(A\right) \coloneqq \int_A \left\lvert f \right\rvert \dif\mu$ 定义了一个关于 $\mu$ 绝对连续的有限测度。
 :::
 
 ::: solution {fold="closed"}
-证明见@ref(prop-mt-integral-ac)：先选 $M > 0$ 使 $\int_{\left\{\left\lvert f \right\rvert > M\right\}} \left\lvert f \right\rvert \dif\mu < \varepsilon / 2$，再取 $\delta = \varepsilon / \left(2M\right)$ 即可。对 $\nu\left(A\right) = \int_A \left\lvert f \right\rvert \dif\mu$，有限性由 $f \in L^1$ 保证，可数可加性由 MCT（@ref(cor-mt-sum-integral)）保证，且 $\mu\left(A\right) = 0 \implies \nu\left(A\right) = 0$，即 $\nu \ll \mu$。
+证明见@ref(prop-mt-integral-ac)：先选 $M > 0$ 使 $\displaystyle \int_{\left\{\left\lvert f \right\rvert > M\right\}} \left\lvert f \right\rvert \dif\mu < \varepsilon / 2$，再取 $\delta = \varepsilon / \left(2M\right)$ 即可。对 $\displaystyle \nu\left(A\right) = \int_A \left\lvert f \right\rvert \dif\mu$，有限性由 $f \in L^1$ 保证，可数可加性由 MCT（@ref(cor-mt-sum-integral)）保证，且 $\mu\left(A\right) = 0 \implies \nu\left(A\right) = 0$，即 $\nu \ll \mu$。
 :::
 
 ### 积分收敛定理
 
 ::: exercise {#ex-mt-41 title="单调收敛定理计算"}
-设 $f_n\left(x\right) = nx / \left(1 + nx\right)$（$x \in \left[0, 1\right]$）。判断 $\left\{f_n\right\}$ 是否单调递增，用 MCT 求 $\lim_{n \to \infty} \int_0^1 f_n\left(x\right) \dif x$，并通过直接显式积分核对结果。
+设 $f_n\left(x\right) = nx / \left(1 + nx\right)$（$x \in \left[0, 1\right]$）。判断 $\left\{f_n\right\}$ 是否单调递增，用 MCT 求 $\displaystyle \lim_{n \to \infty} \int_0^1 f_n\left(x\right) \dif x$，并通过直接显式积分核对结果。
 :::
 
 ::: solution {fold="closed"}
-因 $f_n\left(x\right) = 1 - \left(1 + nx\right)^{-1}$ 关于 $n$ 单调递增且非负，对 $x \in \left(0, 1\right]$ 趋于 $1$（在 $x = 0$ 处为 $0$）。由 MCT 得 $\lim_{n \to \infty} \int_0^1 f_n \dif x = \int_0^1 1 \dif x = 1$。显式计算验证：$\int_0^1 \left(1 - \frac{1}{1 + nx}\right) \dif x = 1 - \frac{\ln\left(1 + n\right)}{n} \to 1$。
+因 $f_n\left(x\right) = 1 - \left(1 + nx\right)^{-1}$ 关于 $n$ 单调递增且非负，对 $x \in \left(0, 1\right]$ 趋于 $1$（在 $x = 0$ 处为 $0$）。由 MCT 得 $\displaystyle \lim_{n \to \infty} \int_0^1 f_n \dif x = \int_0^1 1 \dif x = 1$。显式计算验证：$\displaystyle \int_0^1 \left(1 - \frac{1}{1 + nx}\right) \dif x = 1 - \frac{\ln\left(1 + n\right)}{n} \to 1$。
 :::
 
 ::: exercise {#ex-mt-42 title="控制收敛定理计算"}
-求极限 $\lim_{n \to \infty} \int_0^1 \frac{x^n}{1 + x^2} \dif x$，要求明确写出逐点极限函数、可积控制函数并逐条验证 DCT 的适用条件。
+求极限 $\displaystyle \lim_{n \to \infty} \int_0^1 \frac{x^n}{1 + x^2} \dif x$，要求明确写出逐点极限函数、可积控制函数并逐条验证 DCT 的适用条件。
 :::
 
 ::: solution {fold="closed"}
-逐点极限为 $f\left(x\right) = 0$（$x \in \left[0, 1\right)$），$f\left(1\right) = 1 / 2$，即 $f = 0$ $\lambda$-a.e.。对一切 $n$ 与 $x \in \left[0, 1\right]$ 有 $\left\lvert x^n / \left(1 + x^2\right) \right\rvert \leq 1 \eqqcolon g\left(x\right) \in L^1\left(\left[0, 1\right]\right)$。满足 DCT 全部条件，故极限为 $\int_0^1 0 \dif x = 0$。
+逐点极限为 $f\left(x\right) = 0$（$x \in \left[0, 1\right)$），$f\left(1\right) = 1 / 2$，即 $f = 0$ $\lambda$-a.e.。对一切 $n$ 与 $x \in \left[0, 1\right]$ 有 $\left\lvert x^n / \left(1 + x^2\right) \right\rvert \leq 1 \eqqcolon g\left(x\right) \in L^1\left(\left[0, 1\right]\right)$。满足 DCT 全部条件，故极限为 $\displaystyle \int_0^1 0 \dif x = 0$。
 :::
 
 ::: exercise {#ex-mt-43 title="严格 Fatou 不等式实例"}
-在 $\left[0, 1\right]$ 上定义 $f_n\left(x\right) = x$（$n$ 为奇数）与 $f_n\left(x\right) = 1 - x$（$n$ 为偶数）。分别计算 $\int_0^1 \liminf_n f_n\left(x\right) \dif x$ 与 $\liminf_n \int_0^1 f_n\left(x\right) \dif x$，验证 Fatou 引理并判断不等式是否严格成立。
+在 $\left[0, 1\right]$ 上定义 $f_n\left(x\right) = x$（$n$ 为奇数）与 $f_n\left(x\right) = 1 - x$（$n$ 为偶数）。分别计算 $\displaystyle \int_0^1 \liminf_n f_n\left(x\right) \dif x$ 与 $\displaystyle \liminf_n \int_0^1 f_n\left(x\right) \dif x$，验证 Fatou 引理并判断不等式是否严格成立。
 :::
 
 ::: solution {fold="closed"}
-$\liminf_n f_n\left(x\right) = \min\left(x, 1 - x\right)$，其积分 $\int_0^1 \min\left(x, 1 - x\right) \dif x = 1 / 4$；而对一切 $n$ 有 $\int_0^1 f_n\left(x\right) \dif x = 1 / 2$，故 $\liminf_n \int_0^1 f_n \dif x = 1 / 2$。满足 $1 / 4 < 1 / 2$，Fatou 不等式严格成立。
+$\displaystyle \liminf_n f_n\left(x\right) = \min\left(x, 1 - x\right)$，其积分 $\displaystyle \int_0^1 \min\left(x, 1 - x\right) \dif x = 1 / 4$；而对一切 $n$ 有 $\displaystyle \int_0^1 f_n\left(x\right) \dif x = 1 / 2$，故 $\displaystyle \liminf_n \int_0^1 f_n \dif x = 1 / 2$。满足 $1 / 4 < 1 / 2$，Fatou 不等式严格成立。
 :::
 
 ::: exercise {#ex-mt-44 title="参数化尖峰函数与控制函数存在性"}
@@ -543,27 +543,27 @@ $\liminf_n f_n\left(x\right) = \min\left(x, 1 - x\right)$，其积分 $\int_0^1 
 :::
 
 ::: solution {fold="closed"}
-对一切 $\alpha \in \RR$，$f_n\left(x\right) \to 0$ 处处成立（从而 a.e. 收敛于 $0$），且 $\int_0^1 f_n \dif\lambda = n^{\alpha - 1}$。当 $\alpha < 1$ 时积分极限为 $0$，极限与积分可交换，且存在统一可积控制函数（$\alpha \leq 0$ 取 $g \equiv 1$，$0 < \alpha < 1$ 取 $g\left(x\right) = x^{-\alpha} \in L^1\left(0, 1\right)$，因 $x < 1 / n \implies n^\alpha < x^{-\alpha}$）；当 $\alpha = 1$ 时积分极限为 $1$，当 $\alpha > 1$ 时极限为 $+\infty$，两者均不能交换极限与积分，且不存在统一可积控制函数（因包络 $\sup_n f_n\left(x\right) \geq \left(2x\right)^{-\alpha}$ 在 $\alpha \geq 1$ 时不可积）。
+对一切 $\alpha \in \RR$，$f_n\left(x\right) \to 0$ 处处成立（从而 a.e. 收敛于 $0$），且 $\displaystyle \int_0^1 f_n \dif\lambda = n^{\alpha - 1}$。当 $\alpha < 1$ 时积分极限为 $0$，极限与积分可交换，且存在统一可积控制函数（$\alpha \leq 0$ 取 $g \equiv 1$，$0 < \alpha < 1$ 取 $g\left(x\right) = x^{-\alpha} \in L^1\left(0, 1\right)$，因 $x < 1 / n \implies n^\alpha < x^{-\alpha}$）；当 $\alpha = 1$ 时积分极限为 $1$，当 $\alpha > 1$ 时极限为 $+\infty$，两者均不能交换极限与积分，且不存在统一可积控制函数（因包络 $\sup_n f_n\left(x\right) \geq \left(2x\right)^{-\alpha}$ 在 $\alpha \geq 1$ 时不可积）。
 :::
 
 ::: exercise {#ex-mt-45 title="向无穷远逃逸的积分质量"}
-在 $\RR$ 上定义 $f_n\left(x\right) = \mathbf{1}_{\left[n, n + 1\right)}\left(x\right)$。证明 $f_n\left(x\right) \to 0$ 但 $\int_{\RR} f_n\left(x\right) \dif x = 1$，证明不存在可积函数 $g$ 满足 $\left\lvert f_n \right\rvert \leq g$（对一切 $n$），并说明本反例与@ref(ex-mt-44) 中尖峰现象的本质区别。
+在 $\RR$ 上定义 $f_n\left(x\right) = \mathbf{1}_{\left[n, n + 1\right)}\left(x\right)$。证明 $f_n\left(x\right) \to 0$ 但 $\displaystyle \int_{\RR} f_n\left(x\right) \dif x = 1$，证明不存在可积函数 $g$ 满足 $\left\lvert f_n \right\rvert \leq g$（对一切 $n$），并说明本反例与@ref(ex-mt-44) 中尖峰现象的本质区别。
 :::
 
 ::: solution {fold="closed"}
-对任意 $x \in \RR$，当 $n > x$ 时 $f_n\left(x\right) = 0$，故处处收敛于 $0$，但 $\int_{\RR} f_n \dif x = 1$。任何满足 $f_n \leq g$（一切 $n \geq 1$）的函数均需在 $\left[1, +\infty\right)$ 上几乎处处满足 $g\left(x\right) \geq 1$，故 $\int_{\RR} g \dif x = +\infty$，不存在可积控制函数。@ref(ex-mt-44) 的失败源于质量向原点集中坍缩，本题则源于质量向无穷远逃逸。
+对任意 $x \in \RR$，当 $n > x$ 时 $f_n\left(x\right) = 0$，故处处收敛于 $0$，但 $\displaystyle \int_{\RR} f_n \dif x = 1$。任何满足 $f_n \leq g$（一切 $n \geq 1$）的函数均需在 $\left[1, +\infty\right)$ 上几乎处处满足 $g\left(x\right) \geq 1$，故 $\displaystyle \int_{\RR} g \dif x = +\infty$，不存在可积控制函数。@ref(ex-mt-44) 的失败源于质量向原点集中坍缩，本题则源于质量向无穷远逃逸。
 :::
 
 ::: exercise {#ex-mt-46 title="积分与正项无穷级数交换"}
-利用单调收敛定理证明 $\int_0^1 \sum_{n=0}^{\infty} x^n \dif x = \sum_{n=0}^{\infty} \frac{1}{n + 1}$ 并判断结果是否有限；进一步求 $\int_0^1 \sum_{n=1}^{\infty} \frac{x^{n-1}}{n} \dif x$。
+利用单调收敛定理证明 $\displaystyle \int_0^1 \sum_{n=0}^{\infty} x^n \dif x = \sum_{n=0}^{\infty} \frac{1}{n + 1}$ 并判断结果是否有限；进一步求 $\displaystyle \int_0^1 \sum_{n=1}^{\infty} \frac{x^{n-1}}{n} \dif x$。
 :::
 
 ::: solution {fold="closed"}
-各项 $x^n \geq 0$，由@ref(cor-mt-sum-integral) (1)（MCT）得 $\int_0^1 \sum_{n=0}^{\infty} x^n \dif x = \sum_{n=0}^{\infty} \int_0^1 x^n \dif x = \sum_{n=0}^{\infty} \frac{1}{n + 1} = +\infty$（发散调和级数，亦即 $\int_0^1 \left(1 - x\right)^{-1} \dif x = +\infty$）。第二问同样由 MCT 得 $\int_0^1 \sum_{n=1}^{\infty} \frac{x^{n-1}}{n} \dif x = \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$。
+各项 $x^n \geq 0$，由@ref(cor-mt-sum-integral) (1)（MCT）得 $\displaystyle \int_0^1 \sum_{n=0}^{\infty} x^n \dif x = \sum_{n=0}^{\infty} \int_0^1 x^n \dif x = \sum_{n=0}^{\infty} \frac{1}{n + 1} = +\infty$（发散调和级数，亦即 $\displaystyle \int_0^1 \left(1 - x\right)^{-1} \dif x = +\infty$）。第二问同样由 MCT 得 $\displaystyle \int_0^1 \sum_{n=1}^{\infty} \frac{x^{n-1}}{n} \dif x = \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$。
 :::
 
 ::: exercise {#ex-mt-47 title="积分号下求导计算"}
-定义 $F\left(t\right) \coloneqq \int_0^\infty \mathrm{e}^{-x} \cos\left(tx\right) \dif x$。证明可在积分号下求导，求 $F\left(t\right)$、$F'\left(t\right)$ 与 $F''\left(t\right)$，并进一步证明 $F \in C^\infty\left(\RR\right)$。
+定义 $\displaystyle F\left(t\right) \coloneqq \int_0^\infty \mathrm{e}^{-x} \cos\left(tx\right) \dif x$。证明可在积分号下求导，求 $F\left(t\right)$、$F'\left(t\right)$ 与 $F''\left(t\right)$，并进一步证明 $F \in C^\infty\left(\RR\right)$。
 :::
 
 ::: solution {fold="closed"}
@@ -598,7 +598,7 @@ $\liminf_n f_n\left(x\right) = \min\left(x, 1 - x\right)$，其积分 $\int_0^1 
 :::
 
 ::: solution {fold="closed"}
-$\left\lVert f_n \right\rVert_p = \bigl(\int_0^{1 / n} n^{\alpha p} \dif x\bigr)^{1 / p} = n^{\alpha - 1 / p}$。当 $\alpha < 1 / p$ 时范数趋于 $0$；当 $\alpha = 1 / p$ 时范数恒等于 $1$；当 $\alpha > 1 / p$ 时范数趋于 $+\infty$。
+$\displaystyle \left\lVert f_n \right\rVert_p = \bigl(\int_0^{1 / n} n^{\alpha p} \dif x\bigr)^{1 / p} = n^{\alpha - 1 / p}$。当 $\alpha < 1 / p$ 时范数趋于 $0$；当 $\alpha = 1 / p$ 时范数恒等于 $1$；当 $\alpha > 1 / p$ 时范数趋于 $+\infty$。
 :::
 
 ::: exercise {#ex-mt-51 title="打字机序列"}
@@ -606,7 +606,7 @@ $\left\lVert f_n \right\rVert_p = \bigl(\int_0^{1 / n} n^{\alpha p} \dif x\bigr)
 :::
 
 ::: solution {fold="closed"}
-第 $k$ 轮中函数 $f_n$ 的支撑长度为 $2^{-k}$，故对任意 $\varepsilon \in \left(0, 1\right)$ 有 $\lambda\left(\left\{\left\lvert f_n \right\rvert > \varepsilon\right\}\right) = 2^{-k} \to 0$，且 $\left\lVert f_n \right\rVert_p = 2^{-k / p} \to 0$，即依测度及一切有限 $L^p$ 均收敛于 $0$。但每轮子区间覆盖整个 $\left[0, 1\right)$，对任意 $x \in \left[0, 1\right)$，每轮中恰有一个 $f_n\left(x\right) = 1$ 且其余为 $0$，故 $\limsup_n f_n\left(x\right) = 1 \neq 0 = \liminf_n f_n\left(x\right)$，处处不逐点收敛。
+第 $k$ 轮中函数 $f_n$ 的支撑长度为 $2^{-k}$，故对任意 $\varepsilon \in \left(0, 1\right)$ 有 $\lambda\left(\left\{\left\lvert f_n \right\rvert > \varepsilon\right\}\right) = 2^{-k} \to 0$，且 $\left\lVert f_n \right\rVert_p = 2^{-k / p} \to 0$，即依测度及一切有限 $L^p$ 均收敛于 $0$。但每轮子区间覆盖整个 $\left[0, 1\right)$，对任意 $x \in \left[0, 1\right)$，每轮中恰有一个 $f_n\left(x\right) = 1$ 且其余为 $0$，故 $\displaystyle \limsup_n f_n\left(x\right) = 1 \neq 0 = \liminf_n f_n\left(x\right)$，处处不逐点收敛。
 :::
 
 ::: exercise {#ex-mt-52 title="无限测度空间上的收敛反例"}
@@ -630,7 +630,7 @@ $\left\lVert f_n \right\rVert_p = \bigl(\int_0^{1 / n} n^{\alpha p} \dif x\bigr)
 :::
 
 ::: solution {fold="closed"}
-完整证明见@ref(thm-mt-riesz-subseq) (2)：异常集 $E_k = \left\{\left\lvert f_{n_k} - f \right\rvert > 2^{-k}\right\}$ 满足 $\sum_k \mu\left(E_k\right) < \infty$，故 $\mu\left(\limsup_k E_k\right) = 0$，在补集上 $f_{n_k} \to f$。
+完整证明见@ref(thm-mt-riesz-subseq) (2)：异常集 $E_k = \left\{\left\lvert f_{n_k} - f \right\rvert > 2^{-k}\right\}$ 满足 $\displaystyle \sum_k \mu\left(E_k\right) < \infty$，故 $\displaystyle \mu\left(\limsup_k E_k\right) = 0$，在补集上 $f_{n_k} \to f$。
 :::
 
 ::: exercise {#ex-mt-55 title="叶戈罗夫定理证明与无限测度反例"}
@@ -672,7 +672,7 @@ $\left\lVert f_n \right\rVert_p = \bigl(\int_0^{1 / n} n^{\alpha p} \dif x\bigr)
 :::
 
 ::: solution {fold="closed"}
-对有限 $p \geq 1$，$\left\lVert x^\alpha \right\rVert_p = \bigl(\int_0^1 x^{p\alpha} \dif x\bigr)^{1 / p} = \left(p\alpha + 1\right)^{-1 / p}$，有限充要条件为 $\alpha > -1 / p$。特别地，$\left\lVert f \right\rVert_1 = 1 / \left(\alpha + 1\right)$（$\alpha > -1$），$\left\lVert f \right\rVert_2 = 1 / \sqrt{2\alpha + 1}$（$\alpha > -1 / 2$）。对 $p = \infty$，当 $\alpha \geq 0$ 时 $\left\lVert f \right\rVert_\infty = 1$；当 $\alpha < 0$ 时 $\left\lVert f \right\rVert_\infty = +\infty$。
+对有限 $p \geq 1$，$\displaystyle \left\lVert x^\alpha \right\rVert_p = \bigl(\int_0^1 x^{p\alpha} \dif x\bigr)^{1 / p} = \left(p\alpha + 1\right)^{-1 / p}$，有限充要条件为 $\alpha > -1 / p$。特别地，$\left\lVert f \right\rVert_1 = 1 / \left(\alpha + 1\right)$（$\alpha > -1$），$\left\lVert f \right\rVert_2 = 1 / \sqrt{2\alpha + 1}$（$\alpha > -1 / 2$）。对 $p = \infty$，当 $\alpha \geq 0$ 时 $\left\lVert f \right\rVert_\infty = 1$；当 $\alpha < 0$ 时 $\left\lVert f \right\rVert_\infty = +\infty$。
 :::
 
 ::: exercise {#ex-mt-58 title="普通上确界与本质上确界"}
@@ -680,15 +680,15 @@ $\left\lVert f_n \right\rVert_p = \bigl(\int_0^{1 / n} n^{\alpha p} \dif x\bigr)
 :::
 
 ::: solution {fold="closed"}
-$\sup f = 100$，$\operatorname{ess\,sup} f = 1$（因 $\QQ$ 零测，几乎处处 $f\left(x\right) = x^2 \leq 1$），$\left\lVert f \right\rVert_1 = \int_0^1 x^2 \dif x = 1 / 3$，$\left\lVert f \right\rVert_2 = \bigl(\int_0^1 x^4 \dif x\bigr)^{1 / 2} = 1 / \sqrt{5}$，$\left\lVert f \right\rVert_\infty = 1$。采用本质上确界旨在与 $L^p$ 空间的几乎处处等价类定义相容，使零测集上的任意改动不改变元素本身及其范数。
+$\sup f = 100$，$\operatorname{ess\,sup} f = 1$（因 $\QQ$ 零测，几乎处处 $f\left(x\right) = x^2 \leq 1$），$\displaystyle \left\lVert f \right\rVert_1 = \int_0^1 x^2 \dif x = 1 / 3$，$\displaystyle \left\lVert f \right\rVert_2 = \bigl(\int_0^1 x^4 \dif x\bigr)^{1 / 2} = 1 / \sqrt{5}$，$\left\lVert f \right\rVert_\infty = 1$。采用本质上确界旨在与 $L^p$ 空间的几乎处处等价类定义相容，使零测集上的任意改动不改变元素本身及其范数。
 :::
 
 ::: exercise {#ex-mt-59 title="Hölder 不等式验证与取等条件"}
-在 $\left[0, 1\right]$ 上设 $f\left(x\right) = x$，$g\left(x\right) = x^2$。计算 $\int_0^1 \left\lvert f\left(x\right) g\left(x\right) \right\rvert \dif x$，分别在 $p = q = 2$ 与 $p = 3, q = 3 / 2$ 两组共轭指数下验证 Hölder 不等式，并指出哪一组指数取等号。
+在 $\left[0, 1\right]$ 上设 $f\left(x\right) = x$，$g\left(x\right) = x^2$。计算 $\displaystyle \int_0^1 \left\lvert f\left(x\right) g\left(x\right) \right\rvert \dif x$，分别在 $p = q = 2$ 与 $p = 3, q = 3 / 2$ 两组共轭指数下验证 Hölder 不等式，并指出哪一组指数取等号。
 :::
 
 ::: solution {fold="closed"}
-左侧 $\int_0^1 \left\lvert f\left(x\right) g\left(x\right) \right\rvert \dif x = \int_0^1 x^3 \dif x = 1 / 4$。当 $p = q = 2$ 时，$\left\lVert f \right\rVert_2 \left\lVert g \right\rVert_2 = \left(1 / \sqrt{3}\right)\left(1 / \sqrt{5}\right) = 1 / \sqrt{15} > 1 / 4$；当 $p = 3, q = 3 / 2$ 时，$\left\lVert f \right\rVert_3 \left\lVert g \right\rVert_{3 / 2} = \left(1 / 4\right)^{1 / 3} \left(1 / 4\right)^{2 / 3} = 1 / 4$，精确取等号（因 $\left\lvert f \right\rvert^3 = \left\lvert g \right\rvert^{3 / 2} = x^3$ 成正比）。
+左侧 $\displaystyle \int_0^1 \left\lvert f\left(x\right) g\left(x\right) \right\rvert \dif x = \int_0^1 x^3 \dif x = 1 / 4$。当 $p = q = 2$ 时，$\left\lVert f \right\rVert_2 \left\lVert g \right\rVert_2 = \left(1 / \sqrt{3}\right)\left(1 / \sqrt{5}\right) = 1 / \sqrt{15} > 1 / 4$；当 $p = 3, q = 3 / 2$ 时，$\left\lVert f \right\rVert_3 \left\lVert g \right\rVert_{3 / 2} = \left(1 / 4\right)^{1 / 3} \left(1 / 4\right)^{2 / 3} = 1 / 4$，精确取等号（因 $\left\lvert f \right\rvert^3 = \left\lvert g \right\rvert^{3 / 2} = x^3$ 成正比）。
 :::
 
 ::: exercise {#ex-mt-60 title="有限测度空间的 $L^p$ 嵌入"}
@@ -696,7 +696,7 @@ $\sup f = 100$，$\operatorname{ess\,sup} f = 1$（因 $\QQ$ 零测，几乎处�
 :::
 
 ::: solution {fold="closed"}
-对 $\left\lvert f \right\rvert^p$ 与常数 $1$ 施加共轭指数 $r = q / p$ 与 $r' = q / \left(q - p\right)$ 的 Hölder 不等式即得 $\int \left\lvert f \right\rvert^p \dif\mu \leq \left\lVert f \right\rVert_q^p \mu\left(X\right)^{1 - p / q}$，两边取 $p$ 次方根即证。在概率空间 $\mu\left(X\right) = 1$ 下立得 $\left\lVert X \right\rVert_1 \leq \left\lVert X \right\rVert_2 \leq \left\lVert X \right\rVert_3$。无限测度空间反例：$x^{-1} \mathbf{1}_{\left[1, \infty\right)} \in L^2\left(\RR\right) \setminus L^1\left(\RR\right)$。
+对 $\left\lvert f \right\rvert^p$ 与常数 $1$ 施加共轭指数 $r = q / p$ 与 $r' = q / \left(q - p\right)$ 的 Hölder 不等式即得 $\displaystyle \int \left\lvert f \right\rvert^p \dif\mu \leq \left\lVert f \right\rVert_q^p \mu\left(X\right)^{1 - p / q}$，两边取 $p$ 次方根即证。在概率空间 $\mu\left(X\right) = 1$ 下立得 $\left\lVert X \right\rVert_1 \leq \left\lVert X \right\rVert_2 \leq \left\lVert X \right\rVert_3$。无限测度空间反例：$x^{-1} \mathbf{1}_{\left[1, \infty\right)} \in L^2\left(\RR\right) \setminus L^1\left(\RR\right)$。
 :::
 
 ::: exercise {#ex-mt-61 title="Jensen 不等式与 $L^2$ 三角不等式"}
@@ -708,7 +708,7 @@ $\EE\left[X\right] = 2$，$\EE\left[X^2\right] = 5$，故 $\left(\EE\left[X\righ
 :::
 
 ::: exercise {#ex-mt-62 title="$L^p$ 空间的完备性证明"}
-设 $\left\{f_n\right\}$ 为 $L^p\left(\mu\right)$（$1 \leq p < \infty$）中的柯西列。证明存在子列满足 $\left\lVert f_{n_{k+1}} - f_{n_k} \right\rVert_p \leq 2^{-k}$；定义 $g\left(x\right) \coloneqq \sum_{k=1}^{\infty} \left\lvert f_{n_{k+1}}\left(x\right) - f_{n_k}\left(x\right) \right\rvert$，证明 $g \in L^p\left(\mu\right)$，进而推出子列几乎处处收敛于某 $f \in L^p\left(\mu\right)$ 且 $\left\lVert f_n - f \right\rVert_p \to 0$。
+设 $\left\{f_n\right\}$ 为 $L^p\left(\mu\right)$（$1 \leq p < \infty$）中的柯西列。证明存在子列满足 $\left\lVert f_{n_{k+1}} - f_{n_k} \right\rVert_p \leq 2^{-k}$；定义 $\displaystyle g\left(x\right) \coloneqq \sum_{k=1}^{\infty} \left\lvert f_{n_{k+1}}\left(x\right) - f_{n_k}\left(x\right) \right\rvert$，证明 $g \in L^p\left(\mu\right)$，进而推出子列几乎处处收敛于某 $f \in L^p\left(\mu\right)$ 且 $\left\lVert f_n - f \right\rVert_p \to 0$。
 :::
 
 ::: solution {fold="closed"}
@@ -716,11 +716,11 @@ $\EE\left[X\right] = 2$，$\EE\left[X^2\right] = 5$，故 $\left(\EE\left[X\righ
 :::
 
 ::: exercise {#ex-mt-63 title="希尔伯特空间 $L^2$ 中的正交投影"}
-在 $L^2\left(\left[0, 1\right]\right)$ 中求 $f\left(x\right) = x^2$ 在闭子空间 $V = \Span\left\{1, x\right\}$ 上的正交投影（即使 $\int_0^1 \left(x^2 - a - bx\right)^2 \dif x$ 最小的 $a, b$），计算最小平方误差并验证投影残差与基函数 $1, x$ 正交。
+在 $L^2\left(\left[0, 1\right]\right)$ 中求 $f\left(x\right) = x^2$ 在闭子空间 $V = \Span\left\{1, x\right\}$ 上的正交投影（即使 $\displaystyle \int_0^1 \left(x^2 - a - bx\right)^2 \dif x$ 最小的 $a, b$），计算最小平方误差并验证投影残差与基函数 $1, x$ 正交。
 :::
 
 ::: solution {fold="closed"}
-正交条件 $\left\langle x^2 - a - bx, 1 \right\rangle = 0$ 与 $\left\langle x^2 - a - bx, x \right\rangle = 0$ 给出方程组 $a + \frac{1}{2}b = \frac{1}{3}$ 与 $\frac{1}{2}a + \frac{1}{3}b = \frac{1}{4}$，解得 $a = -1 / 6, b = 1$，故正交投影 $P_V f\left(x\right) = x - 1 / 6$。最小平方误差为 $\int_0^1 \left(x^2 - x + 1 / 6\right)^2 \dif x = 1 / 180$，且直接积分验证残差与 $1, x$ 的内积皆为 $0$。
+正交条件 $\left\langle x^2 - a - bx, 1 \right\rangle = 0$ 与 $\left\langle x^2 - a - bx, x \right\rangle = 0$ 给出方程组 $a + \frac{1}{2}b = \frac{1}{3}$ 与 $\frac{1}{2}a + \frac{1}{3}b = \frac{1}{4}$，解得 $a = -1 / 6, b = 1$，故正交投影 $P_V f\left(x\right) = x - 1 / 6$。最小平方误差为 $\displaystyle \int_0^1 \left(x^2 - x + 1 / 6\right)^2 \dif x = 1 / 180$，且直接积分验证残差与 $1, x$ 的内积皆为 $0$。
 :::
 
 ::: exercise {#ex-mt-64 title="一致可积性判定与 $L^p$ 充分条件"}
@@ -734,15 +734,15 @@ $f_n$：$L^1$ 有界（$\left\lVert f_n \right\rVert_1 = 1$），不一致可积
 ### 符号测度与 Radon–Nikodym 定理
 
 ::: exercise {#ex-mt-65 title="符号测度计算与 Hahn 分解"}
-在 $\left[-1, 2\right]$ 上定义 $\nu\left(A\right) \coloneqq \int_A x \dif x$。求 $\nu\left(\left[-1, 2\right]\right)$、$\nu\left(\left[-1, 0\right]\right)$ 与 $\nu\left(\left[0, 2\right]\right)$，判断 $\nu$ 是否为非负测度，并给出其一个 Hahn 分解。
+在 $\left[-1, 2\right]$ 上定义 $\displaystyle \nu\left(A\right) \coloneqq \int_A x \dif x$。求 $\nu\left(\left[-1, 2\right]\right)$、$\nu\left(\left[-1, 0\right]\right)$ 与 $\nu\left(\left[0, 2\right]\right)$，判断 $\nu$ 是否为非负测度，并给出其一个 Hahn 分解。
 :::
 
 ::: solution {fold="closed"}
-$\nu\left(\left[-1, 2\right]\right) = \int_{-1}^{2} x \dif x = 3 / 2$，$\nu\left(\left[-1, 0\right]\right) = -1 / 2$，$\nu\left(\left[0, 2\right]\right) = 2$。因存在测度为负的可测集，故非非负测度。一个 Hahn 分解为 $P = \left[0, 2\right]$，$N = \left[-1, 0\right)$。
+$\displaystyle \nu\left(\left[-1, 2\right]\right) = \int_{-1}^{2} x \dif x = 3 / 2$，$\nu\left(\left[-1, 0\right]\right) = -1 / 2$，$\nu\left(\left[0, 2\right]\right) = 2$。因存在测度为负的可测集，故非非负测度。一个 Hahn 分解为 $P = \left[0, 2\right]$，$N = \left[-1, 0\right)$。
 :::
 
 ::: exercise {#ex-mt-66 title="Jordan 分解与全变差计算"}
-沿用@ref(ex-mt-65) 中的符号测度 $\nu$，求 $\nu^+$、$\nu^-$、$\left\lvert \nu \right\rvert$ 以及全变差范数 $\left\lVert \nu \right\rVert_{\mathrm{TV}}$。再对定义于 $\left[-2, 2\right]$ 上的符号测度 $\tilde{\nu}\left(A\right) \coloneqq \int_A \left(x^2 - 1\right) \dif x$ 重复上述全部计算。
+沿用@ref(ex-mt-65) 中的符号测度 $\nu$，求 $\nu^+$、$\nu^-$、$\left\lvert \nu \right\rvert$ 以及全变差范数 $\left\lVert \nu \right\rVert_{\mathrm{TV}}$。再对定义于 $\left[-2, 2\right]$ 上的符号测度 $\displaystyle \tilde{\nu}\left(A\right) \coloneqq \int_A \left(x^2 - 1\right) \dif x$ 重复上述全部计算。
 :::
 
 ::: solution {fold="closed"}
@@ -750,7 +750,7 @@ $\nu\left(\left[-1, 2\right]\right) = \int_{-1}^{2} x \dif x = 3 / 2$，$\nu\lef
 :::
 
 ::: exercise {#ex-mt-67 title="绝对连续、等价与奇异关系判定"}
-在 $\left[0, 1\right]$ 上定义四个测度：$\mu_1 = \lambda\big|_{\left[0, 1\right]}$、$\mu_2\left(A\right) = \int_A 2x \dif x$、$\mu_3 = \delta_{1 / 2}$ 以及 $\mu_4 = \frac{1}{2}\mu_1 + \frac{1}{2}\mu_3$。逐对判断它们之间的绝对连续、相互绝对连续与相互奇异关系。
+在 $\left[0, 1\right]$ 上定义四个测度：$\mu_1 = \lambda\big|_{\left[0, 1\right]}$、$\displaystyle \mu_2\left(A\right) = \int_A 2x \dif x$、$\mu_3 = \delta_{1 / 2}$ 以及 $\mu_4 = \frac{1}{2}\mu_1 + \frac{1}{2}\mu_3$。逐对判断它们之间的绝对连续、相互绝对连续与相互奇异关系。
 :::
 
 ::: solution {fold="closed"}
@@ -758,15 +758,15 @@ $\mu_1 \sim \mu_2$（因 $2x > 0$ 在 $\left(0, 1\right]$ 上几乎处处为正�
 :::
 
 ::: exercise {#ex-mt-68 title="Radon–Nikodym 导数计算"}
-在 $\left[0, 1\right]$ 上定义测度 $\dif\mu\left(x\right) = 3x^2 \dif x$ 与 $\dif\nu\left(x\right) = 2x \dif x$。求 $\frac{\mathrm{d} \nu}{\mathrm{d} \mu}$ 与 $\frac{\mathrm{d} \mu}{\mathrm{d} \nu}$，并验证 $\int_{\left[0, 1\right]} \frac{\mathrm{d} \nu}{\mathrm{d} \mu} \dif\mu = 1$。
+在 $\left[0, 1\right]$ 上定义测度 $\dif\mu\left(x\right) = 3x^2 \dif x$ 与 $\dif\nu\left(x\right) = 2x \dif x$。求 $\frac{\mathrm{d} \nu}{\mathrm{d} \mu}$ 与 $\frac{\mathrm{d} \mu}{\mathrm{d} \nu}$，并验证 $\displaystyle \int_{\left[0, 1\right]} \frac{\mathrm{d} \nu}{\mathrm{d} \mu} \dif\mu = 1$。
 :::
 
 ::: solution {fold="closed"}
-$\frac{\mathrm{d} \nu}{\mathrm{d} \mu}\left(x\right) = \frac{2x}{3x^2} = \frac{2}{3x}$，$\frac{\mathrm{d} \mu}{\mathrm{d} \nu}\left(x\right) = \frac{3x}{2}$（在共同零测点 $x = 0$ 处可任意赋有限值）。验证积分：$\int_0^1 \frac{2}{3x} \cdot 3x^2 \dif x = \int_0^1 2x \dif x = 1$。
+$\frac{\mathrm{d} \nu}{\mathrm{d} \mu}\left(x\right) = \frac{2x}{3x^2} = \frac{2}{3x}$，$\frac{\mathrm{d} \mu}{\mathrm{d} \nu}\left(x\right) = \frac{3x}{2}$（在共同零测点 $x = 0$ 处可任意赋有限值）。验证积分：$\displaystyle \int_0^1 \frac{2}{3x} \cdot 3x^2 \dif x = \int_0^1 2x \dif x = 1$。
 :::
 
 ::: exercise {#ex-mt-69 title="Lebesgue 分解实例"}
-设 $\nu\left(A\right) \coloneqq \int_A \mathrm{e}^{-\left\lvert x \right\rvert} \dif x + 2\delta_0\left(A\right) + 3\delta_1\left(A\right)$。求 $\nu$ 关于勒贝格测度 $\lambda$ 的分解 $\nu_{\mathrm{ac}}$ 与 $\nu_{\mathrm{s}}$，求 $\frac{\mathrm{d} \nu_{\mathrm{ac}}}{\mathrm{d} \lambda}$，并判断 $\nu$ 本身是否存在关于 $\lambda$ 的 Radon–Nikodym 导数。
+设 $\displaystyle \nu\left(A\right) \coloneqq \int_A \mathrm{e}^{-\left\lvert x \right\rvert} \dif x + 2\delta_0\left(A\right) + 3\delta_1\left(A\right)$。求 $\nu$ 关于勒贝格测度 $\lambda$ 的分解 $\nu_{\mathrm{ac}}$ 与 $\nu_{\mathrm{s}}$，求 $\frac{\mathrm{d} \nu_{\mathrm{ac}}}{\mathrm{d} \lambda}$，并判断 $\nu$ 本身是否存在关于 $\lambda$ 的 Radon–Nikodym 导数。
 :::
 
 ::: solution {fold="closed"}
@@ -778,21 +778,21 @@ $\dif\nu_{\mathrm{ac}}\left(x\right) = \mathrm{e}^{-\left\lvert x \right\rvert} 
 :::
 
 ::: solution {fold="closed"}
-在 $\left\{0\right\}$ 上 $Q$ 与 $P$ 质量比为 $\left(1 / 4\right) / \left(1 / 2\right) = 1 / 2$，在 $\left(0, 1\right]$ 上密度比为 $\left(3 / 4\right) / \left(1 / 2\right) = 3 / 2$，故 $\frac{\mathrm{d} Q}{\mathrm{d} P}\left(x\right) = 1 / 2$（$x = 0$）与 $3 / 2$（$x \in \left(0, 1\right]$）。直接计算得 $\EE_P\left[X\right] = \frac{1}{2}\cdot\frac{1}{2} + \frac{1}{2}\cdot 0 = 1 / 4$，$\EE_Q\left[X\right] = \frac{3}{4}\cdot\frac{1}{2} + \frac{1}{4}\cdot 0 = 3 / 8$；右侧 $\EE_P\bigl[X \frac{\mathrm{d} Q}{\mathrm{d} P}\bigr] = \frac{1}{2}\int_0^1 x \cdot \frac{3}{2} \dif x + \frac{1}{2}\cdot 0\cdot\frac{1}{2} = 3 / 8$，精确吻合。
+在 $\left\{0\right\}$ 上 $Q$ 与 $P$ 质量比为 $\left(1 / 4\right) / \left(1 / 2\right) = 1 / 2$，在 $\left(0, 1\right]$ 上密度比为 $\left(3 / 4\right) / \left(1 / 2\right) = 3 / 2$，故 $\frac{\mathrm{d} Q}{\mathrm{d} P}\left(x\right) = 1 / 2$（$x = 0$）与 $3 / 2$（$x \in \left(0, 1\right]$）。直接计算得 $\EE_P\left[X\right] = \frac{1}{2}\cdot\frac{1}{2} + \frac{1}{2}\cdot 0 = 1 / 4$，$\EE_Q\left[X\right] = \frac{3}{4}\cdot\frac{1}{2} + \frac{1}{4}\cdot 0 = 3 / 8$；右侧 $\displaystyle \EE_P\bigl[X \frac{\mathrm{d} Q}{\mathrm{d} P}\bigr] = \frac{1}{2}\int_0^1 x \cdot \frac{3}{2} \dif x + \frac{1}{2}\cdot 0\cdot\frac{1}{2} = 3 / 8$，精确吻合。
 :::
 
 ::: exercise {#ex-mt-71 title="全变差距离与极大事件"}
-在 $\left[0, 1\right]$ 上设两个概率测度 $P, Q$ 的密度分别为 $p\left(x\right) = 1$ 与 $q\left(x\right) = 2x$。计算全变差距离 $d_{\mathrm{TV}}\left(P, Q\right) = \frac{1}{2}\int_0^1 \left\lvert p\left(x\right) - q\left(x\right) \right\rvert \dif x$，并找出一个使 $\left\lvert P\left(A\right) - Q\left(A\right) \right\rvert$ 达到最大值的可测集 $A$。
+在 $\left[0, 1\right]$ 上设两个概率测度 $P, Q$ 的密度分别为 $p\left(x\right) = 1$ 与 $q\left(x\right) = 2x$。计算全变差距离 $\displaystyle d_{\mathrm{TV}}\left(P, Q\right) = \frac{1}{2}\int_0^1 \left\lvert p\left(x\right) - q\left(x\right) \right\rvert \dif x$，并找出一个使 $\left\lvert P\left(A\right) - Q\left(A\right) \right\rvert$ 达到最大值的可测集 $A$。
 :::
 
 ::: solution {fold="closed"}
-$d_{\mathrm{TV}}\left(P, Q\right) = \frac{1}{2} \int_0^1 \left\lvert 1 - 2x \right\rvert \dif x = \frac{1}{2}\left(\frac{1}{4} + \frac{1}{4}\right) = 1 / 4$。最大值在 Hahn 正集 $A = \left\{p \geq q\right\} = \left[0, 1 / 2\right]$（或其补集 $\left(1 / 2, 1\right]$）上取到，此时 $\left\lvert P\left(A\right) - Q\left(A\right) \right\rvert = \left\lvert 1 / 2 - 1 / 4 \right\rvert = 1 / 4$。
+$\displaystyle d_{\mathrm{TV}}\left(P, Q\right) = \frac{1}{2} \int_0^1 \left\lvert 1 - 2x \right\rvert \dif x = \frac{1}{2}\left(\frac{1}{4} + \frac{1}{4}\right) = 1 / 4$。最大值在 Hahn 正集 $A = \left\{p \geq q\right\} = \left[0, 1 / 2\right]$（或其补集 $\left(1 / 2, 1\right]$）上取到，此时 $\left\lvert P\left(A\right) - Q\left(A\right) \right\rvert = \left\lvert 1 / 2 - 1 / 4 \right\rvert = 1 / 4$。
 :::
 
 ::: exercise {#ex-mt-72 title="Radon–Nikodym 定理的希尔伯特空间证明"}
-设 $\mu, \nu$ 是有限非负测度且 $\nu \ll \mu$，令 $\rho \coloneqq \mu + \nu$。在 $L^2\left(\rho\right)$ 上定义线性泛函 $T\left(g\right) \coloneqq \int_X g \dif\nu$。
+设 $\mu, \nu$ 是有限非负测度且 $\nu \ll \mu$，令 $\rho \coloneqq \mu + \nu$。在 $L^2\left(\rho\right)$ 上定义线性泛函 $\displaystyle T\left(g\right) \coloneqq \int_X g \dif\nu$。
 
-1. 证明 $T$ 有界，借助希尔伯特空间 Riesz 表示定理得 $h \in L^2\left(\rho\right)$ 使 $\nu\left(A\right) = \int_A h \dif\rho$；
+1. 证明 $T$ 有界，借助希尔伯特空间 Riesz 表示定理得 $h \in L^2\left(\rho\right)$ 使 $\displaystyle \nu\left(A\right) = \int_A h \dif\rho$；
 2. 证明 $0 \leq h \leq 1$ $\rho$-a.e. 且 $\rho\left(\left\{h = 1\right\}\right) = 0$；
 3. 推导出 $\frac{\mathrm{d} \nu}{\mathrm{d} \mu} = h / \left(1 - h\right)$（在零测集上可适当赋值）。
 :::
@@ -808,31 +808,31 @@ $d_{\mathrm{TV}}\left(P, Q\right) = \frac{1}{2} \int_0^1 \left\lvert 1 - 2x \rig
 :::
 
 ::: solution {fold="closed"}
-$\left(\mu \otimes \nu\right)\left(A \times B\right) = 3 \times 5 = 15$；$\lambda^2\left(\left[0, 2\right] \times \left[0, 4\right]\right) = 2 \times 4 = 8$；三角形区域测度为 $\int_0^1 x \dif x = 1 / 2$。
+$\left(\mu \otimes \nu\right)\left(A \times B\right) = 3 \times 5 = 15$；$\lambda^2\left(\left[0, 2\right] \times \left[0, 4\right]\right) = 2 \times 4 = 8$；三角形区域测度为 $\displaystyle \int_0^1 x \dif x = 1 / 2$。
 :::
 
 ::: exercise {#ex-mt-74 title="Fubini 定理交换积分次序"}
-计算二重积分 $I = \int_0^1 \int_0^2 \left(x^2 + xy + y^2\right) \dif y \dif x$，再交换积分次序重新计算，验证两种顺序结果一致。
+计算二重积分 $\displaystyle I = \int_0^1 \int_0^2 \left(x^2 + xy + y^2\right) \dif y \dif x$，再交换积分次序重新计算，验证两种顺序结果一致。
 :::
 
 ::: solution {fold="closed"}
-先对 $y$ 积分得 $\int_0^1 \left(2x^2 + 2x + 8 / 3\right) \dif x = 2 / 3 + 1 + 8 / 3 = 13 / 3$；先对 $x$ 积分得 $\int_0^2 \left(1 / 3 + y / 2 + y^2\right) \dif y = 2 / 3 + 1 + 8 / 3 = 13 / 3$，完全一致。
+先对 $y$ 积分得 $\displaystyle \int_0^1 \left(2x^2 + 2x + 8 / 3\right) \dif x = 2 / 3 + 1 + 8 / 3 = 13 / 3$；先对 $x$ 积分得 $\displaystyle \int_0^2 \left(1 / 3 + y / 2 + y^2\right) \dif y = 2 / 3 + 1 + 8 / 3 = 13 / 3$，完全一致。
 :::
 
 ::: exercise {#ex-mt-75 title="Tonelli 定理与发散非负二重积分"}
-利用 Tonelli 定理计算 $\int_0^\infty \int_0^\infty \mathrm{e}^{-x-y} \dif x \dif y$ 与 $\int_0^\infty \int_0^\infty \mathrm{e}^{-xy} \dif x \dif y$，并说明非负函数二重积分为 $+\infty$ 为何并不违背 Tonelli 定理。
+利用 Tonelli 定理计算 $\displaystyle \int_0^\infty \int_0^\infty \mathrm{e}^{-x-y} \dif x \dif y$ 与 $\displaystyle \int_0^\infty \int_0^\infty \mathrm{e}^{-xy} \dif x \dif y$，并说明非负函数二重积分为 $+\infty$ 为何并不违背 Tonelli 定理。
 :::
 
 ::: solution {fold="closed"}
-第一式由变量分离得 $\left(\int_0^\infty \mathrm{e}^{-x} \dif x\right)\left(\int_0^\infty \mathrm{e}^{-y} \dif y\right) = 1 \cdot 1 = 1$；第二式先对 $x$ 积分得 $\int_0^\infty \frac{1}{y} \dif y = +\infty$。Tonelli 定理仅要求非负可测，明确允许两累次积分与二重积分共同等于 $+\infty$。
+第一式由变量分离得 $\displaystyle \left(\int_0^\infty \mathrm{e}^{-x} \dif x\right)\left(\int_0^\infty \mathrm{e}^{-y} \dif y\right) = 1 \cdot 1 = 1$；第二式先对 $x$ 积分得 $\displaystyle \int_0^\infty \frac{1}{y} \dif y = +\infty$。Tonelli 定理仅要求非负可测，明确允许两累次积分与二重积分共同等于 $+\infty$。
 :::
 
 ::: exercise {#ex-mt-76 title="Fubini 定理失效的经典反例"}
-在 $\left(0, 1\right)^2$ 上定义 $f\left(x, y\right) = \left(x^2 - y^2\right) / \left(x^2 + y^2\right)^2$。分别计算两个累次积分 $\int_0^1 \bigl(\int_0^1 f\left(x, y\right) \dif y\bigr) \dif x$ 与 $\int_0^1 \bigl(\int_0^1 f\left(x, y\right) \dif x\bigr) \dif y$，证明 $\int_{\left(0, 1\right)^2} \left\lvert f\left(x, y\right) \right\rvert \dif x \dif y = +\infty$，并解释为何不能直接套用 Fubini 定理。
+在 $\left(0, 1\right)^2$ 上定义 $f\left(x, y\right) = \left(x^2 - y^2\right) / \left(x^2 + y^2\right)^2$。分别计算两个累次积分 $\displaystyle \int_0^1 \bigl(\int_0^1 f\left(x, y\right) \dif y\bigr) \dif x$ 与 $\displaystyle \int_0^1 \bigl(\int_0^1 f\left(x, y\right) \dif x\bigr) \dif y$，证明 $\displaystyle \int_{\left(0, 1\right)^2} \left\lvert f\left(x, y\right) \right\rvert \dif x \dif y = +\infty$，并解释为何不能直接套用 Fubini 定理。
 :::
 
 ::: solution {fold="closed"}
-先对 $y$ 积分得 $\int_0^1 \frac{1}{1 + x^2} \dif x = \pi / 4$，先对 $x$ 积分得 $-\int_0^1 \frac{1}{1 + y^2} \dif y = -\pi / 4$（详见@ref(exa-mt-fubini-counter)）。若绝对可积，由 Fubini 定理两累次积分必相等，故反证 $\int_{\left(0, 1\right)^2} \left\lvert f \right\rvert \dif x \dif y = +\infty$（亦可用极坐标 $\int_0^1 r^{-1} \dif r = +\infty$ 直接验证）。因此不满足 Fubini 定理的 $L^1$ 前提。
+先对 $y$ 积分得 $\displaystyle \int_0^1 \frac{1}{1 + x^2} \dif x = \pi / 4$，先对 $x$ 积分得 $\displaystyle -\int_0^1 \frac{1}{1 + y^2} \dif y = -\pi / 4$（详见@ref(exa-mt-fubini-counter)）。若绝对可积，由 Fubini 定理两累次积分必相等，故反证 $\displaystyle \int_{\left(0, 1\right)^2} \left\lvert f \right\rvert \dif x \dif y = +\infty$（亦可用极坐标 $\displaystyle \int_0^1 r^{-1} \dif r = +\infty$ 直接验证）。因此不满足 Fubini 定理的 $L^1$ 前提。
 :::
 
 ::: exercise {#ex-mt-77 title="平方变换的推前测度"}
@@ -840,7 +840,7 @@ $\left(\mu \otimes \nu\right)\left(A \times B\right) = 3 \times 5 = 15$；$\lamb
 :::
 
 ::: solution {fold="closed"}
-对 $y \in \left[0, 1\right]$，$F_Y\left(y\right) = \PP\left(X^2 \leq y\right) = \sqrt{y}$（$y < 0$ 为 $0$，$y > 1$ 为 $1$），故密度 $f_Y\left(y\right) = \frac{1}{2\sqrt{y}} \mathbf{1}_{\left(0, 1\right)}\left(y\right)$。密度法：$\EE\left[Y\right] = \int_0^1 y \cdot \frac{1}{2\sqrt{y}} \dif y = 1 / 3$；推前公式法：$\EE\left[Y\right] = \int_0^1 x^2 \dif x = 1 / 3$。又 $\EE\left[Y^2\right] = \int_0^1 x^4 \dif x = 1 / 5$，故 $\operatorname{Var}\left(Y\right) = 1 / 5 - 1 / 9 = 4 / 45$。
+对 $y \in \left[0, 1\right]$，$F_Y\left(y\right) = \PP\left(X^2 \leq y\right) = \sqrt{y}$（$y < 0$ 为 $0$，$y > 1$ 为 $1$），故密度 $f_Y\left(y\right) = \frac{1}{2\sqrt{y}} \mathbf{1}_{\left(0, 1\right)}\left(y\right)$。密度法：$\displaystyle \EE\left[Y\right] = \int_0^1 y \cdot \frac{1}{2\sqrt{y}} \dif y = 1 / 3$；推前公式法：$\displaystyle \EE\left[Y\right] = \int_0^1 x^2 \dif x = 1 / 3$。又 $\displaystyle \EE\left[Y^2\right] = \int_0^1 x^4 \dif x = 1 / 5$，故 $\operatorname{Var}\left(Y\right) = 1 / 5 - 1 / 9 = 4 / 45$。
 :::
 
 ::: exercise {#ex-mt-78 title="非单射映射的推前测度"}
@@ -858,33 +858,33 @@ $\left(\mu \otimes \nu\right)\left(A \times B\right) = 3 \times 5 = 15$；$\lamb
 :::
 
 ::: exercise {#ex-mt-79 title="雅可比变量替换与高斯积分"}
-利用极坐标变换计算 $I = \iint_{\RR^2} \mathrm{e}^{-\left(x^2 + y^2\right)} \dif x \dif y$，再结合 Fubini 定理推导高斯积分 $\int_{-\infty}^{+\infty} \mathrm{e}^{-x^2} \dif x$。
+利用极坐标变换计算 $\displaystyle I = \iint_{\RR^2} \mathrm{e}^{-\left(x^2 + y^2\right)} \dif x \dif y$，再结合 Fubini 定理推导高斯积分 $\displaystyle \int_{-\infty}^{+\infty} \mathrm{e}^{-x^2} \dif x$。
 :::
 
 ::: solution {fold="closed"}
-由极坐标变量替换 @ref(eq-mt-change-of-var)得 $I = \int_0^{2\pi} \int_0^\infty \mathrm{e}^{-r^2} r \dif r \dif\theta = 2\pi \cdot \frac{1}{2} = \pi$。另一方面由 Tonelli 定理，$I = \left(\int_{-\infty}^{\infty} \mathrm{e}^{-x^2} \dif x\right)^2$，开方即得 $\int_{-\infty}^{\infty} \mathrm{e}^{-x^2} \dif x = \sqrt{\pi}$。
+由极坐标变量替换 @ref(eq-mt-change-of-var)得 $\displaystyle I = \int_0^{2\pi} \int_0^\infty \mathrm{e}^{-r^2} r \dif r \dif\theta = 2\pi \cdot \frac{1}{2} = \pi$。另一方面由 Tonelli 定理，$\displaystyle I = \left(\int_{-\infty}^{\infty} \mathrm{e}^{-x^2} \dif x\right)^2$，开方即得 $\displaystyle \int_{-\infty}^{\infty} \mathrm{e}^{-x^2} \dif x = \sqrt{\pi}$。
 :::
 
 ::: exercise {#ex-mt-80 title="倍增映射的测度保持性"}
-在 $\left[0, 1\right)$ 上定义倍增映射（Doubling Map）$T\left(x\right) \coloneqq 2x \bmod 1$。证明对任意 Borel 集 $A \subseteq \left[0, 1\right)$ 均有 $\lambda\left(T^{-1}\left(A\right)\right) = \lambda\left(A\right)$，并进一步证明对一切 $f \in L^1\left(\left[0, 1\right]\right)$ 有 $\int_0^1 f\left(T\left(x\right)\right) \dif x = \int_0^1 f\left(x\right) \dif x$。
+在 $\left[0, 1\right)$ 上定义倍增映射（Doubling Map）$T\left(x\right) \coloneqq 2x \bmod 1$。证明对任意 Borel 集 $A \subseteq \left[0, 1\right)$ 均有 $\lambda\left(T^{-1}\left(A\right)\right) = \lambda\left(A\right)$，并进一步证明对一切 $f \in L^1\left(\left[0, 1\right]\right)$ 有 $\displaystyle \int_0^1 f\left(T\left(x\right)\right) \dif x = \int_0^1 f\left(x\right) \dif x$。
 :::
 
 ::: solution {fold="closed"}
-对任意 Borel 集 $A \subseteq \left[0, 1\right)$，原像分解为不交并 $T^{-1}\left(A\right) = \left(\frac{1}{2}A\right) \sqcup \left(\frac{1}{2}A + \frac{1}{2}\right)$，由缩放与平移不变性得 $\lambda\left(T^{-1}\left(A\right)\right) = \frac{1}{2}\lambda\left(A\right) + \frac{1}{2}\lambda\left(A\right) = \lambda\left(A\right)$，即 $T_*\lambda = \lambda$。再代入推前测度积分公@ref(eq-mt-pushforward-int)立得 $\int_0^1 f\left(T\left(x\right)\right) \dif x = \int_0^1 f\left(x\right) \dif x$。
+对任意 Borel 集 $A \subseteq \left[0, 1\right)$，原像分解为不交并 $T^{-1}\left(A\right) = \left(\frac{1}{2}A\right) \sqcup \left(\frac{1}{2}A + \frac{1}{2}\right)$，由缩放与平移不变性得 $\lambda\left(T^{-1}\left(A\right)\right) = \frac{1}{2}\lambda\left(A\right) + \frac{1}{2}\lambda\left(A\right) = \lambda\left(A\right)$，即 $T_*\lambda = \lambda$。再代入推前测度积分公@ref(eq-mt-pushforward-int)立得 $\displaystyle \int_0^1 f\left(T\left(x\right)\right) \dif x = \int_0^1 f\left(x\right) \dif x$。
 :::
 
 ### 测度微分理论与拓扑测度
 
 ::: exercise {#ex-mt-81 title="局部平均值的极限验证"}
-对 $f\left(x\right) = x^2$，计算局部平均 $A_r\left(x\right) \coloneqq \frac{1}{2r} \int_{x-r}^{x+r} f\left(t\right) \dif t$ 及其极限 $\lim_{r \downarrow 0} A_r\left(x\right)$，验证勒贝格微分定理在此例中的结论。
+对 $f\left(x\right) = x^2$，计算局部平均 $\displaystyle A_r\left(x\right) \coloneqq \frac{1}{2r} \int_{x-r}^{x+r} f\left(t\right) \dif t$ 及其极限 $\displaystyle \lim_{r \downarrow 0} A_r\left(x\right)$，验证勒贝格微分定理在此例中的结论。
 :::
 
 ::: solution {fold="closed"}
-直接积分得 $A_r\left(x\right) = \frac{1}{2r}\left[\frac{t^3}{3}\right]_{x-r}^{x+r} = x^2 + \frac{r^2}{3}$，故 $\lim_{r \downarrow 0} A_r\left(x\right) = x^2 = f\left(x\right)$，验证勒贝格微分定理。
+直接积分得 $A_r\left(x\right) = \frac{1}{2r}\left[\frac{t^3}{3}\right]_{x-r}^{x+r} = x^2 + \frac{r^2}{3}$，故 $\displaystyle \lim_{r \downarrow 0} A_r\left(x\right) = x^2 = f\left(x\right)$，验证勒贝格微分定理。
 :::
 
 ::: exercise {#ex-mt-82 title="闭区间的勒贝格密度"}
-对集合 $A = \left[0, 1\right]$，求所有 $x \in \RR$ 处的局部密度 $D_A\left(x\right) \coloneqq \lim_{r \downarrow 0} \lambda\bigl(A \cap \left(x - r, x + r\right)\bigr) / \left(2r\right)$，并分别讨论内部点、外部点与边界点是否符合勒贝格密度定理。
+对集合 $A = \left[0, 1\right]$，求所有 $x \in \RR$ 处的局部密度 $\displaystyle D_A\left(x\right) \coloneqq \lim_{r \downarrow 0} \lambda\bigl(A \cap \left(x - r, x + r\right)\bigr) / \left(2r\right)$，并分别讨论内部点、外部点与边界点是否符合勒贝格密度定理。
 :::
 
 ::: solution {fold="closed"}
@@ -907,11 +907,11 @@ $f_1\left(x\right) = x^2$：绝对连续且 Lipschitz 连续（导数有界）�
 :::
 
 ::: exercise {#ex-mt-84 title="有界变差函数的总变差计算"}
-计算总变差 $V_0^{2\pi}\left(\sin x\right)$、$V_{-2}^{2}\left(x^2\right)$ 与 $V_0^1\left(x^3\right)$；进一步证明：若 $f \in L^1\left(\left[a, b\right]\right)$ 且 $F\left(x\right) = \int_a^x f\left(t\right) \dif t$，则 $V_a^b\left(F\right) = \int_a^b \left\lvert f\left(t\right) \right\rvert \dif t$。
+计算总变差 $V_0^{2\pi}\left(\sin x\right)$、$V_{-2}^{2}\left(x^2\right)$ 与 $V_0^1\left(x^3\right)$；进一步证明：若 $f \in L^1\left(\left[a, b\right]\right)$ 且 $\displaystyle F\left(x\right) = \int_a^x f\left(t\right) \dif t$，则 $\displaystyle V_a^b\left(F\right) = \int_a^b \left\lvert f\left(t\right) \right\rvert \dif t$。
 :::
 
 ::: solution {fold="closed"}
-按单调区间分段累加增量得：$V_0^{2\pi}\left(\sin x\right) = 1 + 2 + 1 = 4$；$V_{-2}^{2}\left(x^2\right) = 4 + 4 = 8$；$V_0^1\left(x^3\right) = 1$。对 $F\left(x\right) = \int_a^x f\left(t\right) \dif t$：任意分划有 $\sum \left\lvert F\left(x_i\right) - F\left(x_{i-1}\right) \right\rvert \leq \sum \int_{x_{i-1}}^{x_i} \left\lvert f \right\rvert = \int_a^b \left\lvert f \right\rvert$，故 $V_a^b\left(F\right) \leq \int_a^b \left\lvert f \right\rvert$；反方向可用紧支撑连续函数或阶梯函数在 $L^1$ 中逼近 $f$，对阶梯函数取其跳变点分划即得任意接近 $\int_a^b \left\lvert f \right\rvert$ 的下界，从而取等。
+按单调区间分段累加增量得：$V_0^{2\pi}\left(\sin x\right) = 1 + 2 + 1 = 4$；$V_{-2}^{2}\left(x^2\right) = 4 + 4 = 8$；$V_0^1\left(x^3\right) = 1$。对 $\displaystyle F\left(x\right) = \int_a^x f\left(t\right) \dif t$：任意分划有 $\displaystyle \sum \left\lvert F\left(x_i\right) - F\left(x_{i-1}\right) \right\rvert \leq \sum \int_{x_{i-1}}^{x_i} \left\lvert f \right\rvert = \int_a^b \left\lvert f \right\rvert$，故 $\displaystyle V_a^b\left(F\right) \leq \int_a^b \left\lvert f \right\rvert$；反方向可用紧支撑连续函数或阶梯函数在 $L^1$ 中逼近 $f$，对阶梯函数取其跳变点分划即得任意接近 $\displaystyle \int_a^b \left\lvert f \right\rvert$ 的下界，从而取等。
 :::
 
 ::: exercise {#ex-mt-85 title="康托尔函数的奇异性质"}
@@ -921,11 +921,11 @@ $f_1\left(x\right) = x^2$：绝对连续且 Lipschitz 连续（导数有界）�
 2. $F$ 具有有界变差；
 3. $F'\left(x\right) = 0$ $\lambda$-a.e.；
 4. $F\left(1\right) - F\left(0\right) = 1$；
-5. $F$ 非绝对连续，并解释为何 $F\left(1\right) - F\left(0\right) \neq \int_0^1 F'\left(x\right) \dif x$。
+5. $F$ 非绝对连续，并解释为何 $\displaystyle F\left(1\right) - F\left(0\right) \neq \int_0^1 F'\left(x\right) \dif x$。
 :::
 
 ::: solution {fold="closed"}
-康托尔函数 $F$ 是一致收敛连续单调函数列的极限，故连续且单调不减，从而总变差 $V_0^1\left(F\right) = F\left(1\right) - F\left(0\right) = 1 < \infty$（有界变差）。因 $F$ 在康托尔集 $C$ 的补集（开区间并）的每个区间上为常数且 $\lambda\left(C\right) = 0$，故 $F'\left(x\right) = 0$ $\lambda$-a.e.，于是 $\int_0^1 F'\left(x\right) \dif x = 0 \neq 1 = F\left(1\right) - F\left(0\right)$；由勒贝格版微积分基本@ref(thm-mt-lebesgue-ftc) 反证 $F$ 不绝对连续。
+康托尔函数 $F$ 是一致收敛连续单调函数列的极限，故连续且单调不减，从而总变差 $V_0^1\left(F\right) = F\left(1\right) - F\left(0\right) = 1 < \infty$（有界变差）。因 $F$ 在康托尔集 $C$ 的补集（开区间并）的每个区间上为常数且 $\lambda\left(C\right) = 0$，故 $F'\left(x\right) = 0$ $\lambda$-a.e.，于是 $\displaystyle \int_0^1 F'\left(x\right) \dif x = 0 \neq 1 = F\left(1\right) - F\left(0\right)$；由勒贝格版微积分基本@ref(thm-mt-lebesgue-ftc) 反证 $F$ 不绝对连续。
 :::
 
 ::: exercise {#ex-mt-86 title="勒贝格测度的内外正则性证明"}
@@ -941,15 +941,15 @@ $f_1\left(x\right) = x^2$：绝对连续且 Lipschitz 连续（导数有界）�
 :::
 
 ::: solution {fold="closed"}
-将 $\QQ \cap \left[0, 1\right]$ 枚举为 $\left\{q_1, q_2, \dots\right\}$，构造开集 $U \coloneqq \bigcup_{n=1}^{\infty} \bigl(q_n - \varepsilon 2^{-(n+1)}, q_n + \varepsilon 2^{-(n+1)}\bigr)$，则 $\lambda\left(U\right) < \varepsilon$。令 $K \coloneqq \left[0, 1\right] \setminus U$，则 $K$ 为有界闭集（紧集），$\lambda\left(\left[0, 1\right] \setminus K\right) \leq \lambda\left(U\right) < \varepsilon$，且 $K$ 不含任何有理点，故 $f\big|_K \equiv 0$ 显然连续。
+将 $\QQ \cap \left[0, 1\right]$ 枚举为 $\left\{q_1, q_2, \dots\right\}$，构造开集 $\displaystyle U \coloneqq \bigcup_{n=1}^{\infty} \bigl(q_n - \varepsilon 2^{-(n+1)}, q_n + \varepsilon 2^{-(n+1)}\bigr)$，则 $\lambda\left(U\right) < \varepsilon$。令 $K \coloneqq \left[0, 1\right] \setminus U$，则 $K$ 为有界闭集（紧集），$\lambda\left(\left[0, 1\right] \setminus K\right) \leq \lambda\left(U\right) < \varepsilon$，且 $K$ 不含任何有理点，故 $f\big|_K \equiv 0$ 显然连续。
 :::
 
 ::: exercise {#ex-mt-88 title="Riesz 表示定理求表示测度与泛函范数"}
-在 $C\left(\left[0, 1\right]\right)$ 上定义正线性泛函 $L\left(f\right) \coloneqq 2f\left(0\right) + 3f\left(1\right) + \int_0^1 x f\left(x\right) \dif x$。求对应的唯一有限正则 Borel 测度 $\mu$ 使 $L\left(f\right) = \int_{\left[0, 1\right]} f \dif\mu$，并计算泛函范数 $\left\lVert L \right\rVert$。
+在 $C\left(\left[0, 1\right]\right)$ 上定义正线性泛函 $\displaystyle L\left(f\right) \coloneqq 2f\left(0\right) + 3f\left(1\right) + \int_0^1 x f\left(x\right) \dif x$。求对应的唯一有限正则 Borel 测度 $\mu$ 使 $\displaystyle L\left(f\right) = \int_{\left[0, 1\right]} f \dif\mu$，并计算泛函范数 $\left\lVert L \right\rVert$。
 :::
 
 ::: solution {fold="closed"}
-唯一有限正则 Borel 表示测度为 $\mu = 2\delta_0 + 3\delta_1 + \nu$（其中 $\dif\nu\left(x\right) = x \dif x$ 限制在 $\left[0, 1\right]$ 上），亦写作 $\dif\mu\left(x\right) = 2\dif\delta_0 + 3\dif\delta_1 + x\dif x$。对正线性泛函，其算子范数在常函数 $1$ 处达到：$\left\lVert L \right\rVert = L\left(1\right) = 2 + 3 + \int_0^1 x \dif x = 11 / 2$。
+唯一有限正则 Borel 表示测度为 $\mu = 2\delta_0 + 3\delta_1 + \nu$（其中 $\dif\nu\left(x\right) = x \dif x$ 限制在 $\left[0, 1\right]$ 上），亦写作 $\dif\mu\left(x\right) = 2\dif\delta_0 + 3\dif\delta_1 + x\dif x$。对正线性泛函，其算子范数在常函数 $1$ 处达到：$\displaystyle \left\lVert L \right\rVert = L\left(1\right) = 2 + 3 + \int_0^1 x \dif x = 11 / 2$。
 :::
 
 ### 测度的弱收敛与测度距离
@@ -959,7 +959,7 @@ $f_1\left(x\right) = x^2$：绝对连续且 Lipschitz 连续（导数有界）�
 :::
 
 ::: solution {fold="closed"}
-对任意 $f \in C_b\left(\RR\right)$，由连续性得 $\int f \dif\mu_n = f\left(1 / n\right) \to f\left(0\right) = \int f \dif\delta_0$，故 $\mu_n \Rightarrow \delta_0$。集合 $A = \left\{0\right\}$ 的边界 $\partial A = \left\{0\right\}$ 满足 $\delta_0\left(\partial A\right) = 1 \neq 0$，它不是 $\delta_0$-连续集，因此 $\mu_n\left(A\right) = 0 \not\to 1 = \delta_0\left(A\right)$ 完全不违反 Portmanteau 定理。
+对任意 $f \in C_b\left(\RR\right)$，由连续性得 $\displaystyle \int f \dif\mu_n = f\left(1 / n\right) \to f\left(0\right) = \int f \dif\delta_0$，故 $\mu_n \Rightarrow \delta_0$。集合 $A = \left\{0\right\}$ 的边界 $\partial A = \left\{0\right\}$ 满足 $\delta_0\left(\partial A\right) = 1 \neq 0$，它不是 $\delta_0$-连续集，因此 $\mu_n\left(A\right) = 0 \not\to 1 = \delta_0\left(A\right)$ 完全不违反 Portmanteau 定理。
 :::
 
 ::: exercise {#ex-mt-90 title="均匀分布收缩至狄拉克测度"}
@@ -967,7 +967,7 @@ $f_1\left(x\right) = x^2$：绝对连续且 Lipschitz 连续（导数有界）�
 :::
 
 ::: solution {fold="closed"}
-$f_{X_n}\left(x\right) = \frac{n}{2} \mathbf{1}_{\left[-1 / n, 1 / n\right]}\left(x\right)$。对任意 $f \in C_b\left(\RR\right)$，由连续性易知 $\frac{n}{2}\int_{-1 / n}^{1 / n} f\left(x\right) \dif x \to f\left(0\right)$，故 $X_n \xrightarrow{\mathrm{d}} 0$。但因 $\mu_n \perp \delta_0$，全变差距离恒为 $d_{\mathrm{TV}}\left(\mu_n, \delta_0\right) = 1 \not\to 0$。任何与 $\delta_0$ 的耦合必将所有质量送至原点，故 $W_1\left(\mu_n, \delta_0\right) = \EE\left[\left\lvert X_n \right\rvert\right] = \frac{1}{2n}$，$W_2\left(\mu_n, \delta_0\right) = \sqrt{\EE\left[X_n^2\right]} = \frac{1}{\sqrt{3}\,n}$。
+$f_{X_n}\left(x\right) = \frac{n}{2} \mathbf{1}_{\left[-1 / n, 1 / n\right]}\left(x\right)$。对任意 $f \in C_b\left(\RR\right)$，由连续性易知 $\displaystyle \frac{n}{2}\int_{-1 / n}^{1 / n} f\left(x\right) \dif x \to f\left(0\right)$，故 $X_n \xrightarrow{\mathrm{d}} 0$。但因 $\mu_n \perp \delta_0$，全变差距离恒为 $d_{\mathrm{TV}}\left(\mu_n, \delta_0\right) = 1 \not\to 0$。任何与 $\delta_0$ 的耦合必将所有质量送至原点，故 $W_1\left(\mu_n, \delta_0\right) = \EE\left[\left\lvert X_n \right\rvert\right] = \frac{1}{2n}$，$W_2\left(\mu_n, \delta_0\right) = \sqrt{\EE\left[X_n^2\right]} = \frac{1}{\sqrt{3}\,n}$。
 :::
 
 ::: exercise {#ex-mt-91 title="质量逃逸与模糊收敛"}
@@ -975,23 +975,23 @@ $f_{X_n}\left(x\right) = \frac{n}{2} \mathbf{1}_{\left[-1 / n, 1 / n\right]}\lef
 :::
 
 ::: solution {fold="closed"}
-对任意 $f \in C_c\left(\RR\right)$，因支撑有界，当 $n$ 足够大时 $f\left(n\right) = 0$，故 $\int f \dif\mu_n = f\left(n\right) \to 0$，即模糊收敛于零测度。若弱收敛于某概率测度 $\mu$，则对一切 $f \in C_c\left(\RR\right)$ 有 $\int f \dif\mu = 0$，迫使 $\mu = 0$，与 $\mu\left(\RR\right) = 1$ 矛盾。对任意紧集 $K \subseteq \left[-M, M\right]$，当 $n > M$ 时 $\mu_n\left(K\right) = 0$，故测度族不一致紧。
+对任意 $f \in C_c\left(\RR\right)$，因支撑有界，当 $n$ 足够大时 $f\left(n\right) = 0$，故 $\displaystyle \int f \dif\mu_n = f\left(n\right) \to 0$，即模糊收敛于零测度。若弱收敛于某概率测度 $\mu$，则对一切 $f \in C_c\left(\RR\right)$ 有 $\displaystyle \int f \dif\mu = 0$，迫使 $\mu = 0$，与 $\mu\left(\RR\right) = 1$ 矛盾。对任意紧集 $K \subseteq \left[-M, M\right]$，当 $n > M$ 时 $\mu_n\left(K\right) = 0$，故测度族不一致紧。
 :::
 
 ::: exercise {#ex-mt-92 title="一致二阶矩与 Prokhorov 定理"}
-设实数轴上的概率测度列 $\left\{\mu_n\right\}$ 满足 $\sup_n \int_{\RR} x^2 \dif\mu_n\left(x\right) \leq C < \infty$。证明 $\left\{\mu_n\right\}$ 一致紧，并由 Prokhorov 定理推出存在弱收敛子列；再讨论逆命题“一致紧必有二阶矩一致有界”是否成立。
+设实数轴上的概率测度列 $\left\{\mu_n\right\}$ 满足 $\displaystyle \sup_n \int_{\RR} x^2 \dif\mu_n\left(x\right) \leq C < \infty$。证明 $\left\{\mu_n\right\}$ 一致紧，并由 Prokhorov 定理推出存在弱收敛子列；再讨论逆命题“一致紧必有二阶矩一致有界”是否成立。
 :::
 
 ::: solution {fold="closed"}
-由 Markov 不等式，$\mu_n\left(\left\{\left\lvert x \right\rvert > R\right\}\right) \leq \frac{1}{R^2}\int x^2 \dif\mu_n \leq C / R^2$。对任意 $\varepsilon > 0$ 取 $R = \sqrt{C / \varepsilon}$ 与紧集 $K = \left[-R, R\right]$，得 $\inf_n \mu_n\left(K\right) \geq 1 - \varepsilon$，故一致紧；由 Polish 空间上的 Prokhorov 定理知存在弱收敛子列。逆命题不成立，反例为 $\mu_n = \left(1 - 1 / n\right)\delta_0 + \frac{1}{n}\delta_n$：它弱收敛于 $\delta_0$ 从而一致紧，但其二阶矩等于 $n \to \infty$。
+由 Markov 不等式，$\displaystyle \mu_n\left(\left\{\left\lvert x \right\rvert > R\right\}\right) \leq \frac{1}{R^2}\int x^2 \dif\mu_n \leq C / R^2$。对任意 $\varepsilon > 0$ 取 $R = \sqrt{C / \varepsilon}$ 与紧集 $K = \left[-R, R\right]$，得 $\inf_n \mu_n\left(K\right) \geq 1 - \varepsilon$，故一致紧；由 Polish 空间上的 Prokhorov 定理知存在弱收敛子列。逆命题不成立，反例为 $\mu_n = \left(1 - 1 / n\right)\delta_0 + \frac{1}{n}\delta_n$：它弱收敛于 $\delta_0$ 从而一致紧，但其二阶矩等于 $n \to \infty$。
 :::
 
 ::: exercise {#ex-mt-93 title="Portmanteau 定理闭集与开集条件证明"}
-设度量空间上的概率测度满足 $\mu_n \Rightarrow \mu$。提示构造有界连续逼近函数 $f_k\left(x\right) \coloneqq \max\bigl(1 - k\,d\left(x, F\right), 0\bigr)$，证明对任意非空闭集 $F$ 有 $\limsup_n \mu_n\left(F\right) \leq \mu\left(F\right)$，再推导出对任意开集 $G$ 有 $\liminf_n \mu_n\left(G\right) \geq \mu\left(G\right)$。
+设度量空间上的概率测度满足 $\mu_n \Rightarrow \mu$。提示构造有界连续逼近函数 $f_k\left(x\right) \coloneqq \max\bigl(1 - k\,d\left(x, F\right), 0\bigr)$，证明对任意非空闭集 $F$ 有 $\displaystyle \limsup_n \mu_n\left(F\right) \leq \mu\left(F\right)$，再推导出对任意开集 $G$ 有 $\displaystyle \liminf_n \mu_n\left(G\right) \geq \mu\left(G\right)$。
 :::
 
 ::: solution {fold="closed"}
-函数 $f_k \in C_b\left(X\right)$ 满足 $\mathbf{1}_{F} \leq f_k \leq 1$ 且随 $k \to \infty$ 单调递减趋于 $\mathbf{1}_{F}$。由弱收敛得 $\limsup_{n \to \infty} \mu_n\left(F\right) \leq \lim_{n \to \infty} \int f_k \dif\mu_n = \int f_k \dif\mu$；令 $k \to \infty$ 并由控制收敛定理即得 $\limsup_n \mu_n\left(F\right) \leq \mu\left(F\right)$。对开集 $G$，其补集 $F = G^c$ 为闭集，由 $\mu_n\left(G\right) = 1 - \mu_n\left(F\right)$ 立推 $\liminf_n \mu_n\left(G\right) \geq \mu\left(G\right)$。
+函数 $f_k \in C_b\left(X\right)$ 满足 $\mathbf{1}_{F} \leq f_k \leq 1$ 且随 $k \to \infty$ 单调递减趋于 $\mathbf{1}_{F}$。由弱收敛得 $\displaystyle \limsup_{n \to \infty} \mu_n\left(F\right) \leq \lim_{n \to \infty} \int f_k \dif\mu_n = \int f_k \dif\mu$；令 $k \to \infty$ 并由控制收敛定理即得 $\displaystyle \limsup_n \mu_n\left(F\right) \leq \mu\left(F\right)$。对开集 $G$，其补集 $F = G^c$ 为闭集，由 $\mu_n\left(G\right) = 1 - \mu_n\left(F\right)$ 立推 $\displaystyle \liminf_n \mu_n\left(G\right) \geq \mu\left(G\right)$。
 :::
 
 ::: exercise {#ex-mt-94 title="离散测度的 Wasserstein 与全变差距离"}
@@ -1003,19 +1003,19 @@ $f_{X_n}\left(x\right) = \frac{n}{2} \mathbf{1}_{\left[-1 / n, 1 / n\right]}\lef
 :::
 
 ::: exercise {#ex-mt-95 title="KL 散度与 Hellinger 距离计算"}
-在 $\left[0, 1\right]$ 上设概率测度 $P, Q$ 的密度分别为 $p\left(x\right) = 1$ 与 $q\left(x\right) = 2x$。计算 $D_{\mathrm{KL}}\left(P \,\|\, Q\right)$、$D_{\mathrm{KL}}\left(Q \,\|\, P\right)$ 以及平方 Hellinger 距离 $H^2\left(P, Q\right) = \frac{1}{2} \int_0^1 \bigl(\sqrt{p\left(x\right)} - \sqrt{q\left(x\right)}\bigr)^2 \dif x$。
+在 $\left[0, 1\right]$ 上设概率测度 $P, Q$ 的密度分别为 $p\left(x\right) = 1$ 与 $q\left(x\right) = 2x$。计算 $D_{\mathrm{KL}}\left(P \,\|\, Q\right)$、$D_{\mathrm{KL}}\left(Q \,\|\, P\right)$ 以及平方 Hellinger 距离 $\displaystyle H^2\left(P, Q\right) = \frac{1}{2} \int_0^1 \bigl(\sqrt{p\left(x\right)} - \sqrt{q\left(x\right)}\bigr)^2 \dif x$。
 :::
 
 ::: solution {fold="closed"}
-$D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \int_0^1 \ln\frac{1}{2x} \dif x = -\ln 2 - \int_0^1 \ln x \dif x = 1 - \ln 2$；$D_{\mathrm{KL}}\left(Q \,\|\, P\right) = \int_0^1 2x \ln\left(2x\right) \dif x = \ln 2 - 1 / 2$；$H^2\left(P, Q\right) = \frac{1}{2}\int_0^1 \bigl(1 - \sqrt{2x}\bigr)^2 \dif x = 1 - \frac{2\sqrt{2}}{3}$。
+$\displaystyle D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \int_0^1 \ln\frac{1}{2x} \dif x = -\ln 2 - \int_0^1 \ln x \dif x = 1 - \ln 2$；$\displaystyle D_{\mathrm{KL}}\left(Q \,\|\, P\right) = \int_0^1 2x \ln\left(2x\right) \dif x = \ln 2 - 1 / 2$；$\displaystyle H^2\left(P, Q\right) = \frac{1}{2}\int_0^1 \bigl(1 - \sqrt{2x}\bigr)^2 \dif x = 1 - \frac{2\sqrt{2}}{3}$。
 :::
 
 ::: exercise {#ex-mt-96 title="全变差收敛与无界函数期望的发散"}
-设 $\mu_n = \left(1 - \frac{1}{n}\right)\delta_0 + \frac{1}{n}\delta_n$。证明 $\mu_n \Rightarrow \delta_0$ 且 $d_{\mathrm{TV}}\left(\mu_n, \delta_0\right) \to 0$；计算 $\int x \dif\mu_n$、$\int x^2 \dif\mu_n$ 与 $W_1\left(\mu_n, \delta_0\right)$，说明为何连全变差收敛也无法保证无界测试函数的期望收敛。
+设 $\mu_n = \left(1 - \frac{1}{n}\right)\delta_0 + \frac{1}{n}\delta_n$。证明 $\mu_n \Rightarrow \delta_0$ 且 $d_{\mathrm{TV}}\left(\mu_n, \delta_0\right) \to 0$；计算 $\displaystyle \int x \dif\mu_n$、$\displaystyle \int x^2 \dif\mu_n$ 与 $W_1\left(\mu_n, \delta_0\right)$，说明为何连全变差收敛也无法保证无界测试函数的期望收敛。
 :::
 
 ::: solution {fold="closed"}
-$d_{\mathrm{TV}}\left(\mu_n, \delta_0\right) = \frac{1}{n} \to 0$，从而 $\mu_n \Rightarrow \delta_0$。然而 $\int x \dif\mu_n = 1 \not\to 0$，$\int x^2 \dif\mu_n = n \to \infty$，$W_1\left(\mu_n, \delta_0\right) = \int \left\lvert x \right\rvert \dif\mu_n = 1 \not\to 0$。原因在于弱收敛与全变差收敛分别仅控制有界连续与有界可测测试函数，无法阻止微小概率质量 $\frac{1}{n}$ 携带巨额无界函数值对期望产生不可忽略的贡献。
+$d_{\mathrm{TV}}\left(\mu_n, \delta_0\right) = \frac{1}{n} \to 0$，从而 $\mu_n \Rightarrow \delta_0$。然而 $\displaystyle \int x \dif\mu_n = 1 \not\to 0$，$\displaystyle \int x^2 \dif\mu_n = n \to \infty$，$\displaystyle W_1\left(\mu_n, \delta_0\right) = \int \left\lvert x \right\rvert \dif\mu_n = 1 \not\to 0$。原因在于弱收敛与全变差收敛分别仅控制有界连续与有界可测测试函数，无法阻止微小概率质量 $\frac{1}{n}$ 携带巨额无界函数值对期望产生不可忽略的贡献。
 :::
 
 ### 测度论在概率论中的应用
@@ -1025,7 +1025,7 @@ $d_{\mathrm{TV}}\left(\mu_n, \delta_0\right) = \frac{1}{n} \to 0$，从而 $\mu_
 :::
 
 ::: solution {fold="closed"}
-由 $\sum_{k=1}^{6} c k = 21c = 1$ 得 $c = 1 / 21$。于是 $\PP\left(A\right) = \left(2 + 4 + 6\right) / 21 = 4 / 7$，$\PP\left(B\right) = \left(4 + 5 + 6\right) / 21 = 5 / 7$，$\PP\left(A \cap B\right) = \left(4 + 6\right) / 21 = 10 / 21$，$\PP\left(A \mid B\right) = \left(10 / 21\right) / \left(5 / 7\right) = 2 / 3$。
+由 $\displaystyle \sum_{k=1}^{6} c k = 21c = 1$ 得 $c = 1 / 21$。于是 $\PP\left(A\right) = \left(2 + 4 + 6\right) / 21 = 4 / 7$，$\PP\left(B\right) = \left(4 + 5 + 6\right) / 21 = 5 / 7$，$\PP\left(A \cap B\right) = \left(4 + 6\right) / 21 = 10 / 21$，$\PP\left(A \mid B\right) = \left(10 / 21\right) / \left(5 / 7\right) = 2 / 3$。
 :::
 
 ::: exercise {#ex-mt-98 title="随机变量的分布与生成 $\\sigma$-代数"}
@@ -1079,25 +1079,25 @@ $F$ 在 $x = 0$ 与 $x = 1$ 处各有跃度 $1 / 4$，在 $\left(0, 1\right)$ �
 :::
 
 ::: exercise {#ex-mt-103 title="正则条件概率与概率核构造"}
-设联合概率密度为 $f_{X, Y}\left(x, y\right) = 2 \mathbf{1}_{\left\{0 < y < x < 1\right\}}$。求边缘密度 $f_X\left(x\right), f_Y\left(y\right)$、条件密度 $f_{Y \mid X}\left(y \mid x\right)$ 与条件期望 $\EE\left[Y \mid X = x\right]$；构造对应的概率核 $K\left(x, A\right)$ 并验证 $\PP\left(Y \in A, X \in B\right) = \int_B K\left(x, A\right) \dif\PP_X\left(x\right)$。
+设联合概率密度为 $f_{X, Y}\left(x, y\right) = 2 \mathbf{1}_{\left\{0 < y < x < 1\right\}}$。求边缘密度 $f_X\left(x\right), f_Y\left(y\right)$、条件密度 $f_{Y \mid X}\left(y \mid x\right)$ 与条件期望 $\EE\left[Y \mid X = x\right]$；构造对应的概率核 $K\left(x, A\right)$ 并验证 $\displaystyle \PP\left(Y \in A, X \in B\right) = \int_B K\left(x, A\right) \dif\PP_X\left(x\right)$。
 :::
 
 ::: solution {fold="closed"}
-$f_X\left(x\right) = \int_0^x 2 \dif y = 2x$（$0 < x < 1$），$f_Y\left(y\right) = \int_y^1 2 \dif x = 2\left(1 - y\right)$（$0 < y < 1$）；条件密度 $f_{Y \mid X}\left(y \mid x\right) = \frac{1}{x} \mathbf{1}_{\left(0, x\right)}\left(y\right)$（即 $U\left(0, x\right)$），故 $\EE\left[Y \mid X = x\right] = x / 2$。概率核取 $K\left(x, A\right) = \lambda\left(A \cap \left(0, x\right)\right) / x$（$0 < x < 1$，其余 $x$ 处可令为 $\delta_0\left(A\right)$），则 $\int_B K\left(x, A\right) \dif\PP_X\left(x\right) = \int_{B \cap \left(0, 1\right)} \frac{1}{x}\bigl(\int_A \mathbf{1}_{\left(0, x\right)}\left(y\right) \dif y\bigr) 2x \dif x = \iint_{B \times A} 2\mathbf{1}_{\left\{0 < y < x < 1\right\}} \dif x \dif y = \PP\left(Y \in A, X \in B\right)$。
+$\displaystyle f_X\left(x\right) = \int_0^x 2 \dif y = 2x$（$0 < x < 1$），$\displaystyle f_Y\left(y\right) = \int_y^1 2 \dif x = 2\left(1 - y\right)$（$0 < y < 1$）；条件密度 $f_{Y \mid X}\left(y \mid x\right) = \frac{1}{x} \mathbf{1}_{\left(0, x\right)}\left(y\right)$（即 $U\left(0, x\right)$），故 $\EE\left[Y \mid X = x\right] = x / 2$。概率核取 $K\left(x, A\right) = \lambda\left(A \cap \left(0, x\right)\right) / x$（$0 < x < 1$，其余 $x$ 处可令为 $\delta_0\left(A\right)$），则 $\displaystyle \int_B K\left(x, A\right) \dif\PP_X\left(x\right) = \int_{B \cap \left(0, 1\right)} \frac{1}{x}\bigl(\int_A \mathbf{1}_{\left(0, x\right)}\left(y\right) \dif y\bigr) 2x \dif x = \iint_{B \times A} 2\mathbf{1}_{\left\{0 < y < x < 1\right\}} \dif x \dif y = \PP\left(Y \in A, X \in B\right)$。
 :::
 
 ::: exercise {#ex-mt-104 title="用 Radon–Nikodym 定理构造条件期望"}
-设 $X \in L^1\left(\PP\right)$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数，在 $\mathcal{G}$ 上定义 $\nu\left(A\right) \coloneqq \int_A X \dif\PP$。证明 $\nu \ll \PP\big|_{\mathcal{G}}$，利用 Radon–Nikodym 定理构造 $\EE\left[X \mid \mathcal{G}\right]$，并证明其几乎必然唯一性、线性性与塔式法则。
+设 $X \in L^1\left(\PP\right)$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数，在 $\mathcal{G}$ 上定义 $\displaystyle \nu\left(A\right) \coloneqq \int_A X \dif\PP$。证明 $\nu \ll \PP\big|_{\mathcal{G}}$，利用 Radon–Nikodym 定理构造 $\EE\left[X \mid \mathcal{G}\right]$，并证明其几乎必然唯一性、线性性与塔式法则。
 :::
 
 ::: solution {fold="closed"}
-因 $X \in L^1\left(\PP\right)$，$\nu\left(A\right) = \int_A X \dif\PP$ 为 $\mathcal{G}$ 上的有限符号测度；若 $\PP\left(A\right) = 0$ 则 $\nu\left(A\right) = 0$，故 $\nu \ll \PP\big|_{\mathcal{G}}$。由 Radon–Nikodym 定理存在 $\PP$-a.s. 唯一的 $\mathcal{G}$-可测可积函数 $Y = \frac{\mathrm{d} \nu}{\mathrm{d} \left(\PP\big|_{\mathcal{G}}\right)}$ 满足@ref(def-mt-cond-exp)。线性性源于积分线性性与唯一性；对塔式法则（$\mathcal{H} \subseteq \mathcal{G}$），对任意 $H \in \mathcal{H} \subseteq \mathcal{G}$ 有 $\int_H \EE\bigl[\EE\left[X \mid \mathcal{G}\right] \mid \mathcal{H}\bigr] \dif\PP = \int_H \EE\left[X \mid \mathcal{G}\right] \dif\PP = \int_H X \dif\PP$，由 $\mathcal{H}$-可测条件期望的唯一性即证。
+因 $X \in L^1\left(\PP\right)$，$\displaystyle \nu\left(A\right) = \int_A X \dif\PP$ 为 $\mathcal{G}$ 上的有限符号测度；若 $\PP\left(A\right) = 0$ 则 $\nu\left(A\right) = 0$，故 $\nu \ll \PP\big|_{\mathcal{G}}$。由 Radon–Nikodym 定理存在 $\PP$-a.s. 唯一的 $\mathcal{G}$-可测可积函数 $Y = \frac{\mathrm{d} \nu}{\mathrm{d} \left(\PP\big|_{\mathcal{G}}\right)}$ 满足@ref(def-mt-cond-exp)。线性性源于积分线性性与唯一性；对塔式法则（$\mathcal{H} \subseteq \mathcal{G}$），对任意 $H \in \mathcal{H} \subseteq \mathcal{G}$ 有 $\displaystyle \int_H \EE\bigl[\EE\left[X \mid \mathcal{G}\right] \mid \mathcal{H}\bigr] \dif\PP = \int_H \EE\left[X \mid \mathcal{G}\right] \dif\PP = \int_H X \dif\PP$，由 $\mathcal{H}$-可测条件期望的唯一性即证。
 :::
 
 ### 随机过程与随机微积分
 
 ::: exercise {#ex-mt-105 title="自然滤过与适应过程判定"}
-设独立随机变量列 $X_1, X_2, \dots$ 满足 $\PP\left(X_i = 1\right) = \PP\left(X_i = -1\right) = 1 / 2$，令 $\mathcal{F}_n \coloneqq \sigma\left(X_1, \dots, X_n\right)$。证明 $\left\{\mathcal{F}_n\right\}$ 构成滤过，并判断 $S_n = \sum_{i=1}^{n} X_i$、$Y_n = X_{n+1}$ 与 $Z_n = \max_{1 \leq i \leq n} S_i$ 是否适应于该滤过。
+设独立随机变量列 $X_1, X_2, \dots$ 满足 $\PP\left(X_i = 1\right) = \PP\left(X_i = -1\right) = 1 / 2$，令 $\mathcal{F}_n \coloneqq \sigma\left(X_1, \dots, X_n\right)$。证明 $\left\{\mathcal{F}_n\right\}$ 构成滤过，并判断 $\displaystyle S_n = \sum_{i=1}^{n} X_i$、$Y_n = X_{n+1}$ 与 $Z_n = \max_{1 \leq i \leq n} S_i$ 是否适应于该滤过。
 :::
 
 ::: solution {fold="closed"}
@@ -1117,7 +1117,7 @@ $S_n$ 适应且有界（从而可积），由独立性得 $\EE\left[S_{n+1} \mid
 :::
 
 ::: solution {fold="closed"}
-对任意整数 $n \geq 0$，$\left\{\tau \leq n\right\} = \bigcup_{k=0}^{n} \left\{S_k \in \left\{-a, b\right\}\right\} \in \mathcal{F}_n$，故 $\tau$ 为停时。对有界停时 $\tau \wedge n$ 应用可选停止定理得 $\EE\left[S_{\tau \wedge n}\right] = 0$ 与 $\EE\left[\tau \wedge n\right] = \EE\left[S_{\tau \wedge n}^2\right] \leq \max\left(a, b\right)^2$。由 MCT 得 $\EE\left[\tau\right] < \infty$（特别地 $\tau < \infty$ a.s.），且 $\left\lvert S_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$ 满足 DCT 条件，令 $n \to \infty$ 得 $\EE\left[S_\tau\right] = 0$ 与 $\EE\left[\tau\right] = \EE\left[S_\tau^2\right]$。记 $p = \PP\left(S_\tau = b\right)$，由 $b p - a\left(1 - p\right) = 0$ 解得 $p = \frac{a}{a + b}$，进而 $\EE\left[\tau\right] = b^2 p + a^2\left(1 - p\right) = ab$。
+对任意整数 $n \geq 0$，$\displaystyle \left\{\tau \leq n\right\} = \bigcup_{k=0}^{n} \left\{S_k \in \left\{-a, b\right\}\right\} \in \mathcal{F}_n$，故 $\tau$ 为停时。对有界停时 $\tau \wedge n$ 应用可选停止定理得 $\EE\left[S_{\tau \wedge n}\right] = 0$ 与 $\EE\left[\tau \wedge n\right] = \EE\left[S_{\tau \wedge n}^2\right] \leq \max\left(a, b\right)^2$。由 MCT 得 $\EE\left[\tau\right] < \infty$（特别地 $\tau < \infty$ a.s.），且 $\left\lvert S_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$ 满足 DCT 条件，令 $n \to \infty$ 得 $\EE\left[S_\tau\right] = 0$ 与 $\EE\left[\tau\right] = \EE\left[S_\tau^2\right]$。记 $p = \PP\left(S_\tau = b\right)$，由 $b p - a\left(1 - p\right) = 0$ 解得 $p = \frac{a}{a + b}$，进而 $\EE\left[\tau\right] = b^2 p + a^2\left(1 - p\right) = ab$。
 :::
 
 ::: exercise {#ex-mt-108 title="Borel–Cantelli 引理与独立性反例"}
@@ -1125,15 +1125,15 @@ $S_n$ 适应且有界（从而可积），由独立性得 $\EE\left[S_{n+1} \mid
 :::
 
 ::: solution {fold="closed"}
-当 $\alpha > 1$ 时 $\sum n^{-\alpha} < \infty$，由第一 Borel–Cantelli 引理得 $\PP\left(A_n\ \text{i.o.}\right) = 0$；当 $0 < \alpha \leq 1$ 时 $\sum n^{-\alpha} = \infty$，结合独立性与第二引理得 $\PP\left(A_n\ \text{i.o.}\right) = 1$。去掉独立性的反例：在均匀概率空间 $\left[0, 1\right]$ 上令 $A_n = \left(0, 1 / n\right)$，虽 $\sum \PP\left(A_n\right) = \infty$，但 $\limsup A_n = \varnothing$，故 $\PP\left(A_n\ \text{i.o.}\right) = 0$。
+当 $\alpha > 1$ 时 $\displaystyle \sum n^{-\alpha} < \infty$，由第一 Borel–Cantelli 引理得 $\PP\left(A_n\ \text{i.o.}\right) = 0$；当 $0 < \alpha \leq 1$ 时 $\displaystyle \sum n^{-\alpha} = \infty$，结合独立性与第二引理得 $\PP\left(A_n\ \text{i.o.}\right) = 1$。去掉独立性的反例：在均匀概率空间 $\left[0, 1\right]$ 上令 $A_n = \left(0, 1 / n\right)$，虽 $\displaystyle \sum \PP\left(A_n\right) = \infty$，但 $\displaystyle \limsup A_n = \varnothing$，故 $\PP\left(A_n\ \text{i.o.}\right) = 0$。
 :::
 
 ::: exercise {#ex-mt-109 title="Kolmogorov 0–1 律应用"}
-设 $\left\{X_n\right\}$ 为独立伯努利随机变量列。证明事件 $A = \left\{\sum_{n=1}^{\infty} X_n = \infty\right\}$ 与 $B = \left\{\lim_{n \to \infty} \frac{1}{n} \sum_{k=1}^{n} X_k\text{ 存在}\right\}$ 均属于尾 $\sigma$-代数，由 Kolmogorov 0–1 律知其概率只能取 $0$ 或 $1$；当 $X_n$ 独立同分布且成功概率 $p \in \left(0, 1\right)$ 时，求 $\PP\left(A\right)$ 与 $\PP\left(B\right)$ 的具体值。
+设 $\left\{X_n\right\}$ 为独立伯努利随机变量列。证明事件 $\displaystyle A = \left\{\sum_{n=1}^{\infty} X_n = \infty\right\}$ 与 $\displaystyle B = \left\{\lim_{n \to \infty} \frac{1}{n} \sum_{k=1}^{n} X_k\text{ 存在}\right\}$ 均属于尾 $\sigma$-代数，由 Kolmogorov 0–1 律知其概率只能取 $0$ 或 $1$；当 $X_n$ 独立同分布且成功概率 $p \in \left(0, 1\right)$ 时，求 $\PP\left(A\right)$ 与 $\PP\left(B\right)$ 的具体值。
 :::
 
 ::: solution {fold="closed"}
-对任意 $m \geq 1$，有 $A = \left\{\sum_{n=m}^{\infty} X_n = \infty\right\} \in \sigma\left(X_m, X_{m+1}, \dots\right)$ 及 $B = \left\{\lim_{n \to \infty} \frac{1}{n} \sum_{k=m}^{n} X_k\text{ 存在}\right\} \in \sigma\left(X_m, X_{m+1}, \dots\right)$，故 $A, B \in \mathcal{T}$，由 Kolmogorov 0–1 律知其概率必为 $0$ 或 $1$。当 $X_n \iid \operatorname{Bernoulli}\left(p\right)$（$p \in \left(0, 1\right)$）时，由第二 Borel–Cantelli 引理与强大数定律分别得 $\PP\left(A\right) = 1$ 与 $\PP\left(B\right) = 1$。
+对任意 $m \geq 1$，有 $\displaystyle A = \left\{\sum_{n=m}^{\infty} X_n = \infty\right\} \in \sigma\left(X_m, X_{m+1}, \dots\right)$ 及 $\displaystyle B = \left\{\lim_{n \to \infty} \frac{1}{n} \sum_{k=m}^{n} X_k\text{ 存在}\right\} \in \sigma\left(X_m, X_{m+1}, \dots\right)$，故 $A, B \in \mathcal{T}$，由 Kolmogorov 0–1 律知其概率必为 $0$ 或 $1$。当 $X_n \iid \operatorname{Bernoulli}\left(p\right)$（$p \in \left(0, 1\right)$）时，由第二 Borel–Cantelli 引理与强大数定律分别得 $\PP\left(A\right) = 1$ 与 $\PP\left(B\right) = 1$。
 :::
 
 ::: exercise {#ex-mt-110 title="离散概率测度变换"}
@@ -1145,11 +1145,11 @@ $S_n$ 适应且有界（从而可积），由独立性得 $\EE\left[S_{n+1} \mid
 :::
 
 ::: exercise {#ex-mt-111 title="Itô 积分与伊藤等距验证"}
-设 $W_t$ 为标准布朗运动。计算 $\EE\bigl[\int_0^T W_t \dif W_t\bigr]$ 与 $\EE\bigl[\bigl(\int_0^T W_t \dif W_t\bigr)^2\bigr]$；再利用 Itô 公式证明 $\int_0^T W_t \dif W_t = \frac{1}{2}\left(W_T^2 - T\right)$，并通过正态分布四阶矩核验伊藤等距。
+设 $W_t$ 为标准布朗运动。计算 $\displaystyle \EE\bigl[\int_0^T W_t \dif W_t\bigr]$ 与 $\displaystyle \EE\bigl[\bigl(\int_0^T W_t \dif W_t\bigr)^2\bigr]$；再利用 Itô 公式证明 $\displaystyle \int_0^T W_t \dif W_t = \frac{1}{2}\left(W_T^2 - T\right)$，并通过正态分布四阶矩核验伊藤等距。
 :::
 
 ::: solution {fold="closed"}
-Itô 积分是零均值鞅，故 $\EE\bigl[\int_0^T W_t \dif W_t\bigr] = 0$；由伊藤等距 @ref(eq-mt-ito-isometry)得 $\EE\bigl[\bigl(\int_0^T W_t \dif W_t\bigr)^2\bigr] = \int_0^T \EE\left[W_t^2\right] \dif t = \int_0^T t \dif t = T^2 / 2$。对 $f\left(x\right) = x^2$ 用 Itô 公式得 $\dif\left(W_t^2\right) = 2 W_t \dif W_t + \dif t$，积分即得 $\int_0^T W_t \dif W_t = \frac{1}{2}\left(W_T^2 - T\right)$。由 $W_T \sim N\left(0, T\right)$ 知 $\EE\left[W_T^4\right] = 3T^2$，故 $\EE\bigl[\frac{1}{4}\left(W_T^2 - T\right)^2\bigr] = \frac{1}{4}\left(3T^2 - 2T^2 + T^2\right) = T^2 / 2$，核验一致。
+Itô 积分是零均值鞅，故 $\displaystyle \EE\bigl[\int_0^T W_t \dif W_t\bigr] = 0$；由伊藤等距 @ref(eq-mt-ito-isometry)得 $\displaystyle \EE\bigl[\bigl(\int_0^T W_t \dif W_t\bigr)^2\bigr] = \int_0^T \EE\left[W_t^2\right] \dif t = \int_0^T t \dif t = T^2 / 2$。对 $f\left(x\right) = x^2$ 用 Itô 公式得 $\dif\left(W_t^2\right) = 2 W_t \dif W_t + \dif t$，积分即得 $\displaystyle \int_0^T W_t \dif W_t = \frac{1}{2}\left(W_T^2 - T\right)$。由 $W_T \sim N\left(0, T\right)$ 知 $\EE\left[W_T^4\right] = 3T^2$，故 $\EE\bigl[\frac{1}{4}\left(W_T^2 - T\right)^2\bigr] = \frac{1}{4}\left(3T^2 - 2T^2 + T^2\right) = T^2 / 2$，核验一致。
 :::
 
 ::: exercise {#ex-mt-112 title="Girsanov 测度变换与风险中性漂移"}
@@ -1162,7 +1162,7 @@ Itô 积分是零均值鞅，故 $\EE\bigl[\int_0^T W_t \dif W_t\bigr] = 0$；�
 
 ::: solution {fold="closed"}
 1. 因 $W_T \sim N\left(0, T\right)$，由正态矩生成函数得 $\EE_P\left[\mathrm{e}^{-\theta W_T}\right] = \mathrm{e}^{\theta^2 T / 2}$，故 $\EE_P\left[Z_T\right] = 1$。
-2. 计算 $Q$ 下矩生成函数 $\EE_Q\left[\mathrm{e}^{u W_T}\right] = \EE_P\left[Z_T \mathrm{e}^{u W_T}\right] = \exp\bigl(-\theta u T + \frac{1}{2} u^2 T\bigr)$，可知 $W_T \sim N\left(-\theta T, T\right)$；常值过程 $\theta$ 在 $\left[0, T\right]$ 上显然满足 Novikov 条件 $\EE_P\bigl[\exp\left(\frac{1}{2}\int_0^T \theta^2 \dif s\right)\bigr] < \infty$，由 Girsanov 定理知 $W_t^Q = W_t + \theta t$ 是 $Q$ 下的标准布朗运动。
+2. 计算 $Q$ 下矩生成函数 $\EE_Q\left[\mathrm{e}^{u W_T}\right] = \EE_P\left[Z_T \mathrm{e}^{u W_T}\right] = \exp\bigl(-\theta u T + \frac{1}{2} u^2 T\bigr)$，可知 $W_T \sim N\left(-\theta T, T\right)$；常值过程 $\theta$ 在 $\left[0, T\right]$ 上显然满足 Novikov 条件 $\displaystyle \EE_P\bigl[\exp\left(\frac{1}{2}\int_0^T \theta^2 \dif s\right)\bigr] < \infty$，由 Girsanov 定理知 $W_t^Q = W_t + \theta t$ 是 $Q$ 下的标准布朗运动。
 3. 代入 $\dif W_t = \dif W_t^Q - \theta \dif t$ 得 $\dif S_t = \left(\mu - \sigma\theta\right) S_t \dif t + \sigma S_t \dif W_t^Q$，令 $\mu - \sigma\theta = r$ 即得市场风险价格 $\theta = \left(\mu - r\right) / \sigma$。
 :::
 
@@ -1189,23 +1189,23 @@ Itô 积分是零均值鞅，故 $\EE\bigl[\int_0^T W_t \dif W_t\bigr] = 0$；�
 - (d) $\ln 3 / \ln 2 \approx 1.585$；
 - (e) $2$。
 
-对康托尔集 $C$：上界利用第 $n$ 步的 $2^n$ 个长度为 $3^{-n}$ 的闭区间覆盖，有 $\mathcal{H}^s\left(C\right) \leq \lim_{n \to \infty} 2^n \left(3^{-n}\right)^s = 0$（对一切 $s > \ln 2 / \ln 3$）；下界借助康托尔均匀概率测度 $\mu_C$（对第 $n$ 层每块区间赋质量 $2^{-n}$）验证 $\mu_C\left(U\right) \leq c\left(\operatorname{diam} U\right)^s$（$s = \ln 2 / \ln 3$），由质量分布原理即得 $\mathcal{H}^s\left(C\right) > 0$，从而 $\dim_H\left(C\right) = \ln 2 / \ln 3$。
+对康托尔集 $C$：上界利用第 $n$ 步的 $2^n$ 个长度为 $3^{-n}$ 的闭区间覆盖，有 $\displaystyle \mathcal{H}^s\left(C\right) \leq \lim_{n \to \infty} 2^n \left(3^{-n}\right)^s = 0$（对一切 $s > \ln 2 / \ln 3$）；下界借助康托尔均匀概率测度 $\mu_C$（对第 $n$ 层每块区间赋质量 $2^{-n}$）验证 $\mu_C\left(U\right) \leq c\left(\operatorname{diam} U\right)^s$（$s = \ln 2 / \ln 3$），由质量分布原理即得 $\mathcal{H}^s\left(C\right) > 0$，从而 $\dim_H\left(C\right) = \ln 2 / \ln 3$。
 :::
 
 ::: exercise {#ex-mt-114 title="单位圆群上的 Haar 测度与正交性"}
-在单位圆群 $\mathbb{T} = \left\{\mathrm{e}^{\mathrm{i}\theta} \mid 0 \leq \theta < 2\pi\right\}$ 上定义概率测度 $\dif\mu\left(\theta\right) = \dif\theta / \left(2\pi\right)$。证明 $\mu$ 具有旋转不变性 $\mu\left(\mathrm{e}^{\mathrm{i}\alpha} A\right) = \mu\left(A\right)$；计算 $\int_{\mathbb{T}} z^n \dif\mu\left(z\right)$（$n \in \ZZ$），并解释它与傅里叶分析中复指数正交系的联系。
+在单位圆群 $\mathbb{T} = \left\{\mathrm{e}^{\mathrm{i}\theta} \mid 0 \leq \theta < 2\pi\right\}$ 上定义概率测度 $\dif\mu\left(\theta\right) = \dif\theta / \left(2\pi\right)$。证明 $\mu$ 具有旋转不变性 $\mu\left(\mathrm{e}^{\mathrm{i}\alpha} A\right) = \mu\left(A\right)$；计算 $\displaystyle \int_{\mathbb{T}} z^n \dif\mu\left(z\right)$（$n \in \ZZ$），并解释它与傅里叶分析中复指数正交系的联系。
 :::
 
 ::: solution {fold="closed"}
-乘以 $\mathrm{e}^{\mathrm{i}\alpha}$ 对应于辐角平移 $\theta \mapsto \left(\theta + \alpha\right) \bmod 2\pi$，由一维勒贝格测度的平移不变性即证 $\mu\left(\mathrm{e}^{\mathrm{i}\alpha} A\right) = \mu\left(A\right)$。直接积分得 $\int_{\mathbb{T}} z^n \dif\mu\left(z\right) = \frac{1}{2\pi}\int_0^{2\pi} \mathrm{e}^{\mathrm{i} n \theta} \dif\theta = 1$（$n = 0$）与 $0$（$n \neq 0$）。由此知 $\left\langle \mathrm{e}^{\mathrm{i} m \theta}, \mathrm{e}^{\mathrm{i} k \theta} \right\rangle_{L^2\left(\mathbb{T}, \mu\right)} = \delta_{mk}$，即复指数族构成 $L^2\left(\mathbb{T}, \mu\right)$ 的标准正交基。
+乘以 $\mathrm{e}^{\mathrm{i}\alpha}$ 对应于辐角平移 $\theta \mapsto \left(\theta + \alpha\right) \bmod 2\pi$，由一维勒贝格测度的平移不变性即证 $\mu\left(\mathrm{e}^{\mathrm{i}\alpha} A\right) = \mu\left(A\right)$。直接积分得 $\displaystyle \int_{\mathbb{T}} z^n \dif\mu\left(z\right) = \frac{1}{2\pi}\int_0^{2\pi} \mathrm{e}^{\mathrm{i} n \theta} \dif\theta = 1$（$n = 0$）与 $0$（$n \neq 0$）。由此知 $\left\langle \mathrm{e}^{\mathrm{i} m \theta}, \mathrm{e}^{\mathrm{i} k \theta} \right\rangle_{L^2\left(\mathbb{T}, \mu\right)} = \delta_{mk}$，即复指数族构成 $L^2\left(\mathbb{T}, \mu\right)$ 的标准正交基。
 :::
 
 ::: exercise {#ex-mt-115 title="Birkhoff 遍历定理应用"}
-已知@ref(ex-mt-80) 中的倍增映射 $T\left(x\right) = 2x \bmod 1$ 关于 $\left[0, 1\right)$ 上的勒贝格概率测度是遍历的。利用 Birkhoff 遍历定理求 $\lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} T^k\left(x\right)$ 与 $\lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} \mathbf{1}_{\left[0, 1 / 2\right)}\left(T^k\left(x\right)\right)$，并说明结论对哪些 $x$ 成立以及为何不能断言处处成立。
+已知@ref(ex-mt-80) 中的倍增映射 $T\left(x\right) = 2x \bmod 1$ 关于 $\left[0, 1\right)$ 上的勒贝格概率测度是遍历的。利用 Birkhoff 遍历定理求 $\displaystyle \lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} T^k\left(x\right)$ 与 $\displaystyle \lim_{n \to \infty} \frac{1}{n} \sum_{k=0}^{n-1} \mathbf{1}_{\left[0, 1 / 2\right)}\left(T^k\left(x\right)\right)$，并说明结论对哪些 $x$ 成立以及为何不能断言处处成立。
 :::
 
 ::: solution {fold="closed"}
-因 $T$ 保测且遍历，由 Birkhoff 遍历定理对 $\lambda$-a.e. 的 $x \in \left[0, 1\right)$ 有 $\lim_{n \to \infty} \frac{1}{n}\sum_{k=0}^{n-1} T^k\left(x\right) = \int_0^1 t \dif t = 1 / 2$，以及 $\lim_{n \to \infty} \frac{1}{n}\sum_{k=0}^{n-1} \mathbf{1}_{\left[0, 1 / 2\right)}\left(T^k\left(x\right)\right) = \lambda\left(\left[0, 1 / 2\right)\right) = 1 / 2$（即几乎每个实数的二进制展开中 $0$ 与 $1$ 的渐近频率均为 $1 / 2$）。结论不能推广至处处成立，例如不动点 $x = 0$ 的两项时间平均分别为 $0$ 与 $1$。
+因 $T$ 保测且遍历，由 Birkhoff 遍历定理对 $\lambda$-a.e. 的 $x \in \left[0, 1\right)$ 有 $\displaystyle \lim_{n \to \infty} \frac{1}{n}\sum_{k=0}^{n-1} T^k\left(x\right) = \int_0^1 t \dif t = 1 / 2$，以及 $\displaystyle \lim_{n \to \infty} \frac{1}{n}\sum_{k=0}^{n-1} \mathbf{1}_{\left[0, 1 / 2\right)}\left(T^k\left(x\right)\right) = \lambda\left(\left[0, 1 / 2\right)\right) = 1 / 2$（即几乎每个实数的二进制展开中 $0$ 与 $1$ 的渐近频率均为 $1 / 2$）。结论不能推广至处处成立，例如不动点 $x = 0$ 的两项时间平均分别为 $0$ 与 $1$。
 :::
 
 ::: exercise {#ex-mt-116 title="一维最优传输与 Wasserstein 距离"}
@@ -1213,15 +1213,15 @@ Itô 积分是零均值鞅，故 $\EE\bigl[\int_0^T W_t \dif W_t\bigr] = 0$；�
 :::
 
 ::: solution {fold="closed"}
-单调递增分位数传输映射为 $T\left(x\right) = 1 + 2x$，满足 $T\left(X\right) \sim U\left[1, 3\right]$ 且移动距离 $\left\lvert T\left(x\right) - x \right\rvert = 1 + x$。计算得 $W_1\left(P_X, P_Y\right) = \int_0^1 \left(1 + x\right) \dif x = 3 / 2$，$W_2\left(P_X, P_Y\right) = \bigl(\int_0^1 \left(1 + x\right)^2 \dif x\bigr)^{1 / 2} = \sqrt{7 / 3}$。在一维实轴上，对一切 $p \geq 1$，共单调分位数耦合 $\left(F_X^{-1}\left(U\right), F_Y^{-1}\left(U\right)\right)$ 精确达到 $W_p$ 的下确界。
+单调递增分位数传输映射为 $T\left(x\right) = 1 + 2x$，满足 $T\left(X\right) \sim U\left[1, 3\right]$ 且移动距离 $\left\lvert T\left(x\right) - x \right\rvert = 1 + x$。计算得 $\displaystyle W_1\left(P_X, P_Y\right) = \int_0^1 \left(1 + x\right) \dif x = 3 / 2$，$\displaystyle W_2\left(P_X, P_Y\right) = \bigl(\int_0^1 \left(1 + x\right)^2 \dif x\bigr)^{1 / 2} = \sqrt{7 / 3}$。在一维实轴上，对一切 $p \geq 1$，共单调分位数耦合 $\left(F_X^{-1}\left(U\right), F_Y^{-1}\left(U\right)\right)$ 精确达到 $W_p$ 的下确界。
 :::
 
 ::: exercise {#ex-mt-117 title="泊松随机测度与随机积分矩"}
-设 $N$ 是 $\left[0, 1\right]$ 上强度测度为 $\nu\left(\dif x\right) = 4x \dif x$ 的泊松随机测度。求 $\EE\left[N\left(\left[0, 1\right]\right)\right]$、$\PP\left(N\left(\left[0, 1\right]\right) = 0\right)$ 与 $\PP\left(N\left(\left[0, 1 / 2\right]\right) = 2\right)$；再令 $Z = \int_0^1 x \, N\left(\dif x\right)$，求 $\EE\left[Z\right]$ 与 $\operatorname{Var}\left(Z\right)$。
+设 $N$ 是 $\left[0, 1\right]$ 上强度测度为 $\nu\left(\dif x\right) = 4x \dif x$ 的泊松随机测度。求 $\EE\left[N\left(\left[0, 1\right]\right)\right]$、$\PP\left(N\left(\left[0, 1\right]\right) = 0\right)$ 与 $\PP\left(N\left(\left[0, 1 / 2\right]\right) = 2\right)$；再令 $\displaystyle Z = \int_0^1 x \, N\left(\dif x\right)$，求 $\EE\left[Z\right]$ 与 $\operatorname{Var}\left(Z\right)$。
 :::
 
 ::: solution {fold="closed"}
-$\nu\left(\left[0, 1\right]\right) = \int_0^1 4x \dif x = 2$，故 $\EE\left[N\left(\left[0, 1\right]\right)\right] = 2$，$\PP\left(N\left(\left[0, 1\right]\right) = 0\right) = \mathrm{e}^{-2}$；$\nu\left(\left[0, 1 / 2\right]\right) = \int_0^{1 / 2} 4x \dif x = 1 / 2$，故 $\PP\left(N\left(\left[0, 1 / 2\right]\right) = 2\right) = \mathrm{e}^{-1 / 2} \frac{\left(1 / 2\right)^2}{2!} = \mathrm{e}^{-1 / 2} / 8$。由泊松随机测度 Campbell 公式，$\EE\left[Z\right] = \int_0^1 x \cdot 4x \dif x = 4 / 3$，$\operatorname{Var}\left(Z\right) = \int_0^1 x^2 \cdot 4x \dif x = 1$。
+$\displaystyle \nu\left(\left[0, 1\right]\right) = \int_0^1 4x \dif x = 2$，故 $\EE\left[N\left(\left[0, 1\right]\right)\right] = 2$，$\PP\left(N\left(\left[0, 1\right]\right) = 0\right) = \mathrm{e}^{-2}$；$\displaystyle \nu\left(\left[0, 1 / 2\right]\right) = \int_0^{1 / 2} 4x \dif x = 1 / 2$，故 $\PP\left(N\left(\left[0, 1 / 2\right]\right) = 2\right) = \mathrm{e}^{-1 / 2} \frac{\left(1 / 2\right)^2}{2!} = \mathrm{e}^{-1 / 2} / 8$。由泊松随机测度 Campbell 公式，$\displaystyle \EE\left[Z\right] = \int_0^1 x \cdot 4x \dif x = 4 / 3$，$\displaystyle \operatorname{Var}\left(Z\right) = \int_0^1 x^2 \cdot 4x \dif x = 1$。
 :::
 
 ::: exercise {#ex-mt-118 title="弱导数、分布导数与 Sobolev 空间"}
@@ -1229,11 +1229,11 @@ $\nu\left(\left[0, 1\right]\right) = \int_0^1 4x \dif x = 2$，故 $\EE\left[N\l
 :::
 
 ::: solution {fold="closed"}
-对任意测试函数 $\varphi \in C_c^\infty\left(\left(-1, 1\right)\right)$，在 $\left(-1, 0\right)$ 与 $\left(0, 1\right)$ 上分别分部积分得 $\int_{-1}^{1} \left\lvert x \right\rvert\varphi'\left(x\right) \dif x = -\int_{-1}^{1} \sgn\left(x\right) \varphi\left(x\right) \dif x$，故弱导数 $f' = \sgn\left(x\right)$；因 $f, f' \in L^\infty\left(\left(-1, 1\right)\right)$，故对一切 $1 \leq p \leq \infty$ 均有 $f \in W^{1, p}\left(\left(-1, 1\right)\right)$。再次分部积分得 $\langle D^2 f, \varphi \rangle = -\int_{-1}^{1} \sgn\left(x\right) \varphi'\left(x\right) \dif x = 2\varphi\left(0\right)$，即 $D^2 f = 2\delta_0$，而狄拉克测度不能表为局部可积函数，故 $f \notin W^{2, 1}\left(\left(-1, 1\right)\right)$。
+对任意测试函数 $\varphi \in C_c^\infty\left(\left(-1, 1\right)\right)$，在 $\left(-1, 0\right)$ 与 $\left(0, 1\right)$ 上分别分部积分得 $\displaystyle \int_{-1}^{1} \left\lvert x \right\rvert\varphi'\left(x\right) \dif x = -\int_{-1}^{1} \sgn\left(x\right) \varphi\left(x\right) \dif x$，故弱导数 $f' = \sgn\left(x\right)$；因 $f, f' \in L^\infty\left(\left(-1, 1\right)\right)$，故对一切 $1 \leq p \leq \infty$ 均有 $f \in W^{1, p}\left(\left(-1, 1\right)\right)$。再次分部积分得 $\displaystyle \langle D^2 f, \varphi \rangle = -\int_{-1}^{1} \sgn\left(x\right) \varphi'\left(x\right) \dif x = 2\varphi\left(0\right)$，即 $D^2 f = 2\delta_0$，而狄拉克测度不能表为局部可积函数，故 $f \notin W^{2, 1}\left(\left(-1, 1\right)\right)$。
 :::
 
 ::: exercise {#ex-mt-119 title="Hardy–Littlewood 极大函数显式计算"}
-设 $f\left(x\right) = \mathbf{1}_{\left[0, 1\right]}\left(x\right)$，计算中心极大函数 $Mf\left(x\right) = \sup_{r > 0} \frac{1}{2r} \int_{x-r}^{x+r} \left\lvert f\left(t\right) \right\rvert \dif t$ 的显式表达式。判断 $Mf \in L^1\left(\RR\right)$ 与 $Mf \in L^p\left(\RR\right)$（$p > 1$）是否成立，并阐明其与极大算子弱型 $\left(1, 1\right)$ 及强型 $\left(p, p\right)$ 估计的关系。
+设 $f\left(x\right) = \mathbf{1}_{\left[0, 1\right]}\left(x\right)$，计算中心极大函数 $\displaystyle Mf\left(x\right) = \sup_{r > 0} \frac{1}{2r} \int_{x-r}^{x+r} \left\lvert f\left(t\right) \right\rvert \dif t$ 的显式表达式。判断 $Mf \in L^1\left(\RR\right)$ 与 $Mf \in L^p\left(\RR\right)$（$p > 1$）是否成立，并阐明其与极大算子弱型 $\left(1, 1\right)$ 及强型 $\left(p, p\right)$ 估计的关系。
 :::
 
 ::: solution {fold="closed"}
@@ -1260,7 +1260,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-- (a) $C\left(\beta\right) = \int_0^1 \mathrm{e}^{\beta x} \dif x = \left(\mathrm{e}^\beta - 1\right) / \beta$（$\beta \neq 0$），$C\left(0\right) = 1$；
+- (a) $\displaystyle C\left(\beta\right) = \int_0^1 \mathrm{e}^{\beta x} \dif x = \left(\mathrm{e}^\beta - 1\right) / \beta$（$\beta \neq 0$），$C\left(0\right) = 1$；
 - (b) $q_\beta\left(x\right) = \mathrm{e}^{\beta x} / C\left(\beta\right)$（$x \in \left[0, 1\right]$）；
 - (c) 密度 $\mathrm{e}^{\beta x} / C\left(\beta\right) > 0$ 在 $\left[0, 1\right]$ 上处处严格为正，故 $P \sim Q_\beta$；
 - (d) –(e) 由积分号下求导得 $\EE_{Q_\beta}\left[X\right] = C'\left(\beta\right) / C\left(\beta\right) = \frac{\mathrm{d} }{\mathrm{d} \beta}\ln C\left(\beta\right) = \frac{\mathrm{e}^\beta}{\mathrm{e}^\beta - 1} - \frac{1}{\beta}$（$\beta \neq 0$；$\beta = 0$ 时为 $1 / 2$），及 $\operatorname{Var}_{Q_\beta}\left(X\right) = \frac{C''\left(\beta\right)}{C\left(\beta\right)} - \left(\frac{C'\left(\beta\right)}{C\left(\beta\right)}\right)^2 = \frac{\mathrm{d}^{2} }{\mathrm{d} \beta^{2}}\ln C\left(\beta\right) = \frac{1}{\beta^2} - \frac{\mathrm{e}^\beta}{\left(\mathrm{e}^\beta - 1\right)^2}$（$\beta \neq 0$；$\beta = 0$ 时为 $1 / 12$）；(f) $D_{\mathrm{KL}}\left(Q_\beta \,\|\, P\right) = \EE_{Q_\beta}\bigl[\ln\left(\mathrm{e}^{\beta X} / C\left(\beta\right)\right)\bigr] = \beta \EE_{Q_\beta}\left[X\right] - \ln C\left(\beta\right)$；(g) 当 $\beta \to +\infty$ 时概率质量集中于上端点 $1$，故 $Q_\beta \Rightarrow \delta_1$；当 $\beta \to -\infty$ 时 $Q_\beta \Rightarrow \delta_0$；(h) 指数倾斜本质上是以对数配分函数 $\ln C\left(\beta\right)$ 为累积量生成函数的单参数指数族测度变换，在统计物理中对应逆温度 $\beta$ 下的玻尔兹曼分布，在蒙特卡洛仿真与大偏差理论中构成重要性采样的核心工具。

@@ -31,7 +31,7 @@ $$ {#eq-na-interp-rem}
 :::
 
 ::: proof
-若 $x$ 与某个节点 $x_i$ 重合，则两端均为零，结论显然成立。现固定 $x \notin \left\{x_0, \dots, x_n\right\}$，记节点多项式 $\omega_{n+1}\left(t\right) \coloneqq \prod_{i=0}^{n}\left(t - x_i\right)$，并构造辅助函数
+若 $x$ 与某个节点 $x_i$ 重合，则两端均为零，结论显然成立。现固定 $x \notin \left\{x_0, \dots, x_n\right\}$，记节点多项式 $\displaystyle \omega_{n+1}\left(t\right) \coloneqq \prod_{i=0}^{n}\left(t - x_i\right)$，并构造辅助函数
 
 $$
 \Phi\left(t\right) \coloneqq f\left(t\right) - P_n\left(t\right) - \frac{f\left(x\right) - P_n\left(x\right)}{\omega_{n+1}\left(x\right)}\omega_{n+1}\left(t\right).
@@ -42,7 +42,7 @@ $$ {numbered=false}
 
 直接套用拉格朗日公式在增添新节点时必须全部重算，且直接展开求值耗时 $O\left(n^2\right)$。两种在理论上与拉格朗日多项式完全等价但计算特性各异的表示形式至关重要：
 
-**(1)** 牛顿差商插值（Newton Divided-difference Interpolation）：递归定义零阶差商 $f\left[x_i\right] \coloneqq f\left(x_i\right)$ 与 $k$ 阶差商
+1. 牛顿差商插值（Newton Divided-difference Interpolation）：递归定义零阶差商 $f\left[x_i\right] \coloneqq f\left(x_i\right)$ 与 $k$ 阶差商
 
 $$
 f\left[x_0, \dots, x_k\right] \coloneqq \frac{f\left[x_1, \dots, x_k\right] - f\left[x_0, \dots, x_{k-1}\right]}{x_k - x_0},
@@ -56,7 +56,7 @@ $$ {#eq-na-newton-interp}
 
   新增节点 $\left(x_{n+1}, y_{n+1}\right)$ 时只需在差商表尾部追加一斜列并补加一项，无需推翻已有计算。
 
-**(2)** 重心拉格朗日插值（Barycentric Lagrange Interpolation）：预计算重心权重 $w_i \coloneqq \bigl(\prod_{j \neq i}\left(x_i - x_j\right)\bigr)^{-1}$ 后，对任意 $x \notin \left\{x_0, \dots, x_n\right\}$ 有
+2. 重心拉格朗日插值（Barycentric Lagrange Interpolation）：预计算重心权重 $\displaystyle w_i \coloneqq \bigl(\prod_{j \neq i}\left(x_i - x_j\right)\bigr)^{-1}$ 后，对任意 $x \notin \left\{x_0, \dots, x_n\right\}$ 有
 
 $$
 P_n\left(x\right) = \frac{\displaystyle\sum_{i=0}^{n}\frac{w_i y_i}{x - x_i}}{\displaystyle\sum_{i=0}^{n}\frac{w_i}{x - x_i}},
@@ -98,7 +98,7 @@ S_i\left(x_{i+1}\right) = S_{i+1}\left(x_{i+1}\right), \qquad
   S_i''\left(x_{i+1}\right) = S_{i+1}''\left(x_{i+1}\right).
 $$ {numbered=false}
 
-上述方程共计 $4n - 2$ 个，剩余 $2$ 个自由度由端点边界条件封闭，常见选择见@ref(tab-na-spline-bc)。将各节点二阶导数 $M_i \coloneqq S''\left(x_i\right)$ 视作未知量，整个三次样条系统归结为一个严格对角占优的三对角线性方程组，可借 Thomas 算法在 $O\left(n\right)$ 时间内稳定求得。此外，自然三次样条在所有满足插值条件的 $H^2\left[a, b\right]$ 函数中使总弯曲能量 $\int_a^b \left[S''\left(x\right)\right]^2\dif x$ 达到最小。
+上述方程共计 $4n - 2$ 个，剩余 $2$ 个自由度由端点边界条件封闭，常见选择见@ref(tab-na-spline-bc)。将各节点二阶导数 $M_i \coloneqq S''\left(x_i\right)$ 视作未知量，整个三次样条系统归结为一个严格对角占优的三对角线性方程组，可借 Thomas 算法在 $O\left(n\right)$ 时间内稳定求得。此外，自然三次样条在所有满足插值条件的 $H^2\left[a, b\right]$ 函数中使总弯曲能量 $\displaystyle \int_a^b \left[S''\left(x\right)\right]^2\dif x$ 达到最小。
 
 ::: table {#tab-na-spline-bc caption="三次样条插值的四类标准边界条件"}
 | **边界条件类型** | **数学约束** | **主要特点与场景** |
@@ -109,7 +109,7 @@ $$ {numbered=false}
 | 非扭结样条（Not-a-knot） | $S'''$ 在 $x_1$ 与 $x_{n-1}$ 处连续 | SciPy/MATLAB 默认边界，无导数时保持高阶精度 |
 :::
 
-在更广泛的科学与工程应用中，依据数据维数、导数信息、单调性需求与节点规则性，还衍生出丰富的插值方法，如@ref(tab-na-other-interp)所示。其中径向基函数（RBF）插值采用 $s\left(\mathbf{x}\right) = \sum_{i=1}^{n} w_i \phi\left(\left\lVert \mathbf{x} - \mathbf{x}_i \right\rVert_2\right)$（如高斯核 $\phi\left(r\right) = \mathrm{e}^{-\left(\varepsilon r\right)^2}$），完全摆脱结构化网格限制，适用于高维散乱点重构，但形状参数 $\varepsilon$ 过小时会引发逼近精度与矩阵条件数之间的权衡。
+在更广泛的科学与工程应用中，依据数据维数、导数信息、单调性需求与节点规则性，还衍生出丰富的插值方法，如@ref(tab-na-other-interp)所示。其中径向基函数（RBF）插值采用 $\displaystyle s\left(\mathbf{x}\right) = \sum_{i=1}^{n} w_i \phi\left(\left\lVert \mathbf{x} - \mathbf{x}_i \right\rVert_2\right)$（如高斯核 $\phi\left(r\right) = \mathrm{e}^{-\left(\varepsilon r\right)^2}$），完全摆脱结构化网格限制，适用于高维散乱点重构，但形状参数 $\varepsilon$ 过小时会引发逼近精度与矩阵条件数之间的权衡。
 
 ::: table {#tab-na-other-interp caption="科学计算与工程领域常见的扩展插值方法"}
 | **方法名称** | **核心特征** | **典型应用** |
@@ -170,7 +170,7 @@ $$ {numbered=false}
 
 ### 正交多项式、最佳一致逼近与帕德逼近
 
-将离散最小二乘推广至连续函数空间 $L_w^2\left(a, b\right)$，给定区间 $\left[a, b\right]$ 上的非负权函数 $w\left(x\right)$ 与带权内积 $\left\langle f, g \right\rangle_w \coloneqq \int_a^b f\left(x\right)g\left(x\right)w\left(x\right)\dif x$。若多项式族 $\left\{P_k\right\}_{k=0}^{\infty}$（$\deg P_k = k$）满足 $\left\langle P_m, P_n \right\rangle_w = 0$（$m \neq n$），则称之为正交多项式族（Orthogonal Polynomials）。常见经典正交多项式汇总于@ref(tab-na-orth-poly)。
+将离散最小二乘推广至连续函数空间 $L_w^2\left(a, b\right)$，给定区间 $\left[a, b\right]$ 上的非负权函数 $w\left(x\right)$ 与带权内积 $\displaystyle \left\langle f, g \right\rangle_w \coloneqq \int_a^b f\left(x\right)g\left(x\right)w\left(x\right)\dif x$。若多项式族 $\left\{P_k\right\}_{k=0}^{\infty}$（$\deg P_k = k$）满足 $\left\langle P_m, P_n \right\rangle_w = 0$（$m \neq n$），则称之为正交多项式族（Orthogonal Polynomials）。常见经典正交多项式汇总于@ref(tab-na-orth-poly)。
 
 ::: table {#tab-na-orth-poly caption="六类经典正交多项式及其定义域与权函数"}
 | **正交多项式族** | **定义域** | **权函数 $w\left(x\right)$** | **主要数值应用** |
@@ -207,4 +207,4 @@ $$
 P\left(x\right) = \left(\cdots\left(\left(a_n x + a_{n-1}\right)x + a_{n-2}\right)x + \cdots\right)x + a_0,
 $$ {numbered=false}
 
-将运算量降至最优的 $n$ 次乘法与 $n$ 次加法（并在支持融合乘加 FMA 的现代处理器上进一步提升精度与速度）。针对按三项递推关系定义的正交多项式展开 $S\left(x\right) = \sum_{k=0}^{n} c_k T_k\left(x\right)$，相应的反向递推高效算法称为 Clenshaw 算法，避免了逐项显式求取高阶正交多项式。
+将运算量降至最优的 $n$ 次乘法与 $n$ 次加法（并在支持融合乘加 FMA 的现代处理器上进一步提升精度与速度）。针对按三项递推关系定义的正交多项式展开 $\displaystyle S\left(x\right) = \sum_{k=0}^{n} c_k T_k\left(x\right)$，相应的反向递推高效算法称为 Clenshaw 算法，避免了逐项显式求取高阶正交多项式。

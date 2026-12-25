@@ -36,7 +36,7 @@ $$ {numbered=false}
 自信息量衡量单个实现结果的惊奇度，而对其取数学期望便得到刻画整个随机变量平均不确定性的核心量——香农熵。
 
 ::: definition {#def-it-shannon-entropy title="香农熵（Shannon Entropy）与二元熵函数"}
-设离散随机变量 $X$ 取值于可数字母表 $\mathcal{X}$，概率质量函数为 $p\left(x\right) = \mathbb{P}\left(X = x\right)$。约定 $0 \log 0 \coloneqq \lim_{u \to 0^+} u \log u = 0$，则 $X$ 的香农熵定义为
+设离散随机变量 $X$ 取值于可数字母表 $\mathcal{X}$，概率质量函数为 $p\left(x\right) = \mathbb{P}\left(X = x\right)$。约定 $\displaystyle 0 \log 0 \coloneqq \lim_{u \to 0^+} u \log u = 0$，则 $X$ 的香农熵定义为
 
 $$
 H\left(X\right) \coloneqq -\sum_{x \in \mathcal{X}} p\left(x\right) \log_2 p\left(x\right) = \mathbb{E}\left[-\log_2 p\left(X\right)\right].
@@ -60,11 +60,11 @@ $$ {numbered=false}
 ::: proposition {#prop-it-entropy-props title="香农熵的基本性质"}
 设离散随机变量 $X$ 取值于有限集 $\mathcal{X}$（$\left\lvert \mathcal{X} \right\rvert = n$），分布为 $P$，则：
 
-**(1)** 非负性与上界：$0 \leq H\left(X\right) \leq \log_2 n$，其中 $H\left(X\right) = 0$ 当且仅当 $X$ 几乎必然取常数，$H\left(X\right) = \log_2 n$ 当且仅当 $X$ 服从 $\mathcal{X}$ 上的均匀分布（$p_1 = \cdots = p_n = 1/n$）；
+1. 非负性与上界：$0 \leq H\left(X\right) \leq \log_2 n$，其中 $H\left(X\right) = 0$ 当且仅当 $X$ 几乎必然取常数，$H\left(X\right) = \log_2 n$ 当且仅当 $X$ 服从 $\mathcal{X}$ 上的均匀分布（$p_1 = \cdots = p_n = 1/n$）；
 
-**(2)** 独立可加性：若 $X, Y$ 相互独立，则 $H\left(X, Y\right) = H\left(X\right) + H\left(Y\right)$；
+2. 独立可加性：若 $X, Y$ 相互独立，则 $H\left(X, Y\right) = H\left(X\right) + H\left(Y\right)$；
 
-**(3)** 凹性：作为概率分布的泛函，$H\left(P\right)$ 是凹函数，即对任意分布 $P, Q$ 与 $\lambda \in \left[0, 1\right]$ 均有
+3. 凹性：作为概率分布的泛函，$H\left(P\right)$ 是凹函数，即对任意分布 $P, Q$ 与 $\lambda \in \left[0, 1\right]$ 均有
 
 $$
 H\bigl(\lambda P + \left(1 - \lambda\right)Q\bigr) \geq \lambda H\left(P\right) + \left(1 - \lambda\right) H\left(Q\right).
@@ -87,7 +87,7 @@ $$ {numbered=false}
 | 确定性分布 | $p\left(x_0\right) = 1$ | $0$ |
 | $\operatorname{Bernoulli}\left(p\right)$ | $p\left(1\right) = p,\; p\left(0\right) = 1 - p$ | $h_2\left(p\right) = -p\log_2 p - \left(1 - p\right)\log_2\left(1 - p\right)$ |
 | 离散均匀分布 $\mathcal{U}\left(\left\{1, \dots, n\right\}\right)$ | $p\left(k\right) = 1/n$ | $\log_2 n$ |
-| 分类分布 $\operatorname{Categorical}\left(p_1, \dots, p_n\right)$ | $p\left(i\right) = p_i$ | $-\sum_{i=1}^n p_i \log_2 p_i$ |
+| 分类分布 $\operatorname{Categorical}\left(p_1, \dots, p_n\right)$ | $p\left(i\right) = p_i$ | $\displaystyle -\sum_{i=1}^n p_i \log_2 p_i$ |
 | 几何分布 $\operatorname{Geometric}\left(p\right)$ | $p\left(k\right) = p\left(1 - p\right)^{k - 1}$ | $h_2\left(p\right) / p$ |
 :::
 
@@ -120,7 +120,7 @@ $$ {#eq-it-chain-entropy}
 :::
 
 ::: proof
-由概率乘法公式 $p\left(x_1, \dots, x_n\right) = \prod_{i=1}^n p\left(x_i \mid x_1, \dots, x_{i - 1}\right)$，两边取负对数再关于联合分布求数学期望：
+由概率乘法公式 $\displaystyle p\left(x_1, \dots, x_n\right) = \prod_{i=1}^n p\left(x_i \mid x_1, \dots, x_{i - 1}\right)$，两边取负对数再关于联合分布求数学期望：
 
 $$
 H\left(X_1, \dots, X_n\right) = \mathbb{E}\left[-\sum_{i=1}^n \log_2 p\left(X_i \mid X_1, \dots, X_{i - 1}\right)\right] = \sum_{i=1}^n H\left(X_i \mid X_1, \dots, X_{i - 1}\right).
@@ -187,7 +187,7 @@ $$ {#eq-it-gauss-mi-rho}
 
 在多变量系统中，条件互信息可用于控制混杂变量、贝叶斯网络结构学习与增量预测信息评估——例如在金融时间序列中，$I\left(R_{t + 1}; V_t \mid R_t, R_{t - 1}, \dots\right)$ 衡量成交量 $V_t$ 在已有历史收益之外是否携带关于未来收益 $R_{t + 1}$ 的增量信息（但互信息或条件互信息本身不能单独确证因果关系）。为刻画三个及以上变量的整体关联与协同效应，常引入如下两个高阶信息量：
 
-**(1)** 总相关性（Total Correlation，亦称多信息 Multi-Information）：
+1. 总相关性（Total Correlation，亦称多信息 Multi-Information）：
 
 $$
 TC\left(X_1, \dots, X_n\right) \coloneqq \sum_{i=1}^n H\left(X_i\right) - H\left(X_1, \dots, X_n\right) = D_{\mathrm{KL}}\left(p\left(x_1, \dots, x_n\right) \,\Big\|\, \prod_{i=1}^n p\left(x_i\right)\right),
@@ -195,7 +195,7 @@ $$ {#eq-it-total-corr}
 
   衡量多个变量整体偏离相互独立的程度，恒非负且当且仅当各变量相互独立时为零。
 
-**(2)** 交互信息（Interaction Information）：在常见符号约定下定义为
+2. 交互信息（Interaction Information）：在常见符号约定下定义为
 
 $$
 I\left(X; Y; Z\right) \coloneqq I\left(X; Y\right) - I\left(X; Y \mid Z\right).
@@ -236,7 +236,7 @@ $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right)  \coloneqq \sum_{x \in \mathcal{X}} P\left(x\right) \log\frac{P\left(x\right)}{Q\left(x\right)} = \EE_{X \sim P}\left[\log\frac{P\left(X\right)}{Q\left(X\right)}\right].
 $$ {#eq-it-kl-div}
 
-  约定 $0 \log\left(0/q\right) = 0$；若存在 $x$ 使 $P\left(x\right) > 0$ 而 $Q\left(x\right) = 0$，则定义 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = +\infty$ 与 $H\left(P, Q\right) = +\infty$。对于具有密度函数 $p, q$ 的连续分布，将求和换为积分即得 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \int p\left(x\right)\log\frac{p\left(x\right)}{q\left(x\right)} \dif x$。
+  约定 $0 \log\left(0/q\right) = 0$；若存在 $x$ 使 $P\left(x\right) > 0$ 而 $Q\left(x\right) = 0$，则定义 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = +\infty$ 与 $H\left(P, Q\right) = +\infty$。对于具有密度函数 $p, q$ 的连续分布，将求和换为积分即得 $\displaystyle D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \int p\left(x\right)\log\frac{p\left(x\right)}{q\left(x\right)} \dif x$。
 :::
 
 交叉熵的编码学含义极为清晰：按模型分布 $Q$ 构造的理想编码器对实际服从分布 $P$ 的信源进行编码，其平均码长恰好为 $H\left(P, Q\right)$。展开对数比即得整门信息论最基本的分解恒等式：
@@ -257,7 +257,7 @@ $$
 \mathcal{L}_{\mathrm{BCE}} = -\bigl(y\ln\hat{y} + \left(1 - y\right)\ln\left(1 - \hat{y}\right)\bigr);
 $$ {numbered=false}
 
-针对 $K$ 类分类任务的独热（one-hot）标签 $\left(y_1, \dots, y_K\right)$ 与预测分布 $\left(\hat{p}_1, \dots, \hat{p}_K\right)$，多分类交叉熵损失（CCE）为 $\mathcal{L}_{\mathrm{CCE}} = -\sum_{k=1}^K y_k \ln \hat{p}_k = -\ln \hat{p}_{\mathrm{true}}$。当模型以极高置信度给出错误预测时，$\hat{p}_{\mathrm{true}} \to 0^+$，交叉熵损失趋于 $+\infty$，从而施加严厉惩罚。
+针对 $K$ 类分类任务的独热（one-hot）标签 $\left(y_1, \dots, y_K\right)$ 与预测分布 $\left(\hat{p}_1, \dots, \hat{p}_K\right)$，多分类交叉熵损失（CCE）为 $\displaystyle \mathcal{L}_{\mathrm{CCE}} = -\sum_{k=1}^K y_k \ln \hat{p}_k = -\ln \hat{p}_{\mathrm{true}}$。当模型以极高置信度给出错误预测时，$\hat{p}_{\mathrm{true}} \to 0^+$，交叉熵损失趋于 $+\infty$，从而施加严厉惩罚。
 
 由@ref(def-it-mi-cmi) 与@ref(eq-it-kl-div)立即可知，互信息本质上是联合分布与独立乘积分布之间的 KL 散度：
 
@@ -304,7 +304,7 @@ $$ {#eq-it-renyi-div}
 
 - $\alpha \to 0^+$：哈特莱熵（Hartley Entropy）$H_0\left(P\right) = \log\left\lvert \supp\left(P\right) \right\rvert$，仅取决于正概率状态总数；
 - $\alpha \to 1$：退化为经典香农熵 $H_1\left(P\right) = H\left(P\right)$，同时 $D_\alpha\left(P \,\|\, Q\right) \to D_{\mathrm{KL}}\left(P \,\|\, Q\right)$；
-- $\alpha = 2$：碰撞熵（Collision Entropy）$H_2\left(P\right) = -\log\sum_i p_i^2$，刻画独立抽样两次落入同一状态的碰撞概率；
+- $\alpha = 2$：碰撞熵（Collision Entropy）$\displaystyle H_2\left(P\right) = -\log\sum_i p_i^2$，刻画独立抽样两次落入同一状态的碰撞概率；
 - $\alpha \to +\infty$：最小熵（Min-Entropy）$H_\infty\left(P\right) = -\log\max_i p_i$，直接决定最优单次猜测成功概率 $p_{\mathrm{guess}} = \max_i p_i = 2^{-H_\infty\left(P\right)}$，是密码学与随机数提取器分析的核心指标。
 
 更为一般地，许多信息散度均可纳入 $f$-散度（$f$-divergence，又称 Csiszár–Ali–Silvey 散度）的统一凸分析框架。设 $f \colon \left(0, +\infty\right) \to \RR$ 为凸函数且满足 $f\left(1\right) = 0$（必要时按连续延拓处理零概率边界），则分布 $P$ 相对于 $Q$ 的 $f$-散度定义为
@@ -313,16 +313,16 @@ $$
 D_f\left(P \,\|\, Q\right) \coloneqq \int q\left(x\right) f\left(\frac{p\left(x\right)}{q\left(x\right)}\right) \dif x.
 $$ {#eq-it-f-div}
 
-由琴生不等式（@ref(thm-it-jensen)，概率论形式见 @ref(math-probability::thm-prob-jensen)）即得 $D_f\left(P \,\|\, Q\right) \geq f\left(\int p\left(x\right) \dif x\right) = f\left(1\right) = 0$。选取 $f\left(t\right) = t\ln t$、$\frac{1}{2}\left\lvert t - 1 \right\rvert$、$\frac{1}{2}\left(\sqrt{t} - 1\right)^2$ 与 $\left(t - 1\right)^2$，依次还原 KL 散度、全变差距离、海林格（Hellinger）距离平方与皮尔逊 $\chi^2$ 散度。@ref(tab-it-div-comparison)总结了现代信息论与机器学习中常用的分布差异度量（其中瓦瑟斯坦距离与最大均值差异 MMD 不属于 $f$-散度，因它们显式利用了样本空间的几何或核空间结构）。
+由琴生不等式（@ref(thm-it-jensen)，概率论形式见 @ref(math-probability::thm-prob-jensen)）即得 $\displaystyle D_f\left(P \,\|\, Q\right) \geq f\left(\int p\left(x\right) \dif x\right) = f\left(1\right) = 0$。选取 $f\left(t\right) = t\ln t$、$\frac{1}{2}\left\lvert t - 1 \right\rvert$、$\frac{1}{2}\left(\sqrt{t} - 1\right)^2$ 与 $\left(t - 1\right)^2$，依次还原 KL 散度、全变差距离、海林格（Hellinger）距离平方与皮尔逊 $\chi^2$ 散度。@ref(tab-it-div-comparison)总结了现代信息论与机器学习中常用的分布差异度量（其中瓦瑟斯坦距离与最大均值差异 MMD 不属于 $f$-散度，因它们显式利用了样本空间的几何或核空间结构）。
 
 ::: table {#tab-it-div-comparison caption="常见概率分布散度与距离度量对比"}
 | **度量名称** | **离散公式或核心定义** | **主要性质与典型场景** |
 | --- | --- | --- |
-| KL 散度 | $\sum_i p_i \log\left(p_i / q_i\right)$ | 非对称、非度量；编码冗余、MLE、变分推断 |
+| KL 散度 | $\displaystyle \sum_i p_i \log\left(p_i / q_i\right)$ | 非对称、非度量；编码冗余、MLE、变分推断 |
 | JS 散度 | $\frac{1}{2}D_{\mathrm{KL}}\left(P \,\Vert\, M\right) + \frac{1}{2}D_{\mathrm{KL}}\left(Q \,\Vert\, M\right)$ | 对称、有界，$\sqrt{D_{\mathrm{JS}}}$ 为距离；分布漂移、GAN |
-| 全变差距离（TV） | $\frac{1}{2}\sum_i \left\lvert p_i - q_i \right\rvert = \sup_A \left\lvert P\left(A\right) - Q\left(A\right) \right\rvert$ | 严格距离，取值于 $\left[0, 1\right]$；假设检验、混合时间 |
-| 海林格距离 | $\frac{1}{\sqrt{2}}\left(\sum_i \left(\sqrt{p_i} - \sqrt{q_i}\right)^2\right)^{1/2}$ | 严格距离、对称有界；渐近统计效率 |
-| 皮尔逊 $\chi^2$ 散度 | $\sum_i \left(p_i - q_i\right)^2 / q_i$ | 非对称；拟合优度检验、KL 局部二阶近似 |
+| 全变差距离（TV） | $\displaystyle \frac{1}{2}\sum_i \left\lvert p_i - q_i \right\rvert = \sup_A \left\lvert P\left(A\right) - Q\left(A\right) \right\rvert$ | 严格距离，取值于 $\left[0, 1\right]$；假设检验、混合时间 |
+| 海林格距离 | $\displaystyle \frac{1}{\sqrt{2}}\left(\sum_i \left(\sqrt{p_i} - \sqrt{q_i}\right)^2\right)^{1/2}$ | 严格距离、对称有界；渐近统计效率 |
+| 皮尔逊 $\chi^2$ 散度 | $\displaystyle \sum_i \left(p_i - q_i\right)^2 / q_i$ | 非对称；拟合优度检验、KL 局部二阶近似 |
 | 瓦瑟斯坦距离 | $\inf_{\gamma \in \Pi\left(P, Q\right)} \EE_{\left(X, Y\right) \sim \gamma}\left[\left\lVert X - Y \right\rVert\right]$ | 最优传输距离；对支撑集不重叠仍平滑敏感 |
 | 最大均值差异（MMD） | $\left\lVert \mu_P - \mu_Q \right\rVert_{\mathcal{H}}$（再生核希尔伯特空间） | 非参数核均值嵌入距离；双样本检验与生成模型 |
 :::
@@ -360,12 +360,12 @@ $$
 -D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \sum_{x \in S} P\left(x\right)\ln\frac{Q\left(x\right)}{P\left(x\right)} \leq \sum_{x \in S} P\left(x\right)\left(\frac{Q\left(x\right)}{P\left(x\right)} - 1\right) = \sum_{x \in S} Q\left(x\right) - \sum_{x \in S} P\left(x\right) \leq 1 - 1 = 0.
 $$ {numbered=false}
 
-  由此立得 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$。第一个不等号取等当且仅当对所有 $x \in S$ 有 $Q\left(x\right) = P\left(x\right)$；此时 $\sum_{x \in S} Q\left(x\right) = \sum_{x \in S} P\left(x\right) = 1$，进而对 $x \notin S$ 必有 $Q\left(x\right) = 0 = P\left(x\right)$，故 $P = Q$。
+  由此立得 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$。第一个不等号取等当且仅当对所有 $x \in S$ 有 $Q\left(x\right) = P\left(x\right)$；此时 $\displaystyle \sum_{x \in S} Q\left(x\right) = \sum_{x \in S} P\left(x\right) = 1$，进而对 $x \notin S$ 必有 $Q\left(x\right) = 0 = P\left(x\right)$，故 $P = Q$。
 :::
 
 吉布斯不等式立即推导出诸多基本结论：
 
-**(1)** 离散最大熵界：令 $U$ 为有限集 $\mathcal{X}$（$\left\lvert \mathcal{X} \right\rvert = n$）上的均匀分布，则
+1. 离散最大熵界：令 $U$ 为有限集 $\mathcal{X}$（$\left\lvert \mathcal{X} \right\rvert = n$）上的均匀分布，则
 
 $$
 0 \leq D_{\mathrm{KL}}\left(P \,\|\, U\right) = \sum_{x \in \mathcal{X}} P\left(x\right)\log_2\frac{P\left(x\right)}{1/n} = \log_2 n - H\left(P\right),
@@ -373,9 +373,9 @@ $$ {numbered=false}
 
   故 $H\left(P\right) \leq \log_2 n$，等号当且仅当 $P = U$；
 
-**(2)** 互信息与条件互信息非负：$I\left(X; Y\right) = D_{\mathrm{KL}}\bigl(p\left(x, y\right) \,\|\, p\left(x\right)p\left(y\right)\bigr) \geq 0$，从而条件化减熵 $H\left(X \mid Y\right) \leq H\left(X\right)$；
+2. 互信息与条件互信息非负：$I\left(X; Y\right) = D_{\mathrm{KL}}\bigl(p\left(x, y\right) \,\|\, p\left(x\right)p\left(y\right)\bigr) \geq 0$，从而条件化减熵 $H\left(X \mid Y\right) \leq H\left(X\right)$；
 
-**(3)** 强次可加性（Strong Subadditivity）：展开 $I\left(X; Z \mid Y\right) \geq 0$ 即得
+3. 强次可加性（Strong Subadditivity）：展开 $I\left(X; Z \mid Y\right) \geq 0$ 即得
 
 $$
 H\left(X, Y, Z\right) + H\left(Y\right) \leq H\left(X, Y\right) + H\left(Y, Z\right),
@@ -386,7 +386,7 @@ $$ {#eq-it-strong-subadd}
 将吉布斯不等式推广到未归一化的非负数列，即可获得证明 KL 散度联合凸性与粗粒化信息损失的利器——对数和不等式。
 
 ::: lemma {#lem-it-log-sum title="对数和不等式（Log-Sum Inequality）"}
-对任意非负实数 $a_1, \dots, a_n \geq 0$ 与 $b_1, \dots, b_n \geq 0$（记 $A = \sum_{i=1}^n a_i$，$B = \sum_{i=1}^n b_i$，并在适当边界约定下），恒有
+对任意非负实数 $a_1, \dots, a_n \geq 0$ 与 $b_1, \dots, b_n \geq 0$（记 $\displaystyle A = \sum_{i=1}^n a_i$，$\displaystyle B = \sum_{i=1}^n b_i$，并在适当边界约定下），恒有
 
 $$
 \sum_{i=1}^n a_i \log\frac{a_i}{b_i} \geq A \log\frac{A}{B},
@@ -478,7 +478,7 @@ $$ {numbered=false}
 最后介绍将 KL 散度与全变差距离联系起来的平斯克不等式，它在统计假设检验、大偏差理论与分布收敛分析中发挥重要作用。
 
 ::: theorem {#thm-it-pinsker title="平斯克不等式（Pinsker's Inequality）"}
-设 $P, Q$ 为同一可测空间上的两个概率分布，全变差距离 $\left\lVert P - Q \right\rVert_{\mathrm{TV}} \coloneqq \sup_A \left\lvert P\left(A\right) - Q\left(A\right) \right\rvert$（离散情形等于 $\frac{1}{2}\sum_x \left\lvert P\left(x\right) - Q\left(x\right) \right\rvert$）。当 KL 散度采用自然对数时，恒有
+设 $P, Q$ 为同一可测空间上的两个概率分布，全变差距离 $\left\lVert P - Q \right\rVert_{\mathrm{TV}} \coloneqq \sup_A \left\lvert P\left(A\right) - Q\left(A\right) \right\rvert$（离散情形等于 $\displaystyle \frac{1}{2}\sum_x \left\lvert P\left(x\right) - Q\left(x\right) \right\rvert$）。当 KL 散度采用自然对数时，恒有
 
 $$
 \left\lVert P - Q \right\rVert_{\mathrm{TV}} \leq \sqrt{\frac{1}{2} D_{\mathrm{KL}}\left(P \,\|\, Q\right)}.
@@ -508,12 +508,12 @@ $$ {numbered=false}
 | --- | --- | --- |
 | 琴生不等式 | $f\left(\mathbb{E}\left[X\right]\right) \leq \mathbb{E}\left[f\left(X\right)\right]$（$f$ 凸） | 熵凹性、KL 非负、变分下界构造 |
 | 吉布斯不等式 | $D_{\mathrm{KL}}\left(P \,\Vert\, Q\right) \geq 0$ | 最大熵原理、MLE 与互信息非负 |
-| 对数和不等式 | $\sum a_i\log\frac{a_i}{b_i} \geq \left(\sum a_i\right)\log\frac{\sum a_i}{\sum b_i}$ | KL 联合凸性、粗粒化信息损失 |
+| 对数和不等式 | $\displaystyle \sum a_i\log\frac{a_i}{b_i} \geq \left(\sum a_i\right)\log\frac{\sum a_i}{\sum b_i}$ | KL 联合凸性、粗粒化信息损失 |
 | 数据处理不等式 | $X \to Y \to Z \implies I\left(X; Z\right) \leq I\left(X; Y\right)$ | 特征变换与级联信道信息衰减 |
 | 法诺不等式 | $H\left(X \mid Y\right) \leq h_2\left(P_e\right) + P_e\log_2\left(M - 1\right)$ | 信道编码逆定理、分类错误率下界 |
 | 平斯克不等式 | $\left\lVert P - Q \right\rVert_{\mathrm{TV}} \leq \sqrt{\frac{1}{2}D_{\mathrm{KL}}\left(P \,\Vert\, Q\right)}$ | KL 控制全变差距离与假设检验误差 |
 | 强次可加性 | $H\left(X, Y, Z\right) + H\left(Y\right) \leq H\left(X, Y\right) + H\left(Y, Z\right)$ | 等价于 $I\left(X; Z \mid Y\right) \geq 0$ |
-| 克拉夫特不等式 | $\sum_i D^{-l_i} \leq 1$ | 前缀码与唯一可译码码长约束 |
+| 克拉夫特不等式 | $\displaystyle \sum_i D^{-l_i} \leq 1$ | 前缀码与唯一可译码码长约束 |
 | 熵功率不等式 | $N\left(\mathbf{X} + \mathbf{Y}\right) \geq N\left(\mathbf{X}\right) + N\left(\mathbf{Y}\right)$ | 高斯广播信道与连续信息论下界 |
 | 克拉美–罗下界 | $\operatorname{Var}\left(\hat{\theta}\right) \geq 1 / \mathcal{I}_n\left(\theta\right)$ | 参数无偏估计方差的费舍尔下界 |
 :::

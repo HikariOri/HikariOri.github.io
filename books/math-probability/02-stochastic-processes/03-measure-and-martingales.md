@@ -14,7 +14,7 @@ title: "测度论基础、滤过与鞅理论"
 测度空间 $\left(\Omega, \mathcal{F}, \mu\right)$ 为事件族 $\mathcal{F}$（参见@ref(math-foundations::def-sets-sigma-algebra)）赋予满足非负性、$\mu\left(\emptyset\right) = 0$ 与可数可加性的测度 $\mu$。当总测度满足 $\PP\left(\Omega\right) = 1$ 时，三元组 $\left(\Omega, \mathcal{F}, \PP\right)$ 即为 Kolmogorov 公理化概率空间（@ref(def-prob-kolmogorov)）。在随机过程理论中，$\sigma$-代数不仅规定哪些事件可被赋予概率，更承担着刻画“截至某一时刻所能观测到的全部信息”的核心角色。
 
 ::: definition {#def-sp-prob-space title="可测函数与勒贝格期望"}
-设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$\mathcal{B}\left(\RR\right)$ 为实轴上的博雷尔 $\sigma$-代数（@ref(math-foundations::def-sets-borel)）。映射 $X \colon \Omega \to \RR$ 称为随机变量，若对任意 $B \in \mathcal{B}\left(\RR\right)$ 均有原像 $X^{-1}\left(B\right) = \left\{\omega \in \Omega \mid X\left(\omega\right) \in B\right\} \in \mathcal{F}$。对非负简单随机变量 $X = \sum_{i = 1}^n a_i \mathbf{1}_{A_i}$（$a_i \geq 0, A_i \in \mathcal{F}$），定义其勒贝格积分为 $\int_\Omega X \dif \PP = \sum_{i = 1}^n a_i \PP\left(A_i\right)$；一般非负可测函数的积分通过单调递增简单函数逼近的上确界定义，对满足 $\int_\Omega \left\lvert X \right\rvert \dif \PP < +\infty$ 的可积随机变量 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，其数学期望定义为
+设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$\mathcal{B}\left(\RR\right)$ 为实轴上的博雷尔 $\sigma$-代数（@ref(math-foundations::def-sets-borel)）。映射 $X \colon \Omega \to \RR$ 称为随机变量，若对任意 $B \in \mathcal{B}\left(\RR\right)$ 均有原像 $X^{-1}\left(B\right) = \left\{\omega \in \Omega \mid X\left(\omega\right) \in B\right\} \in \mathcal{F}$。对非负简单随机变量 $\displaystyle X = \sum_{i = 1}^n a_i \mathbf{1}_{A_i}$（$a_i \geq 0, A_i \in \mathcal{F}$），定义其勒贝格积分为 $\displaystyle \int_\Omega X \dif \PP = \sum_{i = 1}^n a_i \PP\left(A_i\right)$；一般非负可测函数的积分通过单调递增简单函数逼近的上确界定义，对满足 $\displaystyle \int_\Omega \left\lvert X \right\rvert \dif \PP < +\infty$ 的可积随机变量 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，其数学期望定义为
 
 $$
 \mathbb{E}\left[X\right] = \int_\Omega X\left(\omega\right)\dif \PP\left(\omega\right) = \int_\Omega X^+ \dif \PP - \int_\Omega X^- \dif \PP.
@@ -28,10 +28,10 @@ $$ {#eq-sp-expect-lebesgue}
 | --- | --- | --- |
 | 单调收敛定理 | Monotone Convergence (MCT) | 对 $0 \leq X_n \uparrow X$，允许直接交换极限与期望 |
 | 控制收敛定理 | Dominated Convergence (DCT) | 若 $X_n \to X$ a.s. 且 $\left\lvert X_n \right\rvert \leq Y \in L^1$，则 $\mathbb{E}\left[X_n\right] \to \mathbb{E}\left[X\right]$ |
-| 法图引理 | Fatou's Lemma | 对非负列 $X_n \geq 0$，有 $\mathbb{E}\left[\liminf_n X_n\right] \leq \liminf_n \mathbb{E}\left[X_n\right]$ |
+| 法图引理 | Fatou's Lemma | 对非负列 $X_n \geq 0$，有 $\displaystyle \mathbb{E}\left[\liminf_n X_n\right] \leq \liminf_n \mathbb{E}\left[X_n\right]$ |
 | 富比尼/托内利定理 | Fubini–Tonelli Theorem | 绝对可积或非负情形下交换时间积分与概率期望的次序 |
 | 拉东–尼科迪姆定理 | Radon–Nikodym Theorem | 刻画绝对连续测度间的密度导数，支撑条件期望与测度变换 |
-| 博雷尔–坎泰利引理 | Borel–Cantelli Lemma | 依据 $\sum_n \mathbb{P}\left(A_n\right)$ 收敛性判定事件是否无限多次发生 |
+| 博雷尔–坎泰利引理 | Borel–Cantelli Lemma | 依据 $\displaystyle \sum_n \mathbb{P}\left(A_n\right)$ 收敛性判定事件是否无限多次发生 |
 :::
 
 ### 关于子 sigma-代数的条件期望
@@ -41,9 +41,9 @@ $$ {#eq-sp-expect-lebesgue}
 ::: definition {#def-sp-cond-exp title="条件期望"}
 设 $X \in L^1\left(\Omega, \mathcal{F}, \PP\right)$，$\mathcal{G} \subseteq \mathcal{F}$ 为子 $\sigma$-代数。随机变量 $Y$ 称为 $X$ 关于 $\mathcal{G}$ 的条件期望（Conditional Expectation），记作 $Y = \mathbb{E}\left[X \mid \mathcal{G}\right]$，若满足：
 
-**(1)** $Y$ 是 $\mathcal{G}$-可测且可积的；
+1. $Y$ 是 $\mathcal{G}$-可测且可积的；
 
-**(2)** 对任意事件 $A \in \mathcal{G}$，满足局部积分一致条件：
+2. 对任意事件 $A \in \mathcal{G}$，满足局部积分一致条件：
 
 $$
 \int_A Y \dif \PP = \int_A X \dif \PP, \qquad \text{即 } \mathbb{E}\left[\mathbf{1}_{A} Y\right] = \mathbb{E}\left[\mathbf{1}_{A} X\right].
@@ -92,9 +92,9 @@ $$ {numbered=false}
 ::: table {#tab-sp-convergence-modes caption="随机变量序列的四种主要收敛方式对比"}
 | **收敛模式** | **记号与定义** | **说明与典型场景** |
 | --- | --- | --- |
-| 几乎必然收敛 | $X_n \xrightarrow{\mathrm{a.s.}} X$：$\mathbb{P}\left(\lim_{n \to \infty} X_n = X\right) = 1$ | 除零测集外逐轨道收敛（大数律、鞅收敛） |
-| 依概率收敛 | $X_n \xrightarrow{\PP} X$：$\forall \varepsilon > 0, \lim_n \mathbb{P}\left(\left\lvert X_n - X \right\rvert > \varepsilon\right) = 0$ | 弱大数律、一般半鞅二次变差收敛 |
-| $L^p$ 收敛（$p \geq 1$） | $X_n \xrightarrow{L^p} X$：$\lim_n \mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right] = 0$ | $L^2$ 希尔伯特空间构造 Itô 积分、强收敛阶 |
+| 几乎必然收敛 | $X_n \xrightarrow{\mathrm{a.s.}} X$：$\displaystyle \mathbb{P}\left(\lim_{n \to \infty} X_n = X\right) = 1$ | 除零测集外逐轨道收敛（大数律、鞅收敛） |
+| 依概率收敛 | $X_n \xrightarrow{\PP} X$：$\displaystyle \forall \varepsilon > 0, \lim_n \mathbb{P}\left(\left\lvert X_n - X \right\rvert > \varepsilon\right) = 0$ | 弱大数律、一般半鞅二次变差收敛 |
+| $L^p$ 收敛（$p \geq 1$） | $X_n \xrightarrow{L^p} X$：$\displaystyle \lim_n \mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right] = 0$ | $L^2$ 希尔伯特空间构造 Itô 积分、强收敛阶 |
 | 依分布收敛 | $X_n \xrightarrow{\mathrm{d}} X$：在 $F_X$ 连续点处 $F_{X_n}\left(x\right) \to F_X\left(x\right)$ | 中心极限定理、弱收敛数值格式 |
 :::
 
@@ -113,7 +113,7 @@ $$
 \mathcal{F}_s \subseteq \mathcal{F}_t,
 $$ {#eq-sp-filtration}
 
-  则称 $\mathbb{F} = \left\{\mathcal{F}_t \mid t \geq 0\right\}$ 为滤过（Filtration），四元组 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 称为滤过概率空间（Filtered Probability Space）。由随机过程 $X$ 截至时刻 $t$ 的全部历史生成的最小 $\sigma$-代数 $\mathcal{F}_t^X = \sigma\left(X_s : 0 \leq s \leq t\right)$ 称为过程 $X$ 的自然滤过（Natural Filtration）。若滤过还满足右连续性（$\mathcal{F}_t = \bigcap_{u > t} \mathcal{F}_u$）且 $\mathcal{F}_0$ 包含所有 $\PP$-零测集，则称其满足通常条件（Usual Conditions）。
+  则称 $\mathbb{F} = \left\{\mathcal{F}_t \mid t \geq 0\right\}$ 为滤过（Filtration），四元组 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 称为滤过概率空间（Filtered Probability Space）。由随机过程 $X$ 截至时刻 $t$ 的全部历史生成的最小 $\sigma$-代数 $\mathcal{F}_t^X = \sigma\left(X_s : 0 \leq s \leq t\right)$ 称为过程 $X$ 的自然滤过（Natural Filtration）。若滤过还满足右连续性（$\displaystyle \mathcal{F}_t = \bigcap_{u > t} \mathcal{F}_u$）且 $\mathcal{F}_0$ 包含所有 $\PP$-零测集，则称其满足通常条件（Usual Conditions）。
 :::
 
 在随机积分与停时理论中，按照过程对信息流依赖的精细程度，需区分四类可测性，如@ref(tab-sp-measurability)所示。其中最基础的是适应过程（Adapted Process）：对每个 $t \geq 0$，$X_t$ 均为 $\mathcal{F}_t$-可测，确保决策或状态在时刻 $t$ 仅依赖截至 $t$ 的历史信息。
@@ -122,7 +122,7 @@ $$ {#eq-sp-filtration}
 | **过程类别** | **数学含义与作用** |
 | --- | --- |
 | 适应过程（Adapted） | 对每个 $t \geq 0$，$X_t$ 为 $\mathcal{F}_t$-可测；不预知未来 |
-| 渐进可测（Progressively Measurable） | 对每个 $t \geq 0$，$\left(s, \omega\right) \mapsto X_s\left(\omega\right)$ 在 $\left[0, t\right] \times \Omega$ 上关于 $\mathcal{B}\left(\left[0, t\right]\right) \otimes \mathcal{F}_t$ 联合可测；保证时间积分 $\int_0^t X_s \dif s$ 适应 |
+| 渐进可测（Progressively Measurable） | 对每个 $t \geq 0$，$\left(s, \omega\right) \mapsto X_s\left(\omega\right)$ 在 $\left[0, t\right] \times \Omega$ 上关于 $\mathcal{B}\left(\left[0, t\right]\right) \otimes \mathcal{F}_t$ 联合可测；保证时间积分 $\displaystyle \int_0^t X_s \dif s$ 适应 |
 | 可预测过程（Predictable） | 关于由左连续适应过程生成的 $\sigma$-代数可测；一般半鞅随机积分被积函数的自然空间 |
 | 可选过程（Optional） | 关于由右连续有左极限适应过程生成的 $\sigma$-代数可测；停时理论的基本框架 |
 :::
@@ -134,11 +134,11 @@ $$ {#eq-sp-filtration}
 ::: definition {#def-sp-martingale title="鞅、下鞅与上鞅"}
 设 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 为滤过概率空间。实值过程 $\left\{M_t \mid t \geq 0\right\}$ 称为关于滤过 $\mathbb{F}$ 的鞅（Martingale），若同时满足：
 
-**(1)** 适应性：对一切 $t \geq 0$，$M_t$ 为 $\mathcal{F}_t$-可测；
+1. 适应性：对一切 $t \geq 0$，$M_t$ 为 $\mathcal{F}_t$-可测；
 
-**(2)** 可积性：对一切 $t \geq 0$，$\mathbb{E}\left[\left\lvert M_t \right\rvert\right] < +\infty$；
+2. 可积性：对一切 $t \geq 0$，$\mathbb{E}\left[\left\lvert M_t \right\rvert\right] < +\infty$；
 
-**(3)** 鞅性质：对任意 $0 \leq s \leq t$，几乎必然成立
+3. 鞅性质：对任意 $0 \leq s \leq t$，几乎必然成立
 
 $$
 \mathbb{E}\left[M_t \mid \mathcal{F}_s\right] = M_s.
@@ -160,9 +160,9 @@ $$ {#eq-sp-bm-martingales}
 ::: proof
 三个过程显然均适应于 $\mathcal{F}_t$，且因 $W_t \sim \mathcal{N}\left(0, t\right)$ 具有任意阶矩与有限指数矩，可积性均满足。固定 $0 \leq s \leq t$，记增量 $\Delta W = W_t - W_s$。由@ref(def-sp-brownian) 的独立增量性，$\Delta W$ 与 $\mathcal{F}_s$ 相互独立且服从 $\mathcal{N}\left(0, t - s\right)$，从而 $\mathbb{E}\left[\Delta W \mid \mathcal{F}_s\right] = 0$，$\mathbb{E}\left[\left(\Delta W\right)^2 \mid \mathcal{F}_s\right] = t - s$，以及 $\mathbb{E}\left[\mathrm{e}^{\theta \Delta W} \mid \mathcal{F}_s\right] = \mathrm{e}^{\frac{1}{2}\theta^2 \left(t - s\right)}$。依次验证：
 
-**(1)** $\mathbb{E}\left[W_t \mid \mathcal{F}_s\right] = \mathbb{E}\left[W_s + \Delta W \mid \mathcal{F}_s\right] = W_s + 0 = W_s$；
+1. $\mathbb{E}\left[W_t \mid \mathcal{F}_s\right] = \mathbb{E}\left[W_s + \Delta W \mid \mathcal{F}_s\right] = W_s + 0 = W_s$；
 
-**(2)** 利用 $W_s$ 为 $\mathcal{F}_s$-可测并展开平方：
+2. 利用 $W_s$ 为 $\mathcal{F}_s$-可测并展开平方：
 
 $$
 \begin{aligned}
@@ -173,7 +173,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-**(3)** 提出 $\mathcal{F}_s$-可测因子 $M_s^{(3)}$：
+3. 提出 $\mathcal{F}_s$-可测因子 $M_s^{(3)}$：
 
 $$
 \mathbb{E}\left[M_t^{(3)} \mid \mathcal{F}_s\right] = M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)}\,\mathbb{E}\left[\mathrm{e}^{\theta \Delta W} \mid \mathcal{F}_s\right] = M_s^{(3)} \mathrm{e}^{-\frac{1}{2}\theta^2\left(t - s\right)} \mathrm{e}^{\frac{1}{2}\theta^2\left(t - s\right)} = M_s^{(3)}.
@@ -229,13 +229,13 @@ $$ {numbered=false}
 可选停止定理断言：在适当正则条件下，参与者无法通过任何不预知未来的停止策略从公平博弈（鞅）中系统性地获取正的期望收益。下面先完整证明离散时间有界停时的核心命题，再推广至连续时间右连续鞅。
 
 ::: theorem {#thm-sp-ost title="可选停止定理（有界停时情形）"}
-**(1)** 设 $\left(M_n\right)_{n \geq 0}$ 为离散时间 $\mathbb{F}$-鞅，$\sigma \leq \tau \leq N$ 为有界停时（$N \in \NN$ 为确定常数），则 $M_\sigma, M_\tau \in L^1$ 且几乎必然成立
+1. 设 $\left(M_n\right)_{n \geq 0}$ 为离散时间 $\mathbb{F}$-鞅，$\sigma \leq \tau \leq N$ 为有界停时（$N \in \NN$ 为确定常数），则 $M_\sigma, M_\tau \in L^1$ 且几乎必然成立
 
 $$
 \mathbb{E}\left[M_\tau \mid \mathcal{F}_\sigma\right] = M_\sigma, \qquad \text{特别地 } \mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right].
 $$ {#eq-sp-ost-discrete}
 
-**(2)** 设 $\left\{M_t \mid t \geq 0\right\}$ 为连续时间右连续 $\mathbb{F}$-鞅，$\tau \leq T$ 为有界停时（$T < +\infty$ 为确定常数），则 $M_\tau \in L^1$ 且
+2. 设 $\left\{M_t \mid t \geq 0\right\}$ 为连续时间右连续 $\mathbb{F}$-鞅，$\tau \leq T$ 为有界停时（$T < +\infty$ 为确定常数），则 $M_\tau \in L^1$ 且
 
 $$
 \mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right].
@@ -243,7 +243,7 @@ $$ {#eq-sp-ost-cont}
 :::
 
 ::: proof
-首先证明离散情形。因 $\tau \leq N$，有 $\left\lvert M_\tau \right\rvert \leq \sum_{k = 0}^N \left\lvert M_k \right\rvert \in L^1$，故 $M_\tau \in L^1$，同理 $M_\sigma \in L^1$。对任意 $A \in \mathcal{F}_\sigma$，将 $M_\tau - M_\sigma$ 改写为示性函数加权的伸缩和：
+首先证明离散情形。因 $\tau \leq N$，有 $\displaystyle \left\lvert M_\tau \right\rvert \leq \sum_{k = 0}^N \left\lvert M_k \right\rvert \in L^1$，故 $M_\tau \in L^1$，同理 $M_\sigma \in L^1$。对任意 $A \in \mathcal{F}_\sigma$，将 $M_\tau - M_\sigma$ 改写为示性函数加权的伸缩和：
 
 $$
 M_\tau - M_\sigma = \sum_{k = 1}^N \left(M_k - M_{k - 1}\right)\mathbf{1}_{\left\{\sigma < k \leq \tau\right\}}.
@@ -255,7 +255,7 @@ $$
 \mathbb{E}\left[\mathbf{1}_{A_k}\left(M_k - M_{k - 1}\right)\right] = \mathbb{E}\left[\mathbf{1}_{A_k}\,\mathbb{E}\left[M_k - M_{k - 1} \mid \mathcal{F}_{k - 1}\right]\right] = 0.
 $$ {numbered=false}
 
-  对 $k = 1, \dots, N$ 求和得 $\int_A \left(M_\tau - M_\sigma\right)\dif \PP = 0$。因 $M_\sigma$ 为 $\mathcal{F}_\sigma$-可测且 $A \in \mathcal{F}_\sigma$ 任意，由条件期望@ref(def-sp-cond-exp) 即得 $\mathbb{E}\left[M_\tau \mid \mathcal{F}_\sigma\right] = M_\sigma$。取 $\sigma \equiv 0$ 并两端取期望即得 $\mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right]$。
+  对 $k = 1, \dots, N$ 求和得 $\displaystyle \int_A \left(M_\tau - M_\sigma\right)\dif \PP = 0$。因 $M_\sigma$ 为 $\mathcal{F}_\sigma$-可测且 $A \in \mathcal{F}_\sigma$ 任意，由条件期望@ref(def-sp-cond-exp) 即得 $\mathbb{E}\left[M_\tau \mid \mathcal{F}_\sigma\right] = M_\sigma$。取 $\sigma \equiv 0$ 并两端取期望即得 $\mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right]$。
 
   现证连续时间右连续鞅情形。对每个正整数 $n$，将有界停时 $\tau \leq T$ 向上离散化至二进网格：
 
@@ -263,13 +263,13 @@ $$
 \tau_n = \frac{k}{2^n} T \quad \text{当 } \frac{k - 1}{2^n} T \leq \tau < \frac{k}{2^n} T \;\; \left(k = 1, \dots, 2^n\right), \qquad \tau_n = T \quad \text{当 } \tau = T.
 $$ {numbered=false}
 
-  易检验对每个网格点 $t_{n, k} = k 2^{-n} T$ 有 $\left\{\tau_n \leq t_{n, k}\right\} = \left\{\tau < t_{n, k}\right\} = \bigcup_{m = 1}^\infty \left\{\tau \leq t_{n, k} - 1 / m\right\} \in \mathcal{F}_{t_{n, k}}$，故 $\tau_n$ 为取值于有限网格 $\left\{k 2^{-n} T\right\}_{k = 0}^{2^n}$ 的离散停时，且满足 $\tau_n \downarrow \tau$（逐点递减收敛于 $\tau$）。由已证的离散时间可选停止定理，对每个 $n$ 均有
+  易检验对每个网格点 $t_{n, k} = k 2^{-n} T$ 有 $\displaystyle \left\{\tau_n \leq t_{n, k}\right\} = \left\{\tau < t_{n, k}\right\} = \bigcup_{m = 1}^\infty \left\{\tau \leq t_{n, k} - 1 / m\right\} \in \mathcal{F}_{t_{n, k}}$，故 $\tau_n$ 为取值于有限网格 $\left\{k 2^{-n} T\right\}_{k = 0}^{2^n}$ 的离散停时，且满足 $\tau_n \downarrow \tau$（逐点递减收敛于 $\tau$）。由已证的离散时间可选停止定理，对每个 $n$ 均有
 
 $$
 M_{\tau_n} = \mathbb{E}\left[M_T \mid \mathcal{F}_{\tau_n}\right] \quad \text{a.s.}, \qquad \mathbb{E}\left[M_{\tau_n}\right] = \mathbb{E}\left[M_0\right].
 $$ {numbered=false}
 
-  由于随机变量族 $\left\{\mathbb{E}\left[M_T \mid \mathcal{G}\right] \mid \mathcal{G} \subseteq \mathcal{F}\right\}$ 自动一致可积（由单个可积变量 $M_T \in L^1$ 控制），序列 $\left(M_{\tau_n}\right)_{n \geq 1}$ 一致可积。又因路径右连续且 $\tau_n \downarrow \tau$，有 $M_{\tau_n} \to M_\tau$ 几乎必然成立。一致可积性与几乎必然收敛共同蕴含 $L^1$ 收敛，从而 $\mathbb{E}\left[M_\tau\right] = \lim_{n \to \infty} \mathbb{E}\left[M_{\tau_n}\right] = \mathbb{E}\left[M_0\right]$。
+  由于随机变量族 $\left\{\mathbb{E}\left[M_T \mid \mathcal{G}\right] \mid \mathcal{G} \subseteq \mathcal{F}\right\}$ 自动一致可积（由单个可积变量 $M_T \in L^1$ 控制），序列 $\left(M_{\tau_n}\right)_{n \geq 1}$ 一致可积。又因路径右连续且 $\tau_n \downarrow \tau$，有 $M_{\tau_n} \to M_\tau$ 几乎必然成立。一致可积性与几乎必然收敛共同蕴含 $L^1$ 收敛，从而 $\displaystyle \mathbb{E}\left[M_\tau\right] = \lim_{n \to \infty} \mathbb{E}\left[M_{\tau_n}\right] = \mathbb{E}\left[M_0\right]$。
 :::
 
 需要特别警惕的是，若停时 $\tau$ 无界，切不可直接套用 $\mathbb{E}\left[M_\tau\right] = \mathbb{E}\left[M_0\right]$。例如对标准布朗运动 $W_t$ 与首中时 $\tau_1 = \inf\left\{t \geq 0 \mid W_t = 1\right\}$，已知 $\tau_1 < +\infty$ 几乎必然成立，故 $W_{\tau_1} = 1$，但 $\mathbb{E}\left[W_{\tau_1}\right] = 1 \neq 0 = \mathbb{E}\left[W_0\right]$！处理无界停时的标准策略是先对有界停时 $\tau \wedge n$ 应用@ref(thm-sp-ost)，再借助控制收敛定理或单调收敛定理取 $n \to +\infty$ 的极限。
@@ -281,7 +281,7 @@ $$
 \mathbb{E}\left[W_{\tau \wedge n}\right] = 0, \qquad \mathbb{E}\left[W_{\tau \wedge n}^2\right] = \mathbb{E}\left[\tau \wedge n\right].
 $$ {numbered=false}
 
-  由于对一切 $n$ 均有 $\left\lvert W_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$，右端一致有界，由单调收敛定理立得 $\mathbb{E}\left[\tau\right] = \lim_{n \to \infty} \mathbb{E}\left[\tau \wedge n\right] \leq \max\left(a, b\right)^2 < +\infty$，因而 $\tau < +\infty$ 几乎必然成立。再对 $\left\lvert W_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$ 应用控制收敛定理令 $n \to +\infty$，得 $\mathbb{E}\left[W_\tau\right] = 0$ 与 $\mathbb{E}\left[\tau\right] = \mathbb{E}\left[W_\tau^2\right]$。记 $p = \mathbb{P}\left(W_\tau = b\right)$，则 $b p - a\left(1 - p\right) = 0$，解得首出概率与期望退出时间：
+  由于对一切 $n$ 均有 $\left\lvert W_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$，右端一致有界，由单调收敛定理立得 $\displaystyle \mathbb{E}\left[\tau\right] = \lim_{n \to \infty} \mathbb{E}\left[\tau \wedge n\right] \leq \max\left(a, b\right)^2 < +\infty$，因而 $\tau < +\infty$ 几乎必然成立。再对 $\left\lvert W_{\tau \wedge n} \right\rvert \leq \max\left(a, b\right)$ 应用控制收敛定理令 $n \to +\infty$，得 $\mathbb{E}\left[W_\tau\right] = 0$ 与 $\mathbb{E}\left[\tau\right] = \mathbb{E}\left[W_\tau^2\right]$。记 $p = \mathbb{P}\left(W_\tau = b\right)$，则 $b p - a\left(1 - p\right) = 0$，解得首出概率与期望退出时间：
 
 $$
 \mathbb{P}\left(W_\tau = b\right) = \frac{a}{a + b}, \qquad \mathbb{P}\left(W_\tau = -a\right) = \frac{b}{a + b}, \qquad \mathbb{E}\left[\tau\right] = b^2 \frac{a}{a + b} + a^2 \frac{b}{a + b} = a b.
@@ -311,28 +311,28 @@ $$ {#eq-sp-strong-markov}
 设 $\Pi = \left\{0 = t_0 < t_1 < \dots < t_n = t\right\}$ 为区间 $\left[0, t\right]$ 的任意有限划分，其网格直径记为 $\left\lvert \Pi \right\rvert = \max_{0 \leq i < n} \left(t_{i + 1} - t_i\right)$。
 
 ::: definition {#def-sp-variation title="全变差、二次变差与二次协变差"}
-**(1)** 路径 $X$ 在 $\left[0, t\right]$ 上的全变差（Total Variation）定义为
+1. 路径 $X$ 在 $\left[0, t\right]$ 上的全变差（Total Variation）定义为
 
 $$
 V_t\left(X\right) = \sup_{\Pi} \sum_{i = 0}^{n - 1} \left\lvert X_{t_{i + 1}} - X_{t_i} \right\rvert.
 $$ {numbered=false}
 
-    若对每个有限 $t$ 有 $V_t\left(X\right) < +\infty$，称 $X$ 为有限变差过程（Finite Variation Process）。
+若对每个有限 $t$ 有 $V_t\left(X\right) < +\infty$，称 $X$ 为有限变差过程（Finite Variation Process）。
 
-**(2)** 过程 $X$ 的二次变差（Quadratic Variation）定义为沿网格直径趋零的划分列在依概率收敛意义下的极限（若存在）：
+2. 过程 $X$ 的二次变差（Quadratic Variation）定义为沿网格直径趋零的划分列在依概率收敛意义下的极限（若存在）：
 
 $$
 \left[X\right]_t = \lim_{\left\lvert \Pi \right\rvert \to 0} \sum_{i = 0}^{n - 1} \left(X_{t_{i + 1}} - X_{t_i}\right)^2.
 $$ {#eq-sp-qv-def}
 
-**(3)** 两过程 $X, Y$ 的二次协变差（Quadratic Covariation）定义为依概率极限
+3. 两过程 $X, Y$ 的二次协变差（Quadratic Covariation）定义为依概率极限
 
 $$
 \left[X, Y\right]_t = \lim_{\left\lvert \Pi \right\rvert \to 0} \sum_{i = 0}^{n - 1} \left(X_{t_{i + 1}} - X_{t_i}\right)\left(Y_{t_{i + 1}} - Y_{t_i}\right).
 $$ {#eq-sp-qcov-def}
 :::
 
-对任意连续有限变差函数 $f$，由于 $\sum_i \left\lvert f\left(t_{i + 1}\right) - f\left(t_i\right) \right\rvert^2 \leq \max_i \left\lvert f\left(t_{i + 1}\right) - f\left(t_i\right) \right\rvert \cdot V_t\left(f\right) \to 0$，其二次变差恒为零。然而，标准布朗运动展现出截然不同的非零确定性二次变差，这构成整个 Itô 微积分的代数与分析基石。
+对任意连续有限变差函数 $f$，由于 $\displaystyle \sum_i \left\lvert f\left(t_{i + 1}\right) - f\left(t_i\right) \right\rvert^2 \leq \max_i \left\lvert f\left(t_{i + 1}\right) - f\left(t_i\right) \right\rvert \cdot V_t\left(f\right) \to 0$，其二次变差恒为零。然而，标准布朗运动展现出截然不同的非零确定性二次变差，这构成整个 Itô 微积分的代数与分析基石。
 
 ::: theorem {#thm-sp-bm-qv title="标准布朗运动的二次变差定理"}
 设 $W_t$ 为标准布朗运动，对区间 $\left[0, t\right]$ 的任意划分 $\Pi = \left\{0 = t_0 < t_1 < \dots < t_n = t\right\}$，定义二次变差和
@@ -347,11 +347,11 @@ $$
 \lim_{\left\lvert \Pi \right\rvert \to 0} \mathbb{E}\left[\left(Q_\Pi\left(W\right) - t\right)^2\right] = 0, \qquad \text{从而 } \left[W\right]_t = t.
 $$ {#eq-sp-bm-qv}
 
-  进一步，若划分列满足 $\sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty$（例如等分或二进加密划分），则 $Q_{\Pi_k}\left(W\right) \to t$ 几乎必然成立，且布朗运动在任意非退化区间 $\left[0, t\right]$（$t > 0$）上的全变差几乎必然为 $+\infty$。
+  进一步，若划分列满足 $\displaystyle \sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty$（例如等分或二进加密划分），则 $Q_{\Pi_k}\left(W\right) \to t$ 几乎必然成立，且布朗运动在任意非退化区间 $\left[0, t\right]$（$t > 0$）上的全变差几乎必然为 $+\infty$。
 :::
 
 ::: proof
-记 $\Delta t_i = t_{i + 1} - t_i$ 与 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$。由于 $\sum_{i = 0}^{n - 1} \Delta t_i = t$，可将误差写成独立零均值随机变量之和：
+记 $\Delta t_i = t_{i + 1} - t_i$ 与 $\Delta W_i = W_{t_{i + 1}} - W_{t_i}$。由于 $\displaystyle \sum_{i = 0}^{n - 1} \Delta t_i = t$，可将误差写成独立零均值随机变量之和：
 
 $$
 Q_\Pi\left(W\right) - t = \sum_{i = 0}^{n - 1} \left(\left(\Delta W_i\right)^2 - \Delta t_i\right).
@@ -371,7 +371,7 @@ $$ {numbered=false}
 
   当 $\left\lvert \Pi \right\rvert \to 0$ 时右端趋于 $0$，即证 $Q_\Pi\left(W\right) \xrightarrow{L^2} t$（进而依概率收敛于 $t$）。
 
-  若划分列满足 $\sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty$，则由切比雪夫不等式，对任意 $\varepsilon > 0$ 有
+  若划分列满足 $\displaystyle \sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty$，则由切比雪夫不等式，对任意 $\varepsilon > 0$ 有
 
 $$
 \sum_{k = 1}^\infty \mathbb{P}\left(\left\lvert Q_{\Pi_k}\left(W\right) - t \right\rvert > \varepsilon\right) \leq \frac{2t}{\varepsilon^2} \sum_{k = 1}^\infty \left\lvert \Pi_k \right\rvert < +\infty.

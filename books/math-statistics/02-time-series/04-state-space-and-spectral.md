@@ -22,11 +22,11 @@ $$ {#eq-ts-ssm}
 
 在 @ref(def-ts-ssm) 与 @ref(eq-ts-ssm) 的线性高斯假设下，利用多元正态分布的条件分布封闭性（@ref(math-probability::thm-prob-mvn-properties)），卡尔曼滤波（Kalman Filter）递归给出隐状态的精确条件均值与误差协方差矩阵：
 
-**(1)** 预测步：$\hat{\mathbf{x}}_{t \mid t-1} = \mathbf{F}_t \hat{\mathbf{x}}_{t-1 \mid t-1} + \mathbf{B}_t \mathbf{u}_t$，$\mathbf{P}_{t \mid t-1} = \mathbf{F}_t \mathbf{P}_{t-1 \mid t-1} \mathbf{F}_t^{\mathsf{T}} + \mathbf{Q}_t$；
+1. 预测步：$\hat{\mathbf{x}}_{t \mid t-1} = \mathbf{F}_t \hat{\mathbf{x}}_{t-1 \mid t-1} + \mathbf{B}_t \mathbf{u}_t$，$\mathbf{P}_{t \mid t-1} = \mathbf{F}_t \mathbf{P}_{t-1 \mid t-1} \mathbf{F}_t^{\mathsf{T}} + \mathbf{Q}_t$；
 
-**(2)** 创新与卡尔曼增益：$\mathbf{e}_t = \mathbf{y}_t - \mathbf{H}_t \hat{\mathbf{x}}_{t \mid t-1}$，$\mathbf{S}_t = \mathbf{H}_t \mathbf{P}_{t \mid t-1} \mathbf{H}_t^{\mathsf{T}} + \mathbf{R}_t$，$\mathbf{K}_t = \mathbf{P}_{t \mid t-1} \mathbf{H}_t^{\mathsf{T}} \mathbf{S}_t^{-1}$；
+2. 创新与卡尔曼增益：$\mathbf{e}_t = \mathbf{y}_t - \mathbf{H}_t \hat{\mathbf{x}}_{t \mid t-1}$，$\mathbf{S}_t = \mathbf{H}_t \mathbf{P}_{t \mid t-1} \mathbf{H}_t^{\mathsf{T}} + \mathbf{R}_t$，$\mathbf{K}_t = \mathbf{P}_{t \mid t-1} \mathbf{H}_t^{\mathsf{T}} \mathbf{S}_t^{-1}$；
 
-**(3)** 更新步：$\hat{\mathbf{x}}_{t \mid t} = \hat{\mathbf{x}}_{t \mid t-1} + \mathbf{K}_t \mathbf{e}_t$，为确保数值正定常采用 Joseph 形式
+3. 更新步：$\hat{\mathbf{x}}_{t \mid t} = \hat{\mathbf{x}}_{t \mid t-1} + \mathbf{K}_t \mathbf{e}_t$，为确保数值正定常采用 Joseph 形式
 
 $$
 \mathbf{P}_{t \mid t} = \left(\mathbf{I} - \mathbf{K}_t \mathbf{H}_t\right)\mathbf{P}_{t \mid t-1}\left(\mathbf{I} - \mathbf{K}_t \mathbf{H}_t\right)^{\mathsf{T}} + \mathbf{K}_t \mathbf{R}_t \mathbf{K}_t^{\mathsf{T}}.
@@ -38,7 +38,7 @@ $$ {#eq-ts-joseph}
 
 ## 隐马尔可夫模型与马尔可夫状态转换 {#sec-ts-hmm}
 
-当隐状态取有限离散集合（如牛市、熊市与震荡市）并构成离散时间马尔可夫链（@ref(math-probability::def-sp-markov)）时，隐马尔可夫模型（HMM）由状态转移矩阵 $\mathbf{A} = \left(a_{ij}\right)$（$a_{ij} = \mathbb{P}\left(S_t = j \mid S_{t-1} = i\right)$）与发射分布 $b_j\left(y\right) = p\left(Y_t = y \mid S_t = j\right)$（如高斯发射 $r_t \mid S_t = j \sim \mathcal{N}\left(\mu_j, \sigma_j^2\right)$）刻画。HMM 的三大经典推断问题对应三类核心算法：前向变量 $f_t\left(j\right) = p\left(y_{1:t}, S_t = j\right) = b_j\left(y_t\right)\sum_i f_{t-1}\left(i\right) a_{ij}$ 用于精确计算观测似然；Viterbi 动态规划用于解码最可能隐状态路径；Baum–Welch（EM）算法用于极大似然估计（@ref(def-stat-mle)）参数。若允许各隐藏状态下自回归动态本身发生切换，即得马尔可夫状态转换模型（Markov Regime Switching）：
+当隐状态取有限离散集合（如牛市、熊市与震荡市）并构成离散时间马尔可夫链（@ref(math-probability::def-sp-markov)）时，隐马尔可夫模型（HMM）由状态转移矩阵 $\mathbf{A} = \left(a_{ij}\right)$（$a_{ij} = \mathbb{P}\left(S_t = j \mid S_{t-1} = i\right)$）与发射分布 $b_j\left(y\right) = p\left(Y_t = y \mid S_t = j\right)$（如高斯发射 $r_t \mid S_t = j \sim \mathcal{N}\left(\mu_j, \sigma_j^2\right)$）刻画。HMM 的三大经典推断问题对应三类核心算法：前向变量 $\displaystyle f_t\left(j\right) = p\left(y_{1:t}, S_t = j\right) = b_j\left(y_t\right)\sum_i f_{t-1}\left(i\right) a_{ij}$ 用于精确计算观测似然；Viterbi 动态规划用于解码最可能隐状态路径；Baum–Welch（EM）算法用于极大似然估计（@ref(def-stat-mle)）参数。若允许各隐藏状态下自回归动态本身发生切换，即得马尔可夫状态转换模型（Markov Regime Switching）：
 
 $$
 r_t = \mu_{S_t} + \phi_{S_t} r_{t-1} + \sigma_{S_t} \varepsilon_t.
@@ -64,7 +64,7 @@ S\left(\omega\right) = \frac{1}{2\pi} \sum_{k = -\infty}^{+\infty} \gamma\left(k
 $$ {#eq-ts-psd}
 :::
 
-由 @ref(thm-ts-wiener-khinchin) 与 @ref(eq-ts-psd) 可知，白噪声（@ref(def-ts-wn-rw)）具有平坦功率谱 $S\left(\omega\right) = \sigma^2 / \left(2\pi\right)$；因果可逆 $\mathrm{ARMA}\left(p, q\right)$ 过程（@ref(def-ts-arma)）的理论功率谱为 $S_X\left(\omega\right) = \frac{\sigma_\varepsilon^2}{2\pi} \frac{\left\lvert \Theta\left(\mathrm{e}^{-\mathrm{i}\omega}\right) \right\rvert^2}{\left\lvert \Phi\left(\mathrm{e}^{-\mathrm{i}\omega}\right) \right\rvert^2}$。经验估计可采用周期图 $I\left(\omega\right) = \frac{1}{2\pi N}\left\lvert \sum_{t=0}^{N-1} X_t \mathrm{e}^{-\mathrm{i}\omega t} \right\rvert^2$ 及降低方差的 Welch 或多窗（Multitaper）谱估计。
+由 @ref(thm-ts-wiener-khinchin) 与 @ref(eq-ts-psd) 可知，白噪声（@ref(def-ts-wn-rw)）具有平坦功率谱 $S\left(\omega\right) = \sigma^2 / \left(2\pi\right)$；因果可逆 $\mathrm{ARMA}\left(p, q\right)$ 过程（@ref(def-ts-arma)）的理论功率谱为 $S_X\left(\omega\right) = \frac{\sigma_\varepsilon^2}{2\pi} \frac{\left\lvert \Theta\left(\mathrm{e}^{-\mathrm{i}\omega}\right) \right\rvert^2}{\left\lvert \Phi\left(\mathrm{e}^{-\mathrm{i}\omega}\right) \right\rvert^2}$。经验估计可采用周期图 $\displaystyle I\left(\omega\right) = \frac{1}{2\pi N}\left\lvert \sum_{t=0}^{N-1} X_t \mathrm{e}^{-\mathrm{i}\omega t} \right\rvert^2$ 及降低方差的 Welch 或多窗（Multitaper）谱估计。
 
 由于全局傅里叶变换丧失时间定位能力，短时傅里叶变换（STFT）引入固定窗函数 $w\left(t - \tau\right)$，但仍受限于固定的时频分辨率权衡（参见 @ref(math-analysis::sec-ca-discrete-and-timefreq)）。连续小波变换（CWT）利用母小波 $\psi$ 的尺度 $a$ 伸缩与平移 $b$ 实现自适应多分辨率分析：
 

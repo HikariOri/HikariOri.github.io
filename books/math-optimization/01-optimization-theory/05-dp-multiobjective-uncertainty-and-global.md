@@ -117,7 +117,7 @@ $$ {#eq-opt-multi-obj}
 
 ![双目标最小化问题的帕累托前沿、非支配解与被支配可行解示意](../assets/figures/fig-opt-pareto-front.svg) {#fig-opt-pareto-front caption="双目标最小化问题的帕累托前沿、非支配解与被支配可行解示意"}
 
-求解多目标优化最直接的标量化技术是加权求和法（Weighted Sum Method）：给定非负权重 $w_i \geq 0$（$\sum_{i=1}^m w_i = 1$），转化为单目标问题 $\min_{\mathbf{x} \in \mathcal{F}} \sum_{i=1}^m w_i f_i\left(\mathbf{x}\right)$。当所有权重严格为正时，标量问题的最优解必然是帕累托最优解。但加权求和法有一项根本局限：当帕累托前沿存在非凸凹陷区域时，无论如何调节非负权重，支撑超平面都无法触及凹陷内部的非支撑帕累托最优解。为此，人们发展出 $\epsilon$-约束法、目标规划以及多目标进化算法等替代方案，详见@ref(tab-opt-mo-methods)。
+求解多目标优化最直接的标量化技术是加权求和法（Weighted Sum Method）：给定非负权重 $w_i \geq 0$（$\displaystyle \sum_{i=1}^m w_i = 1$），转化为单目标问题 $\displaystyle \min_{\mathbf{x} \in \mathcal{F}} \sum_{i=1}^m w_i f_i\left(\mathbf{x}\right)$。当所有权重严格为正时，标量问题的最优解必然是帕累托最优解。但加权求和法有一项根本局限：当帕累托前沿存在非凸凹陷区域时，无论如何调节非负权重，支撑超平面都无法触及凹陷内部的非支撑帕累托最优解。为此，人们发展出 $\epsilon$-约束法、目标规划以及多目标进化算法等替代方案，详见@ref(tab-opt-mo-methods)。
 
 ::: table {#tab-opt-mo-methods caption="常见多目标优化标量化与进化算法"}
 | **方法名称** | **核心思想与优势** |
@@ -135,21 +135,21 @@ $$ {#eq-opt-multi-obj}
 
 在真实应用中，市场收益率、商品需求、传感器噪声与结构载荷等参数往往无法精确预知。依据对不确定参数 $\boldsymbol{\xi}$ 先验信息的刻画方式与决策者的风险偏好，不确定性优化演化出五大核心范式[@boyd-vandenberghe-convex]：
 
-**(1)** 鲁棒优化（Robust Optimization, RO）：不依赖精确概率分布，仅假设不确定参数落于已知不确定性集合 $\mathcal{U}$ 内，寻求最坏情况下的最优决策：
+1. 鲁棒优化（Robust Optimization, RO）：不依赖精确概率分布，仅假设不确定参数落于已知不确定性集合 $\mathcal{U}$ 内，寻求最坏情况下的最优决策：
 
 $$
 \min_{\mathbf{x} \in \mathcal{X}} \max_{\boldsymbol{\xi} \in \mathcal{U}} f\left(\mathbf{x}, \boldsymbol{\xi}\right).
 $$ {#eq-opt-robust}
 
-**(2)** 随机优化（Stochastic Optimization）：假设 $\boldsymbol{\xi}$ 服从已知概率分布，最小化目标函数的数学期望：
+2. 随机优化（Stochastic Optimization）：假设 $\boldsymbol{\xi}$ 服从已知概率分布，最小化目标函数的数学期望：
 
 $$
 \min_{\mathbf{x} \in \mathcal{X}} \; \mathbb{E}_{\boldsymbol{\xi}}\left[f\left(\mathbf{x}, \boldsymbol{\xi}\right)\right].
 $$ {#eq-opt-stochastic}
 
-  当期望积分难以解析求得时，常通过蒙特卡洛独立采样 $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_N$ 构造样本平均近似（Sample Average Approximation, SAA）：$\mathbb{E}_{\boldsymbol{\xi}}\left[f\left(\mathbf{x}, \boldsymbol{\xi}\right)\right] \approx \frac{1}{N}\sum_{i=1}^N f\left(\mathbf{x}, \boldsymbol{\xi}_i\right)$。需要区分的是，随机优化是一类问题模型，而 SGD 仅是求解特定随机或有限和优化问题的一类数值算法。
+  当期望积分难以解析求得时，常通过蒙特卡洛独立采样 $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_N$ 构造样本平均近似（Sample Average Approximation, SAA）：$\displaystyle \mathbb{E}_{\boldsymbol{\xi}}\left[f\left(\mathbf{x}, \boldsymbol{\xi}\right)\right] \approx \frac{1}{N}\sum_{i=1}^N f\left(\mathbf{x}, \boldsymbol{\xi}_i\right)$。需要区分的是，随机优化是一类问题模型，而 SGD 仅是求解特定随机或有限和优化问题的一类数值算法。
 
-**(3)** 机会约束优化（Chance-constrained Optimization）：允许随机约束以不超过 $\epsilon \in \left(0, 1\right)$ 的小概率被违反，即要求
+3. 机会约束优化（Chance-constrained Optimization）：允许随机约束以不超过 $\epsilon \in \left(0, 1\right)$ 的小概率被违反，即要求
 
 $$
 \mathbb{P}\left(g\left(\mathbf{x}, \boldsymbol{\xi}\right) \leq 0\right) \geq 1 - \epsilon,
@@ -157,7 +157,7 @@ $$ {numbered=false}
 
   例如要求投资组合损失不超过阈值 $L_{\max}$ 的概率至少达到 $99\%$。
 
-**(4)** 分布鲁棒优化（Distributionally Robust Optimization, DRO）：当真实概率分布本身亦存在估计误差时，假设真实分布 $P$ 属于某个分布模糊集（Ambiguity Set）$\mathcal{P}$（如矩约束集或 Wasserstein 球），最小化最坏分布下的期望目标：
+4. 分布鲁棒优化（Distributionally Robust Optimization, DRO）：当真实概率分布本身亦存在估计误差时，假设真实分布 $P$ 属于某个分布模糊集（Ambiguity Set）$\mathcal{P}$（如矩约束集或 Wasserstein 球），最小化最坏分布下的期望目标：
 
 $$
 \min_{\mathbf{x} \in \mathcal{X}} \sup_{P \in \mathcal{P}} \mathbb{E}_{\boldsymbol{\xi} \sim P}\left[f\left(\mathbf{x}, \boldsymbol{\xi}\right)\right].
@@ -165,7 +165,7 @@ $$ {#eq-opt-dro}
 
   DRO 在随机优化（单分布）与经典鲁棒优化（点支撑集）之间搭建了连续桥梁。
 
-**(5)** 风险敏感优化（Risk-sensitive Optimization）：除期望收益或期望损失外，显式度量收益波动与极端尾部风险，例如均值–方差目标 $\min_{\mathbf{x}} \bigl[\mathbb{E}\left[L\left(\mathbf{x}, \boldsymbol{\xi}\right)\right] + \lambda \operatorname{Var}\left(L\left(\mathbf{x}, \boldsymbol{\xi}\right)\right)\bigr]$，以及基于在险价值（$\VaR$）与条件在险价值（$\CVaR$）的尾部控制。对损失随机变量 $L$，置信水平 $\alpha \in \left(0, 1\right)$ 下的 $\CVaR$ 具有著名的 Rockafellar–Uryasev 凸优化变分表示：
+5. 风险敏感优化（Risk-sensitive Optimization）：除期望收益或期望损失外，显式度量收益波动与极端尾部风险，例如均值–方差目标 $\min_{\mathbf{x}} \bigl[\mathbb{E}\left[L\left(\mathbf{x}, \boldsymbol{\xi}\right)\right] + \lambda \operatorname{Var}\left(L\left(\mathbf{x}, \boldsymbol{\xi}\right)\right)\bigr]$，以及基于在险价值（$\VaR$）与条件在险价值（$\CVaR$）的尾部控制。对损失随机变量 $L$，置信水平 $\alpha \in \left(0, 1\right)$ 下的 $\CVaR$ 具有著名的 Rockafellar–Uryasev 凸优化变分表示：
 
 $$
 \CVaR_\alpha\left(L\right) = \min_{t \in \RR} \left[t + \frac{1}{1 - \alpha}\mathbb{E}\left[\left(L - t\right)_+\right]\right],
@@ -194,7 +194,7 @@ $$ {#eq-opt-cvar}
 
 贝叶斯优化（Bayesian Optimization, BO）是解决低至中等维度、高评估代价黑盒问题的样本高效框架。它迭代协同运行两个核心组件：
 
-**(1)** 代理模型（Surrogate Model）：利用已有观测数据集 $\mathcal{D} = \left\{\left(\mathbf{x}_i, y_i\right) \mid i = 1, \dots, t\right\}$ 拟合未知目标函数的概率后验分布，最经典的选择是高斯过程（Gaussian Process, GP）：
+1. 代理模型（Surrogate Model）：利用已有观测数据集 $\mathcal{D} = \left\{\left(\mathbf{x}_i, y_i\right) \mid i = 1, \dots, t\right\}$ 拟合未知目标函数的概率后验分布，最经典的选择是高斯过程（Gaussian Process, GP）：
 
 $$
 f\left(\mathbf{x}\right) \sim \mathcal{GP}\left(m\left(\mathbf{x}\right), k\left(\mathbf{x}, \mathbf{x}'\right)\right),
@@ -206,7 +206,7 @@ $$
 f\left(\mathbf{x}\right) \mid \mathcal{D} \sim \mathcal{N}\left(\mu\left(\mathbf{x}\right), \sigma^2\left(\mathbf{x}\right)\right).
 $$ {numbered=false}
 
-**(2)** 采集函数（Acquisition Function）：基于代理模型的预测均值与不确定性量化下一采样点的信息价值，在利用（Exploitation，偏向当前预测最优区域）与探索（Exploration，偏向高不确定性未知区域）之间自动权衡。例如在最小化问题中，置信下界（Lower Confidence Bound, LCB）定义为
+2. 采集函数（Acquisition Function）：基于代理模型的预测均值与不确定性量化下一采样点的信息价值，在利用（Exploitation，偏向当前预测最优区域）与探索（Exploration，偏向高不确定性未知区域）之间自动权衡。例如在最小化问题中，置信下界（Lower Confidence Bound, LCB）定义为
 
 $$
 \operatorname{LCB}\left(\mathbf{x}\right) = \mu\left(\mathbf{x}\right) - \kappa \sigma\left(\mathbf{x}\right),

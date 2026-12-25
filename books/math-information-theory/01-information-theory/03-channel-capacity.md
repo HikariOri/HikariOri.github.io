@@ -27,7 +27,7 @@ C \coloneqq \max_{p\left(x\right)} I\left(X; Y\right) = \max_{p\left(x\right)} \
 $$ {#eq-it-capacity}
 :::
 
-由于当信道转移概率 $W\left(y \mid x\right)$ 固定时，$I\left(X; Y\right)$ 是输入分布 $p\left(x\right)$ 的凹函数（因为 $H\left(Y \mid X\right) = \sum_x p\left(x\right) H\left(Y \mid X = x\right)$ 关于 $p\left(x\right)$ 线性，而输出分布 $p\left(y\right) = \sum_x p\left(x\right) W\left(y \mid x\right)$ 的熵 $H\left(Y\right)$ 关于 $p\left(y\right)$ 凹），因此在概率单纯形上的极大化问题 @ref(eq-it-capacity)是一个凹规划问题，任何局部极大点都是全局极大点，且信道容量满足 $0 \leq C \leq \min\left\{\log_2\left\lvert \mathcal{X} \right\rvert, \log_2\left\lvert \mathcal{Y} \right\rvert\right\}$。常见通信信道模型的分类特征汇总于@ref(tab-it-channel-types)。
+由于当信道转移概率 $W\left(y \mid x\right)$ 固定时，$I\left(X; Y\right)$ 是输入分布 $p\left(x\right)$ 的凹函数（因为 $\displaystyle H\left(Y \mid X\right) = \sum_x p\left(x\right) H\left(Y \mid X = x\right)$ 关于 $p\left(x\right)$ 线性，而输出分布 $\displaystyle p\left(y\right) = \sum_x p\left(x\right) W\left(y \mid x\right)$ 的熵 $H\left(Y\right)$ 关于 $p\left(y\right)$ 凹），因此在概率单纯形上的极大化问题 @ref(eq-it-capacity)是一个凹规划问题，任何局部极大点都是全局极大点，且信道容量满足 $0 \leq C \leq \min\left\{\log_2\left\lvert \mathcal{X} \right\rvert, \log_2\left\lvert \mathcal{Y} \right\rvert\right\}$。常见通信信道模型的分类特征汇总于@ref(tab-it-channel-types)。
 
 ::: table {#tab-it-channel-types caption="常见通信信道模型及其核心特征"}
 | **信道名称** | **简称** | **核心概率特征** |
@@ -48,19 +48,19 @@ $$ {#eq-it-capacity}
 ![二元对称信道（BSC）与二元擦除信道（BEC）的状态转移图](../assets/figures/fig-it-bsc-bec.svg) {#fig-it-bsc-bec caption="二元对称信道（BSC）与二元擦除信道（BEC）的状态转移图"}
 
 ::: proposition {#prop-it-bsc-bec title="BSC 与 BEC 的信道容量"}
-**(1)** 设二元对称信道（BSC）的翻转概率为 $p \in \left[0, 1\right]$，转移矩阵为
+1. 设二元对称信道（BSC）的翻转概率为 $p \in \left[0, 1\right]$，转移矩阵为
 
 $$
 \mathbf{P}_{Y \mid X} = \begin{bmatrix} 1 - p & p \\ p & 1 - p \end{bmatrix},
 $$ {numbered=false}
 
-    则其信道容量在均匀输入 $p\left(0\right) = p\left(1\right) = 1/2$ 处达到，为
+则其信道容量在均匀输入 $p\left(0\right) = p\left(1\right) = 1/2$ 处达到，为
 
 $$
 C_{\mathrm{BSC}} = 1 - h_2\left(p\right)\quad\text{（bit/次信道使用）}.
 $$ {#eq-it-bsc-cap}
 
-**(2)** 设二元擦除信道（BEC）的输入为 $\mathcal{X} = \left\{0, 1\right\}$、输出为 $\mathcal{Y} = \left\{0, 1, ?\right\}$，擦除概率为 $\varepsilon \in \left[0, 1\right]$，则对任意输入分布有 $I\left(X; Y\right) = \left(1 - \varepsilon\right) H\left(X\right)$，其信道容量在均匀输入处达到，为
+2. 设二元擦除信道（BEC）的输入为 $\mathcal{X} = \left\{0, 1\right\}$、输出为 $\mathcal{Y} = \left\{0, 1, ?\right\}$，擦除概率为 $\varepsilon \in \left[0, 1\right]$，则对任意输入分布有 $I\left(X; Y\right) = \left(1 - \varepsilon\right) H\left(X\right)$，其信道容量在均匀输入处达到，为
 
 $$
 C_{\mathrm{BEC}} = 1 - \varepsilon\quad\text{（bit/次信道使用）}.
@@ -113,7 +113,7 @@ $$ {numbered=false}
 
 信息信道容量 $C = \max_{p\left(x\right)} I\left(X; Y\right)$ 的真正深刻之处在于：它不仅仅是一个纯概率极值，而是精确刻画了操作意义下可靠通信速率的相变阈值。
 
-给定离散无记忆信道 $W\left(y \mid x\right)$，一个 $\left(M, n\right)$ 信道码由消息集 $\mathcal{M} = \left\{1, 2, \dots, M\right\}$、编码映射 $f \colon \mathcal{M} \to \mathcal{X}^n$（生成码本 $\left\{x^n\left(1\right), \dots, x^n\left(M\right)\right\}$）与译码映射 $g \colon \mathcal{Y}^n \to \mathcal{M}$ 组成。其编码速率为 $R \coloneqq \frac{\log_2 M}{n}$（单位为 bit/次信道使用），平均错误概率为 $P_e^{\left(n\right)} \coloneqq \frac{1}{M}\sum_{m=1}^M \mathbb{P}\left(g\left(Y^n\right) \neq m \mid X^n = x^n\left(m\right)\right)$。若存在码长趋于无穷的一列 $\bigl(\lceil 2^{n R} \rceil, n\bigr)$ 码使得 $P_e^{\left(n\right)} \to 0$，则称速率 $R$ 可达。
+给定离散无记忆信道 $W\left(y \mid x\right)$，一个 $\left(M, n\right)$ 信道码由消息集 $\mathcal{M} = \left\{1, 2, \dots, M\right\}$、编码映射 $f \colon \mathcal{M} \to \mathcal{X}^n$（生成码本 $\left\{x^n\left(1\right), \dots, x^n\left(M\right)\right\}$）与译码映射 $g \colon \mathcal{Y}^n \to \mathcal{M}$ 组成。其编码速率为 $R \coloneqq \frac{\log_2 M}{n}$（单位为 bit/次信道使用），平均错误概率为 $\displaystyle P_e^{\left(n\right)} \coloneqq \frac{1}{M}\sum_{m=1}^M \mathbb{P}\left(g\left(Y^n\right) \neq m \mid X^n = x^n\left(m\right)\right)$。若存在码长趋于无穷的一列 $\bigl(\lceil 2^{n R} \rceil, n\bigr)$ 码使得 $P_e^{\left(n\right)} \to 0$，则称速率 $R$ 可达。
 
 ::: theorem {#thm-it-channel-coding title="香农信道编码定理（Shannon's Second Theorem）"}
 对于离散无记忆信道 $W\left(y \mid x\right)$，记 $C = \max_{p\left(x\right)} I\left(X; Y\right)$：
@@ -193,11 +193,11 @@ $$ {numbered=false}
 :::
 
 ::: proof
-固定输入分布 $p\left(x\right)$，记目标泛函为 $J\left(p, r\right) = \sum_{x, y} p\left(x\right) W\left(y \mid x\right) \ln\frac{r\left(x \mid y\right)}{p\left(x\right)}$。由于对任意反向条件分布 $r\left(x \mid y\right)$ 有
+固定输入分布 $p\left(x\right)$，记目标泛函为 $\displaystyle J\left(p, r\right) = \sum_{x, y} p\left(x\right) W\left(y \mid x\right) \ln\frac{r\left(x \mid y\right)}{p\left(x\right)}$。由于对任意反向条件分布 $r\left(x \mid y\right)$ 有
 
 $$
 I\left(p; W\right) - J\left(p, r\right) = \sum_y q\left(y\right) D_{\mathrm{KL}}\bigl(p\left(\cdot \mid y\right) \,\|\, r\left(\cdot \mid y\right)\bigr) \geq 0,
 $$ {numbered=false}
 
-  故固定 $p$ 时唯一最优的 $r$ 恰好为贝叶斯后验 $r^*\left(x \mid y\right) = \frac{p\left(x\right) W\left(y \mid x\right)}{q\left(y\right)}$。反之，固定 $r\left(x \mid y\right)$ 关于概率单纯形上的 $p\left(x\right)$ 构造拉格朗日函数并求偏导令零，立得最优输入分布正比于 $\exp\bigl(\sum_y W\left(y \mid x\right)\ln r\left(x \mid y\right)\bigr)$。将上一步求得的 $r_t\left(x \mid y\right) = p_t\left(x\right) W\left(y \mid x\right) / q_t\left(y\right)$ 代入即得到乘法指数更新@ref(eq-it-ba-p)。由于 $J\left(p, r\right)$ 关于 $\left(p, r\right)$ 联合凹，交替坐标上升保证目标单调递增至全局极大值 $C$；而右端上界 $\max_x d_t\left(x\right)$ 直接源于对任意输入 $p$ 与固定输出 $q_t$ 的恒等式 $I\left(p; W\right) = \sum_x p\left(x\right) D_{\mathrm{KL}}\bigl(W\left(\cdot \mid x\right) \,\|\, q_t\bigr) - D_{\mathrm{KL}}\left(q \,\|\, q_t\right) \leq \max_x d_t\left(x\right)$。
+  故固定 $p$ 时唯一最优的 $r$ 恰好为贝叶斯后验 $r^*\left(x \mid y\right) = \frac{p\left(x\right) W\left(y \mid x\right)}{q\left(y\right)}$。反之，固定 $r\left(x \mid y\right)$ 关于概率单纯形上的 $p\left(x\right)$ 构造拉格朗日函数并求偏导令零，立得最优输入分布正比于 $\displaystyle \exp\bigl(\sum_y W\left(y \mid x\right)\ln r\left(x \mid y\right)\bigr)$。将上一步求得的 $r_t\left(x \mid y\right) = p_t\left(x\right) W\left(y \mid x\right) / q_t\left(y\right)$ 代入即得到乘法指数更新@ref(eq-it-ba-p)。由于 $J\left(p, r\right)$ 关于 $\left(p, r\right)$ 联合凹，交替坐标上升保证目标单调递增至全局极大值 $C$；而右端上界 $\max_x d_t\left(x\right)$ 直接源于对任意输入 $p$ 与固定输出 $q_t$ 的恒等式 $\displaystyle I\left(p; W\right) = \sum_x p\left(x\right) D_{\mathrm{KL}}\bigl(W\left(\cdot \mid x\right) \,\|\, q_t\bigr) - D_{\mathrm{KL}}\left(q \,\|\, q_t\right) \leq \max_x d_t\left(x\right)$。
 :::

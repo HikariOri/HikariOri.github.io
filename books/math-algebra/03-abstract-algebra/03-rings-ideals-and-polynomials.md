@@ -14,11 +14,11 @@ title: "环、理想、商环与多项式环"
 ::: definition {#def-alg-ring title="环（Ring）"}
 设 $R$ 为非空集合，配备加法 $+$ 与乘法 $\cdot$ 两种二元运算。若三元组 $\left(R, +, \cdot\right)$ 满足下列三条公理，则称其为一个环（Ring）：
 
-**(1)** $\left(R, +\right)$ 构成阿贝尔群（其加法单位元记作 $0$，元素 $a$ 的加法逆元记作 $-a$）；
+1. $\left(R, +\right)$ 构成阿贝尔群（其加法单位元记作 $0$，元素 $a$ 的加法逆元记作 $-a$）；
 
-**(2)** 乘法满足封闭性与结合律，即对任意 $a, b, c \in R$，有 $\left(ab\right)c = a\left(bc\right)$；
+2. 乘法满足封闭性与结合律，即对任意 $a, b, c \in R$，有 $\left(ab\right)c = a\left(bc\right)$；
 
-**(3)** 加法与乘法满足左分配律与右分配律：对任意 $a, b, c \in R$，有
+3. 加法与乘法满足左分配律与右分配律：对任意 $a, b, c \in R$，有
 
 $$
 a\left(b + c\right) = ab + ac, \qquad \left(a + b\right)c = ac + bc.
@@ -153,7 +153,7 @@ $$
 f\left(x\right) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n, \qquad a_i \in R,\, n \in \NN
 $$ {#eq-alg-polynomial}
 
-  按常规多项式加法与卷积乘法（$c_k = \sum_{i+j=k} a_i b_j$）构成一个含幺交换环，称为 $R$ 上的一元多项式环（Polynomial Ring），记作 $R\left[x\right]$。
+  按常规多项式加法与卷积乘法（$\displaystyle c_k = \sum_{i+j=k} a_i b_j$）构成一个含幺交换环，称为 $R$ 上的一元多项式环（Polynomial Ring），记作 $R\left[x\right]$。
 :::
 
 需要留意，在抽象代数中 $x$ 首先是形式符号而非等待代入数值的实变量；两个多项式相等当且仅当对应各次幂的系数完全相同。@ref(tab-alg-poly-terms) 汇总了多项式理论的常用术语。

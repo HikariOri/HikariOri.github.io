@@ -7,7 +7,7 @@ title: "复变函数与积分变换综合习题与参考答案"
 
 ## 综合习题 {#sec-ca-exercises}
 
-本章收录 240 道复变函数与积分变换综合习题，按专题由浅入深分为二十组，全面覆盖复数与复平面、解析函数与调和函数、初等复变函数与多值分支、复积分与柯西理论、泰勒与洛朗级数、奇点与留数、实积分求值、辐角原理与共形映射、解析延拓与特殊函数、傅里叶级数与傅里叶变换、卷积相关与广义函数、拉普拉斯变换与线性系统、离散傅里叶变换与采样、$Z$ 变换与差分方程、广义积分变换、短时傅里叶与小波变换、跨学科综合应用以及数值计算实践。全部习题的参考答案与解题提示默认折叠附于对应习题下方，点击「解答」即可展开核对。除另有说明外，本章统一约定：简单闭合积分路径取逆时针方向；傅里叶变换采用角频率形式 $\mathcal{F}\left\{f\right\}\left(\omega\right) = \int_{\RR} f\left(t\right)\mathrm{e}^{-\mathrm{i}\omega t} \dif t$；拉普拉斯变换默认采用单边变换 $\mathcal{L}\left\{f\right\}\left(s\right) = \int_0^\infty f\left(t\right)\mathrm{e}^{-st} \dif t$；$Z$ 变换默认采用双边变换 $\mathcal{Z}\left\{x\left[n\right]\right\}\left(z\right) = \sum_{n=-\infty}^{\infty} x\left[n\right] z^{-n}$，并要求注明收敛域。
+本章收录 240 道复变函数与积分变换综合习题，按专题由浅入深分为二十组，全面覆盖复数与复平面、解析函数与调和函数、初等复变函数与多值分支、复积分与柯西理论、泰勒与洛朗级数、奇点与留数、实积分求值、辐角原理与共形映射、解析延拓与特殊函数、傅里叶级数与傅里叶变换、卷积相关与广义函数、拉普拉斯变换与线性系统、离散傅里叶变换与采样、$Z$ 变换与差分方程、广义积分变换、短时傅里叶与小波变换、跨学科综合应用以及数值计算实践。全部习题的参考答案与解题提示默认折叠附于对应习题下方，点击「解答」即可展开核对。除另有说明外，本章统一约定：简单闭合积分路径取逆时针方向；傅里叶变换采用角频率形式 $\displaystyle \mathcal{F}\left\{f\right\}\left(\omega\right) = \int_{\RR} f\left(t\right)\mathrm{e}^{-\mathrm{i}\omega t} \dif t$；拉普拉斯变换默认采用单边变换 $\displaystyle \mathcal{L}\left\{f\right\}\left(s\right) = \int_0^\infty f\left(t\right)\mathrm{e}^{-st} \dif t$；$Z$ 变换默认采用双边变换 $\displaystyle \mathcal{Z}\left\{x\left[n\right]\right\}\left(z\right) = \sum_{n=-\infty}^{\infty} x\left[n\right] z^{-n}$，并要求注明收敛域。
 
 ### 复数与复平面
 
@@ -67,11 +67,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-6 title="单位根性质"}
-设 $\omega = \mathrm{e}^{2\pi\mathrm{i} / n}$（$n \geq 2$）。证明 $1 + \omega + \omega^2 + \dots + \omega^{n-1} = 0$，并进一步讨论求和 $\sum_{k=0}^{n-1} \omega^{mk}$（$m \in \ZZ$）在什么条件下等于 $n$，在什么条件下等于 $0$。
+设 $\omega = \mathrm{e}^{2\pi\mathrm{i} / n}$（$n \geq 2$）。证明 $1 + \omega + \omega^2 + \dots + \omega^{n-1} = 0$，并进一步讨论求和 $\displaystyle \sum_{k=0}^{n-1} \omega^{mk}$（$m \in \ZZ$）在什么条件下等于 $n$，在什么条件下等于 $0$。
 :::
 
 ::: solution {fold="closed"}
-因 $\omega \neq 1$ 且 $\omega^n = 1$，由等比求和得 $\sum_{k=0}^{n-1} \omega^k = \frac{1 - \omega^n}{1 - \omega} = 0$。一般地，当 $n \mid m$ 时 $\omega^m = 1$，故 $\sum_{k=0}^{n-1} \omega^{mk} = n$；当 $n \nmid m$ 时 $\omega^m \neq 1$ 而 $\left(\omega^m\right)^n = 1$，故求和为 $0$。
+因 $\omega \neq 1$ 且 $\omega^n = 1$，由等比求和得 $\displaystyle \sum_{k=0}^{n-1} \omega^k = \frac{1 - \omega^n}{1 - \omega} = 0$。一般地，当 $n \mid m$ 时 $\omega^m = 1$，故 $\displaystyle \sum_{k=0}^{n-1} \omega^{mk} = n$；当 $n \nmid m$ 时 $\omega^m \neq 1$ 而 $\left(\omega^m\right)^n = 1$，故求和为 $0$。
 :::
 
 ::: exercise {#ex-ca-7 title="复数几何轨迹"}
@@ -370,7 +370,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-在 $D$ 上 $\mathrm{e}^{\operatorname{Log} z} = z$ 且 $\operatorname{Log} z$ 连续，由反函数复导数法则即得 $\frac{\mathrm{d} \operatorname{Log} z}{\mathrm{d} z} = 1 / \mathrm{e}^{\operatorname{Log} z} = 1 / z$。若整个 $\CC \setminus \left\{0\right\}$ 上存在单值解析对数 $L\left(z\right)$，则 $L$ 是 $1 / z$ 的全局原函数，从而 $\oint_{\left\lvert z \right\rvert = 1} \frac{\mathrm{d}z}{z} = 0$，与实际值 $2\pi\mathrm{i}$ 矛盾。
+在 $D$ 上 $\mathrm{e}^{\operatorname{Log} z} = z$ 且 $\operatorname{Log} z$ 连续，由反函数复导数法则即得 $\frac{\mathrm{d} \operatorname{Log} z}{\mathrm{d} z} = 1 / \mathrm{e}^{\operatorname{Log} z} = 1 / z$。若整个 $\CC \setminus \left\{0\right\}$ 上存在单值解析对数 $L\left(z\right)$，则 $L$ 是 $1 / z$ 的全局原函数，从而 $\displaystyle \oint_{\left\lvert z \right\rvert = 1} \frac{\mathrm{d}z}{z} = 0$，与实际值 $2\pi\mathrm{i}$ 矛盾。
 :::
 
 ::: exercise {#ex-ca-36 title="主值运算的恒等式陷阱"}
@@ -390,7 +390,7 @@ $$ {numbered=false}
 ### 复积分与柯西积分理论
 
 ::: exercise {#ex-ca-37 title="参数化计算复积分"}
-计算复积分 $\int_C z^2 \dif z$，其中 $C$ 为从 $0$ 到 $1 + \mathrm{i}$ 的直线段。
+计算复积分 $\displaystyle \int_C z^2 \dif z$，其中 $C$ 为从 $0$ 到 $1 + \mathrm{i}$ 的直线段。
 :::
 
 ::: solution {fold="closed"}
@@ -398,7 +398,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-38 title="非解析函数的路径依赖性"}
-分别沿下列三条路径计算 $\int_C \bar{z} \dif z$，并比较结果：
+分别沿下列三条路径计算 $\displaystyle \int_C \bar{z} \dif z$，并比较结果：
 
 - (a) 从 $0$ 到 $1 + \mathrm{i}$ 的直线段；
 - (b) 从 $0$ 经 $1$ 到 $1 + \mathrm{i}$ 的折线；
@@ -416,7 +416,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-39 title="圆周基本积分"}
-直接利用参数化计算 $\oint_{\left\lvert z \right\rvert = R} z^n \dif z$（$n \in \ZZ,\; R > 0$）。
+直接利用参数化计算 $\displaystyle \oint_{\left\lvert z \right\rvert = R} z^n \dif z$（$n \in \ZZ,\; R > 0$）。
 :::
 
 ::: solution {fold="closed"}
@@ -434,11 +434,11 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-在 $C_R$ 上有 $\left\lvert z^2 + 1 \right\rvert \geq \left\lvert z \right\rvert^2 - 1 = R^2 - 1$ 且弧长 $L = \pi R$，由 ML 不等式立得 $\left\lvert \int_{C_R} \frac{\mathrm{d}z}{z^2 + 1} \right\rvert \leq \frac{\pi R}{R^2 - 1}$，当 $R \to \infty$ 时极限为 $0$。
+在 $C_R$ 上有 $\left\lvert z^2 + 1 \right\rvert \geq \left\lvert z \right\rvert^2 - 1 = R^2 - 1$ 且弧长 $L = \pi R$，由 ML 不等式立得 $\displaystyle \left\lvert \int_{C_R} \frac{\mathrm{d}z}{z^2 + 1} \right\rvert \leq \frac{\pi R}{R^2 - 1}$，当 $R \to \infty$ 时极限为 $0$。
 :::
 
 ::: exercise {#ex-ca-41 title="柯西积分定理基础"}
-计算 $\oint_{\left\lvert z \right\rvert = 2} \left(z^4 + \mathrm{e}^z + \sin z\right) \dif z$，并说明积分结果是否依赖圆周半径。
+计算 $\displaystyle \oint_{\left\lvert z \right\rvert = 2} \left(z^4 + \mathrm{e}^z + \sin z\right) \dif z$，并说明积分结果是否依赖圆周半径。
 :::
 
 ::: solution {fold="closed"}
@@ -446,7 +446,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-42 title="柯西积分公式基础"}
-计算围道积分 $\oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z - 1} \dif z$ 与 $\oint_{\left\lvert z \right\rvert = 1} \frac{\cos z}{z - 2} \dif z$。
+计算围道积分 $\displaystyle \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z - 1} \dif z$ 与 $\displaystyle \oint_{\left\lvert z \right\rvert = 1} \frac{\cos z}{z - 2} \dif z$。
 :::
 
 ::: solution {fold="closed"}
@@ -454,7 +454,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-43 title="高阶柯西积分公式"}
-计算围道积分 $\oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{\left(z - 1\right)^3} \dif z$ 与 $\oint_{\left\lvert z \right\rvert = 1} \frac{\sin z}{z^4} \dif z$。
+计算围道积分 $\displaystyle \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{\left(z - 1\right)^3} \dif z$ 与 $\displaystyle \oint_{\left\lvert z \right\rvert = 1} \frac{\sin z}{z^4} \dif z$。
 :::
 
 ::: solution {fold="closed"}
@@ -462,7 +462,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-44 title="多奇点围道积分"}
-分别使用部分分式分解与多连通区域柯西积分公式计算 $I = \oint_{\left\lvert z \right\rvert = 2} \frac{z + 1}{z\left(z - 1\right)} \dif z$。
+分别使用部分分式分解与多连通区域柯西积分公式计算 $\displaystyle I = \oint_{\left\lvert z \right\rvert = 2} \frac{z + 1}{z\left(z - 1\right)} \dif z$。
 :::
 
 ::: solution {fold="closed"}
@@ -470,7 +470,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-45 title="积分路径变形与奇点障碍"}
-设 $f\left(z\right) = \frac{1}{z - 1}$，分别计算 $\oint_{\left\lvert z \right\rvert = 1/2} f\left(z\right) \dif z$ 与 $\oint_{\left\lvert z \right\rvert = 2} f\left(z\right) \dif z$，并解释为何不能在不避开奇点的前提下任意变形积分路径。
+设 $f\left(z\right) = \frac{1}{z - 1}$，分别计算 $\displaystyle \oint_{\left\lvert z \right\rvert = 1/2} f\left(z\right) \dif z$ 与 $\displaystyle \oint_{\left\lvert z \right\rvert = 2} f\left(z\right) \dif z$，并解释为何不能在不避开奇点的前提下任意变形积分路径。
 :::
 
 ::: solution {fold="closed"}
@@ -506,7 +506,7 @@ $f\left(z\right) = z^2 + 2$ 在闭单位圆盘上无零点，由最大模与最�
 :::
 
 ::: solution {fold="closed"}
-因 $f_n$ 在紧子集上一致收敛于 $f$，故 $f$ 在 $D$ 上连续；对 $D$ 内任一实心三角形 $\Delta \subseteq D$，由一致收敛交换积分与极限得 $\oint_{\partial\Delta} f\left(z\right)\dif z = \lim_{n \to \infty}\oint_{\partial\Delta} f_n\left(z\right)\dif z = 0$，再由莫雷拉定理即证 $f$ 在 $D$ 内解析。
+因 $f_n$ 在紧子集上一致收敛于 $f$，故 $f$ 在 $D$ 上连续；对 $D$ 内任一实心三角形 $\Delta \subseteq D$，由一致收敛交换积分与极限得 $\displaystyle \oint_{\partial\Delta} f\left(z\right)\dif z = \lim_{n \to \infty}\oint_{\partial\Delta} f_n\left(z\right)\dif z = 0$，再由莫雷拉定理即证 $f$ 在 $D$ 内解析。
 :::
 
 ::: exercise {#ex-ca-50 title="代数学基本定理"}
@@ -532,11 +532,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-52 title="幂级数收敛域与边界分析"}
-求幂级数 $\sum_{n=1}^{\infty} \frac{\left(z - 2\right)^n}{n \cdot 3^n}$ 的收敛半径，并判别收敛圆周上的收敛性。
+求幂级数 $\displaystyle \sum_{n=1}^{\infty} \frac{\left(z - 2\right)^n}{n \cdot 3^n}$ 的收敛半径，并判别收敛圆周上的收敛性。
 :::
 
 ::: solution {fold="closed"}
-收敛半径 $R = 3$。在收敛圆周 $\left\lvert z - 2 \right\rvert = 3$ 上，令 $z - 2 = 3\mathrm{e}^{\mathrm{i}\theta}$ 得 $\sum_{n=1}^{\infty} \frac{\mathrm{e}^{\mathrm{i}n\theta}}{n}$：在 $z = 5$（$\theta = 0$）处为调和级数发散；在圆周其余各点处由狄利克雷判别法条件收敛。
+收敛半径 $R = 3$。在收敛圆周 $\left\lvert z - 2 \right\rvert = 3$ 上，令 $z - 2 = 3\mathrm{e}^{\mathrm{i}\theta}$ 得 $\displaystyle \sum_{n=1}^{\infty} \frac{\mathrm{e}^{\mathrm{i}n\theta}}{n}$：在 $z = 5$（$\theta = 0$）处为调和级数发散；在圆周其余各点处由狄利克雷判别法条件收敛。
 :::
 
 ::: exercise {#ex-ca-53 title="麦克劳林展开"}
@@ -544,7 +544,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-依次为 $\sum_{n=0}^{\infty} \frac{\left(2z\right)^n}{n!}$（$R = \infty$）；$\sum_{n=0}^{\infty} \frac{\left(-1\right)^n z^{4n}}{\left(2n\right)!}$（$R = \infty$）；$\sum_{n=0}^{\infty} \left(-1\right)^n z^n$（$R = 1$）；$\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1} z^n}{n}$（$R = 1$）。
+依次为 $\displaystyle \sum_{n=0}^{\infty} \frac{\left(2z\right)^n}{n!}$（$R = \infty$）；$\displaystyle \sum_{n=0}^{\infty} \frac{\left(-1\right)^n z^{4n}}{\left(2n\right)!}$（$R = \infty$）；$\displaystyle \sum_{n=0}^{\infty} \left(-1\right)^n z^n$（$R = 1$）；$\displaystyle \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1} z^n}{n}$（$R = 1$）。
 :::
 
 ::: exercise {#ex-ca-54 title="非零中心泰勒展开"}
@@ -552,7 +552,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\frac{1}{z} = \frac{1}{2 + \left(z - 2\right)} = \sum_{n=0}^{\infty} \frac{\left(-1\right)^n}{2^{n+1}}\left(z - 2\right)^n$，收敛半径 $R = 2$。
+$\displaystyle \frac{1}{z} = \frac{1}{2 + \left(z - 2\right)} = \sum_{n=0}^{\infty} \frac{\left(-1\right)^n}{2^{n+1}}\left(z - 2\right)^n$，收敛半径 $R = 2$。
 :::
 
 ::: exercise {#ex-ca-55 title="奇点距离与收敛半径"}
@@ -564,11 +564,11 @@ $\frac{1}{z} = \frac{1}{2 + \left(z - 2\right)} = \sum_{n=0}^{\infty} \frac{\lef
 :::
 
 ::: exercise {#ex-ca-56 title="幂级数逐项微分"}
-从几何级数 $\frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n$（$\left\lvert z \right\rvert < 1$）出发，通过逐项微分推导 $\sum_{n=1}^{\infty} n z^{n-1}$ 与 $\sum_{n=1}^{\infty} n^2 z^n$ 的闭式表达。
+从几何级数 $\displaystyle \frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n$（$\left\lvert z \right\rvert < 1$）出发，通过逐项微分推导 $\displaystyle \sum_{n=1}^{\infty} n z^{n-1}$ 与 $\displaystyle \sum_{n=1}^{\infty} n^2 z^n$ 的闭式表达。
 :::
 
 ::: solution {fold="closed"}
-对 $\frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n$ 逐项求导得 $\sum_{n=1}^{\infty} n z^{n-1} = \frac{1}{\left(1 - z\right)^2}$；两边同乘 $z$ 后再求导并乘 $z$ 得 $\sum_{n=1}^{\infty} n^2 z^n = \frac{z\left(1 + z\right)}{\left(1 - z\right)^3}$（$\left\lvert z \right\rvert < 1$）。
+对 $\displaystyle \frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n$ 逐项求导得 $\displaystyle \sum_{n=1}^{\infty} n z^{n-1} = \frac{1}{\left(1 - z\right)^2}$；两边同乘 $z$ 后再求导并乘 $z$ 得 $\displaystyle \sum_{n=1}^{\infty} n^2 z^n = \frac{z\left(1 + z\right)}{\left(1 - z\right)^3}$（$\left\lvert z \right\rvert < 1$）。
 :::
 
 ::: exercise {#ex-ca-57 title="幂级数逐项积分"}
@@ -576,7 +576,7 @@ $\frac{1}{z} = \frac{1}{2 + \left(z - 2\right)} = \sum_{n=0}^{\infty} \frac{\lef
 :::
 
 ::: solution {fold="closed"}
-对 $\frac{1}{1 + \zeta} = \sum_{n=0}^{\infty} \left(-1\right)^n \zeta^n$ 与 $\frac{1}{1 + \zeta^2} = \sum_{n=0}^{\infty} \left(-1\right)^n \zeta^{2n}$ 从 $0$ 到 $z$（$\left\lvert z \right\rvert < 1$）逐项积分，分别得 $\operatorname{Log}\left(1 + z\right) = \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1} z^n}{n}$ 与 $\arctan z = \sum_{n=0}^{\infty} \frac{\left(-1\right)^n z^{2n+1}}{2n + 1}$。
+对 $\displaystyle \frac{1}{1 + \zeta} = \sum_{n=0}^{\infty} \left(-1\right)^n \zeta^n$ 与 $\displaystyle \frac{1}{1 + \zeta^2} = \sum_{n=0}^{\infty} \left(-1\right)^n \zeta^{2n}$ 从 $0$ 到 $z$（$\left\lvert z \right\rvert < 1$）逐项积分，分别得 $\displaystyle \operatorname{Log}\left(1 + z\right) = \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1} z^n}{n}$ 与 $\displaystyle \arctan z = \sum_{n=0}^{\infty} \frac{\left(-1\right)^n z^{2n+1}}{2n + 1}$。
 :::
 
 ::: exercise {#ex-ca-58 title="基础洛朗展开"}
@@ -584,7 +584,7 @@ $\frac{1}{z} = \frac{1}{2 + \left(z - 2\right)} = \sum_{n=0}^{\infty} \frac{\lef
 :::
 
 ::: solution {fold="closed"}
-当 $0 < \left\lvert z \right\rvert < 1$ 时 $f\left(z\right) = -\frac{1}{z} - \sum_{n=0}^{\infty} z^n$；当 $\left\lvert z \right\rvert > 1$ 时 $f\left(z\right) = \sum_{n=0}^{\infty} z^{-n-2}$。
+当 $0 < \left\lvert z \right\rvert < 1$ 时 $\displaystyle f\left(z\right) = -\frac{1}{z} - \sum_{n=0}^{\infty} z^n$；当 $\left\lvert z \right\rvert > 1$ 时 $\displaystyle f\left(z\right) = \sum_{n=0}^{\infty} z^{-n-2}$。
 :::
 
 ::: exercise {#ex-ca-59 title="多圆环洛朗展开"}
@@ -594,9 +594,9 @@ $\frac{1}{z} = \frac{1}{2 + \left(z - 2\right)} = \sum_{n=0}^{\infty} \frac{\lef
 ::: solution {fold="closed"}
 先分解 $f\left(z\right) = -\frac{1}{z - 1} + \frac{1}{z - 2}$：
 
-- 在 $\left\lvert z \right\rvert < 1$ 内：$f\left(z\right) = \sum_{n=0}^{\infty} \left(1 - \frac{1}{2^{n+1}}\right) z^n$；
-- 在 $1 < \left\lvert z \right\rvert < 2$ 内：$f\left(z\right) = -\sum_{n=0}^{\infty} z^{-n-1} - \sum_{n=0}^{\infty} \frac{z^n}{2^{n+1}}$；
-- 在 $\left\lvert z \right\rvert > 2$ 内：$f\left(z\right) = \sum_{n=0}^{\infty} \left(2^n - 1\right) z^{-n-1}$。
+- 在 $\left\lvert z \right\rvert < 1$ 内：$\displaystyle f\left(z\right) = \sum_{n=0}^{\infty} \left(1 - \frac{1}{2^{n+1}}\right) z^n$；
+- 在 $1 < \left\lvert z \right\rvert < 2$ 内：$\displaystyle f\left(z\right) = -\sum_{n=0}^{\infty} z^{-n-1} - \sum_{n=0}^{\infty} \frac{z^n}{2^{n+1}}$；
+- 在 $\left\lvert z \right\rvert > 2$ 内：$\displaystyle f\left(z\right) = \sum_{n=0}^{\infty} \left(2^n - 1\right) z^{-n-1}$。
 :::
 
 ::: exercise {#ex-ca-60 title="指数型洛朗展开"}
@@ -604,7 +604,7 @@ $\frac{1}{z} = \frac{1}{2 + \left(z - 2\right)} = \sum_{n=0}^{\infty} \frac{\lef
 :::
 
 ::: solution {fold="closed"}
-$\mathrm{e}^{1 / z} = \sum_{n=0}^{\infty} \frac{z^{-n}}{n!}$，收敛区域为去心全平面 $0 < \left\lvert z \right\rvert < \infty$。
+$\displaystyle \mathrm{e}^{1 / z} = \sum_{n=0}^{\infty} \frac{z^{-n}}{n!}$，收敛区域为去心全平面 $0 < \left\lvert z \right\rvert < \infty$。
 :::
 
 ::: exercise {#ex-ca-61 title="三角函数洛朗展开"}
@@ -624,7 +624,7 @@ $\frac{\sin z}{z^4} = z^{-3} - \frac{1}{6} z^{-1} + \frac{1}{120} z - \dots$；$
 :::
 
 ::: exercise {#ex-ca-63 title="复积分提取级数系数"}
-利用复积分公式计算 $\frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert z \right\rvert = 1} \frac{\mathrm{e}^{2z}}{z^6} \dif z$，并说明结果与泰勒系数的关系。
+利用复积分公式计算 $\displaystyle \frac{1}{2\pi\mathrm{i}} \oint_{\left\lvert z \right\rvert = 1} \frac{\mathrm{e}^{2z}}{z^6} \dif z$，并说明结果与泰勒系数的关系。
 :::
 
 ::: solution {fold="closed"}
@@ -632,11 +632,11 @@ $\frac{\sin z}{z^4} = z^{-3} - \frac{1}{6} z^{-1} + \frac{1}{120} z - \dots$；$
 :::
 
 ::: exercise {#ex-ca-64 title="幂级数内闭一致收敛与逐项运算"}
-证明幂级数 $\sum_{n=0}^{\infty} a_n z^n$ 在任意闭圆盘 $\left\lvert z \right\rvert \leq r < R$（$R$ 为收敛半径）上一致收敛，并说明如何由此确立逐项积分与逐项求导的合法性。
+证明幂级数 $\displaystyle \sum_{n=0}^{\infty} a_n z^n$ 在任意闭圆盘 $\left\lvert z \right\rvert \leq r < R$（$R$ 为收敛半径）上一致收敛，并说明如何由此确立逐项积分与逐项求导的合法性。
 :::
 
 ::: solution {fold="closed"}
-任取 $r < \rho < R$，因 $\sum a_n \rho^n$ 收敛故 $\left\lvert a_n \right\rvert\rho^n \leq M$，从而在 $\left\lvert z \right\rvert \leq r$ 上有 $\left\lvert a_n z^n \right\rvert \leq M\left(r / \rho\right)^n$，由魏尔斯特拉斯 $M$-判别法得一致收敛。一致收敛保证可交换积分与求和，结合莫雷拉定理及高阶柯西积分公式即可严格确立逐项求导的合法性。
+任取 $r < \rho < R$，因 $\displaystyle \sum a_n \rho^n$ 收敛故 $\left\lvert a_n \right\rvert\rho^n \leq M$，从而在 $\left\lvert z \right\rvert \leq r$ 上有 $\left\lvert a_n z^n \right\rvert \leq M\left(r / \rho\right)^n$，由魏尔斯特拉斯 $M$-判别法得一致收敛。一致收敛保证可交换积分与求和，结合莫雷拉定理及高阶柯西积分公式即可严格确立逐项求导的合法性。
 :::
 
 ### 零点、奇点与留数
@@ -766,7 +766,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-当 $\deg Q \geq \deg P + 2$ 时，在大圆周 $\left\lvert z \right\rvert = R$ 上 $\left\lvert f\left(z\right) \right\rvert = O\left(R^{-2}\right)$，由 ML 不等式得 $\oint_{\left\lvert z \right\rvert = R} f\left(z\right)\dif z = O\left(R^{-1}\right) \to 0$，即 $\Res\left(f, \infty\right) = 0$，故全部有限奇点留数之和为零。
+当 $\deg Q \geq \deg P + 2$ 时，在大圆周 $\left\lvert z \right\rvert = R$ 上 $\left\lvert f\left(z\right) \right\rvert = O\left(R^{-2}\right)$，由 ML 不等式得 $\displaystyle \oint_{\left\lvert z \right\rvert = R} f\left(z\right)\dif z = O\left(R^{-1}\right) \to 0$，即 $\Res\left(f, \infty\right) = 0$，故全部有限奇点留数之和为零。
 :::
 
 ::: exercise {#ex-ca-78 title="本性奇点的值分布行为"}
@@ -780,7 +780,7 @@ $$ {numbered=false}
 ### 留数定理与实积分
 
 ::: exercise {#ex-ca-79 title="留数定理基础"}
-计算围道积分 $\oint_{\left\lvert z \right\rvert = 3} \frac{\mathrm{d}z}{\left(z - 1\right)\left(z - 2\right)}$。
+计算围道积分 $\displaystyle \oint_{\left\lvert z \right\rvert = 3} \frac{\mathrm{d}z}{\left(z - 1\right)\left(z - 2\right)}$。
 :::
 
 ::: solution {fold="closed"}
@@ -788,7 +788,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-80 title="不同积分路径的留数对比"}
-分别计算围道积分 $\oint_{\left\lvert z \right\rvert = 3 / 2} \frac{\mathrm{d}z}{\left(z - 1\right)\left(z - 2\right)}$ 与 $\oint_{\left\lvert z \right\rvert = 5 / 2} \frac{\mathrm{d}z}{\left(z - 1\right)\left(z - 2\right)}$。
+分别计算围道积分 $\displaystyle \oint_{\left\lvert z \right\rvert = 3 / 2} \frac{\mathrm{d}z}{\left(z - 1\right)\left(z - 2\right)}$ 与 $\displaystyle \oint_{\left\lvert z \right\rvert = 5 / 2} \frac{\mathrm{d}z}{\left(z - 1\right)\left(z - 2\right)}$。
 :::
 
 ::: solution {fold="closed"}
@@ -796,7 +796,7 @@ $\left\lvert z \right\rvert = 3 / 2$ 仅包含极点 $1$，得 $-2\pi\mathrm{i}$
 :::
 
 ::: exercise {#ex-ca-81 title="高阶极点围道积分"}
-计算围道积分 $\oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z^2\left(z - 1\right)} \dif z$。
+计算围道积分 $\displaystyle \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z^2\left(z - 1\right)} \dif z$。
 :::
 
 ::: solution {fold="closed"}
@@ -804,7 +804,7 @@ $\Res\left(f, 0\right) = -2$、$\Res\left(f, 1\right) = \mathrm{e}$，故积分�
 :::
 
 ::: exercise {#ex-ca-82 title="本性奇点围道积分"}
-计算围道积分 $\oint_{\left\lvert z \right\rvert = 1} z^3 \mathrm{e}^{1 / z} \dif z$。
+计算围道积分 $\displaystyle \oint_{\left\lvert z \right\rvert = 1} z^3 \mathrm{e}^{1 / z} \dif z$。
 :::
 
 ::: solution {fold="closed"}
@@ -812,7 +812,7 @@ $\Res\left(z^3\mathrm{e}^{1 / z}, 0\right) = 1 / 4! = 1 / 24$，故积分为 $2\
 :::
 
 ::: exercise {#ex-ca-83 title="实有理函数积分"}
-利用留数定理计算 $\int_{-\infty}^{\infty} \frac{\mathrm{d}x}{x^2 + a^2}$（$a > 0$）。
+利用留数定理计算 $\displaystyle \int_{-\infty}^{\infty} \frac{\mathrm{d}x}{x^2 + a^2}$（$a > 0$）。
 :::
 
 ::: solution {fold="closed"}
@@ -820,15 +820,15 @@ $\Res\left(z^3\mathrm{e}^{1 / z}, 0\right) = 1 / 4! = 1 / 24$，故积分为 $2\
 :::
 
 ::: exercise {#ex-ca-84 title="高阶实有理函数积分"}
-分别使用二阶极点留数法与对参数 $a$ 求导的方法计算 $\int_{-\infty}^{\infty} \frac{\mathrm{d}x}{\left(x^2 + a^2\right)^2}$（$a > 0$）。
+分别使用二阶极点留数法与对参数 $a$ 求导的方法计算 $\displaystyle \int_{-\infty}^{\infty} \frac{\mathrm{d}x}{\left(x^2 + a^2\right)^2}$（$a > 0$）。
 :::
 
 ::: solution {fold="closed"}
-在二阶极点 $z = \mathrm{i}a$ 处留数为 $\frac{1}{4\mathrm{i}a^3}$，得 $\frac{\pi}{2a^3}$；亦可对@ref(ex-ca-83) 两边关于 $a$ 求导得 $-\int \frac{2a}{\left(x^2 + a^2\right)^2}\dif x = -\frac{\pi}{a^2}$，结果一致。
+在二阶极点 $z = \mathrm{i}a$ 处留数为 $\frac{1}{4\mathrm{i}a^3}$，得 $\frac{\pi}{2a^3}$；亦可对@ref(ex-ca-83) 两边关于 $a$ 求导得 $\displaystyle -\int \frac{2a}{\left(x^2 + a^2\right)^2}\dif x = -\frac{\pi}{a^2}$，结果一致。
 :::
 
 ::: exercise {#ex-ca-85 title="四次多项式实积分"}
-先确定被积函数 $1 / \left(1 + z^4\right)$ 的全部复极点，再利用上半平面半圆闭合路径计算 $\int_{-\infty}^{\infty} \frac{\mathrm{d}x}{1 + x^4}$。
+先确定被积函数 $1 / \left(1 + z^4\right)$ 的全部复极点，再利用上半平面半圆闭合路径计算 $\displaystyle \int_{-\infty}^{\infty} \frac{\mathrm{d}x}{1 + x^4}$。
 :::
 
 ::: solution {fold="closed"}
@@ -836,15 +836,15 @@ $\Res\left(z^3\mathrm{e}^{1 / z}, 0\right) = 1 / 4! = 1 / 24$，故积分为 $2\
 :::
 
 ::: exercise {#ex-ca-86 title="三角有理函数积分"}
-利用代换 $z = \mathrm{e}^{\mathrm{i}\theta}$ 计算 $\int_0^{2\pi} \frac{\mathrm{d}\theta}{a + b\cos\theta}$（其中 $a, b \in \RR$ 且 $a > \left\lvert b \right\rvert$）。
+利用代换 $z = \mathrm{e}^{\mathrm{i}\theta}$ 计算 $\displaystyle \int_0^{2\pi} \frac{\mathrm{d}\theta}{a + b\cos\theta}$（其中 $a, b \in \RR$ 且 $a > \left\lvert b \right\rvert$）。
 :::
 
 ::: solution {fold="closed"}
-换元后化为 $\oint_{\left\lvert z \right\rvert = 1} \frac{2\mathrm{d}z}{\mathrm{i}\left(bz^2 + 2az + b\right)}$，单位圆内仅有一个一阶极点 $z_1 = \left(-a + \sqrt{a^2 - b^2}\right) / b$（$b = 0$ 平凡成立），计算留数得 $\frac{2\pi}{\sqrt{a^2 - b^2}}$。
+换元后化为 $\displaystyle \oint_{\left\lvert z \right\rvert = 1} \frac{2\mathrm{d}z}{\mathrm{i}\left(bz^2 + 2az + b\right)}$，单位圆内仅有一个一阶极点 $z_1 = \left(-a + \sqrt{a^2 - b^2}\right) / b$（$b = 0$ 平凡成立），计算留数得 $\frac{2\pi}{\sqrt{a^2 - b^2}}$。
 :::
 
 ::: exercise {#ex-ca-87 title="带平方分母的三角积分"}
-分别使用留数法与参数微分法计算 $\int_0^{2\pi} \frac{\mathrm{d}\theta}{\left(2 + \cos\theta\right)^2}$。
+分别使用留数法与参数微分法计算 $\displaystyle \int_0^{2\pi} \frac{\mathrm{d}\theta}{\left(2 + \cos\theta\right)^2}$。
 :::
 
 ::: solution {fold="closed"}
@@ -852,7 +852,7 @@ $\Res\left(z^3\mathrm{e}^{1 / z}, 0\right) = 1 / 4! = 1 / 24$，故积分为 $2\
 :::
 
 ::: exercise {#ex-ca-88 title="傅里叶型振荡积分"}
-利用若尔当引理计算 $\int_{-\infty}^{\infty} \frac{\mathrm{e}^{\mathrm{i}bx}}{x^2 + a^2} \dif x$（$a > 0,\; b \in \RR$），并讨论 $b > 0$ 与 $b < 0$ 时上半平面与下半平面闭合路径选择的区别。
+利用若尔当引理计算 $\displaystyle \int_{-\infty}^{\infty} \frac{\mathrm{e}^{\mathrm{i}bx}}{x^2 + a^2} \dif x$（$a > 0,\; b \in \RR$），并讨论 $b > 0$ 与 $b < 0$ 时上半平面与下半平面闭合路径选择的区别。
 :::
 
 ::: solution {fold="closed"}
@@ -860,15 +860,15 @@ $\Res\left(z^3\mathrm{e}^{1 / z}, 0\right) = 1 / 4! = 1 / 24$，故积分为 $2\
 :::
 
 ::: exercise {#ex-ca-89 title="狄利克雷积分"}
-利用带有原点处小半圆绕行的闭合围道，证明 $\int_0^\infty \frac{\sin x}{x} \dif x = \frac{\pi}{2}$。
+利用带有原点处小半圆绕行的闭合围道，证明 $\displaystyle \int_0^\infty \frac{\sin x}{x} \dif x = \frac{\pi}{2}$。
 :::
 
 ::: solution {fold="closed"}
-对 $f\left(z\right) = \mathrm{e}^{\mathrm{i}z} / z$ 沿带原点小半圆绕行的上半平面大围道积分：围道内无奇点，由若尔当引理大圆弧积分为 $0$，小半圆贡献 $-\pi\mathrm{i}\Res\left(f, 0\right) = -\pi\mathrm{i}$，取虚部即得 $\int_{-\infty}^{\infty} \frac{\sin x}{x}\dif x = \pi$，由偶性得 $\pi / 2$。
+对 $f\left(z\right) = \mathrm{e}^{\mathrm{i}z} / z$ 沿带原点小半圆绕行的上半平面大围道积分：围道内无奇点，由若尔当引理大圆弧积分为 $0$，小半圆贡献 $-\pi\mathrm{i}\Res\left(f, 0\right) = -\pi\mathrm{i}$，取虚部即得 $\displaystyle \int_{-\infty}^{\infty} \frac{\sin x}{x}\dif x = \pi$，由偶性得 $\pi / 2$。
 :::
 
 ::: exercise {#ex-ca-90 title="柯西主值积分"}
-计算柯西主值 $\operatorname{PV}\int_{-\infty}^{\infty} \frac{\mathrm{e}^{\mathrm{i}ax}}{x} \dif x$（$a \neq 0$），并说明为何不能简单地按普通反常积分处理。
+计算柯西主值 $\displaystyle \operatorname{PV}\int_{-\infty}^{\infty} \frac{\mathrm{e}^{\mathrm{i}ax}}{x} \dif x$（$a \neq 0$），并说明为何不能简单地按普通反常积分处理。
 :::
 
 ::: solution {fold="closed"}
@@ -876,19 +876,19 @@ $\Res\left(z^3\mathrm{e}^{1 / z}, 0\right) = 1 / 4! = 1 / 24$，故积分为 $2\
 :::
 
 ::: exercise {#ex-ca-91 title="钥匙孔围道积分"}
-利用钥匙孔围道（Keyhole Contour）证明 $\int_0^\infty \frac{x^{\alpha - 1}}{1 + x} \dif x = \frac{\pi}{\sin\left(\pi\alpha\right)}$（$0 < \alpha < 1$），要求明确复幂函数的解析分支、支割线以及大小圆弧上积分的极限。
+利用钥匙孔围道（Keyhole Contour）证明 $\displaystyle \int_0^\infty \frac{x^{\alpha - 1}}{1 + x} \dif x = \frac{\pi}{\sin\left(\pi\alpha\right)}$（$0 < \alpha < 1$），要求明确复幂函数的解析分支、支割线以及大小圆弧上积分的极限。
 :::
 
 ::: solution {fold="closed"}
-沿正实轴作支割线并取分支 $\arg z \in \left(0, 2\pi\right)$，构造钥匙孔围道（内含一阶极点 $z = -1 = \mathrm{e}^{\mathrm{i}\pi}$）。大小圆弧积分因 $0 < \alpha < 1$ 分别趋于 $0$，上下岸合并给出 $\left(1 - \mathrm{e}^{2\pi\mathrm{i}\alpha}\right)\int_0^\infty \frac{x^{\alpha - 1}}{1 + x}\dif x = 2\pi\mathrm{i}\mathrm{e}^{\mathrm{i}\pi\left(\alpha - 1\right)}$，化简即得 $\frac{\pi}{\sin\left(\pi\alpha\right)}$。
+沿正实轴作支割线并取分支 $\arg z \in \left(0, 2\pi\right)$，构造钥匙孔围道（内含一阶极点 $z = -1 = \mathrm{e}^{\mathrm{i}\pi}$）。大小圆弧积分因 $0 < \alpha < 1$ 分别趋于 $0$，上下岸合并给出 $\displaystyle \left(1 - \mathrm{e}^{2\pi\mathrm{i}\alpha}\right)\int_0^\infty \frac{x^{\alpha - 1}}{1 + x}\dif x = 2\pi\mathrm{i}\mathrm{e}^{\mathrm{i}\pi\left(\alpha - 1\right)}$，化简即得 $\frac{\pi}{\sin\left(\pi\alpha\right)}$。
 :::
 
 ::: exercise {#ex-ca-92 title="对数反常积分"}
-利用复积分方法计算 $I\left(a\right) = \int_0^\infty \frac{\ln x}{x^2 + a^2} \dif x$（$a > 0$），再使用实变量代换验证结果。
+利用复积分方法计算 $\displaystyle I\left(a\right) = \int_0^\infty \frac{\ln x}{x^2 + a^2} \dif x$（$a > 0$），再使用实变量代换验证结果。
 :::
 
 ::: solution {fold="closed"}
-取上半平面带原点小圆弧绕行的半圆围道，选支割线为负虚轴的 $\log z$ 计算 $\oint \frac{\log z}{z^2 + a^2}\dif z$ 并取实部得 $I\left(a\right) = \frac{\pi\ln a}{2a}$。实代换验证：令 $x = a^2 / t$ 得 $I\left(a\right) = \frac{2\ln a}{a}\int_0^\infty \frac{\mathrm{d}u}{u^2 + 1} - I\left(a\right)$，立得相同结果。
+取上半平面带原点小圆弧绕行的半圆围道，选支割线为负虚轴的 $\log z$ 计算 $\displaystyle \oint \frac{\log z}{z^2 + a^2}\dif z$ 并取实部得 $I\left(a\right) = \frac{\pi\ln a}{2a}$。实代换验证：令 $x = a^2 / t$ 得 $\displaystyle I\left(a\right) = \frac{2\ln a}{a}\int_0^\infty \frac{\mathrm{d}u}{u^2 + 1} - I\left(a\right)$，立得相同结果。
 :::
 
 ### 辐角原理与共形映射
@@ -902,7 +902,7 @@ $\Res\left(z^3\mathrm{e}^{1 / z}, 0\right) = 1 / 4! = 1 / 24$，故积分为 $2\
 :::
 
 ::: exercise {#ex-ca-94 title="辐角原理应用"}
-设 $f\left(z\right) = \frac{\left(z - 1\right)^3\left(z + 2\right)^2}{z^4}$，计算 $\frac{1}{2\pi\mathrm{i}}\oint_{\left\lvert z \right\rvert = 3} \frac{f'\left(z\right)}{f\left(z\right)} \dif z$。
+设 $f\left(z\right) = \frac{\left(z - 1\right)^3\left(z + 2\right)^2}{z^4}$，计算 $\displaystyle \frac{1}{2\pi\mathrm{i}}\oint_{\left\lvert z \right\rvert = 3} \frac{f'\left(z\right)}{f\left(z\right)} \dif z$。
 :::
 
 ::: solution {fold="closed"}
@@ -1010,7 +1010,7 @@ $$ {numbered=false}
 ### 解析延拓与高级复分析
 
 ::: exercise {#ex-ca-105 title="幂级数的解析延拓"}
-考虑幂级数 $f\left(z\right) = \sum_{n=1}^{\infty} n z^{n-1}$，求其收敛半径，并给出它在更大区域上的解析延拓。
+考虑幂级数 $\displaystyle f\left(z\right) = \sum_{n=1}^{\infty} n z^{n-1}$，求其收敛半径，并给出它在更大区域上的解析延拓。
 :::
 
 ::: solution {fold="closed"}
@@ -1026,11 +1026,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-107 title="伽马函数递推与特值"}
-从积分定义 $\Gamma\left(z\right) = \int_0^\infty t^{z-1}\mathrm{e}^{-t} \dif t$（$\operatorname{Re} z > 0$）出发，证明 $\Gamma\left(z + 1\right) = z\Gamma\left(z\right)$，并计算 $\Gamma\left(1\right)$、$\Gamma\left(5\right)$、$\Gamma\left(1 / 2\right)$ 与 $\Gamma\left(5 / 2\right)$。
+从积分定义 $\displaystyle \Gamma\left(z\right) = \int_0^\infty t^{z-1}\mathrm{e}^{-t} \dif t$（$\operatorname{Re} z > 0$）出发，证明 $\Gamma\left(z + 1\right) = z\Gamma\left(z\right)$，并计算 $\Gamma\left(1\right)$、$\Gamma\left(5\right)$、$\Gamma\left(1 / 2\right)$ 与 $\Gamma\left(5 / 2\right)$。
 :::
 
 ::: solution {fold="closed"}
-对 $\Gamma\left(z + 1\right) = \int_0^\infty t^z \mathrm{e}^{-t} \dif t$ 分部积分即证 $\Gamma\left(z + 1\right) = z\Gamma\left(z\right)$；特值依次为 $1,\; 24,\; \sqrt{\pi},\; \frac{3\sqrt{\pi}}{4}$。
+对 $\displaystyle \Gamma\left(z + 1\right) = \int_0^\infty t^z \mathrm{e}^{-t} \dif t$ 分部积分即证 $\Gamma\left(z + 1\right) = z\Gamma\left(z\right)$；特值依次为 $1,\; 24,\; \sqrt{\pi},\; \frac{3\sqrt{\pi}}{4}$。
 :::
 
 ::: exercise {#ex-ca-108 title="伽马函数的亚纯延拓与极点留数"}
@@ -1042,11 +1042,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-109 title="贝塔函数与伽马函数关系"}
-从 $B\left(x, y\right) = \int_0^1 t^{x-1}\left(1 - t\right)^{y-1} \dif t$（$x, y > 0$）出发证明 $B\left(x, y\right) = \frac{\Gamma\left(x\right)\Gamma\left(y\right)}{\Gamma\left(x + y\right)}$，并计算 $B\left(2, 3\right)$ 与 $B\left(1 / 2, 1 / 2\right)$。
+从 $\displaystyle B\left(x, y\right) = \int_0^1 t^{x-1}\left(1 - t\right)^{y-1} \dif t$（$x, y > 0$）出发证明 $B\left(x, y\right) = \frac{\Gamma\left(x\right)\Gamma\left(y\right)}{\Gamma\left(x + y\right)}$，并计算 $B\left(2, 3\right)$ 与 $B\left(1 / 2, 1 / 2\right)$。
 :::
 
 ::: solution {fold="closed"}
-将 $\Gamma\left(x\right)\Gamma\left(y\right) = \int_0^\infty \int_0^\infty u^{x-1} v^{y-1} \mathrm{e}^{-\left(u + v\right)} \dif u \dif v$ 作变换 $u = st,\; v = s\left(1 - t\right)$ 即证关系式；特值依次为 $B\left(2, 3\right) = 1 / 12$、$B\left(1 / 2, 1 / 2\right) = \pi$。
+将 $\displaystyle \Gamma\left(x\right)\Gamma\left(y\right) = \int_0^\infty \int_0^\infty u^{x-1} v^{y-1} \mathrm{e}^{-\left(u + v\right)} \dif u \dif v$ 作变换 $u = st,\; v = s\left(1 - t\right)$ 即证关系式；特值依次为 $B\left(2, 3\right) = 1 / 12$、$B\left(1 / 2, 1 / 2\right) = \pi$。
 :::
 
 ::: exercise {#ex-ca-110 title="伽马函数反射公式"}
@@ -1054,15 +1054,15 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-在 $0 < \operatorname{Re} z < 1$ 内，对 $B\left(z, 1 - z\right) = \int_0^1 t^{z-1}\left(1 - t\right)^{-z}\dif t$ 令 $t = u / \left(1 + u\right)$ 化为 $\int_0^\infty \frac{u^{z-1}}{1 + u}\dif u$，结合@ref(ex-ca-91) 与 $\Gamma\left(1\right) = 1$ 即证反射公式，再由恒等定理解析延拓至 $\CC \setminus \ZZ$。
+在 $0 < \operatorname{Re} z < 1$ 内，对 $\displaystyle B\left(z, 1 - z\right) = \int_0^1 t^{z-1}\left(1 - t\right)^{-z}\dif t$ 令 $t = u / \left(1 + u\right)$ 化为 $\displaystyle \int_0^\infty \frac{u^{z-1}}{1 + u}\dif u$，结合@ref(ex-ca-91) 与 $\Gamma\left(1\right) = 1$ 即证反射公式，再由恒等定理解析延拓至 $\CC \setminus \ZZ$。
 :::
 
 ::: exercise {#ex-ca-111 title="黎曼 $\\zeta$ 函数积分表示与延拓"}
-对 $\operatorname{Re} s > 1$ 证明 $\Gamma\left(s\right)\zeta\left(s\right) = \int_0^\infty \frac{x^{s-1}}{\mathrm{e}^x - 1} \dif x$，并借助狄利克雷 $\eta$ 函数 $\eta\left(s\right) = \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^s}$ 研究 $\zeta\left(s\right)$ 向右半平面 $\operatorname{Re} s > 0$ 的解析延拓。
+对 $\operatorname{Re} s > 1$ 证明 $\displaystyle \Gamma\left(s\right)\zeta\left(s\right) = \int_0^\infty \frac{x^{s-1}}{\mathrm{e}^x - 1} \dif x$，并借助狄利克雷 $\eta$ 函数 $\displaystyle \eta\left(s\right) = \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^s}$ 研究 $\zeta\left(s\right)$ 向右半平面 $\operatorname{Re} s > 0$ 的解析延拓。
 :::
 
 ::: solution {fold="closed"}
-将 $\frac{1}{\mathrm{e}^x - 1} = \sum_{n=1}^{\infty} \mathrm{e}^{-nx}$ 逐项积分并令 $nx = t$ 即证 $\Gamma\left(s\right)\zeta\left(s\right) = \int_0^\infty \frac{x^{s-1}}{\mathrm{e}^x - 1}\dif x$。对 $\operatorname{Re} s > 1$ 有 $\eta\left(s\right) = \left(1 - 2^{1 - s}\right)\zeta\left(s\right)$，由于交错狄利克雷级数 $\eta\left(s\right)$ 在 $\operatorname{Re} s > 0$ 解析，故 $\zeta\left(s\right) = \frac{\eta\left(s\right)}{1 - 2^{1 - s}}$ 给出向 $\operatorname{Re} s > 0$ 的亚纯延拓（$s = 1$ 为一阶极点；需检验 $s = 1 + 2k\pi\mathrm{i} / \ln 2$ 处实为可去奇点）。
+将 $\displaystyle \frac{1}{\mathrm{e}^x - 1} = \sum_{n=1}^{\infty} \mathrm{e}^{-nx}$ 逐项积分并令 $nx = t$ 即证 $\displaystyle \Gamma\left(s\right)\zeta\left(s\right) = \int_0^\infty \frac{x^{s-1}}{\mathrm{e}^x - 1}\dif x$。对 $\operatorname{Re} s > 1$ 有 $\eta\left(s\right) = \left(1 - 2^{1 - s}\right)\zeta\left(s\right)$，由于交错狄利克雷级数 $\eta\left(s\right)$ 在 $\operatorname{Re} s > 0$ 解析，故 $\zeta\left(s\right) = \frac{\eta\left(s\right)}{1 - 2^{1 - s}}$ 给出向 $\operatorname{Re} s > 0$ 的亚纯延拓（$s = 1$ 为一阶极点；需检验 $s = 1 + 2k\pi\mathrm{i} / \ln 2$ 处实为可去奇点）。
 :::
 
 ::: exercise {#ex-ca-112 title="高级复分析综合辨析"}
@@ -1094,7 +1094,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-利用积化和差恒等式将乘积化为和差，再利用 $\int_{-\pi}^{\pi} \cos\left(kx\right)\dif x = \int_{-\pi}^{\pi} \sin\left(kx\right)\dif x = 0$（对一切非零整数 $k$）直接得证。
+利用积化和差恒等式将乘积化为和差，再利用 $\displaystyle \int_{-\pi}^{\pi} \cos\left(kx\right)\dif x = \int_{-\pi}^{\pi} \sin\left(kx\right)\dif x = 0$（对一切非零整数 $k$）直接得证。
 :::
 
 ::: exercise {#ex-ca-114 title="奇函数的傅里叶级数"}
@@ -1102,7 +1102,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$x \sim 2\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n+1}}{n}\sin\left(nx\right)$。
+$\displaystyle x \sim 2\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n+1}}{n}\sin\left(nx\right)$。
 :::
 
 ::: exercise {#ex-ca-115 title="偶函数的傅里叶级数"}
@@ -1110,7 +1110,7 @@ $x \sim 2\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n+1}}{n}\sin\left(nx\right)$
 :::
 
 ::: solution {fold="closed"}
-$x^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{\infty} \frac{\left(-1\right)^n}{n^2}\cos\left(nx\right)$。
+$\displaystyle x^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{\infty} \frac{\left(-1\right)^n}{n^2}\cos\left(nx\right)$。
 :::
 
 ::: exercise {#ex-ca-116 title="方波的傅里叶级数"}
@@ -1128,7 +1128,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$f\left(x\right) \sim \frac{4}{\pi}\sum_{n=0}^{\infty} \frac{\sin\left(\left(2n + 1\right)x\right)}{2n + 1}$。
+$\displaystyle f\left(x\right) \sim \frac{4}{\pi}\sum_{n=0}^{\infty} \frac{\sin\left(\left(2n + 1\right)x\right)}{2n + 1}$。
 :::
 
 ::: exercise {#ex-ca-117 title="三角波的傅里叶级数"}
@@ -1136,7 +1136,7 @@ $f\left(x\right) \sim \frac{4}{\pi}\sum_{n=0}^{\infty} \frac{\sin\left(\left(2n 
 :::
 
 ::: solution {fold="closed"}
-$\left\lvert x \right\rvert = \frac{\pi}{2} - \frac{4}{\pi}\sum_{n=0}^{\infty} \frac{\cos\left(\left(2n + 1\right)x\right)}{\left(2n + 1\right)^2}$。
+$\displaystyle \left\lvert x \right\rvert = \frac{\pi}{2} - \frac{4}{\pi}\sum_{n=0}^{\infty} \frac{\cos\left(\left(2n + 1\right)x\right)}{\left(2n + 1\right)^2}$。
 :::
 
 ::: exercise {#ex-ca-118 title="非对称分段函数与间断点收敛"}
@@ -1170,27 +1170,27 @@ $c_0 = 3$，$c_1 = c_{-1} = 1$，$c_2 = 2\mathrm{i}$，$c_{-2} = -2\mathrm{i}$�
 :::
 
 ::: solution {fold="closed"}
-基频 $f_0 = 1 / 4$，基角频率 $\omega_0 = \pi / 2$；三角形式为 $f\left(t\right) \sim \frac{4}{\pi}\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n+1}}{n}\sin\left(\frac{n\pi t}{2}\right)$；复指数系数为 $c_0 = 0$，$c_n = \frac{2\mathrm{i}\left(-1\right)^n}{n\pi}$（$n \neq 0$）。
+基频 $f_0 = 1 / 4$，基角频率 $\omega_0 = \pi / 2$；三角形式为 $\displaystyle f\left(t\right) \sim \frac{4}{\pi}\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n+1}}{n}\sin\left(\frac{n\pi t}{2}\right)$；复指数系数为 $c_0 = 0$，$c_n = \frac{2\mathrm{i}\left(-1\right)^n}{n\pi}$（$n \neq 0$）。
 :::
 
 ::: exercise {#ex-ca-121 title="利用傅里叶级数求级数和"}
-利用@ref(ex-ca-115) 的展开证明 $\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$，并进而求交错级数 $\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^2}$ 的和。
+利用@ref(ex-ca-115) 的展开证明 $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$，并进而求交错级数 $\displaystyle \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^2}$ 的和。
 :::
 
 ::: solution {fold="closed"}
-在@ref(ex-ca-115) 中令 $x = \pi$ 得 $\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$；令 $x = 0$ 得 $\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^2} = \frac{\pi^2}{12}$。
+在@ref(ex-ca-115) 中令 $x = \pi$ 得 $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$；令 $x = 0$ 得 $\displaystyle \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^2} = \frac{\pi^2}{12}$。
 :::
 
 ::: exercise {#ex-ca-122 title="帕塞瓦尔恒等式求四次方倒数和"}
-对 $f\left(x\right) = x^2$（$-\pi \leq x \leq \pi$）应用帕塞瓦尔恒等式，证明 $\sum_{n=1}^{\infty} \frac{1}{n^4} = \frac{\pi^4}{90}$。
+对 $f\left(x\right) = x^2$（$-\pi \leq x \leq \pi$）应用帕塞瓦尔恒等式，证明 $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^4} = \frac{\pi^4}{90}$。
 :::
 
 ::: solution {fold="closed"}
-对 $f\left(x\right) = x^2$ 应用帕塞瓦尔恒等式 $\frac{1}{\pi}\int_{-\pi}^{\pi} x^4 \dif x = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2$，即 $\frac{2\pi^4}{5} = \frac{2\pi^4}{9} + 16\sum_{n=1}^{\infty} \frac{1}{n^4}$，化简即得 $\sum_{n=1}^{\infty} \frac{1}{n^4} = \frac{\pi^4}{90}$。
+对 $f\left(x\right) = x^2$ 应用帕塞瓦尔恒等式 $\displaystyle \frac{1}{\pi}\int_{-\pi}^{\pi} x^4 \dif x = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2$，即 $\displaystyle \frac{2\pi^4}{5} = \frac{2\pi^4}{9} + 16\sum_{n=1}^{\infty} \frac{1}{n^4}$，化简即得 $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^4} = \frac{\pi^4}{90}$。
 :::
 
 ::: exercise {#ex-ca-123 title="最小平方三角逼近"}
-在所有形如 $p\left(x\right) = a_0 + a_1\cos x + b_1\sin x$ 的三角多项式中，寻找使误差 $\int_{-\pi}^{\pi} \left\lvert x - p\left(x\right) \right\rvert^2 \dif x$ 达到最小的系数 $a_0, a_1, b_1$ 及最小平方误差，并从希尔伯特空间正交投影的角度加以解释。
+在所有形如 $p\left(x\right) = a_0 + a_1\cos x + b_1\sin x$ 的三角多项式中，寻找使误差 $\displaystyle \int_{-\pi}^{\pi} \left\lvert x - p\left(x\right) \right\rvert^2 \dif x$ 达到最小的系数 $a_0, a_1, b_1$ 及最小平方误差，并从希尔伯特空间正交投影的角度加以解释。
 :::
 
 ::: solution {fold="closed"}
@@ -1198,7 +1198,7 @@ $a_0 = a_1 = 0,\; b_1 = 2$，最小平方误差为 $\frac{2\pi^3}{3} - 4\pi$。�
 :::
 
 ::: exercise {#ex-ca-124 title="吉布斯现象定量分析"}
-设方波的截断傅里叶部分和为 $S_N\left(x\right) = \frac{4}{\pi}\sum_{k=0}^{N-1} \frac{\sin\left(\left(2k + 1\right)x\right)}{2k + 1}$，考察 $N = 1, 3, 10, 50, 100$：
+设方波的截断傅里叶部分和为 $\displaystyle S_N\left(x\right) = \frac{4}{\pi}\sum_{k=0}^{N-1} \frac{\sin\left(\left(2k + 1\right)x\right)}{2k + 1}$，考察 $N = 1, 3, 10, 50, 100$：
 
 - (a) 分析截断级数在间断点附近的形态变化；
 - (b) 比较过冲峰值高度的极限行为；
@@ -1297,11 +1297,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-135 title="普朗歇雷尔定理应用"}
-利用矩形脉冲的傅里叶变换与普朗歇雷尔定理证明 $\int_{-\infty}^{\infty} \left(\frac{\sin x}{x}\right)^2 \dif x = \pi$。
+利用矩形脉冲的傅里叶变换与普朗歇雷尔定理证明 $\displaystyle \int_{-\infty}^{\infty} \left(\frac{\sin x}{x}\right)^2 \dif x = \pi$。
 :::
 
 ::: solution {fold="closed"}
-对矩形脉冲 $\mathbf{1}_{\{\left\lvert t \right\rvert \leq 1\}}$ 及其变换 $2\sin\omega / \omega$ 应用普朗歇雷尔定理 @ref(eq-ca-plancherel)，得 $2 = \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{4\sin^2\omega}{\omega^2}\dif\omega$，立得 $\int_{-\infty}^{\infty} \left(\frac{\sin x}{x}\right)^2\dif x = \pi$。
+对矩形脉冲 $\mathbf{1}_{\{\left\lvert t \right\rvert \leq 1\}}$ 及其变换 $2\sin\omega / \omega$ 应用普朗歇雷尔定理 @ref(eq-ca-plancherel)，得 $\displaystyle 2 = \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{4\sin^2\omega}{\omega^2}\dif\omega$，立得 $\displaystyle \int_{-\infty}^{\infty} \left(\frac{\sin x}{x}\right)^2\dif x = \pi$。
 :::
 
 ::: exercise {#ex-ca-136 title="傅里叶变换的对偶性"}
@@ -1309,7 +1309,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-在逆变换公式 $f\left(-t\right) = \frac{1}{2\pi}\int F\left(\omega\right)\mathrm{e}^{-\mathrm{i}\omega t}\dif\omega$ 两边乘 $2\pi$ 即证 $\mathcal{F}^2\left\{f\right\}\left(t\right) = 2\pi f\left(-t\right)$；再作用一次 $\mathcal{F}^2$ 立得 $\mathcal{F}^4\left\{f\right\} = \left(2\pi\right)^2 f$。
+在逆变换公式 $\displaystyle f\left(-t\right) = \frac{1}{2\pi}\int F\left(\omega\right)\mathrm{e}^{-\mathrm{i}\omega t}\dif\omega$ 两边乘 $2\pi$ 即证 $\mathcal{F}^2\left\{f\right\}\left(t\right) = 2\pi f\left(-t\right)$；再作用一次 $\mathcal{F}^2$ 立得 $\mathcal{F}^4\left\{f\right\} = \left(2\pi\right)^2 f$。
 :::
 
 ::: exercise {#ex-ca-137 title="傅里叶不确定性原理证明"}
@@ -1317,7 +1317,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-由分部积分得 $2\operatorname{Re}\int_{\RR} t\overline{f\left(t\right)} f'\left(t\right)\dif t = -\int_{\RR} \left\lvert f\left(t\right) \right\rvert^2 \dif t = -1$；应用柯西–施瓦茨不等式得 $\frac{1}{2} \leq \left\lVert tf \right\rVert_2 \left\lVert f' \right\rVert_2$；再由普朗歇雷尔定理 $\left\lVert f' \right\rVert_2^2 = \frac{1}{2\pi}\int_{\RR} \omega^2 \left\lvert \widehat{f}\left(\omega\right) \right\rvert^2 \dif\omega = \sigma_\omega^2$ 即证 $\sigma_t \sigma_\omega \geq 1 / 2$。等号成立当且仅当 $f'\left(t\right) = -2at f\left(t\right)$（$a > 0$），即零均值高斯函数 $C\mathrm{e}^{-at^2}$。
+由分部积分得 $\displaystyle 2\operatorname{Re}\int_{\RR} t\overline{f\left(t\right)} f'\left(t\right)\dif t = -\int_{\RR} \left\lvert f\left(t\right) \right\rvert^2 \dif t = -1$；应用柯西–施瓦茨不等式得 $\frac{1}{2} \leq \left\lVert tf \right\rVert_2 \left\lVert f' \right\rVert_2$；再由普朗歇雷尔定理 $\displaystyle \left\lVert f' \right\rVert_2^2 = \frac{1}{2\pi}\int_{\RR} \omega^2 \left\lvert \widehat{f}\left(\omega\right) \right\rvert^2 \dif\omega = \sigma_\omega^2$ 即证 $\sigma_t \sigma_\omega \geq 1 / 2$。等号成立当且仅当 $f'\left(t\right) = -2at f\left(t\right)$（$a > 0$），即零均值高斯函数 $C\mathrm{e}^{-at^2}$。
 :::
 
 ::: exercise {#ex-ca-138 title="多维傅里叶变换"}
@@ -1382,7 +1382,7 @@ $\left(f * g\right)\left(t\right) = \sqrt{\frac{\pi}{a + b}}\,\exp\left(-\frac{a
 :::
 
 ::: exercise {#ex-ca-144 title="互相关函数"}
-设 $x\left(t\right) = \mathbf{1}_{\left[0, 2\right]}\left(t\right)$、$y\left(t\right) = x\left(t - 3\right)$，求互相关函数 $R_{xy}\left(\tau\right) = \int_{\RR} x\left(t\right) y\left(t + \tau\right) \dif t$，并确定取得最大值时的滞后量 $\tau$。
+设 $x\left(t\right) = \mathbf{1}_{\left[0, 2\right]}\left(t\right)$、$y\left(t\right) = x\left(t - 3\right)$，求互相关函数 $\displaystyle R_{xy}\left(\tau\right) = \int_{\RR} x\left(t\right) y\left(t + \tau\right) \dif t$，并确定取得最大值时的滞后量 $\tau$。
 :::
 
 ::: solution {fold="closed"}
@@ -1430,15 +1430,15 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-对任意测试函数 $\varphi \in \mathcal{S}\left(\RR\right)$ 令 $t = \varepsilon u$，由控制收敛定理得 $\int_{\RR} \delta_\varepsilon\left(t\right)\varphi\left(t\right)\dif t = \frac{1}{\sqrt{2\pi}}\int_{\RR} \mathrm{e}^{-u^2 / 2}\varphi\left(\varepsilon u\right)\dif u \xrightarrow{\varepsilon \to 0^+} \varphi\left(0\right)$；其傅里叶变换为 $\mathrm{e}^{-\varepsilon^2 \omega^2 / 2} \to 1$。
+对任意测试函数 $\varphi \in \mathcal{S}\left(\RR\right)$ 令 $t = \varepsilon u$，由控制收敛定理得 $\displaystyle \int_{\RR} \delta_\varepsilon\left(t\right)\varphi\left(t\right)\dif t = \frac{1}{\sqrt{2\pi}}\int_{\RR} \mathrm{e}^{-u^2 / 2}\varphi\left(\varepsilon u\right)\dif u \xrightarrow{\varepsilon \to 0^+} \varphi\left(0\right)$；其傅里叶变换为 $\mathrm{e}^{-\varepsilon^2 \omega^2 / 2} \to 1$。
 :::
 
 ::: exercise {#ex-ca-150 title="维纳–辛钦定理应用"}
-设零均值宽平稳随机过程的自相关函数为 $R_X\left(\tau\right) = \sigma^2 \mathrm{e}^{-\lambda\left\lvert \tau \right\rvert}$（$\lambda > 0$），求功率谱密度 $S_X\left(\omega\right)$，并验证 $\frac{1}{2\pi}\int_{\RR} S_X\left(\omega\right) \dif\omega = \sigma^2$。
+设零均值宽平稳随机过程的自相关函数为 $R_X\left(\tau\right) = \sigma^2 \mathrm{e}^{-\lambda\left\lvert \tau \right\rvert}$（$\lambda > 0$），求功率谱密度 $S_X\left(\omega\right)$，并验证 $\displaystyle \frac{1}{2\pi}\int_{\RR} S_X\left(\omega\right) \dif\omega = \sigma^2$。
 :::
 
 ::: solution {fold="closed"}
-$S_X\left(\omega\right) = \frac{2\sigma^2\lambda}{\lambda^2 + \omega^2}$，直接积分验证 $\frac{1}{2\pi}\int_{\RR} S_X\left(\omega\right)\dif\omega = \sigma^2 = R_X\left(0\right)$。
+$S_X\left(\omega\right) = \frac{2\sigma^2\lambda}{\lambda^2 + \omega^2}$，直接积分验证 $\displaystyle \frac{1}{2\pi}\int_{\RR} S_X\left(\omega\right)\dif\omega = \sigma^2 = R_X\left(0\right)$。
 :::
 
 ### 拉普拉斯变换
@@ -1505,7 +1505,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-将积分拆为 $\sum_{k=0}^{\infty} \int_{kT}^{\left(k+1\right)T}$ 并作平移 $t = u + kT$ 提取等比级数 $\sum_{k=0}^{\infty} \mathrm{e}^{-ksT} = \frac{1}{1 - \mathrm{e}^{-sT}}$ 即得证。方波变换为 $\frac{1 - \mathrm{e}^{-s}}{s\left(1 - \mathrm{e}^{-2s}\right)} = \frac{1}{s\left(1 + \mathrm{e}^{-s}\right)}$（$\operatorname{Re} s > 0$）。
+将积分拆为 $\displaystyle \sum_{k=0}^{\infty} \int_{kT}^{\left(k+1\right)T}$ 并作平移 $t = u + kT$ 提取等比级数 $\displaystyle \sum_{k=0}^{\infty} \mathrm{e}^{-ksT} = \frac{1}{1 - \mathrm{e}^{-sT}}$ 即得证。方波变换为 $\frac{1 - \mathrm{e}^{-s}}{s\left(1 - \mathrm{e}^{-2s}\right)} = \frac{1}{s\left(1 + \mathrm{e}^{-s}\right)}$（$\operatorname{Re} s > 0$）。
 :::
 
 ::: exercise {#ex-ca-157 title="基础拉普拉斯逆变换"}
@@ -1537,7 +1537,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-依次计算因果卷积 $\int_0^t \frac{1}{2}\sin\left(2\tau\right)\dif\tau = \frac{1 - \cos\left(2t\right)}{4}$ 与 $\int_0^t \sin\tau\sin\left(t - \tau\right)\dif\tau = \frac{\sin t - t\cos t}{2}$。
+依次计算因果卷积 $\displaystyle \int_0^t \frac{1}{2}\sin\left(2\tau\right)\dif\tau = \frac{1 - \cos\left(2t\right)}{4}$ 与 $\displaystyle \int_0^t \sin\tau\sin\left(t - \tau\right)\dif\tau = \frac{\sin t - t\cos t}{2}$。
 :::
 
 ::: exercise {#ex-ca-161 title="双边拉普拉斯变换与收敛域"}
@@ -1553,7 +1553,7 @@ $\operatorname{Re} s > 2$ 对应右因果信号 $\mathrm{e}^{2t} H\left(t\right)
 :::
 
 ::: solution {fold="closed"}
-初值定理均适用，三者初值依次为 $0,\; 0,\; 1$；终值定理仅对 $F_1$ 适用（$s F_1$ 仅有左半平面极点 $-2$），终值为 $3 / 2$。对 $F_2$（对应 $\sin t$）有纯虚极点 $\pm\mathrm{i}$，尽管 $\lim_{s \to 0} s F_2\left(s\right) = 0$，终值不存在；$F_3$（对应 $\mathrm{e}^t$）有右半平面极点 $1$，亦不适用。
+初值定理均适用，三者初值依次为 $0,\; 0,\; 1$；终值定理仅对 $F_1$ 适用（$s F_1$ 仅有左半平面极点 $-2$），终值为 $3 / 2$。对 $F_2$（对应 $\sin t$）有纯虚极点 $\pm\mathrm{i}$，尽管 $\displaystyle \lim_{s \to 0} s F_2\left(s\right) = 0$，终值不存在；$F_3$（对应 $\mathrm{e}^t$）有右半平面极点 $1$，亦不适用。
 :::
 
 ::: exercise {#ex-ca-163 title="幂函数与伽马函数关系"}
@@ -1569,7 +1569,7 @@ $\operatorname{Re} s > 2$ 对应右因果信号 $\mathrm{e}^{2t} H\left(t\right)
 :::
 
 ::: solution {fold="closed"}
-第一式对 $t > 0$ 闭合左半平面，由 $-1, -3$ 两一阶极点留数和得 $\frac{\mathrm{e}^{-t} - \mathrm{e}^{-3t}}{2}$；对 $F\left(s\right) = s^{-1 / 2}$ 沿负实轴作支割线构造汉克尔围道，上下岸合并化为 $\frac{1}{\pi}\int_0^\infty u^{-1 / 2}\mathrm{e}^{-ut}\dif u = \frac{1}{\sqrt{\pi t}}$。
+第一式对 $t > 0$ 闭合左半平面，由 $-1, -3$ 两一阶极点留数和得 $\frac{\mathrm{e}^{-t} - \mathrm{e}^{-3t}}{2}$；对 $F\left(s\right) = s^{-1 / 2}$ 沿负实轴作支割线构造汉克尔围道，上下岸合并化为 $\displaystyle \frac{1}{\pi}\int_0^\infty u^{-1 / 2}\mathrm{e}^{-ut}\dif u = \frac{1}{\sqrt{\pi t}}$。
 :::
 
 ### 系统理论与微分方程
@@ -1657,7 +1657,7 @@ $\left\lvert H\left(\mathrm{i}\omega\right) \right\rvert = \frac{1}{\sqrt{1 + \o
 :::
 
 ::: exercise {#ex-ca-174 title="沃尔泰拉积分方程"}
-利用拉普拉斯变换求解积分方程 $y\left(t\right) = 1 + \int_0^t \left(t - \tau\right) y\left(\tau\right) \dif\tau$，再通过两边逐次求导化为常微分方程验证结果。
+利用拉普拉斯变换求解积分方程 $\displaystyle y\left(t\right) = 1 + \int_0^t \left(t - \tau\right) y\left(\tau\right) \dif\tau$，再通过两边逐次求导化为常微分方程验证结果。
 :::
 
 ::: solution {fold="closed"}
@@ -1707,7 +1707,7 @@ $\mathbf{W} = \begin{bmatrix} 1 & 1 & 1 & 1 \\ 1 & -\mathrm{i} & -1 & \mathrm{i}
 :::
 
 ::: exercise {#ex-ca-180 title="离散帕塞瓦尔恒等式"}
-证明离散帕塞瓦尔恒等式 $\sum_{n=0}^{N-1} \left\lvert x\left[n\right] \right\rvert^2 = \frac{1}{N}\sum_{k=0}^{N-1} \left\lvert X\left[k\right] \right\rvert^2$，并用@ref(ex-ca-177) 中的序列 $x_3$ 进行数值验证。
+证明离散帕塞瓦尔恒等式 $\displaystyle \sum_{n=0}^{N-1} \left\lvert x\left[n\right] \right\rvert^2 = \frac{1}{N}\sum_{k=0}^{N-1} \left\lvert X\left[k\right] \right\rvert^2$，并用@ref(ex-ca-177) 中的序列 $x_3$ 进行数值验证。
 :::
 
 ::: solution {fold="closed"}
@@ -1729,7 +1729,7 @@ $\mathbf{W} = \begin{bmatrix} 1 & 1 & 1 & 1 \\ 1 & -\mathrm{i} & -1 & \mathrm{i}
 :::
 
 ::: exercise {#ex-ca-182 title="基 2 FFT 蝶形分解"}
-将 $8$ 点 DFT $X\left[k\right] = \sum_{n=0}^{7} x\left[n\right]\mathrm{e}^{-2\pi\mathrm{i}kn / 8}$ 按奇偶下标分解为两个 $4$ 点 DFT，再递归分解为 $2$ 点 DFT，阐述基 $2$ 蝶形运算结构以及复杂度由 $O\left(N^2\right)$ 降至 $O\left(N\log N\right)$ 的机制。
+将 $8$ 点 DFT $\displaystyle X\left[k\right] = \sum_{n=0}^{7} x\left[n\right]\mathrm{e}^{-2\pi\mathrm{i}kn / 8}$ 按奇偶下标分解为两个 $4$ 点 DFT，再递归分解为 $2$ 点 DFT，阐述基 $2$ 蝶形运算结构以及复杂度由 $O\left(N^2\right)$ 降至 $O\left(N\log N\right)$ 的机制。
 :::
 
 ::: solution {fold="closed"}
@@ -1846,7 +1846,7 @@ $\left\lvert z \right\rvert > 2$ 对应 $2^n u\left[n\right]$；$\left\lvert z \
 :::
 
 ::: exercise {#ex-ca-193 title="围道积分法求 $Z$ 逆变换"}
-利用围道积分公式 $x\left[n\right] = \frac{1}{2\pi\mathrm{i}}\oint_C X\left(z\right) z^{n-1} \dif z$ 求 $X\left(z\right) = \frac{z}{z - a}$（$\left\lvert z \right\rvert > \left\lvert a \right\rvert,\; a \neq 0$）的逆变换。
+利用围道积分公式 $\displaystyle x\left[n\right] = \frac{1}{2\pi\mathrm{i}}\oint_C X\left(z\right) z^{n-1} \dif z$ 求 $X\left(z\right) = \frac{z}{z - a}$（$\left\lvert z \right\rvert > \left\lvert a \right\rvert,\; a \neq 0$）的逆变换。
 :::
 
 ::: solution {fold="closed"}
@@ -1904,7 +1904,7 @@ $y\left[n\right] = 2^{n + 1} - 1$（$n \geq 0$）。
 ### 其他积分变换
 
 ::: exercise {#ex-ca-199 title="傅里叶正弦变换"}
-采用归一化定义 $F_s\left(k\right) = \sqrt{\frac{2}{\pi}}\int_0^\infty f\left(x\right)\sin\left(kx\right)\dif x$，求 $f\left(x\right) = \mathrm{e}^{-ax}$（$a > 0$）的傅里叶正弦变换。
+采用归一化定义 $\displaystyle F_s\left(k\right) = \sqrt{\frac{2}{\pi}}\int_0^\infty f\left(x\right)\sin\left(kx\right)\dif x$，求 $f\left(x\right) = \mathrm{e}^{-ax}$（$a > 0$）的傅里叶正弦变换。
 :::
 
 ::: solution {fold="closed"}
@@ -1912,7 +1912,7 @@ $\sqrt{\frac{2}{\pi}}\frac{k}{a^2 + k^2}$。
 :::
 
 ::: exercise {#ex-ca-200 title="傅里叶余弦变换"}
-采用 $F_c\left(k\right) = \sqrt{\frac{2}{\pi}}\int_0^\infty f\left(x\right)\cos\left(kx\right)\dif x$，计算 $f\left(x\right) = \mathrm{e}^{-ax}$（$a > 0$）的傅里叶余弦变换，并比较其与正弦变换的渐近差异。
+采用 $\displaystyle F_c\left(k\right) = \sqrt{\frac{2}{\pi}}\int_0^\infty f\left(x\right)\cos\left(kx\right)\dif x$，计算 $f\left(x\right) = \mathrm{e}^{-ax}$（$a > 0$）的傅里叶余弦变换，并比较其与正弦变换的渐近差异。
 :::
 
 ::: solution {fold="closed"}
@@ -1924,7 +1924,7 @@ $\sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$；余弦变换在 $k = 0$ 非零且按
 :::
 
 ::: solution {fold="closed"}
-记全实轴热核 $G_t\left(x\right) = \frac{1}{\sqrt{4\pi\kappa t}}\mathrm{e}^{-x^2 / \left(4\kappa t\right)}$。齐次狄利克雷条件用正弦变换得 $u\left(x, t\right) = \int_0^\infty \bigl[G_t\left(x - y\right) - G_t\left(x + y\right)\bigr] f\left(y\right)\dif y$；齐次诺伊曼条件须改用傅里叶余弦变换，得 $u\left(x, t\right) = \int_0^\infty \bigl[G_t\left(x - y\right) + G_t\left(x + y\right)\bigr] f\left(y\right)\dif y$。
+记全实轴热核 $G_t\left(x\right) = \frac{1}{\sqrt{4\pi\kappa t}}\mathrm{e}^{-x^2 / \left(4\kappa t\right)}$。齐次狄利克雷条件用正弦变换得 $\displaystyle u\left(x, t\right) = \int_0^\infty \bigl[G_t\left(x - y\right) - G_t\left(x + y\right)\bigr] f\left(y\right)\dif y$；齐次诺伊曼条件须改用傅里叶余弦变换，得 $\displaystyle u\left(x, t\right) = \int_0^\infty \bigl[G_t\left(x - y\right) + G_t\left(x + y\right)\bigr] f\left(y\right)\dif y$。
 :::
 
 ::: exercise {#ex-ca-202 title="梅林变换基础"}
@@ -1944,7 +1944,7 @@ $\sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$；余弦变换在 $k = 0$ 非零且按
 :::
 
 ::: exercise {#ex-ca-204 title="梅林乘法卷积定理"}
-证明梅林卷积定理 $\mathcal{M}\left\{f *_M g\right\} = \mathcal{M}\left\{f\right\}\mathcal{M}\left\{g\right\}$，其中 $\left(f *_M g\right)\left(x\right) \coloneqq \int_0^\infty f\left(t\right) g\left(x / t\right)\frac{\mathrm{d}t}{t}$；并利用该定理求两个独立 $U\left(0, 1\right)$ 随机变量乘积的概率密度。
+证明梅林卷积定理 $\mathcal{M}\left\{f *_M g\right\} = \mathcal{M}\left\{f\right\}\mathcal{M}\left\{g\right\}$，其中 $\displaystyle \left(f *_M g\right)\left(x\right) \coloneqq \int_0^\infty f\left(t\right) g\left(x / t\right)\frac{\mathrm{d}t}{t}$；并利用该定理求两个独立 $U\left(0, 1\right)$ 随机变量乘积的概率密度。
 :::
 
 ::: solution {fold="closed"}
@@ -1952,7 +1952,7 @@ $\sqrt{\frac{2}{\pi}}\frac{a}{a^2 + k^2}$；余弦变换在 $k = 0$ 非零且按
 :::
 
 ::: exercise {#ex-ca-205 title="零阶汉克尔变换"}
-计算径向高斯函数 $f\left(r\right) = \mathrm{e}^{-ar^2}$（$a > 0$）的零阶汉克尔变换 $H_0\left(k\right) = \int_0^\infty \mathrm{e}^{-ar^2} J_0\left(kr\right) r \dif r$（提示：联系二维高斯函数的傅里叶变换）。
+计算径向高斯函数 $f\left(r\right) = \mathrm{e}^{-ar^2}$（$a > 0$）的零阶汉克尔变换 $\displaystyle H_0\left(k\right) = \int_0^\infty \mathrm{e}^{-ar^2} J_0\left(kr\right) r \dif r$（提示：联系二维高斯函数的傅里叶变换）。
 :::
 
 ::: solution {fold="closed"}
@@ -2020,8 +2020,8 @@ $Rf\left(\theta, p\right) = \sqrt{\frac{\pi}{a}}\,\mathrm{e}^{-ap^2}$，因原�
 ::: exercise {#ex-ca-210 title="柯西–斯蒂尔杰斯变换与阿贝尔变换"}
 完成以下两题：
 
-- (a) 对离散概率测度 $\mu = \frac{1}{3}\delta_{-1} + \frac{1}{3}\delta_0 + \frac{1}{3}\delta_2$ 计算柯西变换 $G_\mu\left(z\right) = \int \frac{\mathrm{d}\mu\left(x\right)}{z - x}$，说明如何由极点与留数恢复 $\mu$；
-- (b) 对径向函数 $f\left(r\right) = \mathrm{e}^{-ar^2}$ 计算阿贝尔变换 $A_f\left(p\right) = 2\int_p^\infty \frac{f\left(r\right) r}{\sqrt{r^2 - p^2}} \dif r$（$p \geq 0$），并与@ref(ex-ca-208) 对比。
+- (a) 对离散概率测度 $\mu = \frac{1}{3}\delta_{-1} + \frac{1}{3}\delta_0 + \frac{1}{3}\delta_2$ 计算柯西变换 $\displaystyle G_\mu\left(z\right) = \int \frac{\mathrm{d}\mu\left(x\right)}{z - x}$，说明如何由极点与留数恢复 $\mu$；
+- (b) 对径向函数 $f\left(r\right) = \mathrm{e}^{-ar^2}$ 计算阿贝尔变换 $\displaystyle A_f\left(p\right) = 2\int_p^\infty \frac{f\left(r\right) r}{\sqrt{r^2 - p^2}} \dif r$（$p \geq 0$），并与@ref(ex-ca-208) 对比。
 :::
 
 ::: solution {fold="closed"}
@@ -2056,11 +2056,11 @@ $\operatorname{STFT}_f\left(\tau, \omega\right) = \sqrt{2\pi}\sigma\,\mathrm{e}^
 :::
 
 ::: exercise {#ex-ca-214 title="哈尔小波基本性质"}
-设哈尔（Haar）母小波 $\psi\left(t\right) = \mathbf{1}_{\left[0, 1 / 2\right)}\left(t\right) - \mathbf{1}_{\left[1 / 2, 1\right)}\left(t\right)$，证明 $\int_{\RR} \psi\left(t\right)\dif t = 0$ 与 $\int_{\RR} \left\lvert \psi\left(t\right) \right\rvert^2 \dif t = 1$，并确定其消失矩阶数。
+设哈尔（Haar）母小波 $\psi\left(t\right) = \mathbf{1}_{\left[0, 1 / 2\right)}\left(t\right) - \mathbf{1}_{\left[1 / 2, 1\right)}\left(t\right)$，证明 $\displaystyle \int_{\RR} \psi\left(t\right)\dif t = 0$ 与 $\displaystyle \int_{\RR} \left\lvert \psi\left(t\right) \right\rvert^2 \dif t = 1$，并确定其消失矩阶数。
 :::
 
 ::: solution {fold="closed"}
-直接积分验证零均值与单位 $L^2$-范数；计算 $\int_0^1 t\psi\left(t\right)\dif t = -1 / 4 \neq 0$，故哈尔小波恰好具有 $1$ 阶消失矩。
+直接积分验证零均值与单位 $L^2$-范数；计算 $\displaystyle \int_0^1 t\psi\left(t\right)\dif t = -1 / 4 \neq 0$，故哈尔小波恰好具有 $1$ 阶消失矩。
 :::
 
 ::: exercise {#ex-ca-215 title="两级离散哈尔小波分解"}
@@ -2088,15 +2088,15 @@ $\operatorname{STFT}_f\left(\tau, \omega\right) = \sqrt{2\pi}\sigma\,\mathrm{e}^
 :::
 
 ::: exercise {#ex-ca-218 title="消失矩与多项式滤除"}
-若母小波满足 $\int_{\RR} t^k \psi\left(t\right)\dif t = 0$（$k = 0, \dots, m - 1$），证明其对任意次数小于 $m$ 的多项式的连续小波变换系数恒为零（在积分意义下），并说明其去趋势作用。
+若母小波满足 $\displaystyle \int_{\RR} t^k \psi\left(t\right)\dif t = 0$（$k = 0, \dots, m - 1$），证明其对任意次数小于 $m$ 的多项式的连续小波变换系数恒为零（在积分意义下），并说明其去趋势作用。
 :::
 
 ::: solution {fold="closed"}
-在 $\int P\left(t\right)\psi\left(\frac{t - b}{a}\right)\dif t$ 中作代换 $t = au + b$，将次数低于 $m$ 的多项式 $P\left(au + b\right)$ 展开为 $u$ 的幂次线性组合，逐项应用消失矩条件即得系数恒为零。该性质使小波自动抑制低阶多项式趋势项而突出局部奇异性。
+在 $\displaystyle \int P\left(t\right)\psi\left(\frac{t - b}{a}\right)\dif t$ 中作代换 $t = au + b$，将次数低于 $m$ 的多项式 $P\left(au + b\right)$ 展开为 $u$ 的幂次线性组合，逐项应用消失矩条件即得系数恒为零。该性质使小波自动抑制低阶多项式趋势项而突出局部奇异性。
 :::
 
 ::: exercise {#ex-ca-219 title="小波容许性条件与重建公式"}
-围绕容许性常数 $C_\psi = \int_{\RR} \frac{\left\lvert \widehat{\psi}\left(\omega\right) \right\rvert^2}{\left\lvert \omega \right\rvert} \dif\omega$：
+围绕容许性常数 $\displaystyle C_\psi = \int_{\RR} \frac{\left\lvert \widehat{\psi}\left(\omega\right) \right\rvert^2}{\left\lvert \omega \right\rvert} \dif\omega$：
 
 - (a) 解释为何要求母小波零均值；
 - (b) 证明高斯一阶导小波 $\psi\left(t\right) = t\mathrm{e}^{-t^2 / 2}$ 满足容许性并计算 $C_\psi$；
@@ -2104,8 +2104,8 @@ $\operatorname{STFT}_f\left(\tau, \omega\right) = \sqrt{2\pi}\sigma\,\mathrm{e}^
 :::
 
 ::: solution {fold="closed"}
-- (a) 为使 $\omega = 0$ 处 $1 / \left\lvert \omega \right\rvert$ 奇性可积，通常需 $\widehat{\psi}\left(0\right) = \int \psi\left(t\right)\dif t = 0$；
-- (b) $\widehat{\psi}\left(\omega\right) = -\mathrm{i}\sqrt{2\pi}\omega\mathrm{e}^{-\omega^2 / 2}$，算得 $C_\psi = 2\pi\int_{\RR} \left\lvert \omega \right\rvert\mathrm{e}^{-\omega^2}\dif\omega = 2\pi < \infty$；
+- (a) 为使 $\omega = 0$ 处 $1 / \left\lvert \omega \right\rvert$ 奇性可积，通常需 $\displaystyle \widehat{\psi}\left(0\right) = \int \psi\left(t\right)\dif t = 0$；
+- (b) $\widehat{\psi}\left(\omega\right) = -\mathrm{i}\sqrt{2\pi}\omega\mathrm{e}^{-\omega^2 / 2}$，算得 $\displaystyle C_\psi = 2\pi\int_{\RR} \left\lvert \omega \right\rvert\mathrm{e}^{-\omega^2}\dif\omega = 2\pi < \infty$；
 - (c) 双符号尺度下的精确重建公式为
 
 $$
@@ -2128,7 +2128,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$u\left(x, t\right) = \frac{1}{\sqrt{1 + 4a\kappa t}}\exp\left(-\frac{ax^2}{1 + 4a\kappa t}\right)$。随时间推移峰值按 $\left(1 + 4a\kappa t\right)^{-1 / 2}$ 衰减，分布宽度按 $\sqrt{1 + 4a\kappa t}$ 展宽，总热量 $\int_{\RR} u\left(x, t\right)\dif x \equiv \sqrt{\pi / a}$ 严格守恒。
+$u\left(x, t\right) = \frac{1}{\sqrt{1 + 4a\kappa t}}\exp\left(-\frac{ax^2}{1 + 4a\kappa t}\right)$。随时间推移峰值按 $\left(1 + 4a\kappa t\right)^{-1 / 2}$ 衰减，分布宽度按 $\sqrt{1 + 4a\kappa t}$ 展宽，总热量 $\displaystyle \int_{\RR} u\left(x, t\right)\dif x \equiv \sqrt{\pi / a}$ 严格守恒。
 :::
 
 ::: exercise {#ex-ca-222 title="一维波动方程"}
@@ -2144,7 +2144,7 @@ $u\left(x, t\right) = \frac{1}{2}\mathrm{e}^{-\left(x - ct\right)^2} + \frac{1}{
 :::
 
 ::: solution {fold="closed"}
-频域解 $\widehat{G}\left(\omega\right) = \frac{1}{\omega^2 + a^2}$，逆变换得格林函数 $G\left(x\right) = \frac{1}{2a}\mathrm{e}^{-a\left\lvert x \right\rvert}$，原方程的衰减解为 $u\left(x\right) = \frac{1}{2a}\int_{\RR} \mathrm{e}^{-a\left\lvert x - y \right\rvert} f\left(y\right)\dif y$。
+频域解 $\widehat{G}\left(\omega\right) = \frac{1}{\omega^2 + a^2}$，逆变换得格林函数 $G\left(x\right) = \frac{1}{2a}\mathrm{e}^{-a\left\lvert x \right\rvert}$，原方程的衰减解为 $\displaystyle u\left(x\right) = \frac{1}{2a}\int_{\RR} \mathrm{e}^{-a\left\lvert x - y \right\rvert} f\left(y\right)\dif y$。
 :::
 
 ::: exercise {#ex-ca-224 title="上半平面调和函数与泊松积分公式"}
@@ -2172,11 +2172,11 @@ $X + Y \sim N\left(3, 13\right)$；两个独立 $\operatorname{Exp}\left(\lambda
 :::
 
 ::: exercise {#ex-ca-227 title="特征函数法证明中心极限定理"}
-设 $X_1, \dots, X_n$ 独立同分布且均值 $\mu$、方差 $\sigma^2 > 0$。利用特征函数的二阶泰勒展开、独立乘积性质与莱维连续性定理证明 $\frac{\sum_{k=1}^{n} X_k - n\mu}{\sigma\sqrt{n}} \xrightarrow{d} N\left(0, 1\right)$。
+设 $X_1, \dots, X_n$ 独立同分布且均值 $\mu$、方差 $\sigma^2 > 0$。利用特征函数的二阶泰勒展开、独立乘积性质与莱维连续性定理证明 $\displaystyle \frac{\sum_{k=1}^{n} X_k - n\mu}{\sigma\sqrt{n}} \xrightarrow{d} N\left(0, 1\right)$。
 :::
 
 ::: solution {fold="closed"}
-令标准化变量 $Y_k = \left(X_k - \mu\right) / \sigma$，二阶泰勒展开得 $\phi_Y\left(t\right) = 1 - \frac{t^2}{2} + o\left(t^2\right)$；由独立性得 $\phi_{n^{-1 / 2}\sum Y_k}\left(t\right) = \bigl[\phi_Y\left(t / \sqrt{n}\right)\bigr]^n \to \mathrm{e}^{-t^2 / 2}$；最后由莱维连续性定理得依分布收敛于 $N\left(0, 1\right)$。
+令标准化变量 $Y_k = \left(X_k - \mu\right) / \sigma$，二阶泰勒展开得 $\phi_Y\left(t\right) = 1 - \frac{t^2}{2} + o\left(t^2\right)$；由独立性得 $\displaystyle \phi_{n^{-1 / 2}\sum Y_k}\left(t\right) = \bigl[\phi_Y\left(t / \sqrt{n}\right)\bigr]^n \to \mathrm{e}^{-t^2 / 2}$；最后由莱维连续性定理得依分布收敛于 $N\left(0, 1\right)$。
 :::
 
 ::: exercise {#ex-ca-228 title="奥恩斯坦–乌伦贝克过程的功率谱"}
@@ -2260,7 +2260,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-234 title="数值围道积分与留数验证"}
-实现通用复曲线积分数值求积函数，分别采用复合梯形法与辛普森法计算 $\oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z - 1} \dif z$ 与 $\oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z^3} \dif z$，与留数定理精确值对比，并分析离散点数、围道半径及极点距离对数值误差的影响。
+实现通用复曲线积分数值求积函数，分别采用复合梯形法与辛普森法计算 $\displaystyle \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z - 1} \dif z$ 与 $\displaystyle \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{z^3} \dif z$，与留数定理精确值对比，并分析离散点数、围道半径及极点距离对数值误差的影响。
 :::
 
 ::: solution {fold="closed"}
@@ -2306,7 +2306,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ca-239 title="STFT 与小波阈值去噪实验"}
-构造兼具时变频率与局部瞬态冲击的含噪信号，分别对比 FFT、STFT、CWT、多层 DWT 以及小波硬阈值/软阈值去噪方案，利用均方误差 $\operatorname{MSE} = \frac{1}{N}\sum_{n=1}^{N} \left(x_n - \widehat{x}_n\right)^2$ 与信噪比 $\operatorname{SNR} = 10\log_{10}\frac{\sum_n x_n^2}{\sum_n \left(x_n - \widehat{x}_n\right)^2}$ 评估不同小波基、分解层数与阈值策略的去噪表现。
+构造兼具时变频率与局部瞬态冲击的含噪信号，分别对比 FFT、STFT、CWT、多层 DWT 以及小波硬阈值/软阈值去噪方案，利用均方误差 $\displaystyle \operatorname{MSE} = \frac{1}{N}\sum_{n=1}^{N} \left(x_n - \widehat{x}_n\right)^2$ 与信噪比 $\displaystyle \operatorname{SNR} = 10\log_{10}\frac{\sum_n x_n^2}{\sum_n \left(x_n - \widehat{x}_n\right)^2}$ 评估不同小波基、分解层数与阈值策略的去噪表现。
 :::
 
 ::: solution {fold="closed"}

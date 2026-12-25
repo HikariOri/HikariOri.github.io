@@ -31,15 +31,15 @@ $$ {numbered=false}
 ::: definition {#def-calc-div-curl-lap title="散度、旋度与拉普拉斯算子"}
 设 $f$ 为二阶可微标量场，$\mathbf{F} = \left(P, Q, R\right)^{\mathsf{T}}$ 为可微三维向量场，分别定义：
 
-**(1)** 散度（Divergence）：刻画向量场在每一点向外发散或向内汇聚的局部通量密度，
+1. 散度（Divergence）：刻画向量场在每一点向外发散或向内汇聚的局部通量密度，
 
 $$
 \nabla \cdot \mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.
 $$ {#eq-calc-divergence}
 
-    不可压缩流体的速度场 $\mathbf{v}$ 处处满足无散条件 $\nabla \cdot \mathbf{v} = 0$。
+不可压缩流体的速度场 $\mathbf{v}$ 处处满足无散条件 $\nabla \cdot \mathbf{v} = 0$。
 
-**(2)** 旋度（Curl）：刻画三维向量场的局部旋转趋势（流体力学中称速度场旋度为涡量），
+2. 旋度（Curl）：刻画三维向量场的局部旋转趋势（流体力学中称速度场旋度为涡量），
 
 $$
 \nabla \times \mathbf{F} =
@@ -50,7 +50,7 @@ $$
       \end{bmatrix}.
 $$ {#eq-calc-curl}
 
-**(3)** 拉普拉斯算子（Laplacian）：定义为梯度的散度，即海森矩阵 @ref(eq-calc-hessian)的迹：
+3. 拉普拉斯算子（Laplacian）：定义为梯度的散度，即海森矩阵 @ref(eq-calc-hessian)的迹：
 
 $$
 \Delta f = \nabla^2 f = \nabla \cdot \left(\nabla f\right) = \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}} = \tr\left(\mathbf{H}_f\right).
@@ -106,13 +106,13 @@ $$ {numbered=false}
 设空间光滑曲线 $C$ 具有正则参数化 $\mathbf{r} \colon \left[a, b\right] \to \RR^3$（$\mathbf{r}'\left(t\right) \neq \mathbf{0}$），弧长微元为 $\mathrm{d}s = \left\lVert \mathbf{r}'\left(t\right) \right\rVert\dif t$，有向切向量微元为 $\mathrm{d}\mathbf{r} = \mathbf{r}'\left(t\right)\dif t$。
 
 ::: definition {#def-calc-line-integrals title="第一类与第二类曲线积分"}
-**(1)** 第一类（标量）曲线积分：标量场 $f$ 沿曲线弧长的累积（例如弯曲细丝的总质量），与曲线定向无关：
+1. 第一类（标量）曲线积分：标量场 $f$ 沿曲线弧长的累积（例如弯曲细丝的总质量），与曲线定向无关：
 
 $$
 \int_C f\dif s = \int_a^b f\left(\mathbf{r}\left(t\right)\right)\left\lVert \mathbf{r}'\left(t\right) \right\rVert\dif t.
 $$ {#eq-calc-line-scalar}
 
-**(2)** 第二类（向量）曲线积分：向量场 $\mathbf{F}$ 沿有向曲线切向的累积（例如变力沿轨道所做的功），反向定向时积分变号：
+2. 第二类（向量）曲线积分：向量场 $\mathbf{F}$ 沿有向曲线切向的累积（例如变力沿轨道所做的功），反向定向时积分变号：
 
 $$
 \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_a^b \left\langle \mathbf{F}\left(\mathbf{r}\left(t\right)\right), \mathbf{r}'\left(t\right) \right\rangle\dif t = \int_C P\dif x + Q\dif y + R\dif z.
@@ -132,13 +132,13 @@ $$ {#eq-calc-line-ftc}
 设空间正则光滑曲面 $S$ 由参数方程 $\mathbf{r} \colon D \subseteq \RR^2 \to \RR^3$（$\left(u, v\right) \mapsto \mathbf{r}\left(u, v\right)$）描述，其切向量 $\mathbf{r}_u = \frac{\partial \mathbf{r}}{\partial u}$ 与 $\mathbf{r}_v = \frac{\partial \mathbf{r}}{\partial v}$ 线性无关，外积 $\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}$ 确定了局部法方向，面积微元为 $\mathrm{d}S = \left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v$。
 
 ::: definition {#def-calc-surface-integrals title="第一类与第二类曲面积分"}
-**(1)** 第一类（标量）曲面积分：标量场 $f$ 沿曲面面积的积分（如薄壳质量或表面电荷总量），
+1. 第一类（标量）曲面积分：标量场 $f$ 沿曲面面积的积分（如薄壳质量或表面电荷总量），
 
 $$
 \iint_S f\dif S = \iint_D f\left(\mathbf{r}\left(u, v\right)\right)\left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v.
 $$ {#eq-calc-surf-scalar}
 
-**(2)** 第二类（通量）曲面积分：设 $S$ 为可定向曲面并选定连续单位法向量场 $\mathbf{n}$（通常取与 $\mathbf{r}_u \times \mathbf{r}_v$ 同向），向量场 $\mathbf{F}$ 穿过 $S$ 的通量（Flux）定义为
+2. 第二类（通量）曲面积分：设 $S$ 为可定向曲面并选定连续单位法向量场 $\mathbf{n}$（通常取与 $\mathbf{r}_u \times \mathbf{r}_v$ 同向），向量场 $\mathbf{F}$ 穿过 $S$ 的通量（Flux）定义为
 
 $$
 \iint_S \mathbf{F} \cdot \mathbf{n}\dif S = \iint_D \left\langle \mathbf{F}\left(\mathbf{r}\left(u, v\right)\right), \mathbf{r}_u \times \mathbf{r}_v \right\rangle\dif u\dif v.
@@ -173,7 +173,7 @@ $$
 \oint_{\partial D} P\dif x = -\int_a^b \left(\int_{g_1\left(x\right)}^{g_2\left(x\right)} \frac{\partial P}{\partial y}\left(x, y\right)\dif y\right)\dif x = -\iint_D \frac{\partial P}{\partial y}\dif A.
 $$ {numbered=false}
 
-  对称地，将 $D$ 写为 $y$-型区域 $D = \left\{\left(x, y\right) \mid c \leq y \leq d,\, h_1\left(y\right) \leq x \leq h_2\left(y\right)\right\}$，同理可得 $\oint_{\partial D} Q\dif y = \iint_D \frac{\partial Q}{\partial x}\dif A$。两式相加即得@ref(eq-calc-green)。对于一般可剖分区域（包括含空洞的多连通区域），添加若干辅助切线将其分解为有限个简单区域之和，公共内边界因两侧定向相反使线积分相互抵消，@ref(eq-calc-green)依然成立。
+  对称地，将 $D$ 写为 $y$-型区域 $D = \left\{\left(x, y\right) \mid c \leq y \leq d,\, h_1\left(y\right) \leq x \leq h_2\left(y\right)\right\}$，同理可得 $\displaystyle \oint_{\partial D} Q\dif y = \iint_D \frac{\partial Q}{\partial x}\dif A$。两式相加即得@ref(eq-calc-green)。对于一般可剖分区域（包括含空洞的多连通区域），添加若干辅助切线将其分解为有限个简单区域之和，公共内边界因两侧定向相反使线积分相互抵消，@ref(eq-calc-green)依然成立。
 :::
 
 ::: example {#ex-calc-green-area title="利用格林定理计算面积"}
@@ -183,7 +183,7 @@ $$
 \operatorname{Area}\left(D\right) = \frac{1}{2}\oint_{\partial D} \left(x\dif y - y\dif x\right).
 $$ {numbered=false}
 
-  例如对椭圆 $x = a\cos t, y = b\sin t$（$t \in \left[0, 2\pi\right]$），直接积分得 $\frac{1}{2}\int_0^{2\pi} a b\left(\cos^2 t + \sin^2 t\right)\dif t = \pi a b$。
+  例如对椭圆 $x = a\cos t, y = b\sin t$（$t \in \left[0, 2\pi\right]$），直接积分得 $\displaystyle \frac{1}{2}\int_0^{2\pi} a b\left(\cos^2 t + \sin^2 t\right)\dif t = \pi a b$。
 :::
 
 将格林定理从平面区域提升至三维空间中的弯曲有向曲面，即得斯托克斯定理；将二维边界转化为三维封闭曲面，即得高斯散度定理[@rudin-pma]。

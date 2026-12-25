@@ -156,7 +156,7 @@ $\mathbf{v} = R\omega\left(-\sin\omega t, \cos\omega t, 0\right)^{\mathsf{T}}$�
 :::
 
 ::: solution {fold="closed"}
-$\left\lVert \mathbf{r}'\left(t\right) \right\rVert = \sqrt{9 + 16} = 5$，总弧长 $L = \int_0^{2\pi} 5\dif t = 10\pi$；单位切向量 $\mathbf{T}\left(t\right) = \frac{1}{5}\left(-3\sin t, 3\cos t, 4\right)^{\mathsf{T}}$；弧长参数 $s = 5t$，自然参数化为 $\mathbf{r}\left(s\right) = \left(3\cos\frac{s}{5}, 3\sin\frac{s}{5}, \frac{4s}{5}\right)^{\mathsf{T}}$。
+$\left\lVert \mathbf{r}'\left(t\right) \right\rVert = \sqrt{9 + 16} = 5$，总弧长 $\displaystyle L = \int_0^{2\pi} 5\dif t = 10\pi$；单位切向量 $\mathbf{T}\left(t\right) = \frac{1}{5}\left(-3\sin t, 3\cos t, 4\right)^{\mathsf{T}}$；弧长参数 $s = 5t$，自然参数化为 $\mathbf{r}\left(s\right) = \left(3\cos\frac{s}{5}, 3\sin\frac{s}{5}, \frac{4s}{5}\right)^{\mathsf{T}}$。
 :::
 
 ::: exercise {#ex-va-14 title="平面抛物线曲率"}
@@ -225,7 +225,7 @@ $\mathbf{r}_u = \left(1, 0, 2u\right)^{\mathsf{T}},\; \mathbf{r}_v = \left(0, 1,
 :::
 
 ::: solution {fold="closed"}
-直接计算得 $\mathbf{r}_\theta \times \mathbf{r}_\phi = R^2\sin\theta\,\mathbf{e}_r$，其中单位外法向量 $\mathbf{e}_r = \left(\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta\right)^{\mathsf{T}}$；面积微元 $\mathrm{d}S = R^2\sin\theta\dif\theta\dif\phi$；球面总面积 $\int_0^{2\pi}\dif\phi\int_0^\pi R^2\sin\theta\dif\theta = 4\pi R^2$。
+直接计算得 $\mathbf{r}_\theta \times \mathbf{r}_\phi = R^2\sin\theta\,\mathbf{e}_r$，其中单位外法向量 $\mathbf{e}_r = \left(\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta\right)^{\mathsf{T}}$；面积微元 $\mathrm{d}S = R^2\sin\theta\dif\theta\dif\phi$；球面总面积 $\displaystyle \int_0^{2\pi}\dif\phi\int_0^\pi R^2\sin\theta\dif\theta = 4\pi R^2$。
 :::
 
 ::: exercise {#ex-va-20 title="螺旋面的第一基本形式"}
@@ -470,7 +470,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-参数化 $\mathbf{r}\left(t\right) = \left(R\cos t, R\sin t, 0\right)^{\mathsf{T}}$ 得 $\oint_{C_R} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_0^{2\pi} \omega R^2\dif t = 2\pi\omega R^2$，除以面积 $\pi R^2$ 得 $2\omega = \left(\nabla \times \mathbf{F}\right)_z$。
+参数化 $\mathbf{r}\left(t\right) = \left(R\cos t, R\sin t, 0\right)^{\mathsf{T}}$ 得 $\displaystyle \oint_{C_R} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \int_0^{2\pi} \omega R^2\dif t = 2\pi\omega R^2$，除以面积 $\pi R^2$ 得 $2\omega = \left(\nabla \times \mathbf{F}\right)_z$。
 :::
 
 ### 雅可比矩阵、海森矩阵与矢量恒等式
@@ -582,11 +582,11 @@ $\varepsilon$–$\delta$ 缩并按指标是否相等及配对顺序分情况验�
 ### 线积分、面积分与体积分
 
 ::: exercise {#ex-va-51 title="第一类曲线积分"}
-计算标量线积分 $I = \int_C \left(x + y\right)\dif s$，其中 $C$ 为从 $\left(0, 0\right)$ 到 $\left(1, 1\right)$ 的直线段。
+计算标量线积分 $\displaystyle I = \int_C \left(x + y\right)\dif s$，其中 $C$ 为从 $\left(0, 0\right)$ 到 $\left(1, 1\right)$ 的直线段。
 :::
 
 ::: solution {fold="closed"}
-取 $\mathbf{r}\left(t\right) = \left(t, t\right)^{\mathsf{T}}$（$0 \leq t \leq 1$），$\mathrm{d}s = \sqrt{2}\dif t$，故 $I = \int_0^1 2t\sqrt{2}\dif t = \sqrt{2}$。
+取 $\mathbf{r}\left(t\right) = \left(t, t\right)^{\mathsf{T}}$（$0 \leq t \leq 1$），$\mathrm{d}s = \sqrt{2}\dif t$，故 $\displaystyle I = \int_0^1 2t\sqrt{2}\dif t = \sqrt{2}$。
 :::
 
 ::: exercise {#ex-va-52 title="圆环细丝的质量与质心"}
@@ -594,11 +594,11 @@ $\varepsilon$–$\delta$ 缩并按指标是否相等及配对顺序分情况验�
 :::
 
 ::: solution {fold="closed"}
-参数化 $x = R\cos\theta,\; y = R\sin\theta$（$\mathrm{d}s = R\dif\theta$），总质量 $M = \int_0^{2\pi} \rho_0\left(1 + \cos\theta\right)R\dif\theta = 2\pi R\rho_0$；由对称性 $\bar{y} = 0$，且 $\bar{x} = \frac{1}{M}\int_0^{2\pi} R\cos\theta\,\rho_0\left(1 + \cos\theta\right)R\dif\theta = R / 2$，故质心为 $\left(R / 2, 0\right)$。
+参数化 $x = R\cos\theta,\; y = R\sin\theta$（$\mathrm{d}s = R\dif\theta$），总质量 $\displaystyle M = \int_0^{2\pi} \rho_0\left(1 + \cos\theta\right)R\dif\theta = 2\pi R\rho_0$；由对称性 $\bar{y} = 0$，且 $\displaystyle \bar{x} = \frac{1}{M}\int_0^{2\pi} R\cos\theta\,\rho_0\left(1 + \cos\theta\right)R\dif\theta = R / 2$，故质心为 $\left(R / 2, 0\right)$。
 :::
 
 ::: exercise {#ex-va-53 title="第二类曲线积分与路径对比"}
-设 $\mathbf{F}\left(x, y\right) = \left(y, x\right)^{\mathsf{T}}$，计算从 $\left(0, 0\right)$ 到 $\left(2, 1\right)$ 的线积分 $\int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$：
+设 $\mathbf{F}\left(x, y\right) = \left(y, x\right)^{\mathsf{T}}$，计算从 $\left(0, 0\right)$ 到 $\left(2, 1\right)$ 的线积分 $\displaystyle \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$：
 
 1. 沿连接两点的直线段；
 2. 沿折线 $\left(0, 0\right) \to \left(2, 0\right) \to \left(2, 1\right)$。
@@ -611,7 +611,7 @@ $\varepsilon$–$\delta$ 缩并按指标是否相等及配对顺序分情况验�
 :::
 
 ::: exercise {#ex-va-54 title="非保守场的路径相关性"}
-设 $\mathbf{F}\left(x, y\right) = \left(-y, x\right)^{\mathsf{T}}$，分别沿下列四条从 $A = \left(0, 0\right)$ 到 $B = \left(1, 1\right)$ 的路径计算 $\int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$：
+设 $\mathbf{F}\left(x, y\right) = \left(-y, x\right)^{\mathsf{T}}$，分别沿下列四条从 $A = \left(0, 0\right)$ 到 $B = \left(1, 1\right)$ 的路径计算 $\displaystyle \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$：
 
 1. 直线 $y = x$；
 2. 抛物线 $y = x^2$；
@@ -626,30 +626,30 @@ $\varepsilon$–$\delta$ 缩并按指标是否相等及配对顺序分情况验�
 :::
 
 ::: exercise {#ex-va-55 title="空间闭曲线的环流"}
-设 $\mathbf{F} = \left(-2y, 2x, 3z\right)^{\mathsf{T}}$，闭曲线参数化为 $\mathbf{r}\left(t\right) = \left(2\cos t, 2\sin t, 1\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$）。使用直接参数化方法计算环流 $\Gamma = \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
+设 $\mathbf{F} = \left(-2y, 2x, 3z\right)^{\mathsf{T}}$，闭曲线参数化为 $\mathbf{r}\left(t\right) = \left(2\cos t, 2\sin t, 1\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$）。使用直接参数化方法计算环流 $\displaystyle \Gamma = \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{r}'\left(t\right) = \left(-2\sin t, 2\cos t, 0\right)^{\mathsf{T}}$，沿曲线 $\mathbf{F}\left(\mathbf{r}\left(t\right)\right) = \left(-4\sin t, 4\cos t, 3\right)^{\mathsf{T}}$，故 $\mathbf{F} \cdot \mathbf{r}' = 8$，$\Gamma = \int_0^{2\pi} 8\dif t = 16\pi$。
+$\mathbf{r}'\left(t\right) = \left(-2\sin t, 2\cos t, 0\right)^{\mathsf{T}}$，沿曲线 $\mathbf{F}\left(\mathbf{r}\left(t\right)\right) = \left(-4\sin t, 4\cos t, 3\right)^{\mathsf{T}}$，故 $\mathbf{F} \cdot \mathbf{r}' = 8$，$\displaystyle \Gamma = \int_0^{2\pi} 8\dif t = 16\pi$。
 :::
 
 ::: exercise {#ex-va-56 title="倾斜平面的第一类面积分"}
 设平面片 $S \colon z = x + y$（$0 \leq x \leq 1,\; 0 \leq y \leq 1$）。求：
 
 1. 曲面面积；
-2. 第一类面积分 $\iint_S \left(x + y + z\right)\dif S$。
+2. 第一类面积分 $\displaystyle \iint_S \left(x + y + z\right)\dif S$。
 :::
 
 ::: solution {fold="closed"}
-由@ref(prop-va-graph-surface) 得 $\mathrm{d}S = \sqrt{1 + 1^2 + 1^2}\dif x\dif y = \sqrt{3}\dif x\dif y$，故曲面面积为 $\sqrt{3}$；在 $S$ 上 $x + y + z = 2\left(x + y\right)$，从而 $\iint_S \left(x + y + z\right)\dif S = 2\sqrt{3}\int_0^1\int_0^1 \left(x + y\right)\dif x\dif y = 2\sqrt{3}$。
+由@ref(prop-va-graph-surface) 得 $\mathrm{d}S = \sqrt{1 + 1^2 + 1^2}\dif x\dif y = \sqrt{3}\dif x\dif y$，故曲面面积为 $\sqrt{3}$；在 $S$ 上 $x + y + z = 2\left(x + y\right)$，从而 $\displaystyle \iint_S \left(x + y + z\right)\dif S = 2\sqrt{3}\int_0^1\int_0^1 \left(x + y\right)\dif x\dif y = 2\sqrt{3}$。
 :::
 
 ::: exercise {#ex-va-57 title="开放抛物面的通量积分"}
-设 $\mathbf{F} = \left(x, y, z\right)^{\mathsf{T}}$，曲面为抛物面 $S \colon z = 4 - x^2 - y^2$（$z \geq 0$），取向上单位法向量。直接利用显式曲面公式计算通量 $\iint_S \mathbf{F} \cdot \mathrm{d}\mathbf{S}$。
+设 $\mathbf{F} = \left(x, y, z\right)^{\mathsf{T}}$，曲面为抛物面 $S \colon z = 4 - x^2 - y^2$（$z \geq 0$），取向上单位法向量。直接利用显式曲面公式计算通量 $\displaystyle \iint_S \mathbf{F} \cdot \mathrm{d}\mathbf{S}$。
 :::
 
 ::: solution {fold="closed"}
-向上有向面积微元 $\mathrm{d}\mathbf{S} = \left(2x, 2y, 1\right)^{\mathsf{T}}\dif x\dif y$，代入 $z = 4 - x^2 - y^2$ 后转为极坐标得 $\Phi = 2\pi\int_0^2 \left(4 + r^2\right)r\dif r = 24\pi$（详见@ref(exa-va-paraboloid-flux)）。
+向上有向面积微元 $\mathrm{d}\mathbf{S} = \left(2x, 2y, 1\right)^{\mathsf{T}}\dif x\dif y$，代入 $z = 4 - x^2 - y^2$ 后转为极坐标得 $\displaystyle \Phi = 2\pi\int_0^2 \left(4 + r^2\right)r\dif r = 24\pi$（详见@ref(exa-va-paraboloid-flux)）。
 :::
 
 ::: exercise {#ex-va-58 title="球面通量的直接参数化计算"}
@@ -657,7 +657,7 @@ $\mathbf{r}'\left(t\right) = \left(-2\sin t, 2\cos t, 0\right)^{\mathsf{T}}$，�
 :::
 
 ::: solution {fold="closed"}
-球面上 $\mathbf{F} = R\mathbf{e}_r$、单位外法向量 $\mathbf{n} = \mathbf{e}_r$，故 $\mathbf{F} \cdot \mathbf{n} = R$；直接积分得 $\Phi = \int_0^{2\pi}\dif\phi\int_0^\pi R \cdot R^2\sin\theta\dif\theta = 4\pi R^3$。
+球面上 $\mathbf{F} = R\mathbf{e}_r$、单位外法向量 $\mathbf{n} = \mathbf{e}_r$，故 $\mathbf{F} \cdot \mathbf{n} = R$；直接积分得 $\displaystyle \Phi = \int_0^{2\pi}\dif\phi\int_0^\pi R \cdot R^2\sin\theta\dif\theta = 4\pi R^3$。
 :::
 
 ::: exercise {#ex-va-59 title="均匀实心球的转动惯量"}
@@ -669,7 +669,7 @@ $\mathbf{r}'\left(t\right) = \left(-2\sin t, 2\cos t, 0\right)^{\mathsf{T}}$，�
 :::
 
 ::: solution {fold="closed"}
-总质量 $M = \rho_0\int_0^{2\pi}\dif\phi\int_0^\pi\sin\theta\dif\theta\int_0^R r^2\dif r = \frac{4}{3}\pi R^3\rho_0$；由球对称性质心在原点；因 $x^2 + y^2 = r^2\sin^2\theta$，转动惯量 $I_z = \rho_0\int_0^R r^4\dif r\int_0^\pi \sin^3\theta\dif\theta\int_0^{2\pi}\dif\phi = \rho_0 \cdot \frac{R^5}{5} \cdot \frac{4}{3} \cdot 2\pi = \frac{2}{5}MR^2$。
+总质量 $\displaystyle M = \rho_0\int_0^{2\pi}\dif\phi\int_0^\pi\sin\theta\dif\theta\int_0^R r^2\dif r = \frac{4}{3}\pi R^3\rho_0$；由球对称性质心在原点；因 $x^2 + y^2 = r^2\sin^2\theta$，转动惯量 $\displaystyle I_z = \rho_0\int_0^R r^4\dif r\int_0^\pi \sin^3\theta\dif\theta\int_0^{2\pi}\dif\phi = \rho_0 \cdot \frac{R^5}{5} \cdot \frac{4}{3} \cdot 2\pi = \frac{2}{5}MR^2$。
 :::
 
 ::: exercise {#ex-va-60 title="圆管层流的体积流量与平均速度"}
@@ -688,7 +688,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-极坐标下体积流量 $Q = \int_0^{2\pi}\dif\phi\int_0^R v_{\max}\left(1 - r^2 / R^2\right)r\dif r = \frac{1}{2}\pi R^2 v_{\max}$；截面平均速度 $\bar{v} = Q / \left(\pi R^2\right) = v_{\max} / 2$；质量流量为 $\rho Q = \frac{1}{2}\pi\rho R^2 v_{\max}$；最大速度与平均速度之比为 $2$。
+极坐标下体积流量 $\displaystyle Q = \int_0^{2\pi}\dif\phi\int_0^R v_{\max}\left(1 - r^2 / R^2\right)r\dif r = \frac{1}{2}\pi R^2 v_{\max}$；截面平均速度 $\bar{v} = Q / \left(\pi R^2\right) = v_{\max} / 2$；质量流量为 $\rho Q = \frac{1}{2}\pi\rho R^2 v_{\max}$；最大速度与平均速度之比为 $2$。
 :::
 
 ### Green、Gauss 与 Stokes 积分定理
@@ -702,15 +702,15 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-由 $Q_x - P_y = 1 - \left(-1\right) = 2$，应用 Green 定理得 $\iint_{x^2+y^2 \leq 1} 2\dif A = 2\pi$。
+由 $Q_x - P_y = 1 - \left(-1\right) = 2$，应用 Green 定理得 $\displaystyle \iint_{x^2+y^2 \leq 1} 2\dif A = 2\pi$。
 :::
 
 ::: exercise {#ex-va-62 title="利用 Green 定理推导椭圆面积"}
-给定参数椭圆 $x = a\cos t,\; y = b\sin t$（$a, b > 0,\; 0 \leq t \leq 2\pi$），利用边界积分面积公式 $A = \frac{1}{2}\oint_C \left(x\dif y - y\dif x\right)$ 推导该椭圆的面积。
+给定参数椭圆 $x = a\cos t,\; y = b\sin t$（$a, b > 0,\; 0 \leq t \leq 2\pi$），利用边界积分面积公式 $\displaystyle A = \frac{1}{2}\oint_C \left(x\dif y - y\dif x\right)$ 推导该椭圆的面积。
 :::
 
 ::: solution {fold="closed"}
-直接计算 $x\dif y - y\dif x = \left(a\cos t\right)\left(b\cos t\dif t\right) - \left(b\sin t\right)\left(-a\sin t\dif t\right) = ab\dif t$，故 $A = \frac{1}{2}\int_0^{2\pi} ab\dif t = \pi ab$。
+直接计算 $x\dif y - y\dif x = \left(a\cos t\right)\left(b\cos t\dif t\right) - \left(b\sin t\right)\left(-a\sin t\dif t\right) = ab\dif t$，故 $\displaystyle A = \frac{1}{2}\int_0^{2\pi} ab\dif t = \pi ab$。
 :::
 
 ::: exercise {#ex-va-63 title="Green 定理与多边形鞋带公式"}
@@ -726,7 +726,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\nabla \cdot \mathbf{F} = 3\left(x^2 + y^2 + z^2\right)$。由散度定理及对称性，通量 $\Phi = 3 \cdot 3\int_{-1}^1\int_{-1}^1\int_{-1}^1 x^2\dif x\dif y\dif z = 9 \cdot \frac{2}{3} \cdot 2 \cdot 2 = 24$。
+$\nabla \cdot \mathbf{F} = 3\left(x^2 + y^2 + z^2\right)$。由散度定理及对称性，通量 $\displaystyle \Phi = 3 \cdot 3\int_{-1}^1\int_{-1}^1\int_{-1}^1 x^2\dif x\dif y\dif z = 9 \cdot \frac{2}{3} \cdot 2 \cdot 2 = 24$。
 :::
 
 ::: exercise {#ex-va-65 title="球形区域的 Gauss 散度定理"}
@@ -734,35 +734,35 @@ $\nabla \cdot \mathbf{F} = 3\left(x^2 + y^2 + z^2\right)$。由散度定理及�
 :::
 
 ::: solution {fold="closed"}
-$\nabla \cdot \mathbf{F} = 3r^2$。球坐标下 $\Phi = \iiint_{r \leq R} 3r^2\dif V = 12\pi\int_0^R r^4\dif r = \frac{12\pi R^5}{5}$。
+$\nabla \cdot \mathbf{F} = 3r^2$。球坐标下 $\displaystyle \Phi = \iiint_{r \leq R} 3r^2\dif V = 12\pi\int_0^R r^4\dif r = \frac{12\pi R^5}{5}$。
 :::
 
 ::: exercise {#ex-va-66 title="开放曲面的补面法"}
-设 $\mathbf{F} = \left(x, y, z + 1\right)^{\mathsf{T}}$，曲面 $S$ 为单位球的上半球面 $x^2 + y^2 + z^2 = 1$（$z \geq 0$），取向外单位法向量。通过在底部补上水平圆盘构造封闭曲面，计算通量 $\iint_S \mathbf{F} \cdot \mathrm{d}\mathbf{S}$。
+设 $\mathbf{F} = \left(x, y, z + 1\right)^{\mathsf{T}}$，曲面 $S$ 为单位球的上半球面 $x^2 + y^2 + z^2 = 1$（$z \geq 0$），取向外单位法向量。通过在底部补上水平圆盘构造封闭曲面，计算通量 $\displaystyle \iint_S \mathbf{F} \cdot \mathrm{d}\mathbf{S}$。
 :::
 
 ::: solution {fold="closed"}
-补上底部单位圆盘 $D$（$z = 0$，外法向量 $-\mathbf{e}_z$）围成封闭上半球 $V$。因 $\nabla \cdot \mathbf{F} = 3$，封闭边界总通量 $\Phi_{\text{闭}} = 3 \cdot \frac{2}{3}\pi = 2\pi$；底面通量 $\Phi_D = \iint_D \left(x, y, 1\right)^{\mathsf{T}} \cdot \left(-\mathbf{e}_z\right)\dif A = -\pi$；故上半球面通量 $\Phi_S = \Phi_{\text{闭}} - \Phi_D = 3\pi$。
+补上底部单位圆盘 $D$（$z = 0$，外法向量 $-\mathbf{e}_z$）围成封闭上半球 $V$。因 $\nabla \cdot \mathbf{F} = 3$，封闭边界总通量 $\Phi_{\text{闭}} = 3 \cdot \frac{2}{3}\pi = 2\pi$；底面通量 $\displaystyle \Phi_D = \iint_D \left(x, y, 1\right)^{\mathsf{T}} \cdot \left(-\mathbf{e}_z\right)\dif A = -\pi$；故上半球面通量 $\Phi_S = \Phi_{\text{闭}} - \Phi_D = 3\pi$。
 :::
 
 ::: exercise {#ex-va-67 title="Stokes 定理基础计算"}
-设 $\mathbf{F} = \left(z, x, y\right)^{\mathsf{T}}$，闭曲线 $C$ 为平面 $z = 1$ 与圆柱面 $x^2 + y^2 = 4$ 的交线，从正 $z$ 轴俯视为逆时针方向。应用 Stokes 定理计算环流 $\oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
+设 $\mathbf{F} = \left(z, x, y\right)^{\mathsf{T}}$，闭曲线 $C$ 为平面 $z = 1$ 与圆柱面 $x^2 + y^2 = 4$ 的交线，从正 $z$ 轴俯视为逆时针方向。应用 Stokes 定理计算环流 $\displaystyle \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
 :::
 
 ::: solution {fold="closed"}
-$\nabla \times \mathbf{F} = \left(1, 1, 1\right)^{\mathsf{T}}$。选取平面 $z = 1$ 上半径为 $2$ 的水平圆盘 $S$（按右手定则向上法向量为 $\mathbf{e}_z$），由 Stokes 定理得 $\Gamma = \iint_S 1\dif S = 4\pi$。
+$\nabla \times \mathbf{F} = \left(1, 1, 1\right)^{\mathsf{T}}$。选取平面 $z = 1$ 上半径为 $2$ 的水平圆盘 $S$（按右手定则向上法向量为 $\mathbf{e}_z$），由 Stokes 定理得 $\displaystyle \Gamma = \iint_S 1\dif S = 4\pi$。
 :::
 
 ::: exercise {#ex-va-68 title="倾斜三角形上的 Stokes 定理"}
-设 $\mathbf{F} = \left(-y, x, z\right)^{\mathsf{T}}$，曲线 $C$ 为平面 $x + y + z = 1$ 在第一卦限内截得的三角形边界，取指向第一卦限的法向量并与 $C$ 构成右手定向。求环流 $\oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
+设 $\mathbf{F} = \left(-y, x, z\right)^{\mathsf{T}}$，曲线 $C$ 为平面 $x + y + z = 1$ 在第一卦限内截得的三角形边界，取指向第一卦限的法向量并与 $C$ 构成右手定向。求环流 $\displaystyle \oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$。
 :::
 
 ::: solution {fold="closed"}
-$\nabla \times \mathbf{F} = \left(0, 0, 2\right)^{\mathsf{T}}$。平面 $z = 1 - x - y$ 在第一卦限内的向上有向面积微元为 $\mathrm{d}\mathbf{S} = \left(1, 1, 1\right)^{\mathsf{T}}\dif x\dif y$，其在 $xy$ 平面上的投影三角形面积为 $1/2$，故由 Stokes 定理得 $\Gamma = \iint_D 2\dif x\dif y = 1$。
+$\nabla \times \mathbf{F} = \left(0, 0, 2\right)^{\mathsf{T}}$。平面 $z = 1 - x - y$ 在第一卦限内的向上有向面积微元为 $\mathrm{d}\mathbf{S} = \left(1, 1, 1\right)^{\mathsf{T}}\dif x\dif y$，其在 $xy$ 平面上的投影三角形面积为 $1/2$，故由 Stokes 定理得 $\displaystyle \Gamma = \iint_D 2\dif x\dif y = 1$。
 :::
 
 ::: exercise {#ex-va-69 title="Stokes 定理中的换曲面技巧"}
-设 $\mathbf{F} = \left(yz, zx, x^2 + y^2\right)^{\mathsf{T}}$，曲面 $S$ 为单位球的上半球面（取向外法向量）。分别通过边界圆周线积分以及替换为同边界水平圆盘的方法，计算旋度通量 $\iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathrm{d}\mathbf{S}$，并比较换曲面法与补面法在圆盘法向选择上的差异。
+设 $\mathbf{F} = \left(yz, zx, x^2 + y^2\right)^{\mathsf{T}}$，曲面 $S$ 为单位球的上半球面（取向外法向量）。分别通过边界圆周线积分以及替换为同边界水平圆盘的方法，计算旋度通量 $\displaystyle \iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathrm{d}\mathbf{S}$，并比较换曲面法与补面法在圆盘法向选择上的差异。
 :::
 
 ::: solution {fold="closed"}
@@ -781,7 +781,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-将乘积散度恒等式 $\nabla \cdot \left(f\mathbf{F}\right) = \nabla f \cdot \mathbf{F} + f\left(\nabla \cdot \mathbf{F}\right)$ 在 $V$ 上积分并应用 Gauss 散度定理即证第一式（对应一维分部积分 $\int_a^b \left(f'g + fg'\right)\dif x = \left[fg\right]_a^b$）。取 $\mathbf{F} = \nabla g$ 即得 Green 第一恒等@ref(eq-va-green-1st)，交换 $f, g$ 相减即得 Green 第二恒等@ref(eq-va-green-2nd)。
+将乘积散度恒等式 $\nabla \cdot \left(f\mathbf{F}\right) = \nabla f \cdot \mathbf{F} + f\left(\nabla \cdot \mathbf{F}\right)$ 在 $V$ 上积分并应用 Gauss 散度定理即证第一式（对应一维分部积分 $\displaystyle \int_a^b \left(f'g + fg'\right)\dif x = \left[fg\right]_a^b$）。取 $\mathbf{F} = \nabla g$ 即得 Green 第一恒等@ref(eq-va-green-1st)，交换 $f, g$ 相减即得 Green 第二恒等@ref(eq-va-green-2nd)。
 :::
 
 ### 保守场、势函数、亥姆霍兹分解与拓扑
@@ -829,7 +829,7 @@ $\mathbf{F}_1$ 保守，势函数 $x^2 + y^2 + z^2 + C$；$\mathbf{F}_2$ 保守�
 :::
 
 ::: solution {fold="closed"}
-按 $(1) \implies (2) \implies (3) \implies (2) \implies (1)$ 循证：关键步骤 $(2) \implies (1)$ 为固定基点 $\mathbf{r}_0 \in \Omega$，定义 $\phi\left(\mathbf{r}\right) \coloneqq \int_{\mathbf{r}_0}^{\mathbf{r}} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$，在终点沿第 $i$ 坐标轴附加微小线段并取差商极限即证 $\partial_i\phi = F_i$（详见@ref(thm-va-conservative-equiv) 之证明）。
+按 $(1) \implies (2) \implies (3) \implies (2) \implies (1)$ 循证：关键步骤 $(2) \implies (1)$ 为固定基点 $\mathbf{r}_0 \in \Omega$，定义 $\displaystyle \phi\left(\mathbf{r}\right) \coloneqq \int_{\mathbf{r}_0}^{\mathbf{r}} \mathbf{F} \cdot \mathrm{d}\mathbf{r}$，在终点沿第 $i$ 坐标轴附加微小线段并取差商极限即证 $\partial_i\phi = F_i$（详见@ref(thm-va-conservative-equiv) 之证明）。
 :::
 
 ::: exercise {#ex-va-75 title="穿孔平面中的无旋非保守场"}
@@ -956,7 +956,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-由 $\partial_i r = x_i / r$ 得 $\partial_i\left(r^\alpha\right) = \alpha r^{\alpha-2}x_i$，再求偏导并对 $i = 1, \dots, n$ 求和得 $\Delta\left(r^\alpha\right) = \alpha n r^{\alpha-2} + \alpha\left(\alpha - 2\right)r^{\alpha-4}\sum_i x_i^2 = \alpha\left(\alpha + n - 2\right)r^{\alpha-2}$；故 $r^\alpha$ 调和当且仅当 $\alpha = 0$ 或 $\alpha = 2 - n$。
+由 $\partial_i r = x_i / r$ 得 $\partial_i\left(r^\alpha\right) = \alpha r^{\alpha-2}x_i$，再求偏导并对 $i = 1, \dots, n$ 求和得 $\displaystyle \Delta\left(r^\alpha\right) = \alpha n r^{\alpha-2} + \alpha\left(\alpha - 2\right)r^{\alpha-4}\sum_i x_i^2 = \alpha\left(\alpha + n - 2\right)r^{\alpha-2}$；故 $r^\alpha$ 调和当且仅当 $\alpha = 0$ 或 $\alpha = 2 - n$。
 :::
 
 ::: exercise {#ex-va-87 title="各维数下的径向 Laplace 方程"}
@@ -991,7 +991,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-对任意 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR^3\right)$，在挖去小球 $B_\varepsilon$ 的外部应用散度定理得 $-\iiint_{r > \varepsilon} \mathbf{F} \cdot \nabla\varphi\dif V = \varepsilon^{-2}\oiint_{r=\varepsilon} \varphi\dif S \to 4\pi\varphi\left(\mathbf{0}\right)$，从而证得 $\nabla \cdot \left(\mathbf{r} / r^3\right) = 4\pi\delta^{\left(3\right)}\left(\mathbf{r}\right)$；结合 $\nabla\left(1 / r\right) = -\mathbf{r} / r^3$ 即证第二式（详见@ref(prop-va-dirac-delta)）。
+对任意 $\varphi \in C_{\mathrm{c}}^\infty\left(\RR^3\right)$，在挖去小球 $B_\varepsilon$ 的外部应用散度定理得 $\displaystyle -\iiint_{r > \varepsilon} \mathbf{F} \cdot \nabla\varphi\dif V = \varepsilon^{-2}\oiint_{r=\varepsilon} \varphi\dif S \to 4\pi\varphi\left(\mathbf{0}\right)$，从而证得 $\nabla \cdot \left(\mathbf{r} / r^3\right) = 4\pi\delta^{\left(3\right)}\left(\mathbf{r}\right)$；结合 $\nabla\left(1 / r\right) = -\mathbf{r} / r^3$ 即证第二式（详见@ref(prop-va-dirac-delta)）。
 :::
 
 ::: exercise {#ex-va-90 title="柱坐标下的质点速度与加速度公式"}
@@ -1060,7 +1060,7 @@ $\mathbf{v} = \left(x, -y\right)^{\mathsf{T}}$，散度与旋度均为零；流�
 :::
 
 ::: solution {fold="closed"}
-动量方程退化为 $\mu u''\left(y\right) = 0$，由无滑移条件 $u\left(0\right) = 0,\; u\left(H\right) = U$ 解得线性速度剖面 $u\left(y\right) = U y / H$；涡量 $\boldsymbol{\omega} = -\left(U / H\right)\mathbf{e}_z$；常剪切应力 $\tau_{xy} = \mu U / H$；单位宽度流量 $Q' = \int_0^H u\left(y\right)\dif y = UH / 2$。
+动量方程退化为 $\mu u''\left(y\right) = 0$，由无滑移条件 $u\left(0\right) = 0,\; u\left(H\right) = U$ 解得线性速度剖面 $u\left(y\right) = U y / H$；涡量 $\boldsymbol{\omega} = -\left(U / H\right)\mathbf{e}_z$；常剪切应力 $\tau_{xy} = \mu U / H$；单位宽度流量 $\displaystyle Q' = \int_0^H u\left(y\right)\dif y = UH / 2$。
 :::
 
 ::: exercise {#ex-va-96 title="均匀带电绝缘球的电场与电势"}
@@ -1144,7 +1144,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-相容性条件要求 $\int_\Omega 6\dif V = \int_{\partial\Omega} \partial_n u\dif S$，左端为 $6$。
+相容性条件要求 $\displaystyle \int_\Omega 6\dif V = \int_{\partial\Omega} \partial_n u\dif S$，左端为 $6$。
 
 1. 若 $\partial_n u = 0$，右端为 $0 \neq 6$，无光滑解；
 2. 六个单位正方形面积之和为 $6$，相容条件满足，一个显式解为 $u\left(x, y, z\right) = \left(x - \frac{1}{2}\right)^2 + \left(y - \frac{1}{2}\right)^2 + \left(z - \frac{1}{2}\right)^2 + C$；
@@ -1152,27 +1152,27 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-va-103 title="利用 Green 第一恒等式证明 Dirichlet 问题唯一性"}
-设 $u_1, u_2 \in C^2\left(\overline{\Omega}\right)$ 均为同一 Dirichlet 问题 $-\Delta u = f$（$\Omega$ 内）、$u\rvert_{\partial\Omega} = g$ 的解。令 $w = u_1 - u_2$，用 Green 第一恒等式证明 $\int_\Omega \left\lVert \nabla w \right\rVert^2\dif V = 0$，进而证得 $u_1 \equiv u_2$。
+设 $u_1, u_2 \in C^2\left(\overline{\Omega}\right)$ 均为同一 Dirichlet 问题 $-\Delta u = f$（$\Omega$ 内）、$u\rvert_{\partial\Omega} = g$ 的解。令 $w = u_1 - u_2$，用 Green 第一恒等式证明 $\displaystyle \int_\Omega \left\lVert \nabla w \right\rVert^2\dif V = 0$，进而证得 $u_1 \equiv u_2$。
 :::
 
 ::: solution {fold="closed"}
-$w = u_1 - u_2$ 满足 $\Delta w = 0$ 且 $w\rvert_{\partial\Omega} = 0$。在 Green 第一恒等@ref(eq-va-green-1st)中取 $u = v = w$，得 $\int_\Omega \left\lVert \nabla w \right\rVert^2\dif V = \int_{\partial\Omega} w\partial_n w\dif S - \int_\Omega w\Delta w\dif V = 0$，故 $\nabla w \equiv \mathbf{0}$；结合连通性与 $w\rvert_{\partial\Omega} = 0$ 立得 $w \equiv 0$。
+$w = u_1 - u_2$ 满足 $\Delta w = 0$ 且 $w\rvert_{\partial\Omega} = 0$。在 Green 第一恒等@ref(eq-va-green-1st)中取 $u = v = w$，得 $\displaystyle \int_\Omega \left\lVert \nabla w \right\rVert^2\dif V = \int_{\partial\Omega} w\partial_n w\dif S - \int_\Omega w\Delta w\dif V = 0$，故 $\nabla w \equiv \mathbf{0}$；结合连通性与 $w\rvert_{\partial\Omega} = 0$ 立得 $w \equiv 0$。
 :::
 
 ::: exercise {#ex-va-104 title="Poisson 方程的弱形式与能量变分原理"}
-对齐次 Dirichlet 问题 $-\Delta u = f$（$u\rvert_{\partial\Omega} = 0$），考察能量泛函 $\mathcal{E}\left[u\right] = \int_\Omega \left(\frac{1}{2}\left\lVert \nabla u \right\rVert^2 - fu\right)\dif V$。计算其一阶变分 $\delta\mathcal{E}\left[u; v\right]$，证明驻点条件等价于弱形式 $\int_\Omega \nabla u \cdot \nabla v\dif V = \int_\Omega fv\dif V$，并说明弱形式为何只需一阶弱导数。
+对齐次 Dirichlet 问题 $-\Delta u = f$（$u\rvert_{\partial\Omega} = 0$），考察能量泛函 $\displaystyle \mathcal{E}\left[u\right] = \int_\Omega \left(\frac{1}{2}\left\lVert \nabla u \right\rVert^2 - fu\right)\dif V$。计算其一阶变分 $\delta\mathcal{E}\left[u; v\right]$，证明驻点条件等价于弱形式 $\displaystyle \int_\Omega \nabla u \cdot \nabla v\dif V = \int_\Omega fv\dif V$，并说明弱形式为何只需一阶弱导数。
 :::
 
 ::: solution {fold="closed"}
-对容许测试函数 $v$（$v\rvert_{\partial\Omega} = 0$）计算一阶变分 $\delta\mathcal{E}\left[u; v\right] = \left.\frac{\mathrm{d} }{\mathrm{d} \varepsilon}\mathcal{E}\left[u + \varepsilon v\right]\right|_{\varepsilon=0} = \int_\Omega \left(\nabla u \cdot \nabla v - fv\right)\dif V$，驻点条件 $\delta\mathcal{E} = 0$ 即弱形@ref(eq-va-weak-form)。弱形式通过分部积分把一阶导数转移到测试函数 $v$ 上，从而仅需 $u, v \in H_0^1\left(\Omega\right)$（一阶平方可积弱导数）。
+对容许测试函数 $v$（$v\rvert_{\partial\Omega} = 0$）计算一阶变分 $\displaystyle \delta\mathcal{E}\left[u; v\right] = \left.\frac{\mathrm{d} }{\mathrm{d} \varepsilon}\mathcal{E}\left[u + \varepsilon v\right]\right|_{\varepsilon=0} = \int_\Omega \left(\nabla u \cdot \nabla v - fv\right)\dif V$，驻点条件 $\delta\mathcal{E} = 0$ 即弱形@ref(eq-va-weak-form)。弱形式通过分部积分把一阶导数转移到测试函数 $v$ 上，从而仅需 $u, v \in H_0^1\left(\Omega\right)$（一阶平方可积弱导数）。
 :::
 
 ::: exercise {#ex-va-105 title="Fourier 空间中的矢量微分算子"}
-采用 Fourier 变换约定 $\hat{f}\left(\mathbf{k}\right) = \int_{\RR^3} f\left(\mathbf{x}\right)\mathrm{e}^{-\mathrm{i}\mathbf{k} \cdot \mathbf{x}}\dif V$，通过分部积分证明 $\widehat{\nabla f} = \mathrm{i}\mathbf{k}\hat{f}$、$\widehat{\nabla \cdot \mathbf{F}} = \mathrm{i}\mathbf{k} \cdot \hat{\mathbf{F}}$、$\widehat{\nabla \times \mathbf{F}} = \mathrm{i}\mathbf{k} \times \hat{\mathbf{F}}$ 与 $\widehat{\Delta f} = -\left\lVert \mathbf{k} \right\rVert^2\hat{f}$；进而写出 $-\Delta u = f$ 的频域解并讨论零频率 $\mathbf{k} = \mathbf{0}$ 的处理。
+采用 Fourier 变换约定 $\displaystyle \hat{f}\left(\mathbf{k}\right) = \int_{\RR^3} f\left(\mathbf{x}\right)\mathrm{e}^{-\mathrm{i}\mathbf{k} \cdot \mathbf{x}}\dif V$，通过分部积分证明 $\widehat{\nabla f} = \mathrm{i}\mathbf{k}\hat{f}$、$\widehat{\nabla \cdot \mathbf{F}} = \mathrm{i}\mathbf{k} \cdot \hat{\mathbf{F}}$、$\widehat{\nabla \times \mathbf{F}} = \mathrm{i}\mathbf{k} \times \hat{\mathbf{F}}$ 与 $\widehat{\Delta f} = -\left\lVert \mathbf{k} \right\rVert^2\hat{f}$；进而写出 $-\Delta u = f$ 的频域解并讨论零频率 $\mathbf{k} = \mathbf{0}$ 的处理。
 :::
 
 ::: solution {fold="closed"}
-对单分量 $\widehat{\partial_j f} = \int_{\RR^3} \left(\partial_j f\right)\mathrm{e}^{-\mathrm{i}\mathbf{k} \cdot \mathbf{x}}\dif V$ 分部积分（无穷远边界项为零）得 $\mathrm{i}k_j\hat{f}$，按分量组合立证四条算子公式。对 $-\Delta u = f$ 得 $\hat{u}\left(\mathbf{k}\right) = \hat{f}\left(\mathbf{k}\right) / \left\lVert \mathbf{k} \right\rVert^2$（$\mathbf{k} \neq \mathbf{0}$）；零频率 $\mathbf{k} = \mathbf{0}$ 处分母为零，需结合相容条件（如总源为零）或无穷远衰减分布理论处理。
+对单分量 $\displaystyle \widehat{\partial_j f} = \int_{\RR^3} \left(\partial_j f\right)\mathrm{e}^{-\mathrm{i}\mathbf{k} \cdot \mathbf{x}}\dif V$ 分部积分（无穷远边界项为零）得 $\mathrm{i}k_j\hat{f}$，按分量组合立证四条算子公式。对 $-\Delta u = f$ 得 $\hat{u}\left(\mathbf{k}\right) = \hat{f}\left(\mathbf{k}\right) / \left\lVert \mathbf{k} \right\rVert^2$（$\mathbf{k} \neq \mathbf{0}$）；零频率 $\mathbf{k} = \mathbf{0}$ 处分母为零，需结合相容条件（如总源为零）或无穷远衰减分布理论处理。
 :::
 
 ::: exercise {#ex-va-106 title="频域亥姆霍兹正交投影计算"}
@@ -1210,15 +1210,15 @@ $w = u_1 - u_2$ 满足 $\Delta w = 0$ 且 $w\rvert_{\partial\Omega} = 0$。在 G
 
 1. 对控制体积 $V_i$ 积分并用 Gauss 定理写出 FVM 通量平衡方程；
 2. 说明相邻控制体公共面通量为何严格抵消；
-3. 在弱形式中代入有限元展开 $u_h = \sum_j u_j\phi_j$ 导出线性方程组 $\mathbf{K}\mathbf{u} = \mathbf{b}$；
+3. 在弱形式中代入有限元展开 $\displaystyle u_h = \sum_j u_j\phi_j$ 导出线性方程组 $\mathbf{K}\mathbf{u} = \mathbf{b}$；
 4. 写出刚度矩阵元 $K_{ij}$ 与载荷向量元 $b_i$ 的积分公式；
 5. 比较 FVM 与 FEM 的核心思想差异。
 :::
 
 ::: solution {fold="closed"}
-1. FVM 方程为 $-\int_{\partial V_i} \nabla u \cdot \mathbf{n}\dif S = \int_{V_i} f\dif V$；
+1. FVM 方程为 $\displaystyle -\int_{\partial V_i} \nabla u \cdot \mathbf{n}\dif S = \int_{V_i} f\dif V$；
 2. 共享面两侧控制体单位外法向量相反，一致数值通量求和时严格抵消，确保全局守恒；
-3. (4) 刚度矩阵 $K_{ij} = \int_\Omega \nabla\phi_i \cdot \nabla\phi_j\dif V$，载荷向量 $b_i = \int_\Omega f\phi_i\dif V$；(5) FVM 基于积分守恒律与面通量平衡，FEM 基于弱形式与有限维试探/检验函数空间投影。
+3. (4) 刚度矩阵 $\displaystyle K_{ij} = \int_\Omega \nabla\phi_i \cdot \nabla\phi_j\dif V$，载荷向量 $\displaystyle b_i = \int_\Omega f\phi_i\dif V$；(5) FVM 基于积分守恒律与面通量平衡，FEM 基于弱形式与有限维试探/检验函数空间投影。
 :::
 
 ::: exercise {#ex-va-110 title="三维规则网格数值微分与收敛阶实验"}
@@ -1304,7 +1304,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-va-118 title="由广义 Stokes 定理统一推导四大经典定理"}
-从广义 Stokes 定理 $\int_M \mathrm{d}\omega = \int_{\partial M} \omega$ 出发，分别选取恰当维数的定向流形 $M$ 与微分形式 $\omega$，推导：
+从广义 Stokes 定理 $\displaystyle \int_M \mathrm{d}\omega = \int_{\partial M} \omega$ 出发，分别选取恰当维数的定向流形 $M$ 与微分形式 $\omega$，推导：
 
 1. 一元微积分基本定理；
 2. Green 定理；
@@ -1332,7 +1332,7 @@ $$ {numbered=false}
 
 ::: solution {fold="closed"}
 1. 直接计算 $\mathrm{d}\omega = \left[\partial_x\left(\frac{x}{x^2+y^2}\right) - \partial_y\left(\frac{-y}{x^2+y^2}\right)\right]\dif x \wedge \dif y = 0$；
-2. 沿单位圆积分 $\oint_C \omega = 2\pi \neq 0$，故非全局恰当；
+2. 沿单位圆积分 $\displaystyle \oint_C \omega = 2\pi \neq 0$，故非全局恰当；
 3. 在任一不含原点的单连通子域（如去除负实轴的平面）上 $\omega = \mathrm{d}\theta$ 为恰当形式；
 4. 该闭而不恰当的 $1$-形式生成了一维商空间 $H_{\mathrm{dR}}^1\left(\RR^2 \setminus \left\{\mathbf{0}\right\}\right) \cong \RR$，其维数刻画了平面中的孔洞数目。
 :::

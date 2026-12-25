@@ -151,7 +151,7 @@ $$ {#eq-ca-real-imag-decomp}
 
 其中 $u, v \colon D \to \RR$ 为二元实值函数。因此从实分析视角看，复变函数本质上是二维映射 $\left(x, y\right) \mapsto \left(u\left(x, y\right), v\left(x, y\right)\right)$。例如，对平方函数 $f\left(z\right) = z^2$，展开得 $f\left(x + \mathrm{i}y\right) = \left(x^2 - y^2\right) + 2\mathrm{i}xy$，即 $u\left(x, y\right) = x^2 - y^2$、$v\left(x, y\right) = 2xy$。
 
-复极限 $\lim_{z \to z_0} f\left(z\right) = L$ 是指对任意 $\varepsilon > 0$，存在 $\delta > 0$，使得对所有满足 $0 < \left\lvert z - z_0 \right\rvert < \delta$ 的 $z \in D$ 均有 $\left\lvert f\left(z\right) - L \right\rvert < \varepsilon$；若进一步有 $\lim_{z \to z_0} f\left(z\right) = f\left(z_0\right)$，则称 $f$ 在 $z_0$ 处连续。与一元实函数只需考虑左右极限不同，复平面上点 $z$ 可以从任意方向、沿任意曲线路径趋近 $z_0$，因此仅验证沿实轴与虚轴方向极限相等并不足以断言复极限存在。
+复极限 $\displaystyle \lim_{z \to z_0} f\left(z\right) = L$ 是指对任意 $\varepsilon > 0$，存在 $\delta > 0$，使得对所有满足 $0 < \left\lvert z - z_0 \right\rvert < \delta$ 的 $z \in D$ 均有 $\left\lvert f\left(z\right) - L \right\rvert < \varepsilon$；若进一步有 $\displaystyle \lim_{z \to z_0} f\left(z\right) = f\left(z_0\right)$，则称 $f$ 在 $z_0$ 处连续。与一元实函数只需考虑左右极限不同，复平面上点 $z$ 可以从任意方向、沿任意曲线路径趋近 $z_0$，因此仅验证沿实轴与虚轴方向极限相等并不足以断言复极限存在。
 
 ::: definition {#def-ca-complex-derivative title="复导数与全纯函数"}
 设函数 $f$ 在 $z_0$ 的某个邻域内有定义。若极限
@@ -182,19 +182,19 @@ $$ {numbered=false}
 ::: theorem {#thm-ca-cr title="柯西–黎曼方程（Cauchy–Riemann Equations）"}
 设 $f\left(z\right) = u\left(x, y\right) + \mathrm{i}v\left(x, y\right)$ 定义在 $z_0 = x_0 + \mathrm{i}y_0$ 的邻域内。
 
-**(1)** 必要性：若 $f$ 在 $z_0$ 处复可微，则 $u, v$ 在 $\left(x_0, y_0\right)$ 处的一阶偏导数存在，且满足柯西–黎曼方程（简称 C–R 方程）：
+1. 必要性：若 $f$ 在 $z_0$ 处复可微，则 $u, v$ 在 $\left(x_0, y_0\right)$ 处的一阶偏导数存在，且满足柯西–黎曼方程（简称 C–R 方程）：
 
 $$
 \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x},
 $$ {#eq-ca-cr}
 
-    同时复导数可表示为
+同时复导数可表示为
 
 $$
 f'\left(z_0\right) = u_x\left(x_0, y_0\right) + \mathrm{i}v_x\left(x_0, y_0\right) = v_y\left(x_0, y_0\right) - \mathrm{i}u_y\left(x_0, y_0\right).
 $$ {#eq-ca-cr-deriv}
 
-**(2)** 充分性：若实部 $u$ 与虚部 $v$ 在 $\left(x_0, y_0\right)$ 处实可微（特别地，若 $u, v$ 的一阶偏导数在 $\left(x_0, y_0\right)$ 的邻域内连续），且在该点满足 C–R 方程 @ref(eq-ca-cr)，则 $f$ 在 $z_0$ 处复可微。
+2. 充分性：若实部 $u$ 与虚部 $v$ 在 $\left(x_0, y_0\right)$ 处实可微（特别地，若 $u, v$ 的一阶偏导数在 $\left(x_0, y_0\right)$ 的邻域内连续），且在该点满足 C–R 方程 @ref(eq-ca-cr)，则 $f$ 在 $z_0$ 处复可微。
 :::
 
 ::: proof

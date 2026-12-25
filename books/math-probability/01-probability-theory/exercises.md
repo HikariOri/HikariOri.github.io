@@ -99,7 +99,7 @@ $\mathbb{P}\left(A \cup B\right) = 2/3$，$\mathbb{P}\left(A \cap B\right) = 1/3
 :::
 
 ::: solution {fold="closed"}
-$P_n = 1 - \prod_{k=0}^{n-1} \frac{365 - k}{365}$；$n = 23$ 时约 $0.5073$；使概率超过 $90\%$ 至少需要 $n = 41$ 人。
+$\displaystyle P_n = 1 - \prod_{k=0}^{n-1} \frac{365 - k}{365}$；$n = 23$ 时约 $0.5073$；使概率超过 $90\%$ 至少需要 $n = 41$ 人。
 :::
 
 ::: exercise {#ex-prob-9 title="错位排列"}
@@ -107,11 +107,11 @@ $P_n = 1 - \prod_{k=0}^{n-1} \frac{365 - k}{365}$；$n = 23$ 时约 $0.5073$；�
 
 1. 求没有任何一封信放入正确信封的概率；
 2. 使用容斥原理推导错位排列数 $D_n$；
-3. 证明 $\lim_{n \to \infty} D_n / n! = 1 / \mathrm{e}$。
+3. 证明 $\displaystyle \lim_{n \to \infty} D_n / n! = 1 / \mathrm{e}$。
 :::
 
 ::: solution {fold="closed"}
-由容斥原理 $D_n = \sum_{k=0}^n \left(-1\right)^k \binom{n}{k}\left(n - k\right)!$，故错排概率 $D_n / n! = \sum_{k=0}^n \frac{\left(-1\right)^k}{k!} \to \mathrm{e}^{-1}$。
+由容斥原理 $\displaystyle D_n = \sum_{k=0}^n \left(-1\right)^k \binom{n}{k}\left(n - k\right)!$，故错排概率 $\displaystyle D_n / n! = \sum_{k=0}^n \frac{\left(-1\right)^k}{k!} \to \mathrm{e}^{-1}$。
 :::
 
 ::: exercise {#ex-prob-10 title="几何概率"}
@@ -372,7 +372,7 @@ $Y \in \left[0, 1\right]$，$F_Y\left(y\right) = \mathbb{P}\left(-\sqrt{y} \leq 
 :::
 
 ::: solution {fold="closed"}
-$f_1, f_3$ 是合法 PDF，$f_2$ 不是（$\int_0^\pi \sin x \dif x = 2 \neq 1$）；$F_4$ 是合法 CDF，$F_5$ 不是（在 $x = 0$ 处不右连续）。
+$f_1, f_3$ 是合法 PDF，$f_2$ 不是（$\displaystyle \int_0^\pi \sin x \dif x = 2 \neq 1$）；$F_4$ 是合法 CDF，$F_5$ 不是（在 $x = 0$ 处不右连续）。
 :::
 
 ### 数学期望、方差、协方差与相关性
@@ -581,7 +581,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-由独立变量 PGF 相乘：伯努利和 $G\left(z\right) = \left(1 - p + p z\right)^n$；泊松和 $G\left(z\right) = \mathrm{e}^{\left(\lambda_1 + \lambda_2\right)\left(z - 1\right)}$；几何和 $G\left(z\right) = \left(\frac{p z}{1 - \left(1 - p\right) z}\right)^r$；不同参数伯努利和 $G\left(z\right) = \prod_i \left(1 - p_i + p_i z\right)$，均值 $\sum_i p_i$，方差 $\sum_i p_i\left(1 - p_i\right)$。
+由独立变量 PGF 相乘：伯努利和 $G\left(z\right) = \left(1 - p + p z\right)^n$；泊松和 $G\left(z\right) = \mathrm{e}^{\left(\lambda_1 + \lambda_2\right)\left(z - 1\right)}$；几何和 $G\left(z\right) = \left(\frac{p z}{1 - \left(1 - p\right) z}\right)^r$；不同参数伯努利和 $\displaystyle G\left(z\right) = \prod_i \left(1 - p_i + p_i z\right)$，均值 $\displaystyle \sum_i p_i$，方差 $\displaystyle \sum_i p_i\left(1 - p_i\right)$。
 :::
 
 ### 连续概率分布
@@ -669,7 +669,7 @@ $F_X\left(x\right) = \frac{1}{2}\mathrm{e}^{x/2}$（$x < 0$）与 $1 - \frac{1}{
 ### 抽样分布、厚尾分布与极值分布
 
 ::: exercise {#ex-prob-61 title="卡方分布"}
-设 $Z_1, \dots, Z_5 \iid \mathcal{N}\left(0, 1\right)$，令 $X = \sum_{i=1}^5 Z_i^2$。求 $X$ 的概率分布、期望、方差、MGF、对应的伽马分布参数以及 $\mathbb{P}\left(X > 11.0705\right)$ 的近似值。
+设 $Z_1, \dots, Z_5 \iid \mathcal{N}\left(0, 1\right)$，令 $\displaystyle X = \sum_{i=1}^5 Z_i^2$。求 $X$ 的概率分布、期望、方差、MGF、对应的伽马分布参数以及 $\mathbb{P}\left(X > 11.0705\right)$ 的近似值。
 :::
 
 ::: solution {fold="closed"}
@@ -709,7 +709,7 @@ $\overline{X} \sim \mathcal{N}\left(10, 0.25\right)$，$15 S^2 / 4 \sim \chi_{15
 :::
 
 ::: solution {fold="closed"}
-$f\left(x\right) = \frac{1}{\pi\left(1 + x^2\right)}$，$F\left(x\right) = \frac{1}{2} + \frac{1}{\pi}\arctan x$，中位数 $0$；$\mathbb{E}\left[\left\lvert X \right\rvert\right] = \frac{2}{\pi}\int_0^{+\infty}\frac{x}{1 + x^2} \dif x = +\infty$，正负部期望皆无限故数学期望不存在；标准柯西特征函数为 $\mathrm{e}^{-\left\lvert t \right\rvert}$，样本均值特征函数为 $\left(\mathrm{e}^{-\left\lvert t \right\rvert/n}\right)^n = \mathrm{e}^{-\left\lvert t \right\rvert}$，故仍服从标准柯西分布。
+$f\left(x\right) = \frac{1}{\pi\left(1 + x^2\right)}$，$F\left(x\right) = \frac{1}{2} + \frac{1}{\pi}\arctan x$，中位数 $0$；$\displaystyle \mathbb{E}\left[\left\lvert X \right\rvert\right] = \frac{2}{\pi}\int_0^{+\infty}\frac{x}{1 + x^2} \dif x = +\infty$，正负部期望皆无限故数学期望不存在；标准柯西特征函数为 $\mathrm{e}^{-\left\lvert t \right\rvert}$，样本均值特征函数为 $\left(\mathrm{e}^{-\left\lvert t \right\rvert/n}\right)^n = \mathrm{e}^{-\left\lvert t \right\rvert}$，故仍服从标准柯西分布。
 :::
 
 ::: exercise {#ex-prob-66 title="帕累托分布"}
@@ -873,7 +873,7 @@ $F_M\left(x\right) = x^{10}, f_M\left(x\right) = 10 x^9$，$F_m\left(x\right) = 
 完成以下三个多元分布问题：
 
 1. 若 $\mathbf{P} \sim \operatorname{Dirichlet}\left(2, 3, 5\right)$，求均值向量、各分量方差以及 $\operatorname{Cov}\left(P_1, P_2\right)$；
-2. 若 $\mathbf{X}_i \iid \mathcal{N}\left(\mathbf{0}, \boldsymbol{\Sigma}\right)$ 且 $\mathbf{W} = \sum_{i=1}^{10} \mathbf{X}_i \mathbf{X}_i^{\mathsf{T}}$，求 $\mathbf{W}$ 的分布及期望矩阵；
+2. 若 $\mathbf{X}_i \iid \mathcal{N}\left(\mathbf{0}, \boldsymbol{\Sigma}\right)$ 且 $\displaystyle \mathbf{W} = \sum_{i=1}^{10} \mathbf{X}_i \mathbf{X}_i^{\mathsf{T}}$，求 $\mathbf{W}$ 的分布及期望矩阵；
 3. 证明独立 Copula 为 $C\left(u, v\right) = u v$，并说明为什么只知道两个随机变量的边缘分布无法唯一确定它们的联合分布。
 :::
 
@@ -975,7 +975,7 @@ $\mathcal{L}_X\left(s\right) = \left(\frac{\beta}{\beta + s}\right)^\alpha$（$s
 
 1. 写出 $S_n$ 的特征函数；
 2. 证明 $\varphi_X\left(t\right) = 1 - t^2 / 2 + o\left(t^2\right)$；
-3. 证明 $\lim_{n \to \infty} \varphi_{S_n}\left(t\right) = \mathrm{e}^{-t^2 / 2}$；
+3. 证明 $\displaystyle \lim_{n \to \infty} \varphi_{S_n}\left(t\right) = \mathrm{e}^{-t^2 / 2}$；
 4. 使用勒维连续性定理完成中心极限定理的证明。
 :::
 
@@ -986,7 +986,7 @@ $\varphi_{S_n}\left(t\right) = \left(\varphi_X\left(t/\sqrt{n}\right)\right)^n =
 ### 极限定理、概率不等式与测度论
 
 ::: exercise {#ex-prob-91 title="弱大数定律与样本量估计"}
-设 $X_i \iid \operatorname{Bernoulli}\left(0.6\right)$，定义 $\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$。求 $\mathbb{E}\left[\overline{X}_n\right]$ 与 $\operatorname{Var}\left(\overline{X}_n\right)$，利用切比雪夫不等式证明 $\overline{X}_n \xrightarrow{P} 0.6$，并求至少需要多少样本才能通过该不等式保证 $\mathbb{P}\left(\left\lvert \overline{X}_n - 0.6 \right\rvert \geq 0.05\right) \leq 0.01$。
+设 $X_i \iid \operatorname{Bernoulli}\left(0.6\right)$，定义 $\displaystyle \overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$。求 $\mathbb{E}\left[\overline{X}_n\right]$ 与 $\operatorname{Var}\left(\overline{X}_n\right)$，利用切比雪夫不等式证明 $\overline{X}_n \xrightarrow{P} 0.6$，并求至少需要多少样本才能通过该不等式保证 $\mathbb{P}\left(\left\lvert \overline{X}_n - 0.6 \right\rvert \geq 0.05\right) \leq 0.01$。
 :::
 
 ::: solution {fold="closed"}
@@ -1038,7 +1038,7 @@ $\mathbb{E}\left[\overline{X}_n\right] = 0.6$，$\operatorname{Var}\left(\overli
 :::
 
 ::: solution {fold="closed"}
-因 $\sum_{n=1}^\infty n^{-2} < +\infty$，由第一波莱尔–坎泰利引理得 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$；当 $\mathbb{P}\left(A_n\right) = 1/n$ 且独立时，因调和级数发散，由第二波莱尔–坎泰利引理得 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
+因 $\displaystyle \sum_{n=1}^\infty n^{-2} < +\infty$，由第一波莱尔–坎泰利引理得 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 0$；当 $\mathbb{P}\left(A_n\right) = 1/n$ 且独立时，因调和级数发散，由第二波莱尔–坎泰利引理得 $\mathbb{P}\left(A_n \text{ i.o.}\right) = 1$。
 :::
 
 ::: exercise {#ex-prob-97 title="$\\sigma$-代数与可测性检验"}
@@ -1058,7 +1058,7 @@ $\mathcal{F}$ 含 $\emptyset, \Omega$ 且对补与可列并封闭故为 $\sigma$
 设 $\Omega = \left[0, 1\right]$，$\PP$ 为均匀概率测度，$X\left(\omega\right) = \omega^2$，令 $\mathcal{G} = \sigma\left(\left[0, 1/2\right]\right)$。
 
 1. 求 $\mathbb{E}\left[X \mid \mathcal{G}\right]$；
-2. 定义新测度 $\QQ\left(A\right) = \int_A 2\omega \dif \PP\left(\omega\right)$，证明 $\QQ$ 是概率测度，并求 $\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$ 与 $\EE_{\QQ}\left[X\right]$。
+2. 定义新测度 $\displaystyle \QQ\left(A\right) = \int_A 2\omega \dif \PP\left(\omega\right)$，证明 $\QQ$ 是概率测度，并求 $\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$ 与 $\EE_{\QQ}\left[X\right]$。
 :::
 
 ::: solution {fold="closed"}
@@ -1068,19 +1068,19 @@ $$
 \mathbb{E}\left[X \mid \mathcal{G}\right]\left(\omega\right) = \begin{cases} 1/12, & 0 \leq \omega \leq 1/2, \\ 7/12, & 1/2 < \omega \leq 1. \end{cases}
 $$ {numbered=false}
 
-因 $2\omega \geq 0$ 且 $\int_0^1 2\omega \dif \omega = 1$，$\QQ$ 为概率测度，$\frac{\mathrm{d} \QQ}{\mathrm{d} \PP} = 2\omega$，$\EE_{\QQ}\left[X\right] = \int_0^1 2\omega^3 \dif \omega = 1/2$。
+因 $2\omega \geq 0$ 且 $\displaystyle \int_0^1 2\omega \dif \omega = 1$，$\QQ$ 为概率测度，$\frac{\mathrm{d} \QQ}{\mathrm{d} \PP} = 2\omega$，$\displaystyle \EE_{\QQ}\left[X\right] = \int_0^1 2\omega^3 \dif \omega = 1/2$。
 :::
 
 ::: exercise {#ex-prob-99 title="积分与极限交换反例"}
 设 $X_n\left(\omega\right) = n\mathbf{1}_{\left(0, 1/n\right)}\left(\omega\right)$，其中 $\omega \sim \mathcal{U}\left(0, 1\right)$。
 
 1. 证明 $X_n \xrightarrow{\mathrm{a.s.}} 0$；
-2. 计算 $\mathbb{E}\left[X_n\right]$，判断 $\lim_{n \to \infty} \mathbb{E}\left[X_n\right]$ 是否等于 $\mathbb{E}\left[\lim_{n \to \infty} X_n\right]$；
+2. 计算 $\mathbb{E}\left[X_n\right]$，判断 $\displaystyle \lim_{n \to \infty} \mathbb{E}\left[X_n\right]$ 是否等于 $\displaystyle \mathbb{E}\left[\lim_{n \to \infty} X_n\right]$；
 3. 为什么不能直接使用控制收敛定理（DCT）？说明此例中法图引理给出的结论。
 :::
 
 ::: solution {fold="closed"}
-对任意 $\omega \in \left(0, 1\right)$，取 $n > 1/\omega$ 即有 $X_n\left(\omega\right) = 0$，故 $X_n \xrightarrow{\mathrm{a.s.}} 0$；但 $\mathbb{E}\left[X_n\right] = 1$，故极限与期望不可交换；因 $\sup_n X_n\left(\omega\right) \geq 1/\omega$ 不可积，不存在可积控制函数，DCT 不适用；法图引理仅保证 $0 = \mathbb{E}\left[\liminf X_n\right] \leq \liminf \mathbb{E}\left[X_n\right] = 1$。
+对任意 $\omega \in \left(0, 1\right)$，取 $n > 1/\omega$ 即有 $X_n\left(\omega\right) = 0$，故 $X_n \xrightarrow{\mathrm{a.s.}} 0$；但 $\mathbb{E}\left[X_n\right] = 1$，故极限与期望不可交换；因 $\sup_n X_n\left(\omega\right) \geq 1/\omega$ 不可积，不存在可积控制函数，DCT 不适用；法图引理仅保证 $\displaystyle 0 = \mathbb{E}\left[\liminf X_n\right] \leq \liminf \mathbb{E}\left[X_n\right] = 1$。
 :::
 
 ::: exercise {#ex-prob-100 title="指数样本最大值的极值极限"}
@@ -1092,13 +1092,13 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$F_{M_n}\left(x\right) = \left(1 - \mathrm{e}^{-\lambda x}\right)^n$（$x \geq 0$）；对 $y \geq -\ln n$ 有 $F_{Y_n}\left(y\right) = \left(1 - \mathrm{e}^{-y}/n\right)^n \to \exp\left(-\mathrm{e}^{-y}\right)$（即 $\operatorname{Gumbel}\left(0, 1\right)$）；由无记忆性分解相邻次序间距得 $\mathbb{E}\left[M_n\right] = \frac{1}{\lambda}\sum_{k=1}^n \frac{1}{k} \sim \frac{\ln n}{\lambda}$，最大值按对数速率发散增长，而样本均值收敛于常数 $1/\lambda$。
+$F_{M_n}\left(x\right) = \left(1 - \mathrm{e}^{-\lambda x}\right)^n$（$x \geq 0$）；对 $y \geq -\ln n$ 有 $F_{Y_n}\left(y\right) = \left(1 - \mathrm{e}^{-y}/n\right)^n \to \exp\left(-\mathrm{e}^{-y}\right)$（即 $\operatorname{Gumbel}\left(0, 1\right)$）；由无记忆性分解相邻次序间距得 $\displaystyle \mathbb{E}\left[M_n\right] = \frac{1}{\lambda}\sum_{k=1}^n \frac{1}{k} \sim \frac{\ln n}{\lambda}$，最大值按对数速率发散增长，而样本均值收敛于常数 $1/\lambda$。
 :::
 
 ### 随机过程、随机采样与蒙特卡洛方法
 
 ::: exercise {#ex-prob-101 title="一维对称随机游走"}
-设 $S_n = \sum_{i=1}^n X_i$，其中 $X_i$ 独立同分布且 $\mathbb{P}\left(X_i = 1\right) = \mathbb{P}\left(X_i = -1\right) = 0.5$。求 $\mathbb{E}\left[S_n\right]$、$\operatorname{Var}\left(S_n\right)$、$\mathbb{P}\left(S_{10} = 0\right)$、$\mathbb{P}\left(S_{10} = 4\right)$ 及 $\operatorname{Cov}\left(S_m, S_n\right)$。
+设 $\displaystyle S_n = \sum_{i=1}^n X_i$，其中 $X_i$ 独立同分布且 $\mathbb{P}\left(X_i = 1\right) = \mathbb{P}\left(X_i = -1\right) = 0.5$。求 $\mathbb{E}\left[S_n\right]$、$\operatorname{Var}\left(S_n\right)$、$\mathbb{P}\left(S_{10} = 0\right)$、$\mathbb{P}\left(S_{10} = 4\right)$ 及 $\operatorname{Cov}\left(S_m, S_n\right)$。
 :::
 
 ::: solution {fold="closed"}
@@ -1147,7 +1147,7 @@ $\mathbb{P}\left(N\left(0.5\right) = 2\right) = \frac{9}{2} \mathrm{e}^{-3}$；�
 :::
 
 ::: exercise {#ex-prob-105 title="随机游走与鞅"}
-设 $S_n = \sum_{i=1}^n X_i$，其中 $X_i$ 独立同分布、均值为 $0$、方差为 $\sigma^2$，令 $\mathcal{F}_n = \sigma\left(X_1, \dots, X_n\right)$。证明 $M_n = S_n$ 与 $N_n = S_n^2 - n\sigma^2$ 均为鞅，并说明为什么随机游走的平方本身通常不是鞅。
+设 $\displaystyle S_n = \sum_{i=1}^n X_i$，其中 $X_i$ 独立同分布、均值为 $0$、方差为 $\sigma^2$，令 $\mathcal{F}_n = \sigma\left(X_1, \dots, X_n\right)$。证明 $M_n = S_n$ 与 $N_n = S_n^2 - n\sigma^2$ 均为鞅，并说明为什么随机游走的平方本身通常不是鞅。
 :::
 
 ::: solution {fold="closed"}
@@ -1178,7 +1178,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-prob-108 title="蒙特卡洛估计圆周率"}
-在单位正方形中均匀采样 $\left(X_i, Y_i\right) \sim \mathcal{U}\left(\left[0, 1\right]^2\right)$，定义 $I_i = \mathbf{1}_{\left\{X_i^2 + Y_i^2 \leq 1\right\}}$，构造蒙特卡洛估计量 $\hat{\pi}_N = \frac{4}{N}\sum_{i=1}^N I_i$。证明其无偏性，推导方差与标准误差，使用 CLT 构造近似 $95\%$ 置信区间，并求使标准误差不超过 $0.001$ 所需的样本数量。
+在单位正方形中均匀采样 $\left(X_i, Y_i\right) \sim \mathcal{U}\left(\left[0, 1\right]^2\right)$，定义 $I_i = \mathbf{1}_{\left\{X_i^2 + Y_i^2 \leq 1\right\}}$，构造蒙特卡洛估计量 $\displaystyle \hat{\pi}_N = \frac{4}{N}\sum_{i=1}^N I_i$。证明其无偏性，推导方差与标准误差，使用 CLT 构造近似 $95\%$ 置信区间，并求使标准误差不超过 $0.001$ 所需的样本数量。
 :::
 
 ::: solution {fold="closed"}
@@ -1186,7 +1186,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-prob-109 title="重要性采样方差对比"}
-考虑积分 $I = \int_0^1 x^2 \dif x$，分别使用三种提议密度进行重要性采样：$p_1\left(x\right) = 1$，$p_2\left(x\right) = 2 x$，$p_3\left(x\right) = 3 x^2$（均定义于 $\left[0, 1\right]$）。写出三种蒙特卡洛估计量，证明其无偏性，计算各自方差并比较采样效率，解释为何其中一种理论上可实现零方差。
+考虑积分 $\displaystyle I = \int_0^1 x^2 \dif x$，分别使用三种提议密度进行重要性采样：$p_1\left(x\right) = 1$，$p_2\left(x\right) = 2 x$，$p_3\left(x\right) = 3 x^2$（均定义于 $\left[0, 1\right]$）。写出三种蒙特卡洛估计量，证明其无偏性，计算各自方差并比较采样效率，解释为何其中一种理论上可实现零方差。
 :::
 
 ::: solution {fold="closed"}
@@ -1216,7 +1216,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-对数似然 $\ell\left(\mu, \sigma^2\right) = -\frac{n}{2}\ln\left(2\pi\sigma^2\right) - \frac{1}{2\sigma^2}\sum_{i=1}^n \left(x_i - \mu\right)^2$，求偏导令零得 $\hat{\mu} = \overline{x} = 6$，$\hat{\sigma}_{\mathrm{MLE}}^2 = \frac{1}{6}\sum_{i=1}^6 \left(x_i - 6\right)^2 = 7$；无偏样本方差 $S^2 = 42/5 = 8.4$；MLE 方差估计期望为 $\frac{n - 1}{n}\sigma^2$，存在向下偏差。
+对数似然 $\displaystyle \ell\left(\mu, \sigma^2\right) = -\frac{n}{2}\ln\left(2\pi\sigma^2\right) - \frac{1}{2\sigma^2}\sum_{i=1}^n \left(x_i - \mu\right)^2$，求偏导令零得 $\hat{\mu} = \overline{x} = 6$，$\displaystyle \hat{\sigma}_{\mathrm{MLE}}^2 = \frac{1}{6}\sum_{i=1}^6 \left(x_i - 6\right)^2 = 7$；无偏样本方差 $S^2 = 42/5 = 8.4$；MLE 方差估计期望为 $\frac{n - 1}{n}\sigma^2$，存在向下偏差。
 :::
 
 ::: exercise {#ex-prob-113 title="熵、交叉熵与 KL 散度计算"}
@@ -1236,11 +1236,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-prob-115 title="计算机图形学——半球重要性采样"}
-在单位半球 $\Omega^+$ 上考虑积分 $I = \int_{\Omega^+} \cos\theta \dif \omega$（$\mathrm{d}\omega = \sin\theta \dif \theta \dif \phi$）。比较均匀半球采样 $p_1\left(\omega\right) = 1/\left(2\pi\right)$ 与余弦加权半球采样 $p_2\left(\omega\right) = \left(\cos\theta\right)/\pi$：求 $I$ 的解析解、两种蒙特卡洛估计量及其方差，证明余弦加权采样在该积分中具有零方差，并推导其逆变换采样公式。
+在单位半球 $\Omega^+$ 上考虑积分 $\displaystyle I = \int_{\Omega^+} \cos\theta \dif \omega$（$\mathrm{d}\omega = \sin\theta \dif \theta \dif \phi$）。比较均匀半球采样 $p_1\left(\omega\right) = 1/\left(2\pi\right)$ 与余弦加权半球采样 $p_2\left(\omega\right) = \left(\cos\theta\right)/\pi$：求 $I$ 的解析解、两种蒙特卡洛估计量及其方差，证明余弦加权采样在该积分中具有零方差，并推导其逆变换采样公式。
 :::
 
 ::: solution {fold="closed"}
-解析解 $I = 2\pi\int_0^{\pi/2}\cos\theta\sin\theta \dif \theta = \pi$；均匀半球估计量 $\hat{I}_1 = \frac{2\pi}{N}\sum_{i=1}^N \cos\theta_i$ 方差为 $\frac{\pi^2}{3 N}$；余弦加权估计量 $\hat{I}_2 = \frac{1}{N}\sum_{i=1}^N \pi \equiv \pi$ 方差为 $0$；逆变换采样公式（$u, v \iid \mathcal{U}\left(0, 1\right)$）：$\phi = 2\pi v$、$\cos\theta = \sqrt{u}$，方向向量 $\omega = \left(\sqrt{1 - u}\cos\phi, \sqrt{1 - u}\sin\phi, \sqrt{u}\right)$。
+解析解 $\displaystyle I = 2\pi\int_0^{\pi/2}\cos\theta\sin\theta \dif \theta = \pi$；均匀半球估计量 $\displaystyle \hat{I}_1 = \frac{2\pi}{N}\sum_{i=1}^N \cos\theta_i$ 方差为 $\frac{\pi^2}{3 N}$；余弦加权估计量 $\displaystyle \hat{I}_2 = \frac{1}{N}\sum_{i=1}^N \pi \equiv \pi$ 方差为 $0$；逆变换采样公式（$u, v \iid \mathcal{U}\left(0, 1\right)$）：$\phi = 2\pi v$、$\cos\theta = \sqrt{u}$，方向向量 $\omega = \left(\sqrt{1 - u}\cos\phi, \sqrt{1 - u}\sin\phi, \sqrt{u}\right)$。
 :::
 
 ::: exercise {#ex-prob-116 title="计算机图形学——三维高斯泼溅"}

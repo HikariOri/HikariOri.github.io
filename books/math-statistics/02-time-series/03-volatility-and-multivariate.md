@@ -18,7 +18,7 @@ $$ {numbered=false}
 其中 $\mu_t = \mathbb{E}\left[r_t \mid \mathcal{F}_{t-1}\right]$，$\sigma_t^2 = \mathbb{E}\left[\varepsilon_t^2 \mid \mathcal{F}_{t-1}\right]$，标准化创新 $z_t$ 常取标准正态或标准化 Student-$t$ 分布（@ref(def-stat-t-f-dist)）以捕捉厚尾特征。
 
 ::: definition {#def-ts-garch title="ARCH 与 GARCH 模型"}
-Engle 提出的 $\mathrm{ARCH}\left(q\right)$ 模型将条件方差建模为过去冲击平方的线性组合：$\sigma_t^2 = \omega + \sum_{i = 1}^{q} \alpha_i \varepsilon_{t-i}^2$。Bollerslev 推广的 $\mathrm{GARCH}\left(p, q\right)$ 模型进一步引入历史条件方差自回归项：
+Engle 提出的 $\mathrm{ARCH}\left(q\right)$ 模型将条件方差建模为过去冲击平方的线性组合：$\displaystyle \sigma_t^2 = \omega + \sum_{i = 1}^{q} \alpha_i \varepsilon_{t-i}^2$。Bollerslev 推广的 $\mathrm{GARCH}\left(p, q\right)$ 模型进一步引入历史条件方差自回归项：
 
 $$
 \sigma_t^2 = \omega + \sum_{i = 1}^{q} \alpha_i \varepsilon_{t-i}^2 + \sum_{j = 1}^{p} \beta_j \sigma_{t-j}^2,
@@ -38,7 +38,7 @@ $$ {#eq-ts-garch-forecast}
 
 由于股票等资产存在显著的杠杆效应（负向冲击比等幅正向冲击引发更大的后续波动），对称 $\mathrm{GARCH}$（@ref(def-ts-garch)）可拓展为两类经典非对称模型：
 
-**(1)** 指数 GARCH（$\mathrm{EGARCH}\left(1, 1\right)$）：对对数方差建模，自动保证 $\sigma_t^2 > 0$ 而无需非负系数约束，
+1. 指数 GARCH（$\mathrm{EGARCH}\left(1, 1\right)$）：对对数方差建模，自动保证 $\sigma_t^2 > 0$ 而无需非负系数约束，
 
 $$
 \ln\sigma_t^2 = \omega + \beta \ln\sigma_{t-1}^2 + \alpha\left(\left\lvert z_{t-1} \right\rvert - \mathbb{E}\left[\left\lvert z_{t-1} \right\rvert\right]\right) + \gamma z_{t-1},
@@ -46,7 +46,7 @@ $$ {numbered=false}
 
   当 $\gamma < 0$ 时负冲击显著推高条件方差。
 
-**(2)** $\mathrm{GJR\text{-}GARCH}\left(1, 1\right)$：通过示性函数直接对负冲击平方附加权重 $\gamma > 0$：
+2. $\mathrm{GJR\text{-}GARCH}\left(1, 1\right)$：通过示性函数直接对负冲击平方附加权重 $\gamma > 0$：
 
 $$
 \sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \gamma \mathbf{1}_{\left\{\varepsilon_{t-1} < 0\right\}} \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2.
@@ -62,9 +62,9 @@ $$
 \mathbf{X}_t = \mathbf{c} + \sum_{i = 1}^{p} \mathbf{A}_i \mathbf{X}_{t-i} + \boldsymbol{\varepsilon}_t, \qquad \boldsymbol{\varepsilon}_t \sim \mathrm{WN}\left(\mathbf{0}, \boldsymbol{\Sigma}_\varepsilon\right),
 $$ {#eq-ts-var}
 
-其中 $\mathbf{A}_i \in \RR^{m \times m}$ 为滞后系数矩阵。与一元因果平稳条件（@ref(thm-ts-causality)）平行，$\mathrm{VAR}\left(1\right)$ 稳定的充要条件是系数矩阵谱半径满足 $\rho\left(\mathbf{A}_1\right) < 1$（参见 @ref(math-algebra::thm-ma-neumann-gelfand)）；一般 $\mathrm{VAR}\left(p\right)$（@ref(eq-ts-var)）可写为 $mp$ 维伴随矩阵（Companion Matrix）形式 $\tilde{\mathbf{X}}_t = \tilde{\mathbf{c}} + \mathbf{F} \tilde{\mathbf{X}}_{t-1} + \tilde{\boldsymbol{\varepsilon}}_t$，稳定性等价于 $\rho\left(\mathbf{F}\right) < 1$（或等价地 $\det\bigl(\mathbf{I}_m - \sum_{i=1}^p \mathbf{A}_i z^i\bigr) = 0$ 的全部根在单位圆外）。进一步结合多元移动平均项即得 $\mathrm{VMA}\left(q\right)$ 与 $\mathrm{VARMA}\left(p, q\right)$。
+其中 $\mathbf{A}_i \in \RR^{m \times m}$ 为滞后系数矩阵。与一元因果平稳条件（@ref(thm-ts-causality)）平行，$\mathrm{VAR}\left(1\right)$ 稳定的充要条件是系数矩阵谱半径满足 $\rho\left(\mathbf{A}_1\right) < 1$（参见 @ref(math-algebra::thm-ma-neumann-gelfand)）；一般 $\mathrm{VAR}\left(p\right)$（@ref(eq-ts-var)）可写为 $mp$ 维伴随矩阵（Companion Matrix）形式 $\tilde{\mathbf{X}}_t = \tilde{\mathbf{c}} + \mathbf{F} \tilde{\mathbf{X}}_{t-1} + \tilde{\boldsymbol{\varepsilon}}_t$，稳定性等价于 $\rho\left(\mathbf{F}\right) < 1$（或等价地 $\displaystyle \det\bigl(\mathbf{I}_m - \sum_{i=1}^p \mathbf{A}_i z^i\bigr) = 0$ 的全部根在单位圆外）。进一步结合多元移动平均项即得 $\mathrm{VMA}\left(q\right)$ 与 $\mathrm{VARMA}\left(p, q\right)$。
 
-在稳定 $\mathrm{VAR}$ 中，将过程展开为无穷阶 $\mathrm{VMA}\left(\infty\right)$ 表示 $\mathbf{X}_t = \boldsymbol{\mu} + \sum_{h = 0}^{\infty} \boldsymbol{\Psi}_h \boldsymbol{\varepsilon}_{t-h}$（对 $\mathrm{VAR}\left(1\right)$ 即 $\boldsymbol{\Psi}_h = \mathbf{A}_1^h$），系数矩阵 $\boldsymbol{\Psi}_h$ 称为脉冲响应函数（IRF），刻画第 $j$ 个变量在 $t$ 时刻遭受单位冲击后 $h$ 期对第 $i$ 个变量的动态传导效应。当误差协方差 $\boldsymbol{\Sigma}_\varepsilon$ 非对角时，常对其作 Cholesky 分解（@ref(math-algebra::thm-la-cholesky)）$\boldsymbol{\Sigma}_\varepsilon = \mathbf{P}\mathbf{P}^{\mathsf{T}}$ 以构造正交化结构冲击 $\mathbf{u}_t = \mathbf{P}^{-1}\boldsymbol{\varepsilon}_t$，进而通过预测误差方差分解（FEVD）量化各变量预测方差中来自不同结构冲击的贡献比例。
+在稳定 $\mathrm{VAR}$ 中，将过程展开为无穷阶 $\mathrm{VMA}\left(\infty\right)$ 表示 $\displaystyle \mathbf{X}_t = \boldsymbol{\mu} + \sum_{h = 0}^{\infty} \boldsymbol{\Psi}_h \boldsymbol{\varepsilon}_{t-h}$（对 $\mathrm{VAR}\left(1\right)$ 即 $\boldsymbol{\Psi}_h = \mathbf{A}_1^h$），系数矩阵 $\boldsymbol{\Psi}_h$ 称为脉冲响应函数（IRF），刻画第 $j$ 个变量在 $t$ 时刻遭受单位冲击后 $h$ 期对第 $i$ 个变量的动态传导效应。当误差协方差 $\boldsymbol{\Sigma}_\varepsilon$ 非对角时，常对其作 Cholesky 分解（@ref(math-algebra::thm-la-cholesky)）$\boldsymbol{\Sigma}_\varepsilon = \mathbf{P}\mathbf{P}^{\mathsf{T}}$ 以构造正交化结构冲击 $\mathbf{u}_t = \mathbf{P}^{-1}\boldsymbol{\varepsilon}_t$，进而通过预测误差方差分解（FEVD）量化各变量预测方差中来自不同结构冲击的贡献比例。
 
 ## 伪回归、协整、VECM 与 Granger 因果 {#sec-ts-cointegration}
 

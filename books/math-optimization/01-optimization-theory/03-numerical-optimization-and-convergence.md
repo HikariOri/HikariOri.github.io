@@ -203,7 +203,7 @@ $$
   \nabla^2 f\left(\mathbf{x}\right) = \mathbf{J}\left(\mathbf{x}\right)^{\mathsf{T}} \mathbf{J}\left(\mathbf{x}\right) + \sum_{i=1}^m r_i\left(\mathbf{x}\right) \nabla^2 r_i\left(\mathbf{x}\right).
 $$ {#eq-opt-nls-grad-hess}
 
-当最优点附近残差较小或残差函数近乎线性时，二阶导数和项 $\sum_i r_i \nabla^2 r_i$ 相对次要。高斯–牛顿法（Gauss–Newton Method）舍弃该二阶项，以半正定矩阵 $\mathbf{J}^{\mathsf{T}}\mathbf{J}$ 近似海森矩阵，求解线性正规方程组：
+当最优点附近残差较小或残差函数近乎线性时，二阶导数和项 $\displaystyle \sum_i r_i \nabla^2 r_i$ 相对次要。高斯–牛顿法（Gauss–Newton Method）舍弃该二阶项，以半正定矩阵 $\mathbf{J}^{\mathsf{T}}\mathbf{J}$ 近似海森矩阵，求解线性正规方程组：
 
 $$
 \mathbf{J}^{\mathsf{T}} \mathbf{J} \mathbf{p} = -\mathbf{J}^{\mathsf{T}} \mathbf{r}.
@@ -247,18 +247,18 @@ $$ {#eq-opt-trust-region}
 
 研究优化算法的收敛性（Convergence）时，存在三种常见的数学指标：参数收敛 $\mathbf{x}_k \to \mathbf{x}^*$、目标值收敛 $f\left(\mathbf{x}_k\right) \to f^*$ 以及梯度范数收敛 $\left\lVert \nabla f\left(\mathbf{x}_k\right) \right\rVert_2 \to 0$。这三者并不等价：对一般非凸函数，梯度范数趋零仅意味着序列逼近驻点（可能为鞍点或次优局部极小点），无法保证目标值收敛至全局最优值；对非严格凸函数，目标值收敛亦未必推出参数点列唯一收敛。
 
-衡量误差序列 $e_k$（如 $f\left(\mathbf{x}_k\right) - f^*$ 或 $\left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert_2$）衰减快慢的标准分类包括次线性收敛（Sublinear，如 $O\left(1/k\right)$、$O\left(1/k^2\right)$）、线性收敛（Linear，$e_k = O\left(\rho^k\right)$，其中 $0 < \rho < 1$）、超线性收敛（Superlinear，$\lim_{k \to \infty} e_{k+1} / e_k = 0$）以及二次收敛（Quadratic，$e_{k+1} \leq C e_k^2$）。利用第二章建立的下降@ref(lem-opt-descent)，可以直接证明梯度下降在光滑凸与强凸两类基本情形下的核心收敛率。
+衡量误差序列 $e_k$（如 $f\left(\mathbf{x}_k\right) - f^*$ 或 $\left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert_2$）衰减快慢的标准分类包括次线性收敛（Sublinear，如 $O\left(1/k\right)$、$O\left(1/k^2\right)$）、线性收敛（Linear，$e_k = O\left(\rho^k\right)$，其中 $0 < \rho < 1$）、超线性收敛（Superlinear，$\displaystyle \lim_{k \to \infty} e_{k+1} / e_k = 0$）以及二次收敛（Quadratic，$e_{k+1} \leq C e_k^2$）。利用第二章建立的下降@ref(lem-opt-descent)，可以直接证明梯度下降在光滑凸与强凸两类基本情形下的核心收敛率。
 
 ::: theorem {#thm-opt-gd-convergence title="梯度下降在光滑凸与强凸情形下的收敛率"}
 设 $f \colon \RR^n \to \RR$ 为 $L$-光滑凸函数且存在全局最优解 $\mathbf{x}^*$（$f^* = f\left(\mathbf{x}^*\right)$）。采用固定步长 $\eta = 1 / L$ 执行梯度下降 @ref(eq-opt-gd)，则：
 
-**(1)** （光滑凸情形，次线性收敛）对任意 $k \geq 1$ 均有
+1. （光滑凸情形，次线性收敛）对任意 $k \geq 1$ 均有
 
 $$
 f\left(\mathbf{x}_k\right) - f^* \leq \frac{L\left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_2^2}{2k}.
 $$ {#eq-opt-gd-convex-rate}
 
-**(2)** （光滑强凸情形，线性收敛）若 $f$ 进一步满足 $\mu$-强凸性，记条件数 $\kappa = L / \mu$，则对任意 $k \geq 0$ 均有
+2. （光滑强凸情形，线性收敛）若 $f$ 进一步满足 $\mu$-强凸性，记条件数 $\kappa = L / \mu$，则对任意 $k \geq 0$ 均有
 
 $$
 f\left(\mathbf{x}_k\right) - f^* \leq \left(1 - \frac{1}{\kappa}\right)^k \left[f\left(\mathbf{x}_0\right) - f^*\right].

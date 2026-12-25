@@ -38,20 +38,20 @@ $$ {#eq-fin-forward-rate}
 ::: definition {#def-fin-duration title="麦考利久期、修正久期、DV01 与凸性"}
 设每年付息一次且市场收益率为 $y$，记第 $t$ 期现金流现值权重 $w_t \coloneqq \frac{\mathrm{CF}_t / (1 + y)^t}{P}$：
 
-**(1)** 麦考利久期（Macaulay Duration）为现金流的现值加权平均回收期：
+1. 麦考利久期（Macaulay Duration）为现金流的现值加权平均回收期：
 
 $$
 D_M \coloneqq \sum_{t=1}^{n} t\, w_t = \frac{1}{P}\sum_{t=1}^{n} \frac{t\,\mathrm{CF}_t}{(1 + y)^t}.
 $$ {#eq-fin-mac-dur}
 
-**(2)** 修正久期（Modified Duration）与基点价值（$\mathrm{DV01}$）：
+2. 修正久期（Modified Duration）与基点价值（$\mathrm{DV01}$）：
 
 $$
 D_{\mathrm{mod}} \coloneqq -\frac{1}{P}\frac{\dif P}{\dif y} = \frac{D_M}{1 + y}, \qquad
     \mathrm{DV01} \coloneqq -\frac{\dif P}{\dif y}\cdot 10^{-4} = P\, D_{\mathrm{mod}} \cdot 10^{-4}.
 $$ {#eq-fin-mod-dur}
 
-**(3)** 凸性（Convexity）：
+3. 凸性（Convexity）：
 
 $$
 \mathcal{C} \coloneqq \frac{1}{P}\frac{\dif^2 P}{\dif y^2}
@@ -79,7 +79,7 @@ $$ {#eq-fin-credit-loss}
 
 信用债收益率高于同期限无风险利率的部分称为信用利差（Credit Spread），它不仅补偿预期违约损失 $\mathrm{PD}\cdot\mathrm{LGD}$，还包含违约风险溢价、流动性溢价与税收差异。
 
-在利率衍生品中，普通香草利率互换（Interest Rate Swap，IRS）约定一方支付固定利率 $K$、另一方支付浮动参考利率。在单曲线重置时刻，浮动腿现值等于面值 $1$ 减去到期本金现值 $D_n$（即 $1 - D_n$），固定腿现值为 $K \sum_{i=1}^{n} \tau_i D_i$。令初始价值为零，解得平价互换利率（Par Swap Rate）：
+在利率衍生品中，普通香草利率互换（Interest Rate Swap，IRS）约定一方支付固定利率 $K$、另一方支付浮动参考利率。在单曲线重置时刻，浮动腿现值等于面值 $1$ 减去到期本金现值 $D_n$（即 $1 - D_n$），固定腿现值为 $\displaystyle K \sum_{i=1}^{n} \tau_i D_i$。令初始价值为零，解得平价互换利率（Par Swap Rate）：
 
 $$
 K_{\mathrm{par}} = \frac{1 - D_n}{\sum_{i=1}^{n} \tau_i D_i}.

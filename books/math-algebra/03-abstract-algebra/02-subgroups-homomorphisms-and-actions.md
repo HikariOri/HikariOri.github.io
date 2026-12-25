@@ -64,7 +64,7 @@ $$ {#eq-alg-lagrange}
 :::
 
 ::: proof
-因 $G$ 为有限群，$H$ 的不同左陪集仅有有限个，记为 $g_1 H, g_2 H, \dots, g_m H$，其中 $m = \left[G : H\right]$。这些左陪集两两不相交且并集等于 $G$，同时每个左陪集均满足 $\left\lvert g_i H \right\rvert = \left\lvert H \right\rvert$。对基数求和即得 $\left\lvert G \right\rvert = \sum_{i=1}^m \left\lvert g_i H \right\rvert = m \left\lvert H \right\rvert = \left[G : H\right] \cdot \left\lvert H \right\rvert$。
+因 $G$ 为有限群，$H$ 的不同左陪集仅有有限个，记为 $g_1 H, g_2 H, \dots, g_m H$，其中 $m = \left[G : H\right]$。这些左陪集两两不相交且并集等于 $G$，同时每个左陪集均满足 $\left\lvert g_i H \right\rvert = \left\lvert H \right\rvert$。对基数求和即得 $\displaystyle \left\lvert G \right\rvert = \sum_{i=1}^m \left\lvert g_i H \right\rvert = m \left\lvert H \right\rvert = \left[G : H\right] \cdot \left\lvert H \right\rvert$。
 :::
 
 ::: corollary {#cor-alg-lagrange-cor title="元素阶的整除性与素数阶群"}
@@ -198,11 +198,11 @@ $$ {numbered=false}
 在非阿贝尔有限群的研究中，两类基本模型是置换群与二面体群。
 
 ::: definition {#def-alg-sym-dihedral title="对称群、交错群与二面体群"}
-**(1)** 有限集 $\left\{1, 2, \dots, n\right\}$ 上的全体双射在映射复合（本篇统一约定从右向左复合）下构成的 $n!$ 阶群称为 $n$ 次对称群（Symmetric Group），记作 $S_n$，其子群统称为置换群（Permutation Group）。任一置换可唯一（不计顺序）分解为若干不相交轮换（Disjoint Cycles）之积，其阶等于各不相交轮换长度的最小公倍数。
+1. 有限集 $\left\{1, 2, \dots, n\right\}$ 上的全体双射在映射复合（本篇统一约定从右向左复合）下构成的 $n!$ 阶群称为 $n$ 次对称群（Symmetric Group），记作 $S_n$，其子群统称为置换群（Permutation Group）。任一置换可唯一（不计顺序）分解为若干不相交轮换（Disjoint Cycles）之积，其阶等于各不相交轮换长度的最小公倍数。
 
-**(2)** 将置换分解为对换（$2$-轮换）之积时，对换个数的奇偶性是置换的不变量；据此定义符号同态 $\sgn \colon S_n \to \left\{1, -1\right\}$（偶置换映为 $1$，奇置换映为 $-1$）。当 $n \geq 2$ 时，其核 $A_n \coloneqq \ker\left(\sgn\right) \trianglelefteq S_n$ 称为 $n$ 次交错群（Alternating Group），阶为 $n! / 2$。
+2. 将置换分解为对换（$2$-轮换）之积时，对换个数的奇偶性是置换的不变量；据此定义符号同态 $\sgn \colon S_n \to \left\{1, -1\right\}$（偶置换映为 $1$，奇置换映为 $-1$）。当 $n \geq 2$ 时，其核 $A_n \coloneqq \ker\left(\sgn\right) \trianglelefteq S_n$ 称为 $n$ 次交错群（Alternating Group），阶为 $n! / 2$。
 
-**(3)** 正 $n$ 边形（$n \geq 3$）的全部平面刚体对称变换（旋转与反射）构成的 $2n$ 阶群称为二面体群（Dihedral Group），记作 $D_n$。令 $r$ 表示绕中心旋转 $2\pi / n$，$s$ 表示关于一条对称轴反射，则 $D_n$ 由 $r, s$ 生成并满足关系
+3. 正 $n$ 边形（$n \geq 3$）的全部平面刚体对称变换（旋转与反射）构成的 $2n$ 阶群称为二面体群（Dihedral Group），记作 $D_n$。令 $r$ 表示绕中心旋转 $2\pi / n$，$s$ 表示关于一条对称轴反射，则 $D_n$ 由 $r, s$ 生成并满足关系
 
 $$
 D_n = \left\{r^i s^j \mid 0 \leq i < n,\, j \in \left\{0, 1\right\}\right\}, \qquad r^n = s^2 = e, \qquad srs = r^{-1}.
@@ -246,11 +246,11 @@ $$ {numbered=false}
 ::: theorem {#thm-alg-sylow title="西罗定理（Sylow Theorems）"}
 设有限群 $G$ 的阶分解为 $\left\lvert G \right\rvert = p^a m$，其中 $p$ 为素数，$a \geq 1$ 且 $p \nmid m$。称 $G$ 的 $p^a$ 阶子群为西罗 $p$-子群（Sylow $p$-Subgroup），并记其个数为 $n_p$。则：
 
-**(1)** 存在性：$G$ 至少存在一个西罗 $p$-子群（即 $n_p \geq 1$）；
+1. 存在性：$G$ 至少存在一个西罗 $p$-子群（即 $n_p \geq 1$）；
 
-**(2)** 共轭性：$G$ 的任意两个西罗 $p$-子群彼此共轭，且任意 $p$-子群均包含于某个西罗 $p$-子群之中；特别地，$n_p = 1$ 当且仅当唯一的西罗 $p$-子群是正规子群；
+2. 共轭性：$G$ 的任意两个西罗 $p$-子群彼此共轭，且任意 $p$-子群均包含于某个西罗 $p$-子群之中；特别地，$n_p = 1$ 当且仅当唯一的西罗 $p$-子群是正规子群；
 
-**(3)** 计数约束：西罗 $p$-子群的个数同时满足
+3. 计数约束：西罗 $p$-子群的个数同时满足
 
 $$
 n_p \equiv 1 \pmod{p} \quad\text{且}\quad n_p \mid m.

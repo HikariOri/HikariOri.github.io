@@ -36,7 +36,7 @@ title: "金融数学综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-算术平均收益率 $(20 - 15 + 35 - 25 + 10)\% / 5 = 5\%$；累计乘积 $1.2 \times 0.85 \times 1.35 \times 0.75 \times 1.10 = 1.136025$，累计收益率 $+13.60\%$，终值 $113{,}602.50$ 元；几何平均 $\mathrm{CAGR} = 1.136025^{1/5} - 1 \approx 2.58\%$。因 $\ln(1 + x)$ 严格凹，由琴生不等式 $\frac{1}{n}\sum \ln(1 + R_t) \leq \ln\left(1 + \frac{1}{n}\sum R_t\right)$，取指数立得几何平均不超过算术平均。
+算术平均收益率 $(20 - 15 + 35 - 25 + 10)\% / 5 = 5\%$；累计乘积 $1.2 \times 0.85 \times 1.35 \times 0.75 \times 1.10 = 1.136025$，累计收益率 $+13.60\%$，终值 $113{,}602.50$ 元；几何平均 $\mathrm{CAGR} = 1.136025^{1/5} - 1 \approx 2.58\%$。因 $\ln(1 + x)$ 严格凹，由琴生不等式 $\displaystyle \frac{1}{n}\sum \ln(1 + R_t) \leq \ln\left(1 + \frac{1}{n}\sum R_t\right)$，取指数立得几何平均不超过算术平均。
 :::
 
 ::: exercise {#ex-fin-4 title="多解 IRR 与非传统现金流"}
@@ -268,7 +268,7 @@ $Q = 10{,}000$ 时 $I = 0.8 \times 0.03 \times \sqrt{0.01} = 0.24\%$，冲击成
 :::
 
 ::: solution {fold="closed"}
-$95\%$ $\VaR = 10^6(1.6449 \times 0.025) \approx 41{,}121.34$ 元；$99\%$ $\VaR = 10^6(2.3263 \times 0.025) \approx 58{,}158.70$ 元；$95\%$ $\CVaR = 10^6(0.025 \times \frac{\varphi(1.6449)}{0.05}) \approx 51{,}567.82$ 元；$99\%$ $\CVaR \approx 66{,}630.36$ 元。推导：令 $Z \sim \mathcal{N}(0, 1)$，利用 $\int_{z_\alpha}^{\infty} z\varphi(z)\dif z = \varphi(z_\alpha)$ 即得 $\mathbb{E}[L \mid L > \VaR_\alpha] = V\left(\sigma\frac{\varphi(z_\alpha)}{1-\alpha} - \mu\right)$。
+$95\%$ $\VaR = 10^6(1.6449 \times 0.025) \approx 41{,}121.34$ 元；$99\%$ $\VaR = 10^6(2.3263 \times 0.025) \approx 58{,}158.70$ 元；$95\%$ $\CVaR = 10^6(0.025 \times \frac{\varphi(1.6449)}{0.05}) \approx 51{,}567.82$ 元；$99\%$ $\CVaR \approx 66{,}630.36$ 元。推导：令 $Z \sim \mathcal{N}(0, 1)$，利用 $\displaystyle \int_{z_\alpha}^{\infty} z\varphi(z)\dif z = \varphi(z_\alpha)$ 即得 $\mathbb{E}[L \mid L > \VaR_\alpha] = V\left(\sigma\frac{\varphi(z_\alpha)}{1-\alpha} - \mu\right)$。
 :::
 
 ::: exercise {#ex-fin-30 title="历史模拟与离散分布的 VaR/ES"}
@@ -505,7 +505,7 @@ $\dif(\ln S_t) = (\mu - \frac{1}{2}\sigma^2)\dif t + \sigma\dif W_t$；$\dif(S_t
 :::
 
 ::: solution {fold="closed"}
-1. 解析解 $X_t = 10 + 6\mathrm{e}^{-2t} + 3\int_0^t \mathrm{e}^{-2(t-s)}\dif W_s$；$\mathbb{E}[X_1] = 10 + 6\mathrm{e}^{-2} \approx 10.8120$，$\operatorname{Var}(X_1) = \frac{9}{4}(1 - \mathrm{e}^{-4}) \approx 2.2088$；平稳分布 $\mathcal{N}(10, 2.25)$；半衰期 $\ln 2 / 2 \approx 0.3466$。
+1. 解析解 $\displaystyle X_t = 10 + 6\mathrm{e}^{-2t} + 3\int_0^t \mathrm{e}^{-2(t-s)}\dif W_s$；$\mathbb{E}[X_1] = 10 + 6\mathrm{e}^{-2} \approx 10.8120$，$\operatorname{Var}(X_1) = \frac{9}{4}(1 - \mathrm{e}^{-4}) \approx 2.2088$；平稳分布 $\mathcal{N}(10, 2.25)$；半衰期 $\ln 2 / 2 \approx 0.3466$。
 2. $\mathbb{E}[r_3] = 0.04 + 0.02\mathrm{e}^{-1.8} \approx 4.3306\%$，$\operatorname{Var}(r_3) = \frac{0.015^2}{1.2}(1 - \mathrm{e}^{-3.6}) \approx 0.0001824$；平稳分布 $\mathcal{N}(0.04, 0.0001875)$，负利率概率 $\Phi(-0.04 / \sqrt{0.0001875}) \approx 0.174\%$。
 :::
 
@@ -556,7 +556,7 @@ $\dif(\ln S_t) = (\mu - \frac{1}{2}\sigma^2)\dif t + \sigma\dif W_t$；$\dif(S_t
 :::
 
 ::: solution {fold="closed"}
-因子均值 $0.6$、收益均值 $3\%$，皮尔逊 $\mathrm{IC} = 0.8$；两序列秩为 $(1,2,3,4,5)$ 与 $(1,3,2,5,4)$，秩差平方和 $\sum d_i^2 = 4$，故斯皮尔曼 $\mathrm{RankIC} = 1 - \frac{6 \times 4}{5(24)} = 0.8$。连续五期 $\mathrm{IC}$ 均值 $0.10$、样本标准差 $0.09354$，故 $\mathrm{ICIR} \approx 1.0690$。
+因子均值 $0.6$、收益均值 $3\%$，皮尔逊 $\mathrm{IC} = 0.8$；两序列秩为 $(1,2,3,4,5)$ 与 $(1,3,2,5,4)$，秩差平方和 $\displaystyle \sum d_i^2 = 4$，故斯皮尔曼 $\mathrm{RankIC} = 1 - \frac{6 \times 4}{5(24)} = 0.8$。连续五期 $\mathrm{IC}$ 均值 $0.10$、样本标准差 $0.09354$，故 $\mathrm{ICIR} \approx 1.0690$。
 :::
 
 ::: exercise {#ex-fin-63 title="多因子截面 OLS 矩阵求解"}
@@ -576,11 +576,11 @@ $\mathbf{X}^{\mathsf{T}}\mathbf{X} = \begin{bmatrix} 5 & 0 & 1 \\ 0 & 10 & 0 \\ 
 :::
 
 ::: exercise {#ex-fin-65 title="二次冲击下的最优交易拆单"}
-机构需在 $4$ 个时段卖出总计 $Q = 1{,}000$ 单位资产，冲击成本 $C = \sum_{i=1}^{4} a_i q_i^2$，其中 $(a_1, a_2, a_3, a_4) = (1, 2, 1, 4)$。求最优拆单向量 $\mathbf{q}^*$ 与最小总成本，并与均匀执行 $q_i = 250$ 的成本比较。
+机构需在 $4$ 个时段卖出总计 $Q = 1{,}000$ 单位资产，冲击成本 $\displaystyle C = \sum_{i=1}^{4} a_i q_i^2$，其中 $(a_1, a_2, a_3, a_4) = (1, 2, 1, 4)$。求最优拆单向量 $\mathbf{q}^*$ 与最小总成本，并与均匀执行 $q_i = 250$ 的成本比较。
 :::
 
 ::: solution {fold="closed"}
-由@ref(eq-fin-opt-exec)，$\sum 1/a_j = 1 + 0.5 + 1 + 0.25 = 2.75$，最优拆单量依次为 $(363.64,\, 181.82,\, 363.64,\, 90.91)$，最小成本 $1000^2 / 2.75 \approx 363{,}636.36$；均匀执行成本 $(1+2+1+4) \times 250^2 = 500{,}000$，优化节省成本 $27.27\%$。
+由@ref(eq-fin-opt-exec)，$\displaystyle \sum 1/a_j = 1 + 0.5 + 1 + 0.25 = 2.75$，最优拆单量依次为 $(363.64,\, 181.82,\, 363.64,\, 90.91)$，最小成本 $1000^2 / 2.75 \approx 363{,}636.36$；均匀执行成本 $(1+2+1+4) \times 250^2 = 500{,}000$，优化节省成本 $27.27\%$。
 :::
 
 ::: exercise {#ex-fin-66 title="恒定乘积 AMM 兑换与手续费不变量增长"}

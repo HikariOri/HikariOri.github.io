@@ -85,7 +85,7 @@ F_X\left(x\right) = \begin{cases} 0, & x < 0, \\ \sqrt{x}, & 0 \leq x \leq 1, \\
   \qquad f_X\left(x\right) = \frac{1}{2\sqrt{x}} \quad \left(0 < x < 1\right).
 $$ {numbered=false}
 
-期望与方差为 $\mathbb{E}\left[X\right] = \int_0^1 \omega^2\dif\omega = \int_0^1 \frac{x}{2\sqrt{x}}\dif x = 1/3$，$\operatorname{Var}\left(X\right) = 1/5 - 1/9 = 4/45$。
+期望与方差为 $\displaystyle \mathbb{E}\left[X\right] = \int_0^1 \omega^2\dif\omega = \int_0^1 \frac{x}{2\sqrt{x}}\dif x = 1/3$，$\operatorname{Var}\left(X\right) = 1/5 - 1/9 = 4/45$。
 :::
 
 ::: exercise {#ex-sp-7 title="随机变量收敛"}
@@ -114,7 +114,7 @@ X_n = \begin{cases}
     \end{cases}
 $$ {numbered=false}
 
-  判断 $X_n$ 是否依概率收敛到 $0$，计算 $\lim_{n \to \infty} \mathbb{E}\left[X_n\right]$ 与 $\lim_{n \to \infty} \mathbb{E}\left[X_n^2\right]$，并解释为什么依概率收敛不能保证期望收敛。
+  判断 $X_n$ 是否依概率收敛到 $0$，计算 $\displaystyle \lim_{n \to \infty} \mathbb{E}\left[X_n\right]$ 与 $\displaystyle \lim_{n \to \infty} \mathbb{E}\left[X_n^2\right]$，并解释为什么依概率收敛不能保证期望收敛。
 :::
 
 ::: solution {fold="closed"}
@@ -190,7 +190,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-13 title="对称随机游走"}
-设 $S_n = \sum_{i = 1}^n \xi_i$，其中 $\xi_i$ 独立同分布且 $\mathbb{P}\left(\xi_i = 1\right) = \mathbb{P}\left(\xi_i = -1\right) = 0.5$。求：
+设 $\displaystyle S_n = \sum_{i = 1}^n \xi_i$，其中 $\xi_i$ 独立同分布且 $\mathbb{P}\left(\xi_i = 1\right) = \mathbb{P}\left(\xi_i = -1\right) = 0.5$。求：
 
 1. $\mathbb{E}\left[S_{100}\right]$；
 2. $\operatorname{Var}\left(S_{100}\right)$；
@@ -204,7 +204,7 @@ $\mathbb{E}\left[S_{100}\right] = 0$，$\operatorname{Var}\left(S_{100}\right) =
 :::
 
 ::: exercise {#ex-sp-14 title="非对称随机游走"}
-设 $\xi_i$ 独立同分布，$\mathbb{P}\left(\xi_i = 1\right) = 0.65$，$\mathbb{P}\left(\xi_i = -1\right) = 0.35$，$S_n = \sum_{i = 1}^n \xi_i$。求 $\mathbb{E}\left[S_n\right]$、$\operatorname{Var}\left(S_n\right)$，并使用中心极限定理与连续性修正近似计算 $\mathbb{P}\left(S_{100} > 40\right)$。
+设 $\xi_i$ 独立同分布，$\mathbb{P}\left(\xi_i = 1\right) = 0.65$，$\mathbb{P}\left(\xi_i = -1\right) = 0.35$，$\displaystyle S_n = \sum_{i = 1}^n \xi_i$。求 $\mathbb{E}\left[S_n\right]$、$\operatorname{Var}\left(S_n\right)$，并使用中心极限定理与连续性修正近似计算 $\mathbb{P}\left(S_{100} > 40\right)$。
 :::
 
 ::: solution {fold="closed"}
@@ -212,7 +212,7 @@ $\mathbb{E}\left[S_n\right] = 0.3 n$，$\operatorname{Var}\left(S_n\right) = 0.9
 :::
 
 ::: exercise {#ex-sp-15 title="随机游走的缩放极限"}
-定义 $W_t^{(n)} = \frac{1}{\sqrt{n}} \sum_{k = 1}^{\lfloor n t \rfloor} \xi_k$，其中 $\xi_k$ 独立同分布，均值为 $0$，方差为 $1$。证明：
+定义 $\displaystyle W_t^{(n)} = \frac{1}{\sqrt{n}} \sum_{k = 1}^{\lfloor n t \rfloor} \xi_k$，其中 $\xi_k$ 独立同分布，均值为 $0$，方差为 $1$。证明：
 
 $$
 \lim_{n \to \infty} \mathbb{E}\left[W_t^{(n)}\right] = 0, \qquad \lim_{n \to \infty} \operatorname{Cov}\left(W_s^{(n)}, W_t^{(n)}\right) = \min\left(s, t\right),
@@ -273,11 +273,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-20 title="平稳性与遍历性"}
-设 $X_t = A + \varepsilon_t$，其中 $A \sim \mathcal{N}\left(0, 1\right)$，$\varepsilon_t$ 为独立同分布标准正态序列，且 $A$ 与整个噪声序列独立。证明该过程严格平稳但不具有均值遍历性；比较 $\lim_{N \to \infty} \frac{1}{N}\sum_{t = 1}^N X_t$ 与 $\mathbb{E}\left[X_t\right]$，并解释为什么只观察一条很长的时间序列不一定能获得总体统计特征。
+设 $X_t = A + \varepsilon_t$，其中 $A \sim \mathcal{N}\left(0, 1\right)$，$\varepsilon_t$ 为独立同分布标准正态序列，且 $A$ 与整个噪声序列独立。证明该过程严格平稳但不具有均值遍历性；比较 $\displaystyle \lim_{N \to \infty} \frac{1}{N}\sum_{t = 1}^N X_t$ 与 $\mathbb{E}\left[X_t\right]$，并解释为什么只观察一条很长的时间序列不一定能获得总体统计特征。
 :::
 
 ::: solution {fold="closed"}
-任意平移不改变联合分布故严格平稳，且 $\mathbb{E}\left[X_t\right] = 0$；但由大数律知 $\frac{1}{N}\sum_{t = 1}^N X_t = A + \frac{1}{N}\sum_{t = 1}^N \varepsilon_t \xrightarrow{\mathrm{a.s.}} A$，极限为非退化随机变量 $A$ 而非总体均值 $0$，故不具均值遍历性。单一路径被初始随机实现 $A$ 锁定，无法反映总体分布。
+任意平移不改变联合分布故严格平稳，且 $\mathbb{E}\left[X_t\right] = 0$；但由大数律知 $\displaystyle \frac{1}{N}\sum_{t = 1}^N X_t = A + \frac{1}{N}\sum_{t = 1}^N \varepsilon_t \xrightarrow{\mathrm{a.s.}} A$，极限为非退化随机变量 $A$ 而非总体均值 $0$，故不具均值遍历性。单一路径被初始随机实现 $A$ 锁定，无法反映总体分布。
 :::
 
 ### 马尔可夫过程与马尔可夫链
@@ -340,13 +340,13 @@ $$ {numbered=false}
 2. 第二大特征值的模；
 3. 判断是否不可约；
 4. 判断是否非周期；
-5. 求 $\lim_{n \to \infty} \mathbf{P}^n$。
+5. 求 $\displaystyle \lim_{n \to \infty} \mathbf{P}^n$。
 :::
 
 ::: solution {fold="closed"}
 1. 平稳分布 $\boldsymbol{\pi} = \left(21/46,\, 13/46,\, 12/46\right)$；
 2. 特征值为 $1, \left(3 + \sqrt{3}\right) / 10, \left(3 - \sqrt{3}\right) / 10$，第二大特征值模为 $\left(3 + \sqrt{3}\right) / 10 \approx 0.4732$；
-3. (4) 矩阵全正故不可约且非周期；(5) $\lim_{n \to \infty} \mathbf{P}^n$ 的每一行均为 $\boldsymbol{\pi}$。
+3. (4) 矩阵全正故不可约且非周期；(5) $\displaystyle \lim_{n \to \infty} \mathbf{P}^n$ 的每一行均为 $\boldsymbol{\pi}$。
 :::
 
 ::: exercise {#ex-sp-25 title="吸收马尔可夫链"}
@@ -443,7 +443,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\boldsymbol{\pi} = \left(1/3, 2/3\right)$，检验细致平衡 $\left(1/3\right)\left(0.5\right) = \left(2/3\right)\left(0.25\right) = 1/6$。一般证明见@ref(prop-sp-detailed-balance)：对 $\pi_i P_{ij} = \pi_j P_{ji}$ 关于 $i$ 求和得 $\sum_i \pi_i P_{ij} = \pi_j \sum_i P_{ji} = \pi_j$。
+$\boldsymbol{\pi} = \left(1/3, 2/3\right)$，检验细致平衡 $\left(1/3\right)\left(0.5\right) = \left(2/3\right)\left(0.25\right) = 1/6$。一般证明见@ref(prop-sp-detailed-balance)：对 $\pi_i P_{ij} = \pi_j P_{ji}$ 关于 $i$ 求和得 $\displaystyle \sum_i \pi_i P_{ij} = \pi_j \sum_i P_{ji} = \pi_j$。
 :::
 
 ::: exercise {#ex-sp-30 title="生灭过程与排队论"}
@@ -463,7 +463,7 @@ $\boldsymbol{\pi} = \left(1/3, 2/3\right)$，检验细致平衡 $\left(1/3\right
 3. $\mathbb{P}\left(N = 0\right) = 0.4$；
 4. $L = \rho / \left(1 - \rho\right) = 1.5$；
 5. 由 Little 公式 $W = L / \lambda = 1 / \left(\mu - \lambda\right) = 0.5$；
-6. 当 $\rho \geq 1$ 时几何级数 $\sum_{n = 0}^\infty \rho^n$ 发散，无法归一化为概率分布。
+6. 当 $\rho \geq 1$ 时几何级数 $\displaystyle \sum_{n = 0}^\infty \rho^n$ 发散，无法归一化为概率分布。
 :::
 
 ### 泊松过程、更新过程与点过程
@@ -514,12 +514,12 @@ $\mathbb{P}\left(N_3 - N_1 = 4\right) = 4^4 \mathrm{e}^{-4} / 4!$，$\mathbb{P}\
 1. $T_5 \sim \operatorname{Gamma}\left(5, 4\right)$；
 2. $\mathbb{E}\left[T_5\right] = 5/4 = 1.25$；
 3. $\operatorname{Var}\left(T_5\right) = 5/16 = 0.3125$；
-4. $\mathbb{P}\left(T_5 > 2\right) = \mathbb{P}\left(N_2 < 5\right) = \mathrm{e}^{-8}\sum_{k = 0}^4 8^k / k!$；
+4. $\displaystyle \mathbb{P}\left(T_5 > 2\right) = \mathbb{P}\left(N_2 < 5\right) = \mathrm{e}^{-8}\sum_{k = 0}^4 8^k / k!$；
 5. 两者均描述“截至时刻 $t$ 事件发生次数不足 $n$ 次”这一同一事件。
 :::
 
 ::: exercise {#ex-sp-35 title="非齐次泊松过程"}
-设某非齐次泊松过程的强度函数为 $\lambda\left(t\right) = 2 + 3t$（$t \geq 0$）。求累计强度函数 $\Lambda\left(t\right) = \int_0^t \lambda\left(s\right)\dif s$，以及 $\mathbb{E}\left[N_2\right]$、$\mathbb{P}\left(N_2 = 4\right)$ 与 $\mathbb{P}\left(N_3 - N_1 = 5\right)$。
+设某非齐次泊松过程的强度函数为 $\lambda\left(t\right) = 2 + 3t$（$t \geq 0$）。求累计强度函数 $\displaystyle \Lambda\left(t\right) = \int_0^t \lambda\left(s\right)\dif s$，以及 $\mathbb{E}\left[N_2\right]$、$\mathbb{P}\left(N_2 = 4\right)$ 与 $\mathbb{P}\left(N_3 - N_1 = 5\right)$。
 :::
 
 ::: solution {fold="closed"}
@@ -543,7 +543,7 @@ $\Lambda\left(t\right) = 2t + 1.5 t^2$，$\mathbb{E}\left[N_2\right] = \Lambda\l
 :::
 
 ::: exercise {#ex-sp-37 title="复合泊松过程"}
-设 $X_t = \sum_{i = 1}^{N_t} Y_i$，其中 $N_t$ 为强度 $\lambda = 3$ 的泊松过程，$Y_i \iid \mathcal{N}\left(2, 4\right)$ 且独立于 $N_t$。推导 $\mathbb{E}\left[X_t\right] = \lambda t\,\mathbb{E}\left[Y\right]$ 与 $\operatorname{Var}\left(X_t\right) = \lambda t\,\mathbb{E}\left[Y^2\right]$，并求 $t = 5$ 时的期望与方差。
+设 $\displaystyle X_t = \sum_{i = 1}^{N_t} Y_i$，其中 $N_t$ 为强度 $\lambda = 3$ 的泊松过程，$Y_i \iid \mathcal{N}\left(2, 4\right)$ 且独立于 $N_t$。推导 $\mathbb{E}\left[X_t\right] = \lambda t\,\mathbb{E}\left[Y\right]$ 与 $\operatorname{Var}\left(X_t\right) = \lambda t\,\mathbb{E}\left[Y^2\right]$，并求 $t = 5$ 时的期望与方差。
 :::
 
 ::: solution {fold="closed"}
@@ -579,7 +579,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-对首次更新时间 $\tau_1$ 条件化：若 $\tau_1 > t$ 则 $N\left(t\right) = 0$，若 $\tau_1 = s \leq t$ 则 $N\left(t\right) = 1 + N'\left(t - s\right)$（$N'$ 为独立同分布的新更新过程），取期望得 $m\left(t\right) = \int_0^t \left(1 + m\left(t - s\right)\right)\dif F\left(s\right) = F\left(t\right) + \int_0^t m\left(t - s\right)\dif F\left(s\right)$。代入 $F\left(t\right) = 1 - \mathrm{e}^{-\lambda t}$ 与 $m\left(t\right) = \lambda t$ 积分验证两端恒等。
+对首次更新时间 $\tau_1$ 条件化：若 $\tau_1 > t$ 则 $N\left(t\right) = 0$，若 $\tau_1 = s \leq t$ 则 $N\left(t\right) = 1 + N'\left(t - s\right)$（$N'$ 为独立同分布的新更新过程），取期望得 $\displaystyle m\left(t\right) = \int_0^t \left(1 + m\left(t - s\right)\right)\dif F\left(s\right) = F\left(t\right) + \int_0^t m\left(t - s\right)\dif F\left(s\right)$。代入 $F\left(t\right) = 1 - \mathrm{e}^{-\lambda t}$ 与 $m\left(t\right) = \lambda t$ 积分验证两端恒等。
 :::
 
 ::: exercise {#ex-sp-40 title="计数过程的极大似然估计"}
@@ -642,7 +642,7 @@ $W_5 \mid \left(W_2 = 3\right) \sim \mathcal{N}\left(3, 3\right)$，故条件均
 :::
 
 ::: solution {fold="closed"}
-由强马尔可夫性与对称性，越过水平 $a$ 后在剩余时间内向上或向下演化概率相等，故 $\mathbb{P}\left(M_T \geq a, W_T < a\right) = \mathbb{P}\left(W_T > a\right)$，从而 $\mathbb{P}\left(M_T \geq a\right) = 2\mathbb{P}\left(W_T \geq a\right)$；$\mathbb{P}\left(M_4 \geq 2\right) = 2\left[1 - \Phi\left(1\right)\right] \approx 0.3173$；积分尾概率得 $\mathbb{E}\left[M_T\right] = \int_0^\infty 2\left[1 - \Phi\left(a / \sqrt{T}\right)\right]\dif a = \sqrt{2 T / \pi}$。
+由强马尔可夫性与对称性，越过水平 $a$ 后在剩余时间内向上或向下演化概率相等，故 $\mathbb{P}\left(M_T \geq a, W_T < a\right) = \mathbb{P}\left(W_T > a\right)$，从而 $\mathbb{P}\left(M_T \geq a\right) = 2\mathbb{P}\left(W_T \geq a\right)$；$\mathbb{P}\left(M_4 \geq 2\right) = 2\left[1 - \Phi\left(1\right)\right] \approx 0.3173$；积分尾概率得 $\displaystyle \mathbb{E}\left[M_T\right] = \int_0^\infty 2\left[1 - \Phi\left(a / \sqrt{T}\right)\right]\dif a = \sqrt{2 T / \pi}$。
 :::
 
 ::: exercise {#ex-sp-47 title="布朗运动首次到达时间"}
@@ -778,7 +778,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-58 title="跳跃扩散过程"}
-考虑 $X_t = \mu t + \sigma W_t + \sum_{i = 1}^{N_t} Y_i$，其中 $\mu = 0.1, \sigma = 0.2, \lambda = 2$，$Y_i \iid \mathcal{N}\left(-0.05, 0.01\right)$，各驱动源相互独立。求 $\mathbb{E}\left[X_1\right]$、$\operatorname{Var}\left(X_1\right)$ 及 $X_t$ 的特征函数，并解释加入负均值跳跃后连续漂移率与整体期望增长率的区别。
+考虑 $\displaystyle X_t = \mu t + \sigma W_t + \sum_{i = 1}^{N_t} Y_i$，其中 $\mu = 0.1, \sigma = 0.2, \lambda = 2$，$Y_i \iid \mathcal{N}\left(-0.05, 0.01\right)$，各驱动源相互独立。求 $\mathbb{E}\left[X_1\right]$、$\operatorname{Var}\left(X_1\right)$ 及 $X_t$ 的特征函数，并解释加入负均值跳跃后连续漂移率与整体期望增长率的区别。
 :::
 
 ::: solution {fold="closed"}
@@ -792,7 +792,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-59 title="Lévy 过程与特征函数"}
-设 $L_t = b t + \sigma W_t + \sum_{i = 1}^{N_t} Y_i$，其中 $W_t, N_t, \left(Y_i\right)$ 相互独立，$N_t$ 为强度 $\lambda$ 的泊松过程，$Y_i$ 独立同分布。
+设 $\displaystyle L_t = b t + \sigma W_t + \sum_{i = 1}^{N_t} Y_i$，其中 $W_t, N_t, \left(Y_i\right)$ 相互独立，$N_t$ 为强度 $\lambda$ 的泊松过程，$Y_i$ 独立同分布。
 
 1. 证明 $L_t$ 是 Lévy 过程；
 2. 推导 $\mathbb{E}\left[\mathrm{e}^{\mathrm{i} u L_t}\right] = \mathrm{e}^{t \psi\left(u\right)}$ 并求出 $\psi\left(u\right)$；
@@ -808,7 +808,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-60 title="Hawkes 自激点过程"}
-考虑指数核 Hawkes 过程 $\lambda\left(t\right) = \mu + \sum_{t_i < t} \alpha \mathrm{e}^{-\beta\left(t - t_i\right)}$，参数 $\mu = 2, \alpha = 0.6, \beta = 1.5$。已知历史事件发生在 $t_1 = 1, t_2 = 1.2, t_3 = 1.5$（无更早事件）。求：
+考虑指数核 Hawkes 过程 $\displaystyle \lambda\left(t\right) = \mu + \sum_{t_i < t} \alpha \mathrm{e}^{-\beta\left(t - t_i\right)}$，参数 $\mu = 2, \alpha = 0.6, \beta = 1.5$。已知历史事件发生在 $t_1 = 1, t_2 = 1.2, t_3 = 1.5$（无更早事件）。求：
 
 1. 时刻 $t = 2$ 的条件强度；
 2. 分支比；
@@ -856,7 +856,7 @@ $X_t, Z_t, A_t$ 仅依赖 $\left[0, t\right]$ 上的历史路径故适应；$Y_t
 :::
 
 ::: exercise {#ex-sp-63 title="随机游走的鞅性质"}
-设 $S_n = \sum_{i = 1}^n \xi_i$，其中 $\xi_i$ 独立同分布，$\mathbb{E}\left[\xi_i\right] = \mu$，$\operatorname{Var}\left(\xi_i\right) = \sigma^2$。证明 $M_n = S_n - n\mu$ 是一个鞅，并进一步证明 $M_n^2 - n\sigma^2$ 也是一个鞅。
+设 $\displaystyle S_n = \sum_{i = 1}^n \xi_i$，其中 $\xi_i$ 独立同分布，$\mathbb{E}\left[\xi_i\right] = \mu$，$\operatorname{Var}\left(\xi_i\right) = \sigma^2$。证明 $M_n = S_n - n\mu$ 是一个鞅，并进一步证明 $M_n^2 - n\sigma^2$ 也是一个鞅。
 :::
 
 ::: solution {fold="closed"}
@@ -917,7 +917,7 @@ $\tau_1, \tau_3, \tau_4$ 为停时；$\tau_2, \tau_5$ 不是停时，判定全�
 :::
 
 ::: exercise {#ex-sp-68 title="布朗运动二次变差"}
-将区间 $\left[0, T\right]$ 等分为 $n$ 个子区间，定义 $Q_n = \sum_{i = 0}^{n - 1} \left(W_{t_{i + 1}} - W_{t_i}\right)^2$。证明 $\mathbb{E}\left[Q_n\right] = T$，$\operatorname{Var}\left(Q_n\right) = 2 T^2 / n$，从而 $Q_n \xrightarrow{L^2} T$，并解释其与 Itô 运算规则 $\left(\mathrm{d}W_t\right)^2 = \mathrm{d}t$ 的联系。
+将区间 $\left[0, T\right]$ 等分为 $n$ 个子区间，定义 $\displaystyle Q_n = \sum_{i = 0}^{n - 1} \left(W_{t_{i + 1}} - W_{t_i}\right)^2$。证明 $\mathbb{E}\left[Q_n\right] = T$，$\operatorname{Var}\left(Q_n\right) = 2 T^2 / n$，从而 $Q_n \xrightarrow{L^2} T$，并解释其与 Itô 运算规则 $\left(\mathrm{d}W_t\right)^2 = \mathrm{d}t$ 的联系。
 :::
 
 ::: solution {fold="closed"}
@@ -943,7 +943,7 @@ $\left[X\right]_t = 9t$，$\left[Y\right]_t = \left(4\rho^2 + 4\left(1 - \rho^2\
 :::
 
 ::: solution {fold="closed"}
-由独立增量与 $\mathbb{E}\left[N_t - N_s\right] = \lambda\left(t - s\right)$ 知 $M_t = N_t - \lambda t$ 为鞅，半鞅分解为 $N_t = M_t + \lambda t$。因泊松路径每次跳跃幅度为 $1$ 且无连续扩散部分，实际二次变差为 $\left[N\right]_t = \left[M\right]_t = \sum_{s \leq t}\left(\Delta N_s\right)^2 = N_t$；而可预测二次变差（使 $M_t^2 - \left\langle M \right\rangle_t$ 成鞅的可预测增过程）为 $\left\langle M \right\rangle_t = \lambda t$。
+由独立增量与 $\mathbb{E}\left[N_t - N_s\right] = \lambda\left(t - s\right)$ 知 $M_t = N_t - \lambda t$ 为鞅，半鞅分解为 $N_t = M_t + \lambda t$。因泊松路径每次跳跃幅度为 $1$ 且无连续扩散部分，实际二次变差为 $\displaystyle \left[N\right]_t = \left[M\right]_t = \sum_{s \leq t}\left(\Delta N_s\right)^2 = N_t$；而可预测二次变差（使 $M_t^2 - \left\langle M \right\rangle_t$ 成鞅的可预测增过程）为 $\left\langle M \right\rangle_t = \lambda t$。
 :::
 
 ### Ito 积分与随机微积分
@@ -961,11 +961,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-72 title="随机被积函数与 Itô 等距"}
-设 $I = \int_0^T W_t \dif W_t$。求 $\mathbb{E}\left[I\right]$ 与 $\operatorname{Var}\left(I\right)$；使用 Itô 公式证明 $I = \tfrac{1}{2}\left(W_T^2 - T\right)$；判断 $I$ 是否服从正态分布并给出其分布表达式。
+设 $\displaystyle I = \int_0^T W_t \dif W_t$。求 $\mathbb{E}\left[I\right]$ 与 $\operatorname{Var}\left(I\right)$；使用 Itô 公式证明 $I = \tfrac{1}{2}\left(W_T^2 - T\right)$；判断 $I$ 是否服从正态分布并给出其分布表达式。
 :::
 
 ::: solution {fold="closed"}
-$\mathbb{E}\left[I\right] = 0$，$\operatorname{Var}\left(I\right) = \int_0^T \mathbb{E}\left[W_t^2\right]\dif t = T^2 / 2$；由@ref(ex-sp-ito-w2) 得 $I = \frac{1}{2}\left(W_T^2 - T\right)$；对 $T > 0$ 不服从正态分布，而是服从平移缩放卡方分布 $I \stackrel{\mathrm{d}}{=} \frac{T}{2}\left(\chi_1^2 - 1\right)$。
+$\mathbb{E}\left[I\right] = 0$，$\displaystyle \operatorname{Var}\left(I\right) = \int_0^T \mathbb{E}\left[W_t^2\right]\dif t = T^2 / 2$；由@ref(ex-sp-ito-w2) 得 $I = \frac{1}{2}\left(W_T^2 - T\right)$；对 $T > 0$ 不服从正态分布，而是服从平移缩放卡方分布 $I \stackrel{\mathrm{d}}{=} \frac{T}{2}\left(\chi_1^2 - 1\right)$。
 :::
 
 ::: exercise {#ex-sp-73 title="Itô 公式基础练习"}
@@ -997,11 +997,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-75 title="随机分部积分"}
-推导 $\int_0^T t\dif W_t$ 与 $\int_0^T W_t \dif t$ 之间的关系；分别用随机分部积分与协方差函数两种方法求 $\operatorname{Var}\bigl(\int_0^T W_t \dif t\bigr)$ 与 $\operatorname{Cov}\bigl(W_T, \int_0^T W_t \dif t\bigr)$。
+推导 $\displaystyle \int_0^T t\dif W_t$ 与 $\displaystyle \int_0^T W_t \dif t$ 之间的关系；分别用随机分部积分与协方差函数两种方法求 $\displaystyle \operatorname{Var}\bigl(\int_0^T W_t \dif t\bigr)$ 与 $\displaystyle \operatorname{Cov}\bigl(W_T, \int_0^T W_t \dif t\bigr)$。
 :::
 
 ::: solution {fold="closed"}
-由 $\mathrm{d}\left(t W_t\right) = t\dif W_t + W_t\dif t$ 积分得 $\int_0^T t\dif W_t = T W_T - \int_0^T W_t\dif t$，从而 $\int_0^T W_t\dif t = \int_0^T \left(T - t\right)\dif W_t$；由 Itô 等距得 $\operatorname{Var}\left(\int_0^T W_t\dif t\right) = \int_0^T \left(T - t\right)^2\dif t = T^3 / 3$，$\operatorname{Cov}\left(W_T, \int_0^T W_t\dif t\right) = \int_0^T \left(T - t\right)\dif t = T^2 / 2$（用二重协方差积分 $\iint \min\left(s, t\right)\dif s\dif t$ 亦得同解）。
+由 $\mathrm{d}\left(t W_t\right) = t\dif W_t + W_t\dif t$ 积分得 $\displaystyle \int_0^T t\dif W_t = T W_T - \int_0^T W_t\dif t$，从而 $\displaystyle \int_0^T W_t\dif t = \int_0^T \left(T - t\right)\dif W_t$；由 Itô 等距得 $\displaystyle \operatorname{Var}\left(\int_0^T W_t\dif t\right) = \int_0^T \left(T - t\right)^2\dif t = T^3 / 3$，$\displaystyle \operatorname{Cov}\left(W_T, \int_0^T W_t\dif t\right) = \int_0^T \left(T - t\right)\dif t = T^2 / 2$（用二重协方差积分 $\displaystyle \iint \min\left(s, t\right)\dif s\dif t$ 亦得同解）。
 :::
 
 ::: exercise {#ex-sp-76 title="一般 Itô 过程的变量变换"}
@@ -1054,11 +1054,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-79 title="随机指数与指数鞅"}
-设 $\mathrm{d}X_t = a\left(t\right) X_t \dif t + b\left(t\right) X_t \dif W_t$（$a, b$ 为满足可积条件的确定性函数，$X_0 = x > 0$）。求解析解；进一步证明 $Z_t = \exp\left(\int_0^t b\left(s\right)\dif W_s - \tfrac{1}{2}\int_0^t b\left(s\right)^2\dif s\right)$ 是鞅，并计算 $\mathbb{E}\left[Z_t^p\right]$（$p \in \RR$）。
+设 $\mathrm{d}X_t = a\left(t\right) X_t \dif t + b\left(t\right) X_t \dif W_t$（$a, b$ 为满足可积条件的确定性函数，$X_0 = x > 0$）。求解析解；进一步证明 $\displaystyle Z_t = \exp\left(\int_0^t b\left(s\right)\dif W_s - \tfrac{1}{2}\int_0^t b\left(s\right)^2\dif s\right)$ 是鞅，并计算 $\mathbb{E}\left[Z_t^p\right]$（$p \in \RR$）。
 :::
 
 ::: solution {fold="closed"}
-对 $\ln X_t$ 应用 Itô 公式得 $X_t = x\exp\Bigl(\int_0^t \left(a\left(s\right) - \tfrac{1}{2} b\left(s\right)^2\right)\dif s + \int_0^t b\left(s\right)\dif W_s\Bigr)$；因 $\int_s^t b\left(u\right)\dif W_u \sim \mathcal{N}\bigl(0, \int_s^t b\left(u\right)^2\dif u\bigr)$ 独立于 $\mathcal{F}_s$，由正态矩母函数立证 $Z_t$ 为鞅，且 $\mathbb{E}\left[Z_t^p\right] = \exp\Bigl(\tfrac{p\left(p - 1\right)}{2}\int_0^t b\left(s\right)^2\dif s\Bigr)$。
+对 $\ln X_t$ 应用 Itô 公式得 $\displaystyle X_t = x\exp\Bigl(\int_0^t \left(a\left(s\right) - \tfrac{1}{2} b\left(s\right)^2\right)\dif s + \int_0^t b\left(s\right)\dif W_s\Bigr)$；因 $\displaystyle \int_s^t b\left(u\right)\dif W_u \sim \mathcal{N}\bigl(0, \int_s^t b\left(u\right)^2\dif u\bigr)$ 独立于 $\mathcal{F}_s$，由正态矩母函数立证 $Z_t$ 为鞅，且 $\displaystyle \mathbb{E}\left[Z_t^p\right] = \exp\Bigl(\tfrac{p\left(p - 1\right)}{2}\int_0^t b\left(s\right)^2\dif s\Bigr)$。
 :::
 
 ::: exercise {#ex-sp-80 title="含跳跃的 Itô 公式"}
@@ -1095,7 +1095,7 @@ $$ {numbered=false}
 | --- | --- | --- | --- |
 | $X_t$ | $1 + 3t + 2 W_t$ | $4$ | $4$ |
 | $Y_t$ | $\mathrm{e}^{1.5 t + W_t}$ | $\mathrm{e}^2$ | $\mathrm{e}^4\left(\mathrm{e} - 1\right)$ |
-| $Z_t$ | $\mathrm{e}^{-2t} + 3\int_0^t \mathrm{e}^{-2\left(t - s\right)}\dif W_s$ | $\mathrm{e}^{-2}$ | $\frac{9}{4}\left(1 - \mathrm{e}^{-4}\right)$ |
+| $Z_t$ | $\displaystyle \mathrm{e}^{-2t} + 3\int_0^t \mathrm{e}^{-2\left(t - s\right)}\dif W_s$ | $\mathrm{e}^{-2}$ | $\frac{9}{4}\left(1 - \mathrm{e}^{-4}\right)$ |
 :::
 
 ::: exercise {#ex-sp-82 title="一般线性 SDE"}
@@ -1103,7 +1103,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-完整推导见@ref(prop-sp-ou-sol)：$\mathrm{d}\left(G_t^{-1} X_t\right) = \left(b - c d\right) G_t^{-1}\dif t + d G_t^{-1}\dif W_t$，积分即得 $X_t = G_t\Bigl[X_0 + \left(b - c d\right)\int_0^t G_s^{-1}\dif s + d\int_0^t G_s^{-1}\dif W_s\Bigr]$。
+完整推导见@ref(prop-sp-ou-sol)：$\mathrm{d}\left(G_t^{-1} X_t\right) = \left(b - c d\right) G_t^{-1}\dif t + d G_t^{-1}\dif W_t$，积分即得 $\displaystyle X_t = G_t\Bigl[X_0 + \left(b - c d\right)\int_0^t G_s^{-1}\dif s + d\int_0^t G_s^{-1}\dif W_s\Bigr]$。
 :::
 
 ::: exercise {#ex-sp-83 title="SDE 的存在性与唯一性"}
@@ -1211,7 +1211,7 @@ Fokker–Planck 方程为 $p_t = \kappa\partial_x\left(x p\right) + \frac{1}{2}\
 :::
 
 ::: solution {fold="closed"}
-由 $3 - 2\theta = 1$ 得 $\theta = 1$，$Z_t = \exp\left(-W_t^{\PP} - \frac{1}{2} t\right)$，$W_t^{\QQ} = W_t^{\PP} + t$；对任意有限 $T$ 有 $\EE^{\PP}\left[\mathrm{e}^{\frac{1}{2}\int_0^T 1^2\dif s}\right] = \mathrm{e}^{T / 2} < +\infty$，Novikov 条件成立。
+由 $3 - 2\theta = 1$ 得 $\theta = 1$，$Z_t = \exp\left(-W_t^{\PP} - \frac{1}{2} t\right)$，$W_t^{\QQ} = W_t^{\PP} + t$；对任意有限 $T$ 有 $\displaystyle \EE^{\PP}\left[\mathrm{e}^{\frac{1}{2}\int_0^T 1^2\dif s}\right] = \mathrm{e}^{T / 2} < +\infty$，Novikov 条件成立。
 :::
 
 ::: exercise {#ex-sp-94 title="指数倾斜与正态测度变换"}
@@ -1269,7 +1269,7 @@ $d_1 \approx 0.006049$，$d_2 \approx -0.193951$；看涨期权 $C \approx 7.128
 :::
 
 ::: exercise {#ex-sp-98 title="Monte Carlo 期权定价"}
-对看涨期权支付 $H\left(S_T\right) = \max\left(S_T - K, 0\right)$，证明蒙特卡洛估计量 $\hat{C}_N = \frac{\mathrm{e}^{-r T}}{N}\sum_{i = 1}^N \max\left(S_T^{(i)} - K, 0\right)$ 在独立精确模拟下无偏；推导其方差、标准误差与渐近 95% 置信区间；若希望标准误差缩小至原来的 $1/10$，样本数需扩大多少倍？
+对看涨期权支付 $H\left(S_T\right) = \max\left(S_T - K, 0\right)$，证明蒙特卡洛估计量 $\displaystyle \hat{C}_N = \frac{\mathrm{e}^{-r T}}{N}\sum_{i = 1}^N \max\left(S_T^{(i)} - K, 0\right)$ 在独立精确模拟下无偏；推导其方差、标准误差与渐近 95% 置信区间；若希望标准误差缩小至原来的 $1/10$，样本数需扩大多少倍？
 :::
 
 ::: solution {fold="closed"}
@@ -1307,10 +1307,10 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-1. $S_T = S_0 \exp\bigl(\left(r - \lambda k - \tfrac{1}{2}\sigma^2\right) T + \sigma W_T\bigr)\prod_{i = 1}^{N_T} Y_i$；
+1. $\displaystyle S_T = S_0 \exp\bigl(\left(r - \lambda k - \tfrac{1}{2}\sigma^2\right) T + \sigma W_T\bigr)\prod_{i = 1}^{N_T} Y_i$；
 2. $k = \mathrm{e}^{\mu_J + \frac{1}{2}\sigma_J^2} - 1$；
 3. 给定 $N_T = n$ 时 $\ln S_T \sim \mathcal{N}\left(m_n, v_n\right)$，其中 $m_n = \ln S_0 + \left(r - \lambda k - \frac{1}{2}\sigma^2\right) T + n\mu_J$，$v_n = \sigma^2 T + n\sigma_J^2$；
-4. 对 $N_T$ 条件化取期望得 $S_0 \mathrm{e}^{\left(r - \lambda k\right) T} \allowbreak \sum_{n = 0}^\infty \frac{\mathrm{e}^{-\lambda T}\left(\lambda T\left(1 + k\right)\right)^n}{n!} = S_0 \mathrm{e}^{r T}$；
+4. 对 $N_T$ 条件化取期望得 $\displaystyle S_0 \mathrm{e}^{\left(r - \lambda k\right) T} \allowbreak \sum_{n = 0}^\infty \frac{\mathrm{e}^{-\lambda T}\left(\lambda T\left(1 + k\right)\right)^n}{n!} = S_0 \mathrm{e}^{r T}$；
 5. 对 $N_T$ 全期望展开得泊松加权 Black–Scholes 级数（$v_n > 0$）：
 
 $$
@@ -1338,7 +1338,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-sp-102 title="随机热方程与谱分解"}
-在 $\left[0, L\right]$ 上考虑 $\mathrm{d}u = \kappa u_{xx}\dif t + \sigma\dif W_t\left(x\right)$（$u\left(t, 0\right) = u\left(t, L\right) = 0$，柱状 Wiener 噪声）。取标准正交基 $e_n\left(x\right) = \sqrt{2 / L}\sin\left(n\pi x / L\right)$，展开 $u\left(t, x\right) = \sum_{n = 1}^\infty a_n\left(t\right) e_n\left(x\right)$。求：
+在 $\left[0, L\right]$ 上考虑 $\mathrm{d}u = \kappa u_{xx}\dif t + \sigma\dif W_t\left(x\right)$（$u\left(t, 0\right) = u\left(t, L\right) = 0$，柱状 Wiener 噪声）。取标准正交基 $e_n\left(x\right) = \sqrt{2 / L}\sin\left(n\pi x / L\right)$，展开 $\displaystyle u\left(t, x\right) = \sum_{n = 1}^\infty a_n\left(t\right) e_n\left(x\right)$。求：
 
 1. 拉普拉斯算子特征值；
 2. 各 Fourier 系数 $a_n\left(t\right)$ 满足的 SDE；
@@ -1384,7 +1384,7 @@ $V_1\left(x\right) = \min_{a \in \left\{0, 1\right\}}\left\{x^2 + 2a + \left(x +
 :::
 
 ::: exercise {#ex-sp-105 title="HJB 与线性二次控制"}
-考虑系统 $\mathrm{d}X_t = a_t \dif t + \sigma\dif W_t$ 与目标函数 $J\left(a\right) = \mathbb{E}\left[\int_0^T \left(X_t^2 + a_t^2\right)\dif t + X_T^2\right]$。
+考虑系统 $\mathrm{d}X_t = a_t \dif t + \sigma\dif W_t$ 与目标函数 $\displaystyle J\left(a\right) = \mathbb{E}\left[\int_0^T \left(X_t^2 + a_t^2\right)\dif t + X_T^2\right]$。
 
 1. 建立 HJB 方程；
 2. 设 $V\left(t, x\right) = P\left(t\right) x^2 + C\left(t\right)$，推导最优控制 $a^*\left(t, x\right)$；
@@ -1444,7 +1444,7 @@ HJB 方程为 $V_t + \min_a\left\{x^2 + a^2 + a V_x\right\} + \frac{1}{2}\sigma^
 :::
 
 ::: solution {fold="closed"}
-1. $X_t = \mathrm{e}^{-\beta t / 2} X_0 + \sqrt{\beta}\int_0^t \mathrm{e}^{-\beta\left(t - s\right) / 2}\dif W_s$；
+1. $\displaystyle X_t = \mathrm{e}^{-\beta t / 2} X_0 + \sqrt{\beta}\int_0^t \mathrm{e}^{-\beta\left(t - s\right) / 2}\dif W_s$；
 2. $m_t = m_0 \mathrm{e}^{-\beta t / 2}$，$v_t = 1 + \left(v_0 - 1\right)\mathrm{e}^{-\beta t}$；
 3. $p_t\left(x\right) = \mathcal{N}\left(x; m_t, v_t\right)$；
 4. 分数函数 $\partial_x\ln p_t\left(x\right) = -\left(x - m_t\right) / v_t$；
@@ -1460,14 +1460,14 @@ $$ {numbered=false}
 ::: exercise {#ex-sp-110 title="高级随机分析综合题"}
 完成以下四个独立小题：
 
-1. **(A)**  局部时与 Tanaka 公式：利用 $\left\lvert W_t \right\rvert = \int_0^t \operatorname{sgn}\left(W_s\right)\dif W_s + L_t^0$ 求 $\mathbb{E}\left[L_t^0\right]$（标准对称局部时）；
+1. **(A)**  局部时与 Tanaka 公式：利用 $\displaystyle \left\lvert W_t \right\rvert = \int_0^t \operatorname{sgn}\left(W_s\right)\dif W_s + L_t^0$ 求 $\mathbb{E}\left[L_t^0\right]$（标准对称局部时）；
 2. **(B)**  Lévy 刻画定理：陈述莱维布朗运动刻画定理，并说明连续局部鞅与布朗运动的关系；
 3. **(C)**  后向随机微分方程（BSDE）：在平方可积解范围内求 $\mathrm{d}Y_t = Z_t \dif W_t$（终端条件 $Y_T = W_T^2$）的解 $\left(Y_t, Z_t\right)$；
 4. **(D)**  Malliavin 微积分：设 $F = W_T^3$，求其 Malliavin 导数 $D_s F$，并解释它与普通导数的区别。
 :::
 
 ::: solution {fold="closed"}
-(A) 对 Tanaka 公式取期望（随机积分零均值），得 $\mathbb{E}\left[L_t^0\right] = \mathbb{E}\left[\left\lvert W_t \right\rvert\right] = \sqrt{2 t / \pi}$；(B) 见@ref(lem-sp-levy-char)：满足 $M_0 = 0$ 与 $\left[M\right]_t = t$ 的连续局部鞅必为标准布朗运动；(C) 由 $W_T^2 - T = W_t^2 - t + \int_t^T 2 W_s\dif W_s$ 立即读出唯一平方可积解 $Y_t = W_t^2 + T - t$ 与 $Z_t = 2 W_t$；(D) $D_s F = 3 W_T^2 \mathbf{1}_{\left[0, T\right]}\left(s\right)$，刻画随机泛函沿 Cameron–Martin 路径方向扰动的随机变分导数。
+(A) 对 Tanaka 公式取期望（随机积分零均值），得 $\mathbb{E}\left[L_t^0\right] = \mathbb{E}\left[\left\lvert W_t \right\rvert\right] = \sqrt{2 t / \pi}$；(B) 见@ref(lem-sp-levy-char)：满足 $M_0 = 0$ 与 $\left[M\right]_t = t$ 的连续局部鞅必为标准布朗运动；(C) 由 $\displaystyle W_T^2 - T = W_t^2 - t + \int_t^T 2 W_s\dif W_s$ 立即读出唯一平方可积解 $Y_t = W_t^2 + T - t$ 与 $Z_t = 2 W_t$；(D) $D_s F = 3 W_T^2 \mathbf{1}_{\left[0, T\right]}\left(s\right)$，刻画随机泛函沿 Cameron–Martin 路径方向扰动的随机变分导数。
 :::
 
 ### 数值仿真与综合随机建模
@@ -1501,11 +1501,11 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-理论平稳分布由 $\boldsymbol{\pi} = \boldsymbol{\pi} \mathbf{P}$ 解得 $\boldsymbol{\pi} = \left(10/23,\, 7/23,\, 6/23\right) \approx \left(0.4348,\, 0.3043,\, 0.2609\right)$；转移矩阵的极大似然估计为经验转移频数行归一化 $\hat{P}_{ij} = N_{ij} / \sum_k N_{ik}$。
+理论平稳分布由 $\boldsymbol{\pi} = \boldsymbol{\pi} \mathbf{P}$ 解得 $\boldsymbol{\pi} = \left(10/23,\, 7/23,\, 6/23\right) \approx \left(0.4348,\, 0.3043,\, 0.2609\right)$；转移矩阵的极大似然估计为经验转移频数行归一化 $\displaystyle \hat{P}_{ij} = N_{ij} / \sum_k N_{ik}$。
 :::
 
 ::: exercise {#ex-sp-113 title="泊松过程与 Hawkes 过程模拟"}
-分别模拟 $\lambda_{\mathrm{Poisson}} = 4$ 与 $\lambda_{\mathrm{Hawkes}}\left(t\right) = 2 + \sum_{t_i < t} 0.8 \mathrm{e}^{-1.6\left(t - t_i\right)}$（空历史启动并适当设置预热区间，两者长期平均强度均为 4）。完成：
+分别模拟 $\lambda_{\mathrm{Poisson}} = 4$ 与 $\displaystyle \lambda_{\mathrm{Hawkes}}\left(t\right) = 2 + \sum_{t_i < t} 0.8 \mathrm{e}^{-1.6\left(t - t_i\right)}$（空历史启动并适当设置预热区间，两者长期平均强度均为 4）。完成：
 
 1. 用指数等待时间生成泊松事件；
 2. 用 Ogata 稀疏化算法模拟 Hawkes 过程；
@@ -1623,5 +1623,5 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 1. Feller 条件 $2\kappa\theta = 0.24 > 0.09 = \xi^2$ 成立；Hawkes 分支比 $0.8 / 1.6 = 0.5 < 1$ 平稳，长期平均跳跃强度 $4$ 次/年，长期平均方差 $0.04$（均方根波动率 $20\%$），平均相对跳幅 $k = \mathrm{e}^{-0.03 + 0.0032} - 1 \approx -2.6444\%$；
 2. 用 Cholesky 构造相关增量 $\Delta W^S = \sqrt{\Delta t}\,Z_1$、$\Delta W^v = \sqrt{\Delta t}\,\left(\rho Z_1 + \sqrt{1 - \rho^2} Z_2\right)$，方差步进采用全截断正值保持格式；
-3. –(4) 对数价格步进 $\Delta\ln S = \left(\mu - \lambda_t k - \frac{1}{2} v_t\right)\Delta t + \sqrt{v_t}\,\Delta W_t^S + \sum_{j = 1}^{\Delta N_t} \ln Y_j$，统计呈现负偏度、高峰度与平方收益率显著正自相关；(5)–(6) 对损失 $L$ 按 $\operatorname{VaR}_\alpha\left(L\right) = F_L^{-1}\left(\alpha\right)$ 与 $\operatorname{ES}_\alpha\left(L\right) = \frac{1}{1 - \alpha}\int_\alpha^1 \operatorname{VaR}_u\left(L\right)\dif u$ 估计，尾部风险显著高于同波动率 GBM，同时高维耦合参数在有限样本下存在可识别性与模型误设风险。
+3. –(4) 对数价格步进 $\displaystyle \Delta\ln S = \left(\mu - \lambda_t k - \frac{1}{2} v_t\right)\Delta t + \sqrt{v_t}\,\Delta W_t^S + \sum_{j = 1}^{\Delta N_t} \ln Y_j$，统计呈现负偏度、高峰度与平方收益率显著正自相关；(5)–(6) 对损失 $L$ 按 $\operatorname{VaR}_\alpha\left(L\right) = F_L^{-1}\left(\alpha\right)$ 与 $\displaystyle \operatorname{ES}_\alpha\left(L\right) = \frac{1}{1 - \alpha}\int_\alpha^1 \operatorname{VaR}_u\left(L\right)\dif u$ 估计，尾部风险显著高于同波动率 GBM，同时高维耦合参数在有限样本下存在可识别性与模型误设风险。
 :::

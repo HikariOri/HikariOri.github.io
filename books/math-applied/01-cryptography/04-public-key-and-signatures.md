@@ -187,9 +187,9 @@ $$ {#eq-crypto-signature}
 
 现代密码工程中最核心的四类数字签名体制各有其鲜明的代数特征：
 
-**(1)** RSA 签名与 RSA-PSS：教科书形式计算 $\sigma = H\left(m\right)^d \bmod n$ 并检验 $\sigma^e \bmod n \stackrel{?}{=} H\left(m\right)$；因教科书形式缺乏严谨的随机化结构，实际部署一律采用带概率盐值掩码的 RSA-PSS 标准。
+1. RSA 签名与 RSA-PSS：教科书形式计算 $\sigma = H\left(m\right)^d \bmod n$ 并检验 $\sigma^e \bmod n \stackrel{?}{=} H\left(m\right)$；因教科书形式缺乏严谨的随机化结构，实际部署一律采用带概率盐值掩码的 RSA-PSS 标准。
 
-**(2)** ECDSA（椭圆曲线数字签名算法）：设基点 $G$ 的素数阶为 $n$，私钥为 $d \in \left\{1, \dots, n - 1\right\}$，公钥为 $Q = dG$。对消息摘要整数 $z$（由 $H\left(m\right)$ 按标准截断转换得到），选取新鲜秘密临时标量 $k \in \left\{1, \dots, n - 1\right\}$，计算 $R = kG$、$r = x_R \bmod n$ 及
+2. ECDSA（椭圆曲线数字签名算法）：设基点 $G$ 的素数阶为 $n$，私钥为 $d \in \left\{1, \dots, n - 1\right\}$，公钥为 $Q = dG$。对消息摘要整数 $z$（由 $H\left(m\right)$ 按标准截断转换得到），选取新鲜秘密临时标量 $k \in \left\{1, \dots, n - 1\right\}$，计算 $R = kG$、$r = x_R \bmod n$ 及
 
 $$
 s = k^{-1}\left(z + rd\right) \bmod n \qquad \left(\text{若 } r = 0 \text{ 或 } s = 0 \text{ 则重选 } k\right),
@@ -203,7 +203,7 @@ $$ {#eq-crypto-ecdsa-verify}
 
   检验 $X \neq \mathcal{O}$ 且 $x_X \bmod n \stackrel{?}{=} r$。ECDSA 对临时标量 $k$ 极为敏感：一旦同一私钥对两条不同消息 $z_1, z_2$ 复用相同的 $k$（产生相同的 $r$），立即导出线性方程 $k\left(s_1 - s_2\right) \equiv z_1 - z_2 \pmod{n}$，直接泄露 $k$ 并进而彻底暴露私钥 $d$；即使 $k$ 仅存在数比特的统计偏差，也可能在多次签名后被格基约化攻破。因此现代标准推荐采用确定性 ECDSA（RFC 6979）。
 
-**(3)** Schnorr 签名：在阶为 $q$ 的群中，私钥为 $x$，公钥为 $Y = xG$。选取临时秘密 $r \in \ZZ_q$，计算承诺 $R = rG$、哈希挑战 $e = H\left(R \parallel Y \parallel m\right) \bmod q$ 与响应 $s = r + ex \bmod q$，输出签名 $\left(R, s\right)$。验证只需检验线性关系
+3. Schnorr 签名：在阶为 $q$ 的群中，私钥为 $x$，公钥为 $Y = xG$。选取临时秘密 $r \in \ZZ_q$，计算承诺 $R = rG$、哈希挑战 $e = H\left(R \parallel Y \parallel m\right) \bmod q$ 与响应 $s = r + ex \bmod q$，输出签名 $\left(R, s\right)$。验证只需检验线性关系
 
 $$
 sG \stackrel{?}{=} R + eY.
@@ -211,7 +211,7 @@ $$ {#eq-crypto-schnorr-verify}
 
   Schnorr 签名不含模逆运算，其简洁的线性结构使其天然支持多重签名（MuSig）、门限签名（FROST）及零知识证明构造，且可在随机预言机模型下通过分叉引理（Forking Lemma）严格归约至离散对数困难性。
 
-**(4)** EdDSA（爱德华兹曲线数字签名算法）：基于 Schnorr 思想建立在扭曲爱德华兹曲线之上（代表标准为 Ed25519 与 Ed448），直接由私钥种子与消息通过哈希确定性派生临时标量，彻底消除了签名时高质量随机源故障的隐患，并具备高速、常数时间实现的天然优势。
+4. EdDSA（爱德华兹曲线数字签名算法）：基于 Schnorr 思想建立在扭曲爱德华兹曲线之上（代表标准为 Ed25519 与 Ed448），直接由私钥种子与消息通过哈希确定性派生临时标量，彻底消除了签名时高质量随机源故障的隐患，并具备高速、常数时间实现的天然优势。
 
 除常规单方签名外，面向匿名认证、分布式授权与共识抽签等高级需求，密码学还发展出丰富的扩展签名与认证机制，汇总于@ref(tab-crypto-adv-sigs)。其中可验证随机函数（VRF）形式化为 $\left(y, \pi\right) = \operatorname{Evaluate}\left(sk, x\right)$，可同时输出确定性伪随机值 $y$ 与供任意第三方验证其由 $sk$ 正确生成的证明 $\pi$，已成为权益证明区块链随机领导者选举的关键原语。
 
@@ -236,15 +236,15 @@ $$ {#eq-crypto-schnorr-verify}
 ::: definition {#def-crypto-pairing title="双线性配对（Bilinear Pairing）"}
 设 $G_1, G_2$ 为阶为大素数 $q$ 的加法循环群（生成元分别为 $P_1, P_2$），$G_T$ 为同阶乘法循环群。若映射 $e \colon G_1 \times G_2 \to G_T$ 满足以下三条性质，则称 $e$ 为双线性配对：
 
-**(1)** 双线性性（Bilinearity）：对任意 $P \in G_1$、$Q \in G_2$ 及 $a, b \in \ZZ_q$，有
+1. 双线性性（Bilinearity）：对任意 $P \in G_1$、$Q \in G_2$ 及 $a, b \in \ZZ_q$，有
 
 $$
 e\left(aP, bQ\right) = e\left(P, Q\right)^{ab};
 $$ {#eq-crypto-bilinearity}
 
-**(2)** 非退化性（Non-degeneracy）：$e\left(P_1, P_2\right) \neq 1_{G_T}$（即生成 $G_T$）；
+2. 非退化性（Non-degeneracy）：$e\left(P_1, P_2\right) \neq 1_{G_T}$（即生成 $G_T$）；
 
-**(3)** 可有效计算性：存在高效多项式时间算法计算任意元素对的配对值 $e\left(P, Q\right)$。
+3. 可有效计算性：存在高效多项式时间算法计算任意元素对的配对值 $e\left(P, Q\right)$。
 :::
 
 基于非对称双线性配对 $e \colon G_1 \times G_2 \to G_T$，Boneh-Lynn-Shacham（BLS）签名呈现出极为紧凑优美的形式。设签名者私钥为 $x \in \ZZ_q$，公钥为 $PK = x P_2 \in G_2$，并利用安全的曲线哈希映射（Hash-to-Curve）将消息映至 $H\left(m\right) \in G_1$。签名仅为 $G_1$ 中的单个群元素：
@@ -263,7 +263,7 @@ $$
   \text{聚合验证：} e\left(\sigma_{\mathrm{agg}}, P_2\right) \stackrel{?}{=} \prod_{i=1}^n e\left(H\left(m_i\right), PK_i\right).
 $$ {#eq-crypto-bls-agg}
 
-当全体参与者签署同一消息 $m$ 时，右端进一步合并为单次配对 $e\left(H\left(m\right), \sum_{i=1}^n PK_i\right)$，使验证开销缩减为常数次配对。
+当全体参与者签署同一消息 $m$ 时，右端进一步合并为单次配对 $\displaystyle e\left(H\left(m\right), \sum_{i=1}^n PK_i\right)$，使验证开销缩减为常数次配对。
 
 ::: remark
 部署 BLS 聚合签名时必须防范流氓公钥攻击（Rogue-Key Attack）：若恶意参与者允许在观察诚实方公钥 $PK_1$ 后任意注册虚假公钥 $PK_2 = x_2 P_2 - PK_1$，便可独自伪造针对两者的聚合签名。标准缓解措施包括强制公钥持有证明（Proof of Possession, PoP）、强制消息彼此互异，或将签名者公钥纳入哈希输入（消息增强策略）。

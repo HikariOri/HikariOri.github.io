@@ -29,14 +29,14 @@ title: "可测空间、测度公理与测度构造"
 
 集合论的公理与基本运算已在 @ref(math-foundations::part-sets, text="《数学基础》集合论") 系统讨论。设非空集合 $X$ 为基础全集，幂集 $\mathcal{P}\left(X\right)$ 表示 $X$ 的全部子集构成的集合族。对任意 $A, B \subseteq X$，常用的集合运算包括并集 $A \cup B$、交集 $A \cap B$、差集 $A \setminus B = \left\{x \in X \mid x \in A \text{ 且 } x \notin B\right\}$、补集 $A^c = X \setminus A$、对称差 $A \triangle B = \left(A \setminus B\right) \cup \left(B \setminus A\right)$ 以及笛卡尔积 $A \times B$。当集合族中的元素两两互不相交时，常以 $A \sqcup B$ 或 $\bigsqcup_{n=1}^{\infty} A_n$ 强调不相交并。
 
-测度论频繁涉及可数无穷个集合的并集 $\bigcup_{n=1}^{\infty} A_n$ 与交集 $\bigcap_{n=1}^{\infty} A_n$，其补集运算遵循无限形式的德摩根律（De Morgan's Laws）：
+测度论频繁涉及可数无穷个集合的并集 $\displaystyle \bigcup_{n=1}^{\infty} A_n$ 与交集 $\displaystyle \bigcap_{n=1}^{\infty} A_n$，其补集运算遵循无限形式的德摩根律（De Morgan's Laws）：
 
 $$
 \left(\bigcup_{n=1}^{\infty} A_n\right)^c = \bigcap_{n=1}^{\infty} A_n^c, \qquad
   \left(\bigcap_{n=1}^{\infty} A_n\right)^c = \bigcup_{n=1}^{\infty} A_n^c.
 $$ {#eq-mt-demorgan}
 
-集合的可数性在测度论中扮演决定性角色。若集合为有限集或与自然数集 $\NN$ 存在双射，则称其为可数集（Countable Set）；否则称为不可数集（Uncountable Set）。自然数集 $\NN$、整数集 $\ZZ$ 与有理数集 $\QQ$ 均为可数集，而无理数集 $\RR \setminus \QQ$、实数集 $\RR$ 以及任意非退化区间 $\left[0, 1\right]$ 均为不可数集。测度论中绝大多数基本封闭性与可加性公理都仅针对可数无穷次运算而非任意不可数次运算：在实数轴上，每个单点集 $\left\{x\right\}$ 的长度（勒贝格测度）皆为 $0$，然而不可数个单点之并 $\left[0, 1\right] = \bigcup_{x \in \left[0, 1\right]} \left\{x\right\}$ 的长度却为 $1$，这直接表明可加性无法跨越可数性的边界。
+集合的可数性在测度论中扮演决定性角色。若集合为有限集或与自然数集 $\NN$ 存在双射，则称其为可数集（Countable Set）；否则称为不可数集（Uncountable Set）。自然数集 $\NN$、整数集 $\ZZ$ 与有理数集 $\QQ$ 均为可数集，而无理数集 $\RR \setminus \QQ$、实数集 $\RR$ 以及任意非退化区间 $\left[0, 1\right]$ 均为不可数集。测度论中绝大多数基本封闭性与可加性公理都仅针对可数无穷次运算而非任意不可数次运算：在实数轴上，每个单点集 $\left\{x\right\}$ 的长度（勒贝格测度）皆为 $0$，然而不可数个单点之并 $\displaystyle \left[0, 1\right] = \bigcup_{x \in \left[0, 1\right]} \left\{x\right\}$ 的长度却为 $1$，这直接表明可加性无法跨越可数性的边界。
 
 为刻画无穷事件列或函数列逐点收敛的集合结构，引入集合列的上极限与下极限。
 
@@ -49,13 +49,13 @@ $$
 $$ {#eq-mt-limsup-liminf}
 :::
 
-从元素归属角度解读，$x \in \limsup_{n \to \infty} A_n$ 当且仅当对任意 $n \geq 1$ 都存在 $k \geq n$ 使 $x \in A_k$，即 $x$ 属于无穷多个 $A_n$（在概率论中常记为 $\left\{A_n\ \text{i.o.}\right\}$，其中 i.o. 为 infinitely often 的缩写）；而 $x \in \liminf_{n \to \infty} A_n$ 当且仅当存在 $N \geq 1$ 使得对一切 $k \geq N$ 均有 $x \in A_k$，即 $x$ 至多不属于有限个 $A_n$。由此直接可得包含关系
+从元素归属角度解读，$\displaystyle x \in \limsup_{n \to \infty} A_n$ 当且仅当对任意 $n \geq 1$ 都存在 $k \geq n$ 使 $x \in A_k$，即 $x$ 属于无穷多个 $A_n$（在概率论中常记为 $\left\{A_n\ \text{i.o.}\right\}$，其中 i.o. 为 infinitely often 的缩写）；而 $\displaystyle x \in \liminf_{n \to \infty} A_n$ 当且仅当存在 $N \geq 1$ 使得对一切 $k \geq N$ 均有 $x \in A_k$，即 $x$ 至多不属于有限个 $A_n$。由此直接可得包含关系
 
 $$
 \liminf_{n \to \infty} A_n \subseteq \limsup_{n \to \infty} A_n.
 $$ {#eq-mt-liminf-sub-limsup}
 
-当且仅当两者相等时，称集合列 $\left\{A_n\right\}$ 收敛，其共同集合记为 $\lim_{n \to \infty} A_n$。特别地，若 $A_1 \subseteq A_2 \subseteq \dots$（记为 $A_n \uparrow A$），则 $\lim_{n \to \infty} A_n = \bigcup_{n=1}^{\infty} A_n$；若 $A_1 \supseteq A_2 \supseteq \dots$（记为 $A_n \downarrow A$），则 $\lim_{n \to \infty} A_n = \bigcap_{n=1}^{\infty} A_n$。
+当且仅当两者相等时，称集合列 $\left\{A_n\right\}$ 收敛，其共同集合记为 $\displaystyle \lim_{n \to \infty} A_n$。特别地，若 $A_1 \subseteq A_2 \subseteq \dots$（记为 $A_n \uparrow A$），则 $\displaystyle \lim_{n \to \infty} A_n = \bigcup_{n=1}^{\infty} A_n$；若 $A_1 \supseteq A_2 \supseteq \dots$（记为 $A_n \downarrow A$），则 $\displaystyle \lim_{n \to \infty} A_n = \bigcap_{n=1}^{\infty} A_n$。
 
 ### 集合代数、sigma-代数与 Borel sigma-代数
 
@@ -69,12 +69,12 @@ $$ {#eq-mt-liminf-sub-limsup}
 
      1. $X \in \mathcal{F}$；
      2. 若 $A \in \mathcal{F}$，则 $A^c \in \mathcal{F}$；
-     3. 若 $A_1, A_2, \dots \in \mathcal{F}$，则 $\bigcup_{n=1}^{\infty} A_n \in \mathcal{F}$，
+     3. 若 $A_1, A_2, \dots \in \mathcal{F}$，则 $\displaystyle \bigcup_{n=1}^{\infty} A_n \in \mathcal{F}$，
 
        则称 $\mathcal{F}$ 为 $X$ 上的 $\sigma$-代数（$\sigma$-Algebra）。二元组 $\left(X, \mathcal{F}\right)$ 称为可测空间（Measurable Space），属于 $\mathcal{F}$ 的集合称为可测集（Measurable Set）。
 :::
 
-集合代数对有限次并、交、补与差运算封闭，而 $\sigma$-代数进一步将有限并封闭性推广至可数并。结合德摩根律 @ref(eq-mt-demorgan)与@ref(def-mt-algebra-sigma) 容易推知，若 $\mathcal{F}$ 为 $\sigma$-代数，则必有 $\varnothing = X^c \in \mathcal{F}$，对任意 $A, B \in \mathcal{F}$ 有 $A \setminus B = A \cap B^c \in \mathcal{F}$ 与 $A \triangle B \in \mathcal{F}$，且对任意序列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$，不仅 $\bigcap_{n=1}^{\infty} A_n \in \mathcal{F}$，其上极限 $\limsup_n A_n$ 与下极限 $\liminf_n A_n$ 也均属于 $\mathcal{F}$。
+集合代数对有限次并、交、补与差运算封闭，而 $\sigma$-代数进一步将有限并封闭性推广至可数并。结合德摩根律 @ref(eq-mt-demorgan)与@ref(def-mt-algebra-sigma) 容易推知，若 $\mathcal{F}$ 为 $\sigma$-代数，则必有 $\varnothing = X^c \in \mathcal{F}$，对任意 $A, B \in \mathcal{F}$ 有 $A \setminus B = A \cap B^c \in \mathcal{F}$ 与 $A \triangle B \in \mathcal{F}$，且对任意序列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$，不仅 $\displaystyle \bigcap_{n=1}^{\infty} A_n \in \mathcal{F}$，其上极限 $\displaystyle \limsup_n A_n$ 与下极限 $\displaystyle \liminf_n A_n$ 也均属于 $\mathcal{F}$。
 
 ::: example {#exa-mt-finite-sigma title="有限集上的 $\\sigma$-代数与信息粒度"}
 设 $X = \left\{1, 2, 3, 4\right\}$。$X$ 上最小的 $\sigma$-代数是平凡 $\sigma$-代数 $\mathcal{F}_{\min} = \left\{\varnothing, X\right\}$，它仅能区分全集与空集；中间层级的 $\sigma$-代数如 $\mathcal{F}_1 = \left\{\varnothing, \left\{1, 2\right\}, \left\{3, 4\right\}, X\right\}$ 将空间划分为两个不可再分的原子块 $\left\{1, 2\right\}$ 与 $\left\{3, 4\right\}$；最大的 $\sigma$-代数则是幂集 $\mathcal{P}\left(X\right)$，包含全部 $2^4 = 16$ 个子集。在概率论中，$\sigma$-代数越大意味着可分辨的随机事件越丰富，即所掌握的信息越精细。
@@ -144,9 +144,9 @@ $\pi$-$\lambda$ 定理最经典的应用是判定两个有限测度的相等性�
 ::: definition {#def-mt-measure title="测度与测度空间"}
 设 $\left(X, \mathcal{F}\right)$ 为可测空间。映射 $\mu \colon \mathcal{F} \to \left[0, +\infty\right]$ 称为 $\left(X, \mathcal{F}\right)$ 上的一个测度（Measure），如果它满足以下两条公理：
 
-**(1)** 空集零测性：$\mu\left(\varnothing\right) = 0$；
+1. 空集零测性：$\mu\left(\varnothing\right) = 0$；
 
-**(2)** 可数可加性（Countable Additivity）：对任意两两互不相交的可测集列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$，均有
+2. 可数可加性（Countable Additivity）：对任意两两互不相交的可测集列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$，均有
 
 $$
 \mu\left(\bigsqcup_{n=1}^{\infty} A_n\right) = \sum_{n=1}^{\infty} \mu\left(A_n\right).
@@ -160,13 +160,13 @@ $$ {#eq-mt-countable-additivity}
 ::: proposition {#prop-mt-measure-basic title="测度的基本性质"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间，$A, B, A_1, A_2, \dots \in \mathcal{F}$，则：
 
-**(1)** 有限可加性：若 $A_1, \dots, A_n$ 两两不交，则 $\mu\bigl(\bigsqcup_{k=1}^{n} A_k\bigr) = \sum_{k=1}^{n} \mu\left(A_k\right)$；
+1. 有限可加性：若 $A_1, \dots, A_n$ 两两不交，则 $\displaystyle \mu\bigl(\bigsqcup_{k=1}^{n} A_k\bigr) = \sum_{k=1}^{n} \mu\left(A_k\right)$；
 
-**(2)** 单调性：若 $A \subseteq B$，则 $\mu\left(A\right) \leq \mu\left(B\right)$；若进一步有 $\mu\left(A\right) < \infty$，则差集公式 $\mu\left(B \setminus A\right) = \mu\left(B\right) - \mu\left(A\right)$ 成立；
+2. 单调性：若 $A \subseteq B$，则 $\mu\left(A\right) \leq \mu\left(B\right)$；若进一步有 $\mu\left(A\right) < \infty$，则差集公式 $\mu\left(B \setminus A\right) = \mu\left(B\right) - \mu\left(A\right)$ 成立；
 
-**(3)** 容斥关系：$\mu\left(A \cup B\right) + \mu\left(A \cap B\right) = \mu\left(A\right) + \mu\left(B\right)$；
+3. 容斥关系：$\mu\left(A \cup B\right) + \mu\left(A \cap B\right) = \mu\left(A\right) + \mu\left(B\right)$；
 
-**(4)** 可数次可加性（Countable Subadditivity）：
+4. 可数次可加性（Countable Subadditivity）：
 
 $$
 \mu\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \mu\left(A_n\right).
@@ -174,7 +174,7 @@ $$ {#eq-mt-subadditivity}
 :::
 
 ::: proof
-(1) 令 $A_k = \varnothing$（$k > n$）代入可数可加性 @ref(eq-mt-countable-additivity)即得。(2) 将 $B$ 分解为不交并 $B = A \sqcup \left(B \setminus A\right)$，得 $\mu\left(B\right) = \mu\left(A\right) + \mu\left(B \setminus A\right) \geq \mu\left(A\right)$；当 $\mu\left(A\right) < \infty$ 时可合法移项（有限性条件旨在避免无意义的 $\infty - \infty$）。(3) 利用不交分解 $A \cup B = A \sqcup \left(B \setminus A\right)$ 与 $B = \left(A \cap B\right) \sqcup \left(B \setminus A\right)$，两式分别加上 $\mu\left(A \cap B\right)$ 与 $\mu\left(A\right)$ 即可（对含无穷的情形两侧均为 $+\infty$，依然成立）。(4) 令 $B_1 \coloneqq A_1$，$B_n \coloneqq A_n \setminus \bigcup_{k=1}^{n-1} A_k$（$n \geq 2$），则 $\left\{B_n\right\}$ 两两不交，$B_n \subseteq A_n$ 且 $\bigsqcup_{n=1}^{\infty} B_n = \bigcup_{n=1}^{\infty} A_n$。由可数可加性与单调性即得 $\mu\bigl(\bigcup_{n=1}^{\infty} A_n\bigr) = \sum_{n=1}^{\infty} \mu\left(B_n\right) \leq \sum_{n=1}^{\infty} \mu\left(A_n\right)$。
+(1) 令 $A_k = \varnothing$（$k > n$）代入可数可加性 @ref(eq-mt-countable-additivity)即得。(2) 将 $B$ 分解为不交并 $B = A \sqcup \left(B \setminus A\right)$，得 $\mu\left(B\right) = \mu\left(A\right) + \mu\left(B \setminus A\right) \geq \mu\left(A\right)$；当 $\mu\left(A\right) < \infty$ 时可合法移项（有限性条件旨在避免无意义的 $\infty - \infty$）。(3) 利用不交分解 $A \cup B = A \sqcup \left(B \setminus A\right)$ 与 $B = \left(A \cap B\right) \sqcup \left(B \setminus A\right)$，两式分别加上 $\mu\left(A \cap B\right)$ 与 $\mu\left(A\right)$ 即可（对含无穷的情形两侧均为 $+\infty$，依然成立）。(4) 令 $B_1 \coloneqq A_1$，$\displaystyle B_n \coloneqq A_n \setminus \bigcup_{k=1}^{n-1} A_k$（$n \geq 2$），则 $\left\{B_n\right\}$ 两两不交，$B_n \subseteq A_n$ 且 $\displaystyle \bigsqcup_{n=1}^{\infty} B_n = \bigcup_{n=1}^{\infty} A_n$。由可数可加性与单调性即得 $\displaystyle \mu\bigl(\bigcup_{n=1}^{\infty} A_n\bigr) = \sum_{n=1}^{\infty} \mu\left(B_n\right) \leq \sum_{n=1}^{\infty} \mu\left(A_n\right)$。
 :::
 
 ### 测度的连续性
@@ -184,13 +184,13 @@ $$ {#eq-mt-subadditivity}
 ::: theorem {#thm-mt-measure-continuity title="测度的从下连续性与从上连续性"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间，$\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{F}$。
 
-**(1)** 从下连续性（Continuity from Below）：若 $A_1 \subseteq A_2 \subseteq \dots$，记 $A \coloneqq \bigcup_{n=1}^{\infty} A_n$，则
+1. 从下连续性（Continuity from Below）：若 $A_1 \subseteq A_2 \subseteq \dots$，记 $\displaystyle A \coloneqq \bigcup_{n=1}^{\infty} A_n$，则
 
 $$
 \mu\left(A\right) = \lim_{n \to \infty} \mu\left(A_n\right).
 $$ {#eq-mt-cont-below}
 
-**(2)** 从上连续性（Continuity from Above）：若 $A_1 \supseteq A_2 \supseteq \dots$ 且存在某个 $n_0$ 使 $\mu\left(A_{n_0}\right) < \infty$（通常要求 $\mu\left(A_1\right) < \infty$），记 $A \coloneqq \bigcap_{n=1}^{\infty} A_n$，则
+2. 从上连续性（Continuity from Above）：若 $A_1 \supseteq A_2 \supseteq \dots$ 且存在某个 $n_0$ 使 $\mu\left(A_{n_0}\right) < \infty$（通常要求 $\mu\left(A_1\right) < \infty$），记 $\displaystyle A \coloneqq \bigcap_{n=1}^{\infty} A_n$，则
 
 $$
 \mu\left(A\right) = \lim_{n \to \infty} \mu\left(A_n\right).
@@ -204,17 +204,17 @@ $$
 \mu\left(A\right) = \sum_{n=1}^{\infty} \mu\left(D_n\right) = \lim_{N \to \infty} \sum_{n=1}^{N} \mu\left(D_n\right) = \lim_{N \to \infty} \mu\left(A_N\right).
 $$ {numbered=false}
 
-  对 (2)，不妨设 $\mu\left(A_1\right) < \infty$。令 $B_n \coloneqq A_1 \setminus A_n$，则 $B_1 \subseteq B_2 \subseteq \dots$ 且 $\bigcup_{n=1}^{\infty} B_n = A_1 \setminus A$。由从下连续性与差集公式得
+  对 (2)，不妨设 $\mu\left(A_1\right) < \infty$。令 $B_n \coloneqq A_1 \setminus A_n$，则 $B_1 \subseteq B_2 \subseteq \dots$ 且 $\displaystyle \bigcup_{n=1}^{\infty} B_n = A_1 \setminus A$。由从下连续性与差集公式得
 
 $$
 \mu\left(A_1\right) - \mu\left(A\right) = \mu\left(A_1 \setminus A\right) = \lim_{n \to \infty} \mu\left(A_1 \setminus A_n\right) = \mu\left(A_1\right) - \lim_{n \to \infty} \mu\left(A_n\right).
 $$ {numbered=false}
 
-  因 $\mu\left(A_1\right) < \infty$，两边消去 $\mu\left(A_1\right)$ 即得 $\mu\left(A\right) = \lim_{n \to \infty} \mu\left(A_n\right)$。
+  因 $\mu\left(A_1\right) < \infty$，两边消去 $\mu\left(A_1\right)$ 即得 $\displaystyle \mu\left(A\right) = \lim_{n \to \infty} \mu\left(A_n\right)$。
 :::
 
 ::: remark
-从上连续性中的有限测度前提不可删去。例如在配备勒贝格测度 $\lambda$ 的实数轴 $\RR$ 上，令 $A_n = \left[n, +\infty\right)$，则 $A_1 \supseteq A_2 \supseteq \dots$ 且 $\bigcap_{n=1}^{\infty} A_n = \varnothing$，于是 $\lambda\bigl(\bigcap_{n=1}^{\infty} A_n\bigr) = 0$，但对一切 $n$ 均有 $\lambda\left(A_n\right) = +\infty$，故 $\lim_{n \to \infty} \lambda\left(A_n\right) = +\infty \neq 0$。
+从上连续性中的有限测度前提不可删去。例如在配备勒贝格测度 $\lambda$ 的实数轴 $\RR$ 上，令 $A_n = \left[n, +\infty\right)$，则 $A_1 \supseteq A_2 \supseteq \dots$ 且 $\displaystyle \bigcap_{n=1}^{\infty} A_n = \varnothing$，于是 $\displaystyle \lambda\bigl(\bigcap_{n=1}^{\infty} A_n\bigr) = 0$，但对一切 $n$ 均有 $\lambda\left(A_n\right) = +\infty$，故 $\displaystyle \lim_{n \to \infty} \lambda\left(A_n\right) = +\infty \neq 0$。
 :::
 
 ### 常见测度类型与 sigma-有限性
@@ -230,12 +230,12 @@ $$ {numbered=false}
 | 勒贝格测度（Lebesgue Measure） | 欧氏空间 $\RR^n$ 上广义长度、面积与体积测度 $\lambda^n$ |
 | 概率测度（Probability Measure） | 满足归一化条件 $\mu\left(X\right) = 1$ 的有限测度 |
 | 有限测度（Finite Measure） | 满足全空间测度有限，即 $\mu\left(X\right) < \infty$ |
-| $\sigma$-有限测度（$\sigma$-Finite Measure） | 存在可测列 $\left\{X_n\right\}$ 使 $X = \bigcup_{n=1}^{\infty} X_n$ 且对每个 $n$ 有 $\mu\left(X_n\right) < \infty$ |
+| $\sigma$-有限测度（$\sigma$-Finite Measure） | 存在可测列 $\left\{X_n\right\}$ 使 $\displaystyle X = \bigcup_{n=1}^{\infty} X_n$ 且对每个 $n$ 有 $\mu\left(X_n\right) < \infty$ |
 | 局部有限测度（Locally Finite Measure） | 拓扑空间上每一点均存在测度有限的开邻域 |
 | 原子与无原子测度 | 存在正测度原子（任一可测子集测度为 $0$ 或与其相等）者称含原子，否则称无原子 |
 :::
 
-计数测度将无穷级数求和纳入积分理论：在自然数集 $\NN$ 上关于计数测度的积分本质上就是数列求和。狄拉克测度 $\delta_{x_0}$ 则是刻画离散概率分布与广义点质量的基本工具。在诸多测度性质中，$\sigma$-有限性尤为关键：尽管实数轴的勒贝格总测度为 $+\infty$，但分解 $\RR = \bigcup_{n=1}^{\infty} \left[-n, n\right]$ 中每块区间测度均为 $2n < \infty$，故 $\lambda$ 是 $\sigma$-有限测度；相比之下，不可数集 $\RR$ 上的计数测度既非有限也非 $\sigma$-有限（因任意可数个有限集之并至多可数，不可能覆盖 $\RR$）。$\sigma$-有限性是 Carathéodory 扩张唯一性、Fubini–Tonelli 定理与 Radon–Nikodym 定理的核心前提条件。
+计数测度将无穷级数求和纳入积分理论：在自然数集 $\NN$ 上关于计数测度的积分本质上就是数列求和。狄拉克测度 $\delta_{x_0}$ 则是刻画离散概率分布与广义点质量的基本工具。在诸多测度性质中，$\sigma$-有限性尤为关键：尽管实数轴的勒贝格总测度为 $+\infty$，但分解 $\displaystyle \RR = \bigcup_{n=1}^{\infty} \left[-n, n\right]$ 中每块区间测度均为 $2n < \infty$，故 $\lambda$ 是 $\sigma$-有限测度；相比之下，不可数集 $\RR$ 上的计数测度既非有限也非 $\sigma$-有限（因任意可数个有限集之并至多可数，不可能覆盖 $\RR$）。$\sigma$-有限性是 Carathéodory 扩张唯一性、Fubini–Tonelli 定理与 Radon–Nikodym 定理的核心前提条件。
 
 ## 外测度与 Carathéodory 扩张定理 {#sec-mt-caratheodory}
 
@@ -246,11 +246,11 @@ $$ {numbered=false}
 ::: definition {#def-mt-outer-measure title="外测度"}
 集合函数 $\mu^* \colon \mathcal{P}\left(X\right) \to \left[0, +\infty\right]$ 称为 $X$ 上的外测度（Outer Measure），若它满足：
 
-**(1)** 空集为零：$\mu^*\left(\varnothing\right) = 0$；
+1. 空集为零：$\mu^*\left(\varnothing\right) = 0$；
 
-**(2)** 单调性：若 $A \subseteq B \subseteq X$，则 $\mu^*\left(A\right) \leq \mu^*\left(B\right)$；
+2. 单调性：若 $A \subseteq B \subseteq X$，则 $\mu^*\left(A\right) \leq \mu^*\left(B\right)$；
 
-**(3)** 可数次可加性：对任意子集列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{P}\left(X\right)$，均有
+3. 可数次可加性：对任意子集列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{P}\left(X\right)$，均有
 
 $$
 \mu^*\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \mu^*\left(A_n\right).
@@ -299,7 +299,7 @@ $$ {numbered=false}
 
   其中末步应用了 $\left(A \cup B\right) = \left(A \cap B\right) \sqcup \left(A \cap B^c\right) \sqcup \left(A^c \cap B\right)$ 与外测度次可加性，故 $\mathcal{M}\left(\mu^*\right)$ 构成集合代数。
 
-  进一步，若 $\left\{A_n\right\}_{n=1}^{\infty}$ 为 $\mathcal{M}\left(\mu^*\right)$ 中两两不交的序列，记 $B_N \coloneqq \bigsqcup_{n=1}^{N} A_n$ 与 $B \coloneqq \bigsqcup_{n=1}^{\infty} A_n$。对任意 $E \subseteq X$，反复以 $A_n$ 切分 $E \cap B_N$ 归纳可得 $\mu^*\left(E \cap B_N\right) = \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right)$。由于 $B_N \in \mathcal{M}\left(\mu^*\right)$ 且 $B^c \subseteq B_N^c$，有
+  进一步，若 $\left\{A_n\right\}_{n=1}^{\infty}$ 为 $\mathcal{M}\left(\mu^*\right)$ 中两两不交的序列，记 $B_N \coloneqq \bigsqcup_{n=1}^{N} A_n$ 与 $B \coloneqq \bigsqcup_{n=1}^{\infty} A_n$。对任意 $E \subseteq X$，反复以 $A_n$ 切分 $E \cap B_N$ 归纳可得 $\displaystyle \mu^*\left(E \cap B_N\right) = \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right)$。由于 $B_N \in \mathcal{M}\left(\mu^*\right)$ 且 $B^c \subseteq B_N^c$，有
 
 $$
 \mu^*\left(E\right) = \mu^*\left(E \cap B_N\right) + \mu^*\left(E \cap B_N^c\right) \geq \sum_{n=1}^{N} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right).
@@ -311,13 +311,13 @@ $$
 \mu^*\left(E\right) \geq \sum_{n=1}^{\infty} \mu^*\left(E \cap A_n\right) + \mu^*\left(E \cap B^c\right) \geq \mu^*\left(E \cap B\right) + \mu^*\left(E \cap B^c\right) \geq \mu^*\left(E\right).
 $$ {numbered=false}
 
-  因此不等号全取等号：一方面 $B \in \mathcal{M}\left(\mu^*\right)$，由于任意可数并皆可化为不交可数并，故 $\mathcal{M}\left(\mu^*\right)$ 为 $\sigma$-代数；另一方面令 $E = B$ 即得 $\mu^*\left(B\right) = \sum_{n=1}^{\infty} \mu^*\left(A_n\right)$，证得可数可加性。最后，若 $\mu^*\left(N\right) = 0$，则对任意 $E \subseteq X$ 有 $\mu^*\left(E \cap N\right) + \mu^*\left(E \cap N^c\right) \leq \mu^*\left(N\right) + \mu^*\left(E\right) = \mu^*\left(E\right)$，故 $N \in \mathcal{M}\left(\mu^*\right)$，完备性成立。
+  因此不等号全取等号：一方面 $B \in \mathcal{M}\left(\mu^*\right)$，由于任意可数并皆可化为不交可数并，故 $\mathcal{M}\left(\mu^*\right)$ 为 $\sigma$-代数；另一方面令 $E = B$ 即得 $\displaystyle \mu^*\left(B\right) = \sum_{n=1}^{\infty} \mu^*\left(A_n\right)$，证得可数可加性。最后，若 $\mu^*\left(N\right) = 0$，则对任意 $E \subseteq X$ 有 $\mu^*\left(E \cap N\right) + \mu^*\left(E \cap N^c\right) \leq \mu^*\left(N\right) + \mu^*\left(E\right) = \mu^*\left(E\right)$，故 $N \in \mathcal{M}\left(\mu^*\right)$，完备性成立。
 :::
 
 为实现从初等集合族到 $\sigma$-代数的系统测度构造，引入预测度（Premeasure）的概念。
 
 ::: definition {#def-mt-premeasure title="预测度"}
-设 $\mathcal{A}$ 为 $X$ 上的集合代数。函数 $\mu_0 \colon \mathcal{A} \to \left[0, +\infty\right]$ 称为 $\mathcal{A}$ 上的预测度（Premeasure），若 $\mu_0\left(\varnothing\right) = 0$，且对任意两两不交的序列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{A}$，只要 $\bigsqcup_{n=1}^{\infty} A_n \in \mathcal{A}$，就有 $\mu_0\bigl(\bigsqcup_{n=1}^{\infty} A_n\bigr) = \sum_{n=1}^{\infty} \mu_0\left(A_n\right)$。
+设 $\mathcal{A}$ 为 $X$ 上的集合代数。函数 $\mu_0 \colon \mathcal{A} \to \left[0, +\infty\right]$ 称为 $\mathcal{A}$ 上的预测度（Premeasure），若 $\mu_0\left(\varnothing\right) = 0$，且对任意两两不交的序列 $\left\{A_n\right\}_{n=1}^{\infty} \subseteq \mathcal{A}$，只要 $\bigsqcup_{n=1}^{\infty} A_n \in \mathcal{A}$，就有 $\displaystyle \mu_0\bigl(\bigsqcup_{n=1}^{\infty} A_n\bigr) = \sum_{n=1}^{\infty} \mu_0\left(A_n\right)$。
 :::
 
 给定集合代数 $\mathcal{A}$ 上的预测度 $\mu_0$，可在 $\mathcal{P}\left(X\right)$ 上诱导外测度
@@ -332,7 +332,7 @@ $$ {#eq-mt-induced-outer}
 设 $\mu_0$ 是集合代数 $\mathcal{A} \subseteq \mathcal{P}\left(X\right)$ 上的预测度，$\mu^*$ 为由@ref(eq-mt-induced-outer)诱导的外测度。则：
 
 1. $\mathcal{A} \subseteq \mathcal{M}\left(\mu^*\right)$，且 $\mu^*\big|_{\mathcal{A}} = \mu_0$；因而 $\mu \coloneqq \mu^*\big|_{\sigma\left(\mathcal{A}\right)}$ 是 $\mu_0$ 到 $\sigma\left(\mathcal{A}\right)$ 上的测度扩张；
-2. 若 $\mu_0$ 是 $\sigma$-有限的（即存在 $\left\{X_n\right\}_{n=1}^{\infty} \subseteq \mathcal{A}$ 使 $X = \bigcup_n X_n$ 且 $\mu_0\left(X_n\right) < \infty$），则 $\mu_0$ 在 $\sigma\left(\mathcal{A}\right)$ 上的测度扩张是唯一的。
+2. 若 $\mu_0$ 是 $\sigma$-有限的（即存在 $\left\{X_n\right\}_{n=1}^{\infty} \subseteq \mathcal{A}$ 使 $\displaystyle X = \bigcup_n X_n$ 且 $\mu_0\left(X_n\right) < \infty$），则 $\mu_0$ 在 $\sigma\left(\mathcal{A}\right)$ 上的测度扩张是唯一的。
 :::
 
 ![Carathéodory 测度扩张构造流程](../assets/figures/fig-mt-caratheodory-flow.svg) {#fig-mt-caratheodory-flow caption="Carathéodory 测度扩张构造流程"}

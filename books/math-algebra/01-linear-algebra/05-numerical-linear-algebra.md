@@ -22,12 +22,12 @@ $$ {#eq-la-induced-norm}
 ::: table {#tab-la-matrix-norms caption="常用矩阵范数及其等价表达式"}
 | **矩阵范数** | **等价公式与几何含义** |
 | --- | --- |
-| 弗罗贝尼乌斯范数（Frobenius Norm） | $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = \sqrt{\sum_{i,j} \left\lvert A_{ij} \right\rvert^2} = \sqrt{\tr\left(\mathbf{A}^{\mathrm{H}} \mathbf{A}\right)} = \sqrt{\sum_i \sigma_i^2}$ |
+| 弗罗贝尼乌斯范数（Frobenius Norm） | $\displaystyle \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = \sqrt{\sum_{i,j} \left\lvert A_{ij} \right\rvert^2} = \sqrt{\tr\left(\mathbf{A}^{\mathrm{H}} \mathbf{A}\right)} = \sqrt{\sum_i \sigma_i^2}$ |
 | 谱范数（Spectral Norm / 诱导 $L_2$ 范数） | $\left\lVert \mathbf{A} \right\rVert_2 = \sigma_{\max}\left(\mathbf{A}\right) = \sqrt{\lambda_{\max}\left(\mathbf{A}^{\mathrm{H}} \mathbf{A}\right)}$ |
-| 诱导 $L_1$ 范数 | $\left\lVert \mathbf{A} \right\rVert_1 = \max_j \sum_i \left\lvert A_{ij} \right\rvert$（最大列绝对值和） |
-| 诱导 $L_\infty$ 范数 | $\left\lVert \mathbf{A} \right\rVert_\infty = \max_i \sum_j \left\lvert A_{ij} \right\rvert$（最大行绝对值和） |
-| 核范数（Nuclear / Trace Norm） | $\left\lVert \mathbf{A} \right\rVert_* = \sum_i \sigma_i\left(\mathbf{A}\right) = \tr\left(\sqrt{\mathbf{A}^{\mathrm{H}} \mathbf{A}}\right)$ |
-| 沙滕 $p$-范数（Schatten $p$-Norm） | $\left\lVert \mathbf{A} \right\rVert_{S_p} = \left(\sum_i \sigma_i\left(\mathbf{A}\right)^p\right)^{1/p}$（$p = 1, 2, \infty$ 依次为核、$\mathrm{F}$、谱范数） |
+| 诱导 $L_1$ 范数 | $\displaystyle \left\lVert \mathbf{A} \right\rVert_1 = \max_j \sum_i \left\lvert A_{ij} \right\rvert$（最大列绝对值和） |
+| 诱导 $L_\infty$ 范数 | $\displaystyle \left\lVert \mathbf{A} \right\rVert_\infty = \max_i \sum_j \left\lvert A_{ij} \right\rvert$（最大行绝对值和） |
+| 核范数（Nuclear / Trace Norm） | $\displaystyle \left\lVert \mathbf{A} \right\rVert_* = \sum_i \sigma_i\left(\mathbf{A}\right) = \tr\left(\sqrt{\mathbf{A}^{\mathrm{H}} \mathbf{A}}\right)$ |
+| 沙滕 $p$-范数（Schatten $p$-Norm） | $\displaystyle \left\lVert \mathbf{A} \right\rVert_{S_p} = \left(\sum_i \sigma_i\left(\mathbf{A}\right)^p\right)^{1/p}$（$p = 1, 2, \infty$ 依次为核、$\mathrm{F}$、谱范数） |
 :::
 
 注意到所有沙滕 $p$-范数（包括谱范数、Frobenius 范数与核范数）仅依赖于矩阵的奇异值，因而在左乘或右乘任意正交（酉）矩阵时保持不变，称作酉不变范数（Unitarily Invariant Norms）。其中核范数是矩阵秩函数 $\rank\left(\mathbf{A}\right)$ 在单位谱范数球上的最紧凸包络，因而在低秩矩阵补全与压缩感知中扮演着与向量 $L_1$ 范数平行的角色。
@@ -47,19 +47,19 @@ $$ {#eq-la-cond}
 条件数的深刻意义在于它精确刻画了右端项（或系数矩阵）的相对扰动向解传递时的最大放大倍数。
 
 ::: proposition {#prop-la-cond-ata title="线性系统扰动界与正规方程条件数平方"}
-**(1)** 设 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{b} \neq \mathbf{0}$）且 $\mathbf{A}\left(\mathbf{x} + \Delta\mathbf{x}\right) = \mathbf{b} + \Delta\mathbf{b}$，其中 $\mathbf{A}$ 可逆，则解的相对误差满足
+1. 设 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{b} \neq \mathbf{0}$）且 $\mathbf{A}\left(\mathbf{x} + \Delta\mathbf{x}\right) = \mathbf{b} + \Delta\mathbf{b}$，其中 $\mathbf{A}$ 可逆，则解的相对误差满足
 
 $$
 \frac{\left\lVert \Delta\mathbf{x} \right\rVert}{\left\lVert \mathbf{x} \right\rVert} \leq \kappa\left(\mathbf{A}\right)\,\frac{\left\lVert \Delta\mathbf{b} \right\rVert}{\left\lVert \mathbf{b} \right\rVert}.
 $$ {#eq-la-pert-bound}
 
-**(2)** 对任意满列秩矩阵 $\mathbf{A} \in \RR^{m \times n}$，其正规方程系数矩阵 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 的谱条件数满足
+2. 对任意满列秩矩阵 $\mathbf{A} \in \RR^{m \times n}$，其正规方程系数矩阵 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 的谱条件数满足
 
 $$
 \kappa_2\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = \kappa_2\left(\mathbf{A}\right)^2,
 $$ {#eq-la-cond-square}
 
-    其中满列秩矩形矩阵的条件数定义为 $\kappa_2\left(\mathbf{A}\right) = \sigma_{\max}\left(\mathbf{A}\right) / \sigma_{\min}\left(\mathbf{A}\right)$。
+其中满列秩矩形矩阵的条件数定义为 $\kappa_2\left(\mathbf{A}\right) = \sigma_{\max}\left(\mathbf{A}\right) / \sigma_{\min}\left(\mathbf{A}\right)$。
 :::
 
 ::: proof
@@ -151,19 +151,19 @@ $$ {numbered=false}
 ::: proposition {#prop-la-matrix-identities title="Woodbury 矩阵恒等式、Sherman–Morrison 公式与矩阵行列式引理"}
 设 $\mathbf{A} \in \FF^{n \times n}$、$\mathbf{C} \in \FF^{k \times k}$ 可逆，$\mathbf{U} \in \FF^{n \times k}$、$\mathbf{V} \in \FF^{k \times n}$，且 $\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}$ 可逆。则有：
 
-**(1)** Woodbury 矩阵恒等式（低秩更新求逆）：
+1. Woodbury 矩阵恒等式（低秩更新求逆）：
 
 $$
 \left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)^{-1} = \mathbf{A}^{-1} - \mathbf{A}^{-1} \mathbf{U} \left(\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}\right)^{-1} \mathbf{V} \mathbf{A}^{-1}.
 $$ {#eq-la-woodbury}
 
-**(2)** Sherman–Morrison 公式（取 $k = 1$，$\mathbf{C} = 1$，$\mathbf{U} = \mathbf{u}$，$\mathbf{V} = \mathbf{v}^{\mathsf{T}}$，要求 $1 + \mathbf{v}^{\mathsf{T}} \mathbf{A}^{-1}\mathbf{u} \neq 0$）：
+2. Sherman–Morrison 公式（取 $k = 1$，$\mathbf{C} = 1$，$\mathbf{U} = \mathbf{u}$，$\mathbf{V} = \mathbf{v}^{\mathsf{T}}$，要求 $1 + \mathbf{v}^{\mathsf{T}} \mathbf{A}^{-1}\mathbf{u} \neq 0$）：
 
 $$
 \left(\mathbf{A} + \mathbf{u}\mathbf{v}^{\mathsf{T}}\right)^{-1} = \mathbf{A}^{-1} - \frac{\mathbf{A}^{-1} \mathbf{u}\mathbf{v}^{\mathsf{T}} \mathbf{A}^{-1}}{1 + \mathbf{v}^{\mathsf{T}} \mathbf{A}^{-1} \mathbf{u}}.
 $$ {#eq-la-sherman-morrison}
 
-**(3)** 矩阵行列式引理（Matrix Determinant Lemma）：
+3. 矩阵行列式引理（Matrix Determinant Lemma）：
 
 $$
 \det\left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)  = \det\left(\mathbf{A}\right)\det\left(\mathbf{C}\right)\det\left(\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}\right),

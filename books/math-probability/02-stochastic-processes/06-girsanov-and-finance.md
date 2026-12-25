@@ -12,7 +12,7 @@ title: "测度变换、Girsanov 定理与金融随机分析"
 设 $\left(\Omega, \mathcal{F}\right)$ 为同一可测空间，其上定义了两个概率测度 $\PP$ 与 $\QQ$。若对任意事件 $A \in \mathcal{F}$，只要 $\PP\left(A\right) = 0$ 就必有 $\QQ\left(A\right) = 0$，则称 $\QQ$ 关于 $\PP$ 绝对连续（Absolutely Continuous），记作 $\QQ \ll \PP$。若同时有 $\QQ \ll \PP$ 且 $\PP \ll \QQ$（即两个测度拥有完全相同的零概率事件，从而对“几乎必然发生”达成一致共识），则称 $\QQ$ 与 $\PP$ 等价（Equivalent Measures），记作 $\QQ \sim \PP$。
 
 ::: theorem {#thm-sp-radon-nikodym title="Radon–Nikodym 导数与期望变换"}
-设 $\QQ \ll \PP$。则存在 $\PP$-几乎必然唯一的非负 $\mathcal{F}$-可测随机变量 $Z = \frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$（称为 Radon–Nikodym 导数或似然比），满足 $\EE^{\PP}\left[Z\right] = 1$ 且对任意 $A \in \mathcal{F}$ 有 $\QQ\left(A\right) = \int_A Z \dif \PP$。进而对任意 $\QQ$-可积随机变量 $X$ 成立期望变换公式：
+设 $\QQ \ll \PP$。则存在 $\PP$-几乎必然唯一的非负 $\mathcal{F}$-可测随机变量 $Z = \frac{\mathrm{d} \QQ}{\mathrm{d} \PP}$（称为 Radon–Nikodym 导数或似然比），满足 $\EE^{\PP}\left[Z\right] = 1$ 且对任意 $A \in \mathcal{F}$ 有 $\displaystyle \QQ\left(A\right) = \int_A Z \dif \PP$。进而对任意 $\QQ$-可积随机变量 $X$ 成立期望变换公式：
 
 $$
 \EE^{\QQ}\left[X\right] = \EE^{\PP}\left[Z X\right].
@@ -66,13 +66,13 @@ Girsanov 定理是连续时间随机分析与数理金融的支柱定理，它�
 现在我们陈述并完整证明一维 Girsanov 定理（多维情形按向量内积完全平行）。
 
 ::: theorem {#thm-sp-girsanov title="Girsanov 定理"}
-设 $W_t^{\PP}$ 是滤过概率空间 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 上的标准布朗运动，$\theta_t$ 为满足 $\int_0^T \theta_s^2 \dif s < +\infty$（$\PP$-a.s.）的渐进可测过程。定义随机指数（Doléans–Dade 指数）过程：
+设 $W_t^{\PP}$ 是滤过概率空间 $\left(\Omega, \mathcal{F}, \mathbb{F}, \PP\right)$ 上的标准布朗运动，$\theta_t$ 为满足 $\displaystyle \int_0^T \theta_s^2 \dif s < +\infty$（$\PP$-a.s.）的渐进可测过程。定义随机指数（Doléans–Dade 指数）过程：
 
 $$
 Z_t = \exp\left(-\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s\right), \qquad 0 \leq t \leq T.
 $$ {#eq-sp-girsanov-density}
 
-  若 $\EE^{\PP}\left[Z_T\right] = 1$（即连续非负局部鞅 $Z_t$ 为真正的 $\PP$-鞅；一个经典充分条件是 Novikov 条件 $\EE^{\PP}\left[\exp\left(\tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)\right] < +\infty$），则在由 $\left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right|_{\mathcal{F}_T} = Z_T$ 定义的等价概率测度 $\QQ$ 下，过程
+  若 $\EE^{\PP}\left[Z_T\right] = 1$（即连续非负局部鞅 $Z_t$ 为真正的 $\PP$-鞅；一个经典充分条件是 Novikov 条件 $\displaystyle \EE^{\PP}\left[\exp\left(\tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)\right] < +\infty$），则在由 $\left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right|_{\mathcal{F}_T} = Z_T$ 定义的等价概率测度 $\QQ$ 下，过程
 
 $$
 W_t^{\QQ} = W_t^{\PP} + \int_0^t \theta_s \dif s, \qquad 0 \leq t \leq T,
@@ -82,7 +82,7 @@ $$ {#eq-sp-girsanov}
 :::
 
 ::: proof
-令 Itô 过程 $U_t = -\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s$，则 $\mathrm{d}U_t = -\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}$ 且 $\mathrm{d}\left[U\right]_t = \theta_t^2 \dif t$。对 $Z_t = \mathrm{e}^{U_t}$ 应用一维 Itô 公式（@ref(thm-sp-ito)），得
+令 Itô 过程 $\displaystyle U_t = -\int_0^t \theta_s \dif W_s^{\PP} - \frac{1}{2}\int_0^t \theta_s^2 \dif s$，则 $\mathrm{d}U_t = -\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}$ 且 $\mathrm{d}\left[U\right]_t = \theta_t^2 \dif t$。对 $Z_t = \mathrm{e}^{U_t}$ 应用一维 Itô 公式（@ref(thm-sp-ito)），得
 
 $$
 \mathrm{d}Z_t = Z_t \dif U_t + \frac{1}{2} Z_t \dif \left[U\right]_t = Z_t\left(-\frac{1}{2}\theta_t^2 \dif t - \theta_t \dif W_t^{\PP}\right) + \frac{1}{2} Z_t \theta_t^2 \dif t = -Z_t \theta_t \dif W_t^{\PP}.
@@ -103,7 +103,7 @@ $$ {numbered=false}
 
   上式右端不含任何 $\mathrm{d}t$ 漂移项，是一个纯关于 $W^{\PP}$ 的 Itô 积分，因此 $Z_t W_t^{\QQ}$ 是连续 $\PP$-局部鞅，进而 $W_t^{\QQ}$ 是连续 $\QQ$-局部鞅，且 $W_0^{\QQ} = 0$。
 
-  最后计算 $W_t^{\QQ}$ 在测度 $\QQ$ 下的二次变差。由于 $\int_0^t \theta_s \dif s$ 是连续有限变差过程，其二次变差及与 $W^{\PP}$ 的二次协变差均为零，故在 $\PP$ 下沿加密划分有 $\sum_i \left(\Delta W_i^{\QQ}\right)^2 \xrightarrow{\PP} \left[W^{\PP}\right]_t = t$（抽取子列则 $\PP$-几乎必然收敛于 $t$）。因为 $\QQ \sim \PP$ 具有完全相同的零测集，该子列亦 $\QQ$-几乎必然收敛于 $t$，从而 $\left[W^{\QQ}\right]_t = t$（$\QQ$-a.s.）。由 Lévy 刻画定理（@ref(lem-sp-levy-char)），$W_t^{\QQ}$ 必为 $\left(\Omega, \mathcal{F}, \mathbb{F}, \QQ\right)$ 上的标准布朗运动。
+  最后计算 $W_t^{\QQ}$ 在测度 $\QQ$ 下的二次变差。由于 $\displaystyle \int_0^t \theta_s \dif s$ 是连续有限变差过程，其二次变差及与 $W^{\PP}$ 的二次协变差均为零，故在 $\PP$ 下沿加密划分有 $\displaystyle \sum_i \left(\Delta W_i^{\QQ}\right)^2 \xrightarrow{\PP} \left[W^{\PP}\right]_t = t$（抽取子列则 $\PP$-几乎必然收敛于 $t$）。因为 $\QQ \sim \PP$ 具有完全相同的零测集，该子列亦 $\QQ$-几乎必然收敛于 $t$，从而 $\left[W^{\QQ}\right]_t = t$（$\QQ$-a.s.）。由 Lévy 刻画定理（@ref(lem-sp-levy-char)），$W_t^{\QQ}$ 必为 $\left(\Omega, \mathcal{F}, \mathbb{F}, \QQ\right)$ 上的标准布朗运动。
 :::
 
 将 $\mathrm{d}W_t^{\PP} = \mathrm{d}W_t^{\QQ} - \theta_t \dif t$ 代入一般一维 SDE $\mathrm{d}X_t = b_t \dif t + \sigma_t \dif W_t^{\PP}$，立即得到测度 $\QQ$ 下的动力学方程：
@@ -216,7 +216,7 @@ $$
 -\frac{1}{2} z^2 + \sigma\sqrt{\tau}\,z - \frac{1}{2}\sigma^2 \tau = -\frac{1}{2}\left(z - \sigma\sqrt{\tau}\right)^2.
 $$ {numbered=false}
 
-  作平移替换 $y = z - \sigma\sqrt{\tau}$，积分下限变为 $-d_2 - \sigma\sqrt{\tau} = -d_1$。再利用标准正态密度的对称性 $\int_{-d}^{+\infty} \phi\left(y\right)\dif y = \Phi\left(d\right)$，立得
+  作平移替换 $y = z - \sigma\sqrt{\tau}$，积分下限变为 $-d_2 - \sigma\sqrt{\tau} = -d_1$。再利用标准正态密度的对称性 $\displaystyle \int_{-d}^{+\infty} \phi\left(y\right)\dif y = \Phi\left(d\right)$，立得
 
 $$
 C\left(t, S\right) = S\,\Phi\left(d_1\right) - K \mathrm{e}^{-r\tau}\,\Phi\left(d_2\right),

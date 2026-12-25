@@ -34,7 +34,7 @@ $\bar{t} = 3,\; \bar{X} = 16$；$\hat{\beta}_1 = \frac{\left(-2\right)\left(-4\r
 2. $B_t = 2t + \varepsilon_t$；
 3. $C_t = t\varepsilon_t$；
 4. $D_t = \varepsilon_t + 0.5\varepsilon_{t-1}$；
-5. $E_t = \sum_{i = 1}^{t} \varepsilon_i$；
+5. $\displaystyle E_t = \sum_{i = 1}^{t} \varepsilon_i$；
 6. $G_t = \left(-1\right)^t \varepsilon_t$。
 :::
 
@@ -136,11 +136,11 @@ $\mathrm{SMA}\left(3\right) = 105.3333$，$\mathrm{SMA}\left(5\right) = 103.6$�
 :::
 
 ::: exercise {#ex-ts-13 title="EMA 权重展开与半衰期"}
-对递推式 $Y_t = \alpha X_t + \left(1 - \alpha\right) Y_{t-1}$（$0 < \alpha < 1$），证明 $Y_t = \left(1 - \alpha\right)^t Y_0 + \sum_{k = 0}^{t - 1} \alpha\left(1 - \alpha\right)^k X_{t-k}$，求无限历史权重和及 $\alpha = 0.1, 0.2, 0.5$ 时的权重半衰期。
+对递推式 $Y_t = \alpha X_t + \left(1 - \alpha\right) Y_{t-1}$（$0 < \alpha < 1$），证明 $\displaystyle Y_t = \left(1 - \alpha\right)^t Y_0 + \sum_{k = 0}^{t - 1} \alpha\left(1 - \alpha\right)^k X_{t-k}$，求无限历史权重和及 $\alpha = 0.1, 0.2, 0.5$ 时的权重半衰期。
 :::
 
 ::: solution {fold="closed"}
-数学归纳即证递推展开；无限历史权重和 $\sum_{k=0}^\infty \alpha\left(1 - \alpha\right)^k = 1$；半衰期 $h = \ln\left(0.5\right) / \ln\left(1 - \alpha\right)$，当 $\alpha = 0.1, 0.2, 0.5$ 时分别约为 $6.5788, 3.1063, 1$ 期。
+数学归纳即证递推展开；无限历史权重和 $\displaystyle \sum_{k=0}^\infty \alpha\left(1 - \alpha\right)^k = 1$；半衰期 $h = \ln\left(0.5\right) / \ln\left(1 - \alpha\right)$，当 $\alpha = 0.1, 0.2, 0.5$ 时分别约为 $6.5788, 3.1063, 1$ 期。
 :::
 
 ::: exercise {#ex-ts-14 title="Holt 线性趋势平滑"}
@@ -248,7 +248,7 @@ $\gamma_Y\left(0\right) = 2\sigma^2$，$\gamma_Y\left(1\right) = -\sigma^2$，$\
 :::
 
 ::: solution {fold="closed"}
-$\left(1 - 0.6 B\right) X_t = \left(1 + 0.4 B\right)\varepsilon_t$，展开 $\psi\left(B\right) = \left(1 + 0.4 B\right)\sum_{j=0}^\infty 0.6^j B^j$ 得 $\psi_0 = 1$、$\psi_k = 0.6^{k-1}$（$k \geq 1$）；$\gamma\left(0\right) = 1 + \frac{1}{1 - 0.36} = 2.5625$；前 3 阶 ACF 约 $0.7561, 0.4537, 0.2722$。
+$\left(1 - 0.6 B\right) X_t = \left(1 + 0.4 B\right)\varepsilon_t$，展开 $\displaystyle \psi\left(B\right) = \left(1 + 0.4 B\right)\sum_{j=0}^\infty 0.6^j B^j$ 得 $\psi_0 = 1$、$\psi_k = 0.6^{k-1}$（$k \geq 1$）；$\gamma\left(0\right) = 1 + \frac{1}{1 - 0.36} = 2.5625$；前 3 阶 ACF 约 $0.7561, 0.4537, 0.2722$。
 :::
 
 ::: exercise {#ex-ts-25 title="$\\mathrm{ARIMA}\\left(1, 1, 1\\right)$ 递归预测与逆差分"}
@@ -332,7 +332,7 @@ $\sigma_t^2 = 0.05 + 0.4 + 0.68 = 1.13$，$\sigma_t \approx 1.0630$；长期方�
 :::
 
 ::: exercise {#ex-ts-34 title="脉冲响应函数（IRF）与累计响应"}
-沿用上题矩阵 $\mathbf{A} = \begin{bmatrix} 0.5 & 0.2 \\ 0.1 & 0.6 \end{bmatrix}$，设初始冲击 $\boldsymbol{\varepsilon}_0 = \left(1, 0\right)^{\mathsf{T}}$。计算 $h = 0, 1, 2, 3$ 期响应及无穷期累计响应 $\sum_{h = 0}^{\infty} \mathbf{A}^h \boldsymbol{\varepsilon}_0$。
+沿用上题矩阵 $\mathbf{A} = \begin{bmatrix} 0.5 & 0.2 \\ 0.1 & 0.6 \end{bmatrix}$，设初始冲击 $\boldsymbol{\varepsilon}_0 = \left(1, 0\right)^{\mathsf{T}}$。计算 $h = 0, 1, 2, 3$ 期响应及无穷期累计响应 $\displaystyle \sum_{h = 0}^{\infty} \mathbf{A}^h \boldsymbol{\varepsilon}_0$。
 :::
 
 ::: solution {fold="closed"}
@@ -413,7 +413,7 @@ $1$ 期后 $\left(0.9, 0.1\right)$，$2$ 期后 $\left(0.83, 0.17\right)$；平�
 
 ::: exercise {#ex-ts-43 title="DFT 计算与帕塞瓦尔能量守恒"}
 1. 计算序列 $x = \left(1, 0, -1, 0\right)$ 的 4 点 DFT 及其功率谱；
-2. 计算 $y = \left(2, 1, 0, 1\right)$ 的 4 点 DFT 并验证帕塞瓦尔等式 $\sum_{n = 0}^{3} \left\lvert y_n \right\rvert^2 = \frac{1}{4}\sum_{k = 0}^{3} \left\lvert Y_k \right\rvert^2$。
+2. 计算 $y = \left(2, 1, 0, 1\right)$ 的 4 点 DFT 并验证帕塞瓦尔等式 $\displaystyle \sum_{n = 0}^{3} \left\lvert y_n \right\rvert^2 = \frac{1}{4}\sum_{k = 0}^{3} \left\lvert Y_k \right\rvert^2$。
 :::
 
 ::: solution {fold="closed"}
@@ -430,7 +430,7 @@ $f_{\mathrm{N}} = 50\,\mathrm{Hz}$；$30\,\mathrm{Hz}$ 正常无混叠，$70\,\m
 :::
 
 ::: exercise {#ex-ts-45 title="白噪声与 $\\mathrm{AR}\\left(1\\right)$ 的功率谱密度"}
-1. 推导 $\varepsilon_t \sim \mathrm{WN}\left(0, 4\right)$ 的功率谱并验证 $\int_{-\pi}^{\pi} S_\varepsilon\left(\omega\right)\dif\omega = 4$；
+1. 推导 $\varepsilon_t \sim \mathrm{WN}\left(0, 4\right)$ 的功率谱并验证 $\displaystyle \int_{-\pi}^{\pi} S_\varepsilon\left(\omega\right)\dif\omega = 4$；
 2. 对 $X_t = 0.8 X_{t-1} + \varepsilon_t$（$\sigma_\varepsilon^2 = 1$），推导 $S_X\left(\omega\right)$ 并计算 $S_X\left(0\right), S_X\left(\pi/2\right), S_X\left(\pi\right)$。
 :::
 
@@ -517,7 +517,7 @@ $H_{\mathrm{SMA}}\left(z\right) = \frac{1 - z^{-N}}{N\left(1 - z^{-1}\right)}$�
 
 ::: exercise {#ex-ts-54 title="赫斯特指数与分数阶差分权重"}
 1. 已知 $R/S$ 在 $n = 10, 100, 1000$ 时依次为 $3.9811, 15.8489, 63.0957$，估计赫斯特指数 $H$；
-2. 证明分数阶差分 $\left(1 - B\right)^d = \sum_{k = 0}^{\infty} w_k B^k$ 满足 $w_0 = 1$、$w_k = -w_{k-1}\frac{d - k + 1}{k}$，并求 $d = 0.5$ 时 $w_0, \dots, w_4$。
+2. 证明分数阶差分 $\displaystyle \left(1 - B\right)^d = \sum_{k = 0}^{\infty} w_k B^k$ 满足 $w_0 = 1$、$w_k = -w_{k-1}\frac{d - k + 1}{k}$，并求 $d = 0.5$ 时 $w_0, \dots, w_4$。
 :::
 
 ::: solution {fold="closed"}
@@ -526,7 +526,7 @@ $H_{\mathrm{SMA}}\left(z\right) = \frac{1 - z^{-N}}{N\left(1 - z^{-1}\right)}$�
 :::
 
 ::: exercise {#ex-ts-55 title="CUSUM 结构突变检测"}
-给定 $X = \left(10, 11, 9, 10, 10, 15, 16, 14, 15, 15\right)$ 与基准 $\mu_0 = 10$，计算累积和 $S_t = \sum_{i = 1}^{t} \left(X_i - \mu_0\right)$，确定首次超过阈值 $8$ 的时刻并说明检测延迟现象。
+给定 $X = \left(10, 11, 9, 10, 10, 15, 16, 14, 15, 15\right)$ 与基准 $\mu_0 = 10$，计算累积和 $\displaystyle S_t = \sum_{i = 1}^{t} \left(X_i - \mu_0\right)$，确定首次超过阈值 $8$ 的时刻并说明检测延迟现象。
 :::
 
 ::: solution {fold="closed"}

@@ -74,7 +74,7 @@ $$ {numbered=false}
 :::
 
 ::: remark
-即使优化问题可行且目标函数在可行域上有下界，最小值也未必能够达到。例如，问题 $\min_{x \in \RR} \mathrm{e}^x$ 与 $\min_{x > 0} x$ 的下确界均为 $0$，但不存在任何可行点能使函数值等于 $0$，此时最优解集合为空集。根据魏尔斯特拉斯（Weierstrass）极值定理（@ref(math-analysis::thm-calc-evt)），若 $f$ 在非空紧集（在 $\RR^n$ 中即有界闭集）$\mathcal{F}$ 上连续，则至少存在一个全局最优解；若 $\mathcal{F} = \RR^n$ 且连续函数 $f$ 满足强制性（Coercivity）条件 $\lim_{\left\lVert \mathbf{x} \right\rVert_2 \to +\infty} f\left(\mathbf{x}\right) = +\infty$，则通过选取非空紧子水平集同样可证全局最优解必然存在。
+即使优化问题可行且目标函数在可行域上有下界，最小值也未必能够达到。例如，问题 $\min_{x \in \RR} \mathrm{e}^x$ 与 $\min_{x > 0} x$ 的下确界均为 $0$，但不存在任何可行点能使函数值等于 $0$，此时最优解集合为空集。根据魏尔斯特拉斯（Weierstrass）极值定理（@ref(math-analysis::thm-calc-evt)），若 $f$ 在非空紧集（在 $\RR^n$ 中即有界闭集）$\mathcal{F}$ 上连续，则至少存在一个全局最优解；若 $\mathcal{F} = \RR^n$ 且连续函数 $f$ 满足强制性（Coercivity）条件 $\displaystyle \lim_{\left\lVert \mathbf{x} \right\rVert_2 \to +\infty} f\left(\mathbf{x}\right) = +\infty$，则通过选取非空紧子水平集同样可证全局最优解必然存在。
 :::
 
 ### 局部最优、全局最优与无约束最优性条件
@@ -93,25 +93,25 @@ $$ {numbered=false}
 ::: theorem {#thm-opt-unconstrained-opt title="无约束优化的一阶与二阶最优性条件"}
 设 $f \colon \RR^n \to \RR$ 在 $\mathbf{x}^*$ 的某邻域内二阶连续可微，则：
 
-**(1)** （一阶必要条件）若 $\mathbf{x}^*$ 是局部极小点，则 $\mathbf{x}^*$ 必为驻点（Stationary Point），即
+1. （一阶必要条件）若 $\mathbf{x}^*$ 是局部极小点，则 $\mathbf{x}^*$ 必为驻点（Stationary Point），即
 
 $$
 \nabla f\left(\mathbf{x}^*\right) = \mathbf{0}.
 $$ {#eq-opt-fonc}
 
-**(2)** （二阶必要条件）若 $\mathbf{x}^*$ 是局部极小点，则其海森矩阵半正定：
+2. （二阶必要条件）若 $\mathbf{x}^*$ 是局部极小点，则其海森矩阵半正定：
 
 $$
 \nabla^2 f\left(\mathbf{x}^*\right) \succeq \mathbf{0}.
 $$ {#eq-opt-sonc}
 
-**(3)** （二阶充分条件）若 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 且海森矩阵严格正定，即
+3. （二阶充分条件）若 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 且海森矩阵严格正定，即
 
 $$
 \nabla^2 f\left(\mathbf{x}^*\right) \succ \mathbf{0},
 $$ {#eq-opt-sosc}
 
-    则 $\mathbf{x}^*$ 必为严格局部极小点。
+则 $\mathbf{x}^*$ 必为严格局部极小点。
 :::
 
 ::: proof
@@ -222,7 +222,7 @@ $$ {#eq-opt-knapsack}
 | --- | --- | --- |
 | QCQP | 二次约束二次规划 | 目标函数与不等式约束均为二次函数 |
 | SOCP | 二阶锥规划 | 含二阶锥（洛伦兹锥）约束 $\left\lVert \mathbf{A}_i \mathbf{x} + \mathbf{b}_i \right\rVert_2 \leq \mathbf{c}_i^{\mathsf{T}} \mathbf{x} + d_i$ |
-| SDP | 半定规划 | 决策变量受限于对称半正定矩阵锥 $\mathbf{F}_0 + \sum_i x_i \mathbf{F}_i \succeq \mathbf{0}$ |
+| SDP | 半定规划 | 决策变量受限于对称半正定矩阵锥 $\displaystyle \mathbf{F}_0 + \sum_i x_i \mathbf{F}_i \succeq \mathbf{0}$ |
 | Conic Programming | 锥规划 | 以线性目标与一般凸锥成员约束统一 LP、SOCP 与 SDP |
 | Geometric Programming | 几何规划 | 由单项式（Monomial）与正项式（Posynomial）构造，可对数化为凸问题 |
 | Fractional Programming | 分式规划 | 目标函数含两个函数之比，常见于信噪比与效率最大化 |
@@ -265,9 +265,9 @@ $$ {#eq-opt-regularization}
 | **正则化方法** | **惩罚项表达式** | **核心性质与典型作用** |
 | --- | --- | --- |
 | $L_0$ 正则化 | $\left\lVert \mathbf{x} \right\rVert_0 = \left\lvert \left\{i \mid x_i \neq 0\right\} \right\rvert$ | 直接计数非零分量，非凸、组合难解（非真范数） |
-| $L_1$ 正则化（LASSO） | $\left\lVert \mathbf{x} \right\rVert_1 = \sum_{i=1}^n \left\lvert x_i \right\rvert$ | 凸但非光滑，诱发稀疏解与特征选择 |
-| $L_2$ 正则化（岭回归） | $\left\lVert \mathbf{x} \right\rVert_2^2 = \sum_{i=1}^n x_i^2$ | 光滑强凸，收缩参数并改善病态条件数 |
+| $L_1$ 正则化（LASSO） | $\displaystyle \left\lVert \mathbf{x} \right\rVert_1 = \sum_{i=1}^n \left\lvert x_i \right\rvert$ | 凸但非光滑，诱发稀疏解与特征选择 |
+| $L_2$ 正则化（岭回归） | $\displaystyle \left\lVert \mathbf{x} \right\rVert_2^2 = \sum_{i=1}^n x_i^2$ | 光滑强凸，收缩参数并改善病态条件数 |
 | 弹性网络（Elastic Net） | $\alpha\left\lVert \mathbf{x} \right\rVert_1 + \frac{1 - \alpha}{2}\left\lVert \mathbf{x} \right\rVert_2^2$ | 兼顾稀疏性与相关特征群组稳定性 |
 | 全变分（Total Variation） | $\left\lVert \nabla \mathbf{x} \right\rVert_1$ | 鼓励分段常数结构，广泛用于图像去噪与重建 |
-| 核范数（Nuclear Norm） | $\left\lVert \mathbf{X} \right\rVert_* = \sum_i \sigma_i\left(\mathbf{X}\right)$ | 矩阵秩的凸包松弛，促进低秩矩阵恢复 |
+| 核范数（Nuclear Norm） | $\displaystyle \left\lVert \mathbf{X} \right\rVert_* = \sum_i \sigma_i\left(\mathbf{X}\right)$ | 矩阵秩的凸包松弛，促进低秩矩阵恢复 |
 :::

@@ -11,7 +11,7 @@ title: "矩阵函数与矩阵微积分"
 
 ### 矩阵多项式、幂级数与解析矩阵函数
 
-对多项式 $f\left(z\right) = \sum_{j=0}^{k} a_j z^j$，自然定义矩阵多项式 $f\left(\mathbf{A}\right) \coloneqq a_0\mathbf{I} + a_1\mathbf{A} + \dots + a_k\mathbf{A}^k$。一般地，若标量函数 $f\left(z\right)$ 在收敛圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内有幂级数展开 $f\left(z\right) = \sum_{k=0}^{\infty} a_k\left(z - z_0\right)^k$，则只要谱半径满足 $\rho\left(\mathbf{A} - z_0\mathbf{I}\right) < R$，矩阵幂级数 $f\left(\mathbf{A}\right) = \sum_{k=0}^{\infty} a_k\left(\mathbf{A} - z_0\mathbf{I}\right)^k$ 便绝对收敛。
+对多项式 $\displaystyle f\left(z\right) = \sum_{j=0}^{k} a_j z^j$，自然定义矩阵多项式 $f\left(\mathbf{A}\right) \coloneqq a_0\mathbf{I} + a_1\mathbf{A} + \dots + a_k\mathbf{A}^k$。一般地，若标量函数 $f\left(z\right)$ 在收敛圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内有幂级数展开 $\displaystyle f\left(z\right) = \sum_{k=0}^{\infty} a_k\left(z - z_0\right)^k$，则只要谱半径满足 $\rho\left(\mathbf{A} - z_0\mathbf{I}\right) < R$，矩阵幂级数 $\displaystyle f\left(\mathbf{A}\right) = \sum_{k=0}^{\infty} a_k\left(\mathbf{A} - z_0\mathbf{I}\right)^k$ 便绝对收敛。
 
 当 $\mathbf{A}$ 可对角化为 $\mathbf{A} = \mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}$ 时，任何在谱上良定义的矩阵函数均化简为对角元上的标量求值：
 
@@ -49,15 +49,15 @@ $$ {#eq-ma-spec-map}
 特别地，$\sigma\left(\mathbf{A}^k\right) = \left\{\lambda^k \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$ 且 $\sigma\left(\mathrm{e}^{\mathbf{A}}\right) = \left\{\mathrm{e}^{\lambda} \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$。此外，幂级数定义直接导出解析矩阵函数的乘积交换律与特殊代数矩阵的闭式展开[@petersen-matrix-cookbook]。
 
 ::: proposition {#prop-ma-func-commute title="解析矩阵函数交换律与特殊矩阵闭式函数"}
-设标量函数 $f\left(z\right) = \sum_{n=0}^{\infty} c_n z^n$ 在包含相关谱的圆盘内绝对收敛，则：
+设标量函数 $\displaystyle f\left(z\right) = \sum_{n=0}^{\infty} c_n z^n$ 在包含相关谱的圆盘内绝对收敛，则：
 
-**(1)** （乘积交换恒等式）对任意维数相容矩阵 $\mathbf{A} \in \CC^{m \times n}$、$\mathbf{B} \in \CC^{n \times m}$，成立
+1. （乘积交换恒等式）对任意维数相容矩阵 $\mathbf{A} \in \CC^{m \times n}$、$\mathbf{B} \in \CC^{n \times m}$，成立
 
 $$
 f\left(\mathbf{A}\mathbf{B}\right)\mathbf{A} = \mathbf{A}\,f\left(\mathbf{B}\mathbf{A}\right).
 $$ {#eq-ma-func-commute}
 
-**(2)** （特殊代数矩阵的仿射闭式展开）对任意标量 $s, t \in \CC$，在 $f$ 解析的域内分别成立：
+2. （特殊代数矩阵的仿射闭式展开）对任意标量 $s, t \in \CC$，在 $f$ 解析的域内分别成立：
 
 $$
 \begin{aligned}
@@ -69,7 +69,7 @@ $$ {#eq-ma-func-special}
 :::
 
 ::: proof
-对@ref(eq-ma-func-commute)，逐项结合乘法结合律即得 $f\left(\mathbf{A}\mathbf{B}\right)\mathbf{A} = \sum_{n=0}^{\infty} c_n \left(\mathbf{A}\mathbf{B}\right)^n \mathbf{A} = \sum_{n=0}^{\infty} c_n \mathbf{A}\left(\mathbf{B}\mathbf{A}\right)^n = \mathbf{A}\,f\left(\mathbf{B}\mathbf{A}\right)$。对@ref(eq-ma-func-special)，在 $s$ 处展开泰勒级数 $f\left(s\mathbf{I} + t\mathbf{A}\right) = \sum_{k=0}^{\infty}\frac{f^{\left(k\right)}\left(s\right)}{k!}t^k\mathbf{A}^k$：幂等情形对一切 $k \geq 1$ 有 $\mathbf{A}^k = \mathbf{A}$；二阶幂零情形 $k \geq 2$ 项全为零；对合情形按奇偶次幂拆分并利用 $\frac{1}{2}\left(f\left(s+t\right)\pm f\left(s-t\right)\right)$ 合并即证。
+对@ref(eq-ma-func-commute)，逐项结合乘法结合律即得 $\displaystyle f\left(\mathbf{A}\mathbf{B}\right)\mathbf{A} = \sum_{n=0}^{\infty} c_n \left(\mathbf{A}\mathbf{B}\right)^n \mathbf{A} = \sum_{n=0}^{\infty} c_n \mathbf{A}\left(\mathbf{B}\mathbf{A}\right)^n = \mathbf{A}\,f\left(\mathbf{B}\mathbf{A}\right)$。对@ref(eq-ma-func-special)，在 $s$ 处展开泰勒级数 $\displaystyle f\left(s\mathbf{I} + t\mathbf{A}\right) = \sum_{k=0}^{\infty}\frac{f^{\left(k\right)}\left(s\right)}{k!}t^k\mathbf{A}^k$：幂等情形对一切 $k \geq 1$ 有 $\mathbf{A}^k = \mathbf{A}$；二阶幂零情形 $k \geq 2$ 项全为零；对合情形按奇偶次幂拆分并利用 $\frac{1}{2}\left(f\left(s+t\right)\pm f\left(s-t\right)\right)$ 合并即证。
 :::
 
 ### 矩阵指数、矩阵对数与矩阵平方根
@@ -83,13 +83,13 @@ $$ {#eq-ma-expm}
 ::: proposition {#prop-ma-expm title="矩阵指数的基本性质与线性微分方程解"}
 设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$，则：
 
-**(1)** $\mathrm{e}^{\mathbf{0}} = \mathbf{I}$，$\left(\mathrm{e}^{\mathbf{A}}\right)^{-1} = \mathrm{e}^{-\mathbf{A}}$，且相似变换满足 $\mathrm{e}^{\mathbf{P}\mathbf{A}\mathbf{P}^{-1}} = \mathbf{P}\mathrm{e}^{\mathbf{A}}\mathbf{P}^{-1}$；
+1. $\mathrm{e}^{\mathbf{0}} = \mathbf{I}$，$\left(\mathrm{e}^{\mathbf{A}}\right)^{-1} = \mathrm{e}^{-\mathbf{A}}$，且相似变换满足 $\mathrm{e}^{\mathbf{P}\mathbf{A}\mathbf{P}^{-1}} = \mathbf{P}\mathrm{e}^{\mathbf{A}}\mathbf{P}^{-1}$；
 
-**(2)** 行列式–迹恒等式：$\det\left(\mathrm{e}^{\mathbf{A}}\right) = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$；
+2. 行列式–迹恒等式：$\det\left(\mathrm{e}^{\mathbf{A}}\right) = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$；
 
-**(3)** 若 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$，则 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}$（一般非交换情形该等式不成立）；
+3. 若 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$，则 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}$（一般非交换情形该等式不成立）；
 
-**(4)** 微分性质：$\frac{\mathrm{d} }{\mathrm{d} t}\mathrm{e}^{\mathbf{A}t} = \mathbf{A}\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{\mathbf{A}t}\mathbf{A}$，故齐次线性常微分方程组 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$（$\mathbf{x}\left(0\right) = \mathbf{x}_0$）的唯一解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0$，非齐次系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}\left(t\right)$ 的常数变易解为
+4. 微分性质：$\frac{\mathrm{d} }{\mathrm{d} t}\mathrm{e}^{\mathbf{A}t} = \mathbf{A}\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{\mathbf{A}t}\mathbf{A}$，故齐次线性常微分方程组 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$（$\mathbf{x}\left(0\right) = \mathbf{x}_0$）的唯一解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0$，非齐次系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}\left(t\right)$ 的常数变易解为
 
 $$
 \mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0 + \int_{0}^{t} \mathrm{e}^{\mathbf{A}\left(t - s\right)}\mathbf{B}\mathbf{u}\left(s\right)\dif s.
@@ -97,7 +97,7 @@ $$ {numbered=false}
 :::
 
 ::: proof
-由 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$ 知 $\mathrm{e}^{\mathbf{A}} = \mathbf{U}\mathrm{e}^{\mathbf{T}}\mathbf{U}^{\mathrm{H}}$，而上三角矩阵 $\mathrm{e}^{\mathbf{T}}$ 的对角元为 $\mathrm{e}^{\lambda_i}$，故 $\det\left(\mathrm{e}^{\mathbf{A}}\right) = \prod_{i=1}^{n} \mathrm{e}^{\lambda_i} = \mathrm{e}^{\sum_{i=1}^{n}\lambda_i} = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。当 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 时，Cauchy 乘积与二项式展开给出
+由 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$ 知 $\mathrm{e}^{\mathbf{A}} = \mathbf{U}\mathrm{e}^{\mathbf{T}}\mathbf{U}^{\mathrm{H}}$，而上三角矩阵 $\mathrm{e}^{\mathbf{T}}$ 的对角元为 $\mathrm{e}^{\lambda_i}$，故 $\displaystyle \det\left(\mathrm{e}^{\mathbf{A}}\right) = \prod_{i=1}^{n} \mathrm{e}^{\lambda_i} = \mathrm{e}^{\sum_{i=1}^{n}\lambda_i} = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。当 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 时，Cauchy 乘积与二项式展开给出
 
 $$
 \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}
@@ -127,7 +127,7 @@ $$
 \log\mathbf{A} = \mathbf{U}\diag\left(\log\lambda_1, \dots, \log\lambda_n\right)\mathbf{U}^{\mathrm{H}};
 $$ {numbered=false}
 
-当 $\rho\left(\mathbf{X}\right) < 1$ 时，对数可展开为收敛的 Mercator 级数 $\log\left(\mathbf{I} + \mathbf{X}\right) = \sum_{k=1}^{\infty} \frac{\left(-1\right)^{k+1}}{k}\mathbf{X}^k$。
+当 $\rho\left(\mathbf{X}\right) < 1$ 时，对数可展开为收敛的 Mercator 级数 $\displaystyle \log\left(\mathbf{I} + \mathbf{X}\right) = \sum_{k=1}^{\infty} \frac{\left(-1\right)^{k+1}}{k}\mathbf{X}^k$。
 
 ::: proposition {#prop-ma-sqrt title="半正定矩阵的唯一平方根与白化变换"}
 对任意埃尔米特半正定矩阵 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}} \succeq \mathbf{0}$，存在唯一的埃尔米特半正定矩阵 $\mathbf{B} \succeq \mathbf{0}$ 满足 $\mathbf{B}^2 = \mathbf{A}$，记作
@@ -201,7 +201,7 @@ $$ {#eq-ma-diff-logdet}
 :::
 
 ::: proof
-对恒等式 $\mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$ 两端取微分得 $\left(\dif\mathbf{A}\right)\mathbf{A}^{-1} + \mathbf{A}\dif\left(\mathbf{A}^{-1}\right) = \mathbf{0}$，左乘 $\mathbf{A}^{-1}$ 即证@ref(eq-ma-diff-inv)（切勿调换乘法顺序）。对@ref(eq-ma-jacobi)，由行列式沿第 $i$ 行的拉普拉斯展开知 $\frac{\partial \det\left(\mathbf{A}\right)}{\partial a_{ij}} = C_{ij} = \left(\adj\left(\mathbf{A}\right)\right)_{ji}$，故 $\dif\det\left(\mathbf{A}\right) = \sum_{i,j} C_{ij}\dif a_{ij} = \tr\left(\adj\left(\mathbf{A}\right)\dif\mathbf{A}\right)$；可逆时由 $\adj\left(\mathbf{A}\right) = \det\left(\mathbf{A}\right)\mathbf{A}^{-1}$ 立得第二等式与对数行列式公@ref(eq-ma-diff-logdet)。
+对恒等式 $\mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$ 两端取微分得 $\left(\dif\mathbf{A}\right)\mathbf{A}^{-1} + \mathbf{A}\dif\left(\mathbf{A}^{-1}\right) = \mathbf{0}$，左乘 $\mathbf{A}^{-1}$ 即证@ref(eq-ma-diff-inv)（切勿调换乘法顺序）。对@ref(eq-ma-jacobi)，由行列式沿第 $i$ 行的拉普拉斯展开知 $\frac{\partial \det\left(\mathbf{A}\right)}{\partial a_{ij}} = C_{ij} = \left(\adj\left(\mathbf{A}\right)\right)_{ji}$，故 $\displaystyle \dif\det\left(\mathbf{A}\right) = \sum_{i,j} C_{ij}\dif a_{ij} = \tr\left(\adj\left(\mathbf{A}\right)\dif\mathbf{A}\right)$；可逆时由 $\adj\left(\mathbf{A}\right) = \det\left(\mathbf{A}\right)\mathbf{A}^{-1}$ 立得第二等式与对数行列式公@ref(eq-ma-diff-logdet)。
 :::
 
 结合@ref(eq-ma-diff-grad)与@ref(prop-ma-inv-det-diff)，可系统推导出优化与统计中最常用的矩阵梯度公式，汇总于@ref(tab-ma-mat-grads)。
@@ -253,15 +253,15 @@ $$ {#eq-ma-struct-deriv}
 ::: proposition {#prop-ma-struct-grad title="对称矩阵与对角矩阵的结构化求导法则"}
 设 $f\left(\mathbf{X}\right)$ 为可微实值函数，$\mathbf{G} = \frac{\partial f}{\partial \mathbf{X}}$ 为将其各元素视作独立变量所得的无约束梯度，则：
 
-**(1)** 若 $\mathbf{X}$ 为实对称矩阵（$\mathbf{X} = \mathbf{X}^{\mathsf{T}}$），其结构矩阵为 $\mathbf{S}^{ij} = \mathbf{J}^{ij} + \mathbf{J}^{ji} - \mathbf{J}^{ij}\mathbf{J}^{ij}$，从而
+1. 若 $\mathbf{X}$ 为实对称矩阵（$\mathbf{X} = \mathbf{X}^{\mathsf{T}}$），其结构矩阵为 $\mathbf{S}^{ij} = \mathbf{J}^{ij} + \mathbf{J}^{ji} - \mathbf{J}^{ij}\mathbf{J}^{ij}$，从而
 
 $$
 \frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I}.
 $$ {#eq-ma-sym-deriv}
 
-    特别地，对对称矩阵 $\mathbf{X}$ 有 $\frac{\mathrm{d} \tr\left(\mathbf{A}\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = \mathbf{A} + \mathbf{A}^{\mathsf{T}} - \mathbf{A} \circ \mathbf{I}$、$\frac{\mathrm{d} \log\det\left(\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = 2\mathbf{X}^{-1} - \mathbf{X}^{-1} \circ \mathbf{I}$。
+特别地，对对称矩阵 $\mathbf{X}$ 有 $\frac{\mathrm{d} \tr\left(\mathbf{A}\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = \mathbf{A} + \mathbf{A}^{\mathsf{T}} - \mathbf{A} \circ \mathbf{I}$、$\frac{\mathrm{d} \log\det\left(\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = 2\mathbf{X}^{-1} - \mathbf{X}^{-1} \circ \mathbf{I}$。
 
-**(2)** 若 $\mathbf{X}$ 为对角矩阵，则 $\frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} \circ \mathbf{I}$；若 $\mathbf{X}$ 为 Toeplitz 矩阵，则每条副对角线上所有相同参数的导数之和沿该对角线累加，构成同阶 Toeplitz 梯度矩阵。
+2. 若 $\mathbf{X}$ 为对角矩阵，则 $\frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} \circ \mathbf{I}$；若 $\mathbf{X}$ 为 Toeplitz 矩阵，则每条副对角线上所有相同参数的导数之和沿该对角线累加，构成同阶 Toeplitz 梯度矩阵。
 :::
 
 需要注意，在对称矩阵驻点优化（例如高斯协方差极大似然 $\min_{\boldsymbol{\Sigma} \succ \mathbf{0}}\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$）中，由于 $\mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I} = \mathbf{0} \iff \mathbf{G} + \mathbf{G}^{\mathsf{T}} = \mathbf{0}$，当无约束梯度 $\mathbf{G}$ 本身已对称时，令 $\mathbf{G} = \mathbf{0}$ 与令对称结构导数为零给出完全相同的驻点；但在梯度下降步长或精确计算各独立元素灵敏度时，必须采用@ref(eq-ma-sym-deriv)。
@@ -325,7 +325,7 @@ $$ {#eq-ma-frechet}
   则称 $L_F\left(\mathbf{A}, \mathbf{E}\right)$ 为 $F$ 在 $\mathbf{A}$ 处沿方向 $\mathbf{E}$ 的 Fréchet 导数（亦记作 $DF\left(\mathbf{A}\right)\left[\mathbf{E}\right]$）。
 :::
 
-例如对 $F\left(\mathbf{A}\right) = \mathbf{A}^2$，展开 $\left(\mathbf{A} + \mathbf{E}\right)^2 = \mathbf{A}^2 + \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A} + \mathbf{E}^2$ 得 $L_{\mathbf{A}^2}\left(\mathbf{A}, \mathbf{E}\right) = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$（一般不等于 $2\mathbf{A}\mathbf{E}$）；一般 $k$ 次幂满足 $L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j \mathbf{E} \mathbf{A}^{k-1-j}$。对矩阵指数，其 Fréchet 导数具有优美的 Duhamel 积分公式与分块三角矩阵恒等式：
+例如对 $F\left(\mathbf{A}\right) = \mathbf{A}^2$，展开 $\left(\mathbf{A} + \mathbf{E}\right)^2 = \mathbf{A}^2 + \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A} + \mathbf{E}^2$ 得 $L_{\mathbf{A}^2}\left(\mathbf{A}, \mathbf{E}\right) = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$（一般不等于 $2\mathbf{A}\mathbf{E}$）；一般 $k$ 次幂满足 $\displaystyle L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j \mathbf{E} \mathbf{A}^{k-1-j}$。对矩阵指数，其 Fréchet 导数具有优美的 Duhamel 积分公式与分块三角矩阵恒等式：
 
 $$
 L_{\exp}\left(\mathbf{A}, \mathbf{E}\right) = \int_{0}^{1} \mathrm{e}^{\left(1 - s\right)\mathbf{A}} \mathbf{E} \mathrm{e}^{s\mathbf{A}} \dif s, \qquad
@@ -349,7 +349,7 @@ $$ {#eq-ma-eig-diff}
 :::
 
 ::: proof
-对 $\mathbf{A}\mathbf{v}_i = \lambda_i\mathbf{v}_i$ 关于 $t$ 求导得 $\mathbf{A}'\mathbf{v}_i + \mathbf{A}\mathbf{v}_i' = \lambda_i'\mathbf{v}_i + \lambda_i\mathbf{v}_i'$。左乘 $\mathbf{v}_i^{\mathsf{T}}$，利用 $\mathbf{v}_i^{\mathsf{T}}\mathbf{A} = \lambda_i\mathbf{v}_i^{\mathsf{T}}$ 消去含 $\mathbf{v}_i'$ 的两项，并由 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 立得 $\lambda_i' = \mathbf{v}_i^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i$。对 $j \neq i$，左乘 $\mathbf{v}_j^{\mathsf{T}}$ 得 $\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i + \lambda_j\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \lambda_i\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i'$，解出 $\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \frac{\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i}{\lambda_i - \lambda_j}$；又对 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 求导知 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i' = 0$，将 $\mathbf{v}_i'$ 在标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\}$ 下展开即证第二式；由于 $\left(\lambda_i\mathbf{I} - \mathbf{A}\right)^+ = \sum_{j \neq i}\left(\lambda_i - \lambda_j\right)^{-1}\mathbf{v}_j\mathbf{v}_j^{\mathsf{T}}$，遂等价于紧凑伪逆形式[@petersen-matrix-cookbook]。
+对 $\mathbf{A}\mathbf{v}_i = \lambda_i\mathbf{v}_i$ 关于 $t$ 求导得 $\mathbf{A}'\mathbf{v}_i + \mathbf{A}\mathbf{v}_i' = \lambda_i'\mathbf{v}_i + \lambda_i\mathbf{v}_i'$。左乘 $\mathbf{v}_i^{\mathsf{T}}$，利用 $\mathbf{v}_i^{\mathsf{T}}\mathbf{A} = \lambda_i\mathbf{v}_i^{\mathsf{T}}$ 消去含 $\mathbf{v}_i'$ 的两项，并由 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 立得 $\lambda_i' = \mathbf{v}_i^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i$。对 $j \neq i$，左乘 $\mathbf{v}_j^{\mathsf{T}}$ 得 $\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i + \lambda_j\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \lambda_i\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i'$，解出 $\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \frac{\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i}{\lambda_i - \lambda_j}$；又对 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 求导知 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i' = 0$，将 $\mathbf{v}_i'$ 在标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\}$ 下展开即证第二式；由于 $\displaystyle \left(\lambda_i\mathbf{I} - \mathbf{A}\right)^+ = \sum_{j \neq i}\left(\lambda_i - \lambda_j\right)^{-1}\mathbf{v}_j\mathbf{v}_j^{\mathsf{T}}$，遂等价于紧凑伪逆形式[@petersen-matrix-cookbook]。
 :::
 
 @ref(eq-ma-eig-diff)再次印证了 Davis–Kahan 定理的微分版本：特征向量导数的分母出现谱间隔 $\lambda_i - \lambda_j$，一旦两个特征值趋于重合，特征向量方向便对微小扰动高度敏感，而特征值本身仍保持光滑可控。

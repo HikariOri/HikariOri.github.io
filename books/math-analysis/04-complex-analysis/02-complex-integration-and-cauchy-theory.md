@@ -20,10 +20,10 @@ $$
 \int_C f\left(z\right) \dif z \coloneqq \int_a^b f\left(z\left(t\right)\right) z'\left(t\right) \dif t.
 $$ {#eq-ca-contour-integral}
 
-  当 $C$ 为闭曲线时，常记作 $\oint_C f\left(z\right) \dif z$；若无特别说明，简单闭曲线默认取正向（逆时针方向，使曲线所围内部区域始终位于前进方向的左侧）。
+  当 $C$ 为闭曲线时，常记作 $\displaystyle \oint_C f\left(z\right) \dif z$；若无特别说明，简单闭曲线默认取正向（逆时针方向，使曲线所围内部区域始终位于前进方向的左侧）。
 :::
 
-复曲线积分的值与保持定向的参数化选择无关；若将曲线定向反转（记作 $-C$），则积分变号：$\int_{-C} f\left(z\right) \dif z = -\int_C f\left(z\right) \dif z$。将 $f = u + \mathrm{i}v$ 与 $\mathrm{d}z = \mathrm{d}x + \mathrm{i}\,\mathrm{d}y$ 代入定义 @ref(eq-ca-contour-integral)，复积分可分解为两个实平面第二型曲线积分（@ref(def-va-line-vector)）：
+复曲线积分的值与保持定向的参数化选择无关；若将曲线定向反转（记作 $-C$），则积分变号：$\displaystyle \int_{-C} f\left(z\right) \dif z = -\int_C f\left(z\right) \dif z$。将 $f = u + \mathrm{i}v$ 与 $\mathrm{d}z = \mathrm{d}x + \mathrm{i}\,\mathrm{d}y$ 代入定义 @ref(eq-ca-contour-integral)，复积分可分解为两个实平面第二型曲线积分（@ref(def-va-line-vector)）：
 
 $$
 \int_C f\left(z\right) \dif z = \int_C \left(u \dif x - v \dif y\right) + \mathrm{i}\int_C \left(v \dif x + u \dif y\right).
@@ -44,7 +44,7 @@ $$ {#eq-ca-circle-power}
 在估计无穷远圆弧或小圆弧上复积分的极限行为时，最常使用的分析工具是 ML 不等式。
 
 ::: lemma {#lem-ca-ml title="ML 不等式（Estimation Lemma）"}
-设 $C$ 为长度为 $L = \int_a^b \left\lvert z'\left(t\right) \right\rvert \dif t$ 的分段光滑曲线，函数 $f$ 在 $C$ 上连续且满足 $\left\lvert f\left(z\right) \right\rvert \leq M$（对一切 $z \in C$），则有
+设 $C$ 为长度为 $\displaystyle L = \int_a^b \left\lvert z'\left(t\right) \right\rvert \dif t$ 的分段光滑曲线，函数 $f$ 在 $C$ 上连续且满足 $\left\lvert f\left(z\right) \right\rvert \leq M$（对一切 $z \in C$），则有
 
 $$
 \left\lvert \int_C f\left(z\right) \dif z \right\rvert \leq M L.
@@ -81,15 +81,15 @@ $$ {numbered=false}
 
 柯西积分定理直接带来两项极其有用的推论：
 
-**(1)** 路径无关性与原函数存在性：若 $f$ 在单连通区域 $D$ 内解析，则对 $D$ 内连接相同起点与终点的任意两条分段光滑曲线 $C_1, C_2$，有 $\int_{C_1} f\left(z\right) \dif z = \int_{C_2} f\left(z\right) \dif z$。由此固定基准点 $z_0 \in D$，函数
+1. 路径无关性与原函数存在性：若 $f$ 在单连通区域 $D$ 内解析，则对 $D$ 内连接相同起点与终点的任意两条分段光滑曲线 $C_1, C_2$，有 $\displaystyle \int_{C_1} f\left(z\right) \dif z = \int_{C_2} f\left(z\right) \dif z$。由此固定基准点 $z_0 \in D$，函数
 
 $$
 F\left(z\right) \coloneqq \int_{z_0}^z f\left(\zeta\right) \dif\zeta
 $$ {#eq-ca-antiderivative}
 
-  在 $D$ 上良定义且解析，满足 $F'\left(z\right) = f\left(z\right)$，同时牛顿–莱布尼茨公式 $\int_{z_1}^{z_2} f\left(z\right) \dif z = F\left(z_2\right) - F\left(z_1\right)$ 成立。
+  在 $D$ 上良定义且解析，满足 $F'\left(z\right) = f\left(z\right)$，同时牛顿–莱布尼茨公式 $\displaystyle \int_{z_1}^{z_2} f\left(z\right) \dif z = F\left(z_2\right) - F\left(z_1\right)$ 成立。
 
-**(2)** 多连通区域的围道变形原理：设 $D$ 是由外边界正向简单闭曲线 $C$ 与内部互不相交的若干正向简单闭曲线 $C_1, \dots, C_m$ 围成的有界多连通区域。若 $f$ 在 $D$ 内解析且在闭包 $\overline{D}$ 上连续，则通过引入割线将 $D$ 剖分为单连通区域并应用@ref(thm-ca-cauchy-theorem)，割线上的往返积分相互抵消，遂得
+2. 多连通区域的围道变形原理：设 $D$ 是由外边界正向简单闭曲线 $C$ 与内部互不相交的若干正向简单闭曲线 $C_1, \dots, C_m$ 围成的有界多连通区域。若 $f$ 在 $D$ 内解析且在闭包 $\overline{D}$ 上连续，则通过引入割线将 $D$ 剖分为单连通区域并应用@ref(thm-ca-cauchy-theorem)，割线上的往返积分相互抵消，遂得
 
 $$
 \oint_C f\left(z\right) \dif z = \sum_{k=1}^{m} \oint_{C_k} f\left(z\right) \dif z.
@@ -144,7 +144,7 @@ $$ {#eq-ca-cauchy-higher}
 @ref(thm-ca-cauchy-higher) 直接蕴含解析函数的无穷次可微性：在复分析中，开集上只要一次复可微，其导函数本身亦自动解析，从而任意阶导数均存在且解析；这与实变函数（例如 $C^1$ 函数未必二阶可微）形成鲜明对比。
 
 ::: example {#exa-ca-cauchy-higher-eval title="利用高阶柯西积分公式求围道积分"}
-计算围道积分 $I_1 = \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{\left(z - 1\right)^3} \dif z$ 与 $I_2 = \oint_{\left\lvert z \right\rvert = 1} \frac{\sin z}{z^4} \dif z$。
+计算围道积分 $\displaystyle I_1 = \oint_{\left\lvert z \right\rvert = 2} \frac{\mathrm{e}^z}{\left(z - 1\right)^3} \dif z$ 与 $\displaystyle I_2 = \oint_{\left\lvert z \right\rvert = 1} \frac{\sin z}{z^4} \dif z$。
   对于 $I_1$，分子 $f\left(z\right) = \mathrm{e}^z$ 为整函数且 $z_0 = 1$ 位于圆盘 $\left\lvert z \right\rvert < 2$ 内部，由@ref(eq-ca-cauchy-higher)取 $n = 2$ 得
 
 $$

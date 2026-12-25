@@ -5,7 +5,7 @@ title: "曲线积分、曲面积分与体积分"
 
 # 曲线积分、曲面积分与体积分
 
-微分算子研究标量场与矢量场在一点邻域内的局部变化率，而矢量积分则研究场在宏观几何对象上的整体累积效应[@marsden-tromba; @apostol-calculus]。按照积分区域的几何维数，三维空间中的矢量积分依次分为一维曲线上的线积分（$\int_C$）、二维曲面上的面积分（$\iint_S$）以及三维区域上的体积分（$\iiint_V$）。本章系统建立这三类积分的定义、参数化计算方法、物理意义与解题决策策略。
+微分算子研究标量场与矢量场在一点邻域内的局部变化率，而矢量积分则研究场在宏观几何对象上的整体累积效应[@marsden-tromba; @apostol-calculus]。按照积分区域的几何维数，三维空间中的矢量积分依次分为一维曲线上的线积分（$\displaystyle \int_C$）、二维曲面上的面积分（$\displaystyle \iint_S$）以及三维区域上的体积分（$\displaystyle \iiint_V$）。本章系统建立这三类积分的定义、参数化计算方法、物理意义与解题决策策略。
 
 ## 两类曲线积分与环流 {#sec-va-line-integrals}
 
@@ -21,10 +21,10 @@ $$
 $$ {#eq-va-line-scalar}
 :::
 
-由于弧长微元 $\mathrm{d}s > 0$ 与参数化的定向无关，第一类曲线积分对曲线的遍历方向保持不变，即 $\int_{-C} f\dif s = \int_C f\dif s$。典型物理应用是计算弯曲细丝的总质量：若细丝的线密度分布为 $\rho\left(\mathbf{r}\right)$，则其总质量为 $M = \int_C \rho\dif s$；特别地，取 $f \equiv 1$ 时积分退化为曲线总弧长。
+由于弧长微元 $\mathrm{d}s > 0$ 与参数化的定向无关，第一类曲线积分对曲线的遍历方向保持不变，即 $\displaystyle \int_{-C} f\dif s = \int_C f\dif s$。典型物理应用是计算弯曲细丝的总质量：若细丝的线密度分布为 $\rho\left(\mathbf{r}\right)$，则其总质量为 $\displaystyle M = \int_C \rho\dif s$；特别地，取 $f \equiv 1$ 时积分退化为曲线总弧长。
 
 ::: example {#exa-va-line-scalar-circle title="单位圆上的标量线积分"}
-设 $C$ 为 $xy$ 平面上的单位圆 $\mathbf{r}\left(t\right) = \left(\cos t, \sin t, 0\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$），计算 $\int_C \left(x^2 + y^2\right)\dif s$。沿曲线恒有 $x^2 + y^2 = 1$ 且 $\left\lVert \mathbf{r}'\left(t\right) \right\rVert = \sqrt{\sin^2 t + \cos^2 t} = 1$，故
+设 $C$ 为 $xy$ 平面上的单位圆 $\mathbf{r}\left(t\right) = \left(\cos t, \sin t, 0\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$），计算 $\displaystyle \int_C \left(x^2 + y^2\right)\dif s$。沿曲线恒有 $x^2 + y^2 = 1$ 且 $\left\lVert \mathbf{r}'\left(t\right) \right\rVert = \sqrt{\sin^2 t + \cos^2 t} = 1$，故
 
 $$
 \int_C \left(x^2 + y^2\right)\dif s = \int_0^{2\pi} 1 \cdot 1\dif t = 2\pi.
@@ -59,7 +59,7 @@ $$
 \int_{-C} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = -\int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}.
 $$ {numbered=false}
 
-在力学中，$W = \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$ 精确刻画变力 $\mathbf{F}$ 沿轨道 $C$ 所做的机械功；在流体力学与电磁学中，速度场环流 $\Gamma$ 与电场/磁场环路积分分别是理解旋度、Stokes 定理与 Faraday、Ampère 定律的起点。
+在力学中，$\displaystyle W = \int_C \mathbf{F} \cdot \mathrm{d}\mathbf{r}$ 精确刻画变力 $\mathbf{F}$ 沿轨道 $C$ 所做的机械功；在流体力学与电磁学中，速度场环流 $\Gamma$ 与电场/磁场环路积分分别是理解旋度、Stokes 定理与 Faraday、Ampère 定律的起点。
 
 ::: example {#exa-va-circulation-rot title="旋转速度场的圆周环流"}
 计算旋转速度场 $\mathbf{v}\left(x, y, z\right) = \left(-y, x, 0\right)^{\mathsf{T}}$ 沿 $xy$ 平面内半径为 $R$ 的逆时针圆周 $C$ 的环流。取参数化 $\mathbf{r}\left(t\right) = \left(R\cos t, R\sin t, 0\right)^{\mathsf{T}}$（$0 \leq t \leq 2\pi$），则 $\mathbf{r}'\left(t\right) = \left(-R\sin t, R\cos t, 0\right)^{\mathsf{T}}$，而沿圆周有 $\mathbf{v}\left(\mathbf{r}\left(t\right)\right) = \left(-R\sin t, R\cos t, 0\right)^{\mathsf{T}}$。于是
@@ -110,15 +110,15 @@ $$ {#eq-va-surface-elements}
 ::: definition {#def-va-surface-integrals title="第一类与第二类曲面积分"}
 设 $S$ 为由正则参数化 $\mathbf{r} \colon D \to \RR^3$ 描述的光滑曲面。
 
-**(1)** 第一类曲面积分（标量面积分）：设标量场 $f$ 在 $S$ 上连续，定义
+1. 第一类曲面积分（标量面积分）：设标量场 $f$ 在 $S$ 上连续，定义
 
 $$
 \iint_S f\dif S \coloneqq \iint_D f\left(\mathbf{r}\left(u, v\right)\right)\left\lVert \mathbf{r}_u \times \mathbf{r}_v \right\rVert\dif u\dif v.
 $$ {#eq-va-surf-scalar}
 
-    该积分与曲面法向选择无关，常用于计算曲面总面积 $A\left(S\right) = \iint_S \mathrm{d}S$、薄壳质量、平均温度与表面总电荷量。
+该积分与曲面法向选择无关，常用于计算曲面总面积 $\displaystyle A\left(S\right) = \iint_S \mathrm{d}S$、薄壳质量、平均温度与表面总电荷量。
 
-**(2)** 第二类曲面积分（通量积分）：设 $S$ 为可定向曲面（如球面、柱面，而非单侧的 Möbius 带），选定连续单位法向量场 $\mathbf{n}$（取与 $\mathbf{r}_u \times \mathbf{r}_v$ 同向），则连续矢量场 $\mathbf{F}$ 穿过 $S$ 的通量（Flux）定义为
+2. 第二类曲面积分（通量积分）：设 $S$ 为可定向曲面（如球面、柱面，而非单侧的 Möbius 带），选定连续单位法向量场 $\mathbf{n}$（取与 $\mathbf{r}_u \times \mathbf{r}_v$ 同向），则连续矢量场 $\mathbf{F}$ 穿过 $S$ 的通量（Flux）定义为
 
 $$
 \Phi \coloneqq \iint_S \mathbf{F} \cdot \mathbf{n}\dif S
@@ -180,17 +180,17 @@ $$ {numbered=false}
 
 ### 三维体积分与物理量表示
 
-设 $V \subseteq \RR^3$ 为三维有界可测区域，标量场 $f$ 在 $V$ 上的体积分记作 $\iiint_V f\left(x, y, z\right)\dif V$；在笛卡尔坐标系下体积微元为 $\mathrm{d}V = \mathrm{d}x\dif y\dif z$。对于具有柱对称或球对称的区域，通常借助@ref(ch-va-curvilinear-apps)的柱坐标或球坐标变换显著化简积分。@ref(tab-va-volume-apps)列举了连续介质力学与物理学中由体积分定义的核心宏观物理量。
+设 $V \subseteq \RR^3$ 为三维有界可测区域，标量场 $f$ 在 $V$ 上的体积分记作 $\displaystyle \iiint_V f\left(x, y, z\right)\dif V$；在笛卡尔坐标系下体积微元为 $\mathrm{d}V = \mathrm{d}x\dif y\dif z$。对于具有柱对称或球对称的区域，通常借助@ref(ch-va-curvilinear-apps)的柱坐标或球坐标变换显著化简积分。@ref(tab-va-volume-apps)列举了连续介质力学与物理学中由体积分定义的核心宏观物理量。
 
 ::: table {#tab-va-volume-apps caption="三维体积分在经典物理与工程中的典型应用"}
 | **宏观物理量** | **体积分表达式** |
 | --- | --- |
-| 几何体积 | $V = \iiint_V \mathrm{d}V$ |
-| 总质量 / 总电荷量 | $M = \iiint_V \rho\dif V$ / $Q = \iiint_V \rho_e\dif V$ |
-| 总动量（矢量积分） | $\mathbf{P} = \iiint_V \rho\mathbf{v}\dif V$ |
-| 总动能 | $K = \iiint_V \frac{1}{2}\rho\left\lVert \mathbf{v} \right\rVert^2\dif V$ |
-| 质心位置矢量 | $\mathbf{r}_{\mathrm{cm}} = \frac{1}{M}\iiint_V \mathbf{r}\rho\dif V$ |
-| 绕 $z$ 轴的转动惯量 | $I_z = \iiint_V \left(x^2 + y^2\right)\rho\dif V$ |
+| 几何体积 | $\displaystyle V = \iiint_V \mathrm{d}V$ |
+| 总质量 / 总电荷量 | $\displaystyle M = \iiint_V \rho\dif V$ / $\displaystyle Q = \iiint_V \rho_e\dif V$ |
+| 总动量（矢量积分） | $\displaystyle \mathbf{P} = \iiint_V \rho\mathbf{v}\dif V$ |
+| 总动能 | $\displaystyle K = \iiint_V \frac{1}{2}\rho\left\lVert \mathbf{v} \right\rVert^2\dif V$ |
+| 质心位置矢量 | $\displaystyle \mathbf{r}_{\mathrm{cm}} = \frac{1}{M}\iiint_V \mathbf{r}\rho\dif V$ |
+| 绕 $z$ 轴的转动惯量 | $\displaystyle I_z = \iiint_V \left(x^2 + y^2\right)\rho\dif V$ |
 :::
 
 ### 矢量积分的计算策略、量纲检验与概念辨析
@@ -207,8 +207,8 @@ $$ {numbered=false}
 | 速度场 $\mathbf{v}$ | $\mathrm{m\,s^{-1}}$ | 基准矢量场 |
 | 散度 $\nabla \cdot \mathbf{v}$ 与旋度 $\nabla \times \mathbf{v}$ | $\mathrm{s^{-1}}$ | 空间求导除以长度 $\mathrm{m}$ |
 | 矢量拉普拉斯 $\Delta\mathbf{v}$ | $\mathrm{m^{-1}\,s^{-1}}$ | 二阶空间求导除以 $\mathrm{m^2}$ |
-| 速度场环流 $\oint_C \mathbf{v} \cdot \mathrm{d}\mathbf{r}$ | $\mathrm{m^2\,s^{-1}}$ | 线积分乘以长度 $\mathrm{m}$ |
-| 速度场通量（体积流量）$\iint_S \mathbf{v} \cdot \mathrm{d}\mathbf{S}$ | $\mathrm{m^3\,s^{-1}}$ | 面积分乘以面积 $\mathrm{m^2}$ |
+| 速度场环流 $\displaystyle \oint_C \mathbf{v} \cdot \mathrm{d}\mathbf{r}$ | $\mathrm{m^2\,s^{-1}}$ | 线积分乘以长度 $\mathrm{m}$ |
+| 速度场通量（体积流量）$\displaystyle \iint_S \mathbf{v} \cdot \mathrm{d}\mathbf{S}$ | $\mathrm{m^3\,s^{-1}}$ | 面积分乘以面积 $\mathrm{m^2}$ |
 :::
 
 此外，许多初学矢量分析时的错误源于将局部性质与全局性质、标量直觉与算子规则相混淆。@ref(tab-va-pitfalls)集中辨析了最常出现的易错概念。

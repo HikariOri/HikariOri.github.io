@@ -84,11 +84,11 @@ $$ {#eq-crypto-aes-state}
 
 在初始轮密钥加之后，AES 依据密钥长度执行 $N_r$ 轮迭代（如@ref(tab-crypto-aes-rounds)所示：AES-128 为 $10$ 轮，AES-192 为 $12$ 轮，AES-256 为 $14$ 轮）。每个常规轮依次包含四步可逆变换，而最后一轮省略列混合步骤以保持加解密结构对称：
 
-**(1)** 字节替换（SubBytes）：对状态矩阵的每个字节独立施加统一的 $8$-bit 非线性 S-box，该 S-box 由 $\GF\left(2^8\right)$ 中的乘法求逆（零元映至自身）复合 $\FF_2^8$ 上的仿射变换构成，为 AES 提供核心非线性与抗差分、抗线性密码分析能力。
+1. 字节替换（SubBytes）：对状态矩阵的每个字节独立施加统一的 $8$-bit 非线性 S-box，该 S-box 由 $\GF\left(2^8\right)$ 中的乘法求逆（零元映至自身）复合 $\FF_2^8$ 上的仿射变换构成，为 AES 提供核心非线性与抗差分、抗线性密码分析能力。
 
-**(2)** 行移位（ShiftRows）：第 $r$ 行（$r \in \left\{0, 1, 2, 3\right\}$）循环左移 $r$ 个字节，打破列内字节的局部聚集。
+2. 行移位（ShiftRows）：第 $r$ 行（$r \in \left\{0, 1, 2, 3\right\}$）循环左移 $r$ 个字节，打破列内字节的局部聚集。
 
-**(3)** 列混合（MixColumns）：将每一列视作 $\GF\left(2^8\right)$ 上的四维向量 $\begin{bmatrix} s_0 & s_1 & s_2 & s_3 \end{bmatrix}^{\mathsf{T}}$，左乘固定的最大距离可分（MDS）循环矩阵实现列内充分扩散：
+3. 列混合（MixColumns）：将每一列视作 $\GF\left(2^8\right)$ 上的四维向量 $\begin{bmatrix} s_0 & s_1 & s_2 & s_3 \end{bmatrix}^{\mathsf{T}}$，左乘固定的最大距离可分（MDS）循环矩阵实现列内充分扩散：
 
 $$
 \begin{bmatrix}
@@ -108,7 +108,7 @@ $$ {#eq-crypto-aes-mixcol}
 
   其中矩阵元素以十六进制表示 $\GF\left(2^8\right)$ 中的多项式（如 $\mathtt{02} \leftrightarrow x$，$\mathtt{03} \leftrightarrow x + 1$），乘法与加法均在 $\GF\left(2^8\right)$ 内完成。
 
-**(4)** 轮密钥加（AddRoundKey）：将当前状态矩阵与本轮 $128$ 位轮密钥逐比特异或，将秘密密钥注入每一轮变换。
+4. 轮密钥加（AddRoundKey）：将当前状态矩阵与本轮 $128$ 位轮密钥逐比特异或，将秘密密钥注入每一轮变换。
 
 ::: table {#tab-crypto-aes-rounds caption="AES 不同密钥规格的迭代轮数"}
 | **算法版本** | **密钥长度** | **加密轮数 $N_r$** |

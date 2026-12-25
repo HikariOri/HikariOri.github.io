@@ -14,19 +14,19 @@ title: "算术函数与二次互反律"
 ### 核心积性算术函数
 
 ::: definition {#def-nt-basic-arith-funcs title="约数函数、欧拉函数与莫比乌斯函数"}
-设 $n \in \NN^+$，其标准素因数分解为 $n = \prod_{i=1}^{k} p_i^{a_i}$。定义下列基本算术函数：
+设 $n \in \NN^+$，其标准素因数分解为 $\displaystyle n = \prod_{i=1}^{k} p_i^{a_i}$。定义下列基本算术函数：
 
-**(1)** 约数个数函数 $\tau\left(n\right) \coloneqq \sum_{d \mid n} 1$（亦记作 $d\left(n\right)$），满足 $\tau\left(n\right) = \prod_{i=1}^{k} \left(a_i + 1\right)$；
+1. 约数个数函数 $\displaystyle \tau\left(n\right) \coloneqq \sum_{d \mid n} 1$（亦记作 $d\left(n\right)$），满足 $\displaystyle \tau\left(n\right) = \prod_{i=1}^{k} \left(a_i + 1\right)$；
 
-**(2)** $s$ 次约数和函数 $\sigma_s\left(n\right) \coloneqq \sum_{d \mid n} d^s$，特别地 $\sigma\left(n\right) \coloneqq \sigma_1\left(n\right) = \sum_{d \mid n} d = \prod_{i=1}^{k} \frac{p_i^{a_i + 1} - 1}{p_i - 1}$；
+2. $s$ 次约数和函数 $\displaystyle \sigma_s\left(n\right) \coloneqq \sum_{d \mid n} d^s$，特别地 $\displaystyle \sigma\left(n\right) \coloneqq \sigma_1\left(n\right) = \sum_{d \mid n} d = \prod_{i=1}^{k} \frac{p_i^{a_i + 1} - 1}{p_i - 1}$；
 
-**(3)** 欧拉函数 $\varphi\left(n\right) \coloneqq \left\lvert \left\{k \in \left\{1, \dots, n\right\} \mid \gcd\left(k, n\right) = 1\right\} \right\rvert$，在素数幂处有 $\varphi\left(p^a\right) = p^a - p^{a-1}$，一般乘积公式为
+3. 欧拉函数 $\varphi\left(n\right) \coloneqq \left\lvert \left\{k \in \left\{1, \dots, n\right\} \mid \gcd\left(k, n\right) = 1\right\} \right\rvert$，在素数幂处有 $\varphi\left(p^a\right) = p^a - p^{a-1}$，一般乘积公式为
 
 $$
 \varphi\left(n\right) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right);
 $$ {#eq-nt-euler-totient-prod}
 
-**(4)** 莫比乌斯函数（Möbius Function）$\mu\left(n\right)$ 定义为
+4. 莫比乌斯函数（Möbius Function）$\mu\left(n\right)$ 定义为
 
 $$
 \mu\left(n\right) \coloneqq \begin{cases}
@@ -45,12 +45,12 @@ $$ {#eq-nt-mobius-def}
 | **函数名称** | **符号** | **数学定义与说明** |
 | --- | --- | --- |
 | 互异素因子个数 | $\omega\left(n\right)$ | 整除 $n$ 的不同素数个数 |
-| 计重素因子个数 | $\Omega\left(n\right)$ | 计入重数的素因子总数（若 $n = \prod p_i^{a_i}$，则 $\Omega\left(n\right) = \sum a_i$） |
+| 计重素因子个数 | $\Omega\left(n\right)$ | 计入重数的素因子总数（若 $\displaystyle n = \prod p_i^{a_i}$，则 $\displaystyle \Omega\left(n\right) = \sum a_i$） |
 | 刘维尔函数 | $\lambda\left(n\right)$ | $\lambda\left(n\right) = \left(-1\right)^{\Omega\left(n\right)}$（完全积性函数） |
 | 冯·曼戈尔特函数 | $\Lambda\left(n\right)$ | 若 $n = p^k$（$k \geq 1$）取 $\ln p$，否则取 $0$ |
-| 若尔当函数 | $J_k\left(n\right)$ | $J_k\left(n\right) = n^k \prod_{p \mid n} \left(1 - p^{-k}\right)$（$k = 1$ 时退化为 $\varphi\left(n\right)$） |
+| 若尔当函数 | $J_k\left(n\right)$ | $\displaystyle J_k\left(n\right) = n^k \prod_{p \mid n} \left(1 - p^{-k}\right)$（$k = 1$ 时退化为 $\varphi\left(n\right)$） |
 | 卡迈克尔函数 | $\lambda_C\left(n\right)$ | 模乘法群 $\left(\ZZ / n\ZZ\right)^\times$ 的最小公共指数 |
-| 整数根基 | $\operatorname{rad}\left(n\right)$ | $\operatorname{rad}\left(n\right) = \prod_{p \mid n} p$（$n$ 的所有互异素因子之积） |
+| 整数根基 | $\operatorname{rad}\left(n\right)$ | $\displaystyle \operatorname{rad}\left(n\right) = \prod_{p \mid n} p$（$n$ 的所有互异素因子之积） |
 :::
 
 在涉及二项式系数的模算术与素因子指数时，与勒让德公式（@ref(thm-nt-legendre-formula)）并列的重要工具还包括卢卡斯定理（Lucas' Theorem，将 $\binom{m}{n} \bmod p$ 分解为 $p$ 进制各位组合数之积）与库默尔定理（Kummer's Theorem，断言 $v_p\binom{m+n}{m}$ 恰等于 $m$ 与 $n$ 在 $p$ 进制下相加时产生的进位次数）。
@@ -89,13 +89,13 @@ $$ {#eq-nt-conv-identities}
 :::
 
 ::: proof
-前两式由定义立得。为证 $\mu * \mathbf{1} = \varepsilon$，当 $n = 1$ 时 $\sum_{d \mid 1} \mu\left(d\right) = 1$；当 $n > 1$ 且 $n$ 有 $k \geq 1$ 个互异素因子时，仅无平方因子的约数有非零贡献，故
+前两式由定义立得。为证 $\mu * \mathbf{1} = \varepsilon$，当 $n = 1$ 时 $\displaystyle \sum_{d \mid 1} \mu\left(d\right) = 1$；当 $n > 1$ 且 $n$ 有 $k \geq 1$ 个互异素因子时，仅无平方因子的约数有非零贡献，故
 
 $$
 \sum_{d \mid n} \mu\left(d\right) = \sum_{j=0}^{k} \binom{k}{j} \left(-1\right)^j = \left(1 - 1\right)^k = 0.
 $$ {numbered=false}
 
-  至于 $\sum_{d \mid n} \varphi\left(d\right) = n$，将集合 $\left\{1, 2, \dots, n\right\}$ 按 $g = \gcd\left(k, n\right)$ 划分：满足 $\gcd\left(k, n\right) = g$ 的 $k$ 可唯一写作 $k = g t$（$1 \leq t \leq n / g$ 且 $\gcd\left(t, n / g\right) = 1$），故该类恰有 $\varphi\left(n / g\right)$ 个元素；对所有约数求和即得 $\sum_{g \mid n} \varphi\left(n / g\right) = \sum_{d \mid n} \varphi\left(d\right) = n$。最后将 $\varphi * \mathbf{1} = \operatorname{id}$ 两端同卷 $\mu$，结合 $\mu * \mathbf{1} = \varepsilon$ 即得 $\varphi = \mu * \operatorname{id}$。
+  至于 $\displaystyle \sum_{d \mid n} \varphi\left(d\right) = n$，将集合 $\left\{1, 2, \dots, n\right\}$ 按 $g = \gcd\left(k, n\right)$ 划分：满足 $\gcd\left(k, n\right) = g$ 的 $k$ 可唯一写作 $k = g t$（$1 \leq t \leq n / g$ 且 $\gcd\left(t, n / g\right) = 1$），故该类恰有 $\varphi\left(n / g\right)$ 个元素；对所有约数求和即得 $\displaystyle \sum_{g \mid n} \varphi\left(n / g\right) = \sum_{d \mid n} \varphi\left(d\right) = n$。最后将 $\varphi * \mathbf{1} = \operatorname{id}$ 两端同卷 $\mu$，结合 $\mu * \mathbf{1} = \varepsilon$ 即得 $\varphi = \mu * \operatorname{id}$。
 :::
 
 恒等式 $\mu * \mathbf{1} = \varepsilon$ 表明莫比乌斯函数恰是常值函数 $\mathbf{1}$ 在狄利克雷卷积下的逆元，由此直接导出数论中最常用的反演工具。
@@ -114,7 +114,7 @@ $$ {#eq-nt-mobius-inversion}
 以狄利克雷卷积改写，左式即 $F = f * \mathbf{1}$。两端同卷 $\mu$ 得 $F * \mu = f * \left(\mathbf{1} * \mu\right) = f * \varepsilon = f$；反之若 $f = \mu * F$，两端同卷 $\mathbf{1}$ 即还原 $f * \mathbf{1} = F$。
 :::
 
-莫比乌斯反演本质上是约数偏序集上的容斥原理。例如将其应用于互素指示函数 $\mathbf{1}_{\gcd\left(a, b\right) = 1} = \varepsilon\left(\gcd\left(a, b\right)\right) = \sum_{d \mid \gcd\left(a, b\right)} \mu\left(d\right)$，交换求和次序立得区间 $\left\{1, \dots, N\right\}^2$ 中有序互素整数对的精确计数公式
+莫比乌斯反演本质上是约数偏序集上的容斥原理。例如将其应用于互素指示函数 $\displaystyle \mathbf{1}_{\gcd\left(a, b\right) = 1} = \varepsilon\left(\gcd\left(a, b\right)\right) = \sum_{d \mid \gcd\left(a, b\right)} \mu\left(d\right)$，交换求和次序立得区间 $\left\{1, \dots, N\right\}^2$ 中有序互素整数对的精确计数公式
 
 $$
 \left\lvert \left\{\left(a, b\right) \in \left\{1, \dots, N\right\}^2 \mid \gcd\left(a, b\right) = 1\right\} \right\rvert = \sum_{d=1}^{N} \mu\left(d\right) \left\lfloor \frac{N}{d} \right\rfloor^2.
@@ -190,7 +190,7 @@ $$ {numbered=false}
 为避免在计算过程中对大整数进行素因数分解，可将勒让德符号推广至任意正奇数模数。
 
 ::: definition {#def-nt-jacobi title="雅可比符号"}
-设正奇数 $n = \prod_{i=1}^{k} p_i^{e_i}$ 为其素因数分解，对任意整数 $a \in \ZZ$ 定义雅可比符号（Jacobi Symbol）为
+设正奇数 $\displaystyle n = \prod_{i=1}^{k} p_i^{e_i}$ 为其素因数分解，对任意整数 $a \in \ZZ$ 定义雅可比符号（Jacobi Symbol）为
 
 $$
 \left(\frac{a}{n}\right) \coloneqq \prod_{i=1}^{k} \left(\frac{a}{p_i}\right)^{e_i}.

@@ -16,14 +16,14 @@ title: "量化统计、回测与去中心化金融数学"
 
 策略回测（Backtesting）通过历史数据仿真净值轨迹 $V_t = V_{t-1}\left(1 + \mathbf{w}_{t-1}^{\mathsf{T}}\mathbf{r}_t\right) - \mathrm{Cost}_t$。严谨的实证研究必须彻底防范前视偏差（Look-ahead Bias，错用未来信息决定当期仓位，参见 @ref(math-statistics::sec-ts-evaluation)）、幸存者偏差（忽略退市资产）、多重假设检验（@ref(math-statistics::sec-stat-multiple-testing)）引发的数据窥探（Data Snooping）与样本内过拟合[@hastie-esl]，通常借助滚动向前分析（Walk-Forward Analysis）、换手率与滑点成本建模（@ref(sec-fin-orderbook-impact)）以及基于夏普比率（@ref(tab-fin-risk-ratios)）修正的去偏夏普比率（Deflated Sharpe Ratio）检验样本外稳健性。
 
-在算法执行层面（衔接 @ref(sec-fin-orderbook-impact) 的市场冲击模型），考虑在 $n$ 个时段内卖出总数量 $Q$ 的离散化阿尔姆格伦–克里斯无库存风险模型：设第 $i$ 时段市场二次冲击成本为 $a_i q_i^2$（$a_i > 0$），最小化总成本 $\sum_{i=1}^{n} a_i q_i^2$ 受限于 $\sum_{i=1}^{n} q_i = Q$。该等式约束二次规划（@ref(math-optimization::def-opt-qp)）由拉格朗日乘数法（@ref(math-analysis::thm-calc-lagrange)）立得最优拆单量与最小成本：
+在算法执行层面（衔接 @ref(sec-fin-orderbook-impact) 的市场冲击模型），考虑在 $n$ 个时段内卖出总数量 $Q$ 的离散化阿尔姆格伦–克里斯无库存风险模型：设第 $i$ 时段市场二次冲击成本为 $a_i q_i^2$（$a_i > 0$），最小化总成本 $\displaystyle \sum_{i=1}^{n} a_i q_i^2$ 受限于 $\displaystyle \sum_{i=1}^{n} q_i = Q$。该等式约束二次规划（@ref(math-optimization::def-opt-qp)）由拉格朗日乘数法（@ref(math-analysis::thm-calc-lagrange)）立得最优拆单量与最小成本：
 
 $$
 q_i^* = \frac{Q / a_i}{\sum_{j=1}^{n} (1 / a_j)}, \qquad
   C_{\min} = \frac{Q^2}{\sum_{i=1}^{n} (1 / a_i)}.
 $$ {#eq-fin-opt-exec}
 
-由 @ref(eq-fin-opt-exec) 可知，冲击系数越低（流动性越好）的时段分配越高的成交量；若进一步引入剩余持仓的方差惩罚项 $\lambda \sum_{i=1}^{n} x_i^2$，则执行轨迹从均匀 TWAP 向前置加速（Front-loading）倾斜。
+由 @ref(eq-fin-opt-exec) 可知，冲击系数越低（流动性越好）的时段分配越高的成交量；若进一步引入剩余持仓的方差惩罚项 $\displaystyle \lambda \sum_{i=1}^{n} x_i^2$，则执行轨迹从均匀 TWAP 向前置加速（Front-loading）倾斜。
 
 ## 恒定乘积自动做市商（AMM）与无常损失 {#sec-fin-amm-il}
 

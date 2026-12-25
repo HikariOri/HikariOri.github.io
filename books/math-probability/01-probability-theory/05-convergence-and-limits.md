@@ -16,25 +16,25 @@ title: "极限定理与概率不等式"
 ::: definition {#def-prob-convergence title="随机变量序列的四种收敛"}
 设 $\left\{X_n\right\}_{n=1}^\infty$ 与 $X$ 为实值随机变量（前三种模式要求定义在同一概率空间 $\left(\Omega, \mathcal{F}, \PP\right)$ 上）：
 
-**(1)** 几乎必然收敛（Almost Sure Convergence），记作 $X_n \xrightarrow{\mathrm{a.s.}} X$，若
+1. 几乎必然收敛（Almost Sure Convergence），记作 $X_n \xrightarrow{\mathrm{a.s.}} X$，若
 
 $$
 \mathbb{P}\left(\left\{\omega \in \Omega \mid \lim_{n \to \infty} X_n\left(\omega\right) = X\left(\omega\right)\right\}\right) = 1;
 $$ {#eq-prob-conv-as}
 
-**(2)** $L^p$ 收敛（$p \geq 1$；特别地 $p = 2$ 时称为均方收敛），记作 $X_n \xrightarrow{L^p} X$，若
+2. $L^p$ 收敛（$p \geq 1$；特别地 $p = 2$ 时称为均方收敛），记作 $X_n \xrightarrow{L^p} X$，若
 
 $$
 \lim_{n \to \infty} \mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right] = 0;
 $$ {#eq-prob-conv-lp}
 
-**(3)** 依概率收敛（Convergence in Probability），记作 $X_n \xrightarrow{P} X$，若对任意 $\varepsilon > 0$，均有
+3. 依概率收敛（Convergence in Probability），记作 $X_n \xrightarrow{P} X$，若对任意 $\varepsilon > 0$，均有
 
 $$
 \lim_{n \to \infty} \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) = 0;
 $$ {#eq-prob-conv-prob}
 
-**(4)** 依分布收敛（Convergence in Distribution 或弱收敛），记作 $X_n \xrightarrow{d} X$，若在 $F_X$ 的每一个连续点 $x \in \RR$ 处均有
+4. 依分布收敛（Convergence in Distribution 或弱收敛），记作 $X_n \xrightarrow{d} X$，若在 $F_X$ 的每一个连续点 $x \in \RR$ 处均有
 
 $$
 \lim_{n \to \infty} F_{X_n}\left(x\right) = F_X\left(x\right).
@@ -55,7 +55,7 @@ $$ {#eq-prob-conv-hierarchy}
 :::
 
 ::: proof
-首先设 $X_n \xrightarrow{\mathrm{a.s.}} X$。任取 $\varepsilon > 0$，令 $B_m = \bigcup_{n=m}^\infty \left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$。显然 $B_1 \supseteq B_2 \supseteq \cdots$，且 $\bigcap_{m=1}^\infty B_m = \limsup_{n \to \infty}\left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$ 中的每个样本点均不满足 $X_n\left(\omega\right) \to X\left(\omega\right)$，故 $\mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) = 0$。由概率测度的上连续性（@ref(thm-prob-continuity)），
+首先设 $X_n \xrightarrow{\mathrm{a.s.}} X$。任取 $\varepsilon > 0$，令 $\displaystyle B_m = \bigcup_{n=m}^\infty \left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$。显然 $B_1 \supseteq B_2 \supseteq \cdots$，且 $\displaystyle \bigcap_{m=1}^\infty B_m = \limsup_{n \to \infty}\left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$ 中的每个样本点均不满足 $X_n\left(\omega\right) \to X\left(\omega\right)$，故 $\displaystyle \mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) = 0$。由概率测度的上连续性（@ref(thm-prob-continuity)），
 
 $$
 0 \leq \limsup_{n \to \infty} \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) \leq \lim_{m \to \infty} \mathbb{P}\left(B_m\right) = \mathbb{P}\left(\bigcap_{m=1}^\infty B_m\right) = 0,
@@ -67,7 +67,7 @@ $$
 \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right) = \mathbb{P}\left(\left\lvert X_n - X \right\rvert^p \geq \varepsilon^p\right) \leq \frac{\mathbb{E}\left[\left\lvert X_n - X \right\rvert^p\right]}{\varepsilon^p} \to 0.
 $$ {numbered=false}
 
-  最后，设 $X_n \xrightarrow{P} X$，$x$ 为 $F_X$ 的连续点。对任意 $\varepsilon > 0$，利用事件包含 $\left\{X_n \leq x\right\} \subseteq \left\{X \leq x + \varepsilon\right\} \cup \left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$ 得 $F_{X_n}\left(x\right) \leq F_X\left(x + \varepsilon\right) + \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right)$；对称地，$F_X\left(x - \varepsilon\right) \leq F_{X_n}\left(x\right) + \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right)$。令 $n \to \infty$ 得 $F_X\left(x - \varepsilon\right) \leq \liminf F_{X_n}\left(x\right) \leq \limsup F_{X_n}\left(x\right) \leq F_X\left(x + \varepsilon\right)$，再令 $\varepsilon \to 0^+$ 并利用 $F_X$ 在 $x$ 处连续即证 $F_{X_n}\left(x\right) \to F_X\left(x\right)$。
+  最后，设 $X_n \xrightarrow{P} X$，$x$ 为 $F_X$ 的连续点。对任意 $\varepsilon > 0$，利用事件包含 $\left\{X_n \leq x\right\} \subseteq \left\{X \leq x + \varepsilon\right\} \cup \left\{\left\lvert X_n - X \right\rvert \geq \varepsilon\right\}$ 得 $F_{X_n}\left(x\right) \leq F_X\left(x + \varepsilon\right) + \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right)$；对称地，$F_X\left(x - \varepsilon\right) \leq F_{X_n}\left(x\right) + \mathbb{P}\left(\left\lvert X_n - X \right\rvert \geq \varepsilon\right)$。令 $n \to \infty$ 得 $\displaystyle F_X\left(x - \varepsilon\right) \leq \liminf F_{X_n}\left(x\right) \leq \limsup F_{X_n}\left(x\right) \leq F_X\left(x + \varepsilon\right)$，再令 $\varepsilon \to 0^+$ 并利用 $F_X$ 在 $x$ 处连续即证 $F_{X_n}\left(x\right) \to F_X\left(x\right)$。
 :::
 
 需要警惕的是，几乎必然收敛与 $L^p$ 收敛互不蕴含，且除极限为确定常数 $c$ 时 $X_n \xrightarrow{d} c \iff X_n \xrightarrow{P} c$ 外，上述逆蕴含一般均不成立。各类关系的补充条件与经典反例归结于@ref(tab-prob-convergence)。
@@ -98,12 +98,12 @@ $$ {#eq-prob-slutsky}
 :::
 
 ::: theorem {#thm-prob-levy-cont title="勒维连续性定理（Lévy's Continuity Theorem）"}
-随机变量序列 $X_n \xrightarrow{d} X$ 当且仅当对所有 $t \in \RR$ 均有特征函数逐点收敛：$\lim_{n \to \infty} \varphi_{X_n}\left(t\right) = \varphi_X\left(t\right)$。更一般地，若极限 $\varphi\left(t\right) = \lim_{n \to \infty} \varphi_{X_n}\left(t\right)$ 对一切 $t \in \RR$ 存在且在 $t = 0$ 处连续，则 $\varphi\left(t\right)$ 必为某个随机变量 $X$ 的特征函数，且 $X_n \xrightarrow{d} X$。
+随机变量序列 $X_n \xrightarrow{d} X$ 当且仅当对所有 $t \in \RR$ 均有特征函数逐点收敛：$\displaystyle \lim_{n \to \infty} \varphi_{X_n}\left(t\right) = \varphi_X\left(t\right)$。更一般地，若极限 $\displaystyle \varphi\left(t\right) = \lim_{n \to \infty} \varphi_{X_n}\left(t\right)$ 对一切 $t \in \RR$ 存在且在 $t = 0$ 处连续，则 $\varphi\left(t\right)$ 必为某个随机变量 $X$ 的特征函数，且 $X_n \xrightarrow{d} X$。
 :::
 
 ## 大数定律与中心极限定理 {#sec-prob-limit-theorems}
 
-设 $X_1, X_2, \dots \iid F$，其样本均值记为 $\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$。
+设 $X_1, X_2, \dots \iid F$，其样本均值记为 $\displaystyle \overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$。
 
 ### 弱大数定律与强大数定律
 
@@ -118,7 +118,7 @@ $$ {#eq-prob-wlln}
 :::
 
 ::: proof
-我们先在有限方差条件 $\sigma^2 = \operatorname{Var}\left(X_1\right) < +\infty$ 下给出切比雪夫证明。由期望线性性与独立随机变量的方差可加性，有 $\mathbb{E}\left[\overline{X}_n\right] = \mu$ 与 $\operatorname{Var}\left(\overline{X}_n\right) = \frac{1}{n^2}\sum_{i=1}^n \sigma^2 = \frac{\sigma^2}{n}$。对任意 $\varepsilon > 0$，应用切比雪夫不等式（@ref(thm-prob-markov-chebyshev)）得
+我们先在有限方差条件 $\sigma^2 = \operatorname{Var}\left(X_1\right) < +\infty$ 下给出切比雪夫证明。由期望线性性与独立随机变量的方差可加性，有 $\mathbb{E}\left[\overline{X}_n\right] = \mu$ 与 $\displaystyle \operatorname{Var}\left(\overline{X}_n\right) = \frac{1}{n^2}\sum_{i=1}^n \sigma^2 = \frac{\sigma^2}{n}$。对任意 $\varepsilon > 0$，应用切比雪夫不等式（@ref(thm-prob-markov-chebyshev)）得
 
 $$
 \mathbb{P}\left(\left\lvert \overline{X}_n - \mu \right\rvert \geq \varepsilon\right) \leq \frac{\operatorname{Var}\left(\overline{X}_n\right)}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2} \xrightarrow{n \to \infty} 0,
@@ -142,7 +142,7 @@ $$ {numbered=false}
 :::
 
 ::: proof
-一般一阶矩条件下的完整证明可借助截断法与柯尔莫哥洛夫三级数定理完成（详见[@durrett-probability]）。此处给出有限四阶矩 $\mathbb{E}\left[X_1^4\right] < +\infty$ 条件下的简洁证明。不失一般性设 $\mu = 0$，令 $S_n = \sum_{i=1}^n X_i$。展开 $S_n^4 = \sum_{i,j,k,l} X_i X_j X_k X_l$ 并取期望：由独立性与零均值，凡含某个指标仅出现一次的项期望均为零，仅余形如 $\mathbb{E}\left[X_i^4\right]$ 的 $n$ 项与形如 $\mathbb{E}\left[X_i^2\right]\mathbb{E}\left[X_j^2\right]$（$i \neq j$）的 $3 n\left(n - 1\right)$ 项，故
+一般一阶矩条件下的完整证明可借助截断法与柯尔莫哥洛夫三级数定理完成（详见[@durrett-probability]）。此处给出有限四阶矩 $\mathbb{E}\left[X_1^4\right] < +\infty$ 条件下的简洁证明。不失一般性设 $\mu = 0$，令 $\displaystyle S_n = \sum_{i=1}^n X_i$。展开 $\displaystyle S_n^4 = \sum_{i,j,k,l} X_i X_j X_k X_l$ 并取期望：由独立性与零均值，凡含某个指标仅出现一次的项期望均为零，仅余形如 $\mathbb{E}\left[X_i^4\right]$ 的 $n$ 项与形如 $\mathbb{E}\left[X_i^2\right]\mathbb{E}\left[X_j^2\right]$（$i \neq j$）的 $3 n\left(n - 1\right)$ 项，故
 
 $$
 \mathbb{E}\left[S_n^4\right] = n\,\mathbb{E}\left[X_1^4\right] + 3 n\left(n - 1\right)\left(\mathbb{E}\left[X_1^2\right]\right)^2 \leq C n^2,
@@ -170,7 +170,7 @@ $$ {#eq-prob-clt}
 :::
 
 ::: proof
-令标准化随机变量 $Y_i = \left(X_i - \mu\right)/\sigma$，则 $Y_1, Y_2, \dots$ 独立同分布，满足 $\mathbb{E}\left[Y_1\right] = 0$ 与 $\mathbb{E}\left[Y_1^2\right] = 1$，且待求统计量为 $S_n = \frac{1}{\sqrt{n}}\sum_{i=1}^n Y_i$。由特征函数的独立乘积与尺度性质（@ref(prop-prob-cf-properties)），对任意固定 $t \in \RR$ 有
+令标准化随机变量 $Y_i = \left(X_i - \mu\right)/\sigma$，则 $Y_1, Y_2, \dots$ 独立同分布，满足 $\mathbb{E}\left[Y_1\right] = 0$ 与 $\mathbb{E}\left[Y_1^2\right] = 1$，且待求统计量为 $\displaystyle S_n = \frac{1}{\sqrt{n}}\sum_{i=1}^n Y_i$。由特征函数的独立乘积与尺度性质（@ref(prop-prob-cf-properties)），对任意固定 $t \in \RR$ 有
 
 $$
 \varphi_{S_n}\left(t\right) = \mathbb{E}\left[\exp\left(\mathrm{i} t \frac{Y_1 + \cdots + Y_n}{\sqrt{n}}\right)\right] = \prod_{k=1}^n \varphi_{Y_k}\left(\frac{t}{\sqrt{n}}\right) = \left[\varphi_{Y_1}\left(\frac{t}{\sqrt{n}}\right)\right]^n.
@@ -233,13 +233,13 @@ $$ {numbered=false}
 ### 马尔可夫不等式与切比雪夫不等式
 
 ::: theorem {#thm-prob-markov-chebyshev title="马尔可夫不等式与切比雪夫不等式"}
-**(1)** 马尔可夫不等式（Markov's Inequality）：设非负随机变量 $X \geq 0$ 具有有限期望，则对任意 $a > 0$，有
+1. 马尔可夫不等式（Markov's Inequality）：设非负随机变量 $X \geq 0$ 具有有限期望，则对任意 $a > 0$，有
 
 $$
 \mathbb{P}\left(X \geq a\right) \leq \frac{\mathbb{E}\left[X\right]}{a}.
 $$ {#eq-prob-markov}
 
-**(2)** 切比雪夫不等式（Chebyshev's Inequality）：设随机变量 $X$ 具有有限均值 $\mu$ 与有限方差 $\sigma^2 = \operatorname{Var}\left(X\right)$，则对任意 $\varepsilon > 0$，有
+2. 切比雪夫不等式（Chebyshev's Inequality）：设随机变量 $X$ 具有有限均值 $\mu$ 与有限方差 $\sigma^2 = \operatorname{Var}\left(X\right)$，则对任意 $\varepsilon > 0$，有
 
 $$
 \mathbb{P}\left(\left\lvert X - \mu \right\rvert \geq \varepsilon\right) \leq \frac{\operatorname{Var}\left(X\right)}{\varepsilon^2}.
@@ -315,7 +315,7 @@ $$ {numbered=false}
 将切尔诺夫界与有界随机变量的次高斯 MGF 上界相结合，即导出统计学习理论与随机算法分析中最著名的霍夫丁不等式。
 
 ::: theorem {#thm-prob-hoeffding title="霍夫丁不等式（Hoeffding's Inequality）"}
-设 $X_1, \dots, X_n$ 为相互独立的随机变量，且几乎必然有界于 $a_i \leq X_i \leq b_i$（$i = 1, \dots, n$）。令 $S_n = \sum_{i=1}^n X_i$，则对任意 $t > 0$，有
+设 $X_1, \dots, X_n$ 为相互独立的随机变量，且几乎必然有界于 $a_i \leq X_i \leq b_i$（$i = 1, \dots, n$）。令 $\displaystyle S_n = \sum_{i=1}^n X_i$，则对任意 $t > 0$，有
 
 $$
 \mathbb{P}\left(\left\lvert S_n - \mathbb{E}\left[S_n\right] \right\rvert \geq t\right) \leq 2\exp\left(-\frac{2 t^2}{\sum_{i=1}^n \left(b_i - a_i\right)^2}\right).
@@ -337,7 +337,7 @@ $$
 \mathbb{P}\left(S_n - \mathbb{E}\left[S_n\right] \geq t\right) \leq \mathrm{e}^{-s t} \prod_{i=1}^n \mathbb{E}\left[\mathrm{e}^{s Y_i}\right] \leq \exp\left(-s t + \frac{s^2}{8}\sum_{i=1}^n \left(b_i - a_i\right)^2\right).
 $$ {numbered=false}
 
-  选取使右端指数最小的 $s^* = \frac{4 t}{\sum_{i=1}^n \left(b_i - a_i\right)^2} > 0$，代入即得单侧上界 $\exp\left(-\frac{2 t^2}{\sum_{i=1}^n \left(b_i - a_i\right)^2}\right)$。对 $-Y_i$ 重复相同论证得到另一侧上界，利用并集界相加即证@ref(eq-prob-hoeffding)。
+  选取使右端指数最小的 $\displaystyle s^* = \frac{4 t}{\sum_{i=1}^n \left(b_i - a_i\right)^2} > 0$，代入即得单侧上界 $\displaystyle \exp\left(-\frac{2 t^2}{\sum_{i=1}^n \left(b_i - a_i\right)^2}\right)$。对 $-Y_i$ 重复相同论证得到另一侧上界，利用并集界相加即证@ref(eq-prob-hoeffding)。
 :::
 
 ::: remark
@@ -351,5 +351,5 @@ $$ {numbered=false}
 | 切比雪夫 | $\operatorname{Var}\left(X\right) = \sigma^2 < +\infty$ | $\mathbb{P}\left(\left\lvert X - \mu \right\rvert \geq \varepsilon\right) \leq \sigma^2 / \varepsilon^2$ | $O\left(\varepsilon^{-2}\right)$，证明 WLLN |
 | 琴生 | $\varphi$ 为凸函数 | $\varphi\left(\mathbb{E}\left[X\right]\right) \leq \mathbb{E}\left[\varphi\left(X\right)\right]$ | 证明吉布斯不等式与 ELBO |
 | 切尔诺夫 | $M_X\left(t\right)$ 在 $t > 0$ 有限 | $\mathbb{P}\left(X \geq a\right) \leq \inf_{t > 0} \mathrm{e}^{-t a} M_X\left(t\right)$ | 指数级尾部上界 |
-| 霍夫丁 | 独立且 $X_i \in \left[a_i, b_i\right]$ | $\mathbb{P}\left(\left\lvert S_n - \mathbb{E}\left[S_n\right] \right\rvert \geq t\right) \leq 2 \mathrm{e}^{-\frac{2 t^2}{\sum \left(b_i - a_i\right)^2}}$ | 次高斯指数集中、PAC 泛化界 |
+| 霍夫丁 | 独立且 $X_i \in \left[a_i, b_i\right]$ | $\displaystyle \mathbb{P}\left(\left\lvert S_n - \mathbb{E}\left[S_n\right] \right\rvert \geq t\right) \leq 2 \mathrm{e}^{-\frac{2 t^2}{\sum \left(b_i - a_i\right)^2}}$ | 次高斯指数集中、PAC 泛化界 |
 :::

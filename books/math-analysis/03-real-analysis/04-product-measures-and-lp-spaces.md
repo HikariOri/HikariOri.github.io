@@ -49,7 +49,7 @@ $$ {#eq-mt-cavalieri}
 ::: theorem {#thm-mt-fubini-tonelli title="Tonelli 定理与 Fubini 定理"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 与 $\left(Y, \mathcal{G}, \nu\right)$ 为 $\sigma$-有限测度空间，$f \colon X \times Y \to \overline{\RR}$（或 $\CC$）为 $\mathcal{F} \otimes \mathcal{G}$-可测函数。
 
-**(1)** （Tonelli 定理）若 $f \geq 0$，则 $x \mapsto \int_Y f\left(x, y\right) \dif\nu\left(y\right)$ 为 $\mathcal{F}$-可测，$y \mapsto \int_X f\left(x, y\right) \dif\mu\left(x\right)$ 为 $\mathcal{G}$-可测，且（两侧均允许取 $+\infty$）：
+1. （Tonelli 定理）若 $f \geq 0$，则 $\displaystyle x \mapsto \int_Y f\left(x, y\right) \dif\nu\left(y\right)$ 为 $\mathcal{F}$-可测，$\displaystyle y \mapsto \int_X f\left(x, y\right) \dif\mu\left(x\right)$ 为 $\mathcal{G}$-可测，且（两侧均允许取 $+\infty$）：
 
 $$
 \int_{X \times Y} f \dif\left(\mu \otimes \nu\right)
@@ -57,10 +57,10 @@ $$
       = \int_Y \left(\int_X f\left(x, y\right) \dif\mu\left(x\right)\right) \dif\nu\left(y\right).
 $$ {#eq-mt-tonelli}
 
-**(2)** （Fubini 定理）若 $f \in L^1\left(\mu \otimes \nu\right)$（即 $\int_{X \times Y} \left\lvert f \right\rvert \dif\left(\mu \otimes \nu\right) < \infty$），则对 $\mu$-a.e. 的 $x$ 有 $f_x \in L^1\left(\nu\right)$、对 $\nu$-a.e. 的 $y$ 有 $f^y \in L^1\left(\mu\right)$，相应的内层积分函数分别属于 $L^1\left(\mu\right)$ 与 $L^1\left(\nu\right)$，且@ref(eq-mt-tonelli)在有限值意义下成立。
+2. （Fubini 定理）若 $f \in L^1\left(\mu \otimes \nu\right)$（即 $\displaystyle \int_{X \times Y} \left\lvert f \right\rvert \dif\left(\mu \otimes \nu\right) < \infty$），则对 $\mu$-a.e. 的 $x$ 有 $f_x \in L^1\left(\nu\right)$、对 $\nu$-a.e. 的 $y$ 有 $f^y \in L^1\left(\mu\right)$，相应的内层积分函数分别属于 $L^1\left(\mu\right)$ 与 $L^1\left(\nu\right)$，且@ref(eq-mt-tonelli)在有限值意义下成立。
 :::
 
-实战中通常先对非负函数 $\left\lvert f \right\rvert$ 应用 Tonelli 定理计算任一累次积分以验证 $\int_{X \times Y} \left\lvert f \right\rvert \dif\left(\mu \otimes \nu\right) < \infty$，再调用 Fubini 定理合法交换 $f$ 的积分次序。@ref(tab-mt-fubini-vs-tonelli) 概括了二者的适用边界。
+实战中通常先对非负函数 $\left\lvert f \right\rvert$ 应用 Tonelli 定理计算任一累次积分以验证 $\displaystyle \int_{X \times Y} \left\lvert f \right\rvert \dif\left(\mu \otimes \nu\right) < \infty$，再调用 Fubini 定理合法交换 $f$ 的积分次序。@ref(tab-mt-fubini-vs-tonelli) 概括了二者的适用边界。
 
 ::: table {#tab-mt-fubini-vs-tonelli caption="Tonelli 定理与 Fubini 定理的条件与结论对比"}
 | **定理** | **函数条件（$\sigma$-有限空间）** | **结论特点** |
@@ -77,7 +77,7 @@ $$
     \int_0^1 \left(\int_0^1 f\left(x, y\right) \dif x\right) \dif y = -\int_0^1 \frac{1}{1 + y^2} \dif y = -\frac{\pi}{4}.
 $$ {numbered=false}
 
-  两个有限累次积分并不相等，原因恰在于 $\int_{\left(0, 1\right)^2} \left\lvert f\left(x, y\right) \right\rvert \dif x \dif y = +\infty$，不满足 Fubini 定理的绝对可积前提。
+  两个有限累次积分并不相等，原因恰在于 $\displaystyle \int_{\left(0, 1\right)^2} \left\lvert f\left(x, y\right) \right\rvert \dif x \dif y = +\infty$，不满足 Fubini 定理的绝对可积前提。
 :::
 
 ### 推前测度、变量替换公式与测度保持变换
@@ -85,24 +85,24 @@ $$ {numbered=false}
 ::: definition {#def-mt-pushforward title="推前测度与测度保持变换"}
 设 $T \colon \left(X, \mathcal{F}\right) \to \left(Y, \mathcal{G}\right)$ 为可测映射，$\mu$ 为 $\left(X, \mathcal{F}\right)$ 上的测度。
 
-**(1)** 定义 $Y$ 上的推前测度（Pushforward Measure / 像测度）$T_*\mu \colon \mathcal{G} \to \left[0, +\infty\right]$ 为
+1. 定义 $Y$ 上的推前测度（Pushforward Measure / 像测度）$T_*\mu \colon \mathcal{G} \to \left[0, +\infty\right]$ 为
 
 $$
 \left(T_*\mu\right)\left(B\right) \coloneqq \mu\left(T^{-1}\left(B\right)\right), \qquad \forall B \in \mathcal{G},
 $$ {#eq-mt-pushforward}
 
-    亦记为 $T_*\mu = \mu \circ T^{-1}$。
+亦记为 $T_*\mu = \mu \circ T^{-1}$。
 
-**(2)** 当 $\left(Y, \mathcal{G}\right) = \left(X, \mathcal{F}\right)$ 时，若满足 $T_*\mu = \mu$（即对一切 $A \in \mathcal{F}$ 有 $\mu\left(T^{-1}\left(A\right)\right) = \mu\left(A\right)$），则称 $T$ 为测度保持变换（Measure-Preserving Transformation），同时称 $\mu$ 为 $T$ 的不变测度（Invariant Measure）。
+2. 当 $\left(Y, \mathcal{G}\right) = \left(X, \mathcal{F}\right)$ 时，若满足 $T_*\mu = \mu$（即对一切 $A \in \mathcal{F}$ 有 $\mu\left(T^{-1}\left(A\right)\right) = \mu\left(A\right)$），则称 $T$ 为测度保持变换（Measure-Preserving Transformation），同时称 $\mu$ 为 $T$ 的不变测度（Invariant Measure）。
 :::
 
-对指示函数立即验证 $\int_Y \mathbf{1}_{B} \dif\left(T_*\mu\right) = \mu\left(T^{-1}\left(B\right)\right) = \int_X \left(\mathbf{1}_{B} \circ T\right) \dif\mu$；经由简单函数逼近与单调收敛定理，立得极为一般的推前测度积分公式：对任意非负可测函数或 $T_*\mu$-可积函数 $g \colon Y \to \overline{\RR}$，均有
+对指示函数立即验证 $\displaystyle \int_Y \mathbf{1}_{B} \dif\left(T_*\mu\right) = \mu\left(T^{-1}\left(B\right)\right) = \int_X \left(\mathbf{1}_{B} \circ T\right) \dif\mu$；经由简单函数逼近与单调收敛定理，立得极为一般的推前测度积分公式：对任意非负可测函数或 $T_*\mu$-可积函数 $g \colon Y \to \overline{\RR}$，均有
 
 $$
 \int_Y g\left(y\right) \dif\left(T_*\mu\right)\left(y\right) = \int_X g\left(T\left(x\right)\right) \dif\mu\left(x\right).
 $$ {#eq-mt-pushforward-int}
 
-在概率论中，随机变量 $X$ 的概率分布即概率测度 $\PP$ 经 $X$ 诱导的推前测度 $X_*\PP$，而@ref(eq-mt-pushforward-int)正是“无意识统计学家法则” $\EE\left[g\left(X\right)\right] = \int_{\RR} g\left(x\right) \dif\left(X_*\PP\right)\left(x\right)$ 的严格测度论表述。在欧氏空间 $\RR^n$ 中，若 $U, V \subseteq \RR^n$ 为开集且 $T \colon U \to V$ 为 $C^1$ 微分同胚，则勒贝格测度下的变量替换公式（Change of Variables）表现为
+在概率论中，随机变量 $X$ 的概率分布即概率测度 $\PP$ 经 $X$ 诱导的推前测度 $X_*\PP$，而@ref(eq-mt-pushforward-int)正是“无意识统计学家法则” $\displaystyle \EE\left[g\left(X\right)\right] = \int_{\RR} g\left(x\right) \dif\left(X_*\PP\right)\left(x\right)$ 的严格测度论表述。在欧氏空间 $\RR^n$ 中，若 $U, V \subseteq \RR^n$ 为开集且 $T \colon U \to V$ 为 $C^1$ 微分同胚，则勒贝格测度下的变量替换公式（Change of Variables）表现为
 
 $$
 \int_V f\left(y\right) \dif y = \int_U f\left(T\left(x\right)\right) \left\lvert \det \mathbf{J}_T\left(x\right) \right\rvert \dif x,
@@ -114,24 +114,24 @@ $$ {#eq-mt-change-of-var}
 
 ### Lp 空间与本质上确界
 
-为赋予可测函数空间以严格的范数结构，必须将仅在零测集上不同的函数视作同一元素（否则 $\int_X \left\lvert f \right\rvert^p \dif\mu = 0$ 仅能推出 $f = 0$ $\mu$-a.e. 而非处处为零，破坏范数的正定性）。
+为赋予可测函数空间以严格的范数结构，必须将仅在零测集上不同的函数视作同一元素（否则 $\displaystyle \int_X \left\lvert f \right\rvert^p \dif\mu = 0$ 仅能推出 $f = 0$ $\mu$-a.e. 而非处处为零，破坏范数的正定性）。
 
 ::: definition {#def-mt-lp-space title="$L^p$ 空间与 $L^\\infty$ 空间"}
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间。
 
-**(1)** 对 $1 \leq p < \infty$，定义 $L^p\left(X, \mathcal{F}, \mu\right)$（简记 $L^p\left(\mu\right)$）为全体满足 $\int_X \left\lvert f \right\rvert^p \dif\mu < \infty$ 的可测函数关于“$\mu$-a.e. 相等”所构成的等价类 $\left[f\right]$ 的集合（通常略去方括号记作 $f$），其 $L^p$ 范数定义为
+1. 对 $1 \leq p < \infty$，定义 $L^p\left(X, \mathcal{F}, \mu\right)$（简记 $L^p\left(\mu\right)$）为全体满足 $\displaystyle \int_X \left\lvert f \right\rvert^p \dif\mu < \infty$ 的可测函数关于“$\mu$-a.e. 相等”所构成的等价类 $\left[f\right]$ 的集合（通常略去方括号记作 $f$），其 $L^p$ 范数定义为
 
 $$
 \left\lVert f \right\rVert_p \coloneqq \left(\int_X \left\lvert f \right\rvert^p \dif\mu\right)^{1 / p}.
 $$ {#eq-mt-lp-norm}
 
-**(2)** 对 $p = \infty$，定义可测函数 $f$ 的本质上确界（Essential Supremum）与 $L^\infty$ 范数为
+2. 对 $p = \infty$，定义可测函数 $f$ 的本质上确界（Essential Supremum）与 $L^\infty$ 范数为
 
 $$
 \left\lVert f \right\rVert_\infty \coloneqq \operatorname{ess\,sup}_{x \in X} \left\lvert f\left(x\right) \right\rvert \coloneqq \inf\left\{M \geq 0 \mid \left\lvert f\left(x\right) \right\rvert \leq M\ \mu\text{-a.e.}\right\},
 $$ {#eq-mt-linf-norm}
 
-    称满足 $\left\lVert f \right\rVert_\infty < \infty$ 的等价类全体为本质有界函数空间 $L^\infty\left(X, \mathcal{F}, \mu\right)$。
+称满足 $\left\lVert f \right\rVert_\infty < \infty$ 的等价类全体为本质有界函数空间 $L^\infty\left(X, \mathcal{F}, \mu\right)$。
 :::
 
 本质上确界自动忽略零测集上的孤立异常值：例如在 $\left[0, 1\right]$ 上取 $f\left(0\right) = 100$ 而对 $x \in \left(0, 1\right]$ 取 $f\left(x\right) = 1$，则普通上确界 $\sup f = 100$，但 $\left\lVert f \right\rVert_\infty = \operatorname{ess\,sup} f = 1$。@ref(tab-mt-lp-types) 列举了分析与概率论中最常见的五类 $L^p$ 空间，其中序列空间 $\ell^p$ 本质上是自然数集 $\NN$ 配备计数测度所生成的 $L^p$ 空间。
@@ -139,11 +139,11 @@ $$ {#eq-mt-linf-norm}
 ::: table {#tab-mt-lp-types caption="常见 $L^p$ 函数空间与序列空间概览"}
 | **空间记号** | **范数有限条件** | **典型应用领域** |
 | --- | --- | --- |
-| $L^1\left(\mu\right)$ | $\int_X \left\lvert f \right\rvert \dif\mu < \infty$ | 勒贝格可积函数、概率密度、条件期望 |
-| $L^2\left(\mu\right)$ | $\int_X \left\lvert f \right\rvert^2 \dif\mu < \infty$ | 希尔伯特空间、方差、傅里叶分析、量子力学 |
-| $L^p\left(\mu\right)$ | $\int_X \left\lvert f \right\rvert^p \dif\mu < \infty$（$1 < p < \infty$） | 自反巴拿赫空间、偏微分方程与调和分析 |
+| $L^1\left(\mu\right)$ | $\displaystyle \int_X \left\lvert f \right\rvert \dif\mu < \infty$ | 勒贝格可积函数、概率密度、条件期望 |
+| $L^2\left(\mu\right)$ | $\displaystyle \int_X \left\lvert f \right\rvert^2 \dif\mu < \infty$ | 希尔伯特空间、方差、傅里叶分析、量子力学 |
+| $L^p\left(\mu\right)$ | $\displaystyle \int_X \left\lvert f \right\rvert^p \dif\mu < \infty$（$1 < p < \infty$） | 自反巴拿赫空间、偏微分方程与调和分析 |
 | $L^\infty\left(\mu\right)$ | $\operatorname{ess\,sup} \left\lvert f \right\rvert < \infty$ | 本质有界控制、对偶估计、随机控制 |
-| $\ell^p$ | $\sum_{n=1}^{\infty} \left\lvert x_n \right\rvert^p < \infty$ | 计数测度特例、离散信号与序列分析 |
+| $\ell^p$ | $\displaystyle \sum_{n=1}^{\infty} \left\lvert x_n \right\rvert^p < \infty$ | 计数测度特例、离散信号与序列分析 |
 :::
 
 ### Young、Hölder、Minkowski 与 Jensen 不等式
@@ -173,15 +173,15 @@ $$ {numbered=false}
 ::: theorem {#thm-mt-holder-minkowski title="Hölder 不等式与 Minkowski 不等式"}
 设 $p, q \in \left[1, \infty\right]$ 满足 $1 / p + 1 / q = 1$，$f, g$ 为 $\left(X, \mathcal{F}, \mu\right)$ 上的可测函数。
 
-**(1)** （Hölder 不等式）若 $f \in L^p\left(\mu\right)$ 且 $g \in L^q\left(\mu\right)$，则 $fg \in L^1\left(\mu\right)$ 且
+1. （Hölder 不等式）若 $f \in L^p\left(\mu\right)$ 且 $g \in L^q\left(\mu\right)$，则 $fg \in L^1\left(\mu\right)$ 且
 
 $$
 \int_X \left\lvert fg \right\rvert \dif\mu \leq \left\lVert f \right\rVert_p \left\lVert g \right\rVert_q.
 $$ {#eq-mt-holder}
 
-    特别地，当 $p = q = 2$ 时退化为 Cauchy–Schwarz 不等式 $\left\lvert \int_X fg \dif\mu \right\rvert \leq \left\lVert f \right\rVert_2 \left\lVert g \right\rVert_2$。
+特别地，当 $p = q = 2$ 时退化为 Cauchy–Schwarz 不等式 $\displaystyle \left\lvert \int_X fg \dif\mu \right\rvert \leq \left\lVert f \right\rVert_2 \left\lVert g \right\rVert_2$。
 
-**(2)** （Minkowski 不等式）对任意 $1 \leq p \leq \infty$ 与 $f, g \in L^p\left(\mu\right)$，均有 $f + g \in L^p\left(\mu\right)$ 且
+2. （Minkowski 不等式）对任意 $1 \leq p \leq \infty$ 与 $f, g \in L^p\left(\mu\right)$，均有 $f + g \in L^p\left(\mu\right)$ 且
 
 $$
 \left\lVert f + g \right\rVert_p \leq \left\lVert f \right\rVert_p + \left\lVert g \right\rVert_p.
@@ -219,7 +219,7 @@ $$ {#eq-mt-jensen}
 :::
 
 ::: proof
-记 $c \coloneqq \int_X f \dif\mu \in \RR$。由凸函数的支撑线性质，存在斜率 $k \in \RR$（次梯度），使得对一切 $t \in \RR$ 有 $\varphi\left(t\right) \geq \varphi\left(c\right) + k\left(t - c\right)$。令 $t = f\left(x\right)$ 并对两侧关于概率测度 $\mu$ 积分，利用 $\mu\left(X\right) = 1$ 与 $\int_X \left(f - c\right) \dif\mu = 0$，即得 $\int_X \varphi\left(f\right) \dif\mu \geq \varphi\left(c\right)$。
+记 $\displaystyle c \coloneqq \int_X f \dif\mu \in \RR$。由凸函数的支撑线性质，存在斜率 $k \in \RR$（次梯度），使得对一切 $t \in \RR$ 有 $\varphi\left(t\right) \geq \varphi\left(c\right) + k\left(t - c\right)$。令 $t = f\left(x\right)$ 并对两侧关于概率测度 $\mu$ 积分，利用 $\mu\left(X\right) = 1$ 与 $\displaystyle \int_X \left(f - c\right) \dif\mu = 0$，即得 $\displaystyle \int_X \varphi\left(f\right) \dif\mu \geq \varphi\left(c\right)$。
 :::
 
 在概率论中，@ref(eq-mt-jensen)写作 $\varphi\left(\EE\left[X\right]\right) \leq \EE\left[\varphi\left(X\right)\right]$；取 $\varphi\left(t\right) = t^2$ 立得 $\left(\EE\left[X\right]\right)^2 \leq \EE\left[X^2\right]$，即方差非负 $\operatorname{Var}\left(X\right) \geq 0$。
@@ -232,7 +232,7 @@ $$
 \left\lVert f \right\rVert_p \leq \mu\left(X\right)^{1 / p - 1 / q} \left\lVert f \right\rVert_q.
 $$ {#eq-mt-lp-inclusion}
 
-事实上，当 $q < \infty$ 时对 $\left\lvert f \right\rvert^p$ 与常数 $1$ 施加共轭指数 $r = q / p$ 与 $r' = q / \left(q - p\right)$ 的 Hölder 不等式即得 $\int \left\lvert f \right\rvert^p \dif\mu \leq \bigl(\int \left\lvert f \right\rvert^q \dif\mu\bigr)^{p / q} \mu\left(X\right)^{1 - p / q}$，两边取 $p$ 次方根即证；$q = \infty$ 情形直接由 $\left\lvert f \right\rvert \leq \left\lVert f \right\rVert_\infty$ $\mu$-a.e. 积分可得。特别地，在概率空间上 $\left\lVert X \right\rVert_p$ 关于 $p$ 单调不减，高阶矩有限必蕴含低阶矩有限。然而在无限测度空间中不存在普遍包含关系：例如 $f\left(x\right) = x^{-1} \mathbf{1}_{\left[1, \infty\right)}\left(x\right)$ 属于 $L^2\left(\RR\right) \setminus L^1\left(\RR\right)$，而 $g\left(x\right) = x^{-1 / 2} \mathbf{1}_{\left(0, 1\right)}\left(x\right)$ 属于 $L^1\left(\RR\right) \setminus L^2\left(\RR\right)$。
+事实上，当 $q < \infty$ 时对 $\left\lvert f \right\rvert^p$ 与常数 $1$ 施加共轭指数 $r = q / p$ 与 $r' = q / \left(q - p\right)$ 的 Hölder 不等式即得 $\displaystyle \int \left\lvert f \right\rvert^p \dif\mu \leq \bigl(\int \left\lvert f \right\rvert^q \dif\mu\bigr)^{p / q} \mu\left(X\right)^{1 - p / q}$，两边取 $p$ 次方根即证；$q = \infty$ 情形直接由 $\left\lvert f \right\rvert \leq \left\lVert f \right\rVert_\infty$ $\mu$-a.e. 积分可得。特别地，在概率空间上 $\left\lVert X \right\rVert_p$ 关于 $p$ 单调不减，高阶矩有限必蕴含低阶矩有限。然而在无限测度空间中不存在普遍包含关系：例如 $f\left(x\right) = x^{-1} \mathbf{1}_{\left[1, \infty\right)}\left(x\right)$ 属于 $L^2\left(\RR\right) \setminus L^1\left(\RR\right)$，而 $g\left(x\right) = x^{-1 / 2} \mathbf{1}_{\left(0, 1\right)}\left(x\right)$ 属于 $L^1\left(\RR\right) \setminus L^2\left(\RR\right)$。
 
 ## 完备性、对偶性与一致可积性 {#sec-mt-lp-completeness}
 
@@ -245,9 +245,9 @@ $$ {#eq-mt-lp-inclusion}
 :::
 
 ::: proof
-先证 $1 \leq p < \infty$。设 $\left\{f_n\right\}$ 是 $L^p\left(\mu\right)$ 中的柯西序列，则可严格递增选取子列指标 $\left\{n_k\right\}_{k=1}^{\infty}$ 使得 $\left\lVert f_{n_{k+1}} - f_{n_k} \right\rVert_p \leq 2^{-k}$。定义单调递增的非负函数列 $g_m \coloneqq \sum_{k=1}^{m} \left\lvert f_{n_{k+1}} - f_{n_k} \right\rvert$ 及其极限 $g \coloneqq \sum_{k=1}^{\infty} \left\lvert f_{n_{k+1}} - f_{n_k} \right\rvert$。由 Minkowski 不等式，$\left\lVert g_m \right\rVert_p \leq \sum_{k=1}^{m} 2^{-k} < 1$；对 $g_m^p \uparrow g^p$ 应用单调收敛@ref(thm-mt-mct) 得 $\left\lVert g \right\rVert_p \leq 1 < \infty$，故 $g\left(x\right) < \infty$ $\mu$-a.e.。从而级数 $f_{n_1}\left(x\right) + \sum_{k=1}^{\infty} \left(f_{n_{k+1}}\left(x\right) - f_{n_k}\left(x\right)\right)$ 在几乎处处绝对收敛于某可测函数 $f\left(x\right)$（在零测集上置为 $0$），即 $f_{n_k} \to f$ $\mu$-a.e.。进一步，对一切 $k$ 有 $\left\lvert f_{n_k} - f \right\rvert \leq g \in L^p\left(\mu\right)$，因此 $\left\lvert f_{n_k} - f \right\rvert^p \leq g^p \in L^1\left(\mu\right)$；应用控制收敛@ref(thm-mt-dct) 得 $\left\lVert f_{n_k} - f \right\rVert_p \to 0$，且 $f \in L^p\left(\mu\right)$。最后，一个存在收敛子列的柯西序列自身必收敛于同一极限，故 $\left\lVert f_n - f \right\rVert_p \to 0$。
+先证 $1 \leq p < \infty$。设 $\left\{f_n\right\}$ 是 $L^p\left(\mu\right)$ 中的柯西序列，则可严格递增选取子列指标 $\left\{n_k\right\}_{k=1}^{\infty}$ 使得 $\left\lVert f_{n_{k+1}} - f_{n_k} \right\rVert_p \leq 2^{-k}$。定义单调递增的非负函数列 $\displaystyle g_m \coloneqq \sum_{k=1}^{m} \left\lvert f_{n_{k+1}} - f_{n_k} \right\rvert$ 及其极限 $\displaystyle g \coloneqq \sum_{k=1}^{\infty} \left\lvert f_{n_{k+1}} - f_{n_k} \right\rvert$。由 Minkowski 不等式，$\displaystyle \left\lVert g_m \right\rVert_p \leq \sum_{k=1}^{m} 2^{-k} < 1$；对 $g_m^p \uparrow g^p$ 应用单调收敛@ref(thm-mt-mct) 得 $\left\lVert g \right\rVert_p \leq 1 < \infty$，故 $g\left(x\right) < \infty$ $\mu$-a.e.。从而级数 $\displaystyle f_{n_1}\left(x\right) + \sum_{k=1}^{\infty} \left(f_{n_{k+1}}\left(x\right) - f_{n_k}\left(x\right)\right)$ 在几乎处处绝对收敛于某可测函数 $f\left(x\right)$（在零测集上置为 $0$），即 $f_{n_k} \to f$ $\mu$-a.e.。进一步，对一切 $k$ 有 $\left\lvert f_{n_k} - f \right\rvert \leq g \in L^p\left(\mu\right)$，因此 $\left\lvert f_{n_k} - f \right\rvert^p \leq g^p \in L^1\left(\mu\right)$；应用控制收敛@ref(thm-mt-dct) 得 $\left\lVert f_{n_k} - f \right\rVert_p \to 0$，且 $f \in L^p\left(\mu\right)$。最后，一个存在收敛子列的柯西序列自身必收敛于同一极限，故 $\left\lVert f_n - f \right\rVert_p \to 0$。
 
-  对于 $p = \infty$，设 $\left\{f_n\right\}$ 为 $L^\infty$ 柯西列。对每对 $m, n$ 存在零测集 $N_{m, n}$ 使 $N_{m, n}^c$ 上 $\left\lvert f_m - f_n \right\rvert \leq \left\lVert f_m - f_n \right\rVert_\infty$，且对每个 $n$ 存在零测集 $M_n$ 使 $M_n^c$ 上 $\left\lvert f_n \right\rvert \leq \left\lVert f_n \right\rVert_\infty$。记 $N \coloneqq \bigl(\bigcup_{m, n} N_{m, n}\bigr) \cup \bigl(\bigcup_n M_n\bigr)$，则 $\mu\left(N\right) = 0$，且 $\left\{f_n\right\}$ 在 $X \setminus N$ 上一致柯西，从而一致收敛于有界可测函数 $f$（在 $N$ 上置 $0$），即 $\left\lVert f_n - f \right\rVert_\infty \to 0$。
+  对于 $p = \infty$，设 $\left\{f_n\right\}$ 为 $L^\infty$ 柯西列。对每对 $m, n$ 存在零测集 $N_{m, n}$ 使 $N_{m, n}^c$ 上 $\left\lvert f_m - f_n \right\rvert \leq \left\lVert f_m - f_n \right\rVert_\infty$，且对每个 $n$ 存在零测集 $M_n$ 使 $M_n^c$ 上 $\left\lvert f_n \right\rvert \leq \left\lVert f_n \right\rVert_\infty$。记 $\displaystyle N \coloneqq \bigl(\bigcup_{m, n} N_{m, n}\bigr) \cup \bigl(\bigcup_n M_n\bigr)$，则 $\mu\left(N\right) = 0$，且 $\left\{f_n\right\}$ 在 $X \setminus N$ 上一致柯西，从而一致收敛于有界可测函数 $f$（在 $N$ 上置 $0$），即 $\left\lVert f_n - f \right\rVert_\infty \to 0$。
 :::
 
 在 $p = 2$ 时，复值（或实值）空间 $L^2\left(\mu\right)$ 不仅完备，还装备有内积结构
@@ -286,10 +286,10 @@ $$
 $$ {#eq-mt-ui}
 :::
 
-需要注意，$L^1$ 有界并不蕴含一致可积：尖峰函数列 $f_n = n \mathbf{1}_{\left(0, 1 / n\right)}$ 在 $\left[0, 1\right]$ 上恒有 $\left\lVert f_n \right\rVert_1 = 1$，但对任意 $K > 0$，只要 $n > K$ 就有 $\int_{\left\{\left\lvert f_n \right\rvert > K\right\}} \left\lvert f_n \right\rvert \dif\lambda = 1$，故不一致可积。反之，在有限测度空间上，检验一致可积性有两项极为常用的充分判据：(i) 被单个可积函数控制（$\left\lvert f \right\rvert \leq g \in L^1$）；(ii) 存在 $p > 1$ 使高阶矩一致有界（$\sup_{f \in \mathcal{H}} \int_X \left\lvert f \right\rvert^p \dif\mu \leq C < \infty$），其证明显然，因 $\int_{\left\{\left\lvert f \right\rvert > K\right\}} \left\lvert f \right\rvert \dif\mu \leq K^{1 - p} \int_X \left\lvert f \right\rvert^p \dif\mu \leq C K^{1 - p} \to 0$。
+需要注意，$L^1$ 有界并不蕴含一致可积：尖峰函数列 $f_n = n \mathbf{1}_{\left(0, 1 / n\right)}$ 在 $\left[0, 1\right]$ 上恒有 $\left\lVert f_n \right\rVert_1 = 1$，但对任意 $K > 0$，只要 $n > K$ 就有 $\displaystyle \int_{\left\{\left\lvert f_n \right\rvert > K\right\}} \left\lvert f_n \right\rvert \dif\lambda = 1$，故不一致可积。反之，在有限测度空间上，检验一致可积性有两项极为常用的充分判据：(i) 被单个可积函数控制（$\left\lvert f \right\rvert \leq g \in L^1$）；(ii) 存在 $p > 1$ 使高阶矩一致有界（$\displaystyle \sup_{f \in \mathcal{H}} \int_X \left\lvert f \right\rvert^p \dif\mu \leq C < \infty$），其证明显然，因 $\displaystyle \int_{\left\{\left\lvert f \right\rvert > K\right\}} \left\lvert f \right\rvert \dif\mu \leq K^{1 - p} \int_X \left\lvert f \right\rvert^p \dif\mu \leq C K^{1 - p} \to 0$。
 
 ::: theorem {#thm-mt-vitali-conv title="Vitali 收敛定理"}
-设 $\left(X, \mathcal{F}, \mu\right)$ 为有限测度空间（$\mu\left(X\right) < \infty$），$\left\{f_n\right\}_{n=1}^{\infty} \subseteq L^1\left(\mu\right)$，$f$ 为有限实值可测函数。则 $\left\lVert f_n - f \right\rVert_1 \to 0$（从而 $f \in L^1\left(\mu\right)$ 且 $\int_X f_n \dif\mu \to \int_X f \dif\mu$）当且仅当以下两条件同时成立：
+设 $\left(X, \mathcal{F}, \mu\right)$ 为有限测度空间（$\mu\left(X\right) < \infty$），$\left\{f_n\right\}_{n=1}^{\infty} \subseteq L^1\left(\mu\right)$，$f$ 为有限实值可测函数。则 $\left\lVert f_n - f \right\rVert_1 \to 0$（从而 $f \in L^1\left(\mu\right)$ 且 $\displaystyle \int_X f_n \dif\mu \to \int_X f \dif\mu$）当且仅当以下两条件同时成立：
 
 1. $f_n \xrightarrow{\mu} f$（依测度收敛）；
 2. $\left\{f_n\right\}_{n=1}^{\infty}$ 是一致可积的。

@@ -54,7 +54,7 @@ $$ {#eq-va-curv-lap}
 :::
 
 ::: proof {title="推导思路"}
-@ref(eq-va-curv-grad)由全微分 $\mathrm{d}f = \nabla f \cdot \mathrm{d}\mathbf{r} = \sum_i \left(\nabla f \cdot \mathbf{e}_i\right)h_i\dif q_i$ 逐项比较系数立得。@ref(eq-va-curv-div)可在边长为 $h_1\dif q_1,\, h_2\dif q_2,\, h_3\dif q_3$ 的无穷小曲线六面体上应用散度内蕴定义 @ref(eq-va-div-intrinsic)求六面净通量导出。@ref(eq-va-curv-curl)在三个正交无穷小坐标面元上分别应用旋度内蕴定义 @ref(eq-va-curl-intrinsic)计算微小矩形环流即得。最后将 $\mathbf{A} = \nabla f$ 的物理分量 $A_i = \frac{1}{h_i}\frac{\partial f}{\partial q_i}$ 代入@ref(eq-va-curv-div)，立得@ref(eq-va-curv-lap)。
+@ref(eq-va-curv-grad)由全微分 $\displaystyle \mathrm{d}f = \nabla f \cdot \mathrm{d}\mathbf{r} = \sum_i \left(\nabla f \cdot \mathbf{e}_i\right)h_i\dif q_i$ 逐项比较系数立得。@ref(eq-va-curv-div)可在边长为 $h_1\dif q_1,\, h_2\dif q_2,\, h_3\dif q_3$ 的无穷小曲线六面体上应用散度内蕴定义 @ref(eq-va-div-intrinsic)求六面净通量导出。@ref(eq-va-curv-curl)在三个正交无穷小坐标面元上分别应用旋度内蕴定义 @ref(eq-va-curl-intrinsic)计算微小矩形环流即得。最后将 $\mathbf{A} = \nabla f$ 的物理分量 $A_i = \frac{1}{h_i}\frac{\partial f}{\partial q_i}$ 代入@ref(eq-va-curv-div)，立得@ref(eq-va-curv-lap)。
 :::
 
 ### 柱坐标系与球坐标系
@@ -337,13 +337,13 @@ $$ {numbered=false}
 
 矢量分析同样统治着其他广泛物理与随机建模领域：
 
-**(1)** 热传导与物质扩散：结合 Fourier 热传导定律 $\mathbf{q} = -k\nabla T$ 与能量守恒 $\rho c_p T_t = -\nabla \cdot \mathbf{q} + Q$，在常系数无源情形得热传导方程 $T_t = \alpha\Delta T$（$\alpha = k / \left(\rho c_p\right)$）；同理 Fick 定律 $\mathbf{J} = -D\nabla c$ 导出扩散方程 $c_t = D\Delta c$。
+1. 热传导与物质扩散：结合 Fourier 热传导定律 $\mathbf{q} = -k\nabla T$ 与能量守恒 $\rho c_p T_t = -\nabla \cdot \mathbf{q} + Q$，在常系数无源情形得热传导方程 $T_t = \alpha\Delta T$（$\alpha = k / \left(\rho c_p\right)$）；同理 Fick 定律 $\mathbf{J} = -D\nabla c$ 导出扩散方程 $c_t = D\Delta c$。
 
-**(2)** 牛顿引力场：引力势 $\Phi = -GM / r$ 与引力加速度 $\mathbf{g} = -\nabla\Phi = -GMr^{-3}\mathbf{r}$ 对连续质量密度 $\rho$ 满足 $\nabla \cdot \mathbf{g} = -4\pi G\rho$ 与引力 Poisson 方程 $\Delta\Phi = 4\pi G\rho$。
+2. 牛顿引力场：引力势 $\Phi = -GM / r$ 与引力加速度 $\mathbf{g} = -\nabla\Phi = -GMr^{-3}\mathbf{r}$ 对连续质量密度 $\rho$ 满足 $\nabla \cdot \mathbf{g} = -4\pi G\rho$ 与引力 Poisson 方程 $\Delta\Phi = 4\pi G\rho$。
 
-**(3)** 线弹性连续介质力学：位移场 $\mathbf{u}$ 诱导出小变形应变张量 $\boldsymbol{\varepsilon} = \frac{1}{2}\left[\nabla\mathbf{u} + \left(\nabla\mathbf{u}\right)^{\mathsf{T}}\right]$；各向同性材料满足 Hooke 定律 $\boldsymbol{\sigma} = \lambda\left(\tr\boldsymbol{\varepsilon}\right)\mathbf{I} + 2\mu\boldsymbol{\varepsilon}$，动量方程借助二阶张量散度 $\left(\nabla \cdot \boldsymbol{\sigma}\right)_i \coloneqq \partial_j\sigma_{ij}$ 写为 $\rho\mathbf{u}_{tt} = \nabla \cdot \boldsymbol{\sigma} + \rho\mathbf{b}$。
+3. 线弹性连续介质力学：位移场 $\mathbf{u}$ 诱导出小变形应变张量 $\boldsymbol{\varepsilon} = \frac{1}{2}\left[\nabla\mathbf{u} + \left(\nabla\mathbf{u}\right)^{\mathsf{T}}\right]$；各向同性材料满足 Hooke 定律 $\boldsymbol{\sigma} = \lambda\left(\tr\boldsymbol{\varepsilon}\right)\mathbf{I} + 2\mu\boldsymbol{\varepsilon}$，动量方程借助二阶张量散度 $\left(\nabla \cdot \boldsymbol{\sigma}\right)_i \coloneqq \partial_j\sigma_{ij}$ 写为 $\rho\mathbf{u}_{tt} = \nabla \cdot \boldsymbol{\sigma} + \rho\mathbf{b}$。
 
-**(4)** 随机微分方程与 Fokker–Planck 方程：对于 Itô 过程 $\mathrm{d}\mathbf{X}_t = \mathbf{b}\left(\mathbf{X}_t, t\right)\dif t + \boldsymbol{\sigma}\left(\mathbf{X}_t, t\right)\dif\mathbf{W}_t$（令扩散矩阵 $\mathbf{a} = \boldsymbol{\sigma}\boldsymbol{\sigma}^{\mathsf{T}}$），其概率密度 $p\left(\mathbf{x}, t\right)$ 满足
+4. 随机微分方程与 Fokker–Planck 方程：对于 Itô 过程 $\mathrm{d}\mathbf{X}_t = \mathbf{b}\left(\mathbf{X}_t, t\right)\dif t + \boldsymbol{\sigma}\left(\mathbf{X}_t, t\right)\dif\mathbf{W}_t$（令扩散矩阵 $\mathbf{a} = \boldsymbol{\sigma}\boldsymbol{\sigma}^{\mathsf{T}}$），其概率密度 $p\left(\mathbf{x}, t\right)$ 满足
 
 $$
 \partial_t p = -\nabla \cdot \left(\mathbf{b}p\right) + \frac{1}{2}\sum_{i,j}\partial_i\partial_j\left(a_{ij}p\right),
@@ -373,14 +373,14 @@ $$
      = \int_{\partial\Omega} \left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)\dif S    \text{（Green 第二恒等式）}.
 $$ {#eq-va-green-2nd}
 
-Green 第一恒等式直接给出 Dirichlet 边值问题解的唯一性（两解之差 $w$ 满足 $\int_\Omega \left\lVert \nabla w \right\rVert^2\dif V = 0$，故 $w \equiv 0$）；Green 第二恒等式则是构造 Green 函数表示与边界积分方程的基石。对三维自由空间 Poisson 方程 $-\Delta u = f$，由@ref(prop-va-dirac-delta) 知基本解（自由空间 Green 函数）为
+Green 第一恒等式直接给出 Dirichlet 边值问题解的唯一性（两解之差 $w$ 满足 $\displaystyle \int_\Omega \left\lVert \nabla w \right\rVert^2\dif V = 0$，故 $w \equiv 0$）；Green 第二恒等式则是构造 Green 函数表示与边界积分方程的基石。对三维自由空间 Poisson 方程 $-\Delta u = f$，由@ref(prop-va-dirac-delta) 知基本解（自由空间 Green 函数）为
 
 $$
 G\left(\mathbf{x}, \mathbf{y}\right) = \frac{1}{4\pi\left\lVert \mathbf{x} - \mathbf{y} \right\rVert}, \qquad
   -\Delta_{\mathbf{x}} G\left(\mathbf{x}, \mathbf{y}\right) = \delta^{\left(3\right)}\left(\mathbf{x} - \mathbf{y}\right),
 $$ {numbered=false}
 
-因此在适当无穷远衰减条件下，解可表示为点源响应的线性叠加 $u\left(\mathbf{x}\right) = \iiint_{\RR^3} G\left(\mathbf{x}, \mathbf{y}\right)f\left(\mathbf{y}\right)\dif\mathbf{y}$。
+因此在适当无穷远衰减条件下，解可表示为点源响应的线性叠加 $\displaystyle u\left(\mathbf{x}\right) = \iiint_{\RR^3} G\left(\mathbf{x}, \mathbf{y}\right)f\left(\mathbf{y}\right)\dif\mathbf{y}$。
 
 进一步，对齐次 Dirichlet 问题 $-\Delta u = f$（$u\rvert_{\partial\Omega} = 0$），两端乘以边界为零的测试函数 $v$ 并在 $\Omega$ 上应用 Green 第一恒等@ref(eq-va-green-1st)，即得其弱形式（Weak Form）：
 
@@ -388,13 +388,13 @@ $$
 \int_\Omega \nabla u \cdot \nabla v\dif V = \int_\Omega f v\dif V.
 $$ {#eq-va-weak-form}
 
-弱形式将二阶导数降低为一阶弱导数，恰为 Dirichlet 能量泛函 $\mathcal{E}\left[u\right] = \int_\Omega \left(\frac{1}{2}\left\lVert \nabla u \right\rVert^2 - fu\right)\dif V$ 的一阶变分驻点条件（变分原理），把边值问题转化为 Sobolev 空间 $H_0^1\left(\Omega\right)$ 中的无限维凸优化问题。
+弱形式将二阶导数降低为一阶弱导数，恰为 Dirichlet 能量泛函 $\displaystyle \mathcal{E}\left[u\right] = \int_\Omega \left(\frac{1}{2}\left\lVert \nabla u \right\rVert^2 - fu\right)\dif V$ 的一阶变分驻点条件（变分原理），把边值问题转化为 Sobolev 空间 $H_0^1\left(\Omega\right)$ 中的无限维凸优化问题。
 
 ### 数值矢量分析方法与全部分核心公式速查
 
 面对复杂几何边界或非线性方程，必须将连续矢量算子与积分定理离散化。经典数值离散范式共有四类主干方法（连同边界元法 BEM 与离散外微积分 DEC 汇总于@ref(tab-va-numerical-methods)）：
 
-**(1)** 有限差分法（FDM）：在步长为 $h$ 的规则网格上用二阶中心差分近似偏导数（对光滑函数截断误差均为 $O\left(h^2\right)$）：
+1. 有限差分法（FDM）：在步长为 $h$ 的规则网格上用二阶中心差分近似偏导数（对光滑函数截断误差均为 $O\left(h^2\right)$）：
 
 $$
 \frac{\partial f}{\partial x} \approx \frac{f\left(x + h\right) - f\left(x - h\right)}{2h}, \qquad
@@ -407,7 +407,7 @@ $$
 \Delta_h u_{i,j} = \frac{u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{i,j}}{h^2}.
 $$ {#eq-va-fdm-5pt}
 
-**(2)** 有限体积法（FVM）：将计算域剖分为控制体积 $V_i$，直接对守恒律应用 Gauss 散度定理将体散度转化为各边界面通量求和：
+2. 有限体积法（FVM）：将计算域剖分为控制体积 $V_i$，直接对守恒律应用 Gauss 散度定理将体散度转化为各边界面通量求和：
 
 $$
 \int_{V_i} \left(\nabla \cdot \mathbf{F}\right)\dif V \approx \sum_{f \subset \partial V_i} \mathbf{F}_f \cdot \mathbf{n}_f A_f.
@@ -415,14 +415,14 @@ $$ {numbered=false}
 
   因相邻控制体公共面上的外法向量相反，一致数值通量严格抵消，天然保持离散局部守恒性，是计算流体力学（CFD）的首选方法。
 
-**(3)** 有限元法（FEM）：在非结构三角形或四面体网格上基于弱形@ref(eq-va-weak-form)展开近似解 $u_h = \sum_{j=1}^{N} u_j\phi_j$，将 Poisson 方程化为对称正定稀疏线性系统 $\mathbf{K}\mathbf{u} = \mathbf{b}$，其中刚度矩阵元与载荷向量元分别为
+3. 有限元法（FEM）：在非结构三角形或四面体网格上基于弱形@ref(eq-va-weak-form)展开近似解 $\displaystyle u_h = \sum_{j=1}^{N} u_j\phi_j$，将 Poisson 方程化为对称正定稀疏线性系统 $\mathbf{K}\mathbf{u} = \mathbf{b}$，其中刚度矩阵元与载荷向量元分别为
 
 $$
 K_{ij} = \int_\Omega \nabla\phi_i \cdot \nabla\phi_j\dif V, \qquad
     b_i = \int_\Omega f\phi_i\dif V.
 $$ {numbered=false}
 
-**(4)** 谱方法（Spectral Method）：采用 Fourier 或 Chebyshev 全局正交基展开 $u\left(x\right) = \sum_k \hat{u}_k\mathrm{e}^{\mathrm{i}kx}$，在频域中以乘以 $\mathrm{i}k$ 完成微分，对光滑周期问题具有指数级收敛精度。
+4. 谱方法（Spectral Method）：采用 Fourier 或 Chebyshev 全局正交基展开 $\displaystyle u\left(x\right) = \sum_k \hat{u}_k\mathrm{e}^{\mathrm{i}kx}$，在频域中以乘以 $\mathrm{i}k$ 完成微分，对光滑周期问题具有指数级收敛精度。
 
 ::: table {#tab-va-numerical-methods caption="数值矢量分析与偏微分方程离散方法对比"}
 | **数值方法** | **核心离散思想** | **主要优势** | **典型应用** |
@@ -445,9 +445,9 @@ $$ {numbered=false}
 | 拉普拉斯与物质导数 | $\Delta f = \partial_i\partial_i f = \tr\mathbf{H}_f$,   $\dfrac{\mathrm{D}}{\mathrm{D}t} = \partial_t + \mathbf{v} \cdot \nabla$ |
 | 一阶乘积法则 | $\nabla \cdot \left(f\mathbf{F}\right) = f\left(\nabla \cdot \mathbf{F}\right) + \mathbf{F} \cdot \nabla f$,   $\nabla \times \left(f\mathbf{F}\right) = \nabla f \times \mathbf{F} + f\left(\nabla \times \mathbf{F}\right)$ |
 | 二阶核心恒等式 | $\nabla \times \nabla f = \mathbf{0}$,   $\nabla \cdot \left(\nabla \times \mathbf{F}\right) = 0$,   $\nabla \times \left(\nabla \times \mathbf{F}\right) = \nabla\left(\nabla \cdot \mathbf{F}\right) - \Delta\mathbf{F}$ |
-| 梯度定理 | $\int_C \nabla f \cdot \mathrm{d}\mathbf{r} = f\left(B\right) - f\left(A\right)$ |
-| Green 定理 | $\oint_{\partial D} \left(P\dif x + Q\dif y\right) = \iint_D \left(Q_x - P_y\right)\dif A$ |
-| Gauss 散度定理 | $\oiint_{\partial V} \mathbf{F} \cdot \mathrm{d}\mathbf{S} = \iiint_V \left(\nabla \cdot \mathbf{F}\right)\dif V$ |
-| 经典 Stokes 定理 | $\oint_{\partial S} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathrm{d}\mathbf{S}$ |
-| 广义 Stokes 定理 | $\int_M \mathrm{d}\omega = \int_{\partial M} \omega$ |
+| 梯度定理 | $\displaystyle \int_C \nabla f \cdot \mathrm{d}\mathbf{r} = f\left(B\right) - f\left(A\right)$ |
+| Green 定理 | $\displaystyle \oint_{\partial D} \left(P\dif x + Q\dif y\right) = \iint_D \left(Q_x - P_y\right)\dif A$ |
+| Gauss 散度定理 | $\displaystyle \oiint_{\partial V} \mathbf{F} \cdot \mathrm{d}\mathbf{S} = \iiint_V \left(\nabla \cdot \mathbf{F}\right)\dif V$ |
+| 经典 Stokes 定理 | $\displaystyle \oint_{\partial S} \mathbf{F} \cdot \mathrm{d}\mathbf{r} = \iint_S \left(\nabla \times \mathbf{F}\right) \cdot \mathrm{d}\mathbf{S}$ |
+| 广义 Stokes 定理 | $\displaystyle \int_M \mathrm{d}\omega = \int_{\partial M} \omega$ |
 :::

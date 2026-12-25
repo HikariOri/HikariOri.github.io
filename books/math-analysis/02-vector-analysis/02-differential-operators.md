@@ -140,20 +140,20 @@ $$ {numbered=false}
 ::: definition {#def-va-laplacian title="标量与矢量拉普拉斯算子"}
 设 $f$ 为二阶可微标量场，$\mathbf{F} = \left(F_x, F_y, F_z\right)^{\mathsf{T}}$ 为二阶可微三维矢量场。
 
-**(1)** 标量拉普拉斯算子定义为梯度的散度，在笛卡尔坐标下为
+1. 标量拉普拉斯算子定义为梯度的散度，在笛卡尔坐标下为
 
 $$
 \Delta f \coloneqq \nabla \cdot \left(\nabla f\right) = \nabla^2 f
         = \frac{\partial^{2} f}{\partial x^{2}} + \frac{\partial^{2} f}{\partial y^{2}} + \frac{\partial^{2} f}{\partial z^{2}}.
 $$ {#eq-va-scalar-lap}
 
-**(2)** 矢量拉普拉斯算子在坐标无关意义下由二重旋度恒等式定义为
+2. 矢量拉普拉斯算子在坐标无关意义下由二重旋度恒等式定义为
 
 $$
 \Delta\mathbf{F} \coloneqq \nabla\left(\nabla \cdot \mathbf{F}\right) - \nabla \times \left(\nabla \times \mathbf{F}\right).
 $$ {#eq-va-vector-lap}
 
-    在笛卡尔坐标系下（因基矢恒定），它恰退化为逐分量作用：$\Delta\mathbf{F} = \left(\Delta F_x, \Delta F_y, \Delta F_z\right)^{\mathsf{T}}$。但在柱坐标、球坐标等曲线坐标系中，由于局部基矢随位置变化，切不可直接对物理分量逐一施加标量拉普拉斯算子，必须依据@ref(eq-va-vector-lap)计算。
+在笛卡尔坐标系下（因基矢恒定），它恰退化为逐分量作用：$\Delta\mathbf{F} = \left(\Delta F_x, \Delta F_y, \Delta F_z\right)^{\mathsf{T}}$。但在柱坐标、球坐标等曲线坐标系中，由于局部基矢随位置变化，切不可直接对物理分量逐一施加标量拉普拉斯算子，必须依据@ref(eq-va-vector-lap)计算。
 :::
 
 拉普拉斯算子度量标量场在各正交方向上二阶曲率的总和，并精确刻画函数在一点的取值与其邻域球面平均值的偏差。对 $\RR^n$ 中充分光滑的标量场 $f$，在半径为 $\varepsilon$ 的小球面 $\partial B_\varepsilon\left(\mathbf{x}\right)$ 上做泰勒展开并球面平均，可得渐近关系
@@ -284,9 +284,9 @@ $$ {numbered=false}
 ::: proposition {#prop-va-first-order-id title="一阶矢量微分乘积与复合恒等式"}
 对光滑标量场 $f, g$、光滑一元函数 $h$ 与光滑三维矢量场 $\mathbf{A}, \mathbf{B}$，成立：
 
-**(1)** 梯度法则：$\nabla\left(fg\right) = f\nabla g + g\nabla f$，$\nabla h\left(f\right) = h'\left(f\right)\nabla f$，$\nabla\left(f / g\right) = \left(g\nabla f - f\nabla g\right) / g^2$（$g \neq 0$）；
+1. 梯度法则：$\nabla\left(fg\right) = f\nabla g + g\nabla f$，$\nabla h\left(f\right) = h'\left(f\right)\nabla f$，$\nabla\left(f / g\right) = \left(g\nabla f - f\nabla g\right) / g^2$（$g \neq 0$）；
 
-**(2)** 散度法则：
+2. 散度法则：
 
 $$
 \nabla \cdot \left(f\mathbf{A}\right)  = f\left(\nabla \cdot \mathbf{A}\right) + \mathbf{A} \cdot \nabla f,
@@ -296,7 +296,7 @@ $$
 \nabla \cdot \left(\mathbf{A} \times \mathbf{B}\right)  = \mathbf{B} \cdot \left(\nabla \times \mathbf{A}\right) - \mathbf{A} \cdot \left(\nabla \times \mathbf{B}\right);
 $$ {#eq-va-div-cross}
 
-**(3)** 旋度法则：
+3. 旋度法则：
 
 $$
 \nabla \times \left(f\mathbf{A}\right)  = \nabla f \times \mathbf{A} + f\left(\nabla \times \mathbf{A}\right),
@@ -306,7 +306,7 @@ $$
 \nabla \times \left(\mathbf{A} \times \mathbf{B}\right)  = \mathbf{A}\left(\nabla \cdot \mathbf{B}\right) - \mathbf{B}\left(\nabla \cdot \mathbf{A}\right) + \left(\mathbf{B} \cdot \nabla\right)\mathbf{A} - \left(\mathbf{A} \cdot \nabla\right)\mathbf{B};
 $$ {#eq-va-curl-cross}
 
-**(4)** 点积的梯度与对流项分解：
+4. 点积的梯度与对流项分解：
 
 $$
 \nabla\left(\mathbf{A} \cdot \mathbf{B}\right)
@@ -314,7 +314,7 @@ $$
         + \mathbf{A} \times \left(\nabla \times \mathbf{B}\right) + \mathbf{B} \times \left(\nabla \times \mathbf{A}\right).
 $$ {#eq-va-grad-dot}
 
-    特别地，取 $\mathbf{A} = \mathbf{B} = \mathbf{v}$，立即得到流体力学中的 Lamb 向量恒等式：
+特别地，取 $\mathbf{A} = \mathbf{B} = \mathbf{v}$，立即得到流体力学中的 Lamb 向量恒等式：
 
 $$
 \left(\mathbf{v} \cdot \nabla\right)\mathbf{v}
@@ -358,14 +358,14 @@ $$ {numbered=false}
 
 进一步定义两个基本各向同性张量符号：
 
-**(1)** Kronecker $\delta$ 符号（单位矩阵分量）：
+1. Kronecker $\delta$ 符号（单位矩阵分量）：
 
 $$
 \delta_{ij} \coloneqq \begin{cases} 1, & i = j, \\ 0, & i \neq j, \end{cases}
     \qquad \text{满足替换性质}\ \delta_{ij} A_j = A_i,\quad \delta_{ii} = 3.
 $$ {numbered=false}
 
-**(2)** 三维 Levi-Civita 全反对称符号：
+2. 三维 Levi-Civita 全反对称符号：
 
 $$
 \varepsilon_{ijk} \coloneqq \begin{cases}

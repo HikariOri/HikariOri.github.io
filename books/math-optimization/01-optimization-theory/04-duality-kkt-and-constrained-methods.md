@@ -47,7 +47,7 @@ $$
   \end{aligned}
 $$ {#eq-opt-primal}
 
-其中 $\mathcal{D} = \dom\left(f\right) \cap \bigcap_{i=1}^m \dom\left(g_i\right) \cap \bigcap_{j=1}^p \dom\left(h_j\right)$ 为公共定义域。
+其中 $\displaystyle \mathcal{D} = \dom\left(f\right) \cap \bigcap_{i=1}^m \dom\left(g_i\right) \cap \bigcap_{j=1}^p \dom\left(h_j\right)$ 为公共定义域。
 
 ::: definition {#def-opt-dual title="拉格朗日函数、对偶函数与对偶问题"}
 为原始问题 @ref(eq-opt-primal)引入不等式约束乘子 $\boldsymbol{\lambda} \in \RR^m$（要求 $\boldsymbol{\lambda} \geq \mathbf{0}$）与等式约束乘子 $\boldsymbol{\nu} \in \RR^p$（无符号限制），定义拉格朗日函数：
@@ -87,7 +87,7 @@ $$ {#eq-opt-weak-duality}
 :::
 
 ::: proof
-由原始可行性，$g_i\left(\mathbf{x}\right) \leq 0$ 且 $h_j\left(\mathbf{x}\right) = 0$；结合对偶可行性 $\lambda_i \geq 0$，有 $\sum_{i=1}^m \lambda_i g_i\left(\mathbf{x}\right) \leq 0$ 且 $\sum_{j=1}^p \nu_j h_j\left(\mathbf{x}\right) = 0$。于是
+由原始可行性，$g_i\left(\mathbf{x}\right) \leq 0$ 且 $h_j\left(\mathbf{x}\right) = 0$；结合对偶可行性 $\lambda_i \geq 0$，有 $\displaystyle \sum_{i=1}^m \lambda_i g_i\left(\mathbf{x}\right) \leq 0$ 且 $\displaystyle \sum_{j=1}^p \nu_j h_j\left(\mathbf{x}\right) = 0$。于是
 
 $$
 q\left(\boldsymbol{\lambda}, \boldsymbol{\nu}\right)
@@ -129,7 +129,7 @@ $$ {#eq-opt-slater}
 ::: table {#tab-opt-kkt caption="Karush–Kuhn–Tucker（KKT）四组最优性条件"}
 | **条件名称** | **数学表达式** | **几何与优化含义** |
 | --- | --- | --- |
-| 驻点条件 | $\nabla f\left(\mathbf{x}^*\right) + \sum_i \lambda_i^* \nabla g_i\left(\mathbf{x}^*\right) + \sum_j \nu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}$ | 拉格朗日函数关于 $\mathbf{x}$ 的梯度为零 |
+| 驻点条件 | $\displaystyle \nabla f\left(\mathbf{x}^*\right) + \sum_i \lambda_i^* \nabla g_i\left(\mathbf{x}^*\right) + \sum_j \nu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}$ | 拉格朗日函数关于 $\mathbf{x}$ 的梯度为零 |
 | 原始可行性 | $g_i\left(\mathbf{x}^*\right) \leq 0,\quad h_j\left(\mathbf{x}^*\right) = 0$ | $\mathbf{x}^*$ 满足全部原始约束 |
 | 对偶可行性 | $\lambda_i^* \geq 0\quad \left(i = 1, \dots, m\right)$ | 不等式乘子非负，保证目标梯度指向约束外法向锥 |
 | 互补松弛 | $\lambda_i^* g_i\left(\mathbf{x}^*\right) = 0\quad \left(i = 1, \dots, m\right)$ | 非活跃约束乘子必为零；正乘子对应约束必取等号 |

@@ -9,7 +9,7 @@ title: "演化博弈、随机博弈、微分博弈与平均场博弈"
 
 ## 演化博弈、复制动态与演化稳定策略 {#sec-gt-evolutionary}
 
-演化博弈论（Evolutionary Game Theory）放弃了高度理性假设，转而研究策略在大群体中如何通过自然选择、模仿与适应度竞争动态演化。设群体共有 $m$ 种纯策略，群体状态 $\mathbf{x} = (x_1, \dots, x_m)^{\mathsf{T}}$ 位于概率单纯形 $\Delta^{m-1} \coloneqq \left\{\mathbf{x} \in \mathbb{R}_{\geq 0}^m \mid \sum_{i=1}^{m} x_i = 1\right\}$。若对称双人阶段博弈的收益矩阵为 $\mathbf{A} \in \mathbb{R}^{m\times m}$，则策略 $i$ 的适应度（Fitness）与群体平均适应度分别为
+演化博弈论（Evolutionary Game Theory）放弃了高度理性假设，转而研究策略在大群体中如何通过自然选择、模仿与适应度竞争动态演化。设群体共有 $m$ 种纯策略，群体状态 $\mathbf{x} = (x_1, \dots, x_m)^{\mathsf{T}}$ 位于概率单纯形 $\displaystyle \Delta^{m-1} \coloneqq \left\{\mathbf{x} \in \mathbb{R}_{\geq 0}^m \mid \sum_{i=1}^{m} x_i = 1\right\}$。若对称双人阶段博弈的收益矩阵为 $\mathbf{A} \in \mathbb{R}^{m\times m}$，则策略 $i$ 的适应度（Fitness）与群体平均适应度分别为
 
 $$
 f_i(\mathbf{x}) = (\mathbf{A}\mathbf{x})_i, \qquad
@@ -25,7 +25,7 @@ $$
 $$ {#eq-gt-replicator}
 :::
 
-由于 $\sum_{i=1}^{m} \dot{x}_i = \sum_i x_i f_i - (\sum_i x_i)\bar{f} = 0$ 且边界面 $x_i = 0$ 不变，单纯形 $\Delta^{m-1}$ 在复制动态流下是正不变集。高于群体平均适应度的策略占比扩张，低于平均者萎缩。
+由于 $\displaystyle \sum_{i=1}^{m} \dot{x}_i = \sum_i x_i f_i - (\sum_i x_i)\bar{f} = 0$ 且边界面 $x_i = 0$ 不变，单纯形 $\Delta^{m-1}$ 在复制动态流下是正不变集。高于群体平均适应度的策略占比扩张，低于平均者萎缩。
 
 ::: definition {#def-gt-ess title="演化稳定策略（ESS）"}
 群体状态（混合策略）$\mathbf{x}^* \in \Delta^{m-1}$ 称为演化稳定策略（Evolutionarily Stable Strategy，ESS），若对任意变异策略 $\mathbf{y} \in \Delta^{m-1} \setminus \{\mathbf{x}^*\}$，均存在入侵阈值 $\bar{\varepsilon}(\mathbf{y}) > 0$，使得对一切 $\varepsilon \in (0, \bar{\varepsilon}(\mathbf{y}))$ 与混合群体 $\mathbf{z} \coloneqq (1 - \varepsilon)\mathbf{x}^* + \varepsilon\mathbf{y}$，均有
@@ -117,7 +117,7 @@ $$ {#eq-gt-hji}
 
 若哈密顿量 $H(t, x, p, a, b) \coloneqq L + p^{\mathsf{T}} f$ 满足伊萨克斯条件（Isaacs Condition）$\max_a \min_b H = \min_b \max_a H$，则上下博弈价值重合；当价值函数非光滑时，需借助克朗德尔–利翁斯的黏性解（Viscosity Solution）理论刻画唯一解。
 
-特别地，在线性二次微分博弈（LQ Game）中，动力学为线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \sum_{i=1}^{n} \mathbf{B}_i \mathbf{a}_i$，成本为二次型 $J_i = \int_0^T (\mathbf{x}^{\mathsf{T}}\mathbf{Q}_i\mathbf{x} + \mathbf{a}_i^{\mathsf{T}}\mathbf{R}_i\mathbf{a}_i)\dif t + \mathbf{x}_T^{\mathsf{T}}\mathbf{Q}_{i,T}\mathbf{x}_T$，反馈均衡策略呈线性形式 $\mathbf{a}_i^*(t) = -\mathbf{K}_i(t)\mathbf{x}_t$，其中增益矩阵由一组耦合的矩阵黎卡提微分方程（Coupled Riccati Equations）确定。
+特别地，在线性二次微分博弈（LQ Game）中，动力学为线性系统 $\displaystyle \dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \sum_{i=1}^{n} \mathbf{B}_i \mathbf{a}_i$，成本为二次型 $\displaystyle J_i = \int_0^T (\mathbf{x}^{\mathsf{T}}\mathbf{Q}_i\mathbf{x} + \mathbf{a}_i^{\mathsf{T}}\mathbf{R}_i\mathbf{a}_i)\dif t + \mathbf{x}_T^{\mathsf{T}}\mathbf{Q}_{i,T}\mathbf{x}_T$，反馈均衡策略呈线性形式 $\mathbf{a}_i^*(t) = -\mathbf{K}_i(t)\mathbf{x}_t$，其中增益矩阵由一组耦合的矩阵黎卡提微分方程（Coupled Riccati Equations）确定。
 
 ## 平均场博弈与 HJB–Fokker–Planck 系统 {#sec-gt-mfg}
 
@@ -129,7 +129,7 @@ $$
 \dif X_t = b\left(X_t, a_t, m_t\right) \dif t + \sigma \dif W_t,
 $$ {#eq-gt-mfg-sde}
 
-并求解个体成本最小化问题 $\min_a \mathbb{E}\left[\int_0^T L(X_t, a_t, m_t)\dif t + g(X_T, m_T)\right]$。平均场均衡（Mean Field Equilibrium）由一对不动点条件刻画：
+并求解个体成本最小化问题 $\displaystyle \min_a \mathbb{E}\left[\int_0^T L(X_t, a_t, m_t)\dif t + g(X_T, m_T)\right]$。平均场均衡（Mean Field Equilibrium）由一对不动点条件刻画：
 
 1. 个体最优性：给定分布流 $(m_t)_{t\in[0,T]}$，最优控制 $a_t^*$ 求解单智能体随机控制问题；
 2. 一致性条件：在最优控制驱动下，个体状态律恰好复现所假设的分布流，即 $m_t = \mathcal{L}(X_t^*)$。

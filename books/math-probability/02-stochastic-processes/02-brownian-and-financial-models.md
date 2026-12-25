@@ -107,9 +107,9 @@ $$ {#eq-sp-gbm-sol}
 ::: proposition {#prop-sp-gbm-moments title="GBM 的矩、中位数与波动率拖累效应"}
 设 $S_t$ 由 @ref(eq-sp-gbm-sol)给出（$S_0 > 0$）。则对任意 $t > 0$：
 
-**(1)** 对数收益率服从正态分布 $\ln\left(S_t / S_0\right) \sim \mathcal{N}\left(\left(\mu - \tfrac{1}{2}\sigma^2\right) t,\, \sigma^2 t\right)$，从而 $S_t$ 服从对数正态分布；
+1. 对数收益率服从正态分布 $\ln\left(S_t / S_0\right) \sim \mathcal{N}\left(\left(\mu - \tfrac{1}{2}\sigma^2\right) t,\, \sigma^2 t\right)$，从而 $S_t$ 服从对数正态分布；
 
-**(2)** $S_t$ 的期望、中位数与方差分别为
+2. $S_t$ 的期望、中位数与方差分别为
 
 $$
 \mathbb{E}\left[S_t\right]  = S_0 \mathrm{e}^{\mu t}, \qquad \operatorname{Median}\left(S_t\right) = S_0 \mathrm{e}^{\left(\mu - \frac{1}{2}\sigma^2\right) t},
@@ -119,7 +119,7 @@ $$
 \operatorname{Var}\left(S_t\right)  = S_0^2 \mathrm{e}^{2\mu t}\left(\mathrm{e}^{\sigma^2 t} - 1\right);
 $$ {#eq-sp-gbm-var}
 
-**(3)** 沿几乎每条样本路径，长期年化对数增长率满足
+3. 沿几乎每条样本路径，长期年化对数增长率满足
 
 $$
 \lim_{t \to +\infty} \frac{1}{t}\ln\frac{S_t}{S_0} = \mu - \frac{1}{2}\sigma^2 \quad \text{a.s.}
@@ -138,7 +138,7 @@ $$ {numbered=false}
 
   由此立得 $\operatorname{Var}\left(S_t\right) = \mathbb{E}\left[S_t^2\right] - \left(\mathbb{E}\left[S_t\right]\right)^2 = S_0^2 \mathrm{e}^{2\mu t}\left(\mathrm{e}^{\sigma^2 t} - 1\right)$。因指数函数严格递增且 $W_t$ 关于 $0$ 对称，中位数即对应 $W_t = 0$ 的取值 $S_0 \mathrm{e}^{\left(\mu - \frac{1}{2}\sigma^2\right) t}$。
 
-  最后，由于 $W_n = \sum_{k = 1}^n \left(W_k - W_{k - 1}\right)$ 是独立同分布标准正态变量之和，结合强大数律与区间最大振荡控制可得布朗运动强大数律 $\lim_{t \to \infty} W_t / t = 0$（几乎必然）。代入 $\tfrac{1}{t}\ln\left(S_t / S_0\right) = \mu - \tfrac{1}{2}\sigma^2 + \sigma \left(W_t / t\right)$ 即证 @ref(eq-sp-gbm-drag)。
+  最后，由于 $\displaystyle W_n = \sum_{k = 1}^n \left(W_k - W_{k - 1}\right)$ 是独立同分布标准正态变量之和，结合强大数律与区间最大振荡控制可得布朗运动强大数律 $\displaystyle \lim_{t \to \infty} W_t / t = 0$（几乎必然）。代入 $\tfrac{1}{t}\ln\left(S_t / S_0\right) = \mu - \tfrac{1}{2}\sigma^2 + \sigma \left(W_t / t\right)$ 即证 @ref(eq-sp-gbm-drag)。
 :::
 
 @ref(prop-sp-gbm-moments) 揭示了著名的波动率拖累（Volatility Drag）效应：即便期望价格 $\mathbb{E}\left[S_t\right] = S_0 \mathrm{e}^{\mu t}$ 指数增长，只要 $\mu < \tfrac{1}{2}\sigma^2$，典型样本路径仍几乎必然以指数速度衰减趋于零，期望的增长完全由极少数概率极小但取值极大的右尾路径所拉高（参见@ref(fig-sp-gbm-ou)左图）。GBM 是 Black–Scholes 期权定价理论的基石，但其常波动率与连续路径假设使其无法刻画真实金融市场中的波动率聚集、杠杆效应与极端跳跃厚尾。
@@ -188,13 +188,13 @@ $$ {#eq-sp-ou-cov}
 :::
 
 ::: proof
-在 @ref(eq-sp-ou-sol)中，随机积分 $I_t = \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)} \dif W_s$ 的被积函数为确定性平方可积函数，故 $I_t$ 服从零均值正态分布（详见@ref(ch-sp-ito-calculus)）。立即得到 $\mathbb{E}\left[X_t\right] = \theta + \left(X_0 - \theta\right)\mathrm{e}^{-\kappa t}$。由 Itô 等距（@ref(thm-sp-ito-integral)）计算方差：
+在 @ref(eq-sp-ou-sol)中，随机积分 $\displaystyle I_t = \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)} \dif W_s$ 的被积函数为确定性平方可积函数，故 $I_t$ 服从零均值正态分布（详见@ref(ch-sp-ito-calculus)）。立即得到 $\mathbb{E}\left[X_t\right] = \theta + \left(X_0 - \theta\right)\mathrm{e}^{-\kappa t}$。由 Itô 等距（@ref(thm-sp-ito-integral)）计算方差：
 
 $$
 \operatorname{Var}\left(X_t\right) = \mathbb{E}\left[I_t^2\right] = \sigma^2 \int_0^t \mathrm{e}^{-2\kappa\left(t - s\right)} \dif s = \frac{\sigma^2}{2\kappa}\left(1 - \mathrm{e}^{-2\kappa t}\right).
 $$ {numbered=false}
 
-  对 $0 \leq s \leq t$，利用解的流性质 $X_t - \theta = \left(X_s - \theta\right) \mathrm{e}^{-\kappa\left(t - s\right)} + \sigma \int_s^t \mathrm{e}^{-\kappa\left(t - u\right)} \dif W_u$，注意到右端第二项仅依赖区间 $\left[s, t\right]$ 上的布朗增量，与 $X_s$ 相互独立且零均值，从而
+  对 $0 \leq s \leq t$，利用解的流性质 $\displaystyle X_t - \theta = \left(X_s - \theta\right) \mathrm{e}^{-\kappa\left(t - s\right)} + \sigma \int_s^t \mathrm{e}^{-\kappa\left(t - u\right)} \dif W_u$，注意到右端第二项仅依赖区间 $\left[s, t\right]$ 上的布朗增量，与 $X_s$ 相互独立且零均值，从而
 
 $$
 \operatorname{Cov}\left(X_s, X_t\right) = \mathrm{e}^{-\kappa\left(t - s\right)} \operatorname{Var}\left(X_s\right) = \frac{\sigma^2}{2\kappa} \mathrm{e}^{-\kappa\left(t - s\right)}\left(1 - \mathrm{e}^{-2\kappa s}\right).
@@ -245,7 +245,7 @@ $$
 \mathrm{d}X_t = \mu\left(X_{t-}, t\right)\dif t + \sigma\left(X_{t-}, t\right)\dif W_t + J_t \dif N_t,
 $$ {numbered=false}
 
-其中 $X_{t-} = \lim_{s \uparrow t} X_s$ 表示左极限，$N_t$ 为计数过程，$J_t$ 为跳跃幅度。
+其中 $\displaystyle X_{t-} = \lim_{s \uparrow t} X_s$ 表示左极限，$N_t$ 为计数过程，$J_t$ 为跳跃幅度。
 
 ::: example {#ex-sp-merton-jd title="Merton 跳跃扩散模型"}
 Merton 将对数正态跳跃引入几何布朗运动，提出资产价格动力学
@@ -266,7 +266,7 @@ $$ {#eq-sp-merton-jd}
 
 1. $X_0 = 0$（几乎必然）；
 2. 具有独立增量与平稳增量；
-3. 随机连续（Stochastically Continuous）：对任意 $\varepsilon > 0$ 与 $t \geq 0$，均有 $\lim_{s \to t} \mathbb{P}\left(\left\lvert X_t - X_s \right\rvert > \varepsilon\right) = 0$。
+3. 随机连续（Stochastically Continuous）：对任意 $\varepsilon > 0$ 与 $t \geq 0$，均有 $\displaystyle \lim_{s \to t} \mathbb{P}\left(\left\lvert X_t - X_s \right\rvert > \varepsilon\right) = 0$。
 
   按照标准约定，总选取具有 càdlàg（右连续且处处存在左极限）样本路径的版本。
 :::
@@ -280,7 +280,7 @@ $$
 \psi\left(u\right) = \mathrm{i} b u - \frac{1}{2}\sigma^2 u^2 + \int_{\RR \setminus \left\{0\right\}} \left(\mathrm{e}^{\mathrm{i} u x} - 1 - \mathrm{i} u x \mathbf{1}_{\left\{\left\lvert x \right\rvert \leq 1\right\}}\right) \nu\left(\mathrm{d}x\right).
 $$ {#eq-sp-levy-khintchine}
 
-  这里 $b \in \RR$，$\sigma \geq 0$，而 $\nu$ 是 $\RR \setminus \left\{0\right\}$ 上满足可积条件 $\int_{\RR \setminus \left\{0\right\}} \min\left(1, x^2\right)\,\nu\left(\mathrm{d}x\right) < +\infty$ 的 Borel 测度，称为 Lévy 测度。三元组 $\left(b, \sigma^2, \nu\right)$ 唯一确定过程的概率分布，称为 Lévy 三元组（Lévy Triplet）[@cont-tankov]。
+  这里 $b \in \RR$，$\sigma \geq 0$，而 $\nu$ 是 $\RR \setminus \left\{0\right\}$ 上满足可积条件 $\displaystyle \int_{\RR \setminus \left\{0\right\}} \min\left(1, x^2\right)\,\nu\left(\mathrm{d}x\right) < +\infty$ 的 Borel 测度，称为 Lévy 测度。三元组 $\left(b, \sigma^2, \nu\right)$ 唯一确定过程的概率分布，称为 Lévy 三元组（Lévy Triplet）[@cont-tankov]。
 :::
 
 从路径分解的视角看，Lévy–Itô 分解定理表明任意 Lévy 过程均可唯一表示为四个相互独立分量的叠加：确定性线性漂移 $bt$、连续高斯布朗运动 $\sigma W_t$、仅含大跳跃（$\left\lvert x \right\rvert > 1$）的复合泊松过程，以及经均值补偿后 $L^2$ 收敛的小跳跃（$0 < \left\lvert x \right\rvert \leq 1$）纯跳跃鞅。当 $\nu\left(\RR \setminus \left\{0\right\}\right) < +\infty$ 时，过程在有限时间内仅有有限次跳跃，称为有限活跃跳跃过程（如复合泊松过程）；当 $\nu\left(\RR \setminus \left\{0\right\}\right) = +\infty$ 时，过程在任意非空时间区间内几乎必然发生无穷多次微小跳跃，称为无限活跃过程（如 Variance Gamma、Normal Inverse Gaussian 与 CGMY 等现代金融模型[@cont-tankov]）。
@@ -303,7 +303,7 @@ $$
 $$ {numbered=false}
 :::
 
-定义分支比（Branching Ratio）为激发核的总积分 $n = \int_0^{+\infty} \phi\left(t\right)\dif t$（指数核下 $n = \alpha / \beta$），它度量单次事件在未来平均直接诱发的子代事件数。把 Hawkes 过程视为按基础强度 $\mu$ 移民、每个个体产生平均 $n$ 个后代的簇生分支过程，可见当且仅当 $n < 1$ 时过程存在有限平均强度的平稳版本。在平稳状态下对 @ref(eq-sp-hawkes)两端取期望，利用 $\mathbb{E}\left[\mathrm{d}N_s\right] = \bar{\lambda}\dif s$（其中 $\bar{\lambda} = \mathbb{E}\left[\lambda\left(t\right)\right]$ 为常数），立即解得长期平均事件强度：
+定义分支比（Branching Ratio）为激发核的总积分 $\displaystyle n = \int_0^{+\infty} \phi\left(t\right)\dif t$（指数核下 $n = \alpha / \beta$），它度量单次事件在未来平均直接诱发的子代事件数。把 Hawkes 过程视为按基础强度 $\mu$ 移民、每个个体产生平均 $n$ 个后代的簇生分支过程，可见当且仅当 $n < 1$ 时过程存在有限平均强度的平稳版本。在平稳状态下对 @ref(eq-sp-hawkes)两端取期望，利用 $\mathbb{E}\left[\mathrm{d}N_s\right] = \bar{\lambda}\dif s$（其中 $\bar{\lambda} = \mathbb{E}\left[\lambda\left(t\right)\right]$ 为常数），立即解得长期平均事件强度：
 
 $$
 \bar{\lambda} = \mu + \int_{-\infty}^t \phi\left(t - s\right)\,\bar{\lambda}\dif s = \mu + n \bar{\lambda} \implies \bar{\lambda} = \frac{\mu}{1 - n}.

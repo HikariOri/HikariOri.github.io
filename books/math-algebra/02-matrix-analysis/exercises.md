@@ -395,7 +395,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\rho\left(\mathbf{A}\right) = 0.8$；$\mathbf{A}^k = \left[\begin{smallmatrix} 0.8^k & \frac{40}{3}\left(0.8^k - 0.5^k\right) \\ 0 & 0.5^k \end{smallmatrix}\right] \to \mathbf{0}$；$\left\lVert \mathbf{A} \right\rVert_\infty = 4.8 > 1$。算子范数反映单步最坏瞬态放大倍率，而长期渐近收敛性由谱半径 $\rho\left(\mathbf{A}\right) = \lim_{k \to \infty} \left\lVert \mathbf{A}^k \right\rVert^{1/k} < 1$ 决定。
+$\rho\left(\mathbf{A}\right) = 0.8$；$\mathbf{A}^k = \left[\begin{smallmatrix} 0.8^k & \frac{40}{3}\left(0.8^k - 0.5^k\right) \\ 0 & 0.5^k \end{smallmatrix}\right] \to \mathbf{0}$；$\left\lVert \mathbf{A} \right\rVert_\infty = 4.8 > 1$。算子范数反映单步最坏瞬态放大倍率，而长期渐近收敛性由谱半径 $\displaystyle \rho\left(\mathbf{A}\right) = \lim_{k \to \infty} \left\lVert \mathbf{A}^k \right\rVert^{1/k} < 1$ 决定。
 :::
 
 ::: exercise {#ex-ma-20 title="Rayleigh 商"}
@@ -916,7 +916,7 @@ $\rank = 8$；$\left\lVert \mathbf{A} \right\rVert_2 = 20$，$\left\lVert \mathb
 :::
 
 ::: exercise {#ex-ma-46 title="Eckart–Young–Mirsky 定理"}
-设 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$，证明截断奇异值分解 $\mathbf{A}_k = \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$ 满足
+设 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$，证明截断奇异值分解 $\displaystyle \mathbf{A}_k = \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$ 满足
 
 $$
 \min_{\rank\left(\mathbf{B}\right) \leq k} \left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 = \sigma_{k+1}, \qquad
@@ -955,7 +955,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-数值实验要点：自然图像奇异值通常呈指数或幂律快速衰减，相对 Frobenius 误差为 $\bigl(\sum_{i > k} \sigma_i^2 / \sum_i \sigma_i^2\bigr)^{1/2}$；当 $k\left(m + n + 1\right) \ll mn$ 时可实现高压缩率并保留主体视觉结构，过大的 $k$ 会导致存储量反超原矩阵。
+数值实验要点：自然图像奇异值通常呈指数或幂律快速衰减，相对 Frobenius 误差为 $\displaystyle \bigl(\sum_{i > k} \sigma_i^2 / \sum_i \sigma_i^2\bigr)^{1/2}$；当 $k\left(m + n + 1\right) \ll mn$ 时可实现高压缩率并保留主体视觉结构，过大的 $k$ 会导致存储量反超原矩阵。
 :::
 
 ### 矩阵范数与条件数
@@ -989,7 +989,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-51 title="Frobenius 范数"}
-证明 $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2 = \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) = \sum_i \sigma_i^2$，进一步证明
+证明 $\displaystyle \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2 = \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) = \sum_i \sigma_i^2$，进一步证明
 
 $$
 \left\lVert \mathbf{A} \right\rVert_2 \leq \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \leq \sqrt{\rank\left(\mathbf{A}\right)}\,\left\lVert \mathbf{A} \right\rVert_2,
@@ -999,7 +999,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-按元素展开即得 $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2 = \sum_{i, j} \left\lvert a_{ij} \right\rvert^2 = \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) = \sum_{i=1}^{r} \sigma_i^2$（$r = \rank\left(\mathbf{A}\right)$）；由此立得 $\sigma_1^2 \leq \sum_{i=1}^{r} \sigma_i^2 \leq r\sigma_1^2$，开方即证。左等号成立当且仅当 $\rank\left(\mathbf{A}\right) \leq 1$；右等号成立当且仅当所有非零奇异值相等。
+按元素展开即得 $\displaystyle \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2 = \sum_{i, j} \left\lvert a_{ij} \right\rvert^2 = \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) = \sum_{i=1}^{r} \sigma_i^2$（$r = \rank\left(\mathbf{A}\right)$）；由此立得 $\displaystyle \sigma_1^2 \leq \sum_{i=1}^{r} \sigma_i^2 \leq r\sigma_1^2$，开方即证。左等号成立当且仅当 $\rank\left(\mathbf{A}\right) \leq 1$；右等号成立当且仅当所有非零奇异值相等。
 :::
 
 ::: exercise {#ex-ma-52 title="条件数计算"}
@@ -1063,7 +1063,7 @@ $\rho\left(\mathbf{A}_M\right) = 0$，$\left\lVert \mathbf{A}_M \right\rVert_2 =
 :::
 
 ::: solution {fold="closed"}
-$\left\lVert \mathbf{A} \right\rVert_{S_1} = 8$，$\left\lVert \mathbf{A} \right\rVert_{S_2} = \sqrt{26}$，$\left\lVert \mathbf{A} \right\rVert_{S_3} = \sqrt[3]{92}$，$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = 4$。因左右乘酉矩阵不改变奇异值，Schatten 范数酉不变。由 von Neumann 迹不等式得 $\left\lvert \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{B}\right) \right\rvert \leq \sum_i \sigma_i\left(\mathbf{A}\right)\sigma_i\left(\mathbf{B}\right) \leq \left\lVert \mathbf{A} \right\rVert_*\left\lVert \mathbf{B} \right\rVert_2$；若 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$，取 $\mathbf{B} = \mathbf{U}\mathbf{V}^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_2 = 1$）即可达到核范数上界，反之对最大奇异向量取秩一矩阵 $\mathbf{B} = \mathbf{u}_1\mathbf{v}_1^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_* = 1$）即可达到谱范数上界。
+$\left\lVert \mathbf{A} \right\rVert_{S_1} = 8$，$\left\lVert \mathbf{A} \right\rVert_{S_2} = \sqrt{26}$，$\left\lVert \mathbf{A} \right\rVert_{S_3} = \sqrt[3]{92}$，$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = 4$。因左右乘酉矩阵不改变奇异值，Schatten 范数酉不变。由 von Neumann 迹不等式得 $\displaystyle \left\lvert \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{B}\right) \right\rvert \leq \sum_i \sigma_i\left(\mathbf{A}\right)\sigma_i\left(\mathbf{B}\right) \leq \left\lVert \mathbf{A} \right\rVert_*\left\lVert \mathbf{B} \right\rVert_2$；若 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$，取 $\mathbf{B} = \mathbf{U}\mathbf{V}^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_2 = 1$）即可达到核范数上界，反之对最大奇异向量取秩一矩阵 $\mathbf{B} = \mathbf{u}_1\mathbf{v}_1^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_* = 1$）即可达到谱范数上界。
 :::
 
 ::: exercise {#ex-ma-56 title="距离奇异矩阵集合的距离"}
@@ -1300,7 +1300,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-顺序主子式为 $2, 5, 17$ 全为正故 $\mathbf{A} \succ \mathbf{0}$；$\det\left(\mathbf{A}\right) = 17 \leq 2 \times 3 \times 4 = 24$。一般证明对 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathsf{T}}$（或列向量作 Gram–Schmidt 正交化）知 $\det\left(\mathbf{A}\right) = \prod_i \left\lVert \tilde{\mathbf{a}}_i \right\rVert_2^2 \leq \prod_i \left\lVert \mathbf{a}_i \right\rVert_2^2 = \prod_i a_{ii}$，等号成立当且仅当 $\mathbf{A}$ 为对角矩阵（或某列为零）。
+顺序主子式为 $2, 5, 17$ 全为正故 $\mathbf{A} \succ \mathbf{0}$；$\det\left(\mathbf{A}\right) = 17 \leq 2 \times 3 \times 4 = 24$。一般证明对 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathsf{T}}$（或列向量作 Gram–Schmidt 正交化）知 $\displaystyle \det\left(\mathbf{A}\right) = \prod_i \left\lVert \tilde{\mathbf{a}}_i \right\rVert_2^2 \leq \prod_i \left\lVert \mathbf{a}_i \right\rVert_2^2 = \prod_i a_{ii}$，等号成立当且仅当 $\mathbf{A}$ 为对角矩阵（或某列为零）。
 :::
 
 ::: exercise {#ex-ma-69 title="主序关系"}
@@ -1333,7 +1333,7 @@ $$
 $$ {numbered=false}
 
 1. 求两者的奇异值；
-2. 验证 $\left\lvert \tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{B}\right) \right\rvert \leq \sum_i \sigma_i\left(\mathbf{A}\right)\sigma_i\left(\mathbf{B}\right)$；
+2. 验证 $\displaystyle \left\lvert \tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{B}\right) \right\rvert \leq \sum_i \sigma_i\left(\mathbf{A}\right)\sigma_i\left(\mathbf{B}\right)$；
 3. 求 $\max_{\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{I}} \tr\left(\mathbf{A}\mathbf{Q}\mathbf{B}\right)$；
 4. 解释奇异向量对齐与迹最大化的关系。
 :::
@@ -1374,7 +1374,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-沿任意对称方向 $\mathbf{H}$ 求二阶导得 $D^2\left(-\log\det\mathbf{A}\right)\left[\mathbf{H}, \mathbf{H}\right] = \tr\left(\mathbf{A}^{-1}\mathbf{H}\mathbf{A}^{-1}\mathbf{H}\right) = \left\lVert \mathbf{A}^{-1/2}\mathbf{H}\mathbf{A}^{-1/2} \right\rVert_{\mathrm{F}}^2 \geq 0$，故凸；Loewner–Heinz 定理指出 $t \mapsto t^r$ 在 $0 \leq r \leq 1$ 时算子单调，取 $r = 1 / 2$ 即得平方根算子单调。第 (3) 问计算得 $\tr\left(\mathrm{e}^{\mathbf{A} + \mathbf{B}}\right) = 2\cosh\sqrt{2} \approx 4.3564 \leq 2\cosh^2 1 \approx 4.7622 = \tr\left(\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}\right)$。利用 Lie–Trotter 公式 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \lim_{m \to \infty} \left(\mathrm{e}^{\mathbf{A}/m}\mathrm{e}^{\mathbf{B}/m}\right)^m$ 结合迹不等式即可证明 Golden–Thompson 不等式。
+沿任意对称方向 $\mathbf{H}$ 求二阶导得 $D^2\left(-\log\det\mathbf{A}\right)\left[\mathbf{H}, \mathbf{H}\right] = \tr\left(\mathbf{A}^{-1}\mathbf{H}\mathbf{A}^{-1}\mathbf{H}\right) = \left\lVert \mathbf{A}^{-1/2}\mathbf{H}\mathbf{A}^{-1/2} \right\rVert_{\mathrm{F}}^2 \geq 0$，故凸；Loewner–Heinz 定理指出 $t \mapsto t^r$ 在 $0 \leq r \leq 1$ 时算子单调，取 $r = 1 / 2$ 即得平方根算子单调。第 (3) 问计算得 $\tr\left(\mathrm{e}^{\mathbf{A} + \mathbf{B}}\right) = 2\cosh\sqrt{2} \approx 4.3564 \leq 2\cosh^2 1 \approx 4.7622 = \tr\left(\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}\right)$。利用 Lie–Trotter 公式 $\displaystyle \mathrm{e}^{\mathbf{A} + \mathbf{B}} = \lim_{m \to \infty} \left(\mathrm{e}^{\mathbf{A}/m}\mathrm{e}^{\mathbf{B}/m}\right)^m$ 结合迹不等式即可证明 Golden–Thompson 不等式。
 :::
 
 ### 矩阵函数
@@ -1494,7 +1494,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\rho\left(\mathbf{A}\right) = 0.3 < 1$，故 Neumann 级数收敛；精确逆为 $\left(\mathbf{I} - \mathbf{A}\right)^{-1} = \left[\begin{smallmatrix} \frac{5}{4} & \frac{5}{28} \\ 0 & \frac{10}{7} \end{smallmatrix}\right]$；前 $5$ 项和 $\sum_{k=0}^{4} \mathbf{A}^k$ 的余项为 $\mathbf{A}^5\left(\mathbf{I} - \mathbf{A}\right)^{-1}$，其中右下元素误差为 $0.3^5 / 0.7 \approx 3.47 \times 10^{-3}$；$\log\left(\mathbf{I} + \mathbf{A}\right) = \sum_{k=1}^{\infty} \left(-1\right)^{k-1}\mathbf{A}^k / k$ 亦收敛，截断至 $m$ 项的误差按 $O\left(\rho\left(\mathbf{A}\right)^{m+1} / \left(m + 1\right)\right)$ 衰减。
+$\rho\left(\mathbf{A}\right) = 0.3 < 1$，故 Neumann 级数收敛；精确逆为 $\left(\mathbf{I} - \mathbf{A}\right)^{-1} = \left[\begin{smallmatrix} \frac{5}{4} & \frac{5}{28} \\ 0 & \frac{10}{7} \end{smallmatrix}\right]$；前 $5$ 项和 $\displaystyle \sum_{k=0}^{4} \mathbf{A}^k$ 的余项为 $\mathbf{A}^5\left(\mathbf{I} - \mathbf{A}\right)^{-1}$，其中右下元素误差为 $0.3^5 / 0.7 \approx 3.47 \times 10^{-3}$；$\displaystyle \log\left(\mathbf{I} + \mathbf{A}\right) = \sum_{k=1}^{\infty} \left(-1\right)^{k-1}\mathbf{A}^k / k$ 亦收敛，截断至 $m$ 项的误差按 $O\left(\rho\left(\mathbf{A}\right)^{m+1} / \left(m + 1\right)\right)$ 衰减。
 :::
 
 ::: exercise {#ex-ma-79 title="矩阵指数的非交换性"}
@@ -1642,7 +1642,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$DF_1\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$，$DF_2\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}^2\mathbf{E} + \mathbf{A}\mathbf{E}\mathbf{A} + \mathbf{E}\mathbf{A}^2$，$DF_3\left(\mathbf{A}\right)\left[\mathbf{E}\right] = -\mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1}$；展开 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 取一次项即证 $L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j}$。当 $\mathbf{A}\mathbf{E} = \mathbf{E}\mathbf{A}$ 时，各项合并为 $k\mathbf{A}^{k-1}\mathbf{E}$。
+$DF_1\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$，$DF_2\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}^2\mathbf{E} + \mathbf{A}\mathbf{E}\mathbf{A} + \mathbf{E}\mathbf{A}^2$，$DF_3\left(\mathbf{A}\right)\left[\mathbf{E}\right] = -\mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1}$；展开 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 取一次项即证 $\displaystyle L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j}$。当 $\mathbf{A}\mathbf{E} = \mathbf{E}\mathbf{A}$ 时，各项合并为 $k\mathbf{A}^{k-1}\mathbf{E}$。
 :::
 
 ::: exercise {#ex-ma-87 title="特征值与特征向量微分"}
@@ -1676,7 +1676,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-将幂级数展开中 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 的一阶项改写为 Beta 型积分，或验证分块矩阵幂 $\left[\begin{smallmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{smallmatrix}\right]^k = \left[\begin{smallmatrix} \mathbf{A}^k & \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j} \\ \mathbf{0} & \mathbf{A}^k \end{smallmatrix}\right]$ 再求和即同时证明两式。数值差分中截断误差为 $O\left(h\right)$、舍入误差为 $O\left(\varepsilon_{\mathrm{mach}} / h\right)$，最优步长约为 $h \sim \varepsilon_{\mathrm{mach}}^{1/2} \approx 10^{-8}$。
+将幂级数展开中 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 的一阶项改写为 Beta 型积分，或验证分块矩阵幂 $\displaystyle \left[\begin{smallmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{smallmatrix}\right]^k = \left[\begin{smallmatrix} \mathbf{A}^k & \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j} \\ \mathbf{0} & \mathbf{A}^k \end{smallmatrix}\right]$ 再求和即同时证明两式。数值差分中截断误差为 $O\left(h\right)$、舍入误差为 $O\left(\varepsilon_{\mathrm{mach}} / h\right)$，最优步长约为 $h \sim \varepsilon_{\mathrm{mach}}^{1/2} \approx 10^{-8}$。
 :::
 
 ### 矩阵扰动理论
@@ -2047,7 +2047,7 @@ $$
 \mathbf{A} = \begin{bmatrix} -1 & 2 \\ 0 & -3 \end{bmatrix}.
 $$ {numbered=false}
 
-  直接求解 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} = -\mathbf{I}$，再利用积分表示 $\mathbf{P} = \int_0^\infty \mathrm{e}^{\mathbf{A}^{\mathsf{T}}t}\mathrm{e}^{\mathbf{A}t}\dif t$ 重新计算并验证结果。
+  直接求解 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} = -\mathbf{I}$，再利用积分表示 $\displaystyle \mathbf{P} = \int_0^\infty \mathrm{e}^{\mathbf{A}^{\mathsf{T}}t}\mathrm{e}^{\mathbf{A}t}\dif t$ 重新计算并验证结果。
 :::
 
 ::: solution {fold="closed"}
@@ -2055,15 +2055,15 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-109 title="离散 Lyapunov 方程"}
-设 $\mathbf{A} = \diag\left(0.5, 0.8\right)$，$\mathbf{Q} = \mathbf{I}$，求解离散 Lyapunov 方程 $\mathbf{A}^{\mathsf{T}}\mathbf{P}\mathbf{A} - \mathbf{P} = -\mathbf{Q}$，验证级数表示 $\mathbf{P} = \sum_{k=0}^\infty \left(\mathbf{A}^{\mathsf{T}}\right)^k \mathbf{Q} \mathbf{A}^k$，并利用 $\mathbf{P}$ 证明离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定。
+设 $\mathbf{A} = \diag\left(0.5, 0.8\right)$，$\mathbf{Q} = \mathbf{I}$，求解离散 Lyapunov 方程 $\mathbf{A}^{\mathsf{T}}\mathbf{P}\mathbf{A} - \mathbf{P} = -\mathbf{Q}$，验证级数表示 $\displaystyle \mathbf{P} = \sum_{k=0}^\infty \left(\mathbf{A}^{\mathsf{T}}\right)^k \mathbf{Q} \mathbf{A}^k$，并利用 $\mathbf{P}$ 证明离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定。
 :::
 
 ::: solution {fold="closed"}
-逐元解得 $\mathbf{P} = \diag\left(\frac{4}{3}, \frac{25}{9}\right) \succ \mathbf{0}$，与几何级数 $\sum_{k=0}^\infty 0.25^k = \frac{4}{3}$、$\sum_{k=0}^\infty 0.64^k = \frac{25}{9}$ 完全吻合；能量差分 $V\left(\mathbf{x}_{k+1}\right) - V\left(\mathbf{x}_k\right) = -\left\lVert \mathbf{x}_k \right\rVert_2^2 < 0$ 证得渐近稳定。
+逐元解得 $\mathbf{P} = \diag\left(\frac{4}{3}, \frac{25}{9}\right) \succ \mathbf{0}$，与几何级数 $\displaystyle \sum_{k=0}^\infty 0.25^k = \frac{4}{3}$、$\displaystyle \sum_{k=0}^\infty 0.64^k = \frac{25}{9}$ 完全吻合；能量差分 $V\left(\mathbf{x}_{k+1}\right) - V\left(\mathbf{x}_k\right) = -\left\lVert \mathbf{x}_k \right\rVert_2^2 < 0$ 证得渐近稳定。
 :::
 
 ::: exercise {#ex-ma-110 title="标量与矩阵 Riccati 方程"}
-考虑标量控制系统 $\dot{x} = ax + bu$ 与二次代价函数 $J = \int_0^\infty \left(qx^2 + ru^2\right)\dif t$，取 $a = b = q = r = 1$。
+考虑标量控制系统 $\dot{x} = ax + bu$ 与二次代价函数 $\displaystyle J = \int_0^\infty \left(qx^2 + ru^2\right)\dif t$，取 $a = b = q = r = 1$。
 
 1. 建立代数 Riccati 方程；
 2. 求全部实数解；
@@ -2146,7 +2146,7 @@ $$ {numbered=false}
 2. 求全部特征值；
 3. 求平稳分布 $\boldsymbol{\pi}$；
 4. 求 $\mathbf{P}^n$ 的一般表达式；
-5. 求极限 $\lim_{n \to \infty} \mathbf{P}^n$。
+5. 求极限 $\displaystyle \lim_{n \to \infty} \mathbf{P}^n$。
 :::
 
 ::: solution {fold="closed"}
@@ -2187,7 +2187,7 @@ $$ {numbered=false}
 2. 求平稳分布；
 3. 求 $\mathbf{P}^n$；
 4. 判断 $\mathbf{P}^n$ 是否收敛；
-5. 计算 Cesàro 平均 $\frac{1}{n}\sum_{k=0}^{n-1} \mathbf{P}^k$ 的极限；
+5. 计算 Cesàro 平均 $\displaystyle \frac{1}{n}\sum_{k=0}^{n-1} \mathbf{P}^k$ 的极限；
 6. 解释不可约性与非周期性在 Markov 链收敛理论中的作用。
 :::
 
@@ -2212,7 +2212,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-上界由 $\rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert_\infty = \max_i \sum_j a_{ij}$ 立得；对任意 $\mathbf{x} > \mathbf{0}$，令 $\mathbf{D} = \diag\left(\mathbf{x}\right)$ 对相似矩阵 $\mathbf{D}^{-1}\mathbf{A}\mathbf{D}$ 应用行和上下界（下界可借助非负右/左 Perron 特征向量结合矩阵非负性证得），即得 Collatz–Wielandt 估计；当 $\mathbf{x}$ 为正特征向量时两端同时取等号。
+上界由 $\displaystyle \rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert_\infty = \max_i \sum_j a_{ij}$ 立得；对任意 $\mathbf{x} > \mathbf{0}$，令 $\mathbf{D} = \diag\left(\mathbf{x}\right)$ 对相似矩阵 $\mathbf{D}^{-1}\mathbf{A}\mathbf{D}$ 应用行和上下界（下界可借助非负右/左 Perron 特征向量结合矩阵非负性证得），即得 Collatz–Wielandt 估计；当 $\mathbf{x}$ 为正特征向量时两端同时取等号。
 :::
 
 ::: exercise {#ex-ma-118 title="M 矩阵"}
@@ -2237,7 +2237,7 @@ $$
 \mathbf{A}^{-1} = \frac{1}{\left(s - 1\right)^2 - 2}\begin{bmatrix} s - 1 & 1 \\ 2 & s - 1 \end{bmatrix} > \mathbf{0}.
 $$ {numbered=false}
 
-因 $\rho\left(\mathbf{B} / s\right) < 1$ 且 $\mathbf{B} \geq \mathbf{0}$，Neumann 级数 $\mathbf{A}^{-1} = s^{-1}\sum_{k=0}^\infty \left(\mathbf{B} / s\right)^k$ 逐项非负且收敛，直接保证逆矩阵非负。
+因 $\rho\left(\mathbf{B} / s\right) < 1$ 且 $\mathbf{B} \geq \mathbf{0}$，Neumann 级数 $\displaystyle \mathbf{A}^{-1} = s^{-1}\sum_{k=0}^\infty \left(\mathbf{B} / s\right)^k$ 逐项非负且收敛，直接保证逆矩阵非负。
 :::
 
 ::: exercise {#ex-ma-119 title="PageRank 算法"}
@@ -2276,7 +2276,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-行和范数 $\left\lVert \mathbf{A} \right\rVert_\infty = 0.6 < 1$，故 $\rho\left(\mathbf{A}\right) < 1$；解 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{x} = \mathbf{d}$ 得总产出 $\mathbf{x} \approx \left(215.91, 319.44, 407.83\right)^{\mathsf{T}} > \mathbf{0}$；第二需求增加 $15$ 后，增量 $\Delta\mathbf{x} = \left(\mathbf{I} - \mathbf{A}\right)^{-1}\left(0, 15, 0\right)^{\mathsf{T}} \approx \left(3.41, 20.83, 6.44\right)^{\mathsf{T}}$。一般地，$\rho\left(\mathbf{A}\right) < 1$ 保证 $\left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^\infty \mathbf{A}^k \geq \mathbf{0}$，故对任意非负需求产出恒非负。
+行和范数 $\left\lVert \mathbf{A} \right\rVert_\infty = 0.6 < 1$，故 $\rho\left(\mathbf{A}\right) < 1$；解 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{x} = \mathbf{d}$ 得总产出 $\mathbf{x} \approx \left(215.91, 319.44, 407.83\right)^{\mathsf{T}} > \mathbf{0}$；第二需求增加 $15$ 后，增量 $\Delta\mathbf{x} = \left(\mathbf{I} - \mathbf{A}\right)^{-1}\left(0, 15, 0\right)^{\mathsf{T}} \approx \left(3.41, 20.83, 6.44\right)^{\mathsf{T}}$。一般地，$\rho\left(\mathbf{A}\right) < 1$ 保证 $\displaystyle \left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^\infty \mathbf{A}^k \geq \mathbf{0}$，故对任意非负需求产出恒非负。
 :::
 
 ### 数值线性代数
@@ -2492,7 +2492,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-Vandermonde 矩阵 $\mathbf{V} = \left[\begin{smallmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{smallmatrix}\right]$，$\det\left(\mathbf{V}\right) = 2$；解得二次插值多项式为 $p\left(x\right) = 2x^2 + 1$。一般公式 $\det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$ 可通过按列递推消元或多项式根性质归纳证得。
+Vandermonde 矩阵 $\mathbf{V} = \left[\begin{smallmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{smallmatrix}\right]$，$\det\left(\mathbf{V}\right) = 2$；解得二次插值多项式为 $p\left(x\right) = 2x^2 + 1$。一般公式 $\displaystyle \det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$ 可通过按列递推消元或多项式根性质归纳证得。
 :::
 
 ::: exercise {#ex-ma-132 title="三对角矩阵谱理论"}
@@ -2540,7 +2540,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-该图由两个连通分量 $\left\{1, 2, 3\right\}$ 与 $\left\{4, 5, 6\right\}$ 组成，故 $\rank\left(\mathbf{L}\right) = 4$，零特征值重数为 $2$，零空间一组基为 $\left\{\left(1, 1, 1, 0, 0, 0\right)^{\mathsf{T}}, \left(0, 0, 0, 1, 1, 1\right)^{\mathsf{T}}\right\}$。一般地，由二次型 $\mathbf{x}^{\mathsf{T}}\mathbf{L}\mathbf{x} = \sum_{\left\{i, j\right\} \in E} w_{ij}\left(x_i - x_j\right)^2 = 0$ 知 $\mathbf{x} \in \ker\left(\mathbf{L}\right)$ 当且仅当 $\mathbf{x}$ 在每个连通分量上取常数，故 $\dim\ker\left(\mathbf{L}\right)$ 等于连通分量个数。
+该图由两个连通分量 $\left\{1, 2, 3\right\}$ 与 $\left\{4, 5, 6\right\}$ 组成，故 $\rank\left(\mathbf{L}\right) = 4$，零特征值重数为 $2$，零空间一组基为 $\left\{\left(1, 1, 1, 0, 0, 0\right)^{\mathsf{T}}, \left(0, 0, 0, 1, 1, 1\right)^{\mathsf{T}}\right\}$。一般地，由二次型 $\displaystyle \mathbf{x}^{\mathsf{T}}\mathbf{L}\mathbf{x} = \sum_{\left\{i, j\right\} \in E} w_{ij}\left(x_i - x_j\right)^2 = 0$ 知 $\mathbf{x} \in \ker\left(\mathbf{L}\right)$ 当且仅当 $\mathbf{x}$ 在每个连通分量上取常数，故 $\dim\ker\left(\mathbf{L}\right)$ 等于连通分量个数。
 :::
 
 ::: exercise {#ex-ma-135 title="谱聚类"}
@@ -2584,7 +2584,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-138 title="Wishart 矩阵"}
-设 $\mathbf{x}_1, \dots, \mathbf{x}_n \in \RR^p$ 独立服从 $\mathcal{N}\left(\mathbf{0}, \boldsymbol{\Sigma}\right)$，定义 $\mathbf{W} = \sum_{i=1}^{n} \mathbf{x}_i\mathbf{x}_i^{\mathsf{T}}$ 与 $\mathbf{S} = \frac{1}{n}\mathbf{W}$。
+设 $\mathbf{x}_1, \dots, \mathbf{x}_n \in \RR^p$ 独立服从 $\mathcal{N}\left(\mathbf{0}, \boldsymbol{\Sigma}\right)$，定义 $\displaystyle \mathbf{W} = \sum_{i=1}^{n} \mathbf{x}_i\mathbf{x}_i^{\mathsf{T}}$ 与 $\mathbf{S} = \frac{1}{n}\mathbf{W}$。
 
 1. 求 $\EE\left[\mathbf{W}\right]$；
 2. 求 $\EE\left[\mathbf{S}\right]$；
@@ -2594,7 +2594,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\EE\left[\mathbf{W}\right] = n\boldsymbol{\Sigma}$，$\EE\left[\mathbf{S}\right] = \boldsymbol{\Sigma}$；因 $\mathbf{v}^{\mathsf{T}}\mathbf{S}\mathbf{v} = \frac{1}{n}\sum_i \left(\mathbf{v}^{\mathsf{T}}\mathbf{x}_i\right)^2 \geq 0$ 故 $\mathbf{S} \succeq \mathbf{0}$；当 $n < p$ 时 $\rank\left(\mathbf{S}\right) \leq n < p$ 故必奇异；当 $\boldsymbol{\Sigma} \succ \mathbf{0}$ 且 $n \geq p$ 时，样本矩阵满行秩的概率为 $1$（奇异集在 $\RR^{p \times n}$ 中勒贝格测度为零），故 $\mathbf{S}$ 几乎必然正定。
+$\EE\left[\mathbf{W}\right] = n\boldsymbol{\Sigma}$，$\EE\left[\mathbf{S}\right] = \boldsymbol{\Sigma}$；因 $\displaystyle \mathbf{v}^{\mathsf{T}}\mathbf{S}\mathbf{v} = \frac{1}{n}\sum_i \left(\mathbf{v}^{\mathsf{T}}\mathbf{x}_i\right)^2 \geq 0$ 故 $\mathbf{S} \succeq \mathbf{0}$；当 $n < p$ 时 $\rank\left(\mathbf{S}\right) \leq n < p$ 故必奇异；当 $\boldsymbol{\Sigma} \succ \mathbf{0}$ 且 $n \geq p$ 时，样本矩阵满行秩的概率为 $1$（奇异集在 $\RR^{p \times n}$ 中勒贝格测度为零），故 $\mathbf{S}$ 几乎必然正定。
 :::
 
 ::: exercise {#ex-ma-139 title="Wigner 半圆律"}
@@ -2656,7 +2656,7 @@ $\EE\left[\mathbf{W}\right] = n\boldsymbol{\Sigma}$，$\EE\left[\mathbf{S}\right
 :::
 
 ::: exercise {#ex-ma-143 title="矩阵集中不等式"}
-设 $\mathbf{X}_1, \dots, \mathbf{X}_n \in \CC^{d \times d}$ 为独立的零均值 Hermitian 随机矩阵，几乎必然满足 $\left\lVert \mathbf{X}_i \right\rVert_2 \leq R$。定义 $\mathbf{S}_n = \sum_{i=1}^{n} \mathbf{X}_i$ 与 $v = \left\lVert \sum_{i=1}^{n} \EE\left[\mathbf{X}_i^2\right] \right\rVert_2$。
+设 $\mathbf{X}_1, \dots, \mathbf{X}_n \in \CC^{d \times d}$ 为独立的零均值 Hermitian 随机矩阵，几乎必然满足 $\left\lVert \mathbf{X}_i \right\rVert_2 \leq R$。定义 $\displaystyle \mathbf{S}_n = \sum_{i=1}^{n} \mathbf{X}_i$ 与 $\displaystyle v = \left\lVert \sum_{i=1}^{n} \EE\left[\mathbf{X}_i^2\right] \right\rVert_2$。
 
 1. 求 $\EE\left[\mathbf{S}_n\right]$；
 2. 推导 $\EE\left[\left\lVert \mathbf{S}_n \right\rVert_{\mathrm{F}}^2\right]$；
@@ -2671,7 +2671,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\EE\left[\mathbf{S}_n\right] = \mathbf{0}$；利用独立零均值性消去交叉项得 $\EE\left[\left\lVert \mathbf{S}_n \right\rVert_{\mathrm{F}}^2\right] = \sum_{i=1}^{n} \tr\left(\EE\left[\mathbf{X}_i^2\right]\right)$；Markov 不等式仅给出多项式衰减界 $\PP\left(\left\lVert \mathbf{S}_n \right\rVert_2 \geq t\right) \leq \EE\left[\left\lVert \mathbf{S}_n \right\rVert_{\mathrm{F}}^2\right] / t^2$，而矩阵 Bernstein 不等式给出指数尾部衰减且维数依赖仅为对数因子 $\ln\left(2d\right)$。
+$\EE\left[\mathbf{S}_n\right] = \mathbf{0}$；利用独立零均值性消去交叉项得 $\displaystyle \EE\left[\left\lVert \mathbf{S}_n \right\rVert_{\mathrm{F}}^2\right] = \sum_{i=1}^{n} \tr\left(\EE\left[\mathbf{X}_i^2\right]\right)$；Markov 不等式仅给出多项式衰减界 $\PP\left(\left\lVert \mathbf{S}_n \right\rVert_2 \geq t\right) \leq \EE\left[\left\lVert \mathbf{S}_n \right\rVert_{\mathrm{F}}^2\right] / t^2$，而矩阵 Bernstein 不等式给出指数尾部衰减且维数依赖仅为对数因子 $\ln\left(2d\right)$。
 :::
 
 ::: exercise {#ex-ma-144 title="随机矩阵普适性数值研究"}
@@ -2945,7 +2945,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\det\left(\boldsymbol{\Sigma}\right) = 13 > 0$，顺序主子式为 $4, 8, 13$，故正定；Cholesky 因子为 $\mathbf{L} = \left[\begin{smallmatrix} 2 & 0 & 0 \\ 1 & \sqrt{2} & 0 \\ \frac{1}{2} & \frac{1}{2\sqrt{2}} & \frac{\sqrt{13}}{2\sqrt{2}} \end{smallmatrix}\right]$；归一化常数为 $\left(2\pi\right)^{-3/2} 13^{-1/2}$；给定 $X_1 = 2,\; X_2 = 3$ 时 $X_3$ 的条件分布为 $\mathcal{N}\left(\frac{27}{8}, \frac{13}{8}\right)$，其中条件方差 $\frac{13}{8}$ 恰为 $\boldsymbol{\Sigma}$ 关于左上 $2 \times 2$ 块的 Schur 补；白化变换可取 $\mathbf{L}^{-1}\left(\mathbf{X} - \boldsymbol{\mu}\right)$；高斯极大似然估计为 $\hat{\boldsymbol{\Sigma}}_{\mathrm{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$。
+$\det\left(\boldsymbol{\Sigma}\right) = 13 > 0$，顺序主子式为 $4, 8, 13$，故正定；Cholesky 因子为 $\mathbf{L} = \left[\begin{smallmatrix} 2 & 0 & 0 \\ 1 & \sqrt{2} & 0 \\ \frac{1}{2} & \frac{1}{2\sqrt{2}} & \frac{\sqrt{13}}{2\sqrt{2}} \end{smallmatrix}\right]$；归一化常数为 $\left(2\pi\right)^{-3/2} 13^{-1/2}$；给定 $X_1 = 2,\; X_2 = 3$ 时 $X_3$ 的条件分布为 $\mathcal{N}\left(\frac{27}{8}, \frac{13}{8}\right)$，其中条件方差 $\frac{13}{8}$ 恰为 $\boldsymbol{\Sigma}$ 关于左上 $2 \times 2$ 块的 Schur 补；白化变换可取 $\mathbf{L}^{-1}\left(\mathbf{X} - \boldsymbol{\mu}\right)$；高斯极大似然估计为 $\displaystyle \hat{\boldsymbol{\Sigma}}_{\mathrm{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$。
 :::
 
 ::: exercise {#ex-ma-156 title="耦合振动系统与广义特征值"}
@@ -3035,7 +3035,7 @@ $\mathbf{A}$ 的特征值为 $1.9, 1.9, -0.8$，因存在负特征值而不半�
 考虑深度线性神经网络 $\mathbf{y} = \mathbf{W}_L\mathbf{W}_{L-1}\cdots\mathbf{W}_1\mathbf{x}$。
 
 1. 推导输出关于输入的雅可比矩阵；
-2. 证明 $\left\lVert \frac{\partial \mathbf{y}}{\partial \mathbf{x}} \right\rVert_2 \leq \prod_{i=1}^{L} \left\lVert \mathbf{W}_i \right\rVert_2$；
+2. 证明 $\displaystyle \left\lVert \frac{\partial \mathbf{y}}{\partial \mathbf{x}} \right\rVert_2 \leq \prod_{i=1}^{L} \left\lVert \mathbf{W}_i \right\rVert_2$；
 3. 当各 $\mathbf{W}_i$ 为方阵时，推导最小奇异值的乘积下界；
 4. 分别采用高斯初始化、正交初始化与谱归一化，对深度 $L = 5, 10, 20, 50$、宽度 $100$ 的网络计算总雅可比矩阵的奇异值分布并分析梯度消失与爆炸现象；
 5. 对某权重矩阵作截断 SVD，并构造低秩更新 $\mathbf{W}' = \mathbf{W} + \mathbf{B}\mathbf{A}$ 研究秩与表达能力的关系；
@@ -3043,7 +3043,7 @@ $\mathbf{A}$ 的特征值为 $1.9, 1.9, -0.8$，因存在负特征值而不半�
 :::
 
 ::: solution {fold="closed"}
-雅可比矩阵为 $\frac{\partial \mathbf{y}}{\partial \mathbf{x}} = \mathbf{W}_L\cdots\mathbf{W}_1$，由谱范数次乘性立得上界，由 $\sigma_{\min}\left(\mathbf{A}\mathbf{B}\right) \geq \sigma_{\min}\left(\mathbf{A}\right)\sigma_{\min}\left(\mathbf{B}\right)$ 得方阵情形下界 $\prod_{i=1}^{L} \sigma_{\min}\left(\mathbf{W}_i\right)$。普通高斯初始化易导致奇异值随深度 $L$ 指数级坍塌或爆炸；正交初始化保持全部奇异值为 $1$，谱归一化控制最大奇异值不超过 $1$；低秩更新 $\mathbf{W}' = \mathbf{W} + \mathbf{B}\mathbf{A}$ 将增量限制在至多 $r$ 维子空间内。
+雅可比矩阵为 $\frac{\partial \mathbf{y}}{\partial \mathbf{x}} = \mathbf{W}_L\cdots\mathbf{W}_1$，由谱范数次乘性立得上界，由 $\sigma_{\min}\left(\mathbf{A}\mathbf{B}\right) \geq \sigma_{\min}\left(\mathbf{A}\right)\sigma_{\min}\left(\mathbf{B}\right)$ 得方阵情形下界 $\displaystyle \prod_{i=1}^{L} \sigma_{\min}\left(\mathbf{W}_i\right)$。普通高斯初始化易导致奇异值随深度 $L$ 指数级坍塌或爆炸；正交初始化保持全部奇异值为 $1$，谱归一化控制最大奇异值不超过 $1$；低秩更新 $\mathbf{W}' = \mathbf{W} + \mathbf{B}\mathbf{A}$ 将增量限制在至多 $r$ 维子空间内。
 :::
 
 ::: exercise {#ex-ma-160 title="矩阵分析综合计算研究项目"}
@@ -3058,5 +3058,5 @@ $\mathbf{A}$ 的特征值为 $1.9, 1.9, -0.8$，因存在负特征值而不半�
 :::
 
 ::: solution {fold="closed"}
-综合研究要点：$\kappa_2\left(\mathbf{A}\right) = 10^8$，基于奇异值归一化分布 $p_i = \sigma_i / \sum_j \sigma_j$ 的熵有效秩为 $\exp\left(-\sum_i p_i \ln p_i\right)$；双精度下直接求逆受病态与观测噪声双重放大，截断 SVD 与 Tikhonov 正则化通过抑制小奇异值方向的噪声放大可显著改善前向误差；对称扰动 $\left\lVert \mathbf{E} \right\rVert_2 \geq \lambda_{\min}\left(\mathbf{A}\right) = 10^{-8}$ 时即可能破坏正定性，且主子空间稳定性由 Davis–Kahan 谱间隔控制。
+综合研究要点：$\kappa_2\left(\mathbf{A}\right) = 10^8$，基于奇异值归一化分布 $\displaystyle p_i = \sigma_i / \sum_j \sigma_j$ 的熵有效秩为 $\displaystyle \exp\left(-\sum_i p_i \ln p_i\right)$；双精度下直接求逆受病态与观测噪声双重放大，截断 SVD 与 Tikhonov 正则化通过抑制小奇异值方向的噪声放大可显著改善前向误差；对称扰动 $\left\lVert \mathbf{E} \right\rVert_2 \geq \lambda_{\min}\left(\mathbf{A}\right) = 10^{-8}$ 时即可能破坏正定性，且主子空间稳定性由 Davis–Kahan 谱间隔控制。
 :::

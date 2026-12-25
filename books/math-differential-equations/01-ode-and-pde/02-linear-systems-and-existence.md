@@ -45,7 +45,7 @@ $$
 $$ {#eq-de-matrix-exp}
 :::
 
-由于在任意算子范数下 $\sum_{k=0}^{\infty} \frac{\left\lVert \mathbf{A} \right\rVert^k \left\lvert t \right\rvert^k}{k!} = \mathrm{e}^{\left\lVert \mathbf{A} \right\rVert\left\lvert t \right\rvert} < \infty$，级数 @ref(eq-de-matrix-exp)在任意有界区间上一致收敛，允许逐项求导，从而立即可得基本性质：
+由于在任意算子范数下 $\displaystyle \sum_{k=0}^{\infty} \frac{\left\lVert \mathbf{A} \right\rVert^k \left\lvert t \right\rvert^k}{k!} = \mathrm{e}^{\left\lVert \mathbf{A} \right\rVert\left\lvert t \right\rvert} < \infty$，级数 @ref(eq-de-matrix-exp)在任意有界区间上一致收敛，允许逐项求导，从而立即可得基本性质：
 
 1. $\left.\mathrm{e}^{\mathbf{A}t}\right\rvert_{t=0} = \mathbf{I}$，且 $\frac{\mathrm{d} }{\mathrm{d} t}\mathrm{e}^{\mathbf{A}t} = \mathbf{A}\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{\mathbf{A}t}\mathbf{A}$；因此初值问题 @ref(eq-de-const-linear-sys)的唯一解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0$。
 2. 半群性质与可逆性：对任意 $s, t \in \RR$ 有 $\mathrm{e}^{\mathbf{A}\left(t + s\right)} = \mathrm{e}^{\mathbf{A}t}\mathrm{e}^{\mathbf{A}s}$，故 $\mathrm{e}^{\mathbf{A}t}$ 恒可逆且 $\left(\mathrm{e}^{\mathbf{A}t}\right)^{-1} = \mathrm{e}^{-\mathbf{A}t}$。若 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$，则 $\mathrm{e}^{\left(\mathbf{A} + \mathbf{B}\right)t} = \mathrm{e}^{\mathbf{A}t}\mathrm{e}^{\mathbf{B}t}$；但当 $\mathbf{A}$ 与 $\mathbf{B}$ 不可交换时，该乘法公式一般不成立。
@@ -87,7 +87,7 @@ $$
 \boldsymbol{\Phi}\left(t, t_0\right) \neq \exp\!\left(\int_{t_0}^t \mathbf{A}\left(s\right)\dif s\right),
 $$ {numbered=false}
 
-仅当 $\mathbf{A}\left(t\right)$ 与其积分 $\int_{t_0}^t \mathbf{A}\left(s\right)\dif s$ 处处可交换（例如所有时刻 $\mathbf{A}\left(t_1\right)\mathbf{A}\left(t_2\right) = \mathbf{A}\left(t_2\right)\mathbf{A}\left(t_1\right)$）时等式才成立；否则必须采用戴森级数（Peano–Baker 级数）或马格努斯展开。此外，基本解矩阵的行列式满足刘维尔公式（Liouville's Formula）：
+仅当 $\mathbf{A}\left(t\right)$ 与其积分 $\displaystyle \int_{t_0}^t \mathbf{A}\left(s\right)\dif s$ 处处可交换（例如所有时刻 $\mathbf{A}\left(t_1\right)\mathbf{A}\left(t_2\right) = \mathbf{A}\left(t_2\right)\mathbf{A}\left(t_1\right)$）时等式才成立；否则必须采用戴森级数（Peano–Baker 级数）或马格努斯展开。此外，基本解矩阵的行列式满足刘维尔公式（Liouville's Formula）：
 
 $$
 \det\boldsymbol{\Phi}\left(t\right) = \det\boldsymbol{\Phi}\left(t_0\right) \exp\!\left(\int_{t_0}^t \tr\mathbf{A}\left(s\right)\dif s\right),
@@ -163,7 +163,7 @@ $$ {#eq-de-picard-iter}
 :::
 
 ::: proof
-初值问题 @ref(eq-de-ivp-general)在 $I$ 上等价于连续函数空间中的 Volterra 积分方程 $\mathbf{x}\left(t\right) = \left(\mathcal{T}\mathbf{x}\right)\left(t\right) \coloneqq \mathbf{x}_0 + \int_{t_0}^t \mathbf{f}\left(s, \mathbf{x}\left(s\right)\right)\dif s$。定义闭子集 $X \coloneqq \left\{\mathbf{x} \in C\left(I; \RR^n\right) \mid \sup_{t \in I}\left\lVert \mathbf{x}\left(t\right) - \mathbf{x}_0 \right\rVert \leq b\right\}$，并赋予加权 Bielecki 范数
+初值问题 @ref(eq-de-ivp-general)在 $I$ 上等价于连续函数空间中的 Volterra 积分方程 $\displaystyle \mathbf{x}\left(t\right) = \left(\mathcal{T}\mathbf{x}\right)\left(t\right) \coloneqq \mathbf{x}_0 + \int_{t_0}^t \mathbf{f}\left(s, \mathbf{x}\left(s\right)\right)\dif s$。定义闭子集 $X \coloneqq \left\{\mathbf{x} \in C\left(I; \RR^n\right) \mid \sup_{t \in I}\left\lVert \mathbf{x}\left(t\right) - \mathbf{x}_0 \right\rVert \leq b\right\}$，并赋予加权 Bielecki 范数
 
 $$
 \left\lVert \mathbf{u} \right\rVert_\lambda \coloneqq \sup_{t \in I} \mathrm{e}^{-\lambda\left\lvert t - t_0 \right\rvert} \left\lVert \mathbf{u}\left(t\right) \right\rVert, \qquad \lambda > L.
@@ -212,7 +212,7 @@ $$ {#eq-de-gronwall}
 :::
 
 ::: proof
-令辅助函数 $v\left(t\right) \coloneqq a + L\int_{t_0}^t u\left(s\right)\dif s$，则 $v \in C^1\left[t_0, T\right]$，$v\left(t_0\right) = a$，且 $u\left(t\right) \leq v\left(t\right)$ 给出微分不等式 $v'\left(t\right) = L u\left(t\right) \leq L v\left(t\right)$。两端同乘积分因子 $\mathrm{e}^{-L\left(t - t_0\right)}$ 得 $\frac{\mathrm{d} }{\mathrm{d} t}\bigl(\mathrm{e}^{-L\left(t - t_0\right)} v\left(t\right)\bigr) \leq 0$，从 $t_0$ 积分至 $t$ 即得 $v\left(t\right) \leq a\mathrm{e}^{L\left(t - t_0\right)}$，进而 $u\left(t\right) \leq v\left(t\right) \leq a\mathrm{e}^{L\left(t - t_0\right)}$。
+令辅助函数 $\displaystyle v\left(t\right) \coloneqq a + L\int_{t_0}^t u\left(s\right)\dif s$，则 $v \in C^1\left[t_0, T\right]$，$v\left(t_0\right) = a$，且 $u\left(t\right) \leq v\left(t\right)$ 给出微分不等式 $v'\left(t\right) = L u\left(t\right) \leq L v\left(t\right)$。两端同乘积分因子 $\mathrm{e}^{-L\left(t - t_0\right)}$ 得 $\frac{\mathrm{d} }{\mathrm{d} t}\bigl(\mathrm{e}^{-L\left(t - t_0\right)} v\left(t\right)\bigr) \leq 0$，从 $t_0$ 积分至 $t$ 即得 $v\left(t\right) \leq a\mathrm{e}^{L\left(t - t_0\right)}$，进而 $u\left(t\right) \leq v\left(t\right) \leq a\mathrm{e}^{L\left(t - t_0\right)}$。
 :::
 
 若 $\mathbf{x}\left(t\right)$ 与 $\mathbf{y}\left(t\right)$ 是同一 Lipschitz 方程 $\dot{\mathbf{x}} = \mathbf{f}\left(t, \mathbf{x}\right)$ 分别对应初值 $\mathbf{x}_0$ 与 $\mathbf{y}_0$ 的解，将两者写成积分方程并相减取范数，有

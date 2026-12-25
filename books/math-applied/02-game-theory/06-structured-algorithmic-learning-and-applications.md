@@ -18,7 +18,7 @@ $$
 u_i\left(s_i', s_{-i}\right) - u_i\left(s_i, s_{-i}\right) = \Phi\left(s_i', s_{-i}\right) - \Phi\left(s_i, s_{-i}\right),
 $$ {#eq-gt-exact-potential}
 
-则称该博弈为精确势博弈（Exact Potential Game）；若差值同号则称序数势博弈，若按正权 $w_i$ 成比例则称加权势博弈。在拥塞博弈（Congestion Game）中，各参与者从共享资源集 $E$ 中选取子集 $s_i \subseteq E$，资源 $e$ 的负载为 $n_e(s) \coloneqq \left\lvert \left\{i \mid e \in s_i\right\} \right\rvert$，参与者成本为 $c_i(s) = \sum_{e \in s_i} c_e(n_e(s))$。
+则称该博弈为精确势博弈（Exact Potential Game）；若差值同号则称序数势博弈，若按正权 $w_i$ 成比例则称加权势博弈。在拥塞博弈（Congestion Game）中，各参与者从共享资源集 $E$ 中选取子集 $s_i \subseteq E$，资源 $e$ 的负载为 $n_e(s) \coloneqq \left\lvert \left\{i \mid e \in s_i\right\} \right\rvert$，参与者成本为 $\displaystyle c_i(s) = \sum_{e \in s_i} c_e(n_e(s))$。
 :::
 
 ::: theorem {#thm-gt-rosenthal title="罗森塔尔势函数定理（Rosenthal, 1973）"}
@@ -35,15 +35,15 @@ $$ {#eq-gt-rosenthal}
 
 - 网络博弈与图博弈（Graphical Game）：个体收益 $u_i(s_i, s_{N(i)})$ 仅依赖于图 $G = (V, E)$ 中的邻居集合 $N(i)$，大幅降低表示与计算复杂度。
 - 超模博弈（Supermodular Game）：刻画策略互补性，在光滑标量策略情形对应交叉偏导非负 $\frac{\partial^2 u_i}{\partial s_i \partial s_j} \geq 0$（$j \neq i$）。借助格论与塔斯基不动点定理（Tarski Fixed Point Theorem），可保证最小与最大纯策略均衡的存在性及单调比较静态。
-- 广义纳什均衡（GNE）：参与者可行策略集 $S_i(s_{-i})$ 亦受制于他人策略（如共享资源约束 $\sum_{i=1}^{n} s_i \leq C$），对应均衡满足 $s_i^* \in \arg\max_{s_i \in S_i(s_{-i}^*)} u_i(s_i, s_{-i}^*)$。
+- 广义纳什均衡（GNE）：参与者可行策略集 $S_i(s_{-i})$ 亦受制于他人策略（如共享资源约束 $\displaystyle \sum_{i=1}^{n} s_i \leq C$），对应均衡满足 $s_i^* \in \arg\max_{s_i \in S_i(s_{-i}^*)} u_i(s_i, s_{-i}^*)$。
 
 ## 均衡刻画的高级数学工具 {#sec-gt-math-tools}
 
 连续策略博弈与广义纳什均衡的计算深度依赖变分分析与凸优化工具：
 
-**(1)** 不动点理论：布劳威尔（单值连续）、角谷（集合值上半连续）、巴拿赫（压缩映射迭代唯一性）、塔斯基（完备格单调映射）与绍德尔（无穷维紧算子）不动点定理分别支撑不同空间中的均衡存在性。
+1. 不动点理论：布劳威尔（单值连续）、角谷（集合值上半连续）、巴拿赫（压缩映射迭代唯一性）、塔斯基（完备格单调映射）与绍德尔（无穷维紧算子）不动点定理分别支撑不同空间中的均衡存在性。
 
-**(2)** 变分不等式（Variational Inequality，VI）：对光滑凸成本博弈 $f_i(x_i, x_{-i})$，定义伪梯度算子 $\mathbf{F}(\mathbf{x}) \coloneqq \bigl(\nabla_{x_1} f_1(\mathbf{x}),\, \dots,\, \nabla_{x_n} f_n(\mathbf{x})\bigr)^{\mathsf{T}}$。当可行集 $K = \prod_{i=1}^{n} K_i$ 为闭凸集时，$\mathbf{x}^* \in K$ 为纳什均衡当且仅当满足变分不等式
+2. 变分不等式（Variational Inequality，VI）：对光滑凸成本博弈 $f_i(x_i, x_{-i})$，定义伪梯度算子 $\mathbf{F}(\mathbf{x}) \coloneqq \bigl(\nabla_{x_1} f_1(\mathbf{x}),\, \dots,\, \nabla_{x_n} f_n(\mathbf{x})\bigr)^{\mathsf{T}}$。当可行集 $\displaystyle K = \prod_{i=1}^{n} K_i$ 为闭凸集时，$\mathbf{x}^* \in K$ 为纳什均衡当且仅当满足变分不等式
 
 $$
 \left\langle \mathbf{F}(\mathbf{x}^*), \mathbf{x} - \mathbf{x}^* \right\rangle \geq 0, \qquad \forall \mathbf{x} \in K.
@@ -51,9 +51,9 @@ $$ {#eq-gt-vi}
 
   在共享约束的广义纳什博弈中，@ref(eq-gt-vi)刻画具有公共拉格朗日乘子的变分均衡。
 
-**(3)** 线性互补问题（LCP）：寻找向量 $\mathbf{w}, \mathbf{z}$ 满足 $\mathbf{w} = \mathbf{M}\mathbf{z} + \mathbf{q}$，$\mathbf{w} \geq \mathbf{0}$，$\mathbf{z} \geq \mathbf{0}$，$\mathbf{w}^{\mathsf{T}}\mathbf{z} = 0$。双矩阵博弈的纳什均衡可等价转化为 LCP，并由经典的莱姆克–豪森（Lemke–Howson）路径追踪算法求解。
+3. 线性互补问题（LCP）：寻找向量 $\mathbf{w}, \mathbf{z}$ 满足 $\mathbf{w} = \mathbf{M}\mathbf{z} + \mathbf{q}$，$\mathbf{w} \geq \mathbf{0}$，$\mathbf{z} \geq \mathbf{0}$，$\mathbf{w}^{\mathsf{T}}\mathbf{z} = 0$。双矩阵博弈的纳什均衡可等价转化为 LCP，并由经典的莱姆克–豪森（Lemke–Howson）路径追踪算法求解。
 
-**(4)** 凸凹鞍点优化与耦合 KKT 条件：西翁极小极大定理（Sion's Minimax Theorem）将冯·诺依曼定理推广至一般紧凸集上的拟凸–拟凹连续函数；联立各参与者的约束优化 KKT 系统则给出光滑约束博弈的候选均衡方程组。
+4. 凸凹鞍点优化与耦合 KKT 条件：西翁极小极大定理（Sion's Minimax Theorem）将冯·诺依曼定理推广至一般紧凸集上的拟凸–拟凹连续函数；联立各参与者的约束优化 KKT 系统则给出光滑约束博弈的候选均衡方程组。
 
 ## 算法博弈论：计算复杂度与无政府代价 {#sec-gt-agt}
 
@@ -69,7 +69,7 @@ $$ {#eq-gt-poa-pos}
 恒有 $1 \leq \mathrm{PoS} \leq \mathrm{PoA}$。在连续非原子交通流网络中，均衡表现为沃德罗普均衡（Wardrop Equilibrium）：所有承载正流量的路径具有相等且最小的行驶成本。
 
 ::: theorem {#thm-gt-smoothness title="拉夫加登光滑性框架（Roughgarden Smoothness）"}
-称成本最小化博弈（满足 $C(s) = \sum_{i=1}^{n} c_i(s)$）为 $(\lambda, \mu)$-光滑的（其中 $\lambda > 0, \mu < 1$），若对任意两个策略组合 $s, s^* \in S$ 均有
+称成本最小化博弈（满足 $\displaystyle C(s) = \sum_{i=1}^{n} c_i(s)$）为 $(\lambda, \mu)$-光滑的（其中 $\lambda > 0, \mu < 1$），若对任意两个策略组合 $s, s^* \in S$ 均有
 
 $$
 \sum_{i=1}^{n} c_i\left(s_i^*, s_{-i}\right) \leq \lambda C(s^*) + \mu C(s).
@@ -90,7 +90,7 @@ $$ {#eq-gt-smoothness-poa}
 
 博弈学习研究参与者如何在反复交互中动态更新策略以逼近均衡：
 
-**·** 最优反应动态与虚拟博弈（Fictitious Play）：前者每轮直接对对手上轮策略作最优反应 $s_i^{t+1} \in \operatorname{BR}_i(s_{-i}^t)$，容易振荡；后者维护对手历史经验频率 $\hat{\sigma}_{-i}^t = \frac{1}{t}\sum_{\tau=1}^{t} \delta_{s_{-i}^\tau}$ 并对其作最优反应，在有限双人零和博弈与势博弈中经验分布收敛至纳什均衡。
+**·** 最优反应动态与虚拟博弈（Fictitious Play）：前者每轮直接对对手上轮策略作最优反应 $s_i^{t+1} \in \operatorname{BR}_i(s_{-i}^t)$，容易振荡；后者维护对手历史经验频率 $\displaystyle \hat{\sigma}_{-i}^t = \frac{1}{t}\sum_{\tau=1}^{t} \delta_{s_{-i}^\tau}$ 并对其作最优反应，在有限双人零和博弈与势博弈中经验分布收敛至纳什均衡。
 
 **·** 无后悔学习（No-Regret Learning）：定义参与者 $i$ 的外部后悔（External Regret）为
 
@@ -98,9 +98,9 @@ $$
 R_i(T) \coloneqq \max_{a_i \in A_i} \sum_{t=1}^{T} \left[ u_i\left(a_i, a_{-i}^t\right) - u_i\left(a^t\right) \right].
 $$ {#eq-gt-regret}
 
-  若 $\lim_{T \to \infty} R_i(T)/T \leq 0$，则称该算法具有无后悔性质。经典实现为乘法权重更新（MWU）：$w_{i,t+1} = w_{i,t}\mathrm{e}^{\eta r_{i,t}}$ 并归一化为概率。当所有参与者均采用无外部后悔算法时，时间平均联合经验分布收敛至粗相关均衡集 $\mathrm{CCE}$；若采用无交换后悔算法，则收敛至相关均衡集 $\mathrm{CE}$；在双人零和博弈中，双方平均策略收敛至极小极大均衡。
+  若 $\displaystyle \lim_{T \to \infty} R_i(T)/T \leq 0$，则称该算法具有无后悔性质。经典实现为乘法权重更新（MWU）：$w_{i,t+1} = w_{i,t}\mathrm{e}^{\eta r_{i,t}}$ 并归一化为概率。当所有参与者均采用无外部后悔算法时，时间平均联合经验分布收敛至粗相关均衡集 $\mathrm{CCE}$；若采用无交换后悔算法，则收敛至相关均衡集 $\mathrm{CE}$；在双人零和博弈中，双方平均策略收敛至极小极大均衡。
 
-**·** 反事实后悔最小化（CFR）：针对大规模不完美信息扩展式博弈（如德州扑克），在每个信息集 $I$ 上维护反事实后悔 $R_i^T(I, a) = \sum_{t=1}^{T} [v_i(\sigma_{I \to a}^t, I) - v_i(\sigma^t, I)]$，并通过后悔匹配 $\sigma_i^{T+1}(I, a) \propto [R_i^T(I, a)]_+$ 更新策略，在有限双人零和完美记忆博弈中平均策略收敛至纳什均衡。
+**·** 反事实后悔最小化（CFR）：针对大规模不完美信息扩展式博弈（如德州扑克），在每个信息集 $I$ 上维护反事实后悔 $\displaystyle R_i^T(I, a) = \sum_{t=1}^{T} [v_i(\sigma_{I \to a}^t, I) - v_i(\sigma^t, I)]$，并通过后悔匹配 $\sigma_i^{T+1}(I, a) \propto [R_i^T(I, a)]_+$ 更新策略，在有限双人零和完美记忆博弈中平均策略收敛至纳什均衡。
 
 **·** 连续鞍点算法：对 $\min_x \max_y f(x, y)$ 直接执行梯度下降–上升（GDA）在双线性问题 $f(x, y) = xy$ 中会沿圆周向外螺旋发散；外梯度法（Extragradient）引入预测–校正两步：
 
@@ -145,7 +145,7 @@ $$ {#eq-gt-kyle}
 噪声交易波动 $\sigma_u$ 越大，市场深度 $1/\lambda^*$ 越高，知情交易者得以隐藏更激进的头寸，且恰好有一半的私有信息方差被融入成交价。
 :::
 
-此外，多做市商库存风险竞争（$J_i = \mathbb{E}[\mathrm{PnL}_i] - \gamma_i \mathbb{E}[\int_0^T q_{i,t}^2 \dif t]$）、含永久价格冲击的多机构最优执行微分/平均场博弈（$\dif S_t = -\kappa \sum_i \nu_{i,t}\dif t + \sigma\dif W_t$）、稳健对抗交易策略 $\max_\pi \min_{\theta\in\Theta} \mathbb{E}_\theta[U(W_T^\pi)]$，以及利用夏普利值对均值–方差投资组合价值函数 $v(S) = \max_{\mathbf{w} \in \mathcal{W}(S)} (\mathbf{w}^{\mathsf{T}}\boldsymbol{\mu} - \frac{\gamma}{2}\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w})$ 进行多策略归因，均为博弈论在现代量化金融中的核心应用。
+此外，多做市商库存风险竞争（$\displaystyle J_i = \mathbb{E}[\mathrm{PnL}_i] - \gamma_i \mathbb{E}[\int_0^T q_{i,t}^2 \dif t]$）、含永久价格冲击的多机构最优执行微分/平均场博弈（$\displaystyle \dif S_t = -\kappa \sum_i \nu_{i,t}\dif t + \sigma\dif W_t$）、稳健对抗交易策略 $\max_\pi \min_{\theta\in\Theta} \mathbb{E}_\theta[U(W_T^\pi)]$，以及利用夏普利值对均值–方差投资组合价值函数 $v(S) = \max_{\mathbf{w} \in \mathcal{W}(S)} (\mathbf{w}^{\mathsf{T}}\boldsymbol{\mu} - \frac{\gamma}{2}\mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w})$ 进行多策略归因，均为博弈论在现代量化金融中的核心应用。
 
 ::: table {#tab-gt-master-theorems caption="博弈论核心奠基定理总览"}
 | **定理名称** | **核心数学结论** |

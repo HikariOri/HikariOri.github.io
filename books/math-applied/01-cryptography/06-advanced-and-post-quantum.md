@@ -30,13 +30,13 @@ $$ {#eq-crypto-shamir-poly}
 
   并向第 $i$ 个参与者分发互异非零横坐标对应的份额 $\left(x_i, y_i\right) = \left(x_i, f\left(x_i\right)\right)$（$i = 1, \dots, n$）。则：
 
-**(1)** 任意 $t$ 个不同份额均可通过拉格朗日插值唯一恢复秘密：
+1. 任意 $t$ 个不同份额均可通过拉格朗日插值唯一恢复秘密：
 
 $$
 s = f\left(0\right) = \sum_{i=1}^t y_i \prod_{\substack{j = 1 \\ j \neq i}}^t \frac{-x_j}{x_i - x_j} \pmod{p};
 $$ {#eq-crypto-shamir-lagrange}
 
-**(2)** 任意 $k < t$ 个份额与秘密 $s$ 在信息论意义下完全统计独立，不泄露关于 $s$ 的任何比特。
+2. 任意 $k < t$ 个份额与秘密 $s$ 在信息论意义下完全统计独立，不泄露关于 $s$ 的任何比特。
 :::
 
 ::: proof
@@ -59,15 +59,15 @@ $$
 y = f\left(x_1, x_2, \dots, x_n\right),
 $$ {numbered=false}
 
-使得除函数输出 $y$ 及其数学推论之外，任何未超阈值的合谋子集均无法获知诚实方的原始输入。例如，在三方安全求和协议中，各方在模 $q$ 下将自身输入 $x_i$ 加法拆分为 $x_i = s_{i1} + s_{i2} + s_{i3} \pmod{q}$ 并分别发送给对应参与者，各人本地累加收到的份额得 $y_j = \sum_{i=1}^3 s_{ij} \pmod{q}$，最后公开汇总 $\sum_{j=1}^3 y_j \equiv \sum_{i=1}^3 x_i \pmod{q}$ 即可完成隐秘求和。
+使得除函数输出 $y$ 及其数学推论之外，任何未超阈值的合谋子集均无法获知诚实方的原始输入。例如，在三方安全求和协议中，各方在模 $q$ 下将自身输入 $x_i$ 加法拆分为 $x_i = s_{i1} + s_{i2} + s_{i3} \pmod{q}$ 并分别发送给对应参与者，各人本地累加收到的份额得 $\displaystyle y_j = \sum_{i=1}^3 s_{ij} \pmod{q}$，最后公开汇总 $\displaystyle \sum_{j=1}^3 y_j \equiv \sum_{i=1}^3 x_i \pmod{q}$ 即可完成隐秘求和。
 
 构建通用 MPC 协议的三大核心密码组件如下：
 
-**(1)** 不经意传输（Oblivious Transfer, OT）：在 $1$-out-of-$2$ OT 中，发送者持有两消息 $\left(m_0, m_1\right)$，接收者持有选择比特 $b \in \left\{0, 1\right\}$；协议结束时接收者仅获知 $m_b$（对 $m_{1-b}$ 一无所知），而发送者完全不知道 $b$ 的取值。OT 是安全两方计算与众多通用 MPC 协议的完备底层原语。
+1. 不经意传输（Oblivious Transfer, OT）：在 $1$-out-of-$2$ OT 中，发送者持有两消息 $\left(m_0, m_1\right)$，接收者持有选择比特 $b \in \left\{0, 1\right\}$；协议结束时接收者仅获知 $m_b$（对 $m_{1-b}$ 一无所知），而发送者完全不知道 $b$ 的取值。OT 是安全两方计算与众多通用 MPC 协议的完备底层原语。
 
-**(2)** Yao 混淆电路（Garbled Circuit）：将目标函数编译为布尔电路，混淆方为每条电路导线分配对应 $0, 1$ 的两个随机对称密钥标签，并对每个逻辑门真值表加密乱序；求值方借助 OT 获取自身输入对应的导线标签，逐门解密求得最终输出而无法窥探中间明文导线值。
+2. Yao 混淆电路（Garbled Circuit）：将目标函数编译为布尔电路，混淆方为每条电路导线分配对应 $0, 1$ 的两个随机对称密钥标签，并对每个逻辑门真值表加密乱序；求值方借助 OT 获取自身输入对应的导线标签，逐门解密求得最终输出而无法窥探中间明文导线值。
 
-**(3)** Beaver 三元组（Beaver Triple）：在基于秘密分享的算术 MPC 中，线性组合可本地零通信完成，而秘密乘法 $[x] \cdot [y]$ 需借助离线预生成的随机乘法三元组 $\left([a], [b], [c]\right)$（满足 $c = ab$）。在线阶段各方仅需公开掩码差值 $d = x - a$ 与 $e = y - b$（因 $a, b$ 均匀随机故不泄露 $x, y$），再利用代数恒等式
+3. Beaver 三元组（Beaver Triple）：在基于秘密分享的算术 MPC 中，线性组合可本地零通信完成，而秘密乘法 $[x] \cdot [y]$ 需借助离线预生成的随机乘法三元组 $\left([a], [b], [c]\right)$（满足 $c = ab$）。在线阶段各方仅需公开掩码差值 $d = x - a$ 与 $e = y - b$（因 $a, b$ 均匀随机故不泄露 $x, y$），再利用代数恒等式
 
 $$
 xy = \left(a + d\right)\left(b + e\right) = c + db + ea + de,
@@ -183,7 +183,7 @@ $$ {numbered=false}
 4. SIMD 打包（Batching）：利用中国剩余定理将数千个明文槽打包进单个多项式密文实现并行向量化同态运算；
 5. 自举（Bootstrapping）：由 Gentry 提出的里程碑技术——利用加密后的私钥在密文态下同态执行自身的解密电路，从而在不泄露明文与私钥的前提下“刷新”出一个噪声重新归于低位的全新等价密文，借此跨越电路深度上限实现真正的 FHE。
 
-主流现代 FHE 方案的数学特点与应用分工如@ref(tab-crypto-fhe-schemes)所示。例如 CKKS 方案支持复数与实数的定点近似算术，极为契合隐私机器学习中的线性层 $\mathbf{y} = \mathbf{W}\mathbf{x} + \mathbf{b}$ 与激活函数的低阶多项式近似 $f\left(x\right) \approx \sum_{i=0}^d a_i x^i$。须牢记的是，同态加密仅保护数据机密性（且因合法密文可变换而与经典 IND-CCA2 存在本质张力），并不自动证明服务器诚实执行了指定计算。
+主流现代 FHE 方案的数学特点与应用分工如@ref(tab-crypto-fhe-schemes)所示。例如 CKKS 方案支持复数与实数的定点近似算术，极为契合隐私机器学习中的线性层 $\mathbf{y} = \mathbf{W}\mathbf{x} + \mathbf{b}$ 与激活函数的低阶多项式近似 $\displaystyle f\left(x\right) \approx \sum_{i=0}^d a_i x^i$。须牢记的是，同态加密仅保护数据机密性（且因合法密文可变换而与经典 IND-CCA2 存在本质张力），并不自动证明服务器诚实执行了指定计算。
 
 ::: table {#tab-crypto-fhe-schemes caption="现代全同态加密（FHE）主流方案对比"}
 | **方案名称** | **支持运算类型与特点** | **典型应用场景** |
@@ -209,15 +209,15 @@ $$ {numbered=false}
 ::: definition {#def-crypto-lwe-sis title="带误差学习问题（LWE）与短整数解问题（SIS）"}
 设模数 $q \in \NN^+$、维度 $n, m \in \NN^+$，误差分布 $\chi$ 集中在模 $q$ 意义下的小整数上。
 
-**(1)** LWE 问题：随机均匀选取矩阵 $\mathbf{A} \in \ZZ_q^{m \times n}$、秘密向量 $\mathbf{s} \in \ZZ_q^n$ 及小噪声向量 $\mathbf{e} \leftarrow \chi^m$，计算
+1. LWE 问题：随机均匀选取矩阵 $\mathbf{A} \in \ZZ_q^{m \times n}$、秘密向量 $\mathbf{s} \in \ZZ_q^n$ 及小噪声向量 $\mathbf{e} \leftarrow \chi^m$，计算
 
 $$
 \mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e} \pmod{q}.
 $$ {#eq-crypto-lwe}
 
-    若无噪声 $\mathbf{e}$，线性系统 $\mathbf{A}\mathbf{s} \equiv \mathbf{b} \pmod{q}$ 可通过高斯消元瞬间求解；注入小噪声后，给定 $\left(\mathbf{A}, \mathbf{b}\right)$ 恢复秘密 $\mathbf{s}$ 的问题称为 Search-LWE，而区分 $\left(\mathbf{A}, \mathbf{b}\right)$ 与 $\ZZ_q^{m \times n} \times \ZZ_q^m$ 上均匀随机样本的问题称为 Decision-LWE。
+若无噪声 $\mathbf{e}$，线性系统 $\mathbf{A}\mathbf{s} \equiv \mathbf{b} \pmod{q}$ 可通过高斯消元瞬间求解；注入小噪声后，给定 $\left(\mathbf{A}, \mathbf{b}\right)$ 恢复秘密 $\mathbf{s}$ 的问题称为 Search-LWE，而区分 $\left(\mathbf{A}, \mathbf{b}\right)$ 与 $\ZZ_q^{m \times n} \times \ZZ_q^m$ 上均匀随机样本的问题称为 Decision-LWE。
 
-**(2)** SIS 问题：给定均匀随机矩阵 $\mathbf{A} \in \ZZ_q^{m \times n}$ 与范数界 $\beta$，要求寻找非零短整数向量 $\mathbf{z} \in \ZZ^n \setminus \left\{\mathbf{0}\right\}$，使得
+2. SIS 问题：给定均匀随机矩阵 $\mathbf{A} \in \ZZ_q^{m \times n}$ 与范数界 $\beta$，要求寻找非零短整数向量 $\mathbf{z} \in \ZZ^n \setminus \left\{\mathbf{0}\right\}$，使得
 
 $$
 \mathbf{A}\mathbf{z} \equiv \mathbf{0} \pmod{q}, \qquad \left\lVert \mathbf{z} \right\rVert \leq \beta.

@@ -49,7 +49,7 @@ $$ {#eq-calc-newton-opt}
 当决策变量受到等式或不等式约束时，最优解往往落在可行域边界上，此时目标函数梯度通常不再为零。
 
 ::: theorem {#thm-calc-lagrange title="拉格朗日乘数法（Lagrange Multipliers）"}
-设 $f \colon U \subseteq \RR^n \to \RR$ 与约束映射 $\mathbf{h} = \left(h_1, \dots, h_m\right)^{\mathsf{T}} \colon U \to \RR^m$（$m < n$）均属 $C^1$ 类。若 $\mathbf{x}^*$ 是等式约束问题 $\min f\left(\mathbf{x}\right)$ 满足 $\mathbf{h}\left(\mathbf{x}\right) = \mathbf{0}$ 的局部极值点，且雅可比矩阵 $\mathbf{J}_{\mathbf{h}}\left(\mathbf{x}^*\right)$ 行满秩（即梯度 $\nabla h_1\left(\mathbf{x}^*\right), \dots, \nabla h_m\left(\mathbf{x}^*\right)$ 线性无关，称线性无关约束规范 LICQ），则存在唯一乘数向量 $\boldsymbol{\mu}^* = \left(\mu_1^*, \dots, \mu_m^*\right)^{\mathsf{T}} \in \RR^m$，使得拉格朗日函数 $\mathcal{L}\left(\mathbf{x}, \boldsymbol{\mu}\right) = f\left(\mathbf{x}\right) + \sum_{j=1}^m \mu_j h_j\left(\mathbf{x}\right)$ 在 $\left(\mathbf{x}^*, \boldsymbol{\mu}^*\right)$ 处满足驻点方程：
+设 $f \colon U \subseteq \RR^n \to \RR$ 与约束映射 $\mathbf{h} = \left(h_1, \dots, h_m\right)^{\mathsf{T}} \colon U \to \RR^m$（$m < n$）均属 $C^1$ 类。若 $\mathbf{x}^*$ 是等式约束问题 $\min f\left(\mathbf{x}\right)$ 满足 $\mathbf{h}\left(\mathbf{x}\right) = \mathbf{0}$ 的局部极值点，且雅可比矩阵 $\mathbf{J}_{\mathbf{h}}\left(\mathbf{x}^*\right)$ 行满秩（即梯度 $\nabla h_1\left(\mathbf{x}^*\right), \dots, \nabla h_m\left(\mathbf{x}^*\right)$ 线性无关，称线性无关约束规范 LICQ），则存在唯一乘数向量 $\boldsymbol{\mu}^* = \left(\mu_1^*, \dots, \mu_m^*\right)^{\mathsf{T}} \in \RR^m$，使得拉格朗日函数 $\displaystyle \mathcal{L}\left(\mathbf{x}, \boldsymbol{\mu}\right) = f\left(\mathbf{x}\right) + \sum_{j=1}^m \mu_j h_j\left(\mathbf{x}\right)$ 在 $\left(\mathbf{x}^*, \boldsymbol{\mu}^*\right)$ 处满足驻点方程：
 
 $$
 \nabla f\left(\mathbf{x}^*\right) + \sum_{j=1}^m \mu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}, \qquad \mathbf{h}\left(\mathbf{x}^*\right) = \mathbf{0}.
@@ -73,9 +73,9 @@ $$
 \min_{\mathbf{x} \in \RR^n} f\left(\mathbf{x}\right) \qquad \text{满足} \quad g_i\left(\mathbf{x}\right) \leq 0\;\left(i = 1, \dots, p\right), \quad h_j\left(\mathbf{x}\right) = 0\;\left(j = 1, \dots, m\right).
 $$ {numbered=false}
 
-  构造拉格朗日函数 $\mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\mu}\right) = f\left(\mathbf{x}\right) + \sum_{i=1}^p \lambda_i g_i\left(\mathbf{x}\right) + \sum_{j=1}^m \mu_j h_j\left(\mathbf{x}\right)$。在满足约束资格条件（如 LICQ 或凸问题下的 Slater 条件）时，局部最优解 $\mathbf{x}^*$ 必存在乘数 $\boldsymbol{\lambda}^* \in \RR^p, \boldsymbol{\mu}^* \in \RR^m$ 满足四条 KKT 条件：
+  构造拉格朗日函数 $\displaystyle \mathcal{L}\left(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\mu}\right) = f\left(\mathbf{x}\right) + \sum_{i=1}^p \lambda_i g_i\left(\mathbf{x}\right) + \sum_{j=1}^m \mu_j h_j\left(\mathbf{x}\right)$。在满足约束资格条件（如 LICQ 或凸问题下的 Slater 条件）时，局部最优解 $\mathbf{x}^*$ 必存在乘数 $\boldsymbol{\lambda}^* \in \RR^p, \boldsymbol{\mu}^* \in \RR^m$ 满足四条 KKT 条件：
 
-1. 驻点条件（Stationarity）：$\nabla_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) = \nabla f\left(\mathbf{x}^*\right) + \sum_{i=1}^p \lambda_i^* \nabla g_i\left(\mathbf{x}^*\right) + \sum_{j=1}^m \mu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}$；
+1. 驻点条件（Stationarity）：$\displaystyle \nabla_{\mathbf{x}} \mathcal{L}\left(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*\right) = \nabla f\left(\mathbf{x}^*\right) + \sum_{i=1}^p \lambda_i^* \nabla g_i\left(\mathbf{x}^*\right) + \sum_{j=1}^m \mu_j^* \nabla h_j\left(\mathbf{x}^*\right) = \mathbf{0}$；
 2. 原始可行性（Primal Feasibility）：$g_i\left(\mathbf{x}^*\right) \leq 0$，$h_j\left(\mathbf{x}^*\right) = 0$；
 3. 对偶可行性（Dual Feasibility）：$\lambda_i^* \geq 0$（对所有 $i = 1, \dots, p$）；
 4. 互补松弛性（Complementary Slackness）：$\lambda_i^* g_i\left(\mathbf{x}^*\right) = 0$（对所有 $i = 1, \dots, p$）。
@@ -108,8 +108,8 @@ $$ {numbered=false}
 ::: table {#tab-calc-ode-types caption="常见常微分方程类型及其解析求解方法"}
 | **方程类型** | **标准形式** | **核心求解方法** |
 | --- | --- | --- |
-| 可分离变量方程 | $y' = g\left(x\right) h\left(y\right)$ | 分离变量两端直接积分 $\int \frac{\mathrm{d}y}{h\left(y\right)} = \int g\left(x\right)\dif x$ |
-| 一阶线性方程 | $y' + P\left(x\right) y = Q\left(x\right)$ | 乘以积分因子 $\mu\left(x\right) = \exp\!\left(\int P\left(x\right)\dif x\right)$ 凑全微分 |
+| 可分离变量方程 | $y' = g\left(x\right) h\left(y\right)$ | 分离变量两端直接积分 $\displaystyle \int \frac{\mathrm{d}y}{h\left(y\right)} = \int g\left(x\right)\dif x$ |
+| 一阶线性方程 | $y' + P\left(x\right) y = Q\left(x\right)$ | 乘以积分因子 $\displaystyle \mu\left(x\right) = \exp\!\left(\int P\left(x\right)\dif x\right)$ 凑全微分 |
 | 恰当微分方程 | $M\left(x, y\right)\dif x + N\left(x, y\right)\dif y = 0$ | 检验 $M_y = N_x$，直接求势函数 $\phi\left(x, y\right) = C$ |
 | 伯努利方程 | $y' + P\left(x\right) y = Q\left(x\right) y^n$ | 代换 $u = y^{1-n}$ 化为一阶线性方程 |
 | 二阶常系数齐次线性 | $a y'' + b y' + c y = 0$ | 解特征方程 $a r^2 + b r + c = 0$（实根、重根、复根） |

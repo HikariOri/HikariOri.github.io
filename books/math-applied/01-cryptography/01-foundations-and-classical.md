@@ -108,7 +108,7 @@ $$ {#eq-crypto-bezout}
 若存在整数 $x$ 使 $ax \equiv 1 \pmod{n}$，则称 $x$ 为 $a$ 模 $n$ 的乘法逆元（@ref(math-number-theory::def-nt-mod-inverse)），记作 $a^{-1} \bmod n$。由@ref(eq-crypto-bezout)立即可知，模逆元存在的充要条件为 $\gcd\left(a, n\right) = 1$；例如 $7 \times 15 = 105 \equiv 1 \pmod{26}$，故 $7^{-1} \equiv 15 \pmod{26}$。
 
 ::: definition {#def-crypto-totient title="欧拉函数（Euler's Totient Function）"}
-对正整数 $n$，欧拉函数 $\varphi\left(n\right)$ 定义为集合 $\left\{1, 2, \dots, n\right\}$ 中与 $n$ 互素的整数个数，即 $\varphi\left(n\right) \coloneqq \left\lvert \left\{a \in \left\{1, \dots, n\right\} \mid \gcd\left(a, n\right) = 1\right\} \right\rvert$。若 $n$ 的标准素因数分解（@ref(math-number-theory::thm-nt-fta)）为 $n = \prod_{i=1}^r p_i^{a_i}$，则有乘积公式
+对正整数 $n$，欧拉函数 $\varphi\left(n\right)$ 定义为集合 $\left\{1, 2, \dots, n\right\}$ 中与 $n$ 互素的整数个数，即 $\varphi\left(n\right) \coloneqq \left\lvert \left\{a \in \left\{1, \dots, n\right\} \mid \gcd\left(a, n\right) = 1\right\} \right\rvert$。若 $n$ 的标准素因数分解（@ref(math-number-theory::thm-nt-fta)）为 $\displaystyle n = \prod_{i=1}^r p_i^{a_i}$，则有乘积公式
 
 $$
 \varphi\left(n\right) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right).
@@ -139,11 +139,11 @@ $$
     \implies a^{\varphi\left(n\right)} \prod_{i=1}^{\varphi\left(n\right)} r_i \equiv \prod_{i=1}^{\varphi\left(n\right)} r_i \pmod{n}.
 $$ {numbered=false}
 
-  因 $\gcd\bigl(\prod_{i} r_i, n\bigr) = 1$，两边消去该乘积即得@ref(eq-crypto-euler)。取 $n = p$ 即得@ref(eq-crypto-fermat)。
+  因 $\displaystyle \gcd\bigl(\prod_{i} r_i, n\bigr) = 1$，两边消去该乘积即得@ref(eq-crypto-euler)。取 $n = p$ 即得@ref(eq-crypto-fermat)。
 :::
 
 ::: theorem {#thm-crypto-crt title="中国剩余定理（Chinese Remainder Theorem, CRT）"}
-设正整数 $n_1, n_2, \dots, n_k$ 两两互素，记 $N = \prod_{i=1}^k n_i$。对任意整数 $a_1, a_2, \dots, a_k$，同余方程组
+设正整数 $n_1, n_2, \dots, n_k$ 两两互素，记 $\displaystyle N = \prod_{i=1}^k n_i$。对任意整数 $a_1, a_2, \dots, a_k$，同余方程组
 
 $$
 \begin{cases}
@@ -165,7 +165,7 @@ $$ {#eq-crypto-crt-solution}
 因 $n_1, \dots, n_k$ 两两互素，故 $\gcd\left(N_i, n_i\right) = 1$，逆元 $M_i$ 必然存在。对每个 $j \in \left\{1, \dots, k\right\}$，当 $i \neq j$ 时 $n_j \mid N_i$，而当 $i = j$ 时 $N_j M_j \equiv 1 \pmod{n_j}$，因此@ref(eq-crypto-crt-solution)满足 $x \equiv a_j N_j M_j \equiv a_j \pmod{n_j}$。若 $x'$ 亦为解，则对一切 $i$ 均有 $n_i \mid \left(x - x'\right)$，由两两互素性推出 $N \mid \left(x - x'\right)$，即解在模 $N$ 下唯一。
 :::
 
-中国剩余定理广泛应用于 RSA 私钥解密加速、大整数并行计算、剩余数系统（RNS）及同态加密中的高效多项式分解。在计算大指数模幂 $a^b \bmod n$ 时，直接求 $a^b$ 会导致指数级位数膨胀；现代实现普遍采用二进制快速幂（Square-and-Multiply）：将指数展开为二进制 $b = \sum_{j=0}^{\ell-1} b_j 2^j$（如 $13 = \left(1101\right)_2$ 对应 $a^{13} = a^8 a^4 a$），借助反复平方与条件模乘，将模乘次数降至 $O\left(\log b\right)$。需要指出，私钥指数运算的分支执行时间可能泄露秘密比特，因此实际实现还需配合常数时间算法（如 Montgomery 阶梯）。
+中国剩余定理广泛应用于 RSA 私钥解密加速、大整数并行计算、剩余数系统（RNS）及同态加密中的高效多项式分解。在计算大指数模幂 $a^b \bmod n$ 时，直接求 $a^b$ 会导致指数级位数膨胀；现代实现普遍采用二进制快速幂（Square-and-Multiply）：将指数展开为二进制 $\displaystyle b = \sum_{j=0}^{\ell-1} b_j 2^j$（如 $13 = \left(1101\right)_2$ 对应 $a^{13} = a^8 a^4 a$），借助反复平方与条件模乘，将模乘次数降至 $O\left(\log b\right)$。需要指出，私钥指数运算的分支执行时间可能泄露秘密比特，因此实际实现还需配合常数时间算法（如 Montgomery 阶梯）。
 
 公钥体制常需随机生成数千比特的大素数（素数分布渐近规律由素数定理 @ref(math-number-theory::thm-nt-pnt) 刻画），主流素性检测方法归纳于@ref(tab-crypto-primality)。工程中最常用的是米勒–拉宾（Miller-Rabin）概率素性检测：对任意奇合数 $n$，将 $n - 1$ 写作 $2^s d$（$d$ 为奇数），随机独立均匀选取底数 $a \in \left\{2, \dots, n - 2\right\}$，每轮将合数误判为素数的概率不超过 $1/4$；经过 $t$ 轮独立测试后，误判概率上界严格不超过 $4^{-t}$。
 
@@ -257,9 +257,9 @@ $$ {#eq-crypto-min-entropy}
 
 RSA 陷门置换是陷门函数的经典范例。支撑现代公钥与后量子密码体制的主要数学困难问题归纳如下：
 
-**(1)** 整数分解问题（Integer Factorization Problem, IFP）：给定两个大素数的乘积 $N = pq$，求因子 $p, q$。已知经典分解算法包括 Pollard's Rho、二次筛法（Quadratic Sieve）与通用数域筛法（GNFS），后者具有亚指数时间复杂度。需注意，分解 $N$ 足以攻破对应 RSA 私钥，但一般 RSA 求逆问题与 IFP 的完全等价性尚未获得普遍证明。
+1. 整数分解问题（Integer Factorization Problem, IFP）：给定两个大素数的乘积 $N = pq$，求因子 $p, q$。已知经典分解算法包括 Pollard's Rho、二次筛法（Quadratic Sieve）与通用数域筛法（GNFS），后者具有亚指数时间复杂度。需注意，分解 $N$ 足以攻破对应 RSA 私钥，但一般 RSA 求逆问题与 IFP 的完全等价性尚未获得普遍证明。
 
-**(2)** 离散对数问题（Discrete Logarithm Problem, DLP）及其变体：在 $q$ 阶循环群 $G = \langle g \rangle$（如 $\ZZ_p^*$ 的素数阶子群）中，给定 $g, h = g^x$，求指数 $x \in \ZZ_q$。由此衍生出两个核心假设：计算性 Diffie-Hellman 问题（CDH），即给定 $\left(g, g^a, g^b\right)$ 求 $g^{ab}$；判定性 Diffie-Hellman 问题（DDH），即给定 $\left(g, g^a, g^b, g^c\right)$ 判定是否满足 $c \equiv ab \pmod{q}$（抑或 $g^c$ 为群中独立随机元）。三者之间恒有如下多项式时间归约链：
+2. 离散对数问题（Discrete Logarithm Problem, DLP）及其变体：在 $q$ 阶循环群 $G = \langle g \rangle$（如 $\ZZ_p^*$ 的素数阶子群）中，给定 $g, h = g^x$，求指数 $x \in \ZZ_q$。由此衍生出两个核心假设：计算性 Diffie-Hellman 问题（CDH），即给定 $\left(g, g^a, g^b\right)$ 求 $g^{ab}$；判定性 Diffie-Hellman 问题（DDH），即给定 $\left(g, g^a, g^b, g^c\right)$ 判定是否满足 $c \equiv ab \pmod{q}$（抑或 $g^c$ 为群中独立随机元）。三者之间恒有如下多项式时间归约链：
 
 $$
 \mathrm{DDH} \leq_P \mathrm{CDH} \leq_P \mathrm{DLP}.
@@ -267,9 +267,9 @@ $$ {#eq-crypto-ddh-cdh-dlp}
 
   即若存在攻破 DLP 的高效算法则可攻破 CDH，进而攻破 DDH；但反向归约一般并不成立（例如在支持双线性配对的群中 DDH 容易求解而 CDH 与 DLP 仍被认为困难）。
 
-**(3)** 椭圆曲线离散对数问题（ECDLP）：在有限域上的椭圆曲线群 $E\left(\FF_p\right)$ 中，已知基点 $G$ 与标量倍点 $P = kG$，求整数 $k$。由于缺乏类似于素域乘法群的次指数级指标微积分（Index Calculus）算法，ECDLP 在同等安全强度下所需的密钥尺寸远小于 RSA 与有限域 DH。
+3. 椭圆曲线离散对数问题（ECDLP）：在有限域上的椭圆曲线群 $E\left(\FF_p\right)$ 中，已知基点 $G$ 与标量倍点 $P = kG$，求整数 $k$。由于缺乏类似于素域乘法群的次指数级指标微积分（Index Calculus）算法，ECDLP 在同等安全强度下所需的密钥尺寸远小于 RSA 与有限域 DH。
 
-**(4)** 格上的困难问题（Lattice Problems）：给定线性无关的基向量矩阵 $\mathbf{B} = \begin{bmatrix} \mathbf{b}_1 & \cdots & \mathbf{b}_n \end{bmatrix} \in \RR^{m \times n}$，其生成的格（Lattice）定义为整数线性组合构成的离散加法子群：
+4. 格上的困难问题（Lattice Problems）：给定线性无关的基向量矩阵 $\mathbf{B} = \begin{bmatrix} \mathbf{b}_1 & \cdots & \mathbf{b}_n \end{bmatrix} \in \RR^{m \times n}$，其生成的格（Lattice）定义为整数线性组合构成的离散加法子群：
 
 $$
 \mathcal{L}\left(\mathbf{B}\right) \coloneqq \left\{\sum_{i=1}^n z_i \mathbf{b}_i \mid z_i \in \ZZ\right\} = \left\{\mathbf{B}\mathbf{z} \mid \mathbf{z} \in \ZZ^n\right\}.
@@ -348,9 +348,9 @@ $$ {#eq-crypto-perfect-secrecy}
 :::
 
 ::: theorem {#thm-crypto-otp-shannon title="一次一密的完美保密性与香农密钥长度下界"}
-**(1)** 设 $M, K \in \left\{0, 1\right\}^n$，若密钥 $K$ 在 $\left\{0, 1\right\}^n$ 上均匀随机分布、独立于明文 $M$、每个密钥仅使用一次且严格保密，则一次一密 $C = M \oplus K$（解密为 $M = C \oplus K$）具有完美保密性。
+1. 设 $M, K \in \left\{0, 1\right\}^n$，若密钥 $K$ 在 $\left\{0, 1\right\}^n$ 上均匀随机分布、独立于明文 $M$、每个密钥仅使用一次且严格保密，则一次一密 $C = M \oplus K$（解密为 $M = C \oplus K$）具有完美保密性。
 
-**(2)** 任何满足完美保密性且能够无错解密（$H\left(M \mid C, K\right) = 0$）的加密体制，其密钥熵必不小于明文熵：
+2. 任何满足完美保密性且能够无错解密（$H\left(M \mid C, K\right) = 0$）的加密体制，其密钥熵必不小于明文熵：
 
 $$
 H\left(K\right) \geq H\left(M\right), \qquad \text{特别地，对均匀明文必有 } \left\lvert \mathcal{K} \right\rvert \geq \left\lvert \mathcal{M} \right\rvert.
@@ -364,7 +364,7 @@ $$
 \mathbb{P}\left(C = c \mid M = m\right) = \mathbb{P}\left(m \oplus K = c \mid M = m\right) = \mathbb{P}\left(K = m \oplus c\right) = 2^{-n}.
 $$ {numbered=false}
 
-  由全概率公式立得 $\mathbb{P}\left(C = c\right) = \sum_{m'} \mathbb{P}\left(M = m'\right) \mathbb{P}\left(C = c \mid M = m'\right) = 2^{-n}$。再由贝叶斯定理即得
+  由全概率公式立得 $\displaystyle \mathbb{P}\left(C = c\right) = \sum_{m'} \mathbb{P}\left(M = m'\right) \mathbb{P}\left(C = c \mid M = m'\right) = 2^{-n}$。再由贝叶斯定理即得
 
 $$
 \mathbb{P}\left(M = m \mid C = c\right) = \frac{\mathbb{P}\left(C = c \mid M = m\right)\mathbb{P}\left(M = m\right)}{\mathbb{P}\left(C = c\right)} = \mathbb{P}\left(M = m\right),

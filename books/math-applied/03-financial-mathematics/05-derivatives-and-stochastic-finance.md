@@ -127,4 +127,4 @@ $$ {#eq-fin-heston}
 
 **·** 默顿（Merton）跳跃扩散模型（参见 Lévy 与跳跃过程 @ref(math-probability::sec-sp-jumps-levy-hawkes)）：$\frac{\dif S_t}{S_{t-}} = (\mu - \lambda\kappa_J)\dif t + \sigma \dif W_t + (J - 1)\dif N_t$，其中 $N_t$ 为强度 $\lambda$ 的泊松过程（@ref(math-probability::def-sp-poisson)），$\ln J \sim \mathcal{N}(m_J, \delta_J^2)$，$\kappa_J = \mathrm{e}^{m_J + \delta_J^2/2} - 1$，刻画突发极端跳空与厚尾分布。
 
-对于高维路径依赖期权（如亚式、障碍、回望期权）或复杂 SDE，常采用蒙特卡洛模拟（@ref(math-probability::sec-prob-monte-carlo)）估计风险中性期望 $\hat{C} = \mathrm{e}^{-rT}\frac{1}{N}\sum_{i=1}^{N}\mathrm{Payoff}(S_T^{(i)})$，其标准误收敛率为 $O(N^{-1/2})$，可辅以对偶变量（Antithetic Variates）与控制变量（Control Variates）显著降低方差；一般 SDE 的数值离散则采用强收敛阶 $0.5$ 的欧拉–丸山格式与强收敛阶 $1.0$ 的米尔斯坦（Milstein）格式（@ref(math-probability::sec-sp-sde-numerics)）。
+对于高维路径依赖期权（如亚式、障碍、回望期权）或复杂 SDE，常采用蒙特卡洛模拟（@ref(math-probability::sec-prob-monte-carlo)）估计风险中性期望 $\displaystyle \hat{C} = \mathrm{e}^{-rT}\frac{1}{N}\sum_{i=1}^{N}\mathrm{Payoff}(S_T^{(i)})$，其标准误收敛率为 $O(N^{-1/2})$，可辅以对偶变量（Antithetic Variates）与控制变量（Control Variates）显著降低方差；一般 SDE 的数值离散则采用强收敛阶 $0.5$ 的欧拉–丸山格式与强收敛阶 $1.0$ 的米尔斯坦（Milstein）格式（@ref(math-probability::sec-sp-sde-numerics)）。

@@ -38,19 +38,19 @@ $$ {numbered=false}
 
 数学物理中最具代表性的三类 SPDE 如下：
 
-**(1)** 随机热方程（Stochastic Heat Equation）：在热传导方程中注入加性或乘性随机源，呈现扩散平滑效应与随机粗糙扰动之间的竞争：
+1. 随机热方程（Stochastic Heat Equation）：在热传导方程中注入加性或乘性随机源，呈现扩散平滑效应与随机粗糙扰动之间的竞争：
 
 $$
 \frac{\partial u}{\partial t} = \kappa \Delta u + \sigma \xi\left(t, \mathbf{x}\right), \qquad \kappa > 0.
 $$ {#eq-sp-she}
 
-**(2)** 随机波动方程（Stochastic Wave Equation）：刻画随机外力或随机介质中的振动与波传播：
+2. 随机波动方程（Stochastic Wave Equation）：刻画随机外力或随机介质中的振动与波传播：
 
 $$
 \frac{\partial^{2} u}{\partial t^{2}} = c^2 \Delta u + \sigma \xi\left(t, \mathbf{x}\right).
 $$ {numbered=false}
 
-**(3)** 随机 Navier–Stokes 方程：刻画受随机体积力驱动的不可压缩黏性流体湍流：
+3. 随机 Navier–Stokes 方程：刻画受随机体积力驱动的不可压缩黏性流体湍流：
 
 $$
 \mathrm{d}\mathbf{u} = \left(\nu \Delta \mathbf{u} - \left(\mathbf{u} \cdot \nabla\right)\mathbf{u} - \nabla p + \mathbf{f}\right)\dif t + G\left(\mathbf{u}\right)\dif W_t, \qquad \nabla \cdot \mathbf{u} = 0.
@@ -71,19 +71,19 @@ $$ {#eq-sp-mild-sol}
 其中最后一项称为随机卷积（Stochastic Convolution）。
 
 ::: example {#ex-sp-she-fourier title="一维随机热方程的傅里叶谱分解与稳态能量"}
-在区间 $\left[0, L\right]$ 上考察带齐次 Dirichlet 边界条件 $u\left(t, 0\right) = u\left(t, L\right) = 0$ 的一维随机热方程 @ref(eq-sp-she)。拉普拉斯算子 $\Delta = \partial_{xx}$ 在 $L^2\left(\left[0, L\right]\right)$ 上具有标准正交特征基 $e_n\left(x\right) = \sqrt{2 / L}\sin\left(n\pi x / L\right)$（$n \in \NN^+$），对应特征值 $-\lambda_n = -\left(n\pi / L\right)^2$。将解与柱状白噪声沿该正交基展开为 $u\left(t, x\right) = \sum_{n = 1}^\infty a_n\left(t\right) e_n\left(x\right)$，代入方程并利用正交性投影，立得各模态系数 $a_n\left(t\right)$ 满足相互独立的 Ornstein–Uhlenbeck 方程：
+在区间 $\left[0, L\right]$ 上考察带齐次 Dirichlet 边界条件 $u\left(t, 0\right) = u\left(t, L\right) = 0$ 的一维随机热方程 @ref(eq-sp-she)。拉普拉斯算子 $\Delta = \partial_{xx}$ 在 $L^2\left(\left[0, L\right]\right)$ 上具有标准正交特征基 $e_n\left(x\right) = \sqrt{2 / L}\sin\left(n\pi x / L\right)$（$n \in \NN^+$），对应特征值 $-\lambda_n = -\left(n\pi / L\right)^2$。将解与柱状白噪声沿该正交基展开为 $\displaystyle u\left(t, x\right) = \sum_{n = 1}^\infty a_n\left(t\right) e_n\left(x\right)$，代入方程并利用正交性投影，立得各模态系数 $a_n\left(t\right)$ 满足相互独立的 Ornstein–Uhlenbeck 方程：
 
 $$
 \mathrm{d}a_n\left(t\right) = -\kappa \lambda_n a_n\left(t\right)\dif t + \sigma \dif \beta_n\left(t\right), \qquad n = 1, 2, \dots,
 $$ {numbered=false}
 
-  其中 $\beta_n\left(t\right)$ 为一列相互独立的一维标准布朗运动。由@ref(prop-sp-ou-props)，第 $n$ 个模态的衰减速率与 $n^2$ 成正比（高频振荡被扩散迅速抹平），其平稳方差为 $\operatorname{Var}\left(a_n\left(\infty\right)\right) = \sigma^2 / \left(2\kappa \lambda_n\right)$。由 Parseval 恒等式及著名的巴塞尔级数 $\sum_{n = 1}^\infty n^{-2} = \pi^2 / 6$，稳态随机场的期望 $L^2$ 总能量有限且等于
+  其中 $\beta_n\left(t\right)$ 为一列相互独立的一维标准布朗运动。由@ref(prop-sp-ou-props)，第 $n$ 个模态的衰减速率与 $n^2$ 成正比（高频振荡被扩散迅速抹平），其平稳方差为 $\operatorname{Var}\left(a_n\left(\infty\right)\right) = \sigma^2 / \left(2\kappa \lambda_n\right)$。由 Parseval 恒等式及著名的巴塞尔级数 $\displaystyle \sum_{n = 1}^\infty n^{-2} = \pi^2 / 6$，稳态随机场的期望 $L^2$ 总能量有限且等于
 
 $$
 \mathbb{E}\left[\left\lVert u\left(\infty, \cdot\right) \right\rVert_{L^2}^2\right] = \sum_{n = 1}^\infty \frac{\sigma^2 L^2}{2\kappa \pi^2 n^2} = \frac{\sigma^2 L^2}{12\kappa} < +\infty.
 $$ {numbered=false}
 
-  需要注意，若空间维数 $d \geq 2$，特征值按 $\lambda_{\mathbf{n}} \sim \left\lVert \mathbf{n} \right\rVert^2$ 增长使得级数 $\sum \lambda_{\mathbf{n}}^{-1}$ 发散，此时由时空白噪声驱动的随机热方程不再存在函数值解，而仅能作为广义分布（Schwartz 分布）存在。
+  需要注意，若空间维数 $d \geq 2$，特征值按 $\lambda_{\mathbf{n}} \sim \left\lVert \mathbf{n} \right\rVert^2$ 增长使得级数 $\displaystyle \sum \lambda_{\mathbf{n}}^{-1}$ 发散，此时由时空白噪声驱动的随机热方程不再存在函数值解，而仅能作为广义分布（Schwartz 分布）存在。
 :::
 
 SPDE 的主流数值求解框架涵盖有限差分法（FDM）、有限元法（FEM）、谱方法与伽辽金截断（Galerkin Method），以及不确定性量化中的多项式混沌展开（PCE）与随机配置法。对于一维随机热方程的显式有限差分离散，在空间步长 $\Delta x$ 与时间步长 $\Delta t$ 下，时空白噪声在单个时空网格单元上的积分方差正比于 $\Delta t\,\Delta x$，除以空间平均宽度 $\Delta x$ 后对应的离散噪声增量项必带有尺度因子 $\sigma\sqrt{\Delta t / \Delta x}\,Z_i^n$。至于 Kardar–Parisi–Zhang（KPZ）方程等高维或非线性奇异 SPDE，经典随机微积分面临广义函数相乘发散的根本障碍，需借助重整化与 Hairer 创立的正则结构理论（Regularity Structures）处理。
@@ -110,7 +110,7 @@ $$
 V_n\left(x\right) = \min_{a \in \mathcal{A}} \left\{c_n\left(x, a\right) + \mathbb{E}\left[V_{n + 1}\left(X_{n + 1}\right) \mid X_n = x,\, a_n = a\right]\right\}.
 $$ {numbered=false}
 
-将这一思想推向连续时间极限，便得到刻画最优价值函数 $V\left(t, \mathbf{x}\right) = \inf_{\mathbf{a}} \EE_{t, \mathbf{x}}\left[\int_t^T c\left(s, \mathbf{X}_s, \mathbf{a}_s\right)\dif s + g\left(\mathbf{X}_T\right)\right]$ 的非线性偏微分方程——Hamilton–Jacobi–Bellman（HJB）方程。
+将这一思想推向连续时间极限，便得到刻画最优价值函数 $\displaystyle V\left(t, \mathbf{x}\right) = \inf_{\mathbf{a}} \EE_{t, \mathbf{x}}\left[\int_t^T c\left(s, \mathbf{X}_s, \mathbf{a}_s\right)\dif s + g\left(\mathbf{X}_T\right)\right]$ 的非线性偏微分方程——Hamilton–Jacobi–Bellman（HJB）方程。
 
 ::: theorem {#thm-sp-hjb title="Hamilton–Jacobi–Bellman（HJB）方程与验证原理"}
 对每个固定控制值 $\mathbf{a} \in \mathcal{A}$，记受控扩散 @ref(eq-sp-ctrl-sde)对应的空间生成元为
@@ -160,7 +160,7 @@ $$
 -\dot{\mathbf{P}}\left(t\right) = \mathbf{A}^{\mathsf{T}} \mathbf{P}\left(t\right) + \mathbf{P}\left(t\right) \mathbf{A} - \mathbf{P}\left(t\right) \mathbf{B} \mathbf{R}^{-1} \mathbf{B}^{\mathsf{T}} \mathbf{P}\left(t\right) + \mathbf{Q}, \qquad \mathbf{P}\left(T\right) = \mathbf{F}.
 $$ {#eq-sp-riccati}
 
-值得注意的是，噪声强度 $\mathbf{G}$ 仅改变附加常数项 $\gamma\left(t\right) = \int_t^T \tr\left(\mathbf{G} \mathbf{G}^{\mathsf{T}} \mathbf{P}\left(s\right)\right)\dif s$，而不改变最优反馈增益 $\mathbf{K}\left(t\right)$（确定性等价原理）；当状态无法直接观测而只能通过线性高斯含噪渠道观测时，最优策略恰好由 Kalman 滤波状态估计与全状态 LQR 反馈增益直接串联构成，即著名的分离原理（Separation Principle）。
+值得注意的是，噪声强度 $\mathbf{G}$ 仅改变附加常数项 $\displaystyle \gamma\left(t\right) = \int_t^T \tr\left(\mathbf{G} \mathbf{G}^{\mathsf{T}} \mathbf{P}\left(s\right)\right)\dif s$，而不改变最优反馈增益 $\mathbf{K}\left(t\right)$（确定性等价原理）；当状态无法直接观测而只能通过线性高斯含噪渠道观测时，最优策略恰好由 Kalman 滤波状态估计与全状态 LQR 反馈增益直接串联构成，即著名的分离原理（Separation Principle）。
 
 与连续调控并行的两类重要随机决策理论包括：其一是最优停时（Optimal Stopping）问题，决策变量是关于滤过的停时 $\tau \in \mathcal{T}_{t, T}$，目标为最大化 $V\left(t, x\right) = \sup_{\tau} \EE_{t, x}\left[\mathrm{e}^{-r\left(\tau - t\right)} g\left(X_\tau\right)\right]$（典型应用如美式期权提前行权与设备最佳更换时机）。其理论核心是 Snell 包络（最小超调上鞅），在马尔可夫扩散框架下状态空间被自由边界划分为继续等待区域与立即停止区域，价值函数满足变分不等式（障碍问题）：
 
@@ -204,7 +204,7 @@ $$
 $$ {#eq-sp-langevin}
 
 ::: proposition {#prop-sp-langevin-inv title="Langevin 动力学的玻尔兹曼不变分布"}
-若配分函数 $Z = \int_{\RR^d} \mathrm{e}^{-\beta U\left(\mathbf{x}\right)}\dif \mathbf{x} < +\infty$，则玻尔兹曼–吉布斯密度 $p_\infty\left(\mathbf{x}\right) = Z^{-1} \mathrm{e}^{-\beta U\left(\mathbf{x}\right)}$ 是过阻尼 Langevin 方程 @ref(eq-sp-langevin)的平稳不变密度。
+若配分函数 $\displaystyle Z = \int_{\RR^d} \mathrm{e}^{-\beta U\left(\mathbf{x}\right)}\dif \mathbf{x} < +\infty$，则玻尔兹曼–吉布斯密度 $p_\infty\left(\mathbf{x}\right) = Z^{-1} \mathrm{e}^{-\beta U\left(\mathbf{x}\right)}$ 是过阻尼 Langevin 方程 @ref(eq-sp-langevin)的平稳不变密度。
 :::
 
 ::: proof
@@ -241,7 +241,7 @@ $$ {#eq-sp-reverse-sde}
 
 ### 点过程补偿子与含跳跃 Ito 公式
 
-在含跳跃的半鞅理论中，处理离散事件与一般 Lévy 驱动 SDE 依赖补偿子与泊松随机测度[@cont-tankov]。对具有可预测条件强度 $\lambda_t$（直观上 $\mathbb{P}\left(\mathrm{d}N_t = 1 \mid \mathcal{F}_{t-}\right) = \lambda_t \dif t$）的计数过程 $N_t$，定义可预测增过程（补偿子）$A_t = \int_0^t \lambda_s \dif s$，则补偿计数过程 $M_t = N_t - \int_0^t \lambda_s \dif s$ 在适当可积条件下为局部鞅。进一步引入记录时刻 $t$、跳幅 $z$ 的泊松随机测度 $N\left(\mathrm{d}t, \mathrm{d}z\right)$ 及补偿测度 $\tilde{N}\left(\mathrm{d}t, \mathrm{d}z\right) = N\left(\mathrm{d}t, \mathrm{d}z\right) - \mathrm{d}t\,\nu\left(\mathrm{d}z\right)$，一般含连续扩散与无限活跃跳跃的半鞅可表示为
+在含跳跃的半鞅理论中，处理离散事件与一般 Lévy 驱动 SDE 依赖补偿子与泊松随机测度[@cont-tankov]。对具有可预测条件强度 $\lambda_t$（直观上 $\mathbb{P}\left(\mathrm{d}N_t = 1 \mid \mathcal{F}_{t-}\right) = \lambda_t \dif t$）的计数过程 $N_t$，定义可预测增过程（补偿子）$\displaystyle A_t = \int_0^t \lambda_s \dif s$，则补偿计数过程 $\displaystyle M_t = N_t - \int_0^t \lambda_s \dif s$ 在适当可积条件下为局部鞅。进一步引入记录时刻 $t$、跳幅 $z$ 的泊松随机测度 $N\left(\mathrm{d}t, \mathrm{d}z\right)$ 及补偿测度 $\tilde{N}\left(\mathrm{d}t, \mathrm{d}z\right) = N\left(\mathrm{d}t, \mathrm{d}z\right) - \mathrm{d}t\,\nu\left(\mathrm{d}z\right)$，一般含连续扩散与无限活跃跳跃的半鞅可表示为
 
 $$
 \mathrm{d}X_t = b\left(X_{t-}\right)\dif t + \sigma\left(X_{t-}\right)\dif W_t + \int_{\left\lvert z \right\rvert \leq 1} \gamma\left(X_{t-}, z\right)\tilde{N}\left(\mathrm{d}t, \mathrm{d}z\right) + \int_{\left\lvert z \right\rvert > 1} \gamma\left(X_{t-}, z\right) N\left(\mathrm{d}t, \mathrm{d}z\right).
@@ -282,11 +282,11 @@ $$ {#eq-sp-ito-jumps}
 | 标准布朗运动 | $W_t - W_s \sim \mathcal{N}\left(0, t - s\right)$，$\operatorname{Cov}\left(W_s, W_t\right) = \min\left(s, t\right)$，$\left[W\right]_t = t$ |
 | 几何布朗运动（GBM） | $\mathrm{d}S_t = \mu S_t \dif t + \sigma S_t \dif W_t \implies S_t = S_0 \exp\left(\left(\mu - \tfrac{1}{2}\sigma^2\right) t + \sigma W_t\right)$ |
 | Ornstein–Uhlenbeck 过程 | $\mathrm{d}X_t = \kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t$，稳态 $\mathcal{N}\left(\theta, \sigma^2 / \left(2\kappa\right)\right)$ |
-| 鞅与 Itô 等距 | $\mathbb{E}\left[M_t \mid \mathcal{F}_s\right] = M_s$；$\mathbb{E}\left[\left(\int_0^T H_t \dif W_t\right)^2\right] = \mathbb{E}\left[\int_0^T H_t^2 \dif t\right]$ |
+| 鞅与 Itô 等距 | $\mathbb{E}\left[M_t \mid \mathcal{F}_s\right] = M_s$；$\displaystyle \mathbb{E}\left[\left(\int_0^T H_t \dif W_t\right)^2\right] = \mathbb{E}\left[\int_0^T H_t^2 \dif t\right]$ |
 | 一维 Itô 公式 | $\mathrm{d}f\left(t, X_t\right) = \left(f_t + \mu f_x + \tfrac{1}{2}\sigma^2 f_{xx}\right)\dif t + \sigma f_x \dif W_t$ |
 | Euler–Maruyama 与 Milstein | $X_{n + 1} = X_n + b\Delta t + \sigma\Delta W_n + \tfrac{1}{2}\sigma\sigma'\left(\left(\Delta W_n\right)^2 - \Delta t\right)$ |
 | 生成元与 Fokker–Planck | $\mathcal{L} f = b f' + \tfrac{1}{2}\sigma^2 f''$；$\partial_t p = \mathcal{L}^* p = -\partial_x\left(b p\right) + \tfrac{1}{2}\partial_{xx}\left(\sigma^2 p\right)$ |
-| Girsanov 测度变换 | $\left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right\vert _{\mathcal{F}_T} = \exp\left(-\int_0^T \theta_s \dif W_s^{\PP} - \tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)$，$W_t^{\QQ} = W_t^{\PP} + \int_0^t \theta_s \dif s$ |
+| Girsanov 测度变换 | $\displaystyle \left.\frac{\mathrm{d} \QQ}{\mathrm{d} \PP}\right\vert _{\mathcal{F}_T} = \exp\left(-\int_0^T \theta_s \dif W_s^{\PP} - \tfrac{1}{2}\int_0^T \theta_s^2 \dif s\right)$，$\displaystyle W_t^{\QQ} = W_t^{\PP} + \int_0^t \theta_s \dif s$ |
 | Black–Scholes PDE | $V_t + r S V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS} - r V = 0$，$V_t = \mathrm{e}^{-r\left(T - t\right)}\EE^{\QQ}\left[H \mid \mathcal{F}_t\right]$ |
 | HJB 与反向扩散 SDE | $V_t + \inf_a\left(c + \mathcal{L}^a V\right) = 0$；$\mathrm{d}\mathbf{X}_t = \left[\mathbf{f} - g^2\nabla\ln p_t\right]\dif t + g\dif \overline{\mathbf{W}}_t$ |
 :::

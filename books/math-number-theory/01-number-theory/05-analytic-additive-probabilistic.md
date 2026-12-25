@@ -26,7 +26,7 @@ $$
 \pi\left(x\right) \sim \frac{x}{\ln x}, \qquad \text{即 } \lim_{x \to +\infty} \frac{\pi\left(x\right)}{x / \ln x} = 1.
 $$ {#eq-nt-pnt}
 
-  采用对数积分函数 $\operatorname{Li}\left(x\right) \coloneqq \int_2^x \frac{\dif t}{\ln t}$ 可获得更精确的渐近主项：$\pi\left(x\right) \sim \operatorname{Li}\left(x\right)$。
+  采用对数积分函数 $\displaystyle \operatorname{Li}\left(x\right) \coloneqq \int_2^x \frac{\dif t}{\ln t}$ 可获得更精确的渐近主项：$\pi\left(x\right) \sim \operatorname{Li}\left(x\right)$。
 :::
 
 素数定理表明，在大整数 $x$ 附近，素数的平均密度约为 $1 / \ln x$，随 $x$ 增大缓慢衰减但永不枯竭；相邻素数间距 $g_n \coloneqq p_{n+1} - p_n$ 的平均量级约为 $\ln p_n$。在解析推导中，常以更便于积分变换的切比雪夫（Chebyshev）函数替代 $\pi\left(x\right)$：
@@ -61,7 +61,7 @@ $$ {#eq-nt-euler-product}
 :::
 
 ::: proof
-当 $\sigma = \operatorname{Re}\left(s\right) > 1$ 时，$\left\lvert p^{-s} \right\rvert = p^{-\sigma} < 1$，故每个因子可展为绝对收敛几何级数 $\left(1 - p^{-s}\right)^{-1} = \sum_{k=0}^{\infty} p^{-ks}$。对任意有限界 $X$，取前若干素数的有限乘积展开，据算术基本定理（@ref(thm-nt-fta)），凡最大素因子不超过 $X$ 的正整数 $n$ 恰出现一次，从而
+当 $\sigma = \operatorname{Re}\left(s\right) > 1$ 时，$\left\lvert p^{-s} \right\rvert = p^{-\sigma} < 1$，故每个因子可展为绝对收敛几何级数 $\displaystyle \left(1 - p^{-s}\right)^{-1} = \sum_{k=0}^{\infty} p^{-ks}$。对任意有限界 $X$，取前若干素数的有限乘积展开，据算术基本定理（@ref(thm-nt-fta)），凡最大素因子不超过 $X$ 的正整数 $n$ 恰出现一次，从而
 
 $$
 \left\lvert \zeta\left(s\right) - \prod_{p \leq X} \frac{1}{1 - p^{-s}} \right\rvert \leq \sum_{n > X} n^{-\sigma} \longrightarrow 0 \qquad \left(X \to +\infty\right).
@@ -90,7 +90,7 @@ $$ {#eq-nt-rh-pnt}
 
 ### 狄利克雷级数、$L$ 函数与算术级数素数定理
 
-对一般算术函数 $f$，定义其狄利克雷级数（Dirichlet Series）为 $D_f\left(s\right) \coloneqq \sum_{n=1}^{\infty} f\left(n\right) n^{-s}$。在公共绝对收敛半平面内，狄利克雷卷积对应于级数乘积：$D_{f * g}\left(s\right) = D_f\left(s\right) D_g\left(s\right)$。由此可直接从@ref(prop-nt-conv-identities) 导出：
+对一般算术函数 $f$，定义其狄利克雷级数（Dirichlet Series）为 $\displaystyle D_f\left(s\right) \coloneqq \sum_{n=1}^{\infty} f\left(n\right) n^{-s}$。在公共绝对收敛半平面内，狄利克雷卷积对应于级数乘积：$D_{f * g}\left(s\right) = D_f\left(s\right) D_g\left(s\right)$。由此可直接从@ref(prop-nt-conv-identities) 导出：
 
 $$
 \sum_{n=1}^{\infty} \frac{\mu\left(n\right)}{n^s}  = \frac{1}{\zeta\left(s\right)} \qquad \left(\operatorname{Re}\left(s\right) > 1\right),
@@ -149,11 +149,11 @@ $$ {#eq-nt-pnt-ap}
 
 与素因数分解揭示的乘法结构相对应，加法数论探讨整数如何通过加法组合而成。
 
-**(1)** 哥德巴赫猜想（Goldbach Conjecture）：强哥德巴赫猜想断言每个大于 $2$ 的偶数 $2n$（$n \geq 2$）均可表为两个素数之和（如 $20 = 3 + 17 = 7 + 13$），至今未解（陈景润证明了“$1 + 2$”结果）。弱哥德巴赫定理（已由 Helfgott 结合维诺格拉多夫圆法完成证明）的准确表述为：每个大于 $5$ 的奇数均可表示为三个素数之和（若要求三个素数均为奇素数，则适用于所有大于 $7$ 的奇数）。
+1. 哥德巴赫猜想（Goldbach Conjecture）：强哥德巴赫猜想断言每个大于 $2$ 的偶数 $2n$（$n \geq 2$）均可表为两个素数之和（如 $20 = 3 + 17 = 7 + 13$），至今未解（陈景润证明了“$1 + 2$”结果）。弱哥德巴赫定理（已由 Helfgott 结合维诺格拉多夫圆法完成证明）的准确表述为：每个大于 $5$ 的奇数均可表示为三个素数之和（若要求三个素数均为奇素数，则适用于所有大于 $7$ 的奇数）。
 
-**(2)** 华林问题（Waring's Problem）与四平方和定理：希尔伯特在 1909 年证明对任意 $k \in \NN^+$，存在仅依赖于 $k$ 的正整数 $s$，使得每个非负整数均可表为至多 $s$ 个非负整数的 $k$ 次幂之和。当 $k = 2$ 时，拉格朗日四平方和定理（Lagrange's Four-Square Theorem）断言每个非负整数均可表为四个整数的平方之和：$n = a^2 + b^2 + c^2 + d^2$。
+2. 华林问题（Waring's Problem）与四平方和定理：希尔伯特在 1909 年证明对任意 $k \in \NN^+$，存在仅依赖于 $k$ 的正整数 $s$，使得每个非负整数均可表为至多 $s$ 个非负整数的 $k$ 次幂之和。当 $k = 2$ 时，拉格朗日四平方和定理（Lagrange's Four-Square Theorem）断言每个非负整数均可表为四个整数的平方之和：$n = a^2 + b^2 + c^2 + d^2$。
 
-**(3)** 整数分拆函数（Partition Function）：记 $p\left(n\right)$ 为将正整数 $n$ 写作若干正整数无序之和的方法数（约定 $p\left(0\right) = 1$）。例如 $p\left(4\right) = 5$（对应 $4, 3+1, 2+2, 2+1+1, 1+1+1+1$）。欧拉给出了其无穷乘积生成函数，而哈代与拉马努金借圆法确立了著名的渐近公式：
+3. 整数分拆函数（Partition Function）：记 $p\left(n\right)$ 为将正整数 $n$ 写作若干正整数无序之和的方法数（约定 $p\left(0\right) = 1$）。例如 $p\left(4\right) = 5$（对应 $4, 3+1, 2+2, 2+1+1, 1+1+1+1$）。欧拉给出了其无穷乘积生成函数，而哈代与拉马努金借圆法确立了著名的渐近公式：
 
 $$
 \sum_{n=0}^{\infty} p\left(n\right) x^n = \prod_{k=1}^{\infty} \frac{1}{1 - x^k}, \qquad
@@ -166,7 +166,7 @@ $$
 E\left(A\right) \coloneqq \left\lvert \left\{\left(a, b, c, d\right) \in A^4 \mid a + b = c + d\right\} \right\rvert = \sum_{s \in A + A} r_{A+A}\left(s\right)^2,
 $$ {#eq-nt-additive-energy}
 
-其中 $r_{A+A}\left(s\right) = \left\lvert \left\{\left(a, b\right) \in A^2 \mid a + b = s\right\} \right\rvert$。和集规模恒满足下界 $\left\lvert A + B \right\rvert \geq \left\lvert A \right\rvert + \left\lvert B \right\rvert - 1$（等号在等差数列处取到）；结合柯西–施瓦茨不等式与 $\sum_s r_{A+A}\left(s\right) = \left\lvert A \right\rvert^2$，立得加法能量下界
+其中 $r_{A+A}\left(s\right) = \left\lvert \left\{\left(a, b\right) \in A^2 \mid a + b = s\right\} \right\rvert$。和集规模恒满足下界 $\left\lvert A + B \right\rvert \geq \left\lvert A \right\rvert + \left\lvert B \right\rvert - 1$（等号在等差数列处取到）；结合柯西–施瓦茨不等式与 $\displaystyle \sum_s r_{A+A}\left(s\right) = \left\lvert A \right\rvert^2$，立得加法能量下界
 
 $$
 E\left(A\right) \geq \frac{\left\lvert A \right\rvert^4}{\left\lvert A + A \right\rvert}.
@@ -200,7 +200,7 @@ $$ {#eq-nt-erdos-kac}
 
 纵观整个数论发展史，众多表述简明却直指数学本质的经典猜想持续驱动着新理论的诞生。除前文已述的黎曼猜想、哥德巴赫猜想与费马大定理外，三个极具代表性的问题还包括：
 
-- 孪生素数猜想（Twin Prime Conjecture）：存在无穷多对满足 $p_{n+1} - p_n = 2$ 的相邻素数（张益唐、梅纳德与陶哲轩等人已证明素数有界间距 $\liminf_n \left(p_{n+1} - p_n\right) \leq 246$）。
+- 孪生素数猜想（Twin Prime Conjecture）：存在无穷多对满足 $p_{n+1} - p_n = 2$ 的相邻素数（张益唐、梅纳德与陶哲轩等人已证明素数有界间距 $\displaystyle \liminf_n \left(p_{n+1} - p_n\right) \leq 246$）。
 - ABC 猜想（Oesterlé–Masser）：对任意互素正整数 $a, b, c$ 满足 $a + b = c$ 及任意 $\varepsilon > 0$，存在仅依赖于 $\varepsilon$ 的常数 $K_\varepsilon$，使得 $c \leq K_\varepsilon \operatorname{rad}\left(abc\right)^{1 + \varepsilon}$。该猜想深刻联结了整数的加法与乘法结构（关于其证明的学术界共识仍存争议，故仍视作未公认解决的猜想）。
 - 考拉兹猜想（Collatz Conjecture，$3n + 1$ 问题）：定义迭代 $T\left(n\right) = n / 2$（$n$ 为偶）与 $T\left(n\right) = 3n + 1$（$n$ 为奇），猜想从任意正整数出发经有限次迭代必落入循环 $4 \to 2 \to 1$。
 

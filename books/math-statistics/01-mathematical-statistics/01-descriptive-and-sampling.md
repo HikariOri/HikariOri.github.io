@@ -18,44 +18,44 @@ title: "描述性统计与抽样分布"
 ::: definition {#def-stat-means title="算术平均数、几何平均数、调和平均数与均方根"}
 设观测样本为 $x_1, x_2, \dots, x_n \in \RR$。
 
-**(1)** 算术平均数（Arithmetic Mean）定义为
+1. 算术平均数（Arithmetic Mean）定义为
 
 $$
 \overline{x} = \frac{1}{n}\sum_{i=1}^{n} x_i.
 $$ {#eq-stat-arith-mean}
 
-    算术平均数具有线性性，且恰好是使平方误差之和最小的中心位置：$\overline{x} = \argmin_{a \in \RR} \sum_{i=1}^{n}\left(x_i - a\right)^2$，但其数值易受极端异常值牵引。
+算术平均数具有线性性，且恰好是使平方误差之和最小的中心位置：$\displaystyle \overline{x} = \argmin_{a \in \RR} \sum_{i=1}^{n}\left(x_i - a\right)^2$，但其数值易受极端异常值牵引。
 
-**(2)** 当 $x_1, \dots, x_n > 0$ 时，几何平均数（Geometric Mean）定义为
+2. 当 $x_1, \dots, x_n > 0$ 时，几何平均数（Geometric Mean）定义为
 
 $$
 G = \left(\prod_{i=1}^{n} x_i\right)^{1/n} = \exp\left(\frac{1}{n}\sum_{i=1}^{n}\ln x_i\right),
 $$ {#eq-stat-geom-mean}
 
-    适用于正数间的乘性关系与复利增长。若连续 $n$ 期的收益率为 $r_i$（$1 + r_i > 0$），则几何平均年化收益率为 $r_G = \left(\prod_{i=1}^{n}\left(1 + r_i\right)\right)^{1/n} - 1$。
+适用于正数间的乘性关系与复利增长。若连续 $n$ 期的收益率为 $r_i$（$1 + r_i > 0$），则几何平均年化收益率为 $\displaystyle r_G = \left(\prod_{i=1}^{n}\left(1 + r_i\right)\right)^{1/n} - 1$。
 
-**(3)** 当 $x_1, \dots, x_n > 0$ 时，调和平均数（Harmonic Mean）适用于比率、速度与单位成本的平均：
+3. 当 $x_1, \dots, x_n > 0$ 时，调和平均数（Harmonic Mean）适用于比率、速度与单位成本的平均：
 
 $$
 H = \frac{n}{\sum_{i=1}^{n} 1/x_i}.
 $$ {#eq-stat-harm-mean}
 
-**(4)** 均方根（Root Mean Square，RMS）定义为
+4. 均方根（Root Mean Square，RMS）定义为
 
 $$
 Q = x_{\mathrm{RMS}} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} x_i^2},
 $$ {#eq-stat-rms}
 
-    广泛用于误差能量、信号强度与波动幅度度量。
+广泛用于误差能量、信号强度与波动幅度度量。
 :::
 
-在众多统计与金融应用中，不同观测具有不同的重要程度或样本权重 $w_i \geq 0$（且 $\sum_{i=1}^n w_i > 0$），由此导出加权平均数（Weighted Mean）：
+在众多统计与金融应用中，不同观测具有不同的重要程度或样本权重 $w_i \geq 0$（且 $\displaystyle \sum_{i=1}^n w_i > 0$），由此导出加权平均数（Weighted Mean）：
 
 $$
 \overline{x}_w = \frac{\sum_{i=1}^{n} w_i x_i}{\sum_{i=1}^{n} w_i}.
 $$ {#eq-stat-weighted-mean}
 
-当权重归一化至 $\sum_{i=1}^{n} w_i = 1$ 时，$\overline{x}_w = \sum_{i=1}^{n} w_i x_i$，自然对应于投资组合收益率、移动平均与加权最小二乘中的中心计算。
+当权重归一化至 $\displaystyle \sum_{i=1}^{n} w_i = 1$ 时，$\displaystyle \overline{x}_w = \sum_{i=1}^{n} w_i x_i$，自然对应于投资组合收益率、移动平均与加权最小二乘中的中心计算。
 
 对任意正数样本，上述四种基本平均数满足严格的单调排序关系。
 
@@ -98,7 +98,7 @@ $$ {numbered=false}
 当数据存在严重偏斜或异常值时，算术平均数可能严重偏离数据主体，此时需借助基于排序的位置统计量。将样本从小到大重排为次序统计量（Order Statistics）$x_{\left(1\right)} \leq x_{\left(2\right)} \leq \dots \leq x_{\left(n\right)}$。
 
 ::: definition {#def-stat-median-quantile title="中位数、众数、截尾平均数与分位数"}
-**(1)** 中位数（Median）定义为
+1. 中位数（Median）定义为
 
 $$
 \operatorname{Median}\left(x\right) =
@@ -108,19 +108,19 @@ $$
       \end{cases}
 $$ {#eq-stat-median}
 
-    中位数对极端值不敏感，且是使绝对误差之和最小的中心位置：$\operatorname{Median}\left(x\right) \in \argmin_{a \in \RR}\sum_{i=1}^{n}\left\lvert x_i - a \right\rvert$。
+中位数对极端值不敏感，且是使绝对误差之和最小的中心位置：$\displaystyle \operatorname{Median}\left(x\right) \in \argmin_{a \in \RR}\sum_{i=1}^{n}\left\lvert x_i - a \right\rvert$。
 
-**(2)** 众数（Mode）指离散数据中频数最高的值，或连续概率密度函数取得局部或全局峰值的点。一个分布可以有单峰、多峰或不存在唯一众数。
+2. 众数（Mode）指离散数据中频数最高的值，或连续概率密度函数取得局部或全局峰值的点。一个分布可以有单峰、多峰或不存在唯一众数。
 
-**(3)** $\alpha$-截尾平均数（Trimmed Mean）指从排序样本两端各剔除比例为 $\alpha$ 的极端观测后计算剩余数据的算术平均数，兼顾平均数的估计效率与中位数的稳健性。
+3. $\alpha$-截尾平均数（Trimmed Mean）指从排序样本两端各剔除比例为 $\alpha$ 的极端观测后计算剩余数据的算术平均数，兼顾平均数的估计效率与中位数的稳健性。
 
-**(4)** 对任意总体分布函数 $F\left(x\right)$，其 $p$ 分位数（Quantile，$0 < p < 1$）一般定义为广义逆函数
+4. 对任意总体分布函数 $F\left(x\right)$，其 $p$ 分位数（Quantile，$0 < p < 1$）一般定义为广义逆函数
 
 $$
 Q\left(p\right) = \inf\left\{x \in \RR \mid F\left(x\right) \geq p\right\}.
 $$ {#eq-stat-quantile}
 
-    三个四分位数（Quartiles）依次为 $Q_1 = Q\left(0.25\right)$、$Q_2 = Q\left(0.5\right)$、$Q_3 = Q\left(0.75\right)$；按 $1\%$ 或 $10\%$ 步长划分则分别称为百分位数（Percentiles）与十分位数（Deciles）。
+三个四分位数（Quartiles）依次为 $Q_1 = Q\left(0.25\right)$、$Q_2 = Q\left(0.5\right)$、$Q_3 = Q\left(0.75\right)$；按 $1\%$ 或 $10\%$ 步长划分则分别称为百分位数（Percentiles）与十分位数（Deciles）。
 :::
 
 最小值、$Q_1$、中位数、$Q_3$ 与最大值合称五数概括（Five-number Summary），构成简化箱线图的基础。在实际的 Tukey 箱线图中，箱须通常仅延伸至 $\left[Q_1 - 1.5\operatorname{IQR},\, Q_3 + 1.5\operatorname{IQR}\right]$ 内的最远观测值（其中四分位距 $\operatorname{IQR} = Q_3 - Q_1$），落在该区间之外的数据点被标记为潜在异常值。
@@ -130,28 +130,28 @@ $$ {#eq-stat-quantile}
 仅知数据的中心位置不足以描述其分布全貌，还需度量观测值围绕中心的散布幅度。最直观的离散量是极差（Range）$R = x_{\left(n\right)} - x_{\left(1\right)}$，但它仅依赖两个极端值，稳定性较差。数理统计中最核心的离散度量是方差与标准差。
 
 ::: definition {#def-stat-dispersion title="总体方差、样本方差与标准误"}
-**(1)** 总体方差（Population Variance）度量随机变量 $X$ 围绕总体均值 $\mu = \mathbb{E}\left[X\right]$ 的平均平方偏离：
+1. 总体方差（Population Variance）度量随机变量 $X$ 围绕总体均值 $\mu = \mathbb{E}\left[X\right]$ 的平均平方偏离：
 
 $$
 \sigma^2 = \operatorname{Var}\left(X\right) = \mathbb{E}\left[\left(X - \mu\right)^2\right].
 $$ {#eq-stat-pop-var}
 
-    对于容量为 $N$ 的有限总体，可写为 $\sigma^2 = \frac{1}{N}\sum_{i=1}^{N}\left(x_i - \mu\right)^2$。
+对于容量为 $N$ 的有限总体，可写为 $\displaystyle \sigma^2 = \frac{1}{N}\sum_{i=1}^{N}\left(x_i - \mu\right)^2$。
 
-**(2)** 给定样本 $X_1, \dots, X_n$，当总体均值 $\mu$ 未知时，样本方差（Sample Variance）与样本标准差（Sample Standard Deviation）分别定义为
+2. 给定样本 $X_1, \dots, X_n$，当总体均值 $\mu$ 未知时，样本方差（Sample Variance）与样本标准差（Sample Standard Deviation）分别定义为
 
 $$
 S^2 = \frac{1}{n - 1}\sum_{i=1}^{n}\left(X_i - \overline{X}\right)^2, \qquad S = \sqrt{S^2}.
 $$ {#eq-stat-sample-var}
 
-**(3)** 标准误（Standard Error，SE）衡量统计量本身在重复抽样下的标准差，而非原始数据的离散度。对独立同分布（i.i.d.）样本，样本均值的真实标准误为 $\sigma/\sqrt{n}$，其样本估计为
+3. 标准误（Standard Error，SE）衡量统计量本身在重复抽样下的标准差，而非原始数据的离散度。对独立同分布（i.i.d.）样本，样本均值的真实标准误为 $\sigma/\sqrt{n}$，其样本估计为
 
 $$
 \widehat{\operatorname{SE}}\left(\overline{X}\right) = \frac{S}{\sqrt{n}}.
 $$ {#eq-stat-se}
 :::
 
-@ref(eq-stat-sample-var)中分母取 $n - 1$ 而非 $n$ 称为贝塞尔校正（Bessel's Correction）。从几何上看，偏差向量 $\left(X_1 - \overline{X}, \dots, X_n - \overline{X}\right)$ 受到线性约束 $\sum_{i=1}^n \left(X_i - \overline{X}\right) = 0$，因此仅落在 $\left(n - 1\right)$ 维超平面上，消耗了一个自由度。下面给出其无偏性的严格证明。
+@ref(eq-stat-sample-var)中分母取 $n - 1$ 而非 $n$ 称为贝塞尔校正（Bessel's Correction）。从几何上看，偏差向量 $\left(X_1 - \overline{X}, \dots, X_n - \overline{X}\right)$ 受到线性约束 $\displaystyle \sum_{i=1}^n \left(X_i - \overline{X}\right) = 0$，因此仅落在 $\left(n - 1\right)$ 维超平面上，消耗了一个自由度。下面给出其无偏性的严格证明。
 
 ::: proposition {#prop-stat-sample-var-unbiased title="样本方差的无偏性"}
 设 $X_1, \dots, X_n$ 为独立同分布随机变量，具有有限均值 $\mu$ 与有限方差 $\sigma^2$（$n \geq 2$），则样本方差 $S^2$ 满足 $\mathbb{E}\left[S^2\right] = \sigma^2$。
@@ -168,7 +168,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-  注意到 $\sum_{i=1}^{n}\left(X_i - \mu\right) = n\left(\overline{X} - \mu\right)$，交叉项与末项合并后给出关键恒等式
+  注意到 $\displaystyle \sum_{i=1}^{n}\left(X_i - \mu\right) = n\left(\overline{X} - \mu\right)$，交叉项与末项合并后给出关键恒等式
 
 $$
 \sum_{i=1}^{n}\left(X_i - \overline{X}\right)^2 = \sum_{i=1}^{n}\left(X_i - \mu\right)^2 - n\left(\overline{X} - \mu\right)^2.
@@ -184,10 +184,10 @@ $$ {numbered=false}
 :::
 
 ::: remark
-上述证明并未假设总体服从正态分布，仅需二阶矩存在且样本独立同分布。另一方面，除以 $n$ 的经验方差 $\hat{\sigma}_n^2 = \frac{1}{n}\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$ 虽具有偏差 $-\sigma^2/n$，却在正态模型中恰好是方差的最大似然估计，且有时均方误差更小。此外，切勿混淆标准差 $S$ 与标准误 $\widehat{\operatorname{SE}}\left(\overline{X}\right)$：当样本量 $n \to \infty$ 时，$S$ 趋近总体固有标准差 $\sigma$ 而不会趋于零，但样本均值的标准误以 $O\left(n^{-1/2}\right)$ 的速率收敛于零。
+上述证明并未假设总体服从正态分布，仅需二阶矩存在且样本独立同分布。另一方面，除以 $n$ 的经验方差 $\displaystyle \hat{\sigma}_n^2 = \frac{1}{n}\sum_{i=1}^n \left(X_i - \overline{X}\right)^2$ 虽具有偏差 $-\sigma^2/n$，却在正态模型中恰好是方差的最大似然估计，且有时均方误差更小。此外，切勿混淆标准差 $S$ 与标准误 $\widehat{\operatorname{SE}}\left(\overline{X}\right)$：当样本量 $n \to \infty$ 时，$S$ 趋近总体固有标准差 $\sigma$ 而不会趋于零，但样本均值的标准误以 $O\left(n^{-1/2}\right)$ 的速率收敛于零。
 :::
 
-除方差与标准差外，稳健统计与探索性分析中还常用四分位距 $\operatorname{IQR} = Q_3 - Q_1$、平均绝对偏差 $\frac{1}{n}\sum_{i=1}^n \left\lvert x_i - \overline{x} \right\rvert$、中位数绝对偏差 $\operatorname{MAD} = \operatorname{Median}\left(\left\lvert x_i - m \right\rvert\right)$（$m$ 为样本中位数）以及用于无量纲比较的变异系数 $\operatorname{CV} = s / \overline{x}$（适用于均值为正的比例尺度数据）。
+除方差与标准差外，稳健统计与探索性分析中还常用四分位距 $\operatorname{IQR} = Q_3 - Q_1$、平均绝对偏差 $\displaystyle \frac{1}{n}\sum_{i=1}^n \left\lvert x_i - \overline{x} \right\rvert$、中位数绝对偏差 $\operatorname{MAD} = \operatorname{Median}\left(\left\lvert x_i - m \right\rvert\right)$（$m$ 为样本中位数）以及用于无量纲比较的变异系数 $\operatorname{CV} = s / \overline{x}$（适用于均值为正的比例尺度数据）。
 
 ### 分布形态、矩与累积量
 
@@ -200,11 +200,11 @@ $$
 m_k = \mathbb{E}\left[X^k\right], \qquad \mu_k = \mathbb{E}\left[\left(X - \mu\right)^k\right], \qquad \eta_k = \frac{\mu_k}{\sigma^k}.
 $$ {#eq-stat-moments}
 
-**(1)** 偏度（Skewness）即三阶标准化中心矩 $\gamma_1 = \eta_3 = \mathbb{E}\left[\left(\left(X - \mu\right)/\sigma\right)^3\right]$，衡量分布的不对称方向。对称且三阶矩存在的分布必有 $\gamma_1 = 0$，但反之不成立。
+1. 偏度（Skewness）即三阶标准化中心矩 $\gamma_1 = \eta_3 = \mathbb{E}\left[\left(\left(X - \mu\right)/\sigma\right)^3\right]$，衡量分布的不对称方向。对称且三阶矩存在的分布必有 $\gamma_1 = 0$，但反之不成立。
 
-**(2)** 峰度（Kurtosis）即四阶标准化中心矩 $\beta_2 = \eta_4 = \mathbb{E}\left[\left(\left(X - \mu\right)/\sigma\right)^4\right]$，超额峰度（Excess Kurtosis）定义为 $\gamma_2 = \beta_2 - 3$。正态分布的峰度恒为 $3$（$\gamma_2 = 0$，称为正态型峰度 / Mesokurtic）；$\gamma_2 > 0$ 称为高峰度（Leptokurtic），$\gamma_2 < 0$ 称为低峰度（Platykurtic）。
+2. 峰度（Kurtosis）即四阶标准化中心矩 $\beta_2 = \eta_4 = \mathbb{E}\left[\left(\left(X - \mu\right)/\sigma\right)^4\right]$，超额峰度（Excess Kurtosis）定义为 $\gamma_2 = \beta_2 - 3$。正态分布的峰度恒为 $3$（$\gamma_2 = 0$，称为正态型峰度 / Mesokurtic）；$\gamma_2 > 0$ 称为高峰度（Leptokurtic），$\gamma_2 < 0$ 称为低峰度（Platykurtic）。
 
-**(3)** 若矩母函数在零点邻域内存在，定义累积量生成函数（Cumulant Generating Function）$K_X\left(t\right) = \ln\mathbb{E}\left[\mathrm{e}^{tX}\right]$，则第 $n$ 阶累积量（Cumulant）为
+3. 若矩母函数在零点邻域内存在，定义累积量生成函数（Cumulant Generating Function）$K_X\left(t\right) = \ln\mathbb{E}\left[\mathrm{e}^{tX}\right]$，则第 $n$ 阶累积量（Cumulant）为
 
 $$
 \kappa_n = K_X^{\left(n\right)}\left(0\right).
@@ -287,9 +287,9 @@ $$ {#eq-stat-xbar-moments}
 ::: theorem {#thm-stat-lln-clt title="大数定律与中心极限定理（统计形式）"}
 设 $X_1, X_2, \dots$ 为独立同分布随机变量序列。
 
-**(1)** 若 $\mathbb{E}\left[\left\lvert X_1 \right\rvert\right] < \infty$ 且 $\mu = \mathbb{E}\left[X_1\right]$，则样本均值 $\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ 满足弱大数定律 $\overline{X}_n \xrightarrow{\PP} \mu$ 与强大数定律 $\overline{X}_n \xrightarrow{\mathrm{a.s.}} \mu$。
+1. 若 $\mathbb{E}\left[\left\lvert X_1 \right\rvert\right] < \infty$ 且 $\mu = \mathbb{E}\left[X_1\right]$，则样本均值 $\displaystyle \overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ 满足弱大数定律 $\overline{X}_n \xrightarrow{\PP} \mu$ 与强大数定律 $\overline{X}_n \xrightarrow{\mathrm{a.s.}} \mu$。
 
-**(2)** 若进一步有有限非零方差 $\sigma^2 = \operatorname{Var}\left(X_1\right) \in \left(0, \infty\right)$，则标准化样本均值依分布收敛于标准正态分布：
+2. 若进一步有有限非零方差 $\sigma^2 = \operatorname{Var}\left(X_1\right) \in \left(0, \infty\right)$，则标准化样本均值依分布收敛于标准正态分布：
 
 $$
 \frac{\sqrt{n}\left(\overline{X}_n - \mu\right)}{\sigma} \xrightarrow{d} \mathcal{N}\left(0, 1\right).
@@ -300,18 +300,18 @@ $$ {#eq-stat-clt}
 
 ### 正态总体下的三大抽样分布：chi-squared、t 与 F 分布
 
-当样本容量有限且总体服从正态分布 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$ 时，我们可以脱离大样本近似，获得精确的有限样本抽样分布。首先定义卡方分布：若 $Z_1, \dots, Z_k \iid \mathcal{N}\left(0, 1\right)$，则平方和 $U = \sum_{i=1}^{k} Z_i^2$ 服从自由度为 $k$ 的卡方分布（Chi-squared Distribution），记作 $U \sim \chi_k^2$。它等价于 $\operatorname{Gamma}\left(k/2, 1/2\right)$ 分布（速率参数化），具有均值 $k$ 与方差 $2k$，且独立卡方变量之和仍服从自由度相加的卡方分布。
+当样本容量有限且总体服从正态分布 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$ 时，我们可以脱离大样本近似，获得精确的有限样本抽样分布。首先定义卡方分布：若 $Z_1, \dots, Z_k \iid \mathcal{N}\left(0, 1\right)$，则平方和 $\displaystyle U = \sum_{i=1}^{k} Z_i^2$ 服从自由度为 $k$ 的卡方分布（Chi-squared Distribution），记作 $U \sim \chi_k^2$。它等价于 $\operatorname{Gamma}\left(k/2, 1/2\right)$ 分布（速率参数化），具有均值 $k$ 与方差 $2k$，且独立卡方变量之和仍服从自由度相加的卡方分布。
 
 正态抽样理论的核心基石是样本均值与样本方差的联合结构定理，其证明展现了线性代数正交变换在数理统计中的优美威力。
 
 ::: theorem {#thm-stat-chisq title="正态总体的抽样分布定理（Fisher 定理）"}
 设 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$（$n \geq 2$），$\overline{X}$ 与 $S^2$ 分别为样本均值与样本方差。则：
 
-**(1)** $\overline{X} \sim \mathcal{N}\left(\mu, \sigma^2 / n\right)$；
+1. $\overline{X} \sim \mathcal{N}\left(\mu, \sigma^2 / n\right)$；
 
-**(2)** $\overline{X}$ 与 $S^2$ 相互独立；
+2. $\overline{X}$ 与 $S^2$ 相互独立；
 
-**(3)** 标准化样本方差服从自由度为 $n - 1$ 的卡方分布：
+3. 标准化样本方差服从自由度为 $n - 1$ 的卡方分布：
 
 $$
 \frac{\left(n - 1\right)S^2}{\sigma^2} \sim \chi_{n-1}^2.
@@ -319,17 +319,17 @@ $$ {#eq-stat-chisq}
 :::
 
 ::: proof
-令 $Z_i = \left(X_i - \mu\right)/\sigma$，则随机向量 $\mathbf{Z} = \left(Z_1, \dots, Z_n\right)^{\mathsf{T}} \sim \mathcal{N}_n\left(\mathbf{0}, \mathbf{I}_n\right)$，且 $\overline{X} = \mu + \sigma \overline{Z}$、$\left(n - 1\right)S^2/\sigma^2 = \sum_{i=1}^n \left(Z_i - \overline{Z}\right)^2$。
+令 $Z_i = \left(X_i - \mu\right)/\sigma$，则随机向量 $\mathbf{Z} = \left(Z_1, \dots, Z_n\right)^{\mathsf{T}} \sim \mathcal{N}_n\left(\mathbf{0}, \mathbf{I}_n\right)$，且 $\overline{X} = \mu + \sigma \overline{Z}$、$\displaystyle \left(n - 1\right)S^2/\sigma^2 = \sum_{i=1}^n \left(Z_i - \overline{Z}\right)^2$。
 
   构造一个 $n \times n$ 实正交矩阵 $\mathbf{H}$（例如 Helmert 正交矩阵），使其第一行为单位向量 $\mathbf{h}_1^{\mathsf{T}} = \left(\frac{1}{\sqrt{n}}, \dots, \frac{1}{\sqrt{n}}\right)$，其余 $n - 1$ 行 $\mathbf{h}_2^{\mathsf{T}}, \dots, \mathbf{h}_n^{\mathsf{T}}$ 为 $\mathbf{h}_1$ 正交补空间的任意一组标准正交基。令 $\mathbf{Y} = \mathbf{H}\mathbf{Z}$。因为 $\mathbf{H}$ 正交（$\mathbf{H}\mathbf{H}^{\mathsf{T}} = \mathbf{I}_n$），标准多元正态分布具有正交旋转不变性：$\mathbf{Y}$ 的均值向量为 $\mathbf{0}$，协方差矩阵为 $\mathbf{H}\mathbf{I}_n\mathbf{H}^{\mathsf{T}} = \mathbf{I}_n$，从而分量 $Y_1, Y_2, \dots, Y_n \iid \mathcal{N}\left(0, 1\right)$。
 
-  直接计算第一分量得 $Y_1 = \mathbf{h}_1^{\mathsf{T}} \mathbf{Z} = \sqrt{n}\overline{Z}$，故 $\overline{X} = \mu + \frac{\sigma}{\sqrt{n}}Y_1 \sim \mathcal{N}\left(\mu, \sigma^2/n\right)$，证毕 (1)。进一步，正交变换保持欧氏范数不变，即 $\sum_{i=1}^n Y_i^2 = \left\lVert \mathbf{Y} \right\rVert_2^2 = \left\lVert \mathbf{Z} \right\rVert_2^2 = \sum_{i=1}^n Z_i^2$。结合@ref(eq-stat-ss-identity)（对 $Z_i$ 应用，$\mu_Z = 0$），有
+  直接计算第一分量得 $Y_1 = \mathbf{h}_1^{\mathsf{T}} \mathbf{Z} = \sqrt{n}\overline{Z}$，故 $\overline{X} = \mu + \frac{\sigma}{\sqrt{n}}Y_1 \sim \mathcal{N}\left(\mu, \sigma^2/n\right)$，证毕 (1)。进一步，正交变换保持欧氏范数不变，即 $\displaystyle \sum_{i=1}^n Y_i^2 = \left\lVert \mathbf{Y} \right\rVert_2^2 = \left\lVert \mathbf{Z} \right\rVert_2^2 = \sum_{i=1}^n Z_i^2$。结合@ref(eq-stat-ss-identity)（对 $Z_i$ 应用，$\mu_Z = 0$），有
 
 $$
 \frac{\left(n - 1\right)S^2}{\sigma^2} = \sum_{i=1}^{n}\left(Z_i - \overline{Z}\right)^2 = \sum_{i=1}^{n} Z_i^2 - n\overline{Z}^2 = \sum_{i=1}^{n} Y_i^2 - Y_1^2 = \sum_{i=2}^{n} Y_i^2.
 $$ {numbered=false}
 
-  由此立见：$\overline{X}$ 仅是 $Y_1$ 的函数，而 $S^2$ 仅是 $\left(Y_2, \dots, Y_n\right)$ 的函数。因为 $Y_1$ 与 $\left(Y_2, \dots, Y_n\right)$ 相互独立，故 $\overline{X}$ 与 $S^2$ 相互独立，证毕 (2)；同时 $\sum_{i=2}^n Y_i^2$ 是 $n - 1$ 个独立标准正态随机变量的平方和，故服从 $\chi_{n-1}^2$ 分布，证毕 (3)。
+  由此立见：$\overline{X}$ 仅是 $Y_1$ 的函数，而 $S^2$ 仅是 $\left(Y_2, \dots, Y_n\right)$ 的函数。因为 $Y_1$ 与 $\left(Y_2, \dots, Y_n\right)$ 相互独立，故 $\overline{X}$ 与 $S^2$ 相互独立，证毕 (2)；同时 $\displaystyle \sum_{i=2}^n Y_i^2$ 是 $n - 1$ 个独立标准正态随机变量的平方和，故服从 $\chi_{n-1}^2$ 分布，证毕 (3)。
 :::
 
 实际上，样本均值与样本方差的独立性是正态分布的特征性质（Geary 定理）：在有限方差的独立同分布样本中，$\overline{X}$ 与 $S^2$ 独立当且仅当总体服从正态分布。
@@ -337,33 +337,33 @@ $$ {numbered=false}
 当总体方差 $\sigma^2$ 未知时，用样本标准差 $S$ 替代 $\sigma$ 标准化样本均值，便得到统计推断中最常用的 $t$ 分布。
 
 ::: definition {#def-stat-t-f-dist title="Student's t 分布与 F 分布"}
-**(1)** 设 $Z \sim \mathcal{N}\left(0, 1\right)$ 与 $U \sim \chi_\nu^2$ 相互独立，则随机变量
+1. 设 $Z \sim \mathcal{N}\left(0, 1\right)$ 与 $U \sim \chi_\nu^2$ 相互独立，则随机变量
 
 $$
 T = \frac{Z}{\sqrt{U / \nu}}
 $$ {#eq-stat-t-def}
 
-    服从自由度为 $\nu$ 的 Student's $t$ 分布，记作 $T \sim t_\nu$。
+服从自由度为 $\nu$ 的 Student's $t$ 分布，记作 $T \sim t_\nu$。
 
-**(2)** 设 $U \sim \chi_{d_1}^2$ 与 $V \sim \chi_{d_2}^2$ 相互独立，则随机变量
+2. 设 $U \sim \chi_{d_1}^2$ 与 $V \sim \chi_{d_2}^2$ 相互独立，则随机变量
 
 $$
 F = \frac{U / d_1}{V / d_2}
 $$ {#eq-stat-f-dist}
 
-    服从第一自由度为 $d_1$、第二自由度为 $d_2$ 的 $F$ 分布，记作 $F \sim F_{d_1, d_2}$。
+服从第一自由度为 $d_1$、第二自由度为 $d_2$ 的 $F$ 分布，记作 $F \sim F_{d_1, d_2}$。
 :::
 
 结合@ref(thm-stat-chisq) 与@ref(def-stat-t-f-dist)，立得正态总体均值与双总体方差比较的精确抽样分布。
 
 ::: corollary {#cor-stat-t-f-sampling title="正态样本的 t 统计量与 F 统计量"}
-**(1)** 若 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$（$n \geq 2$），则
+1. 若 $X_1, \dots, X_n \iid \mathcal{N}\left(\mu, \sigma^2\right)$（$n \geq 2$），则
 
 $$
 T = \frac{\overline{X} - \mu}{S / \sqrt{n}} \sim t_{n-1}.
 $$ {#eq-stat-t-dist}
 
-**(2)** 若 $X_1, \dots, X_{n_1} \iid \mathcal{N}\left(\mu_1, \sigma_1^2\right)$ 与 $Y_1, \dots, Y_{n_2} \iid \mathcal{N}\left(\mu_2, \sigma_2^2\right)$ 相互独立，其样本方差分别为 $S_1^2, S_2^2$，则
+2. 若 $X_1, \dots, X_{n_1} \iid \mathcal{N}\left(\mu_1, \sigma_1^2\right)$ 与 $Y_1, \dots, Y_{n_2} \iid \mathcal{N}\left(\mu_2, \sigma_2^2\right)$ 相互独立，其样本方差分别为 $S_1^2, S_2^2$，则
 
 $$
 \frac{S_1^2 / \sigma_1^2}{S_2^2 / \sigma_2^2} \sim F_{n_1 - 1,\, n_2 - 1}.

@@ -279,8 +279,8 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 1. $4^1 = 4$，$4^2 = 16 \equiv -1$，$4^4 \equiv 1 \pmod{17}$，故 $\ord\left(4\right) = 4$；
 2. 代入定义算得四点 NTT 为 $\mathbf{A} = \left(10, 7, 15, 6\right)$；
-3. 逆变换为 $a_j = 4^{-1} \sum_{k=0}^{3} A_k \omega^{-jk} \pmod{17}$，其中 $4^{-1} \equiv 13 \pmod{17}$；
-4. 将循环卷积 $c_n = \sum_{j=0}^{3} a_j b_{\left(n-j\right)\bmod 4}$ 代入变换式并交换求和次序，由 $\omega^{nk} = \omega^{jk}\omega^{\left(n-j\right)k}$ 即得 $C_k = A_k B_k$；
+3. 逆变换为 $\displaystyle a_j = 4^{-1} \sum_{k=0}^{3} A_k \omega^{-jk} \pmod{17}$，其中 $4^{-1} \equiv 13 \pmod{17}$；
+4. 将循环卷积 $\displaystyle c_n = \sum_{j=0}^{3} a_j b_{\left(n-j\right)\bmod 4}$ 代入变换式并交换求和次序，由 $\omega^{nk} = \omega^{jk}\omega^{\left(n-j\right)k}$ 即得 $C_k = A_k B_k$；
 5. 长度为 $N$ 时，朴素乘法复杂度为 $O\left(N^2\right)$，快速 NTT 降至 $O\left(N \log N\right)$。
 :::
 
@@ -295,7 +295,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-crypto-18 title="香农熵与最小熵"}
-设随机变量 $X$ 取值于 $\left\{\mathrm{A}, \mathrm{B}, \mathrm{C}, \mathrm{D}\right\}$，对应概率分别为 $1/2, 1/4, 1/8, 1/8$。计算香农熵 $H\left(X\right) = -\sum_x p\left(x\right) \log_2 p\left(x\right)$ 与最小熵 $H_\infty\left(X\right) = -\log_2 \max_x p\left(x\right)$，并比较二者的密码学含义。
+设随机变量 $X$ 取值于 $\left\{\mathrm{A}, \mathrm{B}, \mathrm{C}, \mathrm{D}\right\}$，对应概率分别为 $1/2, 1/4, 1/8, 1/8$。计算香农熵 $\displaystyle H\left(X\right) = -\sum_x p\left(x\right) \log_2 p\left(x\right)$ 与最小熵 $H_\infty\left(X\right) = -\log_2 \max_x p\left(x\right)$，并比较二者的密码学含义。
 :::
 
 ::: solution {fold="closed"}
@@ -329,7 +329,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-因 $K$ 均匀随机且独立于 $M$，有 $\mathbb{P}\left(C = c \mid M = m\right) = \mathbb{P}\left(K = m \oplus c\right) = 2^{-n}$，进而由全概率公式得 $\mathbb{P}\left(C = c\right) = \sum_m \mathbb{P}\left(M = m\right) \cdot 2^{-n} = 2^{-n}$。由贝叶斯公式得 $\mathbb{P}\left(M = m \mid C = c\right) = \mathbb{P}\left(M = m\right)$，故 $H\left(M \mid C\right) = H\left(M\right)$ 且 $I\left(M; C\right) = H\left(M\right) - H\left(M \mid C\right) = 0$。若密钥分布不均匀，密文会携带明文与密钥分布的卷积偏差，无法对任意明文分布维持完美保密性。
+因 $K$ 均匀随机且独立于 $M$，有 $\mathbb{P}\left(C = c \mid M = m\right) = \mathbb{P}\left(K = m \oplus c\right) = 2^{-n}$，进而由全概率公式得 $\displaystyle \mathbb{P}\left(C = c\right) = \sum_m \mathbb{P}\left(M = m\right) \cdot 2^{-n} = 2^{-n}$。由贝叶斯公式得 $\mathbb{P}\left(M = m \mid C = c\right) = \mathbb{P}\left(M = m\right)$，故 $H\left(M \mid C\right) = H\left(M\right)$ 且 $I\left(M; C\right) = H\left(M\right) - H\left(M \mid C\right) = 0$。若密钥分布不均匀，密文会携带明文与密钥分布的卷积偏差，无法对任意明文分布维持完美保密性。
 :::
 
 ::: exercise {#ex-crypto-22 title="完美保密体制的密钥长度下界"}
@@ -598,7 +598,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-crypto-42 title="雪崩效应与汉明距离"}
-定义两等长比特串的汉明距离 $d_H\left(x, y\right) = \sum_{i=1}^{n} \mathbf{1}_{x_i \neq y_i}$。考察 $H_1 = \operatorname{SHA256}\left(\mathtt{hello}\right)$ 与 $H_2 = \operatorname{SHA256}\left(\mathtt{Hello}\right)$ 之间的汉明距离；设计实验对 $1000$ 条随机消息各翻转单个比特以统计输出汉明距离的样本均值与方差，并推导理想随机输出模型下的理论期望与方差。
+定义两等长比特串的汉明距离 $\displaystyle d_H\left(x, y\right) = \sum_{i=1}^{n} \mathbf{1}_{x_i \neq y_i}$。考察 $H_1 = \operatorname{SHA256}\left(\mathtt{hello}\right)$ 与 $H_2 = \operatorname{SHA256}\left(\mathtt{Hello}\right)$ 之间的汉明距离；设计实验对 $1000$ 条随机消息各翻转单个比特以统计输出汉明距离的样本均值与方差，并推导理想随机输出模型下的理论期望与方差。
 :::
 
 ::: solution {fold="closed"}
@@ -1113,7 +1113,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-crypto-84 title="Shamir 秘密分享的信息论安全证明"}
-设 $f\left(x\right) = s + \sum_{j=1}^{t-1} a_j x^j \in \FF_q\left[x\right]$，其中系数 $a_1, \dots, a_{t-1}$ 独立均匀地取自 $\FF_q$。证明任意 $k < t$ 个互异非零位置上的份额向量与秘密 $s$ 在统计上完全独立（提示：可利用范德蒙德矩阵的满行秩或计数满足插值约束的多项式个数）。
+设 $\displaystyle f\left(x\right) = s + \sum_{j=1}^{t-1} a_j x^j \in \FF_q\left[x\right]$，其中系数 $a_1, \dots, a_{t-1}$ 独立均匀地取自 $\FF_q$。证明任意 $k < t$ 个互异非零位置上的份额向量与秘密 $s$ 在统计上完全独立（提示：可利用范德蒙德矩阵的满行秩或计数满足插值约束的多项式个数）。
 :::
 
 ::: solution {fold="closed"}
@@ -1165,11 +1165,11 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-crypto-88 title="多医院隐私统计 MPC 方案设计"}
-三家医院希望联合计算全体患者某项指标的均值 $\mu = \frac{1}{N}\sum_{i=1}^N x_i$ 与方差 $\sigma^2 = \frac{1}{N}\sum_{i=1}^N x_i^2 - \mu^2$ 而不公开原始病历。设计基于 MPC 的协同方案，须兼顾样本量与统计量汇总、小数与负数的定点编码、模数溢出防范、半诚实与恶意敌手模型差异，以及输出统计量本身的隐私泄露与差分隐私互补机制。
+三家医院希望联合计算全体患者某项指标的均值 $\displaystyle \mu = \frac{1}{N}\sum_{i=1}^N x_i$ 与方差 $\displaystyle \sigma^2 = \frac{1}{N}\sum_{i=1}^N x_i^2 - \mu^2$ 而不公开原始病历。设计基于 MPC 的协同方案，须兼顾样本量与统计量汇总、小数与负数的定点编码、模数溢出防范、半诚实与恶意敌手模型差异，以及输出统计量本身的隐私泄露与差分隐私互补机制。
 :::
 
 ::: solution {fold="closed"}
-各医院先本地汇总样本量 $N_i$、样本和 $S_i = \sum_j x_{ij}$ 与平方和 $Q_i = \sum_j x_{ij}^2$，再通过安全求和协议得总计 $N = \sum_i N_i$、$S = \sum_i S_i$、$Q = \sum_i Q_i$，进而计算 $\mu = S/N$ 与 $\sigma^2 = Q/N - \left(S/N\right)^2$。小数通过乘以固定缩放因子转定点整数编码，负数采用模 $p$ 补码区间编码，模数 $p$ 须严格大于最大可能平方和与缩放后界限以防溢出。半诚实模型假设各方依规执行，恶意模型须结合 MAC（如 SPDZ）或零知识证明防作弊。因精确统计量仍可能推知个体特征，可叠加差分隐私噪声与最小样本量阈值，实现“计算过程保密（MPC）+ 输出结果脱敏（DP）”的双重保护。
+各医院先本地汇总样本量 $N_i$、样本和 $\displaystyle S_i = \sum_j x_{ij}$ 与平方和 $\displaystyle Q_i = \sum_j x_{ij}^2$，再通过安全求和协议得总计 $\displaystyle N = \sum_i N_i$、$\displaystyle S = \sum_i S_i$、$\displaystyle Q = \sum_i Q_i$，进而计算 $\mu = S/N$ 与 $\sigma^2 = Q/N - \left(S/N\right)^2$。小数通过乘以固定缩放因子转定点整数编码，负数采用模 $p$ 补码区间编码，模数 $p$ 须严格大于最大可能平方和与缩放后界限以防溢出。半诚实模型假设各方依规执行，恶意模型须结合 MAC（如 SPDZ）或零知识证明防作弊。因精确统计量仍可能推知个体特征，可叠加差分隐私噪声与最小样本量阈值，实现“计算过程保密（MPC）+ 输出结果脱敏（DP）”的双重保护。
 :::
 
 ### 零知识证明与双线性配对
@@ -1237,17 +1237,17 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-crypto-95 title="BLS 签名与签名聚合"}
-设双线性配对 $e \colon G_1 \times G_2 \to G_T$，群 $G_2$ 生成元为 $P_2$。BLS 公钥与签名定义为 $\mathrm{PK} = x P_2$、$\sigma = x H\left(m\right)$。证明验证等式 $e\left(\sigma, P_2\right) = e\left(H\left(m\right), \mathrm{PK}\right)$，进一步推导聚合签名 $\sigma_{\mathrm{agg}} = \sum_i \sigma_i$ 的验证等式，并辨析聚合签名与多重签名的区别及公钥持有证明（PoP）或消息域分离的必要性。
+设双线性配对 $e \colon G_1 \times G_2 \to G_T$，群 $G_2$ 生成元为 $P_2$。BLS 公钥与签名定义为 $\mathrm{PK} = x P_2$、$\sigma = x H\left(m\right)$。证明验证等式 $e\left(\sigma, P_2\right) = e\left(H\left(m\right), \mathrm{PK}\right)$，进一步推导聚合签名 $\displaystyle \sigma_{\mathrm{agg}} = \sum_i \sigma_i$ 的验证等式，并辨析聚合签名与多重签名的区别及公钥持有证明（PoP）或消息域分离的必要性。
 :::
 
 ::: solution {fold="closed"}
-由双线性性得 $e\left(\sigma, P_2\right) = e\left(x H\left(m\right), P_2\right) = e\left(H\left(m\right), x P_2\right) = e\left(H\left(m\right), \mathrm{PK}\right)$。对聚合签名 $\sigma_{\mathrm{agg}} = \sum_i \sigma_i$，配对验证等式为
+由双线性性得 $e\left(\sigma, P_2\right) = e\left(x H\left(m\right), P_2\right) = e\left(H\left(m\right), x P_2\right) = e\left(H\left(m\right), \mathrm{PK}\right)$。对聚合签名 $\displaystyle \sigma_{\mathrm{agg}} = \sum_i \sigma_i$，配对验证等式为
 
 $$
 e\left(\sigma_{\mathrm{agg}}, P_2\right) = \prod_i e\left(H\left(m_i\right), \mathrm{PK}_i\right),
 $$ {numbered=false}
 
-  若全部签名者签署同一消息 $m$，则可进一步合并为单次配对校验 $e\left(\sigma_{\mathrm{agg}}, P_2\right) = e\left(H\left(m\right), \sum_i \mathrm{PK}_i\right)$。聚合签名侧重压缩不同消息与不同签名者的多个签名，多重签名侧重多方对同一消息的联合授权；两者均须防范流氓公钥攻击，常通过公钥持有证明（PoP）或将公钥哈希进消息域实现防御。
+  若全部签名者签署同一消息 $m$，则可进一步合并为单次配对校验 $\displaystyle e\left(\sigma_{\mathrm{agg}}, P_2\right) = e\left(H\left(m\right), \sum_i \mathrm{PK}_i\right)$。聚合签名侧重压缩不同消息与不同签名者的多个签名，多重签名侧重多方对同一消息的联合授权；两者均须防范流氓公钥攻击，常通过公钥持有证明（PoP）或将公钥哈希进消息域实现防御。
 :::
 
 ::: exercise {#ex-crypto-96 title="零知识余额范围证明系统设计"}
@@ -1507,7 +1507,7 @@ $128$ 位密钥：经典穷举 $O\left(2^{128}\right)$，Grover 量子查询 $O\
 :::
 
 ::: solution {fold="closed"}
-因理想 $n$ 位 VRF 输出在 $\left\{0, 1, \dots, 2^n - 1\right\}$ 上均匀分布，故 $p_i = \mathbb{P}\left(y_i < T_i\right) = T_i / 2^n$。在独立性假设下，候选人总数 $N = \sum_i X_i$（$X_i \sim \operatorname{Bernoulli}\left(p_i\right)$）服从泊松二项分布：无候选人概率 $\mathbb{P}\left(N = 0\right) = \prod_i \left(1 - p_i\right)$；至少一名概率 $\mathbb{P}\left(N \geq 1\right) = 1 - \prod_i \left(1 - p_i\right)$；恰有一名概率 $\mathbb{P}\left(N = 1\right) = \sum_i p_i \prod_{j \neq i} \left(1 - p_j\right)$；期望 $\mathbb{E}\left[N\right] = \sum_i p_i$；方差 $\operatorname{Var}\left(N\right) = \sum_i p_i\left(1 - p_i\right)$。
+因理想 $n$ 位 VRF 输出在 $\left\{0, 1, \dots, 2^n - 1\right\}$ 上均匀分布，故 $p_i = \mathbb{P}\left(y_i < T_i\right) = T_i / 2^n$。在独立性假设下，候选人总数 $\displaystyle N = \sum_i X_i$（$X_i \sim \operatorname{Bernoulli}\left(p_i\right)$）服从泊松二项分布：无候选人概率 $\displaystyle \mathbb{P}\left(N = 0\right) = \prod_i \left(1 - p_i\right)$；至少一名概率 $\displaystyle \mathbb{P}\left(N \geq 1\right) = 1 - \prod_i \left(1 - p_i\right)$；恰有一名概率 $\displaystyle \mathbb{P}\left(N = 1\right) = \sum_i p_i \prod_{j \neq i} \left(1 - p_j\right)$；期望 $\displaystyle \mathbb{E}\left[N\right] = \sum_i p_i$；方差 $\displaystyle \operatorname{Var}\left(N\right) = \sum_i p_i\left(1 - p_i\right)$。
 :::
 
 ::: exercise {#ex-crypto-117 title="默克尔储备证明的局限与增强"}

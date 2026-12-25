@@ -78,19 +78,19 @@ $$ {numbered=false}
 在少数重要情形下，借助 Itô 公式与积分因子法可以求得 SDE 的闭式解析解。几何布朗运动的解析解 @ref(eq-sp-gbm-sol)已在@ref(ex-sp-ito-gbm) 中完整导出，下面严格推导 Ornstein–Uhlenbeck 过程及一般常系数线性 SDE 的显式解。
 
 ::: proposition {#prop-sp-ou-sol title="OU 过程与一般线性 SDE 的显式解"}
-**(1)** Ornstein–Uhlenbeck 方程 $\mathrm{d}X_t = \kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t$（$\kappa > 0$）的唯一强解为
+1. Ornstein–Uhlenbeck 方程 $\mathrm{d}X_t = \kappa\left(\theta - X_t\right)\dif t + \sigma \dif W_t$（$\kappa > 0$）的唯一强解为
 
 $$
 X_t = \theta + \left(X_0 - \theta\right) \mathrm{e}^{-\kappa t} + \sigma \int_0^t \mathrm{e}^{-\kappa\left(t - s\right)}\dif W_s.
 $$ {#eq-sp-ou-explicit}
 
-**(2)** 更一般地，常系数线性 SDE $\mathrm{d}X_t = \left(a X_t + b\right)\dif t + \left(c X_t + d\right)\dif W_t$ 的唯一强解为
+2. 更一般地，常系数线性 SDE $\mathrm{d}X_t = \left(a X_t + b\right)\dif t + \left(c X_t + d\right)\dif W_t$ 的唯一强解为
 
 $$
 X_t = G_t\left[X_0 + \left(b - c d\right)\int_0^t G_s^{-1}\dif s + d \int_0^t G_s^{-1}\dif W_s\right],
 $$ {#eq-sp-linear-sde-sol}
 
-    其中齐次基本解 $G_t = \exp\left(\left(a - \tfrac{1}{2} c^2\right) t + c W_t\right)$。
+其中齐次基本解 $G_t = \exp\left(\left(a - \tfrac{1}{2} c^2\right) t + c W_t\right)$。
 :::
 
 ::: proof
@@ -144,7 +144,7 @@ $$
 \sigma\left(X_s\right) = \sigma\left(X_{t_n}\right) + \int_{t_n}^s \sigma'\left(X_u\right)\sigma\left(X_u\right)\dif W_u + O\left(s - t_n\right).
 $$ {numbered=false}
 
-将其代回扩散积分 $\int_{t_n}^{t_{n + 1}} \sigma\left(X_s\right)\dif W_s$，并利用@ref(ex-sp-ito-w2) 的二重随机积分恒等式
+将其代回扩散积分 $\displaystyle \int_{t_n}^{t_{n + 1}} \sigma\left(X_s\right)\dif W_s$，并利用@ref(ex-sp-ito-w2) 的二重随机积分恒等式
 
 $$
 \int_{t_n}^{t_{n + 1}} \left(W_s - W_{t_n}\right)\dif W_s = \frac{1}{2}\left(\left(\Delta W_n\right)^2 - \Delta t\right),
@@ -213,7 +213,7 @@ $$
 \EE_{\mathbf{x}}\left[f\left(\mathbf{X}_\tau\right)\right] = f\left(\mathbf{x}\right) + \EE_{\mathbf{x}}\left[\int_0^\tau \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s\right].
 $$ {#eq-sp-dynkin}
 
-  特别取确定时刻 $\tau \equiv t$，有 $\EE_{\mathbf{x}}\left[f\left(\mathbf{X}_t\right)\right] = f\left(\mathbf{x}\right) + \int_0^t \EE_{\mathbf{x}}\left[\left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\right]\dif s$。
+  特别取确定时刻 $\tau \equiv t$，有 $\displaystyle \EE_{\mathbf{x}}\left[f\left(\mathbf{X}_t\right)\right] = f\left(\mathbf{x}\right) + \int_0^t \EE_{\mathbf{x}}\left[\left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\right]\dif s$。
 :::
 
 ::: proof
@@ -223,7 +223,7 @@ $$
 f\left(\mathbf{X}_t\right) = f\left(\mathbf{x}\right) + \int_0^t \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s + \int_0^t \nabla f\left(\mathbf{X}_s\right)^{\mathsf{T}} \boldsymbol{\Sigma}\left(\mathbf{X}_s\right)\dif \mathbf{W}_s.
 $$ {numbered=false}
 
-  当 $f \in C_{\mathrm{c}}^2\left(\RR^n\right)$ 时，梯度 $\nabla f$ 与系数在紧支集上有界，故随机积分 $M_t = \int_0^t \nabla f\left(\mathbf{X}_s\right)^{\mathsf{T}} \boldsymbol{\Sigma}\left(\mathbf{X}_s\right)\dif \mathbf{W}_s$ 在任意有限区间 $\left[0, n\right]$ 上为平方可积鞅（@ref(thm-sp-ito-integral)）。对有界停时 $\tau \wedge n$ 应用可选停止定理（@ref(thm-sp-ost)）知 $\EE_{\mathbf{x}}\left[M_{\tau \wedge n}\right] = 0$，从而
+  当 $f \in C_{\mathrm{c}}^2\left(\RR^n\right)$ 时，梯度 $\nabla f$ 与系数在紧支集上有界，故随机积分 $\displaystyle M_t = \int_0^t \nabla f\left(\mathbf{X}_s\right)^{\mathsf{T}} \boldsymbol{\Sigma}\left(\mathbf{X}_s\right)\dif \mathbf{W}_s$ 在任意有限区间 $\left[0, n\right]$ 上为平方可积鞅（@ref(thm-sp-ito-integral)）。对有界停时 $\tau \wedge n$ 应用可选停止定理（@ref(thm-sp-ost)）知 $\EE_{\mathbf{x}}\left[M_{\tau \wedge n}\right] = 0$，从而
 
 $$
 \EE_{\mathbf{x}}\left[f\left(\mathbf{X}_{\tau \wedge n}\right)\right] = f\left(\mathbf{x}\right) + \EE_{\mathbf{x}}\left[\int_0^{\tau \wedge n} \left(\mathcal{L} f\right)\left(\mathbf{X}_s\right)\dif s\right].
@@ -313,7 +313,7 @@ $$
 \frac{\partial u}{\partial t}\left(t, x\right) + \left(\mathcal{L}_t u\right)\left(t, x\right) - c\left(t, x\right) u\left(t, x\right) + f\left(t, x\right) = 0, \qquad u\left(T, x\right) = g\left(x\right).
 $$ {#eq-sp-fk-pde}
 
-  若 $\EE_{t, x}\left[\int_t^T \mathrm{e}^{-2\int_t^s c\left(v, X_v\right)\dif v}\,\sigma^2\left(s, X_s\right)\,u_x^2\left(s, X_s\right)\dif s\right] < +\infty$，则 $u\left(t, x\right)$ 具有如下概率期望表示：
+  若 $\displaystyle \EE_{t, x}\left[\int_t^T \mathrm{e}^{-2\int_t^s c\left(v, X_v\right)\dif v}\,\sigma^2\left(s, X_s\right)\,u_x^2\left(s, X_s\right)\dif s\right] < +\infty$，则 $u\left(t, x\right)$ 具有如下概率期望表示：
 
 $$
 u\left(t, x\right) = \EE_{t, x}\left[\mathrm{e}^{-\int_t^T c\left(v, X_v\right)\dif v} g\left(X_T\right) + \int_t^T \mathrm{e}^{-\int_t^s c\left(v, X_v\right)\dif v} f\left(s, X_s\right)\dif s\right].
@@ -321,13 +321,13 @@ $$ {#eq-sp-feynman-kac}
 :::
 
 ::: proof
-固定起点 $\left(t, x\right)$，对 $s \in \left[t, T\right]$ 定义贴现因子过程 $D_s = \exp\left(-\int_t^s c\left(v, X_v\right)\dif v\right)$。由于 $D_s$ 关于时间 $s$ 连续可微且满足 $\mathrm{d}D_s = -c\left(s, X_s\right) D_s \dif s$（有限变差过程，二次协变差为零），考虑辅助过程
+固定起点 $\left(t, x\right)$，对 $s \in \left[t, T\right]$ 定义贴现因子过程 $\displaystyle D_s = \exp\left(-\int_t^s c\left(v, X_v\right)\dif v\right)$。由于 $D_s$ 关于时间 $s$ 连续可微且满足 $\mathrm{d}D_s = -c\left(s, X_s\right) D_s \dif s$（有限变差过程，二次协变差为零），考虑辅助过程
 
 $$
 Y_s = D_s u\left(s, X_s\right) + \int_t^s D_r f\left(r, X_r\right)\dif r, \qquad t \leq s \leq T.
 $$ {numbered=false}
 
-  显然 $Y_t = u\left(t, x\right)$，且终端值恰为 $Y_T = D_T g\left(X_T\right) + \int_t^T D_r f\left(r, X_r\right)\dif r$。对 $Y_s$ 施用随机分部积分（@ref(prop-sp-ito-ibp)）与一维 Itô 公式（@ref(thm-sp-ito)）：
+  显然 $Y_t = u\left(t, x\right)$，且终端值恰为 $\displaystyle Y_T = D_T g\left(X_T\right) + \int_t^T D_r f\left(r, X_r\right)\dif r$。对 $Y_s$ 施用随机分部积分（@ref(prop-sp-ito-ibp)）与一维 Itô 公式（@ref(thm-sp-ito)）：
 
 $$
 \begin{aligned}

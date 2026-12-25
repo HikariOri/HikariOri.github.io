@@ -26,14 +26,14 @@ $$ {#eq-fin-net-pnl}
 ::: proposition {#prop-fin-liquidation title="逐仓线性合约的破产价格与强平价格"}
 在逐仓模式、固定维持保证金率 $m \in (0, 1/L)$、忽略手续费与资金费用的理想线性合约模型中（取 $M = 1$）：
 
-**(1)** 破产价格（保证金权益恰好归零）：
+1. 破产价格（保证金权益恰好归零）：
 
 $$
 P_{B,\mathrm{long}} = P_0\left(1 - \frac{1}{L}\right), \qquad
     P_{B,\mathrm{short}} = P_0\left(1 + \frac{1}{L}\right).
 $$ {#eq-fin-bankruptcy}
 
-**(2)** 强制平仓价格（保证金权益等于当前维持保证金 $Q P_L m$）：
+2. 强制平仓价格（保证金权益等于当前维持保证金 $Q P_L m$）：
 
 $$
 P_{L,\mathrm{long}} = \frac{P_0\left(1 - 1/L\right)}{1 - m}, \qquad

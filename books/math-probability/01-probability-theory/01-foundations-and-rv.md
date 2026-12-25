@@ -23,7 +23,7 @@ title: "概率论基础、随机变量与联合分布"
 
 样本空间既可以是有限集（如掷一次六面骰子对应的 $\Omega = \left\{1, 2, 3, 4, 5, 6\right\}$），也可以是可数无限集（如不断抛掷硬币直至首次出现正面所需的次数 $\Omega = \NN^+$），还可以是不可数无限集（如测量连续物理量对应的 $\Omega = \RR$ 或 $\left[0, +\infty\right)$）。当 $\Omega$ 为有限或可数集时，通常直接取 $\mathcal{F} = \mathcal{P}\left(\Omega\right)$；而当 $\Omega$ 不可数时，为了避免维塔利集等不可测子集引发的矛盾，必须将事件域限定在适当的 $\sigma$-代数（如博雷尔 $\sigma$-代数）上。
 
-事件之间的逻辑关系完全对应于集合论中的集合运算：$\Omega$ 为必然事件，$\emptyset$ 为不可能事件，补集 $A^c$ 表示事件 $A$ 不发生，并集 $A \cup B$ 表示 $A$ 与 $B$ 至少发生其一，交集 $A \cap B$ 表示两者同时发生，差集 $A \setminus B = A \cap B^c$ 表示 $A$ 发生而 $B$ 不发生。若 $A \cap B = \emptyset$，称 $A$ 与 $B$ 互斥（Mutually Exclusive）；若事件族 $\left\{A_i\right\}_{i \in I}$ 满足 $\bigcup_{i \in I} A_i = \Omega$，称其为完备事件组；若同时两两互斥，则构成样本空间 $\Omega$ 的一个划分（Partition）。常见事件的集合表示汇总于@ref(tab-prob-events)。
+事件之间的逻辑关系完全对应于集合论中的集合运算：$\Omega$ 为必然事件，$\emptyset$ 为不可能事件，补集 $A^c$ 表示事件 $A$ 不发生，并集 $A \cup B$ 表示 $A$ 与 $B$ 至少发生其一，交集 $A \cap B$ 表示两者同时发生，差集 $A \setminus B = A \cap B^c$ 表示 $A$ 发生而 $B$ 不发生。若 $A \cap B = \emptyset$，称 $A$ 与 $B$ 互斥（Mutually Exclusive）；若事件族 $\left\{A_i\right\}_{i \in I}$ 满足 $\displaystyle \bigcup_{i \in I} A_i = \Omega$，称其为完备事件组；若同时两两互斥，则构成样本空间 $\Omega$ 的一个划分（Partition）。常见事件的集合表示汇总于@ref(tab-prob-events)。
 
 ::: table {#tab-prob-events caption="常见随机事件及其集合论表示"}
 | **中文名称** | **英文术语** | **集合表示与概率含义** |
@@ -33,7 +33,7 @@ title: "概率论基础、随机变量与联合分布"
 | 补事件与差事件 | Complement / Difference | $A^c$（$A$ 不发生），$A \setminus B$（$A$ 发生且 $B$ 不发生） |
 | 并事件与交事件 | Union / Intersection | $A \cup B$（至少其一），$A \cap B$（同时发生） |
 | 互斥事件 | Mutually Exclusive Events | $A \cap B = \emptyset$，不能同时发生 |
-| 完备事件组 | Exhaustive Events | $\bigcup_{i \in I} A_i = \Omega$，必有至少一事件发生 |
+| 完备事件组 | Exhaustive Events | $\displaystyle \bigcup_{i \in I} A_i = \Omega$，必有至少一事件发生 |
 :::
 
 ### 柯尔莫哥洛夫公理与概率测度的连续性
@@ -43,11 +43,11 @@ title: "概率论基础、随机变量与联合分布"
 ::: definition {#def-prob-kolmogorov title="柯尔莫哥洛夫公理（Kolmogorov Axioms）"}
 设 $\left(\Omega, \mathcal{F}\right)$ 为可测空间。集函数 $\PP \colon \mathcal{F} \to \left[0, 1\right]$ 称为概率测度（Probability Measure），若它满足以下三条公理：
 
-**(1)** 非负性：对任意事件 $A \in \mathcal{F}$，均有 $\mathbb{P}\left(A\right) \geq 0$；
+1. 非负性：对任意事件 $A \in \mathcal{F}$，均有 $\mathbb{P}\left(A\right) \geq 0$；
 
-**(2)** 归一性：必然事件的概率为 $\mathbb{P}\left(\Omega\right) = 1$；
+2. 归一性：必然事件的概率为 $\mathbb{P}\left(\Omega\right) = 1$；
 
-**(3)** 可列可加性（Countable Additivity）：对任意两两互斥的事件序列 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}$（即对所有 $i \neq j$ 有 $A_i \cap A_j = \emptyset$），均有
+3. 可列可加性（Countable Additivity）：对任意两两互斥的事件序列 $\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}$（即对所有 $i \neq j$ 有 $A_i \cap A_j = \emptyset$），均有
 
 $$
 \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
@@ -61,15 +61,15 @@ $$ {#eq-prob-countable-additivity}
 ::: proposition {#prop-prob-basic-rules title="概率测度的基本运算性质"}
 设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$A, B, A_1, A_2, \dots \in \mathcal{F}$，则下列性质成立：
 
-**(1)** 不可能事件概率为零：$\mathbb{P}\left(\emptyset\right) = 0$；
+1. 不可能事件概率为零：$\mathbb{P}\left(\emptyset\right) = 0$；
 
-**(2)** 有限可加性：若 $A_1, \dots, A_n$ 两两互斥，则 $\mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = \sum_{i=1}^n \mathbb{P}\left(A_i\right)$；
+2. 有限可加性：若 $A_1, \dots, A_n$ 两两互斥，则 $\displaystyle \mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = \sum_{i=1}^n \mathbb{P}\left(A_i\right)$；
 
-**(3)** 补事件公式：$\mathbb{P}\left(A^c\right) = 1 - \mathbb{P}\left(A\right)$，从而 $0 \leq \mathbb{P}\left(A\right) \leq 1$；
+3. 补事件公式：$\mathbb{P}\left(A^c\right) = 1 - \mathbb{P}\left(A\right)$，从而 $0 \leq \mathbb{P}\left(A\right) \leq 1$；
 
-**(4)** 单调性与差集公式：若 $A \subseteq B$，则 $\mathbb{P}\left(B \setminus A\right) = \mathbb{P}\left(B\right) - \mathbb{P}\left(A\right)$ 且 $\mathbb{P}\left(A\right) \leq \mathbb{P}\left(B\right)$；
+4. 单调性与差集公式：若 $A \subseteq B$，则 $\mathbb{P}\left(B \setminus A\right) = \mathbb{P}\left(B\right) - \mathbb{P}\left(A\right)$ 且 $\mathbb{P}\left(A\right) \leq \mathbb{P}\left(B\right)$；
 
-**(5)** 容斥公式与次可加性：
+5. 容斥公式与次可加性：
 
 $$
 \mathbb{P}\left(A \cup B\right) = \mathbb{P}\left(A\right) + \mathbb{P}\left(B\right) - \mathbb{P}\left(A \cap B\right), \qquad \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) \leq \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
@@ -77,7 +77,7 @@ $$ {#eq-prob-basic-rules}
 :::
 
 ::: proof
-令 $A_n = \emptyset$（$n \geq 1$），它们两两互斥且并集为 $\emptyset$。由可列可加性 @ref(eq-prob-countable-additivity)得 $\mathbb{P}\left(\emptyset\right) = \sum_{n=1}^\infty \mathbb{P}\left(\emptyset\right)$。因 $\mathbb{P}\left(\emptyset\right) \in \left[0, 1\right]$ 有限，故必有 $\mathbb{P}\left(\emptyset\right) = 0$。
+令 $A_n = \emptyset$（$n \geq 1$），它们两两互斥且并集为 $\emptyset$。由可列可加性 @ref(eq-prob-countable-additivity)得 $\displaystyle \mathbb{P}\left(\emptyset\right) = \sum_{n=1}^\infty \mathbb{P}\left(\emptyset\right)$。因 $\mathbb{P}\left(\emptyset\right) \in \left[0, 1\right]$ 有限，故必有 $\mathbb{P}\left(\emptyset\right) = 0$。
 
   对两两互斥的有限事件 $A_1, \dots, A_n$，令 $A_k = \emptyset$（$k > n$），由可列可加性与 $\mathbb{P}\left(\emptyset\right) = 0$ 即得有限可加性。由于 $A$ 与 $A^c$ 互斥且 $A \cup A^c = \Omega$，由归一性与有限可加性有 $\mathbb{P}\left(A\right) + \mathbb{P}\left(A^c\right) = \mathbb{P}\left(\Omega\right) = 1$，结合非负性立得 $\mathbb{P}\left(A\right) \leq 1$。若 $A \subseteq B$，则 $B = A \cup \left(B \setminus A\right)$ 为不交并，故 $\mathbb{P}\left(B\right) = \mathbb{P}\left(A\right) + \mathbb{P}\left(B \setminus A\right) \geq \mathbb{P}\left(A\right)$。
 
@@ -93,7 +93,7 @@ $$
 \mathbb{P}\left(\bigcup_{i=1}^n A_i\right) = \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert + 1} \mathbb{P}\left(\bigcap_{j \in J} A_j\right).
 $$ {numbered=false}
 
-  最后，对任意可列事件序列 $\left\{A_n\right\}_{n=1}^\infty$，构造两两互斥化序列 $D_1 = A_1$，$D_n = A_n \setminus \bigcup_{k=1}^{n-1} A_k$（$n \geq 2$）。显然 $\bigcup_{n=1}^\infty D_n = \bigcup_{n=1}^\infty A_n$ 且 $D_n \subseteq A_n$，由可列可加性与单调性即得可列次可加性（Boole 不等式）：
+  最后，对任意可列事件序列 $\left\{A_n\right\}_{n=1}^\infty$，构造两两互斥化序列 $D_1 = A_1$，$\displaystyle D_n = A_n \setminus \bigcup_{k=1}^{n-1} A_k$（$n \geq 2$）。显然 $\displaystyle \bigcup_{n=1}^\infty D_n = \bigcup_{n=1}^\infty A_n$ 且 $D_n \subseteq A_n$，由可列可加性与单调性即得可列次可加性（Boole 不等式）：
 
 $$
 \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) \leq \sum_{n=1}^\infty \mathbb{P}\left(A_n\right).
@@ -105,13 +105,13 @@ $$ {numbered=false}
 ::: theorem {#thm-prob-continuity title="概率测度的连续性"}
 设 $\left(\Omega, \mathcal{F}, \PP\right)$ 为概率空间，$\left\{A_n\right\}_{n=1}^\infty \subseteq \mathcal{F}$ 为事件序列。
 
-**(1)** 下连续性（递增序列）：若 $A_1 \subseteq A_2 \subseteq \cdots$（记作 $A_n \uparrow A$，其中 $A = \bigcup_{n=1}^\infty A_n$），则
+1. 下连续性（递增序列）：若 $A_1 \subseteq A_2 \subseteq \cdots$（记作 $A_n \uparrow A$，其中 $\displaystyle A = \bigcup_{n=1}^\infty A_n$），则
 
 $$
 \lim_{n \to \infty} \mathbb{P}\left(A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right).
 $$ {#eq-prob-cont-up}
 
-**(2)** 上连续性（递减序列）：若 $A_1 \supseteq A_2 \supseteq \cdots$（记作 $A_n \downarrow A$，其中 $A = \bigcap_{n=1}^\infty A_n$），则
+2. 上连续性（递减序列）：若 $A_1 \supseteq A_2 \supseteq \cdots$（记作 $A_n \downarrow A$，其中 $\displaystyle A = \bigcap_{n=1}^\infty A_n$），则
 
 $$
 \lim_{n \to \infty} \mathbb{P}\left(A_n\right) = \mathbb{P}\left(\bigcap_{n=1}^\infty A_n\right).
@@ -119,13 +119,13 @@ $$ {#eq-prob-cont-down}
 :::
 
 ::: proof
-先证下连续性。令 $D_1 = A_1$，并对 $n \geq 2$ 令 $D_n = A_n \setminus A_{n-1}$。由于 $\left\{A_n\right\}$ 单调递增，集族 $\left\{D_n\right\}_{n=1}^\infty$ 两两互斥，且对任意 $N \geq 1$ 有 $A_N = \bigcup_{n=1}^N D_n$，同时 $\bigcup_{n=1}^\infty A_n = \bigcup_{n=1}^\infty D_n$。依次应用可列可加性与有限可加性，得
+先证下连续性。令 $D_1 = A_1$，并对 $n \geq 2$ 令 $D_n = A_n \setminus A_{n-1}$。由于 $\left\{A_n\right\}$ 单调递增，集族 $\left\{D_n\right\}_{n=1}^\infty$ 两两互斥，且对任意 $N \geq 1$ 有 $\displaystyle A_N = \bigcup_{n=1}^N D_n$，同时 $\displaystyle \bigcup_{n=1}^\infty A_n = \bigcup_{n=1}^\infty D_n$。依次应用可列可加性与有限可加性，得
 
 $$
 \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty D_n\right) = \sum_{n=1}^\infty \mathbb{P}\left(D_n\right) = \lim_{N \to \infty} \sum_{n=1}^N \mathbb{P}\left(D_n\right) = \lim_{N \to \infty} \mathbb{P}\left(\bigcup_{n=1}^N D_n\right) = \lim_{N \to \infty} \mathbb{P}\left(A_N\right).
 $$ {numbered=false}
 
-  再证上连续性。若 $A_1 \supseteq A_2 \supseteq \cdots$，则补集序列满足 $A_1^c \subseteq A_2^c \subseteq \cdots$，且由德摩根定律有 $\bigcup_{n=1}^\infty A_n^c = \left(\bigcap_{n=1}^\infty A_n\right)^c$。对递增序列 $\left\{A_n^c\right\}$ 应用@ref(eq-prob-cont-up)并利用补事件公式，得
+  再证上连续性。若 $A_1 \supseteq A_2 \supseteq \cdots$，则补集序列满足 $A_1^c \subseteq A_2^c \subseteq \cdots$，且由德摩根定律有 $\displaystyle \bigcup_{n=1}^\infty A_n^c = \left(\bigcap_{n=1}^\infty A_n\right)^c$。对递增序列 $\left\{A_n^c\right\}$ 应用@ref(eq-prob-cont-up)并利用补事件公式，得
 
 $$
 1 - \mathbb{P}\left(\bigcap_{n=1}^\infty A_n\right) = \mathbb{P}\left(\bigcup_{n=1}^\infty A_n^c\right) = \lim_{n \to \infty} \mathbb{P}\left(A_n^c\right) = 1 - \lim_{n \to \infty} \mathbb{P}\left(A_n\right),
@@ -159,7 +159,7 @@ $$ {#eq-prob-chain-rule}
 :::
 
 ::: proof
-因为 $\bigcap_{k=1}^{n-1} A_k \subseteq \bigcap_{k=1}^m A_k$ 对所有 $1 \leq m \leq n - 1$ 成立，由概率单调性知右端每一条件概率的分母均严格为正。将右端各条件概率按定义 @ref(eq-prob-cond-prob)展开，相邻分子与分母依次望远镜式相消，即得左端 $\mathbb{P}\left(\bigcap_{k=1}^n A_k\right)$。
+因为 $\displaystyle \bigcap_{k=1}^{n-1} A_k \subseteq \bigcap_{k=1}^m A_k$ 对所有 $1 \leq m \leq n - 1$ 成立，由概率单调性知右端每一条件概率的分母均严格为正。将右端各条件概率按定义 @ref(eq-prob-cond-prob)展开，相邻分子与分母依次望远镜式相消，即得左端 $\displaystyle \mathbb{P}\left(\bigcap_{k=1}^n A_k\right)$。
 :::
 
 若事件 $B$ 的发生不改变事件 $A$ 发生的概率，即 $\mathbb{P}\left(A \mid B\right) = \mathbb{P}\left(A\right)$，则称两事件相互独立。为了同时涵盖零概率事件，独立性采用对称的乘积形式定义。
@@ -193,7 +193,7 @@ $$ {#eq-prob-mutual-indep}
 当直接计算目标事件 $A$ 的概率较为困难，但按某种互斥完备情景分解后的条件概率清晰明了时，全概率公式与贝叶斯定理分别提供了“由因推果”与“由果溯因”的严格数学工具。
 
 ::: theorem {#thm-prob-total-prob title="全概率公式（Law of Total Probability）"}
-设有限或可数事件族 $\left\{B_i\right\}_{i \in I} \subseteq \mathcal{F}$ 构成样本空间 $\Omega$ 的一个划分（两两互斥且 $\bigcup_{i \in I} B_i = \Omega$），且对每个 $i \in I$ 均有 $\mathbb{P}\left(B_i\right) > 0$。则对任意事件 $A \in \mathcal{F}$，有
+设有限或可数事件族 $\left\{B_i\right\}_{i \in I} \subseteq \mathcal{F}$ 构成样本空间 $\Omega$ 的一个划分（两两互斥且 $\displaystyle \bigcup_{i \in I} B_i = \Omega$），且对每个 $i \in I$ 均有 $\mathbb{P}\left(B_i\right) > 0$。则对任意事件 $A \in \mathcal{F}$，有
 
 $$
 \mathbb{P}\left(A\right) = \sum_{i \in I} \mathbb{P}\left(A \mid B_i\right)\mathbb{P}\left(B_i\right).
@@ -290,23 +290,23 @@ $$ {#eq-prob-rv}
 ### PMF、PDF 与累积分布函数
 
 ::: definition {#def-prob-pmf-pdf title="概率质量函数（PMF）与概率密度函数（PDF）"}
-**(1)** 设 $X$ 为取值于可数集 $\mathcal{X} \subseteq \RR$ 的离散随机变量，其概率质量函数（Probability Mass Function）定义为 $p_X\left(x\right) = \mathbb{P}\left(X = x\right)$，满足非负性与归一化条件
+1. 设 $X$ 为取值于可数集 $\mathcal{X} \subseteq \RR$ 的离散随机变量，其概率质量函数（Probability Mass Function）定义为 $p_X\left(x\right) = \mathbb{P}\left(X = x\right)$，满足非负性与归一化条件
 
 $$
 p_X\left(x\right) \geq 0, \qquad \sum_{x \in \mathcal{X}} p_X\left(x\right) = 1.
 $$ {#eq-prob-pmf}
 
-**(2)** 若存在非负可测函数 $f_X \colon \RR \to \left[0, +\infty\right)$，使得对任意区间 $\left[a, b\right]$（及任意博雷尔集 $B \in \mathcal{B}\left(\RR\right)$）均有
+2. 若存在非负可测函数 $f_X \colon \RR \to \left[0, +\infty\right)$，使得对任意区间 $\left[a, b\right]$（及任意博雷尔集 $B \in \mathcal{B}\left(\RR\right)$）均有
 
 $$
 \mathbb{P}\left(a \leq X \leq b\right) = \int_a^b f_X\left(x\right) \dif x, \qquad \int_{-\infty}^{+\infty} f_X\left(x\right) \dif x = 1,
 $$ {#eq-prob-pdf}
 
-    则称 $X$ 为绝对连续随机变量，并称 $f_X\left(x\right)$ 为其概率密度函数（Probability Density Function）。
+则称 $X$ 为绝对连续随机变量，并称 $f_X\left(x\right)$ 为其概率密度函数（Probability Density Function）。
 :::
 
 ::: remark
-关于概率密度函数必须警惕三点常见误解：其一，概率是密度曲线下的面积而非函数在某点的高度，因此 $f_X\left(x\right)$ 的取值完全可以大于 $1$（例如 $\mathcal{U}\left(0, 1/2\right)$ 的密度恒为 $2$）；其二，绝对连续随机变量在任意单点的概率恒为零，即 $\mathbb{P}\left(X = x\right) = \int_x^x f_X\left(t\right) \dif t = 0$，故区间端点是否包含不影响概率；其三，修改 $f_X$ 在零测集上的取值不会改变任何事件的概率。
+关于概率密度函数必须警惕三点常见误解：其一，概率是密度曲线下的面积而非函数在某点的高度，因此 $f_X\left(x\right)$ 的取值完全可以大于 $1$（例如 $\mathcal{U}\left(0, 1/2\right)$ 的密度恒为 $2$）；其二，绝对连续随机变量在任意单点的概率恒为零，即 $\displaystyle \mathbb{P}\left(X = x\right) = \int_x^x f_X\left(t\right) \dif t = 0$，故区间端点是否包含不影响概率；其三，修改 $f_X$ 在零测集上的取值不会改变任何事件的概率。
 :::
 
 PMF 仅适用于离散变量，PDF 仅适用于绝对连续变量；而累积分布函数（CDF）则统一刻画了所有实值随机变量的完整概率分布。
@@ -318,27 +318,27 @@ $$
 F_X\left(x\right) = \mathbb{P}\left(X \leq x\right), \qquad x \in \RR.
 $$ {#eq-prob-cdf}
 
-  对离散随机变量有 $F_X\left(x\right) = \sum_{t \leq x} p_X\left(t\right)$；对绝对连续随机变量有 $F_X\left(x\right) = \int_{-\infty}^x f_X\left(t\right) \dif t$，且在 $f_X$ 连续的点处满足 $F_X'\left(x\right) = f_X\left(x\right)$。
+  对离散随机变量有 $\displaystyle F_X\left(x\right) = \sum_{t \leq x} p_X\left(t\right)$；对绝对连续随机变量有 $\displaystyle F_X\left(x\right) = \int_{-\infty}^x f_X\left(t\right) \dif t$，且在 $f_X$ 连续的点处满足 $F_X'\left(x\right) = f_X\left(x\right)$。
 :::
 
 ::: proposition {#prop-prob-cdf-properties title="累积分布函数的特征性质"}
 任意随机变量 $X$ 的累积分布函数 $F_X \colon \RR \to \left[0, 1\right]$ 均满足：
 
 1. 单调不减：若 $x_1 < x_2$，则 $F_X\left(x_1\right) \leq F_X\left(x_2\right)$，且 $\mathbb{P}\left(x_1 < X \leq x_2\right) = F_X\left(x_2\right) - F_X\left(x_1\right)$；
-2. 右连续性：对任意 $x \in \RR$，有 $\lim_{y \to x^+} F_X\left(y\right) = F_X\left(x\right)$；
-3. 边界极限：$\lim_{x \to -\infty} F_X\left(x\right) = 0$，且 $\lim_{x \to +\infty} F_X\left(x\right) = 1$。
+2. 右连续性：对任意 $x \in \RR$，有 $\displaystyle \lim_{y \to x^+} F_X\left(y\right) = F_X\left(x\right)$；
+3. 边界极限：$\displaystyle \lim_{x \to -\infty} F_X\left(x\right) = 0$，且 $\displaystyle \lim_{x \to +\infty} F_X\left(x\right) = 1$。
 
   此外，单点概率恰等于左极限跳跃量：$\mathbb{P}\left(X = x\right) = F_X\left(x\right) - F_X\left(x^-\right)$。
 :::
 
 ::: proof
-单调性直接源于事件包含 $\left\{X \leq x_1\right\} \subseteq \left\{X \leq x_2\right\}$ 与概率测度的单调性，而 $\left\{x_1 < X \leq x_2\right\} = \left\{X \leq x_2\right\} \setminus \left\{X \leq x_1\right\}$。为证右连续性，任取严格递减至 $x$ 的实数列 $y_n \downarrow x$，令 $A_n = \left\{X \leq y_n\right\}$，则 $A_1 \supseteq A_2 \supseteq \cdots$ 且 $\bigcap_{n=1}^\infty A_n = \left\{X \leq x\right\}$。由概率测度的上连续性（@ref(thm-prob-continuity)）即得
+单调性直接源于事件包含 $\left\{X \leq x_1\right\} \subseteq \left\{X \leq x_2\right\}$ 与概率测度的单调性，而 $\left\{x_1 < X \leq x_2\right\} = \left\{X \leq x_2\right\} \setminus \left\{X \leq x_1\right\}$。为证右连续性，任取严格递减至 $x$ 的实数列 $y_n \downarrow x$，令 $A_n = \left\{X \leq y_n\right\}$，则 $A_1 \supseteq A_2 \supseteq \cdots$ 且 $\displaystyle \bigcap_{n=1}^\infty A_n = \left\{X \leq x\right\}$。由概率测度的上连续性（@ref(thm-prob-continuity)）即得
 
 $$
 \lim_{n \to \infty} F_X\left(y_n\right) = \lim_{n \to \infty} \mathbb{P}\left(A_n\right) = \mathbb{P}\left(X \leq x\right) = F_X\left(x\right).
 $$ {numbered=false}
 
-  同理，取 $x_n \downarrow -\infty$，则 $\left\{X \leq x_n\right\} \downarrow \emptyset$，由上连续性得 $\lim_{x \to -\infty} F_X\left(x\right) = \mathbb{P}\left(\emptyset\right) = 0$；取 $x_n \uparrow +\infty$，则 $\left\{X \leq x_n\right\} \uparrow \Omega$，由下连续性得 $\lim_{x \to +\infty} F_X\left(x\right) = \mathbb{P}\left(\Omega\right) = 1$。最后，取 $z_n \uparrow x$（$z_n < x$），则 $\left\{X \leq z_n\right\} \uparrow \left\{X < x\right\}$，由下连续性得 $F_X\left(x^-\right) = \mathbb{P}\left(X < x\right)$，故 $\mathbb{P}\left(X = x\right) = F_X\left(x\right) - F_X\left(x^-\right)$。
+  同理，取 $x_n \downarrow -\infty$，则 $\left\{X \leq x_n\right\} \downarrow \emptyset$，由上连续性得 $\displaystyle \lim_{x \to -\infty} F_X\left(x\right) = \mathbb{P}\left(\emptyset\right) = 0$；取 $x_n \uparrow +\infty$，则 $\left\{X \leq x_n\right\} \uparrow \Omega$，由下连续性得 $\displaystyle \lim_{x \to +\infty} F_X\left(x\right) = \mathbb{P}\left(\Omega\right) = 1$。最后，取 $z_n \uparrow x$（$z_n < x$），则 $\left\{X \leq z_n\right\} \uparrow \left\{X < x\right\}$，由下连续性得 $F_X\left(x^-\right) = \mathbb{P}\left(X < x\right)$，故 $\mathbb{P}\left(X = x\right) = F_X\left(x\right) - F_X\left(x^-\right)$。
 :::
 
 反之，勒贝格–斯蒂尔杰斯测度扩张定理与《数学基础》狄金 $\pi$-$\lambda$ 定理（@ref(math-foundations::thm-sets-pi-lambda)）共同保证：任何满足@ref(prop-prob-cdf-properties) 三条性质的函数 $F$ 都唯一对应于 $\left(\RR, \mathcal{B}\left(\RR\right)\right)$ 上的一个概率分布。
@@ -350,26 +350,26 @@ $$ {numbered=false}
 ::: definition {#def-prob-survival-quantile-hazard title="生存函数、分位数函数与风险率函数"}
 设 $X$ 为具有累积分布函数 $F_X$ 的随机变量：
 
-**(1)** 生存函数（Survival Function，又称互补累积分布函数）定义为
+1. 生存函数（Survival Function，又称互补累积分布函数）定义为
 
 $$
 S_X\left(x\right) = \mathbb{P}\left(X > x\right) = 1 - F_X\left(x\right);
 $$ {#eq-prob-survival}
 
-**(2)** 分位数函数（Quantile Function，或广义逆分布函数）对任意 $p \in \left(0, 1\right)$ 定义为
+2. 分位数函数（Quantile Function，或广义逆分布函数）对任意 $p \in \left(0, 1\right)$ 定义为
 
 $$
 Q_X\left(p\right) = F_X^{-1}\left(p\right) \coloneqq \inf \left\{x \in \RR \mid F_X\left(x\right) \geq p\right\};
 $$ {#eq-prob-quantile}
 
-**(3)** 当 $X$ 为非负绝对连续寿命变量且密度为 $f_X$ 时，在 $S_X\left(t\right) > 0$ 处其风险率函数（Hazard Rate Function）定义为
+3. 当 $X$ 为非负绝对连续寿命变量且密度为 $f_X$ 时，在 $S_X\left(t\right) > 0$ 处其风险率函数（Hazard Rate Function）定义为
 
 $$
 h_X\left(t\right) = \frac{f_X\left(t\right)}{S_X\left(t\right)} = \frac{f_X\left(t\right)}{1 - F_X\left(t\right)} = -\frac{\mathrm{d} }{\mathrm{d} t}\ln S_X\left(t\right).
 $$ {#eq-prob-hazard}
 :::
 
-由@ref(eq-prob-hazard)积分立得 $S_X\left(t\right) = \exp\left(-\int_0^t h_X\left(u\right) \dif u\right)$，说明风险率函数完全决定寿命分布，其直观意义为系统在存活至时刻 $t$ 的条件下于下一瞬时的失效速率。分位数函数 @ref(eq-prob-quantile)不仅统一定义了中位数 $Q_X\left(0.5\right)$、第一与第三四分位数 $Q_X\left(0.25\right), Q_X\left(0.75\right)$、第 $p$ 百分位数 $Q_X\left(p/100\right)$ 以及金融风险管理中的风险价值 $\operatorname{VaR}_\alpha = Q_L\left(\alpha\right)$，还是第七章逆变换采样算法（@ref(sec-prob-monte-carlo)）的理论基础。
+由@ref(eq-prob-hazard)积分立得 $\displaystyle S_X\left(t\right) = \exp\left(-\int_0^t h_X\left(u\right) \dif u\right)$，说明风险率函数完全决定寿命分布，其直观意义为系统在存活至时刻 $t$ 的条件下于下一瞬时的失效速率。分位数函数 @ref(eq-prob-quantile)不仅统一定义了中位数 $Q_X\left(0.5\right)$、第一与第三四分位数 $Q_X\left(0.25\right), Q_X\left(0.75\right)$、第 $p$ 百分位数 $Q_X\left(p/100\right)$ 以及金融风险管理中的风险价值 $\operatorname{VaR}_\alpha = Q_L\left(\alpha\right)$，还是第七章逆变换采样算法（@ref(sec-prob-monte-carlo)）的理论基础。
 
 此外，分布的支撑集（Support）严格定义为所有满足“任意开邻域均具有正概率”的实数点构成的闭集，即 $\operatorname{supp}\left(X\right) = \left\{x \in \RR \mid \forall \varepsilon > 0,\, \mathbb{P}\left(\left\lvert X - x \right\rvert < \varepsilon\right) > 0\right\}$。直观而言，支撑集刻画了随机变量有效取值的最小闭区域，例如正态分布的支撑集为 $\RR$，贝塔分布的支撑集为 $\left[0, 1\right]$，泊松分布的支撑集为 $\NN$。
 
@@ -385,9 +385,9 @@ $$
 F_{X,Y}\left(x, y\right) = \mathbb{P}\left(X \leq x, Y \leq y\right), \qquad \left(x, y\right) \in \RR^2.
 $$ {#eq-prob-joint-cdf}
 
-在离散情形下，联合概率质量函数为 $p_{X,Y}\left(x, y\right) = \mathbb{P}\left(X = x, Y = y\right)$，满足 $p_{X,Y} \geq 0$ 与 $\sum_{x, y} p_{X,Y}\left(x, y\right) = 1$；在绝对连续情形下，联合概率密度函数 $f_{X,Y}\left(x, y\right) \geq 0$ 满足对任意博雷尔集 $B \subseteq \RR^2$ 有 $\mathbb{P}\left(\left(X, Y\right) \in B\right) = \iint_B f_{X,Y}\left(x, y\right) \dif x \dif y$，且全平面积分为 $1$。
+在离散情形下，联合概率质量函数为 $p_{X,Y}\left(x, y\right) = \mathbb{P}\left(X = x, Y = y\right)$，满足 $p_{X,Y} \geq 0$ 与 $\displaystyle \sum_{x, y} p_{X,Y}\left(x, y\right) = 1$；在绝对连续情形下，联合概率密度函数 $f_{X,Y}\left(x, y\right) \geq 0$ 满足对任意博雷尔集 $B \subseteq \RR^2$ 有 $\displaystyle \mathbb{P}\left(\left(X, Y\right) \in B\right) = \iint_B f_{X,Y}\left(x, y\right) \dif x \dif y$，且全平面积分为 $1$。
 
-从联合分布中消去其余分量、仅保留单个变量的分布称为边缘化（Marginalization）。边缘 CDF 由极限 $F_X\left(x\right) = \lim_{y \to +\infty} F_{X,Y}\left(x, y\right)$ 给出；对应的边缘 PMF 与边缘 PDF 分别为
+从联合分布中消去其余分量、仅保留单个变量的分布称为边缘化（Marginalization）。边缘 CDF 由极限 $\displaystyle F_X\left(x\right) = \lim_{y \to +\infty} F_{X,Y}\left(x, y\right)$ 给出；对应的边缘 PMF 与边缘 PDF 分别为
 
 $$
 p_X\left(x\right) = \sum_{y} p_{X,Y}\left(x, y\right), \qquad f_X\left(x\right) = \int_{-\infty}^{+\infty} f_{X,Y}\left(x, y\right) \dif y.
@@ -399,7 +399,7 @@ $$
 f_{X \mid Y}\left(x \mid y\right) = \frac{f_{X,Y}\left(x, y\right)}{f_Y\left(y\right)}.
 $$ {#eq-prob-cond-dist}
 
-由此立即得到连续版本的贝叶斯公式 $f_{Y \mid X}\left(y \mid x\right) = f_{X \mid Y}\left(x \mid y\right) f_Y\left(y\right) / \int_{\RR} f_{X \mid Y}\left(x \mid t\right) f_Y\left(t\right) \dif t$，它是连续参数贝叶斯推断的直接运算公式。
+由此立即得到连续版本的贝叶斯公式 $\displaystyle f_{Y \mid X}\left(y \mid x\right) = f_{X \mid Y}\left(x \mid y\right) f_Y\left(y\right) / \int_{\RR} f_{X \mid Y}\left(x \mid t\right) f_Y\left(t\right) \dif t$，它是连续参数贝叶斯推断的直接运算公式。
 
 ### 随机变量的独立性与独立同分布假设
 

@@ -115,7 +115,7 @@ $$ {numbered=false}
   从而@ref(eq-stat-np-power)得证。
 :::
 
-直觉上，Neyman–Pearson 引理表明最优拒绝域应当优先囊括似然比 $f_1\left(\mathbf{x}\right)/f_0\left(\mathbf{x}\right)$ 最大的样本点，正如在固定“预算” $\alpha = \int_R f_0$ 下挑选“性价比” $f_1/f_0$ 最高的区域以最大化收益 $\int_R f_1$。
+直觉上，Neyman–Pearson 引理表明最优拒绝域应当优先囊括似然比 $f_1\left(\mathbf{x}\right)/f_0\left(\mathbf{x}\right)$ 最大的样本点，正如在固定“预算” $\displaystyle \alpha = \int_R f_0$ 下挑选“性价比” $f_1/f_0$ 最高的区域以最大化收益 $\displaystyle \int_R f_1$。
 
 当备择假设为复合假设 $\Theta_1$ 时，若某个水平 $\alpha$ 检验 $\phi^*$ 对每一个 $\theta_1 \in \Theta_1$ 同时达到最大功效，则称之为一致最强力检验（Uniformly Most Powerful Test，UMP）。由 Karlin–Rubin 定理可知，对于单参数指数族等具有单调似然比（Monotone Likelihood Ratio）的分布族，单侧检验存在 UMP 检验，且其拒绝域直接基于充分统计量的单侧尾部；但对双侧检验，一般不存在 UMP 检验，需进一步施加无偏性或不变性限制。
 
@@ -166,13 +166,13 @@ $$ {#eq-stat-z-test}
 
 实际应用中总体方差往往未知，此时采用基于 Student's $t$ 分布的各类 $t$ 检验：
 
-**(1)** 单样本 $t$ 检验：检验单个正态总体均值 $H_0: \mu = \mu_0$，统计量为 $T = \left(\overline{X} - \mu_0\right)/\left(S/\sqrt{n}\right) \sim t_{n-1}$。
+1. 单样本 $t$ 检验：检验单个正态总体均值 $H_0: \mu = \mu_0$，统计量为 $T = \left(\overline{X} - \mu_0\right)/\left(S/\sqrt{n}\right) \sim t_{n-1}$。
 
-**(2)** 配对样本 $t$ 检验：对同一组对象施加前后处理或成对匹配观测 $\left(X_i, Y_i\right)$，先计算配对差值 $D_i = X_i - Y_i$，再对 $D_i$ 执行单样本 $t$ 检验。配对设计消除了个体间基线差异，能显著降低误差方差。
+2. 配对样本 $t$ 检验：对同一组对象施加前后处理或成对匹配观测 $\left(X_i, Y_i\right)$，先计算配对差值 $D_i = X_i - Y_i$，再对 $D_i$ 执行单样本 $t$ 检验。配对设计消除了个体间基线差异，能显著降低误差方差。
 
-**(3)** 独立样本 $t$ 检验（等方差假定）：设两独立正态总体方差相等，以合并方差 $S_p^2 = \frac{\left(n_1 - 1\right)S_1^2 + \left(n_2 - 1\right)S_2^2}{n_1 + n_2 - 2}$ 构造统计量 $T = \left(\overline{X}_1 - \overline{X}_2\right) / \left(S_p\sqrt{1/n_1 + 1/n_2}\right) \sim t_{n_1 + n_2 - 2}$。
+3. 独立样本 $t$ 检验（等方差假定）：设两独立正态总体方差相等，以合并方差 $S_p^2 = \frac{\left(n_1 - 1\right)S_1^2 + \left(n_2 - 1\right)S_2^2}{n_1 + n_2 - 2}$ 构造统计量 $T = \left(\overline{X}_1 - \overline{X}_2\right) / \left(S_p\sqrt{1/n_1 + 1/n_2}\right) \sim t_{n_1 + n_2 - 2}$。
 
-**(4)** Welch $t$ 检验（异方差情形）：不假定两总体等方差，统计量为
+4. Welch $t$ 检验（异方差情形）：不假定两总体等方差，统计量为
 
 $$
 T_{\mathrm{Welch}} = \frac{\overline{X}_1 - \overline{X}_2}{\sqrt{S_1^2 / n_1 + S_2^2 / n_2}},
@@ -229,13 +229,13 @@ $$ {#eq-stat-pearson-chisq}
 
 ### 单因素方差分析的平方和分解
 
-设共有 $k$ 个处理组，第 $j$ 组有 $n_j$ 个独立观测 $X_{1j}, \dots, X_{n_j j} \iid \mathcal{N}\left(\mu_j, \sigma^2\right)$（$j = 1, \dots, k$），总样本量 $N = \sum_{j=1}^k n_j$。检验原假设
+设共有 $k$ 个处理组，第 $j$ 组有 $n_j$ 个独立观测 $X_{1j}, \dots, X_{n_j j} \iid \mathcal{N}\left(\mu_j, \sigma^2\right)$（$j = 1, \dots, k$），总样本量 $\displaystyle N = \sum_{j=1}^k n_j$。检验原假设
 
 $$
 H_0 : \mu_1 = \mu_2 = \dots = \mu_k \qquad \text{对} \qquad H_1 : \text{至少存在一对 } j \neq l \text{ 使 } \mu_j \neq \mu_l.
 $$ {numbered=false}
 
-记第 $j$ 组样本均值为 $\overline{X}_{\cdot j} = \frac{1}{n_j}\sum_{i=1}^{n_j} X_{ij}$，总样本均值为 $\overline{X}_{\cdot\cdot} = \frac{1}{N}\sum_{j=1}^k \sum_{i=1}^{n_j} X_{ij}$。定义总平方和 $\operatorname{SS}_T$、组间平方和 $\operatorname{SS}_B$ 与组内（误差）平方和 $\operatorname{SS}_W$ 分别为
+记第 $j$ 组样本均值为 $\displaystyle \overline{X}_{\cdot j} = \frac{1}{n_j}\sum_{i=1}^{n_j} X_{ij}$，总样本均值为 $\displaystyle \overline{X}_{\cdot\cdot} = \frac{1}{N}\sum_{j=1}^k \sum_{i=1}^{n_j} X_{ij}$。定义总平方和 $\operatorname{SS}_T$、组间平方和 $\operatorname{SS}_B$ 与组内（误差）平方和 $\operatorname{SS}_W$ 分别为
 
 $$
 \operatorname{SS}_T = \sum_{j=1}^{k}\sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot\cdot}\right)^2, \quad
@@ -269,12 +269,12 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-  由于每一组内离差之和恒为零，即 $\sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot j}\right) = 0$，交叉项恒为零；第二项对 $i$ 求和恰为 $\sum_{j=1}^k n_j \left(\overline{X}_{\cdot j} - \overline{X}_{\cdot\cdot}\right)^2 = \operatorname{SS}_B$，故@ref(eq-stat-anova-decomp)成立。
+  由于每一组内离差之和恒为零，即 $\displaystyle \sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot j}\right) = 0$，交叉项恒为零；第二项对 $i$ 求和恰为 $\displaystyle \sum_{j=1}^k n_j \left(\overline{X}_{\cdot j} - \overline{X}_{\cdot\cdot}\right)^2 = \operatorname{SS}_B$，故@ref(eq-stat-anova-decomp)成立。
 
-  在独立正态等方差模型下，由@ref(thm-stat-chisq) 知每组内部 $\sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot j}\right)^2/\sigma^2 \sim \chi_{n_j - 1}^2$ 且与 $\overline{X}_{\cdot j}$ 独立；跨组独立性推出 $\operatorname{SS}_W/\sigma^2 \sim \chi_{N-k}^2$ 且独立于全部组均值向量 $\left(\overline{X}_{\cdot 1}, \dots, \overline{X}_{\cdot k}\right)$，进而独立于 $\operatorname{SS}_B$。在 $H_0$ 下所有观测同分布于 $\mathcal{N}\left(\mu, \sigma^2\right)$，故 $\operatorname{SS}_T/\sigma^2 \sim \chi_{N-1}^2$；由矩母函数（或 Cochran 定理）立得 $\operatorname{SS}_B/\sigma^2 \sim \chi_{k-1}^2$，再由@ref(def-stat-t-f-dist) 即证@ref(eq-stat-anova-f)。
+  在独立正态等方差模型下，由@ref(thm-stat-chisq) 知每组内部 $\displaystyle \sum_{i=1}^{n_j}\left(X_{ij} - \overline{X}_{\cdot j}\right)^2/\sigma^2 \sim \chi_{n_j - 1}^2$ 且与 $\overline{X}_{\cdot j}$ 独立；跨组独立性推出 $\operatorname{SS}_W/\sigma^2 \sim \chi_{N-k}^2$ 且独立于全部组均值向量 $\left(\overline{X}_{\cdot 1}, \dots, \overline{X}_{\cdot k}\right)$，进而独立于 $\operatorname{SS}_B$。在 $H_0$ 下所有观测同分布于 $\mathcal{N}\left(\mu, \sigma^2\right)$，故 $\operatorname{SS}_T/\sigma^2 \sim \chi_{N-1}^2$；由矩母函数（或 Cochran 定理）立得 $\operatorname{SS}_B/\sigma^2 \sim \chi_{k-1}^2$，再由@ref(def-stat-t-f-dist) 即证@ref(eq-stat-anova-f)。
 :::
 
-直觉上，无论 $H_0$ 是否成立，组内均方 $\operatorname{MS}_W$ 始终是误差方差 $\sigma^2$ 的无偏估计；而组间均方的期望为 $\mathbb{E}\left[\operatorname{MS}_B\right] = \sigma^2 + \frac{1}{k - 1}\sum_{j=1}^k n_j \left(\mu_j - \bar{\mu}\right)^2$。仅当各组真实均值存在差异时，$\operatorname{MS}_B$ 才会系统性地大于 $\operatorname{MS}_W$，因此 ANOVA 的 $F$ 检验本质上始终是右侧检验。若 $F$ 检验拒绝 $H_0$，仅表明至少存在一组均值不同，还需采用事后检验（Post-hoc Test，如 Tukey HSD 检验）在控制族错误率的前提下定位具体存在差异的组对。
+直觉上，无论 $H_0$ 是否成立，组内均方 $\operatorname{MS}_W$ 始终是误差方差 $\sigma^2$ 的无偏估计；而组间均方的期望为 $\displaystyle \mathbb{E}\left[\operatorname{MS}_B\right] = \sigma^2 + \frac{1}{k - 1}\sum_{j=1}^k n_j \left(\mu_j - \bar{\mu}\right)^2$。仅当各组真实均值存在差异时，$\operatorname{MS}_B$ 才会系统性地大于 $\operatorname{MS}_W$，因此 ANOVA 的 $F$ 检验本质上始终是右侧检验。若 $F$ 检验拒绝 $H_0$，仅表明至少存在一组均值不同，还需采用事后检验（Post-hoc Test，如 Tukey HSD 检验）在控制族错误率的前提下定位具体存在差异的组对。
 
 按研究因素与数据结构扩展，方差分析还包括双因素与多因素方差分析（Factorial ANOVA，可同时检验主效应与因素间的交互效应）、重复测量方差分析、引入连续协变量的协方差分析（ANCOVA）、同时分析多个因变量的多元方差分析（MANOVA），以及放宽等方差假定的 Welch 方差分析。
 

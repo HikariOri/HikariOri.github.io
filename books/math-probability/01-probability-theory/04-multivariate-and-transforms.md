@@ -32,9 +32,9 @@ $$ {#eq-prob-mvn-cf}
 ::: theorem {#thm-prob-mvn-properties title="多元正态分布的封闭性与条件分布"}
 设 $\mathbf{X} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，则：
 
-**(1)** 仿射封闭性：对任意 $\mathbf{A} \in \RR^{m \times d}$ 与 $\mathbf{b} \in \RR^m$，$\mathbf{Y} = \mathbf{A}\mathbf{X} + \mathbf{b} \sim \mathcal{N}\left(\mathbf{A}\boldsymbol{\mu} + \mathbf{b}, \mathbf{A}\boldsymbol{\Sigma} \mathbf{A}^{\mathsf{T}}\right)$；
+1. 仿射封闭性：对任意 $\mathbf{A} \in \RR^{m \times d}$ 与 $\mathbf{b} \in \RR^m$，$\mathbf{Y} = \mathbf{A}\mathbf{X} + \mathbf{b} \sim \mathcal{N}\left(\mathbf{A}\boldsymbol{\mu} + \mathbf{b}, \mathbf{A}\boldsymbol{\Sigma} \mathbf{A}^{\mathsf{T}}\right)$；
 
-**(2)** 独立性判别：将 $\mathbf{X}, \boldsymbol{\mu}, \boldsymbol{\Sigma}$ 兼容分块为
+2. 独立性判别：将 $\mathbf{X}, \boldsymbol{\mu}, \boldsymbol{\Sigma}$ 兼容分块为
 
 $$
 \mathbf{X} = \begin{bmatrix} \mathbf{X}_1 \\ \mathbf{X}_2 \end{bmatrix}, \qquad
@@ -42,15 +42,15 @@ $$
       \boldsymbol{\Sigma} = \begin{bmatrix} \boldsymbol{\Sigma}_{11} & \boldsymbol{\Sigma}_{12} \\ \boldsymbol{\Sigma}_{21} & \boldsymbol{\Sigma}_{22} \end{bmatrix},
 $$ {numbered=false}
 
-    则 $\mathbf{X}_1$ 与 $\mathbf{X}_2$ 相互独立当且仅当交叉协方差块 $\boldsymbol{\Sigma}_{12} = \mathbf{0}$；
+则 $\mathbf{X}_1$ 与 $\mathbf{X}_2$ 相互独立当且仅当交叉协方差块 $\boldsymbol{\Sigma}_{12} = \mathbf{0}$；
 
-**(3)** 条件分布（舒尔补公式）：当 $\boldsymbol{\Sigma}_{22}$ 正定时，给定 $\mathbf{X}_2 = \mathbf{x}_2$ 下 $\mathbf{X}_1$ 的条件分布仍为多元正态分布：
+3. 条件分布（舒尔补公式）：当 $\boldsymbol{\Sigma}_{22}$ 正定时，给定 $\mathbf{X}_2 = \mathbf{x}_2$ 下 $\mathbf{X}_1$ 的条件分布仍为多元正态分布：
 
 $$
 \mathbf{X}_1 \mid \left(\mathbf{X}_2 = \mathbf{x}_2\right) \sim \mathcal{N}\left(\boldsymbol{\mu}_{1 \mid 2}, \boldsymbol{\Sigma}_{1 \mid 2}\right),
 $$ {#eq-prob-mvn-cond}
 
-    其中条件均值与条件协方差矩阵分别为
+其中条件均值与条件协方差矩阵分别为
 
 $$
 \boldsymbol{\mu}_{1 \mid 2} = \boldsymbol{\mu}_1 + \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\left(\mathbf{x}_2 - \boldsymbol{\mu}_2\right), \qquad
@@ -102,15 +102,15 @@ $$ {numbered=false}
 
 为了刻画多模态分布、概率向量先验、随机协方差矩阵与一般非线性相依结构，现代概率论引入下列四大多元模型：
 
-**(1)** 高斯混合模型（Gaussian Mixture Model, GMM）：用 $K$ 个高斯分量的凸组合构造灵活的多模态密度：
+1. 高斯混合模型（Gaussian Mixture Model, GMM）：用 $K$ 个高斯分量的凸组合构造灵活的多模态密度：
 
 $$
 p\left(\mathbf{x}\right) = \sum_{k=1}^K \pi_k \,\mathcal{N}\left(\mathbf{x} \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k\right), \qquad \pi_k \geq 0, \qquad \sum_{k=1}^K \pi_k = 1.
 $$ {#eq-prob-gmm}
 
-  引入隐类别变量 $Z \in \left\{1, \dots, K\right\}$（$\mathbb{P}\left(Z = k\right) = \pi_k$），在一维情形由全期望与全方差公式（@ref(thm-prob-total-exp)、 @ref(thm-prob-total-var)）立得 $\mathbb{E}\left[X\right] = \sum_{k=1}^K \pi_k \mu_k$ 以及 $\operatorname{Var}\left(X\right) = \sum_{k=1}^K \pi_k \sigma_k^2 + \sum_{k=1}^K \pi_k \left(\mu_k - \mathbb{E}\left[X\right]\right)^2$。给定观测 $\mathbf{x}$，其属于第 $k$ 个分量的后验概率（责任度）由贝叶斯定理给出：$\gamma_k\left(\mathbf{x}\right) = \pi_k \mathcal{N}\left(\mathbf{x} \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k\right) / p\left(\mathbf{x}\right)$。
+  引入隐类别变量 $Z \in \left\{1, \dots, K\right\}$（$\mathbb{P}\left(Z = k\right) = \pi_k$），在一维情形由全期望与全方差公式（@ref(thm-prob-total-exp)、 @ref(thm-prob-total-var)）立得 $\displaystyle \mathbb{E}\left[X\right] = \sum_{k=1}^K \pi_k \mu_k$ 以及 $\displaystyle \operatorname{Var}\left(X\right) = \sum_{k=1}^K \pi_k \sigma_k^2 + \sum_{k=1}^K \pi_k \left(\mu_k - \mathbb{E}\left[X\right]\right)^2$。给定观测 $\mathbf{x}$，其属于第 $k$ 个分量的后验概率（责任度）由贝叶斯定理给出：$\gamma_k\left(\mathbf{x}\right) = \pi_k \mathcal{N}\left(\mathbf{x} \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k\right) / p\left(\mathbf{x}\right)$。
 
-**(2)** 狄利克雷分布（Dirichlet Distribution）：贝塔分布向 $\left(K - 1\right)$ 维概率单纯形 $\Delta_{K - 1} = \left\{\mathbf{p} \in \RR^K \mid p_i \geq 0,\, \sum_{i=1}^K p_i = 1\right\}$ 的推广。给定参数 $\boldsymbol{\alpha} = \left(\alpha_1, \dots, \alpha_K\right)$（$\alpha_i > 0$）并记 $\alpha_0 = \sum_{i=1}^K \alpha_i$，其密度为
+2. 狄利克雷分布（Dirichlet Distribution）：贝塔分布向 $\left(K - 1\right)$ 维概率单纯形 $\displaystyle \Delta_{K - 1} = \left\{\mathbf{p} \in \RR^K \mid p_i \geq 0,\, \sum_{i=1}^K p_i = 1\right\}$ 的推广。给定参数 $\boldsymbol{\alpha} = \left(\alpha_1, \dots, \alpha_K\right)$（$\alpha_i > 0$）并记 $\displaystyle \alpha_0 = \sum_{i=1}^K \alpha_i$，其密度为
 
 $$
 f\left(p_1, \dots, p_K\right) = \frac{\Gamma\left(\alpha_0\right)}{\prod_{i=1}^K \Gamma\left(\alpha_i\right)} \prod_{i=1}^K p_i^{\alpha_i - 1},
@@ -118,9 +118,9 @@ $$ {#eq-prob-dirichlet}
 
   满足 $\mathbb{E}\left[P_i\right] = \frac{\alpha_i}{\alpha_0}$，$\operatorname{Var}\left(P_i\right) = \frac{\alpha_i\left(\alpha_0 - \alpha_i\right)}{\alpha_0^2\left(\alpha_0 + 1\right)}$，以及 $\operatorname{Cov}\left(P_i, P_j\right) = -\frac{\alpha_i \alpha_j}{\alpha_0^2\left(\alpha_0 + 1\right)}$（$i \neq j$）。它是类别分布与多项分布的共轭先验。
 
-**(3)** 威沙特分布（Wishart Distribution）：卡方分布向对称正定随机矩阵的推广。设 $\mathbf{X}_1, \dots, \mathbf{X}_n \iid \mathcal{N}\left(\mathbf{0}, \boldsymbol{\Sigma}\right)$（$\boldsymbol{\Sigma} \in \RR^{p \times p}$ 正定，$n \geq p$），则散度矩阵 $\mathbf{W} = \sum_{i=1}^n \mathbf{X}_i \mathbf{X}_i^{\mathsf{T}} \sim \mathcal{W}_p\left(n, \boldsymbol{\Sigma}\right)$ 满足 $\mathbb{E}\left[\mathbf{W}\right] = n\boldsymbol{\Sigma}$；其逆矩阵 $\mathbf{W}^{-1}$ 服从逆威沙特分布（Inverse-Wishart），构成多元正态协方差矩阵的共轭先验。
+3. 威沙特分布（Wishart Distribution）：卡方分布向对称正定随机矩阵的推广。设 $\mathbf{X}_1, \dots, \mathbf{X}_n \iid \mathcal{N}\left(\mathbf{0}, \boldsymbol{\Sigma}\right)$（$\boldsymbol{\Sigma} \in \RR^{p \times p}$ 正定，$n \geq p$），则散度矩阵 $\displaystyle \mathbf{W} = \sum_{i=1}^n \mathbf{X}_i \mathbf{X}_i^{\mathsf{T}} \sim \mathcal{W}_p\left(n, \boldsymbol{\Sigma}\right)$ 满足 $\mathbb{E}\left[\mathbf{W}\right] = n\boldsymbol{\Sigma}$；其逆矩阵 $\mathbf{W}^{-1}$ 服从逆威沙特分布（Inverse-Wishart），构成多元正态协方差矩阵的共轭先验。
 
-**(4)** Copula 与斯克拉（Sklar）定理：在一般非高斯情形下，仅知边缘分布无法唯一确定联合分布，两者之间的桥梁正是联结函数（Copula）。
+4. Copula 与斯克拉（Sklar）定理：在一般非高斯情形下，仅知边缘分布无法唯一确定联合分布，两者之间的桥梁正是联结函数（Copula）。
 
 ::: theorem {#thm-prob-sklar title="斯克拉定理（Sklar's Theorem）"}
 设二维随机向量 $\left(X, Y\right)$ 具有联合 CDF $F_{X,Y}\left(x, y\right)$ 及边缘 CDF $F_X\left(x\right), F_Y\left(y\right)$，则存在一个定义在 $\left[0, 1\right]^2$ 上、且边缘均为 $\mathcal{U}\left(0, 1\right)$ 的联合分布函数（称为 Copula）$C \colon \left[0, 1\right]^2 \to \left[0, 1\right]$，使得

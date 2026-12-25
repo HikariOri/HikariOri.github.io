@@ -146,7 +146,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\tr\left(\mathbf{A}\right) = 6$，$\tr\left(\mathbf{B}\right) = 0$，$\tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right) = 9$。一般证明：$\tr\left(\mathbf{A}\mathbf{B}\right) = \sum_i \sum_k A_{ik} B_{ki} = \sum_k \sum_i B_{ki} A_{ik} = \tr\left(\mathbf{B}\mathbf{A}\right)$。
+$\tr\left(\mathbf{A}\right) = 6$，$\tr\left(\mathbf{B}\right) = 0$，$\tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right) = 9$。一般证明：$\displaystyle \tr\left(\mathbf{A}\mathbf{B}\right) = \sum_i \sum_k A_{ik} B_{ki} = \sum_k \sum_i B_{ki} A_{ik} = \tr\left(\mathbf{B}\mathbf{A}\right)$。
 :::
 
 ::: exercise {#ex-la-12 title="特殊矩阵分类"}
@@ -226,7 +226,7 @@ $$
 \mathbf{A}\mathbf{X}\mathbf{B} = \begin{bmatrix} 10 & 11 \\ 4 & 4 \end{bmatrix},
 $$ {numbered=false}
 
-左右两端均得 $\left(10, 4, 11, 4\right)^{\mathsf{T}}$。一般证明按列展开 $\mathbf{A}\mathbf{X}\mathbf{B}$ 的第 $j$ 列 $\sum_k b_{kj} \mathbf{A} \mathbf{x}_k$，与 $\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right)$ 逐块比对即可（参见@ref(prop-la-vec-kron)）。
+左右两端均得 $\left(10, 4, 11, 4\right)^{\mathsf{T}}$。一般证明按列展开 $\mathbf{A}\mathbf{X}\mathbf{B}$ 的第 $j$ 列 $\displaystyle \sum_k b_{kj} \mathbf{A} \mathbf{x}_k$，与 $\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right)$ 逐块比对即可（参见@ref(prop-la-vec-kron)）。
 :::
 
 ::: exercise {#ex-la-16 title="分块上三角矩阵求逆"}
@@ -707,7 +707,7 @@ $\left(x, y, z\right) = \left(1, 2, 2\right)$。
 :::
 
 ::: exercise {#ex-la-55 title="加权最小二乘"}
-给定观测值 $y_1 = 1, y_2 = 2, y_3 = 5$ 及权重 $w_1 = 1, w_2 = 1, w_3 = 2$，求使 $\sum_{i=1}^3 w_i \left(y_i - c\right)^2$ 最小的常数 $c$；进一步推导一般加权最小二乘问题 $\min_{\mathbf{x}} \left(\mathbf{A}\mathbf{x} - \mathbf{b}\right)^{\mathsf{T}} \mathbf{W} \left(\mathbf{A}\mathbf{x} - \mathbf{b}\right)$（$\mathbf{W} \succ \mathbf{0}$）的正规方程。
+给定观测值 $y_1 = 1, y_2 = 2, y_3 = 5$ 及权重 $w_1 = 1, w_2 = 1, w_3 = 2$，求使 $\displaystyle \sum_{i=1}^3 w_i \left(y_i - c\right)^2$ 最小的常数 $c$；进一步推导一般加权最小二乘问题 $\min_{\mathbf{x}} \left(\mathbf{A}\mathbf{x} - \mathbf{b}\right)^{\mathsf{T}} \mathbf{W} \left(\mathbf{A}\mathbf{x} - \mathbf{b}\right)$（$\mathbf{W} \succ \mathbf{0}$）的正规方程。
 :::
 
 ::: solution {fold="closed"}
@@ -1219,7 +1219,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-la-88 title="Eckart–Young–Mirsky 定理证明"}
-设 $\mathbf{A} = \sum_{i=1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，定义截断矩阵 $\mathbf{A}_k = \sum_{i=1}^k \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$（$1 \leq k < r$）。证明
+设 $\displaystyle \mathbf{A} = \sum_{i=1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$，定义截断矩阵 $\displaystyle \mathbf{A}_k = \sum_{i=1}^k \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$（$1 \leq k < r$）。证明
 
 $$
 \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_{\mathrm{F}}^2 = \sum_{i=k+1}^r \sigma_i^2, \qquad \left\lVert \mathbf{A} - \mathbf{A}_k \right\rVert_2 = \sigma_{k+1},
@@ -1229,7 +1229,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-残差 $\mathbf{A} - \mathbf{A}_k = \sum_{i=k+1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$ 的非零奇异值恰为 $\sigma_{k+1}, \dots, \sigma_r$，直接给出两范数表达式。对任意 $\rank\left(\mathbf{B}\right) \leq k$，由维数公式 $\dim\left(\ker \mathbf{B} \cap \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\right)\right) \geq 1$，取交集中单位向量 $\mathbf{x}$ 即得 $\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 \geq \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2 \geq \sigma_{k+1}$（完整证明见@ref(thm-la-eckart-young)）。
+残差 $\displaystyle \mathbf{A} - \mathbf{A}_k = \sum_{i=k+1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$ 的非零奇异值恰为 $\sigma_{k+1}, \dots, \sigma_r$，直接给出两范数表达式。对任意 $\rank\left(\mathbf{B}\right) \leq k$，由维数公式 $\dim\left(\ker \mathbf{B} \cap \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\right)\right) \geq 1$，取交集中单位向量 $\mathbf{x}$ 即得 $\left\lVert \mathbf{A} - \mathbf{B} \right\rVert_2 \geq \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2 \geq \sigma_{k+1}$（完整证明见@ref(thm-la-eckart-young)）。
 :::
 
 ### 矩阵分析与数值线性代数
@@ -1654,7 +1654,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-la-123 title="张量缩并"}
-设三阶数组 $T_{ijk} = i + j + k$（$i, j, k \in \left\{1, 2\right\}$），计算 $v_k = \sum_{i=1}^2 T_{iik}$ 与 $s = \sum_{i,j,k=1}^2 T_{ijk}$，并说明两次运算输出的阶数。
+设三阶数组 $T_{ijk} = i + j + k$（$i, j, k \in \left\{1, 2\right\}$），计算 $\displaystyle v_k = \sum_{i=1}^2 T_{iik}$ 与 $\displaystyle s = \sum_{i,j,k=1}^2 T_{ijk}$，并说明两次运算输出的阶数。
 :::
 
 ::: solution {fold="closed"}
@@ -1708,13 +1708,13 @@ $\mathbf{a} \wedge \mathbf{b} = -3\,\mathbf{e}_1 \wedge \mathbf{e}_2 + 3\,\mathb
 
 1. 给定反对称李代数元素 $\mathbf{J} = \left[\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right]$，证明 $\mathrm{e}^{\theta \mathbf{J}} \in \mathrm{SO}\left(2\right)$ 并求其具体表达式；
 2. 用单位四元数表示绕 $Z$ 轴逆时针旋转 $90^\circ$ 的变换，计算旋转后的向量 $\left(1, 0, 0\right)^{\mathsf{T}}$；
-3. 在函数空间 $L^2\left(\left[-1, 1\right]\right)$ 中定义实内积 $\left\langle f, g \right\rangle = \int_{-1}^1 f\left(x\right)g\left(x\right)\dif x$，判断函数 $1, x$ 是否正交并单位化构造二维标准正交函数基。
+3. 在函数空间 $L^2\left(\left[-1, 1\right]\right)$ 中定义实内积 $\displaystyle \left\langle f, g \right\rangle = \int_{-1}^1 f\left(x\right)g\left(x\right)\dif x$，判断函数 $1, x$ 是否正交并单位化构造二维标准正交函数基。
 :::
 
 ::: solution {fold="closed"}
 1. 幂级数展开得 $\mathrm{e}^{\theta \mathbf{J}} = \left[\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right]$，正交且行列式为 $1$，故属于 $\mathrm{SO}\left(2\right)$；
 2. 单位四元数 $q = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}k$，共轭作用得 $\left(0, 1, 0\right)^{\mathsf{T}}$；
-3. $\left\langle 1, x \right\rangle = \int_{-1}^1 x\dif x = 0$，两函数正交；标准正交基为 $\left\{\frac{1}{\sqrt{2}},\; \sqrt{\frac{3}{2}}\,x\right\}$。
+3. $\displaystyle \left\langle 1, x \right\rangle = \int_{-1}^1 x\dif x = 0$，两函数正交；标准正交基为 $\left\{\frac{1}{\sqrt{2}},\; \sqrt{\frac{3}{2}}\,x\right\}$。
 :::
 
 ### 综合应用与数值实验
@@ -1743,15 +1743,15 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-la-131 title="机器学习：Attention 与 LoRA"}
-**(1)** 给定 $\mathbf{Q} = \mathbf{K} = \mathbf{I}_2$ 及
+1. 给定 $\mathbf{Q} = \mathbf{K} = \mathbf{I}_2$ 及
 
 $$
 \mathbf{V} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix},
 $$ {numbered=false}
 
-    计算 $\operatorname{Softmax}\!\left(\left(\mathbf{Q} \mathbf{K}^{\mathsf{T}}\right) / \sqrt{2}\right)\,\mathbf{V}$（$\operatorname{Softmax}$ 按行执行）。
+计算 $\operatorname{Softmax}\!\left(\left(\mathbf{Q} \mathbf{K}^{\mathsf{T}}\right) / \sqrt{2}\right)\,\mathbf{V}$（$\operatorname{Softmax}$ 按行执行）。
 
-**(2)** 设权重矩阵 $\mathbf{W} \in \RR^{1024 \times 1024}$ 采用秩 $r = 8$ 的 LoRA 更新 $\Delta \mathbf{W} = \mathbf{B}\mathbf{A}$。求两因子矩阵形状、可训练参数量、相对全量训练的参数减少比例，并证明 $\rank\left(\Delta \mathbf{W}\right) \leq 8$。
+2. 设权重矩阵 $\mathbf{W} \in \RR^{1024 \times 1024}$ 采用秩 $r = 8$ 的 LoRA 更新 $\Delta \mathbf{W} = \mathbf{B}\mathbf{A}$。求两因子矩阵形状、可训练参数量、相对全量训练的参数减少比例，并证明 $\rank\left(\Delta \mathbf{W}\right) \leq 8$。
 :::
 
 ::: solution {fold="closed"}
@@ -1830,5 +1830,5 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-解析梯度为 $\nabla_{\mathbf{X}} L = \mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right) + \lambda \mathbf{X}$，海森算子为 $H\left[\mathbf{E}\right] = \mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{E} + \lambda \mathbf{E}$（向量化海森矩阵为 $\mathbf{I}_2 \otimes \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_3\right)$）。用标准基矩阵 $\mathbf{E}_{ij}$ 计算中心差分并与自动微分及解析梯度比对，在双精度下当步长取 $h \approx 10^{-5}$ 至 $10^{-6}$ 时误差最小。注意纯二次损失的三阶导数为零，故中心差分无截断误差；若在目标函数中追加非线性四次项 $\gamma \sum_{i,j} X_{ij}^4$ 再扫描步长 $h \in \left[10^{-12}, 10^{-1}\right]$，即可清晰观测到典型的 U 形总误差曲线：步长过大时受 $O\left(h^2\right)$ 截断误差主导，步长过小时受 $O\left(\epsilon_{\mathrm{mach}} / h\right)$ 浮点相消舍入误差主导。
+解析梯度为 $\nabla_{\mathbf{X}} L = \mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right) + \lambda \mathbf{X}$，海森算子为 $H\left[\mathbf{E}\right] = \mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{E} + \lambda \mathbf{E}$（向量化海森矩阵为 $\mathbf{I}_2 \otimes \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_3\right)$）。用标准基矩阵 $\mathbf{E}_{ij}$ 计算中心差分并与自动微分及解析梯度比对，在双精度下当步长取 $h \approx 10^{-5}$ 至 $10^{-6}$ 时误差最小。注意纯二次损失的三阶导数为零，故中心差分无截断误差；若在目标函数中追加非线性四次项 $\displaystyle \gamma \sum_{i,j} X_{ij}^4$ 再扫描步长 $h \in \left[10^{-12}, 10^{-1}\right]$，即可清晰观测到典型的 U 形总误差曲线：步长过大时受 $O\left(h^2\right)$ 截断误差主导，步长过小时受 $O\left(\epsilon_{\mathrm{mach}} / h\right)$ 浮点相消舍入误差主导。
 :::

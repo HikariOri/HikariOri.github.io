@@ -12,15 +12,15 @@ title: "资金时间价值与股票估值数学"
 在存在正机会成本的金融市场中，今天的 $1$ 元资金严格优于未来某时刻的 $1$ 元资金。设本金（现值）为 $\mathrm{PV}$、终值为 $\mathrm{FV}$、名义年利率为 $r$、投资期限为 $t$ 年、每年复利次数为 $m$。
 
 ::: definition {#def-fin-compounding title="单利、离散复利与连续复利"}
-**(1)** 单利（Simple Interest）：仅本金计息，$\mathrm{FV} = \mathrm{PV}\left(1 + rt\right)$，呈线性增长。
+1. 单利（Simple Interest）：仅本金计息，$\mathrm{FV} = \mathrm{PV}\left(1 + rt\right)$，呈线性增长。
 
-**(2)** 离散复利（Compound Interest）：每年复利 $m$ 次，利息滚动计入本金：
+2. 离散复利（Compound Interest）：每年复利 $m$ 次，利息滚动计入本金：
 
 $$
 \mathrm{FV} = \mathrm{PV}\left(1 + \frac{r}{m}\right)^{mt}.
 $$ {#eq-fin-compound}
 
-**(3)** 连续复利（Continuous Compounding）：令 $m \to \infty$，由极限 $\lim_{m\to\infty}(1 + r/m)^m = \mathrm{e}^r$ 得
+3. 连续复利（Continuous Compounding）：令 $m \to \infty$，由极限 $\displaystyle \lim_{m\to\infty}(1 + r/m)^m = \mathrm{e}^r$ 得
 
 $$
 \mathrm{FV} = \mathrm{PV}\,\mathrm{e}^{rt}, \qquad \mathrm{PV} = \mathrm{FV}\,\mathrm{e}^{-rt}.
@@ -56,7 +56,7 @@ $$ {#eq-fin-npv-irr}
 ::: proposition {#prop-fin-annuity title="年金与永续年金估值公式"}
 设每期贴现率为 $r > 0$，总期数为 $n$：
 
-**(1)** 普通年金（每期期末支付 $\mathrm{PMT}$）：
+1. 普通年金（每期期末支付 $\mathrm{PMT}$）：
 
 $$
 \mathrm{PV} = \mathrm{PMT}\,\frac{1 - (1 + r)^{-n}}{r}, \qquad
@@ -65,7 +65,7 @@ $$ {#eq-fin-ordinary-annuity}
 
   先付年金（每期期初支付）的现值与终值均为普通年金的 $(1 + r)$ 倍。
 
-**(2)** 增长年金（首期现金流 $C_1$，每期按 $g$ 增长）：当 $r \neq g$ 时
+2. 增长年金（首期现金流 $C_1$，每期按 $g$ 增长）：当 $r \neq g$ 时
 
 $$
 \mathrm{PV} = \frac{C_1}{r - g}\left[1 - \left(\frac{1 + g}{1 + r}\right)^n\right];
@@ -73,7 +73,7 @@ $$ {#eq-fin-growing-annuity}
 
   当 $r = g$ 时取极限得 $\mathrm{PV} = \frac{n C_1}{1 + r}$。
 
-**(3)** 永续年金（$n \to \infty$）：恒定永续年金现值为 $\mathrm{PV} = C/r$；当 $r > g$ 时，增长型永续年金现值为 $\mathrm{PV} = C_1/(r - g)$。
+3. 永续年金（$n \to \infty$）：恒定永续年金现值为 $\mathrm{PV} = C/r$；当 $r > g$ 时，增长型永续年金现值为 $\mathrm{PV} = C_1/(r - g)$。
 :::
 
 对单期资产价格变化 $P_{t-1} \to P_t$（若含股利 $D_t$ 则计入分子），简单收益率与对数收益率分别为
@@ -83,7 +83,7 @@ R_t = \frac{P_t - P_{t-1}}{P_{t-1}}, \qquad
   r_t = \ln\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + R_t).
 $$ {#eq-fin-returns}
 
-对数收益率具有严格的时间可加性：$\sum_{t=1}^{n} r_t = \ln(P_n / P_0)$，而简单收益率按连乘复合：$1 + R_{\mathrm{cum}} = \prod_{t=1}^{n}(1 + R_t)$。多期复合年增长率（$\mathrm{CAGR}$）定义为
+对数收益率具有严格的时间可加性：$\displaystyle \sum_{t=1}^{n} r_t = \ln(P_n / P_0)$，而简单收益率按连乘复合：$\displaystyle 1 + R_{\mathrm{cum}} = \prod_{t=1}^{n}(1 + R_t)$。多期复合年增长率（$\mathrm{CAGR}$）定义为
 
 $$
 \mathrm{CAGR} = \left(\frac{V_T}{V_0}\right)^{1/T} - 1.
@@ -156,7 +156,7 @@ $$
   \beta_i \coloneqq \frac{\operatorname{Cov}(R_i, R_m)}{\operatorname{Var}(R_m)} = \rho_{im}\frac{\sigma_i}{\sigma_m}.
 $$ {#eq-fin-capm}
 
-罗斯的套利定价理论（APT）在无套利与大样本风险分散条件下将单因子推广为 $K$ 个系统性风险因子 $\mathbb{E}[R_i] = R_f + \sum_{k=1}^{K} \beta_{ik}\lambda_k$。实证金融中常写成线性因子回归模型（参见多元线性回归 @ref(math-statistics::sec-stat-regression)）
+罗斯的套利定价理论（APT）在无套利与大样本风险分散条件下将单因子推广为 $K$ 个系统性风险因子 $\displaystyle \mathbb{E}[R_i] = R_f + \sum_{k=1}^{K} \beta_{ik}\lambda_k$。实证金融中常写成线性因子回归模型（参见多元线性回归 @ref(math-statistics::sec-stat-regression)）
 
 $$
 R_i - R_f = \alpha_i + \sum_{k=1}^{K} \beta_{ik} F_k + \varepsilon_i,

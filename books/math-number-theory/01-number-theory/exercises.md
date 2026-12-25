@@ -76,7 +76,7 @@ title: "数论综合习题与参考答案"
 :::
 
 ::: solution {fold="closed"}
-将 $a, b$ 写为素数幂分解 $a = \prod_p p^{a_p}$、$b = \prod_p p^{b_p}$，则 $\gcd\left(a, b\right) = \prod_p p^{\min\left(a_p, b_p\right)}$，$\lcm\left(a, b\right) = \prod_p p^{\max\left(a_p, b_p\right)}$；由 $\min\left(a_p, b_p\right) + \max\left(a_p, b_p\right) = a_p + b_p$ 得 $\gcd\left(a, b\right)\lcm\left(a, b\right) = ab$。设 $a = 12u, b = 12v$ 且 $\gcd\left(u, v\right) = 1$，则 $uv = 180 / 12 = 15$，枚举互素正因子对 $\left(u, v\right) \in \left\{\left(1, 15\right), \left(3, 5\right), \left(5, 3\right), \left(15, 1\right)\right\}$，得全部解为 $\left(12, 180\right), \left(36, 60\right), \left(60, 36\right), \left(180, 12\right)$。
+将 $a, b$ 写为素数幂分解 $\displaystyle a = \prod_p p^{a_p}$、$\displaystyle b = \prod_p p^{b_p}$，则 $\displaystyle \gcd\left(a, b\right) = \prod_p p^{\min\left(a_p, b_p\right)}$，$\displaystyle \lcm\left(a, b\right) = \prod_p p^{\max\left(a_p, b_p\right)}$；由 $\min\left(a_p, b_p\right) + \max\left(a_p, b_p\right) = a_p + b_p$ 得 $\gcd\left(a, b\right)\lcm\left(a, b\right) = ab$。设 $a = 12u, b = 12v$ 且 $\gcd\left(u, v\right) = 1$，则 $uv = 180 / 12 = 15$，枚举互素正因子对 $\left(u, v\right) \in \left\{\left(1, 15\right), \left(3, 5\right), \left(5, 3\right), \left(15, 1\right)\right\}$，得全部解为 $\left(12, 180\right), \left(36, 60\right), \left(60, 36\right), \left(180, 12\right)$。
 :::
 
 ::: exercise {#ex-nt-6 title="多项式整除性证明"}
@@ -535,7 +535,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$n = 10800$，(1) $\tau\left(n\right) = 5 \cdot 4 \cdot 3 = 60$；(2) $\sigma\left(n\right) = 31 \cdot 40 \cdot 31 = 38440$；(3) $\varphi\left(n\right) = 10800 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = 2880$；(4) $\operatorname{rad}\left(n\right) = 2 \cdot 3 \cdot 5 = 30$。将所有正因数按 $\left(d, n / d\right)$ 配对，得正因数之积 $\prod_{d \mid n} d = n^{\tau\left(n\right) / 2} = 10800^{30}$。
+$n = 10800$，(1) $\tau\left(n\right) = 5 \cdot 4 \cdot 3 = 60$；(2) $\sigma\left(n\right) = 31 \cdot 40 \cdot 31 = 38440$；(3) $\varphi\left(n\right) = 10800 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = 2880$；(4) $\operatorname{rad}\left(n\right) = 2 \cdot 3 \cdot 5 = 30$。将所有正因数按 $\left(d, n / d\right)$ 配对，得正因数之积 $\displaystyle \prod_{d \mid n} d = n^{\tau\left(n\right) / 2} = 10800^{30}$。
 :::
 
 ::: exercise {#ex-nt-35 title="完全数与亲和数"}
@@ -568,19 +568,19 @@ $n = 10800$，(1) $\tau\left(n\right) = 5 \cdot 4 \cdot 3 = 60$；(2) $\sigma\le
 :::
 
 ::: exercise {#ex-nt-37 title="欧拉函数约数和恒等式"}
-通过对集合 $\left\{1, 2, \dots, n\right\}$ 按照与 $n$ 的最大公约数进行分类，证明恒等式 $\sum_{d \mid n} \varphi\left(d\right) = n$。
+通过对集合 $\left\{1, 2, \dots, n\right\}$ 按照与 $n$ 的最大公约数进行分类，证明恒等式 $\displaystyle \sum_{d \mid n} \varphi\left(d\right) = n$。
 :::
 
 ::: solution {fold="closed"}
-将 $\left\{1, 2, \dots, n\right\}$ 按 $g = \gcd\left(k, n\right)$（$g \mid n$）划分为两两不相交的集合 $S_g = \left\{k \mid 1 \leq k \leq n,\; \gcd\left(k, n\right) = g\right\}$。令 $k = gm$，则 $k \in S_g \iff 1 \leq m \leq n / g$ 且 $\gcd\left(m, n / g\right) = 1$，故 $\left\lvert S_g \right\rvert = \varphi\left(n / g\right)$。对全体 $g \mid n$ 求和并令 $d = n / g$ 即得 $n = \sum_{g \mid n} \varphi\left(n / g\right) = \sum_{d \mid n} \varphi\left(d\right)$。
+将 $\left\{1, 2, \dots, n\right\}$ 按 $g = \gcd\left(k, n\right)$（$g \mid n$）划分为两两不相交的集合 $S_g = \left\{k \mid 1 \leq k \leq n,\; \gcd\left(k, n\right) = g\right\}$。令 $k = gm$，则 $k \in S_g \iff 1 \leq m \leq n / g$ 且 $\gcd\left(m, n / g\right) = 1$，故 $\left\lvert S_g \right\rvert = \varphi\left(n / g\right)$。对全体 $g \mid n$ 求和并令 $d = n / g$ 即得 $\displaystyle n = \sum_{g \mid n} \varphi\left(n / g\right) = \sum_{d \mid n} \varphi\left(d\right)$。
 :::
 
 ::: exercise {#ex-nt-38 title="莫比乌斯反演计算"}
-已知算术函数 $f$ 满足 $F\left(n\right) = \sum_{d \mid n} f\left(d\right) = n^2$。利用莫比乌斯反演求出 $f\left(6\right), f\left(12\right), f\left(30\right)$，并推导 $f\left(n\right)$ 的一般素因子乘积公式。
+已知算术函数 $f$ 满足 $\displaystyle F\left(n\right) = \sum_{d \mid n} f\left(d\right) = n^2$。利用莫比乌斯反演求出 $f\left(6\right), f\left(12\right), f\left(30\right)$，并推导 $f\left(n\right)$ 的一般素因子乘积公式。
 :::
 
 ::: solution {fold="closed"}
-由莫比乌斯反演，$f\left(n\right) = \sum_{d \mid n} \mu\left(d\right)\left(n / d\right)^2 = n^2 \sum_{d \mid n} \mu\left(d\right) / d^2 = n^2 \prod_{p \mid n} \left(1 - p^{-2}\right)$（二阶若尔当欧拉函数）。由此计算得 $f\left(6\right) = 24$，$f\left(12\right) = 96$，$f\left(30\right) = 576$。
+由莫比乌斯反演，$\displaystyle f\left(n\right) = \sum_{d \mid n} \mu\left(d\right)\left(n / d\right)^2 = n^2 \sum_{d \mid n} \mu\left(d\right) / d^2 = n^2 \prod_{p \mid n} \left(1 - p^{-2}\right)$（二阶若尔当欧拉函数）。由此计算得 $f\left(6\right) = 24$，$f\left(12\right) = 96$，$f\left(30\right) = 576$。
 :::
 
 ::: exercise {#ex-nt-39 title="狄利克雷卷积恒等式与结合律"}
@@ -595,11 +595,11 @@ $n = 10800$，(1) $\tau\left(n\right) = 5 \cdot 4 \cdot 3 = 60$；(2) $\sigma\le
 :::
 
 ::: solution {fold="closed"}
-(1) 与 (2) 由卷积定义直接成立；(3) 即莫比乌斯函数的约数和恒等式；(4) 将@ref(ex-nt-37) 的 $\varphi * \mathbf{1} = \operatorname{id}$ 两边同卷 $\mu$ 并用 (3) 即得 $\varphi = \mu * \operatorname{id}$。对结合律，直接展开两边均等于三重和 $\sum_{abc = n} f\left(a\right)g\left(b\right)h\left(c\right)$，故 $\left(f * g\right) * h = f * \left(g * h\right)$。
+(1) 与 (2) 由卷积定义直接成立；(3) 即莫比乌斯函数的约数和恒等式；(4) 将@ref(ex-nt-37) 的 $\varphi * \mathbf{1} = \operatorname{id}$ 两边同卷 $\mu$ 并用 (3) 即得 $\varphi = \mu * \operatorname{id}$。对结合律，直接展开两边均等于三重和 $\displaystyle \sum_{abc = n} f\left(a\right)g\left(b\right)h\left(c\right)$，故 $\left(f * g\right) * h = f * \left(g * h\right)$。
 :::
 
 ::: exercise {#ex-nt-40 title="莫比乌斯函数与互素整数对计数"}
-证明 $\sum_{d \mid n} \mu\left(d\right) = \varepsilon\left(n\right)$，并据此推导
+证明 $\displaystyle \sum_{d \mid n} \mu\left(d\right) = \varepsilon\left(n\right)$，并据此推导
 
 $$
 \left\lvert \left\{\left(a, b\right) \mid 1 \leq a, b \leq N,\; \gcd\left(a, b\right) = 1\right\} \right\rvert = \sum_{d=1}^{N} \mu\left(d\right) \left\lfloor \frac{N}{d} \right\rfloor^2,
@@ -609,7 +609,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$n = 1$ 时 $\sum_{d \mid 1} \mu\left(d\right) = 1$；当 $n > 1$ 且恰有 $r \geq 1$ 个互异素因子时，仅无平方因子约数贡献非零项，故 $\sum_{d \mid n} \mu\left(d\right) = \sum_{k=0}^{r} \binom{r}{k}\left(-1\right)^k = \left(1 - 1\right)^r = 0$。利用示性函数 $\varepsilon\bigl(\gcd\left(a, b\right)\bigr) = \sum_{d \mid \gcd\left(a, b\right)} \mu\left(d\right)$ 交换求和顺序，得
+$n = 1$ 时 $\displaystyle \sum_{d \mid 1} \mu\left(d\right) = 1$；当 $n > 1$ 且恰有 $r \geq 1$ 个互异素因子时，仅无平方因子约数贡献非零项，故 $\displaystyle \sum_{d \mid n} \mu\left(d\right) = \sum_{k=0}^{r} \binom{r}{k}\left(-1\right)^k = \left(1 - 1\right)^r = 0$。利用示性函数 $\displaystyle \varepsilon\bigl(\gcd\left(a, b\right)\bigr) = \sum_{d \mid \gcd\left(a, b\right)} \mu\left(d\right)$ 交换求和顺序，得
 
 $$
 \sum_{a=1}^{N}\sum_{b=1}^{N}\sum_{d \mid a,\, d \mid b} \mu\left(d\right) = \sum_{d=1}^{N} \mu\left(d\right) \left\lfloor \frac{N}{d} \right\rfloor^2.
@@ -859,7 +859,7 @@ $\sqrt{13} = \left[3; \overline{1, 1, 1, 1, 6}\right]$，周期为奇数 $5$。�
 :::
 
 ::: exercise {#ex-nt-64 title="代数数与超越数分类"}
-将 $3 / 7, \sqrt{7}, \sqrt{2} + \sqrt{3}, \mathrm{i}, \pi, \mathrm{e}, 2^{\sqrt{2}}$ 分别归类为有理数、非有理代数数或超越数。要求为 $\sqrt{2} + \sqrt{3}$ 构造整系数零化多项式，借格尔丰德–施奈德定理解释 $2^{\sqrt{2}}$ 的超越性，并利用刘维尔定理说明刘维尔常数 $L = \sum_{k=1}^{\infty} 10^{-k!}$ 为超越数。
+将 $3 / 7, \sqrt{7}, \sqrt{2} + \sqrt{3}, \mathrm{i}, \pi, \mathrm{e}, 2^{\sqrt{2}}$ 分别归类为有理数、非有理代数数或超越数。要求为 $\sqrt{2} + \sqrt{3}$ 构造整系数零化多项式，借格尔丰德–施奈德定理解释 $2^{\sqrt{2}}$ 的超越性，并利用刘维尔定理说明刘维尔常数 $\displaystyle L = \sum_{k=1}^{\infty} 10^{-k!}$ 为超越数。
 :::
 
 ::: solution {fold="closed"}
@@ -891,7 +891,7 @@ $\sqrt{13} = \left[3; \overline{1, 1, 1, 1, 6}\right]$，周期为奇数 $5$。�
 1. 成立，比值极限为 $1$；
 2. 成立，$n^2 \leq n^3$；
 3. 不成立，$n^3 / n^2 = n$ 无界；
-4. 成立，$\lim_{n \to \infty} \left(\ln n\right) / n = 0$；
+4. 成立，$\displaystyle \lim_{n \to \infty} \left(\ln n\right) / n = 0$；
 5. 不成立，$\ln\left(n^2\right) / \ln n \equiv 2 \neq 1$；
 6. 成立，由素数定理 $\pi\left(x\right) / x \sim 1 / \ln x \to 0$。
 :::
@@ -899,10 +899,10 @@ $\sqrt{13} = \left[3; \overline{1, 1, 1, 1, 6}\right]$，周期为奇数 $5$。�
 ::: exercise {#ex-nt-67 title="黎曼 $\\zeta$ 函数特殊值推演"}
 已知 $\zeta\left(2\right) = \pi^2 / 6$ 与 $\zeta\left(4\right) = \pi^4 / 90$，求下列级数之和：
 
-1. $\sum_{n=1}^{\infty} \frac{1}{\left(2n\right)^2}$；
-2. $\sum_{n=1}^{\infty} \frac{1}{\left(2n - 1\right)^2}$；
-3. $\sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^2}$；
-4. $\sum_{n=1}^{\infty} \frac{1}{\left(2n - 1\right)^4}$。
+1. $\displaystyle \sum_{n=1}^{\infty} \frac{1}{\left(2n\right)^2}$；
+2. $\displaystyle \sum_{n=1}^{\infty} \frac{1}{\left(2n - 1\right)^2}$；
+3. $\displaystyle \sum_{n=1}^{\infty} \frac{\left(-1\right)^{n-1}}{n^2}$；
+4. $\displaystyle \sum_{n=1}^{\infty} \frac{1}{\left(2n - 1\right)^4}$。
 :::
 
 ::: solution {fold="closed"}
@@ -913,19 +913,19 @@ $\sqrt{13} = \left[3; \overline{1, 1, 1, 1, 6}\right]$，周期为奇数 $5$。�
 :::
 
 ::: exercise {#ex-nt-68 title="欧拉乘积与莫比乌斯级数"}
-利用几何级数展开与算术基本定理证明对 $\operatorname{Re}\left(s\right) > 1$ 有 $\zeta\left(s\right) = \prod_p \left(1 - p^{-s}\right)^{-1}$，并进一步证明 $1 / \zeta\left(s\right) = \sum_{n=1}^{\infty} \mu\left(n\right) n^{-s}$。
+利用几何级数展开与算术基本定理证明对 $\operatorname{Re}\left(s\right) > 1$ 有 $\displaystyle \zeta\left(s\right) = \prod_p \left(1 - p^{-s}\right)^{-1}$，并进一步证明 $\displaystyle 1 / \zeta\left(s\right) = \sum_{n=1}^{\infty} \mu\left(n\right) n^{-s}$。
 :::
 
 ::: solution {fold="closed"}
-对 $\operatorname{Re}\left(s\right) > 1$，几何级数 $\left(1 - p^{-s}\right)^{-1} = \sum_{k=0}^{\infty} p^{-ks}$ 与 $\sum_{n=1}^{\infty} n^{-s}$ 均绝对收敛；由算术基本定理，有限乘积 $\prod_{p \leq X} \left(1 - p^{-s}\right)^{-1}$ 展开后恰含每个仅具不超过 $X$ 素因子的正整数项 $n^{-s}$ 恰好一次，令 $X \to \infty$ 余项趋于 $0$ 即得欧拉乘积。进一步利用绝对收敛性展开 $\prod_p \left(1 - p^{-s}\right) = \sum_{n=1}^{\infty} \mu\left(n\right) n^{-s}$（或由 $\left(\mu * \mathbf{1}\right) = \varepsilon$ 乘以 $\zeta\left(s\right)$ 得 $1$），即证 $1 / \zeta\left(s\right) = \sum_{n=1}^{\infty} \mu\left(n\right) n^{-s}$。
+对 $\operatorname{Re}\left(s\right) > 1$，几何级数 $\displaystyle \left(1 - p^{-s}\right)^{-1} = \sum_{k=0}^{\infty} p^{-ks}$ 与 $\displaystyle \sum_{n=1}^{\infty} n^{-s}$ 均绝对收敛；由算术基本定理，有限乘积 $\displaystyle \prod_{p \leq X} \left(1 - p^{-s}\right)^{-1}$ 展开后恰含每个仅具不超过 $X$ 素因子的正整数项 $n^{-s}$ 恰好一次，令 $X \to \infty$ 余项趋于 $0$ 即得欧拉乘积。进一步利用绝对收敛性展开 $\displaystyle \prod_p \left(1 - p^{-s}\right) = \sum_{n=1}^{\infty} \mu\left(n\right) n^{-s}$（或由 $\left(\mu * \mathbf{1}\right) = \varepsilon$ 乘以 $\zeta\left(s\right)$ 得 $1$），即证 $\displaystyle 1 / \zeta\left(s\right) = \sum_{n=1}^{\infty} \mu\left(n\right) n^{-s}$。
 :::
 
 ::: exercise {#ex-nt-69 title="算术函数的狄利克雷级数"}
 推导下列狄利克雷级数恒等式并指明各自的绝对收敛右半平面：
 
-1. $\sum_{n=1}^{\infty} \tau\left(n\right) n^{-s} = \zeta\left(s\right)^2$；
-2. $\sum_{n=1}^{\infty} \sigma\left(n\right) n^{-s} = \zeta\left(s\right)\zeta\left(s - 1\right)$；
-3. $\sum_{n=1}^{\infty} \varphi\left(n\right) n^{-s} = \zeta\left(s - 1\right) / \zeta\left(s\right)$。
+1. $\displaystyle \sum_{n=1}^{\infty} \tau\left(n\right) n^{-s} = \zeta\left(s\right)^2$；
+2. $\displaystyle \sum_{n=1}^{\infty} \sigma\left(n\right) n^{-s} = \zeta\left(s\right)\zeta\left(s - 1\right)$；
+3. $\displaystyle \sum_{n=1}^{\infty} \varphi\left(n\right) n^{-s} = \zeta\left(s - 1\right) / \zeta\left(s\right)$。
 :::
 
 ::: solution {fold="closed"}
@@ -945,11 +945,11 @@ $\sqrt{13} = \left[3; \overline{1, 1, 1, 1, 6}\right]$，周期为奇数 $5$。�
 :::
 
 ::: exercise {#ex-nt-71 title="冯·曼戈尔特函数与对数导数"}
-对冯·曼戈尔特函数 $\Lambda\left(n\right)$ 证明 $\sum_{d \mid n} \Lambda\left(d\right) = \ln n$，并由此推导对 $\operatorname{Re}\left(s\right) > 1$ 有 $-\zeta'\left(s\right) / \zeta\left(s\right) = \sum_{n=1}^{\infty} \Lambda\left(n\right) n^{-s}$。
+对冯·曼戈尔特函数 $\Lambda\left(n\right)$ 证明 $\displaystyle \sum_{d \mid n} \Lambda\left(d\right) = \ln n$，并由此推导对 $\operatorname{Re}\left(s\right) > 1$ 有 $\displaystyle -\zeta'\left(s\right) / \zeta\left(s\right) = \sum_{n=1}^{\infty} \Lambda\left(n\right) n^{-s}$。
 :::
 
 ::: solution {fold="closed"}
-设 $n = \prod_p p^{a_p}$，仅当 $d = p^k$（$1 \leq k \leq a_p$）时 $\Lambda\left(d\right) = \ln p$，其余约数处为 $0$，故 $\sum_{d \mid n} \Lambda\left(d\right) = \sum_p a_p \ln p = \ln n$。对 $\operatorname{Re}\left(s\right) > 1$，对 $\zeta\left(s\right)$ 逐项求导得 $-\zeta'\left(s\right) = \sum_{n=1}^{\infty} \left(\ln n\right) n^{-s} = \Bigl(\sum_{n=1}^{\infty} \Lambda\left(n\right) n^{-s}\Bigr)\zeta\left(s\right)$（亦可对欧拉乘积取对数后求导），同除 $\zeta\left(s\right)$ 即得证。
+设 $\displaystyle n = \prod_p p^{a_p}$，仅当 $d = p^k$（$1 \leq k \leq a_p$）时 $\Lambda\left(d\right) = \ln p$，其余约数处为 $0$，故 $\displaystyle \sum_{d \mid n} \Lambda\left(d\right) = \sum_p a_p \ln p = \ln n$。对 $\operatorname{Re}\left(s\right) > 1$，对 $\zeta\left(s\right)$ 逐项求导得 $\displaystyle -\zeta'\left(s\right) = \sum_{n=1}^{\infty} \left(\ln n\right) n^{-s} = \Bigl(\sum_{n=1}^{\infty} \Lambda\left(n\right) n^{-s}\Bigr)\zeta\left(s\right)$（亦可对欧拉乘积取对数后求导），同除 $\zeta\left(s\right)$ 即得证。
 :::
 
 ::: exercise {#ex-nt-72 title="黎曼猜想与零点对称性"}

@@ -73,11 +73,11 @@ $H\left(P\right) = \log_2 6 \approx 2.5850$ bit，$H\left(Q\right) = -0.5\log_2 
 :::
 
 ::: exercise {#ex-it-6 title="离散最大熵分布的三种证法"}
-设离散随机变量 $X$ 具有 $n$ 个可能状态，概率分布满足 $\sum_{i=1}^n p_i = 1$。分别使用：(1) 拉格朗日乘数法；(2) 吉布斯不等式；(3) 琴生不等式，证明 $H\left(X\right) \leq \log_2 n$，并写出取得等号的充要条件。
+设离散随机变量 $X$ 具有 $n$ 个可能状态，概率分布满足 $\displaystyle \sum_{i=1}^n p_i = 1$。分别使用：(1) 拉格朗日乘数法；(2) 吉布斯不等式；(3) 琴生不等式，证明 $H\left(X\right) \leq \log_2 n$，并写出取得等号的充要条件。
 :::
 
 ::: solution {fold="closed"}
-1. 拉格朗日函数 $\mathcal{L} = -\sum_i p_i\ln p_i - \lambda\left(\sum_i p_i - 1\right)$，令 $\frac{\partial \mathcal{L}}{\partial p_i} = -\ln p_i - 1 - \lambda = 0$ 得所有 $p_i$ 相等，即 $p_i = 1/n$；
+1. 拉格朗日函数 $\displaystyle \mathcal{L} = -\sum_i p_i\ln p_i - \lambda\left(\sum_i p_i - 1\right)$，令 $\frac{\partial \mathcal{L}}{\partial p_i} = -\ln p_i - 1 - \lambda = 0$ 得所有 $p_i$ 相等，即 $p_i = 1/n$；
 2. 取均匀分布 $U$，由吉布斯不等式 $D_{\mathrm{KL}}\left(P \,\|\, U\right) = \log_2 n - H\left(P\right) \geq 0$；
 3. 在正支撑集 $S$ 上对凹函数 $\log_2$ 用琴生不等式：$H\left(P\right) = \mathbb{E}\left[\log_2\left(1/p\left(X\right)\right)\right] \leq \log_2\mathbb{E}\left[1/p\left(X\right)\right] = \log_2\left\lvert S \right\rvert \leq \log_2 n$。
 
@@ -305,7 +305,7 @@ $H_0 = \log_2 4 = 2$ bit，$H_1 = 1.75$ bit，$H_2 = -\log_2\left(0.5^2 + 0.25^2
 :::
 
 ::: exercise {#ex-it-23 title="严格适当评分规则与最优概率预测"}
-设真实离散分布为 $P = \left(p_1, \dots, p_n\right)$，预测分布为 $Q = \left(q_1, \dots, q_n\right)$。证明期望对数损失 $L\left(Q\right) = -\sum_{i=1}^n p_i \ln q_i$ 在 $Q = P$ 时取得唯一最小值，并说明对数评分规则（Logarithmic Scoring Rule）为什么属于严格适当评分规则。
+设真实离散分布为 $P = \left(p_1, \dots, p_n\right)$，预测分布为 $Q = \left(q_1, \dots, q_n\right)$。证明期望对数损失 $\displaystyle L\left(Q\right) = -\sum_{i=1}^n p_i \ln q_i$ 在 $Q = P$ 时取得唯一最小值，并说明对数评分规则（Logarithmic Scoring Rule）为什么属于严格适当评分规则。
 :::
 
 ::: solution {fold="closed"}
@@ -313,7 +313,7 @@ $H_0 = \log_2 4 = 2$ bit，$H_1 = 1.75$ bit，$H_2 = -\log_2\left(0.5^2 + 0.25^2
 :::
 
 ::: exercise {#ex-it-24 title="KL 散度的局部二阶泰勒展开"}
-设 $P = \left(p_1, \dots, p_n\right)$（$p_i > 0$），扰动分布 $Q = \left(p_1 + \varepsilon_1, \dots, p_n + \varepsilon_n\right)$ 满足 $\sum_{i=1}^n \varepsilon_i = 0$。采用自然对数与泰勒展开证明当扰动足够小时
+设 $P = \left(p_1, \dots, p_n\right)$（$p_i > 0$），扰动分布 $Q = \left(p_1 + \varepsilon_1, \dots, p_n + \varepsilon_n\right)$ 满足 $\displaystyle \sum_{i=1}^n \varepsilon_i = 0$。采用自然对数与泰勒展开证明当扰动足够小时
 
 $$
 D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \frac{1}{2}\sum_{i=1}^n \frac{\varepsilon_i^2}{p_i} + O\bigl(\left\lVert \boldsymbol{\varepsilon} \right\rVert^3\bigr),
@@ -323,7 +323,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-展开 $-\ln\left(1 + \varepsilon_i / p_i\right) = -\frac{\varepsilon_i}{p_i} + \frac{\varepsilon_i^2}{2 p_i^2} + O\left(\varepsilon_i^3\right)$，乘以 $p_i$ 并对 $i$ 求和；因 $\sum_i \varepsilon_i = 0$，一阶项精确消去，得 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \frac{1}{2}\sum_i \frac{\varepsilon_i^2}{p_i} + O\bigl(\left\lVert \boldsymbol{\varepsilon} \right\rVert^3\bigr)$。二阶主部恰为皮尔逊 $\chi^2$ 散度的一半，同时定义了单纯形上的费舍尔–饶（Fisher–Rao）黎曼度量。
+展开 $-\ln\left(1 + \varepsilon_i / p_i\right) = -\frac{\varepsilon_i}{p_i} + \frac{\varepsilon_i^2}{2 p_i^2} + O\left(\varepsilon_i^3\right)$，乘以 $p_i$ 并对 $i$ 求和；因 $\displaystyle \sum_i \varepsilon_i = 0$，一阶项精确消去，得 $\displaystyle D_{\mathrm{KL}}\left(P \,\|\, Q\right) = \frac{1}{2}\sum_i \frac{\varepsilon_i^2}{p_i} + O\bigl(\left\lVert \boldsymbol{\varepsilon} \right\rVert^3\bigr)$。二阶主部恰为皮尔逊 $\chi^2$ 散度的一半，同时定义了单纯形上的费舍尔–饶（Fisher–Rao）黎曼度量。
 :::
 
 ### 信息不等式与数学证明
@@ -345,7 +345,7 @@ $\ln\mathbb{E}\left[X\right] = \ln 5 \approx 1.6094$，$\mathbb{E}\left[\ln X\ri
 :::
 
 ::: solution {fold="closed"}
-见@ref(thm-it-gibbs) 的完整证明：$p_i = 0$ 的项依约定贡献 $0$；若存在 $p_i > 0$ 而 $q_i = 0$ 则 KL 散度为 $+\infty > 0$；其余情形由 $\ln\left(q_i / p_i\right) \leq q_i / p_i - 1$ 求和得 $-D_{\mathrm{KL}}\left(P \,\|\, Q\right) \leq \sum_{p_i > 0} q_i - 1 \leq 0$，等号当且仅当 $P = Q$。
+见@ref(thm-it-gibbs) 的完整证明：$p_i = 0$ 的项依约定贡献 $0$；若存在 $p_i > 0$ 而 $q_i = 0$ 则 KL 散度为 $+\infty > 0$；其余情形由 $\ln\left(q_i / p_i\right) \leq q_i / p_i - 1$ 求和得 $\displaystyle -D_{\mathrm{KL}}\left(P \,\|\, Q\right) \leq \sum_{p_i > 0} q_i - 1 \leq 0$，等号当且仅当 $P = Q$。
 :::
 
 ::: exercise {#ex-it-27 title="对数和不等式与 KL 联合凸性"}
@@ -363,7 +363,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-令 $A = \sum_i a_i$、$B = \sum_i b_i$、$p_i = a_i / A$、$q_i = b_i / B$，则 $\sum_i a_i\ln\frac{a_i}{b_i} = A\ln\frac{A}{B} + A\,D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq A\ln\frac{A}{B}$（见@ref(lem-it-log-sum)）。对每个状态 $x$ 的凸组合项应用该不等式并求和即证@ref(cor-it-kl-convex) 的 KL 联合凸性。
+令 $\displaystyle A = \sum_i a_i$、$\displaystyle B = \sum_i b_i$、$p_i = a_i / A$、$q_i = b_i / B$，则 $\displaystyle \sum_i a_i\ln\frac{a_i}{b_i} = A\ln\frac{A}{B} + A\,D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq A\ln\frac{A}{B}$（见@ref(lem-it-log-sum)）。对每个状态 $x$ 的凸组合项应用该不等式并求和即证@ref(cor-it-kl-convex) 的 KL 联合凸性。
 :::
 
 ::: exercise {#ex-it-28 title="数据处理不等式及其边界讨论"}
@@ -791,7 +791,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-三次重复码误码率 $P_e = 3 p^2\left(1 - p\right) + p^3 = 0.028$，编码率 $1/3$；$2 m + 1$ 次重复码的误码率为 $P_e = \sum_{k = m + 1}^{2 m + 1} \binom{2 m + 1}{k} p^k\left(1 - p\right)^{2 m + 1 - k}$。当 $p < 0.5$ 时增大 $m$ 可使误码率指数衰减至 $0$，但编码率 $1/\left(2 m + 1\right) \to 0$，传输效率坍塌。
+三次重复码误码率 $P_e = 3 p^2\left(1 - p\right) + p^3 = 0.028$，编码率 $1/3$；$2 m + 1$ 次重复码的误码率为 $\displaystyle P_e = \sum_{k = m + 1}^{2 m + 1} \binom{2 m + 1}{k} p^k\left(1 - p\right)^{2 m + 1 - k}$。当 $p < 0.5$ 时增大 $m$ 可使误码率指数衰减至 $0$，但编码率 $1/\left(2 m + 1\right) \to 0$，传输效率坍塌。
 :::
 
 ::: exercise {#ex-it-61 title="最大似然与最大后验译码对比"}
@@ -879,7 +879,7 @@ $R\left(D\right) = \frac{1}{2}\log_2\left(4 / D\right)$ 在 $D = 0.25,\, 0.5,\, 
 :::
 
 ::: solution {fold="closed"}
-由反向注水 $D_i = \min\left\{\lambda_i, \theta\right\}$ 与 $\sum D_i = 5$：若 $\theta = 2$，则 $D_1 = 2, D_2 = 2, D_3 = \min\left(1, 2\right) = 1$，恰好求和为 $5$。各分量速率依次为 $R_1 = \frac{1}{2}\log_2\left(9/2\right) \approx 1.0850$、$R_2 = \frac{1}{2}\log_2\left(4/2\right) = 0.5$、$R_3 = 0$，最小总速率 $R_{\mathrm{total}} \approx 1.5850$ bit。因第 $3$ 分量自身方差 $1$ 已小于公共失真阈值 $\theta = 2$，直接丢弃（重建为 $0$）仅产生 $1$ 的误差，把宝贵比特留给高方差分量在总失真预算下更划算。
+由反向注水 $D_i = \min\left\{\lambda_i, \theta\right\}$ 与 $\displaystyle \sum D_i = 5$：若 $\theta = 2$，则 $D_1 = 2, D_2 = 2, D_3 = \min\left(1, 2\right) = 1$，恰好求和为 $5$。各分量速率依次为 $R_1 = \frac{1}{2}\log_2\left(9/2\right) \approx 1.0850$、$R_2 = \frac{1}{2}\log_2\left(4/2\right) = 0.5$、$R_3 = 0$，最小总速率 $R_{\mathrm{total}} \approx 1.5850$ bit。因第 $3$ 分量自身方差 $1$ 已小于公共失真阈值 $\theta = 2$，直接丢弃（重建为 $0$）仅产生 $1$ 的误差，把宝贵比特留给高方差分量在总失真预算下更划算。
 :::
 
 ::: exercise {#ex-it-68 title="公平二元信源率失真函数证明"}
@@ -937,7 +937,7 @@ $R\left(D\right) = \frac{1}{2}\log_2\left(4 / D\right)$ 在 $D = 0.25,\, 0.5,\, 
 :::
 
 ::: solution {fold="closed"}
-保留前 $k$ 个主成分且不量化时，理论均方重建误差为被舍弃特征值之和 $\mathbb{E}\left[\left\lVert \mathbf{X} - \hat{\mathbf{X}} \right\rVert_2^2\right] = \sum_{i = k + 1}^d \lambda_i$；若对保留的 $k$ 个主成分再做独立标量量化，则总失真为舍弃尾项与各主成分量化误差之和。高斯反向注水（@ref(eq-it-reverse-waterfilling)）精确给出了在给定总失真约束下，应丢弃哪些小方差主成分以及如何为其余主成分最优分配比特率的理论基准。
+保留前 $k$ 个主成分且不量化时，理论均方重建误差为被舍弃特征值之和 $\displaystyle \mathbb{E}\left[\left\lVert \mathbf{X} - \hat{\mathbf{X}} \right\rVert_2^2\right] = \sum_{i = k + 1}^d \lambda_i$；若对保留的 $k$ 个主成分再做独立标量量化，则总失真为舍弃尾项与各主成分量化误差之和。高斯反向注水（@ref(eq-it-reverse-waterfilling)）精确给出了在给定总失真约束下，应丢弃哪些小方差主成分以及如何为其余主成分最优分配比特率的理论基准。
 :::
 
 ### 随机过程与时间序列信息论
@@ -967,7 +967,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-由链式法则与马尔可夫性 $H\left(X^n\right) = H\left(X_1\right) + \sum_{t=2}^n H\left(X_t \mid X_{t - 1}\right) = 1 + \left(n - 1\right) h_2\left(0.1\right)$，从而 $\frac{1}{n} H\left(X^n\right) = h_2\left(0.1\right) + \frac{1 - h_2\left(0.1\right)}{n} \approx 0.4690 + \frac{0.5310}{n}$。当 $n = 1, 2, 10, 100$ 时依次约为 $1.0000,\, 0.7345,\, 0.5221,\, 0.4743$ bit，以 $O\left(1/n\right)$ 速率趋近熵率 $0.4690$ bit。
+由链式法则与马尔可夫性 $\displaystyle H\left(X^n\right) = H\left(X_1\right) + \sum_{t=2}^n H\left(X_t \mid X_{t - 1}\right) = 1 + \left(n - 1\right) h_2\left(0.1\right)$，从而 $\frac{1}{n} H\left(X^n\right) = h_2\left(0.1\right) + \frac{1 - h_2\left(0.1\right)}{n} \approx 0.4690 + \frac{0.5310}{n}$。当 $n = 1, 2, 10, 100$ 时依次约为 $1.0000,\, 0.7345,\, 0.5221,\, 0.4743$ bit，以 $O\left(1/n\right)$ 速率趋近熵率 $0.4690$ bit。
 :::
 
 ::: exercise {#ex-it-75 title="传递熵的方向性验证"}
@@ -1018,7 +1018,7 @@ $$ {numbered=false}
 设 $X_1, Y_1, Y_2$ 为三个相互独立的公平二元比特，定义反馈输入 $X_2 = Y_1$。计算：
 
 1. 普通互信息 $I\left(X^2; Y^2\right)$；
-2. 定向信息 $I\left(X^2 \to Y^2\right) = \sum_{t=1}^2 I\left(X^t; Y_t \mid Y^{t - 1}\right)$；
+2. 定向信息 $\displaystyle I\left(X^2 \to Y^2\right) = \sum_{t=1}^2 I\left(X^t; Y_t \mid Y^{t - 1}\right)$；
 3. 解释定向信息相较普通互信息在区分前向传输与反馈依赖上的优势。
 :::
 
@@ -1031,7 +1031,7 @@ $$ {numbered=false}
 
 1. 推导 $H\left(X_1, \dots, X_n\right) = 1 + \left(n - 1\right) h_2\left(p\right)$；
 2. 求熵率 $\mathcal{H}$；
-3. 求超额熵 $E = \lim_{n \to \infty} \bigl(H\left(X_1, \dots, X_n\right) - n\mathcal{H}\bigr)$；
+3. 求超额熵 $\displaystyle E = \lim_{n \to \infty} \bigl(H\left(X_1, \dots, X_n\right) - n\mathcal{H}\bigr)$；
 4. 证明 $E = I\left(X_t; X_{t + 1}\right)$；
 5. 讨论 $p = 0,\, 0.5,\, 1$ 三种极端情形。
 :::
@@ -1046,13 +1046,13 @@ $H\left(X^n\right) = 1 + \left(n - 1\right) h_2\left(p\right)$；熵率 $\mathca
 设骰子取值于 $\left\{1, 2, 3, 4, 5, 6\right\}$，仅知均值约束 $\mathbb{E}\left[X\right] = 4$。
 
 1. 写出最大熵优化问题；
-2. 用拉格朗日乘数法推导 $p_i = \mathrm{e}^{\lambda i} / \sum_{j=1}^6 \mathrm{e}^{\lambda j}$；
+2. 用拉格朗日乘数法推导 $\displaystyle p_i = \mathrm{e}^{\lambda i} / \sum_{j=1}^6 \mathrm{e}^{\lambda j}$；
 3. 给出乘子 $\lambda$ 的数值解与对应最大熵（bit）；
 4. 与公平骰子的熵作比较。
 :::
 
 ::: solution {fold="closed"}
-在 $\sum_{i=1}^6 p_i = 1$ 与 $\sum_{i=1}^6 i p_i = 4$ 下最大化 $-\sum p_i\ln p_i$，拉格朗日驻点条件直接给出 $p_i = \mathrm{e}^{\lambda i} / \sum_{j=1}^6 \mathrm{e}^{\lambda j}$。数值求解 $\frac{\sum_{i=1}^6 i\mathrm{e}^{\lambda i}}{\sum_{i=1}^6 \mathrm{e}^{\lambda i}} = 4$ 得 $\lambda \approx 0.174629$，对应最大熵约为 $2.5226$ bit，低于无均值约束公平骰子的 $\log_2 6 \approx 2.5850$ bit。
+在 $\displaystyle \sum_{i=1}^6 p_i = 1$ 与 $\displaystyle \sum_{i=1}^6 i p_i = 4$ 下最大化 $\displaystyle -\sum p_i\ln p_i$，拉格朗日驻点条件直接给出 $\displaystyle p_i = \mathrm{e}^{\lambda i} / \sum_{j=1}^6 \mathrm{e}^{\lambda j}$。数值求解 $\displaystyle \frac{\sum_{i=1}^6 i\mathrm{e}^{\lambda i}}{\sum_{i=1}^6 \mathrm{e}^{\lambda i}} = 4$ 得 $\lambda \approx 0.174629$，对应最大熵约为 $2.5226$ bit，低于无均值约束公平骰子的 $\log_2 6 \approx 2.5850$ bit。
 :::
 
 ::: exercise {#ex-it-82 title="指数分布最大微分熵的两种证法"}
@@ -1060,7 +1060,7 @@ $H\left(X^n\right) = 1 + \left(n - 1\right) h_2\left(p\right)$；熵率 $\mathca
 :::
 
 ::: solution {fold="closed"}
-1. 变分法：构造泛函 $\int_0^{+\infty}\bigl(-p\ln p - \lambda_0 p - \lambda_1 x p\bigr)\dif x$，欧拉–拉格朗日方程 $-\ln p\left(x\right) - 1 - \lambda_0 - \lambda_1 x = 0$ 导出 $p\left(x\right) = c\,\mathrm{e}^{-\lambda_1 x}$，由归一化与均值 $\mu$ 确定 $c = \lambda_1 = 1/\mu$；
+1. 变分法：构造泛函 $\displaystyle \int_0^{+\infty}\bigl(-p\ln p - \lambda_0 p - \lambda_1 x p\bigr)\dif x$，欧拉–拉格朗日方程 $-\ln p\left(x\right) - 1 - \lambda_0 - \lambda_1 x = 0$ 导出 $p\left(x\right) = c\,\mathrm{e}^{-\lambda_1 x}$，由归一化与均值 $\mu$ 确定 $c = \lambda_1 = 1/\mu$；
 2. KL 法：取 $q\left(x\right) = \frac{1}{\mu}\mathrm{e}^{-x/\mu}$，计算得 $0 \leq D_{\mathrm{KL}}\left(p \,\|\, q\right) = -h\left(p\right) + \ln\mu + 1$，立得 $h\left(p\right) \leq 1 + \ln\mu$，等号当且仅当 $p = q$。
 :::
 
@@ -1098,11 +1098,11 @@ $H\left(X^n\right) = 1 + \left(n - 1\right) h_2\left(p\right)$；熵率 $\mathca
 :::
 
 ::: exercise {#ex-it-86 title="泊松分布的充分统计量与信息保持"}
-设 $X_1, \dots, X_n \iid \operatorname{Poisson}\left(\lambda\right)$。使用奈曼–费舍尔因子分解定理证明 $T = \sum_{i=1}^n X_i$ 是关于 $\lambda$ 的充分统计量；并进一步说明在赋予 $\lambda$ 先验分布的贝叶斯模型中为何恒有 $I\left(\lambda; T\right) = I\left(\lambda; X_1, \dots, X_n\right)$。
+设 $X_1, \dots, X_n \iid \operatorname{Poisson}\left(\lambda\right)$。使用奈曼–费舍尔因子分解定理证明 $\displaystyle T = \sum_{i=1}^n X_i$ 是关于 $\lambda$ 的充分统计量；并进一步说明在赋予 $\lambda$ 先验分布的贝叶斯模型中为何恒有 $I\left(\lambda; T\right) = I\left(\lambda; X_1, \dots, X_n\right)$。
 :::
 
 ::: solution {fold="closed"}
-联合概率质量函数分解为 $p\left(x^n \mid \lambda\right) = \bigl(\mathrm{e}^{-n\lambda}\lambda^{\sum_i x_i}\bigr)\cdot\bigl(\prod_i 1/x_i!\bigr)$，由奈曼–费舍尔因子分解定理 $T = \sum_{i=1}^n X_i$ 充分。在贝叶斯框架下，充分性意味着给定 $T$ 时 $\mathbf{X}$ 条件独立于 $\lambda$（即 $I\left(\lambda; \mathbf{X} \mid T\right) = 0$），结合互信息链式法则 $I\left(\lambda; \mathbf{X}, T\right) = I\left(\lambda; \mathbf{X}\right) = I\left(\lambda; T\right) + I\left(\lambda; \mathbf{X} \mid T\right)$ 立得 $I\left(\lambda; T\right) = I\left(\lambda; \mathbf{X}\right)$。
+联合概率质量函数分解为 $\displaystyle p\left(x^n \mid \lambda\right) = \bigl(\mathrm{e}^{-n\lambda}\lambda^{\sum_i x_i}\bigr)\cdot\bigl(\prod_i 1/x_i!\bigr)$，由奈曼–费舍尔因子分解定理 $\displaystyle T = \sum_{i=1}^n X_i$ 充分。在贝叶斯框架下，充分性意味着给定 $T$ 时 $\mathbf{X}$ 条件独立于 $\lambda$（即 $I\left(\lambda; \mathbf{X} \mid T\right) = 0$），结合互信息链式法则 $I\left(\lambda; \mathbf{X}, T\right) = I\left(\lambda; \mathbf{X}\right) = I\left(\lambda; T\right) + I\left(\lambda; \mathbf{X} \mid T\right)$ 立得 $I\left(\lambda; T\right) = I\left(\lambda; \mathbf{X}\right)$。
 :::
 
 ::: exercise {#ex-it-87 title="贝叶斯信息增益的解析计算"}
@@ -1115,7 +1115,7 @@ $H\left(X^n\right) = 1 + \left(n - 1\right) h_2\left(p\right)$；熵率 $\mathca
 :::
 
 ::: solution {fold="closed"}
-$\mathbb{P}\left(X = 1\right) = \int_0^1 \theta \dif \theta = 0.5$；后验分布依次为 $\theta \mid \left(X = 1\right) \sim \operatorname{Beta}\left(2, 1\right)$（密度 $2\theta$）与 $\theta \mid \left(X = 0\right) \sim \operatorname{Beta}\left(1, 2\right)$（密度 $2\left(1 - \theta\right)$）；观测到正面的信息增益 $IG\left(X = 1\right) = \int_0^1 2\theta\ln\left(2\theta\right) \dif \theta = \ln 2 - \frac{1}{2} \approx 0.193147$ nat；由对称性 $IG\left(X = 0\right)$ 相同，故期望信息增益 $I\left(\theta; X\right) = \ln 2 - \frac{1}{2} \approx 0.193147$ nat。
+$\displaystyle \mathbb{P}\left(X = 1\right) = \int_0^1 \theta \dif \theta = 0.5$；后验分布依次为 $\theta \mid \left(X = 1\right) \sim \operatorname{Beta}\left(2, 1\right)$（密度 $2\theta$）与 $\theta \mid \left(X = 0\right) \sim \operatorname{Beta}\left(1, 2\right)$（密度 $2\left(1 - \theta\right)$）；观测到正面的信息增益 $\displaystyle IG\left(X = 1\right) = \int_0^1 2\theta\ln\left(2\theta\right) \dif \theta = \ln 2 - \frac{1}{2} \approx 0.193147$ nat；由对称性 $IG\left(X = 0\right)$ 相同，故期望信息增益 $I\left(\theta; X\right) = \ln 2 - \frac{1}{2} \approx 0.193147$ nat。
 :::
 
 ::: exercise {#ex-it-88 title="简单假设检验、Chernoff–Stein 引理与切尔诺夫信息"}
@@ -1173,7 +1173,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\mathcal{I}_1\left(\lambda\right) = 1/\lambda^2$，$\hat{\lambda}_{\mathrm{MLE}} = n / \sum_{i=1}^n X_i$；因 $\sum X_i \sim \operatorname{Gamma}\left(n, \lambda\right)$，当 $n > 1$ 时 $\mathbb{E}\left[\hat{\lambda}_{\mathrm{MLE}}\right] = \frac{n}{n - 1}\lambda \neq \lambda$，故有偏。改以 $\mu = 1/\lambda$ 参数化得 $\mathcal{I}_1\left(\mu\right) = 1/\mu^2$，CRLB 为 $\mu^2 / n$，而样本均值 $\overline{X}$ 无偏且 $\operatorname{Var}\left(\overline{X}\right) = \mu^2 / n$，是关于 $\mu$ 的有效估计量。
+$\mathcal{I}_1\left(\lambda\right) = 1/\lambda^2$，$\displaystyle \hat{\lambda}_{\mathrm{MLE}} = n / \sum_{i=1}^n X_i$；因 $\displaystyle \sum X_i \sim \operatorname{Gamma}\left(n, \lambda\right)$，当 $n > 1$ 时 $\mathbb{E}\left[\hat{\lambda}_{\mathrm{MLE}}\right] = \frac{n}{n - 1}\lambda \neq \lambda$，故有偏。改以 $\mu = 1/\lambda$ 参数化得 $\mathcal{I}_1\left(\mu\right) = 1/\mu^2$，CRLB 为 $\mu^2 / n$，而样本均值 $\overline{X}$ 无偏且 $\operatorname{Var}\left(\overline{X}\right) = \mu^2 / n$，是关于 $\mu$ 的有效估计量。
 :::
 
 ::: exercise {#ex-it-92 title="伯努利流形上的自然梯度下降"}
@@ -1222,7 +1222,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-it-95 title="VAE 期望 KL 正则项的信息分解"}
-设编码器为 $q\left(z \mid x\right)$、数据分布为 $p_{\mathrm{data}}\left(x\right)$，定义聚合后验 $q\left(z\right) = \int p_{\mathrm{data}}\left(x\right) q\left(z \mid x\right) \dif x$。证明
+设编码器为 $q\left(z \mid x\right)$、数据分布为 $p_{\mathrm{data}}\left(x\right)$，定义聚合后验 $\displaystyle q\left(z\right) = \int p_{\mathrm{data}}\left(x\right) q\left(z \mid x\right) \dif x$。证明
 
 $$
 \EE_{p_{\mathrm{data}}\left(x\right)}\bigl[D_{\mathrm{KL}}\bigl(q\left(z \mid x\right) \,\|\, p\left(z\right)\bigr)\bigr] = I_q\left(X; Z\right) + D_{\mathrm{KL}}\bigl(q\left(z\right) \,\|\, p\left(z\right)\bigr),
@@ -1295,7 +1295,7 @@ $\mathbf{p} \approx \left(0.66524, 0.24473, 0.09003\right)^{\mathsf{T}}$；$L = 
 :::
 
 ::: exercise {#ex-it-100 title="mRMR 贪心特征选择"}
-已知三个特征与目标的互信息 $I\left(X_1; Y\right) = 0.4$、$I\left(X_2; Y\right) = 0.35$、$I\left(X_3; Y\right) = 0.3$，以及特征间互信息 $I\left(X_1; X_2\right) = 0.3$、$I\left(X_1; X_3\right) = 0.05$、$I\left(X_2; X_3\right) = 0.1$。按逐步贪心 mRMR 评分 $J\left(X_j\right) = I\left(X_j; Y\right) - \frac{1}{\left\lvert S \right\rvert}\sum_{X_i \in S} I\left(X_j; X_i\right)$ 给出特征入选顺序，并与仅按目标互信息排序的结果比较。
+已知三个特征与目标的互信息 $I\left(X_1; Y\right) = 0.4$、$I\left(X_2; Y\right) = 0.35$、$I\left(X_3; Y\right) = 0.3$，以及特征间互信息 $I\left(X_1; X_2\right) = 0.3$、$I\left(X_1; X_3\right) = 0.05$、$I\left(X_2; X_3\right) = 0.1$。按逐步贪心 mRMR 评分 $\displaystyle J\left(X_j\right) = I\left(X_j; Y\right) - \frac{1}{\left\lvert S \right\rvert}\sum_{X_i \in S} I\left(X_j; X_i\right)$ 给出特征入选顺序，并与仅按目标互信息排序的结果比较。
 :::
 
 ::: solution {fold="closed"}
@@ -1328,7 +1328,7 @@ $\mathcal{L}_{\mathrm{InfoNCE}} = -\ln\frac{\mathrm{e}^2}{\mathrm{e}^2 + \mathrm
 :::
 
 ::: exercise {#ex-it-103 title="最大熵强化学习与 Softmax 策略"}
-某状态有三个动作，价值向量 $\mathbf{Q} = \left(2, 1, 0\right)^{\mathsf{T}}$，考察熵正则化目标 $\max_\pi \bigl(\sum_a \pi\left(a\right) Q\left(a\right) + \alpha H_{\mathrm{nat}}\left(\pi\right)\bigr)$（$\alpha > 0$）。
+某状态有三个动作，价值向量 $\mathbf{Q} = \left(2, 1, 0\right)^{\mathsf{T}}$，考察熵正则化目标 $\displaystyle \max_\pi \bigl(\sum_a \pi\left(a\right) Q\left(a\right) + \alpha H_{\mathrm{nat}}\left(\pi\right)\bigr)$（$\alpha > 0$）。
 
 1. 用拉格朗日乘数推导最优策略 $\pi^*\left(a\right) \propto \mathrm{e}^{Q\left(a\right)/\alpha}$；
 2. 求目标最优值的闭式表达式（并给出 $\alpha = 0.5, 1, 2$ 时的策略特征）；
@@ -1336,7 +1336,7 @@ $\mathcal{L}_{\mathrm{InfoNCE}} = -\ln\frac{\mathrm{e}^2}{\mathrm{e}^2 + \mathrm
 :::
 
 ::: solution {fold="closed"}
-拉格朗日函数 $\sum_a \pi\left(a\right) Q\left(a\right) - \alpha\sum_a \pi\left(a\right)\ln\pi\left(a\right) - \lambda\left(\sum_a \pi\left(a\right) - 1\right)$，求导令零即得 $\pi^*\left(a\right) = \frac{\mathrm{e}^{Q\left(a\right)/\alpha}}{\sum_b \mathrm{e}^{Q\left(b\right)/\alpha}}$，最优目标值为 $\alpha\ln\sum_a \mathrm{e}^{Q\left(a\right)/\alpha}$。$\alpha = 0.5, 1, 2$ 时策略分布分别约为 $\left(0.8668, 0.1173, 0.0159\right)$、$\left(0.6652, 0.2447, 0.0900\right)$ 与 $\left(0.5065, 0.3072, 0.1863\right)$。$\alpha \to 0^+$ 时退化为确定性贪心利用最优动作；$\alpha \to +\infty$ 时趋于均匀随机探索。
+拉格朗日函数 $\displaystyle \sum_a \pi\left(a\right) Q\left(a\right) - \alpha\sum_a \pi\left(a\right)\ln\pi\left(a\right) - \lambda\left(\sum_a \pi\left(a\right) - 1\right)$，求导令零即得 $\displaystyle \pi^*\left(a\right) = \frac{\mathrm{e}^{Q\left(a\right)/\alpha}}{\sum_b \mathrm{e}^{Q\left(b\right)/\alpha}}$，最优目标值为 $\displaystyle \alpha\ln\sum_a \mathrm{e}^{Q\left(a\right)/\alpha}$。$\alpha = 0.5, 1, 2$ 时策略分布分别约为 $\left(0.8668, 0.1173, 0.0159\right)$、$\left(0.6652, 0.2447, 0.0900\right)$ 与 $\left(0.5065, 0.3072, 0.1863\right)$。$\alpha \to 0^+$ 时退化为确定性贪心利用最优动作；$\alpha \to +\infty$ 时趋于均匀随机探索。
 :::
 
 ::: exercise {#ex-it-104 title="标准化流（Normalizing Flow）的对数似然与微分熵"}
@@ -1348,7 +1348,7 @@ $\mathcal{L}_{\mathrm{InfoNCE}} = -\ln\frac{\mathrm{e}^2}{\mathrm{e}^2 + \mathrm
 :::
 
 ::: solution {fold="closed"}
-$p_X\left(x\right) = \frac{1}{a\sqrt{2\pi}}\exp\bigl(-\frac{\left(x - b\right)^2}{2 a^2}\bigr)$，$\ln p_X\left(x\right) = -\frac{1}{2}\ln\left(2\pi\right) - \ln a - \frac{\left(x - b\right)^2}{2 a^2}$；$h\left(X\right) = \frac{1}{2}\log_2\left(2\pi\mathrm{e}\right) + \log_2 a$。对 $K$ 层复合流 $\mathbf{z}_k = f_k\left(\mathbf{z}_{k - 1}\right)$，对数密度为 $\ln p_{\mathbf{X}}\left(\mathbf{x}\right) = \ln p_{\mathbf{Z}}\left(\mathbf{z}_0\right) - \sum_{k=1}^K \ln\left\lvert \det\mathbf{J}_{f_k}\left(\mathbf{z}_{k - 1}\right) \right\rvert$；一般 $d \times d$ 行列式需 $O\left(d^3\right)$ 代价，因此流模型通常精心设计三角雅可比结构将计算降至 $O\left(d\right)$。
+$p_X\left(x\right) = \frac{1}{a\sqrt{2\pi}}\exp\bigl(-\frac{\left(x - b\right)^2}{2 a^2}\bigr)$，$\ln p_X\left(x\right) = -\frac{1}{2}\ln\left(2\pi\right) - \ln a - \frac{\left(x - b\right)^2}{2 a^2}$；$h\left(X\right) = \frac{1}{2}\log_2\left(2\pi\mathrm{e}\right) + \log_2 a$。对 $K$ 层复合流 $\mathbf{z}_k = f_k\left(\mathbf{z}_{k - 1}\right)$，对数密度为 $\displaystyle \ln p_{\mathbf{X}}\left(\mathbf{x}\right) = \ln p_{\mathbf{Z}}\left(\mathbf{z}_0\right) - \sum_{k=1}^K \ln\left\lvert \det\mathbf{J}_{f_k}\left(\mathbf{z}_{k - 1}\right) \right\rvert$；一般 $d \times d$ 行列式需 $O\left(d^3\right)$ 代价，因此流模型通常精心设计三角雅可比结构将计算降至 $O\left(d\right)$。
 :::
 
 ### 信息论数值计算与算法设计
@@ -1387,7 +1387,7 @@ $p_X\left(x\right) = \frac{1}{a\sqrt{2\pi}}\exp\bigl(-\frac{\left(x - b\right)^2
 :::
 
 ::: solution {fold="closed"}
-真实熵 $H = \log_2 10 \approx 3.32193$ bit；在支持集固定的大样本条件下 Plug-in 估计量领先向下偏差约为 $-\frac{K - 1}{2 N \ln 2} = -\frac{9}{2 N \ln 2}$；Miller–Madow 修正为 $\hat{H}_{\mathrm{MM}} = \hat{H}_{\mathrm{MLE}} + \frac{\hat{K} - 1}{2 N \ln 2}$。蒙特卡洛评估指标为 $\operatorname{Bias} = \frac{1}{B}\sum_b \hat{H}_b - H$ 与 $\operatorname{MSE} = \frac{1}{B}\sum_b \left(\hat{H}_b - H\right)^2$；极小样本量时高阶余项与方差增大可能使去偏估计量的 MSE 反高于原估计量。
+真实熵 $H = \log_2 10 \approx 3.32193$ bit；在支持集固定的大样本条件下 Plug-in 估计量领先向下偏差约为 $-\frac{K - 1}{2 N \ln 2} = -\frac{9}{2 N \ln 2}$；Miller–Madow 修正为 $\hat{H}_{\mathrm{MM}} = \hat{H}_{\mathrm{MLE}} + \frac{\hat{K} - 1}{2 N \ln 2}$。蒙特卡洛评估指标为 $\displaystyle \operatorname{Bias} = \frac{1}{B}\sum_b \hat{H}_b - H$ 与 $\displaystyle \operatorname{MSE} = \frac{1}{B}\sum_b \left(\hat{H}_b - H\right)^2$；极小样本量时高阶余项与方差增大可能使去偏估计量的 MSE 反高于原估计量。
 :::
 
 ::: exercise {#ex-it-108 title="线性与非线性依赖的互信息辨识"}
@@ -1399,11 +1399,11 @@ $p_X\left(x\right) = \frac{1}{a\sqrt{2\pi}}\exp\bigl(-\frac{\left(x - b\right)^2
 :::
 
 ::: exercise {#ex-it-109 title="基于互信息的非参数置换检验"}
-设计基于连续互信息估计量的独立性置换检验流程：写出原始统计量计算、置换零分布构造及蒙特卡洛 $p$ 值公式 $p_{\mathrm{value}} = \bigl(1 + \sum_{b=1}^B \mathbf{1}_{\{\hat{I}_b \geq \hat{I}_{\mathrm{obs}}\}}\bigr)/\left(B + 1\right)$，并说明第一类错误率校准、检验功效评估以及在时间序列中直接随机打乱失效的原因。
+设计基于连续互信息估计量的独立性置换检验流程：写出原始统计量计算、置换零分布构造及蒙特卡洛 $p$ 值公式 $\displaystyle p_{\mathrm{value}} = \bigl(1 + \sum_{b=1}^B \mathbf{1}_{\{\hat{I}_b \geq \hat{I}_{\mathrm{obs}}\}}\bigr)/\left(B + 1\right)$，并说明第一类错误率校准、检验功效评估以及在时间序列中直接随机打乱失效的原因。
 :::
 
 ::: solution {fold="closed"}
-检验步骤：先由原始配对数据 $\left(x_i, y_i\right)$ 计算观测互信息 $\hat{I}_{\mathrm{obs}}$；再保持 $x$ 不动、随机置换 $y$ 序列 $B$ 次（如 $B = 999$）并分别重算 $\hat{I}_b$ 构成零分布；计算蒙特卡洛 $p$ 值 $\bigl(1 + \sum_{b=1}^B \mathbf{1}_{\{\hat{I}_b \geq \hat{I}_{\mathrm{obs}}\}}\bigr)/\left(B + 1\right)$。对独立数据在显著性水平 $\alpha$ 下拒绝率应贴近 $\alpha$（第一类错误校准）。对时间序列直接打乱会破坏自相关导致虚警率严重膨胀，应改用块置换或循环移位。
+检验步骤：先由原始配对数据 $\left(x_i, y_i\right)$ 计算观测互信息 $\hat{I}_{\mathrm{obs}}$；再保持 $x$ 不动、随机置换 $y$ 序列 $B$ 次（如 $B = 999$）并分别重算 $\hat{I}_b$ 构成零分布；计算蒙特卡洛 $p$ 值 $\displaystyle \bigl(1 + \sum_{b=1}^B \mathbf{1}_{\{\hat{I}_b \geq \hat{I}_{\mathrm{obs}}\}}\bigr)/\left(B + 1\right)$。对独立数据在显著性水平 $\alpha$ 下拒绝率应贴近 $\alpha$（第一类错误校准）。对时间序列直接打乱会破坏自相关导致虚警率严重膨胀，应改用块置换或循环移位。
 :::
 
 ::: exercise {#ex-it-110 title="多元高斯 KL 散度的 Cholesky 稳定算法"}
@@ -1411,7 +1411,7 @@ $p_X\left(x\right) = \frac{1}{a\sqrt{2\pi}}\exp\bigl(-\frac{\left(x - b\right)^2
 :::
 
 ::: solution {fold="closed"}
-作 Cholesky 分解 $\boldsymbol{\Sigma}_P = \mathbf{L}_P \mathbf{L}_P^{\mathsf{T}}$、$\boldsymbol{\Sigma}_Q = \mathbf{L}_Q \mathbf{L}_Q^{\mathsf{T}}$，得 $\ln\det\boldsymbol{\Sigma}_Q - \ln\det\boldsymbol{\Sigma}_P = 2\sum_i \bigl(\ln\left(\mathbf{L}_Q\right)_{ii} - \ln\left(\mathbf{L}_P\right)_{ii}\bigr)$；解下三角方程组 $\mathbf{L}_Q \mathbf{A} = \mathbf{L}_P$ 得迹项 $\tr\left(\boldsymbol{\Sigma}_Q^{-1}\boldsymbol{\Sigma}_P\right) = \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2$；解 $\mathbf{L}_Q \mathbf{b} = \boldsymbol{\mu}_Q - \boldsymbol{\mu}_P$ 得二次型项 $\left\lVert \mathbf{b} \right\rVert_2^2$；汇总代入@ref(eq-it-mv-gauss-kl)。该方法避开显式求逆与行列式溢出，但若 $\boldsymbol{\Sigma}_Q$ 接近奇异（条件数极大），三角回代仍会放大舍入误差，必要时需加微小岭正则化。
+作 Cholesky 分解 $\boldsymbol{\Sigma}_P = \mathbf{L}_P \mathbf{L}_P^{\mathsf{T}}$、$\boldsymbol{\Sigma}_Q = \mathbf{L}_Q \mathbf{L}_Q^{\mathsf{T}}$，得 $\displaystyle \ln\det\boldsymbol{\Sigma}_Q - \ln\det\boldsymbol{\Sigma}_P = 2\sum_i \bigl(\ln\left(\mathbf{L}_Q\right)_{ii} - \ln\left(\mathbf{L}_P\right)_{ii}\bigr)$；解下三角方程组 $\mathbf{L}_Q \mathbf{A} = \mathbf{L}_P$ 得迹项 $\tr\left(\boldsymbol{\Sigma}_Q^{-1}\boldsymbol{\Sigma}_P\right) = \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2$；解 $\mathbf{L}_Q \mathbf{b} = \boldsymbol{\mu}_Q - \boldsymbol{\mu}_P$ 得二次型项 $\left\lVert \mathbf{b} \right\rVert_2^2$；汇总代入@ref(eq-it-mv-gauss-kl)。该方法避开显式求逆与行列式溢出，但若 $\boldsymbol{\Sigma}_Q$ 接近奇异（条件数极大），三角回代仍会放大舍入误差，必要时需加微小岭正则化。
 :::
 
 ::: exercise {#ex-it-111 title="分段平稳时间序列的分布漂移理论基准"}
@@ -1479,7 +1479,7 @@ $D_{\mathrm{KL}}\left(Q \,\|\, P\right) = \ln\frac{0.01}{0.02} + \frac{0.02^2 + 
 1. 自然对数权重熵；
 2. 归一化权重熵；
 3. 香农有效资产数 $N_{\mathrm{eff}} = \mathrm{e}^{H\left(\mathbf{w}\right)}$；
-4. HHI 有效数量 $N_{\mathrm{eff}, 2} = 1/\sum_i w_i^2$；
+4. HHI 有效数量 $\displaystyle N_{\mathrm{eff}, 2} = 1/\sum_i w_i^2$；
 5. 若组合 A 的四项资产完全正相关而组合 B 的资产相互独立，权重熵能否独立反映实际风险分散度？
 :::
 
@@ -1536,13 +1536,13 @@ $I\left(Y; S\right) = 1 - h_2\left(0.3\right) \approx 0.11871$ bit，化为自�
 1. 配分函数 $Z$；
 2. 各能级玻尔兹曼概率；
 3. 平均能量 $U$；
-4. 吉布斯熵 $S = -k_{\mathrm{B}}\sum_i p_i\ln p_i$；
+4. 吉布斯熵 $\displaystyle S = -k_{\mathrm{B}}\sum_i p_i\ln p_i$；
 5. 亥姆霍兹自由能 $F$ 并验证 $F = U - T S = -k_{\mathrm{B}} T\ln Z$；
 6. 证明任意分布 $p$ 满足 $F\left[p\right] - F\left[p_\beta\right] = k_{\mathrm{B}} T\,D_{\mathrm{KL}}\left(p \,\|\, p_\beta\right)$。
 :::
 
 ::: solution {fold="closed"}
-因 $\mathrm{e}^{-\beta\varepsilon} = 1/2$，配分函数 $Z = 1 + 1/2 + 1/4 = 7/4$；玻尔兹曼概率 $\mathbf{p} = \left(4/7, 2/7, 1/7\right)$；平均能量 $U = \frac{2}{7}\varepsilon + \frac{1}{7}\left(2\varepsilon\right) = \frac{4}{7}\varepsilon$；吉布斯熵 $S / k_{\mathrm{B}} = \ln\frac{7}{4} + \frac{4}{7}\ln 2 \approx 0.95570$；亥姆霍兹自由能 $F = U - T S = -k_{\mathrm{B}} T\ln\frac{7}{4} = -k_{\mathrm{B}} T\ln Z$。对任意分布 $p$，展开 $k_{\mathrm{B}} T\,D_{\mathrm{KL}}\left(p \,\|\, p_\beta\right) = k_{\mathrm{B}} T\sum_i p_i\ln p_i + \sum_i p_i E_i + k_{\mathrm{B}} T\ln Z = F\left[p\right] - F\left[p_\beta\right]$，证毕。
+因 $\mathrm{e}^{-\beta\varepsilon} = 1/2$，配分函数 $Z = 1 + 1/2 + 1/4 = 7/4$；玻尔兹曼概率 $\mathbf{p} = \left(4/7, 2/7, 1/7\right)$；平均能量 $U = \frac{2}{7}\varepsilon + \frac{1}{7}\left(2\varepsilon\right) = \frac{4}{7}\varepsilon$；吉布斯熵 $S / k_{\mathrm{B}} = \ln\frac{7}{4} + \frac{4}{7}\ln 2 \approx 0.95570$；亥姆霍兹自由能 $F = U - T S = -k_{\mathrm{B}} T\ln\frac{7}{4} = -k_{\mathrm{B}} T\ln Z$。对任意分布 $p$，展开 $\displaystyle k_{\mathrm{B}} T\,D_{\mathrm{KL}}\left(p \,\|\, p_\beta\right) = k_{\mathrm{B}} T\sum_i p_i\ln p_i + \sum_i p_i E_i + k_{\mathrm{B}} T\ln Z = F\left[p\right] - F\left[p_\beta\right]$，证毕。
 :::
 
 ::: exercise {#ex-it-122 title="兰道尔原理的热耗散下界计算"}
@@ -1636,7 +1636,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-it-128 title="大偏差指数近似与 BSC 有限码长正态近似"}
-设 $X_1, \dots, X_n \iid \operatorname{Bernoulli}\left(0.5\right)$，经验均值 $\hat{p}_n = \frac{1}{n}\sum_{i=1}^n X_i$。
+设 $X_1, \dots, X_n \iid \operatorname{Bernoulli}\left(0.5\right)$，经验均值 $\displaystyle \hat{p}_n = \frac{1}{n}\sum_{i=1}^n X_i$。
 
 1. 写出 $\mathbb{P}\left(\hat{p}_n \geq 0.8\right)$ 的精确二项和式；
 2. 计算自然对数 KL 散度 $D = D_{\mathrm{KL}}\bigl(\operatorname{Bernoulli}\left(0.8\right) \,\|\, \operatorname{Bernoulli}\left(0.5\right)\bigr)$，并用大偏差理论解释 $\mathbb{P}\left(\hat{p}_n \geq 0.8\right) \asymp \mathrm{e}^{-n D}$，比较 $n = 20, 50, 100, 500$ 时的精确概率与切尔诺夫指数上界；
@@ -1644,7 +1644,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-1. 精确概率 $\mathbb{P}\left(\hat{p}_n \geq 0.8\right) = \sum_{k = \lceil 0.8 n \rceil}^n \binom{n}{k} 2^{-n}$；
+1. 精确概率 $\displaystyle \mathbb{P}\left(\hat{p}_n \geq 0.8\right) = \sum_{k = \lceil 0.8 n \rceil}^n \binom{n}{k} 2^{-n}$；
 2. $D = 0.8\ln 1.6 + 0.2\ln 0.4 \approx 0.192745$ nat；$n = 20, 50, 100, 500$ 时精确概率与切尔诺夫指数上界 $\mathrm{e}^{-n D}$ 依次为：$\left(5.909 \times 10^{-3},\, 2.118 \times 10^{-2}\right)$、$\left(1.193 \times 10^{-5},\, 6.525 \times 10^{-5}\right)$、$\left(5.580 \times 10^{-10},\, 4.258 \times 10^{-9}\right)$ 与 $\left(8.298 \times 10^{-44},\, 1.400 \times 10^{-42}\right)$，两者共享相同衰减指数但相差多项式前因子；
 3. $p = 0.1$ 的 BSC 容量 $C \approx 0.531004$ bit，色散 $V \approx 0.904358$，$Q^{-1}\left(0.01\right) \approx 2.32635$，代入正态近似得 $n = 100, 1000, 10000$ 时的可达速率分别约为 $0.3098,\, 0.4610,\, 0.5089$ bit/次信道使用，可见有限码长下需承受 $O\bigl(n^{-1/2}\bigr)$ 的速率惩罚。
 :::

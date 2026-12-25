@@ -31,19 +31,19 @@ title: "一阶与高阶常微分方程解析求解"
 为对微分方程进行精确分类并匹配解析或数值算法，引入以下基本结构概念。
 
 ::: definition {#def-de-classification title="微分方程的阶数、次数、线性与齐次性"}
-**(1)** 阶数（Order）：方程中出现的未知函数最高阶导数的阶数称为微分方程的阶。例如 $y''' + y'' + y' = x$ 为三阶常微分方程；热方程 $u_t = \alpha u_{xx}$ 关于时间虽是一阶，但最高空间导数为二阶，故整体为二阶偏微分方程。
+1. 阶数（Order）：方程中出现的未知函数最高阶导数的阶数称为微分方程的阶。例如 $y''' + y'' + y' = x$ 为三阶常微分方程；热方程 $u_t = \alpha u_{xx}$ 关于时间虽是一阶，但最高空间导数为二阶，故整体为二阶偏微分方程。
 
-**(2)** 次数（Degree）：当微分方程可表示为关于未知函数各阶导数的多项式时，最高阶导数的最高幂次称为该方程的次数。例如 $\left(y''\right)^3 + y' + y = 0$ 为二阶三次方程；而 $\sin\left(y''\right) + y = 0$ 非导数多项式，通常不定义次数。
+2. 次数（Degree）：当微分方程可表示为关于未知函数各阶导数的多项式时，最高阶导数的最高幂次称为该方程的次数。例如 $\left(y''\right)^3 + y' + y = 0$ 为二阶三次方程；而 $\sin\left(y''\right) + y = 0$ 非导数多项式，通常不定义次数。
 
-**(3)** 线性与非线性（Linear vs. Nonlinear）：若 $n$ 阶常微分方程可写为
+3. 线性与非线性（Linear vs. Nonlinear）：若 $n$ 阶常微分方程可写为
 
 $$
 a_n\left(x\right) y^{\left(n\right)} + a_{n-1}\left(x\right) y^{\left(n-1\right)} + \cdots + a_1\left(x\right) y' + a_0\left(x\right) y = f\left(x\right),
 $$ {#eq-de-linear-ode-general}
 
-    即未知函数及其各阶导数仅以一次线性形式出现、彼此间无乘积，且系数 $a_k\left(x\right)$ 仅依赖自变量而不依赖未知函数，则称为线性微分方程；否则称为非线性微分方程。线性偏微分方程的定义与之完全平行，如 $u_t - \alpha u_{xx} = f\left(x, t\right)$ 是线性的，而 Burgers 方程 $u_t + u u_x = \nu u_{xx}$ 因含乘积项 $u u_x$ 而为非线性方程。
+即未知函数及其各阶导数仅以一次线性形式出现、彼此间无乘积，且系数 $a_k\left(x\right)$ 仅依赖自变量而不依赖未知函数，则称为线性微分方程；否则称为非线性微分方程。线性偏微分方程的定义与之完全平行，如 $u_t - \alpha u_{xx} = f\left(x, t\right)$ 是线性的，而 Burgers 方程 $u_t + u u_x = \nu u_{xx}$ 因含乘积项 $u u_x$ 而为非线性方程。
 
-**(4)** 齐次与非齐次（Homogeneous vs. Nonhomogeneous）：记@ref(eq-de-linear-ode-general)左端的线性微分算子为 $L$。当自由项 $f\left(x\right) \equiv 0$ 时，$L\left[y\right] = 0$ 称为齐次线性微分方程；当 $f\left(x\right)$ 不恒为零时，$L\left[y\right] = f\left(x\right)$ 称为非齐次线性微分方程。
+4. 齐次与非齐次（Homogeneous vs. Nonhomogeneous）：记@ref(eq-de-linear-ode-general)左端的线性微分算子为 $L$。当自由项 $f\left(x\right) \equiv 0$ 时，$L\left[y\right] = 0$ 称为齐次线性微分方程；当 $f\left(x\right)$ 不恒为零时，$L\left[y\right] = f\left(x\right)$ 称为非齐次线性微分方程。
 :::
 
 需特别警惕两类常见概念混淆：其一，系数是否为常数并不决定方程的线性性，例如 $y'' + x^2 y' + \sin\left(x\right) y = \mathrm{e}^x$ 虽含有关于 $x$ 的非线性系数，但关于未知函数 $y, y', y''$ 严格线性，故仍属线性方程；其二，一阶常微分方程中形如 $y' = F\left(y / x\right)$ 的所谓“齐次型方程”源于右端关于 $\left(x, y\right)$ 的零次齐次函数性质，与线性算子意义下的齐次性概念不同，不可混为一谈。
@@ -104,7 +104,7 @@ $$ {#eq-de-integrating-factor-sol}
 求解 $y' + 2y = 6$。此处 $P\left(x\right) = 2$，取积分因子 $\mu\left(x\right) = \mathrm{e}^{2x}$，方程化为 $\left(\mathrm{e}^{2x} y\right)' = 6\mathrm{e}^{2x}$。积分得 $\mathrm{e}^{2x} y = 3\mathrm{e}^{2x} + C$，故通解为 $y\left(x\right) = 3 + C\mathrm{e}^{-2x}$。无论初值如何，当 $x \to +\infty$ 时指数暂态项 $C\mathrm{e}^{-2x}$ 衰减至零，解趋于稳态平衡值 $y = 3$。
 :::
 
-对于齐次型一阶微分方程 $y' = F\left(y / x\right)$，引入比值代换 $v = y / x$（即 $y = x v$），由乘积求导得 $y' = v + x v'$，代入原方程即转化为可分离变量方程 $x v' = F\left(v\right) - v$。在 $F\left(v\right) \neq v$ 时积分 $\int \frac{\mathrm{d}v}{F\left(v\right) - v} = \int \frac{\mathrm{d}x}{x} + C$ 即可求得隐式解，同时需补充检验满足 $F\left(v_0\right) = v_0$ 的射线解 $y = v_0 x$。
+对于齐次型一阶微分方程 $y' = F\left(y / x\right)$，引入比值代换 $v = y / x$（即 $y = x v$），由乘积求导得 $y' = v + x v'$，代入原方程即转化为可分离变量方程 $x v' = F\left(v\right) - v$。在 $F\left(v\right) \neq v$ 时积分 $\displaystyle \int \frac{\mathrm{d}v}{F\left(v\right) - v} = \int \frac{\mathrm{d}x}{x} + C$ 即可求得隐式解，同时需补充检验满足 $F\left(v_0\right) = v_0$ 的射线解 $y = v_0 x$。
 
 ### 恰当微分方程与非线性代换类型
 
@@ -114,7 +114,7 @@ $$
 \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}.
 $$ {#eq-de-exact-cond}
 
-满足@ref(eq-de-exact-cond)的方程称为恰当微分方程（Exact Differential Equation），其通解直接由等势线族 $F\left(x, y\right) = C$ 给出。具体求势函数时，可先对 $M$ 关于 $x$ 积分得 $F\left(x, y\right) = \int M\left(x, y\right)\dif x + g\left(y\right)$，再由 $F_y = N$ 确定未知函数 $g\left(y\right)$。例如方程 $\left(2x y + 1\right)\dif x + x^2\dif y = 0$ 满足 $M_y = 2x = N_x$，由 $F_x = 2x y + 1$ 积分得 $F\left(x, y\right) = x^2 y + x + g\left(y\right)$，结合 $F_y = x^2 + g'\left(y\right) = x^2$ 知 $g'\left(y\right) = 0$，通解为 $x^2 y + x = C$。若原方程非恰当，有时可寻找非零积分因子 $\mu\left(x, y\right)$ 使 $\mu M\dif x + \mu N\dif y = 0$ 恰当：特别地，当 $\frac{M_y - N_x}{N} = \varphi\left(x\right)$ 仅依赖 $x$ 时，存在单变量积分因子 $\mu\left(x\right) = \exp\!\left(\int \varphi\left(x\right)\dif x\right)$；当 $\frac{N_x - M_y}{M} = \psi\left(y\right)$ 仅依赖 $y$ 时，则有 $\mu\left(y\right) = \exp\!\left(\int \psi\left(y\right)\dif y\right)$。
+满足@ref(eq-de-exact-cond)的方程称为恰当微分方程（Exact Differential Equation），其通解直接由等势线族 $F\left(x, y\right) = C$ 给出。具体求势函数时，可先对 $M$ 关于 $x$ 积分得 $\displaystyle F\left(x, y\right) = \int M\left(x, y\right)\dif x + g\left(y\right)$，再由 $F_y = N$ 确定未知函数 $g\left(y\right)$。例如方程 $\left(2x y + 1\right)\dif x + x^2\dif y = 0$ 满足 $M_y = 2x = N_x$，由 $F_x = 2x y + 1$ 积分得 $F\left(x, y\right) = x^2 y + x + g\left(y\right)$，结合 $F_y = x^2 + g'\left(y\right) = x^2$ 知 $g'\left(y\right) = 0$，通解为 $x^2 y + x = C$。若原方程非恰当，有时可寻找非零积分因子 $\mu\left(x, y\right)$ 使 $\mu M\dif x + \mu N\dif y = 0$ 恰当：特别地，当 $\frac{M_y - N_x}{N} = \varphi\left(x\right)$ 仅依赖 $x$ 时，存在单变量积分因子 $\displaystyle \mu\left(x\right) = \exp\!\left(\int \varphi\left(x\right)\dif x\right)$；当 $\frac{N_x - M_y}{M} = \psi\left(y\right)$ 仅依赖 $y$ 时，则有 $\displaystyle \mu\left(y\right) = \exp\!\left(\int \psi\left(y\right)\dif y\right)$。
 
 某些重要非线性一阶方程可通过代数代换化归为线性方程。伯努利方程（Bernoulli Equation）形如
 
@@ -209,7 +209,7 @@ $$ {#eq-de-abel}
 :::
 
 ::: proof
-按行列式逐行求导法则，$\frac{\mathrm{d} W}{\mathrm{d} x}$ 等于将 $W$ 的第 $k$ 行求导所得 $n$ 个行列式之和（$k = 1, \dots, n$）。对 $k = 1, \dots, n - 1$，第 $k$ 行求导后与原第 $k + 1$ 行完全相同，故对应行列式均为零；仅剩第 $n$ 行求导项，其第 $n$ 行为 $\bigl(y_1^{\left(n\right)}, \dots, y_n^{\left(n\right)}\bigr)$。将微分方程 $y_j^{\left(n\right)} = -\sum_{m=0}^{n-1} a_m y_j^{\left(m\right)}$ 代入第 $n$ 行，利用行列式的多重线性性及两行成比例行列式为零的性质，前 $n - 1$ 项均消去，仅余 $-a_{n-1}\left(x\right) W\left(x\right)$。解此一阶线性方程即得@ref(eq-de-abel)。因指数因子恒正，$W\left(x\right)$ 在一点非零当且仅当处处非零；而 $W\left(x_0\right) \neq 0$ 等价于解组在 $x_0$ 处的初值向量组线性无关，再由初值唯一性等价于函数组在 $I$ 上线性无关。
+按行列式逐行求导法则，$\frac{\mathrm{d} W}{\mathrm{d} x}$ 等于将 $W$ 的第 $k$ 行求导所得 $n$ 个行列式之和（$k = 1, \dots, n$）。对 $k = 1, \dots, n - 1$，第 $k$ 行求导后与原第 $k + 1$ 行完全相同，故对应行列式均为零；仅剩第 $n$ 行求导项，其第 $n$ 行为 $\bigl(y_1^{\left(n\right)}, \dots, y_n^{\left(n\right)}\bigr)$。将微分方程 $\displaystyle y_j^{\left(n\right)} = -\sum_{m=0}^{n-1} a_m y_j^{\left(m\right)}$ 代入第 $n$ 行，利用行列式的多重线性性及两行成比例行列式为零的性质，前 $n - 1$ 项均消去，仅余 $-a_{n-1}\left(x\right) W\left(x\right)$。解此一阶线性方程即得@ref(eq-de-abel)。因指数因子恒正，$W\left(x\right)$ 在一点非零当且仅当处处非零；而 $W\left(x_0\right) \neq 0$ 等价于解组在 $x_0$ 处的初值向量组线性无关，再由初值唯一性等价于函数组在 $I$ 上线性无关。
 :::
 
 ::: remark

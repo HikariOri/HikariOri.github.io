@@ -32,18 +32,18 @@ $$ {#eq-na-fixed-point}
 例如 $x = \cos x$ 直接给出 $x_{k+1} = \cos x_k$。然而同一个方程往往存在多种等价改写方式，它们的收敛性可能截然相反。其收敛理论由泛函分析中的 Banach 压缩映射定理刻画。
 
 ::: theorem {#thm-na-fixed-point title="不动点迭代的全局与局部收敛定理"}
-**(1)** （全局压缩条件）设 $g \in C\left[a, b\right]$ 将闭区间 $\left[a, b\right]$ 映入自身（即对一切 $x \in \left[a, b\right]$ 有 $g\left(x\right) \in \left[a, b\right]$），且存在常数 $q \in \left(0, 1\right)$ 使得对一切 $x, y \in \left[a, b\right]$ 满足 $\left\lvert g\left(x\right) - g\left(y\right) \right\rvert \leq q \left\lvert x - y \right\rvert$（特别地，当 $g$ 可微且 $\left\lvert g'\left(x\right) \right\rvert \leq q < 1$ 时成立）。则 $g$ 在 $\left[a, b\right]$ 内存在唯一不动点 $x^*$，对任意初值 $x_0 \in \left[a, b\right]$ 迭代 @ref(eq-na-fixed-point)均收敛于 $x^*$，且满足误差估计
+1. （全局压缩条件）设 $g \in C\left[a, b\right]$ 将闭区间 $\left[a, b\right]$ 映入自身（即对一切 $x \in \left[a, b\right]$ 有 $g\left(x\right) \in \left[a, b\right]$），且存在常数 $q \in \left(0, 1\right)$ 使得对一切 $x, y \in \left[a, b\right]$ 满足 $\left\lvert g\left(x\right) - g\left(y\right) \right\rvert \leq q \left\lvert x - y \right\rvert$（特别地，当 $g$ 可微且 $\left\lvert g'\left(x\right) \right\rvert \leq q < 1$ 时成立）。则 $g$ 在 $\left[a, b\right]$ 内存在唯一不动点 $x^*$，对任意初值 $x_0 \in \left[a, b\right]$ 迭代 @ref(eq-na-fixed-point)均收敛于 $x^*$，且满足误差估计
 
 $$
 \left\lvert x_k - x^* \right\rvert \leq q^k \left\lvert x_0 - x^* \right\rvert, \qquad
       \left\lvert x_k - x^* \right\rvert \leq \frac{q^k}{1 - q}\left\lvert x_1 - x_0 \right\rvert.
 $$ {#eq-na-fp-error}
 
-**(2)** （局部收敛判据）设 $x^* = g\left(x^*\right)$ 且 $g'$ 在 $x^*$ 附近连续。若 $\left\lvert g'\left(x^*\right) \right\rvert < 1$，则存在 $x^*$ 的邻域使得从其中任意初值出发迭代均收敛于 $x^*$，且当 $g'\left(x^*\right) \neq 0$ 时为线性收敛，渐近误差常数为 $\left\lvert g'\left(x^*\right) \right\rvert$；若 $\left\lvert g'\left(x^*\right) \right\rvert > 1$，则对任意 $x_0 \neq x^*$ 迭代在局部发散。
+2. （局部收敛判据）设 $x^* = g\left(x^*\right)$ 且 $g'$ 在 $x^*$ 附近连续。若 $\left\lvert g'\left(x^*\right) \right\rvert < 1$，则存在 $x^*$ 的邻域使得从其中任意初值出发迭代均收敛于 $x^*$，且当 $g'\left(x^*\right) \neq 0$ 时为线性收敛，渐近误差常数为 $\left\lvert g'\left(x^*\right) \right\rvert$；若 $\left\lvert g'\left(x^*\right) \right\rvert > 1$，则对任意 $x_0 \neq x^*$ 迭代在局部发散。
 :::
 
 ::: proof
-存在性可由辅助函数 $h\left(x\right) = g\left(x\right) - x$ 在端点 $h\left(a\right) \geq 0$、$h\left(b\right) \leq 0$ 上应用介值定理直接证得。若存在两个不动点 $x^*, y^*$，则 $\left\lvert x^* - y^* \right\rvert = \left\lvert g\left(x^*\right) - g\left(y^*\right) \right\rvert \leq q \left\lvert x^* - y^* \right\rvert$，由 $q < 1$ 必有 $x^* = y^*$。误差界由递推 $\left\lvert x_k - x^* \right\rvert = \left\lvert g\left(x_{k-1}\right) - g\left(x^*\right) \right\rvert \leq q \left\lvert x_{k-1} - x^* \right\rvert \leq q^k \left\lvert x_0 - x^* \right\rvert$ 立得；再对 $\left\lvert x_m - x_k \right\rvert \leq \sum_{j=k}^{m-1} q^j \left\lvert x_1 - x_0 \right\rvert$ 令 $m \to \infty$ 即得第二式。局部判据由 $g'$ 的连续性在充分小邻域 $\left[x^* - \delta, x^* + \delta\right]$ 上保证 $\left\lvert g'\left(x\right) \right\rvert \leq q < 1$ 及自映射性即可归结到情形 $1$。
+存在性可由辅助函数 $h\left(x\right) = g\left(x\right) - x$ 在端点 $h\left(a\right) \geq 0$、$h\left(b\right) \leq 0$ 上应用介值定理直接证得。若存在两个不动点 $x^*, y^*$，则 $\left\lvert x^* - y^* \right\rvert = \left\lvert g\left(x^*\right) - g\left(y^*\right) \right\rvert \leq q \left\lvert x^* - y^* \right\rvert$，由 $q < 1$ 必有 $x^* = y^*$。误差界由递推 $\left\lvert x_k - x^* \right\rvert = \left\lvert g\left(x_{k-1}\right) - g\left(x^*\right) \right\rvert \leq q \left\lvert x_{k-1} - x^* \right\rvert \leq q^k \left\lvert x_0 - x^* \right\rvert$ 立得；再对 $\displaystyle \left\lvert x_m - x_k \right\rvert \leq \sum_{j=k}^{m-1} q^j \left\lvert x_1 - x_0 \right\rvert$ 令 $m \to \infty$ 即得第二式。局部判据由 $g'$ 的连续性在充分小邻域 $\left[x^* - \delta, x^* + \delta\right]$ 上保证 $\left\lvert g'\left(x\right) \right\rvert \leq q < 1$ 及自映射性即可归结到情形 $1$。
 :::
 
 若进一步有 $g'\left(x^*\right) = \cdots = g^{\left(p-1\right)}\left(x^*\right) = 0$ 而 $g^{\left(p\right)}\left(x^*\right) \neq 0$，则由 Taylor 展开 $x_{k+1} - x^* = \frac{g^{\left(p\right)}\left(x^*\right)}{p!}\left(x_k - x^*\right)^p + O\left(e_k^{p+1}\right)$ 可知迭代具有局部 $p$ 阶收敛速度。这正是构造牛顿法等高阶迭代的统一理论出发点。
@@ -63,15 +63,15 @@ $$ {#eq-na-newton}
 ::: theorem {#thm-na-newton-conv title="牛顿法的局部二次收敛性与重根退化"}
 设 $f \in C^2\left[a, b\right]$，$x^* \in \left(a, b\right)$ 满足 $f\left(x^*\right) = 0$。
 
-**(1)** 若 $x^*$ 为单根（$f'\left(x^*\right) \neq 0$），则存在 $x^*$ 的邻域使得从其中任意初值 $x_0$ 出发的牛顿序列 @ref(eq-na-newton)均收敛至 $x^*$，且误差 $e_k \coloneqq x_k - x^*$ 满足二次收敛关系
+1. 若 $x^*$ 为单根（$f'\left(x^*\right) \neq 0$），则存在 $x^*$ 的邻域使得从其中任意初值 $x_0$ 出发的牛顿序列 @ref(eq-na-newton)均收敛至 $x^*$，且误差 $e_k \coloneqq x_k - x^*$ 满足二次收敛关系
 
 $$
 e_{k+1} = \frac{f''\left(x^*\right)}{2 f'\left(x^*\right)} e_k^2 + O\left(e_k^3\right).
 $$ {#eq-na-newton-quad}
 
-    若额外有 $f''\left(x^*\right) = 0$（拐点单根）且 $f \in C^3$，则局部收敛阶至少为 $3$。
+若额外有 $f''\left(x^*\right) = 0$（拐点单根）且 $f \in C^3$，则局部收敛阶至少为 $3$。
 
-**(2)** 若 $x^*$ 为 $m$ 重根（$m \geq 2$），即 $f\left(x\right) = \left(x - x^*\right)^m h\left(x\right)$ 且 $h\left(x^*\right) \neq 0$，则标准牛顿法退化为线性收敛，渐近误差常数为 $1 - \frac{1}{m}$。若已知重数 $m$，采用修正牛顿法 $x_{k+1} = x_k - m \frac{f\left(x_k\right)}{f'\left(x_k\right)}$ 或对无重根辅助函数 $u\left(x\right) \coloneqq f\left(x\right) / f'\left(x\right)$ 施用标准牛顿法，均可恢复局部二次收敛。
+2. 若 $x^*$ 为 $m$ 重根（$m \geq 2$），即 $f\left(x\right) = \left(x - x^*\right)^m h\left(x\right)$ 且 $h\left(x^*\right) \neq 0$，则标准牛顿法退化为线性收敛，渐近误差常数为 $1 - \frac{1}{m}$。若已知重数 $m$，采用修正牛顿法 $x_{k+1} = x_k - m \frac{f\left(x_k\right)}{f'\left(x_k\right)}$ 或对无重根辅助函数 $u\left(x\right) \coloneqq f\left(x\right) / f'\left(x\right)$ 施用标准牛顿法，均可恢复局部二次收敛。
 :::
 
 ::: proof

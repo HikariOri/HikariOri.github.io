@@ -62,7 +62,7 @@ $$
 \lim_{h \to 0} \left(f\left(x_0 + h\right) - f\left(x_0\right)\right) = \lim_{h \to 0} \left(\frac{f\left(x_0 + h\right) - f\left(x_0\right)}{h} \cdot h\right) = f'\left(x_0\right) \cdot 0 = 0,
 $$ {numbered=false}
 
-  故 $\lim_{x \to x_0} f\left(x\right) = f\left(x_0\right)$，即 $f$ 在 $x_0$ 连续。反例取 $f\left(x\right) = \left\lvert x \right\rvert$，它在 $x = 0$ 处连续，但左导数为 $-1$、右导数为 $+1$，因而在原点不可导。
+  故 $\displaystyle \lim_{x \to x_0} f\left(x\right) = f\left(x_0\right)$，即 $f$ 在 $x_0$ 连续。反例取 $f\left(x\right) = \left\lvert x \right\rvert$，它在 $x = 0$ 处连续，但左导数为 $-1$、右导数为 $+1$，因而在原点不可导。
 :::
 
 ### 基本求导公式、求导法则与高阶导数
@@ -174,7 +174,7 @@ $$ {#eq-calc-cauchy-mvt}
 柯西中值定理直接导出了计算 $0/0$ 与 $\infty/\infty$ 型未定式极限的强有力工具——洛必达法则。
 
 ::: theorem {#thm-calc-lhopital title="洛必达法则（L'Hôpital's Rule）"}
-设 $f, g$ 在 $a$ 的某去心邻域内可导且 $g'\left(x\right) \neq 0$，满足 $\lim_{x \to a} f\left(x\right) = \lim_{x \to a} g\left(x\right) = 0$（或 $\lim_{x \to a} \left\lvert g\left(x\right) \right\rvert = +\infty$）。若导数比极限 $\lim_{x \to a} \frac{f'\left(x\right)}{g'\left(x\right)} = L$（有限或 $\pm\infty$）存在，则
+设 $f, g$ 在 $a$ 的某去心邻域内可导且 $g'\left(x\right) \neq 0$，满足 $\displaystyle \lim_{x \to a} f\left(x\right) = \lim_{x \to a} g\left(x\right) = 0$（或 $\displaystyle \lim_{x \to a} \left\lvert g\left(x\right) \right\rvert = +\infty$）。若导数比极限 $\displaystyle \lim_{x \to a} \frac{f'\left(x\right)}{g'\left(x\right)} = L$（有限或 $\pm\infty$）存在，则
 
 $$
 \lim_{x \to a} \frac{f\left(x\right)}{g\left(x\right)} = L.
@@ -218,14 +218,14 @@ $$ {#eq-calc-indef-integral}
 与作为微分逆运算的不定积分不同，定积分是从几何面积与物理累积直接构造的分析对象。
 
 ::: definition {#def-calc-riemann-integral title="黎曼和与黎曼定积分"}
-设 $f$ 在闭区间 $\left[a, b\right]$ 上有界。对 $\left[a, b\right]$ 的任意划分 $P \colon a = x_0 < x_1 < \dots < x_n = b$，记 $\Delta x_i = x_i - x_{i-1}$、细度 $\left\lVert P \right\rVert = \max_{1 \leq i \leq n} \Delta x_i$，并在每个子区间 $\left[x_{i-1}, x_i\right]$ 上任取采样点 $\xi_i$，构造黎曼和 $S\left(f, P, \xi\right) = \sum_{i=1}^n f\left(\xi_i\right)\Delta x_i$。若存在常数 $I \in \RR$，使得对任意 $\varepsilon > 0$ 存在 $\delta > 0$，当 $\left\lVert P \right\rVert < \delta$ 时无论样本点 $\xi_i$ 如何选取均有 $\left\lvert S\left(f, P, \xi\right) - I \right\rvert < \varepsilon$，则称 $f$ 在 $\left[a, b\right]$ 上黎曼可积（记作 $f \in \mathcal{R}\left(\left[a, b\right]\right)$），称 $I$ 为 $f$ 在 $\left[a, b\right]$ 上的定积分：
+设 $f$ 在闭区间 $\left[a, b\right]$ 上有界。对 $\left[a, b\right]$ 的任意划分 $P \colon a = x_0 < x_1 < \dots < x_n = b$，记 $\Delta x_i = x_i - x_{i-1}$、细度 $\left\lVert P \right\rVert = \max_{1 \leq i \leq n} \Delta x_i$，并在每个子区间 $\left[x_{i-1}, x_i\right]$ 上任取采样点 $\xi_i$，构造黎曼和 $\displaystyle S\left(f, P, \xi\right) = \sum_{i=1}^n f\left(\xi_i\right)\Delta x_i$。若存在常数 $I \in \RR$，使得对任意 $\varepsilon > 0$ 存在 $\delta > 0$，当 $\left\lVert P \right\rVert < \delta$ 时无论样本点 $\xi_i$ 如何选取均有 $\left\lvert S\left(f, P, \xi\right) - I \right\rvert < \varepsilon$，则称 $f$ 在 $\left[a, b\right]$ 上黎曼可积（记作 $f \in \mathcal{R}\left(\left[a, b\right]\right)$），称 $I$ 为 $f$ 在 $\left[a, b\right]$ 上的定积分：
 
 $$
 \int_a^b f\left(x\right)\dif x = \lim_{\left\lVert P \right\rVert \to 0} \sum_{i=1}^n f\left(\xi_i\right)\Delta x_i.
 $$ {#eq-calc-riemann-sum}
 :::
 
-借助达布上下和与海涅–康托尔一致连续性@ref(thm-calc-heine-cantor)，易证任意闭区间上的连续函数（乃至仅有有限个间断点的有界函数或单调函数）皆黎曼可积。黎曼积分满足线性性、区间可加性 $\int_a^b = \int_a^c + \int_c^b$ 以及单调保序性（$f \leq g \Rightarrow \int_a^b f \leq \int_a^b g$）。
+借助达布上下和与海涅–康托尔一致连续性@ref(thm-calc-heine-cantor)，易证任意闭区间上的连续函数（乃至仅有有限个间断点的有界函数或单调函数）皆黎曼可积。黎曼积分满足线性性、区间可加性 $\displaystyle \int_a^b = \int_a^c + \int_c^b$ 以及单调保序性（$\displaystyle f \leq g \Rightarrow \int_a^b f \leq \int_a^b g$）。
 
 ### 微积分基本定理与积分计算方法
 
@@ -234,15 +234,15 @@ $$ {#eq-calc-riemann-sum}
 ::: theorem {#thm-calc-ftc title="微积分基本定理（Fundamental Theorem of Calculus）"}
 设函数 $f$ 在闭区间 $\left[a, b\right]$ 上连续，则：
 
-**(1)** 第一基本定理：变上限积分函数
+1. 第一基本定理：变上限积分函数
 
 $$
 F\left(x\right) = \int_a^x f\left(t\right)\dif t \qquad \left(x \in \left[a, b\right]\right)
 $$ {numbered=false}
 
-    在 $\left[a, b\right]$ 上处处可导，且满足 $F'\left(x\right) = f\left(x\right)$。
+在 $\left[a, b\right]$ 上处处可导，且满足 $F'\left(x\right) = f\left(x\right)$。
 
-**(2)** 第二基本定理（牛顿–莱布尼茨公式）：若 $G$ 是 $f$ 在 $\left[a, b\right]$ 上的任意一个原函数，则
+2. 第二基本定理（牛顿–莱布尼茨公式）：若 $G$ 是 $f$ 在 $\left[a, b\right]$ 上的任意一个原函数，则
 
 $$
 \int_a^b f\left(x\right)\dif x = G\left(b\right) - G\left(a\right).
@@ -288,7 +288,7 @@ $$ {#eq-calc-ibp}
 在此基础上，结合有理函数的部分分式分解（Partial Fraction Decomposition）、根式问题的三角换元（如 $x = a\sin\theta, a\tan\theta, a\sec\theta$）以及高次三角与幂乘积的递推公式，便可处理绝大多数可解析表达的初等积分。
 
 ::: example {#ex-calc-ftc title="牛顿–莱布尼茨公式与分部积分"}
-直接应用@ref(eq-calc-ftc)得 $\int_0^2 x^2 \dif x = \left[x^3 / 3\right]_0^2 = 8 / 3$。对于 $\int_1^{\mathrm{e}} \ln x \dif x$，取 $u = \ln x, \mathrm{d}v = \mathrm{d}x$，由分部积分 @ref(eq-calc-ibp)得
+直接应用@ref(eq-calc-ftc)得 $\displaystyle \int_0^2 x^2 \dif x = \left[x^3 / 3\right]_0^2 = 8 / 3$。对于 $\displaystyle \int_1^{\mathrm{e}} \ln x \dif x$，取 $u = \ln x, \mathrm{d}v = \mathrm{d}x$，由分部积分 @ref(eq-calc-ibp)得
 
 $$
 \int_1^{\mathrm{e}} \ln x \dif x = \left[x \ln x\right]_1^{\mathrm{e}} - \int_1^{\mathrm{e}} x \cdot \frac{1}{x}\dif x = \mathrm{e} - \left(\mathrm{e} - 1\right) = 1.
@@ -300,15 +300,15 @@ $$ {numbered=false}
 黎曼定积分要求区间有限且被积函数有界；若打破这两项限制，则需通过极限定义反常积分（Improper Integral）。
 
 ::: definition {#def-calc-improper-integral title="两类反常积分"}
-**(1)** 无穷区间反常积分：若 $f$ 在任意有限闭区间 $\left[a, b\right]$（$b > a$）上可积，定义
+1. 无穷区间反常积分：若 $f$ 在任意有限闭区间 $\left[a, b\right]$（$b > a$）上可积，定义
 
 $$
 \int_a^{+\infty} f\left(x\right)\dif x = \lim_{b \to +\infty} \int_a^b f\left(x\right)\dif x.
 $$ {#eq-calc-improper-int}
 
-    当右侧极限有限存在时称积分收敛，否则称发散。双侧无穷积分 $\int_{-\infty}^{+\infty} f\left(x\right)\dif x$ 收敛要求拆分为 $\int_{-\infty}^c + \int_c^{+\infty}$ 后两者各自独立收敛。
+当右侧极限有限存在时称积分收敛，否则称发散。双侧无穷积分 $\displaystyle \int_{-\infty}^{+\infty} f\left(x\right)\dif x$ 收敛要求拆分为 $\displaystyle \int_{-\infty}^c + \int_c^{+\infty}$ 后两者各自独立收敛。
 
-**(2)** 无界函数反常积分（瑕积分）：若 $f$ 在 $x = a$ 的右邻域无界而在任意 $\left[a + \varepsilon, b\right]$ 上可积，定义 $\int_a^b f\left(x\right)\dif x = \lim_{\varepsilon \to 0^+} \int_{a+\varepsilon}^b f\left(x\right)\dif x$。
+2. 无界函数反常积分（瑕积分）：若 $f$ 在 $x = a$ 的右邻域无界而在任意 $\left[a + \varepsilon, b\right]$ 上可积，定义 $\displaystyle \int_a^b f\left(x\right)\dif x = \lim_{\varepsilon \to 0^+} \int_{a+\varepsilon}^b f\left(x\right)\dif x$。
 :::
 
 两类基准 $p$-积分提供了比较判别法最常用的标尺：
@@ -318,17 +318,17 @@ $$
   \int_0^1 \frac{\mathrm{d}x}{x^p} \text{ 收敛} \iff p < 1.
 $$ {numbered=false}
 
-若 $\int_a^{+\infty} \left\lvert f\left(x\right) \right\rvert\dif x$ 收敛，称原积分绝对收敛（绝对收敛必蕴含收敛）；若原积分收敛但绝对值积分发散（如狄利克雷积分 $\int_0^{+\infty} \frac{\sin x}{x}\dif x = \frac{\pi}{2}$），则称条件收敛。当奇点位于区间内部且普通反常积分发散时，有时采用对称挖去奇点邻域的极限 $\lim_{\varepsilon \to 0^+} \left(\int_a^{c-\varepsilon} + \int_{c+\varepsilon}^b\right) f\left(x\right)\dif x$，称为柯西主值（Cauchy Principal Value）。
+若 $\displaystyle \int_a^{+\infty} \left\lvert f\left(x\right) \right\rvert\dif x$ 收敛，称原积分绝对收敛（绝对收敛必蕴含收敛）；若原积分收敛但绝对值积分发散（如狄利克雷积分 $\displaystyle \int_0^{+\infty} \frac{\sin x}{x}\dif x = \frac{\pi}{2}$），则称条件收敛。当奇点位于区间内部且普通反常积分发散时，有时采用对称挖去奇点邻域的极限 $\displaystyle \lim_{\varepsilon \to 0^+} \left(\int_a^{c-\varepsilon} + \int_{c+\varepsilon}^b\right) f\left(x\right)\dif x$，称为柯西主值（Cauchy Principal Value）。
 
 最后，将微元思想（把整体分割为无穷小局部后积分求和）应用于几何与物理问题，立得@ref(tab-calc-int-apps)中的经典公式。
 
 ::: table {#tab-calc-int-apps caption="一元定积分的核心几何、物理与概率应用"}
 | **应用问题** | **积分计算公式** |
 | --- | --- |
-| 两曲线 $f, g$ 围成的平面面积 | $A = \int_a^b \left\lvert f\left(x\right) - g\left(x\right) \right\rvert\dif x$ |
-| 绕 $x$ 轴旋转体体积（圆盘法） | $V = \pi \int_a^b f\left(x\right)^2 \dif x$ |
-| 绕 $y$ 轴旋转体体积（圆柱壳法，$a \geq 0$） | $V = 2\pi \int_a^b x \left\lvert f\left(x\right) \right\rvert\dif x$ |
-| 光滑曲线 $y = f\left(x\right)$ 的弧长 | $L = \int_a^b \sqrt{1 + f'\left(x\right)^2}\dif x$ |
-| 绕 $x$ 轴旋转曲面的侧面积 | $S = 2\pi \int_a^b \left\lvert f\left(x\right) \right\rvert\sqrt{1 + f'\left(x\right)^2}\dif x$ |
-| 区间平均值、变力做功与连续概率 | $\bar{f} = \frac{1}{b - a}\int_a^b f\left(x\right)\dif x,\; W = \int_a^b F\left(x\right)\dif x,\; \mathbb{P}\left(a \leq X \leq b\right) = \int_a^b p\left(x\right)\dif x$ |
+| 两曲线 $f, g$ 围成的平面面积 | $\displaystyle A = \int_a^b \left\lvert f\left(x\right) - g\left(x\right) \right\rvert\dif x$ |
+| 绕 $x$ 轴旋转体体积（圆盘法） | $\displaystyle V = \pi \int_a^b f\left(x\right)^2 \dif x$ |
+| 绕 $y$ 轴旋转体体积（圆柱壳法，$a \geq 0$） | $\displaystyle V = 2\pi \int_a^b x \left\lvert f\left(x\right) \right\rvert\dif x$ |
+| 光滑曲线 $y = f\left(x\right)$ 的弧长 | $\displaystyle L = \int_a^b \sqrt{1 + f'\left(x\right)^2}\dif x$ |
+| 绕 $x$ 轴旋转曲面的侧面积 | $\displaystyle S = 2\pi \int_a^b \left\lvert f\left(x\right) \right\rvert\sqrt{1 + f'\left(x\right)^2}\dif x$ |
+| 区间平均值、变力做功与连续概率 | $\displaystyle \bar{f} = \frac{1}{b - a}\int_a^b f\left(x\right)\dif x,\; W = \int_a^b F\left(x\right)\dif x,\; \mathbb{P}\left(a \leq X \leq b\right) = \int_a^b p\left(x\right)\dif x$ |
 :::

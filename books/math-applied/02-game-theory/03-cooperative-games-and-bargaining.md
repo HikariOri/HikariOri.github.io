@@ -15,13 +15,13 @@ title: "合作博弈与谈判理论"
 
 特征函数常见四类结构性质：
 
-**(1)** 单调性：$S \subseteq T \implies v(S) \leq v(T)$；
+1. 单调性：$S \subseteq T \implies v(S) \leq v(T)$；
 
-**(2)** 超可加性：$S \cap T = \varnothing \implies v(S \cup T) \geq v(S) + v(T)$（鼓励联盟合并）；
+2. 超可加性：$S \cap T = \varnothing \implies v(S \cup T) \geq v(S) + v(T)$（鼓励联盟合并）；
 
-**(3)** 次可加性：$S \cap T = \varnothing \implies v(S \cup T) \leq v(S) + v(T)$（常见于成本分摊博弈）；
+3. 次可加性：$S \cap T = \varnothing \implies v(S \cup T) \leq v(S) + v(T)$（常见于成本分摊博弈）；
 
-**(4)** 超模性（凸博弈，Convex Game）：对任意 $S, T \subseteq N$ 有
+4. 超模性（凸博弈，Convex Game）：对任意 $S, T \subseteq N$ 有
 
 $$
 v(S \cup T) + v(S \cap T) \geq v(S) + v(T),
@@ -29,7 +29,7 @@ $$ {#eq-gt-convex-game}
 
   等价于个体加入更大联盟时的边际贡献非减（雪球效应）。
 
-记大联盟的收益分配向量为 $\mathbf{x} = (x_1, \dots, x_n) \in \mathbb{R}^n$，并简记 $x(S) \coloneqq \sum_{i \in S} x_i$。分配解集（Imputation Set）与核心（Core）分别定义为
+记大联盟的收益分配向量为 $\mathbf{x} = (x_1, \dots, x_n) \in \mathbb{R}^n$，并简记 $\displaystyle x(S) \coloneqq \sum_{i \in S} x_i$。分配解集（Imputation Set）与核心（Core）分别定义为
 
 $$
 I(v)  \coloneqq \left\{\mathbf{x} \in \mathbb{R}^n \mid x(N) = v(N),\; x_i \geq v(\{i\}),\; \forall i \in N\right\},
@@ -42,7 +42,7 @@ $$ {#eq-gt-core}
 其中 $x(N) = v(N)$ 称为效率性，$x_i \geq v(\{i\})$ 称为个体理性，$x(S) \geq v(S)$ 称为联盟理性。处于核心中的分配能够抵御任何子联盟的脱离威胁，但核心可能为空，也可能包含无穷多解。
 
 ::: theorem {#thm-gt-bondareva-shapley title="邦达列娃–夏普利定理（Bondareva–Shapley Theorem）"}
-合作博弈 $(N, v)$ 的核心 $C(v)$ 非空，当且仅当该博弈是平衡的（Balanced），即对所有满足平衡权重条件 $\lambda_S \geq 0$ 且 $\sum_{S \ni i} \lambda_S = 1$（$\forall i \in N$）的非负权重族 $\{\lambda_S\}_{S \subseteq N}$，均有
+合作博弈 $(N, v)$ 的核心 $C(v)$ 非空，当且仅当该博弈是平衡的（Balanced），即对所有满足平衡权重条件 $\lambda_S \geq 0$ 且 $\displaystyle \sum_{S \ni i} \lambda_S = 1$（$\forall i \in N$）的非负权重族 $\{\lambda_S\}_{S \subseteq N}$，均有
 
 $$
 \sum_{S \subseteq N} \lambda_S v(S) \leq v(N).
@@ -50,7 +50,7 @@ $$ {#eq-gt-balanced}
 :::
 
 ::: proof
-核心非空等价于线性规划 $\min\left\{x(N) \mid x(S) \geq v(S),\; \forall S \neq \varnothing\right\}$ 的最优值不超过 $v(N)$。引入与各约束对应的非负对偶变量 $\lambda_S \geq 0$，其对偶问题为最大化 $\sum_{S \neq \varnothing} \lambda_S v(S)$，约束为 $\sum_{S \ni i} \lambda_S = 1$（$\forall i \in N$）。由线性规划强对偶定理，最优值至多为 $v(N)$ 当且仅当对一切可行平衡权重均满足@ref(eq-gt-balanced)。
+核心非空等价于线性规划 $\min\left\{x(N) \mid x(S) \geq v(S),\; \forall S \neq \varnothing\right\}$ 的最优值不超过 $v(N)$。引入与各约束对应的非负对偶变量 $\lambda_S \geq 0$，其对偶问题为最大化 $\displaystyle \sum_{S \neq \varnothing} \lambda_S v(S)$，约束为 $\displaystyle \sum_{S \ni i} \lambda_S = 1$（$\forall i \in N$）。由线性规划强对偶定理，最优值至多为 $v(N)$ 当且仅当对一切可行平衡权重均满足@ref(eq-gt-balanced)。
 :::
 
 ## 夏普利值与核仁 {#sec-gt-shapley-nucleolus}
@@ -58,7 +58,7 @@ $$ {#eq-gt-balanced}
 核心着眼于稳定性而非唯一性，夏普利值（Shapley Value）则从公理化公平分配出发，为每个合作博弈赋予唯一的分配向量。
 
 ::: theorem {#thm-gt-shapley title="夏普利值唯一性定理（Shapley, 1953）"}
-存在唯一的解映射 $\boldsymbol{\phi} \colon (N, v) \mapsto (\phi_1(v), \dots, \phi_n(v)) \in \mathbb{R}^n$，同时满足效率性（$\sum_{i\in N}\phi_i(v) = v(N)$）、对称性（对任意联盟具有相同边际贡献的参与者所得相等）、虚拟参与者公理（对任意 $S$ 满足 $v(S \cup \{i\}) = v(S)$ 的成员得 $0$）与可加性（$\boldsymbol{\phi}(v + w) = \boldsymbol{\phi}(v) + \boldsymbol{\phi}(w)$）。该唯一分配称为夏普利值，其显式表达式为
+存在唯一的解映射 $\boldsymbol{\phi} \colon (N, v) \mapsto (\phi_1(v), \dots, \phi_n(v)) \in \mathbb{R}^n$，同时满足效率性（$\displaystyle \sum_{i\in N}\phi_i(v) = v(N)$）、对称性（对任意联盟具有相同边际贡献的参与者所得相等）、虚拟参与者公理（对任意 $S$ 满足 $v(S \cup \{i\}) = v(S)$ 的成员得 $0$）与可加性（$\boldsymbol{\phi}(v + w) = \boldsymbol{\phi}(v) + \boldsymbol{\phi}(w)$）。该唯一分配称为夏普利值，其显式表达式为
 
 $$
 \phi_i(v) = \sum_{S \subseteq N \setminus \{i\}} \frac{\left\lvert S \right\rvert!\,(n - \left\lvert S \right\rvert - 1)!}{n!} \left[v(S \cup \{i\}) - v(S)\right].
@@ -98,12 +98,12 @@ $$ {#eq-gt-nucleolus}
 
 ## 简单投票博弈、权力指数与联盟形成 {#sec-gt-voting-coalition}
 
-若特征函数仅取值于 $\{0, 1\}$ 且单调（$v(\varnothing) = 0, v(N) = 1$），则称为简单博弈（Simple Game），常用于刻画投票与公司治理。典型的加权投票博弈记为 $[q; w_1, \dots, w_n]$，满足 $v(S) = 1$ 当且仅当 $\sum_{i \in S} w_i \geq q$。投票者的实际影响力并不与票数 $w_i$ 成正比，常以两类权力指数衡量：
+若特征函数仅取值于 $\{0, 1\}$ 且单调（$v(\varnothing) = 0, v(N) = 1$），则称为简单博弈（Simple Game），常用于刻画投票与公司治理。典型的加权投票博弈记为 $[q; w_1, \dots, w_n]$，满足 $v(S) = 1$ 当且仅当 $\displaystyle \sum_{i \in S} w_i \geq q$。投票者的实际影响力并不与票数 $w_i$ 成正比，常以两类权力指数衡量：
 
 1. 夏普利–舒比克指数（Shapley–Shubik Index）：即简单博弈的夏普利值，衡量参与者成为随机排列中使联盟由败转胜之关键投票者（Pivotal Player）的概率；
-2. 班扎夫权力指数（Banzhaf Power Index）：统计使 $v(S \cup \{i\}) - v(S) = 1$ 成立的关键联盟数 $\eta_i$，并归一化为 $\beta_i = \eta_i / \sum_{j=1}^{n} \eta_j$。
+2. 班扎夫权力指数（Banzhaf Power Index）：统计使 $v(S \cup \{i\}) - v(S) = 1$ 成立的关键联盟数 $\eta_i$，并归一化为 $\displaystyle \beta_i = \eta_i / \sum_{j=1}^{n} \eta_j$。
 
-当博弈不满足超可加性时，大联盟未必最优，参与者会形成联盟结构（Coalition Structure），即 $N$ 的一个划分 $\Pi = \{S_1, \dots, S_k\}$。最优联盟结构搜索问题 $\max_{\Pi} \sum_{S \in \Pi} v(S)$ 的可行划分数随 $n$ 按贝尔数（Bell Number）超指数增长。进一步拓展包括划分函数博弈（联盟价值依赖外部划分）、享乐博弈（Hedonic Game，偏好仅取决于所在联盟成员）、网络受限合作博弈（迈尔森值，Myerson Value）与模糊合作博弈。
+当博弈不满足超可加性时，大联盟未必最优，参与者会形成联盟结构（Coalition Structure），即 $N$ 的一个划分 $\Pi = \{S_1, \dots, S_k\}$。最优联盟结构搜索问题 $\displaystyle \max_{\Pi} \sum_{S \in \Pi} v(S)$ 的可行划分数随 $n$ 按贝尔数（Bell Number）超指数增长。进一步拓展包括划分函数博弈（联盟价值依赖外部划分）、享乐博弈（Hedonic Game，偏好仅取决于所在联盟成员）、网络受限合作博弈（迈尔森值，Myerson Value）与模糊合作博弈。
 
 ## 谈判理论：纳什谈判解与鲁宾斯坦模型 {#sec-gt-bargaining}
 
@@ -116,7 +116,7 @@ $$
 \mathbf{u}^* = \arg\max_{\mathbf{u} \in F,\, \mathbf{u} \geq \mathbf{d}} \left(u_1 - d_1\right)\left(u_2 - d_2\right).
 $$ {#eq-gt-nash-bargaining}
 
-推广至非对称谈判权重 $w_i > 0$（$\sum_{i=1}^{n} w_i = 1$）时，得到加权纳什谈判解 $\arg\max_{\mathbf{u}\in F, \mathbf{u}\geq\mathbf{d}} \prod_{i=1}^{n} (u_i - d_i)^{w_i}$。
+推广至非对称谈判权重 $w_i > 0$（$\displaystyle \sum_{i=1}^{n} w_i = 1$）时，得到加权纳什谈判解 $\displaystyle \arg\max_{\mathbf{u}\in F, \mathbf{u}\geq\mathbf{d}} \prod_{i=1}^{n} (u_i - d_i)^{w_i}$。
 :::
 
 若放弃无关选项独立性而改用单调性公理，则导出卡莱–斯莫罗丁斯基解（Kalai–Smorodinsky Solution），它使双方净收益之比等于各自理想最大净收益之比；平等主义解则使各方净收益增量 $u_i - d_i$ 相等。

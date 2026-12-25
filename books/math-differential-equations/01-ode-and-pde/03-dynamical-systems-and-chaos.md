@@ -66,7 +66,7 @@ $$ {#eq-de-linearization}
 设 $\mathbf{x}^*$ 为自治系统 $\dot{\mathbf{x}} = \mathbf{f}\left(\mathbf{x}\right)$ 的平衡点。
 
 1. 李雅普诺夫稳定（Lyapunov Stable）：对任意 $\varepsilon > 0$，存在 $\delta > 0$，使得只要 $\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert < \delta$，就有对一切 $t \geq 0$ 成立 $\left\lVert \mathbf{x}\left(t\right) - \mathbf{x}^* \right\rVert < \varepsilon$；否则称不稳定。
-2. 渐近稳定（Asymptotically Stable）：既李雅普诺夫稳定，又存在 $\delta_0 > 0$ 使得只要 $\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert < \delta_0$，即有 $\lim_{t \to +\infty}\mathbf{x}\left(t\right) = \mathbf{x}^*$。
+2. 渐近稳定（Asymptotically Stable）：既李雅普诺夫稳定，又存在 $\delta_0 > 0$ 使得只要 $\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert < \delta_0$，即有 $\displaystyle \lim_{t \to +\infty}\mathbf{x}\left(t\right) = \mathbf{x}^*$。
 3. 指数稳定（Exponentially Stable）：存在常数 $\delta_0, C, \alpha > 0$，使得只要 $\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert < \delta_0$，即对一切 $t \geq 0$ 成立 $\left\lVert \mathbf{x}\left(t\right) - \mathbf{x}^* \right\rVert \leq C\mathrm{e}^{-\alpha t}\left\lVert \mathbf{x}\left(0\right) - \mathbf{x}^* \right\rVert$。
 :::
 

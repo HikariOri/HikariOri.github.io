@@ -84,17 +84,17 @@ $$ {#eq-alg-characteristic}
 在算法实现中，素域逆元既可通过扩展欧几里得算法计算，也可由费马小定理直接写作 $a^{-1} \equiv a^{p-2} \pmod{p}$（配合快速模幂）。那么，除素数之外，还有哪些正整数 $q$ 可以成为有限域的阶？下述基本定理给出了完整答案[@dummit-foote]。
 
 ::: theorem {#thm-alg-finite-field-class title="有限域的存在性、唯一性与乘法群结构"}
-**(1)** 任意有限域 $\FF_q$ 的元素个数必为某个素数幂，即
+1. 任意有限域 $\FF_q$ 的元素个数必为某个素数幂，即
 
 $$
 q = p^n, \qquad p \text{ 为素数},\quad n \in \NN^+,
 $$ {#eq-alg-ff-order}
 
-    其中 $p = \Char\left(\FF_q\right)$。反之，对每一个素数幂 $q = p^n$，均存在阶为 $q$ 的有限域，且在域同构意义下唯一。
+其中 $p = \Char\left(\FF_q\right)$。反之，对每一个素数幂 $q = p^n$，均存在阶为 $q$ 的有限域，且在域同构意义下唯一。
 
-**(2)** 有限域 $\FF_q$ 的加法群 $\left(\FF_q, +\right)$ 阶为 $q$（同构于 $\ZZ_p^n$），而其非零元素构成的乘法群 $\left(\FF_q^\times, \cdot\right)$ 阶为 $q - 1$，并且必然是循环群。乘法群的生成元称为本原元（Primitive Element）或原根（Primitive Root）。
+2. 有限域 $\FF_q$ 的加法群 $\left(\FF_q, +\right)$ 阶为 $q$（同构于 $\ZZ_p^n$），而其非零元素构成的乘法群 $\left(\FF_q^\times, \cdot\right)$ 阶为 $q - 1$，并且必然是循环群。乘法群的生成元称为本原元（Primitive Element）或原根（Primitive Root）。
 
-**(3)** 对任意 $a \in \FF_q^\times$ 有 $a^{q-1} = 1$（从而 $a^{-1} = a^{q-2}$）；对所有 $a \in \FF_q$ 均有 $a^q = a$，且多项式 $x^q - x$ 在 $\FF_q\left[x\right]$ 中恰好完全分解为
+3. 对任意 $a \in \FF_q^\times$ 有 $a^{q-1} = 1$（从而 $a^{-1} = a^{q-2}$）；对所有 $a \in \FF_q$ 均有 $a^q = a$，且多项式 $x^q - x$ 在 $\FF_q\left[x\right]$ 中恰好完全分解为
 
 $$
 x^q - x = \prod_{a \in \FF_q} \left(x - a\right).
@@ -142,7 +142,7 @@ $$ {#eq-alg-tower-law}
 :::
 
 ::: proof
-设 $\left\{\alpha_1, \dots, \alpha_m\right\}$ 为 $K$ 在 $F$ 上的一组基（$m = \left[K : F\right]$），$\left\{\beta_1, \dots, \beta_n\right\}$ 为 $L$ 在 $K$ 上的一组基（$n = \left[L : K\right]$）。我们验证乘积族 $\left\{\alpha_i \beta_j \mid 1 \leq i \leq m,\, 1 \leq j \leq n\right\}$ 是 $L$ 在 $F$ 上的一组基。首先，任取 $z \in L$，可写为 $z = \sum_{j=1}^n c_j \beta_j$（$c_j \in K$），再将每个 $c_j$ 展开为 $c_j = \sum_{i=1}^m a_{ij} \alpha_i$（$a_{ij} \in F$），代入得 $z = \sum_{i, j} a_{ij} \alpha_i \beta_j$，故该族张成 $L$。其次，若 $\sum_{i, j} a_{ij} \alpha_i \beta_j = 0$（$a_{ij} \in F$），改写为 $\sum_{j=1}^n \left(\sum_{i=1}^m a_{ij} \alpha_i\right) \beta_j = 0$；由 $\left\{\beta_j\right\}$ 在 $K$ 上线性无关得每个括号 $\sum_{i=1}^m a_{ij} \alpha_i = 0$，再由 $\left\{\alpha_i\right\}$ 在 $F$ 上线性无关推出所有 $a_{ij} = 0$。故该族含 $mn$ 个线性无关向量，即 $\left[L : F\right] = mn$。
+设 $\left\{\alpha_1, \dots, \alpha_m\right\}$ 为 $K$ 在 $F$ 上的一组基（$m = \left[K : F\right]$），$\left\{\beta_1, \dots, \beta_n\right\}$ 为 $L$ 在 $K$ 上的一组基（$n = \left[L : K\right]$）。我们验证乘积族 $\left\{\alpha_i \beta_j \mid 1 \leq i \leq m,\, 1 \leq j \leq n\right\}$ 是 $L$ 在 $F$ 上的一组基。首先，任取 $z \in L$，可写为 $\displaystyle z = \sum_{j=1}^n c_j \beta_j$（$c_j \in K$），再将每个 $c_j$ 展开为 $\displaystyle c_j = \sum_{i=1}^m a_{ij} \alpha_i$（$a_{ij} \in F$），代入得 $\displaystyle z = \sum_{i, j} a_{ij} \alpha_i \beta_j$，故该族张成 $L$。其次，若 $\displaystyle \sum_{i, j} a_{ij} \alpha_i \beta_j = 0$（$a_{ij} \in F$），改写为 $\displaystyle \sum_{j=1}^n \left(\sum_{i=1}^m a_{ij} \alpha_i\right) \beta_j = 0$；由 $\left\{\beta_j\right\}$ 在 $K$ 上线性无关得每个括号 $\displaystyle \sum_{i=1}^m a_{ij} \alpha_i = 0$，再由 $\left\{\alpha_i\right\}$ 在 $F$ 上线性无关推出所有 $a_{ij} = 0$。故该族含 $mn$ 个线性无关向量，即 $\left[L : F\right] = mn$。
 :::
 
 塔式定理直接解释了@ref(thm-alg-finite-field-class) 中有限域阶必为素数幂的原因：任何有限域 $K$ 的特征为某素数 $p$，故包含素域 $\FF_p$；若 $\dim_{\FF_p} K = n$，则 $K \cong \FF_p^n$（作为向量空间），故 $\left\lvert K \right\rvert = p^n$。同理可推出有限域的子域格准则：在同一代数闭包中，$\FF_{p^m} \subseteq \FF_{p^n} \iff m \mid n$。
@@ -198,7 +198,7 @@ $$ {#eq-alg-frobenius}
 :::
 
 ::: proof
-对任意 $a, b \in F$，由二项式定理 $\left(a + b\right)^p = \sum_{k=0}^p \binom{p}{k} a^k b^{p-k}$。当 $1 \leq k \leq p - 1$ 时，素数 $p$ 整除 $\binom{p}{k} = p! / \left(k!\left(p - k\right)!\right)$，故在特征 $p$ 下中间项悉数为零，立得
+对任意 $a, b \in F$，由二项式定理 $\displaystyle \left(a + b\right)^p = \sum_{k=0}^p \binom{p}{k} a^k b^{p-k}$。当 $1 \leq k \leq p - 1$ 时，素数 $p$ 整除 $\binom{p}{k} = p! / \left(k!\left(p - k\right)!\right)$，故在特征 $p$ 下中间项悉数为零，立得
 
 $$
 \phi\left(a + b\right) = \left(a + b\right)^p = a^p + b^p = \phi\left(a\right) + \phi\left(b\right).

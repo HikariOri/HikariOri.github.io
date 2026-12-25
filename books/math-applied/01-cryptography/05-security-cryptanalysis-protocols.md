@@ -93,7 +93,7 @@ $$ {#eq-crypto-euf-cma}
 
 对于具有均匀随机 $n$ 位密钥的系统，密钥空间规模为 $\left\lvert \mathcal{K} \right\rvert = 2^n$。在无更优结构性攻击且能判定正确密钥的前提下，穷举搜索（Brute-Force Attack）平均需尝试 $\left(2^n + 1\right)/2 \approx 2^{n-1}$ 次。针对对称分组密码，两类最具里程碑意义的统计分析方法是差分分析与线性分析：
 
-**(1)** 差分密码分析（Differential Cryptanalysis）：追踪特定输入差分 $\Delta X = X \oplus X'$ 经由密码轮函数传播后形成输出差分 $\Delta Y = F\left(X\right) \oplus F\left(X'\right)$ 的条件概率
+1. 差分密码分析（Differential Cryptanalysis）：追踪特定输入差分 $\Delta X = X \oplus X'$ 经由密码轮函数传播后形成输出差分 $\Delta Y = F\left(X\right) \oplus F\left(X'\right)$ 的条件概率
 
 $$
 \mathbb{P}\left(\Delta Y = \beta \mid \Delta X = \alpha\right).
@@ -101,7 +101,7 @@ $$ {#eq-crypto-diff-prob}
 
   若存在高概率的多轮差分特征显著偏离随机置换的均匀值 $2^{-n}$，敌手便可借此筛选并恢复末轮子密钥。S-box 的差分均匀度（差分分布表 DDT 中的最大非平凡项）直接决定了其抗差分分析能力。
 
-**(2)** 线性密码分析（Linear Cryptanalysis）：在明文 $P$、密文 $C$ 与密钥 $K$ 之间寻找高偏差的二进制线性近似关系
+2. 线性密码分析（Linear Cryptanalysis）：在明文 $P$、密文 $C$ 与密钥 $K$ 之间寻找高偏差的二进制线性近似关系
 
 $$
 \alpha \cdot P \oplus \beta \cdot C = \gamma \cdot K,
@@ -181,7 +181,7 @@ $$ {numbered=false}
 
 实现这一目标的核心机制是双棘轮算法（Double Ratchet Algorithm），它将两种密钥演进有机嵌套：
 
-**(1)** 对称密钥棘轮（Symmetric-Key Ratchet）：每发送或接收一条消息即通过单向 KDF 推进链密钥 $CK_i$ 并派生一次性消息密钥 $MK_i$：
+1. 对称密钥棘轮（Symmetric-Key Ratchet）：每发送或接收一条消息即通过单向 KDF 推进链密钥 $CK_i$ 并派生一次性消息密钥 $MK_i$：
 
 $$
 \left(CK_{i+1}, MK_i\right) = \operatorname{KDF}\left(CK_i\right),
@@ -189,7 +189,7 @@ $$ {#eq-crypto-ratchet}
 
   随后立即销毁旧链密钥，从而提供细粒度单消息级前向保密性。
 
-**(2)** DH 棘轮（Diffie-Hellman Ratchet）：每当通信方向交替时，双方在消息头中携带新的临时 DH 公钥，将新协商出的 DH 共享秘密注入根密钥 KDF 以重置链密钥，使曾经掌握旧状态的敌手被彻底甩离后续会话，从而实现入侵后安全。
+2. DH 棘轮（Diffie-Hellman Ratchet）：每当通信方向交替时，双方在消息头中携带新的临时 DH 公钥，将新协商出的 DH 共享秘密注入根密钥 KDF 以重置链密钥，使曾经掌握旧状态的敌手被彻底甩离后续会话，从而实现入侵后安全。
 
 针对用户仅凭低熵口令进行远程认证的场景，口令认证密钥交换协议（PAKE，代表协议包括 SPAKE2、OPAQUE 与 SRP）允许双方基于低熵共享口令协商高强度会话密钥，同时彻底阻断敌手获取转录记录后实施离线字典猜测的可能。在多因素认证领域，基于哈希的一次性口令（HOTP）与基于时间的一次性口令（TOTP，注意区别于一次一密 OTP）利用共享密钥 $K$ 与递增计数器 $C$ 生成动态短验证码：
 
@@ -204,7 +204,7 @@ $$ {#eq-crypto-hotp-totp}
 
 区块链系统融合了密码学原语、分布式共识与博弈激励机制，其底层数据结构与账户授权完全建立在前述密码工具之上：
 
-**(1)** 哈希链（Hash Chain）：第 $i$ 个区块的标识摘要将前一区块哈希 $h_{i-1}$ 与本区块体 $B_i$（通常包含交易默克尔树根）串联绑定：
+1. 哈希链（Hash Chain）：第 $i$ 个区块的标识摘要将前一区块哈希 $h_{i-1}$ 与本区块体 $B_i$（通常包含交易默克尔树根）串联绑定：
 
 $$
 h_i = H\left(h_{i-1} \parallel B_i\right).
@@ -212,9 +212,9 @@ $$ {#eq-crypto-hash-chain}
 
   修改任一历史区块均会引发后续所有区块哈希的级联雪崩变动；然而哈希链仅提供篡改可检测性，真正的全网历史不可逆性必须结合工作量证明或权益证明等分布式共识规则。
 
-**(2)** 区块链钱包与非对称授权：钱包本质上并非在本地存放“数字资产”，而是安全保管用于签发交易授权的私钥 $d$。遵循“私钥 $\to$ 公钥 $Q = dG$ $\to$ 哈希与校验编码地址”的单向派生链，用户仅向网络暴露地址或公钥，借助 ECDSA 或 Schnorr / EdDSA 签名证明资产控制权。
+2. 区块链钱包与非对称授权：钱包本质上并非在本地存放“数字资产”，而是安全保管用于签发交易授权的私钥 $d$。遵循“私钥 $\to$ 公钥 $Q = dG$ $\to$ 哈希与校验编码地址”的单向派生链，用户仅向网络暴露地址或公钥，借助 ECDSA 或 Schnorr / EdDSA 签名证明资产控制权。
 
-**(3)** 工作量证明（Proof of Work, PoW）：出块节点需不断尝试随机数 $\mathrm{nonce}$ 与区块头信息，使双哈希或单哈希输出解释为无符号整数后严格小于网络动态调整的目标阈值 $T$：
+3. 工作量证明（Proof of Work, PoW）：出块节点需不断尝试随机数 $\mathrm{nonce}$ 与区块头信息，使双哈希或单哈希输出解释为无符号整数后严格小于网络动态调整的目标阈值 $T$：
 
 $$
 H\left(\mathrm{header} \parallel \mathrm{nonce}\right) < T.

@@ -26,7 +26,7 @@ $$ {#eq-ma-schur-prod}
 :::
 
 ::: proof
-由半正定矩阵的谱分解，可写出 $\mathbf{A} = \sum_{p=1}^{r} \mathbf{u}_p\mathbf{u}_p^{\mathrm{H}}$ 与 $\mathbf{B} = \sum_{q=1}^{s} \mathbf{v}_q\mathbf{v}_q^{\mathrm{H}}$。对任意向量 $\mathbf{x} \in \CC^n$，直接展开二次型得
+由半正定矩阵的谱分解，可写出 $\displaystyle \mathbf{A} = \sum_{p=1}^{r} \mathbf{u}_p\mathbf{u}_p^{\mathrm{H}}$ 与 $\displaystyle \mathbf{B} = \sum_{q=1}^{s} \mathbf{v}_q\mathbf{v}_q^{\mathrm{H}}$。对任意向量 $\mathbf{x} \in \CC^n$，直接展开二次型得
 
 $$
 \mathbf{x}^{\mathrm{H}}\left(\mathbf{A} \circ \mathbf{B}\right)\mathbf{x}
@@ -52,7 +52,7 @@ $$ {numbered=false}
 ::: proposition {#prop-ma-kronecker title="Kronecker 积、Kronecker 和与向量化恒等式"}
 在各矩阵维数相容的前提下，成立：
 
-**(1)** 混合乘积律与共轭转置、求逆律：
+1. 混合乘积律与共轭转置、求逆律：
 
 $$
 \left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{C} \otimes \mathbf{D}\right) = \left(\mathbf{A}\mathbf{C}\right) \otimes \left(\mathbf{B}\mathbf{D}\right), \qquad
@@ -60,9 +60,9 @@ $$
       \left(\mathbf{A} \otimes \mathbf{B}\right)^{-1} = \mathbf{A}^{-1} \otimes \mathbf{B}^{-1}.
 $$ {numbered=false}
 
-**(2)** 秩、行列式与谱：$\rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right)$；若 $\mathbf{A} \in \CC^{n \times n}$、$\mathbf{B} \in \CC^{m \times m}$，则 $\det\left(\mathbf{A} \otimes \mathbf{B}\right) = \det\left(\mathbf{A}\right)^m \det\left(\mathbf{B}\right)^n$，且 $\mathbf{A} \otimes \mathbf{B}$ 的全部 $mn$ 个特征值为 $\lambda_i\left(\mathbf{A}\right)\lambda_j\left(\mathbf{B}\right)$（$1 \leq i \leq n,\; 1 \leq j \leq m$）。
+2. 秩、行列式与谱：$\rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right)$；若 $\mathbf{A} \in \CC^{n \times n}$、$\mathbf{B} \in \CC^{m \times m}$，则 $\det\left(\mathbf{A} \otimes \mathbf{B}\right) = \det\left(\mathbf{A}\right)^m \det\left(\mathbf{B}\right)^n$，且 $\mathbf{A} \otimes \mathbf{B}$ 的全部 $mn$ 个特征值为 $\lambda_i\left(\mathbf{A}\right)\lambda_j\left(\mathbf{B}\right)$（$1 \leq i \leq n,\; 1 \leq j \leq m$）。
 
-**(3)** 向量化基本恒等式与二次型表示：
+3. 向量化基本恒等式与二次型表示：
 
 $$
 \vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right), \qquad
@@ -75,7 +75,7 @@ $$
       = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B} \otimes \mathbf{a}\mathbf{c}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right).
 $$ {#eq-ma-vec-quad}
 
-**(4)** Kronecker 和：对 $n$ 阶方阵 $\mathbf{A}$ 与 $m$ 阶方阵 $\mathbf{B}$，定义 $\mathbf{A} \oplus \mathbf{B} \coloneqq \mathbf{A} \otimes \mathbf{I}_m + \mathbf{I}_n \otimes \mathbf{B}$。其全部特征值为 $\lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right)$，且矩阵指数满足可分离律 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。
+4. Kronecker 和：对 $n$ 阶方阵 $\mathbf{A}$ 与 $m$ 阶方阵 $\mathbf{B}$，定义 $\mathbf{A} \oplus \mathbf{B} \coloneqq \mathbf{A} \otimes \mathbf{I}_m + \mathbf{I}_n \otimes \mathbf{B}$。其全部特征值为 $\lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right)$，且矩阵指数满足可分离律 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。
 :::
 
 ::: proof
@@ -102,30 +102,30 @@ $$
 \sigma\left(\mathbf{A}\right) \cap \sigma\left(-\mathbf{B}\right) = \varnothing \iff \forall\,i, j,\quad \lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right) \neq 0.
 $$ {#eq-ma-sylvester-cond}
 
-更一般地，任意多项线性矩阵方程（Encapsulating Sum）$\sum_{k=1}^{L} \mathbf{A}_k \mathbf{X} \mathbf{B}_k = \mathbf{C}$ 经向量化后均化归为线性系统 $\left(\sum_{k=1}^{L} \mathbf{B}_k^{\mathsf{T}} \otimes \mathbf{A}_k\right)\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{C}\right)$[@petersen-matrix-cookbook]。在实际数值求解中，直接求解 $mn$ 阶向量化方程组需 $O\left(m^3 n^3\right)$ 代价；标准 Bartels–Stewart 算法改用 Schur 分解将 $\mathbf{A}, \mathbf{B}$ 化为上三角（或实 Schur）形式后逐列回代，复杂度骤降至 $O\left(m^3 + n^3\right)$[@golub-vanloan]。
+更一般地，任意多项线性矩阵方程（Encapsulating Sum）$\displaystyle \sum_{k=1}^{L} \mathbf{A}_k \mathbf{X} \mathbf{B}_k = \mathbf{C}$ 经向量化后均化归为线性系统 $\displaystyle \left(\sum_{k=1}^{L} \mathbf{B}_k^{\mathsf{T}} \otimes \mathbf{A}_k\right)\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{C}\right)$[@petersen-matrix-cookbook]。在实际数值求解中，直接求解 $mn$ 阶向量化方程组需 $O\left(m^3 n^3\right)$ 代价；标准 Bartels–Stewart 算法改用 Schur 分解将 $\mathbf{A}, \mathbf{B}$ 化为上三角（或实 Schur）形式后逐列回代，复杂度骤降至 $O\left(m^3 + n^3\right)$[@golub-vanloan]。
 
 在控制理论与动力系统稳定性分析中，最重要的特例是 Lyapunov 方程。若实方阵 $\mathbf{A}$ 的所有特征值实部均严格小于零，称 $\mathbf{A}$ 为 Hurwitz 稳定矩阵。
 
 ::: theorem {#thm-ma-lyapunov title="连续与离散时间 Lyapunov 稳定性定理"}
-**(1)** （连续时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 为 Hurwitz 稳定矩阵（即系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定），当且仅当对任意对称正定矩阵 $\mathbf{Q} \succ \mathbf{0}$，连续时间 Lyapunov 方程
+1. （连续时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 为 Hurwitz 稳定矩阵（即系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定），当且仅当对任意对称正定矩阵 $\mathbf{Q} \succ \mathbf{0}$，连续时间 Lyapunov 方程
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} = -\mathbf{Q}
 $$ {#eq-ma-lyap-cont}
 
-    存在唯一的对称正定解 $\mathbf{P} \succ \mathbf{0}$。此时该解具有显式积分表示 $\mathbf{P} = \int_{0}^{\infty} \mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\dif t$。
+存在唯一的对称正定解 $\mathbf{P} \succ \mathbf{0}$。此时该解具有显式积分表示 $\displaystyle \mathbf{P} = \int_{0}^{\infty} \mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\dif t$。
 
-**(2)** （离散时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 满足 $\rho\left(\mathbf{A}\right) < 1$（即离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定），当且仅当对任意 $\mathbf{Q} \succ \mathbf{0}$，离散时间 Lyapunov 方程（Stein 方程）
+2. （离散时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 满足 $\rho\left(\mathbf{A}\right) < 1$（即离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定），当且仅当对任意 $\mathbf{Q} \succ \mathbf{0}$，离散时间 Lyapunov 方程（Stein 方程）
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P}\mathbf{A} - \mathbf{P} = -\mathbf{Q}
 $$ {#eq-ma-lyap-disc}
 
-    存在唯一的对称正定解 $\mathbf{P} = \sum_{k=0}^{\infty}\left(\mathbf{A}^{\mathsf{T}}\right)^k \mathbf{Q}\mathbf{A}^k \succ \mathbf{0}$。
+存在唯一的对称正定解 $\displaystyle \mathbf{P} = \sum_{k=0}^{\infty}\left(\mathbf{A}^{\mathsf{T}}\right)^k \mathbf{Q}\mathbf{A}^k \succ \mathbf{0}$。
 :::
 
 ::: proof
-以连续时间情形为例。若 $\mathbf{A}$ 为 Hurwitz 矩阵，则对一切 $i, j$ 有 $\operatorname{Re}\left(\lambda_i + \lambda_j\right) < 0$，故解唯一且积分 $\mathbf{P} = \int_{0}^{\infty}\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\dif t$ 绝对收敛；显然 $\mathbf{P} = \mathbf{P}^{\mathsf{T}} \succ \mathbf{0}$，且直接求导积分得
+以连续时间情形为例。若 $\mathbf{A}$ 为 Hurwitz 矩阵，则对一切 $i, j$ 有 $\operatorname{Re}\left(\lambda_i + \lambda_j\right) < 0$，故解唯一且积分 $\displaystyle \mathbf{P} = \int_{0}^{\infty}\mathrm{e}^{\mathbf{A}^{\mathsf{T}} t}\mathbf{Q}\mathrm{e}^{\mathbf{A}t}\dif t$ 绝对收敛；显然 $\mathbf{P} = \mathbf{P}^{\mathsf{T}} \succ \mathbf{0}$，且直接求导积分得
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A}
@@ -136,7 +136,7 @@ $$ {numbered=false}
   反之，若存在 $\mathbf{P} \succ \mathbf{0}$ 满足@ref(eq-ma-lyap-cont)，则对 $\mathbf{A}$ 的任一复特征对 $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$（$\mathbf{v} \neq \mathbf{0}$），计算 $\mathbf{v}^{\mathrm{H}}\left(\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A}\right)\mathbf{v} = 2\operatorname{Re}\left(\lambda\right)\mathbf{v}^{\mathrm{H}}\mathbf{P}\mathbf{v} = -\mathbf{v}^{\mathrm{H}}\mathbf{Q}\mathbf{v} < 0$，由 $\mathbf{v}^{\mathrm{H}}\mathbf{P}\mathbf{v} > 0$ 立得 $\operatorname{Re}\left(\lambda\right) < 0$。从能量视角看，二次型 Lyapunov 函数 $V\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\mathbf{P}\mathbf{x}$ 沿轨迹的导数 $\dot{V}\left(\mathbf{x}\right) = -\mathbf{x}^{\mathsf{T}}\mathbf{Q}\mathbf{x} < 0$ 严格递减，保证状态渐近趋于原点。
 :::
 
-对于受控线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}$，最小化无限时域二次代价泛函 $J = \int_{0}^{\infty}\left(\mathbf{x}^{\mathsf{T}}\mathbf{Q}\mathbf{x} + \mathbf{u}^{\mathsf{T}}\mathbf{R}\mathbf{u}\right)\dif t$（$\mathbf{Q} \succeq \mathbf{0},\; \mathbf{R} \succ \mathbf{0}$）的线性二次型调节器（LQR）问题，归结为非线性矩阵二次方程——连续时间代数 Riccati 方程（Algebraic Riccati Equation，ARE）：
+对于受控线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}$，最小化无限时域二次代价泛函 $\displaystyle J = \int_{0}^{\infty}\left(\mathbf{x}^{\mathsf{T}}\mathbf{Q}\mathbf{x} + \mathbf{u}^{\mathsf{T}}\mathbf{R}\mathbf{u}\right)\dif t$（$\mathbf{Q} \succeq \mathbf{0},\; \mathbf{R} \succ \mathbf{0}$）的线性二次型调节器（LQR）问题，归结为非线性矩阵二次方程——连续时间代数 Riccati 方程（Algebraic Riccati Equation，ARE）：
 
 $$
 \mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} - \mathbf{P}\mathbf{B}\mathbf{R}^{-1}\mathbf{B}^{\mathsf{T}}\mathbf{P} + \mathbf{Q} = \mathbf{0}.
@@ -218,7 +218,7 @@ $$ {numbered=false}
 
 故每步均为保谱的酉相似变换。现代实用实现先用有限步 Householder 反射将矩阵约化为上 Hessenberg 形式（埃尔米特矩阵则化为实对称三对角形式），再结合 Wilkinson 位移与隐式双步位移策略（Francis QR 算法），使每步迭代仅需 $O\left(n^2\right)$（对称情形仅 $O\left(n\right)$）运算并实现二次或三次收敛至 Schur 标准形[@golub-vanloan; @trefethen-bau]。
 
-当面对病态线性逆问题 $\mathbf{A}\mathbf{x} \approx \mathbf{b}$ 且观测 $\mathbf{b}$ 含噪声时，直接求伪逆 $\mathbf{A}^+\mathbf{b} = \sum_{i} \sigma_i^{-1}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i$ 会被极小奇异值 $\sigma_i \ll 1$ 剧烈放大噪声。Tikhonov 正则化（岭回归）通过加入 $\ell_2$ 惩罚项稳定求解：
+当面对病态线性逆问题 $\mathbf{A}\mathbf{x} \approx \mathbf{b}$ 且观测 $\mathbf{b}$ 含噪声时，直接求伪逆 $\displaystyle \mathbf{A}^+\mathbf{b} = \sum_{i} \sigma_i^{-1}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i$ 会被极小奇异值 $\sigma_i \ll 1$ 剧烈放大噪声。Tikhonov 正则化（岭回归）通过加入 $\ell_2$ 惩罚项稳定求解：
 
 $$
 \min_{\mathbf{x}} \left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \alpha\left\lVert \mathbf{x} \right\rVert_2^2

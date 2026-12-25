@@ -47,23 +47,23 @@ $$ {#eq-sp-process-def}
 ::: definition {#def-sp-moments title="均值、方差、自协方差与有限维分布"}
 设 $\left\{X_t \mid t \in T\right\}$ 为实值二阶随机过程。
 
-**(1)** 均值函数（Mean Function）定义为 $m_X\left(t\right) = \mathbb{E}\left[X_t\right]$；
+1. 均值函数（Mean Function）定义为 $m_X\left(t\right) = \mathbb{E}\left[X_t\right]$；
 
-**(2)** 方差函数（Variance Function）定义为 $v_X\left(t\right) = \operatorname{Var}\left(X_t\right) = \mathbb{E}\left[\left(X_t - m_X\left(t\right)\right)^2\right]$；
+2. 方差函数（Variance Function）定义为 $v_X\left(t\right) = \operatorname{Var}\left(X_t\right) = \mathbb{E}\left[\left(X_t - m_X\left(t\right)\right)^2\right]$；
 
-**(3)** 自协方差函数（Autocovariance Function）定义为
+3. 自协方差函数（Autocovariance Function）定义为
 
 $$
 C_X\left(s, t\right) = \operatorname{Cov}\left(X_s, X_t\right) = \mathbb{E}\left[\left(X_s - m_X\left(s\right)\right)\left(X_t - m_X\left(t\right)\right)\right];
 $$ {#eq-sp-autocov}
 
-**(4)** 当 $v_X\left(s\right) v_X\left(t\right) > 0$ 时，自相关函数（Autocorrelation Function）定义为
+4. 当 $v_X\left(s\right) v_X\left(t\right) > 0$ 时，自相关函数（Autocorrelation Function）定义为
 
 $$
 \rho_X\left(s, t\right) = \frac{C_X\left(s, t\right)}{\sqrt{v_X\left(s\right) v_X\left(t\right)}}.
 $$ {numbered=false}
 
-**(5)** 对任意正整数 $n$ 与任意有限个时刻 $t_1, \dots, t_n \in T$，随机向量 $\left(X_{t_1}, X_{t_2}, \dots, X_{t_n}\right)$ 的联合概率分布称为该过程的一族有限维分布（Finite-dimensional Distributions）。
+5. 对任意正整数 $n$ 与任意有限个时刻 $t_1, \dots, t_n \in T$，随机向量 $\left(X_{t_1}, X_{t_2}, \dots, X_{t_n}\right)$ 的联合概率分布称为该过程的一族有限维分布（Finite-dimensional Distributions）。
 :::
 
 在乘积空间 $S^T$ 的柱状 $\sigma$-代数上，一族满足对称性与边缘相容性的有限维分布唯一确定随机过程的法则（Kolmogorov 扩张定理，参见[@billingsley-pm; @durrett-probability]）。由此可见，仅知悉每个单独时刻 $t$ 处 $X_t$ 的边缘分布远不足以确定整个过程，因为边缘分布完全丢失了不同时刻之间的跨期依赖结构。
@@ -73,21 +73,21 @@ $$ {numbered=false}
 ::: definition {#def-sp-stationarity title="严格平稳与弱平稳"}
 设指标集 $T$ 对平移封闭（如 $T = \NN, \ZZ, \left[0, +\infty\right)$ 或 $\RR$）。
 
-**(1)** 若对任意正整数 $n$、任意时刻 $t_1, \dots, t_n \in T$ 以及任意使 $t_k + h \in T$ 成立的平移量 $h$，均有有限维分布相等
+1. 若对任意正整数 $n$、任意时刻 $t_1, \dots, t_n \in T$ 以及任意使 $t_k + h \in T$ 成立的平移量 $h$，均有有限维分布相等
 
 $$
 \left(X_{t_1}, \dots, X_{t_n}\right) \stackrel{\mathrm{d}}{=} \left(X_{t_1 + h}, \dots, X_{t_n + h}\right),
 $$ {#eq-sp-strict-stat}
 
-    则称 $X$ 为严格平稳过程（Strictly Stationary Process）。
+则称 $X$ 为严格平稳过程（Strictly Stationary Process）。
 
-**(2)** 若 $X$ 为二阶过程，且存在常数 $\mu \in \RR$、$\sigma^2 \in \left[0, +\infty\right)$ 以及仅依赖于时间差 $h$ 的函数 $\gamma\left(h\right)$，使得对一切合法的 $t, t + h \in T$ 成立
+2. 若 $X$ 为二阶过程，且存在常数 $\mu \in \RR$、$\sigma^2 \in \left[0, +\infty\right)$ 以及仅依赖于时间差 $h$ 的函数 $\gamma\left(h\right)$，使得对一切合法的 $t, t + h \in T$ 成立
 
 $$
 \mathbb{E}\left[X_t\right] = \mu, \qquad \operatorname{Var}\left(X_t\right) = \sigma^2, \qquad \operatorname{Cov}\left(X_t, X_{t + h}\right) = \gamma\left(h\right),
 $$ {#eq-sp-weak-stat}
 
-    则称 $X$ 为弱平稳过程（Weakly Stationary Process，又称宽平稳或二阶平稳过程）。
+则称 $X$ 为弱平稳过程（Weakly Stationary Process，又称宽平稳或二阶平稳过程）。
 :::
 
 若严格平稳过程具有有限二阶矩，则必为弱平稳过程；反之一般不成立，但对高斯过程而言，由于联合分布完全由均值函数与自协方差函数唯一决定，弱平稳与严格平稳完全等价。需要注意，平稳性是概率法则层面而非单条样本路径外观的性质。在实际金融时间序列建模中，资产价格通常呈现明显的非平稳漂移与扩散，而对数收益率在较短时期内往往可近似视为弱平稳过程。
@@ -122,7 +122,7 @@ $$ {#eq-sp-random-walk}
 
 当 $X_0 = 0$ 时，利用独立性与 $\mathbb{E}\left[\xi_i\right] = 0$、$\operatorname{Var}\left(\xi_i\right) = 1$，立得 $\mathbb{E}\left[X_n\right] = 0$，$\operatorname{Var}\left(X_n\right) = n$，标准差 $\operatorname{Std}\left(X_n\right) = \sqrt{n}$。此外，对任意 $0 \leq m \leq n$，将 $X_n$ 拆分为 $X_m + \left(X_n - X_m\right)$ 并利用增量独立性，即得 $\operatorname{Cov}\left(X_m, X_n\right) = \operatorname{Var}\left(X_m\right) = \min\left(m, n\right)$。
 
-随机游走的波动幅度按步数的平方根 $\sqrt{n}$ 扩张。由中心极限定理（@ref(thm-prob-clt)），对每个固定时刻 $t > 0$，缩放过程 $W_t^{(n)} = n^{-1/2} \sum_{k = 1}^{\lfloor n t \rfloor} \xi_k$ 依分布收敛于 $\mathcal{N}\left(0, t\right)$；更深刻地，在连续路径空间 $C\left(\left[0, T\right]\right)$ 上进行线性插值后，整个随机游走路径族弱收敛至标准布朗运动，这即著名的 Donsker 不变原理（参见[@durrett-probability]）。
+随机游走的波动幅度按步数的平方根 $\sqrt{n}$ 扩张。由中心极限定理（@ref(thm-prob-clt)），对每个固定时刻 $t > 0$，缩放过程 $\displaystyle W_t^{(n)} = n^{-1/2} \sum_{k = 1}^{\lfloor n t \rfloor} \xi_k$ 依分布收敛于 $\mathcal{N}\left(0, t\right)$；更深刻地，在连续路径空间 $C\left(\left[0, T\right]\right)$ 上进行线性插值后，整个随机游走路径族弱收敛至标准布朗运动，这即著名的 Donsker 不变原理（参见[@durrett-probability]）。
 
 ### 离散时间马尔可夫链与 Chapman–Kolmogorov 方程
 
@@ -194,7 +194,7 @@ $$ {numbered=false}
 ### 平稳分布、细致平衡与遍历结构
 
 ::: definition {#def-sp-stationary-dist title="平稳分布"}
-设 $\mathbf{P}$ 为离散时间马尔可夫链的一步转移矩阵。若概率行向量 $\boldsymbol{\pi} = \left(\pi_i\right)_{i \in S}$（满足 $\pi_i \geq 0$ 且 $\sum_{i \in S} \pi_i = 1$）满足不动点方程
+设 $\mathbf{P}$ 为离散时间马尔可夫链的一步转移矩阵。若概率行向量 $\boldsymbol{\pi} = \left(\pi_i\right)_{i \in S}$（满足 $\pi_i \geq 0$ 且 $\displaystyle \sum_{i \in S} \pi_i = 1$）满足不动点方程
 
 $$
 \boldsymbol{\pi} = \boldsymbol{\pi} \mathbf{P}, \qquad \text{即 } \pi_j = \sum_{i \in S} \pi_i P_{ij} \quad \left(\forall j \in S\right),
@@ -231,7 +231,7 @@ $$ {numbered=false}
   说明平稳状态下 $\left(X_0, X_1, \dots, X_n\right)$ 与时间反转序列 $\left(X_n, X_{n - 1}, \dots, X_0\right)$ 具有完全相同的联合分布。
 :::
 
-马尔可夫链的长期渐近行为由状态空间的结构性分类决定（系统证明参见[@durrett-probability]），核心概念汇总于@ref(tab-sp-markov-concepts)。对于有限状态、不可约且非周期的马尔可夫链，存在唯一的平稳分布 $\boldsymbol{\pi}$，且无论初始分布 $\boldsymbol{\pi}_0$ 如何，均有 $\lim_{n \to \infty} \left(\boldsymbol{\pi}_0 \mathbf{P}^n\right)_j = \pi_j$；其收敛速率由转移矩阵的第二大特征值模长控制。
+马尔可夫链的长期渐近行为由状态空间的结构性分类决定（系统证明参见[@durrett-probability]），核心概念汇总于@ref(tab-sp-markov-concepts)。对于有限状态、不可约且非周期的马尔可夫链，存在唯一的平稳分布 $\boldsymbol{\pi}$，且无论初始分布 $\boldsymbol{\pi}_0$ 如何，均有 $\displaystyle \lim_{n \to \infty} \left(\boldsymbol{\pi}_0 \mathbf{P}^n\right)_j = \pi_j$；其收敛速率由转移矩阵的第二大特征值模长控制。
 
 ::: table {#tab-sp-markov-concepts caption="马尔可夫链核心结构概念汇总"}
 | **中文术语** | **英文名称** | **数学含义** |
@@ -250,7 +250,7 @@ $$ {numbered=false}
 当离散状态间的跳转不再局限于固定离散步长，而是可在连续时间轴 $\left[0, +\infty\right)$ 上任意时刻发生时，便引出连续时间马尔可夫链（CTMC）。
 
 ::: definition {#def-sp-ctmc title="连续时间马尔可夫链与生成矩阵"}
-设有限状态空间 $S$ 上的连续时间时间齐次马尔可夫过程 $\left\{X_t \mid t \geq 0\right\}$ 的转移概率矩阵为 $\mathbf{P}\left(t\right) = \left(P_{ij}\left(t\right)\right)_{i, j \in S}$，其中 $P_{ij}\left(t\right) = \mathbb{P}\left(X_{s + t} = j \mid X_s = i\right)$，满足半群性质 $\mathbf{P}\left(s + t\right) = \mathbf{P}\left(s\right) \mathbf{P}\left(t\right)$ 与连续性 $\lim_{t \downarrow 0} \mathbf{P}\left(t\right) = \mathbf{I}$。定义其生成矩阵（Generator Matrix，又称 $\mathbf{Q}$-矩阵）为右导数
+设有限状态空间 $S$ 上的连续时间时间齐次马尔可夫过程 $\left\{X_t \mid t \geq 0\right\}$ 的转移概率矩阵为 $\mathbf{P}\left(t\right) = \left(P_{ij}\left(t\right)\right)_{i, j \in S}$，其中 $P_{ij}\left(t\right) = \mathbb{P}\left(X_{s + t} = j \mid X_s = i\right)$，满足半群性质 $\mathbf{P}\left(s + t\right) = \mathbf{P}\left(s\right) \mathbf{P}\left(t\right)$ 与连续性 $\displaystyle \lim_{t \downarrow 0} \mathbf{P}\left(t\right) = \mathbf{I}$。定义其生成矩阵（Generator Matrix，又称 $\mathbf{Q}$-矩阵）为右导数
 
 $$
 \mathbf{Q} = \mathbf{P}'\left(0\right) = \lim_{h \downarrow 0} \frac{\mathbf{P}\left(h\right) - \mathbf{I}}{h}.
@@ -269,7 +269,7 @@ $$
 \frac{\mathrm{d} \mathbf{P}\left(t\right)}{\mathrm{d} t} = \mathbf{P}\left(t\right) \mathbf{Q} = \mathbf{Q} \mathbf{P}\left(t\right), \qquad \mathbf{P}\left(0\right) = \mathbf{I}.
 $$ {#eq-sp-ctmc-kolmogorov}
 
-其唯一解由矩阵指数给出：$\mathbf{P}\left(t\right) = \mathrm{e}^{t \mathbf{Q}} = \sum_{k = 0}^\infty \frac{t^k}{k!} \mathbf{Q}^k$。在概率路径层面，处于状态 $i$ 时系统先等待一个服从指数分布 $\operatorname{Exp}\left(-Q_{ii}\right)$ 的随机停留时间，随后以概率 $Q_{ij} / \left(-Q_{ii}\right)$ 跳转到状态 $j \neq i$。若概率行向量 $\boldsymbol{\pi}$ 满足 $\boldsymbol{\pi} \mathbf{Q} = \mathbf{0}$，则对一切 $t \geq 0$ 均有 $\boldsymbol{\pi} \mathbf{P}\left(t\right) = \boldsymbol{\pi} \mathrm{e}^{t \mathbf{Q}} = \boldsymbol{\pi}$，即 $\boldsymbol{\pi}$ 为 CTMC 的平稳分布。CTMC 广泛运用于排队系统（如 M/M/1 队列）、通信网络、可靠性分析与化学反应动力学。
+其唯一解由矩阵指数给出：$\displaystyle \mathbf{P}\left(t\right) = \mathrm{e}^{t \mathbf{Q}} = \sum_{k = 0}^\infty \frac{t^k}{k!} \mathbf{Q}^k$。在概率路径层面，处于状态 $i$ 时系统先等待一个服从指数分布 $\operatorname{Exp}\left(-Q_{ii}\right)$ 的随机停留时间，随后以概率 $Q_{ij} / \left(-Q_{ii}\right)$ 跳转到状态 $j \neq i$。若概率行向量 $\boldsymbol{\pi}$ 满足 $\boldsymbol{\pi} \mathbf{Q} = \mathbf{0}$，则对一切 $t \geq 0$ 均有 $\boldsymbol{\pi} \mathbf{P}\left(t\right) = \boldsymbol{\pi} \mathrm{e}^{t \mathbf{Q}} = \boldsymbol{\pi}$，即 $\boldsymbol{\pi}$ 为 CTMC 的平稳分布。CTMC 广泛运用于排队系统（如 M/M/1 队列）、通信网络、可靠性分析与化学反应动力学。
 
 ## 泊松过程与更新过程 {#sec-sp-poisson-renewal}
 
@@ -280,11 +280,11 @@ $$ {#eq-sp-ctmc-kolmogorov}
 ::: definition {#def-sp-poisson title="齐次泊松过程"}
 设 $\lambda > 0$ 为常数。计数过程 $\left\{N_t \mid t \geq 0\right\}$ 称为强度（Intensity）或速率为 $\lambda$ 的齐次泊松过程（Homogeneous Poisson Process），若满足：
 
-**(1)** $N_0 = 0$（几乎必然）；
+1. $N_0 = 0$（几乎必然）；
 
-**(2)** 具有独立增量；
+2. 具有独立增量；
 
-**(3)** 对任意 $0 \leq s < t$，增量服从泊松分布 $N_t - N_s \sim \operatorname{Poisson}\left(\lambda\left(t - s\right)\right)$，即
+3. 对任意 $0 \leq s < t$，增量服从泊松分布 $N_t - N_s \sim \operatorname{Poisson}\left(\lambda\left(t - s\right)\right)$，即
 
 $$
 \mathbb{P}\left(N_t - N_s = k\right) = \frac{\left(\lambda\left(t - s\right)\right)^k \mathrm{e}^{-\lambda\left(t - s\right)}}{k!}, \qquad k \in \NN.
@@ -316,20 +316,20 @@ $$
 f_{T_1, \dots, T_n}\left(t_1, \dots, t_n\right) = \lambda^n \mathrm{e}^{-\lambda t_n}, \qquad 0 < t_1 < t_2 < \dots < t_n.
 $$ {numbered=false}
 
-  作线性变量替换 $\tau_1 = t_1, \tau_2 = t_2 - t_1, \dots, \tau_n = t_n - t_{n - 1}$（雅可比行列式为 $1$），由于 $t_n = \sum_{k = 1}^n \tau_k$，立即得到联合密度分解为
+  作线性变量替换 $\tau_1 = t_1, \tau_2 = t_2 - t_1, \dots, \tau_n = t_n - t_{n - 1}$（雅可比行列式为 $1$），由于 $\displaystyle t_n = \sum_{k = 1}^n \tau_k$，立即得到联合密度分解为
 
 $$
 f_{\tau_1, \dots, \tau_n}\left(s_1, \dots, s_n\right) = \prod_{k = 1}^n \left(\lambda \mathrm{e}^{-\lambda s_k}\right), \qquad s_1, \dots, s_n > 0.
 $$ {numbered=false}
 
-  这证明了 $\tau_1, \dots, \tau_n$ 相互独立同分布于 $\operatorname{Exp}\left(\lambda\right)$。独立同分布指数随机变量之和服从伽马分布，故 $T_n = \sum_{k = 1}^n \tau_k \sim \operatorname{Gamma}\left(n, \lambda\right)$。
+  这证明了 $\tau_1, \dots, \tau_n$ 相互独立同分布于 $\operatorname{Exp}\left(\lambda\right)$。独立同分布指数随机变量之和服从伽马分布，故 $\displaystyle T_n = \sum_{k = 1}^n \tau_k \sim \operatorname{Gamma}\left(n, \lambda\right)$。
 :::
 
 ### 非齐次泊松过程与复合泊松过程
 
 在实际问题中，事件到达率往往随时间周期性波动（例如股票市场开盘与收盘阶段成交密集，盘中相对平缓），且每次事件往往伴随着随机规模的冲击（如单笔交易金额或单次保险理赔额）。为此自然发展出泊松过程的两类核心推广：
 
-第一类是非齐次泊松过程（Nonhomogeneous Poisson Process），允许强度为非负局部可积函数 $\lambda\left(t\right)$。定义累计强度函数 $\Lambda\left(t\right) = \int_0^t \lambda\left(s\right) \dif s$，过程仍具有独立增量，但在任意区间 $\left[s, t\right]$ 上增量满足
+第一类是非齐次泊松过程（Nonhomogeneous Poisson Process），允许强度为非负局部可积函数 $\lambda\left(t\right)$。定义累计强度函数 $\displaystyle \Lambda\left(t\right) = \int_0^t \lambda\left(s\right) \dif s$，过程仍具有独立增量，但在任意区间 $\left[s, t\right]$ 上增量满足
 
 $$
 N_t - N_s \sim \operatorname{Poisson}\left(\Lambda\left(t\right) - \Lambda\left(s\right)\right).
@@ -358,7 +358,7 @@ $$
 若放宽@ref(prop-sp-poisson-interarrival) 中等待时间服从指数分布的限制，允许事件间隔服从任意正值分布，则得到更广泛的更新过程。
 
 ::: definition {#def-sp-renewal title="更新过程"}
-设 $\tau_1, \tau_2, \dots$ 为独立同分布的严格正随机变量（分布函数记为 $F$，满足 $F\left(0\right) = 0$）。记第 $n$ 次更新时刻为 $T_n = \sum_{i = 1}^n \tau_i$（约定 $T_0 = 0$），则计数过程
+设 $\tau_1, \tau_2, \dots$ 为独立同分布的严格正随机变量（分布函数记为 $F$，满足 $F\left(0\right) = 0$）。记第 $n$ 次更新时刻为 $\displaystyle T_n = \sum_{i = 1}^n \tau_i$（约定 $T_0 = 0$），则计数过程
 
 $$
 N\left(t\right) = \sup \left\{n \in \NN \mid T_n \leq t\right\}
@@ -377,4 +377,4 @@ $$
 $$ {#eq-sp-elementary-renewal}
 :::
 
-基本更新定理的严格证明结合了强大数律与 Wald 恒等式（参见[@durrett-probability]）：由 $T_{N\left(t\right)} \leq t < T_{N\left(t\right) + 1}$ 两端除以 $N\left(t\right)$ 并利用强大数律 $T_n / n \to \mu$（几乎必然），立得样本路径版本的更新极限定理 $\lim_{t \to \infty} N\left(t\right) / t = 1 / \mu$（几乎必然）；而证明期望形@ref(eq-sp-elementary-renewal)需对截断等待时间应用 Wald 恒等式控制超调量 $T_{N\left(t\right) + 1} - t$。更新过程在工业设备维护、可靠性工程与排队论的稳态分析中占据基础地位。
+基本更新定理的严格证明结合了强大数律与 Wald 恒等式（参见[@durrett-probability]）：由 $T_{N\left(t\right)} \leq t < T_{N\left(t\right) + 1}$ 两端除以 $N\left(t\right)$ 并利用强大数律 $T_n / n \to \mu$（几乎必然），立得样本路径版本的更新极限定理 $\displaystyle \lim_{t \to \infty} N\left(t\right) / t = 1 / \mu$（几乎必然）；而证明期望形@ref(eq-sp-elementary-renewal)需对截断等待时间应用 Wald 恒等式控制超调量 $T_{N\left(t\right) + 1} - t$。更新过程在工业设备维护、可靠性工程与排队论的稳态分析中占据基础地位。
