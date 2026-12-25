@@ -13,9 +13,32 @@ title: "核心矩阵理论与谱分析"
 
 给定矩阵 $\mathbf{A} \in \RR^{m \times n}$，其列向量所张成的子空间称为列空间 $\operatorname{Col}\left(\mathbf{A}\right) = \im\left(\mathbf{A}\right) \subseteq \RR^m$，行向量（即 $\mathbf{A}^{\mathsf{T}}$ 的列向量）所张成的子空间称为行空间 $\operatorname{Row}\left(\mathbf{A}\right) = \operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right) \subseteq \RR^n$。矩阵的秩（Rank）定义为列空间的维数：$\rank\left(\mathbf{A}\right) = \dim\left(\operatorname{Col}\left(\mathbf{A}\right)\right)$。基本行变换不改变行空间，也不改变列向量间的线性相关关系，且行阶梯形矩阵中主元个数同时等于非零行数与主元列数，由此得到一个看似平凡却极为深刻的基本事实：任意矩阵的行秩恒等于列秩，即 $\rank\left(\mathbf{A}\right) = \rank\left(\mathbf{A}^{\mathsf{T}}\right) \leq \min\left(m, n\right)$。
 
-依据秩的大小，矩阵常划分为若干结构类型：若 $\rank\left(\mathbf{A}\right) = \min\left(m, n\right)$ 称满秩（Full Rank）；细分为满列秩（$\rank\left(\mathbf{A}\right) = n$）与满行秩（$\rank\left(\mathbf{A}\right) = m$）；若 $\rank\left(\mathbf{A}\right) < \min\left(m, n\right)$ 称秩亏（Rank Deficient）；若 $\rank\left(\mathbf{A}\right) = r \ll \min\left(m, n\right)$ 称低秩矩阵（Low-Rank Matrix）。任一秩为 $r$ 的矩阵均存在秩分解（Rank Factorization）$\mathbf{A} = \mathbf{C}\mathbf{R}$，其中 $\mathbf{C} \in \RR^{m \times r}$ 列满秩（列为 $\operatorname{Col}\left(\mathbf{A}\right)$ 的基），$\mathbf{R} \in \RR^{r \times n}$ 行满秩。
+依据秩的大小，矩阵常划分为若干结构类型：若 $\rank\left(\mathbf{A}\right) = \min\left(m, n\right)$ 称满秩（Full Rank）；细分为满列秩（$\rank\left(\mathbf{A}\right) = n$）与满行秩（$\rank\left(\mathbf{A}\right) = m$）；若 $\rank\left(\mathbf{A}\right) < \min\left(m, n\right)$ 称秩亏（Rank Deficient）；若 $\rank\left(\mathbf{A}\right) = r \ll \min\left(m, n\right)$ 称低秩矩阵（Low-Rank Matrix）。Strang 与 Hiranabe 将列–行秩分解 $\mathbf{A} = \mathbf{C}\mathbf{R}$ 视作五大核心矩阵分解之首，它以最直观的方式同时给出列空间基、行空间基以及「列秩 $=$ 行秩」的构造性证明[@strang-la; @hiranabe-art-la]。
 
-矩阵 $\mathbf{A}$ 及其转置 $\mathbf{A}^{\mathsf{T}}$ 在定义域 $\RR^n$ 与值域 $\RR^m$ 中共同刻画了四个基本子空间，它们之间的维数与正交直和关系构成了吉尔伯特·斯特朗（Gilbert Strang）所称的“线性代数基本定理”[@strang-la]。
+::: proposition {#prop-la-cr-decomp title="列–行秩分解（A = CR）与列秩等于行秩"}
+对任意非零矩阵 $\mathbf{A} \in \RR^{m \times n}$，从左向右扫描其各列，保留所有无法被左侧已有列线性表出的独立列构成列满秩矩阵 $\mathbf{C} \in \RR^{m \times r}$，并将 $\mathbf{A}$ 的全部 $n$ 列用 $\mathbf{C}$ 的线性组合系数依次排成行满秩矩阵 $\mathbf{R} \in \RR^{r \times n}$（即 $\mathbf{A}$ 的行最简形删去零行所得），则有
+
+$$
+\mathbf{A} = \mathbf{C}\mathbf{R},
+$$ {#eq-la-cr-decomp}
+
+且由此立得列秩等于行秩：$\dim\left(\operatorname{Col}\left(\mathbf{A}\right)\right) = \dim\left(\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)\right) = r$。
+:::
+
+::: proof
+按右乘列组合视角（@ref(tab-la-mul-patterns) 模式 P1），$\mathbf{A} = \mathbf{C}\mathbf{R}$ 表明 $\mathbf{A}$ 的每一列皆是 $\mathbf{C}$ 的 $r$ 个线性无关列的线性组合，故列秩为 $r$；按左乘行组合视角（模式 P2），同一等式 $\mathbf{A} = \mathbf{C}\mathbf{R}$ 表明 $\mathbf{A}$ 的每一行皆是 $\mathbf{R}$ 的 $r$ 个行的线性组合，故行秩不超过 $r$。反之，对 $\mathbf{A}^{\mathsf{T}}$ 重复同样论证得列秩不超过行秩，因此列秩与行秩必然相等且等于 $r$（$\mathbf{R}$ 的 $r$ 行亦必线性无关）。例如：
+
+$$
+\mathbf{A} = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 3 & 5 \end{bmatrix}
+= \begin{bmatrix} 1 & 2 \\ 2 & 3 \end{bmatrix}
+\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}
+= \mathbf{C}\mathbf{R},
+$$ {numbered=false}
+
+其中第 $3$ 列等于前两列之和，故 $\mathbf{C}$ 保留前两列，而 $\mathbf{R}$ 忠实记录各列的重构权重，清晰展现列秩与行秩均为 $2$。
+:::
+
+矩阵 $\mathbf{A}$ 及其转置 $\mathbf{A}^{\mathsf{T}}$ 在定义域 $\RR^n$ 与值域 $\RR^m$ 中共同刻画了四个基本子空间，它们之间的维数与正交直和关系构成了吉尔伯特·斯特朗（Gilbert Strang）所称的「线性代数基本定理」[@strang-la]。
 
 ::: theorem {#thm-la-four-subspaces title="线性代数基本定理与矩阵的秩–零度定理"}
 设 $\mathbf{A} \in \RR^{m \times n}$ 且 $r = \rank\left(\mathbf{A}\right)$。则与 $\mathbf{A}$ 关联的四大基本子空间具有如下维数：
@@ -334,6 +357,10 @@ $$ {numbered=false}
 3. **马尔可夫矩阵（列随机矩阵）与稳态分布**：若方阵 $\mathbf{A}$ 所有元素非负且每列之和为 $1$（$\mathbf{1}^{\mathsf{T}}\mathbf{A} = \mathbf{1}^{\mathsf{T}}$），则矩阵 $\mathbf{A} - \mathbf{I}$ 每列之和为零，故 $\mathbf{1}^{\mathsf{T}}\left(\mathbf{A} - \mathbf{I}\right) = \mathbf{0}^{\mathsf{T}}$，必有 $\lambda_1 = 1$ 为特征值；且其余特征值均满足 $\left\lvert \lambda_i \right\rvert \leq 1$。当 $\mathbf{A}$ 元素严格为正时，$\left\lvert \lambda_i \right\rvert < 1$（$i \geq 2$），从而任意概率初值 $\mathbf{u}_0$ 经迭代 $\mathbf{u}_k = \mathbf{A}^k \mathbf{u}_0$ 保持总量 $\mathbf{1}^{\mathsf{T}}\mathbf{u}_k = 1$ 不变，并在 $k \to \infty$ 时收敛至对应于 $\lambda_1 = 1$ 的唯一稳态分布 $\mathbf{u}_\infty = c_1 \mathbf{v}_1$。
 :::
 
+将上述各类实方阵的特征值在复平面 $\CC$ 中的分布几何汇于一图，便得到 Kenji Hiranabe 绘制的「特征值分布图」（@ref(fig-la-map-of-eigenvalues)）[@hiranabe-art-la]：零矩阵与幂零矩阵收缩于原点、实对称阵落于实轴、正定阵落于正实半轴、反对称阵落于虚轴、正交阵落于单位圆周、马尔可夫阵落于单位闭圆盘且必含 $\lambda = 1$、投影阵仅取 $\left\{0, 1\right\}$，一图即可建立对十二类核心方阵谱位置的直觉锚点。
+
+![十二类常见实方阵的特征值在复平面上的几何分布图（引自 Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu，CC BY-NC 4.0）](../assets/figures/la_map_of_eigenvalues.png) {#fig-la-map-of-eigenvalues caption="十二类常见实方阵的特征值在复平面上的几何分布图（图源：Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu）"}
+
 与矩阵变换相联系，矩阵空间上存在四种经典等价关系（参见@ref(math-foundations::def-sets-equiv-relation)），它们所保持的不变量归纳于@ref(tab-la-matrix-relations)。
 
 ::: table {#tab-la-matrix-relations caption="矩阵的相似、合同、等价与正交相似关系对比（$\\mathbf{P}, \\mathbf{Q}$ 可逆，正交相似中 $\\mathbf{Q}^{\\mathsf{T}} \\mathbf{Q} = \\mathbf{I}$）"}
@@ -422,7 +449,19 @@ $$ {numbered=false}
   两端左乘 $\mathbf{Q}$、右乘 $\mathbf{Q}^{\mathsf{T}}$ 即得 $\mathbf{A} = \mathbf{Q} \boldsymbol{\Lambda} \mathbf{Q}^{\mathsf{T}}$，按外积展开即为@ref(eq-la-spectral)。
 :::
 
-谱定理的几何意义极为直观：任何实对称线性变换本质上都是在某组相互垂直的主轴方向（$\mathbf{q}_1, \dots, \mathbf{q}_n$）上独立施加纯拉伸（倍率 $\lambda_i$），毫无旋转或剪切耦合。
+谱定理的几何意义极为直观：任何实对称线性变换本质上都是在某组相互垂直的主轴方向（$\mathbf{q}_1, \dots, \mathbf{q}_n$）上独立施加纯拉伸（倍率 $\lambda_i$），毫无旋转或剪切耦合。若记 $\mathbf{P}_i = \mathbf{q}_i \mathbf{q}_i^{\mathsf{T}}$ 为向第 $i$ 条特征直线投射的秩一正交投影矩阵，则谱展开 @ref(eq-la-spectral)（对应@ref(tab-la-mul-patterns) 模式 P4）同时伴随一组完备的**单位分解（Resolution of the Identity）**恒等式[@hiranabe-art-la]：
+
+$$
+\mathbf{A} = \sum_{i=1}^n \lambda_i \mathbf{P}_i,
+\qquad
+\sum_{i=1}^n \mathbf{P}_i = \mathbf{Q}\mathbf{Q}^{\mathsf{T}} = \mathbf{I}_n,
+\qquad
+\mathbf{P}_i \mathbf{P}_j = \delta_{ij} \mathbf{P}_i,
+\qquad
+\mathbf{P}_i^{\mathsf{T}} = \mathbf{P}_i,
+$$ {#eq-la-spectral-proj}
+
+即这组正交投影算子各自对称幂等、两两正交且总和等于恒等算子，将空间完整正交拆解为 $n$ 条互不干扰的一维不变子空间。
 
 ### 凯莱–哈密顿定理
 

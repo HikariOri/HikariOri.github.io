@@ -105,9 +105,13 @@ $$ {#eq-la-invertible-equiv}
 | 佩龙–弗罗贝尼乌斯定理（Perron–Frobenius） | 不可约非负矩阵存在正的主导实特征值及正特征向量 |
 :::
 
+若从集合包含关系俯瞰整个矩阵家族及其对应的分解工具，Kenji Hiranabe 绘制的「矩阵世界」全景图（@ref(fig-la-matrix-world)）清晰地呈现了从一般矩形矩阵（$\mathbf{A} = \mathbf{C}\mathbf{R}$ 与 SVD $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$）逐层收窄至方阵（$\mathbf{A} = \mathbf{L}\mathbf{U}$ 与 $\mathbf{A} = \mathbf{Q}\mathbf{R}$）、可对角化矩阵（$\mathbf{A} = \mathbf{X}\boldsymbol{\Lambda}\mathbf{X}^{-1}$；不可对角化则归于若尔当标准形）、正规矩阵（$\mathbf{A}^{\mathsf{T}}\mathbf{A} = \mathbf{A}\mathbf{A}^{\mathsf{T}}$）、对称/正交/半正定/正定/投影/置换与对角矩阵的层级谱系[@hiranabe-art-la]。阅读该图时须附注一处复数域细节：图中正规矩阵（如实旋转矩阵与反对称矩阵）一般须在**复数域上借助酉矩阵对角化**（$\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$），而实正交对角化 $\mathbf{S} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$ 恰刻画实对称矩阵。
+
+![线性代数中的矩阵世界全景图：各类矩阵家族的包含层级与对应分解（引自 Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu，CC BY-NC 4.0）](../assets/figures/la_matrix_world.png) {#fig-la-matrix-world caption="线性代数中的矩阵世界全景图：各类矩阵家族的包含层级与对应分解（图源：Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu）"}
+
 若从问题驱动的视角俯瞰全篇，线性代数始终围绕着若干核心追问层层展开：用向量、矩阵与张量表示数学对象；用向量空间、基与维数刻画空间结构；用线性映射描述变换，并以秩、核与像追踪维度的保留与坍缩；用逆矩阵与伪逆回答可逆恢复，用行列式度量有向体积变化；用特征值锁定不变主轴，用内积与范数重建长度、角度与距离；用 LU、QR、Cholesky 与 SVD 拆解复杂算子；用梯度、雅可比、海森矩阵与优化算法求解高维极值；用 PCA 与截断 SVD 压缩信息；最终经由张量代数与泛函分析通向多线性与无限维世界。
 
-对于希望进一步深造的读者，入门直觉与几何图像首推 Strang 的《Introduction to Linear Algebra》[@strang-la]；抽象算子与无行列式谱理论推崇 Axler 的《Linear Algebra Done Right》[@axler-ladw]；高阶矩阵不等式与谱扰动理论的权威参考为 Horn 与 Johnson 的《Matrix Analysis》[@horn-johnson-matrix]；工程推导与机器学习数学可常备 Petersen 与 Pedersen 的《The Matrix Cookbook》[@petersen-matrix-cookbook]、Deisenroth 等人的《Mathematics for Machine Learning》[@deisenroth-mml]以及 Boyd 与 Vandenberghe 的《Convex Optimization》[@boyd-vandenberghe-convex]。
+对于希望进一步深造的读者，入门直觉与几何图像首推 Strang 的《Introduction to Linear Algebra》[@strang-la] 以及 Kenji Hiranabe 配图整理的《The Art of Linear Algebra》[@hiranabe-art-la]；抽象算子与无行列式谱理论推崇 Axler 的《Linear Algebra Done Right》[@axler-ladw]；高阶矩阵不等式与谱扰动理论的权威参考为 Horn 与 Johnson 的《Matrix Analysis》[@horn-johnson-matrix]；工程推导与机器学习数学可常备 Petersen 与 Pedersen 的《The Matrix Cookbook》[@petersen-matrix-cookbook]、Deisenroth 等人的《Mathematics for Machine Learning》[@deisenroth-mml]以及 Boyd 与 Vandenberghe 的《Convex Optimization》[@boyd-vandenberghe-convex]。
 
 ## 跨学科典型应用 {#sec-la-applications}
 

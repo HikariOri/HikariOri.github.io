@@ -202,6 +202,17 @@ $$ {#eq-la-elim-matrix}
 
 - **置换矩阵（Permutation Matrix）**：由单位矩阵重排行（或列）得到，每行每列恰含一个 $1$、其余为 $0$。$n$ 阶置换矩阵共有 $n!$ 个，构成乘法群（对称群 $S_n$ 的矩阵表示），且任一置换矩阵皆为正交矩阵，满足 $\mathbf{P}^{-1} = \mathbf{P}^{\mathsf{T}}$。
 
+进一步从结构化视角审视矩阵，任意 $m \times n$ 矩阵都可同时被看作 $1$ 个整体算子、$mn$ 个标量、$n$ 个列向量或 $m$ 个行向量；而在矩阵分解与动力系统推导中，真正反复出现的矩阵乘法组合可提炼为四类「实用乘法模式」（Practical Patterns）[@hiranabe-art-la]，汇总于@ref(tab-la-mul-patterns)。
+
+::: table {#tab-la-mul-patterns caption="矩阵乘法的四类实用结构模式（依据《The Art of Linear Algebra》整理）"}
+| **模式** | **矩阵形式** | **代数展开与几何动作** | **典型出现场景** |
+| --- | --- | --- | --- |
+| 模式 P1（右乘列组合） | $\mathbf{A}\mathbf{B}$ | $\mathbf{A}\mathbf{B}$ 的每一列皆为 $\mathbf{A}$ 各列的线性组合；特例 $\mathbf{A}\mathbf{D}$ 将第 $j$ 列缩放 $d_j$ 倍 | $\mathbf{A} = \mathbf{C}\mathbf{R}$、$\mathbf{A} = \mathbf{Q}\mathbf{R}$ |
+| 模式 P2（左乘行组合） | $\mathbf{E}\mathbf{A}$ | $\mathbf{E}\mathbf{A}$ 的每一行皆为 $\mathbf{A}$ 各行的线性组合；特例 $\mathbf{D}\mathbf{A}$ 将第 $i$ 行缩放 $d_i$ 倍 | 高斯消元 $\mathbf{E}\mathbf{A} = \mathbf{U}$、$\mathbf{A} = \mathbf{C}\mathbf{R}$ |
+| 模式 P3（基–对角–坐标） | $\mathbf{X}\mathbf{D}\mathbf{c}$ | $\sum_{i=1}^n d_i c_i \mathbf{x}_i$：将各基向量按对角倍率与坐标加权叠加 | 差分方程 $\mathbf{A}^k\mathbf{u}_0$、微分方程 $\mathrm{e}^{\mathbf{A}t}\mathbf{u}_0$ |
+| 模式 P4（夹心秩一展开） | $\mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}}$ | $\sum_{i=1}^r d_i \mathbf{u}_i \mathbf{v}_i^{\mathsf{T}}$：将矩阵拆解为带权重的秩一外积之和 | 谱分解 $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$、奇异值分解 $\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ |
+:::
+
 矩阵乘法满足结合律 $\left(\mathbf{A}\mathbf{B}\right)\mathbf{C} = \mathbf{A}\left(\mathbf{B}\mathbf{C}\right)$、左右分配律 $\mathbf{A}\left(\mathbf{B} + \mathbf{C}\right) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ 与 $\left(\mathbf{A} + \mathbf{B}\right)\mathbf{C} = \mathbf{A}\mathbf{C} + \mathbf{B}\mathbf{C}$，以及数乘相容性 $\lambda\left(\mathbf{A}\mathbf{B}\right) = \left(\lambda \mathbf{A}\right)\mathbf{B} = \mathbf{A}\left(\lambda \mathbf{B}\right)$。然而，与实数乘法存在两项根本差异：其一，矩阵乘法一般不满足交换律，即通常 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$（甚至一侧有定义而另一侧无定义）；其二，消去律一般不成立，非零矩阵之积可能为零矩阵（称为零因子），故由 $\mathbf{A}\mathbf{B} = \mathbf{A}\mathbf{C}$ 不能推出 $\mathbf{B} = \mathbf{C}$，除非 $\mathbf{A}$ 左可逆。
 
 矩阵的转置（Transpose）定义为 $\left(\mathbf{A}^{\mathsf{T}}\right)_{ij} = A_{ji}$，满足 $\left(\mathbf{A}^{\mathsf{T}}\right)^{\mathsf{T}} = \mathbf{A}$ 与反序律 $\left(\mathbf{A}\mathbf{B}\right)^{\mathsf{T}} = \mathbf{B}^{\mathsf{T}} \mathbf{A}^{\mathsf{T}}$。对于复矩阵 $\mathbf{A} \in \CC^{m \times n}$，记逐元素复共轭矩阵为 $\overline{A}_{ij} = \overline{a_{ij}}$，定义共轭转置（Conjugate Transpose / Hermitian Transpose）为

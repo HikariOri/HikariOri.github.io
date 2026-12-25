@@ -121,26 +121,37 @@ $$ {numbered=false}
 
 ## 三角分解与正交三角分解 {#sec-la-lu-qr-chol}
 
-矩阵分解的核心哲学在于将一般矩阵改写为若干结构简单、性质优良的因子矩阵（三角阵、正交阵、对角阵）之积，从而将求逆、求解线性系统、谱分析与低秩压缩转化为高速且稳定的基本步骤。全章涉及的主流矩阵分解汇总于@ref(tab-la-decompositions)。
+矩阵分解的核心哲学在于将一般矩阵改写为若干结构简单、性质优良的因子矩阵（三角阵、正交阵、对角阵）之积，从而将求逆、求解线性系统、谱分析与低秩压缩转化为高速且稳定的基本步骤。其中 $\mathbf{A} = \mathbf{C}\mathbf{R}$、$\mathbf{A} = \mathbf{L}\mathbf{U}$、$\mathbf{A} = \mathbf{Q}\mathbf{R}$、$\mathbf{S} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$ 与 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 被称为串联现代线性代数的「五大核心矩阵分解」（直观图解见@ref(fig-la-five-factorizations)）[@strang-la; @hiranabe-art-la]，全章涉及的主流矩阵分解汇总于@ref(tab-la-decompositions)。
+
+![五大核心矩阵分解直观图解：CR、LU、QR、对称特征分解与 SVD（引自 Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu，CC BY-NC 4.0）](../assets/figures/la_five_factorizations.png) {#fig-la-five-factorizations caption="五大核心矩阵分解直观图解：CR、LU、QR、对称特征分解与 SVD（图源：Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu）"}
 
 ::: table {#tab-la-decompositions caption="主流矩阵分解形式与适用条件总览"}
 | **分解名称** | **矩阵形式** | **适用条件** |
 | --- | --- | --- |
+| 列–行秩分解（CR） | $\mathbf{A} = \mathbf{C}\mathbf{R}$ | 任意矩形矩阵（@ref(prop-la-cr-decomp)） |
 | LU / LDU 分解 | $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$ 或 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{U}$ | 一般方阵（配合行置换选主元） |
 | QR 分解 | $\mathbf{A} = \mathbf{Q}\mathbf{R}$ | 任意矩形矩阵 |
 | Cholesky 分解 | $\mathbf{A} = \mathbf{L} \mathbf{L}^{\mathsf{T}}$ | 实对称正定矩阵（$\mathbf{A} \succ \mathbf{0}$） |
 | $\mathbf{L}\mathbf{D}\mathbf{L}^{\mathsf{T}}$ 分解 | $\mathbf{A} = \mathbf{L} \mathbf{D} \mathbf{L}^{\mathsf{T}}$ | 实对称矩阵（不定情形配合置换与分块） |
-| 特征分解 | $\mathbf{A} = \mathbf{P} \boldsymbol{\Lambda} \mathbf{P}^{-1}$ | 可对角化方阵 |
+| 特征分解 | $\mathbf{A} = \mathbf{P} \boldsymbol{\Lambda} \mathbf{P}^{-1}$ | 可对角化方阵（实对称阵为 $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$） |
 | 奇异值分解（SVD） | $\mathbf{A} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}}$ | 任意实（或复）矩形矩阵 |
 | 舒尔分解（Schur） | $\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{\mathrm{H}}$ | 任意复方阵（实阵对应准上三角实舒尔形） |
 | 若尔当标准形（Jordan） | $\mathbf{A} = \mathbf{P} \mathbf{J} \mathbf{P}^{-1}$ | 任意复方阵 |
 | 极分解（Polar） | $\mathbf{A} = \mathbf{Q} \mathbf{H}$ | 任意矩阵（矩形情形 $\mathbf{Q}$ 为部分等距） |
 | 非负矩阵分解（NMF） | $\mathbf{A} \approx \mathbf{W} \mathbf{H}$ | 元素非负矩阵 |
+| FFT 蝶形分解 | $\mathbf{F}_{2m} = \left[\begin{smallmatrix}\mathbf{I}_m & \mathbf{D}_m \\ \mathbf{I}_m & -\mathbf{D}_m\end{smallmatrix}\right]\left[\begin{smallmatrix}\mathbf{F}_m & \mathbf{0} \\ \mathbf{0} & \mathbf{F}_m\end{smallmatrix}\right]\mathbf{P}$ | 偶数阶离散傅里叶矩阵（@ref(prop-la-fft-factor)） |
 :::
 
 ### LU 分解与 QR 分解
 
-高斯消元过程的矩阵记录便是 LU 分解：对一般方阵 $\mathbf{A} \in \RR^{n \times n}$，引入行置换矩阵 $\mathbf{P}$（用于选主元，避免零主元或极小主元引发数值不稳定），可将其分解为 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$，其中 $\mathbf{L}$ 为主对角线全为 $1$ 的单位下三角矩阵，$\mathbf{U}$ 为上三角矩阵。在无行交换情形下，若消元矩阵按从左到右逐列消元写作 $\mathbf{E}\mathbf{A} = \mathbf{U}$（其中 $\mathbf{E} = \cdots \mathbf{E}_{32}\mathbf{E}_{31}\mathbf{E}_{21}$），其逆 $\mathbf{L} = \mathbf{E}^{-1} = \mathbf{E}_{21}^{-1}\mathbf{E}_{31}^{-1}\mathbf{E}_{32}^{-1}\cdots$ 具有一个极其优雅的结构优势[@strang-la]：虽然乘积 $\mathbf{E}$ 会因先前行减法而产生交叉耦合项，但在反向乘积 $\mathbf{L}$ 中，每一步消元的乘子 $\ell_{ij}$（@ref(eq-la-elim-matrix)）直接无干扰地落入 $\mathbf{L}$ 的第 $\left(i, j\right)$ 位置，因此 $\mathbf{L}$ 的稀疏性与非零填充远优于 $\mathbf{E}$。LU 分解本身耗费约 $\frac{2}{3}n^3$ 次浮点运算（乘法与加法各约 $\frac{1}{3}n^3$ 次）；分解完成后，求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 只需两步 $O\left(n^2\right)$ 运算：先由前向代入解 $\mathbf{L}\mathbf{y} = \mathbf{P}\mathbf{b}$，再由回代解 $\mathbf{U}\mathbf{x} = \mathbf{y}$，尤其适合系数矩阵固定而右端项反复变化的批量求解；同时行列式直接由 $\mathbf{U}$ 的对角元乘积读出：$\det\left(\mathbf{A}\right) = \det\left(\mathbf{P}\right)^{-1} \prod_{i=1}^n U_{ii}$。若将 $\mathbf{U}$ 的主对角元进一步提出，即得对称化的 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{U}$ 分解。
+高斯消元过程的矩阵记录便是 LU 分解：对一般方阵 $\mathbf{A} \in \RR^{n \times n}$，引入行置换矩阵 $\mathbf{P}$（用于选主元，避免零主元或极小主元引发数值不稳定），可将其分解为 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$，其中 $\mathbf{L}$ 为主对角线全为 $1$ 的单位下三角矩阵，$\mathbf{U}$ 为上三角矩阵。在无行交换情形下，若消元矩阵按从左到右逐列消元写作 $\mathbf{E}\mathbf{A} = \mathbf{U}$（其中 $\mathbf{E} = \cdots \mathbf{E}_{32}\mathbf{E}_{31}\mathbf{E}_{21}$），其逆 $\mathbf{L} = \mathbf{E}^{-1} = \mathbf{E}_{21}^{-1}\mathbf{E}_{31}^{-1}\mathbf{E}_{32}^{-1}\cdots$ 具有一个极其优雅的结构优势[@strang-la]：虽然乘积 $\mathbf{E}$ 会因先前行减法而产生交叉耦合项，但在反向乘积 $\mathbf{L}$ 中，每一步消元的乘子 $\ell_{ij}$（@ref(eq-la-elim-matrix)）直接无干扰地落入 $\mathbf{L}$ 的第 $\left(i, j\right)$ 位置，因此 $\mathbf{L}$ 的稀疏性与非零填充远优于 $\mathbf{E}$。从矩阵乘法的外积视角（列乘行之和）看，LU 分解还有一层极为直观的**递归秩一剥离（Recursive Rank-1 Peeling）**图景[@hiranabe-art-la]：
+
+$$
+\mathbf{A} = \mathbf{l}_1 \mathbf{u}_1^{\mathsf{T}} + \begin{bmatrix} 0 & \mathbf{0}^{\mathsf{T}} \\ \mathbf{0} & \mathbf{A}_2 \end{bmatrix}
+= \mathbf{l}_1 \mathbf{u}_1^{\mathsf{T}} + \mathbf{l}_2 \mathbf{u}_2^{\mathsf{T}} + \dots + \mathbf{l}_n \mathbf{u}_n^{\mathsf{T}} = \mathbf{L}\mathbf{U},
+$$ {#eq-la-lu-peeling}
+
+其中 $\mathbf{u}_1^{\mathsf{T}}$ 为 $\mathbf{A}$ 的第 $1$ 行，$\mathbf{l}_1$ 为 $\mathbf{A}$ 的第 $1$ 列除以主元 $a_{11}$；剥离出秩一外积 $\mathbf{l}_1 \mathbf{u}_1^{\mathsf{T}}$ 后，右下角余块 $\mathbf{A}_2$ 恰好是 $a_{11}$ 的舒尔补（@ref(def-la-schur-comp)），对 $\mathbf{A}_2$ 递归执行同一剥离操作即可将 $\mathbf{A}$ 完整拆解为 $n$ 个逐级缩小的秩一矩阵之和。LU 分解本身耗费约 $\frac{2}{3}n^3$ 次浮点运算（乘法与加法各约 $\frac{1}{3}n^3$ 次）；分解完成后，求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 只需两步 $O\left(n^2\right)$ 运算：先由前向代入解 $\mathbf{L}\mathbf{y} = \mathbf{P}\mathbf{b}$，再由回代解 $\mathbf{U}\mathbf{x} = \mathbf{y}$，尤其适合系数矩阵固定而右端项反复变化的批量求解；同时行列式直接由 $\mathbf{U}$ 的对角元乘积读出：$\det\left(\mathbf{A}\right) = \det\left(\mathbf{P}\right)^{-1} \prod_{i=1}^n U_{ii}$。若将 $\mathbf{U}$ 的主对角元进一步提出，即得对称化的 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{U}$ 分解。
 
 对于任意列满秩矩形矩阵 $\mathbf{A} \in \RR^{m \times n}$（$m \geq n$），薄 QR 分解（Reduced QR Decomposition）写为 $\mathbf{A} = \mathbf{Q}\mathbf{R}$，其中 $\mathbf{Q} \in \RR^{m \times n}$ 满足 $\mathbf{Q}^{\mathsf{T}} \mathbf{Q} = \mathbf{I}_n$，$\mathbf{R} \in \RR^{n \times n}$ 为主对角元为正的上三角矩阵（若将 $\mathbf{Q}$ 补齐为 $m \times m$ 正交阵并在 $\mathbf{R}$ 下方补零行，则称完全 QR 分解）。算法实现主要有三种：修正 Gram–Schmidt（MGS）算法直接对应@ref(thm-la-gram-schmidt) 的矩阵形式；Householder 反射（利用正交对称反射阵 $\mathbf{H} = \mathbf{I} - 2\mathbf{v}\mathbf{v}^{\mathsf{T}} / \left(\mathbf{v}^{\mathsf{T}} \mathbf{v}\right)$ 逐列将主对角线以下元素一次性清零）具有极佳的数值后向稳定性；Givens 旋转则逐个将指定非零元素清零，擅长处理稀疏与带状矩阵。利用 QR 分解求解满列秩最小二乘问题，因正交变换保欧氏范数，$\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2 = \left\lVert \mathbf{Q}\mathbf{R}\mathbf{x} - \mathbf{b} \right\rVert_2$ 直接归结为求解上三角系统 $\mathbf{R}\mathbf{x} = \mathbf{Q}^{\mathsf{T}} \mathbf{b}$，彻底避开了构造 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 的数值风险。
 
