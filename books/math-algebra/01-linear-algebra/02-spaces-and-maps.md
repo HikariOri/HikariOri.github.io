@@ -95,6 +95,26 @@ $$ {numbered=false}
 | 对偶基 | Dual Basis | 给定 $V$ 的基 $\left\{\mathbf{e}_j\right\}$，$V^*$ 中唯一满足 $e^i\left(\mathbf{e}_j\right) = \delta^i_j$ 的基 $\left\{e^i\right\}$ |
 :::
 
+借助商空间与对偶空间，两个最核心的线性代数现象——秩–零度定理与矩阵转置——获得了完全不依赖坐标与内积的本征算子解释[@axler-ladw]。
+
+::: proposition {#prop-la-quotient-iso title="向量空间的第一同构定理（商映射视角）"}
+设 $T \colon V \to W$ 为线性映射，定义商空间 $V / \ker\left(T\right)$ 上的诱导映射 $\tilde{T} \colon V / \ker\left(T\right) \to \im\left(T\right)$ 为 $\tilde{T}\left(\mathbf{v} + \ker\left(T\right)\right) = T\left(\mathbf{v}\right)$。则 $\tilde{T}$ 良定义且是线性同构：
+
+$$
+V / \ker\left(T\right) \cong \im\left(T\right).
+$$ {numbered=false}
+
+当 $V$ 有限维时，比较两侧维数 $\dim\left(V\right) - \dim\left(\ker T\right) = \dim\left(\im T\right)$ 即得秩–零度定理（@ref(thm-la-rank-nullity-map)）。
+:::
+
+::: theorem {#thm-la-dual-map title="对偶映射、零化子与转置的本征含义"}
+设 $V, W$ 为有限维向量空间，$T \colon V \to W$ 为线性映射。定义**对偶映射（Dual Map）**$T' \colon W^* \to V^*$ 为 $\left(T'\varphi\right)\left(\mathbf{v}\right) = \varphi\left(T\mathbf{v}\right)$（$\varphi \in W^*,\; \mathbf{v} \in V$）；对任意子空间 $U \subseteq V$，定义其**零化子（Annihilator）**$U^0 = \left\{\varphi \in V^* \mid \forall \mathbf{u} \in U,\; \varphi\left(\mathbf{u}\right) = 0\right\} \subseteq V^*$。则：
+
+1. **零化子维数守恒**：$\dim\left(U\right) + \dim\left(U^0\right) = \dim\left(V\right)$；
+2. **核与像的对偶关系**：$\ker\left(T'\right) = \left(\im T\right)^0$ 且 $\im\left(T'\right) = \left(\ker T\right)^0$（因而 $T$ 为满射当且仅当 $T'$ 为单射，$T$ 为单射当且仅当 $T'$ 为满射）；
+3. **转置即对偶映射矩阵**：在 $V, W$ 的任意基与相应对偶基下，对偶映射的表示矩阵恰好是原矩阵的转置，即 $\mathcal{M}\left(T'\right) = \mathcal{M}\left(T\right)^{\mathsf{T}}$，由此不经初等行变换立得 $\rank\left(\mathbf{A}^{\mathsf{T}}\right) = \dim\left(\im T'\right) = \dim\left(V\right) - \dim\left(\ker T\right) = \dim\left(\im T\right) = \rank\left(\mathbf{A}\right)$。
+:::
+
 ## 内积空间、正交与投影 {#sec-la-inner-product}
 
 纯向量空间仅有线性结构，尚无长度与角度的概念。赋予向量空间一个内积，便可在其上重建全部欧几里得几何。
@@ -237,6 +257,34 @@ $$ {numbered=false}
 :::
 
 在欧氏空间 $\RR^m$ 中，若 $\mathbf{Q} \in \RR^{m \times k}$ 的列向量构成 $W$ 的标准正交基，则@ref(eq-la-orth-proj)的矩阵形式即为 $\mathbf{P} = \mathbf{Q} \mathbf{Q}^{\mathsf{T}}$；对一般满列秩矩阵 $\mathbf{A} \in \RR^{m \times k}$（其列空间为 $W$），正交投影矩阵为 $\mathbf{P} = \mathbf{A}\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{-1} \mathbf{A}^{\mathsf{T}}$；若 $\mathbf{A}$ 秩亏，则借助 Moore–Penrose 伪逆（@ref(def-la-pinv)）统一写为 $\mathbf{P} = \mathbf{A} \mathbf{A}^+$。容易验证，矩阵 $\mathbf{P} \in \RR^{m \times m}$ 是正交投影矩阵当且仅当其同时满足幂等性 $\mathbf{P}^2 = \mathbf{P}$ 与对称性 $\mathbf{P}^{\mathsf{T}} = \mathbf{P}$。
+
+### 里斯表示定理与伴随算子
+
+前文在无内积假设下通过@ref(thm-la-dual-map) 引入了对偶空间 $V^*$ 与对偶映射 $T'$；一旦空间配备内积，对偶空间便与原空间通过下述核心定理自然等同，并由此导出线性映射的伴随算子[@axler-ladw]。
+
+::: theorem {#thm-la-riesz-rep title="里斯表示定理（Riesz Representation Theorem）"}
+设 $V$ 为有限维实或复内积空间（采用对第一变元线性、第二变元共轭线性的内积约定），$\varphi \colon V \to \FF$ 为任意线性泛函（即 $\varphi \in V^*$）。则存在**唯一**的向量 $\mathbf{u} \in V$，使得对一切 $\mathbf{v} \in V$ 成立
+
+$$
+\varphi\left(\mathbf{v}\right) = \left\langle \mathbf{v}, \mathbf{u} \right\rangle.
+$$ {numbered=false}
+
+若 $\left\{\mathbf{e}_1, \dots, \mathbf{e}_n\right\}$ 为 $V$ 的任意标准正交基，则该表示向量显式给出为 $\displaystyle \mathbf{u} = \sum_{j=1}^n \overline{\varphi\left(\mathbf{e}_j\right)}\,\mathbf{e}_j$。
+:::
+
+::: proposition {#prop-la-adjoint-props title="伴随算子与四大子空间正交关系"}
+设 $V, W$ 为有限维内积空间，$T \colon V \to W$ 为线性映射。对每个固定的 $\mathbf{w} \in W$，映射 $\mathbf{v} \mapsto \left\langle T\mathbf{v}, \mathbf{w} \right\rangle_W$ 是 $V$ 上的线性泛函；由@ref(thm-la-riesz-rep) 可唯一定义**伴随算子（Adjoint）**$T^* \colon W \to V$ 满足
+
+$$
+\left\langle T\mathbf{v}, \mathbf{w} \right\rangle_W = \left\langle \mathbf{v}, T^*\mathbf{w} \right\rangle_V, \qquad \forall \mathbf{v} \in V,\; \mathbf{w} \in W.
+$$ {numbered=false}
+
+伴随算子 $T^*$ 本身是线性映射，与对偶映射 $T'$ 形成鲜明对照：
+
+1. **代数律**：$\left(S + T\right)^* = S^* + T^*$，$\left(\lambda T\right)^* = \overline{\lambda}\,T^*$，$\left(T^*\right)^* = T$，$\left(ST\right)^* = T^* S^*$；
+2. **正交补刻画**：$\ker\left(T^*\right) = \left(\im T\right)^\perp$ 且 $\im\left(T^*\right) = \left(\ker T\right)^\perp$（与无内积的零化子公式 $\ker\left(T'\right) = \left(\im T\right)^0$ 平行，且在 $\RR^n$ 下还原为线性代数基本定理 @ref(thm-la-four-subspaces)）；
+3. **矩阵表示**：在 $V, W$ 的标准正交基下，伴随算子的矩阵恰为原矩阵的共轭转置：$\mathcal{M}\left(T^*\right) = \mathcal{M}\left(T\right)^{\mathrm{H}}$。
+:::
 
 ## 线性映射、坐标变换与仿射变换 {#sec-la-linear-maps}
 

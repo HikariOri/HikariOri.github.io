@@ -84,6 +84,20 @@ $$ {numbered=false}
 
 若映射 $T \colon V_1 \times V_2 \times \dots \times V_k \to W$ 对每一个变元在其余变元固定时均满足线性性，则称 $T$ 为 $k$-重多线性映射（Multilinear Map；$k = 2$ 时称双线性映射）。两有限维向量空间 $V, W$ 的张量积空间 $V \otimes W$ 是编码所有双线性映射的泛代数构造，满足维数乘积律 $\dim\left(V \otimes W\right) = \dim\left(V\right)\dim\left(W\right)$；对坐标向量 $\mathbf{a} \in \RR^m$ 与 $\mathbf{b} \in \RR^n$，其张量积对应外积矩阵 $\left(\mathbf{a} \otimes \mathbf{b}\right)_{ij} = a_i b_j$。
 
+::: proposition {#prop-la-tensor-universal title="有限维张量积的泛性质与诱导内积"}
+对有限维向量空间 $V, W$，可将张量积严格定义为对偶空间上的双线性泛函空间 $V \otimes W \coloneqq \mathcal{B}\left(V^*, W^*\right)$，其中纯张量 $\mathbf{v} \otimes \mathbf{w}$ 定义为 $\left(\mathbf{v} \otimes \mathbf{w}\right)\left(\varphi, \tau\right) = \varphi\left(\mathbf{v}\right)\tau\left(\mathbf{w}\right)$[@axler-ladw]。则：
+
+1. **基与维数**：若 $\left\{\mathbf{e}_1, \dots, \mathbf{e}_m\right\}$ 与 $\left\{\mathbf{f}_1, \dots, \mathbf{f}_n\right\}$ 分别为 $V, W$ 的基，则 $\left\{\mathbf{e}_j \otimes \mathbf{f}_k\right\}$ 构成 $V \otimes W$ 的一组基，故 $\dim\left(V \otimes W\right) = mn$（一般张量并非单个纯张量 $\mathbf{v} \otimes \mathbf{w}$，而是纯张量的线性组合——这正是量子力学中「纠缠态」无法写成直积态的代数根源）；
+2. **泛性质（双线性映射线性化）**：对任意向量空间 $U$ 与任意双线性映射 $\Gamma \colon V \times W \to U$，存在唯一的线性映射 $\hat{\Gamma} \colon V \otimes W \to U$，使得对一切 $\left(\mathbf{v}, \mathbf{w}\right) \in V \times W$ 满足 $\hat{\Gamma}\left(\mathbf{v} \otimes \mathbf{w}\right) = \Gamma\left(\mathbf{v}, \mathbf{w}\right)$；
+3. **内积空间的张量积**：若 $V, W$ 为内积空间，则 $V \otimes W$ 上存在唯一的内积满足
+
+$$
+\left\langle \mathbf{v} \otimes \mathbf{w}, \mathbf{u} \otimes \mathbf{x} \right\rangle = \left\langle \mathbf{v}, \mathbf{u} \right\rangle_V \left\langle \mathbf{w}, \mathbf{x} \right\rangle_W,
+$$ {#eq-la-tensor-inner}
+
+且 $V, W$ 的标准正交基之张量积 $\left\{\mathbf{e}_j \otimes \mathbf{f}_k\right\}$ 自动构成 $V \otimes W$ 的标准正交基。
+:::
+
 在微分几何与理论物理中，张量的严格定义必须区分向量空间 $V$ 与其对偶空间 $V^*$。
 
 ::: definition {#def-la-pq-tensor title="$\\left(p, q\\right)$ 型张量"}

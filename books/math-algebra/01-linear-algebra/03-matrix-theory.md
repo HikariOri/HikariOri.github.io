@@ -372,6 +372,26 @@ $$ {numbered=false}
 | 正交相似（Orthogonal Similarity） | $\mathbf{B} = \mathbf{Q}^{\mathsf{T}} \mathbf{A} \mathbf{Q}$ | 特征值、奇异值、对称性与欧氏几何结构 |
 :::
 
+在 Sheldon Axler 倡导的「无行列式」算子视角下，刻画特征值存在性、对角化条件与算子结构的核心代数工具并非特征多项式，而是**不变子空间**与**极小多项式**[@axler-ladw]。设 $T \colon V \to V$ 为有限维线性算子，若子空间 $U \subseteq V$ 满足 $T\left(U\right) \subseteq U$，称 $U$ 为 $T$-不变子空间（例如 $\ker\left(T\right)$、$\im\left(T\right)$ 与所有特征空间 $E_\lambda$ 均为不变子空间；一维不变子空间恰好由特征向量张成）。
+
+::: theorem {#thm-la-minimal-poly title="极小多项式、无行列式特征值存在性与对角化判据"}
+设 $V$ 为 $n$ 维向量空间（$n \geq 1$），$T \colon V \to V$ 为线性算子。则存在唯一的首一（最高次项系数为 $1$）非零多项式 $m_T\left(z\right)$，其次数最小（且 $\deg\left(m_T\right) \leq n$）并满足 $m_T\left(T\right) = 0$，称为 $T$ 的**极小多项式（Minimal Polynomial）**。它具有以下四条核心性质：
+
+1. **特征值与零点完全一致**：标量 $\lambda \in \FF$ 是 $T$ 的特征值，当且仅当 $m_T\left(\lambda\right) = 0$；
+2. **无行列式特征值存在性**：当 $\FF = \CC$ 时，任取非零向量 $\mathbf{v} \in V$，由向量组 $\mathbf{v}, T\mathbf{v}, \dots, T^n\mathbf{v}$ 线性相关必存在非零多项式使 $p\left(T\right)\mathbf{v} = \mathbf{0}$；将 $\displaystyle p\left(z\right) = c\prod_{k=1}^d \left(z - \lambda_k\right)$ 在 $\CC$ 上分解，必有某个因子 $T - \lambda_k I$ 非单射，从而**不依赖行列式**即证任意有限维复算子必有特征值。当 $\FF = \RR$ 且 $\dim\left(V\right)$ 为奇数时，由实系数极小多项式的因式分解必含一次实因子，推知奇数维实向量空间上的线性算子必有实特征值；
+3. **整除刻画**：对任意多项式 $q\left(z\right)$，$q\left(T\right) = 0$ 当且仅当 $m_T\left(z\right)$ 整除 $q\left(z\right)$（特别地，极小多项式整除特征多项式 $p_T\left(z\right)$）；
+4. **对角化充要条件**：算子 $T$ 可对角化，当且仅当其极小多项式在域 $\FF$ 上可分解为**两两互异的一次因式之积**：$m_T\left(z\right) = \left(z - \lambda_1\right)\left(z - \lambda_2\right)\cdots\left(z - \lambda_m\right)$（$\lambda_i$ 互不相同）。
+:::
+
+当两个线性算子满足交换律时，它们的谱结构之间亦呈现高度协同。
+
+::: proposition {#prop-la-commuting-ops title="可交换算子的同时上三角化与同时对角化"}
+设 $S, T \colon V \to V$ 为有限维向量空间上的线性算子。若 $S T = T S$，则 $S$ 的每个特征空间 $E\left(\lambda, S\right)$ 均为 $T$-不变子空间，并由此推出两条重要结论[@axler-ladw]：
+
+1. **同时对角化充要条件**：设 $S$ 与 $T$ 各自可对角化，则 $S$ 与 $T$ 可交换（$ST = TS$）当且仅当二者可**同时对角化**（即存在同一组由公共特征向量构成的基将 $S$ 与 $T$ 同时化为对角矩阵）；
+2. **复数域同时上三角化**：当 $\FF = \CC$ 时，任意一对可交换算子 $S, T$ 存在公共特征向量，且存在同一组基使二者同时表示为上三角矩阵（进而 $S + T$ 的特征值与 $ST$ 的特征值分别是 $S, T$ 特征值的对应和与积）。
+:::
+
 ### 实对称矩阵的谱定理
 
 一般实方阵未必可对角化，甚至可能没有实特征值（如平面 $90^\circ$ 旋转矩阵）。然而，一旦矩阵具有对称性，其谱结构便呈现出无与伦比的完美秩序——这就是线性代数中最璀璨的瑰宝之一：谱定理[@axler-ladw; @horn-johnson-matrix]。
@@ -462,6 +482,15 @@ $$
 $$ {#eq-la-spectral-proj}
 
 即这组正交投影算子各自对称幂等、两两正交且总和等于恒等算子，将空间完整正交拆解为 $n$ 条互不干扰的一维不变子空间。
+
+在算子理论框架下，正规算子与正算子还具有若干等价且极具洞察力的几何与代数刻画[@axler-ladw]。
+
+::: proposition {#prop-la-normal-positive title="正规算子与正算子的等价刻画"}
+设 $T$ 为有限维内积空间 $V$ 上的线性算子，$T^*$ 为其伴随算子（@ref(prop-la-adjoint-props)）：
+
+1. **正规算子（Normal Operator，$T T^* = T^* T$）**：以下三条等价：（a）$T$ 为正规算子；（b）对一切 $\mathbf{v} \in V$ 成立 $\left\lVert T\mathbf{v} \right\rVert = \left\lVert T^*\mathbf{v} \right\rVert$（由此立得 $T\mathbf{v} = \lambda\mathbf{v} \iff T^*\mathbf{v} = \overline{\lambda}\mathbf{v}$ 且不同特征值的特征向量正交）；（c）复数域上 $T$ 的实部 $\frac{1}{2}\left(T + T^*\right)$ 与虚部 $\frac{1}{2\mathrm{i}}\left(T - T^*\right)$（均为自伴算子）满足交换律；
+2. **正算子（Positive Operator）**：若 $T$ 自伴且对一切 $\mathbf{v} \in V$ 满足 $\left\langle T\mathbf{v}, \mathbf{v} \right\rangle \geq 0$（对应矩阵半正定），则以下三条等价：（a）$T$ 为正算子；（b）$T$ 存在**唯一的正平方根** $\sqrt{T}$（即唯一正算子 $R$ 使 $R^2 = T$）；（c）存在线性算子 $S$ 使 $T = S^* S$。
+:::
 
 ### 凯莱–哈密顿定理
 

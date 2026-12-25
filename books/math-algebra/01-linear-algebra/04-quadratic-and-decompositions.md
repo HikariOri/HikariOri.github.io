@@ -239,7 +239,7 @@ $$ {numbered=false}
   现在逐列检验 $\mathbf{A}\mathbf{V} = \mathbf{U}\boldsymbol{\Sigma}$：对 $1 \leq i \leq r$，$\left(\mathbf{A}\mathbf{V}\right)_{:, i} = \mathbf{A}\mathbf{v}_i = \sigma_i \mathbf{u}_i = \left(\mathbf{U}\boldsymbol{\Sigma}\right)_{:, i}$；对 $r < i \leq n$，$\left(\mathbf{A}\mathbf{V}\right)_{:, i} = \mathbf{A}\mathbf{v}_i = \mathbf{0} = \left(\mathbf{U}\boldsymbol{\Sigma}\right)_{:, i}$。因此 $\mathbf{A}\mathbf{V} = \mathbf{U}\boldsymbol{\Sigma}$，右乘 $\mathbf{V}^{\mathsf{T}} = \mathbf{V}^{-1}$ 即证@ref(eq-la-svd)。
 :::
 
-SVD 揭示了任意线性变换最清晰的几何图像：作用 $\mathbf{A}\mathbf{x} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}} \mathbf{x}$ 依次完成三步操作——首先通过正交矩阵 $\mathbf{V}^{\mathsf{T}}$ 旋转/反射坐标系对齐主轴，其次由 $\boldsymbol{\Sigma}$ 沿各正交坐标轴按 $\sigma_i$ 独立拉伸（并在维度不同时嵌入或投影），最后由正交矩阵 $\mathbf{U}$ 旋转/反射至输出坐标系。在二维平面上，单位圆经任意线性映射变换为椭圆，椭圆的半轴方向与长度恰分别是左奇异向量与奇异值（见@ref(fig-la-svd-geom)）。
+SVD 揭示了任意线性变换最清晰的几何图像：作用 $\mathbf{A}\mathbf{x} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}} \mathbf{x}$ 依次完成三步操作——首先通过正交矩阵 $\mathbf{V}^{\mathsf{T}}$ 旋转/反射坐标系对齐主轴，其次由 $\boldsymbol{\Sigma}$ 沿各正交坐标轴按 $\sigma_i$ 独立拉伸（并在维度不同时嵌入或投影），最后由正交矩阵 $\mathbf{U}$ 旋转/反射至输出坐标系。在二维平面上，单位圆经任意线性映射变换为椭圆，椭圆的半轴方向与长度恰分别是左奇异向量与奇异值（见@ref(fig-la-svd-geom)）；推至 $n$ 维方阵情形，因正交变换保体积，任意可测区域 $\Omega \subseteq \RR^n$ 的体积缩放倍率直接由奇异值之积给出：$\displaystyle \operatorname{vol}\left(\mathbf{A}\Omega\right) = \left(\prod_{k=1}^n \sigma_k\right)\operatorname{vol}\left(\Omega\right) = \left\lvert \det\left(\mathbf{A}\right) \right\rvert \operatorname{vol}\left(\Omega\right)$[@axler-ladw]。
 
 ![奇异值分解 A = UΣV^T 的几何作用：单位圆经旋转、主轴缩放与再旋转映为椭圆](../assets/figures/la_svd_geometry.png) {#fig-la-svd-geom caption="奇异值分解 A = UΣV^T 的几何作用：单位圆经旋转、主轴缩放与再旋转映为椭圆"}
 
@@ -328,7 +328,22 @@ $$ {#eq-la-schur}
 
 @ref(thm-la-schur) 的证明与实对称谱@ref(thm-la-spectral) 完全平行：任取 $\mathbf{A}$ 的一个单位特征向量 $\mathbf{q}_1$，扩充为 $\CC^n$ 的标准正交基构成酉矩阵 $\mathbf{Q}_1 = \left[\mathbf{q}_1, \mathbf{U}_1\right]$，则 $\mathbf{Q}_1^{\mathrm{H}} \mathbf{A} \mathbf{Q}_1$ 的第一列在 $\left(\lambda_1, \mathbf{0}^{\mathsf{T}}\right)^{\mathsf{T}}$ 处已呈上三角分块（区别仅在于非对称时右上块未必为零），随后对右下 $\left(n - 1\right)$ 阶子块施数学归纳法即可。对实方阵，若要求全部在实数域内分解，可得实舒尔分解 $\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{\mathsf{T}}$，其中 $\mathbf{Q}$ 实正交，$\mathbf{T}$ 为主对角线由 $1 \times 1$ 实特征值块和对应共轭复特征值对的 $2 \times 2$ 块组成的准上三角矩阵。正因为舒尔分解采用酉变换（条件数为 $1$），它成为数值线性代数中 QR 算法求特征值的标准目标形式。
 
-在纯代数理论与线性常微分方程研究中，若允许一般可逆相似变换 $\mathbf{A} = \mathbf{P} \mathbf{J} \mathbf{P}^{-1}$，则任意复方阵可进一步化简为若尔当标准形（Jordan Canonical Form），其中 $\mathbf{J} = \diag\left(\mathbf{J}_{k_1}\left(\lambda_1\right), \dots, \mathbf{J}_{k_s}\left(\lambda_s\right)\right)$ 由若干如下结构的若尔当块构成：
+在纯代数理论与线性常微分方程研究中，面对不可对角化的复线性算子（几何重数小于代数重数），我们需要将普通特征向量推广为**广义特征向量**，从而将全空间彻底拆解为相互独立的不变子块[@axler-ladw]。
+
+::: theorem {#thm-la-gen-eigenspace title="幂零算子与广义特征空间分解定理"}
+设 $V$ 为 $n$ 维复向量空间，$T \colon V \to V$ 为线性算子，互异特征值为 $\lambda_1, \dots, \lambda_m \in \CC$。定义 $\lambda$ 对应的**广义特征空间（Generalized Eigenspace）**为 $G\left(\lambda, T\right) = \left\{\mathbf{v} \in V \mid \exists k \geq 1,\; \left(T - \lambda I\right)^k \mathbf{v} = \mathbf{0}\right\}$。则：
+
+1. **幂零算子界**：若算子 $N$ 幂零（存在 $k \geq 1$ 使 $N^k = 0$），则必有 $N^n = 0$，且 $N$ 仅有 $0$ 为特征值，在某组基下呈严格上三角矩阵；一般算子满足直和分解 $V = \ker\left(T^n\right) \oplus \im\left(T^n\right)$；
+2. **广义特征空间分解**：每个广义特征空间满足 $G\left(\lambda_k, T\right) = \ker\left(\left(T - \lambda_k I\right)^n\right)$，且全空间唯一分解为 $T$-不变直和
+
+$$
+V = G\left(\lambda_1, T\right) \oplus G\left(\lambda_2, T\right) \oplus \dots \oplus G\left(\lambda_m, T\right),
+$$ {#eq-la-gen-eigenspace}
+
+其中 $\dim\left(G\left(\lambda_k, T\right)\right) = d_k$ 恰好等于特征值 $\lambda_k$ 的代数重数，而限制算子 $\left.\left(T - \lambda_k I\right)\right\rvert_{G\left(\lambda_k, T\right)}$ 为幂零算子。
+:::
+
+@ref(thm-la-gen-eigenspace) 直接给出凯莱–哈密顿定理（@ref(thm-la-cayley-hamilton)）的另一条无需行列式与舒尔分解的纯算子证明：特征多项式 $\displaystyle p_T\left(z\right) = \prod_{k=1}^m \left(z - \lambda_k\right)^{d_k}$ 作用在每个 $G\left(\lambda_k, T\right)$ 上时，因幂零算子满足 $\left(T - \lambda_k I\right)^{d_k}\rvert_{G\left(\lambda_k, T\right)} = 0$，故 $p_T\left(T\right)$ 在全部直和分量上均为零。进一步在每个幂零子块中选取极大循环链基，若允许一般可逆相似变换 $\mathbf{A} = \mathbf{P} \mathbf{J} \mathbf{P}^{-1}$，便得到任意复方阵的若尔当标准形（Jordan Canonical Form），其中 $\mathbf{J} = \diag\left(\mathbf{J}_{k_1}\left(\lambda_1\right), \dots, \mathbf{J}_{k_s}\left(\lambda_s\right)\right)$ 由若干如下结构的若尔当块构成：
 
 $$
 \mathbf{J}_k\left(\lambda\right) = \begin{bmatrix}
