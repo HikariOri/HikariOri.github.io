@@ -18,11 +18,6 @@ export default defineConfig({
       avatar: 'assets/avatar.jpg',
       avatarShape: 'circle',
       stats: true,
-      links: [
-        { label: 'Compiler Explorer', url: 'https://godbolt.org/' },
-        { label: 'C++ Insights', url: 'https://cppinsights.io/' },
-        { label: 'Rust Playground', url: 'https://play.rust-lang.org/' },
-      ],
       social: [
         { name: 'GitHub', icon: 'github', url: 'https://github.com/HikariOri' },
         { name: 'E-Mail', icon: 'mail', url: 'mailto:2937552332@qq.com' },
