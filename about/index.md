@@ -8,7 +8,7 @@ title: 个人学习笔记
 
 - @ref(rendering-knowledge::ch-rk-pbr-overview, text="图形学与渲染知识库（PBR / 3DGS / 渲染管线）")
 - @ref(notes::ch-notes-ue4-real-shading, text="学习与开发笔记（UE4 / 色彩 / 矩阵速查）")
-- 现代数学系列书籍：@ref(math-foundations::part-sets, text="数学基础") · @ref(math-analysis::part-calc, text="分析学") · @ref(math-algebra::part-la, text="代数学") · @ref(math-probability::part-prob, text="概率论") · @ref(math-statistics::part-stat, text="统计学") · @ref(math-number-theory::part-nt, text="数论") · @ref(math-differential-equations::part-de, text="微分方程") · @ref(math-numerical-analysis::part-na, text="数值分析") · @ref(math-optimization::part-opt, text="最优化") · @ref(math-information-theory::part-it, text="信息论") · @ref(math-applied::part-crypto, text="应用数学")
+- 现代数学系列书籍：@ref(math-foundations::part-sets, text="数学基础") · @ref(math-analysis::part-calc, text="分析学") · @ref(math-algebra::part-la, text="代数学") · @ref(math-probability::part-prob, text="概率论") · @ref(math-statistics::part-stat, text="统计学") · @ref(math-number-theory::part-nt, text="数论") · @ref(math-discrete::part-dm, text="离散数学") · @ref(math-differential-equations::part-de, text="微分方程") · @ref(math-numerical-analysis::part-na, text="数值分析") · @ref(math-optimization::part-opt, text="最优化") · @ref(math-information-theory::part-it, text="信息论") · @ref(math-applied::part-crypto, text="应用数学")
 
 ## 渲染
 
