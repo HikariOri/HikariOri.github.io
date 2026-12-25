@@ -62,17 +62,24 @@ $$ {numbered=false}
 
 **(2)** 秩、行列式与谱：$\rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right)$；若 $\mathbf{A} \in \CC^{n \times n}$、$\mathbf{B} \in \CC^{m \times m}$，则 $\det\left(\mathbf{A} \otimes \mathbf{B}\right) = \det\left(\mathbf{A}\right)^m \det\left(\mathbf{B}\right)^n$，且 $\mathbf{A} \otimes \mathbf{B}$ 的全部 $mn$ 个特征值为 $\lambda_i\left(\mathbf{A}\right)\lambda_j\left(\mathbf{B}\right)$（$1 \leq i \leq n,\; 1 \leq j \leq m$）。
 
-**(3)** 向量化基本恒等式：
+**(3)** 向量化基本恒等式与二次型表示：
 
 $$
-\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right).
+\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right), \qquad
+      \tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{B}\right) = \vecop\left(\mathbf{A}\right)^{\mathsf{T}}\vecop\left(\mathbf{B}\right),
 $$ {#eq-ma-vec-id}
+
+$$
+\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{c}
+      = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right)
+      = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B} \otimes \mathbf{a}\mathbf{c}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right).
+$$ {#eq-ma-vec-quad}
 
 **(4)** Kronecker 和：对 $n$ 阶方阵 $\mathbf{A}$ 与 $m$ 阶方阵 $\mathbf{B}$，定义 $\mathbf{A} \oplus \mathbf{B} \coloneqq \mathbf{A} \otimes \mathbf{I}_m + \mathbf{I}_n \otimes \mathbf{B}$。其全部特征值为 $\lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right)$，且矩阵指数满足可分离律 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。
 :::
 
 ::: proof
-混合乘积律直接由分块乘法验证，由此立得求逆律。对谱性质，对 $\mathbf{A}, \mathbf{B}$ 分别作 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}_1\mathbf{U}^{\mathrm{H}}$ 与 $\mathbf{B} = \mathbf{V}\mathbf{T}_2\mathbf{V}^{\mathrm{H}}$，则 $\left(\mathbf{U} \otimes \mathbf{V}\right)^{\mathrm{H}}\left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{U} \otimes \mathbf{V}\right) = \mathbf{T}_1 \otimes \mathbf{T}_2$ 仍为上三角矩阵，读出其对角元即得特征值与行列式公式。同理，因 $\mathbf{A} \otimes \mathbf{I}_m$ 与 $\mathbf{I}_n \otimes \mathbf{B}$ 彼此交换，故 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A} \otimes \mathbf{I}_m}\mathrm{e}^{\mathbf{I}_n \otimes \mathbf{B}} = \left(\mathrm{e}^{\mathbf{A}} \otimes \mathbf{I}_m\right)\left(\mathbf{I}_n \otimes \mathrm{e}^{\mathbf{B}}\right) = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。向量化恒等@ref(eq-ma-vec-id)只需对 $\mathbf{X}$ 按列分块验证即可。
+混合乘积律直接由分块乘法验证，由此立得求逆律。对谱性质，对 $\mathbf{A}, \mathbf{B}$ 分别作 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}_1\mathbf{U}^{\mathrm{H}}$ 与 $\mathbf{B} = \mathbf{V}\mathbf{T}_2\mathbf{V}^{\mathrm{H}}$，则 $\left(\mathbf{U} \otimes \mathbf{V}\right)^{\mathrm{H}}\left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{U} \otimes \mathbf{V}\right) = \mathbf{T}_1 \otimes \mathbf{T}_2$ 仍为上三角矩阵，读出其对角元即得特征值与行列式公式。同理，因 $\mathbf{A} \otimes \mathbf{I}_m$ 与 $\mathbf{I}_n \otimes \mathbf{B}$ 彼此交换，故 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A} \otimes \mathbf{I}_m}\mathrm{e}^{\mathbf{I}_n \otimes \mathbf{B}} = \left(\mathrm{e}^{\mathbf{A}} \otimes \mathbf{I}_m\right)\left(\mathbf{I}_n \otimes \mathrm{e}^{\mathbf{B}}\right) = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。向量化恒等@ref(eq-ma-vec-id)只需对 $\mathbf{X}$ 按列分块验证即可；对于@ref(eq-ma-vec-quad)，将标量改写为迹并连续运用@ref(eq-ma-vec-id)即得 $\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{c} = \tr\left(\mathbf{X}^{\mathsf{T}}\left(\mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\mathbf{X}\mathbf{B}\right) = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\vecop\left(\mathbf{c}\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\right) = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right)$，对标量整体取转置即得第二等式。
 :::
 
 ### Sylvester、Lyapunov、Riccati 方程与线性矩阵不等式
@@ -95,7 +102,7 @@ $$
 \sigma\left(\mathbf{A}\right) \cap \sigma\left(-\mathbf{B}\right) = \varnothing \iff \forall\,i, j,\quad \lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right) \neq 0.
 $$ {#eq-ma-sylvester-cond}
 
-在实际数值求解中，直接求解 $mn$ 阶向量化方程组需 $O\left(m^3 n^3\right)$ 代价；标准 Bartels–Stewart 算法改用 Schur 分解将 $\mathbf{A}, \mathbf{B}$ 化为上三角（或实 Schur）形式后逐列回代，复杂度骤降至 $O\left(m^3 + n^3\right)$[@golub-vanloan]。
+更一般地，任意多项线性矩阵方程（Encapsulating Sum）$\sum_{k=1}^{L} \mathbf{A}_k \mathbf{X} \mathbf{B}_k = \mathbf{C}$ 经向量化后均化归为线性系统 $\left(\sum_{k=1}^{L} \mathbf{B}_k^{\mathsf{T}} \otimes \mathbf{A}_k\right)\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{C}\right)$[@petersen-matrix-cookbook]。在实际数值求解中，直接求解 $mn$ 阶向量化方程组需 $O\left(m^3 n^3\right)$ 代价；标准 Bartels–Stewart 算法改用 Schur 分解将 $\mathbf{A}, \mathbf{B}$ 化为上三角（或实 Schur）形式后逐列回代，复杂度骤降至 $O\left(m^3 + n^3\right)$[@golub-vanloan]。
 
 在控制理论与动力系统稳定性分析中，最重要的特例是 Lyapunov 方程。若实方阵 $\mathbf{A}$ 的所有特征值实部均严格小于零，称 $\mathbf{A}$ 为 Hurwitz 稳定矩阵。
 

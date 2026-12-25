@@ -287,6 +287,19 @@ $$ {numbered=false}
   对 $\left(\mathbf{A}\mathbf{B}\right)^{\mathrm{H}} = \mathbf{B}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}$ 应用同一不等式即得另一半上界。
 :::
 
+更系统地，记 $\left\lVert \mathbf{A} \right\rVert_{\max} \coloneqq \max_{i,j}\left\lvert a_{ij} \right\rvert$ 为逐元素最大绝对值范数，对任意秩为 $r = \rank\left(\mathbf{A}\right)$ 的矩阵 $\mathbf{A} \in \CC^{m \times n}$，六种最常用矩阵范数之间的紧致等价上界汇总于@ref(tab-ma-norm-equiv-grid)（表中第 $p$ 行、第 $q$ 列系数 $c_{pq}$ 表示恒有 $\text{行范数} \leq c_{pq} \cdot \text{列范数}$，例如 $\left\lVert \mathbf{A} \right\rVert_2 \leq \sqrt{m}\left\lVert \mathbf{A} \right\rVert_{\infty}$）[@petersen-matrix-cookbook]。
+
+::: table {#tab-ma-norm-equiv-grid caption="六种常用矩阵范数的等价上界速查表（$\\mathbf{A} \\in \\CC^{m \\times n}$，$r = \\rank\\left(\\mathbf{A}\\right)$）"}
+| **上界目标 $\leq c \cdot$ 列范数** | $\left\lVert \mathbf{A} \right\rVert_{\max}$ | $\left\lVert \mathbf{A} \right\rVert_1$ | $\left\lVert \mathbf{A} \right\rVert_{\infty}$ | $\left\lVert \mathbf{A} \right\rVert_2$ | $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}$ | $\left\lVert \mathbf{A} \right\rVert_*$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\left\lVert \mathbf{A} \right\rVert_{\max}$ | $1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+| $\left\lVert \mathbf{A} \right\rVert_1$ | $m$ | $1$ | $m$ | $\sqrt{m}$ | $\sqrt{m}$ | $\sqrt{m}$ |
+| $\left\lVert \mathbf{A} \right\rVert_{\infty}$ | $n$ | $n$ | $1$ | $\sqrt{n}$ | $\sqrt{n}$ | $\sqrt{n}$ |
+| $\left\lVert \mathbf{A} \right\rVert_2$ | $\sqrt{mn}$ | $\sqrt{n}$ | $\sqrt{m}$ | $1$ | $1$ | $1$ |
+| $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}$ | $\sqrt{mn}$ | $\sqrt{n}$ | $\sqrt{m}$ | $\sqrt{r}$ | $1$ | $1$ |
+| $\left\lVert \mathbf{A} \right\rVert_*$ | $\sqrt{mnr}$ | $\sqrt{nr}$ | $\sqrt{mr}$ | $r$ | $\sqrt{r}$ | $1$ |
+:::
+
 ::: example {#exa-ma-norms-calc title="二阶矩阵五种常用范数的计算与验证"}
 考虑实矩阵 $\mathbf{A} = \left[\begin{smallmatrix} 1 & 2 \\ 3 & 4 \end{smallmatrix}\right]$。其列绝对值和分别为 $4, 6$，行绝对值和分别为 $3, 7$，故 $\left\lVert \mathbf{A} \right\rVert_1 = 6$，$\left\lVert \mathbf{A} \right\rVert_\infty = 7$。Frobenius 范数为 $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = \sqrt{1^2 + 2^2 + 3^2 + 4^2} = \sqrt{30}$。计算 $\mathbf{A}^{\mathsf{T}}\mathbf{A} = \left[\begin{smallmatrix} 10 & 14 \\ 14 & 20 \end{smallmatrix}\right]$，其特征值满足 $\lambda^2 - 30\lambda + 4 = 0$，得 $\lambda_{\pm} = 15 \pm \sqrt{221}$。因此谱范数为 $\left\lVert \mathbf{A} \right\rVert_2 = \sqrt{15 + \sqrt{221}} \approx 5.465$，且满足 $\left\lVert \mathbf{A} \right\rVert_2 < \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \approx 5.477 < \sqrt{\left\lVert \mathbf{A} \right\rVert_1\left\lVert \mathbf{A} \right\rVert_\infty} = \sqrt{42} \approx 6.481$。核范数为 $\left\lVert \mathbf{A} \right\rVert_* = \sqrt{\lambda_+} + \sqrt{\lambda_-} = \sqrt{\lambda_+ + \lambda_- + 2\sqrt{\lambda_+\lambda_-}} = \sqrt{30 + 4} = \sqrt{34} \approx 5.831$。
 :::

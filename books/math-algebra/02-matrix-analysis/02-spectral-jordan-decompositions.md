@@ -364,6 +364,30 @@ $$ {numbered=false}
 | 一般秩亏矩阵 | $\mathbf{A}^+ = \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^{\mathrm{H}}$（由 SVD 计算） |
 :::
 
+::: proposition {#prop-ma-pinv-props title="Moore–Penrose 伪逆的核心代数性质与满秩分解公式"}
+设 $\mathbf{A} \in \CC^{m \times n}$，$\mathbf{B} \in \CC^{p \times q}$，则伪逆满足如下基本恒等式[@petersen-matrix-cookbook]：
+
+**(1)** 对合、转置、共轭与数乘律：$\left(\mathbf{A}^+\right)^+ = \mathbf{A}$，$\left(\mathbf{A}^{\mathsf{T}}\right)^+ = \left(\mathbf{A}^+\right)^{\mathsf{T}}$，$\left(\mathbf{A}^{\mathrm{H}}\right)^+ = \left(\mathbf{A}^+\right)^{\mathrm{H}}$，且对任意非零标量 $c \neq 0$ 有 $\left(c\mathbf{A}\right)^+ = c^{-1}\mathbf{A}^+$。
+
+**(2)** 正规方程化简律与投影迹律：
+
+$$
+\mathbf{A}^+ = \left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)^+\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}}\left(\mathbf{A}\mathbf{A}^{\mathrm{H}}\right)^+, \qquad
+      \left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)^+ = \mathbf{A}^+\left(\mathbf{A}^{\mathrm{H}}\right)^+, \qquad
+      \tr\left(\mathbf{A}\mathbf{A}^+\right) = \tr\left(\mathbf{A}^+\mathbf{A}\right) = \rank\left(\mathbf{A}\right).
+$$ {#eq-ma-pinv-gram}
+
+**(3)** 满秩分解与 Kronecker 积：若 $\rank\left(\mathbf{A}\right) = r$ 且 $\mathbf{A} = \mathbf{C}\mathbf{D}$ 为满秩分解（$\mathbf{C} \in \CC^{m \times r}$ 满列秩、$\mathbf{D} \in \CC^{r \times n}$ 满行秩），则
+
+$$
+\mathbf{A}^+ = \mathbf{D}^+\mathbf{C}^+ = \mathbf{D}^{\mathrm{H}}\left(\mathbf{D}\mathbf{D}^{\mathrm{H}}\right)^{-1}\left(\mathbf{C}^{\mathrm{H}}\mathbf{C}\right)^{-1}\mathbf{C}^{\mathrm{H}};
+$$ {#eq-ma-pinv-fullrank}
+
+    此外对 Kronecker 积恒有 $\left(\mathbf{A} \otimes \mathbf{B}\right)^+ = \mathbf{A}^+ \otimes \mathbf{B}^+$。
+:::
+
+需要注意两条极易误用的边界条件：第一，一般矩阵乘积**不满足**反序律 $\left(\mathbf{A}\mathbf{B}\right)^+ = \mathbf{B}^+\mathbf{A}^+$（精确通式为 $\left(\mathbf{A}\mathbf{B}\right)^+ = \left(\mathbf{A}^+\mathbf{A}\mathbf{B}\right)^+\left(\mathbf{A}\mathbf{B}\mathbf{B}^+\right)^+$，仅当 $\mathbf{A}$ 满列秩且 $\mathbf{B}$ 满行秩、或 $\mathbf{A}$ 具有标准正交列 / $\mathbf{B}$ 具有标准正交行时退化为 $\mathbf{B}^+\mathbf{A}^+$）；第二，对幂等矩阵（$\mathbf{A}^2 = \mathbf{A}$），仅当 $\mathbf{A}$ 为**埃尔米特正交投影**（$\mathbf{A}^{\mathrm{H}} = \mathbf{A}$）时才有 $\mathbf{A}^+ = \mathbf{A}$，一般斜投影矩阵并不成立。此外，对于顺序主子式非零的方阵，高斯消元还可对称化写作 $\mathbf{L}\mathbf{D}\mathbf{M}^{\mathsf{T}}$ 分解（$\mathbf{L}, \mathbf{M}$ 单位下三角、$\mathbf{D}$ 对角）；当 $\mathbf{A}$ 为埃尔米特矩阵时退化为免开方的 $\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{L}^{\mathrm{H}}$ 分解[@petersen-matrix-cookbook]。
+
 ::: theorem {#thm-ma-polar title="极分解定理（Polar Decomposition）"}
 任意复方阵 $\mathbf{A} \in \CC^{n \times n}$ 均可分解为
 

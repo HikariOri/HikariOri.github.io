@@ -383,4 +383,39 @@ $$ {numbered=false}
   取 $k = 1$、$\mathbf{C} = 1$ 即得 Sherman–Morrison 公式。矩阵行列式引理则直接由对分块矩阵 $\left[\begin{smallmatrix} \mathbf{A} & -\mathbf{U} \\ \mathbf{V} & \mathbf{C}^{-1} \end{smallmatrix}\right]$ 分别按左上块与右下块取舒尔补行列式立得。
 :::
 
-当 $k \ll n$ 且 $\mathbf{A}$ 具有对角或稀疏易解结构时，Woodbury 恒等式把 $n$ 阶矩阵求逆化归为 $k$ 阶小矩阵求逆，在递归最小二乘、金融因子模型协方差求逆、高斯过程稀疏近似与拟牛顿优化中极为实用。
+当 $k \ll n$ 且 $\mathbf{A}$ 具有对角或稀疏易解结构时，Woodbury 恒等式把 $n$ 阶矩阵求逆化归为 $k$ 阶小矩阵求逆，在递归最小二乘、金融因子模型协方差求逆、高斯过程稀疏近似与拟牛顿优化中极为实用。由 Woodbury 恒等式与分块舒尔补还可导出一组在统计推断、岭回归与卡尔曼滤波中频繁使用的精确求逆恒等式[@petersen-matrix-cookbook]。
+
+::: proposition {#prop-ma-searle-block-inv title="Searle 求逆恒等式族与分块矩阵显式求逆"}
+在各逆矩阵均存在的前提下，成立如下精确代数恒等式：
+
+**(1)** （Searle 恒等式与推拉恒等式）
+
+$$
+\left(\mathbf{I} + \mathbf{A}\mathbf{B}\right)^{-1}\mathbf{A} = \mathbf{A}\left(\mathbf{I} + \mathbf{B}\mathbf{A}\right)^{-1}, \qquad
+      \left(\mathbf{A}^{-1} + \mathbf{B}^{-1}\right)^{-1} = \mathbf{A}\left(\mathbf{A} + \mathbf{B}\right)^{-1}\mathbf{B} = \mathbf{B}\left(\mathbf{A} + \mathbf{B}\right)^{-1}\mathbf{A},
+$$ {#eq-ma-searle-push}
+
+$$
+\mathbf{A} - \mathbf{A}\left(\mathbf{A} + \mathbf{B}\right)^{-1}\mathbf{A} = \mathbf{B} - \mathbf{B}\left(\mathbf{A} + \mathbf{B}\right)^{-1}\mathbf{B}.
+$$ {numbered=false}
+
+**(2)** （卡尔曼滤波正定等价恒等式）若 $\mathbf{P} \succ \mathbf{0}$、$\mathbf{R} \succ \mathbf{0}$，则信息形式增益与协方差形式增益恒等：
+
+$$
+\left(\mathbf{P}^{-1} + \mathbf{B}^{\mathsf{T}}\mathbf{R}^{-1}\mathbf{B}\right)^{-1}\mathbf{B}^{\mathsf{T}}\mathbf{R}^{-1}
+      = \mathbf{P}\mathbf{B}^{\mathsf{T}}\left(\mathbf{B}\mathbf{P}\mathbf{B}^{\mathsf{T}} + \mathbf{R}\right)^{-1}.
+$$ {#eq-ma-kalman-inv}
+
+**(3)** （分块矩阵双舒尔补显式求逆）设分块矩阵 $\mathbf{M} = \left[\begin{smallmatrix} \mathbf{A}_{11} & \mathbf{A}_{12} \\ \mathbf{A}_{21} & \mathbf{A}_{22} \end{smallmatrix}\right]$ 及其对角块 $\mathbf{A}_{11}, \mathbf{A}_{22}$ 均非奇异，记两舒尔补为 $\mathbf{S}_1 \coloneqq \mathbf{A}_{11} - \mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21}$ 与 $\mathbf{S}_2 \coloneqq \mathbf{A}_{22} - \mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}$，则
+
+$$
+\begin{bmatrix} \mathbf{A}_{11} & \mathbf{A}_{12} \\ \mathbf{A}_{21} & \mathbf{A}_{22} \end{bmatrix}^{-1}
+      = \begin{bmatrix} \mathbf{S}_1^{-1} & -\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{S}_2^{-1} \\ -\mathbf{S}_2^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} & \mathbf{S}_2^{-1} \end{bmatrix}
+      = \begin{bmatrix} \mathbf{A}_{11}^{-1} + \mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{S}_2^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} & -\mathbf{A}_{11}^{-1}\mathbf{A}_{12}\mathbf{S}_2^{-1} \\ -\mathbf{S}_2^{-1}\mathbf{A}_{21}\mathbf{A}_{11}^{-1} & \mathbf{S}_2^{-1} \end{bmatrix}.
+$$ {#eq-ma-dual-schur-inv}
+:::
+
+::: proof
+推拉恒等式由 $\mathbf{A}\left(\mathbf{I} + \mathbf{B}\mathbf{A}\right) = \left(\mathbf{I} + \mathbf{A}\mathbf{B}\right)\mathbf{A}$ 左右分别乘逆立得。对于@ref(eq-ma-kalman-inv)，在等式 $\mathbf{B}^{\mathsf{T}}\mathbf{R}^{-1}\left(\mathbf{B}\mathbf{P}\mathbf{B}^{\mathsf{T}} + \mathbf{R}\right) = \left(\mathbf{P}^{-1} + \mathbf{B}^{\mathsf{T}}\mathbf{R}^{-1}\mathbf{B}\right)\mathbf{P}\mathbf{B}^{\mathsf{T}}$ 两端分别左乘 $\left(\mathbf{P}^{-1} + \mathbf{B}^{\mathsf{T}}\mathbf{R}^{-1}\mathbf{B}\right)^{-1}$、右乘 $\left(\mathbf{B}\mathbf{P}\mathbf{B}^{\mathsf{T}} + \mathbf{R}\right)^{-1}$ 即证。分块求逆公式@ref(eq-ma-dual-schur-inv)对块 LDU 分解直接取逆即得（亦见前文@ref(eq-ma-block-inv)）；特别当在线性回归中向设计矩阵 $\mathbf{X}$ 追加新特征列 $\widetilde{\mathbf{X}} = \left[\mathbf{X},\; \mathbf{v}\right]$ 时，对 $\widetilde{\mathbf{X}}^{\mathsf{T}}\widetilde{\mathbf{X}}$ 应用@ref(eq-ma-dual-schur-inv) 即可在 $O\left(p^2\right)$ 代价内递推更新 $\left(\widetilde{\mathbf{X}}^{\mathsf{T}}\widetilde{\mathbf{X}}\right)^{-1}$。
+:::
+

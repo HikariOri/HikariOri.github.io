@@ -46,7 +46,31 @@ $$
 \sigma\left(f\left(\mathbf{A}\right)\right) = f\left(\sigma\left(\mathbf{A}\right)\right) = \left\{f\left(\lambda\right) \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}.
 $$ {#eq-ma-spec-map}
 
-特别地，$\sigma\left(\mathbf{A}^k\right) = \left\{\lambda^k \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$ 且 $\sigma\left(\mathrm{e}^{\mathbf{A}}\right) = \left\{\mathrm{e}^{\lambda} \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$。
+特别地，$\sigma\left(\mathbf{A}^k\right) = \left\{\lambda^k \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$ 且 $\sigma\left(\mathrm{e}^{\mathbf{A}}\right) = \left\{\mathrm{e}^{\lambda} \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$。此外，幂级数定义直接导出解析矩阵函数的乘积交换律与特殊代数矩阵的闭式展开[@petersen-matrix-cookbook]。
+
+::: proposition {#prop-ma-func-commute title="解析矩阵函数交换律与特殊矩阵闭式函数"}
+设标量函数 $f\left(z\right) = \sum_{n=0}^{\infty} c_n z^n$ 在包含相关谱的圆盘内绝对收敛，则：
+
+**(1)** （乘积交换恒等式）对任意维数相容矩阵 $\mathbf{A} \in \CC^{m \times n}$、$\mathbf{B} \in \CC^{n \times m}$，成立
+
+$$
+f\left(\mathbf{A}\mathbf{B}\right)\mathbf{A} = \mathbf{A}\,f\left(\mathbf{B}\mathbf{A}\right).
+$$ {#eq-ma-func-commute}
+
+**(2)** （特殊代数矩阵的仿射闭式展开）对任意标量 $s, t \in \CC$，在 $f$ 解析的域内分别成立：
+
+$$
+\begin{aligned}
+\mathbf{A}^2 = \mathbf{A}\;\text{（幂等矩阵）} &\implies f\left(s\mathbf{I} + t\mathbf{A}\right) = \left(\mathbf{I} - \mathbf{A}\right)f\left(s\right) + \mathbf{A}\,f\left(s + t\right), \\
+\mathbf{A}^2 = \mathbf{0}\;\text{（二阶幂零矩阵）} &\implies f\left(s\mathbf{I} + t\mathbf{A}\right) = f\left(s\right)\mathbf{I} + t f'\left(s\right)\mathbf{A}, \\
+\mathbf{A}^2 = \mathbf{I}\;\text{（对合矩阵）} &\implies f\left(s\mathbf{I} + t\mathbf{A}\right) = \frac{1}{2}\left(\mathbf{I} + \mathbf{A}\right)f\left(s + t\right) + \frac{1}{2}\left(\mathbf{I} - \mathbf{A}\right)f\left(s - t\right).
+\end{aligned}
+$$ {#eq-ma-func-special}
+:::
+
+::: proof
+对@ref(eq-ma-func-commute)，逐项结合乘法结合律即得 $f\left(\mathbf{A}\mathbf{B}\right)\mathbf{A} = \sum_{n=0}^{\infty} c_n \left(\mathbf{A}\mathbf{B}\right)^n \mathbf{A} = \sum_{n=0}^{\infty} c_n \mathbf{A}\left(\mathbf{B}\mathbf{A}\right)^n = \mathbf{A}\,f\left(\mathbf{B}\mathbf{A}\right)$。对@ref(eq-ma-func-special)，在 $s$ 处展开泰勒级数 $f\left(s\mathbf{I} + t\mathbf{A}\right) = \sum_{k=0}^{\infty}\frac{f^{\left(k\right)}\left(s\right)}{k!}t^k\mathbf{A}^k$：幂等情形对一切 $k \geq 1$ 有 $\mathbf{A}^k = \mathbf{A}$；二阶幂零情形 $k \geq 2$ 项全为零；对合情形按奇偶次幂拆分并利用 $\frac{1}{2}\left(f\left(s+t\right)\pm f\left(s-t\right)\right)$ 合并即证。
+:::
 
 ### 矩阵指数、矩阵对数与矩阵平方根
 
@@ -182,21 +206,104 @@ $$ {#eq-ma-diff-logdet}
 
 结合@ref(eq-ma-diff-grad)与@ref(prop-ma-inv-det-diff)，可系统推导出优化与统计中最常用的矩阵梯度公式，汇总于@ref(tab-ma-mat-grads)。
 
-::: table {#tab-ma-mat-grads caption="实矩阵空间上常用标量函数的矩阵梯度速查表（$\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$ 为维数相容常数矩阵）"}
+::: table {#tab-ma-mat-grads caption="实矩阵空间上常用标量函数的矩阵梯度速查表（$\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$ 为维数相容常数矩阵，$\\mathbf{X}$ 无结构约束）"}
 | **标量函数 $f\left(\mathbf{X}\right)$** | **矩阵梯度 $\nabla_{\mathbf{X}} f$** |
 | --- | --- |
 | $\tr\left(\mathbf{X}\right)$ | $\mathbf{I}$ |
-| $\tr\left(\mathbf{A}\mathbf{X}\right)$ / $\tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{X}\right)$ | $\mathbf{A}^{\mathsf{T}}$ / $\mathbf{A}$ |
+| $\tr\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)$ / $\tr\left(\mathbf{A}\mathbf{X}^{\mathsf{T}}\mathbf{B}\right)$ | $\mathbf{A}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}$ / $\mathbf{B}\mathbf{A}$ |
+| $\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{b}$ / $\mathbf{a}^{\mathsf{T}}\mathbf{X}^{\mathsf{T}}\mathbf{b}$ | $\mathbf{a}\mathbf{b}^{\mathsf{T}}$ / $\mathbf{b}\mathbf{a}^{\mathsf{T}}$ |
 | $\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right) = \left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2$ | $2\mathbf{X}$ |
-| $\left\lVert \mathbf{X} - \mathbf{A} \right\rVert_{\mathrm{F}}^2$ | $2\left(\mathbf{X} - \mathbf{A}\right)$ |
 | $\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)$ | $\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{X}$ |
-| $\left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ | $2\mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)$ |
-| $\left\lVert \mathbf{X}\mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ | $2\left(\mathbf{X}\mathbf{A} - \mathbf{B}\right)\mathbf{A}^{\mathsf{T}}$ |
+| $\tr\left(\mathbf{A}\mathbf{X}\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{C}\right)$ | $\mathbf{A}^{\mathsf{T}}\mathbf{C}^{\mathsf{T}}\mathbf{X}\mathbf{B}^{\mathsf{T}} + \mathbf{C}\mathbf{A}\mathbf{X}\mathbf{B}$ |
 | $\left\lVert \mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C} \right\rVert_{\mathrm{F}}^2$ | $2\mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C}\right)\mathbf{B}^{\mathsf{T}}$ |
-| $\det\left(\mathbf{X}\right)$（$\mathbf{X}$ 可逆） | $\det\left(\mathbf{X}\right)\mathbf{X}^{-\mathsf{T}}$ |
-| $\log\det\left(\mathbf{X}\right)$（$\det\left(\mathbf{X}\right) > 0$） | $\mathbf{X}^{-\mathsf{T}}$（对称正定时为 $\mathbf{X}^{-1}$） |
-| $\tr\left(\mathbf{X}^{-1}\right)$（$\mathbf{X}$ 可逆） | $-\mathbf{X}^{-\mathsf{T}}\mathbf{X}^{-\mathsf{T}}$ |
+| $\tr\left(F\left(\mathbf{X}\right)\right)$（$F$ 解析，标量导数 $F'$） | $F'\left(\mathbf{X}\right)^{\mathsf{T}}$（如 $\tr\left(\mathbf{X}^k\right) \mapsto k\left(\mathbf{X}^{k-1}\right)^{\mathsf{T}}$） |
+| $\det\left(\mathbf{X}\right)$ / $\det\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)$（方阵可逆） | $\det\left(\mathbf{X}\right)\mathbf{X}^{-\mathsf{T}}$ / $\det\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)\mathbf{X}^{-\mathsf{T}}$ |
+| $\log\left\lvert \det\left(\mathbf{X}\right) \right\rvert$（方阵可逆） | $\mathbf{X}^{-\mathsf{T}}$（无约束梯度） |
+| $\log\det\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)$（$\mathbf{X}$ 满列秩） | $2\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1} = 2\left(\mathbf{X}^+\right)^{\mathsf{T}}$ |
+| $\det\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)$（$\mathbf{A}$ 对称，非方阵满列秩） | $2\det\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)\mathbf{A}\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)^{-1}$ |
+| $\mathbf{a}^{\mathsf{T}}\mathbf{X}^{-1}\mathbf{b}$ | $-\mathbf{X}^{-\mathsf{T}}\mathbf{a}\mathbf{b}^{\mathsf{T}}\mathbf{X}^{-\mathsf{T}}$ |
+| $\tr\left(\mathbf{A}\mathbf{X}^{-1}\mathbf{B}\right)$ | $-\left(\mathbf{X}^{-1}\mathbf{B}\mathbf{A}\mathbf{X}^{-1}\right)^{\mathsf{T}} = -\mathbf{X}^{-\mathsf{T}}\mathbf{A}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{X}^{-\mathsf{T}}$ |
+| $\tr\left(\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1}\left(\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right)\right)$（$\mathbf{B}, \mathbf{C}$ 对称） | $2\mathbf{B}\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1} - 2\mathbf{C}\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1}\left(\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right)\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1}$ |
 :::
+
+若记 $\mathbf{W} \coloneqq \mathbf{A}^{-1}$，则对任意可微标量函数 $J\left(\mathbf{A}\right)$ 成立逆矩阵链式法则 $\frac{\partial J}{\partial \mathbf{A}} = -\mathbf{A}^{-\mathsf{T}}\frac{\partial J}{\partial \mathbf{W}}\mathbf{A}^{-\mathsf{T}}$；对一般标量复合函数 $g\left(\mathbf{U}\left(\mathbf{X}\right)\right)$，矩阵链式法则按分量写为 $\frac{\partial g}{\partial X_{ij}} = \tr\left(\left(\frac{\partial g}{\partial \mathbf{U}}\right)^{\mathsf{T}}\frac{\partial \mathbf{U}}{\partial X_{ij}}\right)$[@petersen-matrix-cookbook]。在向量范数与广义瑞利商求导中，常用以下两式（对 $\mathbf{x} \neq \mathbf{a}$ 与 $\mathbf{B}\mathbf{x} \neq \mathbf{0}$）：
+
+$$
+\nabla_{\mathbf{x}}\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2 = \frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}, \qquad
+  \frac{\partial}{\partial \mathbf{x}}\left(\frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\right)
+  = \frac{1}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\left(\mathbf{I} - \frac{\left(\mathbf{x} - \mathbf{a}\right)\left(\mathbf{x} - \mathbf{a}\right)^{\mathsf{T}}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2^2}\right),
+$$ {#eq-ma-norm-jac}
+
+$$
+\nabla_{\mathbf{x}}\left(\frac{\left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2}{\left\lVert \mathbf{B}\mathbf{x} \right\rVert_2^2}\right)
+  = 2\frac{\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{x}}{\mathbf{x}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}}
+    - 2\frac{\left(\mathbf{x}^{\mathsf{T}}\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right)\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}}{\left(\mathbf{x}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}\right)^2}.
+$$ {numbered=false}
+
+### 结构化矩阵求导与复矩阵 Wirtinger 微积分 {#sec-ma-structured-complex-calc}
+
+@ref(tab-ma-mat-grads) 中的全部公式均隐含一个关键前提：矩阵 $\mathbf{X}$ 的各元素相互独立（$\frac{\partial X_{kl}}{\partial X_{ij}} = \delta_{ik}\delta_{lj}$）。然而在实际统计与信号处理中，自变量常受对称性、对角性或 Toeplitz 等线性结构约束；此时直接套用无约束梯度会导致非对角元系数遗漏一半[@petersen-matrix-cookbook]。
+
+记第 $\left(i, j\right)$ 单元素矩阵（Single-entry Matrix）为 $\mathbf{J}^{ij} \coloneqq \mathbf{e}_i \mathbf{e}_j^{\mathsf{T}}$（仅在 $\left(i, j\right)$ 位置为 $1$、其余全为 $0$），并定义结构化矩阵 $\mathbf{A}$ 对应的结构矩阵为 $\mathbf{S}^{ij} \coloneqq \frac{\partial \mathbf{A}}{\partial A_{ij}}$。若记 $\mathbf{G} \coloneqq \left.\frac{\partial f}{\partial \mathbf{A}}\right\rvert_{\text{无约束}}$，则由链式法则立得结构化导数通式：
+
+$$
+\frac{\mathrm{d} f}{\mathrm{d} A_{ij}} = \tr\left(\mathbf{G}^{\mathsf{T}}\mathbf{S}^{ij}\right).
+$$ {#eq-ma-struct-deriv}
+
+::: proposition {#prop-ma-struct-grad title="对称矩阵与对角矩阵的结构化求导法则"}
+设 $f\left(\mathbf{X}\right)$ 为可微实值函数，$\mathbf{G} = \frac{\partial f}{\partial \mathbf{X}}$ 为将其各元素视作独立变量所得的无约束梯度，则：
+
+**(1)** 若 $\mathbf{X}$ 为实对称矩阵（$\mathbf{X} = \mathbf{X}^{\mathsf{T}}$），其结构矩阵为 $\mathbf{S}^{ij} = \mathbf{J}^{ij} + \mathbf{J}^{ji} - \mathbf{J}^{ij}\mathbf{J}^{ij}$，从而
+
+$$
+\frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I}.
+$$ {#eq-ma-sym-deriv}
+
+    特别地，对对称矩阵 $\mathbf{X}$ 有 $\frac{\mathrm{d} \tr\left(\mathbf{A}\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = \mathbf{A} + \mathbf{A}^{\mathsf{T}} - \mathbf{A} \circ \mathbf{I}$、$\frac{\mathrm{d} \log\det\left(\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = 2\mathbf{X}^{-1} - \mathbf{X}^{-1} \circ \mathbf{I}$。
+
+**(2)** 若 $\mathbf{X}$ 为对角矩阵，则 $\frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} \circ \mathbf{I}$；若 $\mathbf{X}$ 为 Toeplitz 矩阵，则每条副对角线上所有相同参数的导数之和沿该对角线累加，构成同阶 Toeplitz 梯度矩阵。
+:::
+
+需要注意，在对称矩阵驻点优化（例如高斯协方差极大似然 $\min_{\boldsymbol{\Sigma} \succ \mathbf{0}}\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$）中，由于 $\mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I} = \mathbf{0} \iff \mathbf{G} + \mathbf{G}^{\mathsf{T}} = \mathbf{0}$，当无约束梯度 $\mathbf{G}$ 本身已对称时，令 $\mathbf{G} = \mathbf{0}$ 与令对称结构导数为零给出完全相同的驻点；但在梯度下降步长或精确计算各独立元素灵敏度时，必须采用@ref(eq-ma-sym-deriv)。
+
+在通信、雷达、量子控制与复值神经网络中，还常需对复变量 $\mathbf{z} \in \CC^n$ 或复矩阵 $\mathbf{Z} \in \CC^{m \times n}$ 的实值目标函数 $f\left(\mathbf{Z}\right) \in \RR$ 求导。由于非常值实值函数不满足 Cauchy–Riemann 方程、并非复解析函数，经典复导数不存在，需采用 **Wirtinger 微积分**（广义复导数）[@petersen-matrix-cookbook]。将 $z = x + \mathrm{i}y$ 与其共轭 $z^* = x - \mathrm{i}y$ 视作形式独立变量，定义两个一阶偏导算子：
+
+$$
+\frac{\partial f}{\partial z} \coloneqq \frac{1}{2}\left(\frac{\partial f}{\partial x} - \mathrm{i}\frac{\partial f}{\partial y}\right), \qquad
+  \frac{\partial f}{\partial z^*} \coloneqq \frac{1}{2}\left(\frac{\partial f}{\partial x} + \mathrm{i}\frac{\partial f}{\partial y}\right).
+$$ {#eq-ma-wirtinger}
+
+当 $f$ 全纯时，$\frac{\partial f}{\partial z^*} = 0$ 且 $\frac{\partial f}{\partial z}$ 退化为常规复导数。对一般非解析复合函数 $g\left(u\left(x\right)\right)$，链式法则为 $\frac{\partial g}{\partial x} = \frac{\partial g}{\partial u}\frac{\partial u}{\partial x} + \frac{\partial g}{\partial u^*}\frac{\partial u^*}{\partial x}$。考察实值函数 $f\left(\mathbf{Z}\right) \in \RR$ 的一阶全微分
+
+$$
+\dif f = 2\operatorname{Re}\tr\left(\left(\frac{\partial f}{\partial \mathbf{Z}^*}\right)^{\mathrm{H}} \dif\mathbf{Z}\right),
+$$ {numbered=false}
+
+由 Cauchy–Schwarz 不等式立知，$f$ 在复矩阵空间中的**最速上升方向**（Brandwood 复梯度）由共轭导数的两倍给出：
+
+$$
+\nabla_{\mathbf{Z}} f \coloneqq 2\frac{\partial f}{\partial \mathbf{Z}^*}
+  = \frac{\partial f}{\partial \operatorname{Re}\mathbf{Z}} + \mathrm{i}\frac{\partial f}{\partial \operatorname{Im}\mathbf{Z}}.
+$$ {#eq-ma-complex-grad}
+
+例如对 $f\left(\mathbf{X}\right) = \left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2 = \tr\left(\mathbf{X}\mathbf{X}^{\mathrm{H}}\right)$，有 $\frac{\partial f}{\partial \mathbf{X}} = \mathbf{X}^*$、$\frac{\partial f}{\partial \mathbf{X}^*} = \mathbf{X}$，故复梯度为 $\nabla_{\mathbf{X}} \tr\left(\mathbf{X}\mathbf{X}^{\mathrm{H}}\right) = 2\mathbf{X}$；对复二次行列式 $h\left(\mathbf{X}\right) = \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)$（$\mathbf{X} \in \CC^{m \times n}$ 满列秩），直接对 $\mathbf{X}$ 与 $\mathbf{X}^*$ 分别求 Wirtinger 导数得
+
+$$
+\frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}}
+  = \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\left(\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathrm{H}}\mathbf{A}\right)^{\mathsf{T}}, \qquad
+  \frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}^*}
+  = \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\mathbf{A}\mathbf{X}\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}.
+$$ {#eq-ma-complex-det-deriv}
+
+此外，若需在仅支持实矩阵求逆的环境中计算复方阵 $\mathbf{A} + \mathrm{i}\mathbf{B}$（$\mathbf{A}, \mathbf{B} \in \RR^{n \times n}$）的逆，选取实参数 $t \in \RR$ 使 $\mathbf{E} \coloneqq \mathbf{A} + t\mathbf{B}$ 可逆并令 $\mathbf{F} \coloneqq \mathbf{B} - t\mathbf{A}$，则可借助实矩阵求逆精确给出
+
+$$
+\left(\mathbf{A} + \mathrm{i}\mathbf{B}\right)^{-1}
+  = \left(\mathbf{E} + \mathbf{F}\mathbf{E}^{-1}\mathbf{F}\right)^{-1}\left(\mathbf{I} - t\mathbf{F}\mathbf{E}^{-1}\right)
+    - \mathrm{i}\left(\mathbf{E} + \mathbf{F}\mathbf{E}^{-1}\mathbf{F}\right)^{-1}\left(t\mathbf{I} + \mathbf{F}\mathbf{E}^{-1}\right)
+$$ {#eq-ma-complex-inv}
+
+（当 $\mathbf{A}$ 本身可逆时取 $t = 0$，即退化为 $\left(\mathbf{A} + \mathbf{B}\mathbf{A}^{-1}\mathbf{B}\right)^{-1}\left(\mathbf{I} - \mathrm{i}\mathbf{B}\mathbf{A}^{-1}\right)$）[@petersen-matrix-cookbook]。
 
 ### 二次型优化、海森矩阵与牛顿法
 
@@ -235,12 +342,14 @@ $$ {#eq-ma-frechet-exp}
 
 $$
 \frac{\mathrm{d} \lambda_i}{\mathrm{d} t} = \mathbf{v}_i^{\mathsf{T}} \frac{\mathrm{d} \mathbf{A}}{\mathrm{d} t} \mathbf{v}_i, \qquad
-      \frac{\mathrm{d} \mathbf{v}_i}{\mathrm{d} t} = \sum_{j \neq i} \frac{\mathbf{v}_j^{\mathsf{T}} \mathbf{A}'\left(t\right) \mathbf{v}_i}{\lambda_i - \lambda_j}\mathbf{v}_j.
+      \frac{\mathrm{d} \mathbf{v}_i}{\mathrm{d} t}
+      = \sum_{j \neq i} \frac{\mathbf{v}_j^{\mathsf{T}} \mathbf{A}'\left(t\right) \mathbf{v}_i}{\lambda_i - \lambda_j}\mathbf{v}_j
+      = \left(\lambda_i \mathbf{I} - \mathbf{A}\right)^+ \mathbf{A}'\left(t\right)\mathbf{v}_i.
 $$ {#eq-ma-eig-diff}
 :::
 
 ::: proof
-对 $\mathbf{A}\mathbf{v}_i = \lambda_i\mathbf{v}_i$ 关于 $t$ 求导得 $\mathbf{A}'\mathbf{v}_i + \mathbf{A}\mathbf{v}_i' = \lambda_i'\mathbf{v}_i + \lambda_i\mathbf{v}_i'$。左乘 $\mathbf{v}_i^{\mathsf{T}}$，利用 $\mathbf{v}_i^{\mathsf{T}}\mathbf{A} = \lambda_i\mathbf{v}_i^{\mathsf{T}}$ 消去含 $\mathbf{v}_i'$ 的两项，并由 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 立得 $\lambda_i' = \mathbf{v}_i^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i$。对 $j \neq i$，左乘 $\mathbf{v}_j^{\mathsf{T}}$ 得 $\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i + \lambda_j\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \lambda_i\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i'$，解出 $\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \frac{\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i}{\lambda_i - \lambda_j}$；又对 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 求导知 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i' = 0$，将 $\mathbf{v}_i'$ 在标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\}$ 下展开即证第二式。
+对 $\mathbf{A}\mathbf{v}_i = \lambda_i\mathbf{v}_i$ 关于 $t$ 求导得 $\mathbf{A}'\mathbf{v}_i + \mathbf{A}\mathbf{v}_i' = \lambda_i'\mathbf{v}_i + \lambda_i\mathbf{v}_i'$。左乘 $\mathbf{v}_i^{\mathsf{T}}$，利用 $\mathbf{v}_i^{\mathsf{T}}\mathbf{A} = \lambda_i\mathbf{v}_i^{\mathsf{T}}$ 消去含 $\mathbf{v}_i'$ 的两项，并由 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 立得 $\lambda_i' = \mathbf{v}_i^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i$。对 $j \neq i$，左乘 $\mathbf{v}_j^{\mathsf{T}}$ 得 $\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i + \lambda_j\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \lambda_i\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i'$，解出 $\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \frac{\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i}{\lambda_i - \lambda_j}$；又对 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 求导知 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i' = 0$，将 $\mathbf{v}_i'$ 在标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\}$ 下展开即证第二式；由于 $\left(\lambda_i\mathbf{I} - \mathbf{A}\right)^+ = \sum_{j \neq i}\left(\lambda_i - \lambda_j\right)^{-1}\mathbf{v}_j\mathbf{v}_j^{\mathsf{T}}$，遂等价于紧凑伪逆形式[@petersen-matrix-cookbook]。
 :::
 
 @ref(eq-ma-eig-diff)再次印证了 Davis–Kahan 定理的微分版本：特征向量导数的分母出现谱间隔 $\lambda_i - \lambda_j$，一旦两个特征值趋于重合，特征向量方向便对微小扰动高度敏感，而特征值本身仍保持光滑可控。
