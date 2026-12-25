@@ -10,6 +10,7 @@ export default defineConfig({
     url: 'https://hikariori.github.io',
     base: '/',
     output: 'dist',
+    favicon: 'assets/favicon.svg',
     license: 'CC-BY-NC-SA-4.0',
     footer: '© 2023–2026 Lemon · CC BY-NC-SA 4.0',
     profile: {
