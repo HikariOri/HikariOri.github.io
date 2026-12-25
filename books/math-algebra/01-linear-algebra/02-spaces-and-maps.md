@@ -72,6 +72,13 @@ $$ {numbered=false}
 | 闭区间连续函数空间 $C\left(\left[0, 1\right]\right)$ | 无限维 |
 :::
 
+::: example {#exa-la-matrix-spaces title="矩阵子空间的交与和及常微分方程解空间"}
+向量空间中的「向量」不必是坐标列向量，矩阵与函数同样满足公理体系[@strang-la]：
+
+1. **矩阵子空间与维数公式**：考虑 $3 \times 3$ 实矩阵空间 $M = \RR^{3 \times 3}$（$\dim\left(M\right) = 9$）及其两个子空间——对称矩阵空间 $\mathbb{S}^3$（由主对角线 $3$ 个自由度与上三角 $3$ 个自由度决定，$\dim\left(\mathbb{S}^3\right) = 6$）与上三角矩阵空间 $U$（$\dim\left(U\right) = 6$）。二者的交 $\mathbb{S}^3 \cap U$ 是对角矩阵空间 $D$（$\dim\left(D\right) = 3$）；而任意矩阵 $\mathbf{A} \in M$ 均可拆为对称矩阵与上三角矩阵之和（令对称阵下三角与 $\mathbf{A}$ 匹配、由对称性补齐上三角，剩余差值必为上三角阵），故 $\mathbb{S}^3 + U = M$（$\dim = 9$）。恰好验证了格拉斯曼维数公式：$\dim\left(\mathbb{S}^3\right) + \dim\left(U\right) = 6 + 6 = 3 + 9 = \dim\left(\mathbb{S}^3 \cap U\right) + \dim\left(\mathbb{S}^3 + U\right)$。须注意两个子空间的并 $\mathbb{S}^3 \cup U$ 对加法不封闭，并非子空间。
+2. **齐次线性微分方程的解空间**：二阶常系数齐次方程 $y'' + y = 0$ 的全体解构成函数空间的一个二维子空间，其一组基为 $\left\{\cos x, \sin x\right\}$（也可等价取复基 $\left\{\mathrm{e}^{\mathrm{i}x}, \mathrm{e}^{-\mathrm{i}x}\right\}$），通解 $y\left(x\right) = c_1 \cos x + c_2 \sin x$ 本质上就是该二维零空间中基向量的线性组合。
+:::
+
 ### 直和、商空间与对偶空间
 
 基于已有子空间可以构造若干更深层的线性代数结构，汇总于@ref(tab-la-subspace-ops)。其中商空间 $V / W$ 正是以等价关系 $\mathbf{u} \sim \mathbf{v} \iff \mathbf{u} - \mathbf{v} \in W$（参见@ref(math-foundations::def-sets-equiv-relation)）所构造的商集赋予自然线性运算的结果；而对偶空间 $V^*$ 则是理解张量协变分量、微分形式及现代微分几何的基石。
@@ -296,6 +303,29 @@ $$ {numbered=false}
 | 向 $X$ 轴正交投影 | $\left[\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right]$ |
 :::
 
+::: example {#exa-la-diff-operator title="多项式空间上求导算子的矩阵表示"}
+取输入空间为三次多项式空间 $P_3$（基 $\mathcal{B} = \left\{1, x, x^2, x^3\right\}$）、输出空间为二次多项式空间 $P_2$（基 $\mathcal{C} = \left\{1, x, x^2\right\}$），考虑求导线性映射 $T = \frac{\mathrm{d}}{\mathrm{d}x} \colon P_3 \to P_2$[@strang-la]。逐一将 $T$ 作用在输入基向量上，并在输出基 $\mathcal{C}$ 下写出坐标：
+
+$$
+T\left(1\right) = 0, \qquad T\left(x\right) = 1, \qquad T\left(x^2\right) = 2x, \qquad T\left(x^3\right) = 3x^2,
+$$ {numbered=false}
+
+将四个坐标向量依次排成列，立得求导算子的 $3 \times 4$ 矩阵表示：
+
+$$
+\mathbf{A} = \begin{bmatrix}
+  0 & 1 & 0 & 0 \\
+  0 & 0 & 2 & 0 \\
+  0 & 0 & 0 & 3
+\end{bmatrix},
+\qquad
+\mathbf{A} \begin{bmatrix} c_0 \\ c_1 \\ c_2 \\ c_3 \end{bmatrix}
+= \begin{bmatrix} c_1 \\ 2c_2 \\ 3c_3 \end{bmatrix}.
+$$ {numbered=false}
+
+由此可见，求导在多项式坐标空间中退化为稀疏矩阵乘法，其核空间 $\ker\left(T\right) = \Span\left(1\right)$ 对应全体常数多项式，而对角化与奇异值分解本质上都是为线性算子寻找「最简洁」的输入输出基。
+:::
+
 若在同一空间 $V$ 上切换坐标系，设新基向量在旧基下的坐标依次排成可逆过渡矩阵 $\mathbf{P} = \left[\mathbf{b}_1, \dots, \mathbf{b}_n\right]$，则同一向量的旧坐标与新坐标满足
 
 $$
@@ -308,7 +338,7 @@ $$
 \mathbf{A}_{\mathrm{new}} = \mathbf{P}^{-1} \mathbf{A}_{\mathrm{old}} \mathbf{P}.
 $$ {#eq-la-similarity}
 
-容易验证，矩阵相似关系满足自反性、对称性与传递性，因而是方阵集合上的等价关系（@ref(math-foundations::def-sets-equiv-relation)）；相似矩阵本质上是同一个线性算子在不同观测坐标系下的不同“投影”。
+容易验证，矩阵相似关系满足自反性、对称性与传递性，因而是方阵集合上的等价关系（@ref(math-foundations::def-sets-equiv-relation)）；相似矩阵本质上是同一个线性算子在不同观测坐标系下的不同「投影」。在信号处理与图像压缩中，挑选恰当的新基 $\mathbf{W}$ 具有核心工程价值：例如 JPEG 将图像划分为 $8 \times 8$ 像素块，经无损正交基变换 $\mathbf{c} = \mathbf{W}^{-1} \mathbf{x} = \mathbf{W}^{\mathsf{T}} \mathbf{x}$（离散余弦/傅里叶基或 Haar 小波基）将能量高度集中到少数低频大系数上，随后阈值化舍弃大量微小高频系数得到稀疏向量 $\tilde{\mathbf{c}}$，再由 $\tilde{\mathbf{x}} = \mathbf{W} \tilde{\mathbf{c}}$ 重构图像。好的压缩基同时具备两条性质：基变换与逆变换存在快速算法（如 FFT 或快速小波变换），且仅保留极少数基向量即可高精度逼近平滑自然信号[@strang-la]。
 
 在几何建模与计算机图形学中，经常需要将线性变换与平移组合为仿射变换（Affine Transformation）$T\left(\mathbf{x}\right) = \mathbf{A}\mathbf{x} + \mathbf{b}$。当 $\mathbf{b} \neq \mathbf{0}$ 时，$T\left(\mathbf{0}\right) = \mathbf{b} \neq \mathbf{0}$，故仿射变换不是原空间上的线性映射。为此引入齐次坐标（Homogeneous Coordinates），在三维点末尾补 $1$ 升维至 $\RR^4$，便将仿射变换统一为单个 $4 \times 4$ 矩阵乘法：
 

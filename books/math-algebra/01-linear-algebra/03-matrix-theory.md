@@ -48,6 +48,53 @@ $$ {#eq-la-rank-nullity}
   最后，考察限制映射 $\left.T_{\mathbf{A}}\right\rvert_{\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)} \colon \operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right) \to \operatorname{Col}\left(\mathbf{A}\right)$。若 $\mathbf{x} \in \operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 满足 $\mathbf{A}\mathbf{x} = \mathbf{0}$，则 $\mathbf{x} \in \operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right) \cap \ker\left(\mathbf{A}\right) = \left\{\mathbf{0}\right\}$，故该限制映射为单射；又因两子空间维数均为 $r$，由秩–零度定理知它必为满射，因而是线性同构。
 :::
 
+在实际计算中，通过初等行变换将 $\mathbf{A}$ 化简为行最简形（Reduced Row Echelon Form, RREF）$\mathbf{R}$，便可一次性显式读出四大基本子空间的全部基向量。
+
+::: proposition {#prop-la-rref-four-subspaces title="由行最简形显式构造四大基本子空间基"}
+设 $\mathbf{A} \in \RR^{m \times n}$ 的秩为 $r$。经初等行变换（记总变换矩阵为可逆阵 $\mathbf{E} \in \RR^{m \times m}$，即 $\mathbf{E}\mathbf{A} = \mathbf{R}$）化为行最简形 $\mathbf{R}$；若按列置换将 $r$ 个主元列置于 $n - r$ 个自由列之前，$\mathbf{R}$ 呈分块结构
+
+$$
+\mathbf{R} = \begin{bmatrix}
+  \mathbf{I}_r & \mathbf{F} \\
+  \mathbf{0} & \mathbf{0}
+\end{bmatrix},
+\qquad
+\mathbf{N} = \begin{bmatrix}
+  -\mathbf{F} \\
+  \mathbf{I}_{n-r}
+\end{bmatrix}.
+$$ {#eq-la-rref-block}
+
+则四大基本子空间的一组基可按如下方式直接构造：
+
+1. **列空间 $\operatorname{Col}\left(\mathbf{A}\right)$**：取原矩阵 $\mathbf{A}$ 的 $r$ 个主元列（须注意初等行变换会改变列空间，不可用 $\mathbf{R}$ 的列替代）；
+2. **行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$**：取 $\mathbf{R}$ 的前 $r$ 个非零行（初等行变换仅做行的线性组合，行空间保持不变）；
+3. **零空间 $\ker\left(\mathbf{A}\right)$**：取零空间矩阵 $\mathbf{N}$ 的 $n - r$ 个列（称为特解，依次令单个自由变量为 $1$、其余自由变量为 $0$ 回代主变量即得，验证满足 $\mathbf{R}\mathbf{N} = \mathbf{0}$）；
+4. **左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$**：对增广矩阵执行高斯–若尔当消元 $\left[\mathbf{A} \mid \mathbf{I}_m\right] \to \left[\mathbf{R} \mid \mathbf{E}\right]$，因 $\mathbf{E}\mathbf{A} = \mathbf{R}$ 的最后 $m - r$ 行为零行，$\mathbf{E}$ 的最后 $m - r$ 行恰满足 $\mathbf{y}^{\mathsf{T}} \mathbf{A} = \mathbf{0}^{\mathsf{T}}$，构成 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$ 的一组基。
+:::
+
+四大基本子空间不仅是抽象代数概念，在物理网络与图论中各自对应清晰的守恒律与拓扑结构。
+
+::: example {#exa-la-graph-incidence title="有向图关联矩阵、基尔霍夫定律与欧拉公式"}
+考虑包含 $n$ 个节点与 $m$ 条有向边的连通电路网络（图），定义 $m \times n$ 关联矩阵（Incidence Matrix）$\mathbf{A}$：若第 $e$ 条边从节点 $u$ 指向节点 $v$，则第 $e$ 行在第 $u$ 列取 $-1$、第 $v$ 列取 $+1$、其余为 $0$[@strang-la]。设节点电势向量为 $\mathbf{x} \in \RR^n$、支路电流向量为 $\mathbf{y} \in \RR^m$，四大基本子空间便获得鲜明的物理与图论释义：
+
+1. **零空间 $\ker\left(\mathbf{A}\right)$ 与电势差**：$\mathbf{e} = \mathbf{A}\mathbf{x}$ 的第 $e$ 分量为 $x_v - x_u$（边上的电势差）。由于每行元素之和为零，$\mathbf{A}\mathbf{x} = \mathbf{0}$ 要求连通图中所有节点电势相等，故 $\ker\left(\mathbf{A}\right) = \Span\left(\mathbf{1}\right)$（维数为 $1$，物理上对应接地参考电势的平移自由度），由此立得 $\rank\left(\mathbf{A}\right) = n - 1$（一般有 $c$ 个连通分量时 $\rank\left(\mathbf{A}\right) = n - c$）。
+2. **行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 与生成树**：若干行（边）线性相关当且仅当它们构成闭环（环路上的电势差之和恒为零，即基尔霍夫电压定律 KVL）。因此，行空间的一组极大线性无关基恰对应图的**生成树（Spanning Tree）**——含 $n - 1$ 条无环边。
+3. **左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$、基尔霍夫电流定律与欧拉公式**：方程 $\mathbf{A}^{\mathsf{T}} \mathbf{y} = \mathbf{0}$ 在每个节点处给出「流入电流之和等于流出电流之和」，即**基尔霍夫电流定律（KCL）**。其基向量对应网络中的独立环路电流，维数为 $m - r = m - \left(n - 1\right)$。由此直接导出平面连通图的经典**欧拉公式**：
+
+$$
+\text{节点数} - \text{边数} + \text{独立环路数} = n - m + \left(m - n + 1\right) = 1.
+$$ {numbered=false}
+
+4. **加权图拉普拉斯方程**：将电势差关系 $\mathbf{e} = \mathbf{A}\mathbf{x}$、欧姆定律 $\mathbf{y} = \mathbf{C}\mathbf{e}$（$\mathbf{C} = \diag\left(c_1, \dots, c_m\right) \succ \mathbf{0}$ 为各边电导）与带外部电流源 $\mathbf{f}$ 的平衡方程 $\mathbf{A}^{\mathsf{T}} \mathbf{y} = \mathbf{f}$ 联立，便得到应用数学的核心对称半正定方程——**加权图拉普拉斯系统**：
+
+$$
+\mathbf{A}^{\mathsf{T}} \mathbf{C} \mathbf{A} \mathbf{x} = \mathbf{f}.
+$$ {#eq-la-graph-laplacian}
+
+固定一个接地节点（消去 $\ker\left(\mathbf{A}\right)$ 的常数平移）后，$\mathbf{A}^{\mathsf{T}} \mathbf{C} \mathbf{A}$ 化为对称正定矩阵，保证电势解唯一且能量 $\frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A}^{\mathsf{T}} \mathbf{C} \mathbf{A} \mathbf{x} - \mathbf{f}^{\mathsf{T}} \mathbf{x}$ 达到全局极小。
+:::
+
 ### 行列式、伴随矩阵、逆矩阵与伪逆
 
 ::: definition {#def-la-det title="行列式"}
@@ -60,7 +107,17 @@ $$ {#eq-la-det}
   其中 $\operatorname{sgn}\left(\sigma\right) \in \left\{+1, -1\right\}$ 为置换 $\sigma$ 的奇偶符号（偶置换取 $+1$，奇置换取 $-1$）。
 :::
 
-对二阶矩阵 $\mathbf{A}$（行向量为 $\left(a, b\right)$ 与 $\left(c, d\right)$），@ref(eq-la-det)退化为熟悉的 $\det\left(\mathbf{A}\right) = ad - bc$。几何上，实方阵的行列式刻画了线性变换 $\mathbf{x} \mapsto \mathbf{A}\mathbf{x}$ 对 $n$ 维有向体积的缩放倍率：$\left\lvert \det\left(\mathbf{A}\right) \right\rvert$ 是单位超立方体经变换后所得平行多面体的体积，$\det\left(\mathbf{A}\right)$ 的符号指示变换是否保持空间定向；当 $\det\left(\mathbf{A}\right) = 0$ 时，体积被压缩为零，对应变换不可逆。行列式满足四条核心代数性质：乘积律 $\det\left(\mathbf{A}\mathbf{B}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{B}\right)$、转置不变性 $\det\left(\mathbf{A}^{\mathsf{T}}\right) = \det\left(\mathbf{A}\right)$、齐次性 $\det\left(c\mathbf{A}\right) = c^n \det\left(\mathbf{A}\right)$，以及可逆时的倒数律 $\det\left(\mathbf{A}^{-1}\right) = 1 / \det\left(\mathbf{A}\right)$。
+对二阶矩阵 $\mathbf{A}$（行向量为 $\left(a, b\right)$ 与 $\left(c, d\right)$），@ref(eq-la-det)退化为熟悉的 $\det\left(\mathbf{A}\right) = ad - bc$。几何上，实方阵的行列式刻画了线性变换 $\mathbf{x} \mapsto \mathbf{A}\mathbf{x}$ 对 $n$ 维有向体积的缩放倍率：$\left\lvert \det\left(\mathbf{A}\right) \right\rvert$ 是单位超立方体经变换后所得平行多面体的体积，$\det\left(\mathbf{A}\right)$ 的符号指示变换是否保持空间定向；当 $\det\left(\mathbf{A}\right) = 0$ 时，体积被压缩为零，对应变换不可逆。在公理化视角下，行列式的全部代数性质仅由三条定义公理唯一决定[@strang-la]。
+
+::: proposition {#prop-la-det-axioms title="行列式的三条定义公理与导出性质"}
+映射 $\det \colon \FF^{n \times n} \to \FF$ 由以下三条基本公理唯一刻画：
+
+1. **规范化**：$\det\left(\mathbf{I}_n\right) = 1$；
+2. **反对称性（行交换变号）**：交换矩阵的任意两行，行列式乘以 $-1$；
+3. **逐行多重线性**：固定其余 $n - 1$ 行时，行列式关于单个行向量呈线性（注意一般 $\det\left(\mathbf{A} + \mathbf{B}\right) \neq \det\left(\mathbf{A}\right) + \det\left(\mathbf{B}\right)$，而是按单行拆分，且数乘整阵满足 $\det\left(c\mathbf{A}\right) = c^n \det\left(\mathbf{A}\right)$）。
+
+仅从上述三条公理即可逻辑推出全部常用性质：存在两行相等或全零行时行列式为零；将某行倍数加到另一行不改变行列式（因此上/下三角阵的行列式等于主对角元之积，一般方阵行列式等于无行交换消元主元之积乘以行交换奇偶符号）；奇异当且仅当 $\det\left(\mathbf{A}\right) = 0$；乘积律 $\det\left(\mathbf{A}\mathbf{B}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{B}\right)$；倒数律 $\det\left(\mathbf{A}^{-1}\right) = 1 / \det\left(\mathbf{A}\right)$；以及转置不变性 $\det\left(\mathbf{A}^{\mathsf{T}}\right) = \det\left(\mathbf{A}\right)$（将 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$ 转置并逐项取行列式即证）。
+:::
 
 删去 $\mathbf{A}$ 的第 $i$ 行与第 $j$ 列所得 $\left(n - 1\right)$ 阶子方阵的行列式称为余子式（Minor）$M_{ij}$，赋予棋盘符号得到代数余子式（Cofactor）$C_{ij} = \left(-1\right)^{i+j} M_{ij}$。将代数余子式矩阵 $\mathbf{C} = \left(C_{ij}\right)$ 转置，即得经典伴随矩阵（Adjugate Matrix）$\adj\left(\mathbf{A}\right) = \mathbf{C}^{\mathsf{T}}$。沿第 $i$ 行的拉普拉斯展开为 $\det\left(\mathbf{A}\right) = \sum_{j=1}^n a_{ij} C_{ij}$，且当 $i \neq k$ 时 $\sum_{j=1}^n a_{ij} C_{kj} = 0$（等价于某矩阵有两行相同故行列式为零），合写成基本恒等式
 
@@ -68,10 +125,10 @@ $$
 \mathbf{A}\,\adj\left(\mathbf{A}\right) = \adj\left(\mathbf{A}\right)\,\mathbf{A} = \det\left(\mathbf{A}\right)\,\mathbf{I}_n.
 $$ {#eq-la-adj-id}
 
-由此立知，当 $\det\left(\mathbf{A}\right) \neq 0$ 时 $\mathbf{A}$ 可逆，且理论求逆公式为 $\mathbf{A}^{-1} = \adj\left(\mathbf{A}\right) / \det\left(\mathbf{A}\right)$。逆矩阵满足 $\left(\mathbf{A}\mathbf{B}\right)^{-1} = \mathbf{B}^{-1} \mathbf{A}^{-1}$ 与 $\left(\mathbf{A}^{\mathsf{T}}\right)^{-1} = \left(\mathbf{A}^{-1}\right)^{\mathsf{T}}$。需要提醒的是，数值计算中求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 几乎从不显式构造 $\mathbf{A}^{-1}$ 或伴随矩阵，而是借助三角分解或正交分解（第四章与第五章）。
+由此立知，当 $\det\left(\mathbf{A}\right) \neq 0$ 时 $\mathbf{A}$ 可逆，且理论求逆公式为 $\mathbf{A}^{-1} = \adj\left(\mathbf{A}\right) / \det\left(\mathbf{A}\right)$。若需显式计算中小规模方阵的逆，可使用高斯–若尔当消元法：对增广矩阵 $\left[\mathbf{A} \mid \mathbf{I}_n\right]$ 施初等行变换化简为 $\left[\mathbf{I}_n \mid \mathbf{E}\right]$，因 $\mathbf{E}\mathbf{A} = \mathbf{I}_n$，右块即得 $\mathbf{E} = \mathbf{A}^{-1}$。逆矩阵满足 $\left(\mathbf{A}\mathbf{B}\right)^{-1} = \mathbf{B}^{-1} \mathbf{A}^{-1}$ 与 $\left(\mathbf{A}^{\mathsf{T}}\right)^{-1} = \left(\mathbf{A}^{-1}\right)^{\mathsf{T}}$。需要提醒的是，数值计算中求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 几乎从不显式构造 $\mathbf{A}^{-1}$ 或伴随矩阵，而是借助三角分解或正交分解（第四章与第五章）。
 
 ::: remark
-中文里常同时将经典伴随矩阵（Adjugate Matrix，$\adj\left(\mathbf{A}\right) = \mathbf{C}^{\mathsf{T}}$）与复矩阵的共轭转置（Adjoint Matrix，$\mathbf{A}^{\mathrm{H}}$）简称“伴随矩阵”，但二者数学定义截然不同，阅读文献时应依符号严格区分。
+中文里常同时将经典伴随矩阵（Adjugate Matrix，$\adj\left(\mathbf{A}\right) = \mathbf{C}^{\mathsf{T}}$）与复矩阵的共轭转置（Adjoint Matrix，$\mathbf{A}^{\mathrm{H}}$）简称「伴随矩阵」，但二者数学定义截然不同，阅读文献时应依符号严格区分。
 :::
 
 对于矩形矩阵或奇异方阵，普通逆矩阵不再存在。由@ref(thm-la-four-subspaces) 可知，任意矩阵 $\mathbf{A} \in \RR^{m \times n}$ 在行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 与列空间 $\operatorname{Col}\left(\mathbf{A}\right)$ 之间是同构的；将该同构的逆映射在左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$ 上延拓为零，便自然导出广义逆的唯一标准定义。
@@ -86,7 +143,7 @@ $$ {#eq-la-penrose}
   称 $\mathbf{A}^+$ 为 $\mathbf{A}$ 的 Moore–Penrose 伪逆（Pseudoinverse）。
 :::
 
-在四种典型情形下，$\mathbf{A}^+$ 具有显式封闭公式，汇总于@ref(tab-la-pinv)（其中奇异值分解 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 详见@ref(thm-la-svd)，$\boldsymbol{\Sigma}^+$ 通过将 $\boldsymbol{\Sigma}$ 的非零奇异值取倒数并转置得到）。可以证明，$\mathbf{P}_{\operatorname{Col}\left(\mathbf{A}\right)} = \mathbf{A}\mathbf{A}^+$ 与 $\mathbf{P}_{\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)} = \mathbf{A}^+\mathbf{A}$ 恰分别是向列空间与行空间的正交投影矩阵，且对任意线性系统 $\mathbf{A}\mathbf{x} = \mathbf{b}$，$\mathbf{x}^* = \mathbf{A}^+ \mathbf{b}$ 唯一给出所有最小二乘解中欧氏范数最小的解。
+在四种典型情形下，$\mathbf{A}^+$ 具有显式封闭公式，汇总于@ref(tab-la-pinv)（其中奇异值分解 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 详见@ref(thm-la-svd)，$\boldsymbol{\Sigma}^+$ 通过将 $\boldsymbol{\Sigma}$ 的非零奇异值取倒数并转置得到）。可以证明，$\mathbf{P}_{\operatorname{Col}\left(\mathbf{A}\right)} = \mathbf{A}\mathbf{A}^+$ 与 $\mathbf{P}_{\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)} = \mathbf{A}^+\mathbf{A}$ 恰分别是向列空间与行空间的正交投影矩阵，且对任意线性系统 $\mathbf{A}\mathbf{x} = \mathbf{b}$，$\mathbf{x}^* = \mathbf{A}^+ \mathbf{b}$ 唯一给出所有最小二乘解中欧氏范数最小的解。特别地，在单侧可逆情形中须留意乘积次序的不对称性[@strang-la]：当 $\mathbf{A}$ 满列秩（$r = n < m$）时，左逆 $\mathbf{A}_{\mathrm{left}}^{-1} = \left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{-1} \mathbf{A}^{\mathsf{T}}$ 满足 $\mathbf{A}_{\mathrm{left}}^{-1} \mathbf{A} = \mathbf{I}_n$，而反向乘积 $\mathbf{A} \mathbf{A}_{\mathrm{left}}^{-1} = \mathbf{A}\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{-1}\mathbf{A}^{\mathsf{T}}$ 并非 $\mathbf{I}_m$，而是向列空间的正交投影矩阵；对称地，当 $\mathbf{A}$ 满行秩（$r = m < n$）时，右逆 $\mathbf{A}_{\mathrm{right}}^{-1} = \mathbf{A}^{\mathsf{T}} \left(\mathbf{A} \mathbf{A}^{\mathsf{T}}\right)^{-1}$ 满足 $\mathbf{A} \mathbf{A}_{\mathrm{right}}^{-1} = \mathbf{I}_m$，而反向乘积 $\mathbf{A}_{\mathrm{right}}^{-1} \mathbf{A}$ 是向行空间的正交投影矩阵。
 
 ::: table {#tab-la-pinv caption="不同秩条件下 Moore–Penrose 伪逆的显式公式"}
 | **矩阵条件** | **伪逆公式** |
@@ -150,6 +207,17 @@ $$ {numbered=false}
 - 若 $\rank\left(\mathbf{A}\right) < \rank\left(\left[\mathbf{A} \mid \mathbf{b}\right]\right)$，则 $\mathbf{b} \notin \operatorname{Col}\left(\mathbf{A}\right)$，方程组无解；
 - 若 $\rank\left(\mathbf{A}\right) = \rank\left(\left[\mathbf{A} \mid \mathbf{b}\right]\right) = n$，则零空间平凡，方程组有唯一解；
 - 若 $\rank\left(\mathbf{A}\right) = \rank\left(\left[\mathbf{A} \mid \mathbf{b}\right]\right) = r < n$，则方程组有无穷多解，解空间维数（自由变量个数）为 $n - r$。
+
+结合行最简形（@ref(prop-la-rref-four-subspaces)），对增广矩阵执行行化简 $\left[\mathbf{A} \mid \mathbf{b}\right] \to \left[\mathbf{R} \mid \mathbf{d}\right]$：方程组有解当且仅当 $\mathbf{R}$ 的所有零行对应的右端分量 $d_{r+1}, \dots, d_m$ 全为零；此时将全部自由变量置零，直接由前 $r$ 个主元行读出特解 $\mathbf{x}_p$，再叠加上零空间矩阵 $\mathbf{N}$ 各列的任意线性组合 $\mathbf{x}_n = \mathbf{N}\mathbf{c}$，即得完整通解 $\mathbf{x} = \mathbf{x}_p + \mathbf{x}_n$。按矩阵的秩 $r$ 与行列尺寸 $m, n$ 的关系，一切线性方程组可归为四种典型结构，归纳于@ref(tab-la-rank-cases)[@strang-la]。
+
+::: table {#tab-la-rank-cases caption="线性方程组 $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ 按秩划分的四类典型情形"}
+| **秩与尺寸关系** | **行最简形 $\mathbf{R}$（列重排后）** | **$\mathbf{A}\mathbf{x} = \mathbf{b}$ 解的个数** | **典型场景** |
+| --- | --- | --- | --- |
+| 满秩方阵（$r = m = n$） | $\mathbf{I}_n$ | 恒有唯一解（$1$ 个） | 可逆方阵线性系统 |
+| 满列秩（$r = n < m$） | $\left[\begin{smallmatrix}\mathbf{I}_n \\ \mathbf{0}\end{smallmatrix}\right]$ | $0$ 个或 $1$ 个 | 超定系统与最小二乘拟合 |
+| 满行秩（$r = m < n$） | $\left[\mathbf{I}_m \; \mathbf{F}\right]$ | 恒有无穷多解（$\infty$ 个） | 欠定系统与最小范数解 |
+| 一般秩亏（$r < m$ 且 $r < n$） | $\left[\begin{smallmatrix}\mathbf{I}_r & \mathbf{F} \\ \mathbf{0} & \mathbf{0}\end{smallmatrix}\right]$ | $0$ 个或无穷多解 | 奇异/低秩系统与广义逆求解 |
+:::
 
 通过三类初等行变换（交换两行、某行乘以非零标量、将某行倍数加到另一行），可将增广矩阵等价化简为行阶梯形（REF）或最简行阶梯形（RREF）。高斯消元法先化为上三角（REF）再经回代求解；高斯–若尔当消元直接化为 RREF 读出全部自由变量与特解；实际浮点计算中必须配合部分选主元或全选主元以抑制舍入误差放大。对于可逆方阵，克拉默法则（Cramer's Rule）给出理论解 $x_j = \det\left(\mathbf{A}_j\right) / \det\left(\mathbf{A}\right)$（$\mathbf{A}_j$ 为将 $\mathbf{A}$ 第 $j$ 列替换为 $\mathbf{b}$ 所得矩阵），但因计算复杂度高达 $O\left(n!\right)$，仅用于低阶符号推导。
 
@@ -242,7 +310,29 @@ $$
 \mathbf{A} = \mathbf{P} \boldsymbol{\Lambda} \mathbf{P}^{-1}.
 $$ {#eq-la-diag}
 
-对角化将矩阵高次幂瞬间简化为 $\mathbf{A}^k = \mathbf{P} \boldsymbol{\Lambda}^k \mathbf{P}^{-1}$，从而彻底解耦线性离散动力系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 与连续微分方程 $\frac{\mathrm{d} \mathbf{x}}{\mathrm{d} t} = \mathbf{A}\mathbf{x}$。
+对角化将矩阵高次幂瞬间简化为 $\mathbf{A}^k = \mathbf{P} \boldsymbol{\Lambda}^k \mathbf{P}^{-1}$，从而彻底解耦线性离散动力系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 与连续微分方程 $\frac{\mathrm{d} \mathbf{x}}{\mathrm{d} t} = \mathbf{A}\mathbf{x}$。无需展开特征多项式，几类常见特殊矩阵的特征值即可直接由几何直觉读出：投影矩阵（$\mathbf{P}^2 = \mathbf{P}$）的特征值只能为 $0$ 或 $1$；实正交/复酉矩阵保持向量长度不变，故全部特征值落在复平面单位圆上（$\left\lvert \lambda_i \right\rvert = 1$）；反对称矩阵（$\mathbf{A}^{\mathsf{T}} = -\mathbf{A}$）的特征值全为纯虚数或零；秩一矩阵 $\mathbf{u}\mathbf{v}^{\mathsf{T}}$ 恰有一个特征值 $\lambda_1 = \mathbf{v}^{\mathsf{T}}\mathbf{u}$（对应特征向量 $\mathbf{u}$）以及 $n - 1$ 个零特征值。
+
+::: example {#exa-la-eigen-dynamics title="特征值在差分方程、微分方程组与马尔可夫稳态中的应用"}
+对角化是求解线性演化系统的统一引擎，以下三类 MIT 18.06 经典模型直观展示了特征值如何主宰长期动力学行为[@strang-la]：
+
+1. **差分方程与斐波那契数列**：将递推关系 $F_{k+2} = F_{k+1} + F_k$（$F_0 = 0, F_1 = 1$）写成向量形式 $\mathbf{u}_{k+1} = \mathbf{A}\mathbf{u}_k$，其中
+
+$$
+\mathbf{u}_k = \begin{bmatrix} F_{k+1} \\ F_k \end{bmatrix},
+\qquad
+\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}.
+$$ {numbered=false}
+
+   由 $\tr\left(\mathbf{A}\right) = 1$ 与 $\det\left(\mathbf{A}\right) = -1$ 立得特征值 $\lambda_1 = \frac{1 + \sqrt{5}}{2} \approx 1.618$（黄金分割比）与 $\lambda_2 = \frac{1 - \sqrt{5}}{2} \approx -0.618$，对应特征向量 $\mathbf{x}_i = \left(\lambda_i, 1\right)^{\mathsf{T}}$。将初值 $\mathbf{u}_0 = \left(1, 0\right)^{\mathsf{T}} = c_1 \mathbf{x}_1 + c_2 \mathbf{x}_2$ 展开（$c_1 = -c_2 = 1 / \sqrt{5}$），立得封闭解 $F_k = \frac{1}{\sqrt{5}}\left(\lambda_1^k - \lambda_2^k\right)$。由于 $\left\lvert \lambda_2 \right\rvert < 1$，长期增长完全由主导特征值 $\lambda_1$ 控制；一般地，对可对角化矩阵，离散系统 $\mathbf{u}_k = \mathbf{A}^k \mathbf{u}_0$ 渐近衰减至零当且仅当谱半径 $\rho\left(\mathbf{A}\right) = \max_i \left\lvert \lambda_i \right\rvert < 1$。
+2. **一阶线性常微分方程组与稳定性**：对耦合系统 $\frac{\mathrm{d}\mathbf{u}}{\mathrm{d}t} = \mathbf{A}\mathbf{u}$，作特征基坐标替换 $\mathbf{u} = \mathbf{P}\mathbf{v}$ 将其解耦为 $n$ 个独立标量方程 $\frac{\mathrm{d}v_i}{\mathrm{d}t} = \lambda_i v_i$，解得
+
+$$
+\mathbf{u}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{u}\left(0\right) = \mathbf{P}\mathrm{e}^{\boldsymbol{\Lambda} t}\mathbf{P}^{-1}\mathbf{u}\left(0\right) = \sum_{i=1}^n c_i \mathrm{e}^{\lambda_i t}\mathbf{v}_i.
+$$ {numbered=false}
+
+   因 $\left\lvert \mathrm{e}^{\left(a + b\mathrm{i}\right)t} \right\rvert = \mathrm{e}^{at}$，连续系统渐近衰减至零当且仅当全部特征值实部严格为负（$\operatorname{Re}\left(\lambda_i\right) < 0$）；若恰有一个 $\lambda_1 = 0$ 且其余 $\operatorname{Re}\left(\lambda_i\right) < 0$，则解收敛至非零稳态 $c_1 \mathbf{v}_1$；若存在 $\operatorname{Re}\left(\lambda_i\right) > 0$，则解指数发散。特别地，二阶系统稳定当且仅当 $\tr\left(\mathbf{A}\right) < 0$ 且 $\det\left(\mathbf{A}\right) > 0$。
+3. **马尔可夫矩阵（列随机矩阵）与稳态分布**：若方阵 $\mathbf{A}$ 所有元素非负且每列之和为 $1$（$\mathbf{1}^{\mathsf{T}}\mathbf{A} = \mathbf{1}^{\mathsf{T}}$），则矩阵 $\mathbf{A} - \mathbf{I}$ 每列之和为零，故 $\mathbf{1}^{\mathsf{T}}\left(\mathbf{A} - \mathbf{I}\right) = \mathbf{0}^{\mathsf{T}}$，必有 $\lambda_1 = 1$ 为特征值；且其余特征值均满足 $\left\lvert \lambda_i \right\rvert \leq 1$。当 $\mathbf{A}$ 元素严格为正时，$\left\lvert \lambda_i \right\rvert < 1$（$i \geq 2$），从而任意概率初值 $\mathbf{u}_0$ 经迭代 $\mathbf{u}_k = \mathbf{A}^k \mathbf{u}_0$ 保持总量 $\mathbf{1}^{\mathsf{T}}\mathbf{u}_k = 1$ 不变，并在 $k \to \infty$ 时收敛至对应于 $\lambda_1 = 1$ 的唯一稳态分布 $\mathbf{u}_\infty = c_1 \mathbf{v}_1$。
+:::
 
 与矩阵变换相联系，矩阵空间上存在四种经典等价关系（参见@ref(math-foundations::def-sets-equiv-relation)），它们所保持的不变量归纳于@ref(tab-la-matrix-relations)。
 

@@ -185,7 +185,22 @@ $$
 \left(\mathbf{A}\mathbf{B}\right)_{ij} = \sum_{k=1}^n A_{ik} B_{kj}.
 $$ {#eq-la-matmul}
 
-在列向量约定下，$\mathbf{A}\mathbf{B}\mathbf{x} = \mathbf{A}\left(\mathbf{B}\mathbf{x}\right)$ 对应先施加线性变换 $\mathbf{B}$、再施加线性变换 $\mathbf{A}$。除了逐元素点积视角外，矩阵乘法还有另外三种富有洞察力的等价视角：按列视角中 $\mathbf{A}\mathbf{B}$ 的第 $j$ 列是 $\mathbf{A}$ 各列的线性组合（系数为 $\mathbf{B}$ 的第 $j$ 列）；按行视角中 $\mathbf{A}\mathbf{B}$ 的第 $i$ 行是 $\mathbf{B}$ 各行的线性组合；按外积展开视角中 $\mathbf{A}\mathbf{B} = \sum_{k=1}^n \mathbf{a}_k \mathbf{b}_k^{\mathsf{T}}$（$\mathbf{a}_k$ 为 $\mathbf{A}$ 的第 $k$ 列，$\mathbf{b}_k^{\mathsf{T}}$ 为 $\mathbf{B}$ 的第 $k$ 行），它直接将乘积拆解为 $n$ 个秩一矩阵之和。
+在列向量约定下，$\mathbf{A}\mathbf{B}\mathbf{x} = \mathbf{A}\left(\mathbf{B}\mathbf{x}\right)$ 对应先施加线性变换 $\mathbf{B}$、再施加线性变换 $\mathbf{A}$。除了逐元素点积视角外，矩阵乘法还有另外三种富有洞察力的等价视角[@strang-la]：按列视角中 $\mathbf{A}\mathbf{B}$ 的第 $j$ 列是 $\mathbf{A}$ 各列的线性组合（系数为 $\mathbf{B}$ 的第 $j$ 列）；按行视角中 $\mathbf{A}\mathbf{B}$ 的第 $i$ 行是 $\mathbf{B}$ 各行的线性组合；按外积展开视角中 $\mathbf{A}\mathbf{B} = \sum_{k=1}^n \mathbf{a}_k \mathbf{b}_k^{\mathsf{T}}$（$\mathbf{a}_k$ 为 $\mathbf{A}$ 的第 $k$ 列，$\mathbf{b}_k^{\mathsf{T}}$ 为 $\mathbf{B}$ 的第 $k$ 行），它直接将乘积拆解为 $n$ 个秩一矩阵（$\mathbf{u}\mathbf{v}^{\mathsf{T}}$）之和——正如任何秩为 $r$ 的矩阵皆可视作 $r$ 个秩一「积木」的线性叠加。
+
+将上述行视角与列视角具体用于线性方程组 $\mathbf{A}\mathbf{x} = \mathbf{b}$，便得到 Strang 强调的两幅互补几何图像：
+
+- **行图像（Row Picture）**：矩阵的每一行定义一个超平面（二维为直线、三维为平面），方程组的解是所有超平面的公共交点；
+- **列图像（Column Picture）**：将 $\mathbf{A}\mathbf{x} = x_1 \mathbf{a}_1 + \dots + x_n \mathbf{a}_n = \mathbf{b}$ 视作寻找列向量 $\mathbf{a}_1, \dots, \mathbf{a}_n$ 的线性组合系数以合成目标向量 $\mathbf{b}$。当维数升高时，高维超平面相交难以直观想象，而列图像直接导向列空间与可解性理论。
+
+在矩阵消元运算中，左乘矩阵作用于行，右乘矩阵作用于列。两类最基本的操作矩阵在后续三角分解与行列式理论中反复出现：
+
+- **初等消元矩阵（Elementary Elimination Matrix）**：将单位矩阵第 $\left(i, j\right)$ 元（$i \neq j$）置为 $-\ell_{ij}$ 得到 $\mathbf{E}_{ij} = \mathbf{I}_m - \ell_{ij}\mathbf{e}_i \mathbf{e}_j^{\mathsf{T}}$。左乘 $\mathbf{E}_{ij}\mathbf{A}$ 等价于将 $\mathbf{A}$ 的第 $i$ 行减去第 $j$ 行的 $\ell_{ij}$ 倍；其逆矩阵只需反转符号，即
+
+$$
+\mathbf{E}_{ij}^{-1} = \mathbf{I}_m + \ell_{ij}\mathbf{e}_i \mathbf{e}_j^{\mathsf{T}}.
+$$ {#eq-la-elim-matrix}
+
+- **置换矩阵（Permutation Matrix）**：由单位矩阵重排行（或列）得到，每行每列恰含一个 $1$、其余为 $0$。$n$ 阶置换矩阵共有 $n!$ 个，构成乘法群（对称群 $S_n$ 的矩阵表示），且任一置换矩阵皆为正交矩阵，满足 $\mathbf{P}^{-1} = \mathbf{P}^{\mathsf{T}}$。
 
 矩阵乘法满足结合律 $\left(\mathbf{A}\mathbf{B}\right)\mathbf{C} = \mathbf{A}\left(\mathbf{B}\mathbf{C}\right)$、左右分配律 $\mathbf{A}\left(\mathbf{B} + \mathbf{C}\right) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ 与 $\left(\mathbf{A} + \mathbf{B}\right)\mathbf{C} = \mathbf{A}\mathbf{C} + \mathbf{B}\mathbf{C}$，以及数乘相容性 $\lambda\left(\mathbf{A}\mathbf{B}\right) = \left(\lambda \mathbf{A}\right)\mathbf{B} = \mathbf{A}\left(\lambda \mathbf{B}\right)$。然而，与实数乘法存在两项根本差异：其一，矩阵乘法一般不满足交换律，即通常 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$（甚至一侧有定义而另一侧无定义）；其二，消去律一般不成立，非零矩阵之积可能为零矩阵（称为零因子），故由 $\mathbf{A}\mathbf{B} = \mathbf{A}\mathbf{C}$ 不能推出 $\mathbf{B} = \mathbf{C}$，除非 $\mathbf{A}$ 左可逆。
 

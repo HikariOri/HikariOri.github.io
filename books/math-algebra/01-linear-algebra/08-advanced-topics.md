@@ -53,7 +53,17 @@ $$ {numbered=false}
 
 ### 迈向无限维：泛函分析桥梁
 
-将有限维线性代数中的范数、内积与矩阵算子推广至无限维函数空间，便踏入了泛函分析（Functional Analysis）的殿堂。无限维空间的核心新现象在于“完备性”与“拓扑连续性”不再自动满足：配备范数且所有柯西序列均收敛的空间称为巴拿赫空间（Banach Space）；配备内积且关于诱导范数完备的空间称为希尔伯特空间（Hilbert Space），最典型的例子是平方可积函数空间 $L^2\left(\Omega\right)$。在无限维空间中，矩阵被推广为有界线性算子，转置共轭被推广为伴随算子 $T^*$，实对称矩阵被推广为自伴算子（$T^* = T$），而紧自伴算子仍保有与有限维谱定理（@ref(thm-la-spectral)）高度平行的离散实谱与标准正交特征函数展开。经典分析中的傅里叶级数、傅里叶变换、勒让德多项式与球谐函数展开，本质上都是无限维希尔伯特空间中向标准正交基的投影与重构。
+将有限维线性代数中的范数、内积与矩阵算子推广至无限维函数空间，便踏入了泛函分析（Functional Analysis）的殿堂。无限维空间的核心新现象在于「完备性」与「拓扑连续性」不再自动满足：配备范数且所有柯西序列均收敛的空间称为巴拿赫空间（Banach Space）；配备内积且关于诱导范数完备的空间称为希尔伯特空间（Hilbert Space），最典型的例子是平方可积函数空间 $L^2\left(\Omega\right)$。在无限维空间中，矩阵被推广为有界线性算子，转置共轭被推广为伴随算子 $T^*$，实对称矩阵被推广为自伴算子（$T^* = T$），而紧自伴算子仍保有与有限维谱定理（@ref(thm-la-spectral)）高度平行的离散实谱与标准正交特征函数展开。例如，在 $L^2\left(\left[0, 2\pi\right]\right)$ 中赋予内积 $\left\langle f, g \right\rangle = \int_0^{2\pi} f\left(x\right)g\left(x\right)\dif x$，三角函数族 $\left\{1, \cos x, \sin x, \cos 2x, \sin 2x, \dots\right\}$ 构成两两正交基，傅里叶级数展开 $f\left(x\right) \sim a_0 + \sum_{k=1}^\infty \left(a_k \cos kx + b_k \sin kx\right)$ 的系数
+
+$$
+a_0 = \frac{\left\langle f, 1 \right\rangle}{\left\langle 1, 1 \right\rangle} = \frac{1}{2\pi}\int_0^{2\pi} f\left(x\right)\dif x,
+\qquad
+a_k = \frac{\left\langle f, \cos kx \right\rangle}{\left\langle \cos kx, \cos kx \right\rangle} = \frac{1}{\pi}\int_0^{2\pi} f\left(x\right)\cos\left(kx\right)\dif x,
+\qquad
+b_k = \frac{1}{\pi}\int_0^{2\pi} f\left(x\right)\sin\left(kx\right)\dif x
+$$ {numbered=false}
+
+本质上正是有限维正交投影公式 @ref(eq-la-orth-proj) 在无限维希尔伯特空间中的自然延续，而帕塞瓦尔等式则是无限维空间中的勾股定理[@strang-la]。同样，傅里叶变换、勒让德多项式与球谐函数展开皆共享这一正交投影与重构框架。
 
 ## 线性代数核心定理体系与可逆矩阵定理 {#sec-la-core-theorems}
 

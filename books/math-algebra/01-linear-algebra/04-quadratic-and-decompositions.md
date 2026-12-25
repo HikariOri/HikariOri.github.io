@@ -43,7 +43,19 @@ $$ {#eq-la-sylvester}
   相应地，$\mathbf{A}$ 半正定当且仅当其全部主子式（包括所有非顺序主子式，共 $2^n - 1$ 个）均非负。
 :::
 
-在一般可逆线性变换 $\mathbf{x} = \mathbf{P}\mathbf{y}$ 下，二次型变为 $\mathbf{y}^{\mathsf{T}} \left(\mathbf{P}^{\mathsf{T}} \mathbf{A} \mathbf{P}\right) \mathbf{y}$。西尔维斯特惯性定律（Sylvester's Law of Inertia）指出：虽然合同变换 $\mathbf{B} = \mathbf{P}^{\mathsf{T}} \mathbf{A} \mathbf{P}$ 一般会改变具体特征值，但正特征值个数 $n_+$、负特征值个数 $n_-$ 与零特征值个数 $n_0$（统称惯性指数）保持严格不变。
+将特征值、二次型、行列式、高斯消元主元与矩阵分解融会贯通，便得到 Gilbert Strang 概括的实对称正定矩阵五项等价判据[@strang-la]。
+
+::: theorem {#thm-la-pd-five-tests title="实对称矩阵正定性的五项等价判据"}
+对实对称矩阵 $\mathbf{A} \in \RR^{n \times n}$，以下五条命题两两等价：
+
+1. **能量（二次型）判据**：对任意非零向量 $\mathbf{x} \in \RR^n$，恒有 $\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} > 0$；
+2. **特征值判据**：$\mathbf{A}$ 的全部 $n$ 个实特征值严格大于零（$\lambda_1, \dots, \lambda_n > 0$）；
+3. **行列式判据**：$\mathbf{A}$ 的全部 $n$ 个顺序主子式严格大于零（@ref(thm-la-sylvester)）；
+4. **主元判据**：无需行交换即可完成高斯消元，且全部 $n$ 个主元严格大于零（即 $\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{L}^{\mathsf{T}}$ 中对角阵 $\mathbf{D} \succ \mathbf{0}$，相邻顺序主子式之比 $d_k = \det\left(\mathbf{A}_{1:k, 1:k}\right) / \det\left(\mathbf{A}_{1:k-1, 1:k-1}\right) > 0$）；
+5. **因子分解判据**：存在列满秩矩阵 $\mathbf{R} \in \RR^{m \times n}$ 使得 $\mathbf{A} = \mathbf{R}^{\mathsf{T}} \mathbf{R}$（如 Cholesky 分解 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathsf{T}}$，@ref(thm-la-cholesky)）。
+:::
+
+在一般可逆线性变换 $\mathbf{x} = \mathbf{P}\mathbf{y}$ 下，二次型变为 $\mathbf{y}^{\mathsf{T}} \left(\mathbf{P}^{\mathsf{T}} \mathbf{A} \mathbf{P}\right) \mathbf{y}$。西尔维斯特惯性定律（Sylvester's Law of Inertia）指出：虽然合同变换 $\mathbf{B} = \mathbf{P}^{\mathsf{T}} \mathbf{A} \mathbf{P}$ 一般会改变具体特征值，但正特征值个数 $n_+$、负特征值个数 $n_-$ 与零特征值个数 $n_0$（统称惯性指数）保持严格不变。将这一定律应用于无行交换对称消元 $\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{L}^{\mathsf{T}}$，立得一条极其实用的推论：**实对称矩阵正、负主元的个数分别等于其正、负特征值的个数**（主元即配方法得到的平方项系数，而特征值对应正交主轴化）。在几何与最优化中，二次型水平集 $\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} = 1$（$\mathbf{A} \succ \mathbf{0}$）构成 $n$ 维椭球，其各条主轴方向恰为 $\mathbf{A}$ 的特征向量 $\mathbf{q}_i$，半轴长度为 $1 / \sqrt{\lambda_i}$；多元二阶可微函数在驻点 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$ 处取得严格局部极小值的充分条件正是海森矩阵 $\mathbf{H}\left(\mathbf{x}^*\right) \succ \mathbf{0}$。
 
 由任意矩阵 $\mathbf{A} \in \RR^{m \times n}$ 构造的格拉姆矩阵 $\mathbf{G} = \mathbf{A}^{\mathsf{T}} \mathbf{A}$ 恒满足 $\mathbf{x}^{\mathsf{T}} \mathbf{G} \mathbf{x} = \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2 \geq 0$，故必对称半正定；且 $\mathbf{G} \succ \mathbf{0}$ 当且仅当 $\ker\left(\mathbf{A}\right) = \left\{\mathbf{0}\right\}$（即 $\mathbf{A}$ 满列秩）。在全部 $n$ 阶实对称矩阵空间 $\mathbb{S}^n$ 上，引入勒夫纳偏序（Löwner Partial Order）：定义 $\mathbf{A} \succeq \mathbf{B} \iff \mathbf{A} - \mathbf{B} \succeq \mathbf{0}$。容易验证它满足自反性、反对称性与传递性，因而是 $\mathbb{S}^n$ 上的偏序关系（参见@ref(math-foundations::def-sets-orders)），它是半正定规划（SDP）与协方差比较的基本语言[@boyd-vandenberghe-convex]。
 
@@ -128,7 +140,7 @@ $$ {numbered=false}
 
 ### LU 分解与 QR 分解
 
-高斯消元过程的矩阵记录便是 LU 分解：对一般方阵 $\mathbf{A} \in \RR^{n \times n}$，引入行置换矩阵 $\mathbf{P}$（用于选主元，避免零主元或极小主元引发数值不稳定），可将其分解为 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$，其中 $\mathbf{L}$ 为主对角线全为 $1$ 的单位下三角矩阵，$\mathbf{U}$ 为上三角矩阵。分解完成后，求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 只需两步 $O\left(n^2\right)$ 运算：先由前向代入解 $\mathbf{L}\mathbf{y} = \mathbf{P}\mathbf{b}$，再由回代解 $\mathbf{U}\mathbf{x} = \mathbf{y}$，尤其适合系数矩阵固定而右端项反复变化的批量求解；同时行列式直接由 $\mathbf{U}$ 的对角元乘积读出：$\det\left(\mathbf{A}\right) = \det\left(\mathbf{P}\right)^{-1} \prod_{i=1}^n U_{ii}$。若将 $\mathbf{U}$ 的主对角元进一步提出，即得对称化的 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{U}$ 分解。
+高斯消元过程的矩阵记录便是 LU 分解：对一般方阵 $\mathbf{A} \in \RR^{n \times n}$，引入行置换矩阵 $\mathbf{P}$（用于选主元，避免零主元或极小主元引发数值不稳定），可将其分解为 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$，其中 $\mathbf{L}$ 为主对角线全为 $1$ 的单位下三角矩阵，$\mathbf{U}$ 为上三角矩阵。在无行交换情形下，若消元矩阵按从左到右逐列消元写作 $\mathbf{E}\mathbf{A} = \mathbf{U}$（其中 $\mathbf{E} = \cdots \mathbf{E}_{32}\mathbf{E}_{31}\mathbf{E}_{21}$），其逆 $\mathbf{L} = \mathbf{E}^{-1} = \mathbf{E}_{21}^{-1}\mathbf{E}_{31}^{-1}\mathbf{E}_{32}^{-1}\cdots$ 具有一个极其优雅的结构优势[@strang-la]：虽然乘积 $\mathbf{E}$ 会因先前行减法而产生交叉耦合项，但在反向乘积 $\mathbf{L}$ 中，每一步消元的乘子 $\ell_{ij}$（@ref(eq-la-elim-matrix)）直接无干扰地落入 $\mathbf{L}$ 的第 $\left(i, j\right)$ 位置，因此 $\mathbf{L}$ 的稀疏性与非零填充远优于 $\mathbf{E}$。LU 分解本身耗费约 $\frac{2}{3}n^3$ 次浮点运算（乘法与加法各约 $\frac{1}{3}n^3$ 次）；分解完成后，求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 只需两步 $O\left(n^2\right)$ 运算：先由前向代入解 $\mathbf{L}\mathbf{y} = \mathbf{P}\mathbf{b}$，再由回代解 $\mathbf{U}\mathbf{x} = \mathbf{y}$，尤其适合系数矩阵固定而右端项反复变化的批量求解；同时行列式直接由 $\mathbf{U}$ 的对角元乘积读出：$\det\left(\mathbf{A}\right) = \det\left(\mathbf{P}\right)^{-1} \prod_{i=1}^n U_{ii}$。若将 $\mathbf{U}$ 的主对角元进一步提出，即得对称化的 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{U}$ 分解。
 
 对于任意列满秩矩形矩阵 $\mathbf{A} \in \RR^{m \times n}$（$m \geq n$），薄 QR 分解（Reduced QR Decomposition）写为 $\mathbf{A} = \mathbf{Q}\mathbf{R}$，其中 $\mathbf{Q} \in \RR^{m \times n}$ 满足 $\mathbf{Q}^{\mathsf{T}} \mathbf{Q} = \mathbf{I}_n$，$\mathbf{R} \in \RR^{n \times n}$ 为主对角元为正的上三角矩阵（若将 $\mathbf{Q}$ 补齐为 $m \times m$ 正交阵并在 $\mathbf{R}$ 下方补零行，则称完全 QR 分解）。算法实现主要有三种：修正 Gram–Schmidt（MGS）算法直接对应@ref(thm-la-gram-schmidt) 的矩阵形式；Householder 反射（利用正交对称反射阵 $\mathbf{H} = \mathbf{I} - 2\mathbf{v}\mathbf{v}^{\mathsf{T}} / \left(\mathbf{v}^{\mathsf{T}} \mathbf{v}\right)$ 逐列将主对角线以下元素一次性清零）具有极佳的数值后向稳定性；Givens 旋转则逐个将指定非零元素清零，擅长处理稀疏与带状矩阵。利用 QR 分解求解满列秩最小二乘问题，因正交变换保欧氏范数，$\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2 = \left\lVert \mathbf{Q}\mathbf{R}\mathbf{x} - \mathbf{b} \right\rVert_2$ 直接归结为求解上三角系统 $\mathbf{R}\mathbf{x} = \mathbf{Q}^{\mathsf{T}} \mathbf{b}$，彻底避开了构造 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 的数值风险。
 
@@ -321,4 +333,52 @@ $$ {numbered=false}
 此外，在连续介质力学与机器学习中还有两类重要分解：
 
 - 极分解（Polar Decomposition）：仿照复数的极坐标 $z = \mathrm{e}^{\mathrm{i}\theta} r$，任意方阵可分解为 $\mathbf{A} = \mathbf{Q} \mathbf{H}$，其中 $\mathbf{Q}$ 正交、$\mathbf{H} = \left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{1/2} \succeq \mathbf{0}$（由 SVD $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 直接构造 $\mathbf{Q} = \mathbf{U} \mathbf{V}^{\mathsf{T}}$、$\mathbf{H} = \mathbf{V}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$）。它将任意形变唯一拆解为沿正交主轴的纯拉伸变形 $\mathbf{H}$ 与刚体旋转/反射 $\mathbf{Q}$，广泛用于弹性力学与计算机动画。
-- 非负矩阵分解（Non-negative Matrix Factorization, NMF）：对元素非负的数据矩阵 $\mathbf{A} \in \RR_{\geq 0}^{m \times n}$，寻求低秩非负因子 $\mathbf{W} \in \RR_{\geq 0}^{m \times k}$ 与 $\mathbf{H} \in \RR_{\geq 0}^{k \times n}$ 使 $\mathbf{A} \approx \mathbf{W} \mathbf{H}$。由于禁止负号抵消，NMF 自动学习出“局部叠加”的语义基（如文本主题词或人脸五官部件），但该优化问题非凸，一般通过交替最小二乘或乘法更新求解局部最优。
+- 非负矩阵分解（Non-negative Matrix Factorization, NMF）：对元素非负的数据矩阵 $\mathbf{A} \in \RR_{\geq 0}^{m \times n}$，寻求低秩非负因子 $\mathbf{W} \in \RR_{\geq 0}^{m \times k}$ 与 $\mathbf{H} \in \RR_{\geq 0}^{k \times n}$ 使 $\mathbf{A} \approx \mathbf{W} \mathbf{H}$。由于禁止负号抵消，NMF 自动学习出「局部叠加」的语义基（如文本主题词或人脸五官部件），但该优化问题非凸，一般通过交替最小二乘或乘法更新求解局部最优。
+
+### 离散傅里叶矩阵与快速傅里叶变换（FFT）分解
+
+在复内积空间 $\CC^n$ 中，最具影响力的特殊酉矩阵与稀疏因子分解莫过于离散傅里叶变换矩阵（Discrete Fourier Transform Matrix）与快速傅里叶变换（FFT）[@strang-la]。设 $n$ 次本原单位根为 $\omega_n = \mathrm{e}^{-\mathrm{i} 2\pi / n}$（在信号处理中常用负号，数学中亦常用 $\mathrm{e}^{\mathrm{i} 2\pi / n}$，两者代数性质完全等价，均满足 $\omega_n^n = 1$），定义 $n$ 阶傅里叶矩阵 $\mathbf{F}_n \in \CC^{n \times n}$（下标从 $0$ 计至 $n - 1$）：
+
+$$
+\left(\mathbf{F}_n\right)_{jk} = \omega_n^{jk}, \qquad 0 \leq j, k \leq n - 1.
+$$ {numbered=false}
+
+因等比级数和满足 $\sum_{j=0}^{n-1} \omega_n^{j\left(k - l\right)} = n \delta_{kl}$，$\mathbf{F}_n$ 的各列两两正交且模长平方均为 $n$，即 $\mathbf{F}_n^{\mathrm{H}} \mathbf{F}_n = n\mathbf{I}_n$。因此归一化傅里叶矩阵 $\frac{1}{\sqrt{n}}\mathbf{F}_n$ 是复对称酉矩阵，其逆矩阵无需消元即可直接由共轭转置给出：$\mathbf{F}_n^{-1} = \frac{1}{n}\mathbf{F}_n^{\mathrm{H}}$。
+
+直接计算稠密矩阵–向量乘积 $\mathbf{F}_n \mathbf{x}$ 需要 $O\left(n^2\right)$ 次复数运算；当 $n = 2m$ 为偶数（特别是 $n = 2^p$）时，利用恒等式 $\omega_{2m}^2 = \omega_m$ 与 $\omega_{2m}^m = -1$，可将 $\mathbf{F}_{2m}$ 精确分解为稀疏蝶形因子的乘积。
+
+::: proposition {#prop-la-fft-factor title="Cooley–Tukey 快速傅里叶变换的矩阵分解"}
+设 $n = 2m$，记对角旋转因子矩阵 $\mathbf{D}_m = \diag\left(1, \omega_{2m}, \omega_{2m}^2, \dots, \omega_{2m}^{m-1}\right)$，并记 $\mathbf{P} \in \RR^{2m \times 2m}$ 为将向量偶数下标分量排在前 $m$ 位、奇数下标分量排在后 $m$ 位的奇偶分离置换矩阵。则傅里叶矩阵满足递归分块分解
+
+$$
+\mathbf{F}_{2m} = \begin{bmatrix}
+  \mathbf{I}_m & \mathbf{D}_m \\
+  \mathbf{I}_m & -\mathbf{D}_m
+\end{bmatrix}
+\begin{bmatrix}
+  \mathbf{F}_m & \mathbf{0} \\
+  \mathbf{0} & \mathbf{F}_m
+\end{bmatrix} \mathbf{P}.
+$$ {#eq-la-fft-factor}
+:::
+
+::: proof
+将输入向量 $\mathbf{x} = \left(x_0, x_1, \dots, x_{2m-1}\right)^{\mathsf{T}}$ 经置换分为 $\mathbf{x}_{\mathrm{even}} = \left(x_0, x_2, \dots, x_{2m-2}\right)^{\mathsf{T}}$ 与 $\mathbf{x}_{\mathrm{odd}} = \left(x_1, x_3, \dots, x_{2m-1}\right)^{\mathsf{T}}$。对任意 $0 \leq j \leq m - 1$，将 $\left(\mathbf{F}_{2m}\mathbf{x}\right)_j$ 按奇偶项拆分并代入 $\omega_{2m}^2 = \omega_m$：
+
+$$
+\left(\mathbf{F}_{2m}\mathbf{x}\right)_j = \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r\right)} x_{2r} + \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r+1\right)} x_{2r+1}
+= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j + \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+$$ {numbered=false}
+
+对后半段下标 $j + m$，利用 $\omega_{2m}^{2mr} = 1$ 与 $\omega_{2m}^m = -1$ 立得
+
+$$
+\left(\mathbf{F}_{2m}\mathbf{x}\right)_{j+m} = \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r} - \omega_{2m}^j \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r+1}
+= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j - \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+$$ {numbered=false}
+
+将两式合写为分块矩阵即证@ref(eq-la-fft-factor)。
+:::
+
+由于 $\mathbf{D}_m \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)$ 只需计算一次（上下两块仅差一个负号），单次归约将 $n$ 阶 DFT 化为两个 $n/2$ 阶 DFT 与 $n/2$ 次复数乘法。对 $n = 2^p$ 递归展开 $p = \log_2 n$ 层后，总复数乘法量由 $n^2$ 锐减至 $\frac{n}{2}\log_2 n$，使大规模频谱分析、快速卷积与多项式乘法成为现实。
+
