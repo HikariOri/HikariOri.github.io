@@ -82,7 +82,7 @@ F(v, h) = F₀ + (1 − F₀) 2^[(-5.55473(v·h) − 6.98316)(v·h)]        (5)
 
 ## 基于图像的光照 {#sec-notes-ue4-ibl}
 
-要将该着色模型用于基于图像的光照，须求解辐亮度积分，常以重要性采样完成（蒙特卡洛积分原理见 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法与重要性采样")）。下式描述该数值积分：
+要将该着色模型用于基于图像的光照，须求解辐亮度积分，常以重要性采样完成（蒙特卡洛积分原理见 @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法与重要性采样")）。下式描述该数值积分：
 
 ```hlsl
 ∫H Lᵢ(l) f(l,v) cosθ_l dl ≈ (1/N) Σₖ [ Lᵢ(lₖ) f(lₖ,v) cosθ_lₖ / p(lₖ,v) ]   (6)

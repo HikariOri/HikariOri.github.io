@@ -37,4 +37,4 @@ tags: ["pbr", "rendering", "whitepaper"]
 
 - [毛星云 PBR 白皮书](https://github.com/QianMo/PBR-White-Paper)
 - @ref(ch-rk-pbr-whitepaper-index, text="毛星云《PBR 白皮书》阅读索引")
-- 进阶主题（待扩展）：多次散射能量补偿、IBL 预积分与 White Furnace 数值验证脚本（数值积分基础可参考 @ref(mathematics::sec-na-quadrature, text="数值积分") 与 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")）
+- 进阶主题（待扩展）：多次散射能量补偿、IBL 预积分与 White Furnace 数值验证脚本（数值积分基础可参考 @ref(math-numerical-analysis::sec-na-quadrature, text="数值积分") 与 @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法")）

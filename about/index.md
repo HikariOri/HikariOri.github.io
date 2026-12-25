@@ -8,7 +8,7 @@ title: 个人学习笔记
 
 - @ref(rendering-knowledge::ch-rk-pbr-overview, text="图形学与渲染知识库（PBR / 3DGS / 渲染管线）")
 - @ref(notes::ch-notes-ue4-real-shading, text="学习与开发笔记（UE4 / 色彩 / 矩阵速查）")
-- @ref(mathematics::part-la, text="数学笔记（20 篇现代数学专著）")
+- 现代数学系列书籍：@ref(math-foundations::part-sets, text="数学基础") · @ref(math-analysis::part-calc, text="分析学") · @ref(math-algebra::part-la, text="代数学") · @ref(math-probability::part-prob, text="概率论") · @ref(math-statistics::part-stat, text="统计学") · @ref(math-number-theory::part-nt, text="数论") · @ref(math-differential-equations::part-de, text="微分方程") · @ref(math-numerical-analysis::part-na, text="数值分析") · @ref(math-optimization::part-opt, text="最优化") · @ref(math-information-theory::part-it, text="信息论") · @ref(math-applied::part-crypto, text="应用数学")
 
 ## 渲染
 
@@ -89,7 +89,7 @@ title: 个人学习笔记
 
 ## 数学参考
 
-> 站内矩阵求导速查与系统推导参见 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础")、@ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记") 与 @ref(mathematics::sec-ma-matrix-calculus, text="矩阵微分与梯度")。
+> 站内矩阵求导速查与系统推导参见 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础")、@ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记") 与 @ref(math-algebra::sec-ma-matrix-calculus, text="矩阵微分与梯度")。
 
 <details>
 <summary>矩阵求导公式的数学推导（知乎）</summary>

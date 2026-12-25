@@ -6,11 +6,11 @@ tags: ["线性代数", "矩阵分析", "图形学"]
 
 # 线性代数与矩阵分析基础
 
-> 本章为面向计算机图形学的线性代数与矩阵分析速查笔记。严格公理化推导与习题可参阅 @ref(mathematics::part-la, text="数学笔记：线性代数") 与 @ref(mathematics::part-ma, text="数学笔记：矩阵分析")；图形学几何变换实战参见 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习") 与 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换")；常用矩阵恒等式速查参见 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")。
+> 本章为面向计算机图形学的线性代数与矩阵分析速查笔记。严格公理化推导与习题可参阅 @ref(math-algebra::part-la, text="代数学：线性代数") 与 @ref(math-algebra::part-ma, text="代数学：矩阵分析")；图形学几何变换实战参见 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习") 与 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换")；常用矩阵恒等式速查参见 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")。
 
 ## 向量空间（Vector Space） {#sec-notes-la-vector-space}
 
-详见 @ref(mathematics::sec-la-vector-spaces, text="向量空间、基与维数")。一个**向量空间**（vector space）是集合 $V$ 连同其上的加法运算和标量乘法运算，满足以下公理（对所有 $\boldsymbol{u}, \boldsymbol{v}, \boldsymbol{w} \in V$ 及标量 $a, b \in \mathbb{F}$）：
+详见 @ref(math-algebra::sec-la-vector-spaces, text="向量空间、基与维数")。一个**向量空间**（vector space）是集合 $V$ 连同其上的加法运算和标量乘法运算，满足以下公理（对所有 $\boldsymbol{u}, \boldsymbol{v}, \boldsymbol{w} \in V$ 及标量 $a, b \in \mathbb{F}$）：
 
 - **交换律（commutativity）**：$\boldsymbol{u} + \boldsymbol{v} = \boldsymbol{v} + \boldsymbol{u}$。
 - **结合律（associativity）**：$\left(\boldsymbol{u} + \boldsymbol{v}\right) + \boldsymbol{w} = \boldsymbol{u} + \left(\boldsymbol{v} + \boldsymbol{w}\right)$，且 $\left(ab\right)\boldsymbol{v} = a\left(b\boldsymbol{v}\right)$。
@@ -72,7 +72,7 @@ $\dim V$ 个线性无关的向量构成空间的一组基矢（basis vectors）�
 
 ## 线性映射（Linear Mapping） {#sec-notes-la-linear-map}
 
-参见 @ref(mathematics::sec-la-linear-maps, text="线性映射、坐标变换与仿射变换")：
+参见 @ref(math-algebra::sec-la-linear-maps, text="线性映射、坐标变换与仿射变换")：
 
 - 设 $f \colon V \to W$，$V, W$ 均为数域 $\mathbb{F}$ 上的向量空间，若满足：
   - 可加性：$f\left(\boldsymbol{u} + \boldsymbol{v}\right) = f\left(\boldsymbol{u}\right) + f\left(\boldsymbol{v}\right)$
@@ -90,7 +90,7 @@ $\dim V$ 个线性无关的向量构成空间的一组基矢（basis vectors）�
 - **什么是矩阵**：
   - 形式上：二维数组阵列（2D array）。
   - 意义上：线性映射在给定基下的一种坐标表示。
-- **矩阵运算的意义**（参见 @ref(mathematics::sec-la-matrix-ops, text="矩阵运算与克罗内克积")）：
+- **矩阵运算的意义**（参见 @ref(math-algebra::sec-la-matrix-ops, text="矩阵运算与克罗内克积")）：
   - 矩阵与向量的乘法：给出向量在变换后空间中的坐标；
   - 矩阵的乘法：多次线性变换的复合。
 - **方阵**：$n \times n$ 的矩阵，表示变换前后向量空间的维数相同。
@@ -98,7 +98,7 @@ $\dim V$ 个线性无关的向量构成空间的一组基矢（basis vectors）�
 
 ## 矩阵单目运算 {#sec-notes-la-unary}
 
-常用恒等式速查参见 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")，完整理论参见 @ref(mathematics::sec-la-rank-det, text="秩、四大基本子空间与行列式")。
+常用恒等式速查参见 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")，完整理论参见 @ref(math-algebra::sec-la-rank-det, text="秩、四大基本子空间与行列式")。
 
 - **转置（Transpose）** $\mathbf{A}^{\mathrm{T}}$：将 $\mathbf{A}$ 的所有元素行、列下标互换。
   - 意义：线性映射在其对偶空间上诱导的伴随（对偶）映射所对应的矩阵。
@@ -128,7 +128,7 @@ $\dim V$ 个线性无关的向量构成空间的一组基矢（basis vectors）�
 
 ## 特征值（Eigenvalues） {#sec-notes-la-eigenvalues}
 
-详见 @ref(mathematics::sec-la-eigenvalues, text="特征值、特征向量与谱定理")。对于 $n$ 阶方阵 $\mathbf{A}$，若存在非零向量 $\boldsymbol{u}$ 和标量 $\lambda$ 满足 $\mathbf{A}\boldsymbol{u} = \lambda \boldsymbol{u}$，则称 $\lambda$ 为 $\mathbf{A}$ 的特征值，$\boldsymbol{u}$ 为对应于 $\lambda$ 的特征向量。同一特征值对应的全部特征向量连同零向量构成一个特征子空间（若 $\mathbf{A}\boldsymbol{u} = \lambda\boldsymbol{u}$ 且 $\mathbf{A}\boldsymbol{v} = \lambda\boldsymbol{v}$，则 $\mathbf{A}\left(\boldsymbol{u} + \boldsymbol{v}\right) = \lambda\left(\boldsymbol{u} + \boldsymbol{v}\right)$）。
+详见 @ref(math-algebra::sec-la-eigenvalues, text="特征值、特征向量与谱定理")。对于 $n$ 阶方阵 $\mathbf{A}$，若存在非零向量 $\boldsymbol{u}$ 和标量 $\lambda$ 满足 $\mathbf{A}\boldsymbol{u} = \lambda \boldsymbol{u}$，则称 $\lambda$ 为 $\mathbf{A}$ 的特征值，$\boldsymbol{u}$ 为对应于 $\lambda$ 的特征向量。同一特征值对应的全部特征向量连同零向量构成一个特征子空间（若 $\mathbf{A}\boldsymbol{u} = \lambda\boldsymbol{u}$ 且 $\mathbf{A}\boldsymbol{v} = \lambda\boldsymbol{v}$，则 $\mathbf{A}\left(\boldsymbol{u} + \boldsymbol{v}\right) = \lambda\left(\boldsymbol{u} + \boldsymbol{v}\right)$）。
 
 求解特征值即求解齐次线性方程组 $\left(\lambda \mathbf{I} - \mathbf{A}\right)\boldsymbol{u} = \boldsymbol{0}$ 的非零解，等价于特征方程：
 
@@ -155,7 +155,7 @@ $$
 重要概念：
 
 - **谱半径（spectral radius）**：特征值模长的最大值 $\rho\left(\mathbf{A}\right) = \max_i \left|\lambda_i\right|$；
-- **条件数（condition number）**：在 $2$-范数下为最大与最小奇异值之比 $\kappa_2\left(\mathbf{A}\right) = \frac{\sigma_{\max}\left(\mathbf{A}\right)}{\sigma_{\min}\left(\mathbf{A}\right)}$（当 $\mathbf{A}$ 为实对称或正规矩阵时，退化为 $\frac{\left|\lambda_{\max}\right|}{\left|\lambda_{\min}\right|}$，详见 @ref(mathematics::sec-la-norms-cond, text="矩阵范数与条件数")）。
+- **条件数（condition number）**：在 $2$-范数下为最大与最小奇异值之比 $\kappa_2\left(\mathbf{A}\right) = \frac{\sigma_{\max}\left(\mathbf{A}\right)}{\sigma_{\min}\left(\mathbf{A}\right)}$（当 $\mathbf{A}$ 为实对称或正规矩阵时，退化为 $\frac{\left|\lambda_{\max}\right|}{\left|\lambda_{\min}\right|}$，详见 @ref(math-algebra::sec-la-norms-cond, text="矩阵范数与条件数")）。
 
 ## 赋范向量空间（Normed Vector Space） {#sec-notes-la-normed}
 
@@ -181,7 +181,7 @@ $$
 
 ## 内积空间（Inner Product Space） {#sec-notes-la-inner-product}
 
-详见 @ref(mathematics::sec-la-inner-product, text="内积空间、正交与投影")。内积是定义在向量空间 $V$ 上的映射 $\left\langle \cdot, \cdot \right\rangle \colon V \times V \to \mathbb{F}$（$\mathbb{F} = \mathbb{R}$ 或 $\mathbb{C}$），满足（按第二分量共轭线性约定，或第一分量共轭线性）：
+详见 @ref(math-algebra::sec-la-inner-product, text="内积空间、正交与投影")。内积是定义在向量空间 $V$ 上的映射 $\left\langle \cdot, \cdot \right\rangle \colon V \times V \to \mathbb{F}$（$\mathbb{F} = \mathbb{R}$ 或 $\mathbb{C}$），满足（按第二分量共轭线性约定，或第一分量共轭线性）：
 
 - 共轭对称性：$\left\langle \boldsymbol{u}, \boldsymbol{v} \right\rangle = \overline{\left\langle \boldsymbol{v}, \boldsymbol{u} \right\rangle}$
 - 线性性：$\left\langle \boldsymbol{u}, \boldsymbol{v} + \boldsymbol{w} \right\rangle = \left\langle \boldsymbol{u}, \boldsymbol{v} \right\rangle + \left\langle \boldsymbol{u}, \boldsymbol{w} \right\rangle$，$\left\langle \boldsymbol{u}, a\boldsymbol{v} \right\rangle = \overline{a}\left\langle \boldsymbol{u}, \boldsymbol{v} \right\rangle$（实数域下退化为双线性）
@@ -313,7 +313,7 @@ $$
 
 ## 二次型 {#sec-notes-la-quadratic}
 
-详见 @ref(mathematics::sec-la-quadratic, text="二次型、正定性与瑞利商")。
+详见 @ref(math-algebra::sec-la-quadratic, text="二次型、正定性与瑞利商")。
 
 **二次型（Quadratic Form）**是 $n$ 个变量的二次齐次多项式。在齐次坐标下，一般平面圆锥曲线 $Ax^2 + 2Bxy + Cy^2 + 2Dx + 2Ey + F = 0$ 可表示为
 
@@ -375,7 +375,7 @@ $$
 
 ## 矩阵分解（Decomposition） {#sec-notes-la-decompositions}
 
-完整算法与证明参见 @ref(mathematics::sec-la-lu-qr-chol, text="三角分解与正交三角分解") 与 @ref(mathematics::sec-la-svd, text="奇异值分解与低秩近似")。
+完整算法与证明参见 @ref(math-algebra::sec-la-lu-qr-chol, text="三角分解与正交三角分解") 与 @ref(math-algebra::sec-la-svd, text="奇异值分解与低秩近似")。
 
 ### PLU 分解
 
@@ -424,7 +424,7 @@ $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$
 
 ## 向量与矩阵的范数 {#sec-notes-la-norms}
 
-详见 @ref(mathematics::sec-la-vector-ops, text="向量运算、范数与距离") 与 @ref(mathematics::sec-la-norms-cond, text="矩阵范数与条件数")。
+详见 @ref(math-algebra::sec-la-vector-ops, text="向量运算、范数与距离") 与 @ref(math-algebra::sec-la-norms-cond, text="矩阵范数与条件数")。
 
 ### 向量范数
 
@@ -487,7 +487,7 @@ $$
 
 ## 矩阵求导 {#sec-notes-la-derivatives}
 
-完整矩阵微积分体系参见 @ref(mathematics::sec-la-mat-calc, text="向量与矩阵微积分") 与 @ref(mathematics::sec-ma-matrix-calculus, text="矩阵微分与 Fréchet 导数")。
+完整矩阵微积分体系参见 @ref(math-algebra::sec-la-mat-calc, text="向量与矩阵微积分") 与 @ref(math-algebra::sec-ma-matrix-calculus, text="矩阵微分与 Fréchet 导数")。
 
 矩阵求导在图形学中的应用：
 
@@ -666,7 +666,7 @@ $$ {#eq-notes-la-trace-diff}
 
 ## 内积、外积与向量积 {#sec-notes-la-products}
 
-三维矢量运算的完整性质另见 @ref(mathematics::sec-va-vector-algebra, text="三维矢量代数与并矢运算")。
+三维矢量运算的完整性质另见 @ref(math-analysis::sec-va-vector-algebra, text="三维矢量代数与并矢运算")。
 
 ### 内积（标量积 / 点积）
 
@@ -741,7 +741,7 @@ $$
 
 ### 克罗内克（Kronecker）积
 
-详见 @ref(mathematics::sec-ma-products-equations, text="矩阵乘积、向量化与矩阵方程")：
+详见 @ref(math-algebra::sec-ma-products-equations, text="矩阵乘积、向量化与矩阵方程")：
 
 $$
 \mathbf{A}_{m \times n} \otimes \mathbf{B}_{p \times q} =

@@ -259,7 +259,7 @@ BRDF 决定材质怎么反光，Visibility 决定光能不能到达。
 
 ### Gaussian 参数扩展
 
-原始 3DGS [@kerbl2023gaussians]（四元数旋转见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")，多元高斯分布见 @ref(mathematics::sec-prob-multivariate, text="多维随机变量与多元正态分布")）：
+原始 3DGS [@kerbl2023gaussians]（四元数旋转见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")，多元高斯分布见 @ref(math-probability::sec-prob-multivariate, text="多维随机变量与多元正态分布")）：
 
 $$
 P_i = \left\{ \boldsymbol{\mu}_i, \boldsymbol{q}_i, \boldsymbol{s}_i, o_i, \boldsymbol{c}_i \right\}
@@ -818,5 +818,5 @@ R3DG 的 Visibility 依赖静态场景预计算。动态物体、动态拓扑或
 
 - **PBR 理论基础**：@ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-pbr-map, text="PBR 白皮书知识地图") · @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）")
 - **3DGS 专题联动**：@ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") · @ref(ch-rk-gs-normal-rendering, text="Gaussian Splat 法线渲染笔记") · @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster") · @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint") · @ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians")
-- **预计算与数学基础**：@ref(ch-rk-prt, text="Precomputation-Based Rendering") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转") · @ref(mathematics::sec-prob-multivariate, text="多维随机变量与多元正态分布") · @ref(mathematics::ch-opt-numerical, text="数值优化算法")
+- **预计算与数学基础**：@ref(ch-rk-prt, text="Precomputation-Based Rendering") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转") · @ref(math-probability::sec-prob-multivariate, text="多维随机变量与多元正态分布") · @ref(math-optimization::ch-opt-numerical, text="数值优化算法")
 - **参考文献**：[@gao2024relightable] · [@kerbl2023gaussians] · [@burley2012physically] · [@kajiya1986rendering]

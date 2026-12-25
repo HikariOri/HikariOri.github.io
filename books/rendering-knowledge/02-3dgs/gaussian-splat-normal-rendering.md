@@ -10,7 +10,7 @@ tags: ["3dgs", "normal", "hlsl", "ue"]
 
 Normal Rendering Mode 用于可视化每个 Gaussian splat 的近似表面法线，并且不需要在资产里额外存储显式 normal 数据。
 
-当前实现从 3D Gaussian [@kerbl2023gaussians] 的协方差矩阵中推导法线（多元高斯协方差与特征分解理论参见 @ref(mathematics::sec-prob-multivariate, text="多维随机变量与多元正态分布")、@ref(mathematics::sec-la-eigenvalues, text="特征值与特征向量") 与 @ref(mathematics::sec-ma-psd-schur, text="正定矩阵与 Schur 补")；速查参见 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") 与 @ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记")）。这个做法基于 3DGS 中常见的假设：用于表示表面的 splat 通常是扁盘状椭球，椭球最薄的方向就是表面法线方向（亦可作为 @ref(ch-rk-gaussian-pbr, text="Gaussian PBR") 与 @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") [@gao2024relightable] 法线初始化或可视化手段）。
+当前实现从 3D Gaussian [@kerbl2023gaussians] 的协方差矩阵中推导法线（多元高斯协方差与特征分解理论参见 @ref(math-probability::sec-prob-multivariate, text="多维随机变量与多元正态分布")、@ref(math-algebra::sec-la-eigenvalues, text="特征值与特征向量") 与 @ref(math-algebra::sec-ma-psd-schur, text="正定矩阵与 Schur 补")；速查参见 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") 与 @ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记")）。这个做法基于 3DGS 中常见的假设：用于表示表面的 splat 通常是扁盘状椭球，椭球最薄的方向就是表面法线方向（亦可作为 @ref(ch-rk-gaussian-pbr, text="Gaussian PBR") 与 @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") [@gao2024relightable] 法线初始化或可视化手段）。
 
 ## 实现位置
 
@@ -89,7 +89,7 @@ float invDet = 1.0 / max(abs(det), 1e-12);
 
 ### 3. 逆幂迭代求最小特征向量 {#sec-rk-gsn-power-iter}
 
-对 $\boldsymbol{\Sigma}^{-1}$ 做幂迭代（特征值数值迭代法参见 @ref(mathematics::sec-la-eigen-algos, text="特征值计算算法")），会收敛到 $\boldsymbol{\Sigma}^{-1}$ 的最大特征值对应的特征向量。
+对 $\boldsymbol{\Sigma}^{-1}$ 做幂迭代（特征值数值迭代法参见 @ref(math-algebra::sec-la-eigen-algos, text="特征值计算算法")），会收敛到 $\boldsymbol{\Sigma}^{-1}$ 的最大特征值对应的特征向量。
 
 由于对称正定矩阵求逆后特征值会取倒数，所以 $\boldsymbol{\Sigma}^{-1}$ 的最大特征值方向，对应原始协方差矩阵 $\boldsymbol{\Sigma}$ 的最小特征值方向。
 
@@ -181,5 +181,5 @@ Normal Rendering Mode 只替换 RGB，不改变 alpha falloff。因此法线模�
 ## 关联与延伸阅读
 
 - **书内章节**：@ref(ch-rk-gaussian-pbr, text="Gaussian PBR") · @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") · @ref(ch-rk-pbr-map, text="PBR 白皮书知识地图")
-- **数学与变换基础**：@ref(mathematics::sec-la-eigenvalues, text="特征值与特征向量") · @ref(mathematics::sec-la-eigen-algos, text="特征值计算算法") · @ref(mathematics::sec-ma-psd-schur, text="正定矩阵与 Schur 补") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") · @ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")
+- **数学与变换基础**：@ref(math-algebra::sec-la-eigenvalues, text="特征值与特征向量") · @ref(math-algebra::sec-la-eigen-algos, text="特征值计算算法") · @ref(math-algebra::sec-ma-psd-schur, text="正定矩阵与 Schur 补") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") · @ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")
 - **参考文献**：[@kerbl2023gaussians] · [@gao2024relightable]

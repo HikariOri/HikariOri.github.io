@@ -86,7 +86,7 @@ flowchart LR
 
 - 场景数据：网格顶点、索引、法线、UV、顶点颜色、材质、纹理、光源和相机。
 - 图元类型：点、线、线段条带、三角形等。
-- 变换矩阵：Model、View、Projection、Viewport（矩阵运算基础参见 @ref(mathematics::sec-la-matrix-ops, text="矩阵运算") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础")）。
+- 变换矩阵：Model、View、Projection、Viewport（矩阵运算基础参见 @ref(math-algebra::sec-la-matrix-ops, text="矩阵运算") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础")）。
 - GPU 状态：剔除、深度测试、模板测试、混合、裁切区域、纹理采样方式等。
 
 ### 处理流程／论述线索
@@ -446,7 +446,7 @@ for each frame:
 ## 相关资料与延伸阅读
 
 - **书内章节**：@ref(ch-rk-games101, text="GAMES101 核心知识精要") · @ref(ch-rk-rasterizing-curves, text="A Rasterizing Algorithm for Drawing Curves") · @ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
-- **站内专题**：@ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") · @ref(mathematics::sec-la-matrix-ops, text="矩阵运算")
+- **站内专题**：@ref(games101-transformation::sec-texel-post, text="GAMES101：变换") · @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") · @ref(math-algebra::sec-la-matrix-ops, text="矩阵运算")
 - **参考文献**：[@akenine2018rtr4] · [@pharr2023pbrt]
 
 ## 后续行动

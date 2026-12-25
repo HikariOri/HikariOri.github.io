@@ -208,7 +208,7 @@ $$ {#eq-rk-ue4-fresnel-sg}
 
 **作者的观点：**
 
-实时重要性采样环境贴图需要很多 sample（蒙特卡洛积分原理参见 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")），但 UE4 每像素可能要混合多个 local reflection environment，只能负担非常少的采样。因此作者把 specular IBL 积分拆成两部分 [@karis2013real]：
+实时重要性采样环境贴图需要很多 sample（蒙特卡洛积分原理参见 @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法")），但 UE4 每像素可能要混合多个 local reflection environment，只能负担非常少的采样。因此作者把 specular IBL 积分拆成两部分 [@karis2013real]：
 
 $$
 \frac{1}{N} \sum_{k=1}^{N} \frac{L_i\left(\mathbf{l}_k\right) f\left(\mathbf{l}_k, \mathbf{v}\right) \cos\theta_{l_k}}{p\left(\mathbf{l}_k, \mathbf{v}\right)} \approx \left( \frac{1}{N} \sum_{k=1}^{N} L_i\left(\mathbf{l}_k\right) \right) \left( \frac{1}{N} \sum_{k=1}^{N} \frac{f\left(\mathbf{l}_k, \mathbf{v}\right) \cos\theta_{l_k}}{p\left(\mathbf{l}_k, \mathbf{v}\right)} \right)
@@ -588,7 +588,7 @@ $$
 
 - @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(notes::ch-notes-ue4-real-shading, text="UE4 实时着色速查笔记")
 - @ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") · @ref(ch-rk-prt, text="Precomputation-Based Rendering")
-- 数学工具：@ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法") · @ref(mathematics::sec-na-quadrature, text="数值积分")
+- 数学工具：@ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法") · @ref(math-numerical-analysis::sec-na-quadrature, text="数值积分")
 - 参考文献：[@karis2013real] · [@burley2012physically] · [@cook1982reflectance] · [@trowbridge1975average] · [@walter2007microfacet] · [@schlick1994inexpensive] · [@heitz2014understanding] · [@akenine2018rtr4]
 
 ## 后续行动

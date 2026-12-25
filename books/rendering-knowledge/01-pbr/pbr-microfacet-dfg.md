@@ -29,7 +29,7 @@ $D$ 与 $G$ 通常基于同一微表面统计假设推导 [@heitz2014understandi
 ## 能量与测试 {#sec-rk-dfg-energy}
 
 - 单次散射微平面 BRDF 在粗糙表面会损失多次散射能量；补偿模型需另行考虑。
-- 对 BRDF 积分检验能量约束；参见 @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G") 的白炉测试（数值积分可参考 @ref(mathematics::sec-na-quadrature, text="数值积分")）。
+- 对 BRDF 积分检验能量约束；参见 @ref(ch-rk-pbr-geometry-g, text="PBR 几何遮蔽函数 G") 的白炉测试（数值积分可参考 @ref(math-numerical-analysis::sec-na-quadrature, text="数值积分")）。
 - 镜面项与漫反射项的混合也要避免双重计算能量。
 
 ## 与 Disney 及 UE4 的关系 {#sec-rk-dfg-disney}

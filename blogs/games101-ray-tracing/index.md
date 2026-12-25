@@ -12,7 +12,7 @@ description: "光线追踪基本方法"
 # 光线追踪
 
 > [!NOTE]
-> 本文梳理 Whitted-Style 光线追踪、加速结构（AABB / KD-Tree / BVH）、辐射度量学、渲染方程、蒙特卡洛积分与路径追踪。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；辐射度量学与 PBR 进阶见 @ref(physically-based-rendering::sec-texel-post, text="Physically Based Rendering")；蒙特卡洛积分的概率论基础见 @ref(mathematics::ch-prob-foundations, text="概率论基础与随机变量")；前后篇分别为 @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") 与 @ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观")。
+> 本文梳理 Whitted-Style 光线追踪、加速结构（AABB / KD-Tree / BVH）、辐射度量学、渲染方程、蒙特卡洛积分与路径追踪。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；辐射度量学与 PBR 进阶见 @ref(physically-based-rendering::sec-texel-post, text="Physically Based Rendering")；蒙特卡洛积分的概率论基础见 @ref(math-probability::ch-prob-foundations, text="概率论基础与随机变量")；前后篇分别为 @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") 与 @ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观")。
 
 光线追踪可以解决光栅化中没有很好解决的一些问题：
 

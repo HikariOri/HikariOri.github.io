@@ -158,7 +158,7 @@ PBR 材质需要合理的光照环境。一个 plausible shiny material 如果�
 
 ### 渲染方程的表面反射形式
 
-渲染方程由 Kajiya 提出 [@kajiya1986rendering]，球面立体角积分基础可参阅 @ref(mathematics::sec-va-surface-integrals, text="曲面积分") 与 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")：
+渲染方程由 Kajiya 提出 [@kajiya1986rendering]，球面立体角积分基础可参阅 @ref(math-analysis::sec-va-surface-integrals, text="曲面积分") 与 @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法")：
 
 $$
 L_o\left(\mathbf{p}, \omega_o\right) = L_e\left(\mathbf{p}, \omega_o\right) + \int_{\Omega} f_r\left(\mathbf{p}, \omega_i, \omega_o\right) L_i\left(\mathbf{p}, \omega_i\right) \left(\mathbf{n} \cdot \omega_i\right) \, \mathrm{d}\omega_i
@@ -532,7 +532,7 @@ PBR 最重要的不是「用了哪条 GGX 公式」，而是把以下几件事�
 
 - @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(games101-shading::sec-texel-post, text="GAMES101：着色与纹理")
 - @ref(ch-rk-games101, text="GAMES101 核心知识精要") · @ref(games101-materials-and-appearances::sec-texel-post, text="GAMES101：材质与外观")
-- @ref(mathematics::sec-va-surface-integrals, text="曲面积分") · @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")
+- @ref(math-analysis::sec-va-surface-integrals, text="曲面积分") · @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法")
 
 ### 组成部分
 

@@ -20,7 +20,7 @@ tags: ["arxiv-2023"]
 
 ### 背景
 
-3D Gaussian Splatting [@kerbl2023gaussians] 使用大量显式的 3D Gaussian primitive 表示场景（多维高斯分布基础参见 @ref(mathematics::sec-prob-multivariate, text="多维随机变量与多元正态分布")，四元数旋转参见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")），能够高速完成高质量 Novel View Synthesis。
+3D Gaussian Splatting [@kerbl2023gaussians] 使用大量显式的 3D Gaussian primitive 表示场景（多维高斯分布基础参见 @ref(math-probability::sec-prob-multivariate, text="多维随机变量与多元正态分布")，四元数旋转参见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")），能够高速完成高质量 Novel View Synthesis。
 
 但原始 3DGS 中的颜色通常是通过 SH 等方式直接拟合出来的，训练时的材质、光照、阴影被混在一起。因此它更像一种外观缓存：
 
@@ -64,7 +64,7 @@ tags: ["arxiv-2023"]
 论文将训练和渲染管线分为两个阶段：
 
 - **Geometry Stage**：先按照 3DGS 优化点云几何与外观，同时为每个 Gaussian 学习 Normal，并通过深度、法线、Mask 和深度不确定性约束提升几何质量。
-- **Material and Lighting Stage**：固定几何，使用预计算 Visibility，在每个 Gaussian 上优化 Albedo、Roughness、Indirect Light 和全局 Environment Map（数值优化基础参见 @ref(mathematics::ch-opt-numerical, text="数值优化算法")）。
+- **Material and Lighting Stage**：固定几何，使用预计算 Visibility，在每个 Gaussian 上优化 Albedo、Roughness、Indirect Light 和全局 Environment Map（数值优化基础参见 @ref(math-optimization::ch-opt-numerical, text="数值优化算法")）。
 
 整体上类似：
 
@@ -453,7 +453,7 @@ $$ {#eq-rk-r3dg-transmittance}
 
 - [Relightable3DGaussian 项目页](https://nju-3dv.github.io/projects/Relightable3DGaussian/)
 - 书内联动：@ref(ch-rk-virtualized-3dgs, text="Virtualized 3D Gaussians") · @ref(ch-rk-gaussian-cluster, text="Gaussian Cluster") · @ref(ch-rk-pbr-map, text="PBR 白皮书知识地图")
-- 站内专题与数学基础：@ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") · @ref(games101-ray-tracing::sec-texel-post, text="GAMES101：光线追踪") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转") · @ref(mathematics::sec-prob-multivariate, text="多维随机变量与多元正态分布") · @ref(mathematics::ch-opt-numerical, text="数值优化算法")
+- 站内专题与数学基础：@ref(physically-based-rendering::sec-texel-post, text="基于物理的渲染（PBR）") · @ref(games101-ray-tracing::sec-texel-post, text="GAMES101：光线追踪") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转") · @ref(math-probability::sec-prob-multivariate, text="多维随机变量与多元正态分布") · @ref(math-optimization::ch-opt-numerical, text="数值优化算法")
 - 参考文献：[@gao2024relightable] · [@kerbl2023gaussians] · [@kajiya1986rendering] · [@burley2012physically]
 
 ## 后续行动

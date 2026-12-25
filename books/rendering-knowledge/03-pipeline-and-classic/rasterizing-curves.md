@@ -8,12 +8,12 @@ tags: ["rasterization", "curves", "bezier", "anti-aliasing"]
 
 ## 一句话总结
 
-Alois Zingl 这篇 2012 年技术文档 [@zingl2012rasterizing] 把 Bresenham 式的误差增量思想 [@bresenham1965algorithm] 推广到隐式曲线：用 $e = f\left(x, y\right)$ 衡量像素到曲线的偏差，通过有限差分（数值差分基础参见 @ref(mathematics::sec-na-num-diff, text="数值微分")）和加法/比较选择下一像素，从直线扩展到椭圆、二次/三次 Bézier、有理 Bézier、抗锯齿 [@wu1991efficient]、粗曲线和样条。
+Alois Zingl 这篇 2012 年技术文档 [@zingl2012rasterizing] 把 Bresenham 式的误差增量思想 [@bresenham1965algorithm] 推广到隐式曲线：用 $e = f\left(x, y\right)$ 衡量像素到曲线的偏差，通过有限差分（数值差分基础参见 @ref(math-numerical-analysis::sec-na-num-diff, text="数值微分")）和加法/比较选择下一像素，从直线扩展到椭圆、二次/三次 Bézier、有理 Bézier、抗锯齿 [@wu1991efficient]、粗曲线和样条。
 
 ## 为什么阅读
 
 - 这篇文章是理解「软件曲线光栅化」的一个非常实用的来源，比普通 Bresenham 直线教程覆盖更广。
-- 它把隐式方程、前向差分、Bézier（曲线与几何表示基础参见 @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") 与 @ref(mathematics::sec-na-interpolation, text="插值与逼近")）、抗锯齿和曲线细分联系到同一个像素级框架里。
+- 它把隐式方程、前向差分、Bézier（曲线与几何表示基础参见 @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") 与 @ref(math-numerical-analysis::sec-na-interpolation, text="插值与逼近")）、抗锯齿和曲线细分联系到同一个像素级框架里。
 - 刚整理 @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") 与 @ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") 时，光栅化章节只介绍了 DDA、Bresenham 和扫描线，这篇可以补上曲线光栅化的细节。
 
 ## 文章要解决的问题
@@ -116,7 +116,7 @@ flowchart LR
 
 **作者的观点：**
 
-作者令曲线由隐式方程 $f\left(x, y\right) = 0$ 定义，并用 $e = f\left(x, y\right)$ 表示像素偏离曲线的误差（隐式曲面梯度基础见 @ref(mathematics::sec-va-grad-div-curl-lap, text="梯度、散度、旋度与拉普拉斯算子")）。误差为 $0$ 表示像素在曲线上，正负号表示在曲线两侧。
+作者令曲线由隐式方程 $f\left(x, y\right) = 0$ 定义，并用 $e = f\left(x, y\right)$ 表示像素偏离曲线的误差（隐式曲面梯度基础见 @ref(math-analysis::sec-va-grad-div-curl-lap, text="梯度、散度、旋度与拉普拉斯算子")）。误差为 $0$ 表示像素在曲线上，正负号表示在曲线两侧。
 
 在假设单调段满足梯度条件 $\frac{\partial f}{\partial x} \ge 0$ 且 $\frac{\partial f}{\partial y} \le 0$ 的情况下（沿 $+x$ 步进使 $f$ 增大、沿 $+y$ 步进使 $f$ 减小），候选像素误差满足单调序 $e_x \ge e_{xy} \ge e_y$，因此可以避免计算绝对值。增量条件为：
 
@@ -550,7 +550,7 @@ function rasterizeImplicitCurve(f, start, end):
 ## 相关资料与延伸阅读
 
 - **书内章节**：@ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(ch-rk-games101, text="GAMES101 核心知识精要") · @ref(ch-rk-screen-space-footprint, text="Screen-Space Footprint")
-- **站内专题与数学基础**：@ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") · @ref(mathematics::sec-na-num-diff, text="数值微分") · @ref(mathematics::sec-na-interpolation, text="插值与逼近") · @ref(mathematics::sec-va-grad-div-curl-lap, text="梯度、散度、旋度与拉普拉斯算子")
+- **站内专题与数学基础**：@ref(games101-rasterization::sec-texel-post, text="GAMES101：光栅化") · @ref(games101-geometry::sec-texel-post, text="GAMES101：几何") · @ref(math-numerical-analysis::sec-na-num-diff, text="数值微分") · @ref(math-numerical-analysis::sec-na-interpolation, text="插值与逼近") · @ref(math-analysis::sec-va-grad-div-curl-lap, text="梯度、散度、旋度与拉普拉斯算子")
 - **参考文献**：[@zingl2012rasterizing] · [@bresenham1965algorithm] · [@wu1991efficient] · [@loop2005resolution]
 
 ## 后续行动

@@ -10,7 +10,7 @@ description: "四元数与 3D 旋转"
 # 四元数与 3D 旋转
 
 > [!NOTE]
-> 本文结合复数与三维几何推导四元数旋转及其插值方法。关于矩阵变换与线性代数基础，可参阅 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") 与 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习")；更系统的数学背景（复分析、群论及李群 / 特殊正交群）可参阅 @ref(mathematics::ch-ca-analytic, text="复数与解析函数")、@ref(mathematics::ch-alg-groups-basics, text="集合、运算与群基础") 与 @ref(mathematics::ch-la-advanced, text="线性代数进阶专题")。
+> 本文结合复数与三维几何推导四元数旋转及其插值方法。关于矩阵变换与线性代数基础，可参阅 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") 与 @ref(games101-linear-algebra::sec-texel-post, text="GAMES101：线性代数复习")；更系统的数学背景（复分析、群论及李群 / 特殊正交群）可参阅 @ref(math-analysis::ch-ca-analytic, text="复数与解析函数")、@ref(math-algebra::ch-alg-groups-basics, text="集合、运算与群基础") 与 @ref(math-algebra::ch-la-advanced, text="线性代数进阶专题")。
 
 ## 矩阵表示旋转
 

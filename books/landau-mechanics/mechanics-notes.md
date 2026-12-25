@@ -6,11 +6,11 @@ tags: ["分析力学", "朗道", "物理"]
 
 # 朗道力学第一卷核心笔记
 
-> 本笔记整理自朗道《理论物理学教程·第一卷：力学》（第 1–3 章）。相关变分法与微分方程基础可参阅 @ref(mathematics::sec-calc-advanced, text="数学笔记：变分法与现代分析") 与 @ref(mathematics::sec-de-first-order, text="数学笔记：一阶常微分方程")；本书配套习题的符号计算工具见 @ref(sympy-intro::sec-texel-post, text="SymPy 的简单使用")。
+> 本笔记整理自朗道《理论物理学教程·第一卷：力学》（第 1–3 章）。相关变分法与微分方程基础可参阅 @ref(math-analysis::sec-calc-advanced, text="分析学：变分法与现代分析") 与 @ref(math-differential-equations::sec-de-first-order, text="微分方程：一阶常微分方程")；本书配套习题的符号计算工具见 @ref(sympy-intro::sec-texel-post, text="SymPy 的简单使用")。
 
 ## E-L 方程 {#sec-landau-el}
 
-由最小作用量原理（哈密顿原理，变分推导见 @ref(mathematics::sec-calc-advanced, text="变分法")）导出欧拉–拉格朗日（Euler–Lagrange）方程：
+由最小作用量原理（哈密顿原理，变分推导见 @ref(math-analysis::sec-calc-advanced, text="变分法")）导出欧拉–拉格朗日（Euler–Lagrange）方程：
 
 $$
 \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = 0
@@ -147,7 +147,7 @@ $$
 
 对于封闭的力学系统，若它具有由空间各向同性带来的转动不变性，即系统的拉格朗日函数相对于转动变换是不变的，则系统的角动量守恒，即它是运动积分。
 
-系统的角动量定义为（三维叉积性质见 @ref(mathematics::sec-va-vector-algebra, text="矢量代数")）
+系统的角动量定义为（三维叉积性质见 @ref(math-analysis::sec-va-vector-algebra, text="矢量代数")）
 
 $$
 \boldsymbol{M} = \sum_a \boldsymbol{r}_a \times \boldsymbol{p}_a
@@ -319,7 +319,7 @@ $$
 \frac{1}{2}m \dot{x}^2 + U\left(x\right) = E
 $$
 
-分离变量积分（参见 @ref(mathematics::sec-de-first-order, text="一阶常微分方程分离变量法")）可得
+分离变量积分（参见 @ref(math-differential-equations::sec-de-first-order, text="一阶常微分方程分离变量法")）可得
 
 $$
 t = \sqrt{\frac{m}{2}}\int \frac{\mathrm{d}x}{\sqrt{E - U\left(x\right)}} + \mathrm{const}
@@ -375,7 +375,7 @@ $$
 
 有心力指的是作用在质点上的力的方向总是沿着质点到固定力心的矢径。
 
-如果有心力的大小仅与质点到力心的距离 $r$ 有关，则该场为保守力场（参见 @ref(mathematics::sec-va-conservative-topology, text="保守场与势函数")），有
+如果有心力的大小仅与质点到力心的距离 $r$ 有关，则该场为保守力场（参见 @ref(math-analysis::sec-va-conservative-topology, text="保守场与势函数")），有
 
 $$
 \boldsymbol{F} = -\frac{\partial U\left(r\right)}{\partial \boldsymbol{r}} = -\frac{\mathrm{d}U}{\mathrm{d}r} \cdot \frac{\boldsymbol{r}}{r}

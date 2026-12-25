@@ -12,7 +12,7 @@ description: "光栅图形学"
 # 光栅化
 
 > [!NOTE]
-> 本文梳理 GAMES101 的光栅化、反走样与深度缓冲（Z-Buffer）原理。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；完整渲染管线见 @ref(rendering-knowledge::ch-rk-rendering-pipeline, text="细说图形学渲染管线")；傅里叶变换的数学理论见 @ref(mathematics::ch-ca-transforms, text="积分变换与应用")；前后篇分别为 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") 与 @ref(games101-shading::sec-texel-post, text="GAMES101：着色")。
+> 本文梳理 GAMES101 的光栅化、反走样与深度缓冲（Z-Buffer）原理。课程总览见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；完整渲染管线见 @ref(rendering-knowledge::ch-rk-rendering-pipeline, text="细说图形学渲染管线")；傅里叶变换的数学理论见 @ref(math-analysis::ch-ca-transforms, text="积分变换与应用")；前后篇分别为 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换") 与 @ref(games101-shading::sec-texel-post, text="GAMES101：着色")。
 
 我们已经通过 MVP 变换将要显示到屏幕上的物体变换到 $\left[-1, 1\right]^3$ 的立方体中，接下来要将 $\left[-1, 1\right]^3$ 的立方体中的物体绘制到屏幕上。首先定义屏幕（screen）：
 

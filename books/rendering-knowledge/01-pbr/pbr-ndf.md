@@ -12,7 +12,7 @@ NDF $D\left(\mathbf{m}\right)$ 表示微表面法线的统计面积分布，决�
 
 ## 归一化 {#sec-rk-ndf-norm}
 
-对上半球微表面法线 $\mathbf{m}$（曲面积分与立体角基础见 @ref(mathematics::sec-va-surface-integrals, text="曲面积分")）：
+对上半球微表面法线 $\mathbf{m}$（曲面积分与立体角基础见 @ref(math-analysis::sec-va-surface-integrals, text="曲面积分")）：
 
 $$
 \int_{\Omega^+} D\left(\mathbf{m}\right)\left(\mathbf{n} \cdot \mathbf{m}\right)\,\mathrm{d}\omega_m = 1

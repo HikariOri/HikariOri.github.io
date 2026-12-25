@@ -6,11 +6,11 @@ tags: ["矩阵分析", "数学"]
 
 # 矩阵分析笔记
 
-> 本笔记整理自《The Matrix Cookbook》常用恒等式速查。更系统的证明与推导可参阅 @ref(mathematics::part-ma, text="数学笔记：矩阵分析")、@ref(mathematics::sec-ma-matrix-calculus, text="矩阵微分与梯度") 以及基础篇 @ref(ch-notes-la-matrix, text="线性代数与矩阵分析基础")。
+> 本笔记整理自《The Matrix Cookbook》常用恒等式速查。更系统的证明与推导可参阅 @ref(math-algebra::part-ma, text="代数学：矩阵分析")、@ref(math-algebra::sec-ma-matrix-calculus, text="矩阵微分与梯度") 以及基础篇 @ref(ch-notes-la-matrix, text="线性代数与矩阵分析基础")。
 
 ## 基础 {#sec-notes-ma-basics}
 
-基本转置、共轭转置与求逆性质（参见 @ref(mathematics::sec-la-matrix-ops, text="矩阵运算与克罗内克积")）：
+基本转置、共轭转置与求逆性质（参见 @ref(math-algebra::sec-la-matrix-ops, text="矩阵运算与克罗内克积")）：
 
 $$
 \begin{aligned}
@@ -43,7 +43,7 @@ $$
 
 ### Determinant {#sec-notes-ma-det}
 
-设 $\mathbf{A}$ 为 $n \times n$ 方阵（行列式系统理论见 @ref(mathematics::sec-la-rank-det, text="秩、四大基本子空间与行列式")）：
+设 $\mathbf{A}$ 为 $n \times n$ 方阵（行列式系统理论见 @ref(math-algebra::sec-la-rank-det, text="秩、四大基本子空间与行列式")）：
 
 $$
 \begin{aligned}
@@ -105,7 +105,7 @@ $$
 \end{aligned}
 $$
 
-特征值（参见 @ref(mathematics::sec-la-eigenvalues, text="特征值、特征向量与谱定理")）：
+特征值（参见 @ref(math-algebra::sec-la-eigenvalues, text="特征值、特征向量与谱定理")）：
 
 $$
 \begin{aligned}
@@ -126,7 +126,7 @@ $$
 
 ## Derivatives {#sec-notes-ma-derivatives}
 
-本节讨论关于矩阵 $\mathbf{X}$ 求导的基本规则（完整矩阵微积分体系见 @ref(mathematics::sec-la-mat-calc, text="向量与矩阵微积分") 与 @ref(mathematics::sec-ma-matrix-calculus, text="矩阵微分与 Fréchet 导数")）。除非另有说明，均假设 $\mathbf{X}$ 无特殊结构约束，即其各元素相互独立（非对称、非 Toeplitz、非正定等），基本假设写作：
+本节讨论关于矩阵 $\mathbf{X}$ 求导的基本规则（完整矩阵微积分体系见 @ref(math-algebra::sec-la-mat-calc, text="向量与矩阵微积分") 与 @ref(math-algebra::sec-ma-matrix-calculus, text="矩阵微分与 Fréchet 导数")）。除非另有说明，均假设 $\mathbf{X}$ 无特殊结构约束，即其各元素相互独立（非对称、非 Toeplitz、非正定等），基本假设写作：
 
 $$
 \frac{\partial X_{kl}}{\partial X_{ij}} = \delta_{ik}\delta_{lj}
@@ -158,6 +158,6 @@ $$
 
 ### Hermitian 矩阵 {#sec-notes-ma-hermitian}
 
-对于复方阵 $\mathbf{A} \in \mathbb{C}^{n \times n}$，若 $\mathbf{A} = \mathbf{A}^{\mathrm{H}}$，即其元素满足 $a_{ij} = \overline{a_{ji}}$，则称 $\mathbf{A}$ 为 **Hermitian 矩阵**（共轭对称矩阵 / 埃尔米特矩阵，详见 @ref(mathematics::sec-ma-algebra-special, text="矩阵代数与特殊矩阵类")）。
+对于复方阵 $\mathbf{A} \in \mathbb{C}^{n \times n}$，若 $\mathbf{A} = \mathbf{A}^{\mathrm{H}}$，即其元素满足 $a_{ij} = \overline{a_{ji}}$，则称 $\mathbf{A}$ 为 **Hermitian 矩阵**（共轭对称矩阵 / 埃尔米特矩阵，详见 @ref(math-algebra::sec-ma-algebra-special, text="矩阵代数与特殊矩阵类")）。
 
 显然，如果矩阵是实矩阵，Hermitian 矩阵与实对称矩阵等价。

@@ -38,7 +38,7 @@ $$ {#eq-rk-smith-g2}
 
 ## 白炉测试与弱白炉测试 {#sec-rk-white-furnace}
 
-- **白炉测试**：在单位均匀入射辐射环境中，检验 BRDF/BSDF 积分后的出射响应是否满足预期能量约束（数值积分参考 @ref(mathematics::sec-na-quadrature, text="数值积分") 与 @ref(mathematics::sec-prob-monte-carlo, text="蒙特卡洛方法")）。对理想无吸收、完整多次散射反射模型，预期可达到单位反射 [@heitz2014understanding]。
+- **白炉测试**：在单位均匀入射辐射环境中，检验 BRDF/BSDF 积分后的出射响应是否满足预期能量约束（数值积分参考 @ref(math-numerical-analysis::sec-na-quadrature, text="数值积分") 与 @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法")）。对理想无吸收、完整多次散射反射模型，预期可达到单位反射 [@heitz2014understanding]。
 - **弱白炉测试**：使用简化反射假设检查几何函数与分布的一致性，不能替代完整模型的能量检验。
 - 单次散射微平面 BRDF 即使实现正确，也可能因未模拟多次散射而在白炉下偏暗；不应简单认定为程序错误 [@pharr2023pbrt]。
 

@@ -12,7 +12,7 @@ description: "GAMES101 涉及到的数学基础"
 # 线性代数复习
 
 > [!NOTE]
-> 本文为 GAMES101 课程的线性代数基础复习笔记。课程全局脉络见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；更系统的线性代数与矩阵推导可参阅 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础") 与 @ref(mathematics::part-la, text="数学笔记：线性代数")；下一篇为 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换")。
+> 本文为 GAMES101 课程的线性代数基础复习笔记。课程全局脉络见 @ref(rendering-knowledge::ch-rk-games101, text="GAMES101 核心知识精要")；更系统的线性代数与矩阵推导可参阅 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础") 与 @ref(math-algebra::part-la, text="代数学：线性代数")；下一篇为 @ref(games101-transformation::sec-texel-post, text="GAMES101：变换")。
 
 ## 向量（Vectors）
 

@@ -29,6 +29,6 @@ chapters:
 
 - **Unreal Engine 与实时着色**：@ref(ch-notes-ue4-real-shading, text="Real Shading in Unreal Engine 4（中文翻译）")（配套精读见 @ref(rendering-knowledge::ch-rk-ue4-real-shading, text="论文精读")）、@ref(ch-notes-unreal-learning-path, text="UE 学习路径")、@ref(ch-notes-ue-knowledge-map, text="UE 知识点总结")、@ref(ch-notes-ue-resources, text="UE 资料汇总") 与 @ref(ch-notes-ue-add-controller, text="Add Controller 与 Spring Arm")；
 - **色彩与开发记录**：@ref(ch-notes-bcs, text="亮度、对比度和饱和度") 与 @ref(ch-notes-problems, text="待研究问题清单")；
-- **图形学数学速查**：@ref(ch-notes-la-matrix, text="线性代数与矩阵分析基础") 与 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")（系统理论与习题见 @ref(mathematics::part-la, text="数学笔记：线性代数") 与 @ref(mathematics::part-ma, text="数学笔记：矩阵分析")）。
+- **图形学数学速查**：@ref(ch-notes-la-matrix, text="线性代数与矩阵分析基础") 与 @ref(ch-notes-matrix-analysis, text="矩阵分析笔记")（系统理论与习题见 @ref(math-algebra::part-la, text="代数学：线性代数") 与 @ref(math-algebra::part-ma, text="代数学：矩阵分析")）。
 
 原始 PDF / DOCX / PureRef 文档保留在仓库 `docs/` 目录中。
