@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="370" viewBox="0 0 396 370" role="img" aria-labelledby="title desc">
+  <title id="title">最小二乘的正交投影</title>
+  <desc id="desc">观测点 (1,7) 到输出直线的垂足是 (3,6)，图中另取 (1,2) 作比较。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .left { text-anchor:start }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+  </defs>
+  <path class="line next" d="M28 326H374"/>
+  <path class="line next" d="M62 351V12"/>
+  <text x="365" y="351" class="math">b₁</text>
+  <text x="36" y="26" class="math">b₂</text>
+  <text x="34" y="348" class="math">O</text>
+  <path class="tint" d="M100 60L176 98L100 250Z"/>
+  <path class="focus" d="M52 346L215 20"/>
+  <path class="line dash" d="M100 60V250"/>
+  <path class="line" d="M100 60L176 98"/>
+  <path class="line" d="M165 92.5L159.5 103.5L170.5 109"/>
+  <circle cx="100" cy="60" r="5" class="ink"/>
+  <circle cx="176" cy="98" r="6" class="accent"/>
+  <circle cx="100" cy="250" r="5" class="accent"/>
+  <text x="80" y="44" class="num left">(1, 7)</text>
+  <text x="188" y="108" class="accent left">(3, 6)  垂足</text>
+  <text x="115" y="260" class="num left">(1, 2)</text>
+  <text x="229" y="45" class="math accent left">b₂ = 2b₁</text>
+</svg>

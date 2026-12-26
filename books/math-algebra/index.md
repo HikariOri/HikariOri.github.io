@@ -4,14 +4,14 @@ title: 代数学
 subtitle: Algebra
 author: Yao Jie
 date: 2026-12-23
-updated: 2026-12-25
+updated: 2026-12-26
 tags:
   - 数学
   - 代数学
   - 线性代数
   - 矩阵分析
   - 抽象代数
-summary: 系统涵盖线性代数（向量空间、线性映射、矩阵分解与张量代数）、矩阵分析（谱理论、Jordan 标准形、矩阵微积分与扰动理论）以及抽象代数（群、环、域与伽罗瓦基础）三大部分。
+summary: 从消元、向量空间和线性映射出发，研究正交投影、谱与矩阵分解，进而讨论矩阵分析以及群、环、域等代数结构。
 bibliography: references.bib
 parts:
   - 01-linear-algebra
@@ -21,4 +21,6 @@ parts:
 
 # 代数学
 
-本书为数学知识体系的「代数学」卷，由线性代数、矩阵分析与抽象代数三篇构成，从有限维向量空间与矩阵运算出发，深入谱分析、矩阵微积分以及群、环、域与椭圆曲线等现代代数结构。
+第一篇 [线性代数](parts/part-la.html) 从一组读数出发。先判断方程能否求解，再问测量不相容时怎样找到最近的输出。学过矩阵运算的读者可以直接从 [换基](chapters/ch-la-spaces.html#sec-la-change-basis) 或 [最小二乘](chapters/ch-la-projection.html#sec-la-least-squares) 读起。
+
+第二篇「矩阵分析」继续讨论矩阵范数、谱、矩阵微积分与扰动。第三篇「抽象代数」转向运算本身，依次研究群、环、域及其映射。

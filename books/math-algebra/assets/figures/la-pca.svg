@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254" viewBox="0 0 448 254" role="img" aria-labelledby="title desc">
+  <title id="title">矩形四顶点向第一主轴投影</title>
+  <desc id="desc">四点横坐标为正负二，纵坐标为正负一。到横轴的距离都为一。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <path class="line next" d="M224 225V20"/>
+  <path class="focus turn" d="M23 126H425"/>
+  <path class="line dash" d="M88 58V194 M360 58V194"/>
+  <text x="199" y="63" class="num">1</text>
+  <text x="196" y="201" class="num">−1</text>
+  <text x="203" y="148" class="num">0</text>
+  <text x="410" y="153" class="math accent">x</text>
+  <text x="246" y="30" class="math">y</text>
+  <g transform="translate(88 126)">
+    <circle cx="0" cy="68" r="5" class="ink"/>
+    <circle cx="0" cy="-68" r="5" class="ink"/>
+    <circle cx="0" cy="0" r="6" class="soft"/>
+    <circle cx="0" cy="0" r="6" class="focus"/>
+    <text x="-22" y="27" class="num">−2</text>
+  </g>
+  <g transform="translate(360 126)">
+    <circle cx="0" cy="68" r="5" class="ink"/>
+    <circle cx="0" cy="-68" r="5" class="ink"/>
+    <circle cx="0" cy="0" r="6" class="soft"/>
+    <circle cx="0" cy="0" r="6" class="focus"/>
+    <text x="22" y="27" class="num">2</text>
+  </g>
+</svg>

@@ -1,15 +1,15 @@
 ---
 id: ch-la-objects
-title: "基础数学对象与代数运算"
+title: 向量与矩阵运算
 ---
 
-# 基础数学对象与代数运算
+# 向量与矩阵运算
 
-线性代数（Linear Algebra）是研究向量、向量空间、线性映射、矩阵及其相关运算与代数结构的数学分支，也是计算机图形学、机器学习、深度学习、量子力学、数值计算、金融建模和现代优化理论的核心数学语言[@strang-la; @axler-ladw]。在 @ref(math-foundations::part-sets, text="《数学基础》集合论") 所建立的数系、关系与映射框架之上，本部分将系统阐述从基础线性对象到现代矩阵分析与张量代数的完整理论。除特别说明外，正文默认在实数域 $\RR$ 上展开讨论（基础数系约定参见@ref(math-foundations::tab-sets-number-sets)），涉及复数域 $\CC$ 或一般数域 $\FF$ 时将单独标明。
+在 @ref(eq-la-running-matrix) 中，每一列都记录了一个未知量对两条读数的影响。本章沿用列向量约定，先学会计算长度、方向与矩阵乘积，再讨论怎么把一个矩阵拆成几块来算。默认使用实数，复数情形会单独标明 [@strang-la; @axler-ladw]。
 
 ## 标量、向量、矩阵与张量 {#sec-la-objects}
 
-在进入抽象的向量空间公理之前，首先明确线性代数中最常打交道的四类基本对象：标量、向量、矩阵与张量。它们既可视为不同阶数的多维数值数组，又各自承载着特定的几何与多线性语义。
+读一个公式时，先检查每个对象有几个分量、每个指标能取哪些值。两个对象即使存着同一组数，行列顺序不同，也可能无法做同一种运算。
 
 ::: definition {#def-la-scalar-vector title="标量与向量"}
 标量（Scalar）是指取自给定数域（通常为 $\RR$ 或 $\CC$）的单个数值，例如质量、温度、长度或优化步长。向量空间中的元素称为向量（Vector）。在有限维实坐标空间 $\RR^n$ 中，向量默认表示为由 $n$ 个有序实数排成的列向量：
@@ -19,7 +19,7 @@ $$
 $$ {#eq-la-vector}
 :::
 
-虽然在几何直观中常把二维或三维向量想象成带箭头的有向线段，但在现代数学与科学计算中，向量可以表示特征样本、离散信号、多项式系数乃至连续函数。为行文简洁，正文中书写行内列向量时亦常用转置记号 $\mathbf{v} = \left(v_1, v_2, \dots, v_n\right)^{\mathsf{T}}$。常见向量记号与分类汇总于@ref(tab-la-vector-notations)。
+虽然在几何直观中常把二维或三维向量想象成带箭头的有向线段，但在现代数学与科学计算中，向量可以表示特征样本、离散信号、多项式系数乃至连续函数。为行文简洁，正文中书写行内列向量时亦常用转置记号 $\mathbf{v} = \left(v_1, v_2, \dots, v_n\right)^{\mathsf{T}}$。常见向量记号与分类汇总于 @ref(tab-la-vector-notations)。
 
 ::: table {#tab-la-vector-notations caption="常用向量类型与数学记号"}
 | **概念** | **英文名称** | **数学表示** |
@@ -47,16 +47,27 @@ $$
     \end{bmatrix} \in \RR^{m \times n},
 $$ {#eq-la-matrix}
 
-  其中 $a_{ij}$（亦记作 $A_{ij}$ 或 $\left(\mathbf{A}\right)_{ij}$）表示第 $i$ 行第 $j$ 列的元素。
+其中 $a_{ij}$（亦记作 $A_{ij}$ 或 $\left(\mathbf{A}\right)_{ij}$）表示第 $i$ 行第 $j$ 列的元素。
 :::
 
-矩阵之所以在几乎所有定量学科中占据中心地位，是因为它同时扮演着多重角色：在代数中表示线性映射与线性方程组，在统计学中存储样本数据与协方差结构，在几何与优化中刻画二次型、内积与度量。
+::: example {#ex-la-reading-shape title="一张表能接收几个输入？"}
+设两台仪器分别读出 $x+2y-z$ 和 $2x+4y$。第一行的三个系数决定第一条读数，第二行末尾的零表示 $z$ 不影响第二台仪器。
+
+$$
+\begin{bmatrix}1&2&-1\\2&4&0\end{bmatrix}
+\begin{bmatrix}1\\1\\2\end{bmatrix}
+=\begin{bmatrix}1+2-2\\2+4\end{bmatrix}
+=\begin{bmatrix}1\\6\end{bmatrix}.
+$$ {numbered=false}
+
+系数矩阵有三列，所以接收三个数。它有两行，所以输出两个数。
+:::
 
 ::: definition {#def-la-tensor-intro title="张量"}
-在数值计算与深度学习中，张量（Tensor）常被表示为带有若干轴的多维数组；在严格的多线性代数意义上，张量是定义在向量空间及其对偶空间上的多线性对象，其分量在基变换下遵循确定的协变与逆变规律（详述见@ref(sec-la-tensors)）。
+在数值计算与深度学习中，张量（Tensor）常被表示为带有若干轴的多维数组；在严格的多线性代数意义上，张量是定义在向量空间及其对偶空间上的多线性对象，其分量在基变换下遵循确定的协变与逆变规律（详述见 @ref(sec-la-tensors)）。
 :::
 
-从指标个数（即张量阶数）来看，标量、向量与矩阵均可视为低阶张量的特例，其阶数、数组形状与分量记号对照如@ref(tab-la-tensor-orders)所示。
+从指标个数（即张量阶数）来看，标量、向量与矩阵均可视为低阶张量的特例，其阶数、数组形状与分量记号对照如 @ref(tab-la-tensor-orders) 所示。
 
 ::: table {#tab-la-tensor-orders caption="标量、向量、矩阵与高阶张量的阶数与分量表示"}
 | **对象** | **阶数** | **形状示例** | **分量表示** |
@@ -97,14 +108,20 @@ $$
 \mathbf{a} \cdot \mathbf{b} = \mathbf{a}^{\mathsf{T}} \mathbf{b} = \sum_{i=1}^n a_i b_i.
 $$ {#eq-la-dot}
 
-  当 $\mathbf{a}, \mathbf{b}$ 均非零时，点积满足几何表示 $\mathbf{a} \cdot \mathbf{b} = \left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2 \cos\theta$，其中 $\theta \in \left[0, \pi\right]$ 为两向量的夹角。
+当 $\mathbf{a}, \mathbf{b}$ 均非零时，点积满足几何表示 $\mathbf{a} \cdot \mathbf{b} = \left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2 \cos\theta$，其中 $\theta \in \left[0, \pi\right]$ 为两向量的夹角。
 :::
 
-欧氏点积将两个向量映射为一个标量，满足交换律 $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$、分配律 $\mathbf{a} \cdot \left(\mathbf{b} + \mathbf{c}\right) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}$ 与数乘相容性 $\left(k\mathbf{a}\right) \cdot \mathbf{b} = \mathbf{a} \cdot \left(k\mathbf{b}\right) = k\left(\mathbf{a} \cdot \mathbf{b}\right)$。在几何建模、物理做功与计算机图形学中，点积的核心应用包括：
+欧氏点积将两个向量映射为一个标量，满足交换律 $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$、分配律 $\mathbf{a} \cdot \left(\mathbf{b} + \mathbf{c}\right) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}$ 与数乘相容性 $\left(k\mathbf{a}\right) \cdot \mathbf{b} = \mathbf{a} \cdot \left(k\mathbf{b}\right) = k\left(\mathbf{a} \cdot \mathbf{b}\right)$。
+
+::: example {#ex-la-dot-signal title="点积为零时哪条读数不变？"}
+取 $\mathbf u=\left(1,2\right)^{\mathsf T}$、$\mathbf v=\left(-2,1\right)^{\mathsf T}$。它们的点积为 $-2+2=0$。把输入沿 $\mathbf v$ 移动一步，第一条读数的改变量正好是这个点积。第二条的系数是第一条的两倍，因此也不变。
+:::
+
+点积常用来判断以下三件事。
 
 1. **夹角与方向相似度计算**：由 $\cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2} = \hat{\mathbf{a}} \cdot \hat{\mathbf{b}}$ 直接求得两非零向量的夹角；单位向量点积取值于 $\left[-1, 1\right]$，越接近 $1$ 方向越一致，越接近 $-1$ 方向越相反。
-2. **前后向与半空间判定**：以垂直于 $\mathbf{a}$ 的超平面为界，$\mathbf{a} \cdot \mathbf{b} > 0$ 表明夹角为锐角（两向量基本同向，位于前半空间），$\mathbf{a} \cdot \mathbf{b} = 0$ 表明二者正交，$\mathbf{a} \cdot \mathbf{b} < 0$ 表明夹角为钝角（两向量基本反向，位于后半空间），常用于着色光照项与可见性判定。
-3. **正交投影与分解**：直接给出某向量沿指定单位方向的带符号投影长度，详见下文的@ref(eq-la-vec-proj)。
+2. **半空间判定**。固定非零法向量 $\mathbf a$。点积为正或为负分别表示 $\mathbf b$ 位于过原点的分界超平面的两侧。点积为零时，$\mathbf b$ 落在这个超平面上。
+3. **投影长度**。与单位方向做点积得到带符号的投影长度，见 @ref(eq-la-vec-proj)。
 
 在三维欧氏空间 $\RR^3$ 中，还可以定义保持向量输出的叉积（Cross Product）：
 
@@ -112,7 +129,7 @@ $$
 \mathbf{a} \times \mathbf{b} = \begin{bmatrix} a_2 b_3 - a_3 b_2 \\ a_3 b_1 - a_1 b_3 \\ a_1 b_2 - a_2 b_1 \end{bmatrix}.
 $$ {#eq-la-cross}
 
-直接计算可知 $\mathbf{a}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = \mathbf{b}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = 0$，即叉积同时垂直于两个输入向量；其欧氏模长为 $\left\lVert \mathbf{a} \times \mathbf{b} \right\rVert_2 = \left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2 \sin\theta$，恰等于两向量所张平行四边形的面积。方向在右手坐标系中遵循右手定则（在左手坐标系中遵循左手定则，但坐标分量展开式@ref(eq-la-cross) 在两种坐标系下完全相同）。代数上，叉积不满足交换律，而满足反交换律 $\mathbf{a} \times \mathbf{b} = -\mathbf{b} \times \mathbf{a}$、自乘为零 $\mathbf{a} \times \mathbf{a} = \mathbf{0}$、分配律 $\mathbf{a} \times \left(\mathbf{b} + \mathbf{c}\right) = \mathbf{a} \times \mathbf{b} + \mathbf{a} \times \mathbf{c}$ 及数乘相容性 $\mathbf{a} \times \left(k\mathbf{b}\right) = k\left(\mathbf{a} \times \mathbf{b}\right)$。
+直接计算可知 $\mathbf{a}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = \mathbf{b}^{\mathsf{T}} \left(\mathbf{a} \times \mathbf{b}\right) = 0$，即叉积同时垂直于两个输入向量；其欧氏模长为 $\left\lVert \mathbf{a} \times \mathbf{b} \right\rVert_2 = \left\lVert \mathbf{a} \right\rVert_2 \left\lVert \mathbf{b} \right\rVert_2 \sin\theta$，恰等于两向量所张平行四边形的面积。方向在右手坐标系中遵循右手定则（在左手坐标系中遵循左手定则，但坐标分量展开式 @ref(eq-la-cross) 在两种坐标系下完全相同）。代数上，叉积不满足交换律，而满足反交换律 $\mathbf{a} \times \mathbf{b} = -\mathbf{b} \times \mathbf{a}$、自乘为零 $\mathbf{a} \times \mathbf{a} = \mathbf{0}$、分配律 $\mathbf{a} \times \left(\mathbf{b} + \mathbf{c}\right) = \mathbf{a} \times \mathbf{b} + \mathbf{a} \times \mathbf{c}$ 及数乘相容性 $\mathbf{a} \times \left(k\mathbf{b}\right) = k\left(\mathbf{a} \times \mathbf{b}\right)$。
 
 将左因子 $\mathbf{a} = \left(a_1, a_2, a_3\right)^{\mathsf{T}}$ 写作反对称矩阵（亦称对偶矩阵或帽矩阵）$\left[\mathbf{a}\right]_{\times}$，三维叉积即可等价表示为矩阵–向量乘法：
 
@@ -156,14 +173,14 @@ $$ {#eq-la-outer}
 2. 绝对齐次性：$\left\lVert \alpha \mathbf{x} \right\rVert = \left\lvert \alpha \right\rvert\left\lVert \mathbf{x} \right\rVert$；
 3. 三角不等式：$\left\lVert \mathbf{x} + \mathbf{y} \right\rVert \leq \left\lVert \mathbf{x} \right\rVert + \left\lVert \mathbf{y} \right\rVert$，
 
-  则称 $\left\lVert \cdot \right\rVert$ 为 $V$ 上的向量范数（Vector Norm）。在 $\RR^n$ 上，对任意实数 $p \geq 1$，定义 $L_p$ 范数为
+则称 $\left\lVert \cdot \right\rVert$ 为 $V$ 上的向量范数（Vector Norm）。在 $\RR^n$ 上，对任意实数 $p \geq 1$，定义 $L_p$ 范数为
 
 $$
 \left\lVert \mathbf{x} \right\rVert_p = \left(\sum_{i=1}^n \left\lvert x_i \right\rvert^p\right)^{1/p}.
 $$ {#eq-la-lp-norm}
 :::
 
-常用的向量范数及其几何特征汇总于@ref(tab-la-vector-norms)。当 $p$ 从 $1$ 连续增大至 $+\infty$ 时，二维平面中单位球 $\left\{\mathbf{x} \in \RR^2 \mid \left\lVert \mathbf{x} \right\rVert_p \leq 1\right\}$ 的几何轮廓从顶点落在坐标轴上的菱形平滑过渡为标准欧氏圆，最终趋近于正方形（见@ref(fig-la-lp-balls)）。正是 $L_1$ 单位球在坐标轴上的尖角几何，使得 $L_1$ 正则化（如 Lasso 回归）倾向于产生稀疏解。
+常用的向量范数及其几何特征汇总于 @ref(tab-la-vector-norms)。当 $p$ 从 $1$ 连续增大至 $+\infty$ 时，二维平面中单位球 $\left\{\mathbf{x} \in \RR^2 \mid \left\lVert \mathbf{x} \right\rVert_p \leq 1\right\}$ 的几何轮廓从顶点落在坐标轴上的菱形平滑过渡为标准欧氏圆，最终趋近于正方形（见 @ref(fig-la-lp-balls)）。正是 $L_1$ 单位球在坐标轴上的尖角几何，使得 $L_1$ 正则化（如 Lasso 回归）倾向于产生稀疏解。
 
 ::: table {#tab-la-vector-norms caption="常用向量范数及其定义与几何含义"}
 | **范数名称** | **数学公式** | **几何与统计含义** |
@@ -175,7 +192,11 @@ $$ {#eq-la-lp-norm}
 | $L_0$“范数” | $\left\lVert \mathbf{x} \right\rVert_0 = \left\lvert \left\{i \mid x_i \neq 0\right\} \right\rvert$ | 非零分量个数（违背齐次性，非真范数） |
 :::
 
-![二维空间中 L_1, L_2, L_4, L_∞ 范数的单位球轮廓](../assets/figures/la_lp_balls.png) {#fig-la-lp-balls caption="二维空间中 L_1, L_2, L_4, L_∞ 范数的单位球轮廓"}
+![在同一尺度下比较四种范数的单位球，依次为菱形、圆、圆角方形和正方形](../assets/figures/la-balls.svg) {#fig-la-lp-balls caption="四幅图使用相同刻度。观察边界与坐标轴、对角线的交点，沿坐标轴的半径始终为 1，沿对角线的半径逐渐增大。"}
+
+::: example {#ex-la-three-distances title="同一段位移的三种长度"}
+从原点走到 $\left(3,4\right)$。若只能沿坐标轴走，最短路程为 $3+4=7$。若可以沿直线走，距离为 $\sqrt{3^2+4^2}=5$。若两个方向可同时以单位速度独立移动，最短用时为 $\max\left(3,4\right)=4$。这三个数分别对应 $1$、$2$ 和 $\infty$ 范数。
+:::
 
 对任意非零向量 $\mathbf{v} \in \RR^n$，将其除以自身欧氏长度得到归一化（单位化）向量 $\hat{\mathbf{v}} = \mathbf{v} / \left\lVert \mathbf{v} \right\rVert_2$，它保留了 $\mathbf{v}$ 的方向而将长度规范为 $1$，常用于纯粹表征方向（零向量方向任意，不存在对应的单位向量）。在几何分解中，向量 $\mathbf{a}$ 沿非零向量 $\mathbf{b}$（其单位向量记为 $\hat{\mathbf{b}} = \mathbf{b} / \left\lVert \mathbf{b} \right\rVert_2$）的带符号标量投影长度为 $k = \left\lVert \mathbf{a} \right\rVert_2 \cos\theta = \mathbf{a} \cdot \hat{\mathbf{b}}$，对应的正交投影向量为
 
@@ -185,7 +206,7 @@ $$ {#eq-la-vec-proj}
 
 容易验证残差向量 $\mathbf{a} - \proj_{\mathbf{b}}\mathbf{a}$ 与 $\mathbf{b}$ 正交：$\mathbf{b}^{\mathsf{T}} \left(\mathbf{a} - \proj_{\mathbf{b}}\mathbf{a}\right) = 0$。
 
-向量范数自然诱导空间上的距离 $d\left(\mathbf{a}, \mathbf{b}\right) = \left\lVert \mathbf{a} - \mathbf{b} \right\rVert$。在数据分析与统计建模中，除各 $L_p$ 距离外，还常使用衡量方向一致性的余弦相似度以及计入变量相关性与尺度差异的马氏距离（要求协方差矩阵 $\boldsymbol{\Sigma}$ 对称正定），各项公式归纳于@ref(tab-la-distances)。
+向量范数自然诱导空间上的距离 $d\left(\mathbf{a}, \mathbf{b}\right) = \left\lVert \mathbf{a} - \mathbf{b} \right\rVert$。在数据分析与统计建模中，除各 $L_p$ 距离外，还常使用衡量方向一致性的余弦相似度以及计入变量相关性与尺度差异的马氏距离（要求协方差矩阵 $\boldsymbol{\Sigma}$ 对称正定），各项公式归纳于 @ref(tab-la-distances)。
 
 ::: table {#tab-la-distances caption="常见距离度量与相似度公式"}
 | **概念** | **公式** |
@@ -210,6 +231,18 @@ $$ {#eq-la-matmul}
 
 在列向量约定下，$\mathbf{A}\mathbf{B}\mathbf{x} = \mathbf{A}\left(\mathbf{B}\mathbf{x}\right)$ 对应先施加线性变换 $\mathbf{B}$、再施加线性变换 $\mathbf{A}$。除了逐元素点积视角外，矩阵乘法还有另外三种富有洞察力的等价视角[@strang-la]：按列视角中 $\mathbf{A}\mathbf{B}$ 的第 $j$ 列是 $\mathbf{A}$ 各列的线性组合（系数为 $\mathbf{B}$ 的第 $j$ 列）；按行视角中 $\mathbf{A}\mathbf{B}$ 的第 $i$ 行是 $\mathbf{B}$ 各行的线性组合；按外积展开视角中 $\displaystyle \mathbf{A}\mathbf{B} = \sum_{k=1}^n \mathbf{a}_k \mathbf{b}_k^{\mathsf{T}}$（$\mathbf{a}_k$ 为 $\mathbf{A}$ 的第 $k$ 列，$\mathbf{b}_k^{\mathsf{T}}$ 为 $\mathbf{B}$ 的第 $k$ 行），它直接将乘积拆解为 $n$ 个秩一矩阵（$\mathbf{u}\mathbf{v}^{\mathsf{T}}$）之和——正如任何秩为 $r$ 的矩阵皆可视作 $r$ 个秩一「积木」的线性叠加。
 
+::: example {#ex-la-order-matmul title="先拉伸还是先旋转？"}
+令 $\mathbf D$ 沿横轴放大两倍，$\mathbf R$ 将平面逆时针旋转直角。
+
+$$
+\mathbf D=\begin{bmatrix}2&0\\0&1\end{bmatrix},
+\qquad
+\mathbf R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}.
+$$ {numbered=false}
+
+对 $\mathbf e_1$，先拉伸再旋转得到 $\left(0,2\right)^{\mathsf T}$。交换顺序，旋转后已经落在纵轴，横向拉伸不再改变它，结果是 $\left(0,1\right)^{\mathsf T}$。仅这一个输入就说明 $\mathbf R\mathbf D\ne\mathbf D\mathbf R$。
+:::
+
 将上述行视角与列视角具体用于线性方程组 $\mathbf{A}\mathbf{x} = \mathbf{b}$，便得到 Strang 强调的两幅互补几何图像：
 
 - **行图像（Row Picture）**：矩阵的每一行定义一个超平面（二维为直线、三维为平面），方程组的解是所有超平面的公共交点；
@@ -225,7 +258,7 @@ $$ {#eq-la-elim-matrix}
 
 - **置换矩阵（Permutation Matrix）**：由单位矩阵重排行（或列）得到，每行每列恰含一个 $1$、其余为 $0$。$n$ 阶置换矩阵共有 $n!$ 个，构成乘法群（对称群 $S_n$ 的矩阵表示），且任一置换矩阵皆为正交矩阵，满足 $\mathbf{P}^{-1} = \mathbf{P}^{\mathsf{T}}$。
 
-进一步从结构化视角审视矩阵，任意 $m \times n$ 矩阵都可同时被看作 $1$ 个整体算子、$mn$ 个标量、$n$ 个列向量或 $m$ 个行向量；而在矩阵分解与动力系统推导中，真正反复出现的矩阵乘法组合可提炼为四类「实用乘法模式」（Practical Patterns）[@hiranabe-art-la]，汇总于@ref(tab-la-mul-patterns)。
+进一步从结构化视角审视矩阵，任意 $m \times n$ 矩阵都可同时被看作 $1$ 个整体算子、$mn$ 个标量、$n$ 个列向量或 $m$ 个行向量；而在矩阵分解与动力系统推导中，真正反复出现的矩阵乘法组合可提炼为四类「实用乘法模式」（Practical Patterns）[@hiranabe-art-la]，汇总于 @ref(tab-la-mul-patterns)。
 
 ::: table {#tab-la-mul-patterns caption="矩阵乘法的四类实用结构模式（依据《The Art of Linear Algebra》整理）"}
 | **模式** | **矩阵形式** | **代数展开与几何动作** | **典型出现场景** |
@@ -265,11 +298,11 @@ $$
 \tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right).
 $$ {#eq-la-trace-cyclic}
 
-  推广至多个兼容矩阵，迹在循环置换下保持不变：$\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right) = \tr\left(\mathbf{B}\mathbf{C}\mathbf{A}\right) = \tr\left(\mathbf{C}\mathbf{A}\mathbf{B}\right)$。
+推广至多个兼容矩阵，迹在循环置换下保持不变：$\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right) = \tr\left(\mathbf{B}\mathbf{C}\mathbf{A}\right) = \tr\left(\mathbf{C}\mathbf{A}\mathbf{B}\right)$。
 :::
 
 ::: proof
-直接按矩阵乘法 @ref(eq-la-matmul)与迹的定义展开，交换有限双重求和次序即得：
+直接按矩阵乘法 @ref(eq-la-matmul) 与迹的定义展开，交换有限双重求和次序即得：
 
 $$
 \begin{aligned}
@@ -281,10 +314,14 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-  三矩阵情形将 $\mathbf{A}\mathbf{B}$ 视作整体并重复应用@ref(eq-la-trace-cyclic)即证。
+三矩阵情形将 $\mathbf{A}\mathbf{B}$ 视作整体并重复应用 @ref(eq-la-trace-cyclic) 即证。
 :::
 
 需要警惕的是，循环不变性并不允许任意交换乘积中矩阵的相对次序；对于三个以上矩阵，一般 $\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right) \neq \tr\left(\mathbf{A}\mathbf{C}\mathbf{B}\right)$。
+
+::: example {#ex-la-rect-trace title="两个不同大小的方阵可以有相同的迹"}
+取 $\mathbf u=\left(1,2\right)^{\mathsf T}$、$\mathbf v=\left(3,4\right)^{\mathsf T}$。乘积 $\mathbf u\mathbf v^{\mathsf T}$ 的对角元为 $3,8$，迹为 $11$。反过来 $\mathbf v^{\mathsf T}\mathbf u$ 是只有一个元素 $11$ 的方阵。两边的迹相等，矩阵的尺寸却不同。
+:::
 
 ### 克罗内克积、向量化与分块矩阵
 
@@ -301,7 +338,7 @@ $$
     \end{bmatrix}.
 $$ {#eq-la-kron}
 
-  将矩阵 $\mathbf{X} = \left[\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\right] \in \FF^{m \times n}$ 按列依次首尾拼接为单个长列向量，称为列优先向量化（Vectorization）：
+将矩阵 $\mathbf{X} = \left[\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\right] \in \FF^{m \times n}$ 按列依次首尾拼接为单个长列向量，称为列优先向量化（Vectorization）：
 
 $$
 \vecop\left(\mathbf{X}\right) = \begin{bmatrix} \mathbf{x}_1 \\ \mathbf{x}_2 \\ \vdots \\ \mathbf{x}_n \end{bmatrix} \in \FF^{mn}.
@@ -331,7 +368,7 @@ $$
 \left(\mathbf{A}\mathbf{X}\mathbf{B}\right)_{:, j} = \mathbf{A}\left(\mathbf{X} \mathbf{b}_j\right) = \mathbf{A} \sum_{k=1}^q b_{kj} \mathbf{x}_k = \sum_{k=1}^q \left(b_{kj} \mathbf{A}\right) \mathbf{x}_k.
 $$ {numbered=false}
 
-  另一方面，$\left(\mathbf{B}^{\mathsf{T}}\right)_{jk} = b_{kj}$，故按克罗内克积的定义 @ref(eq-la-kron)，$\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$ 的第 $j$ 个块行恰好为 $\left[b_{1j} \mathbf{A}, \, b_{2j} \mathbf{A}, \, \dots, \, b_{qj} \mathbf{A}\right]$。将该块行右乘长列向量 $\vecop\left(\mathbf{X}\right) = \left(\mathbf{x}_1^{\mathsf{T}}, \dots, \mathbf{x}_q^{\mathsf{T}}\right)^{\mathsf{T}}$，所得第 $j$ 个长度为 $m$ 的子向量恰为 $\displaystyle \sum_{k=1}^q \left(b_{kj} \mathbf{A}\right)\mathbf{x}_k$。由于所有 $j = 1, \dots, n$ 均逐块一致，@ref(eq-la-vec-kron)得证。
+另一方面，$\left(\mathbf{B}^{\mathsf{T}}\right)_{jk} = b_{kj}$，故按克罗内克积的定义 @ref(eq-la-kron)，$\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$ 的第 $j$ 个块行恰好为 $\left[b_{1j} \mathbf{A}, \, b_{2j} \mathbf{A}, \, \dots, \, b_{qj} \mathbf{A}\right]$。将该块行右乘长列向量 $\vecop\left(\mathbf{X}\right) = \left(\mathbf{x}_1^{\mathsf{T}}, \dots, \mathbf{x}_q^{\mathsf{T}}\right)^{\mathsf{T}}$，所得第 $j$ 个长度为 $m$ 的子向量恰为 $\displaystyle \sum_{k=1}^q \left(b_{kj} \mathbf{A}\right)\mathbf{x}_k$。由于所有 $j = 1, \dots, n$ 均逐块一致， @ref(eq-la-vec-kron) 得证。
 :::
 
 类似地，将大型矩阵划分为若干尺寸兼容的子矩阵即得到分块矩阵（Block Matrix），例如
@@ -344,7 +381,7 @@ $$ {numbered=false}
 
 ## 常见特殊矩阵 {#sec-la-special-matrices}
 
-具有特定对称性、正交性、稀疏性或代数约束的矩阵在理论推导与工程计算中反复出现[@horn-johnson-matrix]。为便于检索与对比，我们将常见特殊矩阵按“结构与对称类”及“代数性质与统计结构类”分别归纳于@ref(tab-la-special-matrices-1)与@ref(tab-la-special-matrices-2)。
+具有特定对称性、正交性、稀疏性或代数约束的矩阵在理论推导与工程计算中反复出现[@horn-johnson-matrix]。为便于检索与对比，我们将常见特殊矩阵按“结构与对称类”及“代数性质与统计结构类”分别归纳于 @ref(tab-la-special-matrices-1) 与 @ref(tab-la-special-matrices-2)。
 
 ::: table {#tab-la-special-matrices-1 caption="常见特殊矩阵分类（一）：基本形状、对称性与正交结构"}
 | **中文名称** | **英文名称** | **定义或核心性质** |
@@ -362,7 +399,7 @@ $$ {numbered=false}
 | 酉矩阵 | Unitary Matrix | 复方阵满足 $\mathbf{U}^{\mathrm{H}} \mathbf{U} = \mathbf{U} \mathbf{U}^{\mathrm{H}} = \mathbf{I}$ |
 | 正规矩阵 | Normal Matrix | 满足 $\mathbf{A} \mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}} \mathbf{A}$（包含实对称、正交与埃尔米特阵） |
 | 旋转矩阵 | Rotation Matrix | 满足 $\mathbf{R}^{\mathsf{T}} \mathbf{R} = \mathbf{I}$ 且 $\det\left(\mathbf{R}\right) = 1$ |
-| 反射矩阵 | Reflection Matrix | 正交且行列式为 $-1$，表示几何镜像反射 |
+| 超平面反射矩阵 | Householder Reflection | $\mathbf H=\mathbf I-2\mathbf u\mathbf u^{\mathsf T}$，其中 $\mathbf u$ 为实单位法向量。法向分量反向，超平面内的向量不变 |
 | 置换矩阵 | Permutation Matrix | 每行每列恰含一个 $1$、其余为 $0$，用于交换行或列 |
 :::
 
@@ -382,4 +419,12 @@ $$ {numbered=false}
 | 随机矩阵 | Stochastic Matrix | 元素非负，且每行（或每列）元素之和为 $1$ |
 | 协方差矩阵 | Covariance Matrix | 描述随机向量各分量间协方差的对称半正定矩阵 |
 | 正定矩阵 | Positive Definite Matrix | 对称且对任意非零 $\mathbf{x}$ 恒有 $\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} > 0$ |
+:::
+
+::: exercise {#ex-la-matmul-check title="可否消去矩阵因子？"}
+沿用 @ref(eq-la-running-matrix) 的 $\mathbf A$。若 $\mathbf A\mathbf x=\mathbf A\mathbf y$，能否推出 $\mathbf x=\mathbf y$？请给出计算依据。
+:::
+
+::: solution {fold="closed"}
+取 $\mathbf x=\left(3,0\right)^{\mathsf T}$、$\mathbf y=\left(1,1\right)^{\mathsf T}$。两个输入不同，但输出都是 $\left(3,6\right)^{\mathsf T}$。它们的差被 $\mathbf A$ 送到了零。
 :::

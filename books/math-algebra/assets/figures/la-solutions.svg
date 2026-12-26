@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="514" height="216" viewBox="0 0 514 216" role="img" aria-labelledby="title desc">
+  <title id="title">两条方程对应的三种位置关系</title>
+  <desc id="desc">两条直线的公共点分别为一个、无穷多个或没有。图中只比较相对位置。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .small { font-size:16px }
+    .head { font-weight:600 }
+    .ink { fill:var(--ink) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:9 6 }
+    .dash.focus { stroke-width:4.5 }
+  </style>
+  <g transform="translate(84 106)">
+    <text x="0" y="-78" class="head">唯一解</text>
+    <path class="grid" d="M-69 28H69 M-28 -67V68"/>
+    <path class="line" d="M-63 -31.5L63 31.5"/>
+    <path class="focus dash" stroke-linecap="butt" d="M-63 -42L63 42"/>
+    <circle cx="0" cy="0" r="4.5" class="ink"/>
+    <text x="0" y="92" class="small">相交</text>
+  </g>
+  <g transform="translate(257 106)">
+    <text x="0" y="-78" class="head">无穷多解</text>
+    <path class="grid" d="M-69 28H69 M-28 -67V68"/>
+    <path d="M-63 -31.5L63 31.5" stroke="var(--line)" stroke-width="4"/>
+    <path class="focus dash" stroke-linecap="butt" d="M-63 -31.5L63 31.5"/>
+    <text x="0" y="92" class="small">重合</text>
+  </g>
+  <g transform="translate(430 106)">
+    <text x="0" y="-78" class="head">无解</text>
+    <path class="grid" d="M-69 28H69 M-28 -67V68"/>
+    <path class="line" d="M-63 -3.5L63 59.5"/>
+    <path class="focus dash" stroke-linecap="butt" d="M-63 -38.5L63 24.5"/>
+    <text x="0" y="92" class="small">平行</text>
+  </g>
+</svg>

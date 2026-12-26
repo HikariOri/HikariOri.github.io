@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="538" height="228" viewBox="0 0 538 228" role="img" aria-labelledby="title desc">
+  <title id="title">二次型等值线</title>
+  <desc id="desc">依次展示正定、非负但非正定、不定的三个二次型。右图两条对角线给出零等值线。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .head { font-weight:600 }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+  </style>
+  <g transform="translate(91 119)">
+    <text x="0" y="-91" class="num">x² + 2y²</text>
+    <path class="grid" d="M-72 0H72 M0 -70V70"/>
+    <ellipse class="focus" rx="20" ry="14.14"/>
+    <ellipse class="focus" rx="40" ry="28.28"/>
+    <ellipse class="focus" rx="60" ry="42.43"/>
+    <text x="0" y="98" class="head">正定</text>
+  </g>
+  <g transform="translate(269 119)">
+    <text x="0" y="-91" class="num">x²</text>
+    <path class="grid" d="M-72 0H72 M0 -70V70"/>
+    <path class="focus" d="M-52 -62V62"/>
+    <path class="focus" d="M-26 -62V62"/>
+    <path class="focus" d="M26 -62V62"/>
+    <path class="focus" d="M52 -62V62"/>
+    <text x="0" y="98" class="head">半正定</text>
+  </g>
+  <g transform="translate(447 119)">
+    <text x="0" y="-91" class="num">x² − y²</text>
+    <path class="grid" d="M-72 0H72 M0 -70V70"/>
+    <path class="grid dash" d="M-60 -60L60 60 M-60 60L60 -60"/>
+    <path class="focus" d="M55.9 -49.0L52.9 -45.5L49.9 -42.0L47.0 -38.5L44.2 -35.0L41.5 -31.5L38.9 -28.0L36.5 -24.5L34.2 -21.0L32.2 -17.5L30.4 -14.0L29.0 -10.5L27.9 -7.0L27.2 -3.5L27.0 0.0L27.2 3.5L27.9 7.0L29.0 10.5L30.4 14.0L32.2 17.5L34.2 21.0L36.5 24.5L38.9 28.0L41.5 31.5L44.2 35.0L47.0 38.5L49.9 42.0L52.9 45.5L55.9 49.0"/>
+    <path class="line" d="M-49.0 55.9L-45.5 52.9L-42.0 49.9L-38.5 47.0L-35.0 44.2L-31.5 41.5L-28.0 38.9L-24.5 36.5L-21.0 34.2L-17.5 32.2L-14.0 30.4L-10.5 29.0L-7.0 27.9L-3.5 27.2L0.0 27.0L3.5 27.2L7.0 27.9L10.5 29.0L14.0 30.4L17.5 32.2L21.0 34.2L24.5 36.5L28.0 38.9L31.5 41.5L35.0 44.2L38.5 47.0L42.0 49.9L45.5 52.9L49.0 55.9"/>
+    <path class="focus" d="M-55.9 -49.0L-52.9 -45.5L-49.9 -42.0L-47.0 -38.5L-44.2 -35.0L-41.5 -31.5L-38.9 -28.0L-36.5 -24.5L-34.2 -21.0L-32.2 -17.5L-30.4 -14.0L-29.0 -10.5L-27.9 -7.0L-27.2 -3.5L-27.0 0.0L-27.2 3.5L-27.9 7.0L-29.0 10.5L-30.4 14.0L-32.2 17.5L-34.2 21.0L-36.5 24.5L-38.9 28.0L-41.5 31.5L-44.2 35.0L-47.0 38.5L-49.9 42.0L-52.9 45.5L-55.9 49.0"/>
+    <path class="line" d="M-49.0 -55.9L-45.5 -52.9L-42.0 -49.9L-38.5 -47.0L-35.0 -44.2L-31.5 -41.5L-28.0 -38.9L-24.5 -36.5L-21.0 -34.2L-17.5 -32.2L-14.0 -30.4L-10.5 -29.0L-7.0 -27.9L-3.5 -27.2L0.0 -27.0L3.5 -27.2L7.0 -27.9L10.5 -29.0L14.0 -30.4L17.5 -32.2L21.0 -34.2L24.5 -36.5L28.0 -38.9L31.5 -41.5L35.0 -44.2L38.5 -47.0L42.0 -49.9L45.5 -52.9L49.0 -55.9"/>
+    <text x="0" y="98" class="head">不定</text>
+  </g>
+</svg>

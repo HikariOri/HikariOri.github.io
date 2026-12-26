@@ -5,7 +5,67 @@ title: "高级线性代数专题与跨学科应用"
 
 # 高级线性代数专题与跨学科应用
 
-作为线性代数部分的收官之章，本章首先简要勾勒线性代数向更高深现代数学分支延伸的六条脉络——外代数、双线性型、广义特征值、矩阵李群、四元数与无限维泛函分析；继而以可逆矩阵定理与核心定理总览纵贯全篇知识体系；最后通过计算机图形学、深度学习、物理学与量化金融中的代表性模型，展现线性结构在跨学科问题中的统一威力。
+先用开篇的两组测量检验可逆矩阵定理。再按需要选读外代数、李群和无限维空间。最后用图形学中的法向量说明，变换点和变换垂直方向为什么需要两种矩阵。
+
+## 线性代数核心定理体系与可逆矩阵定理 {#sec-la-core-theorems}
+
+::: theorem {#thm-la-invertible-equiv title="可逆矩阵等价定理（Invertible Matrix Theorem）"}
+对任意实方阵 $\mathbf{A} \in \RR^{n \times n}$，以下八条命题两两等价：
+
+$$
+\begin{aligned}
+\mathbf A\text{ 可逆}
+&\iff \det\left(\mathbf A\right)\ne0\\
+&\iff \rank\left(\mathbf A\right)=n\\
+&\iff \ker\left(\mathbf A\right)=\left\{\mathbf0\right\}\\
+&\iff \operatorname{Col}\left(\mathbf A\right)=\RR^n\\
+&\iff 0\notin\sigma\left(\mathbf A\right)\\
+&\iff \sigma_{\min}\left(\mathbf A\right)>0\\
+&\iff \mathbf A^{\mathsf T}\mathbf A\succ\mathbf0.
+\end{aligned}
+$$ {#eq-la-invertible-equiv}
+:::
+
+::: proof
+消元时每列都有主元，等价于方阵满秩、核为零、每个右端都有唯一解。此时化简到单位阵的初等行变换给出逆。由行列式在三类行变换下的性质，方阵满秩也等价于行列式非零。
+
+核中有非零向量恰好意味着 $0$ 为特征值。由奇异值分解，核为零等价于最小奇异值为正。最后，$\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=\left\|\mathbf A\mathbf x\right\|_2^2$，它对所有非零向量都为正恰好要求核为零。
+:::
+
+::: example {#ex-la-check-invertibility title="同一处改动怎样影响八种判断？"}
+把 @ref(ex-la-first-elimination) 中系数矩阵右下角的 $3$ 改成 $4$。第二个主元从 $-1$ 变成 $0$，行列式也从 $-1$ 变成 $0$。新矩阵把 $\left(-2,1\right)^{\mathsf T}$ 送到零，故零是特征值，最小奇异值也为零。要判定不可逆，找到这个非零输入就已经足够。
+:::
+
+@ref(tab-la-core-theorems) 按问题列出前面用过的判断方法。
+
+::: table {#tab-la-core-theorems caption="线性代数核心定理体系总览"}
+| **定理名称** | **核心数学内容** |
+| --- | --- |
+| 基扩张定理 | 任意线性无关向量组皆可扩充为向量空间的一组基 |
+| 施泰尼茨交换引理 | 线性无关向量个数不超过张成集大小，奠定维数唯一性 |
+| 秩–零度定理（@ref(thm-la-rank-nullity-map)） | $\dim\left(\im T\right) + \dim\left(\ker T\right) = \dim\left(V\right)$ |
+| 线性代数基本定理（@ref(thm-la-four-subspaces)） | 四大基本子空间的维数与正交直和关系 |
+| 可逆矩阵定理（@ref(thm-la-invertible-equiv)） | 方阵可逆的代数、几何与谱等价判据链 |
+| 柯西–施瓦茨不等式（@ref(thm-la-cauchy-schwarz)） | $\left\lvert \left\langle \mathbf{u}, \mathbf{v} \right\rangle \right\rvert \leq \left\lVert \mathbf{u} \right\rVert\left\lVert \mathbf{v} \right\rVert$ |
+| 正交投影定理（@ref(thm-la-projection)） | 正交投影给出有限维子空间中距离最近且唯一的逼近点 |
+| Gram–Schmidt 定理（@ref(thm-la-gram-schmidt)） | 由任意线性无关向量组递推构造标准正交基 |
+| 谱定理（@ref(thm-la-spectral)） | 实对称矩阵可正交对角化；复正规矩阵可酉对角化 |
+| 凯莱–哈密顿定理（@ref(thm-la-cayley-hamilton)） | 任意方阵满足自身特征多项式 $p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{0}$ |
+| 西尔维斯特判据（@ref(thm-la-sylvester)） | 实对称矩阵正定当且仅当全部顺序主子式严格大于零 |
+| 西尔维斯特惯性定律 | 实对称矩阵合同变换保持正、负、零惯性指数不变 |
+| 奇异值分解定理（@ref(thm-la-svd)） | 任意实矩阵均存在 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ |
+| Eckart–Young–Mirsky 定理（@ref(thm-la-eckart-young)） | 截断 SVD 在谱范数与 Frobenius 范数下均为最优低秩近似 |
+| 库朗–菲舍尔极小极大定理（@ref(thm-la-courant-fischer)） | 用子空间上的瑞利商极值刻画实对称矩阵各阶特征值 |
+| 舒尔三角化定理（@ref(thm-la-schur)） | 任意复方阵均酉相似于上三角矩阵 |
+| 盖尔圆定理（Gershgorin） | 方阵的全部复特征值落于以对角元为心、非对角行和为半径的圆盘之并内 |
+| 佩龙–弗罗贝尼乌斯定理（Perron–Frobenius） | 不可约非负矩阵存在正的主导实特征值及正特征向量 |
+:::
+
+若从集合包含关系俯瞰整个矩阵家族及其对应的分解工具，Kenji Hiranabe 绘制的「矩阵世界」全景图（@ref(fig-la-matrix-world)）清晰地呈现了从一般矩形矩阵（$\mathbf{A} = \mathbf{C}\mathbf{R}$ 与 SVD $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$）逐层收窄至方阵（$\mathbf{A} = \mathbf{L}\mathbf{U}$ 与 $\mathbf{A} = \mathbf{Q}\mathbf{R}$）、可对角化矩阵（$\mathbf{A} = \mathbf{X}\boldsymbol{\Lambda}\mathbf{X}^{-1}$；不可对角化则归于若尔当标准形）、正规矩阵（$\mathbf{A}^{\mathsf{T}}\mathbf{A} = \mathbf{A}\mathbf{A}^{\mathsf{T}}$）、对称/正交/半正定/正定/投影/置换与对角矩阵的层级谱系[@hiranabe-art-la]。阅读该图时须附注一处复数域细节：图中正规矩阵（如实旋转矩阵与反对称矩阵）一般须在**复数域上借助酉矩阵对角化**（$\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$），而实正交对角化 $\mathbf{S} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$ 恰刻画实对称矩阵。
+
+![线性代数中的矩阵世界全景图：各类矩阵家族的包含层级与对应分解（引自 Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu，CC BY-NC 4.0）](../assets/figures/la_matrix_world.png) {#fig-la-matrix-world caption="线性代数中的矩阵世界全景图：各类矩阵家族的包含层级与对应分解（图源：Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu）"}
+
+对于希望进一步深造的读者，入门直觉与几何图像首推 Strang 的《Introduction to Linear Algebra》[@strang-la] 以及 Kenji Hiranabe 配图整理的《The Art of Linear Algebra》[@hiranabe-art-la]；抽象算子与无行列式谱理论推崇 Axler 的《Linear Algebra Done Right》[@axler-ladw]；高阶矩阵不等式与谱扰动理论的权威参考为 Horn 与 Johnson 的《Matrix Analysis》[@horn-johnson-matrix]；工程推导与机器学习数学可常备 Petersen 与 Pedersen 的《The Matrix Cookbook》[@petersen-matrix-cookbook]、Deisenroth 等人的《Mathematics for Machine Learning》[@deisenroth-mml]以及 Boyd 与 Vandenberghe 的《Convex Optimization》[@boyd-vandenberghe-convex]。
 
 ## 高级线性代数结构导引 {#sec-la-adv-topics}
 
@@ -21,11 +81,11 @@ $$
 \mathbf{A}\mathbf{v} = \lambda \mathbf{B}\mathbf{v}, \qquad \mathbf{v} \neq \mathbf{0}.
 $$ {#eq-la-gen-eigen}
 
-当 $\mathbf{B}$ 可逆时它等价于标准特征值问题 $\mathbf{B}^{-1} \mathbf{A} \mathbf{v} = \lambda \mathbf{v}$；更常见且性质最优良的情形是 $\mathbf{A}$ 实对称且 $\mathbf{B} \succ \mathbf{0}$，此时借助 Cholesky 分解 $\mathbf{B} = \mathbf{L} \mathbf{L}^{\mathsf{T}}$ 与变量替换 $\mathbf{y} = \mathbf{L}^{\mathsf{T}} \mathbf{v}$，@ref(eq-la-gen-eigen)转化为保持对称性的标准问题 $\left(\mathbf{L}^{-1} \mathbf{A} \mathbf{L}^{-\mathsf{T}}\right)\mathbf{y} = \lambda \mathbf{y}$，从而保证全部广义特征值为实数，且广义特征向量满足加权正交性 $\mathbf{v}_i^{\mathsf{T}} \mathbf{B} \mathbf{v}_j = \delta_{ij}$，对应广义瑞利商 $R_{\mathbf{A}, \mathbf{B}}\left(\mathbf{v}\right) = \left(\mathbf{v}^{\mathsf{T}} \mathbf{A} \mathbf{v}\right) / \left(\mathbf{v}^{\mathsf{T}} \mathbf{B} \mathbf{v}\right)$ 的极值。
+当 $\mathbf{B}$ 可逆时它等价于标准特征值问题 $\mathbf{B}^{-1} \mathbf{A} \mathbf{v} = \lambda \mathbf{v}$；更常见且性质最优良的情形是 $\mathbf{A}$ 实对称且 $\mathbf{B} \succ \mathbf{0}$，此时借助 Cholesky 分解 $\mathbf{B} = \mathbf{L} \mathbf{L}^{\mathsf{T}}$ 与变量替换 $\mathbf{y} = \mathbf{L}^{\mathsf{T}} \mathbf{v}$， @ref(eq-la-gen-eigen) 转化为保持对称性的标准问题 $\left(\mathbf{L}^{-1} \mathbf{A} \mathbf{L}^{-\mathsf{T}}\right)\mathbf{y} = \lambda \mathbf{y}$，从而保证全部广义特征值为实数，且广义特征向量满足加权正交性 $\mathbf{v}_i^{\mathsf{T}} \mathbf{B} \mathbf{v}_j = \delta_{ij}$，对应广义瑞利商 $R_{\mathbf{A}, \mathbf{B}}\left(\mathbf{v}\right) = \left(\mathbf{v}^{\mathsf{T}} \mathbf{A} \mathbf{v}\right) / \left(\mathbf{v}^{\mathsf{T}} \mathbf{B} \mathbf{v}\right)$ 的极值。
 
 ### 矩阵李群、李代数与四元数 {#sec-la-lie-quaternions}
 
-连续对称变换的全体在矩阵乘法下既构成抽象代数中的群，又构成光滑微分流形，这便是矩阵李群（Matrix Lie Groups）。最经典的七类矩阵李群归纳于@ref(tab-la-lie-groups)。
+连续对称变换的全体在矩阵乘法下既构成抽象代数中的群，又构成光滑微分流形，这便是矩阵李群（Matrix Lie Groups）。最经典的七类矩阵李群归纳于 @ref(tab-la-lie-groups)。
 
 ::: table {#tab-la-lie-groups caption="经典矩阵李群的定义与典型应用领域"}
 | **矩阵李群** | **集合定义** | **典型应用** |
@@ -65,59 +125,26 @@ $$ {numbered=false}
 
 本质上正是有限维正交投影公式 @ref(eq-la-orth-proj) 在无限维希尔伯特空间中的自然延续，而帕塞瓦尔等式则是无限维空间中的勾股定理[@strang-la]。同样，傅里叶变换、勒让德多项式与球谐函数展开皆共享这一正交投影与重构框架。
 
-## 线性代数核心定理体系与可逆矩阵定理 {#sec-la-core-theorems}
+## 跨学科典型应用 {#sec-la-applications}
 
-在收束全篇理论之前，先将贯穿前七章的可逆方阵等价刻画汇集为一条完整链条。
+::: example {#ex-la-transform-normal title="非均匀缩放后法向量还垂直吗？"}
+取切向量 $\mathbf t=\left(1,1\right)^{\mathsf T}$ 和法向量 $\mathbf n=\left(1,-1\right)^{\mathsf T}$。沿横向放大两倍，令 $\mathbf D=\diag\left(2,1\right)$。若都乘 $\mathbf D$，两者的点积变成 $4-1=3$。
 
-::: theorem {#thm-la-invertible-equiv title="可逆矩阵等价定理（Invertible Matrix Theorem）"}
-对任意实方阵 $\mathbf{A} \in \RR^{n \times n}$，以下八条命题两两等价：
+改用 $\mathbf D^{-\mathsf T}\mathbf n=\left(1/2,-1\right)^{\mathsf T}$，它与 $\mathbf D\mathbf t$ 的点积为 $1-1=0$。一般地，对任意可逆矩阵 $\mathbf M$，
 
 $$
 \begin{aligned}
-      \mathbf{A} \text{ 可逆} &\iff \det\left(\mathbf{A}\right) \neq 0 \iff \rank\left(\mathbf{A}\right) = n \iff \ker\left(\mathbf{A}\right) = \left\{\mathbf{0}\right\} \\
-      &\iff \operatorname{Col}\left(\mathbf{A}\right) = \RR^n \iff 0 \notin \sigma\left(\mathbf{A}\right) \iff \sigma_{\min}\left(\mathbf{A}\right) > 0 \iff \mathbf{A}^{\mathsf{T}} \mathbf{A} \succ \mathbf{0}.
-    \end{aligned}
-$$ {#eq-la-invertible-equiv}
+\left(\mathbf M^{-\mathsf T}\mathbf n\right)^{\mathsf T}
+\left(\mathbf M\mathbf t\right)
+&=\mathbf n^{\mathsf T}\mathbf M^{-1}\mathbf M\mathbf t\\
+&=\mathbf n^{\mathsf T}\mathbf t.
+\end{aligned}
+$$ {numbered=false}
+
+若还需要单位法向量，可在变换后归一化。
 :::
 
-纵观整个线性代数体系，十八条支柱定理将空间结构、正交几何、谱理论、矩阵分解与谱界定编织成严密整体，汇总于@ref(tab-la-core-theorems)。
-
-::: table {#tab-la-core-theorems caption="线性代数核心定理体系总览"}
-| **定理名称** | **核心数学内容** |
-| --- | --- |
-| 基扩张定理 | 任意线性无关向量组皆可扩充为向量空间的一组基 |
-| 施泰尼茨交换引理 | 线性无关向量个数不超过张成集大小，奠定维数唯一性 |
-| 秩–零度定理（@ref(thm-la-rank-nullity-map)） | $\dim\left(\im T\right) + \dim\left(\ker T\right) = \dim\left(V\right)$ |
-| 线性代数基本定理（@ref(thm-la-four-subspaces)） | 四大基本子空间的维数与正交直和关系 |
-| 可逆矩阵定理（@ref(thm-la-invertible-equiv)） | 方阵可逆的代数、几何与谱等价判据链 |
-| 柯西–施瓦茨不等式（@ref(thm-la-cauchy-schwarz)） | $\left\lvert \left\langle \mathbf{u}, \mathbf{v} \right\rangle \right\rvert \leq \left\lVert \mathbf{u} \right\rVert\left\lVert \mathbf{v} \right\rVert$ |
-| 正交投影定理（@ref(thm-la-projection)） | 正交投影给出有限维子空间中距离最近且唯一的逼近点 |
-| Gram–Schmidt 定理（@ref(thm-la-gram-schmidt)） | 由任意线性无关向量组递推构造标准正交基 |
-| 谱定理（@ref(thm-la-spectral)） | 实对称矩阵可正交对角化；复正规矩阵可酉对角化 |
-| 凯莱–哈密顿定理（@ref(thm-la-cayley-hamilton)） | 任意方阵满足自身特征多项式 $p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{0}$ |
-| 西尔维斯特判据（@ref(thm-la-sylvester)） | 实对称矩阵正定当且仅当全部顺序主子式严格大于零 |
-| 西尔维斯特惯性定律 | 实对称矩阵合同变换保持正、负、零惯性指数不变 |
-| 奇异值分解定理（@ref(thm-la-svd)） | 任意实矩阵均存在 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ |
-| Eckart–Young–Mirsky 定理（@ref(thm-la-eckart-young)） | 截断 SVD 在谱范数与 Frobenius 范数下均为最优低秩近似 |
-| 库朗–菲舍尔极小极大定理（@ref(thm-la-courant-fischer)） | 用子空间上的瑞利商极值刻画实对称矩阵各阶特征值 |
-| 舒尔三角化定理（@ref(thm-la-schur)） | 任意复方阵均酉相似于上三角矩阵 |
-| 盖尔圆定理（Gershgorin） | 方阵的全部复特征值落于以对角元为心、非对角行和为半径的圆盘之并内 |
-| 佩龙–弗罗贝尼乌斯定理（Perron–Frobenius） | 不可约非负矩阵存在正的主导实特征值及正特征向量 |
-:::
-
-若从集合包含关系俯瞰整个矩阵家族及其对应的分解工具，Kenji Hiranabe 绘制的「矩阵世界」全景图（@ref(fig-la-matrix-world)）清晰地呈现了从一般矩形矩阵（$\mathbf{A} = \mathbf{C}\mathbf{R}$ 与 SVD $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$）逐层收窄至方阵（$\mathbf{A} = \mathbf{L}\mathbf{U}$ 与 $\mathbf{A} = \mathbf{Q}\mathbf{R}$）、可对角化矩阵（$\mathbf{A} = \mathbf{X}\boldsymbol{\Lambda}\mathbf{X}^{-1}$；不可对角化则归于若尔当标准形）、正规矩阵（$\mathbf{A}^{\mathsf{T}}\mathbf{A} = \mathbf{A}\mathbf{A}^{\mathsf{T}}$）、对称/正交/半正定/正定/投影/置换与对角矩阵的层级谱系[@hiranabe-art-la]。阅读该图时须附注一处复数域细节：图中正规矩阵（如实旋转矩阵与反对称矩阵）一般须在**复数域上借助酉矩阵对角化**（$\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$），而实正交对角化 $\mathbf{S} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^{\mathsf{T}}$ 恰刻画实对称矩阵。
-
-![线性代数中的矩阵世界全景图：各类矩阵家族的包含层级与对应分解（引自 Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu，CC BY-NC 4.0）](../assets/figures/la_matrix_world.png) {#fig-la-matrix-world caption="线性代数中的矩阵世界全景图：各类矩阵家族的包含层级与对应分解（图源：Kenji Hiranabe《The Art of Linear Algebra》，中译 Kefang Liu）"}
-
-若从问题驱动的视角俯瞰全篇，线性代数始终围绕着若干核心追问层层展开：用向量、矩阵与张量表示数学对象；用向量空间、基与维数刻画空间结构；用线性映射描述变换，并以秩、核与像追踪维度的保留与坍缩；用逆矩阵与伪逆回答可逆恢复，用行列式度量有向体积变化；用特征值锁定不变主轴，用内积与范数重建长度、角度与距离；用 LU、QR、Cholesky 与 SVD 拆解复杂算子；用梯度、雅可比、海森矩阵与优化算法求解高维极值；用 PCA 与截断 SVD 压缩信息；最终经由张量代数与泛函分析通向多线性与无限维世界。
-
-对于希望进一步深造的读者，入门直觉与几何图像首推 Strang 的《Introduction to Linear Algebra》[@strang-la] 以及 Kenji Hiranabe 配图整理的《The Art of Linear Algebra》[@hiranabe-art-la]；抽象算子与无行列式谱理论推崇 Axler 的《Linear Algebra Done Right》[@axler-ladw]；高阶矩阵不等式与谱扰动理论的权威参考为 Horn 与 Johnson 的《Matrix Analysis》[@horn-johnson-matrix]；工程推导与机器学习数学可常备 Petersen 与 Pedersen 的《The Matrix Cookbook》[@petersen-matrix-cookbook]、Deisenroth 等人的《Mathematics for Machine Learning》[@deisenroth-mml]以及 Boyd 与 Vandenberghe 的《Convex Optimization》[@boyd-vandenberghe-convex]。
-
-## 跨学科典型应用 {#sec-la-applications}
-
-线性代数之所以成为当代科学与工程的通用底盘，在于各个学科的核心建模环节皆自然归约到本部分所建立的矩阵与谱理论之中。
-
-在计算机图形学与三维视觉领域，齐次仿射变换 @ref(eq-la-homogeneous)串联了模型、视图与投影管线；相机坐标系切换本质上是正交基变换；当网格经历非均匀线性形变 $\mathbf{A}$ 时，切向量按 $\mathbf{t}' = \mathbf{A}\mathbf{t}$ 变换，为保持正交条件 $\left(\mathbf{t}'\right)^{\mathsf{T}} \mathbf{n}' = \mathbf{t}^{\mathsf{T}} \mathbf{n} = 0$，曲面法线必须按逆转置矩阵 $\mathbf{n}' = \mathbf{A}^{-\mathsf{T}}\mathbf{n}$ 变换；表面局部切线空间（TBN 矩阵）借助 Gram–Schmidt 正交化构造；弹性网格形变与骨骼蒙皮融合了极分解、SVD 与单位四元数。以近年来兴起的三维高斯泼溅（3D Gaussian Splatting）为例，场景中的每个三维高斯椭球由旋转矩阵 $\mathbf{R} \in \mathrm{SO}\left(3\right)$ 与对角尺度矩阵 $\mathbf{S}$ 构造出合法的半正定协方差矩阵 $\boldsymbol{\Sigma}_{\mathrm{3D}} = \mathbf{R} \mathbf{S} \mathbf{S}^{\mathsf{T}} \mathbf{R}^{\mathsf{T}}$；在经相机视图矩阵线性部分 $\mathbf{W}$ 及透视投影局部雅可比矩阵 $\mathbf{J}$ 线性化映射后，二维成像平面上的屏幕协方差矩阵近似为
+在计算机图形学与三维视觉领域，齐次仿射变换 @ref(eq-la-homogeneous) 串联了模型、视图与投影管线；相机坐标系切换本质上是正交基变换；当网格经历非均匀线性形变 $\mathbf{A}$ 时，切向量按 $\mathbf{t}' = \mathbf{A}\mathbf{t}$ 变换，为保持正交条件 $\left(\mathbf{t}'\right)^{\mathsf{T}} \mathbf{n}' = \mathbf{t}^{\mathsf{T}} \mathbf{n} = 0$，曲面法线必须按逆转置矩阵 $\mathbf{n}' = \mathbf{A}^{-\mathsf{T}}\mathbf{n}$ 变换；表面局部切线空间（TBN 矩阵）借助 Gram–Schmidt 正交化构造；弹性网格形变与骨骼蒙皮融合了极分解、SVD 与单位四元数。以近年来兴起的三维高斯泼溅（3D Gaussian Splatting）为例，场景中的每个三维高斯椭球由旋转矩阵 $\mathbf{R} \in \mathrm{SO}\left(3\right)$ 与对角尺度矩阵 $\mathbf{S}$ 构造出合法的半正定协方差矩阵 $\boldsymbol{\Sigma}_{\mathrm{3D}} = \mathbf{R} \mathbf{S} \mathbf{S}^{\mathsf{T}} \mathbf{R}^{\mathsf{T}}$；在经相机视图矩阵线性部分 $\mathbf{W}$ 及透视投影局部雅可比矩阵 $\mathbf{J}$ 线性化映射后，二维成像平面上的屏幕协方差矩阵近似为
 
 $$
 \boldsymbol{\Sigma}_{\mathrm{2D}} \approx \mathbf{J} \mathbf{W} \boldsymbol{\Sigma}_{\mathrm{3D}} \mathbf{W}^{\mathsf{T}} \mathbf{J}^{\mathsf{T}},
@@ -145,6 +172,10 @@ $$ {numbered=false}
 
 在全额投资约束 $\mathbf{1}^{\mathsf{T}} \mathbf{w} = 1$ 下利用拉格朗日乘子法立得全局最小方差组合闭式解 $\mathbf{w}^* = \left(\boldsymbol{\Sigma}^{-1}\mathbf{1}\right) / \left(\mathbf{1}^{\mathsf{T}} \boldsymbol{\Sigma}^{-1}\mathbf{1}\right)$；多因子风险模型与统计套利则依赖协方差矩阵的谱分解、PCA 隐含因子提取以及正则化最小二乘回归。
 
-::: remark
-线性代数最深刻的洞察，并非在于机械地背诵行列式展开或矩阵乘法规则，而在于学会以“线性结构”的眼睛观察世界——将空间拆解为正交直和，将复杂算子分解为旋转与主轴伸缩，将非线性难题在局部化为切空间上的线性逼近。掌握了这一视角，后续微积分、概率论、数理统计与随机过程的高维推广便都将水到渠成。
+::: exercise {#ex-la-normal-check title="何时两个方向可以直接用同一矩阵？"}
+证明对正交矩阵 $\mathbf Q$，切向量和法向量都可以直接乘 $\mathbf Q$，并且原来的单位法向量仍为单位向量。
+:::
+
+::: solution {fold="closed"}
+正交矩阵满足 $\mathbf Q^{-1}=\mathbf Q^{\mathsf T}$，故 $\mathbf Q^{-\mathsf T}=\mathbf Q$。它保持内积，因而同时保持正交性和长度。
 :::

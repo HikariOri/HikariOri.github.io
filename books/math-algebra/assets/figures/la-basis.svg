@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="431" height="238" viewBox="0 0 431 238" role="img" aria-labelledby="title desc">
+  <title id="title">换基交换图</title>
+  <desc id="desc">新坐标 (1,1) 由对角矩阵变为 (5,0)。转成标准坐标时，输入和输出分别是 (−1,3) 和 (5,10)。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .accent { fill:var(--accent) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .next { marker-end:url(#next) }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <text x="51" y="52" class="small">新坐标</text>
+  <text x="51" y="198" class="small">旧坐标</text>
+  <g transform="translate(139 46)">
+    <path class="line" d="M-28 -28h-7v56h7 M28 -28h7v56h-7"/>
+    <text x="0" y="-6" class="num">1</text>
+    <text x="0" y="21" class="num">1</text>
+  </g>
+  <g transform="translate(365 46)">
+    <path class="line" d="M-28 -28h-7v56h7 M28 -28h7v56h-7"/>
+    <text x="0" y="-6" class="num">5</text>
+    <text x="0" y="21" class="num">0</text>
+  </g>
+  <g transform="translate(139 192)">
+    <path class="line" d="M-28 -28h-7v56h7 M28 -28h7v56h-7"/>
+    <text x="0" y="-6" class="num">−1</text>
+    <text x="0" y="21" class="num">3</text>
+  </g>
+  <g transform="translate(365 192)">
+    <path class="line" d="M-28 -28h-7v56h7 M28 -28h7v56h-7"/>
+    <text x="0" y="-6" class="num">5</text>
+    <text x="0" y="21" class="num">10</text>
+  </g>
+  <path class="line next" d="M184 46H317"/>
+  <path class="line next" d="M184 192H317"/>
+  <path class="focus turn" d="M139 87V151"/>
+  <path class="focus turn" d="M365 87V151"/>
+  <text x="251" y="29" class="num">diag(5, 0)</text>
+  <text x="251" y="180" class="math">A</text>
+  <text x="117" y="125" class="math accent">P</text>
+  <text x="343" y="125" class="math accent">P</text>
+</svg>

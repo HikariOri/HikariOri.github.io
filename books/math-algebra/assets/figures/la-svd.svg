@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="526" height="220" viewBox="0 0 526 220" role="img" aria-labelledby="title desc">
+  <title id="title">单位圆的两个方向怎样变化</title>
+  <desc id="desc">先将横向单位向量放大为三倍，再将椭圆连同两个标记点一起逆时针旋转九十度。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .head { font-weight:600 }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .next { marker-end:url(#next) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+  </defs>
+  <g transform="translate(82 92)">
+    <path class="grid" d="M-75 0H75 M0 -78V78"/>
+    <ellipse cx="0" cy="0" rx="23" ry="23" class="focus"/>
+    <circle cx="23" cy="0" r="5" class="accent"/>
+    <circle cx="0" cy="-23" r="5" class="soft"/>
+    <circle cx="0" cy="-23" r="5" class="line"/>
+    <text x="0" y="109" class="head">单位圆</text>
+  </g>
+  <g transform="translate(262 92)">
+    <path class="grid" d="M-75 0H75 M0 -78V78"/>
+    <ellipse cx="0" cy="0" rx="69" ry="23" class="focus"/>
+    <circle cx="69" cy="0" r="5" class="accent"/>
+    <circle cx="0" cy="-23" r="5" class="soft"/>
+    <circle cx="0" cy="-23" r="5" class="line"/>
+    <text x="0" y="109" class="head">横向伸长</text>
+  </g>
+  <g transform="translate(442 92)">
+    <path class="grid" d="M-75 0H75 M0 -78V78"/>
+    <ellipse cx="0" cy="0" rx="23" ry="69" class="focus"/>
+    <circle cx="0" cy="-69" r="5" class="accent"/>
+    <circle cx="-23" cy="0" r="5" class="soft"/>
+    <circle cx="-23" cy="0" r="5" class="line"/>
+    <text x="0" y="109" class="head">旋转 90°</text>
+  </g>
+  <path class="line next" d="M139 47H180"/>
+  <path class="line next" d="M332 47H372"/>
+</svg>

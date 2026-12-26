@@ -5,7 +5,7 @@ title: "矩阵分析与数值线性代数"
 
 # 矩阵分析与数值线性代数
 
-前四章在精确算术下建立了线性代数的理论大厦。然而，当矩阵维数达到数千甚至数百万并在有限精度浮点数上运算时，两个全新问题浮出水面：其一，输入数据的微小观测或舍入误差会被问题本身放大多少？其二，如何在可接受的时间与内存代价下稳定求解大规模线性方程组与特征值问题？本章从矩阵范数与条件数出发，系统探讨数值线性代数的核心算法与矩阵函数工具[@horn-johnson-matrix]。
+右端读数只改动千分之一，解也只会改动千分之一吗？先在精确计算中测量问题对输入的敏感度，再讨论浮点计算引入的额外误差 [@horn-johnson-matrix]。
 
 ## 矩阵范数与条件数 {#sec-la-norms-cond}
 
@@ -17,7 +17,7 @@ $$
 \left\lVert \mathbf{A} \right\rVert_p = \sup_{\mathbf{x} \neq \mathbf{0}} \frac{\left\lVert \mathbf{A}\mathbf{x} \right\rVert_p}{\left\lVert \mathbf{x} \right\rVert_p} = \max_{\left\lVert \mathbf{x} \right\rVert_p = 1} \left\lVert \mathbf{A}\mathbf{x} \right\rVert_p,
 $$ {#eq-la-induced-norm}
 
-它度量线性变换 $\mathbf{A}$ 在对应向量范数下的最大放大倍率，且由定义天然满足相容性 $\left\lVert \mathbf{A}\mathbf{x} \right\rVert_p \leq \left\lVert \mathbf{A} \right\rVert_p \left\lVert \mathbf{x} \right\rVert_p$ 与次乘性。常用矩阵范数的等价计算公式汇总于@ref(tab-la-matrix-norms)。
+它度量线性变换 $\mathbf{A}$ 在对应向量范数下的最大放大倍率，且由定义天然满足相容性 $\left\lVert \mathbf{A}\mathbf{x} \right\rVert_p \leq \left\lVert \mathbf{A} \right\rVert_p \left\lVert \mathbf{x} \right\rVert_p$ 与次乘性。常用矩阵范数的等价计算公式汇总于 @ref(tab-la-matrix-norms)。
 
 ::: table {#tab-la-matrix-norms caption="常用矩阵范数及其等价表达式"}
 | **矩阵范数** | **等价公式与几何含义** |
@@ -41,10 +41,19 @@ $$
 \kappa\left(\mathbf{A}\right) = \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{A}^{-1} \right\rVert.
 $$ {#eq-la-cond}
 
-  在谱范数下，借助 SVD 立得 $\kappa_2\left(\mathbf{A}\right) = \sigma_{\max}\left(\mathbf{A}\right) / \sigma_{\min}\left(\mathbf{A}\right) \geq 1$；奇异方阵的条件数约定为 $+\infty$。
+在谱范数下，借助 SVD 立得 $\kappa_2\left(\mathbf{A}\right) = \sigma_{\max}\left(\mathbf{A}\right) / \sigma_{\min}\left(\mathbf{A}\right) \geq 1$；奇异方阵的条件数约定为 $+\infty$。
 :::
 
-条件数的深刻意义在于它精确刻画了右端项（或系数矩阵）的相对扰动向解传递时的最大放大倍数。
+::: example {#ex-la-cond-diagonal title="输入的误差沿哪个方向放大？"}
+令 $\mathbf D=\diag\left(1,0.001\right)$，右端为 $\mathbf b=\left(1,0\right)^{\mathsf T}$。原解是 $\left(1,0\right)^{\mathsf T}$。保持矩阵不变，分别扰动右端的两个分量。
+
+| 新右端 | 新解 | 解的相对误差 |
+| --- | --- | --- |
+| $\left(1.001,0\right)^{\mathsf T}$ | $\left(1.001,0\right)^{\mathsf T}$ | $0.001$ |
+| $\left(1,0.001\right)^{\mathsf T}$ | $\left(1,1\right)^{\mathsf T}$ | $1$ |
+
+两次扰动的欧氏长度相同。第二次的相对误差放大了 $1000$ 倍，恰好达到谱条件数。第一行说明条件数描述的是最坏情况。
+:::
 
 ::: proposition {#prop-la-cond-ata title="线性系统扰动界与正规方程条件数平方"}
 1. 设 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{b} \neq \mathbf{0}$）且 $\mathbf{A}\left(\mathbf{x} + \Delta\mathbf{x}\right) = \mathbf{b} + \Delta\mathbf{b}$，其中 $\mathbf{A}$ 可逆，则解的相对误差满足
@@ -65,20 +74,20 @@ $$ {#eq-la-cond-square}
 ::: proof
 （1）两方程相减得 $\mathbf{A}\,\Delta\mathbf{x} = \Delta\mathbf{b}$，即 $\Delta\mathbf{x} = \mathbf{A}^{-1}\Delta\mathbf{b}$，故由相容性有 $\left\lVert \Delta\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A}^{-1} \right\rVert\left\lVert \Delta\mathbf{b} \right\rVert$。另一方面，$\left\lVert \mathbf{b} \right\rVert = \left\lVert \mathbf{A}\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{x} \right\rVert$，即 $1 / \left\lVert \mathbf{x} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert / \left\lVert \mathbf{b} \right\rVert$。两式相乘立得@ref(eq-la-pert-bound)。
 
-  （2）设 $\mathbf{A}$ 的非零奇异值为 $\sigma_1 \geq \dots \geq \sigma_n > 0$。由 SVD 知 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 对称正定，其特征值（亦即奇异值）恰好为 $\sigma_1^2 \geq \dots \geq \sigma_n^2 > 0$，故
+（2）设 $\mathbf{A}$ 的非零奇异值为 $\sigma_1 \geq \dots \geq \sigma_n > 0$。由 SVD 知 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 对称正定，其特征值（亦即奇异值）恰好为 $\sigma_1^2 \geq \dots \geq \sigma_n^2 > 0$，故
 
 $$
 \kappa_2\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = \frac{\sigma_1^2}{\sigma_n^2} = \left(\frac{\sigma_1}{\sigma_n}\right)^2 = \kappa_2\left(\mathbf{A}\right)^2.
 $$ {numbered=false}
 :::
 
-@ref(eq-la-cond-square)从定量上解释了为何在最小二乘计算中应尽量避免显式构造正规方程 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$：在 IEEE 754 双精度浮点算术下（机器精度 $\epsilon_{\mathrm{mach}} \approx 2.2 \times 10^{-16}$），一旦原矩阵条件数达到 $\kappa_2\left(\mathbf{A}\right) \sim 10^8$，$\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 的条件数便飙升至 $10^{16}$，有效数字几乎丧失殆尽，而 QR 或 SVD 方法仅承受原始条件数 $10^8$ 的损失。
+@ref(eq-la-cond-square) 从定量上解释了为何在最小二乘计算中应尽量避免显式构造正规方程 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$：在 IEEE 754 双精度浮点算术下（机器精度 $\epsilon_{\mathrm{mach}} \approx 2.2 \times 10^{-16}$），一旦原矩阵条件数达到 $\kappa_2\left(\mathbf{A}\right) \sim 10^8$，$\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 的条件数便飙升至 $10^{16}$，有效数字几乎丧失殆尽，而 QR 或 SVD 方法仅承受原始条件数 $10^8$ 的损失。
 
 数值分析中需清晰辨别一组核心误差概念：条件性（Conditioning）刻画数学问题本身对输入扰动的固有敏感度，与所用算法无关；数值稳定性（Numerical Stability）刻画特定算法抑制舍入误差传播的能力。前向误差（Forward Error）指计算解 $\hat{\mathbf{x}}$ 与真解 $\mathbf{x}$ 之差 $\left\lVert \hat{\mathbf{x}} - \mathbf{x} \right\rVert$；后向误差（Backward Error）指将计算解视为某个轻微扰动问题 $\left(\mathbf{A} + \Delta \mathbf{A}\right)\hat{\mathbf{x}} = \mathbf{b}$ 的精确解所需的最小相对扰动 $\left\lVert \Delta \mathbf{A} \right\rVert / \left\lVert \mathbf{A} \right\rVert$。若一个算法总能产生很小的后向误差，称其后向稳定；即使使用后向稳定算法，当问题本身高度病态（$\kappa\left(\mathbf{A}\right)$ 极大）时，前向误差仍不可避免地被放大。此外，在浮点计算中通常按给定容差阈值截断微小奇异值来判定有效维数，称为数值秩（Numerical Rank）；而在迭代求解中通过左乘或右乘易于求逆的预条件矩阵 $\mathbf{M}^{-1}$ 改善谱分布、降低条件数，称为预条件处理（Preconditioning）。
 
 ## 线性方程组的直接法与迭代法 {#sec-la-solvers}
 
-对于中小规模稠密矩阵，基于矩阵分解的直接法以确定步数给出高精度解；对于偏微分方程离散、图网络与科学仿真中动辄数百万维的大型稀疏矩阵，直接分解往往引发严重的非零元“填充（Fill-in）”，此时必须转向仅依赖矩阵–向量乘法（SpMV）的迭代法。主流直接与迭代求解器汇总于@ref(tab-la-solvers)。
+对于中小规模稠密矩阵，基于矩阵分解的直接法以确定步数给出高精度解；对于偏微分方程离散、图网络与科学仿真中动辄数百万维的大型稀疏矩阵，直接分解往往引发严重的非零元“填充（Fill-in）”，此时必须转向仅依赖矩阵–向量乘法（SpMV）的迭代法。主流直接与迭代求解器汇总于 @ref(tab-la-solvers)。
 
 ::: table {#tab-la-solvers caption="线性方程组常用直接求解器与迭代求解器"}
 | **算法名称** | **类别** | **适用矩阵与核心特征** |
@@ -98,6 +107,10 @@ $$ {numbered=false}
 
 对于一般定常分裂迭代 $\mathbf{x}^{\left(k+1\right)} = \mathbf{T}\mathbf{x}^{\left(k\right)} + \mathbf{c}$（如雅可比迭代中 $\mathbf{T} = -\mathbf{D}^{-1}\left(\mathbf{L} + \mathbf{U}\right)$），误差向量 $\mathbf{e}^{\left(k\right)} = \mathbf{x}^{\left(k\right)} - \mathbf{x}^*$ 满足 $\mathbf{e}^{\left(k\right)} = \mathbf{T}^k \mathbf{e}^{\left(0\right)}$。利用若尔当标准形易证：该迭代对任意初值均收敛于真解的充要条件是迭代矩阵的谱半径严格小于 $1$，即 $\rho\left(\mathbf{T}\right) < 1$。
 
+::: example {#ex-la-jacobi-step title="雅可比迭代怎样更新两个分量？"}
+解 $2x+y=3$、$x+2y=3$。每一轮都用上一轮的值，分别算 $x'=\left(3-y\right)/2$ 和 $y'=\left(3-x\right)/2$。从零出发，两个分量一直相等，依次为 $0,1.5,0.75,1.125$。相对于真解 $1$，每步误差变为前一步的 $-1/2$，所以从两侧交替靠近。
+:::
+
 对于对称正定系统 $\mathbf{A}\mathbf{x} = \mathbf{b}$，共轭梯度法（Conjugate Gradient, CG）等价于在依次扩张的 Krylov 子空间 $\mathcal{K}_k\left(\mathbf{A}, \mathbf{r}_0\right) = \Span\left(\mathbf{r}_0, \mathbf{A}\mathbf{r}_0, \dots, \mathbf{A}^{k-1}\mathbf{r}_0\right)$ 上极小化二次能量函数 $\frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A}\mathbf{x} - \mathbf{b}^{\mathsf{T}}\mathbf{x}$。它每次迭代生成关于 $\mathbf{A}$ 共轭的搜索方向（$\mathbf{p}_i^{\mathsf{T}} \mathbf{A} \mathbf{p}_j = 0$，$i \neq j$），第 $k$ 步的 $\mathbf{A}$-范数误差满足经典切比雪夫界
 
 $$
@@ -110,7 +123,7 @@ $$ {#eq-la-cg-bound}
 
 ## 特征值数值算法 {#sec-la-eigen-algos}
 
-依据阿贝尔–鲁菲尼定理，阶数 $n \geq 5$ 的一般多项式不存在根式求根公式，这意味着任何通用特征值算法本质上都必须是迭代算法。常见谱计算方法汇总于@ref(tab-la-eigen-algos)。
+依据阿贝尔–鲁菲尼定理，阶数 $n \geq 5$ 的一般多项式不存在根式求根公式，这意味着任何通用特征值算法本质上都必须是迭代算法。常见谱计算方法汇总于 @ref(tab-la-eigen-algos)。
 
 ::: table {#tab-la-eigen-algos caption="常用特征值与奇异值数值算法"}
 | **算法名称** | **核心思想与适用场景** |
@@ -175,7 +188,7 @@ $$ {#eq-la-mat-det-lemma}
 :::
 
 ::: proof
-（1）直接将 $\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}$ 与@ref(eq-la-woodbury)右端相乘并化简：
+（1）直接将 $\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}$ 与 @ref(eq-la-woodbury) 右端相乘并化简：
 
 $$
 \begin{aligned}
@@ -186,13 +199,21 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-  即证@ref(eq-la-woodbury)；令 $k = 1, \mathbf{C} = 1$ 立得@ref(eq-la-sherman-morrison)。
+即证@ref(eq-la-woodbury)；令 $k = 1, \mathbf{C} = 1$ 立得@ref(eq-la-sherman-morrison)。
 
-  （3）构造分块矩阵
+（3）构造分块矩阵
 
 $$
 \mathbf{M} = \begin{bmatrix} \mathbf{A} & -\mathbf{U} \\ \mathbf{V} & \mathbf{C}^{-1} \end{bmatrix}.
 $$ {numbered=false}
 
-  从两个方向应用@ref(prop-la-schur-det) 的舒尔补行列式公式：先消去左上角可逆块 $\mathbf{A}$，得 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}\right)$；再消去右下角可逆块 $\mathbf{C}^{-1}$（等价于对行列同时置换行块与列块后用@ref(prop-la-schur-det)），得 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{C}^{-1}\right)\det\left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)$。令两式相等并两边同乘 $\det\left(\mathbf{C}\right)$，即证@ref(eq-la-mat-det-general)；取 $k = 1, \mathbf{C} = 1$ 立得@ref(eq-la-mat-det-lemma)。
+从两个方向应用 @ref(prop-la-schur-det) 的舒尔补行列式公式：先消去左上角可逆块 $\mathbf{A}$，得 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{C}^{-1} + \mathbf{V} \mathbf{A}^{-1} \mathbf{U}\right)$；再消去右下角可逆块 $\mathbf{C}^{-1}$（等价于对行列同时置换行块与列块后用 @ref(prop-la-schur-det)），得 $\det\left(\mathbf{M}\right) = \det\left(\mathbf{C}^{-1}\right)\det\left(\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}\right)$。令两式相等并两边同乘 $\det\left(\mathbf{C}\right)$，即证@ref(eq-la-mat-det-general)；取 $k = 1, \mathbf{C} = 1$ 立得@ref(eq-la-mat-det-lemma)。
+:::
+
+::: exercise {#ex-la-cond-check title="放大整个矩阵会改善条件数吗？"}
+将 @ref(ex-la-cond-diagonal) 的矩阵乘以 $1000$。求新矩阵和它的正规方程系数矩阵的谱条件数。
+:::
+
+::: solution {fold="closed"}
+新矩阵的奇异值为 $1000,1$，比值仍为 $1000$。正规方程的系数矩阵为 $\diag\left(10^6,1\right)$，条件数为 $10^6$。整体缩放并未改变两个方向之间的相对伸缩。
 :::
