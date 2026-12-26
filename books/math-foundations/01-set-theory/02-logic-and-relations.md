@@ -1,90 +1,68 @@
 ---
 id: ch-sets-logic-relations
-title: "数理逻辑与二元关系"
+title: "有序对与二元关系"
 ---
 
-# 数理逻辑与二元关系
+# 有序对与二元关系
 
-集合论的严密表述离不开一阶谓词逻辑的语法框架，而集合之上最基本的数学结构则源于笛卡尔积中的子集——二元关系[@enderton-set-theory; @halmos-naive-set-theory]。本章先梳理命题逻辑、量词演算与常用证明策略，进而系统研究等价关系、商集、偏序、良序与格论。
+从甲站到乙站有直达车，能否断定从乙站到甲站也有直达车？只写 $\left\{\text{甲},\text{乙}\right\}$ 会丢掉方向。我们需要一种能区分起点和终点的记法。
 
-## 数理逻辑基础 {#sec-sets-logic}
-
-### 命题、谓词与逻辑联结词
-
-::: definition {#def-sets-prop-pred title="命题与谓词"}
-具有唯一确定真值（真或假）的陈述句称为命题（Proposition）。含有自由变元的陈述 $P\left(x\right)$ 称为谓词（Predicate）；每当为变元 $x$ 指派论域 $U$ 中的具体对象时，$P\left(x\right)$ 即成为真值确定的命题，并由此借描述法确定子集 $\left\{x \in U \mid P\left(x\right)\right\}$。
-:::
-
-由基本命题可借助逻辑联结词构造复合命题：否定 $\neg P$、合取 $P \land Q$、析取 $P \lor Q$、异或 $P \oplus Q$、蕴含 $P \Rightarrow Q$ 与双向等价 $P \Leftrightarrow Q$。各联结词的语义真值如@ref(tab-sets-truth-table)所示（其中 $1$ 表示真，$0$ 表示假）。需要特别留意：蕴含式 $P \Rightarrow Q$ 逻辑等价于 $\neg P \lor Q$，因此当前件 $P$ 为假时，无论后件 $Q$ 真假，蕴含式恒真（即前文@ref(prop-sets-empty-unique) 证明中使用的“空真”原则）。
-
-::: table {#tab-sets-truth-table caption="基本命题联结词真值表"}
-| $P$ | $Q$ | $P \land Q$ | $P \lor Q$ | $P \oplus Q$ | $P \Rightarrow Q$ | $P \Leftrightarrow Q$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| $1$ | $1$ | $1$ | $1$ | $0$ | $1$ | $1$ |
-| $1$ | $0$ | $0$ | $1$ | $1$ | $0$ | $0$ |
-| $0$ | $1$ | $0$ | $1$ | $1$ | $1$ | $0$ |
-| $0$ | $0$ | $0$ | $0$ | $0$ | $1$ | $1$ |
-:::
-
-从语义上看，集合论与命题逻辑之间存在严格同构：令 $A = \left\{x \in U \mid P\left(x\right)\right\}$、$B = \left\{x \in U \mid Q\left(x\right)\right\}$，则交、并、补、对称差分别对应 $P \land Q$、$P \lor Q$、$\neg P$ 与 $P \oplus Q$，包含关系 $A \subseteq B$ 对应全称蕴含 $\forall x \,\left(P\left(x\right) \Rightarrow Q\left(x\right)\right)$，集合相等 $A = B$ 对应全称等价 $\forall x \,\left(P\left(x\right) \Leftrightarrow Q\left(x\right)\right)$。
-
-### 量词演算与证明方法
-
-为将谓词转化为命题，逻辑中引入全称量词 $\forall$（“对任意”）、存在量词 $\exists$（“存在至少一个”）以及唯一存在量词 $\exists!$（“存在且仅存在一个”，即 $\exists x \,\left(P\left(x\right) \land \forall y \,\left(P\left(y\right) \Rightarrow y = x\right)\right)$）。
-
-::: proposition {#prop-sets-quantifier-neg title="量词否定律"}
-对任意谓词 $P\left(x\right)$，成立如下逻辑等价：
-
-$$
-\neg\left(\forall x,\, P\left(x\right)\right) \Leftrightarrow \exists x,\, \neg P\left(x\right), \qquad \neg\left(\exists x,\, P\left(x\right)\right) \Leftrightarrow \forall x,\, \neg P\left(x\right).
-$$ {#eq-sets-quantifier-neg}
-:::
-
-@ref(eq-sets-quantifier-neg)实质上是德摩根定律在逻辑层面的无限对偶形式。应用多重量词时必须严格遵守次序：同类量词可以交换，但异类量词一般不可交换。例如，命题 $\forall x \in \RR,\, \exists y \in \RR,\, y > x$ 为真（对任意实数可取 $y = x + 1$），而交换次序后的 $\exists y \in \RR,\, \forall x \in \RR,\, y > x$ 则断言存在最大实数，显然为假。
-
-::: remark
-在集合论与分析学中，证明命题 $P \Rightarrow Q$ 通常采用以下规范路径：(1) 直接证明，由前提 $P$ 沿公理与已知定理推导出 $Q$；(2) 逆否证明，利用逻辑等价 $\left(P \Rightarrow Q\right) \Leftrightarrow \left(\neg Q \Rightarrow \neg P\right)$ 转为证明逆否命题；(3) 反证法，假设 $P \land \neg Q$ 成立并推出逻辑矛盾；(4) 数学归纳法与强归纳法，针对自然数或良序集上的命题（参见@ref(thm-sets-transfinite)）；(5) 构造性证明与反例法，前者显式构造存在性对象，后者以具体反例证伪全称命题。
-:::
-
-::: example {#ex-sets-distributive-proof title="利用逻辑等价证明集合分配律"}
-验证分配律 $A \cap \left(B \cup C\right) = \left(A \cap B\right) \cup \left(A \cap C\right)$。对任意元素 $x$，由逻辑合取对析取的分配律可得
-
-$$
-\begin{aligned}
-x \in A \cap \left(B \cup C\right)
-    &\iff x \in A \land \left(x \in B \lor x \in C\right) \\
-    &\iff \left(x \in A \land x \in B\right) \lor \left(x \in A \land x \in C\right) \\
-    &\iff x \in \left(A \cap B\right) \cup \left(A \cap C\right).
-\end{aligned}
-$$ {numbered=false}
-
-  故左右两集合包含完全相同的元素，由外延原则得证。
-:::
+本章用有序对记录一次出行，用二元关系记录一张线路表，再看哪些关系可以把对象分成互不重叠的组 [@enderton-set-theory; @halmos-naive-set-theory]。
 
 ## 笛卡尔积与二元关系 {#sec-sets-relations}
 
-普通集合本身不区分元素的先后顺序。为了在纯集合论框架内刻画有序结构、坐标系、关系与函数，必须首先将“有序对”归约到纯粹的集合概念。
+### 先确定所有可能的配对
 
-### 有序对与笛卡尔积
+有序对 $\left(a,b\right)$ 的第一项和第二项各有固定的位置。给定集合 $A,B$，先从 $A$ 选第一项，再从 $B$ 选第二项，所有可能的结果组成**笛卡尔积**。
 
-::: definition {#def-sets-ordered-pair title="库拉托夫斯基有序对与笛卡尔积"}
-对任意对象 $a, b$，定义有序对（Ordered Pair）为集合
+$$
+A\times B=\left\{\left(a,b\right)\mid a\in A,\ b\in B\right\}.
+$$ {#eq-sets-cartesian}
+
+::: example {#ex-sets-route-grid title="从六种可能中挑出三条线路"}
+取 $A=\left\{a,b\right\}$，$B=\left\{1,2,3\right\}$，分别表示起点和终点。每个格子对应一个有序对，打勾表示有直达车。
+
+| 起点 | 终点 1 | 终点 2 | 终点 3 |
+| --- | --- | --- | --- |
+| $a$ | ✓ | ✓ | — |
+| $b$ | — | ✓ | — |
+
+整张表有 $2\times 3=6$ 个位置。实际开通的线路只占其中三个，记成
+
+$$
+R=\left\{\left(a,1\right),\left(a,2\right),\left(b,2\right)\right\}.
+$$ {numbered=false}
+
+若只问「哪些起点能到终点 $2$」，沿第二个终点的列向下读，得到 $a,b$。
+:::
+
+对有限集，表格的行数乘列数给出 $\left\lvert A\times B\right\rvert=\left\lvert A\right\rvert\left\lvert B\right\rvert$。多于两个位置时，可以把前面的有序组整体作为第一项，再接入最后一项。例如 $\RR^3$ 中的点用三个实数按顺序表示。
+
+### 无序的集合怎样记录顺序
+
+::: definition {#def-sets-ordered-pair title="库拉托夫斯基有序对"}
+用一个单元素集单独标记第一项，再用一个集合记录两项：
 
 $$
 \left(a, b\right) \coloneqq \left\{\left\{a\right\}, \left\{a, b\right\}\right\}.
 $$ {#eq-sets-kuratowski}
-
-  集合 $A$ 与 $B$ 的笛卡尔积（Cartesian Product）定义为所有第一分量取自 $A$、第二分量取自 $B$ 的有序对构成的集合：
-
-$$
-A \times B = \left\{\left(a, b\right) \mid a \in A \land b \in B\right\}.
-$$ {#eq-sets-cartesian}
 :::
 
-库拉托夫斯基（Kazimierz Kuratowski）构造的精妙之处在于，仅用无序集合即可完全捕捉顺序信息。
+::: example {#ex-sets-pair-encoding title="交换分量后，哪个部分发生了变化？"}
+按 @ref(eq-sets-kuratowski) 展开，
+
+$$
+\begin{aligned}
+\left(1,2\right)&=\left\{\left\{1\right\},\left\{1,2\right\}\right\},\\
+\left(2,1\right)&=\left\{\left\{2\right\},\left\{1,2\right\}\right\}.
+\end{aligned}
+$$ {numbered=false}
+
+记录两项的集合一样，单独标出的第一项却不同。若两个分量相等，例如 $\left(1,1\right)$，外层集合只剩一个元素 $\left\{1\right\}$。
+:::
 
 ::: proposition {#prop-sets-kuratowski title="有序对的特征性质"}
-按@ref(eq-sets-kuratowski)定义的有序对满足
+按 @ref(eq-sets-kuratowski) 定义的有序对满足
 
 $$
 \left(a, b\right) = \left(c, d\right) \iff a = c \land b = d.
@@ -92,29 +70,43 @@ $$ {#eq-sets-ordered-pair}
 :::
 
 ::: proof
-充分性显然。下证必要性：设 $\left\{\left\{a\right\}, \left\{a, b\right\}\right\} = \left\{\left\{c\right\}, \left\{c, d\right\}\right\}$。分两种情形讨论：
+**分量相同推出有序对相同。** 将 $a=c$、$b=d$ 代回定义，两边得到同一个集合。
 
-- 若 $a = b$，则左端退化为 $\left\{\left\{a\right\}\right\}$，仅含一个元素；故右端亦必仅含一个元素，从而 $\left\{c\right\} = \left\{c, d\right\} = \left\{a\right\}$，立得 $a = b = c = d$。
-- 若 $a \neq b$，则左端恰含一个单元素集 $\left\{a\right\}$ 与一个二元素集 $\left\{a, b\right\}$。由于两集合相等，右端亦必由单元素集与二元素集构成，故 $\left\{a\right\} = \left\{c\right\}$ 且 $\left\{a, b\right\} = \left\{c, d\right\}$。前者给出 $a = c$；再结合 $a \neq b$ 与 $\left\{a, b\right\} = \left\{a, d\right\}$ 即得 $b = d$。
+**从有序对还原分量。** 假设 $\left(a,b\right)=\left(c,d\right)$。取外层集合中所有成员的交集，左边得到 $\left\{a\right\}$，右边得到 $\left\{c\right\}$，所以 $a=c$。再取所有成员的并集，得到 $\left\{a,b\right\}=\left\{a,d\right\}$。
+
+若 $b=a$，这个并集只有一个元素，故 $d=a=b$。若 $b\ne a$，并集中除 $a$ 外的唯一元素就是 $b$，也就是 $d$。
 :::
 
-当 $A, B$ 为有限集时，显然有 $\left\lvert A \times B \right\rvert = \left\lvert A \right\rvert \cdot \left\lvert B \right\rvert$。递归地，可定义 $n$ 元有序组 $\left(a_1, \dots, a_n\right) \coloneqq \left(\left(a_1, \dots, a_{n-1}\right), a_n\right)$ 与 $n$ 重笛卡尔积 $A_1 \times \dots \times A_n$；例如欧氏空间 $\RR^3 = \RR \times \RR \times \RR$ 即由实数三元组构成。
-
-### 二元关系及其基本性质
+### 逆关系与关系复合
 
 ::: definition {#def-sets-relation title="二元关系、逆关系与关系复合"}
-从集合 $A$ 到集合 $B$ 的二元关系（Binary Relation）定义为笛卡尔积的任意子集 $R \subseteq A \times B$。若 $\left(a, b\right) \in R$，通常写作 $a R b$。
+从 $A$ 到 $B$ 的**二元关系**是任意子集 $R\subseteq A\times B$。当 $\left(a,b\right)\in R$ 时，写作 $aRb$。
 
-**·** $R$ 的逆关系（Inverse Relation）定义为 $R^{-1} = \left\{\left(b, a\right) \in B \times A \mid \left(a, b\right) \in R\right\}$。
+**逆关系** $R^{-1}$ 将每个有序对的两个位置互换，即 $bR^{-1}a$ 当且仅当 $aRb$。
 
-**·** 若另有关系 $S \subseteq B \times C$，则复合关系（Composition） $S \circ R \subseteq A \times C$ 定义为
+给定 $S\subseteq B\times C$，**复合关系** $S\circ R$ 从 $A$ 指向 $C$。先经过 $R$，再经过 $S$：
 
 $$
-S \circ R = \left\{\left(a, c\right) \in A \times C \mid \exists b \in B,\, \left(a, b\right) \in R \land \left(b, c\right) \in S\right\}.
+a\left(S\circ R\right)c
+\iff \exists b\in B,\quad aRb\land bSc.
 $$ {#eq-sets-rel-comp}
 :::
 
-当 $A = B$ 时，称 $R \subseteq A \times A$ 为 $A$ 上的二元关系。根据关系在 $A$ 上满足的逻辑公理（汇总于@ref(tab-sets-relation-props)），可以划分出等价关系与序关系这两大核心数学结构。
+::: example {#ex-sets-route-composition title="查回程与查换乘有什么区别？"}
+沿用 @ref(ex-sets-route-grid)。逆关系中有 $\left(2,a\right)$，它表示原表里有从 $a$ 到 $2$ 的车。它没有提供实际返程班次的信息。
+
+再开一段线路 $S=\left\{\left(1,u\right),\left(2,u\right),\left(3,v\right)\right\}$。
+
+- 从 $a$ 可经 $1$ 或 $2$ 到达 $u$。这两条路线的首尾相同，复合关系中只记一次。
+- 从 $b$ 可经 $2$ 到达 $u$。
+- 终点 $v$ 只能从 $3$ 到达，第一段却没有车到 $3$。
+
+因此 $S\circ R=\left\{\left(a,u\right),\left(b,u\right)\right\}$。中转站只需存在，不要求唯一。
+:::
+
+## 怎样检查关系的性质 {#sec-sets-relation-tests}
+
+当起点和终点来自同一集合 $A$ 时，可以检查箭头能否反向、能否首尾相接，以及每个点是否指向自身。@ref(tab-sets-relation-props) 中的条件都要求对 $A$ 中全部相应元素成立。
 
 ::: table {#tab-sets-relation-props caption="集合 $A$ 上二元关系的常见性质"}
 | **性质** | **英文** | **一阶逻辑条件（$\forall a, b, c \in A$）** |
@@ -128,13 +120,21 @@ $$ {#eq-sets-rel-comp}
 | 完全性 | Connex | $a \neq b \Rightarrow a R b \lor b R a$ |
 :::
 
-::: remark
-“反对称性”并非“对称性”的逻辑否定。例如，集合 $A$ 上的恒等关系 $\Delta_A = \left\{\left(a, a\right) \mid a \in A\right\}$ 同时具有对称性与反对称性；实数集上的序关系 $\leq$ 具有反对称性但不具对称性；而某些非退化关系既不对称也不反对称。此外，包含给定关系 $R$ 且满足某指定性质（如自反、对称或传递）的最小关系称为 $R$ 的相应闭包（Closure）；例如有向图邻接关系的传递闭包恰好刻画了顶点间的可达性。
+::: example {#ex-sets-symmetry title="对称与反对称会同时成立吗？"}
+在 $A=\left\{1,2,3\right\}$ 上，恒等关系 $\Delta_A=\left\{\left(a,a\right)\mid a\in A\right\}$ 只有自环。每条箭头反向后仍存在，所以它对称。不同点间没有双向箭头，所以它也反对称。
+
+再看 $R=\left\{\left(1,2\right),\left(2,1\right),\left(2,3\right)\right\}$。箭头 $2\to3$ 缺少反向箭头，破坏了对称性。$1$ 与 $2$ 不同却互相指向，破坏了反对称性。这个关系两者都不满足。
+:::
+
+::: example {#ex-sets-transitive-closure title="最少补几条箭头才能传递？"}
+取 $R=\left\{\left(1,2\right),\left(2,3\right),\left(3,4\right)\right\}$。先拼接两段路径，得到必须补上的 $1\to3$ 与 $2\to4$。这时 $1\to3$ 和 $3\to4$ 又要求 $1\to4$。
+
+补齐三条后，所有从小到大的箭头都已出现，不会再产生新要求。每一条新增箭头都由传递性强制得到，因此所得关系是包含 $R$ 的最小传递关系，称为**传递闭包**。它记录由至少一条边组成的路径能到达哪些点。
 :::
 
 ## 等价关系、划分与商集 {#sec-sets-equivalence}
 
-等价关系是数学中执行“分类”与“等同粘合”的核心机制——整数模同余、分数构造、商群、商环与商拓扑本质上都是同一集合论原理的体现。
+把学生按出生月份分组。两人同月出生，互换顺序不影响结果。若甲和乙同月，乙和丙同月，甲和丙也同月。加上每个人都与自己同月，这三条性质正好保证分组不会重叠。
 
 ::: definition {#def-sets-equiv-relation title="等价关系、等价类与商集"}
 若集合 $A$ 上的二元关系 $\sim$ 同时满足自反性、对称性与传递性，则称 $\sim$ 为 $A$ 上的等价关系（Equivalence Relation）。对任意 $a \in A$，定义 $a$ 的等价类（Equivalence Class）为
@@ -143,66 +143,76 @@ $$
 \left[a\right] = \left\{x \in A \mid x \sim a\right\}.
 $$ {#eq-sets-equiv-class}
 
-  全体等价类构成的集合族称为 $A$ 关于 $\sim$ 的商集（Quotient Set），记作
+全体等价类构成的集合族称为 $A$ 关于 $\sim$ 的商集（Quotient Set），记作
 
 $$
 A / {\sim} = \left\{\left[a\right] \mid a \in A\right\}.
 $$ {#eq-sets-quotient}
 :::
 
-::: definition {#def-sets-partition-quotient title="集合划分"}
-非空子集族 $\Pi \subseteq \mathcal{P}\left(A\right)$ 称为集合 $A$ 的一个划分（Partition），若满足：(1) 每个块 $B \in \Pi$ 非空；(2) 任意不同两块 $B_1, B_2 \in \Pi$ 两两不相交；(3) $\displaystyle \bigcup_{B \in \Pi} B = A$。（当 $A = \emptyset$ 时，约定其唯一划分为空族 $\emptyset$。）
+::: example {#ex-sets-blocks title="代表元不同，等价类可以相同"}
+设甲、丙出生在三月，乙出生在七月，研究对象只有这三个人。则
+
+$$
+\begin{aligned}
+\left[\text{甲}\right]=\left[\text{丙}\right]&=\left\{\text{甲},\text{丙}\right\},\\
+\left[\text{乙}\right]&=\left\{\text{乙}\right\}.
+\end{aligned}
+$$ {numbered=false}
+
+商集有两个元素，每个元素都是一组人。其余月份没有人，不会产生空的等价类。
 :::
 
-::: theorem {#thm-sets-equiv-partition title="等价关系与划分基本定理"}
-集合 $A$ 上的全体等价关系与 $A$ 的全体划分之间存在自然的一一对应：
+::: definition {#def-sets-partition-quotient title="集合划分"}
+集合 $A$ 的一个**划分**是满足以下条件的子集族 $\Pi\subseteq\mathcal P\left(A\right)$。
 
-1. 若 $\sim$ 是 $A$ 上的等价关系，则商集 $A / {\sim}$ 构成 $A$ 的一个划分；
-2. 若 $\Pi$ 是 $A$ 的一个划分，则定义 $a \sim_\Pi b \iff \exists B \in \Pi\,\left(a \in B \land b \in B\right)$ 给出 $A$ 上唯一的等价关系，使其商集恰好等于 $\Pi$。
+1. 每个块 $B\in\Pi$ 都非空。
+2. 不同的块两两不相交。
+3. 所有块的并集为 $A$。
+
+因此每个元素恰好属于一个块。空集的唯一划分是空族。
+:::
+
+::: theorem {#thm-sets-equiv-partition title="等价关系与划分的一一对应"}
+集合 $A$ 上的每个等价关系都给出一个划分，其块是全部不同的等价类。反过来，每个划分 $\Pi$ 都唯一确定一个等价关系，即两个元素属于同一块。
 :::
 
 ::: proof
-(1) 设 $\sim$ 为 $A$ 上等价关系。对任意 $a \in A$，由自反性有 $a \in \left[a\right]$，故每个等价类均非空，且 $\displaystyle \bigcup_{a \in A} \left[a\right] = A$。下证任意两等价类 $\left[a\right], \left[b\right]$ 要么相等、要么不相交。假设 $\left[a\right] \cap \left[b\right] \neq \emptyset$，取 $c \in \left[a\right] \cap \left[b\right]$，则 $c \sim a$ 且 $c \sim b$。由对称性与传递性得 $a \sim b$。于是对任意 $x \in \left[a\right]$，由 $x \sim a$ 及 $a \sim b$ 得 $x \sim b$，即 $\left[a\right] \subseteq \left[b\right]$；同理 $\left[b\right] \subseteq \left[a\right]$，故 $\left[a\right] = \left[b\right]$。由此 $A / {\sim}$ 确为 $A$ 的一个划分。
+**先证明覆盖。** 由自反性，$a\in\left[a\right]$。所以每个等价类非空，且没有元素被遗漏。
 
-  (2) 反之，设 $\Pi$ 为 $A$ 的划分，按题设定义 $\sim_\Pi$。因 $\displaystyle \bigcup_{B \in \Pi} B = A$，每个 $a \in A$ 必属某块 $B \in \Pi$，故 $a \sim_\Pi a$（自反）；定义本身关于 $a, b$ 对称（对称）；若 $a, b \in B_1$ 且 $b, c \in B_2$，因 $b \in B_1 \cap B_2$ 且划分块两两不相交，必有 $B_1 = B_2$，故 $a, c \in B_1$，即 $a \sim_\Pi c$（传递）。且易验证对任意 $a \in B \in \Pi$ 有 $\left[a\right]_{\sim_\Pi} = B$，从而 $A / {\sim_\Pi} = \Pi$。上述两个构造互为逆过程，建立了一一对应。
+**再证明相交的类相等。** 取 $c\in\left[a\right]\cap\left[b\right]$，则 $c\sim a$ 且 $c\sim b$。由对称性与传递性得到 $a\sim c\sim b$，故 $a\sim b$。
+
+若 $x\in\left[a\right]$，则 $x\sim a$。接上 $a\sim b$ 得 $x\sim b$，所以 $\left[a\right]\subseteq\left[b\right]$。交换 $a,b$ 得反向包含。于是不同的类一定不相交。
+
+**从划分恢复关系。** 规定 $a\sim_\Pi b$ 当且仅当 $a,b$ 在同一块中。每个元素都有所属的块，故关系自反。交换两人不改变所属的块，故关系对称。若 $a,b$ 在一块中，$b,c$ 在另一块中，由于 $b$ 只能属于一个块，这两块必相同，故 $a\sim_\Pi c$。
+
+**核对唯一性。** 按此关系，$a$ 的等价类恰是含 $a$ 的那个块。反过来，在任何等价关系下，$a\sim b$ 恰好等价于 $a,b$ 属于同一等价类。两个构造互相还原。
 :::
 
-::: example {#ex-sets-mod3 title="整数模 $m$ 同余与商集 $\\ZZ / m\\ZZ$"}
-固定正整数 $m \geq 1$，在 $\ZZ$ 上定义关系 $a \equiv b \pmod{m} \iff m \mid \left(a - b\right)$。易验证其满足自反、对称与传递性。例如当 $m = 3$ 时，商集 $\ZZ / 3\ZZ = \left\{\left[0\right], \left[1\right], \left[2\right]\right\}$ 将整数集精确划分为三个两两不相交的剩余类：
+::: example {#ex-sets-mod3 title="按余数给整数分组"}
+固定正整数 $m$，规定 $a\sim b$ 当且仅当 $m\mid\left(a-b\right)$。差为零说明自反，差取相反数不影响整除说明对称。若 $m$ 同时整除 $a-b$ 和 $b-c$，它也整除两者的和 $a-c$，故关系传递。
+
+取 $m=3$，由 @ref(thm-sets-equiv-partition)，全部整数分成三个剩余类：
 
 $$
-\left[0\right] = 3\ZZ, \qquad \left[1\right] = 3\ZZ + 1, \qquad \left[2\right] = 3\ZZ + 2.
+\begin{aligned}
+\left[0\right]&=3\ZZ,\\
+\left[1\right]&=3\ZZ+1,\\
+\left[2\right]&=3\ZZ+2.
+\end{aligned}
 $$ {numbered=false}
+
+例如 $-1=3\cdot\left(-1\right)+2$，所以 $\left[-1\right]=\left[2\right]$。商集 $\ZZ/3\ZZ$ 的元素是这三个类，$0,1,2$ 只是各自选出的代表元。
 :::
 
-## 偏序、良序与格论 {#sec-sets-orders}
+## 随堂练习 {#sec-sets-relations-review}
 
-与刻画“分类等同”的等价关系并列，另一类核心二元关系用于刻画元素间的“先后次序”与“层级大小”。
-
-### 偏序、全序与良序
-
-::: definition {#def-sets-orders title="偏序集、全序集与良序集"}
-1. 若集合 $P$ 上的二元关系 $\preceq$ 同时满足自反性、反对称性与传递性，则称 $\preceq$ 为偏序（Partial Order），二元组 $\left(P, \preceq\right)$ 称为偏序集（Poset）。
-2. 若偏序集 $\left(P, \preceq\right)$ 中任意两元素皆可比较，即 $\forall a, b \in P,\, a \preceq b \lor b \preceq a$，则称其为全序集（Total Order / Chain）。
-3. 若全序集 $\left(P, \preceq\right)$ 的每个非空子集 $S \subseteq P$ 均存在最小元素（即 $\exists m \in S,\, \forall x \in S,\, m \preceq x$），则称 $\left(P, \preceq\right)$ 为良序集（Well-ordered Set）。
+::: exercise {#ex-sets-neighbours title="相差不超过一可以用来分组吗？"}
+在 $\left\{1,2,3\right\}$ 上规定 $aRb$ 当且仅当 $\left\lvert a-b\right\rvert\leq1$。逐项判断等价关系的三个条件。若只允许添加有序对，怎样得到包含它的最小等价关系？
 :::
 
-三类序结构呈现严格的递进关系：每个良序集必为全序集，每个全序集必为偏序集，但反之皆不然。例如，幂集 $\left(\mathcal{P}\left(A\right), \subseteq\right)$ 在 $\left\lvert A \right\rvert \geq 2$ 时只是偏序集（单元素集 $\left\{a\right\}$ 与 $\left\{b\right\}$ 不可比较）；实数集 $\left(\RR, \leq\right)$ 与整数集 $\left(\ZZ, \leq\right)$ 是全序集但非良序集（如开区间 $\left(0, 1\right) \subseteq \RR$ 与 $\ZZ$ 自身均无最小元）；而自然数集 $\left(\NN, \leq\right)$ 是最经典的良序集，这正是数学归纳法成立的根本原因。有限偏序集的覆盖关系通常以哈斯图（Hasse Diagram）呈现，即省略所有自反环与可由传递性推出的边，仅在直接覆盖的上下元素间连线。
-
-### 界、确界、极值元与格结构
-
-设 $\left(P, \preceq\right)$ 为偏序集，$S \subseteq P$ 为非空子集。若 $u \in P$ 满足 $\forall x \in S,\, x \preceq u$，称 $u$ 为 $S$ 的上界（Upper Bound）；若 $S$ 的全体上界组成的集合存在最小元，则称此唯一元素为 $S$ 的上确界（Supremum），记作 $\sup S$。对偶地，可定义下界（Lower Bound）与下确界（Infimum） $\inf S$。
-
-另一方面，应仔细区分最大元与极大元：若 $m \in S$ 满足 $\forall x \in S,\, x \preceq m$，称 $m$ 为 $S$ 的最大元（Maximum）（若存在必唯一，且必等于 $\sup S$）；若 $m \in S$ 满足 $S$ 中不存在严格大于 $m$ 的元素（即 $\forall x \in S,\, m \preceq x \Rightarrow x = m$），则称 $m$ 为 $S$ 的极大元（Maximal Element）。在一般偏序集中，最大元必为唯一极大元，但存在多个极大元而无最大元的情形十分常见（例如在 $\mathcal{P}\left(\left\{1, 2, 3\right\}\right) \setminus \left\{\left\{1, 2, 3\right\}\right\}$ 中，$\left\{1, 2\right\}$、$\left\{1, 3\right\}$ 与 $\left\{2, 3\right\}$ 均为极大元，但无最大元）。
-
-::: example {#ex-sets-sup-inf title="实数集的上确界性质"}
-在全序集 $\left(\RR, \leq\right)$ 中取子集 $S = \left(0, 1\right)$。其上界全体为 $\left[1, +\infty\right)$，下界全体为 $\left(-\infty, 0\right]$，故 $\sup S = 1$、$\inf S = 0$，但由于 $0, 1 \notin S$，$S$ 既无最大元也无最小元。实数系之所以不同于有理数系 $\QQ$，关键在于满足确界原理（Least Upper Bound Property）：任何非空有上界的实数子集必在 $\RR$ 中存在上确界。
+::: solution {fold="closed"}
+因为 $\left\lvert a-a\right\rvert=0$ 且交换两项不改变绝对值，关系自反且对称。但 $1R2$、$2R3$ 成立，$1R3$ 不成立，故缺少传递性。补上 $\left(1,3\right)$ 与 $\left(3,1\right)$ 后，所有元素都互相关联，划分只有一个块。前者由传递性强制要求，后者由对称性强制要求。
 :::
 
-当偏序集中任意有限或任意子集均确保存在上下确界时，便得到代数与序理论交汇的重要结构——格。
-
-::: definition {#def-sets-lattice title="格与完备格"}
-若偏序集 $\left(L, \preceq\right)$ 中任意两个元素 $a, b \in L$ 均存在上确界（称为并 / Join，记作 $a \lor b \coloneqq \sup\left\{a, b\right\}$）与下确界（称为交 / Meet，记作 $a \land b \coloneqq \inf\left\{a, b\right\}$），则称 $\left(L, \preceq\right)$ 为格（Lattice）。若 $L$ 的任意子集 $S \subseteq L$ 均存在 $\sup S$ 与 $\inf S$，则称其为完备格（Complete Lattice）。
-:::
-
-对任意集合 $A$，幂集偏序集 $\left(\mathcal{P}\left(A\right), \subseteq\right)$ 构成典型的完备格，其中任意子族 $\mathcal{S} \subseteq \mathcal{P}\left(A\right)$ 的上确界与下确界分别由并集 $\displaystyle \bigcup \mathcal{S}$ 与交集 $\displaystyle \bigcap \mathcal{S}$ 给出；正整数集配上整除偏序 $\left(\NN^+, \mid\right)$ 则构成格（$a \lor b = \lcm\left(a, b\right)$，$a \land b = \gcd\left(a, b\right)$），但它不是完备格，因为无限子集 $\NN^+$ 无上界。
+继续练习可选 @ref(ex-sets-34)（判断性质）、@ref(ex-sets-36)（关系闭包）与 @ref(ex-sets-38)（实数上的等价类）。下一章改用关系表示次序，看看为什么有些元素无法比较。

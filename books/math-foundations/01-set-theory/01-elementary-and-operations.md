@@ -1,37 +1,47 @@
 ---
 id: ch-sets-elementary
-title: "基础集合论与集合运算"
+title: "集合及其运算"
 ---
 
-# 基础集合论与集合运算
+# 集合及其运算
 
-集合论（Set Theory）是现代数学大厦的基石。自康托尔（Georg Cantor）在十九世纪末创立无穷集合理论以来，几乎所有核心数学对象——包括自然数、实数、函数、向量空间、拓扑空间与概率空间——均可在集合论框架内获得严密定义（入门导引参见[@halmos-naive-set-theory]，系统公理化构造参见[@enderton-set-theory]）。本章建立初等集合论的基本记号与运算体系，为后续逻辑、关系、映射与测度论的展开提供统一语言。
+一份数学课名单上有 $30$ 人，一份物理课名单上有 $25$ 人，其中 $10$ 人同时选了两门课。要准备多少份讲义，才能让每个选课的人恰好领一份？如果只给选了一门课的人发，又要多少份？
+
+先用几个人的名单看清每种运算选中了谁，再回到人数统计。本章从元素出发证明集合相等，最后用同样的思路检查每个人究竟被算了几次 [@halmos-naive-set-theory; @enderton-set-theory]。
 
 ## 集合的基本概念 {#sec-sets-elementary}
 
-在初等阶段，我们以直觉方式理解“集合”与“隶属”这两个最原始的概念；至于为何不能无限制地按任意性质构造集合，将在第六章的公理化体系（@ref(sec-sets-axiomatic)）中详加剖析。
-
-### 集合、元素与外延原则
+### 名单中的一项是什么
 
 ::: definition {#def-sets-set-element title="集合与隶属关系"}
 集合（Set）是指由若干确定且彼此可区分的对象汇集而成的整体，构成集合的各个对象称为该集合的元素（Element）。若对象 $x$ 是集合 $A$ 的元素，称 $x$ 属于 $A$，记作 $x \in A$；否则称 $x$ 不属于 $A$，记作 $x \notin A$。
 :::
 
-集合完全由其所包含的元素唯一确定，而不依赖于元素的书写顺序或重复次数。这一性质在公理化体系中被称为外延原则（Extensionality）。例如，$\left\{1, 2, 2, 3\right\} = \left\{3, 2, 1\right\} = \left\{1, 2, 3\right\}$。需要注意，集合本身亦可以作为另一集合的元素，从而形成层级嵌套结构。
+集合由它的元素确定。书写顺序和重复次数不改变集合，例如 $\left\{1,2,2,3\right\}=\left\{3,2,1\right\}$。这叫作**外延原则**。
 
-::: example {#ex-sets-nested-set title="嵌套集合与层级辨析"}
-考虑集合 $B = \left\{1, \left\{2, 3\right\}\right\}$。该集合恰含两个元素，即数字 $1$ 与二元集合 $\left\{2, 3\right\}$，故有 $1 \in B$ 且 $\left\{2, 3\right\} \in B$，但 $2 \notin B$ 且 $3 \notin B$。若需记录元素出现的重数（如组合计数或代数根重数），则应采用多重集合（Multiset），其严格定义为二元组 $\left(A, m\right)$，其中重数函数 $m \colon A \to \NN^+$ 指定每个元素的出现次数。
+::: example {#ex-sets-nested-set title="名单里放进了一个集合"}
+令 $B=\left\{1,\left\{2,3\right\}\right\}$。先只读最外层花括号，里面有两项，分别是 $1$ 和 $\left\{2,3\right\}$。
+
+- $\left\{2,3\right\}\in B$，因为这个集合作为一个整体出现。
+- $2\notin B$，因为 $2$ 只出现在内层集合中。
+- $\left\{2,3\right\}\nsubseteq B$，因为子集要求 $2$ 和 $3$ 各自都是 $B$ 的元素。
+
+判断隶属时找整个对象，判断包含时逐个检查元素。
 :::
 
-在数学实践中，描述集合主要有三种方式：当元素较少或规律一目了然时采用列举法，如 $A = \left\{2, 4, 6, 8, 10\right\}$；更一般地，给定背景集合 $U$ 及关于元素 $x$ 的谓词 $P\left(x\right)$，采用描述法（Set-builder Notation）记作
+### 列举、描述与区间
+
+列举法直接写出元素。描述法先指定范围 $U$，再用条件 $P$ 筛选：
 
 $$
-A = \left\{x \in U \mid P\left(x\right)\right\},
+A=\left\{x\in U\mid P\left(x\right)\right\}.
 $$ {#eq-sets-builder}
 
-例如偶数集合可写为 $\left\{x \in \ZZ \mid \exists k \in \ZZ,\, x = 2k\right\}$；而在实数分析中，连续子集通常采用区间记号，如开区间 $\left(a, b\right) = \left\{x \in \RR \mid a < x < b\right\}$、闭区间 $\left[a, b\right] = \left\{x \in \RR \mid a \leq x \leq b\right\}$、半开区间 $\left[a, b\right)$ 与 $\left(a, b\right]$，以及无界区间 $\left(-\infty, a\right]$ 与 $\left(a, +\infty\right)$。
+::: example {#ex-sets-domain-filter title="同一个条件，两个不同的集合"}
+取条件 $0<x\leq 4$。在整数中得到 $\left\{1,2,3,4\right\}$，在实数中得到区间 $\left(0,4\right]$。左边的圆括号排除 $0$，右边的方括号保留 $4$。数 $1/2$ 只出现在第二个集合中。
+:::
 
-全书频繁使用的基础数系约定汇总于@ref(tab-sets-number-sets)，它们构成严格递增的包含链
+下表列出本书的数系约定。通过通常的嵌入把较小数系视为较大数系的子集，就有
 
 $$
 \NN \subsetneq \ZZ \subsetneq \QQ \subsetneq \RR \subsetneq \CC.
@@ -49,11 +59,9 @@ $$ {#eq-sets-number-chain}
 | $\RR^n, \CC^n$ | $n$ 维坐标空间 | 实或复 $n$ 元有序组全体 |
 :::
 
-::: remark
-全书统一采用集合论与数理逻辑的标准约定 $0 \in \NN$，即 $\NN = \left\{0, 1, 2, \dots\right\}$，而将正整数集记作 $\NN^+$。在分析学或数论文献中，部分作者约定 $0 \notin \NN$，阅读时应留意上下文说明。
-:::
+本书取 $0\in\NN$。读其他教材时先核对自然数是否从零开始。对描述法中为何要先指定范围的问题，参见 @ref(sec-sets-axiomatic)。
 
-### 空集、包含关系与集合相等
+## 空集、包含关系与集合相等 {#sec-sets-containment}
 
 ::: definition {#def-sets-subset title="子集与集合相等"}
 设 $A, B$ 为集合。若 $A$ 的每个元素都属于 $B$，则称 $A$ 是 $B$ 的子集（Subset），记作 $A \subseteq B$（亦称 $B$ 包含 $A$，记作 $B \supseteq A$），形式化地：
@@ -65,11 +73,22 @@ $$ {#eq-sets-subset}
   若 $A \subseteq B$ 且 $A \neq B$，称 $A$ 是 $B$ 的真子集（Proper Subset），记作 $A \subsetneq B$。两集合相等当且仅当它们互为子集：
 
 $$
-A = B \iff \forall x \,\left(x \in A \Leftrightarrow x \in B\right) \iff \left(A \subseteq B \land B \subseteq A\right).
+\begin{aligned}
+A=B&\iff \forall x,\ \left(x\in A\Leftrightarrow x\in B\right)\\
+   &\iff A\subseteq B\ \land\ B\subseteq A.
+\end{aligned}
 $$ {#eq-sets-equality}
 :::
 
-@ref(eq-sets-equality)确立了证明集合恒等式的最基本方法——双向包含法：要证 $A = B$，只需分别验证 $x \in A \Rightarrow x \in B$ 与 $x \in B \Rightarrow x \in A$。同时应严格区分元素与集合间的隶属关系 $x \in A$ 和集合与集合间的包含关系 $\left\{x\right\} \subseteq A$；仅含单个元素的集合 $\left\{a\right\}$ 称为单元素集（Singleton）。
+::: example {#ex-sets-both-ways title="用双向包含证明两种描述相同"}
+令 $A=\left\{2k+1\mid k\in\ZZ\right\}$，$B=\left\{2k-1\mid k\in\ZZ\right\}$。两边用的是不同的表达式，要证明它们列出同一批整数。
+
+**先证 $A\subseteq B$。** 任取 $x\in A$，写成 $x=2k+1$。改写为 $2\left(k+1\right)-1$，由于 $k+1$ 仍为整数，故 $x\in B$。
+
+**再证 $B\subseteq A$。** 任取 $x\in B$，写成 $x=2k-1=2\left(k-1\right)+1$，故 $x\in A$。由 @ref(eq-sets-equality) 得 $A=B$。
+
+如果把两边的 $k$ 都限制为自然数，第二步在 $k=0$ 时就会失败。此时 $-1$ 属于右边而不属于左边。
+:::
 
 ::: definition {#def-sets-empty-set title="空集与全集"}
 不含任何元素的集合称为空集（Empty Set），记作 $\emptyset$。在具体讨论范围内包含全部研究对象的固定背景集合称为全集（Universal Set），常记作 $U$ 或 $\Omega$。
@@ -86,18 +105,20 @@ $$ {#eq-sets-empty-subset}
 :::
 
 ::: proof
-对任意对象 $x$，命题 $x \in \emptyset$ 恒为假，故蕴含式 $x \in \emptyset \Rightarrow x \in A$ 空真（vacuously true），由此得 $\emptyset \subseteq A$。若 $\emptyset'$ 亦为不含任何元素的集合，则由上述性质同时有 $\emptyset \subseteq \emptyset'$ 与 $\emptyset' \subseteq \emptyset$，据外延原则 @ref(eq-sets-equality)即得 $\emptyset = \emptyset'$。
+**包含性。** 若 $\emptyset\nsubseteq A$，就必须找到一个属于空集却不属于 $A$ 的元素。空集没有元素，因此这样的反例不存在。
+
+**唯一性。** 若 $E,F$ 都没有元素，由刚证的包含性，$E\subseteq F$ 且 $F\subseteq E$。由双向包含得 $E=F$。
 :::
 
-特别需要注意 $\emptyset \neq \left\{\emptyset\right\}$：空集不含元素，而 $\left\{\emptyset\right\}$ 是一个单元素集，其唯一元素恰好是空集本身。
+::: example {#ex-sets-empty-box title="空集与只含空集的集合"}
+$\emptyset$ 有零个元素，$\left\{\emptyset\right\}$ 有一个元素。因此空集是后者的真子集，同时也是后者的一个元素。相比之下，$\emptyset\subseteq\emptyset$ 成立，但 $\emptyset\in\emptyset$ 不成立。
+:::
 
 ::: remark
 全集 $U$ 仅相对于给定论域（如实分析中的 $\RR$ 或概率论中的样本空间 $\Omega$）而言。在标准 ZFC 公理体系中，不存在包含“一切集合”的绝对全集（参见@ref(thm-sets-no-universal)）。
 :::
 
-### 基数与幂集
-
-为了度量集合的“大小”，我们引入基数（势）的初步概念；对无限集合基数的严格比较将在第五章通过双射系统建立（参见@ref(sec-sets-infinite)与@ref(sec-sets-cardinals)）。
+## 幂集与子集计数 {#sec-sets-powersets}
 
 ::: definition {#def-sets-powerset title="基数与幂集"}
 集合 $A$ 的基数（Cardinality）记作 $\left\lvert A \right\rvert$ 或 $\operatorname{card}\left(A\right)$；当 $A$ 为有限集时，$\left\lvert A \right\rvert$ 即其所含元素的个数。由 $A$ 的全部子集构成的集合称为 $A$ 的幂集（Power Set），记作
@@ -107,13 +128,18 @@ $$
 $$ {#eq-sets-powerset}
 :::
 
-显然对任意集合 $A$ 恒有 $\emptyset \in \mathcal{P}\left(A\right)$ 且 $A \in \mathcal{P}\left(A\right)$。例如，三元集 $A = \left\{a, b, c\right\}$ 的幂集共含 $8 = 2^3$ 个子集：
+::: example {#ex-sets-enumerate-power title="按元素个数列出全部子集"}
+设 $A=\left\{a,b,c\right\}$。按每个子集选了多少个元素分组。
 
-$$
-\mathcal{P}\left(A\right) = \left\{\emptyset, \left\{a\right\}, \left\{b\right\}, \left\{c\right\}, \left\{a, b\right\}, \left\{a, c\right\}, \left\{b, c\right\}, \left\{a, b, c\right\}\right\}.
-$$ {numbered=false}
+| 选取个数 | 对应的子集 | 数量 |
+| --- | --- | ---: |
+| 0 | $\emptyset$ | 1 |
+| 1 | $\left\{a\right\}$、$\left\{b\right\}$、$\left\{c\right\}$ | 3 |
+| 2 | $\left\{a,b\right\}$、$\left\{a,c\right\}$、$\left\{b,c\right\}$ | 3 |
+| 3 | $A$ | 1 |
 
-这一计数规律对任意有限集普遍成立。
+这八个集合都是幂集的元素。最容易遗漏的是一个都不选和全部选中这两种情况。
+:::
 
 ::: proposition {#prop-sets-powerset-size title="有限集幂集的基数"}
 若有限集合 $A$ 满足 $\left\lvert A \right\rvert = n$（$n \in \NN$），则其幂集的基数为
@@ -124,80 +150,116 @@ $$ {#eq-sets-powerset-size}
 :::
 
 ::: proof
-对 $n$ 施数学归纳法。当 $n = 0$ 时，$A = \emptyset$，$\mathcal{P}\left(\emptyset\right) = \left\{\emptyset\right\}$，故 $\left\lvert \mathcal{P}\left(\emptyset\right) \right\rvert = 1 = 2^0$，命题成立。假设对所有 $k$ 元集均有 $\left\lvert \mathcal{P}\left(B\right) \right\rvert = 2^k$。任取 $\left(k + 1\right)$ 元集 $A$ 及固定元素 $a_0 \in A$，记 $B = A \setminus \left\{a_0\right\}$，则 $\left\lvert B \right\rvert = k$。$A$ 的子集恰分为互不相交的两类：不含 $a_0$ 的子集（即 $\mathcal{P}\left(B\right)$）与含 $a_0$ 的子集（形如 $S \cup \left\{a_0\right\}$，其中 $S \in \mathcal{P}\left(B\right)$）。两类子集各有 $2^k$ 个，故 $\left\lvert \mathcal{P}\left(A\right) \right\rvert = 2^k + 2^k = 2^{k+1}$。由归纳法，@ref(eq-sets-powerset-size)对一切 $n \in \NN$ 成立。
+**基础步骤。** 当 $n=0$ 时，唯一的子集是空集，所以幂集有 $1=2^0$ 个元素。
+
+**归纳步骤。** 假设每个 $k$ 元集有 $2^k$ 个子集。从一个 $k+1$ 元集 $A$ 中取出一个元素 $a$，余下的集合记为 $B$。
+
+- 不含 $a$ 的子集就是 $B$ 的全部子集，共 $2^k$ 个。
+- 含 $a$ 的子集可由 $B$ 的每个子集添上 $a$ 得到。删去 $a$ 就能还原，因此也有 $2^k$ 个。
+
+两组没有重叠，也没有遗漏，合计 $2^k+2^k=2^{k+1}$ 个。
 :::
 
-对于无限集合，幂集基数同样严格大于原集合基数，这一深刻结论即著名的康托尔定理（@ref(thm-sets-cantor)）。
+::: example {#ex-sets-restricted-subsets title="固定一个必选项和一个禁选项"}
+有五门课可选，其中数学必须选，物理不能选，其他三门任选。删去这两个已经确定的选项，剩余选择与三元集的子集一一对应，故有 $2^3=8$ 种选法。
+:::
+
+无穷集合的大小怎样比较，见 @ref(sec-sets-infinite) 和 @ref(sec-sets-cardinals)。幂集的大小总是严格超过原集合，见 @ref(thm-sets-cantor)。
 
 ## 集合运算与计数原理 {#sec-sets-operations}
 
-下面在固定全集 $U$ 中引入集合的基本代数运算，并建立德摩根对偶律与容斥计数原理。
-
-### 基本运算与不相交性
-
 ::: definition {#def-sets-basic-ops title="基本集合运算"}
-设 $A, B \subseteq U$。定义如下五种基本运算：
+固定全集 $U$，设 $A,B\subseteq U$。对 $x\in U$，以下条件决定它是否被保留。
 
-1. 并集（Union）：$A \cup B = \left\{x \in U \mid x \in A \lor x \in B\right\}$；
-
-2. 交集（Intersection）：$A \cap B = \left\{x \in U \mid x \in A \land x \in B\right\}$；
-
-3. 差集（Set Difference）：$A \setminus B = \left\{x \in U \mid x \in A \land x \notin B\right\}$；
-
-4. 补集（Complement）：$A^c = U \setminus A = \left\{x \in U \mid x \notin A\right\}$；
-
-5. 对称差（Symmetric Difference）：
+- **并集** $A\cup B$ 要求 $x\in A$ 或 $x\in B$，允许同时属于两者。
+- **交集** $A\cap B$ 要求 $x\in A$ 且 $x\in B$。
+- **差集** $A\setminus B$ 要求 $x\in A$ 且 $x\notin B$。
+- **补集** $A^c=U\setminus A$ 要求 $x\notin A$。
+- **对称差** $A\triangle B$ 要求 $x$ 恰好属于其中一个集合。
 
 $$
-A \triangle B = \left(A \setminus B\right) \cup \left(B \setminus A\right) = \left(A \cup B\right) \setminus \left(A \cap B\right).
+\begin{aligned}
+A\triangle B
+&=\left(A\setminus B\right)\cup\left(B\setminus A\right)\\
+&=\left(A\cup B\right)\setminus\left(A\cap B\right).
+\end{aligned}
 $$ {#eq-sets-symdiff}
+:::
+
+![基本集合运算的韦恩图示意：并集、交集、差集与对称差](../assets/figures/sets_operations_venn.png) {#fig-sets-ops-venn caption="基本集合运算的韦恩图示意：并集、交集、差集与对称差"}
+
+::: example {#ex-sets-basic-ops title="用两份名单核对运算方向"}
+用编号表示学生。设 $U=\left\{1,2,3,4,5,6\right\}$，数学名单 $A=\left\{1,2,3\right\}$，物理名单 $B=\left\{3,4,5\right\}$。
+
+| 想找的人 | 运算 | 结果 |
+| --- | --- | --- |
+| 至少选一门 | $A\cup B$ | $\left\{1,2,3,4,5\right\}$ |
+| 两门都选 | $A\cap B$ | $\left\{3\right\}$ |
+| 只选数学 | $A\setminus B$ | $\left\{1,2\right\}$ |
+| 只选物理 | $B\setminus A$ | $\left\{4,5\right\}$ |
+| 恰选一门 | $A\triangle B$ | $\left\{1,2,4,5\right\}$ |
+| 没选数学 | $A^c$ | $\left\{4,5,6\right\}$ |
+
+编号 $6$ 的人两门都没选。若把全集缩小到两份名单的并集，前五行不变，最后一行就只剩 $4,5$。
 :::
 
 ::: definition {#def-sets-disjoint title="不相交与两两不相交"}
 若 $A \cap B = \emptyset$，称 $A$ 与 $B$ 不相交（Disjoint）。若集合族 $\left\{A_i\right\}_{i \in I}$ 满足对任意 $i, j \in I$，只要 $i \neq j$ 就有 $A_i \cap A_j = \emptyset$，则称该集合族两两不相交（Pairwise Disjoint）。
 :::
 
-上述四种二元运算的区域关系如@ref(fig-sets-ops-venn)所示。
-
-![基本集合运算的韦恩图示意：并集、交集、差集与对称差](../assets/figures/sets_operations_venn.png) {#fig-sets-ops-venn caption="基本集合运算的韦恩图示意：并集、交集、差集与对称差"}
-
-::: example {#ex-sets-basic-ops title="基本运算与对称差检验"}
-取全集 $U = \left\{1, 2, 3, 4, 5\right\}$，$A = \left\{1, 2, 3\right\}$，$B = \left\{3, 4, 5\right\}$。直接按定义计算得 $A \cup B = U$，$A \cap B = \left\{3\right\}$，$A \setminus B = \left\{1, 2\right\}$，$A^c = \left\{4, 5\right\}$，以及 $A \triangle B = \left\{1, 2, 4, 5\right\}$。注意到 $A \setminus B \neq B \setminus A$，说明差集不满足交换律；而对称差既满足交换律又满足结合律，它实际上在幂集 $\mathcal{P}\left(U\right)$ 上诱导出以 $\emptyset$ 为单位元的阿贝尔群结构（详见@ref(def-sets-boolean)）。
+::: example {#ex-sets-disjoint-counter title="没有共同元素，能推出两两不相交吗？"}
+取 $A=\left\{1,2\right\}$、$B=\left\{2,3\right\}$、$C=\left\{1,3\right\}$。三者的交集为空，但 $A\cap B=\left\{2\right\}$，所以它们并非两两不相交。前者只排除了同时出现在三个集合中的元素。
 :::
 
-### 集合代数运算律与德摩根定律
-
-集合的并、交、补运算构成布尔代数（@ref(def-sets-boolean)）的最典型实例，其基本恒等式归结于@ref(tab-sets-set-laws)。每条恒等式均可借助逻辑等价与双向包含法直接验证。
+## 运算律与德摩根定律 {#sec-sets-identities}
 
 ::: table {#tab-sets-set-laws caption="集合代数基本运算律"}
 | **运算律** | **集合恒等式** |
 | --- | --- |
-| 交换律 | $A \cup B = B \cup A$，$A \cap B = B \cap A$ |
-| 结合律 | $\left(A \cup B\right) \cup C = A \cup \left(B \cup C\right)$，$\left(A \cap B\right) \cap C = A \cap \left(B \cap C\right)$ |
-| 分配律 | $A \cap \left(B \cup C\right) = \left(A \cap B\right) \cup \left(A \cap C\right)$，$A \cup \left(B \cap C\right) = \left(A \cup B\right) \cap \left(A \cup C\right)$ |
-| 幂等律与吸收律 | $A \cup A = A$，$A \cap A = A$；$A \cup \left(A \cap B\right) = A$，$A \cap \left(A \cup B\right) = A$ |
-| 同一律与支配律 | $A \cup \emptyset = A$，$A \cap U = A$；$A \cup U = U$，$A \cap \emptyset = \emptyset$ |
-| 互补律与对合律 | $A \cup A^c = U$，$A \cap A^c = \emptyset$；$\left(A^c\right)^c = A$ |
+| 交换律 | $A \cup B = B \cup A$ |
+|  | $A \cap B = B \cap A$ |
+| 结合律 | $\left(A \cup B\right) \cup C = A \cup \left(B \cup C\right)$ |
+|  | $\left(A \cap B\right) \cap C = A \cap \left(B \cap C\right)$ |
+| 分配律 | $A \cap \left(B \cup C\right) = \left(A \cap B\right) \cup \left(A \cap C\right)$ |
+|  | $A \cup \left(B \cap C\right) = \left(A \cup B\right) \cap \left(A \cup C\right)$ |
+| 幂等律与吸收律 | $A \cup A = A$ |
+|  | $A \cap A = A$ |
+|  | $A \cup \left(A \cap B\right) = A$ |
+|  | $A \cap \left(A \cup B\right) = A$ |
+| 同一律与支配律 | $A \cup \emptyset = A$ |
+|  | $A \cap U = A$ |
+|  | $A \cup U = U$ |
+|  | $A \cap \emptyset = \emptyset$ |
+| 互补律与对合律 | $A \cup A^c = U$ |
+|  | $A \cap A^c = \emptyset$ |
+|  | $\left(A^c\right)^c = A$ |
 :::
 
-在所有运算律中，最核心的对偶桥梁是德摩根定律，它不仅适用于有限个集合，还毫无障碍地推广至任意指标集合族（任意并交的严格定义见@ref(def-sets-indexed-family)）。
+::: example {#ex-sets-absorption title="为什么可以删去一个看起来更复杂的条件？"}
+「选数学，或者同时选数学和物理」筛出的恰是数学名单。因为 $A\cap B\subseteq A$，把它并回 $A$ 不会添入新元素。这就是吸收律 $A\cup\left(A\cap B\right)=A$。分配律的逐元素证明见 @ref(ex-sets-distributive-proof)。
+:::
 
 ::: theorem {#thm-sets-demorgan title="德摩根定律（De Morgan's Laws）"}
-设 $U$ 为全集，$A, B \subseteq U$，且 $\left\{A_i\right\}_{i \in I}$ 为 $U$ 中任意非空指标集合族，则
+设 $U$ 为全集，$A, B \subseteq U$，则
 
 $$
 \left(A \cup B\right)^c = A^c \cap B^c, \qquad \left(A \cap B\right)^c = A^c \cup B^c,
 $$ {#eq-sets-demorgan}
 
-  且更一般地，
+更一般地，若 $\left(A_i\right)_{i\in I}$ 是一族集合（记法见 @ref(def-sets-indexed-family)），则
 
 $$
-\left(\bigcup_{i \in I} A_i\right)^c = \bigcap_{i \in I} A_i^c, \qquad \left(\bigcap_{i \in I} A_i\right)^c = \bigcup_{i \in I} A_i^c.
+\begin{aligned}
+\left(\bigcup_{i\in I}A_i\right)^c&=\bigcap_{i\in I}A_i^c,\\
+\left(\bigcap_{i\in I}A_i\right)^c&=\bigcup_{i\in I}A_i^c.
+\end{aligned}
 $$ {#eq-sets-demorgan-family}
 :::
 
 ::: proof
-我们直接证明一般情形 @ref(eq-sets-demorgan-family)的第一式，第二式同理可得（或将第一式应用于族 $\left\{A_i^c\right\}_{i \in I}$ 后两端取补）。对任意 $x \in U$，逐链等价转化得
+先看两个集合。「两门都没选」等价于「没选数学且没选物理」。「没有同时选两门」等价于「至少有一门没选」。把名单换成任意两个集合，同样的判断逐个适用于每个元素。
+
+对任意指标集，第一式使用 @ref(eq-sets-quantifier-neg) 中全称与存在的转换。取 $x\in U$，
 
 $$
 \begin{aligned}
@@ -210,57 +272,100 @@ x \in \left(\bigcup_{i \in I} A_i\right)^c
 \end{aligned}
 $$ {numbered=false}
 
-  由外延原则即证第一式。令 $I = \left\{1, 2\right\}$ 即退化为二元情形 @ref(eq-sets-demorgan)。
+将第一式用于补集族，再对等式两边取补，就得到第二式。
 :::
 
-### 容斥原理
+::: example {#ex-sets-demorgan-list title="两门都没选与没选齐"}
+在 @ref(ex-sets-basic-ops) 中，两门都没选的名单是 $A^c\cap B^c=\left\{6\right\}$。没选齐两门的名单是 $A^c\cup B^c=\left\{1,2,4,5,6\right\}$。检查编号 $1$ 就能分辨两种条件。
+:::
 
-当若干有限集合存在交叠时，不能简单将各自的基数相加来求并集基数。容斥原理通过交替加减各阶交集的基数，给出了精确的计数公式。
+## 容斥原理 {#sec-sets-counting}
 
-::: theorem {#thm-sets-inclusion-exclusion title="容斥原理（Inclusion-Exclusion Principle）"}
-设 $A_1, A_2, \dots, A_n$ 为任意 $n$ 个有限集合，则其并集的基数满足
+把两份名单的人数直接相加，同时选两门的人会被算两次。若有三份名单，每个三门都选的人先被算了三次，再随三组两两交集被减去三次，最后还要补回一次。
 
-$$
-\left\lvert \bigcup_{i=1}^n A_i \right\rvert = \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert+1} \left\lvert \bigcap_{j \in J} A_j \right\rvert.
-$$ {#eq-sets-ie-general}
-
-  特别地，当 $n = 2$ 与 $n = 3$ 时分别有
+::: theorem {#thm-sets-inclusion-exclusion title="容斥原理"}
+对有限集合 $A,B$，有
 
 $$
-\left\lvert A_1 \cup A_2 \right\rvert  = \left\lvert A_1 \right\rvert + \left\lvert A_2 \right\rvert - \left\lvert A_1 \cap A_2 \right\rvert,
+\left\lvert A\cup B\right\rvert
+=\left\lvert A\right\rvert+\left\lvert B\right\rvert-\left\lvert A\cap B\right\rvert.
 $$ {#eq-sets-ie2}
 
+对三个有限集合，记 $N_1$ 为三个集合的大小之和，$N_2$ 为三组两两交集的大小之和。则
+
 $$
-\left\lvert A_1 \cup A_2 \cup A_3 \right\rvert  = \left\lvert A_1 \right\rvert + \left\lvert A_2 \right\rvert + \left\lvert A_3 \right\rvert - \left\lvert A_1 \cap A_2 \right\rvert - \left\lvert A_1 \cap A_3 \right\rvert - \left\lvert A_2 \cap A_3 \right\rvert + \left\lvert A_1 \cap A_2 \cap A_3 \right\rvert.
+\left\lvert A\cup B\cup C\right\rvert
+=N_1-N_2+\left\lvert A\cap B\cap C\right\rvert.
 $$ {#eq-sets-ie3}
+
+一般地，设 $A_1,\dots,A_n$ 为有限集合，$I=\left\{1,\dots,n\right\}$，$n\geq 1$。每取一组非空下标 $J$，就将对应集合的交集计入一次。选奇数个下标时加，选偶数个时减。
+
+$$
+\left\lvert\bigcup_{i=1}^n A_i\right\rvert
+=\sum_{\emptyset\neq J\subseteq I}
+\left(-1\right)^{\left\lvert J\right\rvert+1}
+\left\lvert\bigcap_{j\in J}A_j\right\rvert.
+$$ {#eq-sets-ie-general}
 :::
+
+**证明思路。** 固定一个人，只看右边哪些项算到了他。把一正一负的项配成对，最后应当只剩一次正计数。
 
 ::: proof
-令 $\displaystyle U = \bigcup_{i=1}^n A_i$，对每个子集 $S \subseteq U$ 引入示性函数 $\mathbf{1}_{S} \colon U \to \left\{0, 1\right\}$（参见@ref(def-sets-indicator)），满足 $\mathbf{1}_{S}\left(x\right) = 1$ 当且仅当 $x \in S$。对任意 $x \in U$，考虑恒等式
+任取并集中的元素 $x$，令 $K=\left\{i\in I\mid x\in A_i\right\}$。右边恰好在 $\emptyset\ne J\subseteq K$ 时计入 $x$。
 
-$$
-\prod_{i=1}^n \left(1 - \mathbf{1}_{A_i}\left(x\right)\right) = \mathbf{1}_{U \setminus \bigcup_{i=1}^n A_i}\left(x\right) = 0,
-$$ {numbered=false}
+**配对。** 固定 $r\in K$。对每个不含 $r$ 的非空子集 $J\subseteq K$，将它与 $J\cup\left\{r\right\}$ 配对。两项的下标数相差一，符号相反，故对 $x$ 的贡献相消。
 
-  这是因为 $x$ 至少属于某个 $A_k$，使对应因子 $1 - \mathbf{1}_{A_k}\left(x\right) = 0$。将左端乘积按子集 $J \subseteq \left\{1, \dots, n\right\}$ 展开，并注意到 $\displaystyle \prod_{j \in J} \mathbf{1}_{A_j}\left(x\right) = \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right)$，得到
+**检查剩余项。** 每个含 $r$ 且大小至少为二的子集都能删去 $r$ 找到配对。只剩下单元素集 $\left\{r\right\}$，它的贡献为 $+1$。
 
-$$
-1 + \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right) = 0,
-$$ {numbered=false}
-
-  移项即有
-
-$$
-1 = \sum_{\emptyset \neq J \subseteq \left\{1, \dots, n\right\}} \left(-1\right)^{\left\lvert J \right\rvert+1} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right).
-$$ {numbered=false}
-
-  对所有 $x \in U$ 求和，左端恰为 $\left\lvert U \right\rvert$，右端交换有限和次序后每一项 $\displaystyle \sum_{x \in U} \mathbf{1}_{\bigcap_{j \in J} A_j}\left(x\right) = \left\lvert \bigcap_{j \in J} A_j \right\rvert$，从而@ref(eq-sets-ie-general)得证。
+所以并集中每个元素恰好计入一次。并集之外的元素没有任何贡献，等式成立。
 :::
 
-::: example {#ex-sets-ie title="错排计数与选课统计"}
-容斥原理的直接应用如：若某班有 $30$ 人选修数学、$25$ 人选修物理、$10$ 人同时选修两科，由 @ref(eq-sets-ie2)知至少选修一科的人数为 $30 + 25 - 10 = 45$。更典型地，在组合数学中设 $A_i$ 为 $n$ 元置换中固定第 $i$ 个位置（即 $\sigma\left(i\right) = i$）的置换集合，则对任意 $\left\lvert J \right\rvert = k$ 有 $\displaystyle \left\lvert \bigcap_{j \in J} A_j \right\rvert = \left(n - k\right)!$，由 @ref(eq-sets-ie-general)立得无不动点置换（错排）的个数为
+也可以用 @ref(def-sets-indicator) 中的示性函数把这段计数写成代数式。对固定的 $x$，只要它属于某个 $A_i$，下式右边的乘积中就有一个零因子：
 
 $$
-D_n = n! - \sum_{k=1}^n \left(-1\right)^{k+1} \binom{n}{k} \left(n - k\right)! = n! \sum_{k=0}^n \frac{\left(-1\right)^k}{k!}.
+\mathbf{1}_{\bigcup_i A_i}\left(x\right)
+=1-\prod_{i=1}^n\left(1-\mathbf{1}_{A_i}\left(x\right)\right).
+$$ {numbered=false}
+
+展开乘积时，选择 $J$ 中各项的负号部分就得到相应交集的示性函数。再对并集中的所有 $x$ 求和，就得到 @ref(eq-sets-ie-general)。
+
+::: example {#ex-sets-ie title="至少选一门与恰好选一门"}
+回到开头的两份名单。按 @ref(eq-sets-ie2)，至少选一门的有 $30+25-10=45$ 人，需要准备 $45$ 份讲义。
+
+若只给恰选一门的人发，还要从这 $45$ 人中去掉同时选课的 $10$ 人，得到 $35$ 人。也可把两组只选一门的人分别算出，再相加核对：
+
+$$
+\left(30-10\right)+\left(25-10\right)=35.
 $$ {numbered=false}
 :::
+
+::: example {#ex-sets-derangements title="三封信都装错信封，有多少种装法？"}
+给信和信封都编上 $1,2,3$。每封信恰好装入一个信封，每个信封只装一封信。令 $A_i$ 表示第 $i$ 封信装对的所有排列。
+
+- 固定一封信装对，余下两封有 $2$ 种装法，三项合计 $6$。
+- 指定两封信装对，第三封也只能装对，三个两两交集合计 $3$。
+- 三封都装对只有 $1$ 种。
+
+至少一封装对的有 $6-3+1=4$ 种。从全部 $3!=6$ 种中扣除，剩下 $2$ 种错排。按信的顺序列出所用信封，恰为 $\left(2,3,1\right)$ 与 $\left(3,1,2\right)$。
+
+推广到 $n$ 封信，指定 $k$ 封装对后，余下的有 $\left(n-k\right)!$ 种排法。选这 $k$ 封信有 $\binom{n}{k}$ 种方式，因此错排数为
+
+$$
+\begin{aligned}
+D_n&=\sum_{k=0}^n\left(-1\right)^k\binom{n}{k}\left(n-k\right)!\\
+&=n!\sum_{k=0}^n\frac{\left(-1\right)^k}{k!}.
+\end{aligned}
+$$ {numbered=false}
+:::
+
+## 随堂练习 {#sec-sets-review-operations}
+
+::: exercise {#ex-sets-review-enrol title="由恰选一门的人数反推交集"}
+全班有 $50$ 人。数学和物理分别有 $28$ 人、$22$ 人选修，恰选一门的有 $32$ 人。两门都选和两门都没选的各有多少人？
+:::
+
+::: solution {fold="closed"}
+设两门都选的有 $t$ 人。两份名单合计 $50$ 人次，恰选一门的每人贡献一次，同时选两门的每人贡献两次，所以 $32+2t=50$，解得 $t=9$。至少选一门的有 $32+9=41$ 人，两门都没选的有 $50-41=9$ 人。
+:::
+
+继续练习可选 @ref(ex-sets-8)（子集证明）、@ref(ex-sets-17)（对称差）和 @ref(ex-sets-19)（容斥计数）。

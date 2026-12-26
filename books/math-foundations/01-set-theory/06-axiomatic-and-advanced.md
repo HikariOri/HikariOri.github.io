@@ -95,7 +95,7 @@ $$ {#eq-sets-ac}
 
 ### 连续统假设、不完备性与独立性
 
-在第五章中我们看到 $\aleph_0 < \aleph_1 \leq 2^{\aleph_0} = \mathfrak{c}$。康托尔提出连续统假设（Continuum Hypothesis, CH）：在 $\aleph_0$ 与 $2^{\aleph_0}$ 之间不存在任何中间基数，即 $2^{\aleph_0} = \aleph_1$；其推广形式广义连续统假设（GCH）断言对一切序数 $\alpha$ 均有 $2^{\aleph_\alpha} = \aleph_{\alpha+1}$。
+由 @ref(sec-sets-cardinals) 可知 $\aleph_0 < \aleph_1 \leq 2^{\aleph_0} = \mathfrak{c}$。康托尔提出连续统假设（Continuum Hypothesis, CH）：在 $\aleph_0$ 与 $2^{\aleph_0}$ 之间不存在任何中间基数，即 $2^{\aleph_0} = \aleph_1$；其推广形式广义连续统假设（GCH）断言对一切序数 $\alpha$ 均有 $2^{\aleph_\alpha} = \aleph_{\alpha+1}$。
 
 这一居于希尔伯特二十三个问题之首的难题，最终由哥德尔（Kurt Gödel）与科恩（Paul Cohen）以元数学独立性的形式彻底解决。
 

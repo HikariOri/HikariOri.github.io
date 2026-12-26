@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 348" width="360" height="348" role="img" aria-labelledby="title desc">
+  <title id="title">十二的正因数按整除关系排列的哈斯图</title>
+  <desc id="desc">由下往上，1 连到 2 和 3，2 连到 4 和 6，3 连到 6，4 和 6 连到 12。蓝色双圈标记去掉 12 后的两个极大元。</desc>
+  <style>
+    svg { color-scheme: light dark }
+    path { fill: none; stroke: #65798e; stroke-width: 2 }
+    circle { fill: #f1f5f9; stroke: #526980; stroke-width: 2 }
+    .max circle { fill: #d7f2ff; stroke: #036694 }
+    text { fill: #142d47; font: 600 19px system-ui,sans-serif; text-anchor: middle }
+    @media (prefers-color-scheme: dark) {
+      path { stroke: #94a8bf }
+      circle { fill: #1c3045; stroke: #a3b9ce }
+      .max circle { fill: #113f5e; stroke: #67cdf5 }
+      text { fill: #f1f7ff }
+    }
+  </style>
+  <path d="M180 306 L118 218 M180 306 L268 218 M118 218 L92 130 M118 218 L242 130 M268 218 L242 130 M92 130 L180 42 M242 130 L180 42"/>
+  <g transform="translate(180 306)"><circle r="22"/><text y="7">1</text></g>
+  <g transform="translate(118 218)"><circle r="22"/><text y="7">2</text></g>
+  <g transform="translate(268 218)"><circle r="22"/><text y="7">3</text></g>
+  <g transform="translate(92 130)" class="max"><circle r="28"/><circle r="22"/><text y="7">4</text></g>
+  <g transform="translate(242 130)" class="max"><circle r="28"/><circle r="22"/><text y="7">6</text></g>
+  <g transform="translate(180 42)"><circle r="22"/><text y="7">12</text></g>
+</svg>

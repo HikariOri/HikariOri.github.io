@@ -1,0 +1,141 @@
+---
+id: ch-lang-quantifiers
+title: 谓词与量词
+---
+
+# 谓词与量词
+
+「每个人都能找到一个有空的时段」和「能找到一个所有人都有空的时段」，哪一句足以安排全员会议？本章练习从一句话中找出谁先选、谁后选，以及后选的对象可以依赖什么。
+
+## 论域、量词与作用域 {#sec-lang-quantifiers}
+
+::: definition {#def-lang-quantifiers title="全称、存在与唯一存在"}
+论域 $U$ 指定变量可以取哪些对象。对 $U$ 上的谓词 $P$，常用三种写法。
+
+- $\forall x\in U,\ P\left(x\right)$ 要求每个对象都满足条件。
+- $\exists x\in U,\ P\left(x\right)$ 要求至少有一个对象满足条件。
+- $\exists! x\in U,\ P\left(x\right)$ 要求恰有一个对象满足条件。
+:::
+
+::: example {#ex-lang-unique-root title="同一个方程的三种答案"}
+对条件 $x^2=4$，在整数中有两个解，所以存在为真，唯一存在为假。在正整数中只有解 $2$，唯一存在为真。在负奇数中没有解，连存在都不成立。
+:::
+
+唯一存在可以拆成「找到一个」与「其他满足条件的对象都等于它」。
+
+$$
+\exists x\in U,\quad
+P\left(x\right)\land
+\left(\forall y\in U,\ P\left(y\right)\Rightarrow y=x\right).
+$$ {numbered=false}
+
+所以要否定唯一存在，有两种可能：没有解，或至少有两个不同的解。
+
+### 哪些字母还可以变化
+
+量词管辖的公式范围称为它的**作用域**。在这个范围内，由该量词指定的变量出现称为约束出现。未被量词约束的出现是自由出现。
+
+::: example {#ex-lang-scope title="改名时不要误伤自由变量"}
+考虑条件 $\exists x\in\ZZ,\ x^2=y$。这里 $x$ 受存在量词约束，$y$ 自由。指定 $y=9$ 得真命题，指定 $y=2$ 得假命题。
+
+可以把 $x$ 统一改成未使用的 $t$，写成 $\exists t\in\ZZ,\ t^2=y$。若改成 $y$，却会得到 $\exists y\in\ZZ,\ y^2=y$。原本要留给外部指定的 $y$ 被量词捕获了，所得命题总能用 $y=0$ 验证，已经改变了原意。
+:::
+
+## 调换量词会发生什么 {#sec-lang-order}
+
+::: example {#ex-lang-meeting title="按行找空位，还是找完整的一列？"}
+令 $P$ 为参会人集合，$T$ 为备选时段集合。$F\left(p,t\right)$ 表示人 $p$ 在时段 $t$ 有空。
+
+| 参会人 | 周一 | 周二 | 周三 |
+| --- | --- | --- | --- |
+| 甲 | 有空 | 有空 | 忙 |
+| 乙 | 忙 | 有空 | 有空 |
+| 丙 | 有空 | 忙 | 有空 |
+
+**先选人，再找时段。** $\forall p\in P,\ \exists t\in T,\ F\left(p,t\right)$ 为真。逐行检查，每一行都至少有一个空位，允许不同的人选不同的时段。
+
+**先定时段，再检查所有人。** $\exists t\in T,\ \forall p\in P,\ F\left(p,t\right)$ 为假。逐列检查，每一列都有人忙。
+
+若把丙在周二的状态改为有空，周二就成为所有人共同的选择。此时两句话都成立。
+:::
+
+在两个固定论域上，连续两个全称量词可以互换，因为都要检查全部配对。连续两个存在量词也可以互换，因为只要找到一个合适的配对。全称和存在混用时，先选出一个对所有人都有效的答案，就能给每个人一个答案，反过来却未必成立。
+
+::: example {#ex-lang-larger-real title="一个数能比所有实数都大吗？"}
+给定任意 $x\in\RR$，取 $y=x+1$ 就有 $y>x$。这证明了 $\forall x\in\RR,\ \exists y\in\RR,\ y>x$。
+
+若先指定 $y$，再要求对所有实数 $x$ 都有 $y>x$，只要令 $x=y$，就变成 $y>y$。因此交换次序后的陈述为假。
+:::
+
+## 怎样准确地写出否定 {#sec-lang-negation}
+
+::: proposition {#prop-sets-quantifier-neg title="量词否定律"}
+对 $U$ 上的任意谓词 $P$，有
+
+$$
+\begin{aligned}
+\neg\left(\forall x\in U,\ P\left(x\right)\right)
+&\iff\exists x\in U,\ \neg P\left(x\right),\\
+\neg\left(\exists x\in U,\ P\left(x\right)\right)
+&\iff\forall x\in U,\ \neg P\left(x\right).
+\end{aligned}
+$$ {#eq-sets-quantifier-neg}
+:::
+
+::: proof
+令 $B$ 为 $U$ 中满足 $P$ 的元素组成的集合。第一式的两边都说 $U$ 中有元素不属于 $B$。第二式的两边都说 $B=\emptyset$。这个论证也适用于 $U=\emptyset$，此时全称命题为真，存在命题为假。
+:::
+
+::: example {#ex-lang-negate-meeting title="没有共同时间意味着什么？"}
+从外到内应用 @ref(eq-sets-quantifier-neg)，保留原来的量词次序，逐个交换全称和存在。
+
+$$
+\begin{aligned}
+&\neg\left(\exists t\in T,\ \forall p\in P,\ F\left(p,t\right)\right)\\
+&\iff\forall t\in T,\ \neg\left(\forall p\in P,\ F\left(p,t\right)\right)\\
+&\iff\forall t\in T,\ \exists p\in P,\ \neg F\left(p,t\right).
+\end{aligned}
+$$ {numbered=false}
+
+也就是说，每个时段都至少有一个人忙。这个人可以随时段改变。上表没有人三天都忙，却仍排不出一场全员会议。
+:::
+
+## 读懂数列极限中的三个量词 {#sec-lang-epsilon}
+
+把 $\varepsilon$ 看作允许的误差，$N$ 看作从哪一项开始检查。实数列 $a_n$ 收敛到 $L$ 的含义是
+
+$$
+\begin{aligned}
+&\forall\varepsilon>0,\ \exists N\in\NN^+,\ \forall n\in\NN^+,\\
+&\qquad n\geq N\ \Rightarrow\ \left\lvert a_n-L\right\rvert<\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+读到 $\exists N$ 时，误差已经给出，后面要检查的 $n$ 还没有选。**同一个 $N$ 必须管住后面的全部项。**
+
+::: example {#ex-lang-epsilon title="怎样选出一个可用的起点"}
+设 $a_n=1/n$，目标为 $L=0$。若误差要求是 $\varepsilon=0.01$，第 $100$ 项刚好等于误差上限，未满足严格小于。取 $N=101$ 就够了。
+
+一般地，令 $N=\left\lfloor 1/\varepsilon\right\rfloor+1$，其中下取整表示不超过原数的最大整数。由于 $N>1/\varepsilon$，对每个 $n\geq N$ 都有
+
+$$
+\left\lvert a_n-0\right\rvert=\frac1n\leq\frac1N<\varepsilon.
+$$ {numbered=false}
+:::
+
+要否定收敛到指定的 $L$，除了翻转三个量词，还要否定最里面的蕴含式。按上一章的规则，必须让前提成立、结论失败。
+
+$$
+\begin{aligned}
+&\exists\varepsilon>0,\ \forall N\in\NN^+,\ \exists n\in\NN^+,\\
+&\qquad n\geq N\ \land\ \left\lvert a_n-L\right\rvert\geq\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+::: example {#ex-lang-alternating title="否定一个候选值与否定所有候选值"}
+要说明 $a_n=\left(-1\right)^n$ 不收敛到 $1$，取 $\varepsilon=1$。给定 $N$，取不小于 $N$ 的奇数 $n$，误差为 $2$。
+
+这一步只排除了 $1$。要排除任意实数 $L$，注意 $1$ 和 $-1$ 相距 $2$，至少有一个到 $L$ 的距离不小于 $1$。选取对应奇偶性的 $n\geq N$ 即可。这样对每个 $L$ 都能使收敛条件失败。
+:::
+
+**自测。** 写出「每个正整数都有比它大的偶数」的否定。你需要找一个怎样的正整数，才能推翻原句？
