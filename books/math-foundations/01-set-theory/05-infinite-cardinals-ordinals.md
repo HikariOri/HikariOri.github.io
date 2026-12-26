@@ -1,11 +1,13 @@
 ---
 id: ch-sets-infinite
-title: "无穷集合、基数与序数理论"
+title: "无穷集合与基数"
 ---
 
-# 无穷集合、基数与序数理论
+# 无穷集合与基数
 
-有限集合的大小可以自然数计数，而无穷集合则蕴含着远超日常直觉的层次结构。康托尔借双射建立了衡量无穷集合“大小”的基数理论，又借良序同构建立了刻画无穷集合“次序”的序数理论[@enderton-set-theory; @jech-set-theory]。本章系统阐述可数与不可数性、康托尔定理、CSB 定理、基数算术、冯·诺依曼序数、超限归纳以及共尾性。
+只保留自然数里的偶数，删掉了一半的数。现在给每个自然数 $n$ 分配一个偶数 $2n$，两边居然都没有剩余。那我们还能说偶数比较少吗？
+
+本章用双射比较集合的大小。遇到无限集合时，先尝试给元素逐个编号。如果怀疑编号不可能覆盖全部元素，就要证明**无论给出哪一份名单，都能找到遗漏** [@enderton-set-theory; @jech-set-theory]。
 
 ## 无穷集合与可数性 {#sec-sets-infinite}
 
@@ -13,12 +15,19 @@ title: "无穷集合、基数与序数理论"
 
 ::: definition {#def-sets-countable title="等势、有限集与可数集"}
 若集合 $A$ 与 $B$ 之间存在双射，称 $A$ 与 $B$ 等势（Equipotent），记作 $A \cong B$ 或 $\left\lvert A \right\rvert = \left\lvert B \right\rvert$。
-
-1. 若存在自然数 $n \in \NN$ 使 $A \cong \left\{0, 1, \dots, n - 1\right\}$，称 $A$ 为有限集；否则称 $A$ 为无限集。若 $A$ 与其某个真子集等势，称 $A$ 为戴德金无限（Dedekind Infinite）。
+1. 若 $A$ 与 $\left\{k\in\NN\mid k<n\right\}$ 等势，其中 $n\in\NN$，称 $A$ 为有限集。取 $n=0$ 得到空集，其余情形从 $0$ 数到 $n-1$。不满足这个条件的集合称为无限集。
 2. 若 $A \cong \NN$，称 $A$ 为可数无限集（Countably Infinite Set）；若 $A$ 为有限集或可数无限集，称 $A$ 至多可数（本书简称可数）；否则称 $A$ 为不可数集（Uncountable Set）。
 :::
 
-在 ZFC 框架下，无限性与戴德金无限性完全等价（需利用可数选择公理从无限集中逐项抽取可数无限子集）；但在缺失选择公理的一般 ZF 理论中，可能存在无限却非戴德金无限的病态集合。
+::: example {#ex-sets-even-bijection title="偶数在名单中占一半，为什么仍与自然数等势？"}
+设 $E=\left\{2n\mid n\in\NN\right\}$。从 $\NN$ 到 $E$ 的映射 $n\mapsto2n$ 是单射，因为 $2m=2n$ 推出 $m=n$。它也是满射，因为每个 $e\in E$ 都有原像 $e/2\in\NN$。
+
+在前 $2k$ 个自然数里确实只有 $k$ 个偶数。这个比例描述初始片段中的分布。等势问的是两个完整集合能否一一配对，配对时允许把 $n$ 送到原来那段范围之外。
+:::
+
+一个集合若与自己的某个真子集等势，就称为**戴德金无限集**。在 ZFC 中，每个无限集都能选出一个可数无限子集。将这个子集的元素逐个后移一位，其余不动，便得到与真子集的双射。在不假设选择公理的 ZF 中，不能一般地将两种无限性等同。
+
+## 怎样把二维网格排成一列 {#sec-sets-enumeration}
 
 ::: proposition {#prop-sets-z-q-countable title="整数集、网格与有理数集的可数性"}
 整数集 $\ZZ$、自然数网格 $\NN \times \NN$ 与有理数集 $\QQ$ 均为可数无限集，即
@@ -29,26 +38,40 @@ $$ {#eq-sets-countable-z-q}
 :::
 
 ::: proof
-对 $\ZZ$，构造显式双射 $f \colon \NN \to \ZZ$ 如下：$f\left(2k\right) = k$（$k \geq 0$），$f\left(2k - 1\right) = -k$（$k \geq 1$），对应列举序列 $0, -1, 1, -2, 2, \dots$，故 $\left\lvert \ZZ \right\rvert = \left\lvert \NN \right\rvert$。
+**整数。** 从 $0$ 出发，负数与正数交替出现。用 $f\left(2k\right)=k$ 和 $f\left(2k+1\right)=-k-1$（$k\geq0$），得到 $0,-1,1,-2,2,\dots$。偶数编号恰好覆盖非负整数，奇数编号恰好覆盖负整数。
 
-  对 $\NN \times \NN$，考虑康托尔配对函数（Cantor Pairing Function） $\pi \colon \NN \times \NN \to \NN$：
+**网格。** 若先走完第零行再换行，永远轮不到第一行。改按 $s=m+n$ 分组。第 $s$ 组只有 $s+1$ 个点，前面各组共占用 $s\left(s+1\right)/2$ 个编号。组内按第二个坐标 $n$ 从小到大排列，就得到康托尔配对函数：
 
 $$
 \pi\left(m, n\right) = \frac{\left(m + n\right)\left(m + n + 1\right)}{2} + n.
 $$ {#eq-sets-pairing}
 
-  固定对角线索引 $s = m + n$ 时，$\pi\left(m, n\right)$ 严格递增地遍历连续整数段 $\left[s\left(s+1\right)/2,\, \left(s+1\right)\left(s+2\right)/2 - 1\right]$，且不同 $s$ 对应的区间两两不相交并覆盖全部 $\NN$，故 $\pi$ 是双射（其对角遍历路径见@ref(fig-sets-cantor)右图）。
+第 $s$ 组的编号从 $s\left(s+1\right)/2$ 起，最后一个编号恰比下一组的起点小一。每个点只在一组中出现，所以这些编号既不重复也无遗漏。
 
-  对 $\QQ$，将每个正有理数写成既约分数 $p / q$（$p, q \in \NN^+,\, \gcd\left(p, q\right) = 1$），则 $p / q \mapsto \left(p, q\right)$ 给出 $\QQ^+ \to \NN \times \NN$ 的单射，从而 $\QQ^+$ 为无限可数集；再经 $0$ 与负有理数合并即得 $\left\lvert \QQ \right\rvert = \left\lvert \NN \right\rvert$。
+**有理数。** 在网格中只保留 $p,q>0$ 且 $\gcd\left(p,q\right)=1$ 的点，依次写下 $p/q$。每个正有理数都有唯一的正分母既约表示，所以恰出现一次。在最前面写 $0$，再把每个正分数的相反数紧接着写在它后面，就列出了所有有理数。
 :::
 
 ![康托尔三分集的迭代构造（左）与康托尔配对函数的对角线遍历（右）](../assets/figures/sets_cantor_set.png) {#fig-sets-cantor caption="康托尔三分集的迭代构造（左）与康托尔配对函数的对角线遍历（右）"}
 
-利用与@ref(prop-sets-z-q-countable) 类似的对角线技巧（在 ZFC 中）容易证明：可数集的任意子集至多可数；有限个可数集的笛卡尔积至多可数；可数个可数集的并集仍至多可数。
+::: example {#ex-sets-decode-pair title="由编号 13 反查网格坐标"}
+编号从零开始。第 $4$ 组从 $4\cdot5/2=10$ 开始，第 $5$ 组从 $15$ 开始，所以编号 $13$ 落在第 $4$ 组。组内偏移为 $13-10=3$，故 $n=3$，$m=4-3=1$。代回 @ref(eq-sets-pairing)，确有 $\pi\left(1,3\right)=13$。
+:::
 
-### 康托尔对角线法、康托尔定理与 CSB 定理
+### 可数次合并与无限长序列
 
-自然数与有理数虽同为可数无穷，但并非所有无穷集合均与 $\NN$ 等势。康托尔发现的对角线论证揭示了无穷层级是严格无限延伸的。
+可数集合的子集仍可数，只需在原名单中跳过不合要求的项。重复使用网格编号，有限个可数集的笛卡尔积也至多可数。
+
+在 ZFC 中，可数个可数集的并集仍至多可数。对每个非空集合选一份枚举，将各份名单排成行，沿对角线访问，跳过空位和已经出现的元素即可。若每行的枚举早已给定，就无须另作选择。
+
+::: example {#ex-sets-finite-bits title="没有长度上限的有限串"}
+按长度列出二进制串，先写空串，再写 $0,1$，接着写 $00,01,10,11$。长度为 $k$ 的一组有 $2^k$ 个成员。每个有限串都能在有限步后被访问，所以所有有限串组成可数无限集。
+
+若允许一个串本身有无限多位，按长度分组的办法就不再适用。下一节证明，换任何其他办法也无法把这些串全部列出。
+:::
+
+## 两种对角线方法 {#sec-sets-diagonal}
+
+网格编号沿一条条有限对角线**访问**已有元素。下面把无限串排成一张表，沿主对角线**改写**数字，造出不在表中的串。
 
 ::: theorem {#thm-sets-diagonal title="实数集的不可数性（Cantor's Diagonal Argument）"}
 无限二进制序列空间 $\left\{0, 1\right\}^\NN$ 不可数，进而区间 $\left(0, 1\right)$ 与实数集 $\RR$ 均不可数，即 $\left\lvert \NN \right\rvert < \left\lvert \RR \right\rvert$。
@@ -60,11 +83,25 @@ $$ {#eq-sets-pairing}
 $$
 t\left(n\right) \coloneqq 1 - s_n\left(n\right), \qquad \forall n \in \NN.
 $$ {numbered=false}
+对任意 $n$，第 $n$ 位都有 $t\left(n\right)\ne s_n\left(n\right)$，故 $t$ 不等于第 $n$ 行。这与名单覆盖全部序列矛盾。
 
-  对任意 $n \in \NN$，由于 $t\left(n\right) \neq s_n\left(n\right)$，恒有 $t \neq s_n$，从而 $t$ 不在满射的值域中，矛盾。因此不存在 $\NN \to \left\{0, 1\right\}^\NN$ 的双射。对于实数区间 $\left(0, 1\right)$，只需对其十进制展开式施类似构造（为避免 $0.999\dots = 1.000\dots$ 引起的表示不唯一，可限定新小数各位仅取数字 $3$ 与 $7$）即可严格证得 $\left(0, 1\right)$ 不可数。
+再把每个二进制序列的 $0,1$ 分别替换为十进制数字 $3,7$，作为小数点后的各位。所得实数落在 $\left(0,1\right)$ 内。两串在首个不同位的差距大于余下所有位可能抵消的总和，因而不会重合。区间中已有不可数多个实数，$\RR$ 当然也不可数。
 :::
 
-上述对角线思想可以毫无障碍地推广至任意集合及其幂集，构成集合论最著名的奠基定理之一。
+::: example {#ex-sets-flip-bits title="新串具体避开了哪些行？"}
+假设名单前四行的开头如下，粗体标出各行要改的那一位。
+
+| 行号 | 第 0 位 | 第 1 位 | 第 2 位 | 第 3 位 |
+| --- | --- | --- | --- | --- |
+| 0 | **0** | 1 | 1 | 0 |
+| 1 | 0 | **1** | 0 | 1 |
+| 2 | 1 | 0 | **1** | 0 |
+| 3 | 1 | 0 | 0 | **0** |
+
+对角线开头是 $0110$，新串以 $1001$ 开头。它和第 $3$ 行前三位完全相同，直到第 $3$ 位才不同。只需有一位不同就足够。表格只演示前四步，证明能排除整张名单靠的是对每个 $n$ 都做同样的操作。
+:::
+
+### 任意集合都比自己的幂集小
 
 ::: theorem {#thm-sets-cantor title="康托尔定理（Cantor's Theorem）"}
 对任意集合 $A$，不存在从 $A$ 到其幂集 $\mathcal{P}\left(A\right)$ 的满射；从而恒有严格不等式
@@ -81,16 +118,26 @@ $$
 D \coloneqq \left\{a \in A \mid a \notin f\left(a\right)\right\} \in \mathcal{P}\left(A\right).
 $$ {numbered=false}
 
-  由 $f$ 的满射性，必存在 $d \in A$ 使 $f\left(d\right) = D$。考察 $d$ 是否属于 $D$，立得
+由 $f$ 的满射性，必存在 $d \in A$ 使 $f\left(d\right) = D$。考察 $d$ 是否属于 $D$，立得
 
 $$
 d \in D \iff d \notin f\left(d\right) \iff d \notin D,
 $$ {numbered=false}
 
-  导出逻辑矛盾。因此不存在满射，从而 $\left\lvert A \right\rvert < \left\lvert \mathcal{P}\left(A\right) \right\rvert$。
+导出逻辑矛盾。因此不存在满射，从而 $\left\lvert A \right\rvert < \left\lvert \mathcal{P}\left(A\right) \right\rvert$。
+:::
+
+::: example {#ex-sets-diagonal-set title="从三项名单找出一个漏掉的子集"}
+令 $A=\left\{1,2,3\right\}$，给出 $f\left(1\right)=\left\{1,3\right\}$、$f\left(2\right)=\left\{1\right\}$、$f\left(3\right)=\emptyset$。
+
+逐个检查 $a\notin f\left(a\right)$。第一项未通过，后两项通过，所以对角集为 $D=\left\{2,3\right\}$。它确实不同于名单中的每一项。对无限集也能这样找出遗漏，无须预先知道幂集有多大。
 :::
 
 康托尔定理直接排除了“最大基数”的存在：从任意集合出发，迭代取幂集必产生严格递增的无限基数链 $\left\lvert A \right\rvert < \left\lvert \mathcal{P}\left(A\right) \right\rvert < \left\lvert \mathcal{P}\left(\mathcal{P}\left(A\right)\right) \right\rvert < \dots$。在具体比较两个无穷集合的基数时，直接构造双射往往困难重重，而构造双向单射则容易得多；保证双向单射必能拼合成双射的核心工具是 CSB 定理。
+
+## 用两个单射比较大小 {#sec-sets-csb}
+
+用 $\left\lvert A\right\rvert\leq\left\lvert B\right\rvert$ 表示存在单射 $A\to B$。直接写出双射往往很难，下面的定理允许我们把问题拆成两个方向。
 
 ::: theorem {#thm-sets-csb title="康托尔–施罗德–伯恩斯坦定理（CSB 定理）"}
 若存在单射 $f \colon A \to B$ 与单射 $g \colon B \to A$，则必存在双射 $h \colon A \to B$；即
@@ -100,14 +147,18 @@ $$
 $$ {#eq-sets-csb}
 :::
 
+**证明思路。** 尝试沿 $g$ 的箭头反向走。$g$ 没有覆盖的点只能改用 $f$。改用 $f$ 后，为避免两点占用同一个输出，还得继续处理受影响的点。
+
 ::: proof
-（不依赖选择公理的构造性证明）递归定义 $A$ 的子集序列：令 $C_0 \coloneqq A \setminus g\left(B\right)$，且对一切 $n \in \NN$ 令
+**找出需要改道的点。** 从 $C_0=A\setminus g\left(B\right)$ 出发，递归定义
 
 $$
 C_{n+1} \coloneqq g\left(f\left(C_n\right)\right), \qquad C \coloneqq \bigcup_{n=0}^\infty C_n.
 $$ {numbered=false}
 
-  由构造知 $\displaystyle g\left(f\left(C\right)\right) = \bigcup_{n=0}^\infty g\left(f\left(C_n\right)\right) = \bigcup_{n=1}^\infty C_n = C \setminus C_0$。注意到对任意 $x \in A \setminus C$，因 $C_0 \subseteq C$，必有 $x \in g\left(B\right)$，且由 $g$ 的单射性存在唯一的 $g^{-1}\left(x\right) \in B$。据此定义映射 $h \colon A \to B$ 为
+因为所有 $C_{n+1}$ 都落在 $g\left(B\right)$ 中，所以它们的并为 $C\setminus C_0$，即 $g\left(f\left(C\right)\right)=C\setminus C_0$。
+
+**分段配对。** 每个 $x\in A\setminus C$ 都属于 $g\left(B\right)$，由单射性可沿 $g$ 唯一地走回去。定义
 
 $$
 h\left(x\right) \coloneqq \begin{cases}
@@ -116,12 +167,17 @@ h\left(x\right) \coloneqq \begin{cases}
     \end{cases}
 $$ {numbered=false}
 
-  下证 $h$ 为双射：
+**核对交界处。** 对每个 $b\in B$，$g\left(b\right)$ 不可能属于 $C_0$，故
 
-- 单射性：$f$ 与 $g^{-1}$ 分别在 $C$ 与 $A \setminus C$ 上单射，只需验证像集 $f\left(C\right)$ 与 $g^{-1}\left(A \setminus C\right)$ 不相交。若存在 $x \in C$ 与 $y \in A \setminus C$ 使 $f\left(x\right) = g^{-1}\left(y\right)$，两端作用 $g$ 得 $y = g\left(f\left(x\right)\right) \in g\left(f\left(C\right)\right) \subseteq C$，与 $y \in A \setminus C$ 矛盾。
-- 满射性：任取 $b \in B$。若 $g\left(b\right) \in A \setminus C$，则 $h\left(g\left(b\right)\right) = g^{-1}\left(g\left(b\right)\right) = b$；若 $g\left(b\right) \in C$，因 $g\left(b\right) \notin C_0 = A \setminus g\left(B\right)$，必有 $g\left(b\right) \in C \setminus C_0 = g\left(f\left(C\right)\right)$，故存在 $x \in C$ 使 $g\left(b\right) = g\left(f\left(x\right)\right)$，由 $g$ 的单射性得 $b = f\left(x\right) = h\left(x\right)$。
+$$
+\begin{aligned}
+g\left(b\right)\in C
+&\iff g\left(b\right)\in g\left(f\left(C\right)\right)\\
+&\iff b\in f\left(C\right).
+\end{aligned}
+$$ {numbered=false}
 
-  综上，$h$ 确为从 $A$ 到 $B$ 的双射。
+最后一步用了 $g$ 的单射性。于是第一段双射到 $f\left(C\right)$，第二段双射到 $B\setminus f\left(C\right)$。两段既不重叠又覆盖 $B$，所以 $h$ 是双射。整个构造不需要选择公理。
 :::
 
 ::: example {#ex-sets-csb-intervals title="开区间与闭区间的等势性"}
@@ -132,7 +188,7 @@ $$ {numbered=false}
 
 ### 阿列夫数、连续统与贝特数
 
-记 $\left\lvert A \right\rvert \leq \left\lvert B \right\rvert$ 表示存在单射 $A \to B$。借助 CSB 定理与选择公理（良序定理），基数关系 $\leq$ 在全体基数上构成良序（基数三分律：任意两集合必满足 $\left\lvert A \right\rvert < \left\lvert B \right\rvert$、$\left\lvert A \right\rvert = \left\lvert B \right\rvert$ 或 $\left\lvert A \right\rvert > \left\lvert B \right\rvert$ 之一）。
+以下基数运算采用 ZFC。由良序定理，可将任意两个集合各自良序化，再比较其序型。因此任意两个基数都可比较。符号 $\omega$ 和极限序数的含义将在 @ref(sec-sets-ordinals) 中说明。
 
 ::: definition {#def-sets-aleph title="阿列夫数、连续统基数与贝特数"}
 1. 最小的无限基数记作阿列夫零 $\aleph_0 \coloneqq \left\lvert \NN \right\rvert$。按序数递增排列全体无限基数，得到阿列夫层级
@@ -146,13 +202,23 @@ $$ {#eq-sets-aleph-chain}
 2. 实数集的基数称为连续统基数，记作 $\mathfrak{c} \coloneqq \left\lvert \RR \right\rvert$，满足
 
 $$
-\mathfrak{c} = \left\lvert \RR \right\rvert = \left\lvert \left(0, 1\right) \right\rvert = \left\lvert \mathcal{P}\left(\NN\right) \right\rvert = \left\lvert \left\{0, 1\right\}^\NN \right\rvert = 2^{\aleph_0}.
+\begin{aligned}
+\mathfrak c&=\left\lvert\RR\right\rvert=\left\lvert\left(0,1\right)\right\rvert\\
+&=\left\lvert\mathcal P\left(\NN\right)\right\rvert
+=\left\lvert\left\{0,1\right\}^{\NN}\right\rvert=2^{\aleph_0}.
+\end{aligned}
 $$ {#eq-sets-continuum}
 
 3. 反复取幂集产生的基数层级称为贝特数（Beth Numbers），按超限递归定义为 $\beth_0 = \aleph_0$、$\beth_{\alpha+1} = 2^{\beth_\alpha}$，以及对非零极限序数 $\lambda$ 有 $\beth_\lambda = \sup_{\alpha < \lambda} \beth_\alpha$。
 :::
 
-特别地，$\beth_1 = 2^{\aleph_0} = \mathfrak{c} \geq \aleph_1$；但究竟是否有 $\mathfrak{c} = \aleph_1$，正是独立于 ZFC 的连续统假设（@ref(thm-sets-ch-independence)）。另外，利用二进制小数交错编码并结合 CSB 定理容易验证 $\left\lvert \RR^2 \right\rvert = \left\lvert \RR^n \right\rvert = \left\lvert \RR \right\rvert = \mathfrak{c}$——直线与任意有限维欧氏空间在纯集合基数意义下等势（但此类双射不可能保持拓扑连续性）。
+::: example {#ex-sets-real-coding title="补上从实数到二进制序列的单射"}
+前面已经把二进制序列单射到开区间。反方向可枚举全部有理数 $q_0,q_1,\dots$，给实数 $x$ 编码，第 $n$ 位在 $q_n<x$ 时写 $1$，否则写 $0$。
+
+若 $x<y$，两者之间有一个有理数，它所在的那一位就能区分两串。由 @ref(thm-sets-csb) 得到 @ref(eq-sets-continuum)。把两个实数的编码交替放在偶数位和奇数位，还能编码平面上的点。反向用 $x\mapsto\left(x,0\right)$，便知平面与直线等势。同法适用于每个正整数维度。
+:::
+
+$\beth_1=\mathfrak c\geq\aleph_1$。等号是否成立就是 @ref(thm-sets-ch-independence) 讨论的连续统假设。
 
 ### 基数算术
 
@@ -168,10 +234,22 @@ $$
 \kappa + \lambda = \max\left(\kappa, \lambda\right), \qquad \kappa \cdot \lambda = \max\left(\kappa, \lambda\right).
 $$ {#eq-sets-cardinal-absorb}
 
-例如 $\aleph_0 + 1 = \aleph_0$、$\aleph_0 + \aleph_0 = \aleph_0$、$\aleph_0 \cdot \aleph_0 = \aleph_0$，以及 $\aleph_0^{\aleph_0} = 2^{\aleph_0} = \mathfrak{c}$（因 $2^{\aleph_0} \leq \aleph_0^{\aleph_0} \leq \left(2^{\aleph_0}\right)^{\aleph_0} = 2^{\aleph_0 \cdot \aleph_0} = 2^{\aleph_0}$）。而基数乘方受康托尔定理制约满足 $2^\kappa > \kappa$，其一般规律（如柯尼希定理与奇异基数假设）构成了现代集合论的核心难题。
+::: example {#ex-sets-hilbert-hotel title="满员旅馆如何再住进一批客人？"}
+房间按正整数编号。只来一位新客时，原住客从 $n$ 搬到 $n+1$，腾出 $1$ 号房。若来的是一列可数无限的新客，原住客从 $n$ 搬到 $2n$，第 $k$ 位新客住进 $2k-1$。奇偶两组覆盖所有房间且互不冲突。这分别说明 $\aleph_0+1=\aleph_0$ 和 $\aleph_0+\aleph_0=\aleph_0$。
+:::
 
-::: example {#ex-sets-hilbert-hotel title="希尔伯特旅馆与常见空间基数"}
-拥有可数无穷多房间 $1, 2, 3, \dots$ 的满员旅馆仍可通过 $n \mapsto n + 1$ 腾出 $1$ 号房（对应 $\aleph_0 + 1 = \aleph_0$），或通过 $n \mapsto 2n$ 腾出全部奇数房以容纳可数无穷位新客（对应 $\aleph_0 + \aleph_0 = \aleph_0$）。现代分析与代数中常见集合的基数归纳于@ref(tab-sets-cardinals-summary)；其中连续函数空间 $C\left(\left[0, 1\right]\right)$ 的基数为 $\mathfrak{c}$，是因为每个连续函数完全由其在稠密可数子集 $\QQ \cap \left[0, 1\right]$ 上的取值唯一决定，故 $\left\lvert C\left(\left[0, 1\right]\right) \right\rvert \leq \left\lvert \RR^\QQ \right\rvert = \left(2^{\aleph_0}\right)^{\aleph_0} = \mathfrak{c}$。
+::: example {#ex-sets-continuous-size title="为什么连续函数只有连续统多个？"}
+每个实数都给出一个不同的常值函数，故 $\left[0,1\right]$ 上的连续实函数至少有 $\mathfrak c$ 个。
+
+另一方面，记录每个有理点上的函数值就足够了。对任意实点，取趋向它的有理点列，连续性保证函数值的极限就是该点的值。因此只需一个实数序列来编码每个函数。由 @ref(eq-sets-pairing)，
+
+$$
+\mathfrak c^{\aleph_0}
+=\left(2^{\aleph_0}\right)^{\aleph_0}
+=2^{\aleph_0\cdot\aleph_0}=\mathfrak c.
+$$ {numbered=false}
+
+上下界相等，得到所求基数。同理，所有自然数序列夹在二进制序列与实数序列之间，也有连续统多个。
 :::
 
 ::: table {#tab-sets-cardinals-summary caption="数学分析与代数中常见集合的基数"}
@@ -179,89 +257,17 @@ $$ {#eq-sets-cardinal-absorb}
 | --- | --- | --- | --- |
 | 自然数 $\NN$、整数 $\ZZ$、有理数 $\QQ$ | $\aleph_0$ | 实数 $\RR$、复数 $\CC$、无理数 $\RR \setminus \QQ$ | $\mathfrak{c}$ |
 | 代数数集 $\overline{\QQ}$ | $\aleph_0$ | 超越数集 $\RR \setminus \overline{\QQ}$ | $\mathfrak{c}$ |
-| 有限字符串集 $\Sigma^*$（$\Sigma$ 有限） | $\aleph_0$ | 序列空间 $\left\{0, 1\right\}^\NN, \NN^\NN, \RR^\NN$ | $\mathfrak{c}$ |
+| 有限字符串集 $\Sigma^*$（$\Sigma$ 非空有限） | $\aleph_0$ | 序列空间 $\left\{0, 1\right\}^\NN, \NN^\NN, \RR^\NN$ | $\mathfrak{c}$ |
 | 自然数幂集 $\mathcal{P}\left(\NN\right)$ | $2^{\aleph_0} = \mathfrak{c}$ | 连续函数空间 $C\left(\left[0, 1\right]\right)$ 与博雷尔集 $\mathcal{B}\left(\RR\right)$ | $\mathfrak{c}$ |
 | 多项式环 $\QQ\left[x\right]$ | $\aleph_0$ | 实数幂集 $\mathcal{P}\left(\RR\right)$ 与全体函数 $\RR^\RR$ | $2^{\mathfrak{c}}$ |
 :::
 
-## 序数理论 {#sec-sets-ordinals}
+## 随堂练习 {#sec-sets-cardinal-review}
 
-基数忽略元素排列顺序，仅记录集合的“数量”；若要精确区分同为可数无穷、但良序结构截然不同的有序集合（如 $\left(\NN, \leq\right)$ 与将 $0$ 挪至末尾得到的 $1 < 2 < 3 < \dots < 0$），则必须引入序数。
-
-### 传递集与冯·诺依曼序数
-
-::: definition {#def-sets-ordinal title="序同构、传递集与冯·诺依曼序数"}
-1. 两偏序集 $\left(A, \leq_A\right)$ 与 $\left(B, \leq_B\right)$ 称为序同构（Order-isomorphic），若存在保序双射 $f \colon A \to B$ 满足 $a_1 \leq_A a_2 \iff f\left(a_1\right) \leq_B f\left(a_2\right)$。
-2. 若集合 $A$ 满足 $\forall x \in A,\, x \subseteq A$（等价地，$x \in y \in A \Rightarrow x \in A$），称 $A$ 为传递集（Transitive Set）。
-3. 冯·诺依曼序数（Von Neumann Ordinal）是在隶属关系 $\in$ 下严格良序的传递集。
+::: exercise {#ex-sets-finite-support title="无限串中只有有限多个 1"}
+所有只有有限多个 $1$ 的无限二进制序列组成的集合是可数的吗？序列中 $1$ 的个数没有统一上限。
 :::
 
-冯·诺依曼构造的精妙之处在于，每个序数 $\alpha$ 恰好等于全体严格小于它的序数所构成的集合，且序关系 $\alpha < \beta$ 就是纯粹的隶属关系 $\alpha \in \beta$：
-
-$$
-0 \coloneqq \emptyset, \quad 1 \coloneqq \left\{0\right\}, \quad 2 \coloneqq \left\{0, 1\right\}, \quad n \coloneqq \left\{0, 1, \dots, n - 1\right\}, \quad \alpha + 1 \coloneqq \alpha \cup \left\{\alpha\right\}.
-$$ {#eq-sets-successor-ordinal}
-
-由此得到第一个超限序数 $\omega \coloneqq \left\{0, 1, 2, \dots\right\} = \NN$，随后依次延展为 $\omega + 1, \omega + 2, \dots, \omega \cdot 2, \dots, \omega^2, \dots, \omega^\omega, \dots$。任意良序集都唯一地序同构于某个冯·诺依曼序数，从而序数成为良序序型的规范代表。
-
-::: definition {#def-sets-ordinal-types title="后继序数、极限序数与初始序数"}
-1. 形如 $\alpha = \beta + 1$ 的序数称为后继序数（Successor Ordinal）（如 $1, 2, \omega + 1$）。
-2. 非零且非后继的序数称为极限序数（Limit Ordinal）（如 $\omega, \omega \cdot 2, \omega^2$），它满足 $\displaystyle \lambda = \bigcup_{\alpha < \lambda} \alpha = \sup_{\alpha < \lambda} \alpha$。
-3. 不与任何严格更小序数等势的序数称为初始序数（Initial Ordinal），如 $\omega_0 = \omega$ 与第一个不可数序数 $\omega_1$。在 ZFC 中，基数 $\aleph_\alpha$ 正式定义为初始序数 $\omega_\alpha$。
+::: solution {fold="closed"}
+对每个 $n$，从第 $n$ 位起全部为零的序列有 $2^n$ 个，位号从零算起。对所有 $n$ 取并，恰好得到题设集合，因此至多可数。把唯一的 $1$ 放到不同位置又能得到无限多个序列，故它可数无限。
 :::
-
-### 序数算术、超限归纳与共尾性
-
-序数加法 $\alpha + \beta$ 的几何意义是将良序型 $\beta$ 拼接在 $\alpha$ 之后；形式上通过超限递归定义：
-
-$$
-\alpha + 0 = \alpha, \qquad \alpha + \left(\beta + 1\right) = \left(\alpha + \beta\right) + 1, \qquad \alpha + \lambda = \sup_{\beta < \lambda} \left(\alpha + \beta\right) \quad \left(\lambda \text{ 为极限序数}\right).
-$$ {#eq-sets-ordinal-add}
-
-同理可递归定义序数乘法与乘方。与基数算术截然不同，序数加法与乘法一般不满足交换律：
-
-$$
-1 + \omega = \omega < \omega + 1, \qquad 2 \cdot \omega = \omega < \omega \cdot 2.
-$$ {#eq-sets-ordinal-noncomm}
-
-直观上，在自然数序列前端添一个元素仍序同构于 $\omega$，故 $1 + \omega = \omega$；而在所有自然数之后添一个最大元则改变了良序型，故 $\omega + 1 > \omega$。基数与序数算术的本质区别汇总于@ref(tab-sets-card-vs-ord)。
-
-::: table {#tab-sets-card-vs-ord caption="基数算术与序数算术的核心差异"}
-| **比较维度** | **基数算术** | **序数算术** |
-| --- | --- | --- |
-| 刻画对象 | 集合的势（不计次序） | 良序集的序型（计较次序） |
-| 无限加 $1$ 与乘 $2$ | $\aleph_0 + 1 = \aleph_0$，$\aleph_0 \cdot 2 = \aleph_0$ | $\omega + 1 > \omega$，$\omega \cdot 2 > \omega$ |
-| 交换律 | 加法与乘法均满足交换律 | 加法与乘法一般均不满足交换律 |
-:::
-
-由于全体序数构成良序类，普通自然数上的数学归纳法与递归定义可以无缝推广至任意超限序数。
-
-::: theorem {#thm-sets-transfinite title="超限归纳法原理（Transfinite Induction）"}
-设 $P\left(\alpha\right)$ 为关于序数的性质。若对任意序数 $\alpha$，由“对一切 $\beta < \alpha$ 均有 $P\left(\beta\right)$”可推出 $P\left(\alpha\right)$，则 $P\left(\alpha\right)$ 对一切序数 $\alpha$ 成立。等价地，若 $P$ 满足：
-
-1. 奠基步骤：$P\left(0\right)$ 成立；
-2. 后继步骤：对任意序数 $\alpha$，$P\left(\alpha\right) \Rightarrow P\left(\alpha + 1\right)$；
-3. 极限步骤：对任意极限序数 $\lambda$，$\left(\forall \beta < \lambda,\, P\left(\beta\right)\right) \Rightarrow P\left(\lambda\right)$；
-
-  则 $P\left(\alpha\right)$ 对一切序数成立。
-:::
-
-::: proof
-反证法。假设存在使 $P\left(\alpha\right)$ 不成立的序数 $\alpha_0$。考虑集合 $S = \left\{\beta \leq \alpha_0 \mid \neg P\left(\beta\right)\right\}$（此处 $\beta \leq \alpha_0$ 保证 $S$ 是集合 $\alpha_0 + 1$ 的子集，符合分离公理）。因 $\alpha_0 \in S$，故 $S$ 为非空序数集合。由良序性，$S$ 存在最小元素 $\gamma$。于是对一切 $\beta < \gamma$ 均有 $\beta \notin S$，即 $P\left(\beta\right)$ 成立。根据归纳假设条件（视 $\gamma = 0$、后继或极限序数分别应用三条条件），立即推出 $P\left(\gamma\right)$ 成立，与 $\gamma \in S$ 矛盾。
-:::
-
-与超限归纳对偶的超限递归定理保证，只要给出从已有前段序列 $a|_\alpha$ 构造下一项 $a_\alpha = F\left(a|_\alpha\right)$ 的规则，便唯一确定一个定义在全体序数上的超限序列（例如后文 @ref(eq-sets-cumulative)中的冯·诺依曼累积层级 $V_\alpha$）。
-
-最后，为了度量一个极限序数从下方“逼近”所需的最小步数，我们引入共尾性。
-
-::: definition {#def-sets-cofinality title="共尾性与正则、奇异基数"}
-设 $\alpha$ 为极限序数。若子集 $C \subseteq \alpha$ 满足 $\forall \beta < \alpha,\, \exists \gamma \in C,\, \beta \leq \gamma$，称 $C$ 在 $\alpha$ 中共尾（Cofinal）。定义 $\alpha$ 的共尾性（Cofinality）为
-
-$$
-\cf\left(\alpha\right) \coloneqq \min \left\{\left\lvert C \right\rvert \mid C \subseteq \alpha \text{ 在 }\alpha\text{ 中共尾}\right\}.
-$$ {#eq-sets-cofinality}
-
-  对无限基数 $\kappa$，若 $\cf\left(\kappa\right) = \kappa$，称 $\kappa$ 为正则基数（Regular Cardinal）；若 $\cf\left(\kappa\right) < \kappa$，称 $\kappa$ 为奇异基数（Singular Cardinal）。
-:::
-
-例如，$\cf\left(\omega\right) = \omega$，而 $\cf\left(\omega^2\right) = \omega$（因可数序列 $\omega, \omega \cdot 2, \omega \cdot 3, \dots$ 在 $\omega^2$ 中共尾）。在 ZFC 中，一切后继无限基数（如 $\aleph_1, \aleph_2, \dots$）均为正则基数，而 $\aleph_\omega = \sup_{n < \omega} \aleph_n$ 则是最典型的奇异基数，满足 $\cf\left(\aleph_\omega\right) = \aleph_0 < \aleph_\omega$。
