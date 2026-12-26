@@ -7,7 +7,7 @@ title: "矩阵分析综合习题与参考答案"
 
 ## 综合习题 {#sec-ma-exercises}
 
-本章收录 160 道矩阵分析与矩阵论习题，按 20 个专题由浅入深编排，系统覆盖矩阵代数、特殊矩阵与子空间、特征值与谱理论、Jordan 标准形与矩阵多项式、经典矩阵分解、SVD 与低秩近似、矩阵范数与条件数、正定矩阵与 Schur 补、矩阵不等式与主序理论、矩阵函数、矩阵微积分、矩阵扰动理论、Kronecker 积与向量化、矩阵方程与控制理论、非负矩阵与 Markov 链、数值线性代数、结构化矩阵与谱图理论、随机矩阵理论、矩阵几何与李群以及综合数值建模。全部 160 道习题的参考答案与证明提示默认折叠附于对应习题下方，点击「解答」即可展开核对。除非特别说明，默认矩阵定义在实数域 $\RR$ 上，向量均为列向量；复矩阵的共轭转置统一记为 $\mathbf{A}^{\mathrm{H}}$，特征值在需要时按代数重数计入。
+前面的基础题按矩阵结构和分析方法编排，最后一组练习讨论条件数、广义特征值和跨学科应用。矩阵求导见 @ref(ch-mc-exercises)，数值算法见 @ref(math-numerical-analysis::ex-ma-121)。
 
 ### 矩阵代数基础
 
@@ -1545,142 +1545,6 @@ $$ {numbered=false}
 预解式为 $\mathbf{R}\left(z; \mathbf{A}\right) = \left[\begin{smallmatrix} \left(z - 1\right)^{-1} & \left(z - 1\right)^{-2} \\ 0 & \left(z - 1\right)^{-1} \end{smallmatrix}\right]$，在 $z = 1$ 处具有二阶极点。分别对一阶极点与二阶极点应用 Cauchy 积分公式即得对角元 $f\left(1\right)$ 与超对角元 $f'\left(1\right)$。一般地，对 $m$ 阶 Jordan 块 $\mathbf{J}_m\left(\lambda\right)$，第 $k$ 条超对角元为 $f^{\left(k\right)}\left(\lambda\right) / k!$（$0 \leq k \leq m - 1$）。
 :::
 
-### 矩阵微积分
-
-::: exercise {#ex-ma-81 title="基础矩阵梯度"}
-假设所有矩阵维数相容且 $\mathbf{A}, \mathbf{B}$ 为常数矩阵，利用微分法与迹技巧分别计算下列函数对 $\mathbf{X}$ 的梯度：
-
-$$
-\begin{aligned}
-f_1\left(\mathbf{X}\right) &= \tr\left(\mathbf{A}\mathbf{X}\right), \\
-f_2\left(\mathbf{X}\right) &= \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right), \\
-f_3\left(\mathbf{X}\right) &= \left\lVert \mathbf{X} - \mathbf{A} \right\rVert_{\mathrm{F}}^2, \\
-f_4\left(\mathbf{X}\right) &= \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right), \\
-f_5\left(\mathbf{X}\right) &= \tr\left(\mathbf{A}\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right).
-\end{aligned}
-$$ {numbered=false}
-:::
-
-::: solution {fold="closed"}
-由微分法与迹循环性得：$\nabla_{\mathbf{X}} f_1 = \mathbf{A}^{\mathsf{T}}$，$\nabla_{\mathbf{X}} f_2 = 2\mathbf{X}$，$\nabla_{\mathbf{X}} f_3 = 2\left(\mathbf{X} - \mathbf{A}\right)$，$\nabla_{\mathbf{X}} f_4 = \left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{X}$，$\nabla_{\mathbf{X}} f_5 = \mathbf{B}\mathbf{X}\mathbf{A} + \mathbf{B}^{\mathsf{T}}\mathbf{X}\mathbf{A}^{\mathsf{T}}$。
-:::
-
-::: exercise {#ex-ma-82 title="二次型梯度与 Hessian"}
-设 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} - \mathbf{b}^{\mathsf{T}}\mathbf{x} + c$，其中
-
-$$
-\mathbf{A} = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}, \qquad
-    \mathbf{b} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
-$$ {numbered=false}
-
-1. 求梯度；
-2. 求 Hessian 矩阵；
-3. 判断函数凸性；
-4. 求全局极小值点；
-5. 令 $c = 0$，求最小值。
-:::
-
-::: solution {fold="closed"}
-$\nabla f\left(\mathbf{x}\right) = \mathbf{A}\mathbf{x} - \mathbf{b}$，$\nabla^2 f\left(\mathbf{x}\right) = \mathbf{A} \succ \mathbf{0}$，故函数严格凸；全局极小值点为 $\mathbf{x}^* = \mathbf{A}^{-1}\mathbf{b} = \left(-\frac{1}{8}, \frac{3}{4}\right)^{\mathsf{T}}$，$c = 0$ 时最小值为 $-\frac{11}{16}$。
-:::
-
-::: exercise {#ex-ma-83 title="双侧矩阵最小二乘"}
-考虑 $f\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C} \right\rVert_{\mathrm{F}}^2$。
-
-1. 使用微分法推导梯度；
-2. 求驻点满足的矩阵方程；
-3. 推导 Hessian 作为矩阵线性算子的表达式；
-4. 使用 Kronecker 积写出向量化 Hessian；
-5. 当 $\mathbf{A}$ 满列秩、$\mathbf{B}$ 满行秩时，证明该优化问题具有唯一极小值点。
-:::
-
-::: solution {fold="closed"}
-记残差 $\mathbf{R} = \mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C}$，由 $\mathrm{d}f = \tr\left(\mathbf{R}^{\mathsf{T}}\mathbf{A}\left(\mathrm{d}\mathbf{X}\right)\mathbf{B}\right)$ 得梯度 $\nabla_{\mathbf{X}} f = \mathbf{A}^{\mathsf{T}}\mathbf{R}\mathbf{B}^{\mathsf{T}}$，驻点方程为 $\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{X}\mathbf{B}\mathbf{B}^{\mathsf{T}} = \mathbf{A}^{\mathsf{T}}\mathbf{C}\mathbf{B}^{\mathsf{T}}$；Hessian 线性算子为 $\mathcal{H}\left[\mathbf{E}\right] = \mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{E}\mathbf{B}\mathbf{B}^{\mathsf{T}}$，向量化 Hessian 为 $\left(\mathbf{B}\mathbf{B}^{\mathsf{T}}\right) \otimes \left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right)$。当 $\mathbf{A}$ 满列秩且 $\mathbf{B}$ 满行秩时两因子均正定，其 Kronecker 积正定，故极小值点唯一。
-:::
-
-::: exercise {#ex-ma-84 title="逆矩阵与行列式求导"}
-设
-
-$$
-\mathbf{A}\left(t\right) = \begin{bmatrix} t + 2 & 1 \\ 1 & t + 3 \end{bmatrix}, \qquad t > 0.
-$$ {numbered=false}
-
-  分别用直接计算与矩阵微分公式两种方法计算：
-
-$$
-\frac{\mathrm{d} }{\mathrm{d} t}\mathbf{A}^{-1}\left(t\right), \qquad
-    \frac{\mathrm{d} }{\mathrm{d} t}\det\left(\mathbf{A}\left(t\right)\right), \qquad
-    \frac{\mathrm{d} }{\mathrm{d} t}\log\det\left(\mathbf{A}\left(t\right)\right), \qquad
-    \frac{\mathrm{d}^{2} }{\mathrm{d} t^{2}}\log\det\left(\mathbf{A}\left(t\right)\right).
-$$ {numbered=false}
-:::
-
-::: solution {fold="closed"}
-$\det\left(\mathbf{A}\left(t\right)\right) = t^2 + 5t + 5$；因 $\mathbf{A}'\left(t\right) = \mathbf{I}_2$，有 $\frac{\mathrm{d} }{\mathrm{d} t}\mathbf{A}^{-1}\left(t\right) = -\mathbf{A}^{-2}\left(t\right)$，$\frac{\mathrm{d} }{\mathrm{d} t}\det\left(\mathbf{A}\left(t\right)\right) = 2t + 5$，$\frac{\mathrm{d} }{\mathrm{d} t}\log\det\left(\mathbf{A}\left(t\right)\right) = \tr\left(\mathbf{A}^{-1}\left(t\right)\right) = \frac{2t + 5}{t^2 + 5t + 5}$，$\frac{\mathrm{d}^{2} }{\mathrm{d} t^{2}}\log\det\left(\mathbf{A}\left(t\right)\right) = -\tr\left(\mathbf{A}^{-2}\left(t\right)\right) = -\frac{2t^2 + 10t + 15}{\left(t^2 + 5t + 5\right)^2}$。
-:::
-
-::: exercise {#ex-ma-85 title="对数行列式障碍函数"}
-设 $\mathbf{X} \succ \mathbf{0}$，定义 $f\left(\mathbf{X}\right) = -\log\det\left(\mathbf{X}\right)$。
-
-1. 求梯度；
-2. 求梯度的方向导数；
-3. 证明二阶方向导数为 $D^2 f\left(\mathbf{X}\right)\left[\mathbf{H}, \mathbf{H}\right] = \tr\left(\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}\mathbf{H}\right)$；
-4. 当 $\mathbf{H} \neq \mathbf{0}$ 为实对称矩阵时，证明该量严格为正；
-5. 解释该函数为何可用作半正定规划的障碍函数（Barrier Function）。
-:::
-
-::: solution {fold="closed"}
-在对称正定矩阵锥上，$\nabla_{\mathbf{X}} f = -\mathbf{X}^{-1}$；梯度方向导数为 $\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}$；二阶方向导数为 $D^2 f\left(\mathbf{X}\right)\left[\mathbf{H}, \mathbf{H}\right] = \tr\left(\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}\mathbf{H}\right) = \left\lVert \mathbf{X}^{-1/2}\mathbf{H}\mathbf{X}^{-1/2} \right\rVert_{\mathrm{F}}^2 > 0$（$\mathbf{H} \neq \mathbf{0}$）。该函数严格凸且当 $\mathbf{X}$ 趋近半正定锥边界（$\det\left(\mathbf{X}\right) \to 0^+$）时趋于 $+\infty$，是内点法求解 SDP 的标准障碍函数。
-:::
-
-::: exercise {#ex-ma-86 title="Fréchet 导数"}
-求下列矩阵函数在方向 $\mathbf{E}$ 上的 Fréchet 导数：$F_1\left(\mathbf{A}\right) = \mathbf{A}^2$，$F_2\left(\mathbf{A}\right) = \mathbf{A}^3$，$F_3\left(\mathbf{A}\right) = \mathbf{A}^{-1}$，$F_4\left(\mathbf{A}\right) = \mathbf{A}^k$。进一步证明
-
-$$
-L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j},
-$$ {numbered=false}
-
-  并说明在何种条件下它可简化为 $k\mathbf{A}^{k-1}\mathbf{E}$。
-:::
-
-::: solution {fold="closed"}
-$DF_1\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$，$DF_2\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}^2\mathbf{E} + \mathbf{A}\mathbf{E}\mathbf{A} + \mathbf{E}\mathbf{A}^2$，$DF_3\left(\mathbf{A}\right)\left[\mathbf{E}\right] = -\mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1}$；展开 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 取一次项即证 $\displaystyle L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j}$。当 $\mathbf{A}\mathbf{E} = \mathbf{E}\mathbf{A}$ 时，各项合并为 $k\mathbf{A}^{k-1}\mathbf{E}$。
-:::
-
-::: exercise {#ex-ma-87 title="特征值与特征向量微分"}
-设
-
-$$
-\mathbf{A}\left(t\right) = \begin{bmatrix} 2 & t \\ t & 1 \end{bmatrix}.
-$$ {numbered=false}
-
-1. 求两个特征值关于 $t$ 的函数；
-2. 求特征值的一阶和二阶导数；
-3. 在 $t = 0$ 处验证 $\lambda_i'\left(t\right) = \mathbf{v}_i\left(t\right)^{\mathsf{T}}\mathbf{A}'\left(t\right)\mathbf{v}_i\left(t\right)$；
-4. 取连续且第一分量为正的归一化主特征向量，求其在 $t = 0$ 处的导数；
-5. 讨论若两个特征值发生重合，特征向量求导公式会出现何种问题。
-:::
-
-::: solution {fold="closed"}
-特征值为 $\lambda_{\pm}\left(t\right) = \left(3 \pm \sqrt{1 + 4t^2}\right) / 2$；$\lambda_{\pm}'\left(t\right) = \pm 2t / \sqrt{1 + 4t^2}$，$\lambda_{\pm}''\left(t\right) = \pm 2 / \left(1 + 4t^2\right)^{3/2}$；在 $t = 0$ 处 $\lambda_{\pm}'\left(0\right) = 0$，与 $\mathbf{v}_i\left(0\right)^{\mathsf{T}}\mathbf{A}'\left(0\right)\mathbf{v}_i\left(0\right) = 0$ 一致；主特征向量在 $t = 0$ 处的导数为 $\left(0, 1\right)^{\mathsf{T}}$。若特征值重合，分母 $\lambda_i - \lambda_j = 0$ 导致一阶特征向量导数奇异，单个特征向量不再唯一确定。
-:::
-
-::: exercise {#ex-ma-88 title="矩阵指数的 Fréchet 导数"}
-证明矩阵指数的 Fréchet 导数积分表示与分块矩阵恒等式：
-
-$$
-D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \int_0^1 \mathrm{e}^{\left(1 - s\right)\mathbf{A}}\mathbf{E}\mathrm{e}^{s\mathbf{A}}\dif s, \qquad
-    \exp\begin{bmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{bmatrix}
-    = \begin{bmatrix} \mathrm{e}^{\mathbf{A}} & D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right] \\ \mathbf{0} & \mathrm{e}^{\mathbf{A}} \end{bmatrix}.
-$$ {numbered=false}
-
-  进一步设计 Python 数值实验验证 $\left(\mathrm{e}^{\mathbf{A} + h\mathbf{E}} - \mathrm{e}^{\mathbf{A}}\right) / h \to D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right]$，并研究截断误差与浮点舍入误差随 $h$ 变化的规律。
-:::
-
-::: solution {fold="closed"}
-将幂级数展开中 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 的一阶项改写为 Beta 型积分，或验证分块矩阵幂 $\displaystyle \left[\begin{smallmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{smallmatrix}\right]^k = \left[\begin{smallmatrix} \mathbf{A}^k & \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j} \\ \mathbf{0} & \mathbf{A}^k \end{smallmatrix}\right]$ 再求和即同时证明两式。数值差分中截断误差为 $O\left(h\right)$、舍入误差为 $O\left(\varepsilon_{\mathrm{mach}} / h\right)$，最优步长约为 $h \sim \varepsilon_{\mathrm{mach}}^{1/2} \approx 10^{-8}$。
-:::
-
 ### 矩阵扰动理论
 
 ::: exercise {#ex-ma-89 title="逆矩阵的一阶扰动"}
@@ -2279,160 +2143,6 @@ $$ {numbered=false}
 
 ::: solution {fold="closed"}
 行和范数 $\left\lVert \mathbf{A} \right\rVert_\infty = 0.6 < 1$，故 $\rho\left(\mathbf{A}\right) < 1$；解 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{x} = \mathbf{d}$ 得总产出 $\mathbf{x} \approx \left(215.91, 319.44, 407.83\right)^{\mathsf{T}} > \mathbf{0}$；第二需求增加 $15$ 后，增量 $\Delta\mathbf{x} = \left(\mathbf{I} - \mathbf{A}\right)^{-1}\left(0, 15, 0\right)^{\mathsf{T}} \approx \left(3.41, 20.83, 6.44\right)^{\mathsf{T}}$。一般地，$\rho\left(\mathbf{A}\right) < 1$ 保证 $\displaystyle \left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^\infty \mathbf{A}^k \geq \mathbf{0}$，故对任意非负需求产出恒非负。
-:::
-
-### 数值线性代数
-
-::: exercise {#ex-ma-121 title="前向误差与后向误差"}
-设
-
-$$
-\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 1.001 \end{bmatrix}, \qquad
-    \mathbf{b} = \begin{bmatrix} 2 \\ 2.001 \end{bmatrix},
-$$ {numbered=false}
-
-  某算法得到近似解 $\hat{\mathbf{x}} = \left(1.1, 0.9\right)^{\mathsf{T}}$。
-
-1. 求精确解；
-2. 求残差 $\mathbf{r} = \mathbf{b} - \mathbf{A}\hat{\mathbf{x}}$；
-3. 求相对前向误差；
-4. 求归一化残差 $\eta = \left\lVert \mathbf{r} \right\rVert_2 / \bigl(\left\lVert \mathbf{A} \right\rVert_2\left\lVert \hat{\mathbf{x}} \right\rVert_2 + \left\lVert \mathbf{b} \right\rVert_2\bigr)$；
-5. 说明为何残差很小并不意味着解很准确。
-:::
-
-::: solution {fold="closed"}
-精确解 $\mathbf{x} = \left(1, 1\right)^{\mathsf{T}}$；残差 $\mathbf{r} = \left(0, 0.0001\right)^{\mathsf{T}}$；相对前向误差为 $0.1$；归一化残差 $\eta \approx 1.77 \times 10^{-5}$。因前向误差受 $\kappa_2\left(\mathbf{A}\right)\eta$ 控制，病态系统的微小后向误差（残差）仍可能对应巨大的解误差。
-:::
-
-::: exercise {#ex-ma-122 title="Jacobi 与 Gauss–Seidel 迭代"}
-求解线性方程组
-
-$$
-\begin{bmatrix}
-      4 & -1 & 0 \\
-      -1 & 4 & -1 \\
-      0 & -1 & 3
-    \end{bmatrix}\mathbf{x}
-    = \begin{bmatrix} 15 \\ 10 \\ 10 \end{bmatrix}.
-$$ {numbered=false}
-
-  以 $\mathbf{x}^{\left(0\right)} = \mathbf{0}$ 为初值：
-
-1. 推导 Jacobi 迭代矩阵；
-2. 手工计算前三次 Jacobi 迭代；
-3. 推导 Gauss–Seidel 迭代矩阵；
-4. 手工计算前三次 Gauss–Seidel 迭代；
-5. 比较两种方法的谱半径与实际收敛速度。
-:::
-
-::: solution {fold="closed"}
-精确解为 $\left(5, 5, 5\right)^{\mathsf{T}}$；Jacobi 迭代矩阵 $\mathbf{T}_{\mathrm{J}} = \left[\begin{smallmatrix} 0 & \frac{1}{4} & 0 \\ \frac{1}{4} & 0 & \frac{1}{4} \\ 0 & \frac{1}{3} & 0 \end{smallmatrix}\right]$，$\rho\left(\mathbf{T}_{\mathrm{J}}\right) = \sqrt{7 / 48} \approx 0.3819$；Gauss–Seidel 迭代矩阵满足 $\rho\left(\mathbf{T}_{\mathrm{GS}}\right) = \rho\left(\mathbf{T}_{\mathrm{J}}\right)^2 = 7 / 48 \approx 0.1458$，因此 Gauss–Seidel 渐近收敛速度为 Jacobi 的两倍。
-:::
-
-::: exercise {#ex-ma-123 title="幂迭代"}
-设
-
-$$
-\mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix},
-$$ {numbered=false}
-
-  从初始向量 $\mathbf{x}_0 = \left(1, 0\right)^{\mathsf{T}}$ 出发：
-
-1. 手工完成前三次幂迭代，每次以欧氏范数归一化；
-2. 使用瑞利商估计最大特征值；
-3. 与精确特征值比较；
-4. 分析误差与比值 $\left\lvert \lambda_2 / \lambda_1 \right\rvert^k$ 之间的关系。
-:::
-
-::: solution {fold="closed"}
-精确最大与次大特征值为 $\lambda_{1,2} = \left(7 \pm \sqrt{5}\right) / 2 \approx 4.6180,\; 2.3820$；三次未归一化迭代得 $\left(4, 1\right)^{\mathsf{T}}, \left(17, 7\right)^{\mathsf{T}}, \left(75, 38\right)^{\mathsf{T}}$，对应瑞利商依次为 $4.4706, 4.5769, 4.6069$，因对称性特征值误差按 $\left\lvert \lambda_2 / \lambda_1 \right\rvert^{2k} \approx 0.266^k$ 快速衰减。
-:::
-
-::: exercise {#ex-ma-124 title="反幂迭代与位移"}
-设
-
-$$
-\mathbf{A} = \begin{bmatrix}
-      2 & 1 & 0 \\
-      1 & 2 & 1 \\
-      0 & 1 & 2
-    \end{bmatrix}.
-$$ {numbered=false}
-
-1. 使用反幂迭代估计最小特征值；
-2. 使用位移 $\mu = 2.1$，估计最接近该位移的特征值；
-3. 使用瑞利商迭代进一步提高精度；
-4. 比较三种方法的收敛阶与迭代次数。
-:::
-
-::: solution {fold="closed"}
-最小特征值为 $2 - \sqrt{2} \approx 0.5858$，位移 $\mu = 2.1$ 最接近特征值 $2$。反幂迭代与带固定位移反幂迭代均线性收敛，后者因子为 $\left\lvert 2 - 2.1 \right\rvert / \left\lvert 2 + \sqrt{2} - 2.1 \right\rvert \approx 0.076$；瑞利商迭代对实对称矩阵具有局部三次收敛速度，通常 $3$ 至 $4$ 步即达双精度机器精度。
-:::
-
-::: exercise {#ex-ma-125 title="共轭梯度法"}
-求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$，其中
-
-$$
-\mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 3 \end{bmatrix}, \qquad
-    \mathbf{b} = \begin{bmatrix} 1 \\ 2 \end{bmatrix},
-$$ {numbered=false}
-
-  取初值 $\mathbf{x}_0 = \mathbf{0}$。
-
-1. 手工计算 CG 算法的前两次迭代；
-2. 验证搜索方向的 $\mathbf{A}$-共轭性；
-3. 验证残差的正交性；
-4. 与精确解比较；
-5. 解释为何精确算术下 CG 对 $n$ 阶正定系统至多只需 $n$ 步。
-:::
-
-::: solution {fold="closed"}
-第 $1$ 步：$\mathbf{r}_0 = \mathbf{p}_0 = \left(1, 2\right)^{\mathsf{T}}$，$\alpha_0 = \frac{1}{4}$，$\mathbf{x}_1 = \left(\frac{1}{4}, \frac{1}{2}\right)^{\mathsf{T}}$，$\mathbf{r}_1 = \left(-\frac{1}{2}, \frac{1}{4}\right)^{\mathsf{T}}$，$\beta_0 = \frac{1}{16}$，$\mathbf{p}_1 = \left(-\frac{7}{16}, \frac{3}{8}\right)^{\mathsf{T}}$；第 $2$ 步：$\alpha_1 = \frac{4}{11}$，$\mathbf{x}_2 = \left(\frac{1}{11}, \frac{7}{11}\right)^{\mathsf{T}}$，恰好等于精确解且 $\mathbf{p}_0^{\mathsf{T}}\mathbf{A}\mathbf{p}_1 = 0$、$\mathbf{r}_0^{\mathsf{T}}\mathbf{r}_1 = 0$。因搜索方向在 $n$ 维空间中两两 $\mathbf{A}$-共轭，至多 $n$ 步必张成全空间。
-:::
-
-::: exercise {#ex-ma-126 title="预条件数值实验"}
-构造 $100 \times 100$ 对角矩阵 $\mathbf{D} = \diag\left(10^{6i / 99}\right)_{i=0}^{99}$，取 $\mathbf{A} = \mathbf{D} + 0.01\mathbf{1}\mathbf{1}^{\mathsf{T}}$。
-
-1. 判断 $\mathbf{A}$ 是否正定；
-2. 计算条件数；
-3. 使用普通 CG 求解 $\mathbf{A}\mathbf{x} = \mathbf{1}$；
-4. 取 Jacobi 预条件矩阵 $\mathbf{M} = \diag\left(\mathbf{A}\right)$；
-5. 使用 PCG 求解同一系统；
-6. 绘制相对残差随迭代次数的变化曲线并比较收敛性能。
-:::
-
-::: solution {fold="closed"}
-因 $\mathbf{D} \succ \mathbf{0}$ 且 $0.01\mathbf{1}\mathbf{1}^{\mathsf{T}} \succeq \mathbf{0}$，故 $\mathbf{A} \succ \mathbf{0}$，条件数 $\kappa_2\left(\mathbf{A}\right) \approx 10^6$；采用 Jacobi 预条件 $\mathbf{M} = \diag\left(\mathbf{A}\right)$ 后，$\mathbf{M}^{-1/2}\mathbf{A}\mathbf{M}^{-1/2}$ 为单位矩阵加小秩一扰动，几乎所有特征值聚集在 $1$ 附近，PCG 仅需数步即可收敛而普通 CG 需数百步。
-:::
-
-::: exercise {#ex-ma-127 title="Hilbert 矩阵与算法稳定性"}
-构造 $n$ 阶 Hilbert 矩阵 $H_{ij} = \frac{1}{i + j - 1}$（$i, j = 1, \dots, n$），对 $n = 3, 5, 8, 10, 12, 15$：
-
-1. 计算条件数；
-2. 令真实解 $\mathbf{x} = \mathbf{1}$ 并构造 $\mathbf{b} = \mathbf{H}\mathbf{x}$；
-3. 分别用显式求逆、LU、QR、SVD 求解；
-4. 比较相对误差与残差；
-5. 与高精度算术结果对比；
-6. 解释 Hilbert 矩阵为何是研究数值病态性的经典案例。
-:::
-
-::: solution {fold="closed"}
-Hilbert 矩阵条件数按 $\kappa_2\left(\mathbf{H}_n\right) \sim \left(1 + \sqrt{2}\right)^{4n} / \sqrt{n}$ 指数暴涨（$n = 3, 5, 8, 10, 12$ 时依次约 $5.2 \times 10^2,\; 4.8 \times 10^5,\; 1.5 \times 10^{10},\; 1.6 \times 10^{13},\; 1.7 \times 10^{16}$）；当 $n \geq 12$ 时双精度下任何标准算法的前向误差均达 $O\left(1\right)$，但后向稳定算法（LU、QR、SVD）的残差仍保持在机器精度量级。
-:::
-
-::: exercise {#ex-ma-128 title="Tikhonov 正则化"}
-设 $\mathbf{A} = \diag\left(1, 0.01, 0.0001\right)$，$\mathbf{x}_{\mathrm{true}} = \left(1, 1, 1\right)^{\mathsf{T}}$，构造观测数据 $\mathbf{b} = \mathbf{A}\mathbf{x}_{\mathrm{true}} + \left(0.001, -0.001, 0.001\right)^{\mathsf{T}}$。
-
-1. 直接求逆得到估计 $\hat{\mathbf{x}}$；
-2. 求解正则化问题 $\min_{\mathbf{x}} \bigl(\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \alpha\left\lVert \mathbf{x} \right\rVert_2^2\bigr)$；
-3. 分别取 $\alpha = 10^{-10}, 10^{-8}, 10^{-6}, 10^{-4}, 10^{-2}$；
-4. 比较解误差、残差与正则化偏差；
-5. 绘制 L 曲线；
-6. 讨论如何合理选取正则化参数。
-:::
-
-::: solution {fold="closed"}
-直接求逆解为 $\left(1.001, 0.9, 11\right)^{\mathsf{T}}$（最小奇异值将噪声放大 $10^4$ 倍）；Tikhonov 闭式解为 $x_i\left(\alpha\right) = \sigma_i b_i / \left(\sigma_i^2 + \alpha\right)$；在 $\alpha \approx 10^{-6}$ 附近滤波因子压制高频噪声同时保留前两分量信号，对应 L 曲线的拐点。
 :::
 
 ### 结构化矩阵与谱图理论
@@ -3061,4 +2771,174 @@ $\mathbf{A}$ 的特征值为 $1.9, 1.9, -0.8$，因存在负特征值而不半�
 
 ::: solution {fold="closed"}
 综合研究要点：$\kappa_2\left(\mathbf{A}\right) = 10^8$，基于奇异值归一化分布 $\displaystyle p_i = \sigma_i / \sum_j \sigma_j$ 的熵有效秩为 $\displaystyle \exp\left(-\sum_i p_i \ln p_i\right)$；双精度下直接求逆受病态与观测噪声双重放大，截断 SVD 与 Tikhonov 正则化通过抑制小奇异值方向的噪声放大可显著改善前向误差；对称扰动 $\left\lVert \mathbf{E} \right\rVert_2 \geq \lambda_{\min}\left(\mathbf{A}\right) = 10^{-8}$ 时即可能破坏正定性，且主子空间稳定性由 Davis–Kahan 谱间隔控制。
+:::
+
+### 条件数与矩阵指数
+
+::: exercise {#ex-la-89 title="矩阵范数计算"}
+给定矩阵
+
+$$
+\mathbf{A} = \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix},
+$$ {numbered=false}
+
+  计算 $\left\lVert \mathbf{A} \right\rVert_1$、$\left\lVert \mathbf{A} \right\rVert_\infty$、$\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}$、$\left\lVert \mathbf{A} \right\rVert_2$，注意区分矩阵元素的最大绝对值与诱导矩阵范数。
+:::
+
+::: solution {fold="closed"}
+$\left\lVert \mathbf{A} \right\rVert_1 = 4$，$\left\lVert \mathbf{A} \right\rVert_\infty = 3$，$\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = \sqrt{14}$，$\left\lVert \mathbf{A} \right\rVert_2 = \sqrt{7 + \sqrt{13}}$（由 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 最大特征值开方得）。
+:::
+
+::: exercise {#ex-la-90 title="条件数与扰动放大"}
+给定 $\mathbf{A} = \diag\left(1, 0.001\right)$，$\mathbf{b} = \left(1, 0.001\right)^{\mathsf{T}}$，求 $\kappa_2\left(\mathbf{A}\right)$ 与 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 的解。将右端项扰动为 $\mathbf{b}' = \mathbf{b} + \left(0, 0.001\right)^{\mathsf{T}}$，求新解并比较输入与输出的相对误差。
+:::
+
+::: solution {fold="closed"}
+$\kappa_2\left(\mathbf{A}\right) = 1000$；原解 $\mathbf{x} = \left(1, 1\right)^{\mathsf{T}}$，扰动后解 $\mathbf{x}' = \left(1, 2\right)^{\mathsf{T}}$；右端项相对误差约 $0.1\%$，而解的相对误差高达 $1 / \sqrt{2} \approx 70.71\%$。
+:::
+
+::: exercise {#ex-la-95 title="矩阵指数与线性常微分方程"}
+求矩阵
+
+$$
+\mathbf{A} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+$$ {numbered=false}
+
+  的矩阵指数 $\mathrm{e}^{t\mathbf{A}}$，并求解线性常微分方程 $\frac{\mathrm{d} \mathbf{x}}{\mathrm{d} t} = \mathbf{A}\mathbf{x}$（$\mathbf{x}\left(0\right) = \left(1, 0\right)^{\mathsf{T}}$），解释解的几何意义。
+:::
+
+::: solution {fold="closed"}
+矩阵指数为二维旋转矩阵
+
+$$
+\mathrm{e}^{t\mathbf{A}} = \begin{bmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{bmatrix},
+$$ {numbered=false}
+
+解为 $\mathbf{x}\left(t\right) = \left(\cos t, \sin t\right)^{\mathsf{T}}$，几何上表示沿单位圆周的匀速逆时针圆周运动。
+:::
+
+::: exercise {#ex-la-96 title="正规方程的条件数平方与数值稳定性"}
+证明对满列秩矩阵 $\mathbf{A}$ 有 $\kappa_2\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = \kappa_2\left(\mathbf{A}\right)^2$。若 $\kappa_2\left(\mathbf{A}\right) = 10^8$，求 $\kappa_2\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)$，并结合 IEEE 754 双精度浮点数的机器精度，分析用正规方程、QR 分解和 SVD 求解最小二乘时可能出现的数值问题。
+:::
+
+::: solution {fold="closed"}
+证明见@ref(prop-la-cond-ata)。当 $\kappa_2\left(\mathbf{A}\right) = 10^8$ 时，$\kappa_2\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) = 10^{16}$，已超过 IEEE 754 双精度机器精度倒数（约 $4.5 \times 10^{15}$），正规方程会几乎丧失全部有效数字甚至数值奇异；QR 与 SVD 避免构造 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$，但精度仍受原始条件数 $10^8$ 限制。
+:::
+
+### 结构与应用（选读）
+
+::: exercise {#ex-la-126 title="外代数楔积与霍奇对偶"}
+给定 $\mathbf{a} = \left(1, 2, 0\right)^{\mathsf{T}}$，$\mathbf{b} = \left(2, 1, 3\right)^{\mathsf{T}}$，求 $\mathbf{a} \wedge \mathbf{b}$ 在基 $\mathbf{e}_1 \wedge \mathbf{e}_2,\; \mathbf{e}_1 \wedge \mathbf{e}_3,\; \mathbf{e}_2 \wedge \mathbf{e}_3$ 下的分量；再计算 $\mathbf{a} \times \mathbf{b}$，解释它与楔积霍奇对偶的关系。
+:::
+
+::: solution {fold="closed"}
+$\mathbf{a} \wedge \mathbf{b} = -3\,\mathbf{e}_1 \wedge \mathbf{e}_2 + 3\,\mathbf{e}_1 \wedge \mathbf{e}_3 + 6\,\mathbf{e}_2 \wedge \mathbf{e}_3$，$\mathbf{a} \times \mathbf{b} = \left(6, -3, -3\right)^{\mathsf{T}}$；在三维标准欧氏度量与右手定向下，叉积恰为该双向量的霍奇对偶（满足 $\star\left(\mathbf{e}_2 \wedge \mathbf{e}_3\right) = \mathbf{e}_1$、$\star\left(\mathbf{e}_3 \wedge \mathbf{e}_1\right) = \mathbf{e}_2$、$\star\left(\mathbf{e}_1 \wedge \mathbf{e}_2\right) = \mathbf{e}_3$）。
+:::
+
+::: exercise {#ex-la-127 title="广义特征值问题"}
+给定 $\mathbf{A} = \diag\left(6, 2\right)$，$\mathbf{B} = \diag\left(2, 1\right)$，求广义特征值问题 $\mathbf{A}\mathbf{v} = \lambda \mathbf{B}\mathbf{v}$ 的全部特征值与特征向量，并将特征向量按 $\mathbf{v}_i^{\mathsf{T}} \mathbf{B} \mathbf{v}_j = \delta_{ij}$ 归一化。
+:::
+
+::: solution {fold="closed"}
+广义特征值 $\lambda_1 = 3,\; \lambda_2 = 2$；$\mathbf{B}$-标准正交特征向量为 $\mathbf{v}_1 = \left(\frac{1}{\sqrt{2}}, 0\right)^{\mathsf{T}}$，$\mathbf{v}_2 = \left(0, 1\right)^{\mathsf{T}}$。
+:::
+
+::: exercise {#ex-la-128 title="李群、四元数与函数空间正交基"}
+完成以下三个独立小题：
+
+1. 给定反对称李代数元素 $\mathbf{J} = \left[\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right]$，证明 $\mathrm{e}^{\theta \mathbf{J}} \in \mathrm{SO}\left(2\right)$ 并求其具体表达式；
+2. 用单位四元数表示绕 $Z$ 轴逆时针旋转 $90^\circ$ 的变换，计算旋转后的向量 $\left(1, 0, 0\right)^{\mathsf{T}}$；
+3. 在函数空间 $L^2\left(\left[-1, 1\right]\right)$ 中定义实内积 $\displaystyle \left\langle f, g \right\rangle = \int_{-1}^1 f\left(x\right)g\left(x\right)\dif x$，判断函数 $1, x$ 是否正交并单位化构造二维标准正交函数基。
+:::
+
+::: solution {fold="closed"}
+1. 幂级数展开得 $\mathrm{e}^{\theta \mathbf{J}} = \left[\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right]$，正交且行列式为 $1$，故属于 $\mathrm{SO}\left(2\right)$；
+2. 单位四元数 $q = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}k$，共轭作用得 $\left(0, 1, 0\right)^{\mathsf{T}}$；
+3. $\displaystyle \left\langle 1, x \right\rangle = \int_{-1}^1 x\dif x = 0$，两函数正交；标准正交基为 $\left\{\frac{1}{\sqrt{2}},\; \sqrt{\frac{3}{2}}\,x\right\}$。
+:::
+
+::: exercise {#ex-la-130 title="计算机视觉：透视投影与协方差传播"}
+设相机投影函数 $\boldsymbol{\pi}\left(X, Y, Z\right) = \left(fX / Z,\; fY / Z\right)^{\mathsf{T}}$，焦距 $f = 2$，三维点 $\mathbf{p} = \left(2, 1, 4\right)^{\mathsf{T}}$，三维协方差矩阵 $\boldsymbol{\Sigma}_{\mathrm{3D}} = \diag\left(4, 1, 1\right)$。求二维投影位置、投影函数雅可比矩阵及局部线性化后的二维协方差矩阵 $\boldsymbol{\Sigma}_{\mathrm{2D}} \approx \mathbf{J} \boldsymbol{\Sigma}_{\mathrm{3D}} \mathbf{J}^{\mathsf{T}}$，判断其是否正定。
+:::
+
+::: solution {fold="closed"}
+二维投影点 $\boldsymbol{\pi}\left(\mathbf{p}\right) = \left(1, \frac{1}{2}\right)^{\mathsf{T}}$，雅可比矩阵与二维近似协方差矩阵为
+
+$$
+\mathbf{J} = \begin{bmatrix} \frac{1}{2} & 0 & -\frac{1}{4} \\ 0 & \frac{1}{2} & -\frac{1}{8} \end{bmatrix}, \qquad
+  \boldsymbol{\Sigma}_{\mathrm{2D}} \approx \mathbf{J} \boldsymbol{\Sigma}_{\mathrm{3D}} \mathbf{J}^{\mathsf{T}} = \begin{bmatrix} \frac{17}{16} & \frac{1}{32} \\ \frac{1}{32} & \frac{17}{64} \end{bmatrix},
+$$ {numbered=false}
+
+两顺序主子式均严格为正，故正定。
+:::
+
+::: exercise {#ex-la-131 title="机器学习：Attention 与 LoRA"}
+1. 给定 $\mathbf{Q} = \mathbf{K} = \mathbf{I}_2$ 及
+
+$$
+\mathbf{V} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix},
+$$ {numbered=false}
+
+计算 $\operatorname{Softmax}\!\left(\left(\mathbf{Q} \mathbf{K}^{\mathsf{T}}\right) / \sqrt{2}\right)\,\mathbf{V}$（$\operatorname{Softmax}$ 按行执行）。
+
+2. 设权重矩阵 $\mathbf{W} \in \RR^{1024 \times 1024}$ 采用秩 $r = 8$ 的 LoRA 更新 $\Delta \mathbf{W} = \mathbf{B}\mathbf{A}$。求两因子矩阵形状、可训练参数量、相对全量训练的参数减少比例，并证明 $\rank\left(\Delta \mathbf{W}\right) \leq 8$。
+:::
+
+::: solution {fold="closed"}
+（1）令 $p = \mathrm{e}^{1/\sqrt{2}} / \left(1 + \mathrm{e}^{1/\sqrt{2}}\right)$，注意力输出为
+
+$$
+\operatorname{Softmax}\!\left(\frac{\mathbf{I}_2}{\sqrt{2}}\right) \mathbf{V} = \begin{bmatrix} 3 - 2p & 4 - 2p \\ 1 + 2p & 2 + 2p \end{bmatrix}.
+$$ {numbered=false}
+
+（2）LoRA 因子形状 $\mathbf{B} : 1024 \times 8,\; \mathbf{A} : 8 \times 1024$，可训练参数 $16{,}384$，相比全量 $1{,}048{,}576$ 减少约 $98.44\%$；由秩不等式 $\rank\left(\mathbf{B}\mathbf{A}\right) \leq \min\left\{\rank\left(\mathbf{B}\right), \rank\left(\mathbf{A}\right)\right\} \leq 8$。
+:::
+
+::: exercise {#ex-la-132 title="物理学：无阻尼简谐振动"}
+考虑简谐振子 $\ddot{x} + 4x = 0$，令 $\mathbf{y} = \left(x, \dot{x}\right)^{\mathsf{T}}$ 将方程改写为 $\dot{\mathbf{y}} = \mathbf{A}\mathbf{y}$。求 $\mathbf{A}$ 的特征值、矩阵指数以及初值 $x\left(0\right) = 1,\; \dot{x}\left(0\right) = 0$ 对应的解，并讨论原点的稳定性与渐近稳定性。
+:::
+
+::: solution {fold="closed"}
+系数矩阵与矩阵指数分别为
+
+$$
+\mathbf{A} = \begin{bmatrix} 0 & 1 \\ -4 & 0 \end{bmatrix}, \qquad
+  \mathrm{e}^{t\mathbf{A}} = \begin{bmatrix} \cos 2t & \frac{1}{2}\sin 2t \\ -2\sin 2t & \cos 2t \end{bmatrix},
+$$ {numbered=false}
+
+特征值为 $\pm 2\mathrm{i}$，解为 $x\left(t\right) = \cos 2t,\; \dot{x}\left(t\right) = -2\sin 2t$。原点具有李雅普诺夫稳定性，但不具渐近稳定性（轨迹停留在封闭椭圆上永不衰减）。
+:::
+
+::: exercise {#ex-la-133 title="图论：图拉普拉斯矩阵"}
+给定 3 个顶点的无向路径图 $G = \left(V, E\right)$，其中顶点集 $V = \left\{1, 2, 3\right\}$，边集 $E = \left\{\left\{1, 2\right\}, \left\{2, 3\right\}\right\}$（即链状图 $1 - 2 - 3$）。求邻接矩阵 $\mathbf{A}$、度矩阵 $\mathbf{D}$ 与图拉普拉斯矩阵 $\mathbf{L} = \mathbf{D} - \mathbf{A}$，计算其特征值，证明 $\mathbf{L} \succeq \mathbf{0}$，并解释零特征值重数与图连通性的关系。
+:::
+
+::: solution {fold="closed"}
+邻接矩阵、度矩阵与拉普拉斯矩阵为
+
+$$
+\mathbf{A} = \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}, \qquad
+  \mathbf{D} = \diag\left(1, 2, 1\right), \qquad
+  \mathbf{L} = \begin{bmatrix} 1 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 1 \end{bmatrix},
+$$ {numbered=false}
+
+特征值为 $0, 1, 3$；由 $\mathbf{x}^{\mathsf{T}} \mathbf{L} \mathbf{x} = \left(x_1 - x_2\right)^2 + \left(x_2 - x_3\right)^2 \geq 0$ 立证 $\mathbf{L} \succeq \mathbf{0}$；零特征值重数为 $1$，恰等于无向图的连通分量个数。
+:::
+
+::: exercise {#ex-la-134 title="金融数学：最小方差投资组合"}
+设两种资产收益率的协方差矩阵为
+
+$$
+\boldsymbol{\Sigma} = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix},
+$$ {numbered=false}
+
+  求解 $\min_{\mathbf{w}} \mathbf{w}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{w}$（约束 $\mathbf{1}^{\mathsf{T}} \mathbf{w} = 1$），求最优权重与最小组合方差；进一步推导一般正定协方差矩阵下的闭式解：
+
+$$
+\mathbf{w}^* = \frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^{\mathsf{T}} \boldsymbol{\Sigma}^{-1}\mathbf{1}}.
+$$ {numbered=false}
+:::
+
+::: solution {fold="closed"}
+最优权重 $\mathbf{w}^* = \left(\frac{1}{4}, \frac{3}{4}\right)^{\mathsf{T}}$，最小组合方差 $\frac{7}{4}$。一般推导：构造拉格朗日函数 $\mathbf{w}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{w} + \lambda\left(\mathbf{1}^{\mathsf{T}} \mathbf{w} - 1\right)$，由驻点条件 $2\boldsymbol{\Sigma} \mathbf{w} + \lambda \mathbf{1} = \mathbf{0}$ 得 $\mathbf{w} = -\frac{\lambda}{2}\boldsymbol{\Sigma}^{-1}\mathbf{1}$，代入约束 $\mathbf{1}^{\mathsf{T}} \mathbf{w} = 1$ 消去 $\lambda$ 即得闭式解。
 :::

@@ -229,7 +229,7 @@ $$
 \mathbf{A}\,\adj\left(\mathbf{A}\right) = \adj\left(\mathbf{A}\right)\,\mathbf{A} = \det\left(\mathbf{A}\right)\,\mathbf{I}_n.
 $$ {#eq-la-adj-id}
 
-由此立知，当 $\det\left(\mathbf{A}\right) \neq 0$ 时 $\mathbf{A}$ 可逆，且理论求逆公式为 $\mathbf{A}^{-1} = \adj\left(\mathbf{A}\right) / \det\left(\mathbf{A}\right)$。若需显式计算中小规模方阵的逆，可使用高斯–若尔当消元法：对增广矩阵 $\left[\mathbf{A} \mid \mathbf{I}_n\right]$ 施初等行变换化简为 $\left[\mathbf{I}_n \mid \mathbf{E}\right]$，因 $\mathbf{E}\mathbf{A} = \mathbf{I}_n$，右块即得 $\mathbf{E} = \mathbf{A}^{-1}$。逆矩阵满足 $\left(\mathbf{A}\mathbf{B}\right)^{-1} = \mathbf{B}^{-1} \mathbf{A}^{-1}$ 与 $\left(\mathbf{A}^{\mathsf{T}}\right)^{-1} = \left(\mathbf{A}^{-1}\right)^{\mathsf{T}} = \mathbf{A}^{-\mathsf{T}}$。需要提醒的是，数值计算中求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 几乎从不显式构造 $\mathbf{A}^{-1}$ 或伴随矩阵，而是借助三角分解或正交分解，见 @ref(sec-la-lu-qr-chol) 和 @ref(sec-la-solvers)。
+由此立知，当 $\det\left(\mathbf{A}\right) \neq 0$ 时 $\mathbf{A}$ 可逆，且理论求逆公式为 $\mathbf{A}^{-1} = \adj\left(\mathbf{A}\right) / \det\left(\mathbf{A}\right)$。若需显式计算中小规模方阵的逆，可使用高斯–若尔当消元法：对增广矩阵 $\left[\mathbf{A} \mid \mathbf{I}_n\right]$ 施初等行变换化简为 $\left[\mathbf{I}_n \mid \mathbf{E}\right]$，因 $\mathbf{E}\mathbf{A} = \mathbf{I}_n$，右块即得 $\mathbf{E} = \mathbf{A}^{-1}$。逆矩阵满足 $\left(\mathbf{A}\mathbf{B}\right)^{-1} = \mathbf{B}^{-1} \mathbf{A}^{-1}$ 与 $\left(\mathbf{A}^{\mathsf{T}}\right)^{-1} = \left(\mathbf{A}^{-1}\right)^{\mathsf{T}} = \mathbf{A}^{-\mathsf{T}}$。需要提醒的是，数值计算中求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 几乎从不显式构造 $\mathbf{A}^{-1}$ 或伴随矩阵，而是借助三角分解或正交分解，见 @ref(sec-la-lu-qr-chol) 和 @ref(math-numerical-analysis::sec-la-solvers)。
 
 ::: remark
 中文里常同时将经典伴随矩阵（Adjugate Matrix，$\adj\left(\mathbf{A}\right) = \mathbf{C}^{\mathsf{T}}$）与复矩阵的共轭转置（Adjoint Matrix，$\mathbf{A}^{\mathrm{H}}$）简称「伴随矩阵」，但二者数学定义截然不同，阅读文献时应依符号严格区分。

@@ -317,6 +317,38 @@ $$ {numbered=false}
 | Newton 法（局部正定且海森利普希茨） | 二次收敛 | $e_{k+1} \leq C e_k^2$ |
 :::
 
+## 正定二次目标的精确步长范围 {#sec-la-optimization}
+
+### 从曲率到收敛因子
+
+在无约束光滑优化 $\min_{\mathbf{x} \in \RR^n} f\left(\mathbf{x}\right)$ 中，一阶必要条件要求极小点为驻点 $\nabla f\left(\mathbf{x}^*\right) = \mathbf{0}$。将二阶泰勒展开 @ref(math-algebra::eq-la-taylor2) 应用于驻点处，立见海森矩阵的定性主导了局部几何形态：若 $\mathbf{H}_f\left(\mathbf{x}^*\right) \succ \mathbf{0}$，则 $\mathbf{x}^*$ 为严格局部极小点；若 $\mathbf{H}_f\left(\mathbf{x}^*\right) \prec \mathbf{0}$，则为严格局部极大点；若 $\mathbf{H}_f\left(\mathbf{x}^*\right)$ 不定，则同时存在上升与下降方向，必为鞍点；若 $\mathbf{H}_f\left(\mathbf{x}^*\right)$ 半定但奇异，则二阶判别法失效，须考察更高阶展开。
+
+在开凸集 $D \subseteq \RR^n$ 上，二阶连续可微函数 $f$ 为凸函数当且仅当海森矩阵处处半正定，即 $\forall \mathbf{x} \in D,\; \nabla^2 f\left(\mathbf{x}\right) \succeq \mathbf{0}$；若处处严格正定则 $f$ 严格凸[@boyd-vandenberghe-convex]。对于凸函数，任意局部极小点自动是全局极小点。以最核心的二次凸函数 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} + \mathbf{b}^{\mathsf{T}} \mathbf{x} + c$（$\mathbf{A} = \mathbf{A}^{\mathsf{T}}$）为例，其梯度为 $\mathbf{A}\mathbf{x} + \mathbf{b}$，海森矩阵恒为 $\mathbf{A}$；当 $\mathbf{A} \succ \mathbf{0}$ 时存在唯一全局极小点 $\mathbf{x}^* = -\mathbf{A}^{-1}\mathbf{b}$。
+
+梯度下降法（Gradient Descent）沿负梯度方向迭代更新：
+
+$$
+\mathbf{x}_{k+1} = \mathbf{x}_k - \alpha \nabla f\left(\mathbf{x}_k\right), \qquad \alpha > 0.
+$$ {numbered=false}
+
+将其作用于正定二次目标 $f\left(\mathbf{x}\right) = \frac{1}{2}\left(\mathbf{x} - \mathbf{x}^*\right)^{\mathsf{T}} \mathbf{A} \left(\mathbf{x} - \mathbf{x}^*\right)$（$\mathbf{A} \succ \mathbf{0}$，特征值 $\lambda_{\max} = \lambda_1 \geq \dots \geq \lambda_n = \lambda_{\min} > 0$），记误差 $\mathbf{e}_k = \mathbf{x}_k - \mathbf{x}^*$，则 $\mathbf{e}_{k+1} = \left(\mathbf{I} - \alpha \mathbf{A}\right)\mathbf{e}_k$。由 @ref(math-algebra::thm-la-spectral, text="谱定理")，迭代对任意初值收敛于 $\mathbf{x}^*$ 当且仅当 $\rho\left(\mathbf{I} - \alpha \mathbf{A}\right) = \max_i \left\lvert 1 - \alpha \lambda_i \right\rvert < 1$，解得步长充要条件为
+
+$$
+0 < \alpha < \frac{2}{\lambda_{\max}\left(\mathbf{A}\right)}.
+$$ {#eq-la-gd-step}
+
+::: example {#ex-la-step-boundary title="为什么步长上界不能取等号？"}
+令 $f\left(x,y\right)=\left(x^2+4y^2\right)/2$。梯度为 $\left(x,4y\right)^{\mathsf T}$，更新后两个坐标分别乘以 $1-\alpha$ 和 $1-4\alpha$。步长取 $1/2$ 时，第二个因子等于 $-1$。从 $\left(0,1\right)$ 出发，只会在两个点之间往返。步长取 $1/4$ 时，第二个分量一步归零，第一个分量每步缩为原来的 $3/4$。
+:::
+
+进一步，使最坏方向收缩因子 $\max\left\{\left\lvert 1 - \alpha \lambda_{\min} \right\rvert, \left\lvert 1 - \alpha \lambda_{\max} \right\rvert\right\}$ 最小化的最优固定步长为 $\alpha^* = \frac{2}{\lambda_{\max} + \lambda_{\min}}$，对应最优收缩率为
+
+$$
+\rho_{\mathrm{opt}} = \frac{\lambda_{\max} - \lambda_{\min}}{\lambda_{\max} + \lambda_{\min}} = \frac{\kappa_2\left(\mathbf{A}\right) - 1}{\kappa_2\left(\mathbf{A}\right) + 1}.
+$$ {numbered=false}
+
+可见当海森矩阵高度病态（$\kappa_2\left(\mathbf{A}\right) \gg 1$）时，等值线呈极度狭长的椭球，梯度下降将沿窄谷剧烈“之字形”震荡、收敛极慢。
+
 ### 条件数、预条件与终止准则
 
 对于光滑强凸问题，@ref(eq-opt-gd-strong-rate)表明使目标误差降至 $\epsilon$ 以内所需迭代次数为 $O\bigl(\kappa \log\frac{1}{\epsilon}\bigr)$；对对称正定二次目标函数 $\frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{H}\mathbf{x} + \mathbf{c}^{\mathsf{T}}\mathbf{x}$，条件数恰等于海森矩阵极值特征值之比：
@@ -367,3 +399,82 @@ $$ {numbered=false}
 在工程与科研落地层面，现代科学计算生态提供了大量高度优化的建模语言与底层求解器：通用数值优化与科学计算常用 SciPy（`scipy.optimize`）与 NLopt；凸优化与数学规划声明式建模常用 CVXPY 与 Pyomo；工业级 LP/QP/MIP 求解器涵盖开源的 HiGHS、OR-Tools、OSQP 以及商业标杆 Gurobi；大规模非线性规划与非线性最小二乘分别有 IPOPT 与 Ceres Solver；贝叶斯优化、超参数调优与多目标进化计算常用 Optuna、BoTorch、pymoo 与 DEAP；而大规模可微编程与深度学习优化则广泛依托 PyTorch 等自动微分框架。@ref(fig-opt-trajectories)在病态二次型与罗森布罗克（Rosenbrock）峡谷上直观对比了梯度下降、动量法、Nesterov 加速与拟牛顿（BFGS）的迭代轨迹与收敛速率。
 
 ![梯度下降、动量加速与 BFGS 在病态等高线与非凸峡谷上的收敛轨迹对比](../assets/figures/opt_algorithms_trajectories.png) {#fig-opt-trajectories caption="梯度下降、动量加速与 BFGS 在病态等高线与非凸峡谷上的收敛轨迹对比"}
+
+### 优化步骤对应的线性代数运算
+
+::: table {#tab-la-opt-algos caption="常见连续优化算法及其核心线性代数工具"}
+| **优化算法** | **核心线性代数机制与特征** |
+| --- | --- |
+| 梯度下降（GD） | 仅依赖一阶梯度 $\nabla f$，单步 $O\left(n\right)$，收敛率受制于条件数 $\kappa\left(\mathbf{H}\right)$ |
+| 牛顿法（Newton） | 求解海森系统 $\mathbf{H}_f \Delta\mathbf{x} = -\nabla f$，局部二次收敛 |
+| 高斯–牛顿法（Gauss–Newton） | 针对非线性最小二乘，用半正定矩阵 $\mathbf{J}^{\mathsf{T}} \mathbf{J}$ 近似海森矩阵 |
+| Levenberg–Marquardt | 引入阻尼项 $\left(\mathbf{J}^{\mathsf{T}} \mathbf{J} + \lambda \mathbf{I}\right)$，在梯度下降与高斯–牛顿间平滑插值 |
+| 拟牛顿法（BFGS / L-BFGS） | 利用割线方程对海森逆作秩二正定更新（L-BFGS 仅存最近数对向量） |
+| 非线性共轭梯度（NCG） | 构造近似共轭搜索方向，兼顾内存效率与加速收敛 |
+| 信赖域法（Trust Region） | 在球域 $\left\lVert \Delta\mathbf{x} \right\rVert_2 \leq \Delta_k$ 内极小化局部二次模型，天然处理不定海森 |
+| 二次规划 / 半正定规划（QP / SDP） | 在线性约束或勒夫纳锥约束 $\mathbf{X} \succeq \mathbf{0}$ 下极小化目标函数 |
+:::
+
+## 迭代优化练习
+
+::: exercise {#ex-la-105 title="梯度下降法"}
+给定 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} - \mathbf{b}^{\mathsf{T}} \mathbf{x}$，其中
+
+$$
+\mathbf{A} = \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
+$$ {numbered=false}
+
+  求梯度、海森矩阵与全局最小点；取 $\mathbf{x}_0 = \mathbf{0}$、步长 $\alpha = 0.25$ 执行两次梯度下降。
+:::
+
+::: solution {fold="closed"}
+$\nabla f = \mathbf{A}\mathbf{x} - \mathbf{b}$，$\mathbf{H} = \mathbf{A} \succ \mathbf{0}$，全局最小点 $\mathbf{x}^* = \left(0, 1\right)^{\mathsf{T}}$；两次梯度下降依次得 $\mathbf{x}_1 = \left(\frac{1}{4}, \frac{1}{2}\right)^{\mathsf{T}}$，$\mathbf{x}_2 = \left(\frac{1}{8}, \frac{11}{16}\right)^{\mathsf{T}}$。
+:::
+
+::: exercise {#ex-la-106 title="牛顿法"}
+求 $f\left(x, y\right) = x^2 + y^2 + xy - 3x - 3y$ 的全局最小点；从 $\left(0, 0\right)$ 开始执行一次牛顿迭代，并解释为什么此处一步即可到达最优解。
+:::
+
+::: solution {fold="closed"}
+最优点为 $\left(1, 1\right)^{\mathsf{T}}$，海森矩阵 $\mathbf{H} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ 为常矩阵；二次函数的二阶泰勒模型精确无误差，故牛顿法一步直达全局最优点。
+:::
+
+::: exercise {#ex-la-107 title="海森矩阵与临界点分类"}
+判断原点对 $f_1\left(x, y\right) = x^4 + y^4$、$f_2\left(x, y\right) = -x^4 - y^4$、$f_3\left(x, y\right) = x^2 - y^2$、$f_4\left(x, y\right) = x^3 + y^2$ 分别属于局部极小、局部极大还是鞍点；计算各自的海森矩阵，说明为什么仅凭半正定海森矩阵无法确定临界点性质。
+:::
+
+::: solution {fold="closed"}
+原点依次为：严格局部极小、严格局部极大、鞍点、鞍点；对应海森矩阵依次为 $\mathbf{0}$、$\mathbf{0}$、$\diag\left(2, -2\right)$、$\diag\left(0, 2\right)$。半正定（含零）海森矩阵无法区分极值点与鞍点，必须考察更高阶项。
+:::
+
+::: exercise {#ex-la-108 title="梯度下降收敛条件与最优步长"}
+设 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x}$（$\mathbf{A} \succ \mathbf{0}$）。证明梯度下降 $\mathbf{x}_{k+1} = \left(\mathbf{I} - \alpha \mathbf{A}\right)\mathbf{x}_k$ 对任意初值收敛到零向量的充要条件为 $0 < \alpha < 2 / \lambda_{\max}\left(\mathbf{A}\right)$，并推导使最坏方向收敛因子最小的固定步长。
+:::
+
+::: solution {fold="closed"}
+收敛充要条件为 $\rho\left(\mathbf{I} - \alpha \mathbf{A}\right) = \max_i \left\lvert 1 - \alpha\lambda_i \right\rvert < 1 \iff 0 < \alpha < 2 / \lambda_{\max}\left(\mathbf{A}\right)$；最优固定步长为 $\alpha^* = 2 / \left(\lambda_{\max} + \lambda_{\min}\right)$，最坏方向收敛因子为 $\left(\kappa_2\left(\mathbf{A}\right) - 1\right) / \left(\kappa_2\left(\mathbf{A}\right) + 1\right)$。
+:::
+
+::: exercise {#ex-la-111 title="高斯–牛顿与 Levenberg–Marquardt"}
+设非线性残差 $\mathbf{r}\left(x\right) = \left(x^2 - 2,\; x - 1\right)^{\mathsf{T}}$，目标函数 $f\left(x\right) = \frac{1}{2}\left\lVert \mathbf{r}\left(x\right) \right\rVert_2^2$。从 $x_0 = 1$ 出发分别执行一次高斯–牛顿与 Levenberg–Marquardt（阻尼系数 $\lambda = 1$）迭代，比较步长差异。
+:::
+
+::: solution {fold="closed"}
+在 $x_0 = 1$ 处，$\mathbf{r} = \left(-1, 0\right)^{\mathsf{T}}$，$\mathbf{J} = \left(2, 1\right)^{\mathsf{T}}$。高斯–牛顿步 $\Delta x = \frac{2}{5}$，$x_1 = \frac{7}{5}$；Levenberg–Marquardt（$\lambda = 1$）步 $\Delta x = \frac{1}{3}$，$x_1 = \frac{4}{3}$，阻尼项缩短了步长。
+:::
+
+::: exercise {#ex-la-112 title="二次凸优化的存在唯一性"}
+设 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} + \mathbf{b}^{\mathsf{T}} \mathbf{x} + c$（$\mathbf{A} = \mathbf{A}^{\mathsf{T}}$）。证明 $f$ 为凸函数当且仅当 $\mathbf{A} \succeq \mathbf{0}$；再分别讨论：
+
+1. $\mathbf{A} \succ \mathbf{0}$ 时最优解是否唯一；
+2. $\mathbf{A} \succeq \mathbf{0}$ 但奇异时何时存在最优解；
+3. $\mathbf{A}$ 存在负特征值时是否存在全局最小值。
+:::
+
+::: solution {fold="closed"}
+$\nabla^2 f = \mathbf{A}$，故 $f$ 凸当且仅当 $\mathbf{A} \succeq \mathbf{0}$。
+
+1. $\mathbf{A} \succ \mathbf{0}$ 时唯一最优解为 $-\mathbf{A}^{-1}\mathbf{b}$；
+2. $\mathbf{A} \succeq \mathbf{0}$ 奇异时仅当 $\mathbf{b} \in \im\left(\mathbf{A}\right)$ 存在最优解，解集为 $-\mathbf{A}^+\mathbf{b} + \ker\left(\mathbf{A}\right)$；
+3. 存在负特征值时沿对应特征方向 $f \to -\infty$，无全局最小值。
+:::

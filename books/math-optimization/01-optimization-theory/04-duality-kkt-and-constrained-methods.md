@@ -175,6 +175,18 @@ $$ {numbered=false}
   因原问题为可微凸优化，由@ref(thm-opt-kkt-nec-suf) 知唯一全局最优解为 $x^* = 1$，对应最优乘子 $\lambda^* = 2$，最优目标值为 $1$。
 :::
 
+### 从可行边界读出乘子
+
+::: example {#ex-opt-active-face title="约束取等号时乘子一定为正吗？"}
+把 @ref(eq-opt-primal) 限制到一维，考察
+
+$$
+\min_{x\geq 0}\ \tfrac12(x-c)^2.
+$$ {#eq-la-constrained-opt}
+
+写成 $g(x)=-x\leq 0$，驻点方程为 $x-c-\lambda=0$。若 $c>0$，取 $x=c$、$\lambda=0$。若 $c\leq 0$，取 $x=0$、$\lambda=-c$。两组解均可行且满足互补松弛，由凸性得到全局最优解。特别地，$c=0$ 时约束活跃，乘子却仍为零。
+:::
+
 ## 约束优化数值算法与分解方法 {#sec-opt-constrained-alg}
 
 除少数低维问题可直接解析求解 KKT 系统外，大规模约束优化需要借助数值方法将约束逐步转化为可求解的无约束或结构化子问题[@nocedal-wright]。
@@ -243,4 +255,22 @@ $$ {#eq-opt-admm-u}
 | Projected Gradient | 投影梯度法 | 梯度更新后投影至简单闭凸集（盒约束、单纯形、欧氏球） |
 | ADMM | 交替方向乘子法 | 结合变量分裂与增广拉格朗日，适合大规模可分与分布式优化 |
 | Primal–Dual Method | 原始–对偶方法 | 同步更新原始与对偶变量，广泛用于非光滑鞍点与锥规划问题 |
+:::
+
+## 约束最优性练习
+
+::: exercise {#ex-la-109 title="拉格朗日乘子法"}
+求解等式约束优化问题 $\min_{x, y} \left(x^2 + 2y^2\right)$，满足 $x + y = 3$。写出拉格朗日函数，求乘子与最优解。
+:::
+
+::: solution {fold="closed"}
+构造 $\mathcal{L} = x^2 + 2y^2 + \lambda\left(x + y - 3\right)$，解得最优点 $\left(2, 1\right)$，乘子 $\lambda = -4$，最小值 $6$。
+:::
+
+::: exercise {#ex-la-110 title="KKT 条件求解"}
+求解 $\min_{x, y} \left(\left(x - 2\right)^2 + \left(y - 1\right)^2\right)$，满足 $x + y \leq 1,\; x \geq 0,\; y \geq 0$。写出完整 KKT 条件，求最优解及各约束对应的乘子，并区分活跃约束与非活跃约束。
+:::
+
+::: solution {fold="closed"}
+将约束写为 $x + y - 1 \leq 0,\; -x \leq 0,\; -y \leq 0$，最优点为 $\left(1, 0\right)$，乘子 $\left(\lambda_1, \lambda_2, \lambda_3\right) = \left(2, 0, 0\right)$；第 1、3 约束活跃（第 3 约束退化活跃，乘子为 $0$），第 2 约束非活跃。
 :::

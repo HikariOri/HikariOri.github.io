@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="258" viewBox="0 0 568 258" role="img" aria-labelledby="title desc">
+  <title id="title">从复数 1 生成的空间</title>
+  <desc id="desc">实标量与一相乘只能得到实轴上的点，复标量可以得到整个平面。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .head { font-weight:600 }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+  </style>
+  <g transform="translate(27 55)">
+    <text x="110" y="-23" class="head">只允许实数倍</text>
+    <rect x="0" y="108" width="224" height="12" rx="5" class="tint"/>
+    <path class="line" d="M0 114h224 M62 170 V0"/>
+    <path class="focus" d="M0 114H224"/>
+    <text x="216" y="137" class="math">Re</text>
+    <text x="39" y="12" class="math">Im</text>
+    <path class="grid dash" d="M62 66H158V114"/>
+    <circle cx="110" cy="114" r="5" class="accent"/>
+    <text x="110" y="139" class="num">1</text>
+    <circle cx="158" cy="66" r="5" class="ink"/>
+    <text x="158" y="47" class="math">2 + i</text>
+    <text x="39" y="71" class="math">i</text>
+    <text x="49" y="138" class="num">0</text>
+  </g>
+  <g transform="translate(313 55)">
+    <text x="110" y="-23" class="head">允许复数倍</text>
+    <rect x="0" y="0" width="224" height="170" rx="5" class="tint"/>
+    <path class="line" d="M0 114h224 M62 170 V0"/>
+
+    <text x="216" y="137" class="math">Re</text>
+    <text x="39" y="12" class="math">Im</text>
+    <path class="grid dash" d="M62 66H158V114"/>
+    <circle cx="110" cy="114" r="5" class="accent"/>
+    <text x="110" y="139" class="num">1</text>
+    <circle cx="158" cy="66" r="5" class="accent"/>
+    <text x="158" y="47" class="math">2 + i</text>
+    <text x="39" y="71" class="math">i</text>
+    <text x="49" y="138" class="num">0</text>
+  </g>
+</svg>

@@ -181,7 +181,7 @@ $$ {#eq-rk-prt-matrix}
 
 **我的理解：**
 
-这个抽象非常重要。它把 PRT 从「某个 SH shader 技巧」提升为一个普遍框架：只要能把渲染结果写成固定传输矩阵乘动态输入，就可以讨论基底、稀疏性、低秩、矩阵压缩、局部聚类和采样重建（SVD 与 PCA 降维基础参见 @ref(math-algebra::sec-la-svd, text="奇异值分解") 与 @ref(math-algebra::sec-la-pca, text="主成分分析")）。
+这个抽象非常重要。它把 PRT 从「某个 SH shader 技巧」提升为一个普遍框架：只要能把渲染结果写成固定传输矩阵乘动态输入，就可以讨论基底、稀疏性、低秩、矩阵压缩、局部聚类和采样重建（SVD 与 PCA 降维基础参见 @ref(math-algebra::sec-la-svd, text="奇异值分解") 与 @ref(math-statistics::sec-la-pca, text="主成分分析")）。
 
 运行时快不快，取决于 $\mathbf{T}$ 的表示是否足够小、足够稀疏，或者能不能被分块低秩近似。
 
@@ -526,7 +526,7 @@ runtime_render(dynamic_environment):
 ## 相关资料与延伸阅读
 
 - **书内章节**：@ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians")
-- **站内专题与数学基础**：@ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输") · @ref(math-analysis::sec-ca-fourier, text="傅里叶分析") · @ref(math-differential-equations::sec-de-series-sl, text="级数解与 Sturm-Liouville 理论") · @ref(math-algebra::sec-la-svd, text="奇异值分解") · @ref(math-algebra::sec-la-pca, text="主成分分析") · @ref(math-analysis::sec-va-surface-integrals, text="曲面积分")
+- **站内专题与数学基础**：@ref(games101-advanced-rendering::sec-texel-post, text="GAMES101：高级光传输") · @ref(math-analysis::sec-ca-fourier, text="傅里叶分析") · @ref(math-differential-equations::sec-de-series-sl, text="级数解与 Sturm-Liouville 理论") · @ref(math-algebra::sec-la-svd, text="奇异值分解") · @ref(math-statistics::sec-la-pca, text="主成分分析") · @ref(math-analysis::sec-va-surface-integrals, text="曲面积分")
 - **参考文献**：[@ramamoorthi2009precomputation] · [@sloan2002precomputed] · [@ng2003allfrequency] · [@sloan2003clustered] · [@kajiya1986rendering]
 
 ## 后续行动

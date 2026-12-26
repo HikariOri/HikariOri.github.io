@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="594" height="252" viewBox="0 0 594 252" role="img" aria-labelledby="title desc">
+  <title id="title">多项式逐点相加</title>
+  <desc id="desc">三幅图使用相同的坐标比例，竖线标出一。在此处，两个加数的值分别是四和零，和为四。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+  </style>
+  <g transform="translate(18 52)">
+    <text x="75" y="-22" class="math">2p(t) = 2 + 2t</text>
+    <path class="line" d="M0 160H154 M10 174V0"/>
+    <path class="grid dash" d="M85 160V12"/>
+    <path class="grid dash" d="M10 130H152 M10 70H152"/>
+    <path class="line" d="M10 100L147.5 0"/>
+    <circle cx="85" cy="40" r="5" class="ink"/>
+    <text x="85" y="182" class="num">1</text>
+    <text x="0" y="178" class="num">0</text>
+    <text x="72" y="33" class="num">4</text>
+  </g>
+  <text x="196" y="128" class="num">+</text>
+  <g transform="translate(220 52)">
+    <text x="75" y="-22" class="math">q(t) = 1 − t</text>
+    <path class="line" d="M0 160H154 M10 174V0"/>
+    <path class="grid dash" d="M85 160V12"/>
+    <path class="grid dash" d="M10 130H152 M10 70H152"/>
+    <path class="line" d="M10 130L145 184"/>
+    <circle cx="85" cy="160" r="5" class="ink"/>
+    <text x="85" y="182" class="num">1</text>
+    <text x="0" y="178" class="num">0</text>
+    <text x="104" y="150" class="num">0</text>
+  </g>
+  <text x="399" y="128" class="num">=</text>
+  <g transform="translate(421 52)">
+    <text x="75" y="-22" class="math">3 + t</text>
+    <path class="line" d="M0 160H154 M10 174V0"/>
+    <path class="grid dash" d="M85 160V12"/>
+    <path class="grid dash" d="M10 130H152 M10 70H152"/>
+    <path class="focus" d="M10 70L160 10"/>
+    <circle cx="85" cy="40" r="5" class="accent"/>
+    <text x="85" y="182" class="num">1</text>
+    <text x="0" y="178" class="num">0</text>
+    <text x="72" y="33" class="num">4</text>
+  </g>
+</svg>

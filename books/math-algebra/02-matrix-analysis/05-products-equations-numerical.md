@@ -1,11 +1,11 @@
 ---
 id: ch-ma-products-equations-num
-title: "矩阵乘积、矩阵方程与数值线性代数"
+title: "矩阵乘积与矩阵方程"
 ---
 
-# 矩阵乘积、矩阵方程与数值线性代数
+# 矩阵乘积与矩阵方程
 
-现代应用数学不仅处理单个线性变换，还经常面对耦合多维系统、线性与二次矩阵方程以及百万维稀疏线性系统。本章首先系统介绍 Hadamard 积、Kronecker 积、Khatri–Rao 积与列优先向量化，并将其应用于 Sylvester、Lyapunov 与代数 Riccati 矩阵方程；随后转入数值线性代数，剖析前向与后向误差分析、直接法选型、Krylov 子空间迭代法、预条件技术、特征值迭代算法以及病态逆问题的 Tikhonov 正则化[@horn-johnson-matrix; @golub-vanloan; @trefethen-bau]。
+矩阵乘法、逐项相乘和克罗内克积各自保留哪些结构？先区分三种乘法，再把矩阵方程改写成向量方程 [@horn-johnson-matrix; @golub-vanloan]。求解误差与算法选择见 @ref(math-numerical-analysis::sec-ma-numerical-la, text="数值分析")。
 
 ## 矩阵乘积、向量化与矩阵方程 {#sec-ma-products-equations}
 
@@ -109,6 +109,16 @@ $$ {#eq-ma-sylvester-cond}
 
 在控制理论与动力系统稳定性分析中，最重要的特例是 Lyapunov 方程。若实方阵 $\mathbf{A}$ 的所有特征值实部均严格小于零，称 $\mathbf{A}$ 为 Hurwitz 稳定矩阵。
 
+::: example {#ex-ma-sylvester-entries title="两个对角矩阵如何决定每个未知量？"}
+在 @ref(eq-ma-sylvester) 中取 $A=\operatorname{diag}(1,2)$、$B=\operatorname{diag}(3,4)$，令 $C$ 的四个元素均为 $1$。左乘按行缩放，右乘按列缩放，所以 $(a_{ii}+b_{jj})x_{ij}=1$。解为
+
+$$
+X=\begin{bmatrix}1/4&1/5\\1/5&1/6\end{bmatrix}.
+$$ {numbered=false}
+
+若改成 $b_{11}=-1$，左上角就要求 $0x_{11}=1$，方程无解。若再把 $c_{11}$ 改成零，该分量又可以任取，解不唯一。
+:::
+
 ::: theorem {#thm-ma-lyapunov title="连续与离散时间 Lyapunov 稳定性定理"}
 1. （连续时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 为 Hurwitz 稳定矩阵（即系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定），当且仅当对任意对称正定矩阵 $\mathbf{Q} \succ \mathbf{0}$，连续时间 Lyapunov 方程
 
@@ -156,94 +166,3 @@ $$
 $$ {numbered=false}
 
 其中 $\mathbf{F}_i$ 为给定埃尔米特矩阵。由于半正定锥是闭凸锥，LMI 可行集自动为凸集，使诸如鲁棒控制中的 Lyapunov 不等式 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} \prec \mathbf{0},\; \mathbf{P} \succ \mathbf{0}$ 能通过半正定规划（SDP）内点法在多项式时间内高效求解。
-
-## 数值线性代数、迭代求解与正则化 {#sec-ma-numerical-la}
-
-### 前向误差、后向误差与数值计算原则
-
-在有限精度浮点算术下，记方程 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 的精确解为 $\mathbf{x}$，计算解为 $\hat{\mathbf{x}}$。前向误差（Forward Error）$\left\lVert \hat{\mathbf{x}} - \mathbf{x} \right\rVert$ 衡量输出与真解的距离；后向误差（Backward Error）则反过来询问：$\hat{\mathbf{x}}$ 是某受扰问题 $\left(\mathbf{A} + \Delta\mathbf{A}\right)\hat{\mathbf{x}} = \mathbf{b} + \Delta\mathbf{b}$ 的精确解时，所需最小相对扰动有多小？记残差为 $\mathbf{r} \coloneqq \mathbf{b} - \mathbf{A}\hat{\mathbf{x}}$，归一化残差指标
-
-$$
-\eta \coloneqq \frac{\left\lVert \mathbf{r} \right\rVert}{\left\lVert \mathbf{A} \right\rVert\left\lVert \hat{\mathbf{x}} \right\rVert + \left\lVert \mathbf{b} \right\rVert}
-$$ {numbered=false}
-
-定量刻画了分量一致意义下的最小相对后向误差。数值线性代数最核心的一条经验定律可概括为：
-
-$$
-\text{相对前向误差量级} \lesssim \kappa\left(\mathbf{A}\right) \times \text{相对后向误差量级}.
-$$ {numbered=false}
-
-由此可知，一个后向稳定算法（如部分选主元高斯消元或 Householder QR）可以确保残差与后向误差处于机器精度 $\varepsilon_{\mathrm{mach}}$ 量级，但若问题本身高度病态（如高阶 Hilbert 矩阵），解的前向误差仍可能非常大；残差极小绝不自动意味着解准确[@trefethen-bau; @golub-vanloan]。
-
-在科学计算实践中，有两条必须遵守的数值黄金准则：第一，避免显式计算逆矩阵，理论公式 $\mathbf{x} = \mathbf{A}^{-1}\mathbf{b}$ 在程序中应改写为直接求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$（如 `np.linalg.solve(A, b)`），既省去额外运算量又显著降低舍入误差；第二，在最小二乘问题中尽量避免显式构造正规方程 $\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{x} = \mathbf{A}^{\mathsf{T}}\mathbf{b}$，因为对满列秩矩阵恒有
-
-$$
-\kappa_2\left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right) = \kappa_2\left(\mathbf{A}\right)^2,
-$$ {#eq-ma-cond-square}
-
-条件数平方会令原本仅轻度病态的问题在双精度浮点下彻底丧失有效数字，应优先改用 QR 分解或 SVD 求解。
-
-### 定常迭代法、Krylov 子空间与预条件技术
-
-对于大型稀疏线性系统 $\mathbf{A}\mathbf{x} = \mathbf{b}$，直接分解产生的非零元填充（Fill-in）会迅速耗尽内存，此时必须采用仅依赖矩阵–向量乘法 $\mathbf{v} \mapsto \mathbf{A}\mathbf{v}$ 的迭代法。将 $\mathbf{A} = \mathbf{D} + \mathbf{L} + \mathbf{U}$ 拆分为对角、严格下三角与严格上三角三部分，即可构造经典的定常迭代法：
-
-$$
-\mathbf{x}_{k+1} = \mathbf{D}^{-1}\left(\mathbf{b} - \left(\mathbf{L} + \mathbf{U}\right)\mathbf{x}_k\right) \quad \text{（Jacobi 迭代）}, \qquad
-  \mathbf{x}_{k+1} = \left(\mathbf{D} + \mathbf{L}\right)^{-1}\left(\mathbf{b} - \mathbf{U}\mathbf{x}_k\right) \quad \text{（Gauss--Seidel 迭代）}.
-$$ {numbered=false}
-
-一般定常不动点迭代 $\mathbf{x}_{k+1} = \mathbf{T}\mathbf{x}_k + \mathbf{c}$ 的误差满足 $\mathbf{e}_{k+1} = \mathbf{T}\mathbf{e}_k = \mathbf{T}^{k+1}\mathbf{e}_0$。由@ref(thm-ma-neumann-gelfand)，该迭代对任意初值 $\mathbf{x}_0$ 收敛于唯一精确解的充要条件为迭代矩阵谱半径严格小于 $1$：$\rho\left(\mathbf{T}\right) < 1$。
-
-现代大规模科学计算的主力是 Krylov 子空间方法。第 $k$ 阶 Krylov 子空间定义为
-
-$$
-\mathcal{K}_k\left(\mathbf{A}, \mathbf{b}\right) \coloneqq \Span\left\{\mathbf{b}, \mathbf{A}\mathbf{b}, \mathbf{A}^2\mathbf{b}, \dots, \mathbf{A}^{k-1}\mathbf{b}\right\}.
-$$ {numbered=false}
-
-通过在低维子空间 $\mathcal{K}_k\left(\mathbf{A}, \mathbf{r}_0\right)$ 内按不同最优准则投影残差，衍生出一整套高效求解器：针对埃尔米特正定系统的共轭梯度法（CG）、针对埃尔米特不定系统的 MINRES、针对一般非对称系统的 GMRES 与 BiCGSTAB、针对大规模最小二乘的 LSQR，以及面向大型特征值提取的 Lanczos（埃尔米特）与 Arnoldi（一般非对称）算法。
-
-其中共轭梯度法（Conjugate Gradient，CG）将正定方程组 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{A} \succ \mathbf{0}$）等价转化为无约束严格凸二次优化 $\min_{\mathbf{x}} \frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} - \mathbf{b}^{\mathsf{T}}\mathbf{x}$。算法构造一组两两 $\mathbf{A}$-共轭的搜索方向 $\mathbf{p}_i^{\mathsf{T}}\mathbf{A}\mathbf{p}_j = 0$（$i \neq j$）与两两正交的残差向量，在精确算术下至多 $n$ 步必得精确解，且第 $k$ 步在能量范数 $\left\lVert \mathbf{e} \right\rVert_{\mathbf{A}} \coloneqq \sqrt{\mathbf{e}^{\mathsf{T}}\mathbf{A}\mathbf{e}}$ 下满足切比雪夫多项式最优收敛界[@golub-vanloan; @trefethen-bau]：
-
-$$
-\left\lVert \mathbf{x}_k - \mathbf{x}^* \right\rVert_{\mathbf{A}}
-    \leq 2\left(\frac{\sqrt{\kappa_2\left(\mathbf{A}\right)} - 1}{\sqrt{\kappa_2\left(\mathbf{A}\right)} + 1}\right)^k \left\lVert \mathbf{x}_0 - \mathbf{x}^* \right\rVert_{\mathbf{A}}.
-$$ {#eq-ma-cg-bound}
-
-为加速病态稀疏系统的迭代收敛，常引入易求逆且近似 $\mathbf{A}$ 的预条件矩阵（Preconditioner）$\mathbf{M}$，将原方程转化为 $\mathbf{M}^{-1}\mathbf{A}\mathbf{x} = \mathbf{M}^{-1}\mathbf{b}$（对正定系统采用保对称变换 $\mathbf{M}^{-1/2}\mathbf{A}\mathbf{M}^{-1/2}$），旨在使特征值高度聚集并大幅压低条件数。常用预条件器包括 Jacobi 对角预条件、不完全 Cholesky（IC）、不完全 LU（ILU）、分块预条件与多重网格（Multigrid）方法。
-
-### 特征值迭代算法、Tikhonov 正则化与算法选型
-
-对于特征值计算，阿贝尔–鲁菲尼定理说明五阶及以上方阵不存在一般求根公式，因此数值特征值算法本质上必然是迭代的。最基础的幂迭代（Power Iteration）按 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k / \left\lVert \mathbf{A}\mathbf{x}_k \right\rVert_2$ 迭代，并以瑞利商 $\lambda_k = \mathbf{x}_k^{\mathrm{H}}\mathbf{A}\mathbf{x}_k$ 估计特征值；若存在唯一严格占优特征值 $\left\lvert \lambda_1 \right\rvert > \left\lvert \lambda_2 \right\rvert \geq \dots \geq \left\lvert \lambda_n \right\rvert$ 且初值含有 $\mathbf{v}_1$ 分量，误差以 $\left\lvert \lambda_2 / \lambda_1 \right\rvert^k$ 的几何速率收敛。对位移逆矩阵 $\left(\mathbf{A} - \mu\mathbf{I}\right)^{-1}$ 施用幂迭代即得反幂迭代（Inverse Iteration），每次只需解线性方程 $\left(\mathbf{A} - \mu\mathbf{I}\right)\mathbf{y}_{k+1} = \mathbf{x}_k$，即可极快锁定最接近给定目标值 $\mu$ 的特征对；若每步动态取 $\mu_k$ 为当前瑞利商，对对称矩阵可达局部三次收敛。
-
-求稠密矩阵全部特征值的标准引擎是 QR 特征值算法：从 $\mathbf{A}_0 = \mathbf{A}$ 出发，交替执行 QR 分解 $\mathbf{A}_k = \mathbf{Q}_k\mathbf{R}_k$ 与反序相乘 $\mathbf{A}_{k+1} = \mathbf{R}_k\mathbf{Q}_k$。注意到
-
-$$
-\mathbf{A}_{k+1} = \mathbf{Q}_k^{\mathrm{H}}\mathbf{A}_k\mathbf{Q}_k,
-$$ {numbered=false}
-
-故每步均为保谱的酉相似变换。现代实用实现先用有限步 Householder 反射将矩阵约化为上 Hessenberg 形式（埃尔米特矩阵则化为实对称三对角形式），再结合 Wilkinson 位移与隐式双步位移策略（Francis QR 算法），使每步迭代仅需 $O\left(n^2\right)$（对称情形仅 $O\left(n\right)$）运算并实现二次或三次收敛至 Schur 标准形[@golub-vanloan; @trefethen-bau]。
-
-当面对病态线性逆问题 $\mathbf{A}\mathbf{x} \approx \mathbf{b}$ 且观测 $\mathbf{b}$ 含噪声时，直接求伪逆 $\displaystyle \mathbf{A}^+\mathbf{b} = \sum_{i} \sigma_i^{-1}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i$ 会被极小奇异值 $\sigma_i \ll 1$ 剧烈放大噪声。Tikhonov 正则化（岭回归）通过加入 $\ell_2$ 惩罚项稳定求解：
-
-$$
-\begin{aligned}
-\min_{\mathbf{x}} \left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \alpha\left\lVert \mathbf{x} \right\rVert_2^2
-  \implies \mathbf{x}_\alpha &= \left(\mathbf{A}^{\mathsf{T}}\mathbf{A} + \alpha\mathbf{I}\right)^{-1}\mathbf{A}^{\mathsf{T}}\mathbf{b} \\
-  &= \sum_{i=1}^{r} \frac{\sigma_i}{\sigma_i^2 + \alpha}\left(\mathbf{u}_i^{\mathsf{T}}\mathbf{b}\right)\mathbf{v}_i.
-\end{aligned}
-$$ {#eq-ma-tikhonov}
-
-正则化参数 $\alpha > 0$ 把滤波因子 $\sigma_i^{-1}$ 平滑修正为 $\frac{\sigma_i}{\sigma_i^2 + \alpha}$：对大奇异值（$\sigma_i^2 \gg \alpha$）几乎保持信号不失真，对小奇异值（$\sigma_i^2 \ll \alpha$）则将其压制至趋近于零，在偏差与方差之间取得精确权衡。@ref(tab-ma-algo-guide)总结了根据矩阵结构选择数值算法的核心指南。
-
-::: table {#tab-ma-algo-guide caption="依据矩阵结构与问题类型的数值算法选型速查表"}
-| **矩阵问题与结构特征** | **优先选用的稳定算法或理论工具** |
-| --- | --- |
-| 一般稠密非奇异线性方程组 | 带部分主元的 LU 分解 |
-| 对称 / 埃尔米特正定线性系统 | 稠密用 Cholesky 分解；大型稀疏用预条件共轭梯度（PCG） |
-| 满列秩 / 秩亏最小二乘问题 | 满列秩用 Householder QR；秩亏或极端病态用 SVD |
-| 大型稀疏非对称线性系统 | 带预条件的 GMRES 或 BiCGSTAB |
-| 埃尔米特 / 一般矩阵全谱计算 | 三对角 QR 或分治法（`eigh`）；一般矩阵用 Hessenberg QR / Schur |
-| 低秩逆更新与分块矩阵求解 | Sherman–Morrison / Woodbury 恒等式；舒尔补消元 |
-| 矩阵指数与稀疏矩阵函数作用 | 稠密用缩放平方 Padé 逼近；稀疏 $\mathrm{e}^{\mathbf{A}}\mathbf{v}$ 用 Krylov 投影 |
-| 病态逆问题与高维协方差估计 | Tikhonov 正则化、截断 SVD、线性收缩与随机矩阵去噪 |
-:::

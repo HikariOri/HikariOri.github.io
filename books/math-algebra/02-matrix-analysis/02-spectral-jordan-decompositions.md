@@ -46,6 +46,25 @@ $$ {numbered=false}
 
 并非所有矩阵都可对角化，例如 $\left[\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\right]$ 的特征值 $2$ 具有 $m_a\left(2\right) = 2$ 但 $m_g\left(2\right) = 1$，称为亏损矩阵（Defective Matrix）。在复数域上，最接近对角矩阵的相似标准形便是若尔当标准形[@horn-johnson-matrix; @axler-ladw]。
 
+### 广义特征向量为什么能补足维数
+
+在纯代数理论与线性常微分方程研究中，面对不可对角化的复线性算子（几何重数小于代数重数），我们需要将普通特征向量推广为**广义特征向量**，从而将全空间彻底拆解为相互独立的不变子块[@axler-ladw]。
+
+::: theorem {#thm-la-gen-eigenspace title="幂零算子与广义特征空间分解定理"}
+设 $V$ 为 $n$ 维复向量空间，$T \colon V \to V$ 为线性算子，互异特征值为 $\lambda_1, \dots, \lambda_m \in \CC$。定义 $\lambda$ 对应的**广义特征空间（Generalized Eigenspace）**为 $G\left(\lambda, T\right) = \left\{\mathbf{v} \in V \mid \exists k \geq 1,\; \left(T - \lambda I\right)^k \mathbf{v} = \mathbf{0}\right\}$。则：
+
+1. **幂零算子界**：若算子 $N$ 幂零（存在 $k \geq 1$ 使 $N^k = 0$），则必有 $N^n = 0$，且 $N$ 仅有 $0$ 为特征值，在某组基下呈严格上三角矩阵；一般算子满足直和分解 $V = \ker\left(T^n\right) \oplus \im\left(T^n\right)$；
+2. **广义特征空间分解**：每个广义特征空间满足 $G\left(\lambda_k, T\right) = \ker\left(\left(T - \lambda_k I\right)^n\right)$，且全空间唯一分解为 $T$-不变直和
+
+$$
+V = G\left(\lambda_1, T\right) \oplus G\left(\lambda_2, T\right) \oplus \dots \oplus G\left(\lambda_m, T\right),
+$$ {#eq-la-gen-eigenspace}
+
+其中 $\dim\left(G\left(\lambda_k, T\right)\right) = d_k$ 恰好等于特征值 $\lambda_k$ 的代数重数，而限制算子 $\left.\left(T - \lambda_k I\right)\right\rvert_{G\left(\lambda_k, T\right)}$ 为幂零算子。
+:::
+
+下面用若尔当块写出每个广义特征空间上的作用。
+
 ::: theorem {#thm-ma-jordan title="若尔当标准形定理（Jordan Canonical Form）"}
 对任意复方阵 $\mathbf{A} \in \CC^{n \times n}$，存在可逆矩阵 $\mathbf{P} \in \CC^{n \times n}$ 使得
 
@@ -252,6 +271,22 @@ $$ {numbered=false}
 
 在谱理论与矩阵方程计算中，兼具普适性与数值稳定性的核心工具是 Schur 酉三角化分解（亦见 @ref(thm-la-schur)）。
 
+### 舒尔三角化 {#sec-la-other-decomp}
+
+对于不可对角化的非对称方阵，矩阵理论提供了两种互补的三角化分解：偏重数值稳定性的舒尔分解，以及偏重代数极简性的若尔当标准形。
+
+::: proposition {#thm-la-schur title="舒尔形式下的特征值"}
+在 @ref(thm-ma-schur) 的复舒尔分解中，酉相似不改变特征多项式。三角矩阵的行列式等于对角元的乘积，所以
+
+$$
+\det(zI-A)=\prod_{j=1}^n(z-T_{jj}).
+$$ {#eq-la-schur}
+
+这解释了为什么不必先找到一组特征向量就能读出所有特征值。
+:::
+
+对于实矩阵，还要考虑共轭成对的非实特征值。
+
 ::: theorem {#thm-ma-schur title="Schur 酉三角化定理"}
 对任意复方阵 $\mathbf{A} \in \CC^{n \times n}$，存在酉矩阵 $\mathbf{U} \in \CC^{n \times n}$ 与上三角矩阵 $\mathbf{T} \in \CC^{n \times n}$，使得
 
@@ -411,3 +446,58 @@ $$ {#eq-ma-polar}
 :::
 
 极分解把一般线性变形干净地拆分为纯伸缩 $\mathbf{H}$ 与刚性旋转（酉变换）$\mathbf{U}$，在连续介质力学、机器人姿态估计与三维点云配准（正交 Procrustes 问题）中发挥着基础性作用。
+
+### 限制因子的符号
+
+非负矩阵分解（Non-negative Matrix Factorization, NMF）：对元素非负的数据矩阵 $\mathbf{A} \in \RR_{\geq 0}^{m \times n}$，寻求低秩非负因子 $\mathbf{W} \in \RR_{\geq 0}^{m \times k}$ 与 $\mathbf{H} \in \RR_{\geq 0}^{k \times n}$ 使 $\mathbf{A} \approx \mathbf{W} \mathbf{H}$。由于禁止负号抵消，NMF 自动学习出「局部叠加」的语义基（如文本主题词或人脸五官部件），但该优化问题非凸，一般通过交替最小二乘或乘法更新求解局部最优。
+
+### 离散傅里叶矩阵与快速傅里叶变换（FFT）分解
+
+在复内积空间 $\CC^n$ 中，最具影响力的特殊酉矩阵与稀疏因子分解莫过于离散傅里叶变换矩阵（Discrete Fourier Transform Matrix）与快速傅里叶变换（FFT）[@strang-la]。设 $n$ 次本原单位根为 $\omega_n = \mathrm{e}^{-\mathrm{i} 2\pi / n}$（在信号处理中常用负号，数学中亦常用 $\mathrm{e}^{\mathrm{i} 2\pi / n}$，两者代数性质完全等价，均满足 $\omega_n^n = 1$），定义 $n$ 阶傅里叶矩阵 $\mathbf{F}_n \in \CC^{n \times n}$（下标从 $0$ 计至 $n - 1$）：
+
+$$
+\left(\mathbf{F}_n\right)_{jk} = \omega_n^{jk}, \qquad 0 \leq j, k \leq n - 1.
+$$ {numbered=false}
+
+因等比级数和满足 $\displaystyle \sum_{j=0}^{n-1} \omega_n^{j\left(k - l\right)} = n \delta_{kl}$，$\mathbf{F}_n$ 的各列两两正交且模长平方均为 $n$，即 $\mathbf{F}_n^{\mathrm{H}} \mathbf{F}_n = n\mathbf{I}_n$。因此归一化傅里叶矩阵 $\frac{1}{\sqrt{n}}\mathbf{F}_n$ 是复对称酉矩阵，其逆矩阵无需消元即可直接由共轭转置给出：$\mathbf{F}_n^{-1} = \frac{1}{n}\mathbf{F}_n^{\mathrm{H}}$。
+
+直接计算稠密矩阵–向量乘积 $\mathbf{F}_n \mathbf{x}$ 需要 $O\left(n^2\right)$ 次复数运算；当 $n = 2m$ 为偶数（特别是 $n = 2^p$）时，利用恒等式 $\omega_{2m}^2 = \omega_m$ 与 $\omega_{2m}^m = -1$，可将 $\mathbf{F}_{2m}$ 精确分解为稀疏蝶形因子的乘积。
+
+::: proposition {#prop-la-fft-factor title="Cooley–Tukey 快速傅里叶变换的矩阵分解"}
+设 $n = 2m$，记对角旋转因子矩阵 $\mathbf{D}_m = \diag\left(1, \omega_{2m}, \omega_{2m}^2, \dots, \omega_{2m}^{m-1}\right)$，并记 $\mathbf{P} \in \RR^{2m \times 2m}$ 为将向量偶数下标分量排在前 $m$ 位、奇数下标分量排在后 $m$ 位的奇偶分离置换矩阵。则傅里叶矩阵满足递归分块分解
+
+$$
+\mathbf{F}_{2m} = \begin{bmatrix}
+  \mathbf{I}_m & \mathbf{D}_m \\
+  \mathbf{I}_m & -\mathbf{D}_m
+\end{bmatrix}
+\begin{bmatrix}
+  \mathbf{F}_m & \mathbf{0} \\
+  \mathbf{0} & \mathbf{F}_m
+\end{bmatrix} \mathbf{P}.
+$$ {#eq-la-fft-factor}
+:::
+
+::: proof
+将输入向量 $\mathbf{x} = \left(x_0, x_1, \dots, x_{2m-1}\right)^{\mathsf{T}}$ 经置换分为 $\mathbf{x}_{\mathrm{even}} = \left(x_0, x_2, \dots, x_{2m-2}\right)^{\mathsf{T}}$ 与 $\mathbf{x}_{\mathrm{odd}} = \left(x_1, x_3, \dots, x_{2m-1}\right)^{\mathsf{T}}$。对任意 $0 \leq j \leq m - 1$，将 $\left(\mathbf{F}_{2m}\mathbf{x}\right)_j$ 按奇偶项拆分并代入 $\omega_{2m}^2 = \omega_m$：
+
+$$
+\begin{aligned}
+\left(\mathbf{F}_{2m}\mathbf{x}\right)_j &= \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r\right)} x_{2r} + \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r+1\right)} x_{2r+1} \\
+  &= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j + \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+\end{aligned}
+$$ {numbered=false}
+
+对后半段下标 $j + m$，利用 $\omega_{2m}^{2mr} = 1$ 与 $\omega_{2m}^m = -1$ 立得
+
+$$
+\begin{aligned}
+\left(\mathbf{F}_{2m}\mathbf{x}\right)_{j+m} &= \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r} - \omega_{2m}^j \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r+1} \\
+  &= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j - \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
+\end{aligned}
+$$ {numbered=false}
+
+将两式合写为分块矩阵即证@ref(eq-la-fft-factor)。
+:::
+
+由于 $\mathbf{D}_m \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)$ 只需计算一次（上下两块仅差一个负号），单次归约将 $n$ 阶 DFT 化为两个 $n/2$ 阶 DFT 与 $n/2$ 次复数乘法。对 $n = 2^p$ 递归展开 $p = \log_2 n$ 层后，总复数乘法量由 $n^2$ 锐减至 $\frac{n}{2}\log_2 n$，使大规模频谱分析、快速卷积与多项式乘法成为现实。

@@ -7,12 +7,12 @@ title: 向量与矩阵运算
 
 在 @ref(eq-la-running-matrix) 中，每一列都记录了一个未知量对两条读数的影响。本章沿用列向量约定，先学会计算长度、方向与矩阵乘积，再讨论怎么把一个矩阵拆成几块来算。默认使用实数，复数情形会单独标明 [@strang-la; @axler-ladw]。
 
-## 标量、向量、矩阵与张量 {#sec-la-objects}
+## 标量、向量与矩阵 {#sec-la-objects}
 
 读一个公式时，先检查每个对象有几个分量、每个指标能取哪些值。两个对象即使存着同一组数，行列顺序不同，也可能无法做同一种运算。
 
 ::: definition {#def-la-scalar-vector title="标量与向量"}
-标量（Scalar）是指取自给定数域（通常为 $\RR$ 或 $\CC$）的单个数值，例如质量、温度、长度或优化步长。向量空间中的元素称为向量（Vector）。在有限维实坐标空间 $\RR^n$ 中，向量默认表示为由 $n$ 个有序实数排成的列向量：
+标量（Scalar）是指取自给定数域（通常为 $\RR$ 或 $\CC$）的单个数值，例如质量、温度、长度或优化步长。本章先用一列数表示向量（vector）。下一章将从加法和数乘出发，给出 @ref(def-la-vec-space, text="线性空间的一般定义")。在有限维实坐标空间 $\RR^n$ 中，向量默认表示为由 $n$ 个有序实数排成的列向量：
 
 $$
 \mathbf{v} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix} \in \RR^n.
@@ -63,25 +63,7 @@ $$ {numbered=false}
 系数矩阵有三列，所以接收三个数。它有两行，所以输出两个数。
 :::
 
-::: definition {#def-la-tensor-intro title="张量"}
-在数值计算与深度学习中，张量（Tensor）常被表示为带有若干轴的多维数组；在严格的多线性代数意义上，张量是定义在向量空间及其对偶空间上的多线性对象，其分量在基变换下遵循确定的协变与逆变规律（详述见 @ref(sec-la-tensors)）。
-:::
-
-从指标个数（即张量阶数）来看，标量、向量与矩阵均可视为低阶张量的特例，其阶数、数组形状与分量记号对照如 @ref(tab-la-tensor-orders) 所示。
-
-::: table {#tab-la-tensor-orders caption="标量、向量、矩阵与高阶张量的阶数与分量表示"}
-| **对象** | **阶数** | **形状示例** | **分量表示** |
-| --- | --- | --- | --- |
-| 标量（Scalar） | $0$ | $\left(\right)$ | $a$ |
-| 向量（Vector） | $1$ | $\left(n,\right)$ | $v_i$ |
-| 矩阵（Matrix） | $2$ | $\left(m, n\right)$ | $A_{ij}$ |
-| 三阶张量（Third-order Tensor） | $3$ | $\left(m, n, p\right)$ | $T_{ijk}$ |
-| 高阶张量（Higher-order Tensor） | $k$ | $\left(n_1, \dots, n_k\right)$ | $T_{i_1 \cdots i_k}$ |
-:::
-
-::: remark
-务必区分张量的阶数（Tensor Order，即指标的个数）与矩阵的秩（Matrix Rank，即线性无关行或列的最大数目）。例如，一个 $5 \times 5$ 的单位矩阵是二阶张量，但其矩阵秩为 $5$；一个三阶秩一张量的阶数为 $3$，而其张量秩为 $1$。
-:::
+表示一个矩阵的元素要指定行和列。若把一批同样大小的矩阵叠在一起，还需指定第几张。关于多个指标的运算，见 @ref(ch-tensor-contractions, text="缩并与张量分解")。
 
 ## 向量运算、范数与距离 {#sec-la-vector-ops}
 

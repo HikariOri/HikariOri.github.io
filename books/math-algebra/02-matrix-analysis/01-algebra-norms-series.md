@@ -5,9 +5,9 @@ title: "矩阵代数结构、特殊矩阵与范数理论"
 
 # 矩阵代数结构、特殊矩阵与范数理论
 
-矩阵分析（Matrix Analysis）与矩阵论（Matrix Theory）是@ref(part-la)线性代数的纵深发展，也是现代数值计算、优化理论、控制论、量子力学、高维统计、金融数学与机器学习的核心数学工具[@horn-johnson-matrix; @golub-vanloan]。如果说基础线性代数着重回答如何求解线性方程组与理解线性变换，那么矩阵分析则进一步引入拓扑、度量、解析与扰动观点，系统研究矩阵的代数与谱结构、大小与误差度量、特征值扰动敏感性、矩阵函数演算、矩阵微积分、矩阵方程以及大规模稳定计算。
+@ref(part-la, text="线性代数") 讨论了哪些输入可以区分。现在把问题稍作改变。若两个输入的输出很接近，怎样估计输入之间的距离？先回顾矩阵代数和特殊矩阵，再用范数描述变化量 [@horn-johnson-matrix; @golub-vanloan]。
 
-全部分默认在有限维实数域 $\RR$ 或复数域 $\CC$ 上讨论矩阵。记 $\mathbf{A}^{\mathsf{T}}$ 为矩阵 $\mathbf{A}$ 的转置，$\overline{\mathbf{A}}$ 为逐元素复共轭，$\mathbf{A}^{\mathrm{H}} \coloneqq \overline{\mathbf{A}}^{\mathsf{T}}$ 为共轭转置（实矩阵情形退化为 $\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathsf{T}}$）。
+本篇默认讨论实数域 $\RR$ 或复数域 $\CC$ 上的有限维空间。记 $\mathbf{A}^{\mathsf{T}}$ 为矩阵 $\mathbf{A}$ 的转置，$\overline{\mathbf{A}}$ 为逐元素复共轭，$\mathbf{A}^{\mathrm{H}} \coloneqq \overline{\mathbf{A}}^{\mathsf{T}}$ 为共轭转置（实矩阵情形退化为 $\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathsf{T}}$）。
 
 ## 矩阵代数、基本子空间与特殊矩阵类 {#sec-ma-algebra-special}
 

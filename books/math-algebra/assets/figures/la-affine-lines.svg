@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="294" viewBox="0 0 532 294" role="img" aria-labelledby="title desc">
+  <title id="title">同方向的两条解直线</title>
+  <desc id="desc">横轴为 x，纵轴为 y。沿方向负二、一，从原点出发得到齐次解，从一、一出发得到非齐次解。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <g transform="translate(25 19)">
+    <path class="line" d="M0 166h480 M198 236 V0"/>
+    <path class="line" d="M6 70L382 258"/>
+    <path class="focus" d="M54 10L466 216"/>
+    <path class="grid dash" d="M198 166L254 110"/>
+    <path class="line next" d="M198 166L86 110"/>
+    <path class="focus turn" d="M254 110L142 54"/>
+    <circle cx="198" cy="166" r="5" class="ink"/>
+    <circle cx="254" cy="110" r="5" class="accent"/>
+    <text x="180" y="189" class="num">0</text>
+    <text x="287" y="95" class="num accent">(1, 1)</text>
+    <text x="67" y="150" class="num">(−2, 1)</text>
+    <text x="348" y="76" class="math accent">x + 2y = 3</text>
+    <text x="236" y="242" class="math">x + 2y = 0</text>
+    <text x="477" y="190" class="math">x</text>
+    <text x="181" y="14" class="math">y</text>
+  </g>
+</svg>

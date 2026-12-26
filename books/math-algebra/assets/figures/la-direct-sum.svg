@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="256" viewBox="0 0 566 256" role="img" aria-labelledby="title desc">
+  <title id="title">并集与直和</title>
+  <desc id="desc">坐标轴的并不含二、一。把横轴上的二、零和纵轴上的零、一相加，得到平面上的二、一。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .head { font-weight:600 }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <g transform="translate(26 56)">
+    <text x="110" y="-24" class="head">并   U ∪ W</text>
+    <rect x="0" y="109" width="224" height="10" rx="5" class="tint"/><rect x="71" y="0" width="10" height="170" rx="5" class="tint"/>
+    <path class="line" d="M0 114h224 M76 170 V0"/><text x="220" y="134" class="math">x</text><text x="60" y="12" class="math">y</text>
+    <path class="focus" d="M0 114H224M76 0V170"/>
+    <circle cx="172" cy="66" r="5" class="ink"/>
+    <text x="172" y="46" class="num">(2, 1)</text>
+    <text x="172" y="139" class="num">2</text>
+    <text x="58" y="72" class="num">1</text>
+    <text x="58" y="139" class="num">0</text>
+  </g>
+  <g transform="translate(310 56)">
+    <text x="110" y="-24" class="head">和   U + W</text>
+    <rect x="0" y="0" width="224" height="170" rx="5" class="tint"/>
+    <path class="line" d="M0 114h224 M76 170 V0"/><text x="220" y="134" class="math">x</text><text x="60" y="12" class="math">y</text>
+    <path class="focus turn" d="M76 114H172"/><path class="focus turn" d="M172 114V66"/><path class="line dash" d="M76 66H172"/>
+    <circle cx="172" cy="66" r="5" class="accent"/>
+    <text x="172" y="46" class="num">(2, 1)</text>
+    <text x="172" y="139" class="num">2</text>
+    <text x="58" y="72" class="num">1</text>
+    <text x="58" y="139" class="num">0</text>
+  </g>
+</svg>

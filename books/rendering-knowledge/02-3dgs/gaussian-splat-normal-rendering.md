@@ -89,7 +89,7 @@ float invDet = 1.0 / max(abs(det), 1e-12);
 
 ### 3. 逆幂迭代求最小特征向量 {#sec-rk-gsn-power-iter}
 
-对 $\boldsymbol{\Sigma}^{-1}$ 做幂迭代（特征值数值迭代法参见 @ref(math-algebra::sec-la-eigen-algos, text="特征值计算算法")），会收敛到 $\boldsymbol{\Sigma}^{-1}$ 的最大特征值对应的特征向量。
+对 $\boldsymbol{\Sigma}^{-1}$ 做幂迭代（特征值数值迭代法参见 @ref(math-numerical-analysis::sec-la-eigen-algos, text="特征值计算算法")），会收敛到 $\boldsymbol{\Sigma}^{-1}$ 的最大特征值对应的特征向量。
 
 由于对称正定矩阵求逆后特征值会取倒数，所以 $\boldsymbol{\Sigma}^{-1}$ 的最大特征值方向，对应原始协方差矩阵 $\boldsymbol{\Sigma}$ 的最小特征值方向。
 
@@ -181,5 +181,5 @@ Normal Rendering Mode 只替换 RGB，不改变 alpha falloff。因此法线模�
 ## 关联与延伸阅读
 
 - **书内章节**：@ref(ch-rk-gaussian-pbr, text="Gaussian PBR") · @ref(ch-rk-relightable-3dgs, text="Relightable 3D Gaussians") · @ref(ch-rk-pbr-map, text="PBR 白皮书知识地图")
-- **数学与变换基础**：@ref(math-algebra::sec-la-eigenvalues, text="特征值与特征向量") · @ref(math-algebra::sec-la-eigen-algos, text="特征值计算算法") · @ref(math-algebra::sec-ma-psd-schur, text="正定矩阵与 Schur 补") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") · @ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")
+- **数学与变换基础**：@ref(math-algebra::sec-la-eigenvalues, text="特征值与特征向量") · @ref(math-numerical-analysis::sec-la-eigen-algos, text="特征值计算算法") · @ref(math-algebra::sec-ma-psd-schur, text="正定矩阵与 Schur 补") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础") · @ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记") · @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")
 - **参考文献**：[@kerbl2023gaussians] · [@gao2024relightable]

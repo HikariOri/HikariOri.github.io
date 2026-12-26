@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="288" viewBox="0 0 562 288" role="img" aria-labelledby="title desc">
+  <title id="title">同一向量的两组坐标</title>
+  <desc id="desc">两个箭头都从原点指向负一、三。左图沿标准基走负一步、三步，右图沿新基的两个方向各走一步。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .head { font-weight:600 }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <g transform="translate(0 0)">
+    <text class="head" x="142" y="28">标准基</text>
+    <path class="grid" d="M34 202H246 M144 232V42"/>
+    <path class="line dash" d="M144 202H100V70"/>
+    <path class="line" d="M96 114H104 M96 158H104"/>
+    <path class="focus turn" d="M144 202L100 70"/>
+    <circle class="ink" cx="144" cy="202" r="4"/>
+    <text class="num" x="122" y="225">−1</text>
+    <text class="num" x="78" y="142">3</text>
+    <text class="math accent" x="124" y="82">w</text>
+    <text class="num" x="142" y="269">(−1, 3)</text>
+  </g>
+  <g transform="translate(280 0)">
+    <text class="head" x="142" y="28">有序基 (u, v)</text>
+    <path class="grid" d="M34 202H246 M144 232V42"/>
+    <path class="line" d="M144 202L188 114 M144 202L56 158"/>
+    <path class="line dash" d="M56 158L100 70L188 114"/>
+    <path class="focus turn" d="M144 202L100 70"/>
+    <circle class="ink" cx="144" cy="202" r="4"/>
+    <circle class="ink" cx="188" cy="114" r="4"/>
+    <circle class="ink" cx="56" cy="158" r="4"/>
+    <text class="math" x="205" y="120">u</text>
+    <text class="math" x="38" y="162">v</text>
+    <text class="math accent" x="82" y="71">w</text>
+    <text class="num" x="142" y="269">(1, 1)</text>
+  </g>
+</svg>

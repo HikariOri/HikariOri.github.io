@@ -35,6 +35,27 @@ $$ {#eq-stat-mahalanobis}
 
 令白化变换 $\mathbf{Z} = \boldsymbol{\Sigma}^{-1/2}\left(\mathbf{X} - \boldsymbol{\mu}\right) \sim \mathcal{N}_d\left(\mathbf{0}, \mathbf{I}_d\right)$，则 $D_{\mathrm{M}}^2\left(\mathbf{X}, \boldsymbol{\mu}\right) = \left\lVert \mathbf{Z} \right\rVert_2^2 \sim \chi_d^2$。因此马氏距离不仅对非奇异线性变换保持不变，还为多元异常值检测提供了精确的 $\chi_d^2$ 分位数阈值。
 
+## 协方差结构与主成分分析 {#sec-la-pca}
+
+### 均值向量、协方差矩阵与相关系数矩阵
+
+考虑 $N\geq 2$ 个 $d$ 维实值观测样本 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \in \RR^d$。样本均值向量为 $\displaystyle \bar{\mathbf{x}} = \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i$。将各样本减去均值后按行排成中心化数据矩阵 $\mathbf{X} \in \RR^{N \times d}$（第 $i$ 行为 $\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$），则样本协方差矩阵为
+
+$$
+\begin{aligned}
+\mathbf{S} &= \frac{1}{N - 1} \sum_{i=1}^N \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}} \\
+  &= \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X} \in \RR^{d \times d}.
+\end{aligned}
+$$ {#eq-la-sample-cov}
+
+在概率论层面，若 $\mathbf{x}$ 为具有均值 $\boldsymbol{\mu} = \mathbb{E}\left[\mathbf{x}\right]$ 的随机向量，其总体协方差矩阵定义为 $\boldsymbol{\Sigma} = \mathbb{E}\left[\left(\mathbf{x} - \boldsymbol{\mu}\right)\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}}\right]$，第 $\left(j, k\right)$ 元素为 $\Sigma_{jk} = \operatorname{Cov}\left(x_j, x_k\right)$，主对角线为各分量方差 $\sigma_j^2$。对任意非零向量 $\mathbf{w} \in \RR^d$，线性投影 $\mathbf{w}^{\mathsf{T}} \mathbf{x}$ 的方差满足
+
+$$
+\operatorname{Var}\left(\mathbf{w}^{\mathsf{T}} \mathbf{x}\right) = \mathbf{w}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{w} \geq 0,
+$$ {numbered=false}
+
+同理样本投影方差为 $\mathbf{w}^{\mathsf{T}} \mathbf{S} \mathbf{w} = \frac{1}{N - 1}\left\lVert \mathbf{X}\mathbf{w} \right\rVert_2^2 \geq 0$，因此无论总体协方差矩阵还是样本协方差矩阵均恒为实对称半正定矩阵。为消除不同特征量纲的差异，当各分量方差均严格为正时，令 $\mathbf{D} = \diag\left(\Sigma_{11}, \dots, \Sigma_{dd}\right)$，定义相关系数矩阵 $\mathbf{R} = \mathbf{D}^{-1/2} \boldsymbol{\Sigma} \mathbf{D}^{-1/2}$，其元素 $R_{jk} = \Sigma_{jk} / \sqrt{\Sigma_{jj}\Sigma_{kk}} \in \left[-1, 1\right]$，主对角线全为 $1$。
+
 ### 主成分分析（PCA）及其变分原理
 
 主成分分析（Principal Component Analysis，PCA）通过寻找一组相互正交的低维投影方向，最大程度保留高维数据的总体方差信息。下面以拉格朗日乘子法严格确立 PCA 与协方差矩阵特征值分解及数据矩阵奇异值分解（SVD）的等价性。
@@ -42,8 +63,8 @@ $$ {#eq-stat-mahalanobis}
 ::: proposition {#prop-stat-pca-var title="主成分分析的最大方差特征值定理"}
 设中心化随机向量 $\mathbf{X} \in \RR^d$（$\mathbb{E}\left[\mathbf{X}\right] = \mathbf{0}$）的协方差矩阵为 $\boldsymbol{\Sigma}$，其特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_d \geq 0$，对应的标准正交特征向量为 $\mathbf{v}_1, \dots, \mathbf{v}_d$。则：
 
-1. 使投影方差 $\operatorname{Var}\left(\mathbf{w}^{\mathsf{T}}\mathbf{X}\right) = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}$ 达到最大的单位方向向量 $\mathbf{w}$（$\left\lVert \mathbf{w} \right\rVert_2 = 1$）恰为第一特征向量 $\mathbf{v}_1$，最大方差为 $\lambda_1$；
-2. 逐次在与前 $k - 1$ 个主方向正交的单位向量中最大化投影方差，所得第 $k$ 主方向恰为 $\mathbf{v}_k$，对应方差为 $\lambda_k$；
+1. 使投影方差 $\operatorname{Var}\left(\mathbf{w}^{\mathsf{T}}\mathbf{X}\right) = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}$ 达到最大的单位方向向量 $\mathbf{w}$（$\left\lVert \mathbf{w} \right\rVert_2 = 1$）可取为第一特征向量 $\mathbf{v}_1$，最大方差为 $\lambda_1$；
+2. 逐次在与前 $k - 1$ 个主方向正交的单位向量中最大化投影方差，所得第 $k$ 主方向可取为 $\mathbf{v}_k$，对应方差为 $\lambda_k$；
 3. 前 $k$ 个主成分构成的降维投影矩阵 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 同时最小化线性 $k$ 维子空间重构的均方误差，且累计解释方差比例为 $\displaystyle \sum_{i=1}^k \lambda_i / \sum_{j=1}^d \lambda_j$。
 :::
 
@@ -59,9 +80,164 @@ $$ {numbered=false}
   当取 $\mathbf{w} = \mathbf{v}_k$（即 $c_k = 1$，其余为零）时达到上界 $\lambda_k$。对于重构误差，设 $\mathbf{P} = \mathbf{V}_k\mathbf{V}_k^{\mathsf{T}}$ 为向 $\operatorname{span}\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right)$ 的正交投影，则 $\displaystyle \mathbb{E}\left[\left\lVert \mathbf{X} - \mathbf{P}\mathbf{X} \right\rVert_2^2\right] = \tr\left(\boldsymbol{\Sigma}\right) - \tr\left(\mathbf{V}_k^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{V}_k\right) = \sum_{j=k+1}^d \lambda_j$；由 Ky Fan 极值原理知最大化 $\tr\left(\mathbf{W}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{W}\right)$ 与最小化重构误差完全等价。
 :::
 
-对 $n \times d$ 中心化数据矩阵 $\tilde{\mathbf{X}}$（每行对应一个观测），样本协方差矩阵为 $\mathbf{S} = \frac{1}{n - 1}\tilde{\mathbf{X}}^{\mathsf{T}}\tilde{\mathbf{X}}$。利用奇异值分解 $\tilde{\mathbf{X}} = \mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}}$（@ref(math-algebra::thm-la-svd)），立得 $\mathbf{S} = \mathbf{V}\frac{\mathbf{D}^2}{n - 1}\mathbf{V}^{\mathsf{T}}$，因此右奇异矩阵的列直接给出全部主成分载荷方向，而降维得分矩阵即为 $\mathbf{Z} = \tilde{\mathbf{X}}\mathbf{V}_k = \mathbf{U}_k\mathbf{D}_k$，避免了显式构造 $\tilde{\mathbf{X}}^{\mathsf{T}}\tilde{\mathbf{X}}$ 带来的数值精度损失。
+### 从总体方差到样本重构
 
-除 PCA 外，多元统计还涵盖一系列结构化分析工具：因子分析（FA）通过潜在公共因子加特有噪声建模协方差结构；独立成分分析（ICA）利用非高斯性分离统计独立的混合源信号；线性判别分析（LDA）与二次判别分析（QDA）通过高斯类条件密度或 Fisher 类间/类内方差比实现监督降维与分类；典型相关分析（CCA）探索两组随机向量间的最大线性关联；高斯混合模型（GMM）与聚类分析揭示数据的多模态分组结构；Copula 函数依托 Sklar 定理 $F_{X,Y}\left(x, y\right) = C\left(F_X\left(x\right), F_Y\left(y\right)\right)$ 将边缘分布与联合尾部依赖结构彻底解耦（例如 Student-$t$ Copula 具有正尾部依赖而 Gaussian Copula 渐近无尾部依赖）；多元正态样本协方差矩阵服从 Wishart 分布，而检验多元均值向量 $H_0: \boldsymbol{\mu} = \boldsymbol{\mu}_0$ 的自然推广为 Hotelling's $T^2 = n\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)^{\mathsf{T}}\mathbf{S}^{-1}\left(\overline{\mathbf{X}} - \boldsymbol{\mu}_0\right)$（在 $H_0$ 下 $\frac{n - d}{\left(n - 1\right)d} T^2 \sim F_{d,\, n-d}$）。
+::: theorem {#thm-la-pca title="主成分分析的谱解与 SVD 等价性"}
+设 $N\ge 2$，$1\le k\le \rank(\mathbf X)$，$\mathbf{X} \in \RR^{N \times d}$ 为中心化数据矩阵，$\mathbf{S} = \frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X}$ 为其样本协方差矩阵，特征值按降序排列为 $\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_d \geq 0$，对应标准正交特征向量为 $\mathbf{v}_1, \dots, \mathbf{v}_d$。则：
+
+1. 逐次最大化投影方差：在约束 $\left\lVert \mathbf{w} \right\rVert_2 = 1$ 且 $\mathbf{w} \perp \mathbf{v}_1, \dots, \mathbf{v}_{j-1}$ 下，使样本投影方差 $\mathbf{w}^{\mathsf{T}} \mathbf{S} \mathbf{w}$ 达到最大的单位方向可取为 $\mathbf{v}_j$，对应最大方差为 $\lambda_j$；
+
+2. 最小化重构误差：在所有 $k$ 维正交投影矩阵 $\mathbf{P} = \mathbf{W} \mathbf{W}^{\mathsf{T}}$（$\mathbf{W} \in \RR^{d \times k},\; \mathbf{W}^{\mathsf{T}} \mathbf{W} = \mathbf{I}_k$）中，极小化总平方重构误差 $\displaystyle \sum_{i=1}^N \left\lVert \tilde{\mathbf{x}}_i - \mathbf{P} \tilde{\mathbf{x}}_i \right\rVert_2^2 = \left\lVert \mathbf{X} - \mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}} \right\rVert_{\mathrm{F}}^2$ 的一个最优子空间由 $\mathbf{V}_k = \left[\mathbf{v}_1, \dots, \mathbf{v}_k\right]$ 张成，最小重构误差为 $\displaystyle \left(N - 1\right)\sum_{j=k+1}^d \lambda_j$；
+
+3. 与 SVD 的等价性：若中心化数据矩阵的 SVD 为 $\mathbf{X} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}}$（非零奇异值 $\sigma_1 \geq \dots \geq \sigma_r > 0$），则
+
+$$
+\mathbf{S} = \frac{1}{N - 1} \mathbf{V} \left(\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}\right) \mathbf{V}^{\mathsf{T}},
+$$ {#eq-la-pca-svd}
+
+即 PCA 的主成分方向可取为 $\mathbf{X}$ 的右奇异向量，对应特征值为 $\lambda_j = \sigma_j^2 / \left(N - 1\right)$，降维得分矩阵为 $\mathbf{Z} = \mathbf{X} \mathbf{V}_k = \mathbf{U}_k \boldsymbol{\Sigma}_k$。
+:::
+
+::: proof
+（1）直接应用库朗–菲舍尔极小极大定理与瑞利商极值（@ref(math-algebra::thm-la-courant-fischer)）：在 $\left\lVert \mathbf{w} \right\rVert_2 = 1$ 下，$\mathbf{w}^{\mathsf{T}} \mathbf{S} \mathbf{w} = R_{\mathbf{S}}\left(\mathbf{w}\right)$ 的最大值为 $\lambda_1$，在 $\mathbf{v}_1$ 处取得；继而限制在正交补子空间 $\Span\left(\mathbf{v}_1, \dots, \mathbf{v}_{j-1}\right)^\perp = \Span\left(\mathbf{v}_j, \dots, \mathbf{v}_d\right)$ 上，瑞利商最大值为 $\lambda_j$，在 $\mathbf{v}_j$ 处取得。
+
+（2）注意到矩阵 $\mathbf{B} = \mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}}$ 的秩不超过 $k$，由 Eckart–Young–Mirsky 定理（@ref(math-algebra::thm-la-eckart-young)），$\left\lVert \mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ 的全局下界为 $\displaystyle \sum_{j=k+1}^r \sigma_j^2 = \left(N - 1\right)\sum_{j=k+1}^d \lambda_j$，且截断 SVD $\mathbf{X}_k = \mathbf{U}_k \boldsymbol{\Sigma}_k \mathbf{V}_k^{\mathsf{T}} = \mathbf{X} \mathbf{V}_k \mathbf{V}_k^{\mathsf{T}}$ 恰好具有 $\mathbf{X} \mathbf{W} \mathbf{W}^{\mathsf{T}}$ 形态并达到该下界，故取 $\mathbf{W} = \mathbf{V}_k$ 全局最优。
+
+（3）将 $\mathbf{X} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}}$ 代入@ref(eq-la-sample-cov) 并利用 $\mathbf{U}^{\mathsf{T}} \mathbf{U} = \mathbf{I}_N$，直接化简得 $\mathbf{S} = \frac{1}{N - 1} \mathbf{V} \boldsymbol{\Sigma}^{\mathsf{T}} \mathbf{U}^{\mathsf{T}} \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\mathsf{T}} = \frac{1}{N - 1} \mathbf{V} \left(\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}\right) \mathbf{V}^{\mathsf{T}}$。由于 $\mathbf{V}$ 正交且 $\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}$ 为对角阵，此即 $\mathbf{S}$ 的谱分解，各项对应关系立得。
+:::
+
+若最大特征值有重数，第一主轴可能有多种选择。即使特征值互异，向量的符号也可以改变，投影点不变。
+
+::: example {#ex-stat-pca-variance title="四个样本的方差解释率"}
+沿用 @ref(math-algebra::ex-la-pca-four) 的四个点 $(\pm 2,\pm1)$，四种符号组合各取一次。样本量为 $4$，因此协方差矩阵是 $\operatorname{diag}(16/3,4/3)$。第一主轴水平，解释了 $16/20=80\%$ 的总方差。丢弃的方差乘以 $N-1$ 得 $4$，恰好等于四个点到横轴的距离平方和。
+:::
+
+::: exercise {#ex-la-pca-check title="第一主成分会随平移改变吗？"}
+把四个样本同时加上 $\left(10,5\right)$。重新中心化后，第一主轴方向和样本 $\left(12,6\right)$ 的重构点分别是什么？
+:::
+
+::: solution {fold="closed"}
+新均值为 $\left(10,5\right)$。减去均值，得到原来的中心化矩阵，第一主轴方向仍然水平。中心化后的 $\left(2,1\right)$ 投影为 $\left(2,0\right)$，加回均值得 $\left(12,5\right)$。
+:::
+
+在实际降维中，常用第 $j$ 主成分的解释方差比例 $\displaystyle r_j = \lambda_j / \sum_{l=1}^d \lambda_l$ 及前 $k$ 主成分的累计解释方差比例 $\displaystyle R_k = \left(\sum_{j=1}^k \lambda_j\right) / \left(\sum_{l=1}^d \lambda_l\right)$ 来决定保留维数 $k$。当特征量纲差异悬殊时，应先作 Z-Score 标准化（等价于对相关系数矩阵而非原始协方差矩阵做谱分解）。
+
+利用协方差矩阵的谱分解还可以执行白化（Whitening）变换：若总体协方差矩阵 $\boldsymbol{\Sigma} = \mathbf{V} \boldsymbol{\Lambda} \mathbf{V}^{\mathsf{T}} \succ \mathbf{0}$，令线性变换 $\mathbf{z} = \boldsymbol{\Lambda}^{-1/2} \mathbf{V}^{\mathsf{T}} \left(\mathbf{x} - \boldsymbol{\mu}\right)$（PCA 白化），则变换后随机向量的协方差变为
+
+$$
+\operatorname{Cov}\left(\mathbf{z}\right) = \boldsymbol{\Lambda}^{-1/2} \mathbf{V}^{\mathsf{T}} \boldsymbol{\Sigma} \mathbf{V} \boldsymbol{\Lambda}^{-1/2} = \boldsymbol{\Lambda}^{-1/2} \boldsymbol{\Lambda} \boldsymbol{\Lambda}^{-1/2} = \mathbf{I}_d,
+$$ {numbered=false}
+
+从而同时消除了各维度之间的线性相关性并将各轴方差统一归一化为 $1$（若进一步左乘 $\mathbf{V}$ 得 $\mathbf{z}_{\mathrm{ZCA}} = \mathbf{V} \boldsymbol{\Lambda}^{-1/2} \mathbf{V}^{\mathsf{T}} \left(\mathbf{x} - \boldsymbol{\mu}\right)$，称为 ZCA 白化，能在保持各分量不相关且单位方差的同时尽可能接近原始坐标系）。除 PCA 外，统计学与机器学习中还广泛衍生出若干线性代数驱动的多元分析方法，简要对照于 @ref(tab-la-stat-methods)。
+
+::: table {#tab-la-stat-methods caption="多元统计分析中的核心线性代数方法"}
+| **方法名称** | **简称** | **核心线性代数思想** |
+| --- | --- | --- |
+| 主成分分析 / 核 PCA | PCA / KPCA | 在原空间或再生核希尔伯特空间中最大化投影方差 |
+| 线性判别分析 | LDA | 最大化类间散度与类内散度之比（广义瑞利商与广义特征值） |
+| 独立成分分析 | ICA | 白化后寻找使非高斯性最大、统计独立的潜在源方向 |
+| 典型相关分析 | CCA | 寻找两组随机向量间相关系数最大的线性组合对（广义 SVD） |
+| 因子分析 | FA | 用低维公共因子与对角特异方差分解协方差 $\boldsymbol{\Sigma} = \mathbf{B} \mathbf{B}^{\mathsf{T}} + \boldsymbol{\Psi}$ |
+| 线性 / 岭 / Lasso 回归 | OLS / Ridge / Lasso | 最小二乘投影及其 $L_2$、$L_1$ 范数正则化扩展 |
+:::
+
+### 样本协方差与降维练习
+
+::: exercise {#ex-la-113 title="样本协方差与相关系数矩阵"}
+给定三个二维样本 $\mathbf{x}_1 = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{x}_2 = \left(2, 3\right)^{\mathsf{T}}$，$\mathbf{x}_3 = \left(3, 2\right)^{\mathsf{T}}$。求均值向量、中心化数据矩阵、样本协方差矩阵（分母取 $N - 1$）与相关系数矩阵。
+:::
+
+::: solution {fold="closed"}
+均值 $\bar{\mathbf{x}} = \left(2, 2\right)^{\mathsf{T}}$，中心化数据矩阵与样本协方差矩阵分别为
+
+$$
+\mathbf{X} = \begin{bmatrix} -1 & -1 \\ 0 & 1 \\ 1 & 0 \end{bmatrix}, \qquad
+  \mathbf{S} = \frac{1}{2} \mathbf{X}^{\mathsf{T}} \mathbf{X} = \begin{bmatrix} 1 & \frac{1}{2} \\ \frac{1}{2} & 1 \end{bmatrix};
+$$ {numbered=false}
+
+因两分量样本方差均为 $1$，相关系数矩阵与 $\mathbf{S}$ 相同。
+:::
+
+::: exercise {#ex-la-114 title="主成分分析降维与重构"}
+对@ref(ex-la-113) 的数据执行 PCA 降至一维，求第一主成分方向、各样本主成分得分、解释方差比例及利用第一主成分重构后的样本。
+:::
+
+::: solution {fold="closed"}
+第一主成分方向 $\mathbf{v}_1 = \frac{1}{\sqrt{2}}\left(1, 1\right)^{\mathsf{T}}$，得分 $\mathbf{z} = \left(-\sqrt{2}, \frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right)^{\mathsf{T}}$，对应特征值 $1.5$，解释方差比例 $75\%$；重构样本依次为 $\left(1, 1\right)^{\mathsf{T}},\; \left(2.5, 2.5\right)^{\mathsf{T}},\; \left(2.5, 2.5\right)^{\mathsf{T}}$。
+:::
+
+::: exercise {#ex-la-115 title="PCA 白化"}
+设零均值随机向量 $\mathbf{x}$ 的协方差矩阵为
+
+$$
+\boldsymbol{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix},
+$$ {numbered=false}
+
+  求 PCA 白化矩阵 $\mathbf{W}$ 使得 $\mathbf{z} = \mathbf{W}\mathbf{x}$ 满足 $\operatorname{Cov}\left(\mathbf{z}\right) = \mathbf{I}$，并验证结果。
+:::
+
+::: solution {fold="closed"}
+白化矩阵为
+
+$$
+\mathbf{W} = \boldsymbol{\Lambda}^{-1/2} \mathbf{V}^{\mathsf{T}} = \begin{bmatrix} \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{6}} \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \end{bmatrix},
+$$ {numbered=false}
+
+直接验证得 $\mathbf{W} \boldsymbol{\Sigma} \mathbf{W}^{\mathsf{T}} = \mathbf{I}_2$。
+:::
+
+::: exercise {#ex-la-116 title="马氏距离与欧氏距离"}
+给定 $\mathbf{a} = \left(2, 3\right)^{\mathsf{T}}$，$\mathbf{b} = \left(0, 0\right)^{\mathsf{T}}$ 及协方差矩阵 $\boldsymbol{\Sigma} = \diag\left(4, 9\right)$，计算欧氏距离与马氏距离，并解释二者差异。
+:::
+
+::: solution {fold="closed"}
+欧氏距离为 $\sqrt{13}$，马氏距离为 $\sqrt{2}$；马氏距离按各主轴标准差对坐标进行了尺度归一化。
+:::
+
+::: exercise {#ex-la-117 title="PCA 与 SVD 的等价性证明"}
+设 $\mathbf{X} \in \RR^{N \times d}$ 是中心化数据矩阵，其 SVD 为 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$。证明
+
+$$
+\frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X} = \mathbf{V} \frac{\boldsymbol{\Sigma}^{\mathsf{T}} \boldsymbol{\Sigma}}{N - 1} \mathbf{V}^{\mathsf{T}},
+$$ {numbered=false}
+
+  并进一步证明 $\max_{\left\lVert \mathbf{w} \right\rVert_2 = 1} \operatorname{Var}\left(\mathbf{X}\mathbf{w}\right)$ 的解为最大奇异值对应的右奇异向量之一。
+:::
+
+::: solution {fold="closed"}
+将 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 代入 $\frac{1}{N - 1} \mathbf{X}^{\mathsf{T}} \mathbf{X}$ 并用 $\mathbf{U}^{\mathsf{T}} \mathbf{U} = \mathbf{I}$ 即证第一式；最大化投影方差等价于最大化 $\mathbf{S}$ 的瑞利商，由@ref(thm-la-pca) 知最优方向为最大奇异值对应的右奇异向量。
+:::
+
+::: exercise {#ex-la-118 title="标准化对 PCA 的影响"}
+设两不相关特征的协方差矩阵为 $\boldsymbol{\Sigma} = \diag\left(100, 1\right)$。求原始数据的第一主成分与解释方差比例；再对特征做 Z-Score 标准化后执行 PCA，讨论 PCA 对特征量纲的敏感性。
+:::
+
+::: solution {fold="closed"}
+标准化前第一主成分为 $\pm\left(1, 0\right)^{\mathsf{T}}$，解释方差比例为 $\frac{100}{101}$；Z-Score 标准化后协方差矩阵变为 $\mathbf{I}_2$，任意单位方向均可作为第一主成分，解释方差比例均为 $50\%$，表明 PCA 对特征量纲高度敏感。
+:::
+
+::: exercise {#ex-la-119 title="因子模型协方差结构"}
+设 $\mathbf{x} = \mathbf{B} f + \boldsymbol{\varepsilon}$，其中 $\mathbf{B} = \left(1, 2\right)^{\mathsf{T}}$，$\operatorname{Var}\left(f\right) = 3$，$\operatorname{Cov}\left(\boldsymbol{\varepsilon}\right) = \diag\left(1, 2\right)$，且 $f$ 与 $\boldsymbol{\varepsilon}$ 不相关。求 $\mathbf{x}$ 的协方差矩阵，并推导一般多因子模型的协方差公式。
+:::
+
+::: solution {fold="closed"}
+协方差矩阵为
+
+$$
+\operatorname{Cov}\left(\mathbf{x}\right) = \mathbf{B} \operatorname{Var}\left(f\right) \mathbf{B}^{\mathsf{T}} + \operatorname{Cov}\left(\boldsymbol{\varepsilon}\right)
+  = \begin{bmatrix} 4 & 6 \\ 6 & 14 \end{bmatrix};
+$$ {numbered=false}
+
+一般多因子模型的协方差公式为 $\boldsymbol{\Sigma}_{\mathbf{x}} = \mathbf{B} \boldsymbol{\Sigma}_{\mathbf{f}} \mathbf{B}^{\mathsf{T}} + \boldsymbol{\Sigma}_{\boldsymbol{\varepsilon}}$。
+:::
+
+::: exercise {#ex-la-120 title="LDA 与广义瑞利商"}
+给定类内散度矩阵 $\mathbf{S}_W = \diag\left(2, 1\right)$ 与类间散度矩阵 $\mathbf{S}_B = \mathbf{d}\mathbf{d}^{\mathsf{T}}$（$\mathbf{d} = \left(2, 1\right)^{\mathsf{T}}$），求使 $J\left(\mathbf{w}\right) = \left(\mathbf{w}^{\mathsf{T}} \mathbf{S}_B \mathbf{w}\right) / \left(\mathbf{w}^{\mathsf{T}} \mathbf{S}_W \mathbf{w}\right)$ 最大的非零向量 $\mathbf{w}$，转化为广义特征值问题并求最大值。
+:::
+
+::: solution {fold="closed"}
+对应广义特征值问题 $\mathbf{S}_B \mathbf{w} = \lambda \mathbf{S}_W \mathbf{w}$；因 $\mathbf{S}_B = \mathbf{d}\mathbf{d}^{\mathsf{T}}$ 秩为 $1$，唯一非零广义特征向量平行于 $\mathbf{S}_W^{-1}\mathbf{d} = \left(1, 1\right)^{\mathsf{T}}$，最大广义瑞利商为 $\mathbf{d}^{\mathsf{T}} \mathbf{S}_W^{-1}\mathbf{d} = 3$。
+:::
 
 ## 时间序列分析、极值理论与金融统计 {#sec-stat-ts-evt}
 

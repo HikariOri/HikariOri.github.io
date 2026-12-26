@@ -382,106 +382,6 @@ $$ {numbered=false}
 在 @ref(ex-la-svd-axes) 中保留较大的奇异值 $3$，得到 $\mathbf M_1=\begin{bmatrix}0&0\\3&0\end{bmatrix}$。误差矩阵只剩右上角的 $-1$，谱范数和 Frobenius 范数都为 $1$。若反过来只保留第二列，误差变成 $3$。上面的定理还排除了所有其他秩一矩阵能把误差降到 $1$ 以下的可能。
 :::
 
-## 舒尔分解、若尔当标准形、极分解与非负分解 {#sec-la-other-decomp}
-
-对于不可对角化的非对称方阵，矩阵理论提供了两种互补的三角化分解：偏重数值稳定性的舒尔分解，以及偏重代数极简性的若尔当标准形。
-
-::: theorem {#thm-la-schur title="舒尔三角化定理（Schur Decomposition）"}
-任意复方阵 $\mathbf{A} \in \CC^{n \times n}$ 均酉相似于一个上三角矩阵：存在酉矩阵 $\mathbf{Q} \in \CC^{n \times n}$（$\mathbf{Q}^{\mathrm{H}} \mathbf{Q} = \mathbf{I}_n$）与上三角矩阵 $\mathbf{T} \in \CC^{n \times n}$，使得
-
-$$
-\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{\mathrm{H}},
-$$ {#eq-la-schur}
-
-且 $\mathbf{T}$ 的主对角线元素恰好为 $\mathbf{A}$ 的全部特征值。
-:::
-
-@ref(thm-la-schur) 的证明与实对称谱@ref(thm-la-spectral) 完全平行：任取 $\mathbf{A}$ 的一个单位特征向量 $\mathbf{q}_1$，扩充为 $\CC^n$ 的标准正交基构成酉矩阵 $\mathbf{Q}_1 = \left[\mathbf{q}_1, \mathbf{U}_1\right]$，则 $\mathbf{Q}_1^{\mathrm{H}} \mathbf{A} \mathbf{Q}_1$ 的第一列在 $\left(\lambda_1, \mathbf{0}^{\mathsf{T}}\right)^{\mathsf{T}}$ 处已呈上三角分块（区别仅在于非对称时右上块未必为零），随后对右下 $\left(n - 1\right)$ 阶子块施数学归纳法即可。对实方阵，若要求全部在实数域内分解，可得实舒尔分解 $\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{\mathsf{T}}$，其中 $\mathbf{Q}$ 实正交，$\mathbf{T}$ 为主对角线由 $1 \times 1$ 实特征值块和对应共轭复特征值对的 $2 \times 2$ 块组成的准上三角矩阵。正因为舒尔分解采用酉变换（条件数为 $1$），它成为数值线性代数中 QR 算法求特征值的标准目标形式。
-
-在纯代数理论与线性常微分方程研究中，面对不可对角化的复线性算子（几何重数小于代数重数），我们需要将普通特征向量推广为**广义特征向量**，从而将全空间彻底拆解为相互独立的不变子块[@axler-ladw]。
-
-::: theorem {#thm-la-gen-eigenspace title="幂零算子与广义特征空间分解定理"}
-设 $V$ 为 $n$ 维复向量空间，$T \colon V \to V$ 为线性算子，互异特征值为 $\lambda_1, \dots, \lambda_m \in \CC$。定义 $\lambda$ 对应的**广义特征空间（Generalized Eigenspace）**为 $G\left(\lambda, T\right) = \left\{\mathbf{v} \in V \mid \exists k \geq 1,\; \left(T - \lambda I\right)^k \mathbf{v} = \mathbf{0}\right\}$。则：
-
-1. **幂零算子界**：若算子 $N$ 幂零（存在 $k \geq 1$ 使 $N^k = 0$），则必有 $N^n = 0$，且 $N$ 仅有 $0$ 为特征值，在某组基下呈严格上三角矩阵；一般算子满足直和分解 $V = \ker\left(T^n\right) \oplus \im\left(T^n\right)$；
-2. **广义特征空间分解**：每个广义特征空间满足 $G\left(\lambda_k, T\right) = \ker\left(\left(T - \lambda_k I\right)^n\right)$，且全空间唯一分解为 $T$-不变直和
-
-$$
-V = G\left(\lambda_1, T\right) \oplus G\left(\lambda_2, T\right) \oplus \dots \oplus G\left(\lambda_m, T\right),
-$$ {#eq-la-gen-eigenspace}
-
-其中 $\dim\left(G\left(\lambda_k, T\right)\right) = d_k$ 恰好等于特征值 $\lambda_k$ 的代数重数，而限制算子 $\left.\left(T - \lambda_k I\right)\right\rvert_{G\left(\lambda_k, T\right)}$ 为幂零算子。
-:::
-
-@ref(thm-la-gen-eigenspace) 直接给出凯莱–哈密顿定理（@ref(thm-la-cayley-hamilton)）的另一条无需行列式与舒尔分解的纯算子证明：特征多项式 $\displaystyle p_T\left(z\right) = \prod_{k=1}^m \left(z - \lambda_k\right)^{d_k}$ 作用在每个 $G\left(\lambda_k, T\right)$ 上时，因幂零算子满足 $\left(T - \lambda_k I\right)^{d_k}\rvert_{G\left(\lambda_k, T\right)} = 0$，故 $p_T\left(T\right)$ 在全部直和分量上均为零。进一步在每个幂零子块中选取极大循环链基，若允许一般可逆相似变换 $\mathbf{A} = \mathbf{P} \mathbf{J} \mathbf{P}^{-1}$，便得到任意复方阵的若尔当标准形（Jordan Canonical Form），其中 $\mathbf{J} = \diag\left(\mathbf{J}_{k_1}\left(\lambda_1\right), \dots, \mathbf{J}_{k_s}\left(\lambda_s\right)\right)$ 由若干如下结构的若尔当块构成：
-
-$$
-\mathbf{J}_k\left(\lambda\right) = \begin{bmatrix}
-    \lambda & 1 & & \\
-    & \lambda & \ddots & \\
-    & & \ddots & 1 \\
-    & & & \lambda
-  \end{bmatrix}.
-$$ {numbered=false}
-
-每个特征值 $\lambda$ 对应的若尔当块个数等于其几何重数，所有对应块尺寸之和等于其代数重数。虽然若尔当标准形完整刻画了复方阵的相似不变量，但次对角线的 $1$ 对微小元素扰动极度敏感（可能使重特征值分裂并改变块结构），故实际数值软件从不直接计算若尔当形。
-
-此外，在连续介质力学与机器学习中还有两类重要分解：
-
-- 极分解（Polar Decomposition）：仿照复数的极坐标 $z = \mathrm{e}^{\mathrm{i}\theta} r$，任意方阵可分解为 $\mathbf{A} = \mathbf{Q} \mathbf{H}$，其中 $\mathbf{Q}$ 正交、$\mathbf{H} = \left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{1/2} \succeq \mathbf{0}$（由 SVD $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 直接构造 $\mathbf{Q} = \mathbf{U} \mathbf{V}^{\mathsf{T}}$、$\mathbf{H} = \mathbf{V}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$）。它将任意形变唯一拆解为沿正交主轴的纯拉伸变形 $\mathbf{H}$ 与刚体旋转/反射 $\mathbf{Q}$，广泛用于弹性力学与计算机动画。
-- 非负矩阵分解（Non-negative Matrix Factorization, NMF）：对元素非负的数据矩阵 $\mathbf{A} \in \RR_{\geq 0}^{m \times n}$，寻求低秩非负因子 $\mathbf{W} \in \RR_{\geq 0}^{m \times k}$ 与 $\mathbf{H} \in \RR_{\geq 0}^{k \times n}$ 使 $\mathbf{A} \approx \mathbf{W} \mathbf{H}$。由于禁止负号抵消，NMF 自动学习出「局部叠加」的语义基（如文本主题词或人脸五官部件），但该优化问题非凸，一般通过交替最小二乘或乘法更新求解局部最优。
-
-### 离散傅里叶矩阵与快速傅里叶变换（FFT）分解
-
-在复内积空间 $\CC^n$ 中，最具影响力的特殊酉矩阵与稀疏因子分解莫过于离散傅里叶变换矩阵（Discrete Fourier Transform Matrix）与快速傅里叶变换（FFT）[@strang-la]。设 $n$ 次本原单位根为 $\omega_n = \mathrm{e}^{-\mathrm{i} 2\pi / n}$（在信号处理中常用负号，数学中亦常用 $\mathrm{e}^{\mathrm{i} 2\pi / n}$，两者代数性质完全等价，均满足 $\omega_n^n = 1$），定义 $n$ 阶傅里叶矩阵 $\mathbf{F}_n \in \CC^{n \times n}$（下标从 $0$ 计至 $n - 1$）：
-
-$$
-\left(\mathbf{F}_n\right)_{jk} = \omega_n^{jk}, \qquad 0 \leq j, k \leq n - 1.
-$$ {numbered=false}
-
-因等比级数和满足 $\displaystyle \sum_{j=0}^{n-1} \omega_n^{j\left(k - l\right)} = n \delta_{kl}$，$\mathbf{F}_n$ 的各列两两正交且模长平方均为 $n$，即 $\mathbf{F}_n^{\mathrm{H}} \mathbf{F}_n = n\mathbf{I}_n$。因此归一化傅里叶矩阵 $\frac{1}{\sqrt{n}}\mathbf{F}_n$ 是复对称酉矩阵，其逆矩阵无需消元即可直接由共轭转置给出：$\mathbf{F}_n^{-1} = \frac{1}{n}\mathbf{F}_n^{\mathrm{H}}$。
-
-直接计算稠密矩阵–向量乘积 $\mathbf{F}_n \mathbf{x}$ 需要 $O\left(n^2\right)$ 次复数运算；当 $n = 2m$ 为偶数（特别是 $n = 2^p$）时，利用恒等式 $\omega_{2m}^2 = \omega_m$ 与 $\omega_{2m}^m = -1$，可将 $\mathbf{F}_{2m}$ 精确分解为稀疏蝶形因子的乘积。
-
-::: proposition {#prop-la-fft-factor title="Cooley–Tukey 快速傅里叶变换的矩阵分解"}
-设 $n = 2m$，记对角旋转因子矩阵 $\mathbf{D}_m = \diag\left(1, \omega_{2m}, \omega_{2m}^2, \dots, \omega_{2m}^{m-1}\right)$，并记 $\mathbf{P} \in \RR^{2m \times 2m}$ 为将向量偶数下标分量排在前 $m$ 位、奇数下标分量排在后 $m$ 位的奇偶分离置换矩阵。则傅里叶矩阵满足递归分块分解
-
-$$
-\mathbf{F}_{2m} = \begin{bmatrix}
-  \mathbf{I}_m & \mathbf{D}_m \\
-  \mathbf{I}_m & -\mathbf{D}_m
-\end{bmatrix}
-\begin{bmatrix}
-  \mathbf{F}_m & \mathbf{0} \\
-  \mathbf{0} & \mathbf{F}_m
-\end{bmatrix} \mathbf{P}.
-$$ {#eq-la-fft-factor}
-:::
-
-::: proof
-将输入向量 $\mathbf{x} = \left(x_0, x_1, \dots, x_{2m-1}\right)^{\mathsf{T}}$ 经置换分为 $\mathbf{x}_{\mathrm{even}} = \left(x_0, x_2, \dots, x_{2m-2}\right)^{\mathsf{T}}$ 与 $\mathbf{x}_{\mathrm{odd}} = \left(x_1, x_3, \dots, x_{2m-1}\right)^{\mathsf{T}}$。对任意 $0 \leq j \leq m - 1$，将 $\left(\mathbf{F}_{2m}\mathbf{x}\right)_j$ 按奇偶项拆分并代入 $\omega_{2m}^2 = \omega_m$：
-
-$$
-\begin{aligned}
-\left(\mathbf{F}_{2m}\mathbf{x}\right)_j &= \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r\right)} x_{2r} + \sum_{r=0}^{m-1} \omega_{2m}^{j\left(2r+1\right)} x_{2r+1} \\
-  &= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j + \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
-\end{aligned}
-$$ {numbered=false}
-
-对后半段下标 $j + m$，利用 $\omega_{2m}^{2mr} = 1$ 与 $\omega_{2m}^m = -1$ 立得
-
-$$
-\begin{aligned}
-\left(\mathbf{F}_{2m}\mathbf{x}\right)_{j+m} &= \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r} - \omega_{2m}^j \sum_{r=0}^{m-1} \omega_m^{jr} x_{2r+1} \\
-  &= \left(\mathbf{F}_m \mathbf{x}_{\mathrm{even}}\right)_j - \omega_{2m}^j \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)_j.
-\end{aligned}
-$$ {numbered=false}
-
-将两式合写为分块矩阵即证@ref(eq-la-fft-factor)。
-:::
-
-由于 $\mathbf{D}_m \left(\mathbf{F}_m \mathbf{x}_{\mathrm{odd}}\right)$ 只需计算一次（上下两块仅差一个负号），单次归约将 $n$ 阶 DFT 化为两个 $n/2$ 阶 DFT 与 $n/2$ 次复数乘法。对 $n = 2^p$ 递归展开 $p = \log_2 n$ 层后，总复数乘法量由 $n^2$ 锐减至 $\frac{n}{2}\log_2 n$，使大规模频谱分析、快速卷积与多项式乘法成为现实。
-
 ::: exercise {#ex-la-svd-check title="同一个变换的三个尺度"}
 沿用 @ref(ex-la-svd-axes)，求单位向量经 $\mathbf M$ 变换后的最大和最小长度。单位正方形的面积放大几倍？
 :::
@@ -489,4 +389,22 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 长度平方为 $9x^2+y^2=1+8x^2$，故长度在 $1$ 与 $3$ 之间，两端分别由纵轴与横轴上的单位向量取得。面积因子为两个奇异值之积 $3$，也等于行列式的绝对值。
 :::
+
+## 用一条直线近似四个点 {#sec-la-svd-pca}
+
+::: example {#ex-la-pca-four title="只保留一个方向，怎样让误差最小？"}
+把 $(-2,-1),(-2,1),(2,-1),(2,1)$ 逐行排成矩阵 $X$。两列互相垂直，长度分别为 $4$ 和 $2$，因此
+
+$$
+X^{\mathsf T}X=\begin{bmatrix}16&0\\0&4\end{bmatrix}.
+$$ {numbered=false}
+
+保留最大奇异值 $4$ 对应的右奇异向量，即横轴方向。舍去第二个方向，四个点各损失一个单位的高度，误差平方和为 $4$，正好等于被舍去的奇异值的平方。由 @ref(thm-la-eckart-young)，换成别的过原点的直线也不会更好。
+:::
+
+![四个样本投影到横轴，四条垂直残差的长度都是一](../assets/figures/la-pca.svg) {#fig-la-pca caption="实心点是原始样本，空心点是重构结果。每对上下排列的样本共用一个投影点。"}
+
+这四个点的均值恰好是原点。若把整组点平移，先减去均值，再做同样的投影，最后把均值加回去。这就是主成分分析（PCA）的一种几何解释。为什么还可以用方差来选方向，见 @ref(math-statistics::sec-la-pca, text="统计学中的主成分分析")。
+
+有时小的奇异值也很重要。矩阵 $\left[\begin{smallmatrix}1&1\\0&0.001\end{smallmatrix}\right]$ 的两列几乎平行。右端从 $(1,0)$ 变到 $(1,0.001)$，解却从 $(1,0)$ 变到 $(0,1)$。去掉一个方向能让近似更简单，也可能抹掉区分两组输入的唯一线索。定量分析见 @ref(ex-la-cond-diagonal)。
 
