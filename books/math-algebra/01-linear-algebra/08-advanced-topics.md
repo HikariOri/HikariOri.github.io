@@ -32,7 +32,7 @@ $$ {#eq-la-invertible-equiv}
 核中有非零向量恰好意味着 $0$ 为特征值。由奇异值分解，核为零等价于最小奇异值为正。最后，$\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=\left\|\mathbf A\mathbf x\right\|_2^2$，它对所有非零向量都为正恰好要求核为零。
 :::
 
-::: example {#ex-la-check-invertibility title="同一处改动怎样影响八种判断？"}
+::: example {#ex-la-check-invertibility title="可逆性判据的等价性"}
 把 @ref(ex-la-first-elimination) 中系数矩阵右下角的 $3$ 改成 $4$。第二个主元从 $-1$ 变成 $0$，行列式也从 $-1$ 变成 $0$。新矩阵把 $\left(-2,1\right)^{\mathsf T}$ 送到零，故零是特征值，最小奇异值也为零。要判定不可逆，找到这个非零输入就已经足够。
 :::
 
@@ -64,7 +64,7 @@ $$ {#eq-la-invertible-equiv}
 
 ## 跨学科典型应用 {#sec-la-applications}
 
-::: example {#ex-la-transform-normal title="非均匀缩放后法向量还垂直吗？"}
+::: example {#ex-la-transform-normal title="非均匀缩放下的法向量"}
 取切向量 $\mathbf t=\left(1,1\right)^{\mathsf T}$ 和法向量 $\mathbf n=\left(1,-1\right)^{\mathsf T}$。沿横向放大两倍，令 $\mathbf D=\diag\left(2,1\right)$。若都乘 $\mathbf D$，两者的点积变成 $4-1=3$。
 
 改用 $\mathbf D^{-\mathsf T}\mathbf n=\left(1/2,-1\right)^{\mathsf T}$，它与 $\mathbf D\mathbf t$ 的点积为 $1-1=0$。一般地，对任意可逆矩阵 $\mathbf M$，
@@ -81,7 +81,7 @@ $$ {numbered=false}
 若还需要单位法向量，可在变换后归一化。
 :::
 
-::: exercise {#ex-la-normal-check title="何时两个方向可以直接用同一矩阵？"}
+::: exercise {#ex-la-normal-check title="切向量与法向量的变换条件"}
 证明对正交矩阵 $\mathbf Q$，切向量和法向量都可以直接乘 $\mathbf Q$，并且原来的单位法向量仍为单位向量。
 :::
 

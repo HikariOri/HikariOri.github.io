@@ -7,7 +7,7 @@ title: "缩并与张量分解"
 
 矩阵相乘时，中间指标参与求和，两个外侧指标留在结果中。多维数组也可以先找出求和的指标，再决定输出的形状。
 
-## 从指标判断输出形状
+## 缩并后的张量维数
 
 ::: definition {#def-la-tensor-intro title="张量"}
 固定基后，张量可以用一组带指标的分量表示。坐标改变时，这些分量必须按照 @ref(sec-la-tensors) 中的变换规则一起改变。
@@ -53,7 +53,7 @@ $$ {numbered=false}
 | `einsum("ijk,kl->ijl", T, A)` | $\displaystyle \sum_k T_{ijk} A_{kl}$ | 三阶张量模式缩并 |
 :::
 
-::: example {#ex-la-contract title="缩并后还剩哪几个指标？"}
+::: example {#ex-la-contract title="缩并指标与自由指标"}
 给定两个矩阵切片 $\mathbf T_1=\begin{bmatrix}1&2\\3&4\end{bmatrix}$、$\mathbf T_2=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，令 $T_{ijk}$ 是第 $k$ 个切片的第 $i$ 行第 $j$ 列。用权重 $\left(2,-1\right)$ 沿第三个指标求和，得到
 
 $$

@@ -34,7 +34,7 @@ $$
 $$ {numbered=false}
 
 ::: example {#exa-ma-diag-power title="利用特征分解求高次矩阵幂"}
-考虑对称矩阵 $\mathbf{A} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$。其特征方程为 $\left(\lambda - 2\right)^2 - 1 = 0$，得特征值 $\lambda_1 = 3$、$\lambda_2 = 1$，对应的单位正交特征向量为 $\mathbf{v}_1 = \frac{1}{\sqrt{2}}\left(1, 1\right)^{\mathsf{T}}$ 与 $\mathbf{v}_2 = \frac{1}{\sqrt{2}}\left(1, -1\right)^{\mathsf{T}}$。由正交对角化 $\mathbf{A} = \mathbf{Q}\diag\left(3, 1\right)\mathbf{Q}^{\mathsf{T}}$，对任意正整数 $k$ 立得封闭表达式：
+考察对称矩阵 $\mathbf{A} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$。其特征方程为 $\left(\lambda - 2\right)^2 - 1 = 0$，得特征值 $\lambda_1 = 3$、$\lambda_2 = 1$，对应的单位正交特征向量为 $\mathbf{v}_1 = \frac{1}{\sqrt{2}}\left(1, 1\right)^{\mathsf{T}}$ 与 $\mathbf{v}_2 = \frac{1}{\sqrt{2}}\left(1, -1\right)^{\mathsf{T}}$。由正交对角化 $\mathbf{A} = \mathbf{Q}\diag\left(3, 1\right)\mathbf{Q}^{\mathsf{T}}$，对任意正整数 $k$ 立得封闭表达式：
 
 $$
 \mathbf{A}^k = \mathbf{Q}\diag\left(3^k, 1\right)\mathbf{Q}^{\mathsf{T}}
@@ -46,9 +46,9 @@ $$ {numbered=false}
 
 并非所有矩阵都可对角化，例如 $\left[\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\right]$ 的特征值 $2$ 具有 $m_a\left(2\right) = 2$ 但 $m_g\left(2\right) = 1$，称为亏损矩阵（Defective Matrix）。在复数域上，最接近对角矩阵的相似标准形便是若尔当标准形[@horn-johnson-matrix; @axler-ladw]。
 
-### 广义特征向量为什么能补足维数
+### 广义特征向量与若尔当基
 
-在纯代数理论与线性常微分方程研究中，面对不可对角化的复线性算子（几何重数小于代数重数），我们需要将普通特征向量推广为**广义特征向量**，从而将全空间彻底拆解为相互独立的不变子块[@axler-ladw]。
+在纯代数理论与线性常微分方程研究中，面对不可对角化的复线性算子（几何重数小于代数重数），我们需要将普通特征向量推广为**广义特征向量**（generalized eigenvector），从而将全空间彻底拆解为相互独立的不变子块[@axler-ladw]。
 
 ::: theorem {#thm-la-gen-eigenspace title="幂零算子与广义特征空间分解定理"}
 设 $V$ 为 $n$ 维复向量空间，$T \colon V \to V$ 为线性算子，互异特征值为 $\lambda_1, \dots, \lambda_m \in \CC$。定义 $\lambda$ 对应的**广义特征空间（Generalized Eigenspace）**为 $G\left(\lambda, T\right) = \left\{\mathbf{v} \in V \mid \exists k \geq 1,\; \left(T - \lambda I\right)^k \mathbf{v} = \mathbf{0}\right\}$。则：
@@ -61,6 +61,12 @@ V = G\left(\lambda_1, T\right) \oplus G\left(\lambda_2, T\right) \oplus \dots \o
 $$ {#eq-la-gen-eigenspace}
 
 其中 $\dim\left(G\left(\lambda_k, T\right)\right) = d_k$ 恰好等于特征值 $\lambda_k$ 的代数重数，而限制算子 $\left.\left(T - \lambda_k I\right)\right\rvert_{G\left(\lambda_k, T\right)}$ 为幂零算子。
+:::
+
+::: proof
+核空间链 $\ker T^k$ 一旦相邻两项相同，以后各项也相同，因此至多在第 $n$ 步稳定。若 $T$ 幂零，即有 $T^n=0$，沿核空间链逐层扩充基得到严格上三角矩阵。一般情形若 $T^nv\in\ker T^n$，则 $v\in\ker T^{2n}=\ker T^n$。交空间为零，再由秩与零度定理得到直和。
+
+令 $p_i\left(z\right)=\left(z-\lambda_i\right)^n$。这些多项式两两互素，乘积由 @ref(thm-la-cayley-hamilton) 消去 $T$。若 $p,q$ 互素且 $p\left(T\right)q\left(T\right)=0$，将贝祖等式 $ap+bq=1$ 作用于任意向量，就得到两个分别属于 $\ker q\left(T\right)$ 与 $\ker p\left(T\right)$ 的分量。交空间中的向量由该等式必为零。逐次分解即得所述直和。每个分量上的限制为标量算子加幂零算子，其特征多项式为相应一次因式的维数次幂。比较各块特征多项式的乘积即得重数结论。
 :::
 
 下面用若尔当块写出每个广义特征空间上的作用。
@@ -86,7 +92,19 @@ $$
     = \lambda\mathbf{I}_m + \mathbf{N}_m,
 $$ {numbered=false}
 
-  $\mathbf{N}_m$ 为次对角线全为 $1$ 的幂零移位矩阵（$\mathbf{N}_m^m = \mathbf{0}$）。在不计若尔当块排列顺序的意义下，标准形 $\mathbf{J}$ 由 $\mathbf{A}$ 唯一确定。
+  $\mathbf{N}_m$ 为第一条上对角线全为 $1$、其余元素全为 $0$ 的幂零移位矩阵（$\mathbf{N}_m^m = \mathbf{0}$）。在不计若尔当块排列顺序的意义下，标准形 $\mathbf{J}$ 由 $\mathbf{A}$ 唯一确定。
+:::
+
+::: proof
+由 @ref(thm-la-gen-eigenspace)，只需在每个广义特征空间上为幂零算子 $N=A-\lambda I$ 构造链基。记 $K_j=\ker N^j$，$K_0=\left\{0\right\}$，取 $s$ 使 $K_s$ 为整个广义特征空间。对 $j\ge2$，$N$ 诱导单射
+
+$$
+K_j/K_{j-1}\longrightarrow K_{j-1}/K_{j-2}.
+$$ {numbered=false}
+
+事实上，若 $Nv\in K_{j-2}$，则 $N^{j-1}v=0$，故 $v\in K_{j-1}$。先取最高层商空间的一组基及其代表元。每下降一层，将上一层代表元的像保留，再补足本层商空间的一组基。单射性保证保留的像线性无关。逐层合并代表元即得整个空间的基，因为每层只补充模去前一层后独立的方向。
+
+每个新补入的向量 $v\in K_j$ 生成一条链，按 $N^{j-1}v,\ldots,Nv,v$ 排列。在这条链上 $N$ 的矩阵仅在第一条上对角线上为 $1$，加回 $\lambda I$ 得若尔当块。长度至少为 $j$ 的链数为 $\dim K_j-\dim K_{j-1}$，故各阶块数唯一确定。
 :::
 
 对每个特征值 $\lambda$，对应若尔当块的总个数等于几何重数 $m_g\left(\lambda\right)$，所有对应若尔当块阶数之和等于代数重数 $m_a\left(\lambda\right)$；更精细地，记 $d_j \coloneqq \dim\ker\left(\mathbf{A} - \lambda\mathbf{I}\right)^j$（约定 $d_0 = 0$），则阶数不小于 $j$ 的若尔当块个数为 $d_j - d_{j-1}$，而阶数恰好为 $j$ 的若尔当块个数为 $2 d_j - d_{j-1} - d_{j+1}$。
@@ -217,7 +235,7 @@ $$ {numbered=false}
 对于一般非正规矩阵，仅观察特征值可能产生严重误导。一方面，特征值虽落于矩阵数值域（Numerical Range）$W\left(\mathbf{A}\right) \coloneqq \left\{\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} \mid \left\lVert \mathbf{x} \right\rVert_2 = 1\right\}$ 之内，但非正规矩阵的数值域可能远大于特征值的凸包；另一方面，即便连续系统的全部特征值实部均为负，解范数仍可能在衰减之前发生剧烈的瞬态增长（Transient Growth）。
 
 ::: example {#exa-ma-nonnormal-transient title="非正规稳定系统的显著瞬态增长"}
-考虑二维线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$，其中 $\mathbf{A} = \left[\begin{smallmatrix} -1 & 100 \\ 0 & -2 \end{smallmatrix}\right]$，初始状态 $\mathbf{x}_0 = \left(0, 1\right)^{\mathsf{T}}$。虽然特征值 $\lambda_1 = -1$、$\lambda_2 = -2$ 均严格为负且系统渐近稳定，但直接求解矩阵指数可得
+考察二维线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$，其中 $\mathbf{A} = \left[\begin{smallmatrix} -1 & 100 \\ 0 & -2 \end{smallmatrix}\right]$，初始状态 $\mathbf{x}_0 = \left(0, 1\right)^{\mathsf{T}}$。虽然特征值 $\lambda_1 = -1$、$\lambda_2 = -2$ 均严格为负且系统渐近稳定，但直接求解矩阵指数可得
 
 $$
 \mathrm{e}^{\mathbf{A}t} = \begin{bmatrix} \mathrm{e}^{-t} & 100\left(\mathrm{e}^{-t} - \mathrm{e}^{-2t}\right) \\ 0 & \mathrm{e}^{-2t} \end{bmatrix}, \qquad

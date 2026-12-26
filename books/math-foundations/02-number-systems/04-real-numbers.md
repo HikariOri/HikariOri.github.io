@@ -21,7 +21,7 @@ title: 实数与完备性
 用所有这样的分割组成的集合构造 $\RR$，按包含关系比较，即 $A\leq B$ 当且仅当 $A\subseteq B$。
 :::
 
-::: example {#ex-num-rational-cut title="为什么左侧不包含端点？"}
+::: example {#ex-num-rational-cut title="有理数对应的戴德金分割"}
 对有理数 $r$，记 $L_r=\left\{q\in\QQ\mid q<r\right\}$。它包含 $r-1$ 而不含 $r$。若 $q<r$，则中点 $\left(q+r\right)/2$ 更大且仍在集合里，所以没有最大元。
 
 若允许集合含有最大元，$q<r$ 和 $q\leq r$ 会给同一位置两种左侧记录。第三条固定了端点约定。
@@ -56,7 +56,7 @@ $$ {numbered=false}
 
 这个分割无法写成任何 $L_s$。若 $D=L_s$，由 $1\in D$ 得 $s>1$。若 $s^2<2$，则 $s\in D$，与 $s\notin L_s$ 矛盾。若 $s^2>2$，将上例的公式用于 $s$，两个差式都变为负数，得到一个比 $s$ 小但平方大于 $2$ 的正有理数。它属于 $L_s$ 却不属于 $D$。最后，$s^2=2$ 已由 @ref(ex-lang-root-two) 排除。
 
-## 分割怎样进行运算 {#sec-num-cut-ops}
+## 戴德金分割的运算 {#sec-num-cut-ops}
 
 对分割 $A,B$，定义加法与相反数：
 
@@ -94,7 +94,7 @@ $$ {numbered=false}
 所以 $q<a^2$。取 $c=q/a$，就有 $0<c<a$，于是 $a,c$ 都在 $D$ 中且 $ac=q$。这说明 $L_2\subseteq D^2$。至此可把正分割 $D$ 记作 $\sqrt{2}$。
 :::
 
-## 完备性来自哪里 {#sec-num-completeness}
+## 确界原理与实数的完备性 {#sec-num-completeness}
 
 ::: theorem {#thm-num-cut-complete title="分割的确界原理"}
 设 $\mathcal S$ 是由戴德金下分割组成的非空集合族。若它有上界，则
@@ -118,7 +118,7 @@ $$ {#eq-num-cut-sup}
 
 ## 另一种构造与唯一性 {#sec-num-cauchy}
 
-也可以把实数表示成一串逐渐稳定的有理近似值。对有理数列 $\left(a_n\right)$，若对每个正有理数 $\varepsilon$，都有 $N$ 使所有 $m,n\geq N$ 满足 $\left\lvert a_m-a_n\right\rvert<\varepsilon$，就称它为**柯西列**。条件只比较有理数，不用提前指定实数极限。
+也可以把实数表示成一串逐渐稳定的有理近似值。对有理数列 $\left(a_n\right)$，若对每个正有理数 $\varepsilon$，都有 $N$ 使所有 $m,n\geq N$ 满足 $\left\lvert a_m-a_n\right\rvert<\varepsilon$，就称它为**柯西列**（Cauchy sequence）。条件只比较有理数，不用提前指定实数极限。
 
 将差趋于零的两列视为等价。加法和乘法逐项进行，再取所得数列的等价类。乘法不依赖代表元，关键在于柯西列有界，而
 
@@ -139,7 +139,7 @@ $$ {numbered=false}
 
 完备有序域在保持单位元与次序的域同构意义下唯一。理解这一结论的关键是，有理数在这样的域中稠密，每个位置都由它左侧的有理数确定。完整的构造等价与唯一性证明留作进阶阅读。
 
-::: exercise {#ex-num-check-real-numbers title="删去上界条件会怎样？"}
+::: exercise {#ex-num-check-real-numbers title="确界原理的有界性条件"}
 若在确界定理中删去「有上界」，取所有 $r\in\QQ$ 对应的 $L_r$，它们的并集是哪一个集合？违反了分割的哪条要求？
 :::
 

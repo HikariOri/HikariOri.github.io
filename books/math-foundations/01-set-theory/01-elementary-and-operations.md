@@ -11,15 +11,15 @@ title: "集合及其运算"
 
 ## 集合的基本概念 {#sec-sets-elementary}
 
-### 名单中的一项是什么
+### 集合、元素与隶属关系
 
 ::: definition {#def-sets-set-element title="集合与隶属关系"}
 集合（Set）是指由若干确定且彼此可区分的对象汇集而成的整体，构成集合的各个对象称为该集合的元素（Element）。若对象 $x$ 是集合 $A$ 的元素，称 $x$ 属于 $A$，记作 $x \in A$；否则称 $x$ 不属于 $A$，记作 $x \notin A$。
 :::
 
-集合由它的元素确定。书写顺序和重复次数不改变集合，例如 $\left\{1,2,2,3\right\}=\left\{3,2,1\right\}$。这叫作**外延原则**。
+集合由它的元素确定。书写顺序和重复次数不改变集合，例如 $\left\{1,2,2,3\right\}=\left\{3,2,1\right\}$。这叫作**外延原则**（principle of extensionality）。
 
-::: example {#ex-sets-nested-set title="名单里放进了一个集合"}
+::: example {#ex-sets-nested-set title="集合的嵌套与隶属关系"}
 令 $B=\left\{1,\left\{2,3\right\}\right\}$。先只读最外层花括号，里面有两项，分别是 $1$ 和 $\left\{2,3\right\}$。
 
 - $\left\{2,3\right\}\in B$，因为这个集合作为一个整体出现。
@@ -67,14 +67,14 @@ $$ {#eq-sets-number-chain}
 设 $A, B$ 为集合。若 $A$ 的每个元素都属于 $B$，则称 $A$ 是 $B$ 的子集（Subset），记作 $A \subseteq B$（亦称 $B$ 包含 $A$，记作 $B \supseteq A$），形式化地：
 
 $$
-A \subseteq B \iff \forall x \,\left(x \in A \Rightarrow x \in B\right).
+A \subseteq B \iff \forall x \,\left(x \in A \to x \in B\right).
 $$ {#eq-sets-subset}
 
   若 $A \subseteq B$ 且 $A \neq B$，称 $A$ 是 $B$ 的真子集（Proper Subset），记作 $A \subsetneq B$。两集合相等当且仅当它们互为子集：
 
 $$
 \begin{aligned}
-A=B&\iff \forall x,\ \left(x\in A\Leftrightarrow x\in B\right)\\
+A=B&\iff \forall x,\ \left(x\in A\leftrightarrow x\in B\right)\\
    &\iff A\subseteq B\ \land\ B\subseteq A.
 \end{aligned}
 $$ {#eq-sets-equality}
@@ -171,11 +171,11 @@ $$ {#eq-sets-powerset-size}
 ::: definition {#def-sets-basic-ops title="基本集合运算"}
 固定全集 $U$，设 $A,B\subseteq U$。对 $x\in U$，以下条件决定它是否被保留。
 
-- **并集** $A\cup B$ 要求 $x\in A$ 或 $x\in B$，允许同时属于两者。
-- **交集** $A\cap B$ 要求 $x\in A$ 且 $x\in B$。
-- **差集** $A\setminus B$ 要求 $x\in A$ 且 $x\notin B$。
-- **补集** $A^c=U\setminus A$ 要求 $x\notin A$。
-- **对称差** $A\triangle B$ 要求 $x$ 恰好属于其中一个集合。
+- **并集**（union） $A\cup B$ 要求 $x\in A$ 或 $x\in B$，允许同时属于两者。
+- **交集**（intersection） $A\cap B$ 要求 $x\in A$ 且 $x\in B$。
+- **差集**（set difference） $A\setminus B$ 要求 $x\in A$ 且 $x\notin B$。
+- **补集**（complement） $A^c=U\setminus A$ 要求 $x\notin A$。
+- **对称差**（symmetric difference） $A\triangle B$ 要求 $x$ 恰好属于其中一个集合。
 
 $$
 \begin{aligned}
@@ -207,7 +207,7 @@ $$ {#eq-sets-symdiff}
 若 $A \cap B = \emptyset$，称 $A$ 与 $B$ 不相交（Disjoint）。若集合族 $\left\{A_i\right\}_{i \in I}$ 满足对任意 $i, j \in I$，只要 $i \neq j$ 就有 $A_i \cap A_j = \emptyset$，则称该集合族两两不相交（Pairwise Disjoint）。
 :::
 
-::: example {#ex-sets-disjoint-counter title="没有共同元素，能推出两两不相交吗？"}
+::: example {#ex-sets-disjoint-counter title="总交为空与两两不交"}
 取 $A=\left\{1,2\right\}$、$B=\left\{2,3\right\}$、$C=\left\{1,3\right\}$。三者的交集为空，但 $A\cap B=\left\{2\right\}$，所以它们并非两两不相交。前者只排除了同时出现在三个集合中的元素。
 :::
 
@@ -235,7 +235,7 @@ $$ {#eq-sets-symdiff}
 |  | $\left(A^c\right)^c = A$ |
 :::
 
-::: example {#ex-sets-absorption title="为什么可以删去一个看起来更复杂的条件？"}
+::: example {#ex-sets-absorption title="集合运算的吸收律"}
 「选数学，或者同时选数学和物理」筛出的恰是数学名单。因为 $A\cap B\subseteq A$，把它并回 $A$ 不会添入新元素。这就是吸收律 $A\cup\left(A\cap B\right)=A$。分配律的逐元素证明见 @ref(ex-sets-distributive-proof)。
 :::
 
@@ -339,7 +339,7 @@ $$
 $$ {numbered=false}
 :::
 
-::: example {#ex-sets-derangements title="三封信都装错信封，有多少种装法？"}
+::: example {#ex-sets-derangements title="三元素错排"}
 给信和信封都编上 $1,2,3$。每封信恰好装入一个信封，每个信封只装一封信。令 $A_i$ 表示第 $i$ 封信装对的所有排列。
 
 - 固定一封信装对，余下两封有 $2$ 种装法，三项合计 $6$。

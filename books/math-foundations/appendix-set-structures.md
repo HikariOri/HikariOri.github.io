@@ -48,7 +48,7 @@ $$ {numbered=false}
 在实轴 $\RR$ 上，有界左闭右开区间族 $\mathcal{S} = \left\{\left[a, b\right) \mid a, b \in \RR,\, a \leq b\right\}$（约定 $\left[a, a\right) = \emptyset$）是一个集合半环：两区间之交仍为左闭右开区间（或空集），且差集 $\left[a, b\right) \setminus \left[c, d\right)$ 至多拆为两个不相交的左闭右开区间之并。利用半环上的初等长度函数 $\ell\left(\left[a, b\right)\right) = b - a$ 经卡拉西奥多里外测度扩张，即可严格构造勒贝格测度。
 :::
 
-::: example {#ex-sets-interval-difference title="半环为什么允许把差拆成几段？"}
+::: example {#ex-sets-interval-difference title="集合半环中差集的不交分解"}
 从 $\left[0,5\right)$ 中去掉 $\left[1,3\right)$，留下 $\left[0,1\right)\cup\left[3,5\right)$。结果不是一个区间，却能拆成两个不相交的同类区间。允许有限个这样的区间取并，便得到一个集合环。由于有限个有界区间的并仍有界，这个环不包含整个实轴。
 :::
 
@@ -117,7 +117,7 @@ $$ {#eq-sets-countable-additivity}
 这时 $\mu$ 称为测度，$\left(X,\mathcal F,\mu\right)$ 为测度空间。若 $\mu\left(X\right)=1$，便得到概率空间。
 :::
 
-::: example {#ex-sets-measure-block title="同一份名单能支持多少种概率？"}
+::: example {#ex-sets-measure-block title="有限样本空间上的概率测度"}
 仍取 @ref(ex-sets-block-algebra) 的四个事件。若组选中的概率分别为 $1/3$ 和 $2/3$，所有事件的概率都已确定。若再问学生 $1$ 被选中的概率，现有信息只能说该学生在第一组内。没有给出组内规则，无法直接把第一组概率平分。
 :::
 
@@ -200,7 +200,7 @@ $$ {numbered=false}
 在自然数集 $\NN$ 上，全体补集有限的子集构成弗雷歇滤子（余有限滤子） $\mathcal{F}_{\mathrm{cof}} = \left\{A \subseteq \NN \mid \left\lvert \NN \setminus A \right\rvert < \infty\right\}$；借助佐恩引理（@ref(thm-sets-ac-equiv)），它可扩张为不含任何有限集的非主超滤子。对偶地，任意测度空间 $\left(X, \mathcal{F}, \mu\right)$ 中全体零测集（及其子集）构成典型的 $\sigma$-理想。
 :::
 
-::: exercise {#ex-sets-cofinite-check title="余有限滤子是超滤子吗？"}
+::: exercise {#ex-sets-cofinite-check title="余有限滤子与超滤子"}
 在自然数集上，用偶数集检验余有限滤子的二分性。
 :::
 

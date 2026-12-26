@@ -254,7 +254,7 @@ $$ {#eq-la-ridge}
 
 此时目标函数可改写为增广最小二乘 $\left\lVert \tilde{\mathbf{A}}\mathbf{x} - \tilde{\mathbf{b}} \right\rVert_2^2$（其中 $\tilde{\mathbf{A}}$ 由 $\mathbf{A}$ 与 $\sqrt{\lambda}\,\mathbf{I}_n$ 纵向拼接），对应正规方程为 $\left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_n\right)\mathbf{x} = \mathbf{A}^{\mathsf{T}} \mathbf{b}$。由于 $\lambda > 0$ 且 $\mathbf{A}^{\mathsf{T}} \mathbf{A} \succeq \mathbf{0}$，系数矩阵 $\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_n$ 恒对称正定，保证唯一稳定解 $\hat{\mathbf{x}}_\lambda = \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_n\right)^{-1} \mathbf{A}^{\mathsf{T}} \mathbf{b}$。需要指出，实际数值求解最小二乘时通常优先采用 QR 分解或 SVD，以避免显式构造 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 使条件数平方恶化（见 @ref(prop-la-cond-ata)）。
 
-## 伪逆如何选出一个解 {#sec-la-generalized-inverse}
+## 伪逆与最小范数解 {#sec-la-generalized-inverse}
 
 对于矩形矩阵或奇异方阵，普通逆矩阵不再存在。由 @ref(thm-la-four-subspaces) 可知，任意矩阵 $\mathbf{A} \in \RR^{m \times n}$ 在行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 与列空间 $\operatorname{Col}\left(\mathbf{A}\right)$ 之间是同构的；将该同构的逆映射在左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$ 上延拓为零，便自然导出广义逆的唯一标准定义。
 
@@ -279,7 +279,7 @@ $$ {#eq-la-penrose}
 | 一般矩阵（SVD $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$） | $\mathbf{A}^+ = \mathbf{V} \boldsymbol{\Sigma}^+ \mathbf{U}^{\mathsf{T}}$ |
 :::
 
-::: example {#ex-la-minimum-input title="最近的输出对应哪个最短输入？"}
+::: example {#ex-la-minimum-input title="最小范数最小二乘解"}
 把 @ref(ex-la-running-ls) 的全部最优输入按行空间和零空间拆开。令 $\mathbf v=\left(-2,1\right)^{\mathsf T}$，则
 
 $$
@@ -305,6 +305,10 @@ $$ {numbered=false}
 若 $\left\{\mathbf{e}_1, \dots, \mathbf{e}_n\right\}$ 为 $V$ 的任意标准正交基，则该表示向量显式给出为 $\displaystyle \mathbf{u} = \sum_{j=1}^n \overline{\varphi\left(\mathbf{e}_j\right)}\,\mathbf{e}_j$。
 :::
 
+::: proof
+取定理中的 $u$。由第二变元的共轭线性与基的正交归一性，$\left\langle e_i,u\right\rangle=\varphi\left(e_i\right)$。两个线性泛函在基上相同，故在整个空间相同。若 $u'$ 也满足等式，取 $v=u-u'$ 得 $\left\lVert u-u'\right\rVert^2=0$，故 $u=u'$。
+:::
+
 ::: proposition {#prop-la-adjoint-props title="伴随算子与四大子空间正交关系"}
 设 $V, W$ 为有限维内积空间，$T \colon V \to W$ 为线性映射。对每个固定的 $\mathbf{w} \in W$，映射 $\mathbf{v} \mapsto \left\langle T\mathbf{v}, \mathbf{w} \right\rangle_W$ 是 $V$ 上的线性泛函；由 @ref(thm-la-riesz-rep) 可唯一定义**伴随算子（Adjoint）**$T^* \colon W \to V$ 满足
 
@@ -317,6 +321,10 @@ $$ {numbered=false}
 1. **代数律**：$\left(S + T\right)^* = S^* + T^*$，$\left(\lambda T\right)^* = \overline{\lambda}\,T^*$，$\left(T^*\right)^* = T$，$\left(ST\right)^* = T^* S^*$；
 2. **正交补刻画**：$\ker\left(T^*\right) = \left(\im T\right)^\perp$ 且 $\im\left(T^*\right) = \left(\ker T\right)^\perp$（与无内积的零化子公式 $\ker\left(T'\right) = \left(\im T\right)^0$ 平行，且在 $\RR^n$ 下还原为线性代数基本定理 @ref(thm-la-four-subspaces)）；
 3. **矩阵表示**：在 $V, W$ 的标准正交基下，伴随算子的矩阵恰为原矩阵的共轭转置：$\mathcal{M}\left(T^*\right) = \mathcal{M}\left(T\right)^{\mathrm{H}}$。
+:::
+
+::: proof
+由内积的共轭对称性与表示向量的唯一性，$T^*$ 是线性的且 $\left(T^*\right)^*=T$。在两组标准正交基上逐项计算内积，得到伴随矩阵为原矩阵的共轭转置。又 $w\perp\operatorname{im}T$ 当且仅当对每个 $v$ 有 $\left\langle v,T^*w\right\rangle=0$，即 $T^*w=0$。对 $T^*$ 应用同一结论并取正交补，即得其余空间关系。
 :::
 
 ::: exercise {#ex-la-ls-residual-check title="只增加垂直于直线的误差"}

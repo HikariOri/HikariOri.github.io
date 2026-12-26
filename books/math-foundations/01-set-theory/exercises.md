@@ -266,7 +266,11 @@ $\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \
 :::
 
 ::: solution {fold="closed"}
-依次化简为 $A, A, A, A \cap B, A$。
+1. $A$。由 $A\cap B\subseteq A$ 得吸收律。
+2. $A$。提取公共交因子，得 $A\cap\left(B\cup B^c\right)=A$。
+3. $A$。分配律给出 $A\cup\left(B\cap B^c\right)=A$。
+4. $A\cap B$。从 $A$ 中删去不属于 $B$ 的元素，剩下的正是交集。
+5. $A$。对称差满足结合律，且 $B\triangle B=\emptyset$。
 :::
 
 ::: exercise {#ex-sets-17 title="对称差的代数性质"}
@@ -331,7 +335,12 @@ $\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \
 :::
 
 ::: solution {fold="closed"}
-依次为：真、假、真、假、假、真。末项由空真原则（Vacuous Truth）成立。
+1. 真。实数的平方非负。
+2. 假。$-1<0$。
+3. 真。给定 $x$，取 $y=x+1$。
+4. 假。给定 $y$，取 $x=y$。
+5. 假。$2$ 与 $-2$ 是两个不同的解。
+6. 真。空集中不存在反例，故全称命题空真。
 :::
 
 ::: exercise {#ex-sets-22 title="量词否定"}
@@ -351,7 +360,7 @@ $\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \
 :::
 
 ::: exercise {#ex-sets-23 title="极限定义的逻辑"}
-实数函数极限的定义为 $\forall \varepsilon > 0, \exists \delta > 0, \forall x \in D, \left(0 < \left\lvert x - a \right\rvert < \delta \Rightarrow \left\lvert f\left(x\right) - L \right\rvert < \varepsilon\right)$。写出它的严格否定形式，并思考该练习为何对数学分析至关重要。
+实数函数极限的定义为 $\forall \varepsilon > 0, \exists \delta > 0, \forall x \in D, \left(0 < \left\lvert x - a \right\rvert < \delta \to \left\lvert f\left(x\right) - L \right\rvert < \varepsilon\right)$。写出它的严格否定形式，并思考该练习为何对数学分析至关重要。
 :::
 
 ::: solution {fold="closed"}
@@ -362,15 +371,15 @@ $\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \
 构造真值表验证以下三个逻辑等价式：
 
 $$
-\left(P \Rightarrow Q\right) \equiv \left(\neg P \lor Q\right), \quad \neg \left(P \land Q\right) \equiv \left(\neg P \lor \neg Q\right), \quad \left(P \Rightarrow Q\right) \equiv \left(\neg Q \Rightarrow \neg P\right).
+\left(P \to Q\right) \equiv \left(\neg P \lor Q\right), \quad \neg \left(P \land Q\right) \equiv \left(\neg P \lor \neg Q\right), \quad \left(P \to Q\right) \equiv \left(\neg Q \to \neg P\right).
 $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-列出 $\left(P, Q\right) \in \left\{\left(T, T\right), \left(T, F\right), \left(F, T\right), \left(F, F\right)\right\}$ 的真值：
+按 $00,01,10,11$ 排列 $\left(P,Q\right)$ 的赋值，逐列计算可得
 
-- $P \Rightarrow Q$、$\neg P \lor Q$、$\neg Q \Rightarrow \neg P$ 三列真值均为 $\left(T, F, T, T\right)$，完全相同；
-- $\neg \left(P \land Q\right)$ 与 $\neg P \lor \neg Q$ 两列真值均为 $\left(F, T, T, T\right)$，完全相同。
+- $P\to Q$、$\neg P\lor Q$、$\neg Q\to\neg P$ 的真值列均为 $\left(1,1,0,1\right)$。
+- $\neg\left(P\land Q\right)$ 与 $\neg P\lor\neg Q$ 的真值列均为 $\left(1,1,1,0\right)$。
 :::
 
 ::: exercise {#ex-sets-25 title="充分条件与必要条件"}
@@ -383,10 +392,10 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-1. 充分不必要；
-2. 必要不充分；
-3. 充要条件；
-4. 充分不必要。
+1. 充分不必要。相等蕴含包含，反例为 $A=\emptyset$、$B=\left\{1\right\}$。
+2. 必要不充分。空集与任意集合不交，但 $A=\left\{1\right\}$ 与 $B=\left\{2\right\}$ 也不交。
+3. 充要。$A\subseteq B$ 时并集不增加元素。反之 $A\subseteq A\cup B=B$。
+4. 充分不必要。相等时恒等映射为双射，但两个不同的单元素集也等势。
 :::
 
 ::: exercise {#ex-sets-26 title="反例构造"}
@@ -454,7 +463,19 @@ $n = 1$ 显然成立。假设 $n = k$ 成立，则 $\displaystyle \left(\bigcup_
 :::
 
 ::: solution {fold="closed"}
-$A \times B = \left\{\left(1, a\right), \left(1, b\right), \left(2, a\right), \left(2, b\right), \left(3, a\right), \left(3, b\right)\right\}$；$B \times A = \left\{\left(a, 1\right), \left(a, 2\right), \left(a, 3\right), \left(b, 1\right), \left(b, 2\right), \left(b, 3\right)\right\}$；$A \times A = \left\{\left(i, j\right) \mid i, j \in \left\{1, 2, 3\right\}\right\}$；$A \times \emptyset = \emptyset$。基数依次为 $6, 6, 9, 0$。
+固定第一分量，逐一列出第二分量。每行分别对应一个固定的第一分量。
+
+$$
+\begin{aligned}
+A\times B=\{&\left(1,a\right),\left(1,b\right),\\
+&\left(2,a\right),\left(2,b\right),\\
+&\left(3,a\right),\left(3,b\right)\},\\
+B\times A=\{&\left(a,1\right),\left(a,2\right),\left(a,3\right),\\
+&\left(b,1\right),\left(b,2\right),\left(b,3\right)\}.
+\end{aligned}
+$$ {numbered=false}
+
+$A\times A=\left\{\left(i,j\right)\mid i,j\in\left\{1,2,3\right\}\right\}$，$A\times\emptyset=\emptyset$。由乘法原理，四个基数依次为 $6,6,9,0$。
 :::
 
 ::: exercise {#ex-sets-32 title="笛卡尔积的运算性质"}
@@ -1134,10 +1155,9 @@ $2^{\aleph_0} \leq \aleph_0^{\aleph_0} \leq \left(2^{\aleph_0}\right)^{\aleph_0}
 :::
 
 ::: solution {fold="closed"}
-1. (3)(4) 可在 ZFC 中证明；
-2. 即 CH，独立于 ZFC；(5) 不能由 ZFC 无条件确定（GCH 下成立，CH 失败时不成立）。
+由康托尔定理得第 1、4 项。又 $\aleph_1$ 为最小不可数基数，因此第 3 项也成立。
 
-（以 ZFC 相容为前提。）
+假设 ZFC 相容。第 2 项是连续统假设，独立于 ZFC。第 5 项在广义连续统假设下成立。若连续统假设不成立，则 $\beth_1\ge\aleph_2$，从而 $\beth_2>\beth_1\ge\aleph_2$。由相对相容性结论，第 5 项也独立于 ZFC。
 :::
 
 ::: exercise {#ex-sets-99 title="基数指数运算"}
@@ -1191,7 +1211,7 @@ $0 = \emptyset$，$1 = \left\{\emptyset\right\}$，$2 = \left\{\emptyset, \left\
 2. 通常顺序的偶自然数集；
 3. $\NN$ 后附加一个最大元；
 4. 两份 $\NN$ 首尾连接；
-5. 按第 46 题字典序排列的 $\NN \times \NN$。
+5. 按 @ref(ex-sets-46) 的字典序排列的 $\NN \times \NN$。
 :::
 
 ::: solution {fold="closed"}
@@ -1230,7 +1250,12 @@ $1 + \omega = \omega$；$\omega + 1 = \omega + 1$；$5 + \omega + 3 = \omega + 3
 :::
 
 ::: solution {fold="closed"}
-依次为：假、真、真、假、真、真。
+1. 假。$\omega+1$ 有最大元，$\omega$ 没有。
+2. 真。加入一个元素后仍为可数无限集。
+3. 真。$1+\omega=\sup_{n<\omega}\left(1+n\right)=\omega$。
+4. 假。第一段 $\omega$ 是 $\omega+\omega$ 的真初始段。
+5. 真。两段可分别与偶数集和奇数集一一对应。
+6. 真。由序数幂的后继递归定义即得。
 :::
 
 ::: exercise {#ex-sets-107 title="序数的基本性质"}
@@ -1327,7 +1352,7 @@ $\left\{a, b\right\}$：配对公理；$\displaystyle \bigcup A$：并集公理�
 :::
 
 ::: solution {fold="closed"}
-可取 $f_1\left(n\right) = n, f_2\left(n\right) = n + 1, f_3\left(n\right) = n + 2$。此处能给出显式统一规则，无须完整选择公理；而一般任意非空集合族未必存在可定义规则，AC 断言的是存在性。
+可取 $f_j\left(n\right)=n+j$，其中 $j=0,1,2$。三者均由同一条算术规则给出。一般情形下，选择公理断言任意一族**各自非空**的集合有选择函数。仅假设集合族本身非空并不充分，例如 $\left\{\emptyset\right\}$ 就没有选择函数。
 :::
 
 ::: exercise {#ex-sets-117 title="选择公理与满射"}
@@ -1335,7 +1360,7 @@ $\left\{a, b\right\}$：配对公理；$\displaystyle \bigcup A$：并集公理�
 :::
 
 ::: solution {fold="closed"}
-AC $\Rightarrow$ 满射有右逆见第 58 题。反之设 $\left\{A_i\right\}_{i \in I}$ 为非空族，作不交并 $D = \bigsqcup_{i \in I} A_i$ 与满射投影 $p\left(i, a\right) = i$。由题设存在右逆 $h \colon I \to D$ 使 $p \circ h = \operatorname{id}_I$，于是 $h\left(i\right) = \left(i, a_i\right)$（$a_i \in A_i$），令 $f\left(i\right) = a_i$ 即得选择函数。
+AC $\Rightarrow$ 满射有右逆见@ref(ex-sets-58)。反之设 $\left\{A_i\right\}_{i \in I}$ 为一族非空集合，作不交并 $D = \bigsqcup_{i \in I} A_i$ 与满射投影 $p\left(i, a\right) = i$。由题设存在右逆 $h \colon I \to D$ 使 $p \circ h = \operatorname{id}_I$，于是 $h\left(i\right) = \left(i, a_i\right)$（$a_i \in A_i$），令 $f\left(i\right) = a_i$ 即得选择函数。
 :::
 
 ::: exercise {#ex-sets-118 title="佐恩引理应用"}
@@ -1351,7 +1376,7 @@ AC $\Rightarrow$ 满射有右逆见第 58 题。反之设 $\left\{A_i\right\}_{i
 :::
 
 ::: solution {fold="closed"}
-$V_0 = \emptyset, V_1 = \left\{\emptyset\right\}, V_2 = \left\{\emptyset, \left\{\emptyset\right\}\right\}, V_3 = \mathcal{P}\left(V_2\right)$（见第 6 题）。基数按 $\left\lvert V_{n+1} \right\rvert = 2^{\left\lvert V_n \right\rvert}$ 超指数（迭代指数塔）增长：$\left\lvert V_0 \right\rvert = 0, \left\lvert V_1 \right\rvert = 1, \left\lvert V_2 \right\rvert = 2, \left\lvert V_3 \right\rvert = 4, \left\lvert V_4 \right\rvert = 16, \left\lvert V_5 \right\rvert = 2^{16} = 65536, \left\lvert V_6 \right\rvert = 2^{65536}$。
+$V_0 = \emptyset, V_1 = \left\{\emptyset\right\}, V_2 = \left\{\emptyset, \left\{\emptyset\right\}\right\}, V_3 = \mathcal{P}\left(V_2\right)$（见@ref(ex-sets-6)）。基数按 $\left\lvert V_{n+1} \right\rvert = 2^{\left\lvert V_n \right\rvert}$ 超指数（迭代指数塔）增长：$\left\lvert V_0 \right\rvert = 0, \left\lvert V_1 \right\rvert = 1, \left\lvert V_2 \right\rvert = 2, \left\lvert V_3 \right\rvert = 4, \left\lvert V_4 \right\rvert = 16, \left\lvert V_5 \right\rvert = 2^{16} = 65536, \left\lvert V_6 \right\rvert = 2^{65536}$。
 :::
 
 ::: exercise {#ex-sets-120 title="集合的秩"}
@@ -1407,7 +1432,7 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 :::
 
 ::: exercise {#ex-sets-124 title="迫使法的初步构造"}
-考虑偏序集 $\PP = \left\{p \colon F \to \left\{0, 1\right\} \mid F \subseteq \NN \text{有限}\right\}$，序关系定义为 $p \leq q \iff p \supseteq q$。证明：
+考察偏序集 $\PP = \left\{p \colon F \to \left\{0, 1\right\} \mid F \subseteq \NN \text{有限}\right\}$，序关系定义为 $p \leq q \iff p \supseteq q$。证明：
 
 1. $\left(\PP, \leq\right)$ 是偏序集；
 2. $\PP$ 可数；
@@ -1418,10 +1443,10 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 
 ::: solution {fold="closed"}
 1. 偏序来自函数图像的反向包含；
-2. 有限子集可数且每定义域仅有限个二元函数，故 $\PP$ 可数；
+2. 自然数集的有限子集全体可数，且每个有限定义域上只有有限个二值函数，故 $\PP$ 可数；
 3. 若 $n \notin \operatorname{dom}\left(p\right)$，令 $q = p \cup \left\{\left(n, 0\right)\right\} \leq p$ 则 $q \in D_n$，故 $D_n$ 稠密；
 4. 滤子相容性保证单值性，与所有 $D_n$ 相交保证定义域为整个 $\NN$；
-5. 令 $D_r = \left\{p \in \PP \mid \exists n \in \operatorname{dom}\left(p\right)\, p\left(n\right) \neq r\left(n\right)\right\}$，易验稠密且 $\displaystyle G \cap D_r \neq \emptyset \Rightarrow \bigcup G \neq r$（科恩迫使法加入新实数的核心机制）。
+5. 令 $D_r$ 为所有在至少一个已定义位置与 $r$ 不同的条件组成的集合。给定有限条件 $p$，取 $n\notin\operatorname{dom}\left(p\right)$，将 $p$ 扩张为 $q$，使 $q\left(n\right)=1-r\left(n\right)$。此时 $q\le p$ 且 $q\in D_r$，故 $D_r$ 稠密。若 $G$ 与 $D_r$ 相交，则 $\bigcup G$ 保留该交集中条件与 $r$ 不同的位，因而不等于 $r$。
 :::
 
 ::: exercise {#ex-sets-125 title="不可达基数"}
@@ -1585,11 +1610,19 @@ $\underline{R}\left(A\right) = \left\{1, 2, 6\right\}$，$\overline{R}\left(A\ri
 ### 跨学科综合应用
 
 ::: exercise {#ex-sets-141 title="概率论中的事件运算"}
-连续抛掷一枚公平硬币三次，写出样本空间 $\Omega$。设 $A =$“恰两次正面”，$B =$“第一次正面”，$C =$“至少一次反面”，求 $A \cap B$、$A \cup B$、$A \triangle B$、$A^c$、$B \cap C$ 及各自概率。
+独立抛掷一枚公平硬币三次，写出样本空间 $\Omega$。设 $A =$“恰两次正面”，$B =$“第一次正面”，$C =$“至少一次反面”，求 $A \cap B$、$A \cup B$、$A \triangle B$、$A^c$、$B \cap C$ 及各自概率。
 :::
 
 ::: solution {fold="closed"}
-$\Omega = \left\{\text{HHH}, \text{HHT}, \text{HTH}, \text{HTT}, \text{THH}, \text{THT}, \text{TTH}, \text{TTT}\right\}$，$A = \left\{\text{HHT}, \text{HTH}, \text{THH}\right\}$，$B = \left\{\text{HHH}, \text{HHT}, \text{HTH}, \text{HTT}\right\}$，$C = \Omega \setminus \left\{\text{HHH}\right\}$。结果与概率：$A \cap B = \left\{\text{HHT}, \text{HTH}\right\}$（$2/8$）；$A \cup B = \left\{\text{HHH}, \text{HHT}, \text{HTH}, \text{HTT}, \text{THH}\right\}$（$5/8$）；$A \triangle B = \left\{\text{HHH}, \text{HTT}, \text{THH}\right\}$（$3/8$）；$A^c = \left\{\text{HHH}, \text{HTT}, \text{THT}, \text{TTH}, \text{TTT}\right\}$（$5/8$）；$B \cap C = \left\{\text{HHT}, \text{HTH}, \text{HTT}\right\}$（$3/8$）。
+以 H 表示正面，T 表示反面。样本空间为 $\Omega=\left\{\mathrm H,\mathrm T\right\}^3$。由独立性，每个三字符序列的概率为 $1/8$。事件 $A$ 包含 HHT、HTH、THH，$B$ 包含所有以 H 开头的序列，$C$ 仅排除 HHH。
+
+| 事件 | 样本点 | 概率 |
+| --- | --- | --- |
+| $A\cap B$ | HHT、HTH | $1/4$ |
+| $A\cup B$ | HHH、HHT、HTH、HTT、THH | $5/8$ |
+| $A\triangle B$ | HHH、HTT、THH | $3/8$ |
+| $A^c$ | HHH、HTT、THT、TTH、TTT | $5/8$ |
+| $B\cap C$ | HHT、HTH、HTT | $3/8$ |
 :::
 
 ::: exercise {#ex-sets-142 title="测度论中的单调连续性"}
@@ -1636,7 +1669,7 @@ $\ZZ / 5\ZZ = \left\{\left[0\right], \left[1\right], \left[2\right], \left[3\rig
 :::
 
 ::: exercise {#ex-sets-147 title="线性代数中的子空间"}
-设 $U = \bigl\{\left(x, y, z\right) \in \RR^3 \mid x + y + z = 0\bigr\}$，$V = \bigl\{\left(x, y, z\right) \in \RR^3 \mid z = 0\bigr\}$。求 $U \cap V$ 与 $U + V$，计算 $\dim U, \dim V, \dim\left(U \cap V\right), \dim\left(U + V\right)$，并判断 $U \cup V$ 是否为子空间。
+设 $U = \bigl\{\left(x, y, z\right) \in \RR^3 \mid x + y + z = 0\bigr\}$，$V = \bigl\{\left(x, y, z\right) \in \RR^3 \mid z = 0\bigr\}$。求 $U\cap V$ 与 $U+V$，分别计算这两个空间及 $U$、$V$ 的维数，并判断 $U\cup V$ 是否为子空间。
 :::
 
 ::: solution {fold="closed"}
@@ -1644,7 +1677,7 @@ $U \cap V = \left\{\left(t, -t, 0\right) \mid t \in \RR\right\}$，$\dim U = 2, 
 :::
 
 ::: exercise {#ex-sets-148 title="优化理论中的可行域"}
-考虑线性规划 $\max_{x, y} \left(3x + 2y\right)$，约束为 $x \geq 0, y \geq 0, x + y \leq 4, x \leq 3, y \leq 2$。用集合交集表示可行域 $C$，证明 $C$ 为凸集，求出全部顶点、最优解及最优值。
+考察线性规划 $\max_{x, y} \left(3x + 2y\right)$，约束为 $x \geq 0, y \geq 0, x + y \leq 4, x \leq 3, y \leq 2$。用集合交集表示可行域 $C$，证明 $C$ 为凸集，求出全部顶点、最优解及最优值。
 :::
 
 ::: solution {fold="closed"}
@@ -1672,9 +1705,9 @@ $C = \left\{\left(x, y\right) \mid x \geq 0\right\} \cap \left\{\left(x, y\right
 :::
 
 ::: exercise {#ex-sets-150 title="计算机科学中的 Jaccard 相似度"}
-设两用户兴趣标签集为 $A = \left\{\text{数学}, \text{物理}, \text{编程}, \text{金融}\right\}$、$B = \left\{\text{数学}, \text{编程}, \text{统计}, \text{经济学}\right\}$，定义 $J\left(A, B\right) = \left\lvert A \cap B \right\rvert / \left\lvert A \cup B \right\rvert$ 与 $d_J\left(A, B\right) = 1 - J\left(A, B\right)$。求 $J\left(A, B\right)$ 与 $d_J\left(A, B\right)$；证明对有限集有 $d_J\left(A, B\right) = \left\lvert A \triangle B \right\rvert / \left\lvert A \cup B \right\rvert$；并在约定 $d_J\left(\emptyset, \emptyset\right) = 0$ 时证明 $d_J$ 是度量（提示：三角不等式可用随机排列与 MinHash 思想证明）。
+设两用户兴趣标签集为 $A = \left\{\text{数学}, \text{物理}, \text{编程}, \text{金融}\right\}$、$B = \left\{\text{数学}, \text{编程}, \text{统计}, \text{经济学}\right\}$，定义 $J\left(A, B\right) = \left\lvert A \cap B \right\rvert / \left\lvert A \cup B \right\rvert$ 与 $d_J\left(A, B\right) = 1 - J\left(A, B\right)$。求 $J\left(A, B\right)$ 与 $d_J\left(A, B\right)$；证明当有限集 $A,B$ 的并集非空时有 $d_J\left(A, B\right) = \left\lvert A \triangle B \right\rvert / \left\lvert A \cup B \right\rvert$；并在约定 $d_J\left(\emptyset, \emptyset\right) = 0$ 时证明 $d_J$ 是度量（提示：三角不等式可用随机排列与 MinHash 思想证明）。
 :::
 
 ::: solution {fold="closed"}
-$\left\lvert A \cap B \right\rvert = 2, \left\lvert A \cup B \right\rvert = 6$，故 $J\left(A, B\right) = 1/3, d_J\left(A, B\right) = 2/3$。对非空并集 $1 - \left\lvert A \cap B \right\rvert / \left\lvert A \cup B \right\rvert = \left\lvert A \triangle B \right\rvert / \left\lvert A \cup B \right\rvert$，由此立得非负性、同一性与对称性。三角不等式：令 $U = A \cup B \cup C$，在 $U$ 上均匀随机取一个排列，记 $h\left(S\right)$ 为 $S$ 在该排列中首个出现的元素（空集赋特殊符号），则 $\mathbb{P}\left(h\left(A\right) = h\left(B\right)\right) = J\left(A, B\right)$，故 $d_J\left(A, B\right) = \mathbb{P}\left(h\left(A\right) \neq h\left(B\right)\right)$。由事件包含 $\left\{h\left(A\right) \neq h\left(C\right)\right\} \subseteq \left\{h\left(A\right) \neq h\left(B\right)\right\} \cup \left\{h\left(B\right) \neq h\left(C\right)\right\}$ 及概率次可加性立得 $d_J\left(A, C\right) \leq d_J\left(A, B\right) + d_J\left(B, C\right)$。
+$\left\lvert A \cap B \right\rvert = 2, \left\lvert A \cup B \right\rvert = 6$，故 $J\left(A, B\right) = 1/3, d_J\left(A, B\right) = 2/3$。对非空并集 $1 - \left\lvert A \cap B \right\rvert / \left\lvert A \cup B \right\rvert = \left\lvert A \triangle B \right\rvert / \left\lvert A \cup B \right\rvert$，由此立得非负性、同一性与对称性。三角不等式：令 $U = A \cup B \cup C$，在 $U$ 上均匀随机取一个排列，记 $h\left(S\right)$ 为 $S$ 在该排列中首个出现的元素（空集赋一个不属于全集的固定符号，并约定 $J\left(\emptyset,\emptyset\right)=1$），则 $\mathbb{P}\left(h\left(A\right) = h\left(B\right)\right) = J\left(A, B\right)$，故 $d_J\left(A, B\right) = \mathbb{P}\left(h\left(A\right) \neq h\left(B\right)\right)$。由事件包含 $\left\{h\left(A\right) \neq h\left(C\right)\right\} \subseteq \left\{h\left(A\right) \neq h\left(B\right)\right\} \cup \left\{h\left(B\right) \neq h\left(C\right)\right\}$ 及概率次可加性立得 $d_J\left(A, C\right) \leq d_J\left(A, B\right) + d_J\left(B, C\right)$。
 :::

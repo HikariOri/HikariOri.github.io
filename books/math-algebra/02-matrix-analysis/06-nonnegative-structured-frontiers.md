@@ -18,7 +18,7 @@ title: "非负矩阵、结构化矩阵、随机矩阵与现代应用"
 
 1. 谱半径 $\rho\left(\mathbf{A}\right)$ 本身必是 $\mathbf{A}$ 的一个非负实特征值，且存在非零非负特征向量 $\mathbf{v} \geq \mathbf{0}$ 满足 $\mathbf{A}\mathbf{v} = \rho\left(\mathbf{A}\right)\mathbf{v}$。
 
-2. 若 $\mathbf{A}$ 不可约，则 $\rho\left(\mathbf{A}\right) > 0$ 是单重（代数重数为 $1$）特征值，对应唯一的（差正标量倍）严格正右特征向量 $\mathbf{v} > \mathbf{0}$（称为 Perron 向量）；其他任何非负特征向量必是 $\mathbf{v}$ 的正标量倍。
+2. 若 $\mathbf{A}$ 不可约且非零，则 $\rho\left(\mathbf{A}\right) > 0$ 是单重（代数重数为 $1$）特征值，对应唯一的（差正标量倍）严格正右特征向量 $\mathbf{v} > \mathbf{0}$（称为 Perron 向量）；其他任何非负特征向量必是 $\mathbf{v}$ 的正标量倍。
 
 3. 若 $\mathbf{A}$ 进一步本原，则对所有其余特征值 $\lambda \neq \rho\left(\mathbf{A}\right)$ 严格成立 $\left\lvert \lambda \right\rvert < \rho\left(\mathbf{A}\right)$。
 
@@ -32,7 +32,7 @@ $$
 $$ {#eq-ma-pf-bounds}
 :::
 
-行随机矩阵（Row Stochastic Matrix）$\mathbf{P}$ 满足 $p_{ij} \geq 0$ 且每行之和为 $1$，即 $\mathbf{P}\mathbf{1} = \mathbf{1}$。由@ref(eq-ma-pf-bounds)立得 $\rho\left(\mathbf{P}\right) = 1$ 且 $1$ 为特征值。在有限状态马尔可夫链中，行概率分布按 $\mathbf{p}_{t+1} = \mathbf{p}_t\mathbf{P}$ 演化，平稳分布即满足 $\boldsymbol{\pi}\mathbf{P} = \boldsymbol{\pi}$、$\boldsymbol{\pi}\mathbf{1} = 1$ 的非负左特征向量。若链不可约且非周期（等价于 $\mathbf{P}$ 本原），则由 Perron–Frobenius 定理，其余特征值模长严格小于 $1$，从而 $\displaystyle \lim_{k \to \infty}\mathbf{P}^k = \mathbf{1}\boldsymbol{\pi}$，且收敛速率由第二大特征值模长 $\left\lvert \lambda_2 \right\rvert$ 与谱间隔 $1 - \left\lvert \lambda_2 \right\rvert$ 决定。网页排序 PageRank 算法正是通过引入阻尼系数 $\alpha \in \left(0, 1\right)$ 构造严格正的 Google 矩阵 $\mathbf{G} = \alpha\mathbf{P} + \frac{1 - \alpha}{n}\mathbf{1}\mathbf{1}^{\mathsf{T}}$，人为保证本原性与唯一平稳排名。
+行随机矩阵（Row Stochastic Matrix）$\mathbf{P}$ 满足 $p_{ij} \geq 0$ 且每行之和为 $1$，即 $\mathbf{P}\mathbf{1} = \mathbf{1}$。由@ref(eq-ma-pf-bounds)立得 $\rho\left(\mathbf{P}\right) = 1$ 且 $1$ 为特征值。在有限状态马尔可夫链中，行概率分布按 $\mathbf{p}_{t+1} = \mathbf{p}_t\mathbf{P}$ 演化，平稳分布即满足 $\boldsymbol{\pi}\mathbf{P} = \boldsymbol{\pi}$、$\boldsymbol{\pi}\mathbf{1} = 1$ 的非负左特征向量。若链不可约且非周期（等价于 $\mathbf{P}$ 本原），则由 Perron–Frobenius 定理，其余特征值模长严格小于 $1$，从而 $\displaystyle \lim_{k \to \infty}\mathbf{P}^k = \mathbf{1}\boldsymbol{\pi}$，且收敛速率由第二大特征值模长 $\left\lvert \lambda_2 \right\rvert$ 与谱间隔 $1 - \left\lvert \lambda_2 \right\rvert$ 刻画其渐近指数衰减率。若存在非平凡若尔当块，还可能出现多项式因子。网页排序 PageRank 算法正是通过引入阻尼系数 $\alpha \in \left(0, 1\right)$ 构造严格正的 Google 矩阵 $\mathbf{G} = \alpha\mathbf{P} + \frac{1 - \alpha}{n}\mathbf{1}\mathbf{1}^{\mathsf{T}}$，保证本原性与唯一平稳分布。@ref(ex-ma-119) 使用列概率向量，故其中的转移矩阵对应这里的转置。
 
 与非负矩阵密切相关的另一重要类是非奇异 $M$-矩阵，形如 $\mathbf{A} = s\mathbf{I} - \mathbf{B}$，其中 $\mathbf{B} \geq \mathbf{0}$ 且 $s > \rho\left(\mathbf{B}\right)$。由于 $\rho\left(\mathbf{B} / s\right) < 1$，由 Neumann 级数立即推出
 
@@ -40,7 +40,7 @@ $$
 \mathbf{A}^{-1} = \frac{1}{s}\sum_{k=0}^{\infty} \left(\frac{\mathbf{B}}{s}\right)^k \geq \mathbf{0},
 $$ {numbered=false}
 
-即 $M$-矩阵的逆矩阵必逐元素非负。这一逆单调性是偏微分方程有限差分格式离散极值原理以及经济学 Leontief 投入产出模型 $\mathbf{x} = \left(\mathbf{I} - \mathbf{A}\right)^{-1}\mathbf{d} \geq \mathbf{0}$ 的数学基础。
+即非奇异 $M$-矩阵的逆矩阵必逐元素非负。这一逆单调性是偏微分方程有限差分格式离散极值原理以及经济学 Leontief 投入产出模型 $\mathbf{x} = \left(\mathbf{I} - \mathbf{A}\right)^{-1}\mathbf{d} \geq \mathbf{0}$ 的数学基础。
 
 ### 结构化矩阵与谱图理论
 
@@ -80,7 +80,7 @@ $$ {numbered=false}
 随机矩阵理论（Random Matrix Theory，RMT）结合概率论与矩阵谱理论，研究当矩阵元素为随机变量时，高维矩阵的经验谱分布 $\displaystyle \mu_n \coloneqq \frac{1}{n}\sum_{i=1}^{n}\delta_{\lambda_i}$ 与极端特征值的确定性极限规律。核心随机矩阵系综包括：对称或埃尔米特独立元素 Wigner 矩阵（经典高斯特例为正交系综 GOE、酉系综 GUE 与辛系综 GSE）、一般非埃尔米特高斯 Ginibre 系综、多元高斯样本 Gram 构成的 Wishart 矩阵、Haar 均匀随机正交矩阵、随机图矩阵以及低秩信号叠加高维噪声的尖峰协方差模型（Spiked Covariance Model）。
 
 ::: theorem {#thm-ma-rmt-laws title="Wigner 半圆定律与 Marchenko–Pastur 定律"}
-1. （Wigner 半圆定律）设 $n$ 阶实对称随机矩阵 $\mathbf{W}_n$ 的上三角元素相互独立、均值为零，非对角元方差为 $1/n$ 且满足标准矩条件（例如 GOE 中非对角元服从 $\mathcal{N}\left(0, 1/n\right)$、对角元服从 $\mathcal{N}\left(0, 2/n\right)$）。当 $n \to \infty$ 时，$\mathbf{W}_n$ 的经验谱分布几乎必然弱收敛于 Wigner 半圆分布，其密度函数为
+1. （Wigner 半圆定律）设 $n$ 阶实对称随机矩阵 $\mathbf{W}_n$ 的上三角元素相互独立、均值为零，非对角元方差为 $1/n$，并假设对角元方差为 $O\left(1/n\right)$，且对任意固定正整数 $k$，$\sqrt{n}W_{ij}$ 的 $k$ 阶绝对矩关于 $n,i,j$ 一致有界（例如 GOE 中非对角元服从 $\mathcal{N}\left(0, 1/n\right)$、对角元服从 $\mathcal{N}\left(0, 2/n\right)$）。当 $n \to \infty$ 时，$\mathbf{W}_n$ 的经验谱分布几乎必然弱收敛于 Wigner 半圆分布，其密度函数为
 
 $$
 \rho_{\mathrm{sc}}\left(x\right) = \frac{1}{2\pi}\sqrt{4 - x^2}, \qquad \left\lvert x \right\rvert \leq 2
@@ -103,7 +103,7 @@ $$ {numbered=false}
 此外，当 $c > 1$（维数超过样本数）时，在原点 $\lambda = 0$ 处还存在质量为 $1 - 1/c$ 的概率原子（对应秩亏引起的大量零特征值）。
 :::
 
-Marchenko–Pastur 定律对高维统计与金融风险管理具有震撼性的启示：即便总体真实协方差矩阵是纯粹的单位矩阵 $\mathbf{I}_p$（变量完全独立同方差），只要维数 $p$ 与样本量 $n$ 同阶，样本协方差矩阵的特征值也会从 $1$ 剧烈扩散至整个区间 $\left[\left(1 - \sqrt{c}\right)^2, \left(1 + \sqrt{c}\right)^2\right]$。因此在金融资产组合建模中，绝不能把样本协方差的较大特征值盲目解读为真实经济因子，必须借助收缩估计或随机矩阵谱去噪加以校正。围绕这两大支柱，现代 RMT 还发展出非埃尔米特圆律（Circular Law）、刻画极端特征值涨落的 Tracy–Widom 分布、独立随机矩阵和的矩阵 Bernstein 集中不等式、刻画尖峰信号何时脱离噪声海的 BBP 相变（Baik–Ben Arous–Péché Phase Transition）、自由概率论以及不依赖元素具体分布形态的普适性理论（Universality）。
+Marchenko–Pastur 定律说明了高维样本协方差矩阵的谱偏差：即便总体真实协方差矩阵是纯粹的单位矩阵 $\mathbf{I}_p$（变量完全独立同方差），只要维数 $p$ 与样本量 $n$ 同阶，样本协方差矩阵的特征值也会从 $1$ 剧烈扩散至整个区间 $\left[\left(1 - \sqrt{c}\right)^2, \left(1 + \sqrt{c}\right)^2\right]$。因此在金融资产组合建模中，绝不能把样本协方差的较大特征值盲目解读为真实经济因子，必须借助收缩估计或随机矩阵谱去噪加以校正。围绕这两大支柱，现代 RMT 还发展出非埃尔米特圆律（Circular Law）、刻画极端特征值涨落的 Tracy–Widom 分布、独立随机矩阵和的矩阵 Bernstein 集中不等式、刻画尖峰信号何时脱离噪声海的 BBP 相变（Baik–Ben Arous–Péché Phase Transition）、自由概率论以及不依赖元素具体分布形态的普适性理论（Universality）。
 
 ### 矩阵流形与矩阵李群
 
@@ -167,7 +167,7 @@ $$ {numbered=false}
 | $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 与 $\left(\mathbf{A} + \mathbf{B}\right)^2 = \mathbf{A}^2 + 2\mathbf{A}\mathbf{B} + \mathbf{B}^2$ | 矩阵乘法一般不交换；展开式为 $\mathbf{A}^2 + \mathbf{A}\mathbf{B} + \mathbf{B}\mathbf{A} + \mathbf{B}^2$ |
 | $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}$ | 一般不成立；仅当 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 时恒成立 |
 | $\det\left(\mathbf{A} + \mathbf{B}\right) = \det\left(\mathbf{A}\right) + \det\left(\mathbf{B}\right)$；$\left(\mathbf{A} + \mathbf{B}\right)^{-1} = \mathbf{A}^{-1} + \mathbf{B}^{-1}$ | 行列式与求逆均非线性，上述两式一般完全不成立 |
-| 所有方阵均可对角化；所有矩阵均有逆 | 对角化要求每个特征值 $m_g = m_a$；仅非奇异方阵有经典逆 |
+| 所有方阵均可对角化；所有矩阵均有逆 | 可对角化当且仅当特征多项式在所选域上分裂且每个特征值均满足 $m_g = m_a$；仅非奇异方阵有经典逆 |
 | 特征值全正即正定；元素全正即正定 | 正定首先要求埃尔米特对称；逐元素正与 Loewner 正定无关 |
 | 奇异值等于特征值 | 一般不同；仅正规矩阵满足 $\sigma_i\left(\mathbf{A}\right) = \left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$ |
 | 行列式极小即病态；残差极小即解准确 | 病态由条件数 $\kappa\left(\mathbf{A}\right)$ 衡量；病态系统残差小但前向误差可极大 |

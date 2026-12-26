@@ -79,6 +79,8 @@ $$
 $$ {#eq-na-eym}
 :::
 
+谱范数的下界由 $\ker B$ 与前 $k+1$ 个右奇异向量张成空间的交给出。Frobenius 范数的下界可将各列正交投影到 $\im B$ 后求得。两种范数下的证明见 @ref(math-algebra::thm-la-eckart-young)。
+
 除 LU、Cholesky、QR 与 SVD 外，现代数值线性代数还频繁使用 $\mathbf{L}\mathbf{D}\mathbf{L}^{\mathsf{T}}$、Schur、极分解（Polar）、Hessenberg 约化、对称三对角化、非负矩阵分解（NMF）及列选主元秩揭示 QR（Rank-revealing QR）。值得强调的是，尽管 Jordan 标准形（@ref(math-algebra::thm-ma-jordan)）在纯理论分析中地位重要，但它在数值计算中极不稳定（任意微小扰动都可能破坏亏损块的约当结构），因此实用特征值与矩阵函数算法几乎一律采用酉相似下的 Schur 分解（@ref(math-algebra::thm-ma-schur)）$\mathbf{A} = \mathbf{Q}\mathbf{T}\mathbf{Q}^{\mathrm{H}}$（$\mathbf{T}$ 上三角）。@ref(tab-na-solver-choice)归纳了面向不同矩阵结构的推荐求解器选择原则。
 
 ::: table {#tab-na-solver-choice caption="按矩阵代数与稀疏结构选择数值线性代数求解器的实用指南"}
@@ -98,7 +100,7 @@ $$ {#eq-na-eym}
 
 @ref(tab-na-solver-choice) 按矩阵结构选择解法。实际动手前还要算一笔存储账。设系统有 $n$ 个未知量，下面只比较需要保存的主要数据，忽略常数个工作向量。
 
-::: table {#tab-la-solvers caption="求解过程中要额外保存什么？"}
+::: table {#tab-la-solvers caption="线性方程组求解算法的额外存储需求"}
 | 方法 | 需要保存的数据 | 哪个量可能先超出内存？ |
 | --- | --- | --- |
 | 稀疏 LU 或 Cholesky | 消元所得的三角因子 | 消元产生的新非零元可能远多于原矩阵的非零元 |
@@ -109,7 +111,7 @@ $$ {#eq-na-eym}
 | 多重网格 | 各层算子及网格间的传递关系 | 层数与粗网格算子的稠密程度都会影响存储量 |
 :::
 
-::: example {#ex-na-gmres-memory title="只存基向量需要多少内存？"}
+::: example {#ex-na-gmres-memory title="GMRES 基向量的存储量"}
 设 $n=10^6$，每个实数占 8 字节。仅保存 50 个长度为 $n$ 的向量就需要 $4\times 10^8$ 字节，即约 400 MB。若在 20 步时重启，这部分按 20 个向量估算约为 160 MB。实际还要为下一向量、预条件器等留出空间。缩短周期可能增加总迭代次数。
 :::
 
@@ -151,7 +153,7 @@ $$ {#eq-na-rho-lt-1}
 由矩阵分析中矩阵幂极限的刻画（将 $\mathbf{B}$ 化为 Jordan 标准形，或对任意 $\varepsilon > 0$ 构造诱导范数使 $\left\lVert \mathbf{B} \right\rVert \leq \rho\left(\mathbf{B}\right) + \varepsilon$），$\displaystyle \lim_{k \to \infty} \mathbf{B}^k = \mathbf{0}$ 当且仅当 $\rho\left(\mathbf{B}\right) < 1$[@horn-johnson-matrix]。当 $\rho\left(\mathbf{B}\right) < 1$ 时 $1$ 不是 $\mathbf{B}$ 的特征值，故 $\mathbf{I} - \mathbf{B}$ 非奇异、不动点唯一，且对一切 $\mathbf{e}^{\left(0\right)}$ 有 $\mathbf{e}^{\left(k\right)} = \mathbf{B}^k \mathbf{e}^{\left(0\right)} \to \mathbf{0}$。反之若存在 $\left\lvert \lambda \right\rvert \geq 1$ 及对应特征向量 $\mathbf{v} \neq \mathbf{0}$，取 $\mathbf{e}^{\left(0\right)} = \mathbf{v}$ 得 $\left\lVert \mathbf{e}^{\left(k\right)} \right\rVert = \left\lvert \lambda \right\rvert^k\left\lVert \mathbf{v} \right\rVert \not\to 0$。
 :::
 
-::: example {#ex-la-jacobi-step title="雅可比迭代怎样更新两个分量？"}
+::: example {#ex-la-jacobi-step title="二元线性方程组的雅可比迭代"}
 解 $2x+y=3$、$x+2y=3$。每一轮都用上一轮的值，分别算 $x'=\left(3-y\right)/2$ 和 $y'=\left(3-x\right)/2$。从零出发，两个分量一直相等，依次为 $0,1.5,0.75,1.125$。相对于真解 $1$，每步误差变为前一步的 $-1/2$，所以从两侧交替靠近。
 :::
 
@@ -183,7 +185,7 @@ $$
 $$ {#eq-na-cg-bound}
 :::
 
-::: example {#ex-na-cg-factor title="条件数怎样影响迭代次数？"}
+::: example {#ex-na-cg-factor title="条件数与共轭梯度法的迭代次数"}
 把 @ref(eq-na-cg-bound) 右端的衰减因子记为 $q$，则
 
 $$
@@ -335,7 +337,7 @@ $$ {#eq-ma-tikhonov}
 
 正则化参数 $\alpha > 0$ 把滤波因子 $\sigma_i^{-1}$ 平滑修正为 $\frac{\sigma_i}{\sigma_i^2 + \alpha}$：对大奇异值（$\sigma_i^2 \gg \alpha$）几乎保持信号不失真，对小奇异值（$\sigma_i^2 \ll \alpha$）则将其压制至趋近于零，在偏差与方差之间取得权衡。可以用 @ref(tab-ma-algo-guide) 区分几种常见的误差来源。
 
-::: table {#tab-ma-algo-guide caption="同样是解不准，应该先检查什么？"}
+::: table {#tab-ma-algo-guide caption="数值误差的来源与诊断方法"}
 | 现象 | 先检查 | 可尝试的处理 |
 | --- | --- | --- |
 | 残差小，右端略有变化解就大变 | 条件数与小奇异值 | 结合噪声水平考虑截断 SVD 或 Tikhonov 正则化 |
@@ -449,7 +451,23 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-精确解为 $\left(5, 5, 5\right)^{\mathsf{T}}$；Jacobi 迭代矩阵 $\mathbf{T}_{\mathrm{J}} = \left[\begin{smallmatrix} 0 & \frac{1}{4} & 0 \\ \frac{1}{4} & 0 & \frac{1}{4} \\ 0 & \frac{1}{3} & 0 \end{smallmatrix}\right]$，$\rho\left(\mathbf{T}_{\mathrm{J}}\right) = \sqrt{7 / 48} \approx 0.3819$；Gauss–Seidel 迭代矩阵满足 $\rho\left(\mathbf{T}_{\mathrm{GS}}\right) = \rho\left(\mathbf{T}_{\mathrm{J}}\right)^2 = 7 / 48 \approx 0.1458$，因此 Gauss–Seidel 渐近收敛速度为 Jacobi 的两倍。
+精确解为 $\left(5,5,5\right)^{\mathsf T}$。三个方程为 $x_1=\left(15+x_2\right)/4$、$x_2=\left(10+x_1+x_3\right)/4$、$x_3=\left(10+x_2\right)/3$。Jacobi 法右侧全用旧值，Gauss–Seidel 法立即使用已更新的分量。代入整理得到
+
+$$
+T_J=\begin{bmatrix}0&1/4&0\\1/4&0&1/4\\0&1/3&0\end{bmatrix},
+\qquad
+T_{GS}=\begin{bmatrix}0&1/4&0\\0&1/16&1/4\\0&1/48&1/12\end{bmatrix}.
+$$ {numbered=false}
+
+初值为零，故下表第一行也是相应迭代的常数向量。其后每步按 $x^{\left(k+1\right)}=Tx^{\left(k\right)}+x^{\left(1\right)}$ 计算，表内保留六位小数。
+
+| 步数 | Jacobi | Gauss–Seidel |
+| --- | --- | --- |
+| 1 | $3.750000,2.500000,3.333333$ | $3.750000,3.437500,4.479167$ |
+| 2 | $4.375000,4.270833,4.166667$ | $4.609375,4.772135,4.924045$ |
+| 3 | $4.817708,4.635417,4.756944$ | $4.943034,4.966770,4.988923$ |
+
+特征多项式依次为 $t\left(t^2-7/48\right)$ 和 $t^2\left(t-7/48\right)$，故谱半径分别为 $\sqrt{7/48}$ 和 $7/48$。本例中后者等于前者的平方，这一关系描述渐近误差衰减，不能直接推断实际运行时间。
 :::
 
 ::: exercise {#ex-ma-123 title="幂迭代"}
@@ -468,7 +486,15 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-精确最大与次大特征值为 $\lambda_{1,2} = \left(7 \pm \sqrt{5}\right) / 2 \approx 4.6180,\; 2.3820$；三次未归一化迭代得 $\left(4, 1\right)^{\mathsf{T}}, \left(17, 7\right)^{\mathsf{T}}, \left(75, 38\right)^{\mathsf{T}}$，对应瑞利商依次为 $4.4706, 4.5769, 4.6069$，因对称性特征值误差按 $\left\lvert \lambda_2 / \lambda_1 \right\rvert^{2k} \approx 0.266^k$ 快速衰减。
+特征方程为 $\lambda^2-7\lambda+11=0$，得 $\lambda_{1,2}=\left(7\pm\sqrt5\right)/2$。最大特征值约为 $4.618034$。令 $y_k=A^kx_0$，则每一步归一化的结果为 $x_k=y_k/\left\lVert y_k\right\rVert_2$。瑞利商不受归一化影响。
+
+| $k$ | $x_k$ | 瑞利商 $y_k^{\mathsf T}Ay_k/\left(y_k^{\mathsf T}y_k\right)$ |
+| --- | --- | --- |
+| 1 | $\left(4,1\right)^{\mathsf T}/\sqrt{17}$ | $75/17\approx4.411765$ |
+| 2 | $\left(17,7\right)^{\mathsf T}/\sqrt{338}$ | $1541/338\approx4.559172$ |
+| 3 | $\left(75,38\right)^{\mathsf T}/\sqrt{7069}$ | $32532/7069\approx4.602065$ |
+
+在标准正交特征基下，两个分量之比为 $t_k=\left(c_2/c_1\right)\left(\lambda_2/\lambda_1\right)^k$，其中 $c_i$ 是初始坐标。瑞利商与最大特征值的绝对误差为 $\left(\lambda_1-\lambda_2\right)t_k^2/\left(1+t_k^2\right)$，故误差按比值的平方衰减。
 :::
 
 ::: exercise {#ex-ma-124 title="反幂迭代与位移"}
@@ -489,7 +515,15 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-最小特征值为 $2 - \sqrt{2} \approx 0.5858$，位移 $\mu = 2.1$ 最接近特征值 $2$。反幂迭代与带固定位移反幂迭代均线性收敛，后者因子为 $\left\lvert 2 - 2.1 \right\rvert / \left\lvert 2 + \sqrt{2} - 2.1 \right\rvert \approx 0.076$；瑞利商迭代对实对称矩阵具有局部三次收敛速度，通常 $3$ 至 $4$ 步即达双精度机器精度。
+取归一化后的 $\left(1,0.2,0.1\right)^{\mathsf T}$ 为初值。每一步解 $\left(A-\mu I\right)y=x$，再令 $x=y/\left\lVert y\right\rVert_2$，以 $\theta=x^{\mathsf T}Ax$ 为估计值。每次求解前，若 $\left\lVert Ax-\theta x\right\rVert_2<10^{-7}$ 则停止。双精度计算的一组结果如下。
+
+| 方法 | 位移 | 求解次数 | 估计值 | 最终残差范数 |
+| --- | --- | ---: | ---: | ---: |
+| 反幂迭代 | $0$ | 14 | 0.58578644 | $7.53\times10^{-8}$ |
+| 固定位移反幂迭代 | $2.1$ | 7 | 2.00000000 | $2.32\times10^{-8}$ |
+| 瑞利商迭代 | 当前 $\theta$ | 4 | 2.00000000 | $2.01\times10^{-10}$ |
+
+特征值为 $2-\sqrt2,2,2+\sqrt2$。前两种方法的方向误差渐近线性衰减，因子分别为 $\left(2-\sqrt2\right)/2$ 和 $0.1/\left(\sqrt2-0.1\right)$。瑞利商迭代在实对称矩阵的单特征向量附近有局部三次收敛性，最终收敛到哪个特征对取决于初值。若位移恰等于特征值，系数矩阵奇异，须先检查残差，未达到精度时可微调位移。
 :::
 
 ::: exercise {#ex-ma-125 title="共轭梯度法"}
@@ -510,7 +544,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-第 $1$ 步：$\mathbf{r}_0 = \mathbf{p}_0 = \left(1, 2\right)^{\mathsf{T}}$，$\alpha_0 = \frac{1}{4}$，$\mathbf{x}_1 = \left(\frac{1}{4}, \frac{1}{2}\right)^{\mathsf{T}}$，$\mathbf{r}_1 = \left(-\frac{1}{2}, \frac{1}{4}\right)^{\mathsf{T}}$，$\beta_0 = \frac{1}{16}$，$\mathbf{p}_1 = \left(-\frac{7}{16}, \frac{3}{8}\right)^{\mathsf{T}}$；第 $2$ 步：$\alpha_1 = \frac{4}{11}$，$\mathbf{x}_2 = \left(\frac{1}{11}, \frac{7}{11}\right)^{\mathsf{T}}$，恰好等于精确解且 $\mathbf{p}_0^{\mathsf{T}}\mathbf{A}\mathbf{p}_1 = 0$、$\mathbf{r}_0^{\mathsf{T}}\mathbf{r}_1 = 0$。因搜索方向在 $n$ 维空间中两两 $\mathbf{A}$-共轭，至多 $n$ 步必张成全空间。
+第 $1$ 步：$\mathbf{r}_0 = \mathbf{p}_0 = \left(1, 2\right)^{\mathsf{T}}$，$\alpha_0 = \frac{1}{4}$，$\mathbf{x}_1 = \left(\frac{1}{4}, \frac{1}{2}\right)^{\mathsf{T}}$，$\mathbf{r}_1 = \left(-\frac{1}{2}, \frac{1}{4}\right)^{\mathsf{T}}$，$\beta_0 = \frac{1}{16}$，$\mathbf{p}_1 = \left(-\frac{7}{16}, \frac{3}{8}\right)^{\mathsf{T}}$；第 $2$ 步：$\alpha_1 = \frac{4}{11}$，$\mathbf{x}_2 = \left(\frac{1}{11}, \frac{7}{11}\right)^{\mathsf{T}}$，恰好等于精确解且 $\mathbf{p}_0^{\mathsf{T}}\mathbf{A}\mathbf{p}_1 = 0$、$\mathbf{r}_0^{\mathsf{T}}\mathbf{r}_1 = 0$。精确算术下，非零搜索方向两两 $A$-共轭，因而线性无关。若算法未提前得到精确解，至多 $n$ 次迭代后这些方向便张成全空间，正交于全部方向的残差只能为零。
 :::
 
 ::: exercise {#ex-ma-126 title="预条件数值实验"}
@@ -525,7 +559,35 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-因 $\mathbf{D} \succ \mathbf{0}$ 且 $0.01\mathbf{1}\mathbf{1}^{\mathsf{T}} \succeq \mathbf{0}$，故 $\mathbf{A} \succ \mathbf{0}$，条件数 $\kappa_2\left(\mathbf{A}\right) \approx 10^6$；采用 Jacobi 预条件 $\mathbf{M} = \diag\left(\mathbf{A}\right)$ 后，$\mathbf{M}^{-1/2}\mathbf{A}\mathbf{M}^{-1/2}$ 为单位矩阵加小秩一扰动，几乎所有特征值聚集在 $1$ 附近，PCG 仅需数步即可收敛而普通 CG 需数百步。
+对非零向量 $x$，有 $x^{\mathsf T}Ax=x^{\mathsf T}Dx+0.01\left(\mathbf1^{\mathsf T}x\right)^2>0$。由最大、最小特征值之比得 $\kappa_2\left(A\right)\approx991669.93$。
+
+注意 $M=D+0.01I$。令 $u=M^{-1/2}\mathbf1$，则
+
+$$
+M^{-1/2}AM^{-1/2}=I-0.01M^{-1}+0.01uu^{\mathsf T}.
+$$ {numbered=false}
+
+因此还存在对角修正项。预条件后的最小与最大特征值约为 $0.99051$ 与 $1.07119$。以零向量为初值，相对残差容差为 $10^{-8}$，双精度下一次实验中 CG 与 PCG 分别迭代了 $1139$ 和 $4$ 次。精确算术下的有限步终止结论依赖搜索方向的共轭性，浮点运算可能破坏该性质，实际次数随实现而变。
+
+```python
+import numpy as np
+from scipy.sparse.linalg import cg
+import matplotlib.pyplot as plt
+
+A = np.diag(np.logspace(0, 6, 100)) + 0.01
+b = np.ones(100)
+for label, inv in [('CG', None), ('PCG', np.diag(1 / np.diag(A)))]:
+    history = [1.0]
+    def record(x):
+        history.append(np.linalg.norm(b - A @ x) / np.linalg.norm(b))
+    x, info = cg(A, b, M=inv, rtol=1e-8, atol=0, maxiter=5000, callback=record)
+    print(label, info, len(history) - 1, history[-1])
+    plt.semilogy(history, label=label)
+plt.xlabel('Iteration')
+plt.ylabel('Relative residual')
+plt.legend()
+plt.show()
+```
 :::
 
 ::: exercise {#ex-ma-127 title="Hilbert 矩阵与算法稳定性"}
@@ -540,7 +602,13 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-Hilbert 矩阵条件数按 $\kappa_2\left(\mathbf{H}_n\right) \sim \left(1 + \sqrt{2}\right)^{4n} / \sqrt{n}$ 指数暴涨（$n = 3, 5, 8, 10, 12$ 时依次约 $5.2 \times 10^2,\; 4.8 \times 10^5,\; 1.5 \times 10^{10},\; 1.6 \times 10^{13},\; 1.7 \times 10^{16}$）；当 $n \geq 12$ 时双精度下任何标准算法的前向误差均达 $O\left(1\right)$，但后向稳定算法（LU、QR、SVD）的残差仍保持在机器精度量级。
+用 70 位十进制精度构造精确分数的近似值。Hilbert 矩阵是单项式在区间 $\left[0,1\right]$ 上的 Gram 矩阵，正定，故可用最大、最小特征值之比计算条件数。
+
+| $n$ | 3 | 5 | 8 | 10 | 12 | 15 |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\kappa_2$ | $524.06$ | $4.7661\times10^5$ | $1.5258\times10^{10}$ | $1.6026\times10^{13}$ | $1.7132\times10^{16}$ | $6.1166\times10^{20}$ |
+
+对四种解分别记录相对前向误差 $\|\hat x-\mathbf1\|_2/\sqrt n$ 与相对残差 $\|H\hat x-b\|_2/\|b\|_2$。高精度对照组应在高精度下直接构造 $H,b$，避免放大已舍入的双精度输入。条件数大意味着对某些扰动敏感，不能断言每个右端或每种算法都会出现同样大的误差。显式求逆后再乘右端还会引入额外舍入误差。
 :::
 
 ::: exercise {#ex-ma-128 title="Tikhonov 正则化"}
@@ -555,7 +623,17 @@ Hilbert 矩阵条件数按 $\kappa_2\left(\mathbf{H}_n\right) \sim \left(1 + \sq
 :::
 
 ::: solution {fold="closed"}
-直接求逆解为 $\left(1.001, 0.9, 11\right)^{\mathsf{T}}$（最小奇异值将噪声放大 $10^4$ 倍）；Tikhonov 闭式解为 $x_i\left(\alpha\right) = \sigma_i b_i / \left(\sigma_i^2 + \alpha\right)$；在 $\alpha \approx 10^{-6}$ 附近滤波因子压制高频噪声同时保留前两分量信号，对应 L 曲线的拐点。
+直接求逆得 $\left(1.001,0.9,11\right)^{\mathsf T}$。对每个分量求导并令其为零，得 $x_i=\sigma_i b_i/\left(\sigma_i^2+\alpha\right)$。用无噪声右端求解时，第 $i$ 个分量相对于真值的偏差为 $-\alpha/\left(\sigma_i^2+\alpha\right)$。下表均用欧氏范数。
+
+| $\alpha$ | 解误差 | 残差 | 解范数 | 无噪声偏差 |
+| --- | --- | --- | --- | --- |
+| $10^{-10}$ | 9.89159 | 0.0000109 | 10.97396 | 0.00990 |
+| $10^{-8}$ | 4.50111 | 0.0005500 | 5.66232 | 0.50000 |
+| $10^{-6}$ | 0.89772 | 0.0010927 | 1.34458 | 0.99015 |
+| $10^{-4}$ | 1.14031 | 0.0046335 | 1.09741 | 1.11794 |
+| $10^{-2}$ | 1.40795 | 0.0133731 | 0.99113 | 1.40726 |
+
+以残差为横坐标、解范数为纵坐标，在双对数坐标中依次连接这五个点得到离散 L 曲线。给定五个候选值中 $10^{-6}$ 的解误差最小。未知真解时不能据此直接选择参数，可结合噪声估计或在转弯区域加密取样。
 :::
 
 ::: exercise {#ex-la-135 title="数值计算实验：病态线性系统分析"}

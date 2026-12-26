@@ -7,7 +7,7 @@ title: "线性映射与矩阵表示"
 
 给定一条测量规则，能否只测一组基向量，就推算出任何输入的读数？对于线性映射，答案是肯定的。
 
-## 线性映射如何保持线性组合 {#sec-la-linear-maps}
+## 线性映射与线性组合 {#sec-la-linear-maps}
 
 ### 线性映射、核空间与秩–零度定理
 
@@ -58,13 +58,13 @@ $$ {numbered=false}
 由于 $\left\{\mathbf{u}_1, \dots, \mathbf{u}_k, \mathbf{v}_1, \dots, \mathbf{v}_r\right\}$ 是 $V$ 的基，所有系数必为零，特别地 $c_1 = \dots = c_r = 0$。故 $\mathcal{S}$ 是 $\im\left(T\right)$ 的基，$\dim\left(\im T\right) = r$，从而 $\dim\left(\im T\right) + \dim\left(\ker T\right) = r + k = n = \dim\left(V\right)$。
 :::
 
-::: example {#ex-la-nullity-reading title="两个输入方向分别去了哪里？"}
+::: example {#ex-la-nullity-reading title="基向量的像"}
 让 $T$ 左乘 @ref(eq-la-running-matrix) 中的矩阵 $\mathbf A$。由列向量的计算，像由 $\mathbf u$ 张成，核由 $\mathbf v$ 张成。它们各有一维，维数之和等于输入空间的维数 $2$。核的每个向量都给出一种不改变读数的输入改动。
 :::
 
 ## 从基向量的像写出矩阵 {#sec-la-matrix-representation}
 
-若线性映射 $T$ 是双射，就称它为**线性同构**。逆映射仍线性，因为 $aT(u)+bT(v)=T(au+bv)$。例如，把向量送到它在固定有序基下的坐标，给出 $V$ 到 $\FF^n$ 的同构。于是同一数域上的两个有限维空间同构，当且仅当它们维数相同。
+若线性映射 $T$ 是双射，就称它为**线性同构**（linear isomorphism）。逆映射仍线性，因为 $aT(u)+bT(v)=T(au+bv)$。例如，把向量送到它在固定有序基下的坐标，给出 $V$ 到 $\FF^n$ 的同构。于是同一数域上的两个有限维空间同构，当且仅当它们维数相同。
 
 ::: example {#ex-la-values-iso title="用两个采样值恢复一条直线"}
 令 $T:P_1(\RR)\to\RR^2$ 把 $p$ 送到 $(p(0),p(1))$。求值保持线性组合。给定任意一对读数 $(s,t)$，唯一原像为 $p(x)=s+(t-s)x$，所以这是同构。若把定义域扩大到 $P_2(\RR)$，非零的 $x(1-x)$ 也被送到零，单射性随之消失。
@@ -83,7 +83,7 @@ $$ {numbered=false}
 :::
 
 ::: example {#exa-la-diff-operator title="多项式空间上求导算子的矩阵表示"}
-取输入空间为三次多项式空间 $P_3$（基 $\mathcal{B} = \left\{1, x, x^2, x^3\right\}$）、输出空间为二次多项式空间 $P_2$（基 $\mathcal{C} = \left\{1, x, x^2\right\}$），考虑求导线性映射 $T = \frac{\mathrm{d}}{\mathrm{d}x} \colon P_3 \to P_2$[@strang-la]。逐一将 $T$ 作用在输入基向量上，并在输出基 $\mathcal{C}$ 下写出坐标：
+取输入空间为三次多项式空间 $P_3$（基 $\mathcal{B} = \left\{1, x, x^2, x^3\right\}$）、输出空间为二次多项式空间 $P_2$（基 $\mathcal{C} = \left\{1, x, x^2\right\}$），考察求导线性映射 $T = \frac{\mathrm{d}}{\mathrm{d}x} \colon P_3 \to P_2$[@strang-la]。逐一将 $T$ 作用在输入基向量上，并在输出基 $\mathcal{C}$ 下写出坐标：
 
 $$
 T\left(1\right) = 0, \qquad T\left(x\right) = 1, \qquad T\left(x^2\right) = 2x, \qquad T\left(x^3\right) = 3x^2,
@@ -105,7 +105,7 @@ $$ {numbered=false}
 由此可见，求导在多项式坐标空间中退化为稀疏矩阵乘法，其核空间 $\ker\left(T\right) = \Span\left(1\right)$ 对应全体常数多项式，而对角化与奇异值分解本质上都是为线性算子寻找「最简洁」的输入输出基。
 :::
 
-## 换基时先乘哪一个矩阵 {#sec-la-change-basis}
+## 换基公式与过渡矩阵的乘法次序 {#sec-la-change-basis}
 
 回到 @ref(ex-la-basis-choice) 中的基。输入和输出都要换坐标，见 @ref(fig-la-basis)。
 
@@ -142,7 +142,7 @@ $$ {numbered=false}
 
 相似矩阵描述同一算子在不同基下的作用。换基可逆，因而相似性是 @ref(math-foundations::def-sets-equiv-relation, text="等价关系")。下文还会用另一种思路找到这组基，见 @ref(ex-la-running-eigen)。
 
-### 加上平移后怎样表示
+### 仿射变换与齐次坐标
 
 在几何建模与计算机图形学中，经常需要将线性变换与平移组合为仿射变换（Affine Transformation）$T\left(\mathbf{x}\right) = \mathbf{A}\mathbf{x} + \mathbf{b}$。当 $\mathbf{b} \neq \mathbf{0}$ 时，$T\left(\mathbf{0}\right) = \mathbf{b} \neq \mathbf{0}$，故仿射变换不是原空间上的线性映射。为此引入齐次坐标（Homogeneous Coordinates），在三维点末尾补 $1$ 升维至 $\RR^4$，便将仿射变换统一为单个 $4 \times 4$ 矩阵乘法：
 

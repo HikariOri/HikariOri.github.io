@@ -27,10 +27,10 @@ $$ {numbered=false}
 :::
 
 ::: example {#ex-sets-last-position title="找不到保序双射的理由"}
-假定存在从第一列到第二列的序同构 $f$。由满射性，第二列末尾的 $0$ 必有原像 $k$。但第一列中 $k<k+1$，保序性要求 $0=f\left(k\right)\prec f\left(k+1\right)$，与 $0$ 在第二列中最大矛盾。两列等势，却有不同的**序型**。
+假定存在从第一列到第二列的序同构 $f$。由满射性，第二列末尾的 $0$ 必有原像 $k$。但第一列中 $k<k+1$，保序性要求 $0=f\left(k\right)\prec f\left(k+1\right)$，与 $0$ 在第二列中最大矛盾。两列等势，却有不同的**序型**（order type）。
 :::
 
-### 用已经出现的序数表示下一个位置
+### 序数的冯·诺伊曼表示
 
 冯·诺依曼构造把一个位置之前的全部序数收集成集合，用来表示该位置本身。起点之前没有任何元素，因此从空集开始。
 
@@ -43,7 +43,7 @@ $$
 \end{aligned}
 $$ {#eq-sets-successor-ordinal}
 
-::: example {#ex-sets-ordinal-three title="为什么构造 3 时要给 2 加花括号？"}
+::: example {#ex-sets-ordinal-three title="冯·诺伊曼序数的后继"}
 把 $\alpha=2$ 代入 @ref(eq-sets-successor-ordinal)，得到
 
 $$
@@ -66,7 +66,7 @@ $$ {numbered=false}
 3. 不与任何严格更小序数等势的序数称为初始序数（Initial Ordinal），如 $\omega_0 = \omega$ 与第一个不可数序数 $\omega_1$。在 ZFC 中，基数 $\aleph_\alpha$ 正式定义为初始序数 $\omega_\alpha$。
 :::
 
-::: example {#ex-sets-limit-test title="紧前元与最大元看的是哪一段？"}
+::: example {#ex-sets-limit-test title="紧前元与最大元"}
 $\omega+1$ 的紧前元是 $\omega$。作为集合，$\omega+1$ 也确实包含一个最大的元素 $\omega$。相比之下，$\omega$ 的每个元素都有更大的有限后继，所以 $\omega$ 没有最大元素。
 
 $\omega+1$ 与 $\omega$ 等势。把新添的 $\omega$ 配给 $0$，原来的每个 $n$ 配给 $n+1$ 即可。于是 $\omega+1$ 是后继序数，却不是初始序数。
@@ -76,7 +76,7 @@ $\omega+1$ 与 $\omega$ 等势。把新添的 $\omega$ 配给 $0$，原来的每
 
 $\alpha+\beta$ 表示先排一段序型为 $\alpha$ 的队列，接着排一段序型为 $\beta$ 的队列。两段使用不同的标签，即使原来的元素同名也会占据不同位置。
 
-::: example {#ex-sets-ordinal-sum title="多一个位置，加在哪里？"}
+::: example {#ex-sets-ordinal-sum title="序数加法的非交换性"}
 在自然数前面加一个新位置 $\star$，顺序是 $\star,0,1,2,\dots$。把 $\star$ 送到 $0$，每个自然数送到它的后继，就得到一个以 $\omega$ 为目标的保序双射。
 
 若把 $\star$ 放在全部自然数之后，就多出了最大元。由 @ref(ex-sets-last-position) 的理由，这个序型不能与 $\omega$ 相同。
@@ -104,7 +104,7 @@ $\omega\cdot2$ 则要先放完整的第一列自然数，再放第二列。第�
 | 交换律 | 加法与乘法均满足交换律 | 加法与乘法一般均不满足交换律 |
 :::
 
-## 怎样证明和定义跨过极限的结论 {#sec-sets-transfinite-methods}
+## 超限归纳与超限递归 {#sec-sets-transfinite-methods}
 
 ### 超限归纳
 
@@ -130,7 +130,7 @@ $S$ 包含 $\alpha_0$，故非空。这样做只需在一个集合里筛选，�
 **再用最小性。** 令 $\gamma$ 是 $S$ 的最小元。每个比 $\gamma$ 小的序数都满足该性质。由题设可推出 $P\left(\gamma\right)$，与 $\gamma\in S$ 矛盾。若采用三步写法，就按 $\gamma$ 是零、后继还是极限，分别应用相应步骤。
 :::
 
-::: example {#ex-sets-induction-gap title="漏掉极限步骤会证明出什么？"}
+::: example {#ex-sets-induction-gap title="超限归纳的极限步骤"}
 令 $P\left(\alpha\right)$ 表示「$\alpha$ 是有限序数」。零是有限的，有限序数的后继也是有限的。若只检查这两项，就会错误地推出所有序数都有限。
 
 第一个反例恰好是 $\omega$。每个 $\beta<\omega$ 都有限，$\omega$ 自身却无限。这正是第三步没有通过的地方。
@@ -189,7 +189,7 @@ $$ {#eq-sets-cofinality}
 
 ## 随堂练习 {#sec-sets-ordinal-review}
 
-::: exercise {#ex-sets-ordinal-review title="三个相同的基数，几个不同的序型？"}
+::: exercise {#ex-sets-ordinal-review title="基数与序型的区别"}
 比较 $3+\omega$、$\omega+3$ 和 $\omega\cdot2$ 的基数与序型。哪些有最大元？哪些是极限序数？
 :::
 

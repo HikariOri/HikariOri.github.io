@@ -11,9 +11,9 @@ title: "有序对与二元关系"
 
 ## 笛卡尔积与二元关系 {#sec-sets-relations}
 
-### 先确定所有可能的配对
+### 笛卡尔积的定义
 
-有序对 $\left(a,b\right)$ 的第一项和第二项各有固定的位置。给定集合 $A,B$，先从 $A$ 选第一项，再从 $B$ 选第二项，所有可能的结果组成**笛卡尔积**。
+有序对 $\left(a,b\right)$ 的第一项和第二项各有固定的位置。给定集合 $A,B$，先从 $A$ 选第一项，再从 $B$ 选第二项，所有可能的结果组成**笛卡尔积**（Cartesian product）。
 
 $$
 A\times B=\left\{\left(a,b\right)\mid a\in A,\ b\in B\right\}.
@@ -38,7 +38,7 @@ $$ {numbered=false}
 
 对有限集，表格的行数乘列数给出 $\left\lvert A\times B\right\rvert=\left\lvert A\right\rvert\left\lvert B\right\rvert$。多于两个位置时，可以把前面的有序组整体作为第一项，再接入最后一项。例如 $\RR^3$ 中的点用三个实数按顺序表示。
 
-### 无序的集合怎样记录顺序
+### 有序对的集合表示
 
 ::: definition {#def-sets-ordered-pair title="库拉托夫斯基有序对"}
 用一个单元素集单独标记第一项，再用一个集合记录两项：
@@ -48,7 +48,7 @@ $$
 $$ {#eq-sets-kuratowski}
 :::
 
-::: example {#ex-sets-pair-encoding title="交换分量后，哪个部分发生了变化？"}
+::: example {#ex-sets-pair-encoding title="有序对的分量次序"}
 按 @ref(eq-sets-kuratowski) 展开，
 
 $$
@@ -80,11 +80,11 @@ $$ {#eq-sets-ordered-pair}
 ### 逆关系与关系复合
 
 ::: definition {#def-sets-relation title="二元关系、逆关系与关系复合"}
-从 $A$ 到 $B$ 的**二元关系**是任意子集 $R\subseteq A\times B$。当 $\left(a,b\right)\in R$ 时，写作 $aRb$。
+从 $A$ 到 $B$ 的**二元关系**（binary relation）是任意子集 $R\subseteq A\times B$。当 $\left(a,b\right)\in R$ 时，写作 $aRb$。
 
-**逆关系** $R^{-1}$ 将每个有序对的两个位置互换，即 $bR^{-1}a$ 当且仅当 $aRb$。
+**逆关系**（inverse relation） $R^{-1}$ 将每个有序对的两个位置互换，即 $bR^{-1}a$ 当且仅当 $aRb$。
 
-给定 $S\subseteq B\times C$，**复合关系** $S\circ R$ 从 $A$ 指向 $C$。先经过 $R$，再经过 $S$：
+给定 $S\subseteq B\times C$，**复合关系**（composition of relations） $S\circ R$ 从 $A$ 指向 $C$。先经过 $R$，再经过 $S$：
 
 $$
 a\left(S\circ R\right)c
@@ -92,7 +92,7 @@ a\left(S\circ R\right)c
 $$ {#eq-sets-rel-comp}
 :::
 
-::: example {#ex-sets-route-composition title="查回程与查换乘有什么区别？"}
+::: example {#ex-sets-route-composition title="逆关系与关系复合"}
 沿用 @ref(ex-sets-route-grid)。逆关系中有 $\left(2,a\right)$，它表示原表里有从 $a$ 到 $2$ 的车。它没有提供实际返程班次的信息。
 
 再开一段线路 $S=\left\{\left(1,u\right),\left(2,u\right),\left(3,v\right)\right\}$。
@@ -104,7 +104,7 @@ $$ {#eq-sets-rel-comp}
 因此 $S\circ R=\left\{\left(a,u\right),\left(b,u\right)\right\}$。中转站只需存在，不要求唯一。
 :::
 
-## 怎样检查关系的性质 {#sec-sets-relation-tests}
+## 二元关系的基本性质 {#sec-sets-relation-tests}
 
 当起点和终点来自同一集合 $A$ 时，可以检查箭头能否反向、能否首尾相接，以及每个点是否指向自身。@ref(tab-sets-relation-props) 中的条件都要求对 $A$ 中全部相应元素成立。
 
@@ -113,23 +113,23 @@ $$ {#eq-sets-rel-comp}
 | --- | --- | --- |
 | 自反性 | Reflexive | $a R a$ |
 | 反自反性 | Irreflexive | $\neg\left(a R a\right)$ |
-| 对称性 | Symmetric | $a R b \Rightarrow b R a$ |
-| 反对称性 | Antisymmetric | $a R b \land b R a \Rightarrow a = b$ |
-| 非对称性 | Asymmetric | $a R b \Rightarrow \neg\left(b R a\right)$ |
-| 传递性 | Transitive | $a R b \land b R c \Rightarrow a R c$ |
-| 完全性 | Connex | $a \neq b \Rightarrow a R b \lor b R a$ |
+| 对称性 | Symmetric | $a R b \to b R a$ |
+| 反对称性 | Antisymmetric | $a R b \land b R a \to a = b$ |
+| 非对称性 | Asymmetric | $a R b \to \neg\left(b R a\right)$ |
+| 传递性 | Transitive | $a R b \land b R c \to a R c$ |
+| 完全性 | Connex | $a \neq b \to a R b \lor b R a$ |
 :::
 
-::: example {#ex-sets-symmetry title="对称与反对称会同时成立吗？"}
+::: example {#ex-sets-symmetry title="对称性与反对称性的相容性"}
 在 $A=\left\{1,2,3\right\}$ 上，恒等关系 $\Delta_A=\left\{\left(a,a\right)\mid a\in A\right\}$ 只有自环。每条箭头反向后仍存在，所以它对称。不同点间没有双向箭头，所以它也反对称。
 
 再看 $R=\left\{\left(1,2\right),\left(2,1\right),\left(2,3\right)\right\}$。箭头 $2\to3$ 缺少反向箭头，破坏了对称性。$1$ 与 $2$ 不同却互相指向，破坏了反对称性。这个关系两者都不满足。
 :::
 
-::: example {#ex-sets-transitive-closure title="最少补几条箭头才能传递？"}
+::: example {#ex-sets-transitive-closure title="传递闭包的构造"}
 取 $R=\left\{\left(1,2\right),\left(2,3\right),\left(3,4\right)\right\}$。先拼接两段路径，得到必须补上的 $1\to3$ 与 $2\to4$。这时 $1\to3$ 和 $3\to4$ 又要求 $1\to4$。
 
-补齐三条后，所有从小到大的箭头都已出现，不会再产生新要求。每一条新增箭头都由传递性强制得到，因此所得关系是包含 $R$ 的最小传递关系，称为**传递闭包**。它记录由至少一条边组成的路径能到达哪些点。
+补齐三条后，所有从小到大的箭头都已出现，不会再产生新要求。每一条新增箭头都由传递性强制得到，因此所得关系是包含 $R$ 的最小传递关系，称为**传递闭包**（transitive closure）。它记录由至少一条边组成的路径能到达哪些点。
 :::
 
 ![从 1 到 4 的箭头链，新增从 1 到 3、2 到 4 和 1 到 4 的三条弧线](../assets/figures/sets-closure.svg) {#fig-sets-closure caption="水平箭头是原关系。两条实线弧对应走两步能到达的点，虚线弧对应走三步能到达的点。"}
@@ -209,7 +209,7 @@ $$ {numbered=false}
 
 ## 随堂练习 {#sec-sets-relations-review}
 
-::: exercise {#ex-sets-neighbours title="相差不超过一可以用来分组吗？"}
+::: exercise {#ex-sets-neighbours title="非传递关系与划分"}
 在 $\left\{1,2,3\right\}$ 上规定 $aRb$ 当且仅当 $\left\lvert a-b\right\rvert\leq1$。逐项判断等价关系的三个条件。若只允许添加有序对，怎样得到包含它的最小等价关系？
 :::
 

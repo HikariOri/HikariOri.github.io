@@ -37,7 +37,7 @@ $$ {#eq-opt-lagrange-mult}
 
 ### 拉格朗日对偶问题、弱对偶与强对偶
 
-考虑一般标准约束优化问题（称为原始问题，Primal Problem）：
+考察一般标准约束优化问题（称为原始问题，Primal Problem）：
 
 $$
 \begin{aligned}
@@ -110,7 +110,7 @@ $$ {#eq-opt-strong-duality}
 则称强对偶（Strong Duality）成立，此时对偶间隙为零。在凸优化中，强对偶通常成立，但仍需施加温和的约束资格条件（Constraint Qualification）以排除病态边界情形，其中最著名的是 Slater 条件[@boyd-vandenberghe-convex]。
 
 ::: theorem {#thm-opt-slater title="Slater 条件"}
-考虑标准凸优化问题 @ref(eq-opt-convex-problem)。若在公共定义域的相对内部 $\operatorname{relint}\left(\mathcal{D}\right)$ 中存在严格可行点 $\tilde{\mathbf{x}}$，使得
+考察标准凸优化问题 @ref(eq-opt-convex-problem)。若在公共定义域的相对内部 $\operatorname{relint}\left(\mathcal{D}\right)$ 中存在严格可行点 $\tilde{\mathbf{x}}$，使得
 
 $$
 g_i\left(\tilde{\mathbf{x}}\right) < 0\;\left(i = 1, \dots, m\right), \qquad \mathbf{A}\tilde{\mathbf{x}} = \mathbf{b},
@@ -177,7 +177,7 @@ $$ {numbered=false}
 
 ### 从可行边界读出乘子
 
-::: example {#ex-opt-active-face title="约束取等号时乘子一定为正吗？"}
+::: example {#ex-opt-active-face title="活跃约束与零乘子"}
 把 @ref(eq-opt-primal) 限制到一维，考察
 
 $$

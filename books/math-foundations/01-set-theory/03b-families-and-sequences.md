@@ -10,7 +10,7 @@ title: "集合族与集合序列"
 ## 集合族的并与交 {#sec-sets-families}
 
 ::: definition {#def-sets-indexed-family title="指标化集合族与任意并交"}
-固定全集 $U$，给定指标集 $I$。一个**指标化集合族**就是映射 $I\to\mathcal P\left(U\right)$，把 $i$ 送到 $A_i$，记作 $\left(A_i\right)_{i\in I}$。不同指标可以对应同一个集合。
+固定全集 $U$，给定指标集 $I$。一个**指标化集合族**（indexed family of sets）就是映射 $I\to\mathcal P\left(U\right)$，把 $i$ 送到 $A_i$，记作 $\left(A_i\right)_{i\in I}$。不同指标可以对应同一个集合。
 
 $$
 \begin{aligned}
@@ -63,7 +63,7 @@ $$
 $$ {#eq-sets-disjoint-union}
 :::
 
-::: example {#ex-sets-tagged-union title="同名元素何时算两次？"}
+::: example {#ex-sets-tagged-union title="不交并的元素标记"}
 取 $A_1=\left\{a,b\right\}$，$A_2=\left\{b,c\right\}$。普通并集有三个元素。不交并中，$\left(1,b\right)$ 和 $\left(2,b\right)$ 带有不同标签，因此共有四个元素。笛卡尔积也恰好有四个元素，但每个元素都要从两组中各取一个值，例如 $\left(a,c\right)$。
 :::
 

@@ -47,9 +47,9 @@ $$ {numbered=false}
 
 在 @ref(ex-cat-composition) 中，先查组再查教室和直接查教室，正是这个等式的两边。若还保留每个幂集上的并与空集，根据 @ref(ex-cat-direct)，同样的构造可把目标范畴改成 $\mathbf{Mon}$。
 
-## 原像为什么反向 {#sec-cat-contravariant}
+## 原像与反变函子 {#sec-cat-contravariant}
 
-把范畴 $\mathcal C$ 中的箭头全部反向，同时反转复合的顺序，得到**对偶范畴** $\mathcal C^{\mathrm{op}}$。从 $\mathcal C^{\mathrm{op}}$ 到 $\mathcal D$ 的函子也叫从 $\mathcal C$ 到 $\mathcal D$ 的**反变函子**。
+把范畴 $\mathcal C$ 中的箭头全部反向，同时反转复合的顺序，得到**对偶范畴**（opposite category） $\mathcal C^{\mathrm{op}}$。从 $\mathcal C^{\mathrm{op}}$ 到 $\mathcal D$ 的函子也叫从 $\mathcal C$ 到 $\mathcal D$ 的**反变函子**（contravariant functor）。
 
 ::: example {#ex-cat-preimage-functor title="从一间教室查回名单"}
 对 $f\colon X\to Y$，记 $f^*\colon\mathcal P\left(Y\right)\to\mathcal P\left(X\right)$ 为取原像的函数。给定教室集合 $W\subseteq Z$，先用 $g^*$ 查出小组，再用 $f^*$ 查出同学。因为
@@ -73,21 +73,21 @@ $$ {numbered=false}
 
 只说明对象怎样变化，还无法区分这两个构造。
 
-## 从一位同学到单人名单 {#sec-cat-natural}
+## 单元素集映射与自然变换 {#sec-cat-natural}
 
 把每位同学 $x$ 写成一张单人名单 $\left\{x\right\}$，记此函数为 $\eta_X$。在小组集合上也可以这样做。先查组再写成单组名单，还是先写成单人名单再查组？
 
 ![单元素集合构造的自然性方块，两条路线从 X 到幂集 P(Y)](../assets/figures/cat-singleton.svg) {#fig-cat-singleton caption="上边和下边分别把对象写成单元素集合。左边对个人查组，右边对整张名单取像。"}
 
 ::: definition {#def-cat-natural title="自然变换"}
-设 $F,G\colon\mathcal C\to\mathcal D$。自然变换 $\eta\colon F\Rightarrow G$ 给每个对象 $X$ 指定一个态射 $\eta_X\colon F\left(X\right)\to G\left(X\right)$，称为该对象处的**分量**。要求每个态射 $f\colon X\to Y$ 都满足自然性等式 [@leinster-basic]。
+设 $F,G\colon\mathcal C\to\mathcal D$。自然变换 $\eta\colon F\Rightarrow G$ 给每个对象 $X$ 指定一个态射 $\eta_X\colon F\left(X\right)\to G\left(X\right)$，称为该对象处的**分量**（component）。要求每个态射 $f\colon X\to Y$ 都满足自然性等式 [@leinster-basic]。
 
 $$
 G\left(f\right)\circ\eta_X
 =\eta_Y\circ F\left(f\right).
 $$ {#eq-cat-natural}
 
-若每个分量都是同构，称为**自然同构**。
+若每个分量都是同构，称为**自然同构**（natural isomorphism）。
 :::
 
 ::: example {#ex-cat-singleton title="沿方块的两边各走一次"}
@@ -131,7 +131,7 @@ $$ {numbered=false}
 这次两条路径都找出没有分到 $T$ 中任何一组的人。每个分量的逆仍是取补本身，因此得到自然同构 $c\colon H\Rightarrow H$。
 :::
 
-## 函子保留哪些信息 {#sec-cat-functor-iso}
+## 函子的保持性质 {#sec-cat-functor-iso}
 
 ::: theorem {#thm-cat-functor-iso title="函子保持同构"}
 若 $f$ 的逆为 $g$，则 $F\left(f\right)$ 的逆为 $F\left(g\right)$。

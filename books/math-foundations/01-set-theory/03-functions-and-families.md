@@ -30,7 +30,7 @@ $$ {numbered=false}
 
 这里采用指定陪域的约定。比较两个映射时，要核对定义域、陪域和逐点取值 [@halmos-naive-set-theory; @enderton-set-theory]。
 
-::: example {#ex-sets-relation-function title="哪些关系能定义函数？"}
+::: example {#ex-sets-relation-function title="函数的判定"}
 取 $X=\left\{1,2\right\}$，$Y=\left\{a,b\right\}$。比较三个关系。
 
 - $\left\{\left(1,a\right),\left(2,a\right)\right\}$ 定义了函数。两个输入共用输出 $a$，值域只有 $\left\{a\right\}$。
@@ -52,7 +52,7 @@ $$ {numbered=false}
 
 ![左图有输出未被命中，中图有两个输入指向同一点，右图每个输出恰好收到一条箭头](../assets/figures/fig-sets-mapping.svg) {#fig-sets-mapping caption="从陪域 Y 看每个点收到几条箭头。左图双圈处没有箭头，中图双圈处有两条，右图每个点恰有一条。"}
 
-::: example {#ex-sets-square-domains title="只改定义域或陪域，平方映射会怎样？"}
+::: example {#ex-sets-square-domains title="平方映射的单射性与满射性"}
 令 $P=\left[0,+\infty\right)$。下列四个映射都按 $x\mapsto x^2$ 计算。
 
 | 映射 | 单射 | 满射 | 判断依据 |
@@ -71,7 +71,7 @@ $$ {numbered=false}
 
 ## 复合与可逆性 {#sec-sets-composition}
 
-### 先做哪一步
+### 映射的复合次序
 
 给定 $f\colon X\to Y$ 与 $g\colon Y\to Z$，先做 $f$，再做 $g$，得到**复合映射**
 
@@ -80,7 +80,7 @@ g\circ f\colon X\to Z,\qquad
 \left(g\circ f\right)\left(x\right)=g\left(f\left(x\right)\right).
 $$ {numbered=false}
 
-::: example {#ex-sets-compose-order title="先平方还是先加一？"}
+::: example {#ex-sets-compose-order title="映射复合的非交换性"}
 取实数上的两个函数 $f\left(x\right)=x^2$ 和 $g\left(x\right)=x+1$。两种顺序都可以复合，但
 
 $$
@@ -99,10 +99,10 @@ $$ {numbered=false}
 
 恒等映射 $\operatorname{id}_X$ 把每个 $x\in X$ 送回自身。给定 $f\colon X\to Y$ 和 $g\colon Y\to X$，有两种不同的往返检验。
 
-- 若 $g\circ f=\operatorname{id}_X$，称 $g$ 为 $f$ 的**左逆**。每个输入都能还原，因此 $f$ 必为单射。
-- 若 $f\circ g=\operatorname{id}_Y$，称 $g$ 为 $f$ 的**右逆**。每个目标 $y$ 都能由 $g\left(y\right)$ 产生，因此 $f$ 必为满射。
+- 若 $g\circ f=\operatorname{id}_X$，称 $g$ 为 $f$ 的**左逆**（left inverse）。每个输入都能还原，因此 $f$ 必为单射。
+- 若 $f\circ g=\operatorname{id}_Y$，称 $g$ 为 $f$ 的**右逆**（right inverse）。每个目标 $y$ 都能由 $g\left(y\right)$ 产生，因此 $f$ 必为满射。
 
-::: example {#ex-sets-square-root-section title="开平方能撤销平方吗？"}
+::: example {#ex-sets-square-root-section title="平方映射的可逆性"}
 取 $f\colon\RR\to P$ 为平方映射，$g\colon P\to\RR$ 为非负平方根映射。先开平方再平方，对任意 $y\in P$ 都有
 
 $$
@@ -112,7 +112,7 @@ $$ {numbered=false}
 反过来，$g\left(f\left(x\right)\right)=\sqrt{x^2}=\left\lvert x\right\rvert$。输入 $-2$ 返回的是 $2$。所以 $g$ 是右逆，却不是左逆。
 :::
 
-### 什么时候两种往返都能还原
+### 可逆映射与双射
 
 ::: proposition {#prop-sets-bijection-inverse title="双射与可逆性的等价"}
 映射 $f\colon X\to Y$ 是双射，当且仅当存在 $g\colon Y\to X$ 同时满足
@@ -122,7 +122,7 @@ g\circ f=\operatorname{id}_X,\qquad
 f\circ g=\operatorname{id}_Y.
 $$ {#eq-sets-inverse-cond}
 
-此时 $g$ 唯一，称为 $f$ 的**逆映射**，记作 $f^{-1}$。
+此时 $g$ 唯一，称为 $f$ 的**逆映射**（inverse mapping），记作 $f^{-1}$。
 :::
 
 **证明思路。** 试着把所有箭头反向。满射保证每个新起点都有箭头可走，单射保证走法唯一。
@@ -165,7 +165,7 @@ $$ {numbered=false}
 
 ## 像与原像 {#sec-sets-images}
 
-### 给定一组输入，或给定一组输出
+### 像与原像的定义
 
 ::: definition {#def-sets-image-preimage title="像与原像"}
 设 $f\colon X\to Y$。给定 $A\subseteq X$，把 $A$ 中各元素的输出收集起来，得到 $A$ 的**像**
@@ -202,7 +202,7 @@ $$ {numbered=false}
 
 **原像不要求逆映射存在。** 在上例中，$f^{-1}\left(\left\{4\right\}\right)=\left\{-2,2\right\}$ 是一个集合。若把 $f^{-1}$ 理解为从实数到实数的逆函数，就无法给 $4$ 指定唯一的返回值。
 
-### 为什么像可能不保持交集
+### 像与交运算的关系
 
 ::: example {#ex-sets-image-collision title="两个不相交的集合有相同的像"}
 仍取平方映射，令 $A=\left\{-1\right\}$，$B=\left\{1\right\}$。先交再取像得到空集，先取像再交却得到一个点。
@@ -251,7 +251,7 @@ $$ {numbered=false}
 分别计算也能核对结果。两个像为 $\left[-2,7\right]$ 与 $\left[4,13\right]$，交集恰为 $\left[4,7\right]$。
 :::
 
-### 取补集时，全集是哪一个
+### 补集与全集的选取
 
 若 $f$ 是单射，$A$ 与 $X\setminus A$ 的像互不相交，合起来恰好覆盖 $f\left(X\right)$。因此
 
@@ -274,7 +274,7 @@ $$ {numbered=false}
 多出的 $c$ 根本没有输入能到达。将陪域缩到 $\left\{a,b\right\}$ 后，两边就相等了。
 :::
 
-### 原像为何能保持集合运算
+### 原像对集合运算的保持性
 
 ::: proposition {#prop-sets-preimage-ops title="原像保持并、交与补"}
 给定任意 $f\colon X\to Y$ 和 $B,C\subseteq Y$，有
@@ -344,7 +344,7 @@ $$ {numbered=false}
 
 令 $u\sim_f v$ 表示 $f\left(u\right)=f\left(v\right)$。等号的自反性、对称性与传递性使 $\sim_f$ 成为等价关系。每个 $x$ 的等价类恰为 $F_{f\left(x\right)}$，所以所有非空纤维构成 $X$ 的一个划分。
 
-**商映射** $q$ 把元素送到它所属的等价类。原映射可以分三步完成：
+**商映射**（quotient map） $q$ 把元素送到它所属的等价类。原映射可以分三步完成：
 
 $$
 X\xrightarrow{q}X/{\sim_f}
@@ -369,7 +369,7 @@ $$ {#eq-sets-function-space}
 若 $X$ 有 $m$ 个元素，$Y$ 有 $n$ 个元素，每个输入都能独立选择 $n$ 种输出之一，因此共有 $n^m$ 个函数。即使 $X$ 为空，也恰有一个函数，其图像为空集。
 
 ::: definition {#def-sets-indicator title="示性函数"}
-对 $A\subseteq X$，其**示性函数** $\mathbf{1}_A\colon X\to\left\{0,1\right\}$ 记录元素是否属于 $A$：
+对 $A\subseteq X$，其**示性函数**（indicator function） $\mathbf{1}_A\colon X\to\left\{0,1\right\}$ 记录元素是否属于 $A$：
 
 $$
 \mathbf{1}_A\left(x\right)=

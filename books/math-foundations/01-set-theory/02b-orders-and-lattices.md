@@ -11,7 +11,7 @@ title: "序关系与格论基础"
 
 ## 从预序到良序 {#sec-sets-orders}
 
-### 比较时允许哪些情况
+### 序关系的分类
 
 ::: definition {#def-sets-preorder title="预序"}
 集合 $P$ 上满足自反性与传递性的关系 $\preceq$ 称为**预序**。即每个 $a$ 都满足 $a\preceq a$，并且由 $a\preceq b$ 与 $b\preceq c$ 可推出 $a\preceq c$。
@@ -26,14 +26,14 @@ title: "序关系与格论基础"
 ::: definition {#def-sets-orders title="偏序、全序与良序"}
 在预序的基础上逐步增加条件。
 
-1. **偏序**要求反对称性。若 $a\preceq b$ 且 $b\preceq a$，则 $a=b$。集合和偏序一起记作 $\left(P,\preceq\right)$。
-2. **全序**要求偏序中每对元素都可比较，即 $a\preceq b$ 或 $b\preceq a$。
-3. **良序**要求全序中的每个非空子集都有最小元。对每个非空 $S\subseteq P$，要能找到 $m\in S$，使所有 $x\in S$ 都满足 $m\preceq x$。
+1. **偏序**（partial order）要求反对称性。若 $a\preceq b$ 且 $b\preceq a$，则 $a=b$。集合和偏序一起记作 $\left(P,\preceq\right)$。
+2. **全序**（total order）要求偏序中每对元素都可比较，即 $a\preceq b$ 或 $b\preceq a$。
+3. **良序**（well-order）要求全序中的每个非空子集都有最小元。对每个非空 $S\subseteq P$，要能找到 $m\in S$，使所有 $x\in S$ 都满足 $m\preceq x$。
 
 写作 $a\prec b$ 时，表示 $a\preceq b$ 且 $a\ne b$。
 :::
 
-::: example {#ex-sets-divisibility-order title="整除为什么是正整数上的偏序？"}
+::: example {#ex-sets-divisibility-order title="正整数集上的整除偏序"}
 规定 $a\preceq b$ 当且仅当 $a\mid b$。这里所有数都取正整数。
 
 - **自反。** $a=a\cdot1$。
@@ -43,7 +43,7 @@ title: "序关系与格论基础"
 若把范围改为全部整数，$2$ 和 $-2$ 互相整除却不相等。这指出了证明中正整数条件的作用。
 :::
 
-::: example {#ex-sets-order-hierarchy title="每加一条条件会排除哪些例子？"}
+::: example {#ex-sets-order-hierarchy title="序关系的公理比较"}
 在 $D$ 上按整除比较，$4$ 和 $6$ 不可比，所以它是偏序但不是全序。按包含比较的幂集也有同样现象，例如 $\left\{1\right\}$ 与 $\left\{2\right\}$ 互不包含。
 
 按通常大小比较，$\ZZ$ 是全序集，但 $\ZZ$ 自身没有最小元。$\RR$ 中的非空子集 $\left(0,1\right)$ 也没有最小元，因为每取一个 $x$，$x/2$ 仍在其中且更小。
@@ -51,9 +51,9 @@ title: "序关系与格论基础"
 自然数的通常大小关系是良序。@ref(thm-lang-induction) 的证明正是从所有反例中选出最小的一个。
 :::
 
-## 读懂哈斯图 {#sec-sets-hasse}
+## 哈斯图与覆盖关系 {#sec-sets-hasse}
 
-若 $a\prec b$，而且找不到 $c$ 使 $a\prec c\prec b$，就称 $b$ **覆盖** $a$。有限偏序集的哈斯图只画覆盖关系，较大的元素放在上方。自反关系不用画环，沿上升路径已经能推出的关系也不用再连一条边。
+若 $a\prec b$，而且找不到 $c$ 使 $a\prec c\prec b$，就称 $b$ **覆盖**（cover） $a$。有限偏序集的哈斯图只画覆盖关系，较大的元素放在上方。自反关系不用画环，沿上升路径已经能推出的关系也不用再连一条边。
 
 ![十二的正因数整除偏序，底部是 1，顶部是 12，中间两层分别为 2、3 与 4、6](../assets/figures/sets-hasse-divisors.svg) {#fig-sets-hasse caption="12 的正因数按整除关系排列。暂时遮住顶点 12，双圈标出的 4 和 6 就是剩余集合中的两个极大元。"}
 
@@ -63,7 +63,7 @@ title: "序关系与格论基础"
 从 $3$ 到 $4$ 却没有一直向上的路径。虽然 $4$ 画得更高，仍不能推出 $3\mid4$。从 $3$ 上到 $6$ 再下到 $2$ 的走法也不能用来比较 $3$ 和 $2$。
 :::
 
-**链**是其中任意两个元素都能比较的子集，如 $\left\{1,2,6,12\right\}$。**反链**中任意两个不同元素都不可比，如 $\left\{3,4\right\}$。判断反链时，元素不必在同一高度。
+**链**是其中任意两个元素都能比较的子集，如 $\left\{1,2,6,12\right\}$。**反链**（antichain）中任意两个不同元素都不可比，如 $\left\{3,4\right\}$。判断反链时，元素不必在同一高度。
 
 ## 极大元、最大元与上确界 {#sec-sets-bounds}
 
@@ -80,7 +80,7 @@ title: "序关系与格论基础"
 
 把比较方向反过来，就得到极小元、最小元、下界和下确界 $\inf S$。下确界是所有下界中的最大元。
 
-::: example {#ex-sets-maximal-divisors title="遮住 12 后，谁在最上面？"}
+::: example {#ex-sets-maximal-divisors title="极大元与最大元的区别"}
 在 $P=D$ 中取 $S=\left\{1,2,3,4,6\right\}$，仍按整除比较。
 
 **在 $S$ 内找。** $4$ 与 $6$ 都没有严格更大的后继，所以都是极大元。但 $4$ 不整除 $6$，$6$ 也不整除 $4$。没有一个元素能被 $S$ 的所有元素整除，所以不存在最大元。
@@ -122,7 +122,7 @@ a\land b&=\inf\left\{a,b\right\}.
 \end{aligned}
 $$ {numbered=false}
 
-这两个运算分别称为并与交。若 $L$ 的每个子集都有上下确界，包括空集和无限子集，则称 $L$ 为**完备格**。
+这两个运算分别称为并与交。若 $L$ 的每个子集都有上下确界，包括空集和无限子集，则称 $L$ 为**完备格**（complete lattice）。
 :::
 
 ::: example {#ex-sets-meet-join title="从图中读出最大公因数与最小公倍数"}
@@ -138,7 +138,7 @@ $$ {numbered=false}
 正整数在整除序下构成格，却不是完备格。任何正整数 $m$ 都不能被 $m+1$ 整除，所以整个正整数集没有上界。
 :::
 
-::: example {#ex-sets-complete-power title="幂集为什么是完备格？"}
+::: example {#ex-sets-complete-power title="幂集的完备格结构"}
 在 $\mathcal P\left(X\right)$ 中按包含比较。给定任意子族 $\mathcal S$，每个成员都包含在它们的并集中。而任何包含全部成员的集合也必须包含它们的并集。因此并集是最小上界。
 
 交集包含于每个成员中，任何下界的元素又必须同时属于每个成员，故交集是最大下界。于是

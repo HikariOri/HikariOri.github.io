@@ -9,7 +9,7 @@ title: 复数与平面上的乘法
 
 在平面中却有一个办法。绕原点逆时针旋转两次直角，效果恰好是绕原点旋转半圈。我们把这个操作写成实数对的运算。
 
-## 先定义运算，再找虚数单位 {#sec-num-complex-pairs}
+## 复数的运算与虚数单位 {#sec-num-complex-pairs}
 
 ::: definition {#def-num-complex title="复数的有序对构造"}
 取 $\CC=\RR\times\RR$，两个有序对相等当且仅当对应分量分别相等。对实数 $a,b,c,d$，规定
@@ -26,7 +26,7 @@ $$ {#eq-num-complex-pairs}
 
 这里的负号从哪里来？设想乘以 $\left(1,0\right)$ 让平面上的点保持原位，乘以 $\left(0,1\right)$ 将点 $\left(c,d\right)$ 送到 $\left(-d,c\right)$。若乘法对实数线性组合满足分配要求，就应把原点到 $\left(c,d\right)$ 的向量放大 $a$ 倍，再加上转过直角的向量的 $b$ 倍。两项相加得到上式。
 
-::: example {#ex-num-imaginary-unit title="哪个有序对的平方等于负一？"}
+::: example {#ex-num-imaginary-unit title="虚数单位的有序对表示"}
 令 $\mathrm i=\left(0,1\right)$，按定义计算
 
 $$
@@ -40,7 +40,7 @@ $$ {numbered=false}
 
 由 $\left(a,b\right)=\left(a,0\right)+\left(b,0\right)\mathrm i$，每个复数唯一写成 $z=a+b\mathrm i$。其实部为 $a$，虚部为实数 $b$。
 
-## 复数乘法为何满足结合律 {#sec-num-complex-assoc}
+## 复数乘法的结合律 {#sec-num-complex-assoc}
 
 直接展开三个因子会出现很多项。把有序对对应到二阶实矩阵，便能看出这些项怎样组合。尚未学过矩阵乘法时，可以先读下一节的除法，再回来看这个证明。
 
@@ -122,19 +122,19 @@ $$ {numbered=false}
 验算得到 $\left(-1+2\mathrm i\right)\left(1-2\mathrm i\right)=3+4\mathrm i$。
 :::
 
-## 扩张后保留了什么 {#sec-num-complex-order}
+## 实数域的嵌入与复数域的性质 {#sec-num-complex-order}
 
 自然数进入整数后可以做任意减法，有理数允许除以非零数，实数补上了确界。复数保留实数的域运算，却无法保留与这些运算相容的全序。
 
-::: example {#ex-num-order-impossible title="为什么不能给复数规定有序域的次序？"}
+::: example {#ex-num-order-impossible title="复数域的不可序性"}
 在有序域中，每个非零数的平方都为正。若该数为负，先取相反数再平方，结果相同。于是 $1=1^2>0$，同时 $-1=\mathrm i^2>0$，相加会得到 $0>0$，矛盾。
 
 可以先比较实部再比较虚部，给平面上的点排出字典序。不过这种顺序与有序域的乘法要求不相容。
 :::
 
-构造 $\mathrm i$ 只解决了一个二次方程。更强的**代数基本定理**断言，每个非常数复系数多项式在 $\CC$ 中都有根。反复提出一次因子便能完全分解，这个性质称为代数闭性。单凭 $\mathrm i^2=-1$ 还推不出一般情形，本章只说明它与构造的区别。
+构造 $\mathrm i$ 只解决了一个二次方程。更强的**代数基本定理**（fundamental theorem of algebra）断言，每个非常数复系数多项式在 $\CC$ 中都有根。反复提出一次因子便能完全分解，这个性质称为代数闭性。单凭 $\mathrm i^2=-1$ 还推不出一般情形，本章只说明它与构造的区别。
 
-::: exercise {#ex-num-complex-square title="负一有几个平方根？"}
+::: exercise {#ex-num-complex-square title="负一的复平方根"}
 直接比较实部与虚部，求出所有满足 $z^2=-1$ 的复数。
 :::
 

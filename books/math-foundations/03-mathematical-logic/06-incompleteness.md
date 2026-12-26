@@ -55,7 +55,7 @@ $$ {numbered=false}
 
 $T\vdash A$ 是我们在理论外作的判断。$\Box A$ 则是一条算术句子，可以再放进否定、蕴含或另一个 $\Box$ 中。
 
-## 对角引理怎样产生自指 {#sec-logic-diagonal}
+## 对角引理与自指 {#sec-logic-diagonal}
 
 ::: theorem {#thm-logic-diagonal title="对角引理"}
 给定只有一个自由变量的算术公式 $F\left(y\right)$，存在句子 $G$，使得
@@ -108,7 +108,7 @@ $$ {numbered=false}
 
 两边都导致矛盾。比较编号的用处在于，每一支里需要逐个排除的编号都只剩有限多个 [@sep-incompleteness]。
 
-::: example {#ex-logic-add-axiom title="把未决句补作公理会怎样？"}
+::: example {#ex-logic-add-axiom title="独立命题与理论扩张"}
 $T\cup\left\{R\right\}$ 仍相容，否则 $T$ 就能证明 $\neg R$。它只加了一条公理，仍然可有效公理化。第一不完备定理对这个新理论依旧适用，产生针对新证明关系的未决句。同理，选择加入 $\neg R$ 也能保持相容。
 :::
 

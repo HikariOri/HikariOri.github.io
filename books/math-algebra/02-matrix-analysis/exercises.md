@@ -931,7 +931,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-47 title="正交 Procrustes 问题"}
-设 $\mathbf{A}, \mathbf{B} \in \RR^{m \times n}$，考虑优化问题 $\min_{\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{I}} \left\lVert \mathbf{A}\mathbf{Q} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$。
+设 $\mathbf{A}, \mathbf{B} \in \RR^{m \times n}$，考察优化问题 $\min_{\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{I}} \left\lVert \mathbf{A}\mathbf{Q} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$。
 
 1. 利用迹技巧展开目标函数；
 2. 将其转化为迹最大化问题；
@@ -1063,7 +1063,7 @@ $\rho\left(\mathbf{A}_M\right) = 0$，$\left\lVert \mathbf{A}_M \right\rVert_2 =
 :::
 
 ::: solution {fold="closed"}
-$\left\lVert \mathbf{A} \right\rVert_{S_1} = 8$，$\left\lVert \mathbf{A} \right\rVert_{S_2} = \sqrt{26}$，$\left\lVert \mathbf{A} \right\rVert_{S_3} = \sqrt[3]{92}$，$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = 4$。因左右乘酉矩阵不改变奇异值，Schatten 范数酉不变。由 von Neumann 迹不等式得 $\displaystyle \left\lvert \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{B}\right) \right\rvert \leq \sum_i \sigma_i\left(\mathbf{A}\right)\sigma_i\left(\mathbf{B}\right) \leq \left\lVert \mathbf{A} \right\rVert_*\left\lVert \mathbf{B} \right\rVert_2$；若 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$，取 $\mathbf{B} = \mathbf{U}\mathbf{V}^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_2 = 1$）即可达到核范数上界，反之对最大奇异向量取秩一矩阵 $\mathbf{B} = \mathbf{u}_1\mathbf{v}_1^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_* = 1$）即可达到谱范数上界。
+$\left\lVert \mathbf{A} \right\rVert_{S_1} = 8$，$\left\lVert \mathbf{A} \right\rVert_{S_2} = \sqrt{26}$，$\left\lVert \mathbf{A} \right\rVert_{S_3} = \sqrt[3]{92}$，$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = 4$。因左右乘酉矩阵不改变奇异值，Schatten 范数酉不变。由 von Neumann 迹不等式得 $\displaystyle \left\lvert \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{B}\right) \right\rvert \leq \sum_i \sigma_i\left(\mathbf{A}\right)\sigma_i\left(\mathbf{B}\right) \leq \left\lVert \mathbf{A} \right\rVert_*\left\lVert \mathbf{B} \right\rVert_2$；若采用紧致奇异值分解 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$，取 $\mathbf{B} = \mathbf{U}\mathbf{V}^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_2 = 1$）即可达到核范数上界，反之对最大奇异向量取秩一矩阵 $\mathbf{B} = \mathbf{u}_1\mathbf{v}_1^{\mathrm{H}}$（$\left\lVert \mathbf{B} \right\rVert_* = 1$）即可达到谱范数上界。
 :::
 
 ::: exercise {#ex-ma-56 title="距离奇异矩阵集合的距离"}
@@ -1084,7 +1084,7 @@ $$ {numbered=false}
 ### 正定矩阵、二次型与 Schur 补
 
 ::: exercise {#ex-ma-57 title="二次型分类"}
-分别利用特征值判据与顺序主子式判据，判断下列矩阵属于正定、半正定、负定、半负定还是不定矩阵：
+分别利用特征值判据与主子式判据，判断下列矩阵属于正定、半正定、负定、半负定还是不定矩阵：
 
 $$
 \mathbf{A} = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}, \quad
@@ -1096,7 +1096,17 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}$ 正定；$\mathbf{B}$ 半正定（秩 $1$）；$\mathbf{C}$ 负定；$\mathbf{D}$ 不定；$\mathbf{E}$ 半负定。
+对实对称二阶矩阵，特征值的和与积分别为迹与行列式。正定要求两个顺序主子式均正，负定可对相反矩阵应用正定判据。半正定须检查全部主子式。
+
+| 矩阵 | 特征值 | 两个对角元 | 行列式 | 分类 |
+| --- | --- | --- | --- | --- |
+| $A$ | $\left(5\pm\sqrt5\right)/2$ | $3,2$ | $5$ | 正定 |
+| $B$ | $5,0$ | $1,4$ | $0$ | 半正定但非正定 |
+| $C$ | $\left(-5\pm\sqrt5\right)/2$ | $-2,-3$ | $5$ | 负定 |
+| $D$ | $3,-1$ | $1,1$ | $-3$ | 不定 |
+| $E$ | $0,-2$ | $0,-2$ | $0$ | 半负定但非负定 |
+
+例如 $E$ 与 $-E$ 的顺序主子式均为 $0,0$，但二者的半定性相反。
 :::
 
 ::: exercise {#ex-ma-58 title="含参数矩阵的正定性"}
@@ -1321,7 +1331,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-降序部分和依次为 $\mathbf{x}: \left(3, 6, 9, 12\right)$，$\mathbf{y}: \left(6, 9, 11, 12\right)$，$\mathbf{z}: \left(5, 10, 11, 12\right)$，$\mathbf{w}: \left(8, 10, 11, 12\right)$。故 $\mathbf{x} \prec \mathbf{y}$ 且 $\mathbf{y} \prec \mathbf{w}$，但 $\mathbf{y}$ 与 $\mathbf{z}$ 不可比较。由凸函数 $t \mapsto t^2$ 的 Karamata 不等式得 $\left\lVert \mathbf{x} \right\rVert_2^2 = 36 \leq \left\lVert \mathbf{y} \right\rVert_2^2 = 50 \leq \left\lVert \mathbf{w} \right\rVert_2^2 = 70$。由于香农熵是 Schur 凹函数，分布越均匀（被主序控制），信息熵越大。
+降序部分和依次为 $\mathbf{x}: \left(3, 6, 9, 12\right)$，$\mathbf{y}: \left(6, 9, 11, 12\right)$，$\mathbf{z}: \left(5, 10, 11, 12\right)$，$\mathbf{w}: \left(8, 10, 11, 12\right)$。故 $\mathbf{x} \prec \mathbf{y}$ 且 $\mathbf{y} \prec \mathbf{w}$，但 $\mathbf{y}$ 与 $\mathbf{z}$ 不可比较。由凸函数 $t \mapsto t^2$ 的 Karamata 不等式得 $\left\lVert \mathbf{x} \right\rVert_2^2 = 36 \leq \left\lVert \mathbf{y} \right\rVert_2^2 = 50 \leq \left\lVert \mathbf{w} \right\rVert_2^2 = 70$。由于香农熵是 Schur 凹函数，分布越均匀（被主序控制），信息熵越大。此外 $x\prec z\prec w$，且 $\left\lVert z\right\rVert_2^2=52$。比较熵时先将每个向量除以共同总和 $12$。
 :::
 
 ::: exercise {#ex-ma-70 title="von Neumann 迹不等式"}
@@ -1563,7 +1573,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}^{-1} = \left[\begin{smallmatrix} 0.4 & -0.2 \\ -0.2 & 0.6 \end{smallmatrix}\right]$；一阶近似得 $\mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1} = \left[\begin{smallmatrix} 0.3992 & -0.2016 \\ -0.2016 & 0.6068 \end{smallmatrix}\right]$；精确逆为 $\frac{1}{4.9598}\left[\begin{smallmatrix} 1.98 & -1 \\ -1 & 3.01 \end{smallmatrix}\right] \approx \left[\begin{smallmatrix} 0.399210 & -0.201621 \\ -0.201621 & 0.606879 \end{smallmatrix}\right]$，误差为 $O\left(\left\lVert \mathbf{E} \right\rVert^2\right)$；当 $\mathbf{E}$ 缩小至 $1 / 10$ 时，一阶近似误差缩小至约 $1 / 100$。
+$\mathbf{A}^{-1} = \left[\begin{smallmatrix} 0.4 & -0.2 \\ -0.2 & 0.6 \end{smallmatrix}\right]$；一阶近似得 $\mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1} = \left[\begin{smallmatrix} 0.3992 & -0.2016 \\ -0.2016 & 0.6068 \end{smallmatrix}\right]$；精确逆为 $\frac{1}{4.9598}\left[\begin{smallmatrix} 1.98 & -1 \\ -1 & 3.01 \end{smallmatrix}\right] \approx \left[\begin{smallmatrix} 0.399210 & -0.201621 \\ -0.201621 & 0.606879 \end{smallmatrix}\right]$，误差为 $O\left(\left\lVert \mathbf{E} \right\rVert^2\right)$；当 $\mathbf{E}$ 缩小至 $1 / 10$ 时，一阶近似误差缩小至约 $1 / 100$。具体地，取 Frobenius 范数，使用未舍入的逆矩阵计算，两次误差分别约为 $8.52516\times10^{-5}$ 与 $8.43809\times10^{-7}$。
 :::
 
 ::: exercise {#ex-ma-90 title="Sherman–Morrison 公式"}
@@ -1597,7 +1607,13 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-将 $\mathbf{A} + \mathbf{U}\mathbf{C}\mathbf{V}$ 与右端直接相乘展开并合并含 $\left(\mathbf{C}^{-1} + \mathbf{V}\mathbf{A}^{-1}\mathbf{U}\right)^{-1}$ 的项即得单位矩阵。当 $k \ll n$ 且 $\mathbf{A}$ 已有高效求解器时，只需对 $k \times k$ 电容矩阵求逆及执行 $O\left(k\right)$ 次 $\mathbf{A}$-线性求解，将 $O\left(n^3\right)$ 降至 $O\left(k^3\right)$ 附加开销。
+令 $Y=A^{-1}U$、$S=C^{-1}+VY$。左乘 $A+UCV$ 后，右端化为
+
+$$
+I+UCVA^{-1}-U\left(I+CVY\right)S^{-1}VA^{-1}=I,
+$$ {numbered=false}
+
+其中用了 $I+CVY=CS$。给定右端 $b$，先解 $AY=U$ 与 $Az=b$，再解 $St=Vz$，所求解为 $z-Yt$。除已有求解器处理的 $k+1$ 个右端外，稠密乘积 $VY$ 需 $O\left(nk^2\right)$ 运算，小系统的分解需 $O\left(k^3\right)$。因此避免了重新分解更新后的大矩阵，额外开销仍依赖 $n$。
 :::
 
 ::: exercise {#ex-ma-92 title="线性方程组误差传播"}
@@ -1639,7 +1655,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-94 title="Davis–Kahan 特征向量扰动"}
-考虑
+考察
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 + \delta & 0 \\ 0 & 1 \end{bmatrix}, \qquad
@@ -1929,7 +1945,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-110 title="标量与矩阵 Riccati 方程"}
-考虑标量控制系统 $\dot{x} = ax + bu$ 与二次代价函数 $\displaystyle J = \int_0^\infty \left(qx^2 + ru^2\right)\dif t$，取 $a = b = q = r = 1$。
+考察标量控制系统 $\dot{x} = ax + bu$ 与二次代价函数 $\displaystyle J = \int_0^\infty \left(qx^2 + ru^2\right)\dif t$，取 $a = b = q = r = 1$。
 
 1. 建立代数 Riccati 方程；
 2. 求全部实数解；
@@ -1978,7 +1994,33 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-令 $\mathbf{P} = \left[\begin{smallmatrix} p_1 & p_2 \\ p_2 & p_3 \end{smallmatrix}\right]$，将 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} + \mathbf{I} \preceq \mathbf{0}$ 与 $0.1\mathbf{I} - \mathbf{P} \preceq \mathbf{0}$ 写成关于 $p_1, p_2, p_3$ 的线性矩阵不等式，借助 CVXPY 最小化 $p_1 + p_3$ 求解；验算时需检验最小特征值大于负求解器容差（如 $-10^{-8}$）而非严格零。
+令 $P=\begin{bmatrix}p_1&p_2\\p_2&p_3\end{bmatrix}$，目标为最小化 $p_1+p_3$。两个线性矩阵不等式为
+
+$$
+\begin{bmatrix}2p_1-1&3p_2-3p_1\\3p_2-3p_1&4p_3-6p_2-1\end{bmatrix}\succeq0,\qquad P-0.1I\succeq0.
+$$ {numbered=false}
+
+令第一个矩阵为零，得 $P_*=\begin{bmatrix}1/2&1/2\\1/2&1\end{bmatrix}$。其最小特征值为 $\left(3-\sqrt5\right)/4>0.1$。对任意可行解令 $W=-I-A^{\mathsf T}P-PA\succeq0$。由于 $A$ 的特征值为 $-1,-2$，积分收敛。对 $e^{A^{\mathsf T}t}\left(P-P_*\right)e^{At}$ 求导后积分得
+
+$$
+P-P_*=\int_0^\infty e^{A^{\mathsf T}t}W e^{At}\,\mathrm dt\succeq0.
+$$ {numbered=false}
+
+因此最小迹为 $1.5$。数值求解后须核对目标值并检查两个约束的最小特征值是否不低于容差的相反数。
+
+```python
+import cvxpy as cp
+import numpy as np
+A = np.array([[-1., 3.], [0., -2.]])
+P = cp.Variable((2, 2), symmetric=True)
+I = np.eye(2)
+slacks = [-I - A.T @ P - P @ A, P - 0.1 * I]
+problem = cp.Problem(cp.Minimize(cp.trace(P)), [S >> 0 for S in slacks])
+problem.solve()
+print(problem.status, problem.value, P.value)
+if P.value is not None:
+    print([np.linalg.eigvalsh(S.value).min() for S in slacks])
+```
 :::
 
 ### 非负矩阵、Markov 链与 Perron–Frobenius 理论
@@ -2043,7 +2085,7 @@ $\mathbf{p}_1 = \left(0.5, 0.3, 0.2\right)$，$\mathbf{p}_2 = \left(0.33, 0.39, 
 :::
 
 ::: exercise {#ex-ma-116 title="周期性与矩阵幂"}
-考虑转移矩阵
+考察转移矩阵
 
 $$
 \mathbf{P} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.
@@ -2107,7 +2149,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-119 title="PageRank 算法"}
-考虑一个由四个网页构成的有向网络，链接关系为 $1 \to 2,\; 1 \to 3,\; 2 \to 3,\; 3 \to 1,\; 4 \to 1,\; 4 \to 3$。
+考察一个由四个网页构成的有向网络，链接关系为 $1 \to 2,\; 1 \to 3,\; 2 \to 3,\; 3 \to 1,\; 4 \to 1,\; 4 \to 3$。
 
 1. 构造列随机转移矩阵 $\mathbf{P}$（约定 $P_{ij}$ 表示从节点 $j$ 跳往节点 $i$ 的概率）；
 2. 令阻尼系数 $\alpha = 0.85$，构造 Google 矩阵 $\mathbf{G} = \alpha\mathbf{P} + \frac{1 - \alpha}{4}\mathbf{1}\mathbf{1}^{\mathsf{T}}$；
@@ -2117,7 +2159,15 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-列随机矩阵为 $\mathbf{P} = \left[\begin{smallmatrix} 0 & 0 & 1 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & 0 \\ \frac{1}{2} & 1 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 \end{smallmatrix}\right]$；当 $\alpha = 0.85$ 时精确 PageRank 向量为 $\mathbf{v} \approx \left(0.3797, 0.1989, 0.3839, 0.0375\right)^{\mathsf{T}}$（排名 $3 > 1 > 2 > 4$）。$\alpha$ 越接近 $1$，次大特征值越接近 $1$，幂迭代收敛越慢，但排序更忠实于原始链接结构。
+列随机矩阵为 $\mathbf{P} = \left[\begin{smallmatrix} 0 & 0 & 1 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & 0 \\ \frac{1}{2} & 1 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 \end{smallmatrix}\right]$。每列乘以 $\alpha$ 再给每个元素加上 $\left(1-\alpha\right)/4$ 得 $G$。从均匀分布起迭代 $v_{k+1}=Gv_k$，可用线性方程 $\left(I-\alpha P\right)v=\left(1-\alpha\right)\mathbf1/4$ 核对。
+
+| $\alpha$ | 节点 1 | 节点 2 | 节点 3 | 节点 4 |
+| --- | --- | --- | --- | --- |
+| 0.50 | 0.326923 | 0.206731 | 0.341346 | 0.125000 |
+| 0.85 | 0.379734 | 0.198887 | 0.383879 | 0.037500 |
+| 0.99 | 0.398697 | 0.199855 | 0.398949 | 0.002500 |
+
+三组排名均为 $3>1>2>4$。在分量和为零的误差子空间上，$G$ 与 $\alpha P$ 作用相同。该限制的特征值为 $0$ 和 $\alpha\left(-1\pm\mathrm i\right)/2$，故渐近收敛因子为 $\alpha/\sqrt2$。当 $\alpha$ 趋于 $1$ 时，因子趋于 $1/\sqrt2$。
 :::
 
 ::: exercise {#ex-ma-120 title="Leontief 投入产出模型"}
@@ -2158,18 +2208,14 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-四阶协方差矩阵为 $T_{ij} = 0.5^{\left\lvert i - j \right\rvert}$，仅依赖 $i - j$ 故为对称 Toeplitz 矩阵且正定；其逆矩阵呈稀疏三对角结构：
+一般地，令 $T_{ij}=\rho^{\left|i-j\right|}$，其中 $|\rho|<1$。元素只依赖 $i-j$，故矩阵为对称 Toeplitz 矩阵。本题 $\rho=1/2$，于是
 
 $$
-\mathbf{T}_4^{-1} = \frac{1}{3}\begin{bmatrix}
-    4 & -2 & 0 & 0 \\
-    -2 & 5 & -2 & 0 \\
-    0 & -2 & 5 & -2 \\
-    0 & 0 & -2 & 4
-  \end{bmatrix}.
+T_4=\frac18\begin{bmatrix}8&4&2&1\\4&8&4&2\\2&4&8&4\\1&2&4&8\end{bmatrix},\qquad
+T_4^{-1}=\frac13\begin{bmatrix}4&-2&0&0\\-2&5&-2&0\\0&-2&5&-2\\0&0&-2&4\end{bmatrix}.
 $$ {numbered=false}
 
-一般地，对 $\gamma\left(k\right) = \rho^{\left\lvert k \right\rvert}$（$\left\lvert \rho \right\rvert < 1$），$\mathbf{T}_n^{-1}$ 恒为三对角矩阵，对应一阶自回归过程的马尔可夫条件独立性。
+令 $B$ 的主对角元为 $1$，次对角元为 $-\rho$，其余为零。按行相减得 $BT_nB^{\mathsf T}=\diag\left(1,1-\rho^2,\ldots,1-\rho^2\right)=D$。因 $B$ 可逆且 $D$ 正定，$T_n$ 正定，逆矩阵为 $B^{\mathsf T}D^{-1}B$，故为三对角矩阵。仅由协方差结构一般不能推出条件独立性，在联合高斯情形下才可直接使用精度矩阵的零元判据。
 :::
 
 ::: exercise {#ex-ma-130 title="循环矩阵与 Fourier 分解"}
@@ -2227,7 +2273,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-133 title="图拉普拉斯矩阵"}
-考虑包含四个节点的无向路径图 $1 - 2 - 3 - 4$，所有边权均为 $1$。
+考察包含四个节点的无向路径图 $1 - 2 - 3 - 4$，所有边权均为 $1$。
 
 1. 构造邻接矩阵 $\mathbf{W}$；
 2. 构造度矩阵 $\mathbf{D}$；
@@ -2242,7 +2288,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-134 title="图连通性与零特征值"}
-考虑六节点无向图，其边集合为 $\left\{\left\{1, 2\right\}, \left\{2, 3\right\}, \left\{1, 3\right\}, \left\{4, 5\right\}, \left\{5, 6\right\}\right\}$。
+考察六节点无向图，其边集合为 $\left\{\left\{1, 2\right\}, \left\{2, 3\right\}, \left\{1, 3\right\}, \left\{4, 5\right\}, \left\{5, 6\right\}\right\}$。
 
 1. 构造图拉普拉斯矩阵；
 2. 求其秩；
@@ -2256,7 +2302,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-135 title="谱聚类"}
-考虑两个三节点完全图（内部边权均为 $1$），通过一条权重为 $\varepsilon > 0$ 的桥边相连。
+考察两个三节点完全图（内部边权均为 $1$），通过一条权重为 $\varepsilon > 0$ 的桥边相连。
 
 1. 构造加权邻接矩阵与图拉普拉斯矩阵；
 2. 分别取 $\varepsilon = 1, 0.1, 0.01, 0.001$；
@@ -2267,7 +2313,15 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-当桥边权重 $\varepsilon \to 0$ 时，代数连通度满足 $\lambda_2 \approx \frac{2}{3}\varepsilon \to 0$（$\varepsilon = 1, 0.1, 0.01, 0.001$ 时 $\lambda_2$ 近似依次为 $0.4384, 0.0641, 0.00664, 0.000666$），而 $\lambda_3$ 保持在 $3$ 附近；Fiedler 向量在两个三节点团上取异号近似常数，从而精确恢复双社区结构。
+将桥端点编号为 $1,4$。设 $B=\mathbf1_3\mathbf1_3^{\mathsf T}-I_3$，则邻接矩阵为 $\diag\left(B,B\right)+\varepsilon\left(e_1e_4^{\mathsf T}+e_4e_1^{\mathsf T}\right)$，度矩阵为 $2I_6+\varepsilon\left(e_1e_1^{\mathsf T}+e_4e_4^{\mathsf T}\right)$。两者相减（度矩阵减邻接矩阵）得到图拉普拉斯矩阵。
+
+对交换两团后变号的向量 $\left(a,b,b,-a,-b,-b\right)^{\mathsf T}$，特征方程化为 $\left(2+2\varepsilon\right)a-2b=\lambda a$ 与 $b-a=\lambda b$。消元得
+
+$$
+\lambda_2=\frac{3+2\varepsilon-\sqrt{\left(3+2\varepsilon\right)^2-8\varepsilon}}{2}.
+$$ {numbered=false}
+
+其余方向中常向量对应零，两个团内非桥端点的差向量及两团同相的零和向量对应 $3$，二次方程的大根大于 $3$。小根在 $0$ 与 $1$ 之间，故 $a=\left(1-\lambda_2\right)b$ 与 $b$ 同号，按符号即可分出两团。按题给顺序，曲线上的四个值约为 $0.438447,0.063771,0.006637,0.000666$。有理化后可见 $\lambda_2/\varepsilon\to2/3$，桥边消失时连通分量增加到两个。
 :::
 
 ::: exercise {#ex-ma-136 title="稀疏矩阵计算项目"}
@@ -2364,7 +2418,7 @@ $\EE\left[\mathbf{W}\right] = n\boldsymbol{\Sigma}$，$\EE\left[\mathbf{S}\right
 :::
 
 ::: solution {fold="closed"}
-真实特征值为 $1 + \beta$（单重）与 $1$（$p - 1$ 重）。此处 $c = p / n = 0.5$，BBP 相变临界阈值为 $\beta_c = \sqrt{c} \approx 0.7071$：当 $\beta \leq \sqrt{c}$ 时主样本特征值被淹没在噪声谱上界 $\left(1 + \sqrt{c}\right)^2$ 处且 $\left\lvert \mathbf{v}^{\mathsf{T}}\hat{\mathbf{v}} \right\rvert^2 \to 0$；当 $\beta > \sqrt{c}$ 时主特征值跃出至 $\left(1 + \beta\right)\left(1 + c / \beta\right)$，且 $\left\lvert \mathbf{v}^{\mathsf{T}}\hat{\mathbf{v}} \right\rvert^2 \to \left(1 - c / \beta^2\right) / \left(1 + c / \beta\right)$。
+真实特征值为 $1 + \beta$（单重）与 $1$（$p - 1$ 重）。以下结论均指维数与样本数同时增长且比值趋于常数的极限，有限样本存在波动。此处 $c = p / n = 0.5$，BBP 相变临界阈值为 $\beta_c = \sqrt{c} \approx 0.7071$：当 $\beta \leq \sqrt{c}$ 时主样本特征值被淹没在噪声谱上界 $\left(1 + \sqrt{c}\right)^2$ 处且 $\left\lvert \mathbf{v}^{\mathsf{T}}\hat{\mathbf{v}} \right\rvert^2 \to 0$；当 $\beta > \sqrt{c}$ 时主特征值跃出至 $\left(1 + \beta\right)\left(1 + c / \beta\right)$，且 $\left\lvert \mathbf{v}^{\mathsf{T}}\hat{\mathbf{v}} \right\rvert^2 \to \left(1 - c / \beta^2\right) / \left(1 + c / \beta\right)$。
 :::
 
 ::: exercise {#ex-ma-143 title="矩阵集中不等式"}
@@ -2629,7 +2683,28 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\boldsymbol{\Sigma}$ 对角占优且主子式全正故正定；等权组合期望收益 $11.67\%$、方差约 $0.0376$；全局最小方差解 $\mathbf{w}_{\mathrm{GMV}} = \boldsymbol{\Sigma}^{-1}\mathbf{1} / \left(\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\mathbf{1}\right) = \left(0.625, 0.25, 0.125\right)^{\mathsf{T}}$；带收益约束时 KKT 系统为 $\left[\begin{smallmatrix} 2\boldsymbol{\Sigma} & -\boldsymbol{\mu} & -\mathbf{1} \\ \boldsymbol{\mu}^{\mathsf{T}} & 0 & 0 \\ \mathbf{1}^{\mathsf{T}} & 0 & 0 \end{smallmatrix}\right]\left[\begin{smallmatrix} \mathbf{w} \\ \lambda \\ \gamma \end{smallmatrix}\right] = \left[\begin{smallmatrix} \mathbf{0} \\ 0.11 \\ 1 \end{smallmatrix}\right]$；加入 $w_i \geq 0$ 与协方差收缩可显著降低最优权重对输入估计噪声的敏感性。
+协方差矩阵对称，严格对角占优且对角元为正，故正定。其特征值约为 $0.038904,0.089065,0.162030$，谱条件数约为 $4.1648$。将各协方差除以对应的标准差之积，即 $R_{ij}=\Sigma_{ij}/\sqrt{\Sigma_{ii}\Sigma_{jj}}$，得
+
+$$
+R=\begin{bmatrix}1&0.1&0.1\\0.1&1&1/12\\0.1&1/12&1\end{bmatrix}.
+$$ {numbered=false}
+
+等权组合的期望为 $0.35/3$，方差为 $0.338/9$。仅有预算约束时，驻点方程为 $2\Sigma w=\gamma\mathbf1$，故
+
+$$
+w_*=\frac{\Sigma^{-1}\mathbf1}{\mathbf1^{\mathsf T}\Sigma^{-1}\mathbf1}
+=\left(0.625,0.25,0.125\right)^{\mathsf T}.
+$$ {numbered=false}
+
+固定目标收益 $r$，令 $C=\begin{bmatrix}\mathbf1&\mu\end{bmatrix}$、$b=\left(1,r\right)^{\mathsf T}$。由拉格朗日函数 $w^{\mathsf T}\Sigma w-\lambda^{\mathsf T}\left(C^{\mathsf T}w-b\right)$ 得
+
+$$
+2\Sigma w=C\lambda,\qquad C^{\mathsf T}w=b.
+$$ {numbered=false}
+
+消去乘子，记 $D=\left(C^{\mathsf T}\Sigma^{-1}C\right)^{-1}$，则 $w=\Sigma^{-1}CDb$。取 $r=0.11$ 时，权重约为 $\left(0.429508,0.331148,0.239344\right)^{\mathsf T}$，已满足非负约束。目标收益变化时，以 $\left(\sqrt{b^{\mathsf T}Db},r\right)$ 作图，取 $r\ge\mu^{\mathsf T}w_*=0.09875$ 的分支为有效前沿。禁止卖空时可行收益限于 $[0.08,0.15]$。若无约束权重含负值，依次令一个权重为零，在剩下两项上解预算与收益方程，在可行解中取方差最小者。
+
+将 $\Sigma_{11}$ 增加 $0.001$，仅有预算约束的最优权重变为约 $\left(0.61804,0.25448,0.12748\right)^{\mathsf T}$。对原矩阵加 $0.01I$ 后，条件数降至约 $3.518$，同时改变了优化目标，不能据此断言样本外风险必然降低。
 :::
 
 ::: exercise {#ex-ma-155 title="多元高斯分布与协方差估计"}
@@ -2658,10 +2733,14 @@ $$ {numbered=false}
 
 ::: solution {fold="closed"}
 $\det\left(\boldsymbol{\Sigma}\right) = 13 > 0$，顺序主子式为 $4, 8, 13$，故正定；Cholesky 因子为 $\mathbf{L} = \left[\begin{smallmatrix} 2 & 0 & 0 \\ 1 & \sqrt{2} & 0 \\ \frac{1}{2} & \frac{1}{2\sqrt{2}} & \frac{\sqrt{13}}{2\sqrt{2}} \end{smallmatrix}\right]$；归一化常数为 $\left(2\pi\right)^{-3/2} 13^{-1/2}$；给定 $X_1 = 2,\; X_2 = 3$ 时 $X_3$ 的条件分布为 $\mathcal{N}\left(\frac{27}{8}, \frac{13}{8}\right)$，其中条件方差 $\frac{13}{8}$ 恰为 $\boldsymbol{\Sigma}$ 关于左上 $2 \times 2$ 块的 Schur 补；白化变换可取 $\mathbf{L}^{-1}\left(\mathbf{X} - \boldsymbol{\mu}\right)$；高斯极大似然估计为 $\displaystyle \hat{\boldsymbol{\Sigma}}_{\mathrm{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \left(\mathbf{x}_i - \bar{\mathbf{x}}\right)\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$。
+
+令 $d=x-\mu$，解 $\Sigma z=d$ 得 $z=\left(4,8,-19\right)^{\mathsf T}/13$。故马氏距离为 $\sqrt{d^{\mathsf T}z}=\sqrt{50/13}$。记前两维为 $Y$、其协方差为 $B$，令 $c=\operatorname{Cov}\left(Y,X_3\right)$。残差 $X_3-c^{\mathsf T}B^{-1}Y$ 与 $Y$ 不相关，由联合正态性得独立。残差方差为 $2-c^{\mathsf T}B^{-1}c=13/8$，即所求条件方差。
+
+均值未知时，对均值求导得样本均值。记离差外积之和为 $S$，精度矩阵为 $K=\Sigma^{-1}$。对数似然中与 $K$ 有关的部分为 $\left(n\log\det K-\tr\left(KS\right)\right)/2$。当 $S$ 正定时，令导数为零得 $nK^{-1}=S$，由严格凹性得唯一极大值。模拟时令 $Z$ 的每行独立服从标准三维正态分布，取 $X=\mathbf1\mu^{\mathsf T}+ZL^{\mathsf T}$。比较总体与估计矩阵的有序特征值，特征向量应允许整体变号。
 :::
 
 ::: exercise {#ex-ma-156 title="耦合振动系统与广义特征值"}
-考虑三自由度机械振动系统 $\mathbf{M}\ddot{\mathbf{x}} + \mathbf{K}\mathbf{x} = \mathbf{0}$，其中
+考察三自由度机械振动系统 $\mathbf{M}\ddot{\mathbf{x}} + \mathbf{K}\mathbf{x} = \mathbf{0}$，其中
 
 $$
 \mathbf{M} = \begin{bmatrix}
@@ -2687,11 +2766,38 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{M}$ 对角元全正且 $\mathbf{K}$ 严格对角占优对称，故均正定；化为标准对称问题 $\mathbf{M}^{-1/2}\mathbf{K}\mathbf{M}^{-1/2}\mathbf{y} = \omega^2\mathbf{y}$ 求得三个正广义特征值 $\omega^2 \in \left\{2,\; \left(11 \pm \sqrt{67}\right) / 6\right\}$（固有频率 $\omega \approx 0.6849,\; 1.4142,\; 1.7882$）；令 $\mathbf{x} = \boldsymbol{\Phi}\mathbf{q}$ 解耦为独立振子 $\ddot{q}_k + \omega_k^2 q_k = 0$；加入 Rayleigh 比例阻尼 $\mathbf{C} = 0.1\mathbf{M} + 0.05\mathbf{K}$ 后模态仍完全解耦，各模态阻尼项系数为 $0.1 + 0.05\omega_k^2 > 0$，系统渐近稳定。
+$M$ 为正对角矩阵，$K$ 是对角元为正的严格对角占优实对称矩阵，故均正定。代入 $x\left(t\right)=v\cos\left(\omega t\right)$ 并令 $\lambda=\omega^2$，得 $Kv=\lambda Mv$。按第一行展开，
+
+$$
+\begin{aligned}
+\det\left(\lambda M-K\right)
+&=\left(2\lambda-4\right)\left[\left(\lambda-3\right)\left(3\lambda-2\right)-1\right]-\left(3\lambda-2\right)\\
+&=6\lambda^3-34\lambda^2+51\lambda-18.
+\end{aligned}
+$$ {numbered=false}
+
+三个根约为 $0.511789,1.693470,3.461408$，故固有角频率约为 $0.715394,1.301334,1.860486$。取 $M^{-1/2}KM^{-1/2}$ 的标准正交特征向量组成矩阵 $U$，令
+
+$$
+\Phi=M^{-1/2}U\approx
+\begin{bmatrix}
+0.086397&-0.633131&-0.302788\\
+0.257154&-0.388147&0.884993\\
+0.553457&0.126005&-0.105555
+\end{bmatrix}.
+$$ {numbered=false}
+
+由 $U^{\mathsf T}U=I$ 得 $\Phi^{\mathsf T}M\Phi=I$，由特征方程得 $\Phi^{\mathsf T}K\Phi=\diag\left(\lambda_1,\lambda_2,\lambda_3\right)$。令 $x=\Phi q$，左乘 $\Phi^{\mathsf T}$ 得 $\ddot q_i+\lambda_i q_i=0$。因 $q_i\left(0\right)=2\Phi_{1i}$ 且初速度为零，记第 $i$ 列为 $\phi_i$，则
+
+$$
+x\left(t\right)=\sum_{i=1}^{3}2\Phi_{1i}\phi_i\cos\left(\sqrt{\lambda_i}\,t\right).
+$$ {numbered=false}
+
+加阻尼后，第 $i$ 个模态方程多出 $\left(0.1+0.05\lambda_i\right)\dot q_i$。阻尼系数与刚度均为正，故各模态的特征根实部均为负，系统渐近稳定。
 :::
 
 ::: exercise {#ex-ma-157 title="Kalman 滤波与矩阵递推"}
-考虑二维线性高斯状态空间模型 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k + \mathbf{w}_k$，$y_k = \mathbf{H}\mathbf{x}_k + v_k$，其中过程噪声与观测噪声独立零均值高斯分布，且
+考察二维线性高斯状态空间模型 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k + \mathbf{w}_k$，$y_k = \mathbf{H}\mathbf{x}_k + v_k$，其中过程噪声与观测噪声独立零均值高斯分布，且
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}, \quad
@@ -2714,7 +2820,17 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-首次预测 $\hat{\mathbf{x}}_{1 \mid 0} = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{P}_{1 \mid 0} = \left[\begin{smallmatrix} 2.1 & 1 \\ 1 & 1.1 \end{smallmatrix}\right]$；新息方差 $S_1 = 2.6$，Kalman 增益 $\mathbf{K}_1 = \left(\frac{21}{26}, \frac{10}{26}\right)^{\mathsf{T}}$；状态更新 $\hat{\mathbf{x}}_{1 \mid 1} \approx \left(1.1615, 1.0769\right)^{\mathsf{T}}$；Joseph 形式 $\mathbf{P}_{k \mid k} = \left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)\mathbf{P}_{k \mid k-1}\left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)^{\mathsf{T}} + \mathbf{K}_k R \mathbf{K}_k^{\mathsf{T}}$ 表现为两半正定项之和，数值上天然保持对称半正定。
+首次预测 $\hat{\mathbf{x}}_{1 \mid 0} = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{P}_{1 \mid 0} = \left[\begin{smallmatrix} 2.1 & 1 \\ 1 & 1.1 \end{smallmatrix}\right]$；新息方差 $S_1 = 2.6$，Kalman 增益 $\mathbf{K}_1 = \left(\frac{21}{26}, \frac{10}{26}\right)^{\mathsf{T}}$；状态更新 $\hat{\mathbf{x}}_{1 \mid 1} \approx \left(1.1615, 1.0769\right)^{\mathsf{T}}$；Joseph 形式 $\mathbf{P}_{k \mid k} = \left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)\mathbf{P}_{k \mid k-1}\left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)^{\mathsf{T}} + \mathbf{K}_k R \mathbf{K}_k^{\mathsf{T}}$  是两个半正定矩阵之和。浮点计算仍有舍入误差，宜对称化后检查最小特征值。
+
+每步先取 $P^-=AP A^{\mathsf T}+Q$，再取 $K=P^-H^{\mathsf T}/\left(HP^-H^{\mathsf T}+R\right)$，以 $Ax+K\left(y-HAx\right)$ 更新状态。用未舍入的中间值递推得到
+
+| 步数 | 增益的两个分量 | 后验状态的两个分量 | 后验协方差的上三角元（按行） |
+| --- | --- | --- | --- |
+| 1 | $0.80769,0.38462$ | $1.16154,1.07692$ | $0.40385,0.19231,0.71538$ |
+| 2 | $0.76234,0.43144$ | $2.13291,1.01718$ | $0.38117,0.21572,0.42377$ |
+| 3 | $0.72773,0.34823$ | $2.96809,0.93009$ | $0.36386,0.17412,0.30108$ |
+
+三步的第一顺序主子式与行列式均为正。模拟时固定同一条 100 步状态与观测序列，分别改变滤波器使用的 $Q,R$ 并比较均方误差。固定先验时，增大 $R$ 会减小增益的模，增大位置预测方差会提高位置更新对观测的权重。
 :::
 
 ::: exercise {#ex-ma-158 title="半正定规划与最近相关矩阵"}
@@ -2740,11 +2856,20 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}$ 的特征值为 $1.9, 1.9, -0.8$，因存在负特征值而不半正定，故不是合法相关系数矩阵；直接截断负特征值所得最近半正定矩阵的对角元将偏离 $1$；通过 CVXPY 求解 SDP 或采用 Higham 带 Dykstra 修正的交替投影法，可精确求得最近合法相关系数矩阵，且后者更适合扩展至高维 $n = 100$ 规模。
+取 $D=\diag\left(1,-1,-1\right)$。矩阵 $DAD$ 对角元为 $1$，其余元均为 $-0.9$，故在全一向量方向的特征值为 $-0.8$，在正交补上为 $1.9$。原矩阵不半正定。将负特征值截为零所得投影为 $A+\frac{0.8}{3}D\mathbf1\mathbf1^{\mathsf T}D$，对角元均为 $19/15$，不满足单位对角约束。
+
+正交共轭保持 Frobenius 距离与半正定性，符号矩阵 $D$ 还保持对角元。变换后的问题在坐标置换下不变，严格凸性保证最优解唯一，所以最优矩阵的非对角元必须为同一数 $r$。由 $1-r\ge0$ 与 $1+2r\ge0$ 得 $-1/2\le r\le1$。极小化 $6\left(r+0.9\right)^2$ 得 $r=-1/2$。变换回原坐标，
+
+$$
+X_*=\begin{bmatrix}1&0.5&0.5\\0.5&1&-0.5\\0.5&-0.5&1\end{bmatrix},
+\qquad \left\lVert X_*-A\right\rVert_F^2=0.96.
+$$ {numbered=false}
+
+数值对照时，半正定规划以对称矩阵 $X$ 为变量，约束 $X\succeq0$、$\diag\left(X\right)=\mathbf1$。Dykstra 法从 $Y=A$、$\Delta=0$ 开始，依次令 $R=Y-\Delta$、$Z$ 为 $R$ 的半正定投影、$\Delta=Z-R$，再将 $Z$ 的对角元置为 $1$ 得新 $Y$。同时检查相对迭代差、单位对角残差与最小特征值。推广到 $100$ 阶时可先用非对角元均为 $-0.9$ 的矩阵验证代码，此时最优非对角元为 $-1/99$。运行时间须在相同容差和硬件下实测。
 :::
 
 ::: exercise {#ex-ma-159 title="深度学习中的矩阵谱分析"}
-考虑深度线性神经网络 $\mathbf{y} = \mathbf{W}_L\mathbf{W}_{L-1}\cdots\mathbf{W}_1\mathbf{x}$。
+考察深度线性神经网络 $\mathbf{y} = \mathbf{W}_L\mathbf{W}_{L-1}\cdots\mathbf{W}_1\mathbf{x}$。
 
 1. 推导输出关于输入的雅可比矩阵；
 2. 证明 $\displaystyle \left\lVert \frac{\partial \mathbf{y}}{\partial \mathbf{x}} \right\rVert_2 \leq \prod_{i=1}^{L} \left\lVert \mathbf{W}_i \right\rVert_2$；
@@ -2895,7 +3020,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-la-132 title="物理学：无阻尼简谐振动"}
-考虑简谐振子 $\ddot{x} + 4x = 0$，令 $\mathbf{y} = \left(x, \dot{x}\right)^{\mathsf{T}}$ 将方程改写为 $\dot{\mathbf{y}} = \mathbf{A}\mathbf{y}$。求 $\mathbf{A}$ 的特征值、矩阵指数以及初值 $x\left(0\right) = 1,\; \dot{x}\left(0\right) = 0$ 对应的解，并讨论原点的稳定性与渐近稳定性。
+考察简谐振子 $\ddot{x} + 4x = 0$，令 $\mathbf{y} = \left(x, \dot{x}\right)^{\mathsf{T}}$ 将方程改写为 $\dot{\mathbf{y}} = \mathbf{A}\mathbf{y}$。求 $\mathbf{A}$ 的特征值、矩阵指数以及初值 $x\left(0\right) = 1,\; \dot{x}\left(0\right) = 0$ 对应的解，并讨论原点的稳定性与渐近稳定性。
 :::
 
 ::: solution {fold="closed"}

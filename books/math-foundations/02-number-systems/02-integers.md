@@ -7,7 +7,7 @@ title: 整数与形式差
 
 一笔账收入 $2$ 元，支出 $5$ 元。另一笔收入 $4$ 元，支出 $7$ 元。我们想说两笔账的净额相同，可是自然数中还没有负数。怎样只用自然数的加法核对这件事？
 
-## 先比较两对记录 {#sec-num-formal-difference}
+## 形式差的等价关系 {#sec-num-formal-difference}
 
 把两笔账各自的收入与对方的支出相加，得到 $2+7=5+4$。这个检验不需要先做减法。
 
@@ -39,7 +39,7 @@ $$ {numbered=false}
 
 整数集定义为商集 $\ZZ=\left(\NN\times\NN\right)/{\sim}$。用 $\left[a,b\right]$ 表示一整个等价类，本章的方括号不表示区间。
 
-::: example {#ex-num-int-canonical title="怎样找到最简记录？"}
+::: example {#ex-num-int-canonical title="整数的标准代表元"}
 从两栏同时扣去相同的数，交叉和条件仍成立。例如 $\left[4,7\right]=\left[2,5\right]=\left[0,3\right]$。任意一对都可同时扣去两栏中较小的数，得到 $\left[n,0\right]$ 或 $\left[0,n\right]$。
 
 同一方向的两种最简记录只有在 $n$ 相同时才等价。不同方向的 $\left[m,0\right]$ 与 $\left[0,n\right]$ 等价要求 $m+n=0$，只能两者都为零。因此零也只有一个。
@@ -47,7 +47,7 @@ $$ {numbered=false}
 
 ![收入与支出一一抵消后，三份记录都剩下三个支出点](../assets/figures/num-integer-pairs.svg) {#fig-num-integer-pairs caption="一道竖线连接一对可以同时扣去的收支。三份记录中，未能配对的都是下排的三个点。"}
 
-## 运算为什么与代表元无关 {#sec-num-int-well-defined}
+## 整数运算的良定义性 {#sec-num-int-well-defined}
 
 ::: definition {#def-num-int-ops title="整数加法、相反数与乘法"}
 把两份账的收入与支出分别相加，交换两栏得到相反数。乘法将同号的乘积放在第一栏，异号的乘积放在第二栏。
@@ -86,11 +86,11 @@ $$ {numbered=false}
 两栏增加的量相同，故结果等价。加法和乘法公式对两对输入对称，因此更换第二对的代表元也不影响结果。
 :::
 
-::: example {#ex-num-negative-product title="负数乘负数的符号从何而来？"}
+::: example {#ex-num-negative-product title="两个负整数的乘积"}
 用 $\left[0,2\right]$ 表示 $-2$，用 $\left[0,3\right]$ 表示 $-3$。代入乘法公式，同号乘积贡献 $2\cdot3$，异号乘积都是零，得到 $\left[6,0\right]$。把第一对换成 $\left[1,3\right]$ 再算，得到 $\left[9,3\right]$，约简后仍是 $\left[6,0\right]$。
 :::
 
-## 自然数怎样嵌入整数 {#sec-num-int-embedding}
+## 自然数到整数的嵌入 {#sec-num-int-embedding}
 
 令 $\iota\left(n\right)=\left[n,0\right]$。交叉和条件说明它是单射。将第二栏取零代入运算公式，得到
 

@@ -50,7 +50,7 @@ $$ {#eq-la-matrix}
 其中 $a_{ij}$（亦记作 $A_{ij}$ 或 $\left(\mathbf{A}\right)_{ij}$）表示第 $i$ 行第 $j$ 列的元素。
 :::
 
-::: example {#ex-la-reading-shape title="一张表能接收几个输入？"}
+::: example {#ex-la-reading-shape title="矩阵的输入维数"}
 设两台仪器分别读出 $x+2y-z$ 和 $2x+4y$。第一行的三个系数决定第一条读数，第二行末尾的零表示 $z$ 不影响第二台仪器。
 
 $$
@@ -95,7 +95,7 @@ $$ {#eq-la-dot}
 
 欧氏点积将两个向量映射为一个标量，满足交换律 $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$、分配律 $\mathbf{a} \cdot \left(\mathbf{b} + \mathbf{c}\right) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}$ 与数乘相容性 $\left(k\mathbf{a}\right) \cdot \mathbf{b} = \mathbf{a} \cdot \left(k\mathbf{b}\right) = k\left(\mathbf{a} \cdot \mathbf{b}\right)$。
 
-::: example {#ex-la-dot-signal title="点积为零时哪条读数不变？"}
+::: example {#ex-la-dot-signal title="点积与正交方向"}
 取 $\mathbf u=\left(1,2\right)^{\mathsf T}$、$\mathbf v=\left(-2,1\right)^{\mathsf T}$。它们的点积为 $-2+2=0$。把输入沿 $\mathbf v$ 移动一步，第一条读数的改变量正好是这个点积。第二条的系数是第一条的两倍，因此也不变。
 :::
 
@@ -213,7 +213,7 @@ $$ {#eq-la-matmul}
 
 在列向量约定下，$\mathbf{A}\mathbf{B}\mathbf{x} = \mathbf{A}\left(\mathbf{B}\mathbf{x}\right)$ 对应先施加线性变换 $\mathbf{B}$、再施加线性变换 $\mathbf{A}$。除了逐元素点积视角外，矩阵乘法还有另外三种富有洞察力的等价视角[@strang-la]：按列视角中 $\mathbf{A}\mathbf{B}$ 的第 $j$ 列是 $\mathbf{A}$ 各列的线性组合（系数为 $\mathbf{B}$ 的第 $j$ 列）；按行视角中 $\mathbf{A}\mathbf{B}$ 的第 $i$ 行是 $\mathbf{B}$ 各行的线性组合；按外积展开视角中 $\displaystyle \mathbf{A}\mathbf{B} = \sum_{k=1}^n \mathbf{a}_k \mathbf{b}_k^{\mathsf{T}}$（$\mathbf{a}_k$ 为 $\mathbf{A}$ 的第 $k$ 列，$\mathbf{b}_k^{\mathsf{T}}$ 为 $\mathbf{B}$ 的第 $k$ 行），它直接将乘积拆解为 $n$ 个秩一矩阵（$\mathbf{u}\mathbf{v}^{\mathsf{T}}$）之和——正如任何秩为 $r$ 的矩阵皆可视作 $r$ 个秩一「积木」的线性叠加。
 
-::: example {#ex-la-order-matmul title="先拉伸还是先旋转？"}
+::: example {#ex-la-order-matmul title="伸缩与旋转的复合次序"}
 令 $\mathbf D$ 沿横轴放大两倍，$\mathbf R$ 将平面逆时针旋转直角。
 
 $$
@@ -403,7 +403,7 @@ $$ {numbered=false}
 | 正定矩阵 | Positive Definite Matrix | 对称且对任意非零 $\mathbf{x}$ 恒有 $\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x} > 0$ |
 :::
 
-::: exercise {#ex-la-matmul-check title="可否消去矩阵因子？"}
+::: exercise {#ex-la-matmul-check title="矩阵消去律的条件"}
 沿用 @ref(eq-la-running-matrix) 的 $\mathbf A$。若 $\mathbf A\mathbf x=\mathbf A\mathbf y$，能否推出 $\mathbf x=\mathbf y$？请给出计算依据。
 :::
 

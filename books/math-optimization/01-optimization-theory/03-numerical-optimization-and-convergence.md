@@ -337,7 +337,7 @@ $$
 0 < \alpha < \frac{2}{\lambda_{\max}\left(\mathbf{A}\right)}.
 $$ {#eq-la-gd-step}
 
-::: example {#ex-la-step-boundary title="为什么步长上界不能取等号？"}
+::: example {#ex-la-step-boundary title="梯度下降的临界步长与振荡"}
 令 $f\left(x,y\right)=\left(x^2+4y^2\right)/2$。梯度为 $\left(x,4y\right)^{\mathsf T}$，更新后两个坐标分别乘以 $1-\alpha$ 和 $1-4\alpha$。步长取 $1/2$ 时，第二个因子等于 $-1$。从 $\left(0,1\right)$ 出发，只会在两个点之间往返。步长取 $1/4$ 时，第二个分量一步归零，第一个分量每步缩为原来的 $3/4$。
 :::
 

@@ -40,7 +40,7 @@ $$ {#eq-la-cond}
 在谱范数下，借助 SVD 立得 $\kappa_2\left(\mathbf{A}\right) = \sigma_{\max}\left(\mathbf{A}\right) / \sigma_{\min}\left(\mathbf{A}\right) \geq 1$；奇异方阵的条件数约定为 $+\infty$。
 :::
 
-::: example {#ex-la-cond-diagonal title="输入的误差沿哪个方向放大？"}
+::: example {#ex-la-cond-diagonal title="扰动方向与误差放大"}
 令 $\mathbf D=\diag\left(1,0.001\right)$，右端为 $\mathbf b=\left(1,0\right)^{\mathsf T}$。原解是 $\left(1,0\right)^{\mathsf T}$。保持矩阵不变，分别扰动右端的两个分量。
 
 | 新右端 | 新解 | 解的相对误差 |
@@ -81,7 +81,7 @@ $$ {numbered=false}
 
 数值分析中需清晰辨别一组核心误差概念：条件性（Conditioning）刻画数学问题本身对输入扰动的固有敏感度，与所用算法无关；数值稳定性（Numerical Stability）刻画特定算法抑制舍入误差传播的能力。前向误差（Forward Error）指计算解 $\hat{\mathbf{x}}$ 与真解 $\mathbf{x}$ 之差 $\left\lVert \hat{\mathbf{x}} - \mathbf{x} \right\rVert$；后向误差（Backward Error）指将计算解视为某个轻微扰动问题 $\left(\mathbf{A} + \Delta \mathbf{A}\right)\hat{\mathbf{x}} = \mathbf{b}$ 的精确解所需的最小相对扰动 $\left\lVert \Delta \mathbf{A} \right\rVert / \left\lVert \mathbf{A} \right\rVert$。若一个算法总能产生很小的后向误差，称其后向稳定；即使使用后向稳定算法，当问题本身高度病态（$\kappa\left(\mathbf{A}\right)$ 极大）时，前向误差仍不可避免地被放大。此外，在浮点计算中通常按给定容差阈值截断微小奇异值来判定有效维数，称为数值秩（Numerical Rank）；而在迭代求解中通过左乘或右乘易于求逆的预条件矩阵 $\mathbf{M}^{-1}$ 改善谱分布、降低条件数，称为预条件处理（Preconditioning）。
 
-::: exercise {#ex-la-cond-check title="放大整个矩阵会改善条件数吗？"}
+::: exercise {#ex-la-cond-check title="数乘对条件数的影响"}
 将 @ref(ex-la-cond-diagonal) 的矩阵乘以 $1000$。求新矩阵和它的正规方程系数矩阵的谱条件数。
 :::
 

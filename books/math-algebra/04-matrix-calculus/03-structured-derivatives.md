@@ -19,21 +19,25 @@ $$
 \frac{\mathrm{d} f}{\mathrm{d} A_{ij}} = \tr\left(\mathbf{G}^{\mathsf{T}}\mathbf{S}^{ij}\right).
 $$ {#eq-ma-struct-deriv}
 
-::: proposition {#prop-ma-struct-grad title="对称矩阵与对角矩阵的结构化求导法则"}
-设 $f\left(\mathbf{X}\right)$ 为可微实值函数，$\mathbf{G} = \frac{\partial f}{\partial \mathbf{X}}$ 为将其各元素视作独立变量所得的无约束梯度，则：
+::: proposition {#prop-ma-struct-grad title="对称、对角与 Toeplitz 矩阵的独立参数偏导数"}
+设 $f\left(\mathbf{X}\right)$ 为可微实值函数，$\mathbf{G} = \frac{\partial f}{\partial \mathbf{X}}$ 为将其各元素视作独立变量所得的无约束梯度。以下将每个独立参数的偏导数填入该参数出现的所有位置，记所得矩阵为 $\mathrm{d}f/\mathrm{d}\mathbf X$。
 
-1. 若 $\mathbf{X}$ 为实对称矩阵（$\mathbf{X} = \mathbf{X}^{\mathsf{T}}$），其结构矩阵为 $\mathbf{S}^{ij} = \mathbf{J}^{ij} + \mathbf{J}^{ji} - \mathbf{J}^{ij}\mathbf{J}^{ij}$，从而
+1. 若 $\mathbf{X}$ 为实对称矩阵（$\mathbf{X} = \mathbf{X}^{\mathsf{T}}$），记仅第 $i$ 行第 $j$ 列为 $1$、其余元素全为 $0$ 的矩阵为 $\mathbf{J}^{ij}$，则相应参数的扰动矩阵为 $\mathbf{S}^{ij} = \mathbf{J}^{ij} + \mathbf{J}^{ji} - \mathbf{J}^{ij}\mathbf{J}^{ij}$，从而
 
 $$
 \frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I}.
 $$ {#eq-ma-sym-deriv}
 
-特别地，对对称矩阵 $\mathbf{X}$ 有 $\frac{\mathrm{d} \tr\left(\mathbf{A}\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = \mathbf{A} + \mathbf{A}^{\mathsf{T}} - \mathbf{A} \circ \mathbf{I}$、$\frac{\mathrm{d} \log\det\left(\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = 2\mathbf{X}^{-1} - \mathbf{X}^{-1} \circ \mathbf{I}$。
+特别地，以下对数公式要求行列式为正。对对称矩阵 $\mathbf{X}$ 有 $\frac{\mathrm{d} \tr\left(\mathbf{A}\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = \mathbf{A} + \mathbf{A}^{\mathsf{T}} - \mathbf{A} \circ \mathbf{I}$、$\frac{\mathrm{d} \log\det\left(\mathbf{X}\right)}{\mathrm{d} \mathbf{X}} = 2\mathbf{X}^{-1} - \mathbf{X}^{-1} \circ \mathbf{I}$。
 
-2. 若 $\mathbf{X}$ 为对角矩阵，则 $\frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} \circ \mathbf{I}$；若 $\mathbf{X}$ 为 Toeplitz 矩阵，则每条副对角线上所有相同参数的导数之和沿该对角线累加，构成同阶 Toeplitz 梯度矩阵。
+2. 若 $\mathbf{X}$ 为对角矩阵，则 $\frac{\mathrm{d} f}{\mathrm{d} \mathbf{X}} = \mathbf{G} \circ \mathbf{I}$；若 $\mathbf{X}$ 为 Toeplitz 矩阵，则每条平行于主对角线的对角线上所有相同参数的导数之和沿该对角线累加，构成同阶 Toeplitz 梯度矩阵。
 :::
 
-需要注意，在对称矩阵驻点优化（例如高斯协方差极大似然 $\min_{\boldsymbol{\Sigma} \succ \mathbf{0}}\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$）中，由于 $\mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I} = \mathbf{0} \iff \mathbf{G} + \mathbf{G}^{\mathsf{T}} = \mathbf{0}$，当无约束梯度 $\mathbf{G}$ 本身已对称时，令 $\mathbf{G} = \mathbf{0}$ 与令对称结构导数为零给出完全相同的驻点；但在梯度下降步长或精确计算各独立元素灵敏度时，必须采用@ref(eq-ma-sym-deriv)。
+::: proof
+设 $E_{ij}$ 仅在位置 $\left(i,j\right)$ 取值 $1$，其余为零。改变一个非对角独立参数时，对称扰动方向为 $E_{ij}+E_{ji}$，故偏导数为 $G_{ij}+G_{ji}$。对角参数只贡献一次 $G_{ii}$，因此应减去重复的对角项。对角矩阵仅有对角参数。对 Toeplitz 矩阵，每个参数的方向矩阵恰为对应对角线的指示矩阵，与 $G$ 作 Frobenius 内积即得该对角线之和。
+:::
+
+需要注意，在对称矩阵驻点优化（例如高斯协方差极大似然 $\min_{\boldsymbol{\Sigma} \succ \mathbf{0}}\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$）中，由于 $\mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I} = \mathbf{0} \iff \mathbf{G} + \mathbf{G}^{\mathsf{T}} = \mathbf{0}$，当无约束梯度 $\mathbf{G}$ 本身已对称时，令 $\mathbf{G} = \mathbf{0}$ 与令对称结构导数为零给出完全相同的驻点；计算各独立参数的偏导数时采用 @ref(eq-ma-sym-deriv)。若在对称矩阵空间中采用 Frobenius 内积，梯度则为 $\left(G+G^{\mathsf T}\right)/2$。这是因为对称扰动 $H$ 与 $G$ 的反对称部分正交。
 
 在通信、雷达、量子控制与复值神经网络中，还常需对复变量 $\mathbf{z} \in \CC^n$ 或复矩阵 $\mathbf{Z} \in \CC^{m \times n}$ 的实值目标函数 $f\left(\mathbf{Z}\right) \in \RR$ 求导。由于非常值实值函数不满足 Cauchy–Riemann 方程、并非复解析函数，经典复导数不存在，需采用 **Wirtinger 微积分**（广义复导数）[@petersen-matrix-cookbook]。将 $z = x + \mathrm{i}y$ 与其共轭 $z^* = x - \mathrm{i}y$ 视作形式独立变量，定义两个一阶偏导算子：
 
@@ -118,13 +122,13 @@ $$ {#eq-ma-eig-diff}
 对 $\mathbf{A}\mathbf{v}_i = \lambda_i\mathbf{v}_i$ 关于 $t$ 求导得 $\mathbf{A}'\mathbf{v}_i + \mathbf{A}\mathbf{v}_i' = \lambda_i'\mathbf{v}_i + \lambda_i\mathbf{v}_i'$。左乘 $\mathbf{v}_i^{\mathsf{T}}$，利用 $\mathbf{v}_i^{\mathsf{T}}\mathbf{A} = \lambda_i\mathbf{v}_i^{\mathsf{T}}$ 消去含 $\mathbf{v}_i'$ 的两项，并由 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 立得 $\lambda_i' = \mathbf{v}_i^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i$。对 $j \neq i$，左乘 $\mathbf{v}_j^{\mathsf{T}}$ 得 $\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i + \lambda_j\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \lambda_i\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i'$，解出 $\mathbf{v}_j^{\mathsf{T}}\mathbf{v}_i' = \frac{\mathbf{v}_j^{\mathsf{T}}\mathbf{A}'\mathbf{v}_i}{\lambda_i - \lambda_j}$；又对 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i = 1$ 求导知 $\mathbf{v}_i^{\mathsf{T}}\mathbf{v}_i' = 0$，将 $\mathbf{v}_i'$ 在标准正交基 $\left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\}$ 下展开即证第二式；由于 $\displaystyle \left(\lambda_i\mathbf{I} - \mathbf{A}\right)^+ = \sum_{j \neq i}\left(\lambda_i - \lambda_j\right)^{-1}\mathbf{v}_j\mathbf{v}_j^{\mathsf{T}}$，遂等价于紧凑伪逆形式[@petersen-matrix-cookbook]。
 :::
 
-@ref(eq-ma-eig-diff)再次印证了 Davis–Kahan 定理的微分版本：特征向量导数的分母出现谱间隔 $\lambda_i - \lambda_j$，一旦两个特征值趋于重合，特征向量方向便对微小扰动高度敏感，而特征值本身仍保持光滑可控。
+由 @ref(eq-ma-eig-diff) 可见，谱间隔越小，特征向量的一阶变化可能越大，实际变化还取决于扰动在相应方向上的分量。重特征值处不能直接套用此式。例如 $A\left(t\right)=\operatorname{diag}\left(t,-t\right)$ 的最大特征值为 $\left\lvert t\right\rvert$，在 $t=0$ 处不可微。
 
-::: example {#ex-mc-square title="矩阵平方的导数可以写成两倍吗？"}
+::: example {#ex-mc-square title="矩阵平方映射的微分"}
 展开 $(X+tH)^2=X^2+t(XH+HX)+t^2H^2$。取 $X=\operatorname{diag}(1,2)$，令 $H$ 只有右上角为 $1$。此时 $XH=H$，$HX=2H$。导数作用在 $H$ 上得到 $3H$，直接写成 $2XH$ 就少了一项 $H$。
 :::
 
-::: exercise {#ex-mc-square-check title="换一个方向"}
+::: exercise {#ex-mc-square-check title="可交换扰动下的方向导数"}
 沿用上例，改取 $H=\operatorname{diag}(0,1)$，能否写成 $2XH$？
 :::
 

@@ -140,7 +140,7 @@ $\nabla f\left(\mathbf{x}\right) = \mathbf{A}\mathbf{x} - \mathbf{b}$，$\nabla^
 :::
 
 ::: exercise {#ex-ma-83 title="双侧矩阵最小二乘"}
-考虑 $f\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C} \right\rVert_{\mathrm{F}}^2$。
+考察 $f\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C} \right\rVert_{\mathrm{F}}^2$。
 
 1. 使用微分法推导梯度；
 2. 求驻点满足的矩阵方程；
@@ -217,7 +217,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-特征值为 $\lambda_{\pm}\left(t\right) = \left(3 \pm \sqrt{1 + 4t^2}\right) / 2$；$\lambda_{\pm}'\left(t\right) = \pm 2t / \sqrt{1 + 4t^2}$，$\lambda_{\pm}''\left(t\right) = \pm 2 / \left(1 + 4t^2\right)^{3/2}$；在 $t = 0$ 处 $\lambda_{\pm}'\left(0\right) = 0$，与 $\mathbf{v}_i\left(0\right)^{\mathsf{T}}\mathbf{A}'\left(0\right)\mathbf{v}_i\left(0\right) = 0$ 一致；主特征向量在 $t = 0$ 处的导数为 $\left(0, 1\right)^{\mathsf{T}}$。若特征值重合，分母 $\lambda_i - \lambda_j = 0$ 导致一阶特征向量导数奇异，单个特征向量不再唯一确定。
+特征值为 $\lambda_{\pm}\left(t\right) = \left(3 \pm \sqrt{1 + 4t^2}\right) / 2$；$\lambda_{\pm}'\left(t\right) = \pm 2t / \sqrt{1 + 4t^2}$，$\lambda_{\pm}''\left(t\right) = \pm 2 / \left(1 + 4t^2\right)^{3/2}$；在 $t = 0$ 处 $\lambda_{\pm}'\left(0\right) = 0$，与 $\mathbf{v}_i\left(0\right)^{\mathsf{T}}\mathbf{A}'\left(0\right)\mathbf{v}_i\left(0\right) = 0$ 一致；主特征向量在 $t = 0$ 处的导数为 $\left(0, 1\right)^{\mathsf{T}}$。本题的两个特征值始终相异。一般情况下，若特征值重合，单特征向量的求导公式出现零分母，不能直接使用。重特征空间内基的选取不唯一，不能由此断定每一种选取都不可微。
 :::
 
 ::: exercise {#ex-ma-88 title="矩阵指数的 Fréchet 导数"}
@@ -239,13 +239,15 @@ $$ {numbered=false}
 ## 实验核对
 
 ::: exercise {#ex-la-136 title="自动微分实验：矩阵梯度数值验证"}
-考虑矩阵损失函数 $L\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 + \frac{\lambda}{2}\left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2$（$\mathbf{A} \in \RR^{5 \times 3},\; \mathbf{X} \in \RR^{3 \times 2},\; \mathbf{B} \in \RR^{5 \times 2}$）：
+考察矩阵损失函数 $L\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 + \frac{\lambda}{2}\left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2$（$\mathbf{A} \in \RR^{5 \times 3},\; \mathbf{X} \in \RR^{3 \times 2},\; \mathbf{B} \in \RR^{5 \times 2}$）：
 
 1. 手动推导解析梯度 $\nabla_{\mathbf{X}} L$ 与海森算子 $H\left[\mathbf{E}\right]$；
-2. 设计中心差分公式 $\left(L\left(\mathbf{X} + h \mathbf{E}_{ij}\right) - L\left(\mathbf{X} - h \mathbf{E}_{ij}\right)\right) / \left(2h\right)$ 数值近似每个分量偏导；
+2. 记 $g\left(t\right)=L\left(X+tE_{ij}\right)$，用中心差分 $\frac{g\left(h\right)-g\left(-h\right)}{2h}$ 近似第 $\left(i,j\right)$ 个偏导数；
 3. 比较解析梯度、数值差分梯度与自动微分梯度，并分析改变步长 $h$ 时截断误差与舍入误差的权衡规律。
 :::
 
 ::: solution {fold="closed"}
-解析梯度为 $\nabla_{\mathbf{X}} L = \mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right) + \lambda \mathbf{X}$，海森算子为 $H\left[\mathbf{E}\right] = \mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{E} + \lambda \mathbf{E}$（向量化海森矩阵为 $\mathbf{I}_2 \otimes \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_3\right)$）。用标准基矩阵 $\mathbf{E}_{ij}$ 计算中心差分并与自动微分及解析梯度比对，在双精度下当步长取 $h \approx 10^{-5}$ 至 $10^{-6}$ 时误差最小。注意纯二次损失的三阶导数为零，故中心差分无截断误差；若在目标函数中追加非线性四次项 $\displaystyle \gamma \sum_{i,j} X_{ij}^4$ 再扫描步长 $h \in \left[10^{-12}, 10^{-1}\right]$，即可清晰观测到典型的 U 形总误差曲线：步长过大时受 $O\left(h^2\right)$ 截断误差主导，步长过小时受 $O\left(\epsilon_{\mathrm{mach}} / h\right)$ 浮点相消舍入误差主导。
+解析梯度为 $\nabla_{\mathbf{X}} L = \mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right) + \lambda \mathbf{X}$，海森算子为 $H\left[\mathbf{E}\right] = \mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{E} + \lambda \mathbf{E}$（向量化海森矩阵为 $\mathbf{I}_2 \otimes \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_3\right)$）。令 $g\left(t\right)=L\left(X+tE_{ij}\right)$。由于 $g$ 是至多二次的多项式，常数项和二次项在中心差分中恰好抵消。精确算术下，任意 $h\ne0$ 都得到 $g'\left(0\right)$。浮点运算中，过小的步长会使两个接近的函数值相减而损失有效数字，不能预先指定普遍最优的步长。自动微分结果应与解析梯度在舍入误差范围内一致。
+
+若另加四次项 $\gamma\sum_{i,j}X_{ij}^4$，相应梯度分量增加 $4\gamma X_{ij}^3$，中心差分还会多出 $4\gamma X_{ij}h^2$。此时才有非零的二阶截断误差（假设 $\gamma X_{ij}\ne0$）。
 :::

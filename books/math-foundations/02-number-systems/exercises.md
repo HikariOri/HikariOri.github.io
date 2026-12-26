@@ -36,7 +36,7 @@ $$ {numbered=false}
 和为 $\left[8,10\right]=\left[0,2\right]$，积为 $\left[31,46\right]=\left[0,15\right]$。最简输入为 $\left[0,5\right]$ 和 $\left[3,0\right]$，再算得到 $\left[3,5\right]$ 和 $\left[0,15\right]$，分别与原结果等价。
 :::
 
-::: exercise {#ex-num-rep-failure title="两栏之和能否定义整数的大小？"}
+::: exercise {#ex-num-rep-failure title="代表元与良定义性"}
 尝试在整数等价类上定义 $w\left(\left[a,b\right]\right)=a+b$。它是良定义的吗？改成 $\left\lvert a-b\right\rvert$ 呢？
 :::
 
@@ -54,7 +54,7 @@ $\left[0,0\right]=\left[1,1\right]$，但两栏之和分别为 $0,2$，所以第
 
 ## 分割、完备性与复数 {#sec-num-practice-complete}
 
-::: exercise {#ex-num-irr-cut-negative title="构造平方根时为什么保留所有负数？"}
+::: exercise {#ex-num-irr-cut-negative title="正平方根分割的下闭性"}
 若直接取 $A=\left\{q\in\QQ\mid q^2<2\right\}$，它是否是下分割？指出失败条件并给出两个有理数作证。
 :::
 
@@ -62,7 +62,7 @@ $\left[0,0\right]=\left[1,1\right]$，但两栏之和分别为 $0,2$，所以第
 $0\in A$，但更小的 $-2$ 不属于 $A$，所以它不向下封闭。@ref(eq-num-root-cut) 用额外的条件 $q<0$ 正是为了解决这个问题。
 :::
 
-::: exercise {#ex-num-cut-intersection title="交集一定给出下确界吗？"}
+::: exercise {#ex-num-cut-intersection title="分割的交与下确界"}
 对每个正整数 $n$ 取 $L_{1/n}$，求所有这些分割的交集。它是否满足分割定义？这族分割的下确界是什么？
 :::
 
@@ -78,7 +78,7 @@ $0\in A$，但更小的 $-2$ 不属于 $A$，所以它不向下封闭。@ref(eq-
 对每个正整数 $n$，都有 $0<a_n$，却没有 $0<b_n$。这种规则依赖代表元。要求存在固定 $\delta>0$ 使 $q+\delta$ 最终严格小于序列值，两列就都排除了 $0$。
 :::
 
-::: exercise {#ex-num-complex-metric title="乘法怎样改变距离？"}
+::: exercise {#ex-num-complex-metric title="复数乘法对距离的影响"}
 利用共轭证明 $\left\lvert zw\right\rvert=\left\lvert z\right\rvert\left\lvert w\right\rvert$，并求乘以 $1+\mathrm i$ 后点到原点的距离变成原来的多少倍。
 :::
 

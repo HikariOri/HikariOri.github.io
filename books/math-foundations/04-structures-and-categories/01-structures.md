@@ -7,10 +7,10 @@ title: 数学结构
 
 设 $X=\left\{a,b\right\}$ 是两位同学组成的集合。每天的出勤名单都是 $X$ 的子集。两天的名单可以比较谁包含谁，也可以合并成至少来过一天的名单。我们一直在使用同样的四张名单，却在问不同的问题。
 
-## 从集合中选出要用的数据 {#sec-cat-data}
+## 底集与附加结构 {#sec-cat-data}
 
 ::: definition {#def-cat-structure title="底集与结构"}
-承载数学对象的集合称为**底集**。在底集上指定运算、关系或特殊元素，并要求它们满足给定的公理，就得到一类常见的数学结构。
+承载数学对象的集合称为**底集**（underlying set）。在底集上指定运算、关系或特殊元素，并要求它们满足给定的公理，就得到一类常见的数学结构。
 
 底集 $M$ 上的二元运算是函数 $M\times M\to M$，二元关系是 $M\times M$ 的子集。前者要求每对输入有唯一的输出，后者只判断一对输入是否满足条件。
 :::
@@ -66,11 +66,11 @@ $$ {numbered=false}
 设 $e,u$ 都是单位元。按 $e$ 的左单位律，$e\ast u=u$。按 $u$ 的右单位律，$e\ast u=e$。故 $e=u$。
 :::
 
-::: example {#ex-cat-one-sided title="只验证一侧够吗？"}
+::: example {#ex-cat-one-sided title="双侧单位元的必要性"}
 在 $\left\{0,1\right\}$ 上定义 $x\ast y=y$。任意元素都满足左单位律。若存在右单位元 $u$，则对所有 $x$ 都有 $x=x\ast u=u$，与 $0\ne1$ 矛盾。
 :::
 
-## 子集什么时候继承结构 {#sec-cat-substructure}
+## 子结构与封闭性 {#sec-cat-substructure}
 
 要在子集上沿用原来的运算，先检查运算结果是否还在子集里。若原结构指定了常量，子结构也要保留它们。关系则可直接限制到子集中的对象对上。
 
@@ -80,7 +80,7 @@ $$ {numbered=false}
 去掉 $X$，再加入 $B$，得到 $\left\{\varnothing,A,B\right\}$。这次 $A\cup B=X$ 超出范围。若仅保留包含关系，三张名单仍组成偏序集。
 :::
 
-## 运算也能决定顺序 {#sec-cat-join-order}
+## 运算诱导的偏序 {#sec-cat-join-order}
 
 在名单中，判断 $S\subseteq T$ 只需检查 $S\cup T=T$。把这个观察推广，就能从一种运算恢复出一种关系。
 
@@ -113,7 +113,7 @@ $$ {numbered=false}
 故 $x\vee y\preceq u$，最小性成立。
 :::
 
-::: example {#ex-cat-lcm title="最小公倍数恢复哪种顺序？"}
+::: example {#ex-cat-lcm title="最小公倍数与整除偏序"}
 在正整数上取 $x\vee y=\lcm\left(x,y\right)$。它满足三个条件。由于 $\lcm\left(x,y\right)=y$ 等价于 $x$ 整除 $y$，得到的是 @ref(sec-sets-hasse) 中的整除偏序。比如 $4$ 与 $6$ 互不可比，最小上界为 $12$。
 :::
 

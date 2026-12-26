@@ -33,7 +33,7 @@ $D$ 恰是 $6$ 的全部正因数。两个正因数的最大公因数和最小�
 取 $S=T=\left\{a\right\}$，并集人数为 $1$，两个人数相加为 $2$。改用最大值后，取 $S=\left\{a\right\}$、$T=\left\{b\right\}$，并集人数为 $2$，两个人数的最大值为 $1$。两个版本都保持单位元，也都保序，但都没有保持指定的二元运算。
 :::
 
-::: exercise {#ex-cat-practice-union title="所有保持并的映射从何而来？"}
+::: exercise {#ex-cat-practice-union title="保持并的映射的刻画"}
 设 $X$ 有限，$h\colon\mathcal P\left(X\right)\to\mathcal P\left(Y\right)$ 保持空集和二元并。证明 $h$ 由它在单元素集上的值唯一决定。何时存在 $f\colon X\to Y$ 使 $h=f_*$？
 :::
 
@@ -49,7 +49,7 @@ $$ {numbered=false}
 
 ## 复合与自然性 {#sec-cat-practice-functors}
 
-::: exercise {#ex-cat-practice-group title="一个对象的范畴何时处处可逆？"}
+::: exercise {#ex-cat-practice-group title="单对象群胚与群"}
 把幺半群 $M$ 按 @ref(ex-cat-one-object) 看作只有一个对象的范畴。证明每个态射都是同构当且仅当 $M$ 是群。
 :::
 
@@ -65,7 +65,7 @@ $$ {numbered=false}
 若已有函子，$x\le y$ 给出箭头 $x\to y$，所以必须有 $F\left(x\right)\to F\left(y\right)$，即映射保序。若映射保序，目标箭头存在且唯一，函子在态射上的取值随之确定。恒等和复合的两边各有相同的源与靶，由唯一性自动相等。
 :::
 
-::: exercise {#ex-cat-practice-natural title="空名单也具有自然性吗？"}
+::: exercise {#ex-cat-practice-natural title="空集与自然性"}
 给每个集合 $X$ 指定函数 $\epsilon_X\colon X\to\mathcal P\left(X\right)$，将每个元素送到空集。它们是否给出从恒等函子到协变幂集函子的自然变换？
 :::
 
@@ -73,7 +73,7 @@ $$ {numbered=false}
 对任意 $f\colon X\to Y$ 和 $x\in X$，先写空名单再取像，结果是空集。先求 $f\left(x\right)$ 再写空名单，结果也是空集。$X$ 为空时两个复合都是同一个空函数。因此自然性对每个 $f$ 成立。
 :::
 
-::: exercise {#ex-cat-practice-classify title="还有第三种选法吗？"}
+::: exercise {#ex-cat-practice-classify title="自然变换的分类"}
 分类所有从集合范畴的恒等函子到协变幂集函子的自然变换。提示，先考虑单元素集 $E=\left\{\star\right\}$，再用函数 $i_x\colon E\to X$ 指定 $x$。
 :::
 

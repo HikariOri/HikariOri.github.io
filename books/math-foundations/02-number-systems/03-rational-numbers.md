@@ -35,7 +35,7 @@ $$ {numbered=false}
 
 因 $d\ne0$，消去 $d$ 得 $af=be$。这里可以看到非零条件在何处起作用。
 
-::: example {#ex-num-zero-denominator title="如果允许零分母，会先坏在哪里？"}
+::: example {#ex-num-zero-denominator title="分母非零的必要性"}
 若把全部整数对都放进来，$\left(0,0\right)$ 与任何记录的交叉乘积都为零。于是
 
 $$
@@ -97,9 +97,9 @@ $$
 =\frac{ac}{bd}+\frac{ae}{bf}.
 $$ {numbered=false}
 
-比较时先通到同一正分母，就可以比较整数分子。两边加上同一个数保持次序，同乘正数也保持次序。满足这些域运算和序相容条件的结构称为**有序域**。
+比较时先通到同一正分母，就可以比较整数分子。两边加上同一个数保持次序，同乘正数也保持次序。满足这些域运算和序相容条件的结构称为**有序域**（ordered field）。
 
-## 稠密性没有填满所有缺口 {#sec-num-density}
+## 有理数的非完备性 {#sec-num-density}
 
 ::: proposition {#prop-num-density title="任意两个不同有理数之间都有有理数"}
 若 $p,q\in\QQ$ 且 $p<q$，则存在 $r\in\QQ$ 使 $p<r<q$。
@@ -109,7 +109,7 @@ $$ {numbered=false}
 取 $r=\left(p+q\right)/2$。由有理数的运算封闭性知 $r\in\QQ$，且 $r-p=q-r=\left(q-p\right)/2>0$。
 :::
 
-::: example {#ex-num-gap title="为什么中点法找不到平方恰为二的分数？"}
+::: example {#ex-num-gap title="有理数的稠密性与完备性"}
 从 $1$ 和 $2$ 开始，每次比较中点的平方与 $2$，保留平方分居两侧的半段。
 
 | 中点 | 平方 | 保留区间 |

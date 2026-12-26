@@ -39,7 +39,7 @@ $$ {#eq-stat-mahalanobis}
 
 ### 均值向量、协方差矩阵与相关系数矩阵
 
-考虑 $N\geq 2$ 个 $d$ 维实值观测样本 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \in \RR^d$。样本均值向量为 $\displaystyle \bar{\mathbf{x}} = \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i$。将各样本减去均值后按行排成中心化数据矩阵 $\mathbf{X} \in \RR^{N \times d}$（第 $i$ 行为 $\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$），则样本协方差矩阵为
+考察 $N\geq 2$ 个 $d$ 维实值观测样本 $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \in \RR^d$。样本均值向量为 $\displaystyle \bar{\mathbf{x}} = \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i$。将各样本减去均值后按行排成中心化数据矩阵 $\mathbf{X} \in \RR^{N \times d}$（第 $i$ 行为 $\left(\mathbf{x}_i - \bar{\mathbf{x}}\right)^{\mathsf{T}}$），则样本协方差矩阵为
 
 $$
 \begin{aligned}
@@ -112,7 +112,7 @@ $$ {#eq-la-pca-svd}
 沿用 @ref(math-algebra::ex-la-pca-four) 的四个点 $(\pm 2,\pm1)$，四种符号组合各取一次。样本量为 $4$，因此协方差矩阵是 $\operatorname{diag}(16/3,4/3)$。第一主轴水平，解释了 $16/20=80\%$ 的总方差。丢弃的方差乘以 $N-1$ 得 $4$，恰好等于四个点到横轴的距离平方和。
 :::
 
-::: exercise {#ex-la-pca-check title="第一主成分会随平移改变吗？"}
+::: exercise {#ex-la-pca-check title="中心化主成分分析的平移不变性"}
 把四个样本同时加上 $\left(10,5\right)$。重新中心化后，第一主轴方向和样本 $\left(12,6\right)$ 的重构点分别是什么？
 :::
 
@@ -228,7 +228,7 @@ $$
   = \begin{bmatrix} 4 & 6 \\ 6 & 14 \end{bmatrix};
 $$ {numbered=false}
 
-一般多因子模型的协方差公式为 $\boldsymbol{\Sigma}_{\mathbf{x}} = \mathbf{B} \boldsymbol{\Sigma}_{\mathbf{f}} \mathbf{B}^{\mathsf{T}} + \boldsymbol{\Sigma}_{\boldsymbol{\varepsilon}}$。
+一般地，展开协方差会出现交叉项 $B\operatorname{Cov}\left(f,\varepsilon\right)$ 及其转置。若因子与噪声不相关，则两项均为零，故 $\boldsymbol{\Sigma}_{\mathbf{x}} = \mathbf{B} \boldsymbol{\Sigma}_{\mathbf{f}} \mathbf{B}^{\mathsf{T}} + \boldsymbol{\Sigma}_{\boldsymbol{\varepsilon}}$。
 :::
 
 ::: exercise {#ex-la-120 title="LDA 与广义瑞利商"}
@@ -236,7 +236,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-对应广义特征值问题 $\mathbf{S}_B \mathbf{w} = \lambda \mathbf{S}_W \mathbf{w}$；因 $\mathbf{S}_B = \mathbf{d}\mathbf{d}^{\mathsf{T}}$ 秩为 $1$，唯一非零广义特征向量平行于 $\mathbf{S}_W^{-1}\mathbf{d} = \left(1, 1\right)^{\mathsf{T}}$，最大广义瑞利商为 $\mathbf{d}^{\mathsf{T}} \mathbf{S}_W^{-1}\mathbf{d} = 3$。
+对应广义特征值问题 $\mathbf{S}_B \mathbf{w} = \lambda \mathbf{S}_W \mathbf{w}$；因 $\mathbf{S}_B = \mathbf{d}\mathbf{d}^{\mathsf{T}}$ 秩为 $1$，非零广义特征值所对应的全部非零特征向量均平行于 $\mathbf{S}_W^{-1}\mathbf{d} = \left(1, 1\right)^{\mathsf{T}}$，最大广义瑞利商为 $\mathbf{d}^{\mathsf{T}} \mathbf{S}_W^{-1}\mathbf{d} = 3$。
 :::
 
 ## 时间序列分析、极值理论与金融统计 {#sec-stat-ts-evt}
@@ -451,7 +451,7 @@ $$ {numbered=false}
   故 $D_{\mathrm{KL}}\left(P \,\|\, Q\right) \geq 0$；等号成立当且仅当对所有 $p_x > 0$ 有 $q_x / p_x = 1$ 且 $\displaystyle \sum_{x: p_x > 0} q_x = 1$，即 $P = Q$。
 :::
 
-由@ref(eq-stat-ce-kl)可见，当真实数据分布 $P$ 固定时，最小化经验交叉熵（即最大化对数似然）等价于在模型族中寻找与真实分布 KL 散度最接近的分布。基于 KL 散度渐近无偏估计与拉普拉斯边缘似然近似，导出模型选择的两大经典信息准则（$k$ 为自由参数个数，$\hat{L}$ 为最大似然值，$n$ 为样本量）：
+由 @ref(eq-stat-ce-kl) 可知，当真实分布 $P$ 固定且相关熵有限时，最小化总体交叉熵等价于最小化 $D_{\mathrm{KL}}\left(P\Vert Q\right)$。有限样本中，最小化经验负对数似然等价于最大似然估计。对有限离散样本空间，此时散度的第一项是经验分布 $\widehat P_n$，通常不同于 $P$。基于 KL 散度渐近无偏估计与拉普拉斯边缘似然近似，导出模型选择的两大经典信息准则（$k$ 为自由参数个数，$\hat{L}$ 为最大似然值，$n$ 为样本量）：
 
 $$
 \operatorname{AIC} = 2k - 2\ln\hat{L}, \qquad \operatorname{BIC} = k\ln n - 2\ln\hat{L}.

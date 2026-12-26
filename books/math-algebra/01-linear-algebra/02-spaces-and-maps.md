@@ -9,7 +9,7 @@ title: "线性空间（向量空间）"
 
 位移可以画成箭头，声压记录是一整条曲线。我们能对它们做同样的两件事，**相加**和**乘一个数**。线性代数把这两种运算及其规律单独拿出来研究 [@axler-ladw]。
 
-## 什么是线性空间 {#sec-la-vector-spaces}
+## 线性空间的定义 {#sec-la-vector-spaces}
 
 先选定允许用来做数乘的数，称为**标量**。本篇主要使用实数域 $\RR$，遇到复数域 $\CC$ 会特别说明。集合、标量域和运算都要指明，才能判断一个对象是不是线性空间。
 
@@ -42,9 +42,9 @@ title: "线性空间（向量空间）"
 若 $z,z'$ 都是零向量，则 $z=z+z'=z'$。由分配律，$0v=(0+0)v=0v+0v$，两边加上 $0v$ 的加法逆元即得 $0v=\mathbf 0$。同理，从 $a(\mathbf 0+\mathbf 0)=a\mathbf 0$ 得 $a\mathbf 0=\mathbf 0$。最后，$v+(-1)v=(1-1)v=\mathbf 0$，所以 $(-1)v$ 正是 $v$ 的加法逆元。
 :::
 
-## 哪些对象可以当向量 {#sec-la-vector-examples}
+## 线性空间的典型实例 {#sec-la-vector-examples}
 
-::: example {#ex-la-function-pointwise title="多项式相加时，向量在哪里？"}
+::: example {#ex-la-function-pointwise title="多项式的向量加法"}
 设 $p(t)=1+t$，$q(t)=1-t$。先在每个输入处算 $2p(t)+q(t)$，得到 $3+t$。也可以先把常数项和一次项的系数分别相加，得到 $(3,1)$，再写回 $3+t$。这里的向量是整个多项式，$(3,1)$ 是它按 $1,t$ 的顺序列出的坐标。
 :::
 
@@ -59,21 +59,21 @@ title: "线性空间（向量空间）"
 
 例如，连续函数的和以及实数倍仍然连续。其余运算规律逐点归结为实数运算规律。采样时要区分**函数本身**和它的样本。函数 $t(1-t)$ 和零函数在两个端点取值相同，在中点却不同。
 
-::: example {#ex-la-exact-degree title="为什么要说次数不超过 2？"}
+::: example {#ex-la-exact-degree title="次数上界与加法封闭性"}
 次数恰为 2 的多项式 $t^2+t$ 和 $-t^2$ 相加只剩 $t$。这个集合对加法不封闭，乘以零也会离开集合。允许低次项和零多项式后，这两个问题都消失了。
 :::
 
-## 标量域改变了什么 {#sec-la-scalars}
+## 标量域与维数 {#sec-la-scalars}
 
-::: example {#ex-la-complex-field title="从 1 出发，能否得到虚数单位？"}
+::: example {#ex-la-complex-field title="复数的标量域与张成空间"}
 只许乘实数时，$1$ 的倍数落在实轴上。再加一个方向 $\mathrm i$，才能写出任意 $a+b\mathrm i$。若允许乘复数，直接用 $a+b\mathrm i$ 乘 $1$ 就够了。于是同一个集合 $\CC$ 在实数域上是二维的，在复数域上是一维的。维数的严格定义见 @ref(def-la-basis-dim)。
 :::
 
 ![实数倍只能覆盖实轴，复数倍可以覆盖整个复平面](../assets/figures/la-scalars.svg) {#fig-la-scalars caption="两幅图都从复数 1 出发。着色部分表示允许的标量倍数，目标点都是 2 + i。"}
 
-线性空间的公理没有规定长度和夹角。在有限维实线性空间上再选定内积，就得到**欧氏空间**。例如 $\RR^2$ 上的标准点积给出熟悉的长度与垂直关系，详见 @ref(sec-la-inner-product)。接下来依次研究 @ref(ch-la-subspaces, text="线性子空间")、@ref(ch-la-bases, text="基与坐标") 和 @ref(ch-la-maps, text="线性映射")。换基的两条计算路线见 @ref(ex-la-basis-similarity)，对偶基见 @ref(ex-la-dual-readings)。
+线性空间的公理没有规定长度和夹角。在有限维实线性空间上再选定内积，就得到**欧氏空间**（Euclidean space）。例如 $\RR^2$ 上的标准点积给出熟悉的长度与垂直关系，详见 @ref(sec-la-inner-product)。接下来依次研究 @ref(ch-la-subspaces, text="线性子空间")、@ref(ch-la-bases, text="基与坐标") 和 @ref(ch-la-maps, text="线性映射")。换基的两条计算路线见 @ref(ex-la-basis-similarity)，对偶基见 @ref(ex-la-dual-readings)。
 
-::: exercise {#ex-la-monic title="首一多项式能组成线性空间吗？"}
+::: exercise {#ex-la-monic title="首一多项式的封闭性"}
 实系数首一二次多项式全体在通常运算下能组成实线性空间吗？若只观察两个这样的多项式的差，会得到什么集合？
 :::
 

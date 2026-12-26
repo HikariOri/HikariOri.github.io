@@ -33,7 +33,7 @@ $$
 R_A=\left\{x\in A\mid x\notin x\right\}.
 $$ {numbered=false}
 
-::: example {#ex-sets-russell-bounded title="加上筛选范围后，矛盾去了哪里？"}
+::: example {#ex-sets-russell-bounded title="分离公理与罗素悖论"}
 让 $x$ 取 $R_A$ 本身，这次必须同时检查两个条件。
 
 $$
@@ -61,18 +61,18 @@ $$ {numbered=false}
 ::: table {#tab-sets-zfc-axioms caption="ZF 的常用公理与公理模式"}
 | **公理名称** | **数学内容与核心作用** |
 | --- | --- |
-| 外延公理（Extensionality） | $\forall A\,\forall B,\;\left[\forall x\,\left(x \in A \Leftrightarrow x \in B\right)\right] \Rightarrow A = B$：集合由元素唯一决定 |
+| 外延公理（Extensionality） | $\forall A\,\forall B,\;\left[\forall x\,\left(x \in A \leftrightarrow x \in B\right)\right] \to A = B$：集合由元素唯一决定 |
 | 空集公理（Empty Set） | $\exists A\,\forall x,\, x \notin A$：保证空集 $\emptyset$ 存在 |
 | 配对公理（Pairing） | 对任意 $a, b$ 存在集合 $\left\{a, b\right\}$（取 $a = b$ 得单元素集 $\left\{a\right\}$） |
 | 并集公理（Union） | 对任意集合 $A$ 存在广义并 $\displaystyle \bigcup A = \left\{x \mid \exists B \in A,\, x \in B\right\}$ |
 | 幂集公理（Power Set） | 对任意集合 $A$ 存在幂集 $\mathcal{P}\left(A\right) = \left\{B \mid B \subseteq A\right\}$ |
-| 无穷公理（Infinity） | 存在归纳集 $I$ 满足 $\emptyset \in I$ 且 $x \in I \Rightarrow x \cup \left\{x\right\} \in I$，由此导出 $\omega = \NN$ |
+| 无穷公理（Infinity） | 存在归纳集 $I$ 满足 $\emptyset \in I$ 且 $x \in I \to x \cup \left\{x\right\} \in I$，由此导出 $\omega = \NN$ |
 | 分离公理模式（Separation） | 对给定集合 $A$ 及合法一阶公式 $\varphi$，存在子集 $\left\{x \in A \mid \varphi\left(x\right)\right\}$ |
 | 替换公理模式（Replacement） | 若一阶公式定义类函数 $F$，则集合 $A$ 的像 $\left\{F\left(x\right) \mid x \in A\right\}$ 仍为集合 |
 | 正则公理（Foundation） | 任意非空集合 $A$ 存在 $x \in A$ 使 $x \cap A = \emptyset$，排除循环隶属与无穷降链 |
 :::
 
-::: example {#ex-sets-build-pair title="构造有序对需要几次配对？"}
+::: example {#ex-sets-build-pair title="有序对的集合构造"}
 给定 $a,b$，把 $a$ 和自身配对，得到单元素集 $\left\{a\right\}$。再把 $a,b$ 配对，得到 $\left\{a,b\right\}$。最后对这两个集合使用一次配对公理，得到
 
 $$
@@ -102,7 +102,7 @@ V_\lambda&=\bigcup_{\beta<\lambda}V_\beta.
 \end{aligned}
 $$ {#eq-sets-cumulative}
 
-::: example {#ex-sets-first-ranks title="前四层里各有几个集合？"}
+::: example {#ex-sets-first-ranks title="累积层级的初始基数"}
 用 $0=\emptyset$ 和 $1=\left\{0\right\}$ 简写，得到
 
 $$
@@ -163,7 +163,7 @@ $$ {#eq-sets-ac}
 
 **证明一个方向。** 假设良序定理成立。对集合族的并集赋予一个良序，再取每个 $A_i$ 在这个良序下的最小元，即得选择函数。这说明良序定理推出选择公理。其余方向的证明见 [@jech-set-theory]。
 
-::: example {#ex-sets-choice-section title="满射怎样得到右逆？"}
+::: example {#ex-sets-choice-section title="选择公理与满射的右逆"}
 给定满射 $f\colon X\to Y$，每个 $y\in Y$ 的纤维 $F_y=f^{-1}\left(\left\{y\right\}\right)$ 都非空。对这族集合应用选择公理，得到 $g\left(y\right)\in F_y$。按纤维的定义，$f\left(g\left(y\right)\right)=y$，所以 $g$ 是右逆。
 
 例如平方映射 $\RR\to\left[0,+\infty\right)$ 有明确的选法 $g\left(y\right)=\sqrt y$。用这个具体公式就能构造右逆。一般满射未必附带这样的选取规则。
@@ -183,7 +183,7 @@ $$ {#eq-sets-ac}
 
 ## 随堂练习 {#sec-sets-axioms-review}
 
-::: exercise {#ex-sets-choice-wording title="集合族非空，是否就能作选择？"}
+::: exercise {#ex-sets-choice-wording title="非空集合族与非空集合的族"}
 取 $A_1=\left\{1\right\}$、$A_2=\emptyset$。检验「每个非空集合族都有选择函数」这句话，再写出正确条件。
 :::
 
@@ -212,7 +212,7 @@ $$
 $$ {#eq-sets-ch-indep}
 :::
 
-::: example {#ex-sets-consistency-logic title="第二条为什么排除了 CH 的证明？"}
+::: example {#ex-sets-consistency-logic title="连续统假设的不可证性"}
 假如 ZFC 证明了 CH，添加 $\neg\mathrm{CH}$ 后原证明依然有效，于是新理论能同时推出 CH 及其否定。这与第二条矛盾。交换两边的角色，就能用第一条排除 $\neg\mathrm{CH}$ 的证明。
 :::
 

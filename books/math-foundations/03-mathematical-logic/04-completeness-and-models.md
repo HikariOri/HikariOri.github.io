@@ -12,7 +12,7 @@ title: 完备性与模型论基础
 固定带等号的经典一阶逻辑，采用标准的经典自然演绎系统，包括反证法和等号规则。以下 $\Gamma$ 为一组句子，$A$ 为句子，$\bot$ 表示矛盾。
 
 ::: definition {#def-logic-consistency title="相容与可满足"}
-若 $\Gamma\nvdash\bot$，称 $\Gamma$ **相容**。若存在结构 $\mathcal M$ 使 $\mathcal M\models\Gamma$，称 $\Gamma$ **可满足**。前者问能否导出矛盾，后者要求找到一个使所有前提同时为真的解释。
+若 $\Gamma\nvdash\bot$，称 $\Gamma$ **相容**（consistent）。若存在结构 $\mathcal M$ 使 $\mathcal M\models\Gamma$，称 $\Gamma$ **可满足**（satisfiable）。前者问能否导出矛盾，后者要求找到一个使所有前提同时为真的解释。
 :::
 
 ::: theorem {#thm-logic-sound-complete title="一阶逻辑的可靠性与完备性"}
@@ -40,7 +40,7 @@ $$ {numbered=false}
 若只知道通用规则和 $L\left(a\right)$，增加 $\neg T\left(a\right)$ 后仍有 @ref(ex-logic-device-reverse) 的模型。由可靠性，原来两个前提推不出 $T\left(a\right)$。
 :::
 
-## 怎样从相容性造出模型 {#sec-logic-henkin}
+## 亨金模型的构造 {#sec-logic-henkin}
 
 假设 $\Gamma\nvdash A$。由经典反证法，$\Gamma\cup\left\{\neg A\right\}$ 相容，否则就能解除 $\neg A$ 推出 $A$。只要给这组相容的句子造出模型，就有了 $\Gamma\not\models A$ 的反例。这正是完备性的逆否命题。
 
@@ -89,7 +89,7 @@ $$ {numbered=false}
 所以没有一组一阶句子能恰好刻画所有有限结构。否则它既应有上述无穷模型，又只允许有限模型。
 :::
 
-## 模型有多大 {#sec-logic-skolem}
+## 模型的基数 {#sec-logic-skolem}
 
 在可数语言中，有限长闭项至多可数，取商也不会增加基数。将亨金构造用于任意有模型的理论，即得勒文海姆–斯科伦定理的一个特例。
 
@@ -109,7 +109,7 @@ $$ {numbered=false}
 忘掉 $c$ 的名字，那个元素仍在论域中。它大于每个标准数码的解释，故模型与标准自然数不同构，尽管二者满足完全相同的一阶算术句子。
 :::
 
-::: exercise {#ex-logic-model-bound title="为什么不能固定一个有限上界？"}
+::: exercise {#ex-logic-model-bound title="模型基数的有限上界"}
 若某一阶理论的所有模型都有限，证明存在自然数 $N$，使每个模型至多有 $N$ 个元素。
 :::
 

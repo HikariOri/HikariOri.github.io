@@ -9,7 +9,7 @@ title: 保持结构的映射
 
 如果周一只有 $a$ 来，周二只有 $b$ 来，两天都有人到场的小组是 $r$。但没有任何一个人两天都来。先按小组汇总会丢失什么信息？
 
-## 先运算还是先映射 {#sec-cat-hom}
+## 同态与运算保持性 {#sec-cat-hom}
 
 ::: definition {#def-cat-hom title="幺半群同态与保序映射"}
 设 $M,N$ 是幺半群，运算分别为 $\ast,\diamond$，单位元分别为 $e_M,e_N$。若函数 $h\colon M\to N$ 满足
@@ -21,10 +21,10 @@ h\left(e_M\right)&=e_N,
 \end{aligned}
 $$ {numbered=false}
 
-就称 $h$ 为**幺半群同态**。若两边指定的是偏序，则称满足 $x\le_M y\implies h\left(x\right)\le_N h\left(y\right)$ 的映射为**保序映射**，也称单调映射。
+就称 $h$ 为**幺半群同态**（monoid homomorphism）。若两边指定的是偏序，则称满足 $x\le_M y\implies h\left(x\right)\le_N h\left(y\right)$ 的映射为**保序映射**（order-preserving map），也称单调映射。
 :::
 
-::: example {#ex-cat-direct title="按组汇总保持并，会保持交吗？"}
+::: example {#ex-cat-direct title="直接像对并与交的保持性"}
 函数 $f$ 作用于一个人。对整张名单取像，得到另一个函数
 
 $$
@@ -42,13 +42,13 @@ $$ {numbered=false}
 第二行右侧允许两天由不同的人代表同一组，左侧却要求同一个人两天都在。一般地，保持所有二元交恰好要求 $f$ 是单射。若还要求保持交的单位元，就还要有 $f\left(X\right)=Y$。
 :::
 
-::: example {#ex-cat-unit-failure title="为什么要单独检查单位元？"}
+::: example {#ex-cat-unit-failure title="幺半群同态的单位元条件"}
 把每张名单都送到 $\left\{r\right\}$ 的常值映射保持二元并，因为 $\left\{r\right\}\cup\left\{r\right\}=\left\{r\right\}$。它却把空名单也送到 $\left\{r\right\}$，不满足单位元条件。
 
 群有逆元，情形有所不同。若映射保持群乘法，则 $h\left(e\right)=h\left(e\right)h\left(e\right)$，两边左乘 $h\left(e\right)$ 的逆元即可推出它保持单位元。参见 @ref(math-algebra::def-alg-homomorphism, text="《代数学》中的群同态")。
 :::
 
-## 保持运算能推出保序吗 {#sec-cat-monotone}
+## 运算保持性与保序性 {#sec-cat-monotone}
 
 ::: proposition {#prop-cat-monotone title="保持二元并就保持包含关系"}
 若 $h\colon\mathcal P\left(X\right)\to\mathcal P\left(Y\right)$ 保持二元并，则 $h$ 保序。
@@ -72,7 +72,7 @@ $$ {numbered=false}
 让 $h$ 在 $S=X$ 时返回 $\left\{r\right\}$，其余情况返回空集。增加出勤者不会让已登记的小组消失，因此 $h$ 保序。可是 $A,B$ 分别都达不到登记条件，合起来却能达到。于是 $h$ 不保持并。
 :::
 
-## 双射何时给出同构 {#sec-cat-isomorphism}
+## 双射与同构 {#sec-cat-isomorphism}
 
 两个同类结构之间的映射若保持指定结构，并有一个也保持结构的双侧逆，就称为**同构**。同构可以往返传递结构信息。仅知道底集等势，仍须检查两个方向。
 
@@ -96,7 +96,7 @@ $$ {numbered=false}
 又因为 $h\left(e_M\right)=e_N$，两边应用 $k$ 得 $k\left(e_N\right)=e_M$。
 :::
 
-::: example {#ex-cat-complement title="取补如何交换两种结构"}
+::: example {#ex-cat-complement title="取补映射与对偶结构"}
 令 $c\left(S\right)=X\setminus S$。由德摩根律，$c\left(S\cup T\right)=c\left(S\right)\cap c\left(T\right)$，且 $c\left(\varnothing\right)=X$。取补两次回到原集合，因此 $c$ 给出从并幺半群到交幺半群的同构。
 :::
 

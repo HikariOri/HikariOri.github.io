@@ -73,7 +73,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-la-7 title="柯西–施瓦茨不等式"}
-证明 $\left\lvert \mathbf{x}^{\mathsf{T}} \mathbf{y} \right\rvert \leq \left\lVert \mathbf{x} \right\rVert_2 \left\lVert \mathbf{y} \right\rVert_2$，并给出等号成立的充要条件（提示：考虑 $\left\lVert \mathbf{x} - t\mathbf{y} \right\rVert_2^2 \geq 0$）。
+证明 $\left\lvert \mathbf{x}^{\mathsf{T}} \mathbf{y} \right\rvert \leq \left\lVert \mathbf{x} \right\rVert_2 \left\lVert \mathbf{y} \right\rVert_2$，并给出等号成立的充要条件（提示：考察 $\left\lVert \mathbf{x} - t\mathbf{y} \right\rVert_2^2 \geq 0$）。
 :::
 
 ::: solution {fold="closed"}
@@ -291,11 +291,21 @@ $W_1, W_4$ 是子空间；$W_2$ 不含零向量；$W_3$ 不对加法封闭，例
 :::
 
 ::: exercise {#ex-la-21 title="超平面的基与维数"}
-求向量空间 $V = \left\{\left(x, y, z, w\right)^{\mathsf{T}} \in \RR^4 \mid x + y + z + w = 0\right\}$ 的一组基与维数。
+在 $\RR^4$ 中，设 $V$ 是满足 $x+y+z+w=0$ 的列向量 $\left(x,y,z,w\right)^{\mathsf T}$ 组成的子空间。求 $V$ 的一组基与维数。
 :::
 
 ::: solution {fold="closed"}
-一组基为 $\left\{\left(1, 0, 0, -1\right)^{\mathsf{T}},\; \left(0, 1, 0, -1\right)^{\mathsf{T}},\; \left(0, 0, 1, -1\right)^{\mathsf{T}}\right\}$，维数为 $3$。
+由 $w=-x-y-z$ 得每个向量均可唯一写成 $xv_1+yv_2+zv_3$，其中
+
+$$
+\begin{aligned}
+v_1&=\left(1,0,0,-1\right)^{\mathsf T},\\
+v_2&=\left(0,1,0,-1\right)^{\mathsf T},\\
+v_3&=\left(0,0,1,-1\right)^{\mathsf T}.
+\end{aligned}
+$$ {numbered=false}
+
+比较前三个坐标即可确认系数唯一，故这三个向量构成一组基，$\dim V=3$。
 :::
 
 ::: exercise {#ex-la-22 title="多项式空间的基与坐标"}
@@ -558,7 +568,9 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-两种方法均得 $\det\left(\mathbf{A}\right) = -2$。
+按第一行展开得 $\det A=1\cdot2-2\cdot\left(-1\right)+3\cdot\left(-2\right)=-2$。
+
+消元时先作 $R_3\gets R_3-R_1$，再作 $R_3\gets R_3+R_2$。第三行依次为 $\left(0,-2,-2\right)$ 与 $\left(0,0,-1\right)$。倍加不改变行列式，故 $\det A=1\cdot2\cdot\left(-1\right)=-2$。
 :::
 
 ::: exercise {#ex-la-44 title="二阶逆矩阵"}
@@ -646,7 +658,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$x = 1,\; y = 2,\; z = 3$。
+将第二行减去第一行的两倍，第三行减去第一行，得 $-3y-z=-9$ 与 $y-2z=-4$。前式加上后式的三倍得 $-7z=-21$，故 $z=3$。回代得 $y=2$、$x=1$。
 :::
 
 ::: exercise {#ex-la-50 title="含参线性方程组"}
@@ -704,7 +716,11 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\left(x, y, z\right) = \left(1, 2, 2\right)$。
+令 $a=\left(1,2,2\right)^{\mathsf T}$，则 $a^{\mathsf T}a=9$。
+
+**正交投影法。** 任一可行向量 $u$ 在 $a$ 方向上的投影为 $a\left(a^{\mathsf T}u\right)/9=a$。因此 $u=a+v$，其中 $v\perp a$。由勾股定理，范数最小当且仅当 $v=0$。
+
+**拉格朗日乘子法。** 取 $L=\frac12u^{\mathsf T}u+\lambda\left(a^{\mathsf T}u-9\right)$。驻点条件给出 $u=-\lambda a$，代入约束得 $\lambda=-1$。故唯一最小范数解为 $\left(1,2,2\right)^{\mathsf T}$。
 :::
 
 ::: exercise {#ex-la-54 title="岭回归"}
@@ -720,7 +736,9 @@ $\left(x, y, z\right) = \left(1, 2, 2\right)$。
 :::
 
 ::: solution {fold="closed"}
-$c = \frac{13}{4}$；一般加权正规方程为 $\mathbf{A}^{\mathsf{T}} \mathbf{W} \mathbf{A} \mathbf{x} = \mathbf{A}^{\mathsf{T}} \mathbf{W} \mathbf{b}$。
+对常数 $c$ 求导，令 $2\sum_i w_i\left(c-y_i\right)=0$，得到加权平均 $c=\left(1+2+2\cdot5\right)/4=13/4$。二阶导数为 $8>0$。
+
+一般情形记残差 $r=Ax-b$。因 $W$ 对称，目标函数的微分为 $2r^{\mathsf T}WA\,\mathrm dx$。令梯度为零得 $A^{\mathsf T}WAx=A^{\mathsf T}Wb$。海森矩阵 $2A^{\mathsf T}WA$ 半正定，故任一解均为全局极小点，满列秩时解唯一。
 :::
 
 ::: exercise {#ex-la-56 title="最小二乘正规方程证明"}
@@ -926,7 +944,7 @@ $\mathbf{B}$ 的正、负、零特征值各 $1$ 个。可逆坐标变换 $\mathb
 :::
 
 ::: exercise {#ex-la-71 title="勒夫纳偏序的求逆反序性"}
-设 $\mathbf{A}, \mathbf{B}$ 为实对称正定矩阵，且 $\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}$，证明 $\mathbf{B}^{-1} \succeq \mathbf{A}^{-1}$（提示：考虑 $\mathbf{B}^{-1/2} \mathbf{A} \mathbf{B}^{-1/2}$ 的特征值）。
+设 $\mathbf{A}, \mathbf{B}$ 为实对称正定矩阵，且 $\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}$，证明 $\mathbf{B}^{-1} \succeq \mathbf{A}^{-1}$（提示：考察 $\mathbf{B}^{-1/2} \mathbf{A} \mathbf{B}^{-1/2}$ 的特征值）。
 :::
 
 ::: solution {fold="closed"}

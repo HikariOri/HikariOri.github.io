@@ -109,7 +109,7 @@ $$ {#eq-ma-sylvester-cond}
 
 在控制理论与动力系统稳定性分析中，最重要的特例是 Lyapunov 方程。若实方阵 $\mathbf{A}$ 的所有特征值实部均严格小于零，称 $\mathbf{A}$ 为 Hurwitz 稳定矩阵。
 
-::: example {#ex-ma-sylvester-entries title="两个对角矩阵如何决定每个未知量？"}
+::: example {#ex-ma-sylvester-entries title="对角系数矩阵方程的逐项求解"}
 在 @ref(eq-ma-sylvester) 中取 $A=\operatorname{diag}(1,2)$、$B=\operatorname{diag}(3,4)$，令 $C$ 的四个元素均为 $1$。左乘按行缩放，右乘按列缩放，所以 $(a_{ii}+b_{jj})x_{ij}=1$。解为
 
 $$

@@ -9,15 +9,25 @@ title: 数学语言与证明方法习题
 
 ## 从符号到陈述 {#sec-lang-practice-symbols}
 
-::: exercise {#ex-lang-product title="求积换指标"}
-展开 $\displaystyle\prod_{j=0}^{2}\left(2j+1\right)$，再把下界改成 $1$，保持乘积中每一项不变。
+::: exercise {#ex-lang-product title="连续正奇数的乘积与阶乘"}
+设 $n\in\NN^+$。将 @ref(ex-lang-product-index) 推广到前 $n$ 个正奇数的乘积，分别以 $0$ 和 $1$ 为求积下界，并用阶乘表示该乘积。
 :::
 
 ::: solution {fold="closed"}
-三个因子依次为 $1,3,5$，乘积为 $15$。令 $k=j+1$，则 $j=k-1$，新指标依次取 $1,2,3$，原式可写为 $\displaystyle\prod_{k=1}^{3}\left(2k-1\right)$。
+用 $k=j+1$ 平移求积指标。把从 $1$ 到 $2n$ 的全部整数按奇偶性分组，偶数的乘积为 $2^n n!$，故
+
+$$
+\begin{aligned}
+\prod_{j=0}^{n-1}\left(2j+1\right)
+&=\prod_{k=1}^{n}\left(2k-1\right)\\
+&=\frac{\left(2n\right)!}{2^n n!}.
+\end{aligned}
+$$ {numbered=false}
+
+取 $n=3$，右侧为 $720/48=15$，与章内练习一致。
 :::
 
-::: exercise {#ex-lang-domain-practice title="等式在哪些实数上成立？"}
+::: exercise {#ex-lang-domain-practice title="代数恒等式的成立范围"}
 有人把 $\sqrt{x^2}$ 化为 $x$，另有人把 $\left(x^2-4\right)/\left(x-2\right)$ 化为 $x+2$。分别给出等式成立的全部实数范围。
 :::
 
@@ -27,8 +37,8 @@ title: 数学语言与证明方法习题
 
 ## 判断推理方向 {#sec-lang-practice-logic}
 
-::: exercise {#ex-lang-card-practice title="把卡片规则改成双向等价"}
-仍看 A、B、4、7 四张卡片。若规则是「字母是 A 当且仅当数字为偶数」，哪些必须翻？为每一张给出可能违反规则的背面。
+::: exercise {#ex-lang-card-practice title="双条件的反例检验"}
+四张卡片各有一面写字母，另一面写整数，可见面依次为 A、B、4、7。若规则是「字母是 A 当且仅当数字为偶数」，哪些必须翻？为每一张给出可能违反规则的背面。
 :::
 
 ::: solution {fold="closed"}

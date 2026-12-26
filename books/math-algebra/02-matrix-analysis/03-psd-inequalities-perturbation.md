@@ -24,13 +24,17 @@ title: "正定矩阵、矩阵不等式与扰动理论"
 :::
 
 ::: theorem {#thm-ma-pd-criteria title="埃尔米特正定矩阵的等价刻画与 Sylvester 判据"}
-设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，则以下六个命题等价：
+设 $\mathbf{A} \in \CC^{n \times n}$ 为埃尔米特矩阵，则以下五个命题等价：
 
 1. $\mathbf{A}$ 正定，即对任意非零向量 $\mathbf{x} \in \CC^n$ 有 $\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x} > 0$；
 2. $\mathbf{A}$ 的所有特征值均严格大于零，等价地 $\lambda_{\min}\left(\mathbf{A}\right) > 0$；
 3. Sylvester 判据（实对称情形见 @ref(thm-la-sylvester)）：$\mathbf{A}$ 的所有 $n$ 个顺序主子式（Leading Principal Minors）$\Delta_1, \Delta_2, \dots, \Delta_n$ 均严格大于零；
 4. 存在可逆矩阵 $\mathbf{B} \in \CC^{n \times n}$ 使得 $\mathbf{A} = \mathbf{B}^{\mathrm{H}}\mathbf{B}$；
 5. $\mathbf{A}$ 存在唯一的对角元严格为正的下三角 Cholesky 分解（@ref(thm-la-cholesky)）$\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathrm{H}}$。
+:::
+
+::: proof
+由埃尔米特矩阵的酉对角化，正定性等价于全部特征值为正。对 @ref(thm-la-sylvester) 的消元证明将转置换成共轭转置，得到顺序主子式判据与正主元分解 $A=LDL^{\mathrm H}$。把 $\sqrt D$ 并入 $L$ 即得 Cholesky 因子。若有两个这样的因子，它们的商为正对角元的下三角酉矩阵，只能是单位矩阵。取因子的共轭转置为 $B$ 即得第 4 条，反向由 $x^{\mathrm H}Ax=\left\lVert Bx\right\rVert^2$ 得证。
 :::
 
 ::: remark
@@ -216,6 +220,12 @@ $$
 $$ {numbered=false}
 :::
 
+::: proof
+写出两矩阵的奇异值分解 $A=\sum_i a_i u_i v_i^{\mathrm H}$、$B=\sum_j b_j x_j y_j^{\mathrm H}$。展开迹并用三角不等式，左端不超过 $\sum_{i,j}a_i b_j c_{ij}$，其中 $c_{ij}=\left|u_i^{\mathrm H}x_j\right|\left|v_i^{\mathrm H}y_j\right|$。由柯西–施瓦茨不等式和向量组的正交归一性，$C$ 每行、每列之和均不超过 $1$，故左上角 $k\times l$ 子块的元素和至多为 $\min\left(k,l\right)$。
+
+令 $a_{q+1}=b_{q+1}=0$，写 $a_i=\sum_{k=i}^q\left(a_k-a_{k+1}\right)$，对 $b_j$ 同理。代入上界后，各子块元素和的系数均非负。将 $C$ 换成单位矩阵时每个子块都达到上述上界，故原式不超过 $\sum_i a_i b_i$。若 $\left\lVert B\right\rVert_2\le1$，则 $b_i\le1$，取 $B=\sum_i u_i v_i^{\mathrm H}$ 即达核范数上界。
+:::
+
 当 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$ 时，取 $\mathbf{B} = \mathbf{U}\mathbf{I}_{m \times n}\mathbf{V}^{\mathrm{H}}$ 满足 $\left\lVert \mathbf{B} \right\rVert_2 = 1$ 且 $\displaystyle \tr\left(\mathbf{B}^{\mathrm{H}}\mathbf{A}\right) = \sum_{i}\sigma_i\left(\mathbf{A}\right) = \left\lVert \mathbf{A} \right\rVert_*$，从而达到对偶上界。von Neumann 迹不等式是低秩矩阵优化、核范数次梯度刻画与正交 Procrustes 问题的核心工具。
 
 在刻画向量分量的均匀程度与特征值分布时，主序理论（Majorization）提供了简洁而强有力的框架。设 $\mathbf{x}, \mathbf{y} \in \RR^n$ 的分量按降序重排后记作 $x_1^\downarrow \geq \dots \geq x_n^\downarrow$ 与 $y_1^\downarrow \geq \dots \geq y_n^\downarrow$。若对一切 $k = 1, \dots, n - 1$ 成立部分和不等式 $\displaystyle \sum_{i=1}^{k} x_i^\downarrow \leq \sum_{i=1}^{k} y_i^\downarrow$，且总和相等 $\displaystyle \sum_{i=1}^{n} x_i^\downarrow = \sum_{i=1}^{n} y_i^\downarrow$，则称 $\mathbf{x}$ 被 $\mathbf{y}$ 主序控制，记作 $\mathbf{x} \prec \mathbf{y}$。直观上，$\mathbf{x}$ 比 $\mathbf{y}$ 分布得更加均匀，例如 $\left(2, 2, 2\right) \prec \left(4, 1, 1\right)$。著名的 Schur–Horn 定理指出：任意埃尔米特矩阵 $\mathbf{A}$ 的对角元向量必然被其特征值向量主序控制，即
@@ -291,7 +301,13 @@ $$ {#eq-ma-bauer-fike}
 :::
 
 ::: proof
-若 $\mu \in \sigma\left(\mathbf{A}\right)$，不等式平凡。设 $\mu \notin \sigma\left(\mathbf{A}\right)$，则 $\boldsymbol{\Lambda} - \mu\mathbf{I}$ 可逆。因 $\mathbf{A} + \mathbf{E} - \mu\mathbf{I} = \mathbf{V}\left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)\left(\mathbf{I} + \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V}\right)\mathbf{V}^{-1}$ 奇异，必有矩阵 $\mathbf{I} + \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V}$ 奇异。由 Neumann 级数定理的逆否命题，必有
+若 $\mu \in \sigma\left(\mathbf{A}\right)$，不等式平凡。设 $\mu \notin \sigma\left(\mathbf{A}\right)$，则 $\boldsymbol{\Lambda} - \mu\mathbf{I}$ 可逆。令 $D=\Lambda-\mu I$、$F=V^{-1}EV$。由分解式
+
+$$
+A+E-\mu I=VD\left(I+D^{-1}F\right)V^{-1}
+$$ {numbered=false}
+
+及左端矩阵的奇异性，必有矩阵 $\mathbf{I} + \left(\boldsymbol{\Lambda} - \mu\mathbf{I}\right)^{-1}\mathbf{V}^{-1}\mathbf{E}\mathbf{V}$ 奇异。由 Neumann 级数定理的逆否命题，必有
 
 $$
 \begin{aligned}

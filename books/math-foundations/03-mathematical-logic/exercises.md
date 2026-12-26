@@ -9,7 +9,7 @@ title: 数理逻辑综合习题
 
 ## 公式与解释 {#sec-logic-practice-syntax}
 
-::: exercise {#ex-logic-practice-count title="数叶子能检查出所有错误吗？"}
+::: exercise {#ex-logic-practice-count title="语法树叶子数的必要条件"}
 字符串 $\left(P\land\lor Q\right)R$ 有几个命题字母出现位置和几个二元联结词？它通过 @ref(prop-logic-leaves) 的计数检验吗？能否据此断言它是公式？
 :::
 
@@ -39,7 +39,7 @@ $$ {numbered=false}
 唯一的自由变量是 $y$。若直接替换，第二个关系的第一个参数就会被量词捕获。
 :::
 
-::: exercise {#ex-logic-practice-witness title="两个见证能否合并？"}
+::: exercise {#ex-logic-practice-witness title="存在量词与合取"}
 $\exists x\,P\left(x\right)$ 和 $\exists x\,Q\left(x\right)$ 能否推出 $\exists x\left(P\left(x\right)\land Q\left(x\right)\right)$？若不能，找出论域最小的反模型。
 :::
 
@@ -76,7 +76,7 @@ $\exists x\,P\left(x\right)$ 和 $\exists x\,Q\left(x\right)$ 能否推出 $\exi
 不能指定为 $a$。让 $a$ 指向设备 $0$，三个谓词都只对设备 $1$ 为真即可。
 :::
 
-::: exercise {#ex-logic-practice-finite title="无穷多个前提有多少是必需的？"}
+::: exercise {#ex-logic-practice-finite title="有限前提与紧致性"}
 若 $\Gamma\models A$，证明存在有限子集 $\Gamma_0\subseteq\Gamma$ 使得 $\Gamma_0\models A$。分别用紧致性和有限证明作答。
 :::
 
@@ -86,7 +86,7 @@ $\exists x\,P\left(x\right)$ 和 $\exists x\,Q\left(x\right)$ 能否推出 $\exi
 第二种方法。由完备性取一份 $A$ 的证明。令 $\Gamma_0$ 只包含这份证明实际使用的前提，由可靠性即得结论。
 :::
 
-::: exercise {#ex-logic-practice-finite-only title="只看有限模型会发生什么？"}
+::: exercise {#ex-logic-practice-finite-only title="有限模型与紧致性"}
 令 $\sigma_n$ 表示至少有 $n$ 个元素。若把紧致性定理中的「有模型」统一改成「有有限模型」，定理是否成立？
 :::
 

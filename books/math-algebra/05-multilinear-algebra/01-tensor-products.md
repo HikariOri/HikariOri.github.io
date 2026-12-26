@@ -37,6 +37,12 @@ $$ {#eq-la-tensor-inner}
 且 $V, W$ 的标准正交基之张量积 $\left\{\mathbf{e}_j \otimes \mathbf{f}_k\right\}$ 自动构成 $V \otimes W$ 的标准正交基。
 :::
 
+::: proof
+设 $e^i,f^j$ 为两组对偶基。双线性泛函 $B$ 由全部 $B\left(e^i,f^j\right)$ 唯一确定，而 $e_i\otimes f_j$ 在这组坐标中恰对应一个标准基向量。因此这些纯张量构成基，维数为 $mn$。令诱导映射在这些基向量上取值 $\Gamma\left(e_i,f_j\right)$，再作线性延拓。双线性保证该映射对任意纯张量满足所需等式，基上的取值保证唯一性。
+
+若原空间有内积，选取标准正交基并规定其张量积基标准正交。将纯张量按基展开，即得 @ref(eq-la-tensor-inner)。由于纯张量张成全空间，该等式唯一确定内积。
+:::
+
 在微分几何与理论物理中，张量的严格定义必须区分向量空间 $V$ 与其对偶空间 $V^*$。
 
 ::: definition {#def-la-pq-tensor title="$\\left(p, q\\right)$ 型张量"}
@@ -63,7 +69,7 @@ $$ {numbered=false}
 | $\left(p, q\right)$ 型一般张量 | $T^{i_1 \cdots i_p}{}_{j_1 \cdots j_q}$ | $p$ 次逆变、$q$ 次协变的多线性对象 |
 :::
 
-::: exercise {#ex-tensor-simple title="单个外积够吗？"}
+::: exercise {#ex-tensor-simple title="单个外积与矩阵秩"}
 能否用一个 $uv^{\mathsf T}$ 得到二阶单位矩阵？
 :::
 

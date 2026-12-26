@@ -13,7 +13,7 @@ title: "矩阵结构与几何应用（选读）"
 
 普通张量积不施加对称性约束；若在向量空间 $V$ 上构造反对称的楔积（Wedge Product / Exterior Product）$\wedge$，要求满足反交换律 $\mathbf{u} \wedge \mathbf{v} = -\mathbf{v} \wedge \mathbf{u}$ 与幂零性 $\mathbf{v} \wedge \mathbf{v} = 0$，便得到格拉斯曼外代数（Exterior Algebra）$\bigwedge V = \bigoplus_{k=0}^n \bigwedge^k V$。其中 $\bigwedge^2 V$ 的元素称为双向量（Bivector），刻画二维有向面积元；一般 $k$-重向量 $\mathbf{v}_1 \wedge \dots \wedge \mathbf{v}_k$ 刻画 $k$ 维有向体积元，恰好为零当且仅当这 $k$ 个向量线性相关，而线性算子在最高外幂 $\bigwedge^n V$ 上诱导的标量缩放倍率正是其行列式。在配备内积与定向的 $n$ 维空间中，霍奇星算子（Hodge Star Operator）建立同构 $\star \colon \bigwedge^k V \to \bigwedge^{n-k} V$；三维欧氏空间中经典的向量叉积，本质上正是双向量楔积的霍奇对偶：$\mathbf{a} \times \mathbf{b} = \star\left(\mathbf{a} \wedge \mathbf{b}\right)$。将外代数逐点附着于光滑流形的余切空间上，便导出微积分与电磁学中统一的微分形式（Differential Forms）理论。
 
-在推广内积的方向上，定义在实向量空间上的双线性型（Bilinear Form）形如 $B\left(\mathbf{x}, \mathbf{y}\right) = \mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{y}$，在复向量空间上对应的半双线性型（Sesquilinear Form）形如 $B\left(\mathbf{x}, \mathbf{y}\right) = \mathbf{x}^{\mathrm{H}} \mathbf{A} \mathbf{y}$。当矩阵 $\mathbf{A}$ 实对称（或埃尔米特）且正定时，它们还原为标准内积；当 $\mathbf{A}$ 反对称且非退化时，诱导出哈密顿力学中的辛结构（Symplectic Form）；当 $\mathbf{A}$ 对称但不定时，诱导出狭义相对论中的闵可夫斯基伪欧氏度量。
+在推广内积的方向上，定义在实向量空间上的双线性型（Bilinear Form）形如 $B\left(\mathbf{x}, \mathbf{y}\right) = \mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{y}$，在复向量空间上对应的半双线性型（Sesquilinear Form）形如 $B\left(\mathbf{x}, \mathbf{y}\right) = \mathbf{x}^{\mathrm{H}} \mathbf{A} \mathbf{y}$。当矩阵 $\mathbf{A}$ 实对称（或埃尔米特）且正定时，它们定义由该矩阵诱导的内积，单位矩阵对应标准内积；当 $\mathbf{A}$ 反对称且非退化时，诱导出哈密顿力学中的辛结构（Symplectic Form）；实对称非退化不定矩阵定义伪欧氏度量。四维情形下，若正负惯性指数为 $1,3$ 或 $3,1$，则可在适当的基下写成闵可夫斯基度量。
 
 在结构力学振动分析、有限元离散以及统计学的线性判别分析（LDA）中，经常出现带有质量或度规矩阵 $\mathbf{B}$ 的广义特征值问题（Generalized Eigenvalue Problem）：
 
@@ -23,7 +23,7 @@ $$ {#eq-la-gen-eigen}
 
 当 $\mathbf{B}$ 可逆时它等价于标准特征值问题 $\mathbf{B}^{-1} \mathbf{A} \mathbf{v} = \lambda \mathbf{v}$；更常见且性质最优良的情形是 $\mathbf{A}$ 实对称且 $\mathbf{B} \succ \mathbf{0}$，此时借助 Cholesky 分解 $\mathbf{B} = \mathbf{L} \mathbf{L}^{\mathsf{T}}$ 与变量替换 $\mathbf{y} = \mathbf{L}^{\mathsf{T}} \mathbf{v}$， @ref(eq-la-gen-eigen) 转化为保持对称性的标准问题 $\left(\mathbf{L}^{-1} \mathbf{A} \mathbf{L}^{-\mathsf{T}}\right)\mathbf{y} = \lambda \mathbf{y}$，从而保证全部广义特征值为实数，且可选取一组广义特征向量满足加权正交性 $\mathbf{v}_i^{\mathsf{T}} \mathbf{B} \mathbf{v}_j = \delta_{ij}$，对应广义瑞利商 $R_{\mathbf{A}, \mathbf{B}}\left(\mathbf{v}\right) = \left(\mathbf{v}^{\mathsf{T}} \mathbf{A} \mathbf{v}\right) / \left(\mathbf{v}^{\mathsf{T}} \mathbf{B} \mathbf{v}\right)$ 的极值。
 
-::: example {#ex-ma-mass-weights title="加入权重后，哪个方向的特征值更大？"}
+::: example {#ex-ma-mass-weights title="权重与广义特征值"}
 设 $A=\operatorname{diag}(4,3)$，$B=\operatorname{diag}(2,1)$。若按通常特征值排序，横轴对应的 $4$ 较大。改用 @ref(eq-la-gen-eigen)，横轴上的方程变成 $4=2\lambda$，纵轴上是 $3=\lambda$。现在纵轴对应的特征值更大。把横轴的单位向量改成 $(1/\sqrt 2,0)^{\mathsf T}$，它在 $B$ 给出的内积下长度才是 $1$。
 :::
 

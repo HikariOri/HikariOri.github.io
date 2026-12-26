@@ -103,7 +103,7 @@ $$ {numbered=false}
 | $\frac{1}{2}\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2$ | $\mathbf{A}^{\mathsf{T}} \left(\mathbf{A}\mathbf{x} - \mathbf{b}\right)$ |
 :::
 
-::: exercise {#ex-la-gradient-check title="零梯度一定意味着误差为零吗？"}
+::: exercise {#ex-la-gradient-check title="驻点与残差"}
 取 @ref(ex-la-running-ls) 的数据，验证输入 $\left(1,1\right)^{\mathsf T}$ 处的最小二乘目标梯度为零，求目标值。沿用本章的二分之一系数。
 :::
 

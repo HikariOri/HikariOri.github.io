@@ -91,7 +91,7 @@ $$ {#eq-la-logdet-diff}
 在 @ref(eq-ma-diff-logdet) 中令 $\dif X=H$。比较 $\tr(X^{-1}H)$ 和 @ref(eq-ma-diff-grad) 的一次项，就有 $G^{\mathsf T}=X^{-1}$。
 :::
 
-::: example {#ex-mc-offdiag title="漏写一个转置会怎样？"}
+::: example {#ex-mc-offdiag title="矩阵梯度中的转置"}
 取 $X=\left[\begin{smallmatrix}2&1\\0&1\end{smallmatrix}\right]$，只改变左下角。行列式从 $2$ 变到 $2-t$，所以对数行列式的方向导数是 $-1/2$。逆矩阵的左下角为零，逆转置的左下角才是 $-1/2$。
 :::
 
@@ -145,7 +145,7 @@ $$
     - 2\frac{\left(\mathbf{x}^{\mathsf{T}}\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right)\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}}{\left(\mathbf{x}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}\right)^2}.
 $$ {numbered=false}
 
-## 大型雅可比矩阵如何参与运算
+## 雅可比矩阵与向量的乘积
 
 借助@ref(prop-la-vec-kron)，对矩阵线性映射 $\mathbf{Y} = \mathbf{A}\mathbf{X}\mathbf{B}$ 立得其向量化雅可比矩阵为 $\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$。在实际的大规模科学计算与深度学习框架（如自动微分系统）中，由于参数维数高达数百万乃至数千亿，显式存储完整雅可比或海森矩阵是不可能的；现代自动微分转而沿着计算图传播三种无矩阵算子：
 

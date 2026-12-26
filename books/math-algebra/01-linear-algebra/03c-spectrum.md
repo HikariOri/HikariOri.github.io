@@ -7,7 +7,7 @@ title: 特征值、对角化与谱定理
 
 在 @ref(ex-la-basis-similarity) 中，换一组基就把矩阵化成了对角形。若只给原矩阵，应该怎样找到这样的基？若特征方程有重根，又怎样判断能否找到足够多的方向？
 
-## 哪些方向在变换后仍落在原直线上 {#sec-la-eigenvalues}
+## 特征向量与不变直线 {#sec-la-eigenvalues}
 
 ### 特征值、对角化与相似不变量
 
@@ -29,7 +29,7 @@ $$
 \tr\left(\mathbf{A}\right) = \sum_{i=1}^n \lambda_i, \qquad \det\left(\mathbf{A}\right) = \prod_{i=1}^n \lambda_i.
 $$ {#eq-la-tr-det-eigen}
 
-::: example {#ex-la-rank-eigen-count title="能从特征值直接数出秩吗？"}
+::: example {#ex-la-rank-eigen-count title="特征值与秩的关系"}
 矩阵 $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ 的两个特征值都是零，但第二列非零，秩为 $1$。若矩阵可对角化，秩就等于按代数重数计算的非零特征值个数，因为左右乘以可逆矩阵不改变秩。这个条件足够，却不必要。例如下文的 @ref(ex-la-repeated-root) 中，第二个矩阵可逆，虽不能对角化，秩和非零特征值个数仍然都是 $2$。
 :::
 
@@ -68,7 +68,7 @@ $$ {numbered=false}
 对角化将矩阵高次幂瞬间简化为 $\mathbf{A}^k = \mathbf{P} \boldsymbol{\Lambda}^k \mathbf{P}^{-1}$，从而彻底解耦线性离散动力系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 与连续微分方程 $\frac{\mathrm{d} \mathbf{x}}{\mathrm{d} t} = \mathbf{A}\mathbf{x}$。无需展开特征多项式，几类常见特殊矩阵的特征值即可直接由几何直觉读出：投影矩阵（$\mathbf{P}^2 = \mathbf{P}$）的特征值只能为 $0$ 或 $1$；实正交/复酉矩阵保持向量长度不变，故全部特征值落在复平面单位圆上（$\left\lvert \lambda_i \right\rvert = 1$）；反对称矩阵（$\mathbf{A}^{\mathsf{T}} = -\mathbf{A}$）的特征值全为纯虚数或零；秩一矩阵 $\mathbf{u}\mathbf{v}^{\mathsf{T}}$ 恰有一个特征值 $\lambda_1 = \mathbf{v}^{\mathsf{T}}\mathbf{u}$（对应特征向量 $\mathbf{u}$）以及 $n - 1$ 个零特征值。
 
 ::: example {#exa-la-eigen-dynamics title="特征值在差分方程、微分方程组与马尔可夫稳态中的应用"}
-对角化是求解线性演化系统的统一引擎，以下三类 MIT 18.06 经典模型直观展示了特征值如何主宰长期动力学行为[@strang-la]：
+对可对角化的矩阵，特征基将线性演化分解为若干标量递推或微分方程。以下分别考察差分方程、常微分方程与有限状态马尔可夫链 [@strang-la]。
 
 1. **差分方程与斐波那契数列**：将递推关系 $F_{k+2} = F_{k+1} + F_k$（$F_0 = 0, F_1 = 1$）写成向量形式 $\mathbf{u}_{k+1} = \mathbf{A}\mathbf{u}_k$，其中
 
@@ -78,15 +78,17 @@ $$
 \mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}.
 $$ {numbered=false}
 
-   由 $\tr\left(\mathbf{A}\right) = 1$ 与 $\det\left(\mathbf{A}\right) = -1$ 立得特征值 $\lambda_1 = \frac{1 + \sqrt{5}}{2} \approx 1.618$（黄金分割比）与 $\lambda_2 = \frac{1 - \sqrt{5}}{2} \approx -0.618$，对应特征向量 $\mathbf{x}_i = \left(\lambda_i, 1\right)^{\mathsf{T}}$。将初值 $\mathbf{u}_0 = \left(1, 0\right)^{\mathsf{T}} = c_1 \mathbf{x}_1 + c_2 \mathbf{x}_2$ 展开（$c_1 = -c_2 = 1 / \sqrt{5}$），立得封闭解 $F_k = \frac{1}{\sqrt{5}}\left(\lambda_1^k - \lambda_2^k\right)$。由于 $\left\lvert \lambda_2 \right\rvert < 1$，长期增长完全由主导特征值 $\lambda_1$ 控制；一般地，对可对角化矩阵，离散系统 $\mathbf{u}_k = \mathbf{A}^k \mathbf{u}_0$ 渐近衰减至零当且仅当谱半径 $\rho\left(\mathbf{A}\right) = \max_i \left\lvert \lambda_i \right\rvert < 1$。
-2. **一阶线性常微分方程组与稳定性**：对耦合系统 $\frac{\mathrm{d}\mathbf{u}}{\mathrm{d}t} = \mathbf{A}\mathbf{u}$，作特征基坐标替换 $\mathbf{u} = \mathbf{P}\mathbf{v}$ 将其解耦为 $n$ 个独立标量方程 $\frac{\mathrm{d}v_i}{\mathrm{d}t} = \lambda_i v_i$，解得
+   由 $\tr\left(\mathbf{A}\right) = 1$ 与 $\det\left(\mathbf{A}\right) = -1$ 立得特征值 $\lambda_1 = \frac{1 + \sqrt{5}}{2} \approx 1.618$（黄金分割比）与 $\lambda_2 = \frac{1 - \sqrt{5}}{2} \approx -0.618$，对应特征向量 $\mathbf{x}_i = \left(\lambda_i, 1\right)^{\mathsf{T}}$。将初值 $\mathbf{u}_0 = \left(1, 0\right)^{\mathsf{T}} = c_1 \mathbf{x}_1 + c_2 \mathbf{x}_2$ 展开（$c_1 = -c_2 = 1 / \sqrt{5}$），立得封闭解 $F_k = \frac{1}{\sqrt{5}}\left(\lambda_1^k - \lambda_2^k\right)$。由于 $\left\lvert \lambda_2 \right\rvert < 1$，长期增长完全由主导特征值 $\lambda_1$ 控制；一般地，对可对角化矩阵，离散系统 $\mathbf{u}_k = \mathbf{A}^k \mathbf{u}_0$ 对任意初值均趋于零当且仅当谱半径 $\rho\left(\mathbf{A}\right) = \max_i \left\lvert \lambda_i \right\rvert < 1$。
+2. **一阶线性常微分方程组与稳定性**：设系数矩阵在复数域上可对角化。对耦合系统 $\frac{\mathrm{d}\mathbf{u}}{\mathrm{d}t} = \mathbf{A}\mathbf{u}$，作特征基坐标替换 $\mathbf{u} = \mathbf{P}\mathbf{v}$ 将其解耦为 $n$ 个独立标量方程 $\frac{\mathrm{d}v_i}{\mathrm{d}t} = \lambda_i v_i$，解得
 
 $$
 \mathbf{u}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{u}\left(0\right) = \mathbf{P}\mathrm{e}^{\boldsymbol{\Lambda} t}\mathbf{P}^{-1}\mathbf{u}\left(0\right) = \sum_{i=1}^n c_i \mathrm{e}^{\lambda_i t}\mathbf{v}_i.
 $$ {numbered=false}
 
-   因 $\left\lvert \mathrm{e}^{\left(a + b\mathrm{i}\right)t} \right\rvert = \mathrm{e}^{at}$，连续系统渐近衰减至零当且仅当全部特征值实部严格为负（$\operatorname{Re}\left(\lambda_i\right) < 0$）；若恰有一个 $\lambda_1 = 0$ 且其余 $\operatorname{Re}\left(\lambda_i\right) < 0$，则解收敛至非零稳态 $c_1 \mathbf{v}_1$；若存在 $\operatorname{Re}\left(\lambda_i\right) > 0$，则解指数发散。特别地，二阶系统稳定当且仅当 $\tr\left(\mathbf{A}\right) < 0$ 且 $\det\left(\mathbf{A}\right) > 0$。
-3. **马尔可夫矩阵（列随机矩阵）与稳态分布**：若方阵 $\mathbf{A}$ 所有元素非负且每列之和为 $1$（$\mathbf{1}^{\mathsf{T}}\mathbf{A} = \mathbf{1}^{\mathsf{T}}$），则矩阵 $\mathbf{A} - \mathbf{I}$ 每列之和为零，故 $\mathbf{1}^{\mathsf{T}}\left(\mathbf{A} - \mathbf{I}\right) = \mathbf{0}^{\mathsf{T}}$，必有 $\lambda_1 = 1$ 为特征值；且其余特征值均满足 $\left\lvert \lambda_i \right\rvert \leq 1$。当 $\mathbf{A}$ 元素严格为正时，$\left\lvert \lambda_i \right\rvert < 1$（$i \geq 2$），从而任意概率初值 $\mathbf{u}_0$ 经迭代 $\mathbf{u}_k = \mathbf{A}^k \mathbf{u}_0$ 保持总量 $\mathbf{1}^{\mathsf{T}}\mathbf{u}_k = 1$ 不变，并在 $k \to \infty$ 时收敛至对应于 $\lambda_1 = 1$ 的唯一稳态分布 $\mathbf{u}_\infty = c_1 \mathbf{v}_1$。
+   因 $\left|\mathrm e^{\left(a+b\mathrm i\right)t}\right|=\mathrm e^{at}$，所有初值对应的解均趋于零，当且仅当全部特征值的实部严格为负。若零特征值为单根且其余特征值的实部均为负，则解趋于 $c_1v_1$，其中 $c_1$ 取决于初值，可能为零。若存在实部为正的特征值，则系统不稳定，但只有在增长模态上有非零分量的初值才产生指数增长。例如 $A=\diag\left(1,-1\right)$ 时，初值 $\left(0,1\right)^{\mathsf T}$ 对应的解仍趋于零。
+
+   对实二阶系统，渐近稳定当且仅当 $\tr A<0$ 且 $\det A>0$。这是因为两实根的和为负且积为正时均为负，而共轭非实根的实部均为迹的一半。
+3. **马尔可夫矩阵（列随机矩阵）与稳态分布**：若方阵 $\mathbf{A}$ 所有元素非负且每列之和为 $1$（$\mathbf{1}^{\mathsf{T}}\mathbf{A} = \mathbf{1}^{\mathsf{T}}$），则矩阵 $\mathbf{A} - \mathbf{I}$ 每列之和为零，故 $\mathbf{1}^{\mathsf{T}}\left(\mathbf{A} - \mathbf{I}\right) = \mathbf{0}^{\mathsf{T}}$，必有 $\lambda_1 = 1$ 为特征值；且其余特征值均满足 $\left\lvert \lambda_i \right\rvert \leq 1$。当 $\mathbf{A}$ 元素严格为正时，由 @ref(thm-ma-pf) 得 $1$ 是单特征值，且$\left\lvert \lambda_i \right\rvert < 1$（$i \geq 2$），从而任意概率初值 $\mathbf{u}_0$ 经迭代 $\mathbf{u}_k = \mathbf{A}^k \mathbf{u}_0$ 保持总量 $\mathbf{1}^{\mathsf{T}}\mathbf{u}_k = 1$ 不变，并在 $k \to \infty$ 时收敛至对应于 $\lambda_1 = 1$ 的唯一稳态分布 $\mathbf{u}_\infty = c_1 \mathbf{v}_1$。
 :::
 
 将上述各类实方阵的特征值在复平面 $\CC$ 中的分布几何汇于一图，便得到 Kenji Hiranabe 绘制的「特征值分布图」（@ref(fig-la-map-of-eigenvalues)）[@hiranabe-art-la]：零矩阵与幂零矩阵收缩于原点、实对称阵落于实轴、正定阵落于正实半轴、反对称阵落于虚轴、正交阵落于单位圆周、马尔可夫阵落于单位闭圆盘且必含 $\lambda = 1$、投影阵仅取 $\left\{0, 1\right\}$，一图即可建立对十二类核心方阵谱位置的直觉锚点。
@@ -104,24 +106,40 @@ $$ {numbered=false}
 | 正交相似（Orthogonal Similarity） | $\mathbf{B} = \mathbf{Q}^{\mathsf{T}} \mathbf{A} \mathbf{Q}$ | 特征值、奇异值、对称性与欧氏几何结构 |
 :::
 
-在 Sheldon Axler 倡导的「无行列式」算子视角下，刻画特征值存在性、对角化条件与算子结构的核心代数工具并非特征多项式，而是**不变子空间**与**极小多项式**[@axler-ladw]。设 $T \colon V \to V$ 为有限维线性算子，若子空间 $U \subseteq V$ 满足 $T\left(U\right) \subseteq U$，称 $U$ 为 $T$-不变子空间（例如 $\ker\left(T\right)$、$\im\left(T\right)$ 与所有特征空间 $E_\lambda$ 均为不变子空间；一维不变子空间恰好由特征向量张成）。
+在 Sheldon Axler 倡导的「无行列式」算子视角下，刻画特征值存在性、对角化条件与算子结构的核心代数工具并非特征多项式，而是**不变子空间**（invariant subspace）与**极小多项式**[@axler-ladw]。设 $T \colon V \to V$ 为有限维线性算子，若子空间 $U \subseteq V$ 满足 $T\left(U\right) \subseteq U$，称 $U$ 为 $T$-不变子空间（例如 $\ker\left(T\right)$、$\im\left(T\right)$ 与所有特征空间 $E_\lambda$ 均为不变子空间；一维不变子空间恰好由特征向量张成）。
 
 ::: theorem {#thm-la-minimal-poly title="极小多项式、无行列式特征值存在性与对角化判据"}
 设 $V$ 为 $n$ 维向量空间（$n \geq 1$），$T \colon V \to V$ 为线性算子。则存在唯一的首一（最高次项系数为 $1$）非零多项式 $m_T\left(z\right)$，其次数最小（且 $\deg\left(m_T\right) \leq n$）并满足 $m_T\left(T\right) = 0$，称为 $T$ 的**极小多项式（Minimal Polynomial）**。它具有以下四条核心性质：
 
 1. **特征值与零点完全一致**：标量 $\lambda \in \FF$ 是 $T$ 的特征值，当且仅当 $m_T\left(\lambda\right) = 0$；
-2. **无行列式特征值存在性**：当 $\FF = \CC$ 时，任取非零向量 $\mathbf{v} \in V$，由向量组 $\mathbf{v}, T\mathbf{v}, \dots, T^n\mathbf{v}$ 线性相关必存在非零多项式使 $p\left(T\right)\mathbf{v} = \mathbf{0}$；将 $\displaystyle p\left(z\right) = c\prod_{k=1}^d \left(z - \lambda_k\right)$ 在 $\CC$ 上分解，必有某个因子 $T - \lambda_k I$ 非单射，从而**不依赖行列式**即证任意有限维复算子必有特征值。当 $\FF = \RR$ 且 $\dim\left(V\right)$ 为奇数时，由实系数极小多项式的因式分解必含一次实因子，推知奇数维实向量空间上的线性算子必有实特征值；
+2. **无行列式特征值存在性**：当 $\FF = \CC$ 时，任取非零向量 $\mathbf{v} \in V$，由向量组 $\mathbf{v}, T\mathbf{v}, \dots, T^n\mathbf{v}$ 线性相关必存在非零多项式使 $p\left(T\right)\mathbf{v} = \mathbf{0}$；将 $\displaystyle p\left(z\right) = c\prod_{k=1}^d \left(z - \lambda_k\right)$ 在 $\CC$ 上分解，必有某个因子 $T - \lambda_k I$ 非单射，从而**不依赖行列式**即证任意有限维复算子必有特征值。当 $\FF = \RR$ 且 $\dim\left(V\right)$ 为奇数时，由实系数特征多项式的次数为奇数且首项系数为正，知其在正负无穷处异号，故由介值定理知它有实根，推知奇数维实向量空间上的线性算子必有实特征值；
 3. **整除刻画**：对任意多项式 $q\left(z\right)$，$q\left(T\right) = 0$ 当且仅当 $m_T\left(z\right)$ 整除 $q\left(z\right)$（特别地，极小多项式整除特征多项式 $p_T\left(z\right)$）；
 4. **对角化充要条件**：算子 $T$ 可对角化，当且仅当其极小多项式在域 $\FF$ 上可分解为**两两互异的一次因式之积**：$m_T\left(z\right) = \left(z - \lambda_1\right)\left(z - \lambda_2\right)\cdots\left(z - \lambda_m\right)$（$\lambda_i$ 互不相同）。
+:::
+
+::: proof
+先说明对任意域都适用的消去关系。设 $A$ 是 $T$ 的矩阵，将伴随矩阵写成 $\operatorname{adj}\left(zI-A\right)=\sum_j z^j B_j$。在恒等式 $\left(zI-A\right)\sum_j z^j B_j=p_A\left(z\right)I$ 中把每项 $z^j C$ 替换为 $A^jC$，左端逐项抵消，故 $p_A\left(A\right)=0$。复数域上的另一证明见 @ref(thm-la-cayley-hamilton)。
+
+因此存在次数不超过 $n$ 的首一消去多项式。取次数最小者 $m_T$。将任意消去多项式除以 $m_T$，余式也消去 $T$，故只能为零。这同时给出整除性与唯一性。
+
+若 $Tv=\lambda v$ 且 $v\ne0$，则 $0=m_T\left(T\right)v=m_T\left(\lambda\right)v$。反之若 $m_T=\left(z-\lambda\right)q$，由最小性可取 $v$ 使 $q\left(T\right)v\ne0$，此向量即为特征向量。在复数域上也可直接对 $v,Tv,\ldots,T^nv$ 的线性相关式取次数最低的非零多项式，将其分解为一次因式，再用同样方法得到特征向量。
+
+若 $T$ 可对角化，其不同特征值对应的一次因式之积消去 $T$。反之若 $m_T$ 分裂且无重根，取各根的拉格朗日插值基多项式 $p_i$。由 $\sum_i p_i=1$ 且 $\left(z-\lambda_i\right)p_i$ 是 $m_T$ 的倍数，每个向量均为各特征空间中向量 $p_i\left(T\right)v$ 的和，故可对角化。
 :::
 
 当两个线性算子满足交换律时，它们的谱结构之间亦呈现高度协同。
 
 ::: proposition {#prop-la-commuting-ops title="可交换算子的同时上三角化与同时对角化"}
-设 $S, T \colon V \to V$ 为有限维向量空间上的线性算子。若 $S T = T S$，则 $S$ 的每个特征空间 $E\left(\lambda, S\right)$ 均为 $T$-不变子空间，并由此推出两条重要结论[@axler-ladw]：
+设 $S, T \colon V \to V$ 为非零有限维向量空间上的线性算子。若 $S T = T S$，则 $S$ 的每个特征空间 $E\left(\lambda, S\right)$ 均为 $T$-不变子空间，并由此推出两条重要结论[@axler-ladw]：
 
 1. **同时对角化充要条件**：设 $S$ 与 $T$ 各自可对角化，则 $S$ 与 $T$ 可交换（$ST = TS$）当且仅当二者可**同时对角化**（即存在同一组由公共特征向量构成的基将 $S$ 与 $T$ 同时化为对角矩阵）；
 2. **复数域同时上三角化**：当 $\FF = \CC$ 时，任意一对可交换算子 $S, T$ 存在公共特征向量，且存在同一组基使二者同时表示为上三角矩阵（进而 $S + T$ 的特征值与 $ST$ 的特征值分别是 $S, T$ 特征值的对应和与积）。
+:::
+
+::: proof
+若 $Sv=\lambda v$，则 $S\left(Tv\right)=T\left(Sv\right)=\lambda Tv$。当 $T$ 可对角化时，其在每个 $S$ 特征空间上的限制也可对角化，因为限制的极小多项式整除 $m_T$。合并各限制的特征基得到公共特征基。反向由对角矩阵可交换即得。
+
+在非零复空间中，先取 $S$ 的一个非零特征空间，再取 $T$ 在其上限制的特征向量。该向量生成公共不变直线。商空间上的诱导算子仍可交换，按维数归纳得到商空间的同时上三角化基。将基向量提升到原空间，并在首位加入公共特征向量即可。
 :::
 
 ## 实对称矩阵的谱定理 {#sec-la-symmetric-spectrum}
@@ -239,6 +257,12 @@ $$ {numbered=false}
 2. **正算子（Positive Operator）**：若 $T$ 自伴且对一切 $\mathbf{v} \in V$ 满足 $\left\langle T\mathbf{v}, \mathbf{v} \right\rangle \geq 0$（对应矩阵半正定），则以下三条等价：（a）$T$ 为正算子；（b）$T$ 存在**唯一的正平方根** $\sqrt{T}$（即唯一正算子 $R$ 使 $R^2 = T$）；（c）存在线性算子 $S$ 使 $T = S^* S$。
 :::
 
+::: proof
+两范数平方之差是自伴算子 $T^*T-TT^*$ 的二次型。由极化恒等式，该二次型恒零当且仅当算子为零。对正规算子 $T-\lambda I$ 应用范数等式即得特征向量结论，再由伴随恒等式得不同特征空间正交。复数域上写 $T=A+\mathrm{i}B$，展开交换子即得 $TT^*=T^*T$ 等价于 $AB=BA$。
+
+由自伴算子的谱定理，在每个特征空间上以 $\sqrt{\lambda}$ 数乘得到正平方根。任一正平方根 $R$ 都与 $T=R^2$ 可交换，因而保持各特征空间，其在该空间上的特征值只能为 $\sqrt{\lambda}$，故唯一。此时 $T=R^*R$。反之 $S^*S$ 自伴且二次型为 $\left\lVert Sv\right\rVert^2\ge0$。
+:::
+
 ### 凯莱–哈密顿定理
 
 除了特征值本身，任意方阵还满足一条普适的矩阵多项式恒等式。
@@ -253,7 +277,7 @@ $$ {#eq-la-cayley-hamilton}
 
 ::: proof
 
-使用 @ref(thm-la-schur) 的舒尔三角化。存在酉矩阵 $\mathbf{Q}$ 使 $\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{\mathrm{H}}$，其中 $\mathbf{T}$ 为上三角矩阵，其主对角线元素恰好是 $\mathbf{A}$ 的全部特征值 $\lambda_1, \dots, \lambda_n$，从而 $\displaystyle p_{\mathbf{A}}\left(\lambda\right) = \prod_{i=1}^n \left(\lambda - \lambda_i\right)$ 且 $p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{Q}\,p_{\mathbf{A}}\left(\mathbf{T}\right)\,\mathbf{Q}^{\mathrm{H}}$。只需证明上三角矩阵满足 $\displaystyle \prod_{i=1}^n \left(\mathbf{T} - \lambda_i \mathbf{I}\right) = \mathbf{0}$。
+使用 @ref(thm-ma-schur) 的舒尔三角化。存在酉矩阵 $\mathbf{Q}$ 使 $\mathbf{A} = \mathbf{Q} \mathbf{T} \mathbf{Q}^{\mathrm{H}}$，其中 $\mathbf{T}$ 为上三角矩阵，其主对角线元素恰好是 $\mathbf{A}$ 的全部特征值 $\lambda_1, \dots, \lambda_n$，从而 $\displaystyle p_{\mathbf{A}}\left(\lambda\right) = \prod_{i=1}^n \left(\lambda - \lambda_i\right)$ 且 $p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{Q}\,p_{\mathbf{A}}\left(\mathbf{T}\right)\,\mathbf{Q}^{\mathrm{H}}$。只需证明上三角矩阵满足 $\displaystyle \prod_{i=1}^n \left(\mathbf{T} - \lambda_i \mathbf{I}\right) = \mathbf{0}$。
 
 记矩阵 $\mathbf{T}_k = \mathbf{T} - \lambda_k \mathbf{I}$，可见 $\mathbf{T}_k$ 为上三角矩阵且其第 $\left(k, k\right)$ 元素为 $0$。对 $k = 1, \dots, n$ 依次检验乘积 $\mathbf{M}_k = \left(\mathbf{T} - \lambda_1 \mathbf{I}\right)\left(\mathbf{T} - \lambda_2 \mathbf{I}\right)\cdots\left(\mathbf{T} - \lambda_k \mathbf{I}\right)$ 的前 $k$ 列：当 $k = 1$ 时，$\mathbf{M}_1 = \mathbf{T} - \lambda_1 \mathbf{I}$ 的第 $1$ 列全为零；假设 $\mathbf{M}_{k-1}$ 的前 $k - 1$ 列全为零，而 $\mathbf{T} - \lambda_k \mathbf{I}$ 的第 $k$ 列仅在前 $k - 1$ 行可能有非零元素（其第 $k$ 行及以下全为零），故矩阵乘积 $\mathbf{M}_k = \mathbf{M}_{k-1}\left(\mathbf{T} - \lambda_k \mathbf{I}\right)$ 的第 $k$ 列是 $\mathbf{M}_{k-1}$ 前 $k - 1$ 列的线性组合，必为零向量，且前 $k - 1$ 列仍保持全零。归纳至 $k = n$ 即得 $p_{\mathbf{A}}\left(\mathbf{T}\right) = \mathbf{M}_n = \mathbf{0}$，从而 $p_{\mathbf{A}}\left(\mathbf{A}\right) = \mathbf{0}$。
 :::

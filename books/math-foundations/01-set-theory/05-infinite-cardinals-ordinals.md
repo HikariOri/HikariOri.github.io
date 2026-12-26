@@ -19,15 +19,15 @@ title: "无穷集合与基数"
 2. 若 $A \cong \NN$，称 $A$ 为可数无限集（Countably Infinite Set）；若 $A$ 为有限集或可数无限集，称 $A$ 至多可数（本书简称可数）；否则称 $A$ 为不可数集（Uncountable Set）。
 :::
 
-::: example {#ex-sets-even-bijection title="偶数在名单中占一半，为什么仍与自然数等势？"}
+::: example {#ex-sets-even-bijection title="偶数集与自然数集的等势性"}
 设 $E=\left\{2n\mid n\in\NN\right\}$。从 $\NN$ 到 $E$ 的映射 $n\mapsto2n$ 是单射，因为 $2m=2n$ 推出 $m=n$。它也是满射，因为每个 $e\in E$ 都有原像 $e/2\in\NN$。
 
 在前 $2k$ 个自然数里确实只有 $k$ 个偶数。这个比例描述初始片段中的分布。等势问的是两个完整集合能否一一配对，配对时允许把 $n$ 送到原来那段范围之外。
 :::
 
-一个集合若与自己的某个真子集等势，就称为**戴德金无限集**。在 ZFC 中，每个无限集都能选出一个可数无限子集。将这个子集的元素逐个后移一位，其余不动，便得到与真子集的双射。在不假设选择公理的 ZF 中，不能一般地将两种无限性等同。
+一个集合若与自己的某个真子集等势，就称为**戴德金无限集**（Dedekind-infinite set）。在 ZFC 中，每个无限集都能选出一个可数无限子集。将这个子集的元素逐个后移一位，其余不动，便得到与真子集的双射。在不假设选择公理的 ZF 中，不能一般地将两种无限性等同。
 
-## 怎样把二维网格排成一列 {#sec-sets-enumeration}
+## 自然数对的枚举 {#sec-sets-enumeration}
 
 ::: proposition {#prop-sets-z-q-countable title="整数集、网格与有理数集的可数性"}
 整数集 $\ZZ$、自然数网格 $\NN \times \NN$ 与有理数集 $\QQ$ 均为可数无限集，即
@@ -88,7 +88,7 @@ $$ {numbered=false}
 再把每个二进制序列的 $0,1$ 分别替换为十进制数字 $3,7$，作为小数点后的各位。所得实数落在 $\left(0,1\right)$ 内。两串在首个不同位的差距大于余下所有位可能抵消的总和，因而不会重合。区间中已有不可数多个实数，$\RR$ 当然也不可数。
 :::
 
-::: example {#ex-sets-flip-bits title="新串具体避开了哪些行？"}
+::: example {#ex-sets-flip-bits title="对角线构造的逐项验证"}
 假设名单前四行的开头如下，粗体标出各行要改的那一位。
 
 | 行号 | 第 0 位 | 第 1 位 | 第 2 位 | 第 3 位 |
@@ -135,7 +135,7 @@ $$ {numbered=false}
 
 康托尔定理直接排除了“最大基数”的存在：从任意集合出发，迭代取幂集必产生严格递增的无限基数链 $\left\lvert A \right\rvert < \left\lvert \mathcal{P}\left(A\right) \right\rvert < \left\lvert \mathcal{P}\left(\mathcal{P}\left(A\right)\right) \right\rvert < \dots$。在具体比较两个无穷集合的基数时，直接构造双射往往困难重重，而构造双向单射则容易得多；保证双向单射必能拼合成双射的核心工具是 CSB 定理。
 
-## 用两个单射比较大小 {#sec-sets-csb}
+## 双向单射与等势 {#sec-sets-csb}
 
 用 $\left\lvert A\right\rvert\leq\left\lvert B\right\rvert$ 表示存在单射 $A\to B$。直接写出双射往往很难，下面的定理允许我们把问题拆成两个方向。
 
@@ -234,11 +234,11 @@ $$
 \kappa + \lambda = \max\left(\kappa, \lambda\right), \qquad \kappa \cdot \lambda = \max\left(\kappa, \lambda\right).
 $$ {#eq-sets-cardinal-absorb}
 
-::: example {#ex-sets-hilbert-hotel title="满员旅馆如何再住进一批客人？"}
+::: example {#ex-sets-hilbert-hotel title="希尔伯特旅馆与可数并"}
 房间按正整数编号。只来一位新客时，原住客从 $n$ 搬到 $n+1$，腾出 $1$ 号房。若来的是一列可数无限的新客，原住客从 $n$ 搬到 $2n$，第 $k$ 位新客住进 $2k-1$。奇偶两组覆盖所有房间且互不冲突。这分别说明 $\aleph_0+1=\aleph_0$ 和 $\aleph_0+\aleph_0=\aleph_0$。
 :::
 
-::: example {#ex-sets-continuous-size title="为什么连续函数只有连续统多个？"}
+::: example {#ex-sets-continuous-size title="连续函数集的基数"}
 每个实数都给出一个不同的常值函数，故 $\left[0,1\right]$ 上的连续实函数至少有 $\mathfrak c$ 个。
 
 另一方面，记录每个有理点上的函数值就足够了。对任意实点，取趋向它的有理点列，连续性保证函数值的极限就是该点的值。因此只需一个实数序列来编码每个函数。由 @ref(eq-sets-pairing)，

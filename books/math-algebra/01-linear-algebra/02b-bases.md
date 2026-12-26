@@ -15,7 +15,7 @@ title: "基、维数与坐标"
 若向量组 $\mathcal{B} = \left\{\mathbf{v}_1, \dots, \mathbf{v}_n\right\} \subseteq V$ 既线性无关又满足 $\Span\left(\mathcal{B}\right) = V$，则称 $\mathcal{B}$ 为 $V$ 的一组基（Basis）。有限维向量空间中任意一组基所含向量的个数是唯一不变的，称为 $V$ 的维数（Dimension），记作 $\dim\left(V\right) = n$（约定零空间 $\left\{\mathbf{0}\right\}$ 的维数为 $0$）。
 :::
 
-::: example {#ex-la-basis-choice title="替换第二列，能否得到一组基？"}
+::: example {#ex-la-basis-choice title="基向量的替换"}
 记 $\mathbf u=\left(1,2\right)^{\mathsf T}$，$\mathbf v=\left(-2,1\right)^{\mathsf T}$。向量 $\mathbf u,2\mathbf u$ 只能张成一条直线。改用 $\mathbf u,\mathbf v$，要把任意 $\left(a,b\right)^{\mathsf T}$ 写成 $s\mathbf u+t\mathbf v$，就要解
 
 $$
@@ -46,7 +46,7 @@ $$ {numbered=false}
 
 读这个等式时从右往左看。新坐标是各列的权重，乘以 $\mathbf P$ 就把这些列按权重加起来。反过来，把旧坐标换成新坐标要解方程，等价于左乘 $\mathbf P^{-1}$。
 
-## 怎样从一部分方向补成基 {#sec-la-extension}
+## 基的扩充 {#sec-la-extension}
 
 ::: theorem {#thm-la-extend-basis title="有限维空间的基扩充与维数"}
 若 $V$ 由有限个向量张成，则任意线性无关组都能扩充成一组基，且任意两组基的长度相同。
@@ -68,9 +68,9 @@ $$
 \dim(U+W)=\dim U+\dim W-\dim(U\cap W).
 $$ {#eq-la-dimension-sum}
 
-::: example {#exa-la-matrix-spaces title="两个六维矩阵空间的和为什么只有九维？"}
+::: example {#exa-la-matrix-spaces title="矩阵子空间和的维数"}
 
-考虑 $3 \times 3$ 实矩阵空间 $M = \RR^{3 \times 3}$（$\dim\left(M\right) = 9$）及其两个子空间——对称矩阵空间 $\mathbb{S}^3$（由主对角线 $3$ 个自由度与上三角 $3$ 个自由度决定，$\dim\left(\mathbb{S}^3\right) = 6$）与上三角矩阵空间 $U$（$\dim\left(U\right) = 6$）。二者的交 $\mathbb{S}^3 \cap U$ 是对角矩阵空间 $D$（$\dim\left(D\right) = 3$）；而任意矩阵 $\mathbf{A} \in M$ 均可拆为对称矩阵与上三角矩阵之和（令对称阵下三角与 $\mathbf{A}$ 匹配、由对称性补齐上三角，剩余差值必为上三角阵），故 $\mathbb{S}^3 + U = M$（$\dim = 9$）。恰好验证了格拉斯曼维数公式：$\dim\left(\mathbb{S}^3\right) + \dim\left(U\right) = 6 + 6 = 3 + 9 = \dim\left(\mathbb{S}^3 \cap U\right) + \dim\left(\mathbb{S}^3 + U\right)$。须注意两个子空间的并 $\mathbb{S}^3 \cup U$ 对加法不封闭，并非子空间。
+考察 $3 \times 3$ 实矩阵空间 $M = \RR^{3 \times 3}$（$\dim\left(M\right) = 9$）及其两个子空间——对称矩阵空间 $\mathbb{S}^3$（由主对角线 $3$ 个自由度与上三角 $3$ 个自由度决定，$\dim\left(\mathbb{S}^3\right) = 6$）与上三角矩阵空间 $U$（$\dim\left(U\right) = 6$）。二者的交 $\mathbb{S}^3 \cap U$ 是对角矩阵空间 $D$（$\dim\left(D\right) = 3$）；而任意矩阵 $\mathbf{A} \in M$ 均可拆为对称矩阵与上三角矩阵之和（令对称阵下三角与 $\mathbf{A}$ 匹配、由对称性补齐上三角，剩余差值必为上三角阵），故 $\mathbb{S}^3 + U = M$（$\dim = 9$）。恰好验证了格拉斯曼维数公式：$\dim\left(\mathbb{S}^3\right) + \dim\left(U\right) = 6 + 6 = 3 + 9 = \dim\left(\mathbb{S}^3 \cap U\right) + \dim\left(\mathbb{S}^3 + U\right)$。须注意两个子空间的并 $\mathbb{S}^3 \cup U$ 对加法不封闭，并非子空间。
 :::
 
 ## 有限维与无限维 {#sec-la-finite-dimensions}
@@ -93,7 +93,7 @@ $$ {#eq-la-dimension-sum}
 学过微分方程后，可以再看一个有限维的例子。实方程 $y''+y=0$ 的全体实解由 $\cos t,\sin t$ 张成，两者的初值 $(y(0),y'(0))$ 分别为 $(1,0)$ 和 $(0,1)$，所以解空间是二维的。若允许复值解和复系数，也可选 $\mathrm e^{\mathrm i t},\mathrm e^{-\mathrm i t}$ 为复基。
 :::
 
-::: exercise {#ex-la-coordinate-order title="交换次序会怎样？"}
+::: exercise {#ex-la-coordinate-order title="基向量次序与坐标"}
 在有序基 $(1-t,1+t,t^2)$ 下写出 $3+t-2t^2$ 的坐标。
 :::
 

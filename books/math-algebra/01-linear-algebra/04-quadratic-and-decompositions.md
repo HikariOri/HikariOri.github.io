@@ -43,6 +43,12 @@ $$ {#eq-la-sylvester}
 相应地，$\mathbf{A}$ 半正定当且仅当其全部主子式（包括所有非顺序主子式，共 $2^n - 1$ 个）均非负。
 :::
 
+::: proof
+正定矩阵的每个主子矩阵均正定，因为可将相应向量在其余位置补零。由谱定理，其行列式为正。反之设顺序主子式 $\Delta_k>0$，约定 $\Delta_0=1$。逐次对称消元时，第 $k$ 个主元为 $\Delta_k/\Delta_{k-1}>0$，因为前 $k$ 个主元的乘积为 $\Delta_k$。故 $A=LDL^{\mathsf T}$，其中 $L$ 可逆，$D$ 为正对角矩阵，二次型正定。
+
+半正定时同理可知所有主子式非负。反之，对任一 $k$ 阶顺序主子矩阵 $B$，按列展开 $\det\left(B+tI\right)$，各项为主子式乘以相应的 $t$ 的幂，且含 $t^k$。故 $t>0$ 时各顺序主子式均为正，$A+tI$ 正定。对任意固定向量令 $t$ 趋于零，即得 $A$ 半正定。
+:::
+
 将特征值、二次型、行列式、高斯消元主元与矩阵分解融会贯通，便得到 Gilbert Strang 概括的实对称正定矩阵五项等价判据[@strang-la]。
 
 ::: theorem {#thm-la-pd-five-tests title="实对称矩阵正定性的五项等价判据"}
@@ -55,7 +61,11 @@ $$ {#eq-la-sylvester}
 5. **因子分解判据**：存在列满秩矩阵 $\mathbf{R} \in \RR^{m \times n}$ 使得 $\mathbf{A} = \mathbf{R}^{\mathsf{T}} \mathbf{R}$（如 Cholesky 分解 $\mathbf{A} = \mathbf{L}\mathbf{L}^{\mathsf{T}}$， @ref(thm-la-cholesky)）。
 :::
 
-::: example {#ex-la-check-positive title="顺序主子式与配方怎样互相核对？"}
+::: proof
+谱定理给出二次型与特征值判据的等价性。顺序主子式与主元的关系见 @ref(thm-la-sylvester) 的证明。将正对角矩阵 $D$ 的平方根并入 $L$ 即得到可逆因子分解。反之，可逆因子作用于非零向量后，所得向量的范数平方严格为正。
+:::
+
+::: example {#ex-la-check-positive title="顺序主子式判据与配方法"}
 取 $\mathbf H=\begin{bmatrix}2&1\\1&2\end{bmatrix}$。两个顺序主子式为 $2$ 和 $3$，故正定。直接配方也能看到原因。
 
 $$
@@ -378,7 +388,7 @@ $$ {numbered=false}
 两式均证毕。
 :::
 
-::: example {#ex-la-svd-approx title="删去哪一列代价最低？"}
+::: example {#ex-la-svd-approx title="截断奇异值分解的误差"}
 在 @ref(ex-la-svd-axes) 中保留较大的奇异值 $3$，得到 $\mathbf M_1=\begin{bmatrix}0&0\\3&0\end{bmatrix}$。误差矩阵只剩右上角的 $-1$，谱范数和 Frobenius 范数都为 $1$。若反过来只保留第二列，误差变成 $3$。上面的定理还排除了所有其他秩一矩阵能把误差降到 $1$ 以下的可能。
 :::
 
@@ -392,7 +402,7 @@ $$ {numbered=false}
 
 ## 用一条直线近似四个点 {#sec-la-svd-pca}
 
-::: example {#ex-la-pca-four title="只保留一个方向，怎样让误差最小？"}
+::: example {#ex-la-pca-four title="一维投影与最小重构误差"}
 把 $(-2,-1),(-2,1),(2,-1),(2,1)$ 逐行排成矩阵 $X$。两列互相垂直，长度分别为 $4$ 和 $2$，因此
 
 $$

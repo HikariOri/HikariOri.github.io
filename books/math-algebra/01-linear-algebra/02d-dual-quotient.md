@@ -11,7 +11,7 @@ title: "对偶空间与商空间（选读）"
 
 取值在标量域里的线性映射叫作**线性泛函**。把所有这样的映射收集起来，逐点相加和数乘，就得到对偶空间 $V^*$。在有限维空间里，每个坐标都是一个线性泛函。
 
-::: example {#ex-la-dual-readings title="过渡矩阵的每一行读出什么？"}
+::: example {#ex-la-dual-readings title="过渡矩阵与对偶基"}
 取 @ref(ex-la-basis-choice) 的基 $u=(1,2)$、$v=(-2,1)$。令
 
 $$
@@ -70,7 +70,7 @@ $T(x)=T(y)$ 等价于 $x-y\in\ker T$，也就等价于两个陪集相同。这�
 | 对偶基 | Dual Basis | 给定有限维空间 $V$ 的基 $\left\{\mathbf{e}_j\right\}$，$V^*$ 中唯一满足 $e^i\left(\mathbf{e}_j\right) = \delta^i_j$ 的基 $\left\{e^i\right\}$ |
 :::
 
-::: exercise {#ex-la-coset title="另一个泛函能在商空间上取值吗？"}
+::: exercise {#ex-la-coset title="商空间上的诱导泛函"}
 在 @ref(ex-la-quotient-fibres) 的商空间上，能否用代表元的第一坐标定义一个函数？
 :::
 

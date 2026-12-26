@@ -7,13 +7,13 @@ title: 秩、四大基本子空间与行列式
 
 消元留下几个主元？输入中哪些变化会被完全抹去？读数必须满足什么条件？这三个问题可以用同一张系数表来回答 [@strang-la; @horn-johnson-matrix]。
 
-## 行变换保留了什么 {#sec-la-rank-det}
+## 初等行变换的不变量 {#sec-la-rank-det}
 
 ### 矩阵的秩与四大基本子空间
 
-给定 $\mathbf A\in\RR^{m\times n}$，它的列在输出空间 $\RR^m$ 中张成**列空间**，它的行转置后在输入空间 $\RR^n$ 中张成**行空间**。矩阵的**秩**是列空间的维数。对实向量，下面用正交表示点积为零，$W^\perp$ 表示与 $W$ 中每个向量都正交的向量组成的空间。
+给定 $\mathbf A\in\RR^{m\times n}$，它的列在输出空间 $\RR^m$ 中张成**列空间**（column space），它的行转置后在输入空间 $\RR^n$ 中张成**行空间**（row space）。矩阵的**秩**是列空间的维数。对实向量，下面用正交表示点积为零，$W^\perp$ 表示与 $W$ 中每个向量都正交的向量组成的空间。
 
-::: example {#ex-la-pivots-original title="为什么要回原矩阵取主元列？"}
+::: example {#ex-la-pivots-original title="原矩阵的主元列与列空间"}
 对 @ref(eq-la-running-matrix) 做行变换。
 
 $$
@@ -86,10 +86,10 @@ $$ {#eq-la-rank-nullity}
 在实际计算中，通过初等行变换将 $\mathbf{A}$ 化简为行最简形（Reduced Row Echelon Form, RREF）$\mathbf{R}$，便可一次性显式读出四大基本子空间的全部基向量。
 
 ::: proposition {#prop-la-rref-four-subspaces title="由行最简形显式构造四大基本子空间基"}
-设 $\mathbf{A} \in \RR^{m \times n}$ 的秩为 $r$。经初等行变换（记总变换矩阵为可逆阵 $\mathbf{E} \in \RR^{m \times m}$，即 $\mathbf{E}\mathbf{A} = \mathbf{R}$）化为行最简形 $\mathbf{R}$；若按列置换将 $r$ 个主元列置于 $n - r$ 个自由列之前，$\mathbf{R}$ 呈分块结构
+设 $\mathbf{A} \in \RR^{m \times n}$ 的秩为 $r$。经初等行变换（记总变换矩阵为可逆阵 $\mathbf{E} \in \RR^{m \times m}$，即 $\mathbf{E}\mathbf{A} = \mathbf{R}$）化为行最简形 $\mathbf{R}$；若按列置换将 $r$ 个主元列置于 $n - r$ 个自由列之前，记相应置换矩阵为 $P$，则 $\mathbf{R}P$ 呈分块结构
 
 $$
-\mathbf{R} = \begin{bmatrix}
+\mathbf{R}P = \begin{bmatrix}
   \mathbf{I}_r & \mathbf{F} \\
   \mathbf{0} & \mathbf{0}
 \end{bmatrix},
@@ -102,10 +102,14 @@ $$ {#eq-la-rref-block}
 
 则四大基本子空间的一组基可按如下方式直接构造：
 
-1. **列空间 $\operatorname{Col}\left(\mathbf{A}\right)$**：取原矩阵 $\mathbf{A}$ 的 $r$ 个主元列（须注意初等行变换会改变列空间，不可用 $\mathbf{R}$ 的列替代）；
-2. **行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$**：取 $\mathbf{R}$ 的前 $r$ 个非零行（初等行变换仅做行的线性组合，行空间保持不变）；
-3. **零空间 $\ker\left(\mathbf{A}\right)$**：取零空间矩阵 $\mathbf{N}$ 的 $n - r$ 个列（称为特解，依次令单个自由变量为 $1$、其余自由变量为 $0$ 回代主变量即得，验证满足 $\mathbf{R}\mathbf{N} = \mathbf{0}$）；
+1. **列空间 $\operatorname{Col}\left(\mathbf{A}\right)$**：取原矩阵 $\mathbf{A}$ 的 $r$ 个主元列（须注意初等行变换可能改变列空间，不可用 $\mathbf{R}$ 的列替代）；
+2. **行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$**：取未置换列的 $\mathbf{R}$ 的前 $r$ 个非零行（初等行变换仅做行的线性组合，行空间保持不变）；
+3. **零空间 $\ker\left(\mathbf{A}\right)$**：取恢复原变量次序后的矩阵 $P\mathbf{N}$ 的 $n - r$ 个列（称为特解，依次令单个自由变量为 $1$、其余自由变量为 $0$ 回代主变量即得，验证满足 $\mathbf{R}\mathbf{N} = \mathbf{0}$）；
 4. **左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$**：对增广矩阵执行高斯–若尔当消元 $\left[\mathbf{A} \mid \mathbf{I}_m\right] \to \left[\mathbf{R} \mid \mathbf{E}\right]$，因 $\mathbf{E}\mathbf{A} = \mathbf{R}$ 的最后 $m - r$ 行为零行，$\mathbf{E}$ 的最后 $m - r$ 行恰满足 $\mathbf{y}^{\mathsf{T}} \mathbf{A} = \mathbf{0}^{\mathsf{T}}$，构成 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$ 的一组基。
+:::
+
+::: proof
+左乘可逆矩阵 $E$ 保持行空间及各列间的线性关系。因此非零阶梯行构成行空间的一组基，原矩阵中对应主元的列构成列空间的一组基。按分块后的变量顺序，齐次方程为 $x_1=-Fx_2$。令自由变量向量 $x_2$ 依次取标准基即得 $N$ 的各列，它们线性无关且张成全部解。最后，$E$ 的末 $m-r$ 行与 $A$ 相乘为零，且彼此线性无关。由秩与零度定理，这些行的转置构成左零空间的一组基。
 :::
 
 若为了分块而重新排列了列，求得的零空间向量也按新变量顺序排列。写回原方程之前，须把各分量放回原位置。
@@ -125,7 +129,7 @@ $$ {#eq-la-rref-block}
 最后一行给出的检验是 $-2b_1+b_2=0$，就是消元得到的条件。这里行空间与列空间的基恰巧相同，因为 $\mathbf A$ 对称。一般矩阵的输入、输出甚至可以具有不同维数。
 :::
 
-::: example {#ex-la-four-rectangular title="换成三列后，哪一侧多出一个方向？"}
+::: example {#ex-la-four-rectangular title="矩形矩阵的左右零空间"}
 将第三列取为前两列之和，得到
 
 $$
@@ -138,10 +142,10 @@ $$ {numbered=false}
 四大基本子空间不仅是抽象代数概念，在物理网络与图论中各自对应清晰的守恒律与拓扑结构。
 
 ::: example {#exa-la-graph-incidence title="有向图关联矩阵、基尔霍夫定律与欧拉公式"}
-考虑包含 $n$ 个节点与 $m$ 条有向边的连通电路网络（图），定义 $m \times n$ 关联矩阵（Incidence Matrix）$\mathbf{A}$：若第 $e$ 条边从节点 $u$ 指向节点 $v$，则第 $e$ 行在第 $u$ 列取 $-1$、第 $v$ 列取 $+1$、其余为 $0$[@strang-la]。设节点电势向量为 $\mathbf{x} \in \RR^n$、支路电流向量为 $\mathbf{y} \in \RR^m$，四大基本子空间便获得鲜明的物理与图论释义：
+考察包含 $n$ 个节点与 $m$ 条有向边的连通电路网络（图），定义 $m \times n$ 关联矩阵（Incidence Matrix）$\mathbf{A}$：若第 $e$ 条边从节点 $u$ 指向节点 $v$，则第 $e$ 行在第 $u$ 列取 $-1$、第 $v$ 列取 $+1$、其余为 $0$[@strang-la]。设节点电势向量为 $\mathbf{x} \in \RR^n$、支路电流向量为 $\mathbf{y} \in \RR^m$，四大基本子空间便获得鲜明的物理与图论释义：
 
 1. **零空间 $\ker\left(\mathbf{A}\right)$ 与电势差**：$\mathbf{e} = \mathbf{A}\mathbf{x}$ 的第 $e$ 分量为 $x_v - x_u$（边上的电势差）。由于每行元素之和为零，$\mathbf{A}\mathbf{x} = \mathbf{0}$ 要求连通图中所有节点电势相等，故 $\ker\left(\mathbf{A}\right) = \Span\left(\mathbf{1}\right)$（维数为 $1$，物理上对应接地参考电势的平移自由度），由此立得 $\rank\left(\mathbf{A}\right) = n - 1$（一般有 $c$ 个连通分量时 $\rank\left(\mathbf{A}\right) = n - c$）。
-2. **行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 与生成树**。选出的行线性相关，当且仅当对应的边忽略方向后包含环路。沿环路走一周，顺着边的方向取正号，逆着取负号，关联矩阵的这些行相加就得到零向量。反过来，无环的边集只要非空就有叶节点。看这个节点对应的列，唯一相连的那条边在线性关系中的系数只能为零。逐条删去这样的边，就证明了这些行线性无关。因此，从原矩阵的行中选出一组基，恰好对应一棵有 $n-1$ 条边的**生成树**。
+2. **行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 与生成树**。选出的行线性相关，当且仅当对应的边忽略方向后包含环路。沿环路走一周，顺着边的方向取正号，逆着取负号，关联矩阵的这些行相加就得到零向量。反过来，无环的边集只要非空就有叶节点。看这个节点对应的列，唯一相连的那条边在线性关系中的系数只能为零。逐条删去这样的边，就证明了这些行线性无关。因此，从原矩阵的行中选出一组基，恰好对应一棵有 $n-1$ 条边的**生成树**（spanning tree）。
 3. **列空间 $\operatorname{Col}\left(\mathbf A\right)$ 与基尔霍夫电压定律**。沿环路按上述符号相加，电势差的和为零。反过来，若每个环路上的电势差之和都为零，就可以从接地点出发，沿任意路径累加电势差来确定各点电势。不同路径给出的结果相同，因此这组电势差属于列空间。
 4. **左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$、基尔霍夫电流定律与欧拉公式**：方程 $\mathbf{A}^{\mathsf{T}} \mathbf{y} = \mathbf{0}$ 在每个节点处给出「流入电流之和等于流出电流之和」，即**基尔霍夫电流定律（KCL）**。其基向量对应网络中的独立环路电流，维数为 $m - r = m - \left(n - 1\right)$。若连通图在平面上无交叉地画出，每个有界面的定向边界给出一个独立环路向量，它们构成环路空间的一组基。计入外部面后，面数 $F$ 比环路空间维数多一，得到欧拉公式。
 
@@ -183,7 +187,7 @@ $$ {#eq-la-graph-laplacian}
 
 ## 行列式与可逆性 {#sec-la-determinants}
 
-::: example {#ex-la-det-area title="单位正方形变成了什么？"}
+::: example {#ex-la-det-area title="单位正方形的像与面积"}
 二维矩阵把两个标准基向量送到它的两列。列向量张成的平行四边形的有向面积是 $a_{11}a_{22}-a_{12}a_{21}$。
 
 开篇第一个系统给出 $1\cdot3-2\cdot2=-1$，面积仍为 $1$，方向翻转。把右下角的 $3$ 改为 $4$，结果变成 $0$。此时两列共线，整个正方形的像都落到一条线上。
@@ -205,10 +209,16 @@ $$ {#eq-la-det}
 映射 $\det \colon \FF^{n \times n} \to \FF$ 由以下三条基本公理唯一刻画：
 
 1. **规范化**：$\det\left(\mathbf{I}_n\right) = 1$；
-2. **反对称性（行交换变号）**：交换矩阵的任意两行，行列式乘以 $-1$；
+2. **交替性（alternating property）**：若有两行相同，行列式为零。此表述在特征为 $2$ 的域上也适用；
 3. **逐行多重线性**：固定其余 $n - 1$ 行时，行列式关于单个行向量呈线性（注意一般 $\det\left(\mathbf{A} + \mathbf{B}\right) \neq \det\left(\mathbf{A}\right) + \det\left(\mathbf{B}\right)$，而是按单行拆分，且数乘整阵满足 $\det\left(c\mathbf{A}\right) = c^n \det\left(\mathbf{A}\right)$）。
 
 仅从上述三条公理即可逻辑推出全部常用性质：存在两行相等或全零行时行列式为零；将某行倍数加到另一行不改变行列式（因此上/下三角阵的行列式等于主对角元之积，一般方阵行列式等于无行交换消元主元之积乘以行交换奇偶符号）；奇异当且仅当 $\det\left(\mathbf{A}\right) = 0$；乘积律 $\det\left(\mathbf{A}\mathbf{B}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{B}\right)$；倒数律 $\det\left(\mathbf{A}^{-1}\right) = 1 / \det\left(\mathbf{A}\right)$；以及转置不变性 $\det\left(\mathbf{A}^{\mathsf{T}}\right) = \det\left(\mathbf{A}\right)$（将 $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$ 转置并逐项取行列式即证）。
+:::
+
+::: proof
+将各行按标准基展开。由多重线性，行列式是各行坐标乘积的线性组合。由交替性，含重复基向量的项为零。把两行同时取为 $u+v$ 再展开，得交换两行变号。因此仅排列项保留，系数由规范化确定为排列的符号。这给出唯一的莱布尼茨公式，反过来该公式也满足三条公理。将排列换成逆排列即得转置不变性。
+
+由多重线性与交替性，倍加行不改变行列式。经换行和倍加行化为上三角形，排列展开仅需保留对角项，故行列式等于对角元之积乘以换行符号。出现零行当且仅当矩阵奇异。固定 $B$，映射 $A\mapsto\det\left(AB\right)$ 关于 $A$ 的各行交替且多重线性，在单位矩阵处取值 $\det B$。由同一展开得到乘积律，再取 $B=A^{-1}$ 即得逆矩阵公式。
 :::
 
 在理论推导与解析计算中，若干具有规则结构的特殊行列式拥有直接封闭公式，汇总于 @ref(tab-la-special-dets)。

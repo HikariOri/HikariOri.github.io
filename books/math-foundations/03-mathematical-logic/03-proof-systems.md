@@ -15,7 +15,7 @@ title: 形式证明系统
 若存在一份推导，其结论为 $A$，所有尚未解除的假设都来自 $\Gamma$，记作 $\Gamma\vdash A$。若没有未解除的假设，记作 $\vdash A$。
 :::
 
-**自然演绎**将规则按联结词组织。引入规则说明怎样得到含有这个联结词的结论，消去规则说明已知这样的公式后可以怎样使用它 [@olp-slc]。
+**自然演绎**（natural deduction）将规则按联结词组织。引入规则说明怎样得到含有这个联结词的结论，消去规则说明已知这样的公式后可以怎样使用它 [@olp-slc]。
 
 ::: example {#ex-logic-device-proof title="只用两条规则推出灯亮"}
 先将全称句应用到常量 $a$，再把得到的蕴含式与触发记录配对。
@@ -34,7 +34,7 @@ title: 形式证明系统
 
 比较 @ref(fig-logic-syntax) 与 @ref(fig-logic-derivation)。计算真值时，从语法树底部的叶子走向根。核对这张证明树时，从顶部的前提出发，逐行向下读到结论。
 
-## 临时假设怎样解除 {#sec-logic-discharge}
+## 临时假设的解除 {#sec-logic-discharge}
 
 要证明 $A\to B$，可以暂时假设 $A$，在这个范围内推出 $B$，然后解除这次假设。方括号右上角的编号指明解除的是哪一次假设。
 
@@ -77,7 +77,7 @@ $$ {numbered=false}
 如果删去 $Q\to R$，第二支就缺少依据。取 $P$ 假、$Q$ 真、$R$ 假，剩余前提都真而结论为假，说明无法补出一份可靠的证明。
 :::
 
-## 量词规则为什么有限制 {#sec-logic-eigenvariable}
+## 量词规则的变量限制 {#sec-logic-eigenvariable}
 
 全称消去允许把 $\forall x\,A$ 实例化为 $A\left[t/x\right]$，替换须遵守 @ref(sec-logic-substitution) 的无捕获要求。存在引入沿相反方向使用一个见证，由 $A\left[t/x\right]$ 得到 $\exists x\,A$。
 
@@ -91,7 +91,7 @@ $$ {numbered=false}
 
 存在消去也要求使用新名字。由 $\exists x\,A\left(x\right)$ 出发，在局部假设 $A\left(c\right)$ 下推出 $B$，解除该假设后可得 $B$。这里 $c$ 是新的临时常量，不能出现在存在前提、其余未解除假设或结论 $B$ 中。
 
-::: example {#ex-logic-exists-elim title="知道有设备触发，能确定是哪台吗？"}
+::: example {#ex-logic-exists-elim title="存在量词消去中的见证限制"}
 已知 $\exists x\,T\left(x\right)$ 和 $\forall x\left(T\left(x\right)\to L\left(x\right)\right)$。
 
 1. 取新名字 $c$，局部假设 $T\left(c\right)$。
@@ -104,7 +104,7 @@ $$ {numbered=false}
 
 ## 同一推理的三种写法 {#sec-logic-calculi}
 
-**希尔伯特系统**把大量推理写成公理模式，保留少量推理规则。以下两条常见公理模式和分离规则就足够推出 $P\to P$：
+**希尔伯特系统**（Hilbert system）把大量推理写成公理模式，保留少量推理规则。以下两条常见公理模式和分离规则就足够推出 $P\to P$：
 
 $$
 \begin{aligned}
@@ -129,7 +129,7 @@ $$ {numbered=false}
 在自然演绎中，只需暂时假设 $P$，重述 $P$，再解除假设。这说明证明的长度与选用的规则有关。
 :::
 
-**相继式演算**把整组假设和结论放在同一个节点中。单结论写法 $\Gamma\Rightarrow A$ 表示左边的假设足以得到右边的结论。这里的箭头分隔左右两侧，公式内部仍用 $\to$。例如从恒等初始式出发，在右侧引入蕴含：
+**相继式演算**（sequent calculus）把整组假设和结论放在同一个节点中。单结论写法 $\Gamma\Rightarrow A$ 表示左边的假设足以得到右边的结论。这里的箭头分隔左右两侧，公式内部仍用 $\to$。例如从恒等初始式出发，在右侧引入蕴含：
 
 $$
 \frac{P\Rightarrow P}{\Rightarrow P\to P}.
@@ -137,7 +137,7 @@ $$ {numbered=false}
 
 经典相继式演算也允许右侧有多个公式，右侧按析取理解。上例只用了其中一个单结论片段。
 
-## 检查规则是否可靠 {#sec-logic-sound-rule}
+## 推理规则的可靠性 {#sec-logic-sound-rule}
 
 ::: proposition {#prop-logic-mp-sound title="分离规则保持真值"}
 没有赋值能让 $A\to B$ 与 $A$ 同时为真而使 $B$ 为假。

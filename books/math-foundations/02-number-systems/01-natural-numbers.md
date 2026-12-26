@@ -44,7 +44,7 @@ $$ {#eq-num-naturals}
 
 在上述集合构造中，第二条来自 $n\in S\left(n\right)$，第三条可以用 $\bigcup S\left(n\right)=n$ 还原前驱。这个等式成立是因为 $n$ 是传递集，且 $n$ 自己也是 $S\left(n\right)$ 的元素。第四条正是最小性。
 
-::: example {#ex-num-peano-extra title="为什么不能只规定起点和后继？"}
+::: example {#ex-num-peano-extra title="后继公理与归纳原理"}
 给自然数另添一个对象 $\star$，规定 $S\left(\star\right)=\star$，其余后继保持不变。这个扩大后的系统仍满足前三条，零却永远走不到 $\star$。原来的自然数部分含零并对后继封闭，却不是全体，因而第四条排除了这个系统。
 :::
 
@@ -113,7 +113,7 @@ $$ {numbered=false}
 
 规定 $a\leq b$ 当且仅当存在 $k\in\NN$ 使 $a+k=b$。这个 $k$ 表示从 $a$ 走到 $b$ 需要的步数。它唯一，因为若 $a+k=a+l$，先用交换律把 $a$ 移到右边，再按 $a$ 的后继次数逐次消去两端的 $S$，最后得到 $k=l$。
 
-::: example {#ex-num-subtraction title="哪些减法能在自然数中完成？"}
+::: example {#ex-num-subtraction title="自然数减法的存在条件"}
 $2+k=5$ 有解 $k=3$。但 $5+k=2$ 无解，因为从 $5$ 起只向后走，所有结果都至少为 $5$。下一章把尚不能执行的减法先记录成一对自然数。
 :::
 
