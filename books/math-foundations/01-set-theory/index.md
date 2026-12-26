@@ -7,7 +7,6 @@ chapters:
   - 02b-orders-and-lattices.md
   - 03-functions-and-families.md
   - 03b-families-and-sequences.md
-  - 04-algebras-and-measure.md
   - 05-infinite-cardinals-ordinals.md
   - 05b-ordinals-and-induction.md
   - 06-axiomatic-and-advanced.md

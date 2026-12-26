@@ -5,7 +5,7 @@ title: "测度论基础、滤过与鞅理论"
 
 # 测度论基础、滤过与鞅理论
 
-要对处处不可微的布朗运动建立严格的随机积分与微分方程理论，初等概率论的离散求和与黎曼积分已力不从心，必须依托现代测度论、信息滤过、条件期望与鞅论的公理化框架[@billingsley-pm; @durrett-probability; @karatzas-shreve]。本章在 @ref(math-foundations::part-sets, text="《数学基础》集合论") 集合测度基础（@ref(math-foundations::def-sets-sigma-algebra)、@ref(math-foundations::def-sets-borel) 与@ref(math-foundations::def-sets-measure-space)）之上，系统建立条件期望的正交投影理论、随机变量收敛层级、滤过与鞅理论、可选停止定理以及布朗运动二次变差的严格 $L^2$ 证明。
+要对处处不可微的布朗运动建立严格的随机积分与微分方程理论，初等概率论的离散求和与黎曼积分已力不从心，必须依托现代测度论、信息滤过、条件期望与鞅论的公理化框架[@billingsley-pm; @durrett-probability; @karatzas-shreve]。本章在 《数学基础》附录介绍的集合与测度概念（@ref(math-foundations::def-sets-sigma-algebra)、@ref(math-foundations::def-sets-borel) 与 @ref(math-foundations::def-sets-measure-space)）之上，系统建立条件期望的正交投影理论、随机变量收敛层级、滤过与鞅理论、可选停止定理以及布朗运动二次变差的严格 $L^2$ 证明。
 
 ## 测度论、条件期望与收敛模式 {#sec-sp-measure-theory}
 

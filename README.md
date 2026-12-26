@@ -1,14 +1,42 @@
 # 个人学习笔记
 
 > 本站已从 Hexo + NexT 迁移至 [Texel](https://github.com/HikariOri/Texel)（GitHub 主题）；原 Hexo 版本备份在 `backup/hexo` 分支。
->
-> 本地开发与构建（默认复用同级目录 `../Texel` 中已构建好的 CLI）：
-> ```bash
-> pnpm check
-> pnpm dev
-> pnpm build
-> pnpm preview
-> ```
+
+## 在本机手动编译和预览
+
+站点的 [package.json](package.json) 调用同级目录 `../Texel` 中的 CLI。以下命令在 PowerShell 中执行。日常只改书稿时，直接从站点目录开始。
+
+### 生成静态页面
+
+```powershell
+Set-Location D:\workspace\code\HikariOri.github.io
+pnpm check
+pnpm build
+```
+
+`pnpm check` 检查目录、引用和文献。若报错，先按提示修正文件，再执行 `pnpm build`。构建结果写到 `dist`，不会启动服务。
+
+### 选择一种预览方式
+
+| 目的 | 在站点目录执行 | 何时更新 |
+| --- | --- | --- |
+| 查看已生成的静态页面 | `pnpm preview --port 53187` | 读取已有的 `dist`，改稿后需重新构建 |
+| 边写边看 | `pnpm dev --port 53187` | 启动时自动构建，之后监听文件变化 |
+
+等终端显示监听地址后打开 [本地预览](http://127.0.0.1:53187/)。保持终端运行，按 `Ctrl+C` 停止。两种方式共用同一端口时只能运行一种。省略 `--port` 时默认使用 4173。
+
+### 首次准备或更新 Texel 后
+
+先停止旧预览服务。在 Texel 目录中，首次安装或依赖变更时运行 `pnpm install --frozen-lockfile`。然后编译 Rust 引擎、CLI 与前端资源。
+
+```powershell
+Set-Location D:\workspace\code\Texel
+cargo build --release -p texel-engine --locked
+pnpm --filter texel build
+Set-Location ..\HikariOri.github.io
+```
+
+回到站点目录后再生成静态页面或启动开发预览。若更新 Texel 源码后仍遇到旧版主题配置错误，先确认上面两条编译命令都已成功完成。
 
 ## 渲染
 
