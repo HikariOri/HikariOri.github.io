@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 218" width="400" height="218" role="img" aria-labelledby="title desc">
+  <title id="title">单元素集合构造的自然性</title>
+  <desc id="desc">上方 X 到 P(X)，下方 Y 到 P(Y)，左边沿 f 向下，右边沿直接像映射向下。</desc>
+  <style>
+    svg { color-scheme:light dark }
+    text { fill:#183452; font:italic 23px Georgia,"Cambria Math",serif; text-anchor:middle }
+    .label { font-size:20px }
+    .path { fill:none; stroke:#3f5c79; stroke-width:1.9; marker-end:url(#end) }
+    #end path { fill:#3f5c79 }
+    .focus { fill:#096a60 }
+    .arrow { stroke:#096a60; marker-end:url(#green) }
+    @media (prefers-color-scheme:dark) {
+      text { fill:#e5efff } .path { stroke:#b0c3de } #end path { fill:#b0c3de }
+      .focus { fill:#71ddc7 } .arrow { stroke:#71ddc7 }
+    }
+  </style>
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="focus" d="M0 0 L10 5 L0 10 L2 5Z"/></marker>
+  </defs>
+  <text x="72" y="46">X</text><text x="318" y="46">P(X)</text>
+  <text x="72" y="186">Y</text><text x="318" y="186">P(Y)</text>
+  <path class="path arrow" d="M94 38 H278"/><path class="path arrow" d="M94 178 H278"/>
+  <path class="path" d="M72 59 V154"/><path class="path" d="M318 59 V154"/>
+  <g>
+    <text class="label focus" x="190" y="24">η<tspan dy="5" font-size="14">X</tspan></text>
+    <text class="label focus" x="190" y="164">η<tspan dy="5" font-size="14">Y</tspan></text>
+    <text class="label" x="49" y="112">f</text>
+    <text class="label" x="343" y="112">f<tspan dy="7" font-size="17">*</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 244" width="400" height="244" role="img" aria-labelledby="title desc">
+  <title id="title">二元积的泛性质</title>
+  <desc id="desc">从 X 经虚线 h 到 P，分别沿投影 p、q 到 A、B。两条复合路径分别等于 f 和 g。</desc>
+  <style>
+    svg { color-scheme:light dark }
+    text { fill:#183452; font:italic 23px Georgia,"Cambria Math",serif; text-anchor:middle }
+    .label { font-size:20px }
+    .path { fill:none; stroke:#3f5c79; stroke-width:1.9; marker-end:url(#end) }
+    #end path { fill:#3f5c79 }
+    .focus { fill:#096a60 }
+    .arrow { stroke:#096a60; marker-end:url(#green) }
+    @media (prefers-color-scheme:dark) {
+      text { fill:#e5efff } .path { stroke:#b0c3de } #end path { fill:#b0c3de }
+      .focus { fill:#71ddc7 } .arrow { stroke:#71ddc7 }
+    }
+  </style>
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="focus" d="M0 0 L10 5 L0 10 L2 5Z"/></marker>
+  </defs>
+  <text x="200" y="30">X</text>
+  <text x="200" y="142">P</text>
+  <text x="44" y="222">A</text><text x="356" y="222">B</text>
+  <path class="path" d="M184 37 L55 195"/><path class="path" d="M216 37 L345 195"/>
+  <path class="path arrow" d="M200 44 V112" stroke-dasharray="6 4"/>
+  <path class="path" d="M181 145 L67 205"/><path class="path" d="M219 145 L333 205"/>
+  <text class="label" x="97" y="109">f</text><text class="label" x="303" y="109">g</text>
+  <text class="label focus" x="224" y="86">h</text>
+  <text class="label" x="133" y="199">p</text><text class="label" x="267" y="199">q</text>
+</svg>

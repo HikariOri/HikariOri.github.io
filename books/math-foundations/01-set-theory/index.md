@@ -16,4 +16,4 @@ chapters:
 
 # 集合论
 
-先用集合运算回答「哪些元素满足条件」，再用二元关系研究元素怎样分组、怎样比较。接着学习函数与集合族，最后讨论无穷、序数和集合论公理。复习时可以从 @ref(ex-sets-basic-ops) 的名单、@ref(ex-sets-route-grid) 的线路表或 @ref(fig-sets-hasse) 的整除关系图入手。
+先用集合运算回答「哪些元素满足条件」，再用二元关系研究元素怎样分组、怎样比较。接着学习函数与集合族，最后讨论无穷、序数和集合论公理。复习时可以从 [两份名单](../chapters/ch-sets-elementary.html#ex-sets-basic-ops)、[线路表](../chapters/ch-sets-logic-relations.html#ex-sets-route-grid) 或 [整除关系图](../chapters/ch-sets-orders.html#fig-sets-hasse) 入手。

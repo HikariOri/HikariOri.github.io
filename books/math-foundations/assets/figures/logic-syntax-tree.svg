@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 302" width="360" height="302" role="img" aria-labelledby="title desc">
+  <title id="title">传感器推理式的语法树</title>
+  <desc id="desc">由上至下，最外层的蕴含以合取和 Q 为子节点，合取以蕴含和 P 为子节点，内层蕴含以 P 和 Q 为子节点。</desc>
+  <style>
+    svg { color-scheme:light dark }
+    path { stroke:#476079; fill:none; stroke-width:2 }
+    circle { fill:#eef3fa; stroke:#526e8d; stroke-width:1.5 }
+    .op { fill:#d2f3ed; stroke:#15766b }
+    text { font:22px Georgia,"Cambria Math",serif; text-anchor:middle; fill:#132e4b }
+    .note { font:14px system-ui,sans-serif; fill:#17695e; text-anchor:start }
+    @media (prefers-color-scheme:dark) {
+      text { fill:#e5efff } path { stroke:#a1b5d1 }
+      circle { fill:#1d3149; stroke:#a1b5d1 }
+      .op { fill:#0d4543; stroke:#70d7c4 } .note { fill:#70d7c4 }
+    }
+  </style>
+  <path d="M198 32 L141 111 L89 190 L43 269 M198 32 L282 111 M141 111 L208 190 M89 190 L135 269"/>
+  <g transform="translate(198 32)"><circle r="22" class="op"/><text y="7">→</text></g>
+  <g transform="translate(141 111)"><circle r="22" class="op"/><text y="7">∧</text></g>
+  <g transform="translate(89 190)"><circle r="22" class="op"/><text y="7">→</text></g>
+  <g transform="translate(282 111)"><circle r="22"/><text y="7">Q</text></g>
+  <g transform="translate(208 190)"><circle r="22"/><text y="7">P</text></g>
+  <g transform="translate(43 269)"><circle r="22"/><text y="7">P</text></g>
+  <g transform="translate(135 269)"><circle r="22"/><text y="7">Q</text></g>
+</svg>

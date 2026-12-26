@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 180" width="476" height="180" role="img" aria-labelledby="title desc">
+  <title id="title">从通用规则到灯亮的自然演绎</title>
+  <desc id="desc">第一条前提全称消去得到具体蕴含，与第二条前提合用蕴含消去，得到 L(a)。</desc>
+  <style>
+    svg { color-scheme:light dark }
+    path { stroke:#476079; fill:none; stroke-width:2 }
+    circle { fill:#eef3fa; stroke:#526e8d; stroke-width:1.5 }
+    .op { fill:#d2f3ed; stroke:#15766b }
+    text { font:22px Georgia,"Cambria Math",serif; text-anchor:middle; fill:#132e4b }
+    .note { font:14px system-ui,sans-serif; fill:#17695e; text-anchor:start }
+    @media (prefers-color-scheme:dark) {
+      text { fill:#e5efff } path { stroke:#a1b5d1 }
+      circle { fill:#1d3149; stroke:#a1b5d1 }
+      .op { fill:#0d4543; stroke:#70d7c4 } .note { fill:#70d7c4 }
+    }
+  </style>
+  <text x="150" y="32">∀x (T(x) → L(x))</text>
+  <path d="M39 50 H261"/>
+  <text class="note" x="271" y="55">∀ 消去</text>
+  <text x="150" y="90">T(a) → L(a)</text><text x="332" y="90">T(a)</text>
+  <path d="M65 107 H369"/>
+  <text class="note" x="379" y="112">→ 消去</text>
+  <text x="217" y="148">L(a)</text>
+</svg>
