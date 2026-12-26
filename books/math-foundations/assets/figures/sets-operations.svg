@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="496" height="386" viewBox="0 0 496 386" role="img" aria-labelledby="title desc">
+  <title id="title">并、交、差与对称差</title>
+  <desc id="desc">四幅图中左圆是 A，右圆是 B。着色部分依次为两个圆的全部、重叠部分、左圆独有部分、两圆各自独有部分。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .head { font-weight:600 }
+    .strong { fill:var(--strong) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+  </style>
+  <g transform="translate(6 0)">
+    <text x="78" y="26" class="head">并集</text>
+    <text x="164" y="27" class="math">A ∪ B</text>
+    <rect x="2" y="40" width="232" height="144" rx="9" class="grid"/>
+    <text x="217" y="63" class="math small">U</text>
+    <circle cx="82" cy="112" r="60" class="strong"/>
+    <circle cx="154" cy="112" r="60" class="strong"/>
+    <circle cx="82" cy="112" r="60" class="line"/>
+    <circle cx="154" cy="112" r="60" class="line"/>
+    <text x="66" y="119" class="math">A</text>
+    <text x="170" y="119" class="math">B</text>
+  </g>
+  <g transform="translate(254 0)">
+    <text x="78" y="26" class="head">交集</text>
+    <text x="164" y="27" class="math">A ∩ B</text>
+    <rect x="2" y="40" width="232" height="144" rx="9" class="grid"/>
+    <text x="217" y="63" class="math small">U</text>
+    <path class="strong" d="M118 64 A60 60 0 0 1 118 160 A60 60 0 0 1 118 64Z"/>
+    <circle cx="82" cy="112" r="60" class="line"/>
+    <circle cx="154" cy="112" r="60" class="line"/>
+    <text x="66" y="119" class="math">A</text>
+    <text x="170" y="119" class="math">B</text>
+  </g>
+  <g transform="translate(6 193)">
+    <text x="78" y="26" class="head">差集</text>
+    <text x="164" y="27" class="math">A ∖ B</text>
+    <rect x="2" y="40" width="232" height="144" rx="9" class="grid"/>
+    <text x="217" y="63" class="math small">U</text>
+    <path class="strong" d="M118 64 A60 60 0 1 0 118 160 A60 60 0 0 1 118 64Z"/>
+    <circle cx="82" cy="112" r="60" class="line"/>
+    <circle cx="154" cy="112" r="60" class="line"/>
+    <text x="66" y="119" class="math">A</text>
+    <text x="170" y="119" class="math">B</text>
+  </g>
+  <g transform="translate(254 193)">
+    <text x="78" y="26" class="head">对称差</text>
+    <text x="164" y="27" class="math">A △ B</text>
+    <rect x="2" y="40" width="232" height="144" rx="9" class="grid"/>
+    <text x="217" y="63" class="math small">U</text>
+    <path class="strong" d="M118 64 A60 60 0 1 0 118 160 A60 60 0 0 1 118 64Z"/>
+    <path class="strong" d="M118 64 A60 60 0 1 1 118 160 A60 60 0 0 0 118 64Z"/>
+    <circle cx="82" cy="112" r="60" class="line"/>
+    <circle cx="154" cy="112" r="60" class="line"/>
+    <text x="66" y="119" class="math">A</text>
+    <text x="170" y="119" class="math">B</text>
+  </g>
+</svg>

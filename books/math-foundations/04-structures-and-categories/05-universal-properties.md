@@ -108,6 +108,8 @@ k\circ i=f,\qquad k\circ j=g.
 $$ {numbered=false}
 :::
 
+![从 A 和 B 分别进入余积 S，再通过唯一的虚线箭头到达 X](../assets/figures/cat-coproduct.svg) {#fig-cat-coproduct caption="与积的图对照。两条箭头从不同来源进入余积，虚线箭头从余积出发，接到共同的目标。"}
+
 在积的问题中，两条映射的输入相同。余积的问题中，两条映射的输出落在同一个对象里，要把两种输入接到同一条映射上。
 
 ::: example {#ex-cat-tags title="两份名单都出现了编号 1"}

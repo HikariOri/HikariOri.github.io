@@ -250,7 +250,7 @@ $$ {#eq-sets-constructible}
 ### 康托尔三分集与维塔利不可测集
 
 ::: example {#ex-sets-cantor-set title="康托尔三分集（Cantor Set）"}
-令 $C_0 = \left[0, 1\right]$。对每个 $n \geq 0$，将 $C_n$ 中每个闭区间三等分并移去中间的开区间，记剩余部分为 $C_{n+1}$（例如 $C_1 = \left[0, 1/3\right] \cup \left[2/3, 1\right]$，迭代过程见@ref(fig-sets-cantor)左图），定义康托尔三分集为
+令 $C_0=\left[0,1\right]$。将 $C_n$ 中的每个闭区间三等分，删去中间的开区间，保留两个分点，得到 $C_{n+1}$。例如 $C_1=\left[0,1/3\right]\cup\left[2/3,1\right]$。@ref(fig-sets-cantor-construction) 画出了前五步。所有步骤后都保留下来的点组成康托尔三分集
 
 $$
 C \coloneqq \bigcap_{n=0}^\infty C_n.
@@ -262,6 +262,8 @@ $$ {#eq-sets-cantor-set}
 2. 基数为连续统 $\mathfrak{c}$：将 $\left[0, 1\right]$ 中的实数作三进制展开，$x \in C$ 当且仅当 $x$ 存在仅由数字 $0$ 和 $2$ 构成的三进制展开 $\displaystyle x = \sum_{k=1}^\infty a_k 3^{-k}$（$a_k \in \left\{0, 2\right\}$）。映射 $\left(a_k\right) \mapsto \left(a_k / 2\right)$ 建立了 $C$ 到 $\left\{0, 1\right\}^\NN$ 的双射，故 $\left\lvert C \right\rvert = 2^{\aleph_0} = \mathfrak{c}$。
 3. 无处稠密且豪斯多夫维数为分数：$C$ 不含任何非空开区间（内部为空），却无孤立点（为完美集），且其自相似维数为 $\dim_H C = \ln 2 / \ln 3 \approx 0.63093$。
 :::
+
+![从闭区间零到一开始，每步移去每段居中的开三分之一，五步后留下三十二个闭区间](../assets/figures/sets-cantor.svg) {#fig-sets-cantor-construction caption="每行都沿用同一把尺。每步留下的区间数翻倍，单段长度缩为原来的三分之一，所以总长度只剩上一步的三分之二。"}
 
 康托尔集表明“不可数”并不意味着“测度为正”；而下面的维塔利构造则借助选择公理证明了：不能把通常的区间长度以平移不变、可数可加的方式扩张到所有实数子集。
 

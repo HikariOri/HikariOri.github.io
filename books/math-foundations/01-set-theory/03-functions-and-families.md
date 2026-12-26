@@ -50,7 +50,7 @@ $$ {numbered=false}
 - **双射**（bijection）同时满足上述两条，每个 $y\in Y$ 恰好对应一个输入。
 :::
 
-![左图有输出未被命中，中图有两个输入指向同一点，右图每个输出恰好收到一条箭头](../assets/figures/fig-sets-mapping.svg) {#fig-sets-mapping caption="从陪域看箭头数。左图仅单射，中图仅满射，右图为双射。"}
+![左图有输出未被命中，中图有两个输入指向同一点，右图每个输出恰好收到一条箭头](../assets/figures/fig-sets-mapping.svg) {#fig-sets-mapping caption="从陪域 Y 看每个点收到几条箭头。左图双圈处没有箭头，中图双圈处有两条，右图每个点恰有一条。"}
 
 ::: example {#ex-sets-square-domains title="只改定义域或陪域，平方映射会怎样？"}
 令 $P=\left[0,+\infty\right)$。下列四个映射都按 $x\mapsto x^2$ 计算。
@@ -197,6 +197,8 @@ $$ {numbered=false}
 
 所以 $f^{-1}\left(B\right)=\left[-2,-1\right]\cup\left[1,2\right]$。只写正半轴上的区间会漏掉一半答案。
 :::
+
+![抛物线在高度 1 到 4 之间的两段分别投影到负半轴和正半轴](../assets/figures/sets-square-preimage.svg) {#fig-sets-square-preimage caption="先找水平带内的两段抛物线，再沿虚线向下投影。横轴上两段粗线合起来才是整个原像，四个端点都要保留。"}
 
 **原像不要求逆映射存在。** 在上例中，$f^{-1}\left(\left\{4\right\}\right)=\left\{-2,2\right\}$ 是一个集合。若把 $f^{-1}$ 理解为从实数到实数的逆函数，就无法给 $4$ 指定唯一的返回值。
 

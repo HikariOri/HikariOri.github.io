@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="213" viewBox="0 0 468 213" role="img" aria-labelledby="title desc">
+  <title id="title">在自然数序列的前面或末尾加一点</title>
+  <desc id="desc">第一行将星号放在最前，整行仍能依次重新编号。第三行的星号在所有自然数之后，是新增的最大元。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .next { marker-end:url(#next) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+  </defs>
+  <text x="52" y="36" class="math">1 + ω</text>
+  <g transform="translate(124 30)">
+    <g transform="translate(0 0)">
+    <circle cx="0" cy="0" r="18" class="tint"/>
+    <circle cx="0" cy="0" r="18" class="focus"/>
+    <text x="0" y="6" class="accent">★</text>
+  </g>
+    <g transform="translate(50 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">0</text>
+  </g>
+    <g transform="translate(100 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">1</text>
+  </g>
+    <g transform="translate(150 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">2</text>
+  </g>
+    <g transform="translate(200 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">3</text>
+  </g>
+    <g transform="translate(250 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">4</text>
+  </g>
+    <g transform="translate(300 0)">
+    <text x="0" y="4" class="num">⋯</text>
+  </g>
+  </g>
+  <path class="line next" d="M124 54v24"/>
+  <path class="line next" d="M174 54v24"/>
+  <path class="line next" d="M224 54v24"/>
+  <path class="line next" d="M274 54v24"/>
+  <path class="line next" d="M324 54v24"/>
+  <path class="line next" d="M374 54v24"/>
+  <text x="52" y="109" class="math">ω</text>
+  <g transform="translate(124 103)">
+    <g transform="translate(0 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">0</text>
+  </g>
+    <g transform="translate(50 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">1</text>
+  </g>
+    <g transform="translate(100 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">2</text>
+  </g>
+    <g transform="translate(150 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">3</text>
+  </g>
+    <g transform="translate(200 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">4</text>
+  </g>
+    <g transform="translate(250 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">5</text>
+  </g>
+    <g transform="translate(300 0)">
+    <text x="0" y="4" class="num">⋯</text>
+  </g>
+  </g>
+  <path class="grid" d="M23 141H448"/>
+  <text x="52" y="187" class="math">ω + 1</text>
+  <g transform="translate(124 181)">
+    <g transform="translate(0 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">0</text>
+  </g>
+    <g transform="translate(50 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">1</text>
+  </g>
+    <g transform="translate(100 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">2</text>
+  </g>
+    <g transform="translate(150 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">3</text>
+  </g>
+    <g transform="translate(200 0)">
+    <circle cx="0" cy="0" r="18" class="soft"/>
+    <circle cx="0" cy="0" r="18" class="grid"/>
+    <text x="0" y="6" class="num">4</text>
+  </g>
+    <g transform="translate(250 0)">
+    <text x="0" y="4" class="num">⋯</text>
+  </g>
+    <g transform="translate(300 0)">
+    <circle cx="0" cy="0" r="18" class="tint"/>
+    <circle cx="0" cy="0" r="18" class="focus"/>
+    <text x="0" y="6" class="accent">★</text>
+  </g>
+  </g>
+</svg>

@@ -45,6 +45,8 @@ $$ {numbered=false}
 同一方向的两种最简记录只有在 $n$ 相同时才等价。不同方向的 $\left[m,0\right]$ 与 $\left[0,n\right]$ 等价要求 $m+n=0$，只能两者都为零。因此零也只有一个。
 :::
 
+![收入与支出一一抵消后，三份记录都剩下三个支出点](../assets/figures/num-integer-pairs.svg) {#fig-num-integer-pairs caption="一道竖线连接一对可以同时扣去的收支。三份记录中，未能配对的都是下排的三个点。"}
+
 ## 运算为什么与代表元无关 {#sec-num-int-well-defined}
 
 ::: definition {#def-num-int-ops title="整数加法、相反数与乘法"}

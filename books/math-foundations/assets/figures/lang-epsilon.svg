@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="300" viewBox="0 0 470 300" role="img" aria-labelledby="title desc">
+  <title id="title">误差阈值附近的九项</title>
+  <desc id="desc">纵轴只截取 0.01 附近的局部。第 100 项恰在虚线上，从第 101 项开始严格小于阈值。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .head { font-weight:600 }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <rect x="60" y="139" width="394" height="116" rx="0" class="tint"/>
+  <path class="line next" d="M60 255H443"/>
+  <path class="line next" d="M60 255V15"/>
+  <text x="31" y="23" class="math">a<tspan dy="4" font-size="13" font-style="normal">n</tspan></text>
+  <text x="458" y="258" class="math">n</text>
+  <text x="30" y="145" class="num small">0.01</text>
+  <path class="line dash" d="M60 139H454"/>
+  <path class="grid dash" d="M84 44.83V255"/>
+  <circle cx="84" cy="44.83" r="5.5" class="ink"/>
+  <text x="84" y="281" class="num small">96</text>
+  <path class="grid dash" d="M127 69.1V255"/>
+  <circle cx="127" cy="69.1" r="5.5" class="ink"/>
+  <text x="127" y="281" class="num small">97</text>
+  <path class="grid dash" d="M170 92.88V255"/>
+  <circle cx="170" cy="92.88" r="5.5" class="ink"/>
+  <text x="170" y="281" class="num small">98</text>
+  <path class="grid dash" d="M213 116.17V255"/>
+  <circle cx="213" cy="116.17" r="5.5" class="ink"/>
+  <text x="213" y="281" class="num small">99</text>
+  <path class="grid dash" d="M256 139V255"/>
+  <circle cx="256" cy="139" r="5.5" class="ink"/>
+  <text x="256" y="281" class="num small">100</text>
+  <path class="grid dash" d="M299 161.38V255"/>
+  <circle cx="299" cy="161.38" r="5.5" class="accent"/>
+  <text x="299" y="281" class="head accent">101</text>
+  <path class="grid dash" d="M342 183.31V255"/>
+  <circle cx="342" cy="183.31" r="5.5" class="accent"/>
+  <text x="342" y="281" class="num small">102</text>
+  <path class="grid dash" d="M385 204.83V255"/>
+  <circle cx="385" cy="204.83" r="5.5" class="accent"/>
+  <text x="385" y="281" class="num small">103</text>
+  <path class="grid dash" d="M428 225.92V255"/>
+  <circle cx="428" cy="225.92" r="5.5" class="accent"/>
+  <text x="428" y="281" class="num small">104</text>
+  <circle cx="256" cy="139" r="10" class="line"/>
+  <text x="361" y="66" class="math accent">N = 101</text>
+  <path class="focus turn" d="M330 79L302 148"/>
+  <text x="143" y="225" class="accent small">误差小于 ε</text>
+</svg>

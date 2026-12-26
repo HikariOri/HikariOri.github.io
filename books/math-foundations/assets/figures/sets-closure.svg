@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="186" viewBox="0 0 442 186" role="img" aria-labelledby="title desc">
+  <title id="title">传递闭包所需的三条新箭头</title>
+  <desc id="desc">原来的三条水平箭头连接 1、2、3、4。上方与下方的弧线把所有经过两步和三步能到达的点连接起来。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .soft { fill:var(--soft) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <circle cx="44" cy="106" r="19" class="soft"/>
+  <circle cx="44" cy="106" r="19" class="line"/>
+  <text x="44" y="112" class="num">1</text>
+  <path class="line next" d="M66 106h72"/>
+  <circle cx="162" cy="106" r="19" class="soft"/>
+  <circle cx="162" cy="106" r="19" class="line"/>
+  <text x="162" y="112" class="num">2</text>
+  <path class="line next" d="M184 106h72"/>
+  <circle cx="280" cy="106" r="19" class="soft"/>
+  <circle cx="280" cy="106" r="19" class="line"/>
+  <text x="280" y="112" class="num">3</text>
+  <path class="line next" d="M302 106h72"/>
+  <circle cx="398" cy="106" r="19" class="soft"/>
+  <circle cx="398" cy="106" r="19" class="line"/>
+  <text x="398" y="112" class="num">4</text>
+  <path class="focus turn" d="M56 87Q162 -7 267 87"/>
+  <path class="focus turn" d="M176 124Q280 211 385 124"/>
+  <path class="focus dash turn" d="M39 82C41 -16 400 -16 402 82"/>
+</svg>

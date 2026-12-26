@@ -82,6 +82,8 @@ $\alpha+\beta$ 表示先排一段序型为 $\alpha$ 的队列，接着排一段�
 若把 $\star$ 放在全部自然数之后，就多出了最大元。由 @ref(ex-sets-last-position) 的理由，这个序型不能与 $\omega$ 相同。
 :::
 
+![在自然数序列前增加星号可以整体重新编号，在全部自然数后增加星号则产生最大元](../assets/figures/sets-ordinal-sum.svg) {#fig-sets-ordinal-sum caption="上面两行逐项对应，星号占据第一个位置。最下面一行的星号在所有自然数之后，成为最大元。"}
+
 乘法 $\alpha\cdot\beta$ 表示按 $\beta$ 的顺序排放若干个类型为 $\alpha$ 的块。于是有
 
 $$

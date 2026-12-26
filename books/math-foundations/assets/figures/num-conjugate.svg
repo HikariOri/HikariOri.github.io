@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="384" viewBox="0 0 392 384" role="img" aria-labelledby="title desc">
+  <title id="title">共轭与模的几何意义</title>
+  <desc id="desc">点 (3,4) 和 (3,−4) 关于实轴对称，到原点的距离都为 5。虚线在实轴上的垂足是 (3,0)。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .left { text-anchor:start }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+  </defs>
+  <path class="tint" d="M77 191 L185 47V191Z"/>
+  <path class="soft" d="M77 191 L185 335V191Z"/>
+  <path class="line next" d="M21 191H359"/>
+  <path class="line next" d="M77 368V13"/>
+  <path class="line dash" d="M77 47H185 M77 335H185 M185 47V335"/>
+  <path class="focus" d="M77 191L185 47"/>
+  <path class="line" d="M77 191L185 335"/>
+  <path class="line" d="M173 191v-12h12"/>
+  <circle cx="77" cy="191" r="4" class="ink"/>
+  <circle cx="185" cy="47" r="6" class="accent"/>
+  <circle cx="185" cy="335" r="6" class="ink"/>
+  <text x="349" y="217" class="num">Re</text>
+  <text x="47" y="27" class="num">Im</text>
+  <text x="57" y="214" class="math small">O</text>
+  <text x="56" y="53" class="num">4</text>
+  <text x="51" y="341" class="num">−4</text>
+  <text x="204" y="215" class="num">3</text>
+  <text x="204" y="53" class="math accent left">z = 3 + 4i</text>
+  <text x="204" y="341" class="math left">z = 3 − 4i</text>
+  <path class="line" d="M204 328h11"/>
+  <text x="113" y="112" class="num accent">5</text>
+  <text x="113" y="280" class="num">5</text>
+  <text x="207" y="125" class="num accent">4</text>
+  <text x="207" y="271" class="num">4</text>
+</svg>

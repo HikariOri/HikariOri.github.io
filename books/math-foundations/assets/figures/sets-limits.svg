@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="235" viewBox="0 0 460 235" role="img" aria-labelledby="title desc">
+  <title id="title">到馆记录与集合的上下极限</title>
+  <desc id="desc">按行查看四位读者的到馆记录。第一、三行交替出现，第二行始终出现，第四行只在前三天出现。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .head { font-weight:600 }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+  </style>
+  <text x="38" y="28">读者</text>
+  <text x="94" y="27" class="math">A<tspan dy="4" font-size="13" font-style="normal">1</tspan></text>
+  <text x="133" y="27" class="math">A<tspan dy="4" font-size="13" font-style="normal">2</tspan></text>
+  <text x="172" y="27" class="math">A<tspan dy="4" font-size="13" font-style="normal">3</tspan></text>
+  <text x="211" y="27" class="math">A<tspan dy="4" font-size="13" font-style="normal">4</tspan></text>
+  <text x="250" y="27" class="math">A<tspan dy="4" font-size="13" font-style="normal">5</tspan></text>
+  <text x="289" y="27" class="math">A<tspan dy="4" font-size="13" font-style="normal">6</tspan></text>
+  <text x="402" y="28">归属</text>
+  <path class="grid" d="M346 10V226"/>
+  <g transform="translate(0 46)">
+    <text x="38" y="25" class="math">x = 1</text>
+    <g transform="translate(77 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(116 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <g transform="translate(155 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(194 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <g transform="translate(233 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(272 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <text x="323" y="24" class="num">⋯</text>
+    <text x="402" y="25">仅上极限</text>
+  </g>
+  <g transform="translate(0 92)">
+    <text x="38" y="25" class="math">x = 2</text>
+    <g transform="translate(77 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(116 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(155 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(194 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(233 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(272 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <text x="323" y="24" class="num">⋯</text>
+    <text x="402" y="25" class="head accent">两者都有</text>
+  </g>
+  <g transform="translate(0 138)">
+    <text x="38" y="25" class="math">x = 3</text>
+    <g transform="translate(77 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <g transform="translate(116 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(155 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <g transform="translate(194 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(233 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <g transform="translate(272 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <text x="323" y="24" class="num">⋯</text>
+    <text x="402" y="25">仅上极限</text>
+  </g>
+  <g transform="translate(0 184)">
+    <text x="38" y="25" class="math">x = 4</text>
+    <g transform="translate(77 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(116 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(155 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="tint"/>
+    <text x="17" y="25" class="accent head">1</text>
+  </g>
+    <g transform="translate(194 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <g transform="translate(233 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <g transform="translate(272 0)">
+    <rect x="0" y="0" width="34" height="36" rx="5" class="soft"/>
+    <text x="17" y="25" class="num">0</text>
+  </g>
+    <text x="323" y="24" class="num">⋯</text>
+    <text x="402" y="25">两者皆无</text>
+  </g>
+</svg>

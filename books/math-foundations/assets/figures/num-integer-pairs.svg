@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="270" viewBox="0 0 454 270" role="img" aria-labelledby="title desc">
+  <title id="title">三份等价的收支记录</title>
+  <desc id="desc">每行上方是收入，下方是支出。上下两个点配对后，三行都恰有三个支出点不能配对。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+  </style>
+  <text x="58" y="22" class="small">收支记录</text>
+  <text x="226" y="22" class="small">上排收入，下排支出</text>
+  <path class="grid" d="M14 103H436 M14 182H436"/>
+  <g transform="translate(0 63)">
+    <text x="58" y="6" class="num">(4, 7)</text>
+    <circle cx="125" cy="-13" r="6" class="ink"/>
+    <path class="grid" d="M125 -4v8"/>
+    <circle cx="159" cy="-13" r="6" class="ink"/>
+    <path class="grid" d="M159 -4v8"/>
+    <circle cx="193" cy="-13" r="6" class="ink"/>
+    <path class="grid" d="M193 -4v8"/>
+    <circle cx="227" cy="-13" r="6" class="ink"/>
+    <path class="grid" d="M227 -4v8"/>
+    <circle cx="125" cy="13" r="6" class="ink"/>
+    <circle cx="159" cy="13" r="6" class="ink"/>
+    <circle cx="193" cy="13" r="6" class="ink"/>
+    <circle cx="227" cy="13" r="6" class="ink"/>
+    <circle cx="261" cy="13" r="6" class="accent"/>
+    <circle cx="295" cy="13" r="6" class="accent"/>
+    <circle cx="329" cy="13" r="6" class="accent"/>
+    <rect x="247" y="-1" width="96" height="28" rx="13" class="focus"/>
+    <text x="405" y="7" class="accent small">余 3</text>
+  </g>
+  <g transform="translate(0 142)">
+    <text x="58" y="6" class="num">(2, 5)</text>
+    <circle cx="125" cy="-13" r="6" class="ink"/>
+    <path class="grid" d="M125 -4v8"/>
+    <circle cx="159" cy="-13" r="6" class="ink"/>
+    <path class="grid" d="M159 -4v8"/>
+    <circle cx="125" cy="13" r="6" class="ink"/>
+    <circle cx="159" cy="13" r="6" class="ink"/>
+    <circle cx="193" cy="13" r="6" class="accent"/>
+    <circle cx="227" cy="13" r="6" class="accent"/>
+    <circle cx="261" cy="13" r="6" class="accent"/>
+    <rect x="179" y="-1" width="96" height="28" rx="13" class="focus"/>
+    <text x="405" y="7" class="accent small">余 3</text>
+  </g>
+  <g transform="translate(0 221)">
+    <text x="58" y="6" class="num">(0, 3)</text>
+    <circle cx="125" cy="13" r="6" class="accent"/>
+    <circle cx="159" cy="13" r="6" class="accent"/>
+    <circle cx="193" cy="13" r="6" class="accent"/>
+    <rect x="111" y="-1" width="96" height="28" rx="13" class="focus"/>
+    <text x="405" y="7" class="accent small">余 3</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="222" viewBox="0 0 458 222" role="img" aria-labelledby="title desc">
+  <title id="title">给正方形加上一层</title>
+  <desc id="desc">左边三乘三，右边加上一列三格和一行四格，得到四乘四。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .next { marker-end:url(#next) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+  </defs>
+  <g transform="translate(31 48)">
+    <rect x="0" y="0" width="34" height="34" rx="3" class="soft"/>
+    <rect x="0" y="0" width="34" height="34" rx="3" class="grid"/>
+    <rect x="38" y="0" width="34" height="34" rx="3" class="soft"/>
+    <rect x="38" y="0" width="34" height="34" rx="3" class="grid"/>
+    <rect x="76" y="0" width="34" height="34" rx="3" class="soft"/>
+    <rect x="76" y="0" width="34" height="34" rx="3" class="grid"/>
+    <rect x="0" y="38" width="34" height="34" rx="3" class="soft"/>
+    <rect x="0" y="38" width="34" height="34" rx="3" class="grid"/>
+    <rect x="38" y="38" width="34" height="34" rx="3" class="soft"/>
+    <rect x="38" y="38" width="34" height="34" rx="3" class="grid"/>
+    <rect x="76" y="38" width="34" height="34" rx="3" class="soft"/>
+    <rect x="76" y="38" width="34" height="34" rx="3" class="grid"/>
+    <rect x="0" y="76" width="34" height="34" rx="3" class="soft"/>
+    <rect x="0" y="76" width="34" height="34" rx="3" class="grid"/>
+    <rect x="38" y="76" width="34" height="34" rx="3" class="soft"/>
+    <rect x="38" y="76" width="34" height="34" rx="3" class="grid"/>
+    <rect x="76" y="76" width="34" height="34" rx="3" class="soft"/>
+    <rect x="76" y="76" width="34" height="34" rx="3" class="grid"/>
+  </g>
+  <path class="line next" d="M161 104H226"/>
+  <text x="192" y="87" class="num accent">+ 7</text>
+  <g transform="translate(255 29)">
+    <rect x="0" y="0" width="34" height="34" rx="3" class="soft"/>
+    <rect x="0" y="0" width="34" height="34" rx="3" class="grid"/>
+    <rect x="38" y="0" width="34" height="34" rx="3" class="soft"/>
+    <rect x="38" y="0" width="34" height="34" rx="3" class="grid"/>
+    <rect x="76" y="0" width="34" height="34" rx="3" class="soft"/>
+    <rect x="76" y="0" width="34" height="34" rx="3" class="grid"/>
+    <rect x="114" y="0" width="34" height="34" rx="3" class="tint"/>
+    <rect x="114" y="0" width="34" height="34" rx="3" class="focus"/>
+    <rect x="0" y="38" width="34" height="34" rx="3" class="soft"/>
+    <rect x="0" y="38" width="34" height="34" rx="3" class="grid"/>
+    <rect x="38" y="38" width="34" height="34" rx="3" class="soft"/>
+    <rect x="38" y="38" width="34" height="34" rx="3" class="grid"/>
+    <rect x="76" y="38" width="34" height="34" rx="3" class="soft"/>
+    <rect x="76" y="38" width="34" height="34" rx="3" class="grid"/>
+    <rect x="114" y="38" width="34" height="34" rx="3" class="tint"/>
+    <rect x="114" y="38" width="34" height="34" rx="3" class="focus"/>
+    <rect x="0" y="76" width="34" height="34" rx="3" class="soft"/>
+    <rect x="0" y="76" width="34" height="34" rx="3" class="grid"/>
+    <rect x="38" y="76" width="34" height="34" rx="3" class="soft"/>
+    <rect x="38" y="76" width="34" height="34" rx="3" class="grid"/>
+    <rect x="76" y="76" width="34" height="34" rx="3" class="soft"/>
+    <rect x="76" y="76" width="34" height="34" rx="3" class="grid"/>
+    <rect x="114" y="76" width="34" height="34" rx="3" class="tint"/>
+    <rect x="114" y="76" width="34" height="34" rx="3" class="focus"/>
+    <rect x="0" y="114" width="34" height="34" rx="3" class="tint"/>
+    <rect x="0" y="114" width="34" height="34" rx="3" class="focus"/>
+    <rect x="38" y="114" width="34" height="34" rx="3" class="tint"/>
+    <rect x="38" y="114" width="34" height="34" rx="3" class="focus"/>
+    <rect x="76" y="114" width="34" height="34" rx="3" class="tint"/>
+    <rect x="76" y="114" width="34" height="34" rx="3" class="focus"/>
+    <rect x="114" y="114" width="34" height="34" rx="3" class="tint"/>
+    <rect x="114" y="114" width="34" height="34" rx="3" class="focus"/>
+  </g>
+  <text x="86" y="201" class="num">3² = 9</text>
+  <text x="328" y="201" class="num">4² = 9 + 7</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="462" height="136" viewBox="0 0 462 136" role="img" aria-labelledby="title desc">
+  <title id="title">后继封闭却遗漏一个点</title>
+  <desc id="desc">从零沿后继箭头走只能到达自然数，额外的星号只有一个指回自身的箭头。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .next { marker-end:url(#next) }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <rect x="7" y="36" width="333" height="69" rx="34" class="soft"/>
+  <circle cx="42" cy="70" r="19" class="line"/>
+  <text x="42" y="76" class="num">0</text>
+  <path class="line next" d="M65 70h22"/>
+  <circle cx="109" cy="70" r="19" class="line"/>
+  <text x="109" y="76" class="num">1</text>
+  <path class="line next" d="M132 70h22"/>
+  <circle cx="176" cy="70" r="19" class="line"/>
+  <text x="176" y="76" class="num">2</text>
+  <path class="line next" d="M199 70h22"/>
+  <circle cx="243" cy="70" r="19" class="line"/>
+  <text x="243" y="76" class="num">3</text>
+  <path class="line next" d="M266 70h22"/>
+  <text x="306" y="75" class="num">⋯</text>
+  <circle cx="404" cy="70" r="21" class="tint"/>
+  <circle cx="404" cy="70" r="21" class="focus"/>
+  <text x="404" y="77" class="accent">★</text>
+  <path class="focus turn" d="M389 53 C348 -7 454 -7 419 53"/>
+  <text x="171" y="128" class="small">从 0 出发能到达的部分</text>
+  <text x="405" y="128" class="small accent">额外的点</text>
+</svg>

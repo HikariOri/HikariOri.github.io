@@ -84,11 +84,17 @@ $$ {numbered=false}
 第二次的结果恰是原向量的相反向量，第四次回到原位。这也给出 $\mathrm i^4=1$ 的几何解释。
 :::
 
+![从点 (2,1) 开始，连续四次逆时针旋转直角，回到起点](../assets/figures/num-quarter-turn.svg) {#fig-num-quarter-turn caption="每乘一次虚数单位，就沿圆弧逆时针转过 90°。转两次到达关于原点对称的位置，转四次回到原位。"}
+
 ## 共轭、模与除法 {#sec-num-complex-norm}
 
 ::: definition {#def-num-complex-norm title="共轭与模"}
 若 $z=a+b\mathrm i$，定义共轭 $\overline z=a-b\mathrm i$，模 $\left\lvert z\right\rvert=\sqrt{a^2+b^2}$。几何上，共轭对应关于实轴的反射，模是点到原点的距离。
 :::
+
+![复平面上点 (3,4) 与点 (3,−4) 关于实轴对称，到原点的距离都为 5](../assets/figures/num-conjugate.svg) {#fig-num-conjugate caption="两点的实部都是 3，虚部分别为 4 和 −4。两条斜边等长，所以共轭不改变模。"}
+
+取图中的 $z=3+4\mathrm{i}$。勾股定理给出 $\left|z\right|=5$，而 $z\overline z=\left(3+4\mathrm{i}\right)\left(3-4\mathrm{i}\right)=25$。要让乘积变成 $1$，只需把共轭再除以 $25$。
 
 ::: proposition {#prop-num-complex-inverse title="每个非零复数都有乘法逆元"}
 若 $z\ne0$，则

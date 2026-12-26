@@ -71,6 +71,8 @@ $$ {numbered=false}
 
 后一名称来自两种过程的互换。给定枚举器，等待 $x$ 被列出即可识别。反过来，第 $s$ 轮将输入 $0,\ldots,s$ 上的识别过程各模拟 $s$ 步，输出其中已接受的输入，允许重复。只要某个输入最终会被接受，总有一轮能看到它。
 
+![从第零轮到第四轮，各输入分到的模拟步数上限逐轮增加](../assets/figures/logic-simulation.svg) {#fig-logic-simulation caption="每格写本轮最多模拟的步数，横线表示尚未纳入这一输入。若输入 2 需要三步才被接受，框出的第 3 轮就能发现它，不必等输入 0 停机。"}
+
 ::: proposition {#prop-logic-dovetail title="两侧都能识别就能判定"}
 $A$ 可判定当且仅当 $A$ 和补集 $\NN\setminus A$ 都可识别。
 :::

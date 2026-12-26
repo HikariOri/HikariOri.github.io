@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="180" viewBox="0 0 500 180" role="img" aria-labelledby="title desc">
+  <title id="title">只看组别能确定的四个事件</title>
+  <desc id="desc">上排为 1 和 2，下排为 3 和 4。每组只能一起选入或一起排除，共有四种选择。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .head { font-weight:600 }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+  </style>
+  <g transform="translate(13 0)">
+    <text x="54" y="31" class="math">∅</text>
+    <g transform="translate(0 54)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="soft"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="grid"/>
+    <text x="32" y="31" class="num">1</text>
+    <text x="76" y="31" class="num">2</text>
+  </g>
+    <g transform="translate(0 112)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="soft"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="grid"/>
+    <text x="32" y="31" class="num">3</text>
+    <text x="76" y="31" class="num">4</text>
+  </g>
+  </g>
+  <g transform="translate(135 0)">
+    <text x="54" y="31" class="math">A</text>
+    <g transform="translate(0 54)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="tint"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="focus"/>
+    <text x="32" y="31" class="accent head">1</text>
+    <text x="76" y="31" class="accent head">2</text>
+  </g>
+    <g transform="translate(0 112)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="soft"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="grid"/>
+    <text x="32" y="31" class="num">3</text>
+    <text x="76" y="31" class="num">4</text>
+  </g>
+  </g>
+  <g transform="translate(257 0)">
+    <text x="54" y="31" class="math">B</text>
+    <g transform="translate(0 54)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="soft"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="grid"/>
+    <text x="32" y="31" class="num">1</text>
+    <text x="76" y="31" class="num">2</text>
+  </g>
+    <g transform="translate(0 112)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="tint"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="focus"/>
+    <text x="32" y="31" class="accent head">3</text>
+    <text x="76" y="31" class="accent head">4</text>
+  </g>
+  </g>
+  <g transform="translate(379 0)">
+    <text x="54" y="31" class="math">X</text>
+    <g transform="translate(0 54)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="tint"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="focus"/>
+    <text x="32" y="31" class="accent head">1</text>
+    <text x="76" y="31" class="accent head">2</text>
+  </g>
+    <g transform="translate(0 112)">
+    <rect x="3" y="0" width="102" height="49" rx="22" class="tint"/>
+    <rect x="3" y="0" width="102" height="49" rx="22" class="focus"/>
+    <text x="32" y="31" class="accent head">3</text>
+    <text x="76" y="31" class="accent head">4</text>
+  </g>
+  </g>
+</svg>

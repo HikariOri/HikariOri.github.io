@@ -31,6 +31,8 @@ $$ {numbered=false}
 取补交换 $A,B$，也交换空集与全集。任意两个成员的并仍是若干整组的并，所以 $\mathcal A$ 是集合代数。单点集 $\left\{1\right\}$ 无法由组别信息确定，不在其中。
 :::
 
+![两组学生分别为 1、2 和 3、4，整组选取共有四种可能](assets/figures/sets-events.svg) {#fig-sets-events caption="每列代表一个事件，着色表示被选入。只知道组别，就无法让 1 被选中而让 2 落选。"}
+
 ::: definition {#def-sets-boolean title="布尔代数与布尔环"}
 布尔代数（Boolean Algebra）是六元组 $\left(B, \lor, \land, \neg, 0, 1\right)$，其中 $\lor, \land$ 满足交换律、结合律、吸收律与互相分配律，$0, 1$ 分别为 $\lor, \land$ 的单位元，且对每个 $a \in B$ 均有 $a \lor \left(\neg a\right) = 1$、$a \land \left(\neg a\right) = 0$。最典型的实例是集合代数 $\left(\mathcal{A}, \cup, \cap, \left(\cdot\right)^c, \emptyset, X\right)$（此处 $\left(\cdot\right)^c$ 表示取补算子）。若改以对称差 $\triangle$ 为加法、交集 $\cap$ 为乘法，则 $\left(\mathcal{A}, \triangle, \cap\right)$ 构成布尔环（Boolean Ring），其任意元素皆满足幂等律 $A \cap A = A$ 与特征 $2$ 性质 $A \triangle A = \emptyset$。
 :::

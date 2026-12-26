@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="158" viewBox="0 0 460 158" role="img" aria-labelledby="title desc">
+  <title id="title">同一段长度的两种分法</title>
+  <desc id="desc">上方三等分取两份，下方十二等分取八份。两条色带的右端对齐，表示这两个负分数的绝对值相同。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .strong { fill:var(--strong) }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+  </style>
+  <path class="grid dash" d="M130 25V132 M322 25V132 M418 25V132"/>
+  <g transform="translate(0 37)">
+    <text x="61" y="18" class="num">(−2, 3)</text>
+    <rect x="130" y="0" width="94" height="28" rx="2" class="strong"/>
+    <rect x="226" y="0" width="94" height="28" rx="2" class="strong"/>
+    <rect x="322" y="0" width="94" height="28" rx="2" class="soft"/>
+    <rect x="130" y="0" width="94" height="28" rx="2" class="focus"/>
+    <rect x="226" y="0" width="94" height="28" rx="2" class="focus"/>
+    <rect x="322" y="0" width="94" height="28" rx="2" class="grid"/>
+  </g>
+  <g transform="translate(0 95)">
+    <text x="61" y="18" class="num">(−8, 12)</text>
+    <rect x="130" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="154" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="178" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="202" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="226" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="250" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="274" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="298" y="0" width="22" height="28" rx="2" class="strong"/>
+    <rect x="322" y="0" width="22" height="28" rx="2" class="soft"/>
+    <rect x="346" y="0" width="22" height="28" rx="2" class="soft"/>
+    <rect x="370" y="0" width="22" height="28" rx="2" class="soft"/>
+    <rect x="394" y="0" width="22" height="28" rx="2" class="soft"/>
+    <rect x="130" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="154" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="178" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="202" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="226" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="250" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="274" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="298" y="0" width="22" height="28" rx="2" class="focus"/>
+    <rect x="322" y="0" width="22" height="28" rx="2" class="grid"/>
+    <rect x="346" y="0" width="22" height="28" rx="2" class="grid"/>
+    <rect x="370" y="0" width="22" height="28" rx="2" class="grid"/>
+    <rect x="394" y="0" width="22" height="28" rx="2" class="grid"/>
+  </g>
+  <text x="130" y="19" class="num small">0</text>
+  <text x="321" y="19" class="num small accent">2/3</text>
+  <text x="418" y="19" class="num small">1</text>
+</svg>

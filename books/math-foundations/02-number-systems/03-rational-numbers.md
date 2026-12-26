@@ -24,6 +24,8 @@ $$ {#eq-num-fractions}
 $\left(-2,3\right)$ 与 $\left(-8,12\right)$ 的交叉乘积分别是 $\left(-2\right)\cdot12=-24$ 和 $3\cdot\left(-8\right)=-24$，因此它们代表同一个有理数。
 :::
 
+![将同样的长度分别三等分和十二等分，取两份与取八份的长度相同](../assets/figures/num-fraction.svg) {#fig-num-fraction caption="先看两份记录的绝对值。每一大格再分成四小格，原来的两份就变成八份。两份记录的分子同为负数，所以符号也相同。"}
+
 **核对等价关系。** 自反性来自 $ab=ba$，对称性来自等号两端可以交换。为检验传递性，设 $ad=bc$，$cf=de$。则
 
 $$

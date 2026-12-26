@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="168" viewBox="0 0 480 168" role="img" aria-labelledby="title desc">
+  <title id="title">按平方与二的大小划分有理数</title>
+  <desc id="desc">依次比较 1.4、1.41、1.42、1.43 的平方。前两个数属于分割的左侧，后两个不属于。虚线只表示分界位置。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .ink { fill:var(--ink) }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+  </defs>
+  <rect x="9" y="13" width="215" height="40" rx="5" class="tint"/>
+  <rect x="235" y="13" width="236" height="40" rx="5" class="soft"/>
+  <text x="116" y="39" class="accent">平方小于 2</text>
+  <text x="353" y="39" >平方大于 2</text>
+  <path class="line next" d="M15 93H462"/>
+  <path class="grid dash" d="M229.35 9V158"/>
+  <text x="461" y="80" class="math">q</text>
+  <circle cx="73" cy="93" r="5.5" class="accent"/>
+  <text x="73" y="81" class="num accent">1.40</text>
+  <text x="73" y="144" class="num accent">1.9600</text>
+  <path class="grid" d="M73 105v14"/>
+  <circle cx="183" cy="93" r="5.5" class="accent"/>
+  <text x="183" y="81" class="num accent">1.41</text>
+  <text x="183" y="144" class="num accent">1.9881</text>
+  <path class="grid" d="M183 105v14"/>
+  <circle cx="293" cy="93" r="5.5" class="ink"/>
+  <text x="293" y="81" class="num">1.42</text>
+  <text x="293" y="144" class="num">2.0164</text>
+  <path class="grid" d="M293 105v14"/>
+  <circle cx="403" cy="93" r="5.5" class="ink"/>
+  <text x="403" y="81" class="num">1.43</text>
+  <text x="403" y="144" class="num">2.0449</text>
+  <path class="grid" d="M403 105v14"/>
+  <text x="455" y="144" class="math">q²</text>
+</svg>

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="466" height="282" viewBox="0 0 466 282" role="img" aria-labelledby="title desc">
+  <title id="title">每一轮模拟哪些输入</title>
+  <desc id="desc">第 s 轮模拟输入 0 到 s，每个最多运行 s 步。框出的格子说明输入 2 到第三轮时可以走到第三步。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .accent { fill:var(--accent) }
+    .soft { fill:var(--soft) }
+    .tint { fill:var(--tint) }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+  </style>
+  <text x="45" y="35" class="small">输入</text>
+  <text x="119" y="35" class="small">第 0 轮</text>
+  <text x="185" y="35" class="small">第 1 轮</text>
+  <text x="251" y="35" class="small">第 2 轮</text>
+  <text x="317" y="35" class="small">第 3 轮</text>
+  <text x="383" y="35" class="small">第 4 轮</text>
+  <g transform="translate(0 54)">
+    <text x="46" y="24" class="math">x = 0</text>
+    <g transform="translate(90 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">0</text>
+  </g>
+    <g transform="translate(156 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">1</text>
+  </g>
+    <g transform="translate(222 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">2</text>
+  </g>
+    <g transform="translate(288 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">3</text>
+  </g>
+    <g transform="translate(354 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">4</text>
+  </g>
+    <text x="435" y="21" class="num">⋯</text>
+  </g>
+  <g transform="translate(0 94)">
+    <text x="46" y="24" class="math">x = 1</text>
+    <g transform="translate(90 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(156 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">1</text>
+  </g>
+    <g transform="translate(222 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">2</text>
+  </g>
+    <g transform="translate(288 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">3</text>
+  </g>
+    <g transform="translate(354 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">4</text>
+  </g>
+    <text x="435" y="21" class="num">⋯</text>
+  </g>
+  <g transform="translate(0 134)">
+    <text x="46" y="24" class="math">x = 2</text>
+    <g transform="translate(90 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(156 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(222 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">2</text>
+  </g>
+    <g transform="translate(288 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">3</text>
+  </g>
+    <g transform="translate(354 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">4</text>
+  </g>
+    <text x="435" y="21" class="num">⋯</text>
+  </g>
+  <g transform="translate(0 174)">
+    <text x="46" y="24" class="math">x = 3</text>
+    <g transform="translate(90 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(156 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(222 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(288 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">3</text>
+  </g>
+    <g transform="translate(354 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">4</text>
+  </g>
+    <text x="435" y="21" class="num">⋯</text>
+  </g>
+  <g transform="translate(0 214)">
+    <text x="46" y="24" class="math">x = 4</text>
+    <g transform="translate(90 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(156 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(222 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(288 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="soft"/>
+    <text x="29" y="23" class="small">—</text>
+  </g>
+    <g transform="translate(354 0)">
+    <rect x="0" y="0" width="59" height="33" rx="5" class="tint"/>
+    <text x="29" y="23" class="num accent">4</text>
+  </g>
+    <text x="435" y="21" class="num">⋯</text>
+  </g>
+  <rect x="286" y="132" width="63" height="37" rx="6" class="focus"/>
+  <text x="46" y="271" class="num">⋮</text>
+  <text x="119" y="271" class="num">⋮</text>
+  <text x="185" y="271" class="num">⋮</text>
+  <text x="251" y="271" class="num">⋮</text>
+  <text x="317" y="271" class="num">⋮</text>
+  <text x="383" y="271" class="num">⋮</text>
+</svg>

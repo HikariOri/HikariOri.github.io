@@ -186,7 +186,7 @@ A\triangle B
 $$ {#eq-sets-symdiff}
 :::
 
-![基本集合运算的韦恩图示意：并集、交集、差集与对称差](../assets/figures/sets_operations_venn.png) {#fig-sets-ops-venn caption="基本集合运算的韦恩图示意：并集、交集、差集与对称差"}
+![四幅韦恩图依次标出两圆的并、重叠部分、左圆独有部分和两圆各自独有的部分](../assets/figures/sets-operations.svg) {#fig-sets-ops-venn caption="着色区域表示运算结果。比较左上和右下两图，去掉两个集合共同的部分，并集就变成了对称差。"}
 
 ::: example {#ex-sets-basic-ops title="用两份名单核对运算方向"}
 用编号表示学生。设 $U=\left\{1,2,3,4,5,6\right\}$，数学名单 $A=\left\{1,2,3\right\}$，物理名单 $B=\left\{3,4,5\right\}$。

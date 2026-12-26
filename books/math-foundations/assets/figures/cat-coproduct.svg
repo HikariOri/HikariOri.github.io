@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="246" viewBox="0 0 424 246" role="img" aria-labelledby="title desc">
+  <title id="title">二元余积的泛性质</title>
+  <desc id="desc">A 和 B 分别沿 i、j 进入 S。沿 k 到 X 的两条复合路径必须分别与 f 和 g 相同。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .accent { fill:var(--accent) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+    .turn { marker-end:url(#turn) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+    <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--accent)"/></marker>
+  </defs>
+  <text x="53" y="34" class="math">A</text>
+  <text x="371" y="34" class="math">B</text>
+  <text x="212" y="111" class="math">S</text>
+  <text x="212" y="230" class="math">X</text>
+  <path class="line next" d="M72 34L191 94"/>
+  <path class="line next" d="M352 34L233 94"/>
+  <path class="line next" d="M65 42L195 207"/>
+  <path class="line next" d="M359 42L229 207"/>
+  <path class="focus dash turn" d="M212 122V198"/>
+  <text x="146" y="52" class="math">i</text>
+  <text x="278" y="52" class="math">j</text>
+  <text x="110" y="135" class="math">f</text>
+  <text x="314" y="135" class="math">g</text>
+  <text x="233" y="167" class="math accent">k</text>
+</svg>

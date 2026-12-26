@@ -121,10 +121,21 @@ $$ {numbered=false}
 :::
 
 ::: example {#ex-sets-limsup title="交替集合序列的上下极限"}
-设 $A_n = \left\{1, 2\right\}$（$n$ 为奇数）且 $A_n = \left\{2, 3\right\}$（$n$ 为偶数）。元素 $2$ 属于一切 $A_n$，而 $1, 3$ 仅在无穷多个项中交替出现，故 $\displaystyle \limsup A_n = \left\{1, 2, 3\right\}$，$\displaystyle \liminf A_n = \left\{2\right\}$，序列极限不存在。更一般地，示性函数矩阵直观展示了元素“频繁出现”与“最终恒驻”的差异，如@ref(fig-sets-limsup)所示。
+读者 $1$ 只在奇数日到馆，读者 $2$ 每天都来，读者 $3$ 只在偶数日到馆。另有读者 $4$，只在最初三天到馆。于是前三天的名单依次是 $\left\{1,2,4\right\}$、$\left\{2,3,4\right\}$、$\left\{1,2,4\right\}$。从第四天起，偶数日的名单为 $\left\{2,3\right\}$，奇数日为 $\left\{1,2\right\}$。
+
+沿 @ref(fig-sets-limsup) 的每一行向右看。读者 $1,3$ 总会再次出现，也总会再次缺席。只有读者 $2$ 从某一天起始终在场。读者 $4$ 只出现有限次，从第四天起再也没有来过。因此
+
+$$
+\begin{aligned}
+\limsup_{n\to\infty} A_n&=\left\{1,2,3\right\},\\
+\liminf_{n\to\infty} A_n&=\left\{2\right\}.
+\end{aligned}
+$$ {numbered=false}
+
+两个集合不同，故序列极限不存在。
 :::
 
-![集合序列示性函数矩阵与上下极限结构示意](../assets/figures/sets_limsup_liminf.png) {#fig-sets-limsup caption="集合序列示性函数矩阵与上下极限结构示意"}
+![前六天的到馆记录。读者 1 和 3 交替到馆，2 每天都来，4 只来前三天](../assets/figures/sets-limits.svg) {#fig-sets-limsup caption="每列是一天，1 表示到馆，0 表示缺席。省略号后延续例题给出的规律。仅凭有限天的记录无法断定上下极限。"}
 
 ## 覆盖与有限交性质 {#sec-sets-covers}
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="342" viewBox="0 0 464 342" role="img" aria-labelledby="title desc">
+  <title id="title">平方函数下区间的原像</title>
+  <desc id="desc">水平带从 1 到 4，抛物线在带内的两段向下投影得到从负二到负一及从一到二两个闭区间。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --soft:#1b3046; --accent:#74e2cc; --tint:#104b47; --strong:#167567 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 21px Georgia,"Cambria Math",serif }
+    .num { font:20px Georgia,"Cambria Math",serif }
+    .small { font-size:16px }
+    .accent { fill:var(--accent) }
+    .tint { fill:var(--tint) }
+    .line { fill:none; stroke:var(--line); stroke-width:1.9 }
+    .grid { fill:none; stroke:var(--faint); stroke-width:1.2 }
+    .focus { fill:none; stroke:var(--accent); stroke-width:2.4 }
+    .dash { stroke-dasharray:5 5 }
+    .next { marker-end:url(#next) }
+  </style>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="var(--line)"/></marker>
+  </defs>
+  <rect x="30" y="93" width="404" height="150" rx="0" class="tint"/>
+  <path class="line next" d="M19 293H446"/>
+  <path class="line next" d="M231 319V15"/>
+  <path class="grid dash" d="M30 93H434 M30 243H434"/>
+  <path class="line" d="M55 51Q231 535 407 51"/>
+  <path class="focus" d="M71 93Q111 193 151 243 M311 243Q351 193 391 93"/>
+  <text x="251" y="22" class="math">y</text>
+  <text x="443" y="321" class="math">x</text>
+  <text x="216" y="316" class="num small">0</text>
+  <text x="212" y="85" class="num">4</text>
+  <text x="212" y="235" class="num">1</text>
+  <text x="320" y="72" class="math">y = x²</text>
+  <text x="301" y="165" class="small accent">1 ≤ y ≤ 4</text>
+  <path class="line dash" d="M71 93V293"/>
+  <circle cx="71" cy="93" r="5" class="accent"/>
+  <circle cx="71" cy="293" r="5" class="accent"/>
+  <text x="71" y="321" class="num">−2</text>
+  <path class="line dash" d="M151 243V293"/>
+  <circle cx="151" cy="243" r="5" class="accent"/>
+  <circle cx="151" cy="293" r="5" class="accent"/>
+  <text x="151" y="321" class="num">−1</text>
+  <path class="line dash" d="M311 243V293"/>
+  <circle cx="311" cy="243" r="5" class="accent"/>
+  <circle cx="311" cy="293" r="5" class="accent"/>
+  <text x="311" y="321" class="num">1</text>
+  <path class="line dash" d="M391 93V293"/>
+  <circle cx="391" cy="93" r="5" class="accent"/>
+  <circle cx="391" cy="293" r="5" class="accent"/>
+  <text x="391" y="321" class="num">2</text>
+  <path d="M71 293H151 M311 293H391" stroke="var(--accent)" stroke-width="6"/>
+</svg>
