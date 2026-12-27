@@ -72,7 +72,9 @@ $$ {numbered=false}
 
 ## 子结构与封闭性 {#sec-cat-substructure}
 
-要在子集上沿用原来的运算，先检查运算结果是否还在子集里。若原结构指定了常量，子结构也要保留它们。关系则可直接限制到子集中的对象对上。
+要在子集 $N\subseteq M$ 上沿用原来的二元运算，必须对每个 $x,y\in N$ 都有 $x\ast y\in N$。若原结构指定了常量，子结构还要包含这些常量。例如子幺半群必须含有原来的单位元。若只指定二元关系 $R$，则在 $N$ 上取限制 $R\cap(N\times N)$。
+
+还要检查限制后的结构是否仍满足所要求的公理。例如 $\NN\subseteq\ZZ$ 含有加法单位元 $0$，且对加法封闭，因此是加法子幺半群。但 $1$ 的加法逆元 $-1$ 不属于 $\NN$，所以它不是 $\ZZ$ 的加法子群。
 
 ::: example {#ex-cat-substructure title="只保留部分名单"}
 在并运算下，$\left\{\varnothing,A,X\right\}$ 包含单位元，任意两项的并都在其中，因此是子幺半群。结合律直接从原结构继承。
@@ -114,7 +116,14 @@ $$ {numbered=false}
 :::
 
 ::: example {#ex-cat-lcm title="最小公倍数与整除偏序"}
-在正整数上取 $x\vee y=\lcm\left(x,y\right)$。它满足三个条件。由于 $\lcm\left(x,y\right)=y$ 等价于 $x$ 整除 $y$，得到的是 @ref(sec-sets-hasse) 中的整除偏序。比如 $4$ 与 $6$ 互不可比，最小上界为 $12$。
+在正整数上取 $x\vee y=\lcm\left(x,y\right)$。两个数的公倍数与排列次序无关，故运算可交换。一个数与自身的最小公倍数就是它本身，故运算幂等。为验证结合律，注意对任意正整数 $m$，
+
+$$
+\lcm(x,y)\mid m
+\quad\Leftrightarrow\quad (x\mid m)\land(y\mid m).
+$$ {numbered=false}
+
+所以 $\lcm(\lcm(x,y),z)$ 与 $\lcm(x,\lcm(y,z))$ 的正倍数都恰好是 $x,y,z$ 的公倍数。两者互相整除，因而相等。由于 $\lcm\left(x,y\right)=y$ 等价于 $x$ 整除 $y$，得到的是 @ref(sec-sets-hasse) 中的整除偏序。比如 $4$ 与 $6$ 互不可比，最小上界为 $12$。
 :::
 
 ::: exercise {#ex-cat-intersection-order title="把并换成交"}

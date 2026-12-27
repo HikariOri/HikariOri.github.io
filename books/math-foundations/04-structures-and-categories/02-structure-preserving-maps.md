@@ -12,7 +12,7 @@ title: 保持结构的映射
 ## 同态与运算保持性 {#sec-cat-hom}
 
 ::: definition {#def-cat-hom title="幺半群同态与保序映射"}
-设 $M,N$ 是幺半群，运算分别为 $\ast,\diamond$，单位元分别为 $e_M,e_N$。若函数 $h\colon M\to N$ 满足
+设 $M,N$ 是幺半群，运算分别为 $\ast,\diamond$，单位元分别为 $e_M,e_N$。若函数 $h\colon M\to N$ 对任意 $x,y\in M$ 满足
 
 $$
 \begin{aligned}
@@ -21,7 +21,9 @@ h\left(e_M\right)&=e_N,
 \end{aligned}
 $$ {numbered=false}
 
-就称 $h$ 为**幺半群同态**（monoid homomorphism）。若两边指定的是偏序，则称满足 $x\le_M y\implies h\left(x\right)\le_N h\left(y\right)$ 的映射为**保序映射**（order-preserving map），也称单调映射。
+就称 $h$ 为**幺半群同态**（monoid homomorphism）。
+
+另设 $(M,\le_M)$ 与 $(N,\le_N)$ 为偏序集。称对所有 $x,y\in M$ 满足 $x\le_M y\implies h\left(x\right)\le_N h\left(y\right)$ 的映射 $h\colon M\to N$ 为**保序映射**（order-preserving map），也称单调映射。
 :::
 
 ::: example {#ex-cat-direct title="直接像对并与交的保持性"}
@@ -103,7 +105,13 @@ $$ {numbered=false}
 ::: example {#ex-cat-bijective-monotone title="一个保序双射的逆却不保序"}
 在两个元素上分别取离散偏序 $D$（只有自己与自己可比）和链 $C$（$0<1$）。按原名对应的 $i\colon D\to C$ 是双射，也保持 $D$ 中所有比较。逆函数却必须把 $0<1$ 送到两个互不可比的元素。
 
-要得到序同构，还要能从 $i\left(x\right)\le i\left(y\right)$ 反推 $x\le y$。上一个定理中的运算等式可以借逆函数搬回去，单向蕴含没有提供这一步。
+对保序双射 $i$，逆映射保序的条件是对任意 $u,v\in C$ 都有
+
+$$
+u\le_C v\quad\Rightarrow\quad i^{-1}(u)\le_D i^{-1}(v).
+$$ {numbered=false}
+
+因为 $i$ 是双射，每个 $u,v$ 都可以写成 $i(x),i(y)$。因此要得到序同构，还要能从 $i\left(x\right)\le i\left(y\right)$ 反推 $x\le y$。上一个定理中的运算等式可以借逆函数搬回去，单向蕴含没有提供这一步。
 :::
 
 ::: exercise {#ex-cat-preimage title="换成原像再检查一次"}

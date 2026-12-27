@@ -29,13 +29,22 @@ $$ {numbered=false}
 :::
 
 ::: example {#ex-cat-composition title="从名单到教室"}
-设 $f$ 按人查组，$g$ 按组查教室。取 $f\left(a\right)=f\left(b\right)=r$，$g\left(r\right)=101$。名单 $\left\{a,b\right\}$ 经 $f_*$ 变成 $\left\{r\right\}$，再经 $g_*$ 变成 $\left\{101\right\}$。复合映射 $g_*\circ f_*$ 依然保持并和空集。
+设 $X=\{a,b\}$ 为同学集合，$Y=\{r,s\}$ 为小组集合，$Z=\{101,102\}$ 为教室集合。按人查组的函数 $f\colon X\to Y$ 和按组查教室的函数 $g\colon Y\to Z$ 满足
+
+$$
+\begin{aligned}
+f(a)&=f(b)=r,\\
+g(r)&=101,\quad g(s)=102.
+\end{aligned}
+$$ {numbered=false}
+
+名单 $\left\{a,b\right\}$ 经 $f_*$ 变成 $\left\{r\right\}$，再经 $g_*$ 变成 $\left\{101\right\}$。复合映射 $g_*\circ f_*$ 依然保持并和空集。
 :::
 
 ## 范畴的公理 {#sec-cat-category}
 
 ::: definition {#def-cat-category title="范畴"}
-一个**范畴** $\mathcal C$ 有对象以及对象之间的**态射**（morphism）。每个态射有指定的源和靶。记 $f\colon A\to B$，读作从 $A$ 到 $B$ 的态射。本篇只考虑任意两个固定对象之间的态射组成集合的情形，记该集合为 $\Hom_{\mathcal C}\left(A,B\right)$。
+一个**范畴** $\mathcal C$ 有对象以及对象之间的**态射**（morphism）。每个态射有指定的源和靶。记 $f\colon A\to B$，读作从 $A$ 到 $B$ 的态射。若任意两个固定对象之间的态射组成集合，称该范畴为**局部小范畴**（locally small category）。本篇只讨论这种情形，记这个态射集为 $\Hom_{\mathcal C}\left(A,B\right)$。
 
 - 若 $f\colon A\to B$、$g\colon B\to C$，就有指定的复合 $g\circ f\colon A\to C$。
 - 每个对象 $A$ 有恒等态射 $1_A\colon A\to A$。任意 $f\colon A\to B$ 满足 $1_B\circ f=f=f\circ1_A$。
@@ -66,7 +75,10 @@ $$ {numbered=false}
 ::: example {#ex-cat-one-object title="单对象范畴与幺半群"}
 取唯一对象 $\star$，令它到自身的态射为所有自然数，复合规定为 $m\circ n=m+n$。恒等态射为 $0$，结合律来自加法结合律。这个范畴只有一个对象，却有无穷多条态射。
 
-一般的幺半群也能这样处理。约定 $g\circ f=g\ast f$，范畴公理正好化为结合律和左右单位律。
+更一般地，给定幺半群 $(M,\ast,e)$，取唯一对象 $\star$，令 $\Hom(\star,\star)=M$，规定 $g\circ f=g\ast f$、$1_\star=e$。范畴公理正好化为结合律和左右单位律。
+
+反过来，任意单对象范畴中所有态射都能相互复合，因此态射集以复合作运算、以唯一对象的恒等态射作单位元，就构成幺半群。若其中每个态射都可逆，就得到群。一般把每个态射都可逆的范畴称为**群胚**（groupoid）。
+
 :::
 
 ## 交换图与路径复合 {#sec-cat-commuting}
@@ -74,7 +86,7 @@ $$ {numbered=false}
 图中两条从同一对象出发、到达同一对象的指定路径给出相同的复合态射，就说这两条路径交换。对三角形 $A\xrightarrow{f} B\xrightarrow{g} C$ 和 $h\colon A\to C$，需要检验 $g\circ f=h$。
 
 ::: example {#ex-cat-parallel title="起点和终点相同还不够"}
-在 $\mathbf{Set}$ 中取三个对象都为 $\mathbb{Z}$，令 $f\left(n\right)=n+1$，$g\left(n\right)=2n$。若 $h\left(n\right)=2n+2$，则三角形交换。若把 $h$ 换成 $n\mapsto2n+1$，只取 $n=0$ 就能看出两条路分别给出 $2$ 和 $1$。
+在 $\mathbf{Set}$ 中取三个对象都为 $\ZZ$，令 $f\left(n\right)=n+1$，$g\left(n\right)=2n$。若 $h\left(n\right)=2n+2$，则三角形交换。若把 $h$ 换成 $n\mapsto2n+1$，只取 $n=0$ 就能看出两条路分别给出 $2$ 和 $1$。
 :::
 
 ## 同构与逆态射 {#sec-cat-inverse}

@@ -39,13 +39,22 @@ $$ {#eq-cat-product}
 :::
 
 ::: proof
-**存在性。** 令 $h\left(x\right)=\left(f\left(x\right),g\left(x\right)\right)$。取第一坐标得到 $f\left(x\right)$，取第二坐标得到 $g\left(x\right)$，所以两条等式成立。
+**存在性**　令 $h\left(x\right)=\left(f\left(x\right),g\left(x\right)\right)$。取第一坐标得到 $f\left(x\right)$，取第二坐标得到 $g\left(x\right)$，所以两条等式成立。
 
-**唯一性。** 若 $k$ 也满足两条等式，则 $k\left(x\right)$ 的第一坐标必须为 $f\left(x\right)$，第二坐标必须为 $g\left(x\right)$。有序对由这两个坐标确定，故对所有 $x$ 都有 $k\left(x\right)=h\left(x\right)$，即 $k=h$。
+**唯一性**　若 $k$ 也满足两条等式，则 $k\left(x\right)$ 的第一坐标必须为 $f\left(x\right)$，第二坐标必须为 $g\left(x\right)$。有序对由这两个坐标确定，故对所有 $x$ 都有 $k\left(x\right)=h\left(x\right)$，即 $k=h$。
 :::
 
 ::: example {#ex-cat-product-fails title="积的唯一性条件"}
-给每行添一个可任意填 $0$ 或 $1$ 的备注位，投影仍只读小组和时段。只要 $X$ 非空，全填 $0$ 与全填 $1$ 就是两种不同的合表结果。此时存在性成立，唯一性失败。若删去某个必需的记录，失败的则是存在性。
+沿用 @ref(ex-cat-records) 中的两位同学与两张表。若记录改成三元组 $(u,v,t)$，其中备注位 $t\in\{0,1\}$ 可以任选，两个投影仍只读前两列。对任意给定的 $f,g$，所有可能的合表方式都可写成
+
+$$
+h(x)=\bigl(f(x),g(x),t(x)\bigr),
+\qquad t\colon X\to\{0,1\}.
+$$ {numbered=false}
+
+取 $t$ 恒为零，总能得到一个解。当 $X$ 有两位同学时，各自的备注可独立选择，所以共有 $2^2=4$ 个解。只要有一组输入使解不唯一，这个候选对象就不满足泛性质。
+
+反过来，若从原来的 $A\times B$ 中删去 $(r,1)$，同学 $a$ 需要的记录就不存在。这一次连一个解也没有。对同一组数据，完整记录、缺一行、多一列的解数依次为 $1,0,4$。
 :::
 
 ## 积在唯一同构意义下的唯一性 {#sec-cat-unique}
@@ -72,7 +81,7 @@ $$ {numbered=false}
 :::
 
 ::: example {#ex-cat-coordinate-swap title="调整列的先后顺序"}
-也可用 $B\times A$ 保存同样的两列，只要约定读第二列取 $A$，读第一列取 $B$。保持投影的同构只能把 $\left(a,b\right)$ 送到 $\left(b,a\right)$。若给四条记录任意重新排列，通常仍是双射，却未必能读回原来的对应列。
+也可用 $B\times A$ 保存同样的两列，只要约定读第二列取 $A$，读第一列取 $B$。保持投影的同构只能把 $\left(a,b\right)$ 送到 $\left(b,a\right)$。这四条记录可以按 $4!=24$ 种方式与目标的四条记录一一配对。每种配对都是双射，但只有交换坐标的那一种同时保持两个投影。例如若把 $(r,1)$ 送到 $(2,r)$，读第二列仍能还原小组 $r$，读第一列却会把时段 $1$ 错读成 $2$。
 :::
 
 ## 不同范畴中的积 {#sec-cat-meet}
@@ -110,12 +119,12 @@ $$ {numbered=false}
 
 ![从 A 和 B 分别进入余积 S，再通过唯一的虚线箭头到达 X](../assets/figures/cat-coproduct.svg) {#fig-cat-coproduct caption="与积的图对照。两条箭头从不同来源进入余积，虚线箭头从余积出发，接到共同的目标。"}
 
-在积的问题中，两条映射的输入相同。余积的问题中，两条映射的输出落在同一个对象里，要把两种输入接到同一条映射上。
+在积的问题中，给定的两条态射有共同的源 $X$，待求的态射从 $X$ 指向积。在余积的问题中，给定的两条态射有共同的靶 $X$，待求的态射从余积指向 $X$。因此在 $\mathcal C$ 中给出一个余积，等价于在 $\mathcal C^{\mathrm{op}}$ 中给出一个积。
 
 ::: example {#ex-cat-tags title="两份名单都出现了编号 1"}
 令 $A=\left\{1,2\right\}$，$B=\left\{1,3\right\}$。两边的编号 $1$ 属于不同的登记系统。若要求 $f\left(1\right)=0$ 而 $g\left(1\right)=1$，普通并集上的函数就得给同一个输入两个值。
 
-改用 @ref(sec-sets-family-products) 中的不交并 $A\sqcup B$，给左边的元素加标签 $0$，给右边的元素加标签 $1$。定义
+改用 @ref(sec-sets-family-products) 中的不交并 $A\sqcup B$，用两条典范映射 $i(a)=(0,a)$ 和 $j(b)=(1,b)$ 标明来源。对任意集合 $A,B$ 和任意函数 $f\colon A\to X$、$g\colon B\to X$，定义 $k\colon A\sqcup B\to X$ 如下。
 
 $$
 \begin{aligned}
@@ -126,6 +135,19 @@ $$ {numbered=false}
 
 每个输入恰好匹配一条规则，所以函数存在。这些规则覆盖整个不交并，任何满足要求的函数在每个输入上都与它一致，所以它唯一。这也证明了任意两个集合的不交并是它们的余积。
 :::
+
+### 保持两条典范映射的同构
+
+设 $(S,i,j)$ 和 $(S',i',j')$ 都是 $A,B$ 的余积。由 $S$ 的泛性质，取目标为 $S'$，得到唯一的 $u\colon S\to S'$ 满足 $u\circ i=i'$、$u\circ j=j'$。同理由 $S'$ 的泛性质得到 $v\colon S'\to S$ 满足 $v\circ i'=i$、$v\circ j'=j$。
+
+$$
+\begin{aligned}
+(v\circ u)\circ i&=v\circ i'=i,\\
+(v\circ u)\circ j&=v\circ j'=j.
+\end{aligned}
+$$ {numbered=false}
+
+恒等态射 $1_S$ 也满足这两个等式。由 $S$ 的唯一性得 $v\circ u=1_S$。交换两个余积的角色得 $u\circ v=1_{S'}$。因此 $u$ 是同构，而且保持两条典范映射的同构只有这一个。
 
 ## 空积与终对象 {#sec-cat-terminal}
 

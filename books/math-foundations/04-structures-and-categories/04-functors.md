@@ -52,7 +52,13 @@ $$ {numbered=false}
 把范畴 $\mathcal C$ 中的箭头全部反向，同时反转复合的顺序，得到**对偶范畴**（opposite category） $\mathcal C^{\mathrm{op}}$。从 $\mathcal C^{\mathrm{op}}$ 到 $\mathcal D$ 的函子也叫从 $\mathcal C$ 到 $\mathcal D$ 的**反变函子**（contravariant functor）。
 
 ::: example {#ex-cat-preimage-functor title="从一间教室查回名单"}
-对 $f\colon X\to Y$，记 $f^*\colon\mathcal P\left(Y\right)\to\mathcal P\left(X\right)$ 为取原像的函数。给定教室集合 $W\subseteq Z$，先用 $g^*$ 查出小组，再用 $f^*$ 查出同学。因为
+给定 $X\xrightarrow{f}Y\xrightarrow{g}Z$，记 $f^*\colon\mathcal P\left(Y\right)\to\mathcal P\left(X\right)$ 为取原像的函数。同理，$g^*$ 把 $Z$ 的子集送到 $Y$ 的子集。沿用 @ref(ex-cat-composition) 的分组和教室安排，从教室 $101$ 反查同学，依次得到
+
+$$
+\{101\}\xrightarrow{g^*}\{r\}\xrightarrow{f^*}\{a,b\}.
+$$ {numbered=false}
+
+若改查教室 $102$，第一步得到 $\{s\}$，第二步得到空集，因为没有同学分到 $s$ 组。一般地，对任意 $W\subseteq Z$ 和 $x\in X$，有
 
 $$
 \begin{aligned}
@@ -80,15 +86,28 @@ $$ {numbered=false}
 ![单元素集合构造的自然性方块，两条路线从 X 到幂集 P(Y)](../assets/figures/cat-singleton.svg) {#fig-cat-singleton caption="上边和下边分别把对象写成单元素集合。左边对个人查组，右边对整张名单取像。"}
 
 ::: definition {#def-cat-natural title="自然变换"}
-设 $F,G\colon\mathcal C\to\mathcal D$。自然变换 $\eta\colon F\Rightarrow G$ 给每个对象 $X$ 指定一个态射 $\eta_X\colon F\left(X\right)\to G\left(X\right)$，称为该对象处的**分量**（component）。要求每个态射 $f\colon X\to Y$ 都满足自然性等式 [@leinster-basic]。
+设 $F,G\colon\mathcal C\to\mathcal D$ 是两个函子。从 $F$ 到 $G$ 的自然变换 $\eta\colon F\Rightarrow G$ 给每个对象 $X$ 指定一个态射 $\eta_X\colon F\left(X\right)\to G\left(X\right)$，称为该对象处的**分量**（component）。要求每个态射 $f\colon X\to Y$ 都满足自然性等式 [@leinster-basic]。
 
 $$
 G\left(f\right)\circ\eta_X
 =\eta_Y\circ F\left(f\right).
 $$ {#eq-cat-natural}
 
-若每个分量都是同构，称为**自然同构**（natural isomorphism）。
+这里 $\Rightarrow$ 连接两个函子，表示自然变换。若自然变换的每个分量都是同构，就称它为**自然同构**（natural isomorphism）。
 :::
+
+为什么各分量的逆也能组成自然变换？假设 $\eta$ 满足自然性且每个 $\eta_X$ 可逆。在自然性等式两端同时左复合 $\eta_Y^{-1}$、右复合 $\eta_X^{-1}$，由结合律和逆态射的定义得到
+
+$$
+\begin{aligned}
+\eta_Y^{-1}\circ G(f)
+&=\eta_Y^{-1}\circ G(f)\circ\eta_X\circ\eta_X^{-1}\\
+&=\eta_Y^{-1}\circ\eta_Y\circ F(f)\circ\eta_X^{-1}\\
+&=F(f)\circ\eta_X^{-1}.
+\end{aligned}
+$$ {numbered=false}
+
+这正是逆分量族从 $G$ 到 $F$ 的自然性等式。推导的第二行用到了原来的自然性，因此仅有逐个分量可逆还不够。
 
 ::: example {#ex-cat-singleton title="沿方块的两边各走一次"}
 令 $F$ 为把每个集合和函数都保持原样的恒等函子，$G=\mathcal P$。在 @ref(fig-cat-singleton) 中，设 $f$ 把同学 $a$ 分到 $r$ 组。从 $a$ 出发，两条路线分别为

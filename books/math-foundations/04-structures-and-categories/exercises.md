@@ -5,7 +5,7 @@ title: 数学结构与范畴论综合习题
 
 # 数学结构与范畴论综合习题
 
-前四题练习判断结构和映射，接着四题练习复合与自然性，最后四题只给出箭头条件。遇到「存在唯一」时，尝试把存在性和唯一性分成两段来写。
+前四题练习判断结构和映射，接着四题练习复合与自然性，最后四题练习用泛性质确定态射。遇到「存在唯一」时，尝试把存在性和唯一性分成两段来写。
 
 ## 结构与映射 {#sec-cat-practice-maps}
 
@@ -22,7 +22,7 @@ $D$ 恰是 $6$ 的全部正因数。两个正因数的最大公因数和最小�
 :::
 
 ::: solution {fold="closed"}
-两个非空子集的并非空，故封闭。若有单位元 $E$，对每个 $x\in X$ 都应有 $E\cup\left\{x\right\}=\left\{x\right\}$，所以 $E$ 包含于每个单元素集。任选两个不同的元素，就推出 $E=\varnothing$，与非空条件冲突。
+任取非空子集 $A,B$。因 $A\subseteq A\cup B$ 且 $A\ne\varnothing$，故 $A\cup B\ne\varnothing$，运算封闭。若有单位元 $E$，对每个 $x\in X$ 都应有 $E\cup\left\{x\right\}=\left\{x\right\}$，所以 $E$ 包含于每个单元素集。任选两个不同的元素，就推出 $E=\varnothing$，与非空条件冲突。
 :::
 
 ::: exercise {#ex-cat-practice-counting title="把名单换成人数"}
@@ -45,6 +45,10 @@ h\left(S\right)=\bigcup_{x\in S}h\left(\left\{x\right\}\right).
 $$ {numbered=false}
 
 当 $S$ 为空时，等式来自保持空集。若 $h=f_*$，每个 $h\left(\left\{x\right\}\right)$ 都恰有一个元素。反过来，若此条件成立，把这个唯一元素记作 $f\left(x\right)$，代回上式即得 $h=f_*$。
+
+对照实验，若 $X,Y$ 都恰有两个元素，任意给两张单人名单各指定一个 $Y$ 的子集，就能由上式定义 $h$。它保持空集，而把 $S\cup T$ 中的单元素集按来自 $S$ 或 $T$ 分组，便得 $h(S\cup T)=h(S)\cup h(T)$。每张单人名单有四个候选像，故共有 $4^2=16$ 个同态。其中像都为单元素集的有 $2^2=4$ 个，恰好对应四个函数 $X\to Y$。
+
+有限性用在将 $S$ 写成有限并这一步。若 $X=\NN$、$Y=\{r\}$，规定有限子集的像为空集，无限子集的像为 $Y$。两个集合的并为无限集当且仅当至少一个为无限集，故此映射保持二元并和空集。它在所有单元素集上的值与恒为空集的映射相同，在 $\NN$ 上的值却不同。
 :::
 
 ## 复合与自然性 {#sec-cat-practice-functors}
@@ -95,7 +99,13 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-可以。用单元素集分别指定任意 $a\in A$ 和 $b\in B$。测试通过说明恰有一个 $z\in P$ 满足 $p\left(z\right)=a$ 和 $q\left(z\right)=b$。对一般的 $f,g$，逐个 $x$ 取与 $f\left(x\right),g\left(x\right)$ 对应的唯一元素为 $h\left(x\right)$。这样得到的函数既存在又唯一。这个论证使用了集合及其元素，不能直接移到任意范畴。
+可以。取 $E=\{\star\}$。任意 $a\in A,b\in B$ 分别确定从 $E$ 出发的两个函数。测试通过，意味着恰有一个 $z\in P$ 使 $p(z)=a$ 且 $q(z)=b$。
+
+**存在性**　给定 $f\colon X\to A$ 与 $g\colon X\to B$，对每个 $x\in X$ 取与 $(f(x),g(x))$ 对应的唯一元素作为 $h(x)$。这样便定义了函数 $h\colon X\to P$，且 $p\circ h=f$、$q\circ h=g$。
+
+**唯一性**　若 $k$ 也满足这两个等式，则 $k(x)$ 与 $h(x)$ 对应同一对坐标。由单元素集上的唯一性，逐点有 $k(x)=h(x)$，故 $k=h$。
+
+若 $X$ 为空，唯一的空函数已满足要求。若 $A$ 或 $B$ 为空，给定的投影迫使 $P$ 为空，能够同时给出 $f,g$ 的 $X$ 也只能为空。以上论证依赖集合中逐点定义函数的方式，不能直接推广到任意范畴。
 :::
 
 ::: exercise {#ex-cat-practice-divisibility title="在整除范畴里找余积"}
