@@ -24,25 +24,46 @@ $$ {numbered=false}
 第二个读数的微小误差会使两个分量向相反方向变化。要估计所有方向上的最大变化，需要一个能度量矩阵伸缩作用的量。
 :::
 
-本篇在 $\RR$ 或 $\CC$ 上讨论有限维空间，各维数均为正整数，向量写成列。记 $A^{\mathsf T}$ 为转置，$\overline A$ 为逐项共轭，$A^{\mathrm H}=\overline A^{\mathsf T}$ 为共轭转置。复内积 $\left\langle x,y\right\rangle=x^{\mathrm H}y$ 对第二个变元线性。实数情形下共轭转置就是转置。
+在估计误差之前，先看矩阵相乘时哪些方向会被消去。若两个矩形矩阵按两种次序相乘都得到方阵，所得方阵的阶数、秩都可能不同，迹却一定相等。我们将用同一对矩阵解释这两个结论，再考察复数空间中投影的方向。
 
-## 矩阵代数、基本子空间与特殊矩阵类 {#sec-ma-algebra-special}
+本篇在 $\RR$ 或 $\CC$ 上讨论有限维空间，矩阵的行数和列数均为正整数，向量写成列。记 $A^{\mathsf T}$ 为转置，$\overline A$ 为逐项共轭，$A^{\mathrm H}=\overline A^{\mathsf T}$ 为共轭转置。复内积 $\left\langle x,y\right\rangle=x^{\mathrm H}y$ 对第二个变元线性。@ref(def-la-inner-product, text="线性代数篇") 取第一变元线性。同一个数 $u^{\mathrm H}x$，本篇写成 $\left\langle u,x\right\rangle$，该篇写成 $\left\langle x,u\right\rangle$。实数情形下共轭转置就是转置。
 
-### 矩阵的算子视角、迹、行列式与秩不等式
+## 矩阵运算、子空间与特殊矩阵 {#sec-ma-algebra-special}
 
-矩阵 $A\in\CC^{m\times n}$ 表示线性映射 $x\mapsto Ax$。若 $B\in\CC^{n\times p}$，则 $AB$ 表示先施行 $B$ 再施行 $A$，其元素为 $\displaystyle\left(AB\right)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}$。转置和共轭转置会颠倒乘积次序。若两因子都是可逆方阵，求逆也会颠倒次序。
+### 矩形矩阵乘积的迹
+
+::: example {#exa-ma-rect-trace title="两个乘积的阶数、迹与秩"}
+取
+
+$$
+A=\begin{bmatrix}1&0&1\\0&1&0\end{bmatrix},
+\quad B=\begin{bmatrix}1&0\\0&1\\-1&0\end{bmatrix}.
+$$ {numbered=false}
+
+按 @ref(sec-la-matrix-ops, text="矩阵乘法") 的次序，$AB$ 先把二维向量映到三维，再映回二维。$BA$ 则从三维出发。用 $A$ 左乘 $B$ 时，把 $B$ 的第一行与第三行相加作为结果的第一行，保留第二行。用 $B$ 左乘 $A$ 时，保留 $A$ 的两行，再添上第一行的相反数。于是
+
+$$
+\begin{aligned}
+AB&=\begin{bmatrix}0&0\\0&1\end{bmatrix},\\
+BA&=\begin{bmatrix}1&0&1\\0&1&0\\-1&0&-1\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+两个乘积的主对角元之和都是 $1$。但 $AB$ 只有一列非零，$BA$ 的前两列线性无关且第三列等于第一列，所以它们的秩分别为 $1$ 和 $2$。
+:::
+
+转置、共轭转置和求逆都涉及因子的次序。由 @ref(eq-la-matmul, text="乘法的分量公式")，转置把行与列互换，再逐项共轭便得到共轭转置的反序律。
 
 $$
 \begin{aligned}
 \left(AB\right)^{\mathsf T}&=B^{\mathsf T}A^{\mathsf T},\\
-\left(AB\right)^{\mathrm H}&=B^{\mathrm H}A^{\mathrm H},\\
-\left(AB\right)^{-1}&=B^{-1}A^{-1}.
+\left(AB\right)^{\mathrm H}&=B^{\mathrm H}A^{\mathrm H}.
 \end{aligned}
 $$ {numbered=false}
 
-对同阶方阵，$\left(A+B\right)^2$ 中的交叉项是 $AB+BA$。只有在 $AB=BA$ 时，它才等于 $2AB$。取迹以后情况会改变，见 @ref(ex-ma-trace-order)。
+若 $A,B$ 为同阶可逆方阵，依次撤销两次变换可得 $\left(AB\right)^{-1}=B^{-1}A^{-1}$。这些等式都把因子反序。取迹时，允许怎样改变次序？
 
-方阵的**迹**（trace）是主对角元素之和，记为 $\displaystyle\tr A=\sum_{i=1}^n a_{ii}$。由求和的线性性，迹是方阵空间上的线性泛函。
+方阵的**迹**（trace）是主对角元素之和，记为 $\displaystyle\tr A=\sum_{i=1}^n a_{ii}$。由求和的线性性，迹是方阵空间上的线性泛函。转置不改变对角元，故 $\tr\left(A^{\mathsf T}\right)=\tr A$。共轭转置则给出 $\tr\left(A^{\mathrm H}\right)=\overline{\tr A}$。
 
 ::: proposition {#prop-ma-trace title="迹的循环不变性与谱关系"}
 若 $A\in\CC^{m\times n}$，$B\in\CC^{n\times m}$，则 $\tr\left(AB\right)=\tr\left(BA\right)$，即使两个乘积的阶数不同。更一般地，只要各因子相乘得到方阵，循环移动因子就不改变迹。
@@ -58,7 +79,7 @@ $$ {#eq-ma-trace-eig}
 :::
 
 ::: proof
-展开对角元素并交换有限求和次序，得
+**两个因子**　$AB$ 有 $m$ 个对角元，$BA$ 有 $n$ 个。把每个对角元写成一行与一列的乘积，两种算法用到的都是同一组 $mn$ 个标量乘积。交换有限求和次序，得
 
 $$
 \begin{aligned}
@@ -68,13 +89,24 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-把第一个因子以外的乘积看成一个矩阵，就能把第一个因子移到末尾。取 $P^{-1}$ 为第一个因子即得相似不变性。
+**多个因子**　设 $A,B,C$ 的尺寸依次为 $m\times n$、$n\times p$、$p\times m$。将 $BC$ 看成一个 $n\times m$ 矩阵，就能把 $A$ 移到末尾。再把 $B$ 移到末尾，得到
 
-在 $\det\left(tI_n-A\right)$ 的置换展开中，非恒等置换至少移动两个指标，所给项的次数至多是 $n-2$。只有主对角元素的乘积对 $t^{n-1}$ 的系数有贡献，系数为 $-\tr A$。常数项为 $\left(-1\right)^n\det A$。与 $\displaystyle\prod_i\left(t-\lambda_i\right)$ 的对应系数比较即得 @ref(eq-ma-trace-eig)。
+$$
+\begin{aligned}
+\tr\left(ABC\right)&=\tr\left(BCA\right)\\
+&=\tr\left(CAB\right).
+\end{aligned}
+$$ {numbered=false}
+
+三个乘积依次是 $m,n,p$ 阶方阵。对任意多个因子，同样可以把第一个因子以外的乘积合为一个矩阵。特别地，把 $P^{-1}AP$ 的首因子移到末尾，利用 $PP^{-1}=I$ 即得相似不变性。
+
+**与谱的关系**　由 @ref(sec-la-determinants, text="行列式的置换展开")，在 $\det\left(tI_n-A\right)$ 中，非恒等置换至少移动两个指标，所给项的次数至多是 $n-2$。只有主对角元素的乘积对 $t^{n-1}$ 的系数有贡献，系数为 $-\tr A$。常数项为 $\left(-1\right)^n\det A$。与 $\displaystyle\prod_i\left(t-\lambda_i\right)$ 的对应系数比较即得 @ref(eq-ma-trace-eig)。这里没有假设 $A$ 可对角化。
 :::
 
 ::: example {#ex-ma-trace-order title="取迹后哪些项可以合并"}
-即使 $AB\ne BA$，也有 $\tr\left(AB+BA\right)=2\tr\left(AB\right)$。三个因子的次序却不能任意调换。记 $E_{ij}=e_i e_j^{\mathsf T}$，取二阶矩阵 $A=E_{12}$、$B=E_{21}$、$C=E_{11}$。因为 $AB=C$ 而 $AC=0$，所以 $\tr\left(ABC\right)=1$，$\tr\left(ACB\right)=0$。
+设 $A,B$ 为同阶方阵。展开 $\left(A+B\right)^2$ 时，交叉项 $AB+BA$ 只有在两矩阵可交换时才等于 $2AB$。但由 @ref(prop-ma-trace)，即使 $AB\ne BA$，也有 $\tr\left(AB+BA\right)=2\tr\left(AB\right)$。
+
+若允许矩形因子，交换最后两个因子可能使乘积无定义。即便三个因子同阶，这样交换也可能改变迹。记 $E_{ij}=e_i e_j^{\mathsf T}$，取二阶矩阵 $A=E_{12}$、$B=E_{21}$、$C=E_{11}$。因为 $AB=C$ 而 $AC=0$，所以 $\tr\left(ABC\right)=1$，$\tr\left(ACB\right)=0$。
 :::
 
 把标量看作一阶矩阵，循环移动因子，可以把二次型改写成迹。对复方阵 $A$ 和向量 $x$，以及任意矩形矩阵 $B$，有
@@ -88,21 +120,12 @@ $$ {#eq-ma-trace-trick}
 
 第二式中 $\left\lVert B\right\rVert_{\mathrm F}^2$ 是全部元素的模平方和。实际上，$B^{\mathrm H}B$ 的第 $j$ 个对角元正是第 $j$ 列的长度平方。
 
-实方阵把单位立方体的体积变为 $\left\lvert \det A\right\rvert$。当 $\det A\ne0$ 时，符号表示定向是否反转。由 @ref(eq-la-det) 和行列式乘法公式可得
+### 乘积的秩与像、核的交
 
-$$
-\begin{aligned}
-\det\left(AB\right)&=\det A\det B,\\
-\det\left(cA\right)&=c^n\det A,\\
-\det\left(A^{\mathsf T}\right)&=\det A,\\
-\det\left(A^{\mathrm H}\right)&=\overline{\det A}.
-\end{aligned}
-$$ {numbered=false}
-
-矩阵的秩是像空间的维数。两个同型矩阵之和的像包含于两者像空间之和，故秩具有次可加性。乘积 $AB$ 的像是 $A$ 把 $\im B$ 映出的子空间，所以其维数不超过任一因子的秩。究竟会损失几维，取决于 $\im B$ 中有多少方向被 $A$ 消去 [@horn-johnson-matrix]。
+@ref(sec-la-four-worked, text="四个基本子空间的算例") 用消元求出了像与核。对同型矩阵，$\im\left(A+B\right)\subseteq\im A+\im B$，故和的秩至多为两者的秩之和。对乘积则要考察交空间。究竟会损失几维，取决于 $\im B$ 中有多少方向被 $A$ 消去 [@horn-johnson-matrix]。
 
 ::: theorem {#thm-ma-sylvester-rank title="Sylvester 秩不等式"}
-设 $A\in\CC^{m\times n}$，$B\in\CC^{n\times p}$。记 $r_A=\rank A$、$r_B=\rank B$，则
+设 $A\in\CC^{m\times n}$，$B\in\CC^{n\times p}$。记 $r_A=\rank A$、$r_B=\rank B$，则 $\rank\left(AB\right)\le\min\left\{r_A,r_B\right\}$，且有下界
 
 $$
 \rank\left(AB\right)\ge r_A+r_B-n.
@@ -110,7 +133,7 @@ $$ {#eq-ma-sylvester-rank}
 :::
 
 ::: proof
-令 $W=\im B$。将 $A$ 限制到 $W$ 上，所得映射的像为 $\im\left(AB\right)$，核为 $W\cap\ker A$。记交空间的维数为 $d$，则 $d\le\dim\ker A=n-r_A$。对限制映射用秩–零度定理，得
+令 $W=\im B$。因为 $A\left(W\right)\subseteq\im A$，且 $W$ 的一组基的像张成 $A\left(W\right)$，故 $\dim A\left(W\right)$ 不超过 $r_A$ 和 $r_B$ 中的任一个。将 $A$ 限制到 $W$ 上，所得映射的像为 $\im\left(AB\right)$，核为 $W\cap\ker A$。记交空间的维数为 $d$，则 $d\le\dim\ker A=n-r_A$。对限制映射应用 @ref(thm-la-rank-nullity-map)，得
 
 $$
 \begin{aligned}
@@ -120,9 +143,23 @@ $$
 $$ {numbered=false}
 :::
 
-### 四个基本子空间与矩阵等价变换
+等式 $\rank\left(AB\right)=r_B-d$ 比下界给出的信息更多。乘积保留 $B$ 的秩，当且仅当 $\im B\cap\ker A=\left\{0\right\}$。达到 @ref(eq-ma-sylvester-rank) 中的下界，当且仅当 $\ker A\subseteq\im B$。若右端为负，还应使用秩非负这一更强的下界。
 
-设 $A\in\CC^{m\times n}$ 的秩为 $r$。向量 $x$ 与 $\im A^{\mathrm H}$ 正交，等价于对每个 $y\in\CC^m$ 都有 $y^{\mathrm H}Ax=0$。取 $y=Ax$ 即知这又等价于 $Ax=0$。取正交补，再把 $A$ 换成 $A^{\mathrm H}$，得到
+回到 @ref(exa-ma-rect-trace)。$B$ 的第一列张成 $\ker A$，所以 $A$ 在 $\im B$ 上恰好消去一维，$\rank\left(AB\right)=2-1=1$。反过来，$B$ 的两列线性无关，$\ker B=\left\{0\right\}$，故 $\rank\left(BA\right)=\rank A=2$。
+
+### 复矩阵的像、核与正交补
+
+设 $A\in\CC^{m\times n}$ 的秩为 $r$。实数情形见 @ref(thm-la-four-subspaces)。在复数情形，由 @ref(prop-la-adjoint-props, text="伴随算子的矩阵表示")，标准正交基下应使用 $A^{\mathrm H}$。直接计算也能看出原因。
+
+$$
+\begin{aligned}
+\left\langle A^{\mathrm H}y,x\right\rangle
+&=y^{\mathrm H}Ax\\
+&=\left\langle y,Ax\right\rangle.
+\end{aligned}
+$$ {numbered=false}
+
+因此向量 $x$ 与 $\im A^{\mathrm H}$ 正交，等价于对每个 $y\in\CC^m$ 都有 $y^{\mathrm H}Ax=0$。取 $y=Ax$ 即知这又等价于 $Ax=0$。有限维空间中取两次正交补回到原空间。两边取正交补，再把 $A$ 换成 $A^{\mathrm H}$，得到
 
 $$
 \begin{aligned}
@@ -133,7 +170,24 @@ $$ {numbered=false}
 
 因此 $\im A^{\mathrm H}$ 与 $\im A$ 同为 $r$ 维，两个核分别为 $n-r$ 和 $m-r$ 维。$A$ 限制到 $\im A^{\mathrm H}$ 上是单射，故给出到 $\im A$ 的同构。与 @ref(thm-la-four-subspaces) 相比，复数情形要把各行**共轭转置**后再取张成空间。
 
-还有一个常用推论。由 $x^{\mathrm H}A^{\mathrm H}Ax=\left\lVert Ax\right\rVert_2^2$ 可知 $\ker\left(A^{\mathrm H}A\right)=\ker A$，因此 Gram 矩阵 $A^{\mathrm H}A$ 与 $A$ 同秩。这个秩也是非零奇异值的个数。
+还有一个常用推论。由 $x^{\mathrm H}A^{\mathrm H}Ax=\left\lVert Ax\right\rVert_2^2$ 可知 $\ker\left(A^{\mathrm H}A\right)=\ker A$，因此 Gram 矩阵 $A^{\mathrm H}A$ 与 $A$ 同秩。由 @ref(thm-la-spectral, text="埃尔米特矩阵的谱定理")，$A^{\mathrm H}A$ 的非零特征值按重数计恰有 $r$ 个。它们都为正，开平方便得到 $A$ 的全部非零奇异值，见 @ref(sec-la-svd)。
+
+::: example {#exa-ma-conjugate-row title="普通转置与共轭转置给出不同的直线"}
+取 $A=\begin{bmatrix}1&\mathrm i\end{bmatrix}$。若只转置，所得列向量属于 $\ker A$。两种乘法给出
+
+$$
+\begin{aligned}
+AA^{\mathsf T}&=1+\mathrm i^2=0,\\
+AA^{\mathrm H}&=1+\mathrm i\left(-\mathrm i\right)=2.
+\end{aligned}
+$$ {numbered=false}
+
+$A^{\mathsf T}$ 和 $A^{\mathrm H}$ 各自张成一条复直线。前者张成核，后者张成核的正交补。检验正交性时需要对其中一列取共轭转置。
+:::
+
+### 换基与不变量
+
+@ref(sec-la-change-basis, text="换基公式") 区分了输入、输出分别换基和同一空间换基。对同阶方阵 $A,B$，@ref(sec-la-determinants) 中的乘法公式给出 $\det\left(AB\right)=\det A\det B$。因此相似变换中的两个换基因子对行列式的作用相消。另由置换展开，对 $n$ 阶方阵有 $\det\left(cA\right)=c^n\det A$，转置保持行列式，共轭转置则使行列式变为其共轭。
 
 @ref(tab-ma-equiv-transforms) 中，$P,Q$ 是维数相容的可逆方阵，$U$ 是酉矩阵。第一行允许输入与输出空间独立换基。相似（similarity）对应同一算子的换基。对复数域上的形式 $x^{\mathrm H}Ax$ 作代换 $x=Py$ 则得到 $y^{\mathrm H}P^{\mathrm H}APy$，称为 $*$-合同（$*$-congruence）。实数情形退化为普通合同。
 
@@ -146,9 +200,11 @@ $$ {numbered=false}
 | 酉相似 | $U^{\mathrm H}AU$ | 特征值、奇异值与酉不变范数 |
 :::
 
-### 特殊矩阵类、正规矩阵与正交投影
+相似保持特征多项式，因为 $tI-P^{-1}AP=P^{-1}\left(tI-A\right)P$。若尔当结构由 @ref(thm-ma-jordan) 的唯一性确定。对于埃尔米特矩阵，正、负、零特征值的个数在 $*$-合同下保持不变，见 @ref(thm-ma-inertia-schur)。酉相似还使新矩阵的 Gram 矩阵与 $A^{\mathrm H}A$ 酉相似，故保持奇异值。
 
-@ref(tab-ma-special-matrices) 中各矩阵均取方阵。正交矩阵取实数域，非负与随机矩阵逐元素比较大小。
+### 特殊矩阵与正规矩阵的谱
+
+@ref(tab-ma-special-matrices) 列出常用方阵的判别条件。正交矩阵取实数域，非负矩阵与随机矩阵的元素均为实数。最后两行用下标描述各元素的排列，$t_k,h_k,c_k$ 为相应的标量序列，详见 @ref(sec-ma-nonnegative-structured)。
 
 ::: table {#tab-ma-special-matrices caption="常见方阵的定义"}
 | 名称 | 判别条件 |
@@ -179,22 +235,22 @@ $$ {numbered=false}
 
 例如实平面旋转保持长度。一般地，对非零 $x$，精确施行酉变换会同时保持 $\left\lVert x\right\rVert_2$ 和 $\left\lVert \Delta x\right\rVert_2$，从而保持输入的相对误差。这解释了正交变换在数值算法中的作用。判断整个算法的稳定性还要分析每一步新引入的舍入误差 [@trefethen-bau]。
 
-埃尔米特矩阵、反埃尔米特矩阵与酉矩阵都与自己的共轭转置可交换，因而都是正规矩阵（normal matrix）。下面用舒尔分解给出 @ref(thm-la-spectral) 中复数结论的另一种证明 [@horn-johnson-matrix; @axler-ladw]。
+埃尔米特矩阵、反埃尔米特矩阵与酉矩阵都与自己的共轭转置可交换，因而都是正规矩阵（normal matrix）。@ref(thm-la-spectral) 从实对称矩阵的正交对角化讲到复正规矩阵的酉对角化。下面从任意复方阵都能酉三角化这一事实出发，看正规性如何迫使三角阵的非对角元全部为零 [@horn-johnson-matrix; @axler-ladw]。
 
 ::: theorem {#thm-ma-normal-spectral title="正规矩阵的酉对角化谱定理"}
-复方阵 $A \in \CC^{n \times n}$ 是正规矩阵（$AA^{\mathrm{H}} = A^{\mathrm{H}}A$），当且仅当存在酉矩阵 $U \in \CC^{n \times n}$ 与对角矩阵 $\boldsymbol{\Lambda} = \diag\left(\lambda_1, \dots, \lambda_n\right)$，使得
+复方阵 $A \in \CC^{n \times n}$ 是正规矩阵（$AA^{\mathrm{H}} = A^{\mathrm{H}}A$），当且仅当存在酉矩阵 $U \in \CC^{n \times n}$ 与对角矩阵 $\Lambda = \diag\left(\lambda_1, \dots, \lambda_n\right)$，使得
 
 $$
-A = U\boldsymbol{\Lambda}U^{\mathrm{H}}.
+A = U\Lambda U^{\mathrm H}.
 $$ {#eq-ma-normal-diag}
 
-此时，$A$ 的奇异值按适当排序后恰好等于特征值的模长，即 $\sigma_i\left(A\right) = \left\lvert \lambda_i\left(A\right) \right\rvert$。
+将特征值按模从大到小排列，按重数计，则 $\sigma_i\left(A\right) = \left\lvert \lambda_i\left(A\right) \right\rvert$。
 :::
 
 ::: proof
 **充分性**　若 $A=U\Lambda U^{\mathrm H}$，则 $AA^{\mathrm H}$ 和 $A^{\mathrm H}A$ 分别酉相似于 $\Lambda\Lambda^{\mathrm H}$ 和 $\Lambda^{\mathrm H}\Lambda$，且使用同一个 $U$。这两个对角矩阵相等，故 $A$ 正规。
 
-下证必要性。由 Schur 分解定理（@ref(thm-ma-schur)），存在酉矩阵 $U$ 与上三角矩阵 $T = \left(t_{ij}\right)$ 使得 $A = UTU^{\mathrm{H}}$。因 $A$ 正规，故 $T$ 亦正规，即 $TT^{\mathrm{H}} = T^{\mathrm{H}}T$。比较等式两端第 $\left(1, 1\right)$ 项得
+**必要性**　由 @ref(thm-ma-schur, text="舒尔（Schur）酉三角化定理")，存在酉矩阵 $U$ 与上三角矩阵 $T = \left(t_{ij}\right)$ 使得 $A = UTU^{\mathrm{H}}$。因 $A$ 正规，故 $T$ 亦正规，即 $TT^{\mathrm{H}} = T^{\mathrm{H}}T$。比较等式两端第 $\left(1, 1\right)$ 项得
 
 $$
 \sum_{j=1}^{n} \left\lvert t_{1j} \right\rvert^2 = \left\lvert t_{11} \right\rvert^2,
@@ -203,16 +259,46 @@ $$ {numbered=false}
 所以 $j>1$ 时 $t_{1j}=0$。此时 $T$ 是一阶块与右下角子矩阵的直和，右下角仍为正规上三角阵。对阶数归纳可知 $T$ 是对角阵。此时 $A^{\mathrm H}A$ 的特征值就是 $\left\lvert \lambda_i\right\rvert^2$，开平方并按降序排列即得奇异值。
 :::
 
-正规矩阵的不同特征空间互相正交。投影矩阵也能对角化，但一般不能选出标准正交特征基。
+把 $U$ 的列按特征值分组，每组张成对应的特征空间。不同组的列彼此正交，因此不同特征值对应的特征空间互相正交。
+
+### 幂等矩阵与投影方向
+
+@ref(thm-la-projection, text="正交投影定理") 用残差与目标子空间正交来刻画最近点。若只要求投影后的点再投影一次保持不动，就得到幂等性（idempotence）。幂等性允许沿不同的方向投向同一个子空间。
+
+::: example {#exa-ma-oblique title="投到同一条直线的两种方法"}
+在实平面上比较
+
+$$
+P=\begin{bmatrix}1&1\\0&0\end{bmatrix},
+\quad Q=\begin{bmatrix}1&0\\0&0\end{bmatrix}.
+$$ {numbered=false}
+
+两者都把平面映到横轴，并固定横轴上的每一点，故 $P^2=P$、$Q^2=Q$。对 $x=\begin{bmatrix}1\\1\end{bmatrix}$，有
+
+$$
+\begin{aligned}
+Px&=\begin{bmatrix}2\\0\end{bmatrix},
+&x-Px&=\begin{bmatrix}-1\\1\end{bmatrix},\\
+Qx&=\begin{bmatrix}1\\0\end{bmatrix},
+&x-Qx&=\begin{bmatrix}0\\1\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+两个残差分别张成 $\ker P$ 和 $\ker Q$。只有后者垂直于横轴。$P$ 是斜投影（oblique projection），$Q$ 是正交投影。相应的距离分别为 $\sqrt{2}$ 和 $1$。
+:::
+
+![从同一点向横轴作斜投影和正交投影，落点分别在横坐标 2 和 1 处](../assets/figures/ma-projection-directions.svg) {#fig-ma-projection-directions caption="两条虚线都沿相应投影的核方向。横轴上离给定点最近的是直角标记处的垂足。"}
+
+@ref(fig-ma-projection-directions) 中的两个矩阵都能对角化。若要选出标准正交特征基，像与核还需相互正交。
 
 ::: proposition {#prop-ma-orth-proj title="投影矩阵与正交投影的代数刻画"}
-设 $P \in \CC^{n \times n}$ 满足 $P^2 = P$，则：
+前两项设 $P\in\CC^{n\times n}$ 且 $P^2=P$。第三项给出从列空间构造正交投影的方法。
 
 1. $P\left(I - P\right) = 0$，且 $\CC^n = \im\left(P\right) \oplus \ker\left(P\right)$；当且仅当 $P^{\mathrm{H}} = P$ 时，该直和为正交直和。
 
 2. $P$ 必可对角化，其特征值只能为 $0$ 或 $1$，且 $\rank\left(P\right) = \tr\left(P\right)$。
 
-3. 另设 $A\in\CC^{m\times n}$ 满列秩，则 $\CC^m$ 中到 $\im A$ 的正交投影矩阵为
+3. 对满列秩矩阵 $A\in\CC^{m\times n}$，记 $P$ 为 $\CC^m$ 中到 $\im A$ 的正交投影矩阵，则
 
 $$
 P = A\left(A^{\mathrm{H}}A\right)^{-1}A^{\mathrm{H}}.
@@ -222,11 +308,30 @@ $$ {#eq-ma-orth-proj}
 :::
 
 ::: proof
-**分解与谱**　写 $x=Px+\left(I-P\right)x$。第一项属于 $\im P$，第二项由 $P\left(I-P\right)=0$ 知属于 $\ker P$。$P$ 固定像空间的每个向量，在核上为零，故两空间的交只有零向量。拼接两空间的基，$P$ 的矩阵便是由单位块和零块组成的对角阵。单位块的阶数同时等于秩与迹。
+**分解与谱**　写 $x=Px+\left(I-P\right)x$。第一项属于 $\im P$，第二项由 $P\left(I-P\right)=0$ 知属于 $\ker P$。$P$ 固定像空间的每个向量，在核上为零，故两空间的交只有零向量。拼接两空间的基，$P$ 的矩阵便是由单位块和零块组成的对角阵。若像或核是零空间，就省去相应的块。相似变换保持秩与迹，所以两者都等于特征值 $1$ 的重数。
 
 **正交性**　若 $P=P^{\mathrm H}$，则 $\left(Px\right)^{\mathrm H}\left(I-P\right)y=0$。反过来，若对任意 $x,y$ 都有这一等式，则 $P^{\mathrm H}\left(I-P\right)=0$，即 $P^{\mathrm H}=P^{\mathrm H}P$。右边是埃尔米特矩阵，取共轭转置即得 $P=P^{\mathrm H}P=P^{\mathrm H}$。
 
 **投影公式**　$A$ 满列秩，所以 $A^{\mathrm H}A$ 可逆。要将 $b$ 分成 $Ac$ 与正交残差，必须且只需 $A^{\mathrm H}\left(b-Ac\right)=0$。解得唯一的 $c=\left(A^{\mathrm H}A\right)^{-1}A^{\mathrm H}b$，从而 $Ac=Pb$，其中 $P$ 由 @ref(eq-ma-orth-proj) 给出。
+:::
+
+::: exercise {#ex-ma-complex-projection title="向一条复直线投影"}
+取 @ref(exa-ma-conjugate-row) 中的 $A$，令 $u=A^{\mathrm H}$。求到 $\Span\left\{u\right\}$ 的正交投影矩阵 $P$，并求 $Pe_2$。用残差检验投影方向，再用迹检验秩。若计算投影系数时只用转置，会出现什么问题？
+:::
+
+::: solution {fold="closed"}
+$\left\langle u,u\right\rangle=2$，而 $\left\langle u,e_2\right\rangle=\mathrm i$。由 @ref(eq-ma-orth-proj) 有
+
+$$
+\begin{aligned}
+P&=\frac{uu^{\mathrm H}}{2}
+=\frac12\begin{bmatrix}1&\mathrm i\\-\mathrm i&1\end{bmatrix},\\
+Pe_2&=\frac{\mathrm i}{2}u
+=\frac12\begin{bmatrix}\mathrm i\\1\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+残差与 $u$ 正交，因为 $u^{\mathrm H}\left(e_2-Pe_2\right)=\mathrm i-\mathrm i=0$。$P$ 幂等，故 $\rank P=\tr P=1$，与目标空间的维数一致。若只用转置，分母 $u^{\mathsf T}u=1+\left(-\mathrm i\right)^2=0$，投影系数便无从计算。
 :::
 
 ## 矩阵范数、条件数与矩阵级数 {#sec-ma-norms-cond}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="245" viewBox="0 0 448 245" role="img" aria-labelledby="title desc">
+  <title id="title">到横轴的正交投影与斜投影</title>
+  <desc id="desc">点 x 的坐标为一、一。竖直虚线在横坐标一处与横轴垂直相交，斜虚线沿负一、一的方向延伸，在横坐标二处与横轴相交。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --accent:#096e65 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#475e75; --accent:#74e2cc }
+    }
+    text { fill:var(--ink); font:20px Georgia,"Cambria Math",serif; text-anchor:middle }
+    .math { font-style:italic; font-size:23px }
+    .accent { fill:var(--accent) }
+    .axis { fill:none; stroke:var(--line); stroke-width:1.8 }
+    .guide { fill:none; stroke:var(--faint); stroke-width:1.4 }
+    .drop { fill:none; stroke:var(--accent); stroke-width:2.5; stroke-dasharray:6 5 }
+  </style>
+  <path class="axis" d="M22 187H426 M418 182L426 187L418 192 M58 202V16 M53 24L58 16L63 24"/>
+  <path class="guide" d="M58 47H198"/>
+  <path class="axis" d="M53 47H63 M184 187V173H198"/>
+  <path class="drop" d="M198 187V47L338 187"/>
+  <circle cx="198" cy="47" r="5" fill="var(--ink)"/>
+  <circle class="accent" cx="198" cy="187" r="5"/>
+  <circle class="accent" cx="338" cy="187" r="5"/>
+  <text x="40" y="54">1</text>
+  <text x="43" y="213">0</text>
+  <text x="198" y="213">1</text>
+  <text x="338" y="213">2</text>
+  <text class="math" x="198" y="30">x</text>
+  <text class="math accent" x="225" y="175">Qx</text>
+  <text class="math accent" x="362" y="175">Px</text>
+  <text x="174" y="118">1</text>
+  <text x="292" y="111">√2</text>
+</svg>

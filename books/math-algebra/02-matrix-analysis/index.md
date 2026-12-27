@@ -18,7 +18,9 @@ chapters:
 
 **复内积约定**　本篇采用 $\langle x,y\rangle=x^{\mathrm H}y$，对第二变元线性。线性代数篇的里斯表示定理采用第一变元线性的约定。两者交换内积的参数次序即可互换，范数与正交性不变。例如单位向量 $u$ 上的投影均为 $uu^{\mathrm H}x$，在本篇写作 $u\langle u,x\rangle$，在线性代数篇写作 $u\langle x,u\rangle$。
 
-学完 @ref(part-la, text="线性代数") 后，可以从两个问题入手。输入有误差时，解会变化多少？矩阵无法对角化时，如何计算高次幂和指数？前者从 @ref(ex-la-cond-diagonal) 入手，后者从 @ref(sec-ma-spectral-jordan) 入手。
+学完 @ref(part-la, text="线性代数") 后，先读 @ref(sec-ma-algebra-special, text="矩阵运算、子空间与特殊矩阵")。比较 @ref(exa-ma-rect-trace) 中两个乘积的迹与秩，再用 @ref(ex-ma-complex-projection) 检验复内积的用法。若不熟悉消元与投影，可先复习 @ref(sec-la-four-worked, text="四个基本子空间") 和 @ref(thm-la-projection, text="正交投影定理")。
+
+接下来可以沿两条路线阅读。研究读数误差怎样影响方程的解，可从 @ref(ex-ma-close-columns) 读到 @ref(ex-la-cond-diagonal)。研究矩阵无法对角化时如何计算高次幂和指数，可从 @ref(sec-ma-spectral-jordan) 读到 @ref(sec-ma-matrix-functions)。
 
 [配套实验](../chapters/ch-lab-02-matrix-analysis.html) 的前两组计算可在读完条件数与低秩更新后运行。先用相同大小的扰动检验误差放大倍数，再观察秩一更新何时使方程无解。第三、四组分别检验盖尔圆盘与矩阵指数。第五组用灰度测试图比较不同截断秩下的重建误差与存储量，见 @ref(ex-ma-48)。第六组检验主方向旋转的角度，第七组比较同谱矩阵的伪谱，分别对应 @ref(ex-ma-94) 与 @ref(ex-ma-96)。第八组比较计算指数差商的两种方法，见 @ref(exa-ma-exp-cancellation)。
 

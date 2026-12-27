@@ -9,7 +9,9 @@ title: "矩阵分析综合习题与参考答案"
 
 前面的基础题按矩阵结构和分析方法编排，最后一组练习讨论条件数、广义特征值和跨学科应用。矩阵求导见 @ref(ch-mc-exercises)，数值算法见 @ref(math-numerical-analysis::ex-ma-121)。
 
-### 矩阵代数基础
+### 矩阵运算与分块消元（复习）
+
+先用 @ref(sec-la-matrix-ops, text="矩阵乘法") 和 @ref(sec-la-determinants, text="行列式与可逆性") 解前四题。做 @ref(ex-ma-4) 时，注意右上块两侧的乘法次序，@ref(ex-ma-19) 还要用到这个公式。
 
 ::: exercise {#ex-ma-1 title="矩阵基本运算"}
 设
@@ -19,7 +21,7 @@ $$
      B = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}.
 $$ {numbered=false}
 
-计算：
+完成下列计算。
 
 1. $A + B$ 与 $2 A - 3 B$；
 2. $A B$ 与 $B A$；
@@ -63,7 +65,7 @@ $$
     \end{bmatrix}.
 $$ {numbered=false}
 
-求：
+求下列各项。
 
 1. $\tr\left( A\right)$；
 2. $\det\left( A\right)$；
@@ -81,7 +83,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-3 title="矩阵秩与参数"}
-设
+设 $t\in\CC$（包括实参数情形），令
 
 $$
  A\left(t\right) = \begin{bmatrix}
@@ -98,7 +100,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-第二、三行分别减去第一行，得到对角元为 $1,t-1,t-1$ 的上三角阵，故 $\det A\left(t\right)=\left(t-1\right)^2$。当 $t\ne1$ 时秩为 $3$，矩阵可逆。当 $t=1$ 时只有第一行非零，秩为 $1$，齐次方程只要求 $x_1=-x_2-x_3$。令 $\left(x_2,x_3\right)$ 依次取 $\left(1,0\right)$ 和 $\left(0,1\right)$，得到零空间的基 $\left(-1,1,0\right)^{\mathsf T}$ 和 $\left(-1,0,1\right)^{\mathsf T}$。
+第二、三行分别减去第一行，得到对角元为 $1,t-1,t-1$ 的上三角阵，故 $\det A\left(t\right)=\left(t-1\right)^2$。当 $t\ne1$ 时秩为 $3$，矩阵可逆。当 $t=1$ 时原矩阵三行相同，消元后只有第一行非零，秩为 $1$，齐次方程只要求 $x_1=-x_2-x_3$。令 $\left(x_2,x_3\right)$ 依次取 $\left(1,0\right)$ 和 $\left(0,1\right)$，得到零空间的基 $\left(-1,1,0\right)^{\mathsf T}$ 和 $\left(-1,0,1\right)^{\mathsf T}$。
 :::
 
 ::: exercise {#ex-ma-4 title="分块矩阵运算"}
@@ -125,7 +127,7 @@ A^{-1}&-A^{-1}BD^{-1}\\0&D^{-1}
 \end{bmatrix}.
 $$ {numbered=false}
 
-以左上块 $A$ 作舒尔补消元，余块为 $D-0A^{-1}B=D$，故 $\det M=\det A\det D$。直接相乘得
+设 $A,D$ 分别为 $m,n$ 阶方阵。在行列式的置换展开中，非零项的后 $n$ 行只能从 $D$ 中选元，恰好用完最后 $n$ 列。前 $m$ 行便只能从 $A$ 中选元。两组指标之间没有逆序，置换的符号等于两个块内置换的符号之积。因此 $\det M=\det A\det D$，这一步无需可逆性。直接相乘得
 
 $$
 M^2=\begin{bmatrix}A^2&AB+BD\\0&D^2\end{bmatrix}.
@@ -141,6 +143,10 @@ X_k&=\sum_{j=0}^{k-1}A^jBD^{k-1-j}.
 $$ {numbered=false}
 :::
 
+### 迹的循环性、秩不等式与换基
+
+从 @ref(prop-ma-trace) 和 @ref(thm-ma-sylvester-rank) 出发，区分换序后保持的量与可能改变的量。@ref(ex-ma-8) 用 @ref(tab-ma-equiv-transforms) 比较三种变换。
+
 ::: exercise {#ex-ma-5 title="矩阵迹恒等式"}
 对乘积有定义且结果为方阵的实或复矩阵，证明下列恒等式。第三式中 $P$ 可逆。
 
@@ -152,13 +158,17 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-再举例说明 $\tr\left(ABC\right)$ 与 $\tr\left(ACB\right)$ 可以不同，并证明不存在正阶实或复方阵 $A,B$ 满足 $AB-BA=I$。
+若第二式中的 $A,B,C$ 依次为 $2\times3$、$3\times4$、$4\times2$ 矩阵，写出三个循环乘积的阶数，并判断 $ACB$ 是否有定义。再举例说明 $\tr\left(ABC\right)$ 与 $\tr\left(ACB\right)$ 可以不同，并证明不存在正阶实或复方阵 $A,B$ 满足 $AB-BA=I$。
 :::
 
 ::: solution {fold="closed"}
-第一式两端都等于 $\displaystyle\sum_{i,j}a_{ij}b_{ji}$。将 $BC$ 视为一个因子即得第二式，循环移动 $P^{-1}$ 并约去 $PP^{-1}$ 得第三式。
+第一式两端分别按行、按列对 $a_{ij}b_{ji}$ 求和，总和相同。对第二式把 $BC$ 合为一个因子，应用第一式。对第三式循环移动 $P^{-1}$ 并约去 $PP^{-1}$。
 
-取 $A=E_{12},B=E_{21},C=E_{11}$，其中 $E_{ij}$ 只在第 $\left(i,j\right)$ 元为 $1$，其余为零。则 $ABC=E_{11}$、$ACB=0$，迹分别为 $1,0$。若 $AB-BA=I_n$，两端取迹得 $0=n$，与 $n\ge1$ 矛盾。
+指定尺寸下，$BC$ 是 $3\times2$ 矩阵，故 $ABC$ 和 $BCA$ 分别为二阶、三阶方阵。同理 $CAB$ 是四阶方阵。$A$ 的列数为 $3$，$C$ 的行数为 $4$，所以 $ACB$ 无定义。
+
+要让两种次序都能相乘而迹不同，可选 @ref(ex-ma-1) 中的 $A,B$，再取 $C=\diag\left(1,0\right)$。$ABC$ 的迹是 $AB$ 的左上元 $2$，而 $ACB$ 的迹等于 $BAC$ 的迹，即 $BA$ 的左上元 $-1$。
+
+若 $AB-BA=I_n$，两端取迹得 $0=n$，与 $n\ge1$ 矛盾。
 :::
 
 ::: exercise {#ex-ma-6 title="秩不等式"}
@@ -193,7 +203,7 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-8 title="矩阵等价、相似与合同"}
-设
+在实数域上，设
 
 $$
 \begin{aligned}
@@ -211,13 +221,23 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$A, B$ 秩均为 $2$ 故等价；惯性指数均为 $\left(1, 1, 0\right)$ 故合同（取 $P = \diag\left(\sqrt{2}, \sqrt{3 / 2}\right)$ 使 $P^{\mathsf{T}} A P = B$）；特征值不同故不相似。$A, C$ 通过置换矩阵 $Q = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ 正交相似。不变量总结：等价保持秩；相似保持特征值、迹、行列式与 Jordan 结构；合同保持对称矩阵的惯性指数与秩。
+取 $L=\diag\left(2,3/2\right)$，则 $LA=B$，故二者等价。两者的特征值不同，故不相似。要使 $P^{\mathsf T}AP=B$，只需把两个坐标分别放大 $\sqrt{2}$ 和 $\sqrt{3/2}$ 倍，即取
+
+$$
+P=\diag\left(\sqrt{2},\sqrt{3/2}\right).
+$$ {numbered=false}
+
+因此 $A,B$ 合同。交换两条坐标轴的矩阵 $Q=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ 满足 $Q^{\mathsf T}Q=I$ 和 $Q^{\mathsf T}AQ=C$，故 $A,C$ 正交相似。
+
+等价保持秩。相似还保持特征值、迹、行列式与若尔当结构。合同保持秩，对实对称矩阵还保持正、负、零特征值的个数，见 @ref(ex-la-70)。本题中 $A,B$ 的这三个数依次为 $1,1,0$。
 :::
 
-### 特殊矩阵与子空间
+### 特殊矩阵的判别与分解
+
+用 @ref(tab-ma-special-matrices) 检验矩阵等式。正定性可直接考察非零向量上二次型的符号，见 @ref(tab-ma-definiteness)。
 
 ::: exercise {#ex-ma-9 title="特殊矩阵分类"}
-判断下列矩阵分别属于哪些特殊矩阵类别（考虑对称、Hermitian、正交、酉、正规、幂等、幂零与正定等性质）：
+逐一判断下列矩阵是否对称、反对称、埃尔米特、反埃尔米特、正交（限实矩阵）、酉、正规、幂等或幂零。对埃尔米特矩阵，再判断正定性。
 
 $$
 \begin{aligned}
@@ -235,7 +255,15 @@ $$ {numbered=false}
 - $B^{\mathsf T}=-B$ 且 $B^2=-I$，故反对称、反埃尔米特、正交、酉且正规。
 - $C$ 为实对称的正交投影，故埃尔米特、正规、幂等且半正定。它有零特征值。
 - $D^2=0$，故幂零。$DD^{\mathsf T}$ 和 $D^{\mathsf T}D$ 的对角元次序相反，故不正规。
-- $E$ 为埃尔米特矩阵，因而正规。两个顺序主子式均为 $1$，故正定。
+- $E$ 为埃尔米特矩阵，因而正规。对 $x\in\CC^2$ 配方得
+
+$$
+x^{\mathrm H}Ex
+=\left\lvert x_1+\mathrm i x_2\right\rvert^2
++\left\lvert x_2\right\rvert^2.
+$$ {numbered=false}
+
+两项同时为零要求 $x_2=x_1=0$，故 $E$ 正定。$A,E$ 的第一列都不是单位向量，故都不酉。它们均可逆且不等于单位阵，故既不幂等也不幂零。
 :::
 
 ::: exercise {#ex-ma-10 title="对称与反对称分解"}
@@ -265,8 +293,22 @@ K&=\begin{bmatrix}0&-1&-2\\1&0&-1\\2&1&0\end{bmatrix}.
 \end{aligned}
 $$ {numbered=false}
 
-由对称与反对称矩阵子空间交集为 $\left\{ 0\right\}$ 知分解唯一；因 $x^{\mathsf{T}} K x$ 为标量，取转置得 $x^{\mathsf{T}} K x = x^{\mathsf{T}} K^{\mathsf{T}} x = - x^{\mathsf{T}} K x$，故恒为 $0$，立得 $x^{\mathsf{T}} A x = x^{\mathsf{T}} S x$。
+若有两种分解，则 $D=S_1-S_2=K_2-K_1$ 同时对称且反对称。因此 $D$ 同时满足 $D^{\mathsf T}=D$ 与 $D^{\mathsf T}=-D$，故 $D=0$，分解唯一。又因标量转置不变，
+
+$$
+\begin{aligned}
+x^{\mathsf T}Kx
+&=x^{\mathsf T}K^{\mathsf T}x\\
+&=-x^{\mathsf T}Kx.
+\end{aligned}
+$$ {numbered=false}
+
+因此 $x^{\mathsf T}Kx=0$，代入分解便得 $x^{\mathsf T}Ax=x^{\mathsf T}Sx$。
 :::
+
+### 四个基本子空间与实正交投影（复习）
+
+按 @ref(sec-la-four-worked, text="四个基本子空间的算例") 求基，再用 @ref(thm-la-projection) 和 @ref(thm-la-ols) 检验投影与残差。复数情形可对照 @ref(ex-ma-complex-projection)。
 
 ::: exercise {#ex-ma-11 title="四个基本子空间"}
 设
@@ -279,7 +321,7 @@ $$
     \end{bmatrix}.
 $$ {numbered=false}
 
-求：
+求下列各项。
 
 1. 矩阵的秩；
 2. 列空间 $\im\left( A\right)$；
@@ -347,8 +389,12 @@ $$ {numbered=false}
 由此 $b_\parallel=Pb=\frac13\left(1,8,7\right)^{\mathsf T}$，$b_\perp=b-Pb=\frac13\left(2,-2,2\right)^{\mathsf T}$。后者与 $A$ 的两列点积都为零，验证了 $A^{\mathsf T}b_\perp=0$。
 :::
 
+### 幂等性、正规性与同时对角化
+
+用 @ref(prop-ma-orth-proj) 区分直和与正交直和。后两题用 @ref(thm-ma-normal-spectral) 选取特征基，最后一问还需考虑基不正交的情形。
+
 ::: exercise {#ex-ma-14 title="幂等矩阵理论"}
-设实方阵 $P \in \RR^{n \times n}$ 满足 $P^2 = P$。证明：
+设实方阵 $P \in \RR^{n \times n}$ 满足 $P^2 = P$。证明下列结论。
 
 1. $P$ 的特征值只能为 $0$ 或 $1$；
 2. $P$ 一定可以对角化；
@@ -368,19 +414,32 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-由 $\left\lVert A x \right\rVert_2^2 = x^{\mathrm{H}} A^{\mathrm{H}} A x = x^{\mathrm{H}} A A^{\mathrm{H}} x = \left\lVert A^{\mathrm{H}} x \right\rVert_2^2$ 立得第一式及 $\ker\left( A\right) = \ker\left( A^{\mathrm{H}}\right)$；注意到 $A - \lambda I$ 仍为正规矩阵，应用前式即得 $A v = \lambda v \iff A^{\mathrm{H}} v = \overline{\lambda} v$；由酉对角化 $A = U\boldsymbol{\Lambda} U^{\mathrm{H}}$ 得 $A^{\mathrm{H}} A = U\left\lvert \boldsymbol{\Lambda} \right\rvert^2 U^{\mathrm{H}}$，故奇异值恰为 $\left\lvert \lambda_i \right\rvert$。
+由正规性，
+
+$$
+\begin{aligned}
+\left\lVert Ax\right\rVert_2^2
+&=x^{\mathrm H}A^{\mathrm H}Ax\\
+&=x^{\mathrm H}AA^{\mathrm H}x\\
+&=\left\lVert A^{\mathrm H}x\right\rVert_2^2.
+\end{aligned}
+$$ {numbered=false}
+
+两边取非负平方根即得等式。两个向量同时为零或同时非零，故两核相同。令 $T=A-\lambda I$。展开 $T^{\mathrm H}T$ 与 $TT^{\mathrm H}$，交叉项相同，两式之差为 $A^{\mathrm H}A-AA^{\mathrm H}=0$。所以 $T$ 也正规。若 $Tv=0$，则 $T^{\mathrm H}v=0$，即 $A^{\mathrm H}v=\overline{\lambda}v$。
+
+由 @ref(thm-ma-normal-spectral) 写 $A=U\Lambda U^{\mathrm H}$。于是 $A^{\mathrm H}A=U\Lambda^{\mathrm H}\Lambda U^{\mathrm H}$。中间对角阵的对角元为 $\left\lvert\lambda_i\right\rvert^2$，取非负平方根再降序排列即得全部奇异值。
 :::
 
 ::: exercise {#ex-ma-16 title="同时对角化"}
-设 $A, B \in \CC^{n \times n}$ 均为 Hermitian 矩阵。证明 $A B = B A$ 当且仅当存在酉矩阵 $U$，使得 $U^{\mathrm{H}} A U$ 与 $U^{\mathrm{H}} B U$ 同时为对角矩阵。进一步讨论：若 $A, B$ 仅是可对角化矩阵而非 Hermitian 矩阵，交换性是否仍足以保证同时相似对角化？
+设 $A, B \in \CC^{n \times n}$ 均为埃尔米特矩阵。证明 $A B = B A$ 当且仅当存在酉矩阵 $U$，使得 $U^{\mathrm{H}} A U$ 与 $U^{\mathrm{H}} B U$ 同时为对角矩阵。若只假设 $A,B$ 在复数域上各自可对角化，交换性是否仍足以保证同时相似对角化？
 :::
 
 ::: solution {fold="closed"}
-**必要性**　若 $AB=BA$ 且 $Ax=\lambda x$，则 $A\left(Bx\right)=\lambda Bx$，所以 $B$ 保持 $A$ 的每个特征空间不变。在埃尔米特情形，每个限制算子仍满足内积中的自伴关系，在这些彼此正交的空间中分别取 $B$ 的标准正交特征基，拼成公共标准正交特征基。
+**由交换性构造公共特征基**　若 $AB=BA$ 且 $Ax=\lambda x$，则 $A\left(Bx\right)=\lambda Bx$，所以 $B$ 保持 $A$ 的每个特征空间不变。在埃尔米特情形，每个限制算子仍满足内积中的自伴关系，在这些彼此正交的空间中分别取 $B$ 的标准正交特征基，拼成公共标准正交特征基。
 
-**充分性**　同一组基下两矩阵都为对角阵，故可交换。变回原基仍有 $AB=BA$。
+**反向验证**　同一组基下两矩阵都为对角阵，故可交换。变回原基仍有 $AB=BA$。
 
-**只假设可对角化**　仍能同时相似对角化。设 $W$ 为 $A$ 的一个特征空间，由于 $B$ 可对角化，存在分裂且无重根的多项式能消去 $B$，例如对各个不同特征值 $\mu$ 取因子 $t-\mu$ 的乘积。它也消去 $B$ 在 $W$ 上的限制，因此限制算子仍可对角化。在各 $W$ 内取特征基，再用特征空间的直和分解拼接即可。
+**只假设可对角化**　仍能同时相似对角化。设 $W$ 为 $A$ 的一个特征空间，由于 $B$ 可对角化，存在分裂且无重根的多项式能消去 $B$，例如对各个不同特征值 $\mu$ 取因子 $t-\mu$ 的乘积。因为 $B$ 保持 $W$ 不变，该多项式也消去 $B$ 在 $W$ 上的限制。限制算子的极小多项式整除它，故也分裂且无重根。由 @ref(thm-la-minimal-poly)，限制算子仍可对角化。在各 $W$ 内取特征基，再用特征空间的直和分解拼接即可。此时公共特征基未必能取为标准正交基。例如取 @ref(exa-ma-oblique) 中的斜投影 $P$ 与单位阵。它们可交换且各自可对角化，但 $P$ 的像与核不正交。
 :::
 
 ### 特征值与谱理论
