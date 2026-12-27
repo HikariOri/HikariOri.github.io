@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="594" height="252" viewBox="0 0 594 252" role="img" aria-labelledby="title desc">
   <title id="title">多项式逐点相加</title>
-  <desc id="desc">三幅图使用相同的坐标比例，竖线标出一。在此处，两个加数的值分别是四和零，和为四。</desc>
+  <desc id="desc">三幅图使用相同的坐标比例，竖虚线标出 t = 1。在此处，两个加数的值分别是四和零，和为四。</desc>
   <style>
     svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --soft:#edf3f9; --accent:#096e65; --tint:#c3eee5; --strong:#76d4c0 }
     @media (prefers-color-scheme:dark) {
@@ -19,9 +19,10 @@
   <g transform="translate(18 52)">
     <text x="75" y="-22" class="math">2p(t) = 2 + 2t</text>
     <path class="line" d="M0 160H154 M10 174V0"/>
+    <text x="151" y="149" class="math">t</text>
     <path class="grid dash" d="M85 160V12"/>
     <path class="grid dash" d="M10 130H152 M10 70H152"/>
-    <path class="line" d="M10 100L147.5 0"/>
+    <path class="line" d="M10 100L135 0"/>
     <circle cx="85" cy="40" r="5" class="ink"/>
     <text x="85" y="182" class="num">1</text>
     <text x="0" y="178" class="num">0</text>
@@ -31,6 +32,7 @@
   <g transform="translate(220 52)">
     <text x="75" y="-22" class="math">q(t) = 1 − t</text>
     <path class="line" d="M0 160H154 M10 174V0"/>
+    <text x="151" y="149" class="math">t</text>
     <path class="grid dash" d="M85 160V12"/>
     <path class="grid dash" d="M10 130H152 M10 70H152"/>
     <path class="line" d="M10 130L145 184"/>
@@ -43,6 +45,7 @@
   <g transform="translate(421 52)">
     <text x="75" y="-22" class="math">3 + t</text>
     <path class="line" d="M0 160H154 M10 174V0"/>
+    <text x="151" y="149" class="math">t</text>
     <path class="grid dash" d="M85 160V12"/>
     <path class="grid dash" d="M10 130H152 M10 70H152"/>
     <path class="focus" d="M10 70L160 10"/>

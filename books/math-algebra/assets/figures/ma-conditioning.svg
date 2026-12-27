@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="234" viewBox="0 0 476 234" role="img" aria-labelledby="title desc">
+  <title id="title">单位圆、椭圆和谱条件数</title>
+  <desc id="desc">两个坐标系采用相同的单位。对角矩阵把单位圆横向的半径一保持不变，把纵向的半径一压缩到四分之一。</desc>
+  <style>
+    svg {color-scheme:light dark;--ink:#183452;--line:#637d95;--accent:#096e65;--fill:#d9f4ec;--other:#a04412}
+    @media (prefers-color-scheme:dark) {
+      svg {--ink:#e5efff;--line:#92acc2;--accent:#74e2cc;--fill:#104b47;--other:#ffb979}
+    }
+    text {fill:var(--ink);font:18px system-ui,"Microsoft YaHei",sans-serif;text-anchor:middle}
+    .label {font:20px Georgia,"Cambria Math",serif}
+    .a {fill:var(--accent)}
+    .b {fill:var(--other)}
+    .axis {stroke:var(--line);stroke-width:1.2;fill:none}
+    .edge {stroke:var(--accent);stroke-width:2;fill:var(--fill)}
+  </style>
+  <circle class="edge" cx="101" cy="114" r="76"/>
+  <circle class="axis" cx="375" cy="114" r="76" stroke-dasharray="4 5"/>
+  <ellipse class="edge" cx="375" cy="114" rx="76" ry="19"/>
+  <path class="axis" d="M10 114H192 M101 23V205 M284 114H466 M375 23V205"/>
+  <path stroke="var(--ink)" stroke-width="2" d="M207 114H269m-9 -6 9 6 -9 6" fill="none"/>
+  <text class="label" x="238" y="96">diag(1, ¼)</text>
+  <path d="M101 114H177M375 114H451" stroke="var(--accent)" stroke-width="3"/>
+  <path d="M101 114V38M375 114V95" stroke="var(--other)" stroke-width="3"/>
+  <g class="a">
+    <circle cx="177" cy="114" r="4"/><circle cx="451" cy="114" r="4"/>
+  </g>
+  <g class="b">
+    <circle cx="101" cy="38" r="4"/><circle cx="375" cy="95" r="4"/>
+  </g>
+  <text class="a label" x="140" y="136">1</text>
+  <text class="a label" x="423" y="152">1</text>
+  <text class="b label" x="86" y="83">1</text>
+  <text class="b label" x="354" y="84">1/4</text>
+  <text x="101" y="226">输入单位圆</text>
+  <text x="375" y="226">输出椭圆</text>
+</svg>

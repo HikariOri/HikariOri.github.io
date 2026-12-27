@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="196" viewBox="0 0 440 196" role="img" aria-labelledby="title desc">
+  <title id="title">两条若尔当链与核的维数增量</title>
+  <desc id="desc">每支箭头表示作用一次 N。上排 v3 到 v2 到 v1 再到零，下排 w2 到 w1 再到零。每层的新方向从左到右为二、二、一。</desc>
+  <style>
+    svg {color-scheme:light dark;--ink:#183452;--line:#4c647d;--a:#136c63;--b:#a85415;--bg:#edf3f8}
+    @media (prefers-color-scheme:dark) {
+      svg {--ink:#eef6ff;--line:#b3c5da;--a:#7de0c5;--b:#ffbe87;--bg:#1c3045}
+    }
+    text {fill:var(--ink);font:italic 22px Georgia,"Cambria Math",serif;text-anchor:middle}
+    .label {font:17px system-ui,"Microsoft YaHei",sans-serif}
+    .arrow {fill:none;stroke:var(--line);stroke-width:2;marker-end:url(#head)}
+    circle {fill:none;stroke-width:2}
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L2 5Z" fill="var(--line)"/>
+    </marker>
+  </defs>
+  <g fill="var(--bg)">
+    <rect x="91" y="4" width="86" height="187" rx="10"/>
+    <rect x="213" y="4" width="86" height="187" rx="10"/>
+    <rect x="335" y="4" width="86" height="187" rx="10"/>
+  </g>
+  <text class="label" x="134" y="28">第 1 层</text>
+  <text class="label" x="256" y="28">第 2 层</text>
+  <text class="label" x="378" y="28">第 3 层</text>
+  <text class="label" x="24" y="76">0</text><text class="label" x="24" y="154">0</text>
+  <g stroke="var(--a)">
+    <circle cx="134" cy="70" r="25"/><circle cx="256" cy="70" r="25"/><circle cx="378" cy="70" r="25"/>
+  </g>
+  <g stroke="var(--b)">
+    <circle cx="134" cy="148" r="25"/><circle cx="256" cy="148" r="25"/>
+  </g>
+  <text x="134" y="77">v₁</text><text x="256" y="77">v₂</text><text x="378" y="77">v₃</text>
+  <text x="134" y="155">w₁</text><text x="256" y="155">w₂</text>
+  <path class="arrow" d="M349 70H286"/><path class="arrow" d="M227 70H164"/><path class="arrow" d="M105 70H40"/>
+  <path class="arrow" d="M227 148H164"/><path class="arrow" d="M105 148H40"/>
+  <text x="72" y="61">N</text><text x="195" y="61">N</text><text x="317" y="61">N</text>
+  <text x="72" y="139">N</text><text x="195" y="139">N</text>
+</svg>

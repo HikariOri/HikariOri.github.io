@@ -157,6 +157,15 @@ $$ {#eq-ma-sqrt}
 | $f\left(\mathbf{A}\right)\mathbf{v}$ | Arnoldi / Lanczos Krylov 子空间投影 | 大规模稀疏 PDE 与图扩散 |
 :::
 
-对于非正规稳定矩阵（所有特征值实部为负），矩阵指数范数 $\left\lVert \mathrm{e}^{t\mathbf{A}} \right\rVert_2$ 在最终指数衰减之前仍可能经历显著的瞬态放大，这一非正规瞬态增长现象由@ref(fig-ma-exp-transient)清晰揭示。
+@ref(fig-ma-exp-transient) 比较两个矩阵，它们都有特征值 $-1/2$ 和 $-1$。取 $A_1=\diag\left(-1/2,-1\right)$，在它的右上角填入 $6$ 得到 $A_2$。对 $t\ge0$，正规矩阵 $A_1$ 满足 $\left\lVert\mathrm e^{tA_1}\right\rVert_2=\mathrm e^{-t/2}$。但非正规矩阵 $A_2$ 的指数为
 
-![正规矩阵与非正规稳定矩阵的指数范数 ‖ e^tA rVert_2 瞬态增长对比](../assets/figures/ma_matrix_exp_transient.png) {#fig-ma-exp-transient caption="正规矩阵与非正规稳定矩阵的指数范数 ‖ e^tA rVert_2 瞬态增长对比"}
+$$
+\begin{aligned}
+\mathrm e^{tA_2}&=\begin{bmatrix}a&12\left(a-b\right)\\0&b\end{bmatrix},\\
+a&=\mathrm e^{-t/2},\quad b=\mathrm e^{-t}.
+\end{aligned}
+$$ {numbered=false}
+
+可通过求导并核对初值验证此式。当 $t=2\ln 2$ 时，右上角为 $3$，故第二列的长度至少为 $3$。尽管每个元素最终都趋于零，单位输入 $e_2$ 的像仍会先经历明显的放大。
+
+![两个同谱矩阵的指数谱范数，正规矩阵对应单调衰减的虚线，非正规矩阵对应先增后减的实线](../assets/figures/ma_matrix_exp_transient.png) {#fig-ma-exp-transient caption="同谱矩阵的瞬态响应。实线标出配套实验中采样点的最大值，约为 3.05。"}

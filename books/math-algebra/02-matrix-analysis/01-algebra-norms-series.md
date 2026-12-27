@@ -5,308 +5,446 @@ title: "矩阵代数结构、特殊矩阵与范数理论"
 
 # 矩阵代数结构、特殊矩阵与范数理论
 
-@ref(part-la, text="线性代数") 讨论了哪些输入可以区分。现在把问题稍作改变。若两个输入的输出很接近，怎样估计输入之间的距离？先回顾矩阵代数和特殊矩阵，再用范数描述变化量 [@horn-johnson-matrix; @golub-vanloan]。
+@ref(part-la, text="线性代数") 讨论了哪些输入可以区分。现在假设仪器能区分所有输入，但读数有误差。两组读数只差一点，输入是否也很接近？先从一组接近相关的列看起 [@horn-johnson-matrix; @golub-vanloan]。
 
-本篇默认讨论实数域 $\RR$ 或复数域 $\CC$ 上的有限维空间。记 $\mathbf{A}^{\mathsf{T}}$ 为矩阵 $\mathbf{A}$ 的转置，$\overline{\mathbf{A}}$ 为逐元素复共轭，$\mathbf{A}^{\mathrm{H}} \coloneqq \overline{\mathbf{A}}^{\mathsf{T}}$ 为共轭转置（实矩阵情形退化为 $\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathsf{T}}$）。
+::: example {#ex-ma-close-columns title="两列越接近，越难分辨两种输入"}
+设 $0<\varepsilon\le1$，令
+
+$$
+A_\varepsilon=\begin{bmatrix}1&1\\0&\varepsilon\end{bmatrix}.
+$$ {numbered=false}
+
+输入 $e_1$ 和 $e_2$ 的距离为 $\sqrt{2}$，相应的输出是矩阵的两列，距离只有 $\varepsilon$。即使矩阵可逆，输入距离与输出距离之比仍可任意大。具体地，若读数为 $\left(s,t\right)^{\mathsf T}$，则
+
+$$
+x_2=\frac{t}{\varepsilon},\qquad
+x_1=s-\frac{t}{\varepsilon}.
+$$ {numbered=false}
+
+第二个读数的微小误差会使两个分量向相反方向变化。要估计所有方向上的最大变化，需要一个能度量矩阵伸缩作用的量。
+:::
+
+本篇在 $\RR$ 或 $\CC$ 上讨论有限维空间，各维数均为正整数，向量写成列。记 $A^{\mathsf T}$ 为转置，$\overline A$ 为逐项共轭，$A^{\mathrm H}=\overline A^{\mathsf T}$ 为共轭转置。复内积 $\left\langle x,y\right\rangle=x^{\mathrm H}y$ 对第二个变元线性。实数情形下共轭转置就是转置。
 
 ## 矩阵代数、基本子空间与特殊矩阵类 {#sec-ma-algebra-special}
 
 ### 矩阵的算子视角、迹、行列式与秩不等式
 
-给定复矩阵 $\mathbf{A} = \left(a_{ij}\right) \in \CC^{m \times n}$，在矩阵分析中更关键的不是将其视作静态数字表格，而是视作线性映射 $\mathbf{x} \mapsto \mathbf{A}\mathbf{x}$（由 $\CC^n$ 映入 $\CC^m$）、线性算子在选定基底下的坐标表示，或动力系统状态转移与二次型能量的系数矩阵。基本运算包括矩阵加法 $\left(\mathbf{A} + \mathbf{B}\right)_{ij} = a_{ij} + b_{ij}$、数乘 $\left(c\mathbf{A}\right)_{ij} = c a_{ij}$、矩阵乘法 $\displaystyle \left(\mathbf{A}\mathbf{B}\right)_{ij} = \sum_{k} a_{ik} b_{kj}$ 以及非奇异方阵的逆 $\mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}$。
-
-矩阵乘法一般不满足交换律，即 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$ 是常态，因而 $\left(\mathbf{A} + \mathbf{B}\right)^2 = \mathbf{A}^2 + \mathbf{A}\mathbf{B} + \mathbf{B}\mathbf{A} + \mathbf{B}^2$ 并不自动等于 $\mathbf{A}^2 + 2\mathbf{A}\mathbf{B} + \mathbf{B}^2$。此外，转置、共轭转置与求逆运算均具有反转乘积顺序的反同态性质：
+矩阵 $A\in\CC^{m\times n}$ 表示线性映射 $x\mapsto Ax$。若 $B\in\CC^{n\times p}$，则 $AB$ 表示先施行 $B$ 再施行 $A$，其元素为 $\displaystyle\left(AB\right)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}$。转置和共轭转置会颠倒乘积次序。若两因子都是可逆方阵，求逆也会颠倒次序。
 
 $$
-\left(\mathbf{A}\mathbf{B}\mathbf{C}\right)^{\mathsf{T}} = \mathbf{C}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{A}^{\mathsf{T}}, \qquad
-  \left(\mathbf{A}\mathbf{B}\right)^{\mathrm{H}} = \mathbf{B}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}, \qquad
-  \left(\mathbf{A}\mathbf{B}\right)^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}.
+\begin{aligned}
+\left(AB\right)^{\mathsf T}&=B^{\mathsf T}A^{\mathsf T},\\
+\left(AB\right)^{\mathrm H}&=B^{\mathrm H}A^{\mathrm H},\\
+\left(AB\right)^{-1}&=B^{-1}A^{-1}.
+\end{aligned}
 $$ {numbered=false}
 
-非交换性贯穿整个矩阵分析，它既是算子不等式、矩阵指数与 Fréchet 导数中许多深刻现象的根源，也是将标量直觉误推至矩阵空间时的主要陷阱。
+对同阶方阵，$\left(A+B\right)^2$ 中的交叉项是 $AB+BA$。只有在 $AB=BA$ 时，它才等于 $2AB$。取迹以后情况会改变，见 @ref(ex-ma-trace-order)。
 
-对于方阵 $\mathbf{A} \in \CC^{n \times n}$，其迹（Trace）定义为主对角元素之和 $\displaystyle \tr\left(\mathbf{A}\right) \coloneqq \sum_{i=1}^{n} a_{ii}$。迹不仅是一个线性泛函，还是相似不变量，且与矩阵的谱结构紧密相连。
+方阵的**迹**（trace）是主对角元素之和，记为 $\displaystyle\tr A=\sum_{i=1}^n a_{ii}$。由求和的线性性，迹是方阵空间上的线性泛函。
 
 ::: proposition {#prop-ma-trace title="迹的循环不变性与谱关系"}
-设各矩阵乘积维数相容，则迹满足线性性 $\tr\left(\alpha\mathbf{A} + \beta\mathbf{B}\right) = \alpha\tr\left(\mathbf{A}\right) + \beta\tr\left(\mathbf{B}\right)$ 与循环不变性：
+若 $A\in\CC^{m\times n}$，$B\in\CC^{n\times m}$，则 $\tr\left(AB\right)=\tr\left(BA\right)$，即使两个乘积的阶数不同。更一般地，只要各因子相乘得到方阵，循环移动因子就不改变迹。
+
+设 $A$ 是 $n$ 阶方阵，$P$ 可逆且与 $A$ 同阶。则 $\tr\left(P^{-1}AP\right)=\tr A$。按代数重数列出 $A$ 的复特征值 $\lambda_1,\ldots,\lambda_n$，有
 
 $$
-\tr\left(\mathbf{A}\mathbf{B}\right) = \tr\left(\mathbf{B}\mathbf{A}\right), \qquad
-    \tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right) = \tr\left(\mathbf{B}\mathbf{C}\mathbf{A}\right) = \tr\left(\mathbf{C}\mathbf{A}\mathbf{B}\right).
-$$ {numbered=false}
-
-  特别地，对任意可逆矩阵 $\mathbf{P} \in \CC^{n \times n}$，有 $\tr\left(\mathbf{P}^{-1}\mathbf{A}\mathbf{P}\right) = \tr\left(\mathbf{A}\right)$；按代数重数计入 $\mathbf{A}$ 的全体复特征值 $\lambda_1, \dots, \lambda_n$，成立
-
-$$
-\tr\left(\mathbf{A}\right) = \sum_{i=1}^{n} \lambda_i\left(\mathbf{A}\right), \qquad
-      \det\left(\mathbf{A}\right) = \prod_{i=1}^{n} \lambda_i\left(\mathbf{A}\right).
+\begin{aligned}
+\tr A&=\sum_{i=1}^n\lambda_i,\\
+\det A&=\prod_{i=1}^n\lambda_i.
+\end{aligned}
 $$ {#eq-ma-trace-eig}
 :::
 
 ::: proof
-直接按分量展开即得 $\displaystyle \tr\left(\mathbf{A}\mathbf{B}\right) = \sum_{i}\sum_{k} a_{ik} b_{ki} = \sum_{k}\sum_{i} b_{ki} a_{ik} = \tr\left(\mathbf{B}\mathbf{A}\right)$。令 $\mathbf{B}$ 替换为 $\mathbf{B}\mathbf{C}$ 可得三矩阵循环不变性；取 $\mathbf{P}^{-1}\mathbf{A}\mathbf{P}$ 令 $\mathbf{P}^{-1}$ 循环至右端即证相似不变性。比较特征多项式 $\displaystyle \det\left(t\mathbf{I} - \mathbf{A}\right) = \prod_{i=1}^{n}\left(t - \lambda_i\right)$ 中 $t^{n-1}$ 项系数与常数项，立得@ref(eq-ma-trace-eig)。
+展开对角元素并交换有限求和次序，得
+
+$$
+\begin{aligned}
+\tr\left(AB\right)&=\sum_{i=1}^m\sum_{j=1}^n a_{ij}b_{ji}\\
+&=\sum_{j=1}^n\sum_{i=1}^m b_{ji}a_{ij}\\
+&=\tr\left(BA\right).
+\end{aligned}
+$$ {numbered=false}
+
+把第一个因子以外的乘积看成一个矩阵，就能把第一个因子移到末尾。取 $P^{-1}$ 为第一个因子即得相似不变性。
+
+在 $\det\left(tI_n-A\right)$ 的置换展开中，非恒等置换至少移动两个指标，所给项的次数至多是 $n-2$。只有主对角元素的乘积对 $t^{n-1}$ 的系数有贡献，系数为 $-\tr A$。常数项为 $\left(-1\right)^n\det A$。与 $\displaystyle\prod_i\left(t-\lambda_i\right)$ 的对应系数比较即得 @ref(eq-ma-trace-eig)。
 :::
 
-需要警惕的是，迹仅允许循环移位，一般不能随意重排矩阵的相对顺序，例如 $\tr\left(\mathbf{A}\mathbf{B}\mathbf{C}\right)$ 通常不等于 $\tr\left(\mathbf{A}\mathbf{C}\mathbf{B}\right)$。将标量视作 $1 \times 1$ 矩阵并结合循环不变性，便可得到在矩阵求导、最小二乘、主成分分析与投资组合优化中极为常用的迹技巧（Trace Trick）：
+::: example {#ex-ma-trace-order title="取迹后哪些项可以合并"}
+即使 $AB\ne BA$，也有 $\tr\left(AB+BA\right)=2\tr\left(AB\right)$。三个因子的次序却不能任意调换。记 $E_{ij}=e_i e_j^{\mathsf T}$，取二阶矩阵 $A=E_{12}$、$B=E_{21}$、$C=E_{11}$。因为 $AB=C$ 而 $AC=0$，所以 $\tr\left(ABC\right)=1$，$\tr\left(ACB\right)=0$。
+:::
+
+把标量看作一阶矩阵，循环移动因子，可以把二次型改写成迹。对复方阵 $A$ 和向量 $x$，以及任意矩形矩阵 $B$，有
 
 $$
-\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} = \tr\left(\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right) = \tr\left(\mathbf{A}\mathbf{x}\mathbf{x}^{\mathsf{T}}\right), \qquad
-  \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}^2 = \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right).
+\begin{aligned}
+x^{\mathrm H}Ax&=\tr\left(Axx^{\mathrm H}\right),\\
+\left\lVert B\right\rVert_{\mathrm F}^2&=\tr\left(B^{\mathrm H}B\right).
+\end{aligned}
 $$ {#eq-ma-trace-trick}
 
-行列式（Determinant）刻画线性变换对有向体积的缩放倍率。对 $n$ 阶方阵 $\mathbf{A}, \mathbf{B}$ 及标量 $c$，行列式满足乘积律 $\det\left(\mathbf{A}\mathbf{B}\right) = \det\left(\mathbf{A}\right)\det\left(\mathbf{B}\right)$、齐次律 $\det\left(c\mathbf{A}\right) = c^n \det\left(\mathbf{A}\right)$、转置不变性 $\det\left(\mathbf{A}^{\mathsf{T}}\right) = \det\left(\mathbf{A}\right)$、共轭转置律 $\det\left(\mathbf{A}^{\mathrm{H}}\right) = \overline{\det\left(\mathbf{A}\right)}$ 以及可逆时的倒数律 $\det\left(\mathbf{A}^{-1}\right) = 1 / \det\left(\mathbf{A}\right)$。对实方阵而言，$\left\lvert \det\left(\mathbf{A}\right) \right\rvert$ 衡量单位超立方体经变换后的体积伸缩倍数，符号则指示空间定向是否反转；例如平面剪切变换保持面积不变，其行列式恒为 $1$。
+第二式中 $\left\lVert B\right\rVert_{\mathrm F}^2$ 是全部元素的模平方和。实际上，$B^{\mathrm H}B$ 的第 $j$ 个对角元正是第 $j$ 列的长度平方。
 
-矩阵的秩定义为列空间的维数 $\rank\left(\mathbf{A}\right) \coloneqq \dim\left(\im\left(\mathbf{A}\right)\right)$，它同时等于行空间维数以及非零奇异值的个数，满足基本界 $\rank\left(\mathbf{A}\right) \leq \min\left(m, n\right)$、次可加性 $\rank\left(\mathbf{A} + \mathbf{B}\right) \leq \rank\left(\mathbf{A}\right) + \rank\left(\mathbf{B}\right)$、乘积上界 $\rank\left(\mathbf{A}\mathbf{B}\right) \leq \min\left(\rank\left(\mathbf{A}\right), \rank\left(\mathbf{B}\right)\right)$ 以及 Gram 秩不变性 $\rank\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) = \rank\left(\mathbf{A}\right)$。结合秩–零度定理 $\rank\left(\mathbf{A}\right) + \dim\left(\ker\left(\mathbf{A}\right)\right) = n$，还可以导出矩阵乘积秩的精确下界[@horn-johnson-matrix]。
-
-::: theorem {#thm-ma-sylvester-rank title="Sylvester 秩不等式"}
-设 $\mathbf{A} \in \CC^{m \times n}$，$\mathbf{B} \in \CC^{n \times p}$，则
+实方阵把单位立方体的体积变为 $\left\lvert \det A\right\rvert$。当 $\det A\ne0$ 时，符号表示定向是否反转。由 @ref(eq-la-det) 和行列式乘法公式可得
 
 $$
-\rank\left(\mathbf{A}\mathbf{B}\right) \geq \rank\left(\mathbf{A}\right) + \rank\left(\mathbf{B}\right) - n.
+\begin{aligned}
+\det\left(AB\right)&=\det A\det B,\\
+\det\left(cA\right)&=c^n\det A,\\
+\det\left(A^{\mathsf T}\right)&=\det A,\\
+\det\left(A^{\mathrm H}\right)&=\overline{\det A}.
+\end{aligned}
+$$ {numbered=false}
+
+矩阵的秩是像空间的维数。两个同型矩阵之和的像包含于两者像空间之和，故秩具有次可加性。乘积 $AB$ 的像是 $A$ 把 $\im B$ 映出的子空间，所以其维数不超过任一因子的秩。究竟会损失几维，取决于 $\im B$ 中有多少方向被 $A$ 消去 [@horn-johnson-matrix]。
+
+::: theorem {#thm-ma-sylvester-rank title="Sylvester 秩不等式"}
+设 $A\in\CC^{m\times n}$，$B\in\CC^{n\times p}$。记 $r_A=\rank A$、$r_B=\rank B$，则
+
+$$
+\rank\left(AB\right)\ge r_A+r_B-n.
 $$ {#eq-ma-sylvester-rank}
 :::
 
 ::: proof
-将 $\mathbf{A}$ 限制到子空间 $W \coloneqq \im\left(\mathbf{B}\right) \subseteq \CC^n$ 上，得线性映射 $T \colon W \to \CC^m$，$T\left(\mathbf{y}\right) = \mathbf{A}\mathbf{y}$。显然 $\im\left(T\right) = \im\left(\mathbf{A}\mathbf{B}\right)$，而 $\ker\left(T\right) = W \cap \ker\left(\mathbf{A}\right) \subseteq \ker\left(\mathbf{A}\right)$。对 $T$ 应用秩–零度定理，并结合 $\dim\left(\ker\left(\mathbf{A}\right)\right) = n - \rank\left(\mathbf{A}\right)$，得
+令 $W=\im B$。将 $A$ 限制到 $W$ 上，所得映射的像为 $\im\left(AB\right)$，核为 $W\cap\ker A$。记交空间的维数为 $d$，则 $d\le\dim\ker A=n-r_A$。对限制映射用秩–零度定理，得
 
 $$
-\rank\left(\mathbf{A}\mathbf{B}\right)
-    = \dim\left(W\right) - \dim\left(W \cap \ker\left(\mathbf{A}\right)\right)
-    \geq \rank\left(\mathbf{B}\right) - \dim\left(\ker\left(\mathbf{A}\right)\right)
-    = \rank\left(\mathbf{A}\right) + \rank\left(\mathbf{B}\right) - n.
+\begin{aligned}
+\rank\left(AB\right)&=r_B-d\\
+&\ge r_A+r_B-n.
+\end{aligned}
 $$ {numbered=false}
 :::
 
 ### 四个基本子空间与矩阵等价变换
 
-对任意复矩阵 $\mathbf{A} \in \CC^{m \times n}$（设 $\rank\left(\mathbf{A}\right) = r$），在复标准内积 $\left\langle \mathbf{x}, \mathbf{y} \right\rangle = \mathbf{x}^{\mathrm{H}}\mathbf{y}$ 下，列空间 $\im\left(\mathbf{A}\right)$（维数 $r$）、共轭转置意义下的行空间 $\im\left(\mathbf{A}^{\mathrm{H}}\right)$（维数 $r$）、零空间 $\ker\left(\mathbf{A}\right)$（维数 $n - r$）与左零空间 $\ker\left(\mathbf{A}^{\mathrm{H}}\right)$（维数 $m - r$）满足正交补分解：
+设 $A\in\CC^{m\times n}$ 的秩为 $r$。向量 $x$ 与 $\im A^{\mathrm H}$ 正交，等价于对每个 $y\in\CC^m$ 都有 $y^{\mathrm H}Ax=0$。取 $y=Ax$ 即知这又等价于 $Ax=0$。取正交补，再把 $A$ 换成 $A^{\mathrm H}$，得到
 
 $$
-\ker\left(\mathbf{A}\right)^{\perp} = \im\left(\mathbf{A}^{\mathrm{H}}\right), \qquad
-  \ker\left(\mathbf{A}^{\mathrm{H}}\right)^{\perp} = \im\left(\mathbf{A}\right).
+\begin{aligned}
+\left(\ker A\right)^\perp&=\im A^{\mathrm H},\\
+\left(\ker A^{\mathrm H}\right)^\perp&=\im A.
+\end{aligned}
 $$ {numbered=false}
 
-从映射角度看，$\mathbf{A}$ 将 $\im\left(\mathbf{A}^{\mathrm{H}}\right)$ 线性同构地映至 $\im\left(\mathbf{A}\right)$，将 $\ker\left(\mathbf{A}\right)$ 整个压缩为零向量，而 $\ker\left(\mathbf{A}^{\mathrm{H}}\right)$ 恰为值域的正交补（实空间形式见线性代数基本定理 @ref(thm-la-four-subspaces)）。这一几何分解是广义逆、最小二乘与奇异值分解的基石。
+因此 $\im A^{\mathrm H}$ 与 $\im A$ 同为 $r$ 维，两个核分别为 $n-r$ 和 $m-r$ 维。$A$ 限制到 $\im A^{\mathrm H}$ 上是单射，故给出到 $\im A$ 的同构。与 @ref(thm-la-four-subspaces) 相比，复数情形要把各行**共轭转置**后再取张成空间。
 
-矩阵分析按保持的不变量不同，区分四类核心变换，汇总于@ref(tab-ma-equiv-transforms)。区分相似与合同尤为关键：相似变换刻画同一线性算子在不同基底下的矩阵表示，保持全部谱结构与若尔当块结构；合同变换则刻画同一二次型在不同坐标下的表示，一般不保持具体特征值，但由 Sylvester 惯性定律保持正、负、零特征值的个数；酉相似则同时兼顾二者，且不改变欧氏几何度量与奇异值。
+还有一个常用推论。由 $x^{\mathrm H}A^{\mathrm H}Ax=\left\lVert Ax\right\rVert_2^2$ 可知 $\ker\left(A^{\mathrm H}A\right)=\ker A$，因此 Gram 矩阵 $A^{\mathrm H}A$ 与 $A$ 同秩。这个秩也是非零奇异值的个数。
 
-::: table {#tab-ma-equiv-transforms caption="矩阵分析中的四类基本等价变换及其不变量"}
-| **变换类型** | **数学形式** | **保持的主要性质** |
+@ref(tab-ma-equiv-transforms) 中，$P,Q$ 是维数相容的可逆方阵，$U$ 是酉矩阵。第一行允许输入与输出空间独立换基。相似（similarity）对应同一算子的换基。对复数域上的形式 $x^{\mathrm H}Ax$ 作代换 $x=Py$ 则得到 $y^{\mathrm H}P^{\mathrm H}APy$，称为 $*$-合同（$*$-congruence）。实数情形退化为普通合同。
+
+::: table {#tab-ma-equiv-transforms caption="四种变换及其保持的量"}
+| 变换 | 新矩阵 | 不变量 |
 | --- | --- | --- |
-| 等价（Equivalence） | $\mathbf{B} = \mathbf{P}\mathbf{A}\mathbf{Q}$（$\mathbf{P}, \mathbf{Q}$ 可逆） | 矩阵的秩 |
-| 相似（Similarity） | $\mathbf{B} = \mathbf{P}^{-1}\mathbf{A}\mathbf{P}$（$\mathbf{P}$ 可逆） | 特征值、迹、行列式、若尔当结构 |
-| 合同（Congruence） | $\mathbf{B} = \mathbf{P}^{\mathrm{H}}\mathbf{A}\mathbf{P}$（$\mathbf{P}$ 可逆） | 埃尔米特矩阵的惯性指数 |
-| 酉相似（Unitary Similarity） | $\mathbf{B} = \mathbf{U}^{\mathrm{H}}\mathbf{A}\mathbf{U}$（$\mathbf{U}$ 酉矩阵） | 特征值、奇异值、酉不变范数 |
+| 等价 | $PAQ$ | 秩 |
+| 相似 | $P^{-1}AP$ | 特征值、迹、行列式与若尔当结构 |
+| $*$-合同 | $P^{\mathrm H}AP$ | 秩，埃尔米特矩阵的惯性指数 |
+| 酉相似 | $U^{\mathrm H}AU$ | 特征值、奇异值与酉不变范数 |
 :::
 
 ### 特殊矩阵类、正规矩阵与正交投影
 
-众多理论定理与高效算法都依赖矩阵的特殊代数结构。@ref(tab-ma-special-matrices)归纳了矩阵分析中最常见的特殊矩阵类，其中埃尔米特矩阵、酉矩阵、正规矩阵与正交投影矩阵构成了谱理论与几何分解的四大支柱。
+@ref(tab-ma-special-matrices) 中各矩阵均取方阵。正交矩阵取实数域，非负与随机矩阵逐元素比较大小。
 
-::: table {#tab-ma-special-matrices caption="矩阵分析中常见的特殊矩阵类及其定义"}
-| **中文名称** | **英文名称** | **数学定义** |
-| --- | --- | --- |
-| 对称 / 反对称矩阵 | Symmetric / Skew-Symmetric | $\mathbf{A}^{\mathsf{T}} = \mathbf{A}$ / $\mathbf{A}^{\mathsf{T}} = -\mathbf{A}$ |
-| 埃尔米特 / 反埃尔米特矩阵 | Hermitian / Skew-Hermitian | $\mathbf{A}^{\mathrm{H}} = \mathbf{A}$ / $\mathbf{A}^{\mathrm{H}} = -\mathbf{A}$ |
-| 正交 / 酉矩阵 | Orthogonal / Unitary | $\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{I}$ / $\mathbf{U}^{\mathrm{H}}\mathbf{U} = \mathbf{I}$ |
-| 正规矩阵 | Normal Matrix | $\mathbf{A}^{\mathrm{H}}\mathbf{A} = \mathbf{A}\mathbf{A}^{\mathrm{H}}$ |
-| 幂等 / 幂零 / 对合矩阵 | Idempotent / Nilpotent / Involutory | $\mathbf{A}^2 = \mathbf{A}$ / $\mathbf{A}^k = \mathbf{0}$ / $\mathbf{A}^2 = \mathbf{I}$ |
-| 非负 / 随机转移矩阵 | Nonnegative / Stochastic | $a_{ij} \geq 0$；且行和或列和为 $1$ |
-| 托普利兹 / 汉克尔 / 循环矩阵 | Toeplitz / Hankel / Circulant | $a_{ij} = t_{i-j}$ / $a_{ij} = h_{i+j}$ / 各行循环移位 |
+::: table {#tab-ma-special-matrices caption="常见方阵的定义"}
+| 名称 | 判别条件 |
+| --- | --- |
+| 对称、反对称 | 分别满足 $A^{\mathsf T}=A$、$A^{\mathsf T}=-A$ |
+| 埃尔米特、反埃尔米特 | 分别满足 $A^{\mathrm H}=A$、$A^{\mathrm H}=-A$ |
+| 正交、酉 | 分别满足 $Q^{\mathsf T}Q=I$、$U^{\mathrm H}U=I$ |
+| 正规 | $A^{\mathrm H}A=AA^{\mathrm H}$ |
+| 幂等、对合 | 分别满足 $A^2=A$、$A^2=I$ |
+| 幂零 | 存在正整数 $k$ 使 $A^k=0$ |
+| 非负 | 每个 $a_{ij}\ge0$ |
+| 行随机 | 非负且每一行的和为 $1$ |
+| 列随机 | 非负且每一列的和为 $1$ |
+| 托普利兹、汉克尔 | 分别有 $a_{ij}=t_{i-j}$、$a_{ij}=h_{i+j}$ |
+| 循环 | $a_{ij}=c_{\left(i-j\right)\bmod n}$ |
 :::
 
-埃尔米特矩阵满足 $\mathbf{A} = \mathbf{A}^{\mathrm{H}}$，是实对称矩阵向复数域的自然推广（实对称谱定理见 @ref(thm-la-spectral)）。对任意向量 $\mathbf{x} \in \CC^n$，由于 $\overline{\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}} = \left(\mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}\right)^{\mathrm{H}} = \mathbf{x}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}\mathbf{x} = \mathbf{x}^{\mathrm{H}}\mathbf{A}\mathbf{x}$，其二次型恒为实数；由此可得全部特征值为实数，不同特征值对应的特征向量彼此正交，且存在酉矩阵 $\mathbf{U}$ 与实对角矩阵 $\boldsymbol{\Lambda}$ 使得 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$。在量子力学中，物理可观测量正由埃尔米特算子表示，确保测量期望与本征能级均为实数。
+若 $A$ 是埃尔米特矩阵（Hermitian matrix），则 $\overline{x^{\mathrm H}Ax}=x^{\mathrm H}A^{\mathrm H}x=x^{\mathrm H}Ax$，故二次型取实值。对特征向量 $v$，商 $v^{\mathrm H}Av/\left(v^{\mathrm H}v\right)$ 就是相应的特征值，因而为实数。
 
-正交矩阵满足 $\mathbf{Q}^{\mathsf{T}}\mathbf{Q} = \mathbf{Q}\mathbf{Q}^{\mathsf{T}} = \mathbf{I}$，酉矩阵满足 $\mathbf{U}^{\mathrm{H}}\mathbf{U} = \mathbf{U}\mathbf{U}^{\mathrm{H}} = \mathbf{I}$，因而 $\mathbf{U}^{-1} = \mathbf{U}^{\mathrm{H}}$。酉变换严格保持欧氏内积、向量长度与夹角：
+酉矩阵（unitary matrix）满足 $U^{-1}=U^{\mathrm H}$，因此
 
 $$
-\left(\mathbf{U}\mathbf{x}\right)^{\mathrm{H}}\left(\mathbf{U}\mathbf{y}\right) = \mathbf{x}^{\mathrm{H}}\mathbf{y}, \qquad
-  \left\lVert \mathbf{U}\mathbf{x} \right\rVert_2 = \left\lVert \mathbf{x} \right\rVert_2.
+\begin{aligned}
+\left\langle Ux,Uy\right\rangle&=\left\langle x,y\right\rangle,\\
+\left\lVert Ux\right\rVert_2&=\left\lVert x\right\rVert_2.
+\end{aligned}
 $$ {numbered=false}
 
-二维旋转矩阵 $\mathbf{R}\left(\theta\right) = \left[\begin{smallmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{smallmatrix}\right]$ 即为典型正交矩阵。在数值计算中，酉矩阵的 $2$-范数条件数恒为 $1$，不会放大欧氏范数意义下的相对舍入误差，因此基于正交或酉变换的算法（如 Householder QR、Schur 分解）具有极佳的数值稳定性[@trefethen-bau]。
+例如实平面旋转保持长度。一般地，对非零 $x$，精确施行酉变换会同时保持 $\left\lVert x\right\rVert_2$ 和 $\left\lVert \Delta x\right\rVert_2$，从而保持输入的相对误差。这解释了正交变换在数值算法中的作用。判断整个算法的稳定性还要分析每一步新引入的舍入误差 [@trefethen-bau]。
 
-埃尔米特矩阵、反埃尔米特矩阵与酉矩阵均包含于更广泛的正规矩阵类（$\mathbf{A}\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}}\mathbf{A}$）。值得注意的是，既是埃尔米特矩阵又是酉矩阵的方阵满足 $\mathbf{A}^2 = \mathbf{I}$，其特征值只能取 $\pm 1$。正规矩阵恰好刻画了复数域上全体可酉对角化的矩阵[@horn-johnson-matrix; @axler-ladw]。
+埃尔米特矩阵、反埃尔米特矩阵与酉矩阵都与自己的共轭转置可交换，因而都是正规矩阵（normal matrix）。下面用舒尔分解给出 @ref(thm-la-spectral) 中复数结论的另一种证明 [@horn-johnson-matrix; @axler-ladw]。
 
 ::: theorem {#thm-ma-normal-spectral title="正规矩阵的酉对角化谱定理"}
-复方阵 $\mathbf{A} \in \CC^{n \times n}$ 是正规矩阵（$\mathbf{A}\mathbf{A}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}}\mathbf{A}$），当且仅当存在酉矩阵 $\mathbf{U} \in \CC^{n \times n}$ 与对角矩阵 $\boldsymbol{\Lambda} = \diag\left(\lambda_1, \dots, \lambda_n\right)$，使得
+复方阵 $A \in \CC^{n \times n}$ 是正规矩阵（$AA^{\mathrm{H}} = A^{\mathrm{H}}A$），当且仅当存在酉矩阵 $U \in \CC^{n \times n}$ 与对角矩阵 $\boldsymbol{\Lambda} = \diag\left(\lambda_1, \dots, \lambda_n\right)$，使得
 
 $$
-\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}.
+A = U\boldsymbol{\Lambda}U^{\mathrm{H}}.
 $$ {#eq-ma-normal-diag}
 
-  此时，$\mathbf{A}$ 的奇异值按适当排序后恰好等于特征值的模长，即 $\sigma_i\left(\mathbf{A}\right) = \left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$。
+此时，$A$ 的奇异值按适当排序后恰好等于特征值的模长，即 $\sigma_i\left(A\right) = \left\lvert \lambda_i\left(A\right) \right\rvert$。
 :::
 
 ::: proof
-充分性显然：若 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$，则 $\mathbf{A}\mathbf{A}^{\mathrm{H}} = \mathbf{U}\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{\mathrm{H}}\mathbf{U}^{\mathrm{H}} = \mathbf{U}\boldsymbol{\Lambda}^{\mathrm{H}}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}}\mathbf{A}$。
+**充分性**　若 $A=U\Lambda U^{\mathrm H}$，则 $AA^{\mathrm H}$ 和 $A^{\mathrm H}A$ 分别酉相似于 $\Lambda\Lambda^{\mathrm H}$ 和 $\Lambda^{\mathrm H}\Lambda$，且使用同一个 $U$。这两个对角矩阵相等，故 $A$ 正规。
 
-  下证必要性。由 Schur 分解定理（@ref(thm-ma-schur)），存在酉矩阵 $\mathbf{U}$ 与上三角矩阵 $\mathbf{T} = \left(t_{ij}\right)$ 使得 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$。因 $\mathbf{A}$ 正规，故 $\mathbf{T}$ 亦正规，即 $\mathbf{T}\mathbf{T}^{\mathrm{H}} = \mathbf{T}^{\mathrm{H}}\mathbf{T}$。比较等式两端第 $\left(1, 1\right)$ 项得
+下证必要性。由 Schur 分解定理（@ref(thm-ma-schur)），存在酉矩阵 $U$ 与上三角矩阵 $T = \left(t_{ij}\right)$ 使得 $A = UTU^{\mathrm{H}}$。因 $A$ 正规，故 $T$ 亦正规，即 $TT^{\mathrm{H}} = T^{\mathrm{H}}T$。比较等式两端第 $\left(1, 1\right)$ 项得
 
 $$
 \sum_{j=1}^{n} \left\lvert t_{1j} \right\rvert^2 = \left\lvert t_{11} \right\rvert^2,
 $$ {numbered=false}
 
-  从而对一切 $j > 1$ 有 $t_{1j} = 0$。依次比较第 $\left(2, 2\right), \dots, \left(n, n\right)$ 项并归纳，知 $\mathbf{T}$ 的所有严格上三角元素均为零，故 $\mathbf{T} = \boldsymbol{\Lambda}$ 为对角矩阵。最后，由 $\mathbf{A}^{\mathrm{H}}\mathbf{A} = \mathbf{U}\left\lvert \boldsymbol{\Lambda} \right\rvert^2\mathbf{U}^{\mathrm{H}}$ 立得 $\sigma_i\left(\mathbf{A}\right) = \sqrt{\lambda_i\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)} = \left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$。
+所以 $j>1$ 时 $t_{1j}=0$。此时 $T$ 是一阶块与右下角子矩阵的直和，右下角仍为正规上三角阵。对阶数归纳可知 $T$ 是对角阵。此时 $A^{\mathrm H}A$ 的特征值就是 $\left\lvert \lambda_i\right\rvert^2$，开平方并按降序排列即得奇异值。
 :::
 
-满足 $\mathbf{P}^2 = \mathbf{P}$ 的方阵称为投影矩阵（幂等矩阵）；若进一步满足 $\mathbf{P}^{\mathrm{H}} = \mathbf{P}$，则称为正交投影矩阵。它们在最小二乘回归、信号分解、主成分分析与量子测量中处于核心地位。
+正规矩阵的不同特征空间互相正交。投影矩阵也能对角化，但一般不能选出标准正交特征基。
 
 ::: proposition {#prop-ma-orth-proj title="投影矩阵与正交投影的代数刻画"}
-设 $\mathbf{P} \in \CC^{n \times n}$ 满足 $\mathbf{P}^2 = \mathbf{P}$，则：
+设 $P \in \CC^{n \times n}$ 满足 $P^2 = P$，则：
 
-1. $\mathbf{P}\left(\mathbf{I} - \mathbf{P}\right) = \mathbf{0}$，且 $\CC^n = \im\left(\mathbf{P}\right) \oplus \ker\left(\mathbf{P}\right)$；当且仅当 $\mathbf{P}^{\mathrm{H}} = \mathbf{P}$ 时，该直和为正交直和。
+1. $P\left(I - P\right) = 0$，且 $\CC^n = \im\left(P\right) \oplus \ker\left(P\right)$；当且仅当 $P^{\mathrm{H}} = P$ 时，该直和为正交直和。
 
-2. $\mathbf{P}$ 必可对角化，其特征值只能为 $0$ 或 $1$，且 $\rank\left(\mathbf{P}\right) = \tr\left(\mathbf{P}\right)$。
+2. $P$ 必可对角化，其特征值只能为 $0$ 或 $1$，且 $\rank\left(P\right) = \tr\left(P\right)$。
 
-3. 若 $\mathbf{A} \in \CC^{m \times n}$ 满列秩，则向列空间 $\im\left(\mathbf{A}\right)$ 的正交投影矩阵为
+3. 另设 $A\in\CC^{m\times n}$ 满列秩，则 $\CC^m$ 中到 $\im A$ 的正交投影矩阵为
 
 $$
-\mathbf{P} = \mathbf{A}\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)^{-1}\mathbf{A}^{\mathrm{H}}.
+P = A\left(A^{\mathrm{H}}A\right)^{-1}A^{\mathrm{H}}.
 $$ {#eq-ma-orth-proj}
 
-特别地，若 $\mathbf{Q} \in \CC^{m \times n}$ 具有标准正交列向量（$\mathbf{Q}^{\mathrm{H}}\mathbf{Q} = \mathbf{I}_n$），则简化为 $\mathbf{P} = \mathbf{Q}\mathbf{Q}^{\mathrm{H}}$。
+特别地，若 $Q \in \CC^{m \times n}$ 具有标准正交列向量（$Q^{\mathrm{H}}Q = I_n$），则简化为 $P = QQ^{\mathrm{H}}$。
 :::
 
 ::: proof
-对任意 $\mathbf{x} \in \CC^n$，恒有分解 $\mathbf{x} = \mathbf{P}\mathbf{x} + \left(\mathbf{I} - \mathbf{P}\right)\mathbf{x}$，其中 $\mathbf{P}\mathbf{x} \in \im\left(\mathbf{P}\right)$ 且 $\mathbf{P}\left(\mathbf{I} - \mathbf{P}\right)\mathbf{x} = \mathbf{0}$，即第二项落入 $\ker\left(\mathbf{P}\right)$。若 $\mathbf{y} \in \im\left(\mathbf{P}\right) \cap \ker\left(\mathbf{P}\right)$，则存在 $\mathbf{z}$ 使 $\mathbf{y} = \mathbf{P}\mathbf{z}$ 且 $\mathbf{0} = \mathbf{P}\mathbf{y} = \mathbf{P}^2\mathbf{z} = \mathbf{y}$，故为直和分解。若 $\mathbf{P}^{\mathrm{H}} = \mathbf{P}$，则 $\left(\mathbf{P}\mathbf{x}\right)^{\mathrm{H}}\left(\mathbf{I} - \mathbf{P}\right)\mathbf{y} = \mathbf{x}^{\mathrm{H}}\mathbf{P}\left(\mathbf{I} - \mathbf{P}\right)\mathbf{y} = 0$，即正交直和；反之亦然。
+**分解与谱**　写 $x=Px+\left(I-P\right)x$。第一项属于 $\im P$，第二项由 $P\left(I-P\right)=0$ 知属于 $\ker P$。$P$ 固定像空间的每个向量，在核上为零，故两空间的交只有零向量。拼接两空间的基，$P$ 的矩阵便是由单位块和零块组成的对角阵。单位块的阶数同时等于秩与迹。
 
-  因 $\mathbf{P}\left(\mathbf{P} - \mathbf{I}\right) = \mathbf{0}$，其最小多项式整除无重根多项式 $t\left(t - 1\right)$，故 $\mathbf{P}$ 必可对角化且特征值仅取 $0$ 或 $1$，从而非零特征值个数同时等于 $\rank\left(\mathbf{P}\right)$ 与 $\tr\left(\mathbf{P}\right)$。最后，直接验证@ref(eq-ma-orth-proj)满足 $\mathbf{P}^2 = \mathbf{P}$、$\mathbf{P}^{\mathrm{H}} = \mathbf{P}$ 且 $\im\left(\mathbf{P}\right) = \im\left(\mathbf{A}\right)$，即证其为唯一正交投影矩阵。
+**正交性**　若 $P=P^{\mathrm H}$，则 $\left(Px\right)^{\mathrm H}\left(I-P\right)y=0$。反过来，若对任意 $x,y$ 都有这一等式，则 $P^{\mathrm H}\left(I-P\right)=0$，即 $P^{\mathrm H}=P^{\mathrm H}P$。右边是埃尔米特矩阵，取共轭转置即得 $P=P^{\mathrm H}P=P^{\mathrm H}$。
+
+**投影公式**　$A$ 满列秩，所以 $A^{\mathrm H}A$ 可逆。要将 $b$ 分成 $Ac$ 与正交残差，必须且只需 $A^{\mathrm H}\left(b-Ac\right)=0$。解得唯一的 $c=\left(A^{\mathrm H}A\right)^{-1}A^{\mathrm H}b$，从而 $Ac=Pb$，其中 $P$ 由 @ref(eq-ma-orth-proj) 给出。
 :::
 
 ## 矩阵范数、条件数与矩阵级数 {#sec-ma-norms-cond}
 
-矩阵范数的引入是矩阵分析区别于纯矩阵代数的分水岭。借助范数，矩阵空间 $\CC^{m \times n}$ 成为完备的赋范线性空间，从而能够严格刻画矩阵的距离、误差、级数收敛、算子连续性与数值稳定性[@horn-johnson-matrix; @trefethen-bau]。
+@ref(ex-ma-close-columns) 中，两组输入和输出都可以相减。固定 $A$，差向量满足 $\Delta b=A\Delta x$。想要对所有方向给出同一个上界，就要把矩阵也赋予一个大小 [@horn-johnson-matrix; @trefethen-bau]。
 
 ### 矩阵范数、诱导范数与 Schatten 范数
 
 ::: definition {#def-ma-matrix-norm title="矩阵范数与次乘性"}
-映射 $\left\lVert \cdot \right\rVert \colon \CC^{m \times n} \to \left[0, \infty\right)$ 称为向量空间意义下的矩阵范数，若对任意 $\mathbf{A}, \mathbf{B} \in \CC^{m \times n}$ 与 $\alpha \in \CC$ 满足：
+映射 $\left\lVert \cdot \right\rVert\colon \CC^{m \times n} \to \left[0, \infty\right)$ 称为向量空间意义下的矩阵范数，若对任意 $A, B \in \CC^{m \times n}$ 与 $\alpha \in \CC$ 满足：
 
-1. 正定性：$\left\lVert \mathbf{A} \right\rVert \geq 0$，且 $\left\lVert \mathbf{A} \right\rVert = 0 \iff \mathbf{A} = \mathbf{0}$；
-2. 绝对齐次性：$\left\lVert \alpha\mathbf{A} \right\rVert = \left\lvert \alpha \right\rvert\left\lVert \mathbf{A} \right\rVert$；
-3. 三角不等式：$\left\lVert \mathbf{A} + \mathbf{B} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert + \left\lVert \mathbf{B} \right\rVert$。
+1. 正定性：$\left\lVert A \right\rVert\geq 0$，且 $\left\lVert A \right\rVert= 0 \iff A = 0$；
+2. 绝对齐次性：$\left\lVert \alpha A \right\rVert= \left\lvert \alpha \right\rvert\left\lVert A \right\rVert$；
+3. 三角不等式：$\left\lVert A + B \right\rVert\leq \left\lVert A \right\rVert+ \left\lVert B \right\rVert$。
 
-  若在方阵空间（或维数相容的矩阵族）上还满足次乘性（Submultiplicativity）
+若在方阵空间（或维数相容的矩阵族）上还满足次乘性（Submultiplicativity）
 
 $$
-\left\lVert \mathbf{A}\mathbf{B} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{B} \right\rVert,
+\left\lVert AB \right\rVert\leq \left\lVert A \right\rVert\left\lVert B \right\rVert,
 $$ {#eq-ma-submult}
 
-  则称其为乘法相容矩阵范数（常简称矩阵范数）。
+则称其为乘法相容矩阵范数（常简称矩阵范数）。
 :::
 
-需要注意，并非所有把矩阵视作长向量定义的范数都满足次乘性。例如逐元素最大绝对值范数 $\left\lVert \mathbf{A} \right\rVert_{\max} \coloneqq \max_{i,j}\left\lvert a_{ij} \right\rvert$ 便不满足次乘性：取全 $1$ 的二阶矩阵 $\mathbf{J}$，有 $\left\lVert \mathbf{J} \right\rVert_{\max} = 1$，但 $\left\lVert \mathbf{J}^2 \right\rVert_{\max} = 2 > 1 \cdot 1$。与之相对，由向量范数诱导出的算子范数自动满足次乘性。
+例如，逐元素最大绝对值 $\left\lVert A\right\rVert_{\max}=\max_{i,j}\left\lvert a_{ij}\right\rvert$ 是向量空间意义下的范数，但不一定满足次乘性。取全为 $1$ 的二阶矩阵 $J$，则 $J^2=2J$，所以 $\left\lVert J^2\right\rVert_{\max}=2>\left\lVert J\right\rVert_{\max}^2$。
 
 ::: definition {#def-ma-induced-norm title="诱导矩阵范数（算子范数）"}
-给定 $\CC^n$ 与 $\CC^m$ 上的向量 $p$-范数 $\left\lVert \cdot \right\rVert_p$（$1 \leq p \leq \infty$，参见 @ref(def-la-vec-norm) 与 @ref(sec-la-norms-cond)），矩阵 $\mathbf{A} \in \CC^{m \times n}$ 的诱导矩阵范数（Induced Matrix Norm）定义为
-
-$$
-\left\lVert \mathbf{A} \right\rVert_p \coloneqq \sup_{\mathbf{x} \neq \mathbf{0}} \frac{\left\lVert \mathbf{A}\mathbf{x} \right\rVert_p}{\left\lVert \mathbf{x} \right\rVert_p}
-      = \max_{\left\lVert \mathbf{x} \right\rVert_p = 1} \left\lVert \mathbf{A}\mathbf{x} \right\rVert_p.
-$$ {#eq-ma-induced-norm}
-:::
-
-由紧单位球上连续函数必取最大值可知上确界恒可达到。诱导范数直观刻画了线性算子 $\mathbf{A}$ 对向量长度所能产生的最大放大倍数，自动满足相容性 $\left\lVert \mathbf{A}\mathbf{x} \right\rVert_p \leq \left\lVert \mathbf{A} \right\rVert_p\left\lVert \mathbf{x} \right\rVert_p$ 与次乘性 $\left\lVert \mathbf{A}\mathbf{B} \right\rVert_p \leq \left\lVert \mathbf{A} \right\rVert_p\left\lVert \mathbf{B} \right\rVert_p$，且恒有 $\left\lVert \mathbf{I} \right\rVert_p = 1$。最常用的三种诱导范数汇总于@ref(tab-ma-induced-norms)。其中 $2$-范数又称谱范数（Spectral Norm），满足
-
-$$
-\left\lVert \mathbf{A} \right\rVert_2 = \sqrt{\lambda_{\max}\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)} = \sigma_{\max}\left(\mathbf{A}\right).
-$$ {numbered=false}
-
-::: table {#tab-ma-induced-norms caption="三种最常用诱导矩阵范数的显式计算公式"}
-| **诱导范数** | **计算公式** | **结构含义** |
-| --- | --- | --- |
-| 矩阵 $1$-范数 $\left\lVert \mathbf{A} \right\rVert_1$ | $\displaystyle \max_{1 \leq j \leq n} \sum_{i=1}^{m} \left\lvert a_{ij} \right\rvert$ | 最大绝对列和 |
-| 谱范数（$2$-范数）$\left\lVert \mathbf{A} \right\rVert_2$ | $\sigma_{\max}\left(\mathbf{A}\right) = \sqrt{\lambda_{\max}\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)}$ | 最大欧氏长度放大倍率 |
-| 矩阵 $\infty$-范数 $\left\lVert \mathbf{A} \right\rVert_\infty$ | $\displaystyle \max_{1 \leq i \leq m} \sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert$ | 最大绝对行和 |
-:::
-
-除诱导范数外，另一大核心家族是由矩阵奇异值 $\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r > 0$（$r = \rank\left(\mathbf{A}\right)$）构造的酉不变范数（Unitarily Invariant Norm）。若范数对任意维数相容的酉矩阵 $\mathbf{U}, \mathbf{V}$ 均满足 $\left\lVert \mathbf{U}\mathbf{A}\mathbf{V} \right\rVert = \left\lVert \mathbf{A} \right\rVert$，则称其酉不变。
-
-::: definition {#def-ma-schatten-norm title="Frobenius 范数、核范数与 Schatten $p$-范数"}
-对任意 $\mathbf{A} \in \CC^{m \times n}$ 及 $1 \leq p \leq \infty$，定义 Schatten $p$-范数为奇异值向量的 $\ell_p$ 范数：
-
-$$
-\left\lVert \mathbf{A} \right\rVert_{S_p} \coloneqq \left(\sum_{i=1}^{\min\left(m,n\right)} \sigma_i\left(\mathbf{A}\right)^p\right)^{1/p} \quad \left(1 \leq p < \infty\right),
-    \qquad \left\lVert \mathbf{A} \right\rVert_{S_\infty} \coloneqq \sigma_{\max}\left(\mathbf{A}\right).
-$$ {#eq-ma-schatten}
-
-  三个最重要的特例分别为：
-
-1. 核范数（Nuclear Norm / Trace Norm，$p = 1$）：$\displaystyle \left\lVert \mathbf{A} \right\rVert_* \coloneqq \left\lVert \mathbf{A} \right\rVert_{S_1} = \sum_{i} \sigma_i\left(\mathbf{A}\right)$；
-
-2. Frobenius 范数（$p = 2$）：
+对 $1\le p\le\infty$，在输入与输出空间都用向量 $p$-范数（见 @ref(def-la-vec-norm)）。$A\in\CC^{m\times n}$ 的诱导范数（induced norm）为
 
 $$
 \begin{aligned}
-\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} &\coloneqq \sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert^2} \\
-  &= \sqrt{\tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)} \\
-  &= \sqrt{\sum_{i} \sigma_i\left(\mathbf{A}\right)^2};
+\left\lVert A\right\rVert_p&=\sup_{x\ne0}\frac{\left\lVert Ax\right\rVert_p}{\left\lVert x\right\rVert_p}\\
+&=\max_{\left\lVert x\right\rVert_p=1}\left\lVert Ax\right\rVert_p.
+\end{aligned}
+$$ {#eq-ma-induced-norm}
+:::
+
+任意非零输入都可以先除以自身长度。有限维空间的单位球面紧，连续函数 $x\mapsto\left\lVert Ax\right\rVert_p$ 在上面取得最大值。若最大值为零，则 $A$ 把每个向量映为零。绝对齐次性和三角不等式由向量范数的对应性质直接得到。
+
+定义给出 $\left\lVert I\right\rVert_p=1$ 和 $\left\lVert Ax\right\rVert_p\le\left\lVert A\right\rVert_p\left\lVert x\right\rVert_p$。依次对 $A,B$ 使用后一式，再对所有单位输入取最大值，就得到次乘性。
+
+::: table {#tab-ma-induced-norms caption="三种诱导范数和达到最大值的方向"}
+| 范数 | 数值 | 输入方向 |
+| --- | --- | --- |
+| $\left\lVert A\right\rVert_1$ | 最大绝对列和 | 对应的标准基向量 |
+| $\left\lVert A\right\rVert_\infty$ | 最大绝对行和 | 与该行逐项抵消相位 |
+| $\left\lVert A\right\rVert_2$ | 最大奇异值 | 对应的右奇异向量 |
+:::
+
+**列和**　记 $\displaystyle c_j=\sum_i\left\lvert a_{ij}\right\rvert$，将乘积按列展开，则
+
+$$
+\left\lVert Ax\right\rVert_1\le\sum_j c_j\left\lvert x_j\right\rvert\le\left(\max_j c_j\right)\left\lVert x\right\rVert_1.
+$$ {numbered=false}
+
+若第 $k$ 列的绝对列和最大，取 $x=e_k$ 即达到上界。
+
+**行和**　记 $\displaystyle s_i=\sum_j\left\lvert a_{ij}\right\rvert$，则 $\left\lvert \left(Ax\right)_i\right\rvert\le s_i\left\lVert x\right\rVert_\infty$。选取 $s_k$ 最大的一行。当 $a_{kj}\ne0$ 时取 $x_j=\overline{a_{kj}}/\left\lvert a_{kj}\right\rvert$，其余位置取 $1$。此时 $\left\lVert x\right\rVert_\infty=1$，且第 $k$ 行的各项均为非负实数，故 $\left(Ax\right)_k=s_k$。
+
+**谱范数**　由 @ref(thm-la-svd)，把 $x$ 在右奇异向量基下写成坐标 $z=V^{\mathrm H}x$。令 $q=\min\left(m,n\right)$，按降序列出全部 $q$ 个奇异值，包含零。于是
+
+$$
+\begin{aligned}
+\left\lVert Ax\right\rVert_2^2&=\sum_{i=1}^q\sigma_i^2\left\lvert z_i\right\rvert^2\\
+&\le\sigma_1^2\left\lVert x\right\rVert_2^2.
+\end{aligned}
+$$ {numbered=false}
+
+取 $x=v_1$ 即达上界，故 $\left\lVert A\right\rVert_2=\sigma_1=\sqrt{\lambda_{\max}\left(A^{\mathrm H}A\right)}$。若对任意相容的酉矩阵 $U,V$ 都有 $\left\lVert UAV\right\rVert=\left\lVert A\right\rVert$，则称此范数**酉不变**。谱范数就是一例。
+
+::: definition {#def-ma-schatten-norm title="Frobenius 范数、核范数与 Schatten $p$-范数"}
+对 $A\in\CC^{m\times n}$，记 $q=\min\left(m,n\right)$。Schatten 范数取奇异值向量的相应范数。第一式适用于 $1\le p<\infty$。
+
+$$
+\begin{aligned}
+\left\lVert A\right\rVert_{S_p}&=\left(\sum_{i=1}^q \sigma_i^p\right)^{1/p},\\
+\left\lVert A\right\rVert_{S_\infty}&=\sigma_1.
+\end{aligned}
+$$ {#eq-ma-schatten}
+
+1. 核范数（nuclear norm）为 $\displaystyle\left\lVert A\right\rVert_*=\left\lVert A\right\rVert_{S_1}=\sum_i\sigma_i$。
+
+2. Frobenius 范数是 $\left\lVert A\right\rVert_{S_2}$，满足
+
+$$
+\begin{aligned}
+\left\lVert A \right\rVert_{\mathrm{F}} &\coloneqq \sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n} \left\lvert a_{ij} \right\rvert^2} \\
+  &= \sqrt{\tr\left(A^{\mathrm{H}}A\right)} \\
+  &=\sqrt{\sum_i \sigma_i^2}.
 \end{aligned}
 $$ {#eq-ma-frob}
 
-3. 谱范数（$p = \infty$）：$\left\lVert \mathbf{A} \right\rVert_{S_\infty} = \left\lVert \mathbf{A} \right\rVert_2 = \sigma_{\max}\left(\mathbf{A}\right)$。
+3. 谱范数（$p = \infty$）：$\left\lVert A \right\rVert_{S_\infty} = \left\lVert A \right\rVert_2 = \sigma_{\max}\left(A\right)$。
 :::
 
-Frobenius 范数等价于将矩阵按列拉直后计算欧氏 $2$-范数，由矩阵内积 $\left\langle \mathbf{A}, \mathbf{B} \right\rangle_{\mathrm{F}} \coloneqq \tr\left(\mathbf{A}^{\mathrm{H}}\mathbf{B}\right)$ 导出，虽然不是由向量范数诱导的算子范数（因 $\left\lVert \mathbf{I}_n \right\rVert_{\mathrm{F}} = \sqrt{n} \neq 1$），却依然满足次乘性与酉不变性，常用于损失函数、低秩逼近与正则化。核范数则在低秩矩阵恢复中扮演着类似稀疏优化中 $\ell_1$-范数的角色：直接最小化 $\rank\left(\mathbf{X}\right)$ 是非凸 NP 难问题，而在谱范数单位球 $\left\{\mathbf{X} \mid \left\lVert \mathbf{X} \right\rVert_2 \leq 1\right\}$ 上，核范数 $\left\lVert \mathbf{X} \right\rVert_*$ 恰好是秩函数的紧凸包络，由此将低秩优化松弛为凸规划 $\min_{\mathbf{X}} \left\lVert \mathbf{X} \right\rVert_*$。
+由 @ref(eq-ma-trace-trick) 和 $A^{\mathrm H}A$ 的谱可得 @ref(eq-ma-frob)。Frobenius 范数来自内积 $\left\langle A,B\right\rangle_{\mathrm F}=\tr\left(A^{\mathrm H}B\right)$，相当于把矩阵拉直后取欧氏长度。若 $n>1$，则 $\left\lVert I_n\right\rVert_{\mathrm F}=\sqrt n>1$，因此它不能由输入输出使用同一个向量范数的方式诱导出来。它仍满足次乘性，见下文。
 
-::: proposition {#prop-ma-norm-relations title="常用矩阵范数间的等价与乘积不等式"}
-设 $\mathbf{A} \in \CC^{m \times n}$ 的秩为 $r = \rank\left(\mathbf{A}\right)$，$\mathbf{B}$ 与 $\mathbf{A}$ 乘法相容，则成立：
+**为什么是范数**　左右乘酉矩阵不改变奇异值，故上述各量酉不变。正定性与绝对齐次性可直接从奇异值分解读出。三角不等式可由下列对偶公式得到。取 $1/p+1/s=1$，约定 $1/\infty=0$，则
 
 $$
-\left\lVert \mathbf{A} \right\rVert_2  \leq \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \leq \sqrt{r}\,\left\lVert \mathbf{A} \right\rVert_2, \qquad
-    \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \leq \left\lVert \mathbf{A} \right\rVert_* \leq \sqrt{r}\,\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}},
+\left\lVert A\right\rVert_{S_p}=\max_{\left\lVert B\right\rVert_{S_s}\le1}\left\lvert \tr\left(B^{\mathrm H}A\right)\right\rvert.
+$$ {numbered=false}
+
+事实上，@ref(thm-ma-von-neumann) 用奇异值乘积之和界定迹的绝对值，再用向量的 Hölder 不等式即得上界。若 $A\ne0$，令 $B$ 与 $A$ 使用同样的左右奇异向量。当 $1<p<\infty$ 时，取 $B$ 的奇异值为 $\left(\sigma_i/\left\lVert A\right\rVert_{S_p}\right)^{p-1}$，它们的 $s$ 次幂之和为 $1$，代回迹中恰得上界。$p=1$ 时取全部奇异值为 $1$，$p=\infty$ 时只取首项为 $1$，其余为零。$A=0$ 时两边同为零。对每个允许的 $B$ 用标量三角不等式，再取最大值，即证矩阵的三角不等式。
+
+**选读　核范数与秩的凸包络**　若 $\left\lVert X\right\rVert_2\le1$，则每个奇异值至多为 $1$，所以 $\left\lVert X\right\rVert_*\le\rank X$。在这个单位球上，核范数是秩函数的最大凸下界，称为它的凸包络（convex envelope）。
+
+为证明这一点，将奇异值按降序排列，记 $\sigma_{q+1}=0$。沿用 $X$ 的左右奇异向量，令 $\displaystyle W_k=\sum_{i=1}^k u_i v_i^{\mathrm H}$。$W_k$ 的前 $k$ 个奇异值为 $1$，其余为零，故它在单位球上且秩为 $k$。令 $a_k=\sigma_k-\sigma_{k+1}$，则
+
+$$
+\begin{aligned}
+X&=\sum_{k=1}^q a_k W_k,\\
+\sum_{k=1}^q a_k&=\sigma_1\le1.
+\end{aligned}
+$$ {numbered=false}
+
+第一式中 $u_i v_i^{\mathrm H}$ 的系数恰为 $\displaystyle\sum_{k=i}^q a_k=\sigma_i$。所有权重非负，再给零矩阵分配权重 $1-\sigma_1$ 就得到凸组合。设凸函数 $g$ 在球上处处不超过秩，则 $g\left(0\right)\le0$，从而
+
+$$
+\begin{aligned}
+g\left(X\right)&\le\sum_{k=1}^q k a_k\\
+&=\sum_{i=1}^q\sigma_i=\left\lVert X\right\rVert_*.
+\end{aligned}
+$$ {numbered=false}
+
+这说明在谱范数受限的低秩恢复问题中，若保留观测约束，用核范数代替秩可以得到凸的目标函数。两种目标的最优解是否相同，还取决于观测条件。
+
+::: proposition {#prop-ma-norm-relations title="常用矩阵范数间的等价与乘积不等式"}
+设 $A \in \CC^{m \times n}$ 的秩为 $r = \rank\left(A\right)$，$B$ 与 $A$ 乘法相容，则成立：
+
+$$
+\begin{aligned}
+\left\lVert A\right\rVert_2&\le\left\lVert A\right\rVert_{\mathrm F}\le\sqrt r\,\left\lVert A\right\rVert_2,\\
+\left\lVert A\right\rVert_{\mathrm F}&\le\left\lVert A\right\rVert_*\le\sqrt r\,\left\lVert A\right\rVert_{\mathrm F}.
+\end{aligned}
 $$ {#eq-ma-norm-equiv}
 
 $$
-\left\lVert \mathbf{A} \right\rVert_2  \leq \sqrt{\left\lVert \mathbf{A} \right\rVert_1 \left\lVert \mathbf{A} \right\rVert_\infty},
+\left\lVert A \right\rVert_2  \leq \sqrt{\left\lVert A \right\rVert_1 \left\lVert A \right\rVert_\infty},
 $$ {#eq-ma-norm-1inf}
 
 $$
-\left\lVert \mathbf{A}\mathbf{B} \right\rVert_{\mathrm{F}}  \leq \min\left(\left\lVert \mathbf{A} \right\rVert_2\left\lVert \mathbf{B} \right\rVert_{\mathrm{F}},\; \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}\left\lVert \mathbf{B} \right\rVert_2\right).
+\begin{aligned}
+\left\lVert AB\right\rVert_{\mathrm F}&\le\left\lVert A\right\rVert_2\left\lVert B\right\rVert_{\mathrm F},\\
+\left\lVert AB\right\rVert_{\mathrm F}&\le\left\lVert A\right\rVert_{\mathrm F}\left\lVert B\right\rVert_2.
+\end{aligned}
 $$ {#eq-ma-norm-frob-prod}
 :::
 
 ::: proof
-@ref(eq-ma-norm-equiv)直接由 $r$ 个非零奇异值上的向量 $\ell_\infty, \ell_2, \ell_1$ 范数不等式得出。对@ref(eq-ma-norm-1inf)，因 $\mathbf{A}^{\mathrm{H}}\mathbf{A}$ 的最大特征值不超过其任何次乘性范数，故
+若 $r=0$，各式显然成立。否则对 $r$ 个正奇异值用向量的最大范数、二范数与一范数之间的不等式，即得 @ref(eq-ma-norm-equiv)。记 $\rho$ 为特征值模的最大值。对方阵的单位特征向量应用诱导范数定义，就有谱半径不超过诱导范数。再由共轭转置把绝对列和变为绝对行和，得到
 
 $$
 \begin{aligned}
-\left\lVert \mathbf{A} \right\rVert_2^2 &= \rho\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right) \\
-  &\leq \left\lVert \mathbf{A}^{\mathrm{H}}\mathbf{A} \right\rVert_1 \\
-  &\leq \left\lVert \mathbf{A}^{\mathrm{H}} \right\rVert_1 \left\lVert \mathbf{A} \right\rVert_1 \\
-  &= \left\lVert \mathbf{A} \right\rVert_\infty \left\lVert \mathbf{A} \right\rVert_1,
+\left\lVert A \right\rVert_2^2 &= \rho\left(A^{\mathrm{H}}A\right) \\
+  &\leq \left\lVert A^{\mathrm{H}}A \right\rVert_1 \\
+  &\leq \left\lVert A^{\mathrm{H}} \right\rVert_1 \left\lVert A \right\rVert_1 \\
+  &= \left\lVert A \right\rVert_\infty \left\lVert A \right\rVert_1,
 \end{aligned}
 $$ {numbered=false}
 
-  开方即得。对@ref(eq-ma-norm-frob-prod)，将 $\mathbf{B}$ 按列写作 $\left[\mathbf{b}_1, \dots, \mathbf{b}_p\right]$，则
+开平方即得 @ref(eq-ma-norm-1inf)。对 @ref(eq-ma-norm-frob-prod)，将 $B$ 的各列记为 $b_j$，则
 
 $$
 \begin{aligned}
-\left\lVert \mathbf{A}\mathbf{B} \right\rVert_{\mathrm{F}}^2 &= \sum_{j=1}^{p} \left\lVert \mathbf{A}\mathbf{b}_j \right\rVert_2^2 \\
-  &\leq \sum_{j=1}^{p} \left\lVert \mathbf{A} \right\rVert_2^2 \left\lVert \mathbf{b}_j \right\rVert_2^2 \\
-  &= \left\lVert \mathbf{A} \right\rVert_2^2 \left\lVert \mathbf{B} \right\rVert_{\mathrm{F}}^2;
+\left\lVert AB \right\rVert_{\mathrm{F}}^2 &= \sum_{j=1}^{p} \left\lVert Ab_j \right\rVert_2^2 \\
+  &\leq \sum_{j=1}^{p} \left\lVert A \right\rVert_2^2 \left\lVert b_j \right\rVert_2^2 \\
+  &= \left\lVert A \right\rVert_2^2 \left\lVert B \right\rVert_{\mathrm{F}}^2;
 \end{aligned}
 $$ {numbered=false}
 
-  对 $\left(\mathbf{A}\mathbf{B}\right)^{\mathrm{H}} = \mathbf{B}^{\mathrm{H}}\mathbf{A}^{\mathrm{H}}$ 应用同一不等式即得另一半上界。
+对 $\left(AB\right)^{\mathrm H}=B^{\mathrm H}A^{\mathrm H}$ 使用同一不等式即得另一半。再用 $\left\lVert A\right\rVert_2\le\left\lVert A\right\rVert_{\mathrm F}$ 可知 Frobenius 范数满足次乘性。
 :::
 
-更系统地，记 $\left\lVert \mathbf{A} \right\rVert_{\max} \coloneqq \max_{i,j}\left\lvert a_{ij} \right\rvert$ 为逐元素最大绝对值范数，对任意秩为 $r = \rank\left(\mathbf{A}\right)$ 的矩阵 $\mathbf{A} \in \CC^{m \times n}$，六种最常用矩阵范数之间的紧致等价上界汇总于@ref(tab-ma-norm-equiv-grid)（表中第 $p$ 行、第 $q$ 列系数 $c_{pq}$ 表示恒有 $\text{行范数} \leq c_{pq} \cdot \text{列范数}$，例如 $\left\lVert \mathbf{A} \right\rVert_2 \leq \sqrt{m}\left\lVert \mathbf{A} \right\rVert_{\infty}$）[@petersen-matrix-cookbook]。
+@ref(tab-ma-norm-equiv-grid) 与 @ref(tab-ma-norm-equiv-singular) 给出常用的上界 [@petersen-matrix-cookbook]。行、列的标签均为范数下标。查第 $p$ 行、第 $q$ 列得到系数 $c$，表示 $\left\lVert A\right\rVert_p\le c\left\lVert A\right\rVert_q$。这里 $A$ 为 $m\times n$ 矩阵，秩为 $r$。固定秩后，表中系数未必最小。
 
-::: table {#tab-ma-norm-equiv-grid caption="六种常用矩阵范数的等价上界速查表（$\\mathbf{A} \\in \\CC^{m \\times n}$，$r = \\rank\\left(\\mathbf{A}\\right)$）"}
-| **上界目标 $\leq c \cdot$ 列范数** | $\left\lVert \mathbf{A} \right\rVert_{\max}$ | $\left\lVert \mathbf{A} \right\rVert_1$ | $\left\lVert \mathbf{A} \right\rVert_{\infty}$ | $\left\lVert \mathbf{A} \right\rVert_2$ | $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}$ | $\left\lVert \mathbf{A} \right\rVert_*$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| $\left\lVert \mathbf{A} \right\rVert_{\max}$ | $1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
-| $\left\lVert \mathbf{A} \right\rVert_1$ | $m$ | $1$ | $m$ | $\sqrt{m}$ | $\sqrt{m}$ | $\sqrt{m}$ |
-| $\left\lVert \mathbf{A} \right\rVert_{\infty}$ | $n$ | $n$ | $1$ | $\sqrt{n}$ | $\sqrt{n}$ | $\sqrt{n}$ |
-| $\left\lVert \mathbf{A} \right\rVert_2$ | $\sqrt{mn}$ | $\sqrt{n}$ | $\sqrt{m}$ | $1$ | $1$ | $1$ |
-| $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}}$ | $\sqrt{mn}$ | $\sqrt{n}$ | $\sqrt{m}$ | $\sqrt{r}$ | $1$ | $1$ |
-| $\left\lVert \mathbf{A} \right\rVert_*$ | $\sqrt{mnr}$ | $\sqrt{nr}$ | $\sqrt{mr}$ | $r$ | $\sqrt{r}$ | $1$ |
+::: table {#tab-ma-norm-equiv-grid caption="范数换算系数，按目标行、已知列查表"}
+| 目标 | $\max$ | $1$ | $\infty$ |
+| --- | --- | --- | --- |
+| $\max$ | $1$ | $1$ | $1$ |
+| $1$ | $m$ | $1$ | $m$ |
+| $\infty$ | $n$ | $n$ | $1$ |
+| $2$ | $\sqrt{mn}$ | $\sqrt n$ | $\sqrt m$ |
+| $\mathrm F$ | $\sqrt{mn}$ | $\sqrt n$ | $\sqrt m$ |
+| $*$ | $\sqrt{mnr}$ | $\sqrt{nr}$ | $\sqrt{mr}$ |
 :::
 
-::: example {#exa-ma-norms-calc title="二阶矩阵五种常用范数的计算与验证"}
-考察实矩阵 $\mathbf{A} = \left[\begin{smallmatrix} 1 & 2 \\ 3 & 4 \end{smallmatrix}\right]$。其列绝对值和分别为 $4, 6$，行绝对值和分别为 $3, 7$，故 $\left\lVert \mathbf{A} \right\rVert_1 = 6$，$\left\lVert \mathbf{A} \right\rVert_\infty = 7$。Frobenius 范数为 $\left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} = \sqrt{1^2 + 2^2 + 3^2 + 4^2} = \sqrt{30}$。计算 $\mathbf{A}^{\mathsf{T}}\mathbf{A} = \left[\begin{smallmatrix} 10 & 14 \\ 14 & 20 \end{smallmatrix}\right]$，其特征值满足 $\lambda^2 - 30\lambda + 4 = 0$，得 $\lambda_{\pm} = 15 \pm \sqrt{221}$。因此谱范数为 $\left\lVert \mathbf{A} \right\rVert_2 = \sqrt{15 + \sqrt{221}} \approx 5.465$，且满足 $\left\lVert \mathbf{A} \right\rVert_2 < \left\lVert \mathbf{A} \right\rVert_{\mathrm{F}} \approx 5.477 < \sqrt{\left\lVert \mathbf{A} \right\rVert_1\left\lVert \mathbf{A} \right\rVert_\infty} = \sqrt{42} \approx 6.481$。核范数为 $\left\lVert \mathbf{A} \right\rVert_* = \sqrt{\lambda_+} + \sqrt{\lambda_-} = \sqrt{\lambda_+ + \lambda_- + 2\sqrt{\lambda_+\lambda_-}} = \sqrt{30 + 4} = \sqrt{34} \approx 5.831$。
+::: table {#tab-ma-norm-equiv-singular caption="已知谱范数、Frobenius 范数或核范数时的换算系数"}
+| 目标 | $2$ | $\mathrm F$ | $*$ |
+| --- | --- | --- | --- |
+| $\max$ | $1$ | $1$ | $1$ |
+| $1$ | $\sqrt m$ | $\sqrt m$ | $\sqrt m$ |
+| $\infty$ | $\sqrt n$ | $\sqrt n$ | $\sqrt n$ |
+| $2$ | $1$ | $1$ | $1$ |
+| $\mathrm F$ | $\sqrt r$ | $1$ | $1$ |
+| $*$ | $r$ | $\sqrt r$ | $1$ |
+:::
+
+例如每列二范数都不超过该列的一范数，将 $n$ 列的长度平方相加，得到 $\left\lVert A\right\rVert_{\mathrm F}\le\sqrt n\,\left\lVert A\right\rVert_1$。再用 @ref(eq-ma-norm-equiv) 就得到最后一行第二个系数 $\sqrt{nr}$。反过来，每列的一范数至多是其二范数的 $\sqrt m$ 倍，而 $\left\lVert Ae_j\right\rVert_2\le\left\lVert A\right\rVert_2$，所以 $\left\lVert A\right\rVert_1\le\sqrt m\,\left\lVert A\right\rVert_2$。行的估计可用共轭转置得到。
+
+::: example {#exa-ma-norms-calc title="同一张矩阵表的六种大小"}
+取 $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$。最大元素模为 $4$，绝对列和为 $4,6$，绝对行和为 $3,7$，所以 $\left\lVert A\right\rVert_1=6$、$\left\lVert A\right\rVert_\infty=7$。全部元素的平方和为 $30$，故 $\left\lVert A\right\rVert_{\mathrm F}=\sqrt{30}$。
+
+$$
+A^{\mathsf T}A=\begin{bmatrix}10&14\\14&20\end{bmatrix}.
+$$ {numbered=false}
+
+这个矩阵的迹为 $30$，行列式为 $4$，故其特征值是 $\lambda_\pm=15\pm\sqrt{221}$。于是
+
+$$
+\begin{aligned}
+\left\lVert A\right\rVert_2&=\sqrt{\lambda_+}\approx5.465,\\
+\left\lVert A\right\rVert_*^2&=\lambda_++\lambda_-+2\sqrt{\lambda_+\lambda_-}\\
+&=30+4=34.
+\end{aligned}
+$$ {numbered=false}
+
+这里 $\left\lVert A\right\rVert_{\mathrm F}<\sqrt{\left\lVert A\right\rVert_1\left\lVert A\right\rVert_\infty}$。这一比较不能推广到所有矩阵。取二阶单位矩阵，左边为 $\sqrt2$，右边只有 $1$。
 :::
 
 ### 条件数、病态性与矩阵级数收敛
@@ -314,65 +452,112 @@ $$ {numbered=false}
 条件数（Condition Number）量化线性问题对输入数据微小扰动的内在放大倍数，是数值分析与病态逆问题的核心指标[@trefethen-bau; @golub-vanloan]。
 
 ::: definition {#def-ma-cond-num title="矩阵的条件数"}
-设 $\mathbf{A} \in \CC^{n \times n}$ 非奇异，在选定的诱导矩阵范数 $\left\lVert \cdot \right\rVert_p$ 下，定义 $\mathbf{A}$ 的条件数为
+设 $A \in \CC^{n \times n}$ 非奇异，在选定的诱导矩阵范数 $\left\lVert \cdot \right\rVert_p$ 下，定义 $A$ 的条件数为
 
 $$
-\kappa_p\left(\mathbf{A}\right) \coloneqq \left\lVert \mathbf{A} \right\rVert_p \left\lVert \mathbf{A}^{-1} \right\rVert_p.
+\kappa_p\left(A\right) \coloneqq \left\lVert A \right\rVert_p \left\lVert A^{-1} \right\rVert_p.
 $$ {#eq-ma-cond}
 
-  特别地，谱条件数等于最大奇异值与最小奇异值之比：
+特别地，谱条件数等于最大奇异值与最小奇异值之比：
 
 $$
-\kappa_2\left(\mathbf{A}\right) = \frac{\sigma_{\max}\left(\mathbf{A}\right)}{\sigma_{\min}\left(\mathbf{A}\right)}.
+\kappa_2\left(A\right) = \frac{\sigma_{\max}\left(A\right)}{\sigma_{\min}\left(A\right)}.
 $$ {numbered=false}
 
-  当 $\mathbf{A}$ 奇异时，约定 $\kappa_p\left(\mathbf{A}\right) \coloneqq +\infty$。
+当 $A$ 奇异时，约定 $\kappa_p\left(A\right) \coloneqq +\infty$。
 :::
 
-由 $1 = \left\lVert \mathbf{I} \right\rVert_p = \left\lVert \mathbf{A}\mathbf{A}^{-1} \right\rVert_p \leq \left\lVert \mathbf{A} \right\rVert_p\left\lVert \mathbf{A}^{-1} \right\rVert_p$ 知恒有 $\kappa_p\left(\mathbf{A}\right) \geq 1$；当 $\mathbf{A}$ 为酉矩阵或其非零标量倍时，$\kappa_2\left(\mathbf{A}\right) = 1$ 达到理想下界。考察线性方程组 $\mathbf{A}\mathbf{x} = \mathbf{b}$（$\mathbf{b} \neq \mathbf{0}$），若右端项受扰动 $\Delta\mathbf{b}$ 引起解的变化 $\Delta\mathbf{x}$，由 $\mathbf{A}\Delta\mathbf{x} = \Delta\mathbf{b}$ 及 $\left\lVert \mathbf{b} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{x} \right\rVert$、$\left\lVert \Delta\mathbf{x} \right\rVert \leq \left\lVert \mathbf{A}^{-1} \right\rVert\left\lVert \Delta\mathbf{b} \right\rVert$，立得相对误差传播上界：
+由 @ref(eq-ma-submult) 和 $\left\lVert I\right\rVert_p=1$ 得 $\kappa_p\left(A\right)\ge1$。奇异值分解中，可逆方阵取逆相当于交换左右奇异向量，并将各奇异值取倒数，所以 $\left\lVert A^{-1}\right\rVert_2=1/\sigma_{\min}\left(A\right)$。
+
+回到开篇的问题。若 $A$ 可逆，$Ax=b\ne0$，仅扰动右端，则 $A\Delta x=\Delta b$。因此 $\left\lVert \Delta x\right\rVert_p\le\left\lVert A^{-1}\right\rVert_p\left\lVert \Delta b\right\rVert_p$。再用 $\left\lVert b\right\rVert_p\le\left\lVert A\right\rVert_p\left\lVert x\right\rVert_p$，可得
 
 $$
-\frac{\left\lVert \Delta\mathbf{x} \right\rVert}{\left\lVert \mathbf{x} \right\rVert} \leq \kappa\left(\mathbf{A}\right)\frac{\left\lVert \Delta\mathbf{b} \right\rVert}{\left\lVert \mathbf{b} \right\rVert}.
+\frac{\left\lVert \Delta x\right\rVert_p}{\left\lVert x\right\rVert_p}\le\kappa_p\left(A\right)\frac{\left\lVert \Delta b\right\rVert_p}{\left\lVert b\right\rVert_p}.
 $$ {#eq-ma-cond-rhs}
 
-几何上，条件数 $\kappa_2\left(\mathbf{A}\right)$ 衡量单位球面经 $\mathbf{A}$ 映射为超椭球后最长半轴与最短半轴的扁平比：当 $\kappa_2\left(\mathbf{A}\right) = 10^6$ 时，某个方向的信号被相对压缩了 $10^6$ 倍，因而求解逆问题时输入端 $10^{-6}$ 量级的微小噪声在最坏情形下即可被放大至 $O\left(1\right)$ 量级。必须严格区分问题本身的性质与算法本身的性质，如@ref(tab-ma-cond-concepts)所示。
+对 @ref(ex-ma-close-columns) 中的 $A_\varepsilon$，两个奇异值的乘积为 $\left\lvert \det A_\varepsilon\right\rvert=\varepsilon$，最大奇异值至少为 $\left\lVert A_\varepsilon e_1\right\rVert_2=1$，所以 $\kappa_2\left(A_\varepsilon\right)\ge1/\varepsilon$。这个上界因子随两列靠近而趋于无穷。它能否达到还取决于原始输入和扰动的方向，见 @ref(ex-la-cond-diagonal)。
 
 ::: table {#tab-ma-cond-concepts caption="奇异性、病态性与数值稳定性的概念辨析"}
 | **核心概念** | **数学与计算含义** |
 | --- | --- |
-| 奇异（Singular） | 矩阵严格不可逆，$\det\left(\mathbf{A}\right) = 0$，$\sigma_{\min}\left(\mathbf{A}\right) = 0$ |
-| 近奇异（Nearly Singular） | 矩阵可逆，但距离奇异矩阵集合极近（$\sigma_{\min}\left(\mathbf{A}\right)$ 极小） |
-| 病态（Ill-conditioned） | 问题固有性质：$\kappa\left(\mathbf{A}\right) \gg 1$，微小输入扰动可致输出剧烈变化 |
-| 良态（Well-conditioned） | 问题固有性质：$\kappa\left(\mathbf{A}\right)$ 接近 $1$，输入扰动对解影响温和 |
-| 数值稳定性（Numerical Stability） | 算法固有性质：有限精度算术下是否不必要地放大舍入误差 |
+| 奇异 | 方阵不可逆，最小奇异值为零 |
+| 相对近奇异 | 可逆，但到奇异矩阵集合的谱范数距离相对于自身谱范数很小 |
+| 病态 | 给定扰动模型下，解可能对输入的相对变化很敏感 |
+| 良态 | 相对扰动的放大因子较小 |
+| 数值稳定性 | 算法对计算中舍入误差的控制能力 |
 :::
 
-在赋范矩阵空间 $\CC^{n \times n}$ 中，无穷级数 $\displaystyle \sum_{k=0}^{\infty} \mathbf{A}_k$ 收敛当且仅当各分量级数收敛；若 $\displaystyle \sum_{k=0}^{\infty} \left\lVert \mathbf{A}_k \right\rVert < \infty$，则级数绝对收敛且收敛于唯一极限矩阵。矩阵幂级数的收敛性由谱半径 $\rho\left(\mathbf{A}\right) \coloneqq \max_{i}\left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$ 精确控制。
+例如 $10^{-10}I$ 的最小奇异值只有 $10^{-10}$，但谱条件数为 $1$。用相对距离衡量近奇异性才能消除整体缩放的影响，见 @ref(ex-ma-56)。
+
+### 谱半径与矩阵几何级数
+
+在固定维数的矩阵空间中，所有范数等价。事实上，在 Frobenius 单位球面上，任一范数由三角不等式和按矩阵单位展开可知连续，故有正的最小值和有限的最大值。利用齐次性即可在整个空间作双向估计。因此矩阵序列收敛等价于逐元素收敛，且空间完备。若 $\displaystyle\sum_{k=0}^{\infty}\left\lVert A_k\right\rVert<\infty$，则部分和构成柯西序列，矩阵级数收敛。
+
+对方阵 $A$，谱半径 $\rho\left(A\right)=\max_i\left\lvert \lambda_i\left(A\right)\right\rvert$ 控制高次幂的长期增长率。即使 $\left\lVert A\right\rVert_2>1$，也有可能 $A^k\to0$。
 
 ::: theorem {#thm-ma-neumann-gelfand title="Gelfand 谱半径公式与 Neumann 级数定理"}
-设 $\mathbf{A} \in \CC^{n \times n}$，$\left\lVert \cdot \right\rVert$ 为 $\CC^{n \times n}$ 上任意次乘性矩阵范数，则：
+设 $A \in \CC^{n \times n}$，$\left\lVert \cdot \right\rVert$ 为 $\CC^{n \times n}$ 上任意次乘性矩阵范数，则：
 
-1. 谱半径上界：$\rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert$；且对任意 $\varepsilon > 0$，存在与 $\mathbf{A}, \varepsilon$ 相关的诱导矩阵范数 $\left\lVert \cdot \right\rVert_{\varepsilon}$ 使 $\left\lVert \mathbf{A} \right\rVert_{\varepsilon} \leq \rho\left(\mathbf{A}\right) + \varepsilon$。
+1. 谱半径上界：$\rho\left(A\right) \leq \left\lVert A \right\rVert$；且对任意 $\varepsilon > 0$，存在与 $A, \varepsilon$ 相关的诱导矩阵范数 $\left\lVert \cdot \right\rVert_{\varepsilon}$ 使 $\left\lVert A \right\rVert_{\varepsilon} \leq \rho\left(A\right) + \varepsilon$。
 
 2. Gelfand 公式：对任意矩阵范数（甚至不必次乘），恒成立
 
 $$
-\rho\left(\mathbf{A}\right) = \lim_{k \to \infty} \left\lVert \mathbf{A}^k \right\rVert^{1/k}.
+\rho\left(A\right) = \lim_{k \to \infty} \left\lVert A^k \right\rVert^{1/k}.
 $$ {#eq-ma-gelfand}
 
-3. 矩阵幂收敛准则：$\displaystyle \lim_{k \to \infty} \mathbf{A}^k = \mathbf{0} \iff \rho\left(\mathbf{A}\right) < 1$。
+3. 矩阵幂收敛准则：$\displaystyle \lim_{k \to \infty} A^k = 0 \iff \rho\left(A\right) < 1$。
 
-4. Neumann 级数：若 $\rho\left(\mathbf{A}\right) < 1$（特别地，若某次乘性范数满足 $\left\lVert \mathbf{A} \right\rVert < 1$），则 $\mathbf{I} - \mathbf{A}$ 非奇异，且
+4. Neumann 级数：若 $\rho\left(A\right) < 1$（特别地，若某次乘性范数满足 $\left\lVert A \right\rVert< 1$），则 $I - A$ 非奇异，且
 
 $$
-\left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^{\infty} \mathbf{A}^k.
+\left(I - A\right)^{-1} = \sum_{k=0}^{\infty} A^k.
 $$ {#eq-ma-neumann}
 :::
 
 ::: proof
-若 $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$（$\mathbf{v} \neq \mathbf{0}$），构造秩一矩阵 $\mathbf{V} = \left[\mathbf{v}, \mathbf{0}, \dots, \mathbf{0}\right] \neq \mathbf{0}$，则 $\left\lvert \lambda \right\rvert\left\lVert \mathbf{V} \right\rVert = \left\lVert \mathbf{A}\mathbf{V} \right\rVert \leq \left\lVert \mathbf{A} \right\rVert\left\lVert \mathbf{V} \right\rVert$，约去 $\left\lVert \mathbf{V} \right\rVert$ 得 $\left\lvert \lambda \right\rvert \leq \left\lVert \mathbf{A} \right\rVert$，故 $\rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert$；由此亦得 $\rho\left(\mathbf{A}\right) = \rho\left(\mathbf{A}^k\right)^{1/k} \leq \left\lVert \mathbf{A}^k \right\rVert^{1/k}$。
+**下界**　若 $Av=\lambda v$ 且 $v\ne0$，令 $V$ 为第一列是 $v$、其余列为零的同阶方阵。则 $AV=\lambda V$，由次乘性得 $\left\lvert \lambda\right\rvert\left\lVert V\right\rVert\le\left\lVert A\right\rVert\left\lVert V\right\rVert$。约去正数 $\left\lVert V\right\rVert$ 即得谱半径上界。对 $A^k$ 重复这一论证，取模最大的特征值，得 $\rho\left(A\right)^k\le\left\lVert A^k\right\rVert$。
 
-  另一方面，利用 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$ 与对角缩放矩阵 $\mathbf{D}_t = \diag\left(1, t, \dots, t^{n-1}\right)$（$t > 0$），矩阵 $\mathbf{D}_t^{-1}\mathbf{T}\mathbf{D}_t$ 的第 $\left(i, j\right)$ 项（$j > i$）为 $t^{j-i} t_{ij}$。取足够小的 $t > 0$ 使所有非对角元绝对值行和不超过 $\varepsilon$，则定义相容诱导范数 $\left\lVert \mathbf{B} \right\rVert_{\varepsilon} \coloneqq \left\lVert \mathbf{D}_t^{-1}\mathbf{U}^{\mathrm{H}}\mathbf{B}\mathbf{U}\mathbf{D}_t \right\rVert_\infty$，立得 $\left\lVert \mathbf{A} \right\rVert_{\varepsilon} \leq \rho\left(\mathbf{A}\right) + \varepsilon$。由有限维空间范数等价性，存在常数 $C > 0$ 使 $\left\lVert \mathbf{A}^k \right\rVert \leq C \left\lVert \mathbf{A}^k \right\rVert_{\varepsilon} \leq C\left(\rho\left(\mathbf{A}\right) + \varepsilon\right)^k$，两边开 $k$ 次方取上极限并令 $\varepsilon \to 0^+$ 即证 Gelfand 公@ref(eq-ma-gelfand)。
+**构造诱导范数**　由 @ref(thm-ma-schur) 写 $A=UTU^{\mathrm H}$，其中 $T=\left(t_{ij}\right)$ 为上三角阵。令 $D_t=\diag\left(1,t,\ldots,t^{n-1}\right)$，$t>0$。$D_t^{-1}TD_t$ 的第 $\left(i,j\right)$ 元是 $t^{j-i}t_{ij}$。对角元不变，严格上三角元在 $t\to0^+$ 时都趋于零。因此可固定足够小的 $t$，使每行非对角元的绝对值和都不超过 $\varepsilon$。
 
-  若 $\rho\left(\mathbf{A}\right) < 1$，取 $\varepsilon > 0$ 使 $\theta \coloneqq \rho\left(\mathbf{A}\right) + \varepsilon < 1$，则 $\left\lVert \mathbf{A}^k \right\rVert_{\varepsilon} \leq \theta^k \to 0$，且部分和 $\displaystyle \mathbf{S}_N = \sum_{k=0}^{N}\mathbf{A}^k$ 绝对收敛；由恒等式 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{S}_N = \mathbf{I} - \mathbf{A}^{N+1} \to \mathbf{I}$ 令 $N \to \infty$ 即证 $\mathbf{I} - \mathbf{A}$ 可逆且@ref(eq-ma-neumann)成立。反之若 $\rho\left(\mathbf{A}\right) \geq 1$，取对应模长不小于 $1$ 的特征值与特征向量 $\mathbf{v}$，则 $\left\lVert \mathbf{A}^k\mathbf{v} \right\rVert = \left\lvert \lambda \right\rvert^k\left\lVert \mathbf{v} \right\rVert \not\to 0$，故 $\mathbf{A}^k \not\to \mathbf{0}$。
+令 $S=UD_t$，给向量赋予范数 $\left\lVert x\right\rVert_\varepsilon=\left\lVert S^{-1}x\right\rVert_\infty$。在诱导范数定义中作代换 $x=Sy$，得
+
+$$
+\begin{aligned}
+\left\lVert B\right\rVert_\varepsilon&=\left\lVert S^{-1}BS\right\rVert_\infty,\\
+\left\lVert A\right\rVert_\varepsilon&\le\rho\left(A\right)+\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+**任意范数的极限**　现在任取矩阵空间上的范数 $N$，不要求次乘性。由范数等价，存在与 $k$ 无关的常数 $c,C>0$，使 $c\left\lVert B\right\rVert_2\le N\left(B\right)\le C\left\lVert B\right\rVert_\varepsilon$。分别在左、右两侧使用谱范数的下界和新范数的次乘性，得到
+
+$$
+\begin{aligned}
+c\rho\left(A\right)^k&\le N\left(A^k\right)\\
+&\le C\left(\rho\left(A\right)+\varepsilon\right)^k.
+\end{aligned}
+$$ {numbered=false}
+
+先开 $k$ 次方，令 $k\to\infty$，则下极限至少是 $\rho\left(A\right)$，上极限至多是 $\rho\left(A\right)+\varepsilon$。再令 $\varepsilon\to0^+$ 即得 @ref(eq-ma-gelfand)。
+
+**幂与级数**　若 $\rho\left(A\right)<1$，可选 $\theta=\rho\left(A\right)+\varepsilon<1$。由上界及几何级数判别，$A^k\to0$ 且矩阵几何级数绝对收敛。对部分和 $\displaystyle S_N=\sum_{k=0}^N A^k$ 有
+
+$$
+\begin{aligned}
+\left(I-A\right)S_N&=I-A^{N+1},\\
+S_N\left(I-A\right)&=I-A^{N+1}.
+\end{aligned}
+$$ {numbered=false}
+
+令 $N\to\infty$ 即得 @ref(eq-ma-neumann)。反过来，若 $\rho\left(A\right)\ge1$，取 $\left\lvert \lambda\right\rvert\ge1$ 对应的单位特征向量 $v$，则 $\left\lVert A^kv\right\rVert_2=\left\lvert \lambda\right\rvert^k\ge1$。此时 $A^k$ 不趋于零，几何级数也发散。
+:::
+
+::: exercise {#ex-ma-nilpotent-series title="一步放大，第二步归零"}
+取 $N=\begin{bmatrix}0&4\\0&0\end{bmatrix}$。求 $\left\lVert N\right\rVert_2$ 与 $\rho\left(N\right)$，判断矩阵几何级数是否收敛并求其和。能否找到一个诱导范数使 $N$ 的范数小于 $1$？
+:::
+
+::: solution {fold="closed"}
+$N$ 将 $e_2$ 送到 $4e_1$，消去 $e_1$，所以 $\left\lVert N\right\rVert_2=4$。它是对角元全零的上三角阵，故 $\rho\left(N\right)=0$。由于 $N^2=0$，级数的和是 $I+N$。直接相乘也有 $\left(I-N\right)\left(I+N\right)=I$。
+
+取 $S=\diag\left(1,1/8\right)$。在向量范数 $\left\lVert S^{-1}x\right\rVert_\infty$ 下，诱导范数为 $\left\lVert S^{-1}NS\right\rVert_\infty=1/2$，因为相似变换后唯一的非零元素是 $4/8$。
 :::

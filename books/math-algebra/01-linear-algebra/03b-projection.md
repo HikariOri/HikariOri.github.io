@@ -20,11 +20,21 @@ title: 内积、正交投影与最小二乘
 
 则称 $\left\langle \cdot, \cdot \right\rangle$ 为实内积（Inner Product），称配备内积的向量空间为实内积空间（Inner Product Space）。内积自然诱导范数 $\left\lVert \mathbf{v} \right\rVert = \sqrt{\left\langle \mathbf{v}, \mathbf{v} \right\rangle}$。
 
-在复向量空间上，本章约定内积对第一变元线性、对第二变元共轭线性。例如，复坐标空间上的标准内积为 $\left\langle\mathbf u,\mathbf v\right\rangle=\mathbf v^{\mathrm H}\mathbf u$，交换两个向量后取复共轭。采用相反约定的教材会相应调换投影系数中两个向量的顺序。
+复内积仍须正定，且满足共轭对称性 $\left\langle v,u\right\rangle=\overline{\left\langle u,v\right\rangle}$。本篇取第一变元线性，因而第二变元共轭线性。复坐标空间上的标准内积为 $\left\langle u,v\right\rangle=v^{\mathrm H}u$。采用相反约定时须相应调换投影系数中的两个变元。
 
 :::
 
-$\RR^n$ 上的标准点积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = \mathbf{u}^{\mathsf{T}} \mathbf{v}$ 是内积最基本的例子；更一般地，对任意对称正定矩阵 $\mathbf{M} \in \RR^{n \times n}$，加权内积 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle_{\mathbf{M}} = \mathbf{u}^{\mathsf{T}} \mathbf{M} \mathbf{v}$ 定义了椭球几何下的广义度量；而在函数空间 $C\left(\left[a, b\right]\right)$ 上，$\displaystyle \left\langle f, g \right\rangle = \int_a^b f\left(x\right)g\left(x\right)\dif x$ 定义了 $L^2$ 内积。
+实坐标空间上的点积是内积。若 $M$ 实对称正定，则 $u^{\mathsf T}Mv$ 给出加权内积，见 @ref(ex-la-30)。
+
+::: example {#ex-la-continuous-product title="积分内积中的连续性"}
+取 $a<b$。在连续实函数空间 $C\left(\left[a,b\right],\RR\right)$ 中定义
+
+$$
+\left\langle f,g\right\rangle=\int_a^b f\left(t\right)g\left(t\right)\dif t.
+$$ {numbered=false}
+
+对称性和双线性由乘法与积分的性质得到。若 $f$ 在一点非零，由连续性，存在正长度子区间使 $\left|f\right|$ 在其上有正下界，故平方积分为正。若允许只在一个点取 $1$、其余点均取零的函数，平方积分为零就不能保证处处为零。
+:::
 
 ### 柯西–施瓦茨不等式与诱导范数
 
@@ -45,23 +55,23 @@ $$ {#eq-la-cauchy-schwarz}
 
 $$
 \begin{aligned}
-0 \leq \left\lVert \mathbf{u} - \alpha \mathbf{v} \right\rVert^2
-    &= \left\langle \mathbf{u} - \alpha \mathbf{v}, \mathbf{u} - \alpha \mathbf{v} \right\rangle \\
-    &= \left\lVert \mathbf{u} \right\rVert^2 - \overline{\alpha}\left\langle \mathbf{u}, \mathbf{v} \right\rangle - \alpha\overline{\left\langle \mathbf{u}, \mathbf{v} \right\rangle} + \left\lvert \alpha \right\rvert^2 \left\lVert \mathbf{v} \right\rVert^2 \\
-    &= \left\lVert \mathbf{u} \right\rVert^2 - \frac{\left\lvert \left\langle \mathbf{u}, \mathbf{v} \right\rangle \right\rvert^2}{\left\lVert \mathbf{v} \right\rVert^2}.
+0&\le\left\lVert u-\alpha v\right\rVert^2\\
+&=\left\langle u-\alpha v,u\right\rangle\\
+&=\left\lVert u\right\rVert^2-\alpha\overline{\left\langle u,v\right\rangle}\\
+&=\left\lVert u\right\rVert^2-\frac{\left|\left\langle u,v\right\rangle\right|^2}{\left\lVert v\right\rVert^2}.
 \end{aligned}
 $$ {numbered=false}
 
-移项并两端同乘 $\left\lVert \mathbf{v} \right\rVert^2 > 0$，立得 $\left\lvert \left\langle \mathbf{u}, \mathbf{v} \right\rangle \right\rvert^2 \leq \left\lVert \mathbf{u} \right\rVert^2 \left\lVert \mathbf{v} \right\rVert^2$，开方即证@ref(eq-la-cauchy-schwarz)。等号成立当且仅当 $\left\lVert \mathbf{u} - \alpha \mathbf{v} \right\rVert = 0$，即 $\mathbf{u} = \alpha \mathbf{v}$，这等价于 $\mathbf{u}$ 与 $\mathbf{v}$ 线性相关。
+第一个等号利用了 $\left\langle u-\alpha v,v\right\rangle=0$。移项并两端同乘 $\left\lVert \mathbf{v} \right\rVert^2 > 0$，立得 $\left\lvert \left\langle \mathbf{u}, \mathbf{v} \right\rangle \right\rvert^2 \leq \left\lVert \mathbf{u} \right\rVert^2 \left\lVert \mathbf{v} \right\rVert^2$，开方即得 @ref(eq-la-cauchy-schwarz)。等号成立当且仅当 $\left\lVert \mathbf{u} - \alpha \mathbf{v} \right\rVert = 0$，即 $\mathbf{u} = \alpha \mathbf{v}$，这等价于 $\mathbf{u}$ 与 $\mathbf{v}$ 线性相关。
 :::
 
 由此可直接验证诱导范数满足三角不等式：
 
 $$
 \begin{aligned}
-\left\lVert \mathbf{u} + \mathbf{v} \right\rVert^2 &= \left\lVert \mathbf{u} \right\rVert^2 + 2\operatorname{Re}\left\langle \mathbf{u}, \mathbf{v} \right\rangle + \left\lVert \mathbf{v} \right\rVert^2 \\
-  &\leq \left\lVert \mathbf{u} \right\rVert^2 + 2\left\lVert \mathbf{u} \right\rVert\left\lVert \mathbf{v} \right\rVert + \left\lVert \mathbf{v} \right\rVert^2 \\
-  &= \left(\left\lVert \mathbf{u} \right\rVert + \left\lVert \mathbf{v} \right\rVert\right)^2.
+&\left\lVert u+v\right\rVert^2\\
+&=\left\lVert u\right\rVert^2+\left\lVert v\right\rVert^2+2\operatorname{Re}\left\langle u,v\right\rangle\\
+&\le\left(\left\lVert u\right\rVert+\left\lVert v\right\rVert\right)^2.
 \end{aligned}
 $$ {numbered=false}
 
@@ -79,21 +89,36 @@ $$ {numbered=false}
 
 ### 标准正交基、Gram–Schmidt 正交化与正交投影
 
-若 $\left\langle \mathbf{u}, \mathbf{v} \right\rangle = 0$，称 $\mathbf{u}$ 与 $\mathbf{v}$ 正交（Orthogonal），记作 $\mathbf{u} \perp \mathbf{v}$。两两正交且各自范数为 $1$ 的基 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_n\right\}$ 称为标准正交基（Orthonormal Basis），满足 $\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle = \delta_{ij}$。在标准正交基下，任意向量的坐标直接由内积读出：$\displaystyle \mathbf{v} = \sum_{i=1}^n \left\langle \mathbf{v}, \mathbf{q}_i \right\rangle\mathbf{q}_i$，无须求解线性方程组；若在 $\RR^m$ 中将标准正交列向量排成矩阵 $\mathbf{Q} = \left[\mathbf{q}_1, \dots, \mathbf{q}_n\right] \in \RR^{m \times n}$，则有 $\mathbf{Q}^{\mathsf{T}} \mathbf{Q} = \mathbf{I}_n$。特别地，在三维欧氏空间 $\RR^3$ 中，若三个单位向量 $\mathbf{u}, \mathbf{v}, \mathbf{w}$ 两两正交且满足右手定则 $\mathbf{w} = \mathbf{u} \times \mathbf{v}$，则它们构成一个三维右手标准正交标架（坐标系），任意向量 $\mathbf{p} \in \RR^3$ 在该标架下的展开即为 $\mathbf{p} = \left(\mathbf{p} \cdot \mathbf{u}\right)\mathbf{u} + \left(\mathbf{p} \cdot \mathbf{v}\right)\mathbf{v} + \left(\mathbf{p} \cdot \mathbf{w}\right)\mathbf{w}$。
+内积为零称为正交（orthogonal），记作 $u\perp v$。两两正交且各自范数为 $1$ 的基称为标准正交基（orthonormal basis）。设 $q_1,\ldots,q_n$ 是这样一组基。将 $v=\displaystyle\sum_i c_iq_i$ 与 $q_j$ 做内积，因 $\left\langle q_i,q_j\right\rangle=\delta_{ij}$，只剩一项 $c_j$。于是
+
+$$
+\begin{aligned}
+v&=\sum_i\left\langle v,q_i\right\rangle q_i,\\
+\left\lVert v\right\rVert^2&=\sum_i\left|\left\langle v,q_i\right\rangle\right|^2.
+\end{aligned}
+$$ {numbered=false}
+
+第二式由第一式两端与 $v$ 做内积得到，即有限维的帕塞瓦尔恒等式。@ref(tab-la-inner-inequalities) 中的勾股定理与平行四边形恒等式分别由展开平方后消去交叉项得到。
+
+在 $\RR^m$ 中将标准正交向量按列排成 $Q$，就有 $Q^{\mathsf T}Q=I_n$。特别地，三维中若三个标准正交向量满足 $w=u\times v$，就构成右手标准正交标架。
 
 ::: theorem {#thm-la-gram-schmidt title="Gram–Schmidt 正交化"}
 设 $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n$ 是内积空间 $V$ 中一组线性无关的向量。按如下递推公式依次定义：
 
 $$
-\mathbf{u}_k = \mathbf{v}_k - \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\mathbf{q}_i,
-    \qquad
-    \mathbf{q}_k = \frac{\mathbf{u}_k}{\left\lVert \mathbf{u}_k \right\rVert}, \qquad k = 1, 2, \dots, n,
+\begin{aligned}
+u_k&=v_k-\sum_{i=1}^{k-1}\left\langle v_k,q_i\right\rangle q_i,\\
+q_k&=u_k/\left\lVert u_k\right\rVert.
+\end{aligned}
 $$ {#eq-la-gram-schmidt}
 
 则每一步均有 $\mathbf{u}_k \neq \mathbf{0}$，所得向量组 $\left\{\mathbf{q}_1, \dots, \mathbf{q}_n\right\}$ 构成一组标准正交向量组，且对每个 $k = 1, \dots, n$ 均满足
 
 $$
-\Span\left(\mathbf{q}_1, \dots, \mathbf{q}_k\right) = \Span\left(\mathbf{v}_1, \dots, \mathbf{v}_k\right).
+\begin{aligned}
+&\Span\left(\mathbf q_1,\dots,\mathbf q_k\right)\\
+&=\Span\left(\mathbf v_1,\dots,\mathbf v_k\right).
+\end{aligned}
 $$ {numbered=false}
 :::
 
@@ -104,9 +129,10 @@ $$ {numbered=false}
 
 $$
 \begin{aligned}
-\left\langle \mathbf{u}_k, \mathbf{q}_j \right\rangle &= \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \sum_{i=1}^{k-1} \left\langle \mathbf{v}_k, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle \\
-  &= \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle - \left\langle \mathbf{v}_k, \mathbf{q}_j \right\rangle \\
-  &= 0,
+\left\langle u_k,q_j\right\rangle
+&=\left\langle v_k,q_j\right\rangle\\
+&\quad-\sum_{i=1}^{k-1}\left\langle v_k,q_i\right\rangle\delta_{ij}\\
+&=0.
 \end{aligned}
 $$ {numbered=false}
 
@@ -156,9 +182,10 @@ $$ {numbered=false}
 
 $$
 \begin{aligned}
-\left\langle \mathbf{x} - \hat{\mathbf{x}}, \mathbf{q}_j \right\rangle &= \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \sum_{i=1}^k \left\langle \mathbf{x}, \mathbf{q}_i \right\rangle\left\langle \mathbf{q}_i, \mathbf{q}_j \right\rangle \\
-  &= \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle - \left\langle \mathbf{x}, \mathbf{q}_j \right\rangle \\
-  &= 0,
+\left\langle x-\hat x,q_j\right\rangle
+&=\left\langle x,q_j\right\rangle\\
+&\quad-\sum_{i=1}^k\left\langle x,q_i\right\rangle\delta_{ij}\\
+&=0.
 \end{aligned}
 $$ {numbered=false}
 
@@ -175,7 +202,13 @@ $$ {numbered=false}
 等号成立当且仅当 $\left\lVert \hat{\mathbf{x}} - \mathbf{w} \right\rVert^2 = 0$，即 $\mathbf{w} = \hat{\mathbf{x}}$。又因 $\mathbf{x} = \hat{\mathbf{x}} + \left(\mathbf{x} - \hat{\mathbf{x}}\right) \in W + W^\perp$，且若 $\mathbf{z} \in W \cap W^\perp$ 则 $\left\langle \mathbf{z}, \mathbf{z} \right\rangle = 0 \Rightarrow \mathbf{z} = \mathbf{0}$，故 $V = W \oplus W^\perp$。
 :::
 
-在欧氏空间 $\RR^m$ 中，若 $\mathbf{Q} \in \RR^{m \times k}$ 的列向量构成 $W$ 的标准正交基，则@ref(eq-la-orth-proj) 的矩阵形式即为 $\mathbf{P} = \mathbf{Q} \mathbf{Q}^{\mathsf{T}}$；对一般满列秩矩阵 $\mathbf{A} \in \RR^{m \times k}$（其列空间为 $W$），正交投影矩阵为 $\mathbf{P} = \mathbf{A}\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{-1} \mathbf{A}^{\mathsf{T}}$；若 $\mathbf{A}$ 秩亏，则借助 Moore–Penrose 伪逆（@ref(def-la-pinv)）统一写为 $\mathbf{P} = \mathbf{A} \mathbf{A}^+$。容易验证，矩阵 $\mathbf{P} \in \RR^{m \times m}$ 是正交投影矩阵当且仅当其同时满足幂等性 $\mathbf{P}^2 = \mathbf{P}$ 与对称性 $\mathbf{P}^{\mathsf{T}} = \mathbf{P}$。
+最近点唯一，说明投影不依赖所选标准正交基。若 $Q$ 的列构成 $W\subseteq\RR^m$ 的标准正交基，则 $Q^{\mathsf T}x$ 读出投影系数，$P=QQ^{\mathsf T}$ 就是正交投影矩阵，满足 $P^{\mathsf T}=P$ 和 $P^2=P$。
+
+反过来，满足这两式的实矩阵也一定是到其列空间的正交投影。因为 $Px$ 在列空间中，且 $P^{\mathsf T}\left(x-Px\right)=0$，所以残差与列空间正交。若只有幂等性，结论未必成立。
+
+::: example {#ex-la-oblique-projection title="投到同一条直线的两种方式"}
+取 $P=\begin{bmatrix}1&1\\0&0\end{bmatrix}$。它保持横轴上每个向量不动，且 $P^2=P$。但它把 $\left(0,1\right)^{\mathsf T}$ 送到 $\left(1,0\right)^{\mathsf T}$，余量 $\left(-1,1\right)^{\mathsf T}$ 不垂直于横轴。真正的最近点是原点。
+:::
 
 ::: example {#ex-la-running-ls title="把不相容的读数投回输出直线"}
 所有可实现的读数构成直线 $W=\Span\left(\mathbf u\right)$，其中 $\mathbf u=\left(1,2\right)^{\mathsf T}$。对 $\mathbf b=\left(1,7\right)^{\mathsf T}$，先求最近的输出，再找能产生它的输入。
@@ -227,48 +260,92 @@ $$ {numbered=false}
 再由线性代数基本定理 @ref(eq-la-four-subspaces-2)，有 $\operatorname{Col}\left(\mathbf{A}\right)^\perp = \ker\left(\mathbf{A}^{\mathsf{T}}\right)$，故上述正交性条件严格等价于
 
 $$
-\mathbf{A}^{\mathsf{T}}\left(\mathbf{b} - \mathbf{A}\hat{\mathbf{x}}\right) = \mathbf{0} \iff \mathbf{A}^{\mathsf{T}} \mathbf{A} \hat{\mathbf{x}} = \mathbf{A}^{\mathsf{T}} \mathbf{b}.
+\begin{aligned}
+&A^{\mathsf T}\left(b-A\hat x\right)=0\\
+&\quad\Leftrightarrow\quad A^{\mathsf T}A\hat x=A^{\mathsf T}b.
+\end{aligned}
 $$ {numbered=false}
 
 也可以纯代数验证：对任意满足 @ref(eq-la-ols) 的 $\hat{\mathbf{x}}$ 与任意 $\mathbf{x} \in \RR^n$，令 $\mathbf{e} = \mathbf{A}\hat{\mathbf{x}} - \mathbf{b}$ 满足 $\mathbf{A}^{\mathsf{T}} \mathbf{e} = \mathbf{0}$，则
 
 $$
 \begin{aligned}
-\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2
-    &= \left\lVert \mathbf{A}\left(\mathbf{x} - \hat{\mathbf{x}}\right) + \mathbf{e} \right\rVert_2^2 \\
-    &= \left\lVert \mathbf{A}\left(\mathbf{x} - \hat{\mathbf{x}}\right) \right\rVert_2^2 + 2\left(\mathbf{x} - \hat{\mathbf{x}}\right)^{\mathsf{T}} \mathbf{A}^{\mathsf{T}} \mathbf{e} + \left\lVert \mathbf{e} \right\rVert_2^2 \\
-    &= \left\lVert \mathbf{A}\left(\mathbf{x} - \hat{\mathbf{x}}\right) \right\rVert_2^2 + \left\lVert \mathbf{A}\hat{\mathbf{x}} - \mathbf{b} \right\rVert_2^2 \geq \left\lVert \mathbf{A}\hat{\mathbf{x}} - \mathbf{b} \right\rVert_2^2.
+&\left\lVert Ax-b\right\rVert_2^2\\
+&=\left\lVert A\left(x-\hat x\right)+e\right\rVert_2^2\\
+&=\left\lVert A\left(x-\hat x\right)\right\rVert_2^2+\left\lVert e\right\rVert_2^2\\
+&\ge\left\lVert e\right\rVert_2^2.
 \end{aligned}
 $$ {numbered=false}
 
 由于 $\hat{\mathbf{b}} \in \operatorname{Col}\left(\mathbf{A}\right)$，必存在至少一个 $\hat{\mathbf{x}}$ 使 $\mathbf{A}\hat{\mathbf{x}} = \hat{\mathbf{b}}$，故正规方程恒有解。最后，若 $\rank\left(\mathbf{A}\right) = n$，则对任意非零 $\mathbf{x} \in \RR^n$ 均有 $\mathbf{A}\mathbf{x} \neq \mathbf{0}$，从而 $\mathbf{x}^{\mathsf{T}} \left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right) \mathbf{x} = \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2 > 0$，即 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 对称正定且可逆， @ref(eq-la-ols-closed) 给出唯一解。
 :::
 
-这一正交投影结构同时也是数理统计中经典高斯–马尔可夫（Gauss–Markov）定理的几何核心：在线性模型 $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$（$\mathbb{E}\left[\boldsymbol{\varepsilon}\right] = \mathbf{0}$，$\operatorname{Cov}\left(\boldsymbol{\varepsilon}\right) = \sigma^2 \mathbf{I}$）下，普通最小二乘估计量 $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \left(\mathbf{X}^{\mathsf{T}} \mathbf{X}\right)^{-1} \mathbf{X}^{\mathsf{T}} \mathbf{y}$ 正是将观测向量正交投影到设计矩阵列空间上的结果，使其在所有线性无偏估计量中达到最小方差（BLUE）。
-
-当 $\mathbf{A}$ 病态或列数超过行数（欠定）时，$\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 奇异或近似奇异，微小噪声便会导致解剧烈震荡。为此引入吉洪诺夫正则化（Tikhonov Regularization，统计中称岭回归，Ridge Regression）：
+::: example {#ex-la-blue-projection title="回归系数和拟合向量的维数"}
+在线性模型 $y=X\beta+\varepsilon$ 中，设固定设计矩阵 $X\in\RR^{m\times n}$ 满列秩。令 $L=\left(X^{\mathsf T}X\right)^{-1}X^{\mathsf T}$。由 @ref(eq-la-ols-closed)，
 
 $$
-\min_{\mathbf{x} \in \RR^n} \left(\left\lVert \mathbf{A}\mathbf{x} - \mathbf{b} \right\rVert_2^2 + \lambda \left\lVert \mathbf{x} \right\rVert_2^2\right), \qquad \lambda > 0.
+\begin{aligned}
+\hat\beta&=Ly\in\RR^n,\\
+\hat y&=X\hat\beta=XLy\in\RR^m.
+\end{aligned}
+$$ {numbered=false}
+
+正交投影得到的是拟合向量 $\hat y$，而 $\hat\beta$ 给出它在 $X$ 的列构成的基下的坐标。
+
+**选读**　若 $\mathbb E\varepsilon=0$、$\operatorname{Cov}\left(\varepsilon\right)=\sigma^2I_m$，则 $LX=I_n$ 保证 $\hat\beta$ 无偏。任意对全部 $\beta$ 都无偏的线性估计量写成 $\left(L+D\right)y$，必满足 $DX=0$，所以 $LD^{\mathsf T}=0$。其协方差减去 $\hat\beta$ 的协方差为 $\sigma^2DD^{\mathsf T}$，是半正定矩阵。这就是高斯–马尔可夫定理（Gauss–Markov theorem）在这里的结论。
+:::
+
+秩亏意味着系数无法唯一确定。即便满列秩，若某个单位向量 $v$ 使 $\left\lVert Av\right\rVert$ 很小，把输入增加 $v$ 也只需很小的读数改动。限制系数大小的一种方法是吉洪诺夫正则化（Tikhonov regularization）。下面取单位矩阵作惩罚算子，即岭回归（ridge regression）。取正则化参数 $\lambda>0$，求
+
+$$
+\min_{x\in\RR^n}\left(\left\lVert Ax-b\right\rVert_2^2+\lambda\left\lVert x\right\rVert_2^2\right).
 $$ {#eq-la-ridge}
 
-此时目标函数可改写为增广最小二乘 $\left\lVert \tilde{\mathbf{A}}\mathbf{x} - \tilde{\mathbf{b}} \right\rVert_2^2$（其中 $\tilde{\mathbf{A}}$ 由 $\mathbf{A}$ 与 $\sqrt{\lambda}\,\mathbf{I}_n$ 纵向拼接），对应正规方程为 $\left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_n\right)\mathbf{x} = \mathbf{A}^{\mathsf{T}} \mathbf{b}$。由于 $\lambda > 0$ 且 $\mathbf{A}^{\mathsf{T}} \mathbf{A} \succeq \mathbf{0}$，系数矩阵 $\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_n$ 恒对称正定，保证唯一稳定解 $\hat{\mathbf{x}}_\lambda = \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_n\right)^{-1} \mathbf{A}^{\mathsf{T}} \mathbf{b}$。需要指出，实际数值求解最小二乘时通常优先采用 QR 分解或 SVD，以避免显式构造 $\mathbf{A}^{\mathsf{T}} \mathbf{A}$ 使条件数平方恶化（见 @ref(prop-la-cond-ata)）。
+把 $A$ 下方添上 $\sqrt\lambda I_n$，在 $b$ 下方添 $n$ 个零，增广系统的残差平方和正是上述目标。由正规方程得到
+
+$$
+\left(A^{\mathsf T}A+\lambda I_n\right)\hat x_\lambda=A^{\mathsf T}b.
+$$ {numbered=false}
+
+对任意非零 $v$，系数矩阵的二次型为 $\left\lVert Av\right\rVert_2^2+\lambda\left\lVert v\right\rVert_2^2>0$，所以解唯一。但很小的 $\lambda$ 仍可能让系统病态。实际计算时，可以把惩罚项也写成残差平方和。令
+
+$$
+\begin{aligned}
+\widetilde A&=\begin{bmatrix}A\\\sqrt{\lambda}\,I_n\end{bmatrix},\\
+\widetilde b&=\begin{bmatrix}b\\0\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+$\widetilde A x-\widetilde b$ 的前 $m$ 个分量为 $Ax-b$，后 $n$ 个分量为 $\sqrt{\lambda}\,x$，因此它的长度平方就是 @ref(eq-la-ridge) 中的目标函数。增广矩阵 $\widetilde A$ 满列秩。可以直接用 QR 分解或 SVD 解这个最小二乘问题，避免显式形成 $\widetilde A^{\mathsf T}\widetilde A$ 时将二范数条件数平方，见 @ref(prop-la-cond-ata)。
 
 ## 伪逆与最小范数解 {#sec-la-generalized-inverse}
 
-对于矩形矩阵或奇异方阵，普通逆矩阵不再存在。由 @ref(thm-la-four-subspaces) 可知，任意矩阵 $\mathbf{A} \in \RR^{m \times n}$ 在行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 与列空间 $\operatorname{Col}\left(\mathbf{A}\right)$ 之间是同构的；将该同构的逆映射在左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$ 上延拓为零，便自然导出广义逆的唯一标准定义。
+对于矩形矩阵或奇异方阵，普通逆矩阵不再存在。由 @ref(thm-la-four-subspaces) 可知，任意矩阵 $\mathbf{A} \in \RR^{m \times n}$ 在行空间 $\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)$ 与列空间 $\operatorname{Col}\left(\mathbf{A}\right)$ 之间是同构的；将该同构的逆映射在左零空间 $\ker\left(\mathbf{A}^{\mathsf{T}}\right)$ 上延拓为零，便自然导出下列四个条件刻画的伪逆。
 
 ::: definition {#def-la-pinv title="Moore–Penrose 伪逆"}
 对任意矩阵 $\mathbf{A} \in \RR^{m \times n}$，存在唯一的矩阵 $\mathbf{A}^+ \in \RR^{n \times m}$ 同时满足以下四条 Penrose 条件：
 
 $$
-\mathbf{A} \mathbf{A}^+ \mathbf{A} = \mathbf{A}, \qquad \mathbf{A}^+ \mathbf{A} \mathbf{A}^+ = \mathbf{A}^+, \qquad \left(\mathbf{A} \mathbf{A}^+\right)^{\mathsf{T}} = \mathbf{A} \mathbf{A}^+, \qquad \left(\mathbf{A}^+ \mathbf{A}\right)^{\mathsf{T}} = \mathbf{A}^+ \mathbf{A},
+\begin{aligned}
+AA^+A&=A,\\
+A^+AA^+&=A^+,\\
+\left(AA^+\right)^{\mathsf T}&=AA^+,\\
+\left(A^+A\right)^{\mathsf T}&=A^+A.
+\end{aligned}
 $$ {#eq-la-penrose}
 
 称 $\mathbf{A}^+$ 为 $\mathbf{A}$ 的 Moore–Penrose 伪逆（Pseudoinverse）。
 :::
 
-在四种典型情形下，$\mathbf{A}^+$ 具有显式封闭公式，汇总于 @ref(tab-la-pinv)（其中奇异值分解 $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$ 详见 @ref(thm-la-svd)，$\boldsymbol{\Sigma}^+$ 通过将 $\boldsymbol{\Sigma}$ 的非零奇异值取倒数并转置得到）。可以证明，$\mathbf{P}_{\operatorname{Col}\left(\mathbf{A}\right)} = \mathbf{A}\mathbf{A}^+$ 与 $\mathbf{P}_{\operatorname{Col}\left(\mathbf{A}^{\mathsf{T}}\right)} = \mathbf{A}^+\mathbf{A}$ 恰分别是向列空间与行空间的正交投影矩阵，且对任意线性系统 $\mathbf{A}\mathbf{x} = \mathbf{b}$，$\mathbf{x}^* = \mathbf{A}^+ \mathbf{b}$ 唯一给出所有最小二乘解中欧氏范数最小的解。特别地，在单侧可逆情形中须留意乘积次序的不对称性[@strang-la]：当 $\mathbf{A}$ 满列秩（$r = n < m$）时，左逆 $\mathbf{A}_{\mathrm{left}}^{-1} = \left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{-1} \mathbf{A}^{\mathsf{T}}$ 满足 $\mathbf{A}_{\mathrm{left}}^{-1} \mathbf{A} = \mathbf{I}_n$，而反向乘积 $\mathbf{A} \mathbf{A}_{\mathrm{left}}^{-1} = \mathbf{A}\left(\mathbf{A}^{\mathsf{T}} \mathbf{A}\right)^{-1}\mathbf{A}^{\mathsf{T}}$ 并非 $\mathbf{I}_m$，而是向列空间的正交投影矩阵；对称地，当 $\mathbf{A}$ 满行秩（$r = m < n$）时，右逆 $\mathbf{A}_{\mathrm{right}}^{-1} = \mathbf{A}^{\mathsf{T}} \left(\mathbf{A} \mathbf{A}^{\mathsf{T}}\right)^{-1}$ 满足 $\mathbf{A} \mathbf{A}_{\mathrm{right}}^{-1} = \mathbf{I}_m$，而反向乘积 $\mathbf{A}_{\mathrm{right}}^{-1} \mathbf{A}$ 是向行空间的正交投影矩阵。
+::: proof
+**存在性**　对每个 $b$，先正交投影到列空间，再由 @ref(thm-la-four-subspaces) 的限制同构取回行空间中的唯一原像。记这两个线性映射的复合为 $B$。于是 $AB$ 是到列空间的正交投影。把任一输入分成行空间分量与核分量，$A$ 消去后者，$B$ 取回前者，所以 $BA$ 是到行空间的正交投影。两个投影均对称，且分别固定 $A$ 和 $B$ 的所有列，故 $ABA=A$、$BAB=B$。
+
+**唯一性**　若 $G$ 满足四条件，则 $AG$ 对称幂等，像包含于 $A$ 的列空间，又因 $AGA=A$ 而固定其中每个向量，故 $AG=AB$。同理，$GA$ 对称幂等，其核为 $\ker A$，因为 $GAx=0$ 蕴含 $Ax=AGAx=0$，反向显然。因此 $GA$ 正交投影到行空间。由 $G=GAG$，$Gb$ 在行空间中，又满足 $AGb=ABb$，由限制同构的单射性，$Gb=Bb$。
+:::
+
+所有最小二乘解均可写成 $A^+b+z$，其中 $z\in\ker A$。两项正交，故范数平方恰为两项的范数平方和，仅在 $z=0$ 时取最小值。
+
+@ref(tab-la-pinv) 中满列秩公式来自 @ref(eq-la-ols-closed)，满行秩公式由转置得到，因为四条件在同时转置两个矩阵后仍成立。一般情形见 @ref(thm-la-svd)。把 $\Sigma$ 中每个非零奇异值取倒数，零保持不变，再转置得到 $\Sigma^+$。代入四条件时 $\Sigma\Sigma^+$ 和 $\Sigma^+\Sigma$ 都是在非零奇异值位置取 $1$ 的对角投影，因此公式成立。
 
 ::: table {#tab-la-pinv caption="不同秩条件下 Moore–Penrose 伪逆的显式公式"}
 | **矩阵条件** | **伪逆公式** |
@@ -293,7 +370,7 @@ $$ {numbered=false}
 
 ## 里斯表示定理与伴随算子（选读） {#sec-la-adjoint}
 
-前文在无内积假设下通过@ref(thm-la-dual-map) 引入了对偶空间 $V^*$ 与对偶映射 $T'$；一旦空间配备内积，对偶空间便与原空间通过下述核心定理自然等同，并由此导出线性映射的伴随算子[@axler-ladw]。
+选读本节前可先看 @ref(sec-la-dual) 和 @ref(thm-la-dual-map)。在有限维内积空间上，每个线性泛函都能用一个向量表示。按本章的内积约定，表示向量到泛函的对应在实数域上线性，在复数域上共轭线性 [@axler-ladw]。
 
 ::: theorem {#thm-la-riesz-rep title="里斯表示定理（Riesz Representation Theorem）"}
 设 $V$ 为有限维实或复内积空间（采用对第一变元线性、第二变元共轭线性的内积约定），$\varphi \colon V \to \FF$ 为任意线性泛函（即 $\varphi \in V^*$）。则存在**唯一**的向量 $\mathbf{u} \in V$，使得对一切 $\mathbf{v} \in V$ 成立
@@ -310,10 +387,10 @@ $$ {numbered=false}
 :::
 
 ::: proposition {#prop-la-adjoint-props title="伴随算子与四大子空间正交关系"}
-设 $V, W$ 为有限维内积空间，$T \colon V \to W$ 为线性映射。对每个固定的 $\mathbf{w} \in W$，映射 $\mathbf{v} \mapsto \left\langle T\mathbf{v}, \mathbf{w} \right\rangle_W$ 是 $V$ 上的线性泛函；由 @ref(thm-la-riesz-rep) 可唯一定义**伴随算子（Adjoint）**$T^* \colon W \to V$ 满足
+设 $V,W$ 是有限维内积空间，$T\colon V\to W$ 是线性映射。对每个固定的 $w\in W$，映射 $v\mapsto\left\langle Tv,w\right\rangle_W$ 是 $V$ 上的线性泛函。由 @ref(thm-la-riesz-rep) 可唯一定义**伴随算子**（adjoint）$T^*\colon W\to V$，使任意 $v\in V$ 和 $w\in W$ 都满足
 
 $$
-\left\langle T\mathbf{v}, \mathbf{w} \right\rangle_W = \left\langle \mathbf{v}, T^*\mathbf{w} \right\rangle_V, \qquad \forall \mathbf{v} \in V,\; \mathbf{w} \in W.
+\left\langle Tv,w\right\rangle_W=\left\langle v,T^*w\right\rangle_V.
 $$ {numbered=false}
 
 伴随算子 $T^*$ 本身是线性映射。形成伴随的操作对标量具有共轭线性。
@@ -324,7 +401,19 @@ $$ {numbered=false}
 :::
 
 ::: proof
-由内积的共轭对称性与表示向量的唯一性，$T^*$ 是线性的且 $\left(T^*\right)^*=T$。在两组标准正交基上逐项计算内积，得到伴随矩阵为原矩阵的共轭转置。又 $w\perp\operatorname{im}T$ 当且仅当对每个 $v$ 有 $\left\langle v,T^*w\right\rangle=0$，即 $T^*w=0$。对 $T^*$ 应用同一结论并取正交补，即得其余空间关系。
+固定 $v$，将 $aw_1+bw_2$ 代入伴随的定义。等号左侧出现系数 $\overline a,\overline b$，移入右侧内积的第二变元时再次共轭，故由唯一性得到 $T^*\left(aw_1+bw_2\right)=aT^*w_1+bT^*w_2$。反之，若缩放的是 $T$，左侧系数为 $\lambda$，移入第二变元后得到 $\overline\lambda$。对和使用分配律，对定义式取共轭得到双伴随公式。若 $S$ 可与 $T$ 复合，则
+
+$$
+\begin{aligned}
+\left\langle STv,z\right\rangle
+&=\left\langle Tv,S^*z\right\rangle\\
+&=\left\langle v,T^*S^*z\right\rangle.
+\end{aligned}
+$$ {numbered=false}
+
+由唯一性得到乘积反序律。在标准正交基下，$w^{\mathrm H}Av=\left(A^{\mathrm H}w\right)^{\mathrm H}v$，故伴随的表示矩阵为 $A^{\mathrm H}$。
+
+又 $w\perp\im T$ 当且仅当对每个 $v$ 都有 $\left\langle v,T^*w\right\rangle=0$，即 $T^*w=0$。对 $T^*$ 应用同一结论并用有限维正交直和分解取两次正交补，即得其余关系。
 :::
 
 ::: exercise {#ex-la-ls-residual-check title="只增加垂直于直线的误差"}
