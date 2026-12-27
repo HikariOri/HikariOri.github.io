@@ -10,35 +10,61 @@ title: 谓词与量词
 ## 论域、量词与作用域 {#sec-lang-quantifiers}
 
 ::: definition {#def-lang-quantifiers title="全称、存在与唯一存在"}
-论域（domain of discourse）$U$ 是变量的取值范围。全称量词（universal quantifier）记为 $\forall$，存在量词（existential quantifier）记为 $\exists$，唯一存在量词（uniqueness quantifier）记为 $\exists!$。对 $U$ 上的谓词 $P$，常用三种写法。
+论域（domain of discourse）$U$ 是变量的取值范围。设 $P$ 是 $U$ 上的谓词。下列三个量词分别说明 $U$ 中有多少个对象满足 $P$。
 
-- $\forall x\in U,\ P\left(x\right)$ 要求每个对象都满足条件。
-- $\exists x\in U,\ P\left(x\right)$ 要求至少有一个对象满足条件。
-- $\exists! x\in U,\ P\left(x\right)$ 要求恰有一个对象满足条件。
+| 量词 | 公式 | 含义 |
+| --- | --- | --- |
+| 全称量词（universal quantifier） | $\forall x\in U,\ P(x)$ | 每个对象都满足 $P$ |
+| 存在量词（existential quantifier） | $\exists x\in U,\ P(x)$ | 至少有一个对象满足 $P$ |
+| 唯一存在量词（uniqueness quantifier） | $\exists! x\in U,\ P(x)$ | 恰有一个对象满足 $P$ |
 :::
 
 ::: example {#ex-lang-unique-root title="同一个方程的三种答案"}
-对条件 $x^2=4$，在整数中有两个解，所以存在为真，唯一存在为假。在正整数中只有解 $2$，唯一存在为真。在负奇数中没有解，连存在都不成立。
+由 $x^2-4=(x-2)(x+2)$ 可知，实数范围内只有 $-2$ 和 $2$ 两个解。改变论域 $U$ 时，只保留属于 $U$ 的解。
+
+| 论域 $U$ | 解集 | $\exists x\in U,\ x^2=4$ | $\exists! x\in U,\ x^2=4$ |
+| --- | --- | --- | --- |
+| 整数集 $\ZZ$ | $\{-2,2\}$ | 真 | 假 |
+| 正整数集 $\NN^+$ | $\{2\}$ | 真 | 真 |
+| 负奇数集 $\{1-2k\mid k\in\NN^+\}$ | $\emptyset$ | 假 | 假 |
+
+在第三行，$-2$ 虽为负数，却是偶数，因此也不在论域中。
 :::
 
 唯一存在可以拆成「找到一个」与「其他满足条件的对象都等于它」。
 
 $$
-\exists x\in U,\quad
-P\left(x\right)\land
-\left(\forall y\in U,\ P\left(y\right)\to y=x\right).
+\exists x\in U,\,
+\Bigl[P(x)\land
+\bigl(\forall y\in U,\ (P(y)\to y=x)\bigr)\Bigr].
 $$ {numbered=false}
 
 所以要否定唯一存在，有两种可能：没有解，或至少有两个不同的解。
 
 ### 自由变量与约束变量
 
-量词管辖的公式范围称为它的**作用域（scope）**。在这个范围内，由该量词指定的变量出现称为约束出现。未被量词约束的出现是自由出现。
+量词管辖的公式范围称为它的**作用域（scope）**。判断一个变量是否受约束，要逐处检查。若某处的 $x$ 落在针对 $x$ 的量词的作用域内，就称这一处为**约束出现**，否则称为**自由出现**。若有多个这样的量词，由最内层的一个约束它。
+
+例如在 $\bigl(\exists x\in\RR,\ x^2=4\bigr)\land(x>0)$ 中，左边的 $x^2$ 里的 $x$ 受约束，右边的 $x$ 自由。左边为真，整个公式的真值仍取决于给右边的 $x$ 赋什么值。
 
 ::: example {#ex-lang-scope title="约束变量的改名与变量捕获"}
-考察条件 $\exists x\in\ZZ,\ x^2=y$。这里 $x$ 受存在量词约束，$y$ 自由。指定 $y=9$ 得真命题，指定 $y=2$ 得假命题。
+给定整数 $y$，怎样判断它是不是某个整数的平方？用 $P(y)$ 表示下列条件。
 
-可以把 $x$ 统一改成未使用的 $t$，写成 $\exists t\in\ZZ,\ t^2=y$。若改成 $y$，却会得到 $\exists y\in\ZZ,\ y^2=y$。原本要留给外部指定的 $y$ 被量词捕获了，所得命题总能用 $y=0$ 验证，已经改变了原意。
+$$
+\exists x\in\ZZ,\ x^2=y.
+$$ {numbered=false}
+
+这里 $y$ 是给定的数，$x$ 是我们要找的整数。若给定 $y=9$，取 $x=3$ 即可。若给定 $y=2$，则找不到这样的整数，因为 $1^2<2<2^2$。
+
+**改名后保留原意**　把量词中的 $x$ 和它约束的 $x$ 一起改成 $t$，得到 $\exists t\in\ZZ,\ t^2=y$。给定 $y=2$ 时，问的仍是有没有整数的平方等于 $2$，答案仍为否。
+
+**变量捕获**　若把 $x$ 改成已经用来表示给定数的 $y$，就会得到
+
+$$
+\exists y\in\ZZ,\ y^2=y.
+$$ {numbered=false}
+
+这个式子问的是「有没有一个整数，它的平方等于它自己」。取 $y=0$ 就能使等式成立。等号右边原本自由的 $y$ 现在也受 $\exists y$ 约束，外部给定的数 $2$ 已经无处代入。这种改名使自由出现变成约束出现的现象称为**变量捕获**（variable capture）。
 :::
 
 ## 量词次序与变量依赖 {#sec-lang-order}
@@ -52,9 +78,9 @@ $$ {numbered=false}
 | 乙 | 忙 | 有空 | 有空 |
 | 丙 | 有空 | 忙 | 有空 |
 
-**先选人，再找时段。** $\forall p\in P,\ \exists t\in T,\ F\left(p,t\right)$ 为真。逐行检查，每一行都至少有一个空位，允许不同的人选不同的时段。
+**先选人，再找时段**　$\forall p\in P,\ \exists t\in T,\ F\left(p,t\right)$ 为真。逐行检查，每一行都至少有一个空位，允许不同的人选不同的时段。
 
-**先定时段，再检查所有人。** $\exists t\in T,\ \forall p\in P,\ F\left(p,t\right)$ 为假。逐列检查，每一列都有人忙。
+**先定时段，再检查所有人**　$\exists t\in T,\ \forall p\in P,\ F\left(p,t\right)$ 为假。逐列检查，每一列都有人忙。
 
 若把丙在周二的状态改为有空，周二就成为所有人共同的选择。此时两句话都成立。
 :::
@@ -62,9 +88,24 @@ $$ {numbered=false}
 在两个固定论域上，连续两个全称量词可以互换，因为都要检查全部配对。连续两个存在量词也可以互换，因为只要找到一个合适的配对。全称和存在混用时，先选出一个对所有人都有效的答案，就能给每个人一个答案，反过来却未必成立。
 
 ::: example {#ex-lang-larger-real title="实数集无最大元"}
-给定任意 $x\in\RR$，取 $y=x+1$ 就有 $y>x$。这证明了 $\forall x\in\RR,\ \exists y\in\RR,\ y>x$。
+比较下面两个命题。它们的不等式相同，量词次序不同。
 
-若先指定 $y$，再要求对所有实数 $x$ 都有 $y>x$，只要令 $x=y$，就变成 $y>y$。因此交换次序后的陈述为假。
+$$
+\begin{aligned}
+P&\colon \forall x\in\RR,\ \exists y\in\RR,\ y>x,\\
+Q&\colon \exists y\in\RR,\ \forall x\in\RR,\ y>x.
+\end{aligned}
+$$ {numbered=false}
+
+**命题 $P$ 为真**　每给出一个实数 $x$，就要找一个比它大的实数。给出 $3$ 时可以取 $4$，给出 $100$ 时可以改取 $101$。一般地，给定任意 $x$ 后取 $y=x+1$，则 $y-x=1>0$。
+
+**命题 $Q$ 为假**　必须先选定一个 $y$，此后无论给出哪个实数 $x$，都要有 $y>x$。例如先选 $101$，只要给出 $x=101$，不等式就不成立。对任意候选值 $y$，都可以取 $x=y$，使 $y>x$ 变成 $y>y$。这就证明了 $Q$ 的否定
+
+$$
+\forall y\in\RR,\ \exists x\in\RR,\ y\leq x.
+$$ {numbered=false}
+
+在 $P$ 中，$y$ 可以随 $x$ 改变。在 $Q$ 中，同一个 $y$ 必须适用于所有 $x$，所以不能照搬 $y=x+1$ 的选法。
 :::
 
 ## 量化命题的否定 {#sec-lang-negation}

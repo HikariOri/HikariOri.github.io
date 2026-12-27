@@ -35,7 +35,7 @@ A = \left\{1, 3, 5, 7, 9, \dots\right\}, \quad B = \left\{1, 4, 9, 16, 25, \dots
 $$ {numbered=false}
 
 $$
-C = \left\{-6, -3, 0, 3, 6, \dots\right\}, \quad D = \left\{1, 1/2, 1/3, 1/4, \dots\right\}.
+C = \left\{\dots,-6, -3, 0, 3, 6, \dots\right\}, \quad D = \left\{1, 1/2, 1/3, 1/4, \dots\right\}.
 $$ {numbered=false}
 :::
 
@@ -44,7 +44,7 @@ $A = \left\{2n + 1 \mid n \in \NN\right\}$，$B = \left\{n^2 \mid n \in \NN^+\ri
 :::
 
 ::: exercise {#ex-sets-3 title="元素与子集辨析"}
-给定 $A = \left\{1, 2, \left\{3, 4\right\}, \emptyset\right\}$，判断以下命题是否成立并说明理由：
+本题把数字当作互不相同的标签，均与题中出现的集合对象不同。给定 $A = \left\{1, 2, \left\{3, 4\right\}, \emptyset\right\}$，判断以下命题是否成立并说明理由：
 
 1. $1 \in A$；
 2. $3 \in A$；
@@ -59,18 +59,20 @@ $A = \left\{2n + 1 \mid n \in \NN\right\}$，$B = \left\{n^2 \mid n \in \NN^+\ri
 :::
 
 ::: solution {fold="closed"}
-关键是区分 $\in$ 与 $\subseteq$，不可把嵌套集合的元素当成外层集合的直接元素。
+逐项检查时，先列出外层集合的四个元素，即 $1$、$2$、$\{3,4\}$ 和 $\emptyset$。
 
-1. 正确；
-2. 错误；
-3. 正确；
-4. 错误；
-5. 正确；
-6. 正确；
-7. 正确；
-8. 错误；
-9. 正确；
-10. 错误。
+1. 真。$1$ 在列表中。
+2. 假。$3$ 在内层集合中，外层没有单列 $3$。
+3. 真。$\{3,4\}$ 整体是第三个元素。
+4. 假。若为子集，则必须有 $3\in A$，这与第 2 项矛盾。
+5. 真。$\emptyset$ 是第四个元素。
+6. 真。空集没有元素，因而没有违反包含条件的反例。
+7. 真。单元素集 $\{\emptyset\}$ 的唯一元素属于 $A$。
+8. 假。列表中有空集，却没有以空集为唯一元素的集合。
+9. 真。$1,2$ 都属于 $A$。
+10. 假。列表中没有把 $\{1,2\}$ 作为一个整体列出。
+
+第 8 项依赖题设中的标签约定。若改用冯·诺依曼自然数，$0=\emptyset$，$1=\{0\}=\{\emptyset\}$，此时第 8 项为真。
 :::
 
 ::: exercise {#ex-sets-4 title="集合相等"}
@@ -113,7 +115,7 @@ $\mathcal{P}\left(\emptyset\right) = \left\{\emptyset\right\}$（基数 $1$）�
 :::
 
 ::: exercise {#ex-sets-7 title="组合计数"}
-设有限集合 $A$ 有 $12$ 个元素，求：
+设有限集合 $A$ 有 $12$ 个元素，固定其中两个不同的元素 $a,b$。求：
 
 1. 全部子集数量；
 2. 恰好有 $3$ 个元素的子集数量；
@@ -214,7 +216,7 @@ $\mathcal{P}\left(\emptyset\right) = \left\{\emptyset\right\}$（基数 $1$）�
 :::
 
 ::: exercise {#ex-sets-13 title="韦恩图区域"}
-三个集合 $A, B, C$ 将全集划分为 $8$ 个互不相交的区域：
+按元素是否属于 $A,B,C$，可把全集中的元素分为以下 $8$ 类。各类两两不交，允许某些类为空：
 区域 1 $= A \setminus \left(B \cup C\right)$，区域 2 $= B \setminus \left(A \cup C\right)$，区域 3 $= C \setminus \left(A \cup B\right)$，区域 4 $= \left(A \cap B\right) \setminus C$，区域 5 $= \left(A \cap C\right) \setminus B$，区域 6 $= \left(B \cap C\right) \setminus A$，区域 7 $= A \cap B \cap C$，区域 8 $= \left(A \cup B \cup C\right)^c$。
 用区域编号表示：
 
@@ -252,7 +254,18 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \exists i \in I, x \in A_i \Leftrightarrow \forall i \in I, x \notin A_i \Leftrightarrow x \in \bigcap_{i \in I} A_i^c$；二集合情形为其特例。
+固定全集 $U$，令每个 $A_i\subseteq U$。对任意 $x\in U$，有
+
+$$
+\begin{aligned}
+x\in\left(\bigcup_{i\in I}A_i\right)^c
+&\Leftrightarrow \neg(\exists i\in I,\ x\in A_i)\\
+&\Leftrightarrow \forall i\in I,\ x\notin A_i\\
+&\Leftrightarrow x\in\bigcap_{i\in I}A_i^c.
+\end{aligned}
+$$ {numbered=false}
+
+取 $I=\{1,2\}$、$A_1=A$、$A_2=B$ 就得到二集合情形。若 $I=\emptyset$，空并为 $\emptyset$，在 $U$ 中取空交得到 $U$，两边仍相等。
 :::
 
 ::: exercise {#ex-sets-16 title="集合表达式化简"}
@@ -316,9 +329,9 @@ $\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \
 :::
 
 ::: solution {fold="closed"}
-1. 有解充要条件 $A \subseteq B$，全部解为 $B \setminus A \subseteq X \subseteq B$；
-2. 有解充要条件 $B \subseteq A$，全部解为 $B \subseteq X \subseteq B \cup A^c$；
-3. 恒有唯一解 $X = A \triangle B$。
+1. 有解当且仅当 $A\subseteq B$。并集必须包含 $A$。要使并集恰为 $B$，$X$ 需要补齐 $B$ 中不在 $A$ 的元素，又不能引入 $B$ 外的元素。因此全部解为 $B\setminus A\subseteq X\subseteq B$。
+2. 有解当且仅当 $B\subseteq A$。交集只能取到 $A$ 的元素。在 $A$ 内，$X$ 必须恰好选取 $B$ 的元素。在 $A$ 外可以任意选取。因此全部解为 $B\subseteq X\subseteq B\cup A^c$。
+3. 两边同时与 $A$ 作对称差。由结合律及 $A\triangle A=\emptyset$，得 $X=A\triangle B$。代回有 $A\triangle(A\triangle B)=B$，所以此解存在且唯一。
 :::
 
 ### 数理逻辑与数学证明
@@ -360,11 +373,13 @@ $\displaystyle x \in \left(\bigcup_{i \in I} A_i\right)^c \Leftrightarrow \neg \
 :::
 
 ::: exercise {#ex-sets-23 title="极限定义的逻辑"}
-实数函数极限的定义为 $\forall \varepsilon > 0, \exists \delta > 0, \forall x \in D, \left(0 < \left\lvert x - a \right\rvert < \delta \to \left\lvert f\left(x\right) - L \right\rvert < \varepsilon\right)$。写出它的严格否定形式，并思考该练习为何对数学分析至关重要。
+设 $D\subseteq\RR$，$f\colon D\to\RR$，$a$ 为 $D$ 的聚点，$L\in\RR$。称 $f$ 在 $a$ 处的极限为 $L$，是指 $\forall \varepsilon > 0, \exists \delta > 0, \forall x \in D, \left(0 < \left\lvert x - a \right\rvert < \delta \to \left\lvert f\left(x\right) - L \right\rvert < \varepsilon\right)$。写出它的严格否定形式，并思考该练习为何对数学分析至关重要。
 :::
 
 ::: solution {fold="closed"}
-严格否定为 $\exists \varepsilon > 0, \forall \delta > 0, \exists x \in D, \left(0 < \left\lvert x - a \right\rvert < \delta \land \left\lvert f\left(x\right) - L \right\rvert \geq \varepsilon\right)$。这是严格证明函数极限不存在或不等于 $L$ 的逻辑基础。
+严格否定为 $\exists \varepsilon > 0, \forall \delta > 0, \exists x \in D, \left(0 < \left\lvert x - a \right\rvert < \delta \land \left\lvert f\left(x\right) - L \right\rvert \geq \varepsilon\right)$。这里的 $\varepsilon$ 要先选定。无论邻域取得多小，都能在其中找到一个不同于 $a$ 的点，使函数值到 $L$ 的距离至少为 $\varepsilon$。
+
+对固定的 $L$，这只排除了一个候选值。例如 $f(x)=x$ 在 $a=0$ 处不趋于 $1$，却趋于 $0$。若要证明有限极限不存在，须对每个 $L\in\RR$ 都证明上述否定式，所选的 $\varepsilon$ 可以依赖于 $L$。
 :::
 
 ::: exercise {#ex-sets-24 title="真值表"}
@@ -509,7 +524,21 @@ $\left(x, y\right) \in A \times \left(B \cup C\right) \Leftrightarrow x \in A \l
 :::
 
 ::: solution {fold="closed"}
-$R_1$ 自反、对称、反对称、传递（既是等价关系也是偏序）；$R_2, R_4$ 自反、反对称、传递（偏序）；$R_3$ 反自反、反对称、传递（严格全序）；$R_5$ 自反、对称但不传递。
+这里的偏序指自反、反对称且传递的关系。
+
+| 关系 | 自反 | 反自反 | 对称 | 反对称 | 传递 | 等价关系 | 偏序 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $R_1$ | 是 | 否 | 是 | 是 | 是 | 是 | 是 |
+| $R_2$ | 是 | 否 | 否 | 是 | 是 | 否 | 是 |
+| $R_3$ | 否 | 是 | 否 | 是 | 是 | 否 | 否 |
+| $R_4$ | 是 | 否 | 否 | 是 | 是 | 否 | 是 |
+| $R_5$ | 是 | 否 | 是 | 否 | 否 | 否 | 否 |
+
+相等关系同时具有对称性和反对称性。对于 $\leq$ 和 $<$，取 $1,2$ 即可排除对称性。严格小于关系中 $a<b$ 与 $b<a$ 不可能同时成立，故反对称性空真。它是严格全序，不满足自反性。
+
+正整数中 $a\mid a$。由 $b=ak$ 和 $c=b\ell$ 得 $c=a(k\ell)$，故整除关系传递。若又有 $a=bm$，则 $km=1$，正整数 $k,m$ 只能都为 $1$，故 $a=b$。由 $1\mid2$ 而 $2\nmid1$ 可排除对称性。
+
+绝对值距离关于两点对称，且每个点到自身的距离为零。$0$ 与 $1$ 互相关联却不同，排除了反对称性。$0$ 与 $1$、$1$ 与 $2$ 分别关联，$0$ 与 $2$ 却不关联，排除了传递性。
 :::
 
 ::: exercise {#ex-sets-35 title="关系矩阵与有向图"}
@@ -564,7 +593,10 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-第二类斯特林数 $S\left(4, 2\right) = 7$，$S\left(4, 3\right) = 6$；贝尔数 $B_4 = 1 + 7 + 6 + 1 = 15$；等价关系总数亦为 $15$。
+1. 先选一个非空真子集，另一个块由补集确定。两个块交换顺序得到同一划分，共有 $(2^4-2)/2=7$ 种。
+2. 三个块的大小只能为 $2,1,1$。选定唯一的二元块即可，共有 $\binom42=6$ 种。
+3. 分成一块或四块各有一种，合计 $1+7+6+1=15$ 种。
+4. 划分的每个块就是一个等价类，因此等价关系也有 $15$ 个。
 :::
 
 ::: exercise {#ex-sets-40 title="等价关系与划分定理"}
@@ -642,7 +674,11 @@ $A$: $\inf = 0, \sup = 1$，无最值；$B$: $\inf = 0, \sup = 1$，无最小，
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle \sup \mathcal{A} = \bigcup_{A \in \mathcal{A}} A$，$\displaystyle \inf \mathcal{A} = \bigcap_{A \in \mathcal{A}} A$。当 $\mathcal{A} = \emptyset$ 时，$\sup \emptyset = \emptyset$，$\inf \emptyset = X$。故为完备格。
+令 $B=\bigcup_{A\in\mathcal A} A$。每个 $A\in\mathcal A$ 都包含于 $B$，所以 $B$ 是上界。若 $C$ 也是上界，则每个 $A$ 都包含于 $C$，因而 $B\subseteq C$。这证明 $B=\sup\mathcal A$。
+
+令 $D=\{x\in X\mid\forall A\in\mathcal A,\ x\in A\}$。它包含于每个 $A\in\mathcal A$。任一下界中的元素都属于每个 $A$，所以该下界包含于 $D$。因此 $D=\inf\mathcal A$，即在 $X$ 中取的交集。
+
+若 $\mathcal A=\emptyset$，没有集合能为并集提供元素，而 $D$ 中的全称条件对每个 $x\in X$ 都空真。故空族的上确界为 $\emptyset$，下确界为 $X$。任意子族都有上、下确界，故幂集是完备格。
 :::
 
 ::: exercise {#ex-sets-48 title="整除格"}
@@ -683,14 +719,12 @@ $\displaystyle \sup \mathcal{A} = \bigcup_{A \in \mathcal{A}} A$，$\displaystyl
 :::
 
 ::: solution {fold="closed"}
-1. 非单、非满、非双；
-2. 非单、满、非双；
-3. 单、满、双；
-4. 单、非满、非双；
-5. 单、满、双；
-6. 单、非满、非双。
-
-判断满射必须结合陪域。
+1. $1$ 与 $-1$ 同像，且 $-1$ 没有原像，故既非单射也非满射。
+2. 同像的反例仍然成立。每个 $y\geq0$ 都有原像 $\sqrt y$，故满射但非单射。
+3. 定义域也限制为非负实数后，每个 $y\geq0$ 恰有一个原像 $\sqrt y$，故为双射。
+4. 指数函数严格递增，故为单射。它取不到 $0$，故非满射。
+5. 每个 $y>0$ 恰有一个原像 $\ln y$，故为双射。
+6. $2m+1=2n+1$ 推出 $m=n$，故为单射。像集只含奇数，故到 $\ZZ$ 的映射不是满射。
 :::
 
 ::: exercise {#ex-sets-52 title="有限集合上的函数计数"}
@@ -760,7 +794,11 @@ $\left(f \circ g\right)\left(x\right) = 2x^2 - 5$；$\left(g \circ f\right)\left
 :::
 
 ::: solution {fold="closed"}
-若 $f\left(a\right) = f\left(b\right)$，则 $g\left(f\left(a\right)\right) = g\left(f\left(b\right)\right) \Rightarrow a = b$；若 $g \circ f$ 满射，则每个 $c = g\left(f\left(a\right)\right)$ 都在 $g$ 像中。单射/满射复合直接按定义验。统一反例：$A = C = \left\{0\right\}, B = \left\{0, 1\right\}, f\left(0\right) = 0, g\left(0\right) = g\left(1\right) = 0$，此时 $g \circ f$ 为双射但 $f$ 非满且 $g$ 非单。
+1. 若 $f(a)=f(a')$，则 $g(f(a))=g(f(a'))$。由复合映射的单射性得 $a=a'$。
+2. 任取 $c\in C$，由复合映射满射可取 $a\in A$ 使 $g(f(a))=c$。因此 $b=f(a)$ 就是 $c$ 在 $g$ 下的一个原像。
+3. 若两者均为单射，从 $g(f(a))=g(f(a'))$ 先由 $g$ 的单射性得 $f(a)=f(a')$，再由 $f$ 的单射性得 $a=a'$。若两者均为满射，任取 $c\in C$，先取 $b$ 使 $g(b)=c$，再取 $a$ 使 $f(a)=b$，则 $g(f(a))=c$。
+
+最后两个断言都不成立。取 $A=C=\{0\}$、$B=\{0,1\}$，令 $f(0)=0$、$g(0)=g(1)=0$。复合映射是单元素集上的恒等映射，但 $g$ 非单射，$f$ 非满射。
 :::
 
 ::: exercise {#ex-sets-58 title="左逆与右逆"}
@@ -779,7 +817,11 @@ $\left(f \circ g\right)\left(x\right) = 2x^2 - 5$；$\left(g \circ f\right)\left
 :::
 
 ::: solution {fold="closed"}
-等价关系性质由相等关系继承。定义 $\varphi \colon A / {\sim} \to f\left(A\right)$ 为 $\varphi\left(\left[x\right]\right) = f\left(x\right)$，易验其良定义且为双射。这正是抽象代数第一同态定理 $G / \ker f \cong \im f$ 的集合论内核。
+相等关系自反、对称且传递。将这三条性质分别用于函数值，立即得到 $\sim$ 为等价关系。
+
+定义 $\varphi\colon A/{\sim}\to f(A)$，令 $\varphi([x])=f(x)$。若 $[x]=[y]$，则 $x\sim y$，故 $f(x)=f(y)$，定义与代表元的选取无关。反过来，若两类的像相等，则 $x\sim y$，从而两类相同，故 $\varphi$ 单射。每个 $z\in f(A)$ 都可写成 $f(x)$，于是 $[x]$ 是它的原像，故 $\varphi$ 满射。
+
+若 $f\colon G\to H$ 还是群同态，则 $f(x)=f(y)$ 当且仅当 $y^{-1}x\in\ker f$。此时等价类就是核的陪集。上述双射还保持乘法，因为 $f(xy)=f(x)f(y)$，故得到群同构 $G/\ker f\cong f(G)$。
 :::
 
 ::: exercise {#ex-sets-60 title="示性函数与幂集"}
@@ -826,7 +868,13 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-第一式利用 $x \in A \land \left(\exists i, x \in B_i\right) \Leftrightarrow \exists i, \left(x \in A \land x \in B_i\right)$；第二式用全称量词与析取；第三式用 $x \in A \land \left(\forall i, x \notin B_i\right)$。
+任取全集中的 $x$。
+
+1. $x$ 属于左边，恰好要求 $x\in A$ 且存在 $i\in I$ 使 $x\in B_i$。这等价于存在 $i\in I$ 使 $x\in A\cap B_i$，即 $x$ 属于右边。
+2. 若 $x\in A$，则两边都含 $x$。若 $x\notin A$，则两边含 $x$ 的条件都是对每个 $i\in I$ 有 $x\in B_i$。
+3. 左边要求 $x\in A$ 且对所有 $i\in I$ 都有 $x\notin B_i$。这推出 $x$ 属于每个 $A\setminus B_i$。反过来，若 $x$ 属于每个差集，任取一个 $i_0\in I$ 即得 $x\in A$，再由各差集的定义知 $x$ 不属于任何 $B_i$。
+
+第三式用到了 $I\ne\emptyset$。若 $I$ 为空，左边等于 $A$，右边是在全集中取的空交，等于全集。
 :::
 
 ::: exercise {#ex-sets-64 title="单调集合序列"}
@@ -854,7 +902,9 @@ $\displaystyle \limsup A_n = \left\{1, 2, 3, 4\right\}$，$\displaystyle \liminf
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle \limsup A_n = \left[-1, 1\right]$，$\displaystyle \liminf A_n = \left\{0\right\}$（负数在奇数项反复出现，正数在偶数项反复出现，仅 $0$ 恒在所有项中）。
+所有区间都包含于 $[-1,1]$。其中 $[-1,0]$ 的每个点属于全部奇数项，$[0,1]$ 的每个点属于全部偶数项，故 $\limsup A_n=[-1,1]$。
+
+点 $0$ 属于每一项。对任意 $x\ne0$，取 $N>1/|x|$。当 $n\ge N$ 时，若 $x>0$，则每个奇数项都漏掉 $x$；若 $x<0$，则每个偶数项都漏掉 $x$。因此没有非零点从某项起始终属于 $A_n$，故 $\liminf A_n=\{0\}$。
 :::
 
 ::: exercise {#ex-sets-67 title="倍数集合的极限"}
@@ -886,7 +936,9 @@ $\displaystyle \limsup A_n = \left[-1, 1\right]$，$\displaystyle \liminf A_n = 
 :::
 
 ::: solution {fold="closed"}
-任意有限交 $\displaystyle \bigcap_{i=1}^k \left[n_i, +\infty\right) = \left[\max_i n_i, +\infty\right) \neq \emptyset$，但全体交为空；开覆盖中任意有限子族之并形如 $\left(1/N, 1\right)$，无法覆盖 $\left(0, 1/N\right]$。
+任取非空有限指标集 $F$，令 $N=\max F$。由于 $A_n$ 递减，$\bigcap_{n\in F}A_n=[N,+\infty)$ 非空。但任取实数 $x$，选正整数 $n>x$ 就有 $x\notin A_n$，故全体的交为空。
+
+对于第二问，给定 $0<x<1$，取整数 $n>1/x$，就有 $x\in(1/n,1)$，故这族开区间确实覆盖 $(0,1)$。若只选非空有限个区间，令 $N$ 为所选指标中的最大值，则它们的并恰为 $(1/N,1)$，漏掉了 $1/N$。空子族也不能覆盖，故无有限子覆盖。
 :::
 
 ### 集合代数、σ-代数、滤子与理想
@@ -904,7 +956,18 @@ $\mathcal{A}_1, \mathcal{A}_3, \mathcal{A}_4$ 既是集合代数也是 $\sigma$-
 :::
 
 ::: solution {fold="closed"}
-$\sigma\left(\left\{A\right\}\right) = \left\{\emptyset, A, A^c, \Omega\right\}$。$\sigma\left(\left\{A, B\right\}\right)$ 的 $4$ 个非空原子为 $A \cap B = \left\{3\right\}$、$A \cap B^c = \left\{1, 2\right\}$、$A^c \cap B = \left\{4, 5\right\}$、$A^c \cap B^c = \left\{6\right\}$，所有原子不交并共 $2^4 = 16$ 个集合。
+单独用 $A$ 划分样本空间，得到两个非空原子 $A$ 与 $A^c$。它们的所有可能的并组成 $\sigma(\{A\})=\{\emptyset,A,A^c,\Omega\}$，共 $4$ 个集合。
+
+再用 $B$ 细分，得到
+
+$$
+\begin{aligned}
+A\cap B&=\{3\}, & A\cap B^c&=\{1,2\},\\
+A^c\cap B&=\{4,5\}, & A^c\cap B^c&=\{6\}.
+\end{aligned}
+$$ {numbered=false}
+
+这四块由补和交得到，故都在生成的 $\sigma$-代数中。反过来，任取若干块作并所得的集合族对补和可数并封闭，且包含 $A,B$，故恰为 $\sigma(\{A,B\})$。四块两两不交且非空，每块可独立选取或舍去，故有 $2^4=16$ 个集合。
 :::
 
 ::: exercise {#ex-sets-73 title="有限 $\\sigma$-代数计数"}
@@ -948,7 +1011,18 @@ $X \in \mathcal{F}$ 且补集封闭显然；对可数族 $\left\{A_n\right\}$，
 :::
 
 ::: solution {fold="closed"}
-单点集为闭集，$\left[a, b\right) = \left[a, +\infty\right) \cap \left(-\infty, b\right)$，$\ZZ, \QQ$ 为可数单点并，$\RR \setminus \QQ = \QQ^c$。利用有理数稠密性，任意 $\left(-\infty, x\right]$ 与开区间均可由有理端点射线经可数交并得到，而任意实开集为可数个有理端点开区间之并，故生成完整 $\mathcal{B}\left(\RR\right)$。
+单点集 $\{a\}$ 闭，$[a,b)=[a,+\infty)\cap(-\infty,b)$ 是闭集与开集的交。$\ZZ$ 与 $\QQ$ 都是可数个单点集的并，取补又得到无理数集。它们均为博雷尔集。
+
+令 $\mathcal G=\sigma(\{(-\infty,q]\mid q\in\QQ\})$。生成元都是闭集，所以 $\mathcal G\subseteq\mathcal B(\RR)$。反过来，对任意实数 $t$，由有理数的稠密性，
+
+$$
+\begin{aligned}
+(-\infty,t)&=\bigcup_{q\in\QQ,\ q<t}(-\infty,q],\\
+(-\infty,t]&=\bigcap_{q\in\QQ,\ q>t}(-\infty,q].
+\end{aligned}
+$$ {numbered=false}
+
+两式都只用可数次运算。因此 $(a,b)=(-\infty,b)\setminus(-\infty,a]$ 属于 $\mathcal G$。每个开集都是包含在其中的所有有理端点开区间的并，这些区间至多可数，故 $\mathcal G$ 包含所有开集。于是 $\mathcal B(\RR)\subseteq\mathcal G$。
 :::
 
 ::: exercise {#ex-sets-78 title="$\\pi$-系统与 $\\lambda$-系统"}
@@ -956,7 +1030,13 @@ $X \in \mathcal{F}$ 且补集封闭显然；对可数族 $\left\{A_n\right\}$，
 :::
 
 ::: solution {fold="closed"}
-$\left(-\infty, a\right] \cap \left(-\infty, b\right] = \left(-\infty, \min\left(a, b\right)\right]$，故 $\mathcal{C}$ 为 $\pi$-系统。令 $\mathcal{D} = \left\{A \in \mathcal{B}\left(\RR\right) \mid \mu\left(A\right) = \nu\left(A\right)\right\}$，由概率测度归一性与可数可加性易验 $\mathcal{D}$ 为 $\lambda$-系统，由 $\pi$-$\lambda$ 定理得 $\mathcal{B}\left(\RR\right) = \sigma\left(\mathcal{C}\right) \subseteq \mathcal{D}$，即 $\mu = \nu$。
+两个左射线的交仍是左射线，端点为两端点的较小者，所以 $\mathcal C$ 是 $\pi$-系统。令 $\mathcal D=\{E\in\mathcal B(\RR)\mid\mu(E)=\nu(E)\}$。
+
+1. 两个概率测度在 $\RR$ 上都取值 $1$，故 $\RR\in\mathcal D$。
+2. 若 $E\in\mathcal D$，则 $\mu(E^c)=1-\mu(E)=1-\nu(E)=\nu(E^c)$。
+3. 若 $E_n\in\mathcal D$ 两两不交，则可数可加性给出 $\mu(\bigcup_n E_n)=\sum_n\mu(E_n)=\sum_n\nu(E_n)=\nu(\bigcup_n E_n)$。
+
+故 $\mathcal D$ 是 $\lambda$-系统。由题设 $\mathcal C\subseteq\mathcal D$，再由 $\pi$-$\lambda$ 定理得 $\sigma(\mathcal C)\subseteq\mathcal D$。由 @ref(ex-sets-77)，仅有理端点的射线就能生成博雷尔集族，而这些射线都是闭集，故 $\sigma(\mathcal C)=\mathcal B(\RR)$。于是两测度在整个博雷尔集族上相等。
 :::
 
 ::: exercise {#ex-sets-79 title="滤子与超滤子"}
@@ -964,7 +1044,9 @@ $\left(-\infty, a\right] \cap \left(-\infty, b\right] = \left(-\infty, \min\left
 :::
 
 ::: solution {fold="closed"}
-余有限族满足真滤子三条公理，但偶数集与奇数集均不在其中，故非超滤子。对 $\mathcal{U}_a$，任给 $A \subseteq X$ 必有 $a \in A$ 或 $a \in A^c$ 恰有一成立，故为主超滤子。
+$\NN$ 的补集为空，空集的补集无限，故 $\NN\in\mathcal F$ 且 $\emptyset\notin\mathcal F$。若 $A\in\mathcal F$ 且 $A\subseteq B\subseteq\NN$，则 $B^c\subseteq A^c$ 有限。若 $A,B\in\mathcal F$，则 $(A\cap B)^c=A^c\cup B^c$ 有限。这就验证了真滤子的条件。偶数集和它的补集都无限，两者都不属于 $\mathcal F$，故它不是超滤子。
+
+$\mathcal U_a$ 含 $X$ 而不含空集。含 $a$ 的集合的任意超集仍含 $a$，两个这样的集合的交也含 $a$。因此它是真滤子。对任意 $A\subseteq X$，$A,A^c$ 中恰有一个含 $a$，故 $\mathcal U_a$ 是超滤子。
 :::
 
 ::: exercise {#ex-sets-80 title="理想与布尔代数"}
@@ -1042,11 +1124,13 @@ $$
 s_1 = 10110\dots, \quad s_2 = 01001\dots, \quad s_3 = 11010\dots, \quad s_4 = 00101\dots, \quad s_5 = 10110\dots
 $$ {numbered=false}
 
-构造一个不属于此列表的无限序列，写出其前五位，并解释为何无论列表如何延续都不可能包含该序列。
+对任意一种把此列表补全的方式，利用补全后的列表构造一条不在其中的无限序列，写出其前五位，并证明构造有效。
 :::
 
 ::: solution {fold="closed"}
-取 $t_n = 1 - s_n\left(n\right)$。按题设前五位对角线 $1, 1, 0, 0, 0$ 取反，新序列开头为 $00111\dots$。对每个 $n$，新序列第 $n$ 位与 $s_n$ 不同，故无论列表如何延续均不可能包含 $t$。
+对任意给定的完整列表，定义 $t_n=1-s_n(n)$。前五个对角元依次为 $1,1,0,0,0$，所以 $t$ 以 $00111$ 开头。对每个 $n$，$t$ 与第 $n$ 行至少在第 $n$ 位不同，故不在列表中。
+
+这里是对每种续写分别构造一个 $t$。只有前五位已经确定，不能预先固定一条完整序列来避开所有可能的续写。
 :::
 
 ::: exercise {#ex-sets-88 title="代数数与超越数"}
@@ -1059,7 +1143,10 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-固定次数 $d$ 的整系数多项式集合可嵌入 $\ZZ^{d+1}$ 而可数，对 $d \in \NN$ 取可数并仍可数；每个非零 $d$ 次多项式至多有 $d$ 个实根，故实代数数集是可数个有限集之并，至多可数且含 $\QQ$，从而可数无限。若实超越数也可数，则 $\RR$ 将可数，矛盾。
+1. 对每个 $d\in\NN$，次数为 $d$ 的整系数多项式由 $d+1$ 个整数系数唯一确定，故至多可数。对 $d$ 取可数并，再单独加入零多项式，就得到全部整系数多项式。光是整数常数多项式就有无穷多个。
+2. 非零常数没有根。若 $d$ 次多项式 $p$ 有实根 $r$，则 $p(x)=(x-r)q(x)$，其中 $q$ 为 $d-1$ 次实系数多项式。其余不同实根都是 $q$ 的根。归纳得 $p$ 至多有 $d$ 个不同实根。
+3. 非零整系数多项式的实根集之并是可数个有限集的并，故至多可数。任意有理数 $m/n$ 都是 $nx-m$ 的根，故实代数数集无限。
+4. 若实超越数也至多可数，则它与实代数数的并 $\RR$ 至多可数，与实数集不可数矛盾。
 :::
 
 ::: exercise {#ex-sets-89 title="康托尔定理"}
@@ -1109,7 +1196,17 @@ $\aleph_0 + 100 = \aleph_0 + \aleph_0 = \aleph_0 \cdot \aleph_0 = \aleph_0^2 = \
 :::
 
 ::: solution {fold="closed"}
-示性函数得 $\left\lvert \mathcal{P}\left(\NN\right) \right\rvert = \left\lvert \left\{0, 1\right\}^\NN \right\rvert$。映射 $\displaystyle f\left(\left(a_n\right)_{n \geq 0}\right) = \sum_{n=0}^\infty \left(2 a_n\right) / 3^{n+1}$ 是 $\left\{0, 1\right\}^\NN \to \RR$ 的单射；反方向 $x \mapsto \left\{q \in \QQ \mid q < x\right\}$ 是 $\RR \to \mathcal{P}\left(\QQ\right) \cong \mathcal{P}\left(\NN\right)$ 的单射。由 CSB 定理三者等势。
+子集 $A\subseteq\NN$ 与示性函数 $\mathbf1_A$ 一一对应，逆映射把序列送到所有取值为 $1$ 的下标组成的集合。
+
+令 $f(a)=\sum_{n=0}^{\infty}2a_n/3^{n+1}$。若两列首次在第 $k$ 位不同，不妨设 $a_k=1$、$b_k=0$。即使后面每一位都尽量抵消这一差异，仍有
+
+$$
+f(a)-f(b)\geq\frac{2}{3^{k+1}}-
+\sum_{n=k+1}^{\infty}\frac{2}{3^{n+1}}
+=\frac{1}{3^{k+1}}>0.
+$$ {numbered=false}
+
+故 $f$ 单射。反方向令 $D_x=\{q\in\QQ\mid q<x\}$。若 $x<y$，则存在 $x<q<y$ 的有理数 $q$，于是 $q\in D_y\setminus D_x$。故 $x\mapsto D_x$ 单射。由 @ref(ex-sets-84)，给有理数编号即可把 $\mathcal P(\QQ)$ 与 $\mathcal P(\NN)$ 一一对应。两方向的单射结合 @ref(ex-sets-90) 即得结论。
 :::
 
 ::: exercise {#ex-sets-94 title="实数空间的基数"}
@@ -1141,7 +1238,13 @@ $2^{\aleph_0} \leq \aleph_0^{\aleph_0} \leq \left(2^{\aleph_0}\right)^{\aleph_0}
 :::
 
 ::: solution {fold="closed"}
-由 $A = \left(A \setminus B\right) \sqcup B$ 得 $\mathfrak{c} = \left\lvert A \setminus B \right\rvert + \left\lvert B \right\rvert$；因 $\left\lvert B \right\rvert \leq \aleph_0 < \mathfrak{c}$，在 ZFC 下必有 $\left\lvert A \setminus B \right\rvert = \mathfrak{c}$。由此无理数集与实超越数集的基数均为 $\mathfrak{c}$。
+令 $\kappa=|A\setminus B|$。若 $\kappa\leq\aleph_0$，则 $A$ 为两个至多可数集的并，与 $|A|=\mathfrak c$ 矛盾。故 $\kappa>\aleph_0$。在 ZFC 中，无限基数加上不超过它的基数仍为自身，因而
+
+$$
+\kappa\leq |A|=\kappa+|B|\leq\kappa+\kappa=\kappa.
+$$ {numbered=false}
+
+这就证明了 $\kappa=\mathfrak c$。分别从 $\RR$ 中去掉有理数集和实代数数集，由 @ref(ex-sets-84) 和 @ref(ex-sets-88) 知去掉的集合均可数，故无理数集和实超越数集的基数均为 $\mathfrak c$。
 :::
 
 ::: exercise {#ex-sets-98 title="Aleph 数与 Beth 数"}
@@ -1279,7 +1382,12 @@ $1 + \omega = \omega$；$\omega + 1 = \omega + 1$；$5 + \omega + 3 = \omega + 3
 :::
 
 ::: solution {fold="closed"}
-$\operatorname{cf}\left(0\right) = 0$，$\operatorname{cf}\left(5\right) = 1$，$\operatorname{cf}\left(\omega\right) = \omega$，$\operatorname{cf}\left(\omega + 1\right) = 1$，$\operatorname{cf}\left(\omega^2\right) = \omega$，$\operatorname{cf}\left(\omega_1\right) = \omega_1$，$\operatorname{cf}\left(\aleph_\omega\right) = \aleph_0 < \aleph_\omega$，故 $\aleph_\omega$ 为奇异基数。
+以下在 ZFC 中计算。子集 $D\subseteq\alpha$ 共尾，指每个 $\xi<\alpha$ 都有某个 $\eta\in D$ 满足 $\xi\leq\eta$。
+
+- 空集在 $0$ 中共尾，故 $\operatorname{cf}(0)=0$。后继序数有最大元素，该元素单独构成共尾集，故 $5$ 和 $\omega+1$ 的共尾度均为 $1$。
+- 非零极限序数中，非空有限集有最大元，不可能共尾。$\omega$ 中的自然数列、$\omega^2$ 中的 $(\omega\cdot n)_{n<\omega}$ 各自共尾，故两者的共尾度均为 $\omega$。
+- 任一可数集 $D\subseteq\omega_1$ 都有严格上界 $\bigcup_{\xi\in D}(\xi+1)$。这是可数多个可数序数的并，仍小于 $\omega_1$，故 $\operatorname{cf}(\omega_1)=\omega_1$。
+- 由极限指标处的定义，$\aleph_\omega=\sup_{n<\omega}\aleph_n$。这给出可数共尾序列，所以 $\operatorname{cf}(\aleph_\omega)=\aleph_0<\aleph_\omega$，它是奇异基数。
 :::
 
 ::: exercise {#ex-sets-110 title="康托尔标准形"}
@@ -1415,12 +1523,12 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 :::
 
 ::: solution {fold="closed"}
-1. 错；
-2. 错（独立性指公理体系无法决定，而非无真值）；
-3. 对；
-4. 对；
-5. 错（违背哥德尔第二不完备定理）；
-6. 错（完备性定理刻画一阶逻辑语法与语义一致，不完备定理刻画特定算术理论句子的可判定性，主题不同）。
+1. 错。若 ZFC 相容，则在 ZFC 中不能证明 $\neg\mathrm{CH}$，也不能证明 $\mathrm{CH}$。
+2. 错。独立性涉及公理能推出什么。在每个固定的 ZFC 模型中，CH 仍有确定的真值。
+3. 对。哥德尔的可构造宇宙给出相对相容性结果，甚至可将 CH 加强为广义连续统假设。
+4. 对。科恩利用力迫法证明了加入 $\neg\mathrm{CH}$ 的相对相容性。
+5. 错。按通常的算术化方式表达相容性时，哥德尔第二不完备定理表明，相容的 ZFC 不能证明自身的相容性。
+6. 错。一阶逻辑完备性定理说，若一个句子在某理论的全部模型中成立，就能从该理论形式地推出它。不完备定理说，满足适当条件的相容、可有效公理化且足以表达算术的理论中，存在既不能证明又不能否证的句子。由完备性，这样的句子在该理论的不同模型中可以有不同真值。
 :::
 
 ::: exercise {#ex-sets-123 title="可构造宇宙"}
@@ -1428,7 +1536,9 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 :::
 
 ::: solution {fold="closed"}
-归纳证 $L_n = V_n$：$n = 0$ 显然；若 $L_n = V_n$，因 $V_n$ 有限，其任一子集 $\left\{a_1, \dots, a_k\right\}$ 均可由带参数的有限析取公式 $x = a_1 \lor \dots \lor x = a_k$ 定义，故 $\operatorname{Def}\left(L_n\right) = \mathcal{P}\left(V_n\right) = V_{n+1}$。无限层级上子集未必能由单个有限长一阶公式及有限参数定义，故不能直接推广。
+$L_0=V_0=\emptyset$。若 $L_n=V_n$，则因 $V_n$ 有限，每个非空子集 $\{a_1,\dots,a_k\}$ 都可用带参数公式 $x=a_1\lor\cdots\lor x=a_k$ 定义。空集用 $x\ne x$ 定义。因此 $\operatorname{Def}(L_n)=\mathcal P(V_n)$，即 $L_{n+1}=V_{n+1}$。
+
+在第一个极限层取并仍有 $L_\omega=V_\omega$。这一层是可数无限集，因为各有限层均有限，且每个自然数都出现在某一层。有限长公式只有可数多个，从该层选取的有限参数元组也只有可数多个，故 $L_{\omega+1}$ 至多可数。但 $V_{\omega+1}=\mathcal P(V_\omega)$ 不可数。因此两者在 $\omega+1$ 层已经不同。
 :::
 
 ::: exercise {#ex-sets-124 title="迫使法的初步构造"}
@@ -1474,7 +1584,10 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 :::
 
 ::: solution {fold="closed"}
-若 $S$ 有界于 $\beta$，则尾区间 $\left[\beta + 1, \omega_1\right)$ 是与 $S$ 不交的闭无界集，矛盾；又 $\operatorname{cf}\left(\omega_1\right) = \omega_1$，任何可数集必有界，故 $S$ 不可数。对任意两闭无界集 $C, D$，交替递增选取可数序列取上确界可证 $C \cap D$ 仍闭无界，故 $S \cap \left(C \cap D\right) \neq \emptyset$，即 $S \cap C$ 仍驻定。
+1. 若 $S$ 有上界 $\beta<\omega_1$，则尾区间 $[\beta+1,\omega_1)$ 闭且无界，却与 $S$ 不交，矛盾。
+2. 由 @ref(ex-sets-109)，每个可数子集都在 $\omega_1$ 中有界。由第 1 问，$S$ 不可数。
+3. 任取闭无界集 $D\subseteq\omega_1$。$C\cap D$ 的每个非零极限点也是两者的极限点，故交集闭。为证无界，给定 $\beta<\omega_1$，利用两者无界交替选取
+   $\beta<c_0<d_0<c_1<d_1<\cdots$，其中 $c_n\in C$、$d_n\in D$。两列有共同上确界 $\delta$，由第 2 问所用的共尾度结论，$\delta<\omega_1$。两列均严格递增，故 $\delta$ 是两者的极限点，从而 $\delta\in C\cap D$ 且 $\delta>\beta$。于是 $C\cap D$ 闭无界，驻定性给出 $(S\cap C)\cap D\ne\emptyset$。由 $D$ 的任意性，$S\cap C$ 驻定。
 :::
 
 ::: exercise {#ex-sets-128 title="无限 Ramsey 定理"}
@@ -1482,7 +1595,9 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 :::
 
 ::: solution {fold="closed"}
-任取 $a_0 \in \NN$，由无限鸽巢原理存在无限集 $M_0$ 使 $a_0$ 与 $M_0$ 中所有元素连边同色 $c_0$；递归在 $M_k$ 中取 $a_{k+1}$ 及同色无限子集 $M_{k+1}$，得递增列 $a_0 < a_1 < \dots$ 与颜色列 $c_0, c_1, \dots$。两色中必有一色出现无穷多次，保留对应 $a_i$ 即得无限单色集 $H$。
+令 $M_{-1}=\NN$。第 $k$ 步取 $a_k=\min M_{k-1}$，把 $M_{k-1}\setminus\{a_k\}$ 中的元素 $b$ 按 $\{a_k,b\}$ 的颜色分为两类。至少一类无限，取这样的一类为 $M_k$，记对应颜色为 $c_k$。这样 $a_{k+1}>a_k$，且 $M_k\subseteq M_{k-1}$。
+
+在颜色列中至少有一种颜色 $c$ 出现无穷多次。令 $H=\{a_i\mid c_i=c\}$。任取其中两点 $a_i,a_j$，设 $i<j$。由于 $a_j\in M_{j-1}\subseteq M_i$，这对点的颜色正是 $c_i=c$。故 $H$ 是无限单色集。
 :::
 
 ::: exercise {#ex-sets-129 title="博雷尔层级"}
@@ -1490,7 +1605,9 @@ CH 不成立意味着 $\aleph_0 < \aleph_1 < \mathfrak{c}$，即 $\NN$ 与 $\RR$
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle \QQ = \bigcup_{q \in \QQ} \left\{q\right\}$ 为可数闭集之并（$F_\sigma$）；取补得 $\displaystyle \RR \setminus \QQ = \bigcap_{q \in \QQ} \left(\RR \setminus \left\{q\right\}\right)$ 为可数开集之交（$G_\delta$）。若 $\QQ$ 亦为 $G_\delta$，则与 $\RR \setminus \QQ$ 的表示合并得到可数个稠密开集之交为 $\emptyset$，与贝尔纲定理矛盾。
+$\QQ=\bigcup_{q\in\QQ}\{q\}$ 是可数个闭集的并，故为 $F_\sigma$ 集。取补得 $\RR\setminus\QQ=\bigcap_{q\in\QQ}(\RR\setminus\{q\})$，故为 $G_\delta$ 集。
+
+若还有 $\QQ=\bigcap_{n=1}^\infty U_n$，其中每个 $U_n$ 都开，则每个 $U_n$ 因包含稠密集 $\QQ$ 而稠密。每个 $\RR\setminus\{q\}$ 也开且稠密。实数空间完备，贝尔纲定理保证这两列开集合在一起的交集稠密。然而该交集等于 $\QQ\cap(\RR\setminus\QQ)=\emptyset$，矛盾。
 :::
 
 ::: exercise {#ex-sets-130 title="无限博弈与决定性"}
@@ -1526,11 +1643,26 @@ $C_1 = \left[0, 1/3\right] \cup \left[2/3, 1\right]$；$C_2 = \left[0, 1/9\right
 :::
 
 ::: solution {fold="closed"}
-由 $0 \leq \mu\left(C\right) \leq \mu\left(C_n\right) = \left(2/3\right)^n \to 0$ 得 $\mu\left(C\right) = 0$。三进制表示 $\displaystyle C = \left\{\sum_{n=1}^\infty \left(2 a_n\right) / 3^n \mid a_n \in \left\{0, 1\right\}\right\}$ 给出 $\left\{0, 1\right\}^\NN \to C$ 的双射，故 $\left\lvert C \right\rvert = \mathfrak{c}$。由自相似方程 $2 \left(1/3\right)^d = 1$ 得 $d = \left(\ln 2\right) / \left(\ln 3\right) \approx 0.63093$。
+**测度。** 记 $\mu$ 为勒贝格测度。由 $C\subseteq C_n$ 得 $0\leq\mu(C)\leq(2/3)^n$，令 $n\to\infty$ 即得 $\mu(C)=0$。
+
+**基数。** 用 $a_n=0,1$ 分别记录第 $n$ 步保留的两个子区间中选左边还是右边。嵌套闭区间的长度 $3^{-n}$ 趋于零，交集恰有一点，其坐标为
+
+$$
+x=\sum_{n=1}^{\infty}\frac{2a_n}{3^n}.
+$$ {numbered=false}
+
+两个选择序列首次不同时就进入两个不相交的闭区间，故不会得到同一点。反之，每个 $x\in C$ 在每一层恰落入一个保留区间，因而确定唯一的选择序列。这给出双射，故 $|C|=2^{\aleph_0}=\mathfrak c$。
+
+**维数。** 令 $S_0(x)=x/3$，$S_1(x)=(x+2)/3$。由构造有 $C=S_0(C)\cup S_1(C)$。两个相似映射把开集 $(0,1)$ 分别映入互不相交的 $(0,1/3)$ 和 $(2/3,1)$，满足开集条件。由满足开集条件的自相似集维数定理，豪斯多夫维数 $d$ 满足
+
+$$
+2\left(\frac13\right)^d=1,\qquad
+d=\frac{\ln 2}{\ln 3}\approx0.63093.
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-sets-133 title="维塔利不可测集"}
-在 $\left[0, 1\right]$ 上定义 $x \sim y \iff x - y \in \QQ$，用选择公理每类取一代表得集合 $V$。证明平移族 $\left\{V + q \mid q \in \QQ \cap \left[-1, 1\right]\right\}$ 两两不相交，满足 $\displaystyle \left[0, 1\right] \subseteq \bigcup_{q \in \QQ \cap \left[-1, 1\right]} \left(V + q\right) \subseteq \left[-1, 2\right]$，并据此证明 $V$ 不可测。
+在 $\left[0, 1\right]$ 上定义 $x \sim y \iff x - y \in \QQ$，用选择公理每类取一代表得集合 $V$。证明平移族 $\left\{V + q \mid q \in \QQ \cap \left[-1, 1\right]\right\}$ 两两不相交，满足 $\displaystyle \left[0, 1\right] \subseteq \bigcup_{q \in \QQ \cap \left[-1, 1\right]} \left(V + q\right) \subseteq \left[-1, 2\right]$，并据此证明 $V$ 不可测（这里的可测性指勒贝格可测性）。
 :::
 
 ::: solution {fold="closed"}
@@ -1629,11 +1761,13 @@ $\underline{R}\left(A\right) = \left\{1, 2, 6\right\}$，$\overline{R}\left(A\ri
 设 $\left(X, \mathcal{F}, \mu\right)$ 为测度空间。证明：
 
 1. 若 $A_n \uparrow A$，则 $\mu\left(A_n\right) \uparrow \mu\left(A\right)$；
-2. 若 $B_n \downarrow B$ 且 $\mu\left(B_1\right) < +\infty$，则 $\mu\left(B_n\right) \downarrow \mu\left(B\right)$；并构造反例说明有限测度条件的必要性。
+2. 若 $B_n \downarrow B$ 且 $\mu\left(B_1\right) < +\infty$，则 $\mu\left(B_n\right) \downarrow \mu\left(B\right)$；并构造反例说明若直接删去有限测度条件，结论可能失败。
 :::
 
 ::: solution {fold="closed"}
 令 $D_1 = A_1, D_n = A_n \setminus A_{n-1}$（$n \geq 2$），则 $D_n$ 两两不交且 $A_n = \bigsqcup_{k=1}^n D_k, A = \bigsqcup_{k=1}^\infty D_k$，由可数可加性得 $\displaystyle \lim_{n \to \infty} \mu\left(A_n\right) = \sum_{k=1}^\infty \mu\left(D_k\right) = \mu\left(A\right)$。对递减列令 $C_n = B_1 \setminus B_n \uparrow B_1 \setminus B$，结合 $\mu\left(B_1\right) < +\infty$ 得 $\mu\left(B_n\right) = \mu\left(B_1\right) - \mu\left(C_n\right) \to \mu\left(B\right)$。反例：勒贝格测度下 $B_n = \left[n, +\infty\right)$ 测度恒为 $+\infty$，但交集为空（测度 $0$）。
+
+更一般地，只要存在某个 $m$ 使 $\mu(B_m)<\infty$，从第 $m$ 项开始应用上述证明即可。即使每项测度都无限，等式有时也成立，例如 $B_n=\RR$ 恒定不变。因此反例说明的是一般结论不能无条件成立。
 :::
 
 ::: exercise {#ex-sets-143 title="博雷尔－坎泰利引理"}
@@ -1641,7 +1775,27 @@ $\underline{R}\left(A\right) = \left\{1, 2, 6\right\}$，$\overline{R}\left(A\ri
 :::
 
 ::: solution {fold="closed"}
-对任意 $n$ 有 $\displaystyle \limsup A_n \subseteq \bigcup_{k=n}^\infty A_k$，故 $\displaystyle 0 \leq \mathbb{P}\left(\limsup A_n\right) \leq \sum_{k=n}^\infty \mathbb{P}\left(A_k\right) \to 0$，即 $\displaystyle \mathbb{P}\left(\limsup A_n\right) = 0$。含义：当事件概率之和收敛时，几乎必然只有有限多个事件发生（无须独立性假设）。
+对每个正整数 $n$，无穷多次发生必然意味着第 $n$ 次以后（含第 $n$ 次）至少发生一次。因此由概率的单调性与可数半可加性，
+
+$$
+\begin{aligned}
+0\leq\mathbb P(\limsup A_n)
+&\leq\mathbb P\left(\bigcup_{k=n}^\infty A_k\right)\\
+&\leq\sum_{k=n}^\infty\mathbb P(A_k).
+\end{aligned}
+$$ {numbered=false}
+
+右端是收敛级数的尾和，趋于零。故 $\mathbb P(\limsup A_n)=0$，即几乎必然只有有限多个事件发生。这里不要求事件独立。
+
+**在随机变量收敛中的应用。** 设实随机变量 $X_n,X$ 定义在同一概率空间上。若对每个正整数 $m$ 都有
+
+$$
+\sum_{n=1}^\infty \mathbb P\bigl(|X_n-X|\geq 1/m\bigr)<\infty,
+$$ {numbered=false}
+
+则固定 $m$ 后，误差至少为 $1/m$ 的事件无穷多次发生的样本点构成零概率集 $E_m$。可数并 $\bigcup_{m=1}^\infty E_m$ 仍为零概率集。
+
+对于并集外的任意样本点 $\omega$ 和任意 $\varepsilon>0$，先选 $m$ 使 $1/m<\varepsilon$。因为 $\omega\notin E_m$，从某项起恒有 $|X_n(\omega)-X(\omega)|<1/m<\varepsilon$。故 $X_n$ 几乎处处收敛到 $X$。
 :::
 
 ::: exercise {#ex-sets-144 title="随机变量与可测函数"}
@@ -1681,7 +1835,24 @@ $U \cap V = \left\{\left(t, -t, 0\right) \mid t \in \RR\right\}$，$\dim U = 2, 
 :::
 
 ::: solution {fold="closed"}
-$C = \left\{\left(x, y\right) \mid x \geq 0\right\} \cap \left\{\left(x, y\right) \mid y \geq 0\right\} \cap \left\{\left(x, y\right) \mid x + y \leq 4\right\} \cap \left\{\left(x, y\right) \mid x \leq 3\right\} \cap \left\{\left(x, y\right) \mid y \leq 2\right\}$。每个约束为凸半空间，任意凸集之交仍为凸集。全部顶点为 $\left(0, 0\right), \left(3, 0\right), \left(3, 1\right), \left(2, 2\right), \left(0, 2\right)$，最优解为 $x^* = 3, y^* = 1$，最优值 $f^* = 11$。
+在 $\RR^2$ 中，记 $H(a,b,c)=\{(x,y)\mid ax+by\leq c\}$。则
+
+$$
+\begin{aligned}
+C={}&H(-1,0,0)\cap H(0,-1,0)\\
+&\cap H(1,1,4)\cap H(1,0,3)\cap H(0,1,2).
+\end{aligned}
+$$ {numbered=false}
+
+每个半空间都对凸组合封闭，所以同时满足这五个约束的点的凸组合仍在 $C$ 中。先取矩形 $[0,3]\times[0,2]$，再用 $x+y\leq4$ 截去右上角。直线 $x+y=4$ 与右边、上边分别交于 $(3,1)$ 和 $(2,2)$。加上保留的三个角，全部顶点依次为 $(0,0),(3,0),(3,1),(2,2),(0,2)$。
+
+对任意可行点，将两个约束相加得到
+
+$$
+3x+2y=2(x+y)+x\leq 2\cdot4+3=11.
+$$ {numbered=false}
+
+等号要求 $x+y=4$ 与 $x=3$ 同时成立。唯一候选点 $(3,1)$ 满足全部约束，故它是唯一最优解，最优值为 $11$。
 :::
 
 ::: exercise {#ex-sets-149 title="金融风险事件与集合运算"}

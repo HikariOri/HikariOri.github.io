@@ -10,7 +10,7 @@ title: 数学语言与符号
 ## 数学对象与取值范围 {#sec-lang-objects}
 
 ::: example {#ex-lang-odd-sum title="正奇数的通项与部分和"}
-记正整数集为 $\NN^+$。设 $k$ 为正整数，则表达式（expression）$2k-1$ 表示第 $k$ 个正奇数。记前 $n$ 个正奇数的和为 $S_n$。
+记正整数集为 $\NN^+$。设 $k$ 为正整数，则表达式（expression）$2k-1$ 表示第 $k$ 个正奇数。记前 $n$ 个正奇数之和为 $S_n$。
 
 $$
 \begin{aligned}
@@ -75,7 +75,7 @@ $x\in A$ 表示 $x$ 是集合（set）$A$ 的元素（element）。$B\subseteq A
 若考察集合 $B=\left\{\left\{1\right\},2\right\}$，则 $\left\{1\right\}\in B$，但 $1\notin B$。
 :::
 
-在集合的描述法（set-builder notation）$\left\{x\in U\mid P\left(x\right)\right\}$ 中，竖线左侧指定变量及其取值范围，右侧表示集合中每个元素须满足的条件。
+在集合的描述法（set-builder notation）$\left\{x\in U\mid P\left(x\right)\right\}$ 中，竖线左侧指定变量及其取值范围，右侧给出筛选条件。对每个 $u\in U$，$u$ 属于这个集合当且仅当 $P(u)$ 成立。
 
 ::: example {#ex-lang-arrows title="映射的定义域、陪域与像"}
 定义映射（mapping）
@@ -141,8 +141,10 @@ $$ {numbered=false}
 对实数列 $\left(a_k\right)_{k\ge 1}$，无穷级数（infinite series）与无穷乘积（infinite product）分别通过部分和与部分积的极限定义。相应极限存在且有限时，
 
 $$
-\sum_{k=1}^{\infty}a_k=\lim_{n\to\infty}\sum_{k=1}^n a_k,\qquad
-\prod_{k=1}^{\infty}a_k=\lim_{n\to\infty}\prod_{k=1}^n a_k.
+\begin{aligned}
+\sum_{k=1}^{\infty}a_k&=\lim_{n\to\infty}\sum_{k=1}^n a_k,\\
+\prod_{k=1}^{\infty}a_k&=\lim_{n\to\infty}\prod_{k=1}^n a_k.
+\end{aligned}
 $$ {numbered=false}
 
 无穷乘积的收敛通常还要求极限非零。收敛条件在《分析学》中讨论。
@@ -152,15 +154,21 @@ $$ {numbered=false}
 定义（definition）规定术语的含义。命题（proposition）是具有确定真值的陈述。经证明的主要结论称为定理（theorem），辅助结论称为引理（lemma），由已有结果直接得到的结论称为推论（corollary）。
 
 ::: example {#ex-lang-theorem title="偶数加法的封闭性"}
-**定义。** 若整数 $n$ 能写成 $2k$，其中 $k\in\ZZ$，就称 $n$ 为偶数。
+**定义**　若存在 $k\in\ZZ$ 使 $n=2k$，则称整数 $n$ 为偶数。
 
-**命题。** 两个偶数之和仍是偶数。
+**命题**　两个偶数之和仍是偶数。
 
-**假设。** $a,b$ 是偶数。按定义，存在整数 $r,s$ 使 $a=2r$、$b=2s$。
+**假设**　任取两个偶数 $a,b$。按定义，存在整数 $r,s$ 使 $a=2r$、$b=2s$。
 
-**目标。** 把 $a+b$ 写成 $2$ 乘以某个整数。
+**目标**　找到一个整数 $t$，使 $a+b=2t$。
 
-**论证。** 因为 $a+b=2\left(r+s\right)$ 且 $r+s$ 是整数，目标成立。若再加一个偶数，可以将这个结论再用一次。
+**论证**　将 $a,b$ 的表达式代入，得
+
+$$
+a+b=2r+2s=2(r+s).
+$$ {numbered=false}
+
+由于整数之和仍是整数，取 $t=r+s$ 即可。由偶数的定义，$a+b$ 是偶数。
 :::
 
 ## 常用逻辑符号

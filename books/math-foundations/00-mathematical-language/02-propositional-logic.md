@@ -21,14 +21,18 @@ title: 命题逻辑与逻辑推理
 
 ### 基本逻辑联结词
 
-逻辑联结词（logical connective）用于构造复合命题。否定是一元运算，其余五种为二元运算。
+逻辑联结词（logical connective）用于构造复合命题。下表中，否定作用于一个命题，其余五种联结词各作用于两个命题。
 
-1. **否定（negation）** $\neg P$ 读作「非 $P$」，当且仅当 $P$ 为假时为真。
-2. **合取（conjunction）** $P\land Q$ 读作「$P$ 且 $Q$」，当且仅当两者均真时为真。
-3. **析取（disjunction）** $P\lor Q$ 读作「$P$ 或 $Q$」，当且仅当至少一者为真时为真。
-4. **异或（exclusive disjunction）** $P\oplus Q$ 当且仅当恰有一者为真时为真。
-5. **蕴含（implication）** $P\to Q$ 读作「若 $P$，则 $Q$」。$P$ 称为前件（antecedent），$Q$ 称为后件（consequent）。仅当前件真、后件假时，蕴含为假。
-6. **双条件（biconditional）** $P\leftrightarrow Q$ 读作「$P$ 当且仅当 $Q$」，当且仅当二者真值相同时为真。
+| 联结词 | 公式 | 读法 | 公式为真的充要条件 |
+| --- | --- | --- | --- |
+| 否定（negation） | $\neg P$ | 非 $P$ | $P$ 为假 |
+| 合取（conjunction） | $P\land Q$ | $P$ 且 $Q$ | 两者均真 |
+| 析取（disjunction） | $P\lor Q$ | $P$ 或 $Q$ | 至少一者为真 |
+| 异或（exclusive disjunction） | $P\oplus Q$ | $P$ 与 $Q$ 恰有一个为真 | 两者真值不同 |
+| 蕴含（implication） | $P\to Q$ | 若 $P$，则 $Q$ | $P$ 为假或 $Q$ 为真 |
+| 双条件（biconditional） | $P\leftrightarrow Q$ | $P$ 当且仅当 $Q$ | 两者真值相同 |
+
+在 $P\to Q$ 中，$P$ 称为前件（antecedent），$Q$ 称为后件（consequent）。蕴含式只有在前件为真且后件为假时才为假。
 
 ::: example {#ex-lang-inclusive-or title="析取与异或的区别"}
 令 $P$ 表示 $4\mid 8$，$Q$ 表示 $2\mid 8$。由于 $P,Q$ 均为真，$P\lor Q$ 为真，$P\oplus Q$ 为假。
@@ -62,7 +66,7 @@ $$ {numbered=false}
 ::: example {#ex-lang-cards title="蕴含的反例与卡片检验"}
 四张卡片各有一面写字母，另一面写整数，可见面依次是 A、B、4、7。检验规则「若字母为 A，则整数为偶数」。令 $P$ 表示「字母为 A」，$Q$ 表示「整数为偶数」。只需检查可能满足 $P\land\neg Q$ 的卡片。
 
-| 可见面 | 违反规则的必要情形 | 是否要翻 |
+| 可见面 | 使规则失效的背面 | 是否要翻 |
 | --- | --- | --- |
 | A | 任意奇数 | 要 |
 | B | 不可能，前件为假 | 不必 |
@@ -120,8 +124,10 @@ $\left(P\to Q\right)\equiv\left(\neg Q\to\neg P\right)$。
 给定全集（universal set）$U$，记满足谓词 $P\left(x\right)$、$Q\left(x\right)$ 的元素分别组成集合
 
 $$
-A=\left\{x\in U\mid P\left(x\right)\right\},\qquad
-B=\left\{x\in U\mid Q\left(x\right)\right\}.
+\begin{aligned}
+A&=\left\{x\in U\mid P\left(x\right)\right\},\\
+B&=\left\{x\in U\mid Q\left(x\right)\right\}.
+\end{aligned}
 $$ {numbered=false}
 
 对任意 $x\in U$，下表右列给出 $x$ 属于相应集合的充要条件。补集均相对于 $U$。
