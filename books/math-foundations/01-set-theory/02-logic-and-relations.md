@@ -70,9 +70,9 @@ $$ {#eq-sets-ordered-pair}
 :::
 
 ::: proof
-**分量相同推出有序对相同。** 将 $a=c$、$b=d$ 代回定义，两边得到同一个集合。
+**分量相同推出有序对相同**　将 $a=c$、$b=d$ 代回定义，两边得到同一个集合。
 
-**从有序对还原分量。** 假设 $\left(a,b\right)=\left(c,d\right)$。取外层集合中所有成员的交集，左边得到 $\left\{a\right\}$，右边得到 $\left\{c\right\}$，所以 $a=c$。再取所有成员的并集，得到 $\left\{a,b\right\}=\left\{a,d\right\}$。
+**从有序对还原分量**　假设 $\left(a,b\right)=\left(c,d\right)$。取外层集合中所有成员的交集，左边得到 $\left\{a\right\}$，右边得到 $\left\{c\right\}$，所以 $a=c$。再取所有成员的并集，得到 $\left\{a,b\right\}=\left\{a,d\right\}$。
 
 若 $b=a$，这个并集只有一个元素，故 $d=a=b$。若 $b\ne a$，并集中除 $a$ 外的唯一元素就是 $b$，也就是 $d$。
 :::
@@ -119,6 +119,8 @@ $$ {#eq-sets-rel-comp}
 | 传递性 | Transitive | $a R b \land b R c \to a R c$ |
 | 完全性 | Connex | $a \neq b \to a R b \lor b R a$ |
 :::
+
+**反自反性与自反性的否定**　反自反性要求每个元素都不与自身相关。自反性不成立只要求至少有一个元素不与自身相关。例如在 $A=\{1,2\}$ 上取 $R=\{(1,1)\}$，元素 $2$ 缺少自环，元素 $1$ 却有自环，所以两种性质都不满足。若 $A=\emptyset$，两个全称条件又同时空真。
 
 ::: example {#ex-sets-symmetry title="对称性与反对称性的相容性"}
 在 $A=\left\{1,2,3\right\}$ 上，恒等关系 $\Delta_A=\left\{\left(a,a\right)\mid a\in A\right\}$ 只有自环。每条箭头反向后仍存在，所以它对称。不同点间没有双向箭头，所以它也反对称。
@@ -180,15 +182,15 @@ $$ {numbered=false}
 :::
 
 ::: proof
-**先证明覆盖。** 由自反性，$a\in\left[a\right]$。所以每个等价类非空，且没有元素被遗漏。
+**先证明覆盖**　由自反性，$a\in\left[a\right]$。所以每个等价类非空，且没有元素被遗漏。
 
-**再证明相交的类相等。** 取 $c\in\left[a\right]\cap\left[b\right]$，则 $c\sim a$ 且 $c\sim b$。由对称性与传递性得到 $a\sim c\sim b$，故 $a\sim b$。
+**再证明相交的类相等**　取 $c\in\left[a\right]\cap\left[b\right]$，则 $c\sim a$ 且 $c\sim b$。由对称性与传递性得到 $a\sim c\sim b$，故 $a\sim b$。
 
 若 $x\in\left[a\right]$，则 $x\sim a$。接上 $a\sim b$ 得 $x\sim b$，所以 $\left[a\right]\subseteq\left[b\right]$。交换 $a,b$ 得反向包含。于是不同的类一定不相交。
 
-**从划分恢复关系。** 规定 $a\sim_\Pi b$ 当且仅当 $a,b$ 在同一块中。每个元素都有所属的块，故关系自反。交换两人不改变所属的块，故关系对称。若 $a,b$ 在一块中，$b,c$ 在另一块中，由于 $b$ 只能属于一个块，这两块必相同，故 $a\sim_\Pi c$。
+**从划分恢复关系**　规定 $a\sim_\Pi b$ 当且仅当 $a,b$ 在同一块中。每个元素都有所属的块，故关系自反。交换两人不改变所属的块，故关系对称。若 $a,b$ 在一块中，$b,c$ 在另一块中，由于 $b$ 只能属于一个块，这两块必相同，故 $a\sim_\Pi c$。
 
-**核对唯一性。** 按此关系，$a$ 的等价类恰是含 $a$ 的那个块。反过来，在任何等价关系下，$a\sim b$ 恰好等价于 $a,b$ 属于同一等价类。两个构造互相还原。
+**核对唯一性**　按此关系，$a$ 的等价类恰是含 $a$ 的那个块。反过来，在任何等价关系下，$a\sim b$ 恰好等价于 $a,b$ 属于同一等价类。两个构造互相还原。
 :::
 
 ::: example {#ex-sets-mod3 title="按余数给整数分组"}

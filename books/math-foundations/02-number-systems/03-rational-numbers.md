@@ -26,7 +26,7 @@ $\left(-2,3\right)$ 与 $\left(-8,12\right)$ 的交叉乘积分别是 $\left(-2\
 
 ![将同样的长度分别三等分和十二等分，取两份与取八份的长度相同](../assets/figures/num-fraction.svg) {#fig-num-fraction caption="先看两份记录的绝对值。每一大格再分成四小格，原来的两份就变成八份。两份记录的分子同为负数，所以符号也相同。"}
 
-**核对等价关系。** 自反性来自 $ab=ba$，对称性来自等号两端可以交换。为检验传递性，设 $ad=bc$，$cf=de$。则
+**核对等价关系**　自反性来自 $ab=ba$，对称性来自等号两端可以交换。为检验传递性，设 $ad=bc$，$cf=de$。则
 
 $$
 \left(af\right)d=\left(ad\right)f
@@ -89,13 +89,25 @@ $$ {numbered=false}
 
 每个 $a/b$ 都有相反数 $\left(-a\right)/b$。当 $a>0$ 时乘法逆元为 $b/a$，当 $a<0$ 时用 $\left(-b\right)/\left(-a\right)$ 保持分母为正。两种情形下乘积均为 $1$。因此 $3x=1$ 现在有解 $x=1/3$。
 
-加法与乘法的交换律、结合律和分配律可以通分后归结为整数的运算律。以分配律为例，两边都表示同一份记录：
+加法与乘法的交换律、结合律和分配律可以通分后归结为整数的运算律。以分配律为例，设 $b,d,f$ 都是正整数。先加再乘得到
 
 $$
 \frac ab\left(\frac cd+\frac ef\right)
-=\frac{acf+ade}{bdf}
-=\frac{ac}{bd}+\frac{ae}{bf}.
+=\frac{a(cf+de)}{bdf}.
 $$ {numbered=false}
+
+先乘再加，直接套用分数加法定义，分母中会多出一个因子 $b$。
+
+$$
+\begin{aligned}
+\frac{ac}{bd}+\frac{ae}{bf}
+&=\frac{ac\cdot bf+ae\cdot bd}{b^2df}\\
+&=\frac{b\cdot a(cf+de)}{b\cdot bdf}\\
+&=\frac{a(cf+de)}{bdf}.
+\end{aligned}
+$$ {numbered=false}
+
+最后一步成立，因为分子与分母同时乘以正整数 $b$ 不改变等价类。两种算法所得的记录可以不同，但代表同一个有理数。
 
 比较时先通到同一正分母，就可以比较整数分子。两边加上同一个数保持次序，同乘正数也保持次序。满足这些域运算和序相容条件的结构称为**有序域**（ordered field）。
 

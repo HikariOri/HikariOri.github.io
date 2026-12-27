@@ -38,9 +38,9 @@ $$
 D=\left\{q\in\QQ\mid q<0\ \lor\ q^2<2\right\}.
 $$ {#eq-num-root-cut}
 
-**范围与封闭性。** $1\in D$ 而 $2\notin D$。若 $p<q\in D$，当 $p<0$ 时直接入选。当 $p\geq0$ 时有 $p^2<q^2<2$，也能入选。
+**范围与封闭性**　$1\in D$ 而 $2\notin D$。若 $p<q\in D$，当 $p<0$ 时直接入选。当 $p\geq0$ 时有 $p^2<q^2<2$，也能入选。
 
-**没有最大元。** 对负数取更大的 $0$。若 $q\geq0$ 且 $q^2<2$，构造有理数 $r=2\left(q+1\right)/\left(q+2\right)$。直接计算，
+**没有最大元**　对负数取更大的 $0$。若 $q\geq0$ 且 $q^2<2$，构造有理数 $r=2\left(q+1\right)/\left(q+2\right)$。直接计算，
 
 $$
 \begin{aligned}
@@ -63,7 +63,7 @@ $$ {numbered=false}
 $$
 \begin{aligned}
 A+B&=\left\{a+b\mid a\in A,\ b\in B\right\},\\
--A&=\left\{q\in\QQ\mid\exists r\notin A,\ r\in\QQ,\ q<-r\right\}.
+-A&=\left\{q\in\QQ\mid\exists r\in\QQ\setminus A,\ q<-r\right\}.
 \end{aligned}
 $$ {numbered=false}
 
@@ -74,7 +74,19 @@ AB=L_0\cup\left\{0\right\}
 \cup\left\{ab\mid a\in A,\ b\in B,\ a>0,\ b>0\right\}.
 $$ {numbered=false}
 
-任一因子为零时积为零，负数情形用相反数与符号规则处理。这里展示两项能检验构造的计算。完整的域公理验证可参阅 [@enderton-set-theory]。
+任一因子为零时积为零，负数情形用相反数与符号规则处理。
+
+### 运算结果仍是分割
+
+若 $u\in\QQ\setminus A$，则每个 $a\in A$ 都满足 $a<u$，否则向下封闭性会迫使 $u\in A$。同理，取 $v\in\QQ\setminus B$，则每个 $b\in B$ 都小于 $v$。
+
+**加法**　$A+B$ 非空，且不含 $u+v$。若 $p<a+b$，则 $p-b<a$，故 $p-b\in A$，于是 $p=(p-b)+b\in A+B$。把 $a$ 换成 $A$ 中更大的元素，就得到更大的和。
+
+**相反数**　$-u-1$ 属于 $-A$。固定 $a\in A$，每个 $r\in\QQ\setminus A$ 都满足 $-r<-a$，故 $-a$ 不属于 $-A$。若 $q<-r$，则任何更小的数都满足同一不等式，且 $q$ 与 $-r$ 的中点也满足它。因此 $-A$ 向下封闭且无最大元。
+
+**正数乘法**　$A,B$ 严格包含 $L_0$，因而各自含有非负数，再由无最大元可知各自含有正数。于是 $u,v>0$。积集含 $0$ 而不含 $uv$。若 $0<p<ab$ 且 $a,b$ 为定义中的正因子，则 $0<p/b<a$，从而 $p/b\in A$，故 $p=(p/b)b\in AB$。非正有理数按定义全在积集中。任一正乘积都能通过增大第一个因子而增大，因此积集没有最大元。
+
+这验证了三种运算的封闭性。下面再检验有理数嵌入后的运算和正平方根的构造。完整的域公理验证可参阅 [@enderton-set-theory]。
 
 ::: example {#ex-num-cut-add title="分割加法保留有理数加法"}
 证明 $L_r+L_s=L_{r+s}$。若 $a<r$ 且 $b<s$，则 $a+b<r+s$，得到一个方向。
@@ -82,10 +94,38 @@ $$ {numbered=false}
 反过来，若 $q<r+s$，把差额均分，令 $h=\left(r+s-q\right)/2>0$。取 $a=r-h$、$b=s-h$，则 $a<r$、$b<s$ 且 $a+b=q$，故反向包含也成立。
 :::
 
+::: proposition {#prop-num-cut-product title="有理数嵌入保持相反数与乘法"}
+对任意 $r,s\in\QQ$，有 $-L_r=L_{-r}$ 和 $L_rL_s=L_{rs}$。
+:::
+
+::: proof
+**相反数**　若 $q\in-L_r$，则存在 $u\geq r$ 使 $q<-u$，因此 $q<-r$。反之，若 $q<-r$，取 $u=r\notin L_r$ 即可，故 $-L_r=L_{-r}$。
+
+**正数的乘积**　设 $r,s>0$。任意 $0<a<r$、$0<b<s$ 都满足 $ab<rs$，非正有理数也小于 $rs$，故 $L_rL_s\subseteq L_{rs}$。
+
+反过来，非正有理数已按定义包含在乘积中。对任意 $0<q<rs$，要把 $q$ 写成 $ab$，可以先选 $a$，再取 $b=q/a$。为使 $b<s$，只要 $a>q/s$。由于 $q/s<r$，可取
+
+$$
+a=\frac{q/s+r}{2},\qquad b=\frac qa.
+$$ {numbered=false}
+
+于是 $0<a<r$、$0<b<s$ 且 $ab=q$，反向包含成立。
+
+若有一个因子为零，等式两边都是 $L_0$。含负因子的情形由已证的相反数公式与乘法符号规则化归到正数情形。
+:::
+
 ::: example {#ex-num-cut-square title="验证新构造的数确实平方等于二"}
 要证 $D^2=L_2$。任取 $a,b\in D$ 且二者为正，则 $ab\leq\max\left(a,b\right)^2<2$。非正数也都小于 $2$，所以 $D^2\subseteq L_2$。
 
-反向只需处理 $0<q<2$。要找一个正有理数 $a$ 满足 $q<a^2<2$。用 @ref(ex-num-gap) 的二分法得到 $1\leq a<b\leq2$，其中 $a^2<2<b^2$。每步区间长度减半，因此能做到 $b-a<\left(2-q\right)/4$。这时
+反向只需处理 $0<q<2$。要找一个正有理数 $a$ 满足 $q<a^2<2$。用 @ref(ex-num-gap) 的二分法得到 $1\leq a<b\leq2$，其中 $a^2<2<b^2$。要让 $b-a<(2-q)/4$，并不需要预先知道二分区间收敛到哪个实数。
+
+把 $(2-q)/4$ 写成 $m/n$，其中 $m,n$ 是正整数。由归纳法有 $2^n\geq n+1$，所以从 $[1,2]$ 出发折半 $n$ 次后，
+
+$$
+b-a=\frac1{2^n}\leq\frac1{n+1}<\frac mn.
+$$ {numbered=false}
+
+这里仅比较了有理数。利用 $a+b\leq4$，得到
 
 $$
 2-a^2<b^2-a^2=\left(b-a\right)\left(b+a\right)<2-q.
@@ -120,7 +160,23 @@ $$ {#eq-num-cut-sup}
 
 也可以把实数表示成一串逐渐稳定的有理近似值。对有理数列 $\left(a_n\right)$，若对每个正有理数 $\varepsilon$，都有 $N$ 使所有 $m,n\geq N$ 满足 $\left\lvert a_m-a_n\right\rvert<\varepsilon$，就称它为**柯西列**（Cauchy sequence）。条件只比较有理数，不用提前指定实数极限。
 
-将差趋于零的两列视为等价。加法和乘法逐项进行，再取所得数列的等价类。乘法不依赖代表元，关键在于柯西列有界，而
+将差趋于零的两列视为等价，即对每个正有理数 $\varepsilon$，从某项起都有 $|a_n-a'_n|<\varepsilon$。自反性和对称性由绝对值的性质得到。若要从两组等价关系推出第三组，分别把误差控制在 $\varepsilon/2$ 以内，再用三角不等式即可。
+
+**有界性**　取 $\varepsilon=1$。从某个 $N$ 起有 $|a_n-a_N|<1$，所以 $|a_n|<|a_N|+1$。把前 $N-1$ 项也考虑在内，$1+\max_{1\leq k\leq N}|a_k|$ 就是整列绝对值的上界。
+
+**逐项运算**　和列的柯西性质可用同样的误差平分法证明。对乘积列，取有理数 $M\geq1$ 同时控制两列的绝对值，则
+
+$$
+\begin{aligned}
+|a_nb_n-a_mb_m|
+&\leq |a_n||b_n-b_m|+|b_m||a_n-a_m|\\
+&\leq M\bigl(|b_n-b_m|+|a_n-a_m|\bigr).
+\end{aligned}
+$$ {numbered=false}
+
+当 $m,n$ 足够大时，括号内两项都小于 $\varepsilon/(2M)$，所以乘积列也是柯西列。
+
+**代表元的选择**　将两列分别换成与之等价的 $a'_n,b'_n$。和列之差是两个趋零列之和。对乘积列，先加减 $a_nb'_n$，得到
 
 $$
 a_nb_n-a'_nb'_n
@@ -135,7 +191,9 @@ $$ {numbered=false}
 
 ![二分法从一到二出发，依次保留左半、右半、右半](../assets/figures/num-nested.svg) {#fig-num-nested caption="对照上一章的中点表。每一行都在上一行的区间内，两个端点之间的距离每次减半。"}
 
-从柯西列回到分割时，取所有最终与近似值保持正间隔的有理数 $q$，即存在正有理数 $\delta$，使充分大的 $n$ 都满足 $q+\delta<a_n$。保留这个间隔可以排除端点，例如 $a_n=1/n$ 时不会误收 $q=0$。
+从柯西列回到分割时，取所有最终与近似值保持正间隔的有理数 $q$，即存在正有理数 $\delta$，使充分大的 $n$ 都满足 $q+\delta<a_n$。这个条件与代表元无关。若 $a'_n-a_n$ 趋于零，则充分大的 $n$ 满足 $|a'_n-a_n|<\delta/2$，从而 $a'_n>a_n-\delta/2>q+\delta/2$。交换两列即可得到反向包含。
+
+保留这个间隔可以排除端点，例如 $a_n=1/n$ 时不会误收 $q=0$。
 
 完备有序域在保持单位元与次序的域同构意义下唯一。理解这一结论的关键是，有理数在这样的域中稠密，每个位置都由它左侧的有理数确定。完整的构造等价与唯一性证明留作进阶阅读。
 

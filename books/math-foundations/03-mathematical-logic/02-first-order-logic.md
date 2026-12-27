@@ -42,14 +42,14 @@ title: 一阶谓词逻辑
 ::: example {#ex-logic-capture title="换入的变量碰到了同名量词"}
 设 $A=\exists y\,R\left(x,y\right)$，现在想把自由的 $x$ 换成 $y$。直接改字会得到 $\exists y\,R\left(y,y\right)$，把「指定对象有后继」误写成了「某对象指向自身」。
 
-先将原来的约束变量改成未使用的 $z$，再替换：
+先将原来的约束变量改成未使用的 $z$，再把自由的 $x$ 换成 $y$。下式的 $\leadsto$ 标记改写步骤，只有第一步保证在所有赋值下都保持真值。
 
 $$
-\exists y\,R\left(x,y\right)
-\quad\leadsto\quad
-\exists z\,R\left(x,z\right)
-\quad\leadsto\quad
-\exists z\,R\left(y,z\right).
+\begin{aligned}
+\exists y\,R(x,y)
+&\leadsto \exists z\,R(x,z) &&\text{约束变量改名},\\
+&\leadsto \exists z\,R(y,z) &&\text{代入自由变量}.
+\end{aligned}
 $$ {numbered=false}
 
 取论域 $\left\{0,1\right\}$，只画一条箭头 $0\to1$。若指定 $y=0$，正确结果为真，误写的句子为假。这个小模型可以直接检出变量捕获。
@@ -76,15 +76,21 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-一个句子的真值不依赖变量赋值，因此可简写为 $\mathcal M\models A$。使一组句子全部成立的结构称为这组句子的**模型**。
+计算一个公式的真值时，只有自由变量的初始赋值可能影响结果。以 $\exists x\,R(x,y)$ 为例，判断它时会依次考虑论域中可能的 $x$，原先给 $x$ 的值不起作用，而 $y$ 始终沿用给定的值。一般情形可对公式作结构归纳。原子公式只读取所含变量的值，联结词只读取子公式的真值，量词则重新指定受约束变量的值。
+
+因此一个句子的真值不依赖变量赋值，可简写为 $\mathcal M\models A$。使一组句子全部成立的结构称为这组句子的**模型**。
 
 ::: example {#ex-logic-finite-model title="一条规则与三台设备"}
 取 $M=\left\{0,1,2\right\}$，常量 $a$ 指设备 $0$。让 $s$ 按 $0\mapsto1\mapsto2\mapsto0$ 循环。令 $T$ 表示触发，$L$ 表示亮灯，解释为
 
 $$
-T^{\mathcal M}=\left\{0,2\right\},\qquad
-L^{\mathcal M}=\left\{0,1,2\right\}.
+\begin{aligned}
+T^{\mathcal M}&=\{0,2\},\\
+L^{\mathcal M}&=\{0,1,2\}.
+\end{aligned}
 $$ {numbered=false}
+
+若沿用本章开头的完整签名，还要解释 $R$。例如令 $R^{\mathcal M}=\{(0,1),(1,2),(2,0)\}$，表示一台设备指向循环中的下一台。下面的亮灯规则没有出现 $R$，改变它的解释不会改变该规则的真值。
 
 先算项，$s\left(a\right)$ 指设备 $1$，所以 $T\left(s\left(a\right)\right)$ 为假。再按行检查规则：
 
@@ -102,7 +108,7 @@ $$ {numbered=false}
 若每个满足句子集 $\Gamma$ 的结构都满足句子 $A$，写 $\Gamma\models A$。这比在一张具体表格中核对结论要求更多。
 
 ::: proposition {#prop-logic-device title="由通用规则推出具体对象的结果"}
-令 $\Gamma$ 含下列两个前提：
+令 $\Gamma$ 恰由下列两个前提组成。
 
 $$
 \forall x\left(T\left(x\right)\to L\left(x\right)\right),

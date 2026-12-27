@@ -24,7 +24,16 @@ $$
 $$ {#eq-num-complex-pairs}
 :::
 
-这里的负号从哪里来？设想乘以 $\left(1,0\right)$ 让平面上的点保持原位，乘以 $\left(0,1\right)$ 将点 $\left(c,d\right)$ 送到 $\left(-d,c\right)$。若乘法对实数线性组合满足分配要求，就应把原点到 $\left(c,d\right)$ 的向量放大 $a$ 倍，再加上转过直角的向量的 $b$ 倍。两项相加得到上式。
+这里的负号从哪里来？设想乘以 $\left(1,0\right)$ 让平面上的点保持原位，乘以 $\left(0,1\right)$ 将点 $\left(c,d\right)$ 送到 $\left(-d,c\right)$。固定右因子 $(c,d)$，要求乘积关于左因子是实线性的。将 $(a,b)$ 分解成 $a(1,0)+b(0,1)$，就必须有
+
+$$
+\begin{aligned}
+(a,b)(c,d)&=a(c,d)+b(-d,c)\\
+&=(ac-bd,ad+bc).
+\end{aligned}
+$$ {numbered=false}
+
+第一分量中的负号来自逆时针旋转直角后，原来的纵坐标 $d$ 变成了横坐标 $-d$。
 
 ::: example {#ex-num-imaginary-unit title="虚数单位的有序对表示"}
 令 $\mathrm i=\left(0,1\right)$，按定义计算
@@ -68,7 +77,17 @@ M\left(z\right)M\left(w\right)
 \end{aligned}
 $$ {numbered=false}
 
-这里 $z=a+b\mathrm i$、$w=c+d\mathrm i$。由矩阵乘法的结合律，两种分组得到同一个矩阵，再由单射性得到同一个复数。分配律也可这样验证。交换律则由 @ref(eq-num-complex-pairs) 直接交换两对分量得到。
+这里 $z=a+b\mathrm i$、$w=c+d\mathrm i$。对任意 $u\in\CC$，利用刚验证的乘法公式和矩阵乘法结合律，有
+
+$$
+\begin{aligned}
+M((zw)u)&=(M(z)M(w))M(u)\\
+&=M(z)(M(w)M(u))\\
+&=M(z(wu)).
+\end{aligned}
+$$ {numbered=false}
+
+由 $M$ 的单射性得到 $(zw)u=z(wu)$。同理，将 $M(z(w+u))$ 展开为 $M(z)M(w)+M(z)M(u)=M(zw+zu)$，就得到分配律。交换律则由 @ref(eq-num-complex-pairs) 直接交换两对分量得到。
 :::
 
 ::: example {#ex-num-quarter-turn title="连续旋转四次"}

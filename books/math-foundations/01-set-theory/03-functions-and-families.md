@@ -65,7 +65,7 @@ $$ {numbered=false}
 把陪域缩到实际值域可以得到满射。要消除重合的输出，还要从每组同像的输入中至多保留一个。
 :::
 
-**有限集的计数检验。** 若 $X,Y$ 是有限集，存在单射 $X\to Y$ 当且仅当 $\left\lvert X\right\rvert\leq\left\lvert Y\right\rvert$。当 $Y\ne\emptyset$ 时，存在满射当且仅当 $\left\lvert X\right\rvert\geq\left\lvert Y\right\rvert$。若 $Y=\emptyset$，只有 $X=\emptyset$ 时才有这样的函数。
+**有限集的计数检验**　若 $X,Y$ 是有限集，存在单射 $X\to Y$ 当且仅当 $\left\lvert X\right\rvert\leq\left\lvert Y\right\rvert$。当 $Y\ne\emptyset$ 时，存在满射当且仅当 $\left\lvert X\right\rvert\geq\left\lvert Y\right\rvert$。若 $Y=\emptyset$，只有 $X=\emptyset$ 时才有这样的函数。
 
 两个有限集等大时，每个输入发出一条箭头，输出端只要没有重合就一定没有遗漏，反过来也成立。因此单射、满射、双射三者等价。无限集上要小心，例如正整数上的后继映射 $n\mapsto n+1$ 是单射，却漏掉了 $1$。
 
@@ -118,27 +118,29 @@ $$ {numbered=false}
 映射 $f\colon X\to Y$ 是双射，当且仅当存在 $g\colon Y\to X$ 同时满足
 
 $$
-g\circ f=\operatorname{id}_X,\qquad
-f\circ g=\operatorname{id}_Y.
+\begin{aligned}
+g\circ f&=\operatorname{id}_X,\\
+f\circ g&=\operatorname{id}_Y.
+\end{aligned}
 $$ {#eq-sets-inverse-cond}
 
 此时 $g$ 唯一，称为 $f$ 的**逆映射**（inverse mapping），记作 $f^{-1}$。
 :::
 
-**证明思路。** 试着把所有箭头反向。满射保证每个新起点都有箭头可走，单射保证走法唯一。
+**证明思路**　试着把所有箭头反向。满射保证每个新起点都有箭头可走，单射保证走法唯一。
 
 ::: proof
-**由双射构造逆映射。** 对每个 $y\in Y$，存在唯一的 $x\in X$ 满足 $f\left(x\right)=y$。定义 $g\left(y\right)=x$，于是 $f\left(g\left(y\right)\right)=y$。对任意 $x\in X$，映到 $f\left(x\right)$ 的唯一输入就是 $x$，故 $g\left(f\left(x\right)\right)=x$。
+**由双射构造逆映射**　对每个 $y\in Y$，存在唯一的 $x\in X$ 满足 $f\left(x\right)=y$。定义 $g\left(y\right)=x$，于是 $f\left(g\left(y\right)\right)=y$。对任意 $x\in X$，映到 $f\left(x\right)$ 的唯一输入就是 $x$，故 $g\left(f\left(x\right)\right)=x$。
 
-**由左逆推出单射。** 若 $f\left(u\right)=f\left(v\right)$，在两边作用 $g$ 得
+**由左逆推出单射**　若 $f\left(u\right)=f\left(v\right)$，在两边作用 $g$ 得
 
 $$
 u=g\left(f\left(u\right)\right)=g\left(f\left(v\right)\right)=v.
 $$ {numbered=false}
 
-**由右逆推出满射。** 任取 $y\in Y$，选 $x=g\left(y\right)$，就有 $f\left(x\right)=y$。
+**由右逆推出满射**　任取 $y\in Y$，选 $x=g\left(y\right)$，就有 $f\left(x\right)=y$。
 
-**唯一性。** 如果 $g,h$ 都满足 @ref(eq-sets-inverse-cond)，则由结合律，
+**唯一性**　如果 $g,h$ 都满足 @ref(eq-sets-inverse-cond)，则由结合律，
 
 $$
 \begin{aligned}
@@ -200,7 +202,7 @@ $$ {numbered=false}
 
 ![抛物线在高度 1 到 4 之间的两段分别投影到负半轴和正半轴](../assets/figures/sets-square-preimage.svg) {#fig-sets-square-preimage caption="先找水平带内的两段抛物线，再沿虚线向下投影。横轴上两段粗线合起来才是整个原像，四个端点都要保留。"}
 
-**原像不要求逆映射存在。** 在上例中，$f^{-1}\left(\left\{4\right\}\right)=\left\{-2,2\right\}$ 是一个集合。若把 $f^{-1}$ 理解为从实数到实数的逆函数，就无法给 $4$ 指定唯一的返回值。
+**原像不要求逆映射存在**　在上例中，$f^{-1}\left(\left\{4\right\}\right)=\left\{-2,2\right\}$ 是一个集合。若把 $f^{-1}$ 理解为从实数到实数的逆函数，就无法给 $4$ 指定唯一的返回值。
 
 ### 像与交运算的关系
 
@@ -231,13 +233,13 @@ $$ {numbered=false}
 :::
 
 ::: proof
-**并集。** $y$ 来自 $A\cup B$ 中的某个输入，等价于它来自 $A$ 中的某个输入或 $B$ 中的某个输入。这正是右边并集的成员条件。
+**并集**　$y$ 来自 $A\cup B$ 中的某个输入，等价于它来自 $A$ 中的某个输入或 $B$ 中的某个输入。这正是右边并集的成员条件。
 
-**交集的一般包含关系。** 若 $y=f\left(x\right)$ 且 $x\in A\cap B$，则同一个 $x$ 既能证明 $y\in f\left(A\right)$，也能证明 $y\in f\left(B\right)$。
+**交集的一般包含关系**　若 $y=f\left(x\right)$ 且 $x\in A\cap B$，则同一个 $x$ 既能证明 $y\in f\left(A\right)$，也能证明 $y\in f\left(B\right)$。
 
-**单射足以保证反向包含。** 若 $y\in f\left(A\right)\cap f\left(B\right)$，则有 $a\in A$ 和 $b\in B$ 使 $f\left(a\right)=y=f\left(b\right)$。单射性给出 $a=b$，所以 $a\in A\cap B$，从而 $y\in f\left(A\cap B\right)$。
+**单射足以保证反向包含**　若 $y\in f\left(A\right)\cap f\left(B\right)$，则有 $a\in A$ 和 $b\in B$ 使 $f\left(a\right)=y=f\left(b\right)$。单射性给出 $a=b$，所以 $a\in A\cap B$，从而 $y\in f\left(A\cap B\right)$。
 
-**必要性。** 若 $f$ 不是单射，取两个不同的同像元素 $a,b$。令 $A=\left\{a\right\}$，$B=\left\{b\right\}$。左边为空，右边包含 $f\left(a\right)$，因此等式不可能对所有子集都成立。
+**必要性**　若 $f$ 不是单射，取两个不同的同像元素 $a,b$。令 $A=\left\{a\right\}$，$B=\left\{b\right\}$。左边为空，右边包含 $f\left(a\right)$，因此等式不可能对所有子集都成立。
 :::
 
 ::: example {#ex-sets-image-intersection title="用单射性把两次求像化为一次"}
@@ -366,7 +368,7 @@ Y^X=\left\{f\mid f\colon X\to Y\right\}.
 $$ {#eq-sets-function-space}
 :::
 
-若 $X$ 有 $m$ 个元素，$Y$ 有 $n$ 个元素，每个输入都能独立选择 $n$ 种输出之一，因此共有 $n^m$ 个函数。即使 $X$ 为空，也恰有一个函数，其图像为空集。
+若 $X$ 有 $m$ 个元素，$Y$ 有 $n$ 个元素，每个输入都能独立选择 $n$ 种输出之一，因此共有 $n^m$ 个函数。若 $X=\emptyset$，无论 $Y$ 是否为空，都恰有一个函数，其图像为空集。因此在函数计数中约定 $0^0=1$。若 $X\ne\emptyset$ 而 $Y=\emptyset$，则任取一个输入都找不到输出，函数个数为零。
 
 ::: definition {#def-sets-indicator title="示性函数"}
 对 $A\subseteq X$，其**示性函数**（indicator function） $\mathbf{1}_A\colon X\to\left\{0,1\right\}$ 记录元素是否属于 $A$：

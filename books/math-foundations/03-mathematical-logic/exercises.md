@@ -50,11 +50,11 @@ $\exists x\,P\left(x\right)$ 和 $\exists x\,Q\left(x\right)$ 能否推出 $\exi
 ## 推导与模型 {#sec-logic-practice-models}
 
 ::: exercise {#ex-logic-practice-chain title="两次解除假设"}
-从前提 $P\to\left(Q\to R\right)$ 推出 $Q\to\left(P\to R\right)$。写出每一步还在使用哪些临时假设。
+从前提 $P\to\left(Q\to R\right)$ 推出 $Q\to\left(P\to R\right)$。逐行写出当前推导范围内尚未解除的临时假设。
 :::
 
 ::: solution {fold="closed"}
-令 $H$ 表示给定前提。它全程可用，不列入临时假设栏。
+令 $H$ 表示给定前提。它全程可用，不列入临时假设栏。该栏记录当前仍可用的假设。例如第 3 行只需用到 $H$ 与 $P$，此时 $Q$ 仍未解除。
 
 | 行 | 公式 | 依据 | 临时假设 |
 | --- | --- | --- | --- |
@@ -77,17 +77,17 @@ $\exists x\,P\left(x\right)$ 和 $\exists x\,Q\left(x\right)$ 能否推出 $\exi
 :::
 
 ::: exercise {#ex-logic-practice-finite title="有限前提与紧致性"}
-若 $\Gamma\models A$，证明存在有限子集 $\Gamma_0\subseteq\Gamma$ 使得 $\Gamma_0\models A$。分别用紧致性和有限证明作答。
+设 $\Gamma$ 为一阶句子集，$A$ 为同一语言中的句子。若 $\Gamma\models A$，证明存在有限子集 $\Gamma_0\subseteq\Gamma$ 使得 $\Gamma_0\models A$。分别用紧致性和有限证明作答。
 :::
 
 ::: solution {fold="closed"}
-第一种方法。$\Gamma\cup\left\{\neg A\right\}$ 无模型，由紧致性有一个有限子集无模型。取其中来自 $\Gamma$ 的句子组成 $\Gamma_0$，再加上 $\neg A$ 仍无模型，故 $\Gamma_0\models A$。
+**利用紧致性**　$\Gamma\cup\left\{\neg A\right\}$ 无模型，由紧致性有一个有限子集无模型。取其中来自 $\Gamma$ 的句子组成 $\Gamma_0$，再加上 $\neg A$ 仍无模型，故 $\Gamma_0\models A$。
 
-第二种方法。由完备性取一份 $A$ 的证明。令 $\Gamma_0$ 只包含这份证明实际使用的前提，由可靠性即得结论。
+**利用有限证明**　由完备性取一份 $A$ 的证明。令 $\Gamma_0$ 只包含这份证明实际使用的前提，由可靠性即得结论。
 :::
 
 ::: exercise {#ex-logic-practice-finite-only title="有限模型与紧致性"}
-令 $\sigma_n$ 表示至少有 $n$ 个元素。若把紧致性定理中的「有模型」统一改成「有有限模型」，定理是否成立？
+对每个正整数 $n$，令 $\sigma_n$ 表示「论域至少有 $n$ 个元素」。若把紧致性定理中的「有模型」统一改成「有有限模型」，定理是否成立？
 :::
 
 ::: solution {fold="closed"}
@@ -121,7 +121,7 @@ $\exists x\,P\left(x\right)$ 和 $\exists x\,Q\left(x\right)$ 能否推出 $\exi
 :::
 
 ::: exercise {#ex-logic-practice-independent title="从未决句得到两个模型"}
-设 $T\nvdash A$ 且 $T\nvdash\neg A$。证明存在两个 $T$ 的模型，一个使 $A$ 为真，另一个使 $A$ 为假。这是否说明 $A$ 在同一结构中既真又假？
+设 $T$ 为经典一阶理论，$A$ 为其语言中的句子。已知 $T\nvdash A$ 且 $T\nvdash\neg A$。证明存在两个 $T$ 的模型，一个使 $A$ 为真，另一个使 $A$ 为假。这是否说明 $A$ 在同一结构中既真又假？
 :::
 
 ::: solution {fold="closed"}

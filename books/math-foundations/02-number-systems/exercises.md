@@ -33,7 +33,17 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-和为 $\left[8,10\right]=\left[0,2\right]$，积为 $\left[31,46\right]=\left[0,15\right]$。最简输入为 $\left[0,5\right]$ 和 $\left[3,0\right]$，再算得到 $\left[3,5\right]$ 和 $\left[0,15\right]$，分别与原结果等价。
+和为 $[3+5,8+2]=[8,10]=[0,2]$。乘积的两栏分别由同号项与异号项组成。
+
+$$
+\begin{aligned}
+[3,8]\cdot[5,2]
+&=[3\cdot5+8\cdot2,3\cdot2+8\cdot5]\\
+&=[31,46]=[0,15].
+\end{aligned}
+$$ {numbered=false}
+
+最简输入为 $\left[0,5\right]$ 和 $\left[3,0\right]$，再算得到 $\left[3,5\right]$ 和 $\left[0,15\right]$，分别与原结果等价。
 :::
 
 ::: exercise {#ex-num-rep-failure title="代表元与良定义性"}
@@ -83,7 +93,18 @@ $0\in A$，但更小的 $-2$ 不属于 $A$，所以它不向下封闭。@ref(eq-
 :::
 
 ::: solution {fold="closed"}
-将两复数写成实部与虚部并展开，可得 $\overline{zw}=\overline z\,\overline w$。于是
+设 $z=a+b\mathrm i$、$w=c+d\mathrm i$。按乘法公式，
+
+$$
+\begin{aligned}
+\overline{zw}
+&=(ac-bd)-(ad+bc)\mathrm i\\
+&=(a-b\mathrm i)(c-d\mathrm i)\\
+&=\overline z\,\overline w.
+\end{aligned}
+$$ {numbered=false}
+
+利用 $u\overline u=|u|^2$ 及复数乘法的交换律、结合律，得到
 
 $$
 \left\lvert zw\right\rvert^2

@@ -36,9 +36,9 @@ title: "序关系与格论基础"
 ::: example {#ex-sets-divisibility-order title="正整数集上的整除偏序"}
 规定 $a\preceq b$ 当且仅当 $a\mid b$。这里所有数都取正整数。
 
-- **自反。** $a=a\cdot1$。
-- **传递。** 若 $b=ar$ 且 $c=bs$，则 $c=a\left(rs\right)$。
-- **反对称。** 若 $b=ar$ 且 $a=bs$，则 $a=ars$。消去非零的 $a$ 得 $rs=1$。因为 $r,s$ 是正整数，只能有 $r=s=1$，故 $a=b$。
+- **自反**　$a=a\cdot1$。
+- **传递**　若 $b=ar$ 且 $c=bs$，则 $c=a\left(rs\right)$。
+- **反对称**　若 $b=ar$ 且 $a=bs$，则 $a=ars$。消去非零的 $a$ 得 $rs=1$。因为 $r,s$ 是正整数，只能有 $r=s=1$，故 $a=b$。
 
 若把范围改为全部整数，$2$ 和 $-2$ 互相整除却不相等。这指出了证明中正整数条件的作用。
 :::
@@ -83,9 +83,9 @@ title: "序关系与格论基础"
 ::: example {#ex-sets-maximal-divisors title="极大元与最大元的区别"}
 在 $P=D$ 中取 $S=\left\{1,2,3,4,6\right\}$，仍按整除比较。
 
-**在 $S$ 内找。** $4$ 与 $6$ 都没有严格更大的后继，所以都是极大元。但 $4$ 不整除 $6$，$6$ 也不整除 $4$。没有一个元素能被 $S$ 的所有元素整除，所以不存在最大元。
+**在 $S$ 内找**　$4$ 与 $6$ 都没有严格更大的后继，所以都是极大元。但 $4$ 不整除 $6$，$6$ 也不整除 $4$。没有一个元素能被 $S$ 的所有元素整除，所以不存在最大元。
 
-**在 $P$ 内找。** $12$ 是 $4$ 与 $6$ 的公共倍数，也是 $S$ 在 $D$ 中唯一的上界。因此 $\sup S=12$，尽管 $12\notin S$。
+**在 $P$ 内找**　$12$ 是 $4$ 与 $6$ 的公共倍数，也是 $S$ 在 $D$ 中唯一的上界。因此 $\sup S=12$，尽管 $12\notin S$。
 
 若连环境集合也改成 $S$，就没有上界了。说某个集合有上确界，必须先说明在哪个偏序集中寻找。
 :::
@@ -95,11 +95,11 @@ title: "序关系与格论基础"
 :::
 
 ::: proof
-**极大性。** 若 $m\preceq x$ 且 $x\in S$，由最大性又有 $x\preceq m$。反对称性给出 $x=m$。
+**极大性**　若 $m\preceq x$ 且 $x\in S$，由最大性又有 $x\preceq m$。反对称性给出 $x=m$。
 
-**唯一性。** 任一不同于 $m$ 的 $x\in S$ 都满足 $x\prec m$，所以不可能是极大元。
+**唯一性**　任一不同于 $m$ 的 $x\in S$ 都满足 $x\prec m$，所以不可能是极大元。
 
-**最小上界。** $m$ 本身是上界。对任一上界 $u$，因为 $m\in S$，必有 $m\preceq u$。这就是上确界的定义。
+**最小上界**　$m$ 本身是上界。对任一上界 $u$，因为 $m\in S$，必有 $m\preceq u$。这就是上确界的定义。
 :::
 
 ::: example {#ex-sets-sup-inf title="开区间有确界却没有端点"}
@@ -131,8 +131,10 @@ $$ {numbered=false}
 对任意正整数，整除序下的上界是公倍数，下界是公因数。最小公倍数整除所有公倍数，最大公因数能被所有公因数整除，因此
 
 $$
-a\lor b=\lcm\left(a,b\right),\qquad
-a\land b=\gcd\left(a,b\right).
+\begin{aligned}
+a\lor b&=\lcm\left(a,b\right),\\
+a\land b&=\gcd\left(a,b\right).
+\end{aligned}
 $$ {numbered=false}
 
 正整数在整除序下构成格，却不是完备格。任何正整数 $m$ 都不能被 $m+1$ 整除，所以整个正整数集没有上界。
@@ -144,8 +146,10 @@ $$ {numbered=false}
 交集包含于每个成员中，任何下界的元素又必须同时属于每个成员，故交集是最大下界。于是
 
 $$
-\sup\mathcal S=\bigcup_{A\in\mathcal S} A,\qquad
-\inf\mathcal S=\bigcap_{A\in\mathcal S} A.
+\begin{aligned}
+\sup\mathcal S&=\bigcup_{A\in\mathcal S} A,\\
+\inf\mathcal S&=\bigcap_{A\in\mathcal S} A.
+\end{aligned}
 $$ {numbered=false}
 
 若 $\mathcal S$ 为空族，每个子集都同时是它的上界和下界，因此空并为 $\emptyset$，空交为 $X$。这里指定全集 $X$ 至关重要。
@@ -153,7 +157,9 @@ $$ {numbered=false}
 
 ### 从格到布尔代数
 
-幂集还有格的定义没有要求的性质。并与交互相分配，每个 $A$ 都能找到补集 $A^c$，使两者的交为最小元 $\emptyset$，并为最大元 $X$。这些性质给出 @ref(def-sets-boolean) 中的布尔代数结构。
+若一个格有最小元 $\bot$ 和最大元 $\top$，则称它为**有界格**（bounded lattice）。若 $a\land b=\bot$ 且 $a\lor b=\top$，则称 $b$ 为 $a$ 的**补元**（complement）。
+
+幂集按包含关系构成有界格。并与交互相分配，每个 $A$ 都能找到补集 $A^c$，使两者的交为最小元 $\emptyset$，并为最大元 $X$。这些性质给出 @ref(def-sets-boolean) 中的布尔代数结构。
 
 ::: example {#ex-sets-no-complement title="有最大元与最小元，仍可能没有补元"}
 回到 $D$。若 $2$ 有补元 $b$，则需要 $\gcd\left(2,b\right)=1$ 且 $\lcm\left(2,b\right)=12$。第一个条件把 $b$ 限制为 $1$ 或 $3$，但相应的最小公倍数分别是 $2$ 与 $6$。因此这个格中 $2$ 没有补元。

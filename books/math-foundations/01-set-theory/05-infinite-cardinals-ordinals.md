@@ -38,9 +38,9 @@ $$ {#eq-sets-countable-z-q}
 :::
 
 ::: proof
-**整数。** 从 $0$ 出发，负数与正数交替出现。用 $f\left(2k\right)=k$ 和 $f\left(2k+1\right)=-k-1$（$k\geq0$），得到 $0,-1,1,-2,2,\dots$。偶数编号恰好覆盖非负整数，奇数编号恰好覆盖负整数。
+**整数**　从 $0$ 出发，负数与正数交替出现。用 $f\left(2k\right)=k$ 和 $f\left(2k+1\right)=-k-1$（$k\geq0$），得到 $0,-1,1,-2,2,\dots$。偶数编号恰好覆盖非负整数，奇数编号恰好覆盖负整数。
 
-**网格。** 若先走完第零行再换行，永远轮不到第一行。改按 $s=m+n$ 分组。第 $s$ 组只有 $s+1$ 个点，前面各组共占用 $s\left(s+1\right)/2$ 个编号。组内按第二个坐标 $n$ 从小到大排列，就得到康托尔配对函数：
+**网格**　若先走完第零行再换行，永远轮不到第一行。改按 $s=m+n$ 分组。第 $s$ 组只有 $s+1$ 个点，前面各组共占用 $s\left(s+1\right)/2$ 个编号。组内按第二个坐标 $n$ 从小到大排列，就得到康托尔配对函数：
 
 $$
 \pi\left(m, n\right) = \frac{\left(m + n\right)\left(m + n + 1\right)}{2} + n.
@@ -48,7 +48,7 @@ $$ {#eq-sets-pairing}
 
 第 $s$ 组的编号从 $s\left(s+1\right)/2$ 起，最后一个编号恰比下一组的起点小一。每个点只在一组中出现，所以这些编号既不重复也无遗漏。
 
-**有理数。** 在网格中只保留 $p,q>0$ 且 $\gcd\left(p,q\right)=1$ 的点，依次写下 $p/q$。每个正有理数都有唯一的正分母既约表示，所以恰出现一次。在最前面写 $0$，再把每个正分数的相反数紧接着写在它后面，就列出了所有有理数。
+**有理数**　在网格中只保留 $p,q>0$ 且 $\gcd\left(p,q\right)=1$ 的点，依次写下 $p/q$。每个正有理数都有唯一的正分母既约表示，所以恰出现一次。在最前面写 $0$，再把每个正分数的相反数紧接着写在它后面，就列出了所有有理数。
 :::
 
 ![按横纵坐标之和分组，组内从右下向左上编号，编号 13 对应横坐标 1 和纵坐标 3](../assets/figures/sets-pairing.svg) {#fig-sets-cantor caption="每组从横轴出发，沿箭头向左上方走到纵轴。着色的第 4 组依次经过编号 10 至 14，双圈标出下一例要反查的点。"}
@@ -85,7 +85,14 @@ t\left(n\right) \coloneqq 1 - s_n\left(n\right), \qquad \forall n \in \NN.
 $$ {numbered=false}
 对任意 $n$，第 $n$ 位都有 $t\left(n\right)\ne s_n\left(n\right)$，故 $t$ 不等于第 $n$ 行。这与名单覆盖全部序列矛盾。
 
-再把每个二进制序列的 $0,1$ 分别替换为十进制数字 $3,7$，作为小数点后的各位。所得实数落在 $\left(0,1\right)$ 内。两串在首个不同位的差距大于余下所有位可能抵消的总和，因而不会重合。区间中已有不可数多个实数，$\RR$ 当然也不可数。
+再把每个二进制序列的 $0,1$ 分别替换为十进制数字 $3,7$，作为小数点后的各位。所得实数落在 $\left(0,1\right)$ 内。若两串在小数点后第 $k$ 位首次不同，该位造成的差为 $4\cdot10^{-k}$。以后各位合计最多抵消
+
+$$
+\sum_{j=k+1}^{\infty}4\cdot10^{-j}
+=\frac49\cdot10^{-k}<4\cdot10^{-k}.
+$$ {numbered=false}
+
+所以不同的序列一定得到不同的实数。区间中已有不可数多个实数，$\RR$ 当然也不可数。
 :::
 
 ::: example {#ex-sets-flip-bits title="对角线构造的逐项验证"}
@@ -147,18 +154,21 @@ $$
 $$ {#eq-sets-csb}
 :::
 
-**证明思路。** 尝试沿 $g$ 的箭头反向走。$g$ 没有覆盖的点只能改用 $f$。改用 $f$ 后，为避免两点占用同一个输出，还得继续处理受影响的点。
+**证明思路**　尝试沿 $g$ 的箭头反向走。$g$ 没有覆盖的点只能改用 $f$。改用 $f$ 后，为避免两点占用同一个输出，还得继续处理受影响的点。
 
 ::: proof
-**找出需要改道的点。** 从 $C_0=A\setminus g\left(B\right)$ 出发，递归定义
+**找出需要改道的点**　从 $C_0=A\setminus g\left(B\right)$ 出发，递归定义
 
 $$
-C_{n+1} \coloneqq g\left(f\left(C_n\right)\right), \qquad C \coloneqq \bigcup_{n=0}^\infty C_n.
+\begin{aligned}
+C_{n+1} &\coloneqq g\left(f\left(C_n\right)\right),\\
+C &\coloneqq \bigcup_{n=0}^\infty C_n.
+\end{aligned}
 $$ {numbered=false}
 
 因为所有 $C_{n+1}$ 都落在 $g\left(B\right)$ 中，所以它们的并为 $C\setminus C_0$，即 $g\left(f\left(C\right)\right)=C\setminus C_0$。
 
-**分段配对。** 每个 $x\in A\setminus C$ 都属于 $g\left(B\right)$，由单射性可沿 $g$ 唯一地走回去。定义
+**分段配对**　每个 $x\in A\setminus C$ 都属于 $g\left(B\right)$，由单射性可沿 $g$ 唯一地走回去。定义
 
 $$
 h\left(x\right) \coloneqq \begin{cases}
@@ -167,7 +177,7 @@ h\left(x\right) \coloneqq \begin{cases}
     \end{cases}
 $$ {numbered=false}
 
-**核对交界处。** 对每个 $b\in B$，$g\left(b\right)$ 不可能属于 $C_0$，故
+**核对交界处**　对每个 $b\in B$，$g\left(b\right)$ 不可能属于 $C_0$，故
 
 $$
 \begin{aligned}
@@ -225,13 +235,20 @@ $\beth_1=\mathfrak c\geq\aleph_1$。等号是否成立就是 @ref(thm-sets-ch-in
 设基数 $\kappa = \left\lvert A \right\rvert$、$\lambda = \left\lvert B \right\rvert$，定义基数加法、乘法与乘方分别为
 
 $$
-\kappa + \lambda \coloneqq \left\lvert A \sqcup B \right\rvert, \qquad \kappa \cdot \lambda \coloneqq \left\lvert A \times B \right\rvert, \qquad \kappa^\lambda \coloneqq \left\lvert A^B \right\rvert.
+\begin{aligned}
+\kappa + \lambda &\coloneqq \left\lvert A \sqcup B \right\rvert,\\
+\kappa \cdot \lambda &\coloneqq \left\lvert A \times B \right\rvert,\\
+\kappa^\lambda &\coloneqq \left\lvert A^B \right\rvert.
+\end{aligned}
 $$ {#eq-sets-cardinal-ops}
 
 与有限算术不同，在 ZFC 下只要非零基数 $\kappa, \lambda$ 中至少有一个为无限基数，加法与乘法即遵循吸收律：
 
 $$
-\kappa + \lambda = \max\left(\kappa, \lambda\right), \qquad \kappa \cdot \lambda = \max\left(\kappa, \lambda\right).
+\begin{aligned}
+\kappa + \lambda &= \max\left(\kappa, \lambda\right),\\
+\kappa \cdot \lambda &= \max\left(\kappa, \lambda\right).
+\end{aligned}
 $$ {#eq-sets-cardinal-absorb}
 
 ::: example {#ex-sets-hilbert-hotel title="希尔伯特旅馆与可数并"}

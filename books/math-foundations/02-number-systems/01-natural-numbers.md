@@ -42,7 +42,7 @@ $$ {#eq-num-naturals}
 3. 若 $S\left(m\right)=S\left(n\right)$，则 $m=n$。
 4. 包含 $0$ 且对后继封闭的自然数子集等于 $\NN$。
 
-在上述集合构造中，第二条来自 $n\in S\left(n\right)$，第三条可以用 $\bigcup S\left(n\right)=n$ 还原前驱。这个等式成立是因为 $n$ 是传递集，且 $n$ 自己也是 $S\left(n\right)$ 的元素。第四条正是最小性。
+在上述集合构造中，第二条来自 $n\in S\left(n\right)$，第三条可以用 $\bigcup S\left(n\right)=n$ 还原前驱。事实上，每个自然数都是传递集。空集满足这一条件。若 $n$ 传递，则 $S(n)$ 的每个元素或者是 $n$ 本身，或者是 $n$ 的元素，两种情形下它都是 $n$ 的子集，从而也是 $S(n)$ 的子集。由最小归纳集的性质，传递性对所有自然数成立。于是 $\bigcup S(n)\subseteq n$，而 $n\in S(n)$ 又保证 $n\subseteq\bigcup S(n)$。第四条正是最小性。
 
 ::: example {#ex-num-peano-extra title="后继公理与归纳原理"}
 给自然数另添一个对象 $\star$，规定 $S\left(\star\right)=\star$，其余后继保持不变。这个扩大后的系统仍满足前三条，零却永远走不到 $\star$。原来的自然数部分含零并对后继封闭，却不是全体，因而第四条排除了这个系统。
@@ -86,9 +86,9 @@ $$ {numbered=false}
 :::
 
 ::: proof
-**先处理左边的零。** $0+0=0$。若 $0+b=b$，则 $0+S\left(b\right)=S\left(0+b\right)=S\left(b\right)$。故 $0+b=b$。
+**先处理左边的零**　$0+0=0$。若 $0+b=b$，则 $0+S\left(b\right)=S\left(0+b\right)=S\left(b\right)$。故 $0+b=b$。
 
-**再处理左边的后继。** 固定 $a$，对 $b$ 归纳证明 $S\left(a\right)+b=S\left(a+b\right)$。当 $b=0$ 时两边都为 $S\left(a\right)$。归纳步骤为
+**再处理左边的后继**　固定 $a$，对 $b$ 归纳证明 $S\left(a\right)+b=S\left(a+b\right)$。当 $b=0$ 时两边都为 $S\left(a\right)$。归纳步骤为
 
 $$
 \begin{aligned}
@@ -99,7 +99,7 @@ S\left(a\right)+S\left(b\right)
 \end{aligned}
 $$ {numbered=false}
 
-**最后交换两个加数。** 固定 $a$，在 $b=0$ 时由第一步得 $a+0=0+a$。若 $a+b=b+a$，就有
+**最后交换两个加数**　固定 $a$，在 $b=0$ 时由第一步得 $a+0=0+a$。若 $a+b=b+a$，就有
 
 $$
 a+S\left(b\right)=S\left(a+b\right)
@@ -109,9 +109,71 @@ $$ {numbered=false}
 最后一个等号用了第二步。由归纳原理得证。
 :::
 
+### 形式差需要的运算律
+
+下一章要把多项和重新分组。加法结合律 $(a+b)+c=a+(b+c)$ 可直接对 $c$ 归纳，完整推导见 @ref(ex-num-assoc)。由此和加法交换律可得以下乘法规则。
+
+**乘法交换律**　先固定 $a$，对 $b$ 归纳证明 $S(a)b=ab+b$。当 $b=0$ 时两边都是零。若等式对 $b$ 成立，则
+
+$$
+\begin{aligned}
+S(a)S(b)&=S(a)b+S(a)\\
+&=(ab+b)+(a+1)\\
+&=(ab+a)+(b+1)\\
+&=aS(b)+S(b).
+\end{aligned}
+$$ {numbered=false}
+
+这里 $a+1=S(a)$ 来自递归定义。又由 @ref(ex-num-check-natural-numbers) 得 $0\cdot a=0=a\cdot0$。若 $ab=ba$，则 $a\cdot S(b)=ab+a=ba+a=S(b)\cdot a$，故对所有自然数都有 $ab=ba$。
+
+**分配律与乘法结合律**　固定 $a,b$，对 $c$ 归纳。$c=0$ 时，$(a+b)c=ac+bc$ 两边都是零。归纳步骤为
+
+$$
+\begin{aligned}
+(a+b)S(c)&=(a+b)c+(a+b)\\
+&=(ac+bc)+(a+b)\\
+&=aS(c)+bS(c).
+\end{aligned}
+$$ {numbered=false}
+
+由乘法交换律也得到另一侧的分配律。再对 $c$ 归纳证明 $(ab)c=a(bc)$。起点仍是两边都为零，归纳步骤为
+
+$$
+\begin{aligned}
+(ab)\cdot S(c)&=(ab)c+ab\\
+&=a(bc)+ab\\
+&=a\bigl(bc+b\bigr)=a\bigl(b\cdot S(c)\bigr).
+\end{aligned}
+$$ {numbered=false}
+
 ## 从加法定义次序 {#sec-num-natural-order}
 
-规定 $a\leq b$ 当且仅当存在 $k\in\NN$ 使 $a+k=b$。这个 $k$ 表示从 $a$ 走到 $b$ 需要的步数。它唯一，因为若 $a+k=a+l$，先用交换律把 $a$ 移到右边，再按 $a$ 的后继次数逐次消去两端的 $S$，最后得到 $k=l$。
+规定 $a\leq b$ 当且仅当存在 $k\in\NN$ 使 $a+k=b$。这个 $k$ 表示从 $a$ 走到 $b$ 需要的步数。下面证明步数唯一，并核对这个定义确实给出全序。
+
+::: proposition {#prop-num-add-cancel title="自然数加法的消去律"}
+若 $k+a=l+a$，则 $k=l$。
+:::
+
+::: proof
+对 $a$ 归纳。$a=0$ 时结论由加法定义得到。若已知右端公共加数为 $a$ 时可以消去，则
+
+$$
+\begin{aligned}
+k+S(a)=l+S(a)
+&\Rightarrow S(k+a)=S(l+a)\\
+&\Rightarrow k+a=l+a\\
+&\Rightarrow k=l.
+\end{aligned}
+$$ {numbered=false}
+
+第二步用后继映射的单射性，最后一步用归纳假设。由交换律也可消去公共的左加数，因此 $a+k=b$ 至多有一个解。
+:::
+
+**自反性与传递性**　由 $a+0=a$ 得 $a\leq a$。若 $a+k=b$ 且 $b+l=c$，则 $a+(k+l)=c$，故 $a\leq c$。
+
+**反对称性**　若 $a+k=b$ 且 $b+l=a$，消去 $a+(k+l)=a+0$ 中的 $a$ 得 $k+l=0$。非零自然数都是后继，因为零和所有后继组成的集合含零且对后继封闭。若 $l=S(t)$，则 $k+l=S(k+t)\ne0$，故 $l=0$，进而 $k=0$，所以 $a=b$。
+
+**可比性**　固定 $a$，对 $b$ 归纳。起点有 $0\leq a$。若 $a\leq b$，则 $a\leq S(b)$。否则由归纳假设 $b\leq a$，写成 $a=b+k$。因 $a\ne b$，可写 $k=S(t)$，于是 $a=b+S(t)=S(b)+t$，即 $S(b)\leq a$。
 
 ::: example {#ex-num-subtraction title="自然数减法的存在条件"}
 $2+k=5$ 有解 $k=3$。但 $5+k=2$ 无解，因为从 $5$ 起只向后走，所有结果都至少为 $5$。下一章把尚不能执行的减法先记录成一对自然数。

@@ -83,9 +83,9 @@ $$ {#eq-sets-equality}
 ::: example {#ex-sets-both-ways title="用双向包含证明两种描述相同"}
 令 $A=\left\{2k+1\mid k\in\ZZ\right\}$，$B=\left\{2k-1\mid k\in\ZZ\right\}$。两边用的是不同的表达式，要证明它们列出同一批整数。
 
-**先证 $A\subseteq B$。** 任取 $x\in A$，写成 $x=2k+1$。改写为 $2\left(k+1\right)-1$，由于 $k+1$ 仍为整数，故 $x\in B$。
+**先证 $A\subseteq B$**　任取 $x\in A$，写成 $x=2k+1$。改写为 $2\left(k+1\right)-1$，由于 $k+1$ 仍为整数，故 $x\in B$。
 
-**再证 $B\subseteq A$。** 任取 $x\in B$，写成 $x=2k-1=2\left(k-1\right)+1$，故 $x\in A$。由 @ref(eq-sets-equality) 得 $A=B$。
+**再证 $B\subseteq A$**　任取 $x\in B$，写成 $x=2k-1=2\left(k-1\right)+1$，故 $x\in A$。由 @ref(eq-sets-equality) 得 $A=B$。
 
 如果把两边的 $k$ 都限制为自然数，第二步在 $k=0$ 时就会失败。此时 $-1$ 属于右边而不属于左边。
 :::
@@ -105,9 +105,9 @@ $$ {#eq-sets-empty-subset}
 :::
 
 ::: proof
-**包含性。** 若 $\emptyset\nsubseteq A$，就必须找到一个属于空集却不属于 $A$ 的元素。空集没有元素，因此这样的反例不存在。
+**包含性**　若 $\emptyset\nsubseteq A$，就必须找到一个属于空集却不属于 $A$ 的元素。空集没有元素，因此这样的反例不存在。
 
-**唯一性。** 若 $E,F$ 都没有元素，由刚证的包含性，$E\subseteq F$ 且 $F\subseteq E$。由双向包含得 $E=F$。
+**唯一性**　若 $E,F$ 都没有元素，由刚证的包含性，$E\subseteq F$ 且 $F\subseteq E$。由双向包含得 $E=F$。
 :::
 
 ::: example {#ex-sets-empty-box title="空集与只含空集的集合"}
@@ -150,9 +150,9 @@ $$ {#eq-sets-powerset-size}
 :::
 
 ::: proof
-**基础步骤。** 当 $n=0$ 时，唯一的子集是空集，所以幂集有 $1=2^0$ 个元素。
+**基础步骤**　当 $n=0$ 时，唯一的子集是空集，所以幂集有 $1=2^0$ 个元素。
 
-**归纳步骤。** 假设每个 $k$ 元集有 $2^k$ 个子集。从一个 $k+1$ 元集 $A$ 中取出一个元素 $a$，余下的集合记为 $B$。
+**归纳步骤**　假设每个 $k$ 元集有 $2^k$ 个子集。从一个 $k+1$ 元集 $A$ 中取出一个元素 $a$，余下的集合记为 $B$。
 
 - 不含 $a$ 的子集就是 $B$ 的全部子集，共 $2^k$ 个。
 - 含 $a$ 的子集可由 $B$ 的每个子集添上 $a$ 得到。删去 $a$ 就能还原，因此也有 $2^k$ 个。
@@ -243,10 +243,13 @@ $$ {#eq-sets-symdiff}
 设 $U$ 为全集，$A, B \subseteq U$，则
 
 $$
-\left(A \cup B\right)^c = A^c \cap B^c, \qquad \left(A \cap B\right)^c = A^c \cup B^c,
+\begin{aligned}
+\left(A \cup B\right)^c &= A^c \cap B^c,\\
+\left(A \cap B\right)^c &= A^c \cup B^c,
+\end{aligned}
 $$ {#eq-sets-demorgan}
 
-更一般地，若 $\left(A_i\right)_{i\in I}$ 是一族集合（记法见 @ref(def-sets-indexed-family)），则
+更一般地，若 $\left(A_i\right)_{i\in I}$ 是一族满足 $A_i\subseteq U$ 的集合（记法见 @ref(def-sets-indexed-family)），则
 
 $$
 \begin{aligned}
@@ -308,14 +311,14 @@ $$
 $$ {#eq-sets-ie-general}
 :::
 
-**证明思路。** 固定一个人，只看右边哪些项算到了他。把一正一负的项配成对，最后应当只剩一次正计数。
+**证明思路**　固定一个人，只看右边哪些项算到了他。把一正一负的项配成对，最后应当只剩一次正计数。
 
 ::: proof
 任取并集中的元素 $x$，令 $K=\left\{i\in I\mid x\in A_i\right\}$。右边恰好在 $\emptyset\ne J\subseteq K$ 时计入 $x$。
 
-**配对。** 固定 $r\in K$。对每个不含 $r$ 的非空子集 $J\subseteq K$，将它与 $J\cup\left\{r\right\}$ 配对。两项的下标数相差一，符号相反，故对 $x$ 的贡献相消。
+**配对**　固定 $r\in K$。对每个不含 $r$ 的非空子集 $J\subseteq K$，将它与 $J\cup\left\{r\right\}$ 配对。两项的下标数相差一，符号相反，故对 $x$ 的贡献相消。
 
-**检查剩余项。** 每个含 $r$ 且大小至少为二的子集都能删去 $r$ 找到配对。只剩下单元素集 $\left\{r\right\}$，它的贡献为 $+1$。
+**检查剩余项**　每个含 $r$ 且大小至少为二的子集都能删去 $r$ 找到配对。只剩下单元素集 $\left\{r\right\}$，它的贡献为 $+1$。
 
 所以并集中每个元素恰好计入一次。并集之外的元素没有任何贡献，等式成立。
 :::

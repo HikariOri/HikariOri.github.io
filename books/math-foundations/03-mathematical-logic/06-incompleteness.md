@@ -29,7 +29,19 @@ title: 哥德尔不完备定理
 
 ## 把证明写成算术关系 {#sec-logic-coding}
 
-以下采用一组便于陈述的充分条件。$T$ 是相容的、可有效公理化的经典一阶理论，包含皮亚诺算术 $\mathrm{PA}$。这里的 $\mathrm{PA}$ 包括对每个算术公式的归纳公理。可有效公理化指有一套公理可以由算法枚举。
+以下采用一组便于陈述的充分条件。$T$ 是相容的、可有效公理化的经典一阶理论，包含皮亚诺算术 $\mathrm{PA}$。这里的 $\mathrm{PA}$ 采用一阶归纳公理模式。对每个算术公式 $\varphi(x,\vec y)$，都有一条公理，即将下式中自由出现的参数变量 $\vec y$ 全部用全称量词约束后得到的句子。
+
+$$
+\begin{aligned}
+&\bigl[\varphi(0,\vec y)\\
+&\quad\land\forall x\,(\varphi(x,\vec y)\to\varphi(S(x),\vec y))\bigr]\\
+&\qquad\to\forall x\,\varphi(x,\vec y).
+\end{aligned}
+$$ {numbered=false}
+
+这与 @ref(sec-num-peano) 中直接量化所有自然数子集的二阶表述有区别。这里每条归纳公理都由一个具体公式给出。
+
+可有效公理化指有一套公理可以由算法枚举。
 
 ::: example {#ex-logic-coding title="给一条等式编号"}
 为演示编码，令符号 $0$ 的编号为 $1$，等号的编号为 $2$，其他符号也各用不同正整数。按位置把编号写到依次排列的素数的指数上。于是
@@ -65,7 +77,7 @@ T\vdash G\leftrightarrow F\left(\ulcorner G\urcorner\right).
 $$ {numbered=false}
 :::
 
-**构造思路**。给定单变量公式的编号 $n$，把数码 $\overline n$ 代入该公式的自由变量，所得句子的编号记为 $d\left(n\right)$。这是对有限符号串的有效操作。用公式 $D\left(x,y\right)$ 表示这个操作的图像，要求对每个具体输入数码，算术能证明输出存在且唯一并核实其值。
+**构造思路**　给定单变量公式的编号 $n$，把数码 $\overline n$ 代入该公式的自由变量，所得句子的编号记为 $d\left(n\right)$。这是对有限符号串的有效操作。用公式 $D\left(x,y\right)$ 表示这个操作的图像，要求对每个具体输入数码，算术能证明输出存在且唯一并核实其值。
 
 先写出
 
@@ -73,7 +85,13 @@ $$
 B\left(x\right)=\exists y\left(D\left(x,y\right)\land F\left(y\right)\right).
 $$ {numbered=false}
 
-令 $b$ 为 $B$ 的编号，取 $G=B\left(\overline b\right)$。按定义，$d\left(b\right)$ 就是 $G$ 的编号。把已核实的输出代回 $B$，恰好得到引理中的等价式。这里略去了将替换算法逐步表示为算术公式的技术证明。
+令 $b$ 为 $B$ 的编号，取 $G=B\left(\overline b\right)$。按定义，$d\left(b\right)$ 就是 $G$ 的编号。令 $k=d(b)$。在算术中，已核实的输出满足
+
+$$
+T\vdash\forall y\,\bigl(D(\overline b,y)\leftrightarrow y=\overline k\bigr).
+$$ {numbered=false}
+
+因此 $G$ 断言存在一个 $y$ 既等于 $\overline k$ 又满足 $F(y)$，这等价于 $F(\overline k)$。由于 $\overline k$ 正是 $\ulcorner G\urcorner$，得到所需的固定点等价式。这里略去了将替换算法逐步表示为算术公式的技术证明。
 
 ::: example {#ex-logic-godel-sentence title="令公式谈论不可证性"}
 取 $F\left(y\right)=\neg\exists p\,\operatorname{Prf}_T\left(p,y\right)$，得
@@ -93,7 +111,7 @@ $$ {#eq-logic-fixed-point}
 对本章假设下的 $T$，存在算术句子 $R$，使得 $T\nvdash R$ 且 $T\nvdash\neg R$。
 :::
 
-**证明提纲**。用对角引理造出 $R$，使 $T$ 能证明它等价于下式。这里还用到了从公式编号计算其否定的编号这一操作。
+**证明提纲**　用对角引理造出 $R$，使 $T$ 能证明它等价于下式。这里还用到了从公式编号计算其否定的编号这一操作。
 
 $$
 \forall p\left(
@@ -114,13 +132,13 @@ $T\cup\left\{R\right\}$ 仍相容，否则 $T$ 就能证明 $\neg R$。它只加
 
 ## 第二不完备定理 {#sec-logic-second}
 
-取 $\bot$ 为 $0=1$，用标准证明谓词定义 $\Con\left(T\right)=\neg\Box\bot$。
+本节在算术中用 $0=1$ 表示矛盾 $\bot$。由于 $\mathrm{PA}$ 能证明 $0\ne1$，这条句子可以充当恒假常量。用标准证明谓词定义 $\Con\left(T\right)=\neg\Box\bot$。
 
 ::: theorem {#thm-logic-second-incomplete title="第二不完备定理"}
 在本章的假设和标准算术化下，$T\nvdash\Con\left(T\right)$。
 :::
 
-**证明思路**。标准证明谓词满足以下三个可导性条件。其验证要在算术内部编码证明的检查和拼接，这里直接使用这些条件。
+**证明思路**　标准证明谓词满足以下三个可导性条件。其验证要在算术内部编码证明的检查和拼接，这里直接使用这些条件。
 
 1. 若 $T\vdash A$，则 $T\vdash\Box A$。
 2. $T\vdash\Box\left(A\to B\right)\to\left(\Box A\to\Box B\right)$。
@@ -135,11 +153,20 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-把 $\neg\Box G$ 写作 $\Box G\to\bot$。由第二个条件，两行合起来给出 $\Box G\to\Box\bot$。取逆否命题，再用固定点等价式，得到
+把 $\neg\Box G$ 展开为 $\Box G\to\bot$。在第二个可导性条件中取 $A=\Box G$、$B=\bot$，得到
 
 $$
-T\vdash\Con\left(T\right)\to\neg\Box G,\qquad
-T\vdash\Con\left(T\right)\to G.
+T\vdash\Box(\Box G\to\bot)\to
+(\Box\Box G\to\Box\bot).
+$$ {numbered=false}
+
+现在在 $T$ 内暂时假设 $\Box G$。前面两行分别给出 $\Box(\Box G\to\bot)$ 和 $\Box\Box G$。两次使用蕴含消去得到 $\Box\bot$，解除假设就有 $T\vdash\Box G\to\Box\bot$。取逆否命题，再用固定点等价式中的 $\neg\Box G\to G$，依次得到
+
+$$
+\begin{aligned}
+T&\vdash\Con(T)\to\neg\Box G,\\
+T&\vdash\Con(T)\to G.
+\end{aligned}
 $$ {numbered=false}
 
 若 $T$ 能证明自己的相容性，就能证明 $G$，与 @ref(ex-logic-godel-sentence) 矛盾。
@@ -147,7 +174,7 @@ $$ {numbered=false}
 这一结论限定了使用哪些公理、怎样表达可证性。它允许在更强的理论中研究较弱理论的相容性。至于连续统假设，第一不完备定理只给出某个未决句，要确定指定句子的独立性，还需要 @ref(thm-sets-ch-independence) 中的专门论证。
 
 ::: exercise {#ex-logic-true-arithmetic title="把标准自然数中的全部真句都当作公理"}
-这个理论相容且完备，也包含 $\mathrm{PA}$。它缺少本章哪条假设？
+令 $T$ 由在标准自然数结构中为真的全部一阶算术句子组成。这个理论相容且完备，也包含 $\mathrm{PA}$。它缺少本章哪条假设？
 :::
 
 ::: solution {fold="closed"}

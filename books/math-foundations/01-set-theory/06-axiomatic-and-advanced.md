@@ -161,7 +161,7 @@ $$ {#eq-sets-ac}
 3. 良序定理（Well-ordering Theorem）：任意集合皆可赋予某种良序关系。
 :::
 
-**证明一个方向。** 假设良序定理成立。对集合族的并集赋予一个良序，再取每个 $A_i$ 在这个良序下的最小元，即得选择函数。这说明良序定理推出选择公理。其余方向的证明见 [@jech-set-theory]。
+**证明一个方向**　假设良序定理成立。对集合族的并集赋予一个良序，再取每个 $A_i$ 在这个良序下的最小元，即得选择函数。这说明良序定理推出选择公理。其余方向的证明见 [@jech-set-theory]。
 
 ::: example {#ex-sets-choice-section title="选择公理与满射的右逆"}
 给定满射 $f\colon X\to Y$，每个 $y\in Y$ 的纤维 $F_y=f^{-1}\left(\left\{y\right\}\right)$ 都非空。对这族集合应用选择公理，得到 $g\left(y\right)\in F_y$。按纤维的定义，$f\left(g\left(y\right)\right)=y$，所以 $g$ 是右逆。
@@ -172,11 +172,11 @@ $$ {#eq-sets-ac}
 ::: example {#ex-sets-hamel-basis title="用佐恩引理证明向量空间有基（选读）"}
 设 $V$ 为域 $\FF$ 上的向量空间。取 $V$ 中全体线性无关子集构成偏序集 $\mathcal I$，按包含比较。空集线性无关，故 $\mathcal I$ 非空。
 
-**验证每条链有上界。** 对一条链 $\mathcal C$，取其所有成员的并集 $U$。若其中有非平凡线性关系，只会涉及有限多个向量。为每个向量找一个含它的链成员。这有限多个成员按包含可比较，其中最大的一个包含所有这些向量，与它线性无关矛盾。于是 $U\in\mathcal I$，它就是链的上界。
+**验证每条链有上界**　对一条链 $\mathcal C$，取其所有成员的并集 $U$。若其中有非平凡线性关系，只会涉及有限多个向量。为每个向量找一个含它的链成员。这有限多个成员按包含可比较，其中最大的一个包含所有这些向量，与它线性无关矛盾。于是 $U\in\mathcal I$，它就是链的上界。
 
-**取极大元。** 由佐恩引理，存在极大线性无关集 $B$。这里用到的是 @ref(tab-sets-bounds) 中的极大性，无须 $B$ 包含所有其他线性无关集。
+**取极大元**　由佐恩引理，存在极大线性无关集 $B$。这里用到的是 @ref(tab-sets-bounds) 中的极大性，无须 $B$ 包含所有其他线性无关集。
 
-**证明张成性。** 若 $x$ 不在 $B$ 的张成空间内，把 $x$ 加进 $B$ 仍线性无关。否则，新关系中 $x$ 的系数必非零，解出 $x$ 就能将它写成 $B$ 中有限个向量的线性组合。于是可以严格扩大 $B$，与极大性矛盾。因此 $B$ 张成 $V$，是它的一组哈梅尔基。
+**证明张成性**　若 $x$ 不在 $B$ 的张成空间内，把 $x$ 加进 $B$ 仍线性无关。否则，新关系中 $x$ 的系数必非零，解出 $x$ 就能将它写成 $B$ 中有限个向量的线性组合。于是可以严格扩大 $B$，与极大性矛盾。因此 $B$ 张成 $V$，是它的一组哈梅尔基。
 :::
 
 除完整选择公理外，分析学中常考察较弱的选择原则，如可数选择公理（$\mathrm{AC}_\omega$）、依赖选择公理（$\mathrm{DC}$）与超滤子引理。值得注意的是，完整 AC 也会导出若干反直觉结论，其中最著名的是巴拿赫–塔斯基悖论（Banach–Tarski Paradox）：三维实心球可分解为有限多个非勒贝格可测点集，仅经刚体旋转与平移即可重组为两个与原球全等的实心球。这并非逻辑矛盾，而是深刻揭示了抽象存在性与测度可测性之间的边界。
@@ -208,7 +208,10 @@ $$ {#eq-sets-ac}
 因此在这一假设下，
 
 $$
-\mathrm{ZFC} \nvdash \mathrm{CH}, \qquad \mathrm{ZFC} \nvdash \neg\mathrm{CH}.
+\begin{aligned}
+\mathrm{ZFC} &\nvdash \mathrm{CH},\\
+\mathrm{ZFC} &\nvdash \neg\mathrm{CH}.
+\end{aligned}
 $$ {#eq-sets-ch-indep}
 :::
 
@@ -231,17 +234,24 @@ $$ {#eq-sets-ch-indep}
 
 以下列出相关研究方向，详细构造与证明见 [@jech-set-theory]。
 
-内模型与迫使法：哥德尔定义的可构造宇宙 $L$ 将累积层级 @ref(eq-sets-cumulative)中的全体幂集算子替换为“一阶可定义子集算子” $\Def$：
+**可构造宇宙**　对照 @ref(eq-sets-cumulative)，后继阶段只收集在结构 $(L_\alpha,\in)$ 中可用一阶公式和有限多个来自 $L_\alpha$ 的参数定义的子集，记其全体为 $\Def(L_\alpha)$。对非零极限序数 $\lambda$，取此前各层的并。
 
 $$
-L_0 = \emptyset, \quad L_{\alpha+1} = \Def\left(L_\alpha\right), \quad L_\lambda = \bigcup_{\alpha < \lambda} L_\alpha, \quad L = \bigcup_{\alpha \in \Ord} L_\alpha.
+\begin{aligned}
+L_0&=\emptyset,\\
+L_{\alpha+1}&=\Def(L_\alpha),\\
+L_\lambda&=\bigcup_{\alpha<\lambda}L_\alpha,\\
+L&=\bigcup_{\alpha\in\Ord} L_\alpha.
+\end{aligned}
 $$ {#eq-sets-constructible}
 
-在 $L$ 中公理 $V = L$ 成立，并自动蕴含 AC 与 GCH。与之互补，科恩的迫使法（Forcing）从可数传递模型 $M$ 与偏序条件集 $\PP \in M$ 出发，选取 $M$-泛型滤子 $G$ 构造扩张模型 $M\left[G\right]$，能够精确调控连续统基数 $2^{\aleph_0}$ 的取值。
+最后一行的 $L$ 是由所有可构造集组成的真类。$L$ 满足 $V=L$，从而满足选择公理与广义连续统假设。关于有限层与无限层的区别，见 @ref(ex-sets-123)。
 
-大基数公理：大基数（Large Cardinals）是具备极强反射、组合或初等嵌入性质的无限基数，其存在性无法由 ZFC 证明（否则将在 ZFC 内推出 $\Con\left(\mathrm{ZFC}\right)$，违背第二不完备定理）。最基础的大基数为强不可达基数 $\kappa$（满足不可数、正则 $\cf\left(\kappa\right) = \kappa$ 且强极限 $\forall \lambda < \kappa,\, 2^\lambda < \kappa$），其上依次延伸出马洛基数、弱紧致基数、可测基数、伍丁基数与超紧致基数，形成校准数学理论一致性强度的天然标尺。
+**迫使法**　为说明科恩的迫使法（forcing），可额外假设已给定一个 ZFC 的可数传递模型 $M$。对 $M$ 中的偏序集 $\PP$，选取与 $M$ 中每个稠密子集都相交的滤子 $G$，构造扩张 $M[G]$。不同偏序集的作用不同。@ref(ex-sets-124) 展示了如何添加一条原模型中没有的二进制序列。仅添加一条新序列还不足以断言连续统假设失效。
 
-描述集合论与决定性：描述集合论研究波兰空间（如 $\RR$ 与贝尔空间 $\NN^\NN$）中子集的拓扑复杂度，建立由开集 $\boldsymbol{\Sigma}_1^0$、闭集 $\boldsymbol{\Pi}_1^0$、$F_\sigma$ 集 $\boldsymbol{\Sigma}_2^0$ 与 $G_\delta$ 集 $\boldsymbol{\Pi}_2^0$ 出发的博雷尔层级及投射层级。与大基数紧密相连的决定性公理（AD）考察两玩家交替出自然数的无限博弈，完整 AD 虽与完整 AC 冲突，但马丁（Donald Martin）在 ZFC 内证明了一切博雷尔博弈皆是决定的。
+**大基数公理**　以强不可达基数为例。这样的基数 $\kappa$ 不可数，满足 $\cf(\kappa)=\kappa$，并且对每个基数 $\lambda<\kappa$ 都有 $2^\lambda<\kappa$。若存在这样的 $\kappa$，则累积层级 $V_\kappa$ 是 ZFC 的一个集合模型。由此可推出 ZFC 的相容性。因此，若 ZFC 相容，由第二不完备定理，ZFC 不能证明存在强不可达基数。马洛基数、弱紧致基数、可测基数、伍丁基数与超紧致基数等概念涉及进一步的反射、组合或初等嵌入性质。
+
+**描述集合论与决定性**　描述集合论研究波兰空间（如 $\RR$ 与贝尔空间 $\NN^\NN$）中子集的拓扑复杂度，建立由开集 $\boldsymbol{\Sigma}_1^0$、闭集 $\boldsymbol{\Pi}_1^0$、$F_\sigma$ 集 $\boldsymbol{\Sigma}_2^0$ 与 $G_\delta$ 集 $\boldsymbol{\Pi}_2^0$ 出发的博雷尔层级及投射层级。与大基数紧密相连的决定性公理（AD）考察两玩家交替出自然数的无限博弈，完整 AD 虽与完整 AC 冲突，但马丁（Donald Martin）在 ZFC 内证明了一切博雷尔博弈皆是决定的。
 
 ## 集合论在其他学科中的例子（选读） {#sec-sets-special}
 
@@ -260,7 +270,9 @@ $$ {#eq-sets-cantor-set}
 
 1. 勒贝格测度为零：第 $n$ 步剩余 $2^n$ 个长度为 $3^{-n}$ 的闭区间，故 $\displaystyle \mu\left(C\right) \leq \lim_{n \to \infty} \left(2/3\right)^n = 0$，即 $\mu\left(C\right) = 0$。
 2. 基数为连续统 $\mathfrak{c}$：将 $\left[0, 1\right]$ 中的实数作三进制展开，$x \in C$ 当且仅当 $x$ 存在仅由数字 $0$ 和 $2$ 构成的三进制展开 $\displaystyle x = \sum_{k=1}^\infty a_k 3^{-k}$（$a_k \in \left\{0, 2\right\}$）。映射 $\left(a_k\right) \mapsto \left(a_k / 2\right)$ 建立了 $C$ 到 $\left\{0, 1\right\}^\NN$ 的双射，故 $\left\lvert C \right\rvert = 2^{\aleph_0} = \mathfrak{c}$。
-3. 无处稠密且豪斯多夫维数为分数：$C$ 不含任何非空开区间（内部为空），却无孤立点（为完美集），且其自相似维数为 $\dim_H C = \ln 2 / \ln 3 \approx 0.63093$。
+3. $C$ 是闭集，因为它是闭集的交。由零测性，它不可能包含长度为正的开区间。因此其闭包的内部为空，即 $C$ 无处稠密。
+4. 对任意 $x\in C$ 和 $\varepsilon>0$，取 $n$ 使 $3^{-n}<\varepsilon$。第 $n$ 步含 $x$ 的闭区间两端点都永远保留，至少有一个端点与 $x$ 不同，且到 $x$ 的距离小于 $\varepsilon$。所以 $C$ 没有孤立点。结合闭性，$C$ 是完美集。
+5. 两个相似映射 $x\mapsto x/3$ 与 $x\mapsto (x+2)/3$ 把 $(0,1)$ 映为其中互不相交的开区间。由满足开集条件的自相似集维数定理，$\dim_H C=\ln 2/\ln 3\approx0.63093$，详见 @ref(ex-sets-132)。
 :::
 
 ![从闭区间零到一开始，每步移去每段居中的开三分之一，五步后留下三十二个闭区间](../assets/figures/sets-cantor.svg) {#fig-sets-cantor-construction caption="每行都沿用同一把尺。每步留下的区间数翻倍，单段长度缩为原来的三分之一，所以总长度只剩上一步的三分之二。"}
@@ -268,7 +280,7 @@ $$ {#eq-sets-cantor-set}
 康托尔集表明“不可数”并不意味着“测度为正”；而下面的维塔利构造则借助选择公理证明了：不能把通常的区间长度以平移不变、可数可加的方式扩张到所有实数子集。
 
 ::: example {#ex-sets-vitali-set title="维塔利不可测集（Vitali Set）"}
-在区间 $\left[0, 1\right)$ 上定义等价关系 $x \sim y \iff x - y \in \QQ$。由选择公理，从每个等价类中各选取唯一代表元，汇集构成集合 $V \subseteq \left[0, 1\right)$。下证 $V$ 不是勒贝格可测集：假设 $V$ 可测且测度为 $\mu\left(V\right)$。列举有理数集 $Q_0 \coloneqq \QQ \cap \left(-1, 1\right) = \left\{q_1, q_2, \dots\right\}$，考察平移族 $V_n \coloneqq V + q_n = \left\{v + q_n \mid v \in V\right\}$。
+在区间 $\left[0, 1\right)$ 上定义等价关系 $x \sim y \iff x - y \in \QQ$。由选择公理，从每个等价类中各选取唯一代表元，汇集构成集合 $V \subseteq \left[0, 1\right)$。下证 $V$ 不是勒贝格可测集：假设 $V$ 可测且测度为 $\mu\left(V\right)$。不重复地列举有理数集 $Q_0 \coloneqq \QQ \cap \left(-1, 1\right) = \left\{q_1, q_2, \dots\right\}$，考察平移族 $V_n \coloneqq V + q_n = \left\{v + q_n \mid v \in V\right\}$。
 
 - 若 $V_m \cap V_n \neq \emptyset$，则存在 $v_1, v_2 \in V$ 使 $v_1 + q_m = v_2 + q_n$，即 $v_1 - v_2 = q_n - q_m \in \QQ$，故 $v_1 \sim v_2$；由 $V$ 每类仅取一代表知 $v_1 = v_2$，从而 $q_m = q_n$。因此 $\left\{V_n\right\}$ 两两不相交。
 - 一方面，对任意 $x \in \left[0, 1\right)$，存在唯一代表 $v \in V$ 使 $q \coloneqq x - v \in \QQ \cap \left(-1, 1\right)$，故 $x \in V + q$，即 $\displaystyle \left[0, 1\right) \subseteq \bigcup_{n=1}^\infty V_n$；另一方面，因 $V \subseteq \left[0, 1\right)$ 且 $q_n \in \left(-1, 1\right)$，恒有 $\displaystyle \bigcup_{n=1}^\infty V_n \subseteq \left(-1, 2\right)$。

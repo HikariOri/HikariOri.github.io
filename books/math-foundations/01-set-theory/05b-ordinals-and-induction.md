@@ -30,7 +30,7 @@ $$ {numbered=false}
 假定存在从第一列到第二列的序同构 $f$。由满射性，第二列末尾的 $0$ 必有原像 $k$。但第一列中 $k<k+1$，保序性要求 $0=f\left(k\right)\prec f\left(k+1\right)$，与 $0$ 在第二列中最大矛盾。两列等势，却有不同的**序型**（order type）。
 :::
 
-### 序数的冯·诺伊曼表示
+### 序数的冯·诺依曼表示
 
 冯·诺依曼构造把一个位置之前的全部序数收集成集合，用来表示该位置本身。起点之前没有任何元素，因此从空集开始。
 
@@ -43,7 +43,7 @@ $$
 \end{aligned}
 $$ {#eq-sets-successor-ordinal}
 
-::: example {#ex-sets-ordinal-three title="冯·诺伊曼序数的后继"}
+::: example {#ex-sets-ordinal-three title="冯·诺依曼序数的后继"}
 把 $\alpha=2$ 代入 @ref(eq-sets-successor-ordinal)，得到
 
 $$
@@ -87,7 +87,10 @@ $\alpha+\beta$ 表示先排一段序型为 $\alpha$ 的队列，接着排一段�
 乘法 $\alpha\cdot\beta$ 表示按 $\beta$ 的顺序排放若干个类型为 $\alpha$ 的块。于是有
 
 $$
-1 + \omega = \omega < \omega + 1, \qquad 2 \cdot \omega = \omega < \omega \cdot 2.
+\begin{aligned}
+1 + \omega &= \omega < \omega + 1,\\
+2 \cdot \omega &= \omega < \omega \cdot 2.
+\end{aligned}
 $$ {#eq-sets-ordinal-noncomm}
 
 ::: example {#ex-sets-ordinal-blocks title="无穷多个二元块与两个无穷块"}
@@ -113,13 +116,13 @@ $\omega\cdot2$ 则要先放完整的第一列自然数，再放第二列。第�
 
 实际使用时，以下三项足以验证这一条件：
 
-1. **起点。** 证明 $P\left(0\right)$。
-2. **后继。** 由 $P\left(\alpha\right)$ 推出 $P\left(\alpha+1\right)$。
-3. **极限。** 对非零极限序数 $\lambda$，假设所有 $\beta<\lambda$ 都满足 $P\left(\beta\right)$，再证 $P\left(\lambda\right)$。
+1. **起点**　证明 $P\left(0\right)$。
+2. **后继**　由 $P\left(\alpha\right)$ 推出 $P\left(\alpha+1\right)$。
+3. **极限**　对非零极限序数 $\lambda$，假设所有 $\beta<\lambda$ 都满足 $P\left(\beta\right)$，再证 $P\left(\lambda\right)$。
 :::
 
 ::: proof
-**先缩小寻找反例的范围。** 假设已有一个反例 $\alpha_0$。在集合 $\alpha_0+1$ 中筛选出
+**先缩小寻找反例的范围**　假设已有一个反例 $\alpha_0$。在集合 $\alpha_0+1$ 中筛选出
 
 $$
 S=\left\{\beta\in\alpha_0+1\mid\neg P\left(\beta\right)\right\}.
@@ -127,7 +130,7 @@ $$ {numbered=false}
 
 $S$ 包含 $\alpha_0$，故非空。这样做只需在一个集合里筛选，不必把全体序数当作集合。
 
-**再用最小性。** 令 $\gamma$ 是 $S$ 的最小元。每个比 $\gamma$ 小的序数都满足该性质。由题设可推出 $P\left(\gamma\right)$，与 $\gamma\in S$ 矛盾。若采用三步写法，就按 $\gamma$ 是零、后继还是极限，分别应用相应步骤。
+**再用最小性**　令 $\gamma$ 是 $S$ 的最小元。每个比 $\gamma$ 小的序数都满足该性质。由题设可推出 $P\left(\gamma\right)$，与 $\gamma\in S$ 矛盾。若采用三步写法，就按 $\gamma$ 是零、后继还是极限，分别应用相应步骤。
 :::
 
 ::: example {#ex-sets-induction-gap title="超限归纳的极限步骤"}
@@ -151,11 +154,11 @@ $$ {#eq-sets-ordinal-add}
 ::: example {#ex-sets-transfinite-zero title="用超限归纳证明左边加零也不变"}
 定义直接给出的是 $\alpha+0=\alpha$。要证 $0+\alpha=\alpha$，不能预设交换律。
 
-**起点。** $0+0=0$。
+**起点**　$0+0=0$。
 
-**后继。** 若 $0+\beta=\beta$，则 $0+\left(\beta+1\right)=\left(0+\beta\right)+1=\beta+1$。
+**后继**　若 $0+\beta=\beta$，则 $0+\left(\beta+1\right)=\left(0+\beta\right)+1=\beta+1$。
 
-**极限。** 对极限序数 $\lambda$，在第二个等号处对每个 $\beta<\lambda$ 使用归纳假设，得到
+**极限**　对极限序数 $\lambda$，在第二个等号处对每个 $\beta<\lambda$ 使用归纳假设，得到
 
 $$
 0+\lambda=\sup_{\beta<\lambda}\left(0+\beta\right)
@@ -170,11 +173,13 @@ $$ {numbered=false}
 在一个没有最大元素的良序中，能否只标出少数几个位置，使得从任何地方出发总能在当前位置或更远处遇到标记？
 
 ::: definition {#def-sets-cofinality title="共尾性与正则、奇异基数"}
-设 $\alpha$ 为极限序数。若子集 $C \subseteq \alpha$ 满足 $\forall \beta < \alpha,\, \exists \gamma \in C,\, \beta \leq \gamma$，称 $C$ 在 $\alpha$ 中共尾（Cofinal）。定义 $\alpha$ 的共尾性（Cofinality）为
+设 $\alpha$ 为任意序数。若子集 $C \subseteq \alpha$ 满足 $\forall \beta < \alpha,\, \exists \gamma \in C,\, \beta \leq \gamma$，称 $C$ 在 $\alpha$ 中共尾（Cofinal）。定义 $\alpha$ 的共尾性（Cofinality）为
 
 $$
 \cf\left(\alpha\right) \coloneqq \min \left\{\left\lvert C \right\rvert \mid C \subseteq \alpha \text{ 在 }\alpha\text{ 中共尾}\right\}.
 $$ {#eq-sets-cofinality}
+
+空集在 $0$ 中共尾，所以 $\cf(0)=0$。每个后继序数 $\beta+1$ 都有最大元 $\beta$，单元素集 $\{\beta\}$ 已经共尾，而空集不共尾，故 $\cf(\beta+1)=1$。
 
 对无限基数 $\kappa$，若 $\cf\left(\kappa\right) = \kappa$，称 $\kappa$ 为正则基数（Regular Cardinal）；若 $\cf\left(\kappa\right) < \kappa$，称 $\kappa$ 为奇异基数（Singular Cardinal）。
 :::

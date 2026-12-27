@@ -67,6 +67,8 @@ $$ {#eq-sets-disjoint-union}
 取 $A_1=\left\{a,b\right\}$，$A_2=\left\{b,c\right\}$。普通并集有三个元素。不交并中，$\left(1,b\right)$ 和 $\left(2,b\right)$ 带有不同标签，因此共有四个元素。笛卡尔积也恰好有四个元素，但每个元素都要从两组中各取一个值，例如 $\left(a,c\right)$。
 :::
 
+若 $I=\emptyset$，只有空函数满足坐标条件，故空族的笛卡尔积是单元素集 $\{\emptyset\}$。若某个 $i\in I$ 满足 $A_i=\emptyset$，则没有函数能给出符合要求的第 $i$ 个值，故乘积为空集。
+
 「任意一族非空集合的笛卡尔积都非空」等价于选择公理（@ref(def-sets-ac)）。这里的关键是任意集合族。对上例这样的有限族，逐个选取即可。不交并用于定义基数加法，在集合范畴中也称为余积。
 
 ## 单调集合序列与集合上下极限 {#sec-sets-sequence-limits}
@@ -117,7 +119,7 @@ $$ {numbered=false}
 
   第二式对序列 $\left\{A_n^c\right\}$ 运用上式后两端取补即得。
 
-  (3) 对任意 $x \in U$，$\displaystyle \limsup_{n \to \infty} \mathbf{1}_{A_n}\left(x\right) \in \left\{0, 1\right\}$ 取值 $1$ 当且仅当存在无穷多个 $n$ 使 $\mathbf{1}_{A_n}\left(x\right) = 1$，即 $\displaystyle x \in \limsup A_n$；下极限同理。
+  (3) 对任意 $x \in U$，$\displaystyle \limsup_{n \to \infty} \mathbf{1}_{A_n}\left(x\right) \in \left\{0, 1\right\}$ 取值 $1$ 当且仅当存在无穷多个 $n$ 使 $\mathbf{1}_{A_n}\left(x\right) = 1$，即 $\displaystyle x \in \limsup A_n$。另一方面，示性函数值的下极限等于 $1$ 当且仅当从某项起每项都为 $1$，即 $x\in\liminf A_n$。其余情形下有无穷多个零，故下极限等于 $0$。
 :::
 
 ::: example {#ex-sets-limsup title="交替集合序列的上下极限"}
@@ -141,17 +143,52 @@ $$ {numbered=false}
 
 ::: definition {#def-sets-cover-fip title="覆盖、有限子覆盖与有限交性质"}
 1. 若 $\displaystyle A \subseteq \bigcup_{i \in I} U_i$，称集合族 $\left\{U_i\right\}_{i \in I}$ 是 $A$ 的一个覆盖（Cover）；若存在有限子指标集 $J \subseteq I$ 仍满足 $\displaystyle A \subseteq \bigcup_{j \in J} U_j$，则称 $\left\{U_j\right\}_{j \in J}$ 为其有限子覆盖（Finite Subcover）。
-2. 若集合族 $\mathcal{C}$ 的任意非空有限子族的交集均非空，称 $\mathcal{C}$ 具有有限交性质（Finite Intersection Property, FIP）。
+2. 在固定全集 $U$ 中，若集合族 $\mathcal{C}$ 的任意有限子族的交集均非空（空子族的交集取为 $U$），称 $\mathcal{C}$ 具有有限交性质（Finite Intersection Property, FIP）。
 :::
 
 ::: remark
-一般情形下，有限交性质并不保证整个无限族的交集非空；例如实轴上的闭区间族 $\left\{\left[n, +\infty\right)\right\}_{n=1}^\infty$ 满足有限交性质，但其总交集为 $\emptyset$。通过德摩根定律将闭集族取补化为开集族，即可看出：“任意具有限交性质的闭集族均有非空交集”恰与“任意开覆盖均有有限子覆盖”（即拓扑紧致性）完全等价。
+有限交性质不保证整个集合族的交集非空。例如在实轴上取 $F_n=[n,+\infty)$。任意非空有限子族的交仍是其中左端点最大的那条射线，但每个实数 $x$ 都被某个 $n>x$ 对应的射线排除。
+
+在拓扑空间 $U$ 中，令 $F_i$ 为闭集，$G_i=U\setminus F_i$ 为对应的开集。由德摩根律，对每个 $J\subseteq I$ 都有
+
+$$
+\bigcap_{j\in J}F_j=\emptyset
+\quad\Leftrightarrow\quad
+\bigcup_{j\in J}G_j=U.
+$$ {numbered=false}
+
+取 $J=I$，左边说明全体闭集的交为空，右边说明开集族覆盖 $U$。再把 $J$ 限制为有限集，就得到有限子族的对应关系。因此「每个开覆盖都有有限子覆盖」等价于「若全体闭集的交为空，就有有限子族的交为空」。后一句的逆否命题正是「每个具有有限交性质的闭集族都有非空交集」。这给出了紧致性的两种表述。
 :::
 
 ::: example {#ex-sets-cover-tails title="覆盖了全体，却没有有限子覆盖"}
 取 $U=\NN^+$，$U_n=\left\{1,\dots,n\right\}$。每个正整数 $k$ 都属于 $U_k$，因此这些集合覆盖了 $U$。若只选有限多个且至少选一个，设最大下标为 $m$，则所选集合都漏掉了 $m+1$。
 
 各集合的补集是从 $n+1$ 开始的整数尾集。任何有限多个尾集都包含足够大的整数，但没有一个正整数属于所有尾集。这正是前述覆盖问题取补后的表述。
+:::
+
+## 随堂练习 {#sec-sets-families-review}
+
+::: exercise {#ex-sets-moving-boundary title="交替出现的端点与逐点极限"}
+在 $\RR$ 中令 $A_{2k-1}=(0,1+1/k]$，$A_{2k}=[0,1)$，其中 $k\in\NN^+$。求集合序列的下极限与上极限，并判断逐点极限是否存在。
+:::
+
+::: solution {fold="closed"}
+先检查开区间 $(0,1)$。其中每个点都属于每一项，故都属于下极限。
+
+端点 $0$ 只在偶数项出现，$1$ 只在奇数项出现。两点都出现无穷多次，也都缺席无穷多次，因此属于上极限而不属于下极限。
+
+负数从不出现。若 $x>1$，取正整数 $K>1/(x-1)$。当 $k\geq K$ 时，$1+1/k<x$，故奇数项也不再含 $x$。这样的点至多出现有限次。
+
+综上，
+
+$$
+\begin{aligned}
+\liminf_{n\to\infty}A_n&=(0,1),\\
+\limsup_{n\to\infty}A_n&=[0,1].
+\end{aligned}
+$$ {numbered=false}
+
+上下极限不同，逐点极限不存在。仅观察 $0$ 处的示性函数值 $0,1,0,1,\ldots$ 也足以排除逐点收敛。
 :::
 
 练习可从 @ref(ex-sets-65) 与 @ref(ex-sets-66) 开始，再用 @ref(ex-sets-69) 检验示性函数与集合极限的联系。
