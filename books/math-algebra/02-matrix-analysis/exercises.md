@@ -1304,6 +1304,8 @@ $$ {numbered=false}
 
 ### 矩阵范数与条件数
 
+计算前先辨认范数作用于矩阵元素、输入向量还是奇异值。取等方向见 @ref(tab-ma-induced-norms)，相对误差界见 @ref(eq-ma-cond-rhs)。比较 @ref(ex-ma-53) 和 @ref(ex-la-90) 时，留意原右端与扰动方向的区别。
+
 ::: exercise {#ex-ma-49 title="计算矩阵范数"}
 设
 
@@ -1333,7 +1335,17 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-相容性直接由上确界定义立得；次乘性由 $\left\lVert A B x \right\rVert\leq \left\lVert A \right\rVert\left\lVert B x \right\rVert\leq \left\lVert A \right\rVert\left\lVert B \right\rVert\left\lVert x \right\rVert$ 取上确界即证；取对应模最大特征值 $\lambda$ 的特征向量 $v \neq 0$，得 $\left\lvert \lambda \right\rvert\left\lVert v \right\rVert= \left\lVert A v \right\rVert\leq \left\lVert A \right\rVert\left\lVert v \right\rVert$，故 $\rho\left( A\right) \leq \left\lVert A \right\rVert$。
+当 $x=0$ 时第一式两边为零。否则将单位向量 $x/\left\lVert x\right\rVert$ 代入 @ref(eq-ma-induced-norm) 的最大值表达式，再乘以 $\left\lVert x\right\rVert$ 即得第一式。取任意单位向量 $x$，连续使用两次第一式，
+
+$$
+\begin{aligned}
+\left\lVert ABx\right\rVert
+&\le\left\lVert A\right\rVert\left\lVert Bx\right\rVert\\
+&\le\left\lVert A\right\rVert\left\lVert B\right\rVert.
+\end{aligned}
+$$ {numbered=false}
+
+对 $x$ 取最大值得第二式。最后，取模最大的特征值 $\lambda$ 及其单位特征向量 $v$，则 $\rho\left(A\right)=\left\lVert Av\right\rVert\le\left\lVert A\right\rVert$。
 :::
 
 ::: exercise {#ex-ma-51 title="Frobenius 范数"}
@@ -1347,7 +1359,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$A^{\mathrm H}A$ 的迹等于各列长度平方之和，也等于全部特征值之和，故 $\displaystyle\left\lVert A\right\rVert_{\mathrm F}^2=\sum_{i=1}^r\sigma_i^2$。零矩阵同时取得两个等号。若 $r>0$，这笔和至少为 $\sigma_1^2$，至多为 $r\sigma_1^2$，开平方即得结论。左等号要求除了第一项外再无正项，即 $r=1$。右等号要求每项都等于 $\sigma_1^2$，即所有非零奇异值相等。
+$A^{\mathrm H}A$ 的迹等于各列长度平方之和，也等于全部特征值之和，故 $\displaystyle\left\lVert A\right\rVert_{\mathrm F}^2=\sum_{i=1}^r\sigma_i^2$。零矩阵同时取得两个等号。若 $r>0$，该平方和至少为 $\sigma_1^2$，至多为 $r\sigma_1^2$，开平方即得结论。左等号要求除了第一项外再无正项，即 $r=1$。右等号要求每项都等于 $\sigma_1^2$，即所有非零奇异值相等。
 :::
 
 ::: exercise {#ex-ma-52 title="条件数计算"}
@@ -1361,7 +1373,7 @@ $A^{\mathrm H}A$ 的迹等于各列长度平方之和，也等于全部特征值
 :::
 
 ::: solution {fold="closed"}
-$\left\lVert A_\varepsilon \right\rVert_2 = 1$，$\left\lVert A_\varepsilon^{-1} \right\rVert_2 = 1 / \varepsilon$，$\kappa_2\left( A_\varepsilon\right) = 1 / \varepsilon$；当 $\varepsilon = 0.1, 10^{-3}, 10^{-6}$ 时条件数分别为 $10, 10^3, 10^6$。几何上条件数是单位圆经变换所得椭圆的长半轴与短半轴之比。
+$A_\varepsilon$ 的奇异值为 $1,\varepsilon$，逆矩阵的奇异值按降序为 $1/\varepsilon,1$。因此二者的谱范数依次为 $1$ 和 $1/\varepsilon$，乘积为 $\kappa_2\left(A_\varepsilon\right)=1/\varepsilon$。三个指定参数依次给出 $10,10^3,10^6$。条件数是 @ref(fig-ma-conditioning) 中椭圆的长短半轴之比。$\varepsilon=1$ 时图形仍为单位圆，条件数为 $1$。
 :::
 
 ::: exercise {#ex-ma-53 title="病态线性系统"}
@@ -1377,18 +1389,18 @@ $$ {numbered=false}
 1. 求精确解；
 2. 将右端项改为 $\widetilde{ b} = \left(2, 2.0002\right)^{\mathsf{T}}$，求新解；
 3. 用欧氏范数计算右端的相对误差。
-4. 计算输出相对误差；
+4. 计算解的相对误差。
 5. 估计矩阵条件数，并解释误差放大现象。
 :::
 
 ::: solution {fold="closed"}
 第二式减第一式，得 $0.0001x_2=b_2-b_1$。所以原解为 $\left(1,1\right)^{\mathsf T}$，扰动后为 $\left(0,2\right)^{\mathsf T}$。右端相对误差为 $10^{-4}/\sqrt{4+2.0001^2}\approx3.54\times10^{-5}$，解的相对误差为 $\sqrt2/\sqrt2=1$，放大约 $2.83\times10^4$ 倍。
 
-矩阵对称正定，特征值之积是 $10^{-4}$，和为 $2.0001$。解二次方程得较大根 $\lambda_+\approx2.00005$。用乘积求较小根可避开两个接近数相减。于是 $\kappa_2\left(A\right)=\lambda_+^2/10^{-4}\approx40002$，大于这次实际放大倍数。
+矩阵实对称，两个顺序主子式 $1$ 和 $10^{-4}$ 都为正，故正定。特征值之积是 $10^{-4}$，和为 $2.0001$。解二次方程得较大根 $\lambda_+\approx2.00005$。用乘积求较小根可避开两个接近数相减。于是 $\kappa_2\left(A\right)=\lambda_+^2/10^{-4}\approx40002$，大于这次实际放大倍数。
 :::
 
-::: exercise {#ex-ma-54 title="谱半径不等于谱范数"}
-设
+::: exercise {#ex-ma-54 title="谱半径与谱范数可以相差多大"}
+设 $M\in\CC$，令
 
 $$
  A_M = \begin{bmatrix} 0 & M \\ 0 & 0 \end{bmatrix}.
@@ -1402,7 +1414,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-$A_M$ 上三角且对角元为零，故 $\rho\left(A_M\right)=0$。它将 $e_2$ 送到 $Me_1$ 并消去 $e_1$，所以 $\left\lVert A_M\right\rVert_2=\left\lvert M\right\rvert$，$A_M^2=0$。当 $M\ne0$ 时它不正规，第一步可以放大任意多倍，第二步却一定归零。谱半径控制长期增长率，无法单独给出这种短时放大的上界。
+$A_M$ 上三角且对角元为零，故 $\rho\left(A_M\right)=0$。它将 $e_2$ 送到 $Me_1$ 并消去 $e_1$，所以 $\left\lVert A_M\right\rVert_2=\left\lvert M\right\rvert$，$A_M^2=0$。当 $M=0$ 时它是正规矩阵。当 $M\ne0$ 时，$A_M^{\mathrm H}A_M$ 与 $A_MA_M^{\mathrm H}$ 的对角元顺序相反，故不正规。增大 $\left\lvert M\right\rvert$ 可以使第一步放大任意多倍，第二步却一定归零。谱半径控制长期增长率，无法单独给出这种短时放大的上界。
 :::
 
 ::: exercise {#ex-ma-55 title="Schatten 范数与对偶范数"}
@@ -1441,7 +1453,17 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-若 $\det\left( A + E\right) = 0$，存在单位向量 $x$ 使 $\left( A + E\right) x = 0$，故 $\left\lVert E \right\rVert_2 \geq \left\lVert E x \right\rVert_2 = \left\lVert A x \right\rVert_2 \geq \sigma_{\min}\left( A\right)$；取秩一扰动 $E = -\sigma_{\min}\left( A\right) u_n v_n^{\mathsf{T}}$ 恰使等号成立。两端同除以 $\left\lVert A \right\rVert_2 = \sigma_{\max}\left( A\right)$ 即得 $1 / \kappa_2\left( A\right)$，说明条件数越大，矩阵相对而言越接近奇异边界。
+**下界**　若 $A+E$ 奇异，取单位向量 $x$ 使 $\left(A+E\right)x=0$。由奇异值分解，$A$ 对单位向量的最小伸缩倍数是 $\sigma_n=\sigma_{\min}\left(A\right)$，所以
+
+$$
+\begin{aligned}
+\left\lVert E\right\rVert_2
+&\ge\left\lVert Ex\right\rVert_2\\
+&=\left\lVert Ax\right\rVert_2\ge\sigma_n.
+\end{aligned}
+$$ {numbered=false}
+
+**取等**　设 $Av_n=\sigma_nu_n$，其中 $v_n,u_n$ 是单位奇异向量。取 $E=-\sigma_n u_nv_n^{\mathsf T}$，则 $\left(A+E\right)v_n=0$。这个秩一矩阵只保留输入沿 $v_n$ 的分量，再把它映到 $u_n$ 方向，故 $\left\lVert E\right\rVert_2=\sigma_n$。下界能够达到，且 $d/\left\lVert A\right\rVert_2=\sigma_n/\sigma_1=1/\kappa_2\left(A\right)$。整体缩放不影响这个比值。
 :::
 
 ### 正定矩阵、二次型与 Schur 补
@@ -2175,6 +2197,8 @@ $$ {numbered=false}
 
 ### 矩阵扰动理论
 
+先用 @ref(eq-ma-neumann) 估计逆的变化，再用 @ref(prop-la-matrix-identities) 处理可精确求解的低秩更新。@ref(ex-ma-92) 同时允许系数矩阵和右端变化。
+
 ::: exercise {#ex-ma-89 title="逆矩阵的一阶扰动"}
 设
 
@@ -2208,7 +2232,7 @@ $$
 G=\begin{bmatrix}0.3992&-0.2016\\-0.2016&0.6068\end{bmatrix}.
 $$ {numbered=false}
 
-精确余项为 $X^2\left(I+X\right)^{-1}A^{-1}$，故误差关于扰动是二阶的。用未舍入的矩阵作差再取 Frobenius 范数，$E$ 与 $E/10$ 的误差分别约为 $8.52516\times10^{-5}$、$8.43809\times10^{-7}$，后者约为前者的百分之一。
+精确余项为 $X^2\left(I+X\right)^{-1}A^{-1}$，故误差关于扰动是二阶的。具体地，$E$ 改成 $tE$ 后，余项为 $t^2X^2\left(I+tX\right)^{-1}A^{-1}$。当 $\left\lvert t\right\rvert\le1$ 时，逆因子的无穷范数至多为 $1/\left(1-0.014\right)$，与 $t$ 无关。对原余项逐项平方求和再开方，$E$ 与 $E/10$ 的误差分别约为 $8.52516\times10^{-5}$、$8.43809\times10^{-7}$，后者约为前者的百分之一。
 :::
 
 ::: exercise {#ex-ma-90 title="Sherman–Morrison 公式"}
@@ -2251,7 +2275,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-进一步分析：当 $A$ 为 $n$ 阶矩阵、$C$ 为 $k$ 阶矩阵且 $k \ll n$ 时，在已有高效 $A$ 求解器的前提下，该方法能够显著减少哪些计算量？
+当 $A$ 为 $n$ 阶矩阵、$C$ 为 $k$ 阶矩阵且 $k \ll n$ 时，在已有高效 $A$ 求解器的前提下，该方法能够显著减少哪些计算量？
 :::
 
 ::: solution {fold="closed"}
@@ -2281,7 +2305,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-两式相减并左乘 $A^{-1}$，有
+由 $q<1$ 与 @ref(eq-ma-neumann) 可知 $I+A^{-1}\Delta A$ 可逆，所以扰动后的方程存在唯一解。两式相减并左乘 $A^{-1}$，有
 
 $$
 \begin{aligned}
@@ -3657,19 +3681,29 @@ $$
  A = \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix},
 $$ {numbered=false}
 
-计算 $\left\lVert A \right\rVert_1$、$\left\lVert A \right\rVert_\infty$、$\left\lVert A \right\rVert_{\mathrm{F}}$、$\left\lVert A \right\rVert_2$，注意区分矩阵元素的最大绝对值与诱导矩阵范数。
+计算 $\left\lVert A \right\rVert_1$、$\left\lVert A \right\rVert_\infty$、$\left\lVert A \right\rVert_{\mathrm{F}}$、$\left\lVert A \right\rVert_2$，并给出使一范数和无穷范数达到上界的单位输入。注意区分矩阵元素的最大绝对值与诱导矩阵范数。
 :::
 
 ::: solution {fold="closed"}
-绝对列和为 $4,2$，绝对行和均为 $3$，故 $\left\lVert A\right\rVert_1=4$，$\left\lVert A\right\rVert_\infty=3$。最大元素模也是 $3$，这里只是巧合。平方和为 $14$，故 $\left\lVert A\right\rVert_{\mathrm F}=\sqrt{14}$。由 $A^{\mathsf T}A=\begin{bmatrix}10&-2\\-2&4\end{bmatrix}$ 得特征方程 $\lambda^2-14\lambda+36=0$，所以 $\left\lVert A\right\rVert_2=\sqrt{7+\sqrt{13}}$。
+绝对列和为 $4,2$，绝对行和均为 $3$，故 $\left\lVert A\right\rVert_1=4$，$\left\lVert A\right\rVert_\infty=3$。最大元素模也是 $3$，这里只是巧合。一范数可取 $x=e_1$，输出为 $\begin{bmatrix}1\\3\end{bmatrix}$。无穷范数可取 $x=\begin{bmatrix}1\\-1\end{bmatrix}$，输出的两个分量均为 $3$。平方和为 $14$，故 $\left\lVert A\right\rVert_{\mathrm F}=\sqrt{14}$。由 $A^{\mathsf T}A=\begin{bmatrix}10&-2\\-2&4\end{bmatrix}$ 得特征方程 $\lambda^2-14\lambda+36=0$，所以 $\left\lVert A\right\rVert_2=\sqrt{7+\sqrt{13}}$。
 :::
 
 ::: exercise {#ex-la-90 title="条件数与扰动放大"}
-给定 $A = \diag\left(1, 0.001\right)$，$b = \left(1, 0.001\right)^{\mathsf{T}}$，求 $\kappa_2\left( A\right)$ 与 $A x = b$ 的解。将右端项扰动为 $b' = b + \left(0, 0.001\right)^{\mathsf{T}}$，求新解并比较输入与输出的相对误差。
+给定 $A = \diag\left(1, 0.001\right)$，$b = \left(1, 0.001\right)^{\mathsf{T}}$，求 $\kappa_2\left( A\right)$ 与 $A x = b$ 的解。将右端项扰动为 $b' = b + \left(0, 0.001\right)^{\mathsf{T}}$，求新解并比较输入与输出的相对误差。保持原右端 $b$ 不变，仅改变扰动方向，能否使相对误差放大 $1000$ 倍？
 :::
 
 ::: solution {fold="closed"}
-$A^{-1}=\diag\left(1,1000\right)$，故 $\kappa_2\left(A\right)=1000$。两次求解分别得 $x=\left(1,1\right)^{\mathsf T}$ 和 $x'=\left(1,2\right)^{\mathsf T}$。在二范数下，右端相对误差为 $0.001/\sqrt{1+10^{-6}}\approx0.1\%$，解的相对误差为 $1/\sqrt2\approx70.71\%$。实际放大约 $707$ 倍，低于最坏情形的 $1000$ 倍。
+$A^{-1}=\diag\left(1,1000\right)$，故 $\kappa_2\left(A\right)=1000$。两次求解分别得 $x=\left(1,1\right)^{\mathsf T}$ 和 $x'=\left(1,2\right)^{\mathsf T}$。在二范数下，右端相对误差为 $0.001/\sqrt{1+10^{-6}}\approx0.1\%$，解的相对误差为 $1/\sqrt2\approx70.71\%$。实际放大约 $707$ 倍。由 @ref(eq-la-pert-bound)，这个右端的相对条件数是
+
+$$
+\begin{aligned}
+\kappa_b\left(A,b\right)
+&=1000\frac{\sqrt{1+10^{-6}}}{\sqrt2}\\
+&=\sqrt{\frac{1000001}{2}}.
+\end{aligned}
+$$ {numbered=false}
+
+给定扰动沿最小奇异值对应的左奇异向量，已经达到此上界。要放大 $1000$ 倍，还须改变原右端，例如取 @ref(ex-la-cond-diagonal) 中的 $e_1$。
 :::
 
 ::: exercise {#ex-la-95 title="矩阵指数与线性常微分方程"}
@@ -3699,7 +3733,19 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 若 $A$ 的奇异值为 $\sigma_1\ge\cdots\ge\sigma_n>0$，则 $A^{\mathsf T}A$ 正定，最大和最小特征值分别为 $\sigma_1^2,\sigma_n^2$。二者之比为 $\kappa_2\left(A\right)^2=10^{16}$。
 
-取单位舍入误差 $u=2^{-53}$，则 $u\kappa_2\left(A^{\mathsf T}A\right)\approx1.11$。最坏情况下，形成正规方程就可能淹没最小特征值。以 $A=\diag\left(1,10^{-8}\right)$ 为例，形成对角阵的平方并不发生大数相消，不能据此断言解必然失去全部有效数字。QR 和 SVD 避免了构造 Gram 矩阵，仍需考虑小奇异值和残差对解的影响。
+取单位舍入误差 $u=2^{-53}$，则 $u\kappa_2\left(A^{\mathsf T}A\right)\approx1.11$。最坏情况下，形成正规方程就可能淹没最小特征值。例如取 $\delta=2\times10^{-8}$，
+
+$$
+\begin{aligned}
+A&=\begin{bmatrix}1&1\\0&\delta\end{bmatrix},\\
+A^{\mathsf T}A&=
+\begin{bmatrix}1&1\\1&1+\delta^2\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(exa-ma-close-condition)，$\kappa_2\left(A\right)$ 约为 $10^8$。在 $1$ 附近，$\delta^2=4\times10^{-16}$ 只相当于约两个双精度浮点间距。若再把 $\delta$ 减半，则 $\delta^2=10^{-16}<2^{-53}$，按最近舍入得到的右下元会变成 $1$，存下的 Gram 矩阵就奇异了。
+
+以 $A=\diag\left(1,10^{-8}\right)$ 为例，形成对角阵的平方并不发生大数相消，不能据此断言解必然失去全部有效数字。QR 和 SVD 避免了构造 Gram 矩阵，仍需考虑小奇异值和残差对解的影响。
 :::
 
 ### 结构与应用（选读）

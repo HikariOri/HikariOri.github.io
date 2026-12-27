@@ -338,12 +338,14 @@ $$ {numbered=false}
 
 @ref(ex-ma-close-columns) 中，两组输入和输出都可以相减。固定 $A$，差向量满足 $\Delta b=A\Delta x$。想要对所有方向给出同一个上界，就要把矩阵也赋予一个大小 [@horn-johnson-matrix; @trefethen-bau]。
 
-### 矩阵范数、诱导范数与 Schatten 范数
+### 逐元素范数与诱导范数
+
+把矩阵的全部元素排成一个向量，测量的是这组数的大小。把矩阵看成线性映射，关心的是单位输入最多被拉长多少。两种问题都能用范数描述，计算方法和结果却可能不同。
 
 ::: definition {#def-ma-matrix-norm title="矩阵范数与次乘性"}
 映射 $\left\lVert \cdot \right\rVert\colon \CC^{m \times n} \to \left[0, \infty\right)$ 称为向量空间意义下的矩阵范数，若对任意 $A, B \in \CC^{m \times n}$ 与 $\alpha \in \CC$ 满足：
 
-1. 正定性：$\left\lVert A \right\rVert\geq 0$，且 $\left\lVert A \right\rVert= 0 \iff A = 0$；
+1. 正定性：$\left\lVert A \right\rVert\geq 0$，且 $\left\lVert A \right\rVert= 0 \Leftrightarrow A = 0$；
 2. 绝对齐次性：$\left\lVert \alpha A \right\rVert= \left\lvert \alpha \right\rvert\left\lVert A \right\rVert$；
 3. 三角不等式：$\left\lVert A + B \right\rVert\leq \left\lVert A \right\rVert+ \left\lVert B \right\rVert$。
 
@@ -356,7 +358,41 @@ $$ {#eq-ma-submult}
 则称其为乘法相容矩阵范数（常简称矩阵范数）。
 :::
 
-例如，逐元素最大绝对值 $\left\lVert A\right\rVert_{\max}=\max_{i,j}\left\lvert a_{ij}\right\rvert$ 是向量空间意义下的范数，但不一定满足次乘性。取全为 $1$ 的二阶矩阵 $J$，则 $J^2=2J$，所以 $\left\lVert J^2\right\rVert_{\max}=2>\left\lVert J\right\rVert_{\max}^2$。
+将 $A$ 的 $mn$ 个元素排成向量并取 @ref(def-la-vec-norm, text="向量范数")，得到**逐元素范数**（entrywise norm）。对 $1\le p<\infty$ 记
+
+$$
+\left\lVert A\right\rVert_{p,p}
+=\left(\sum_{i=1}^m\sum_{j=1}^n
+\left\lvert a_{ij}\right\rvert^p\right)^{1/p}.
+$$ {numbered=false}
+
+当 $p=1$ 时，结果是所有元素的模之和。当 $p=2$ 时，得到 @ref(eq-ma-frob, text="Frobenius 范数")。当 $p=\infty$ 时，取逐元素最大绝对值 $\left\lVert A\right\rVert_{\max}=\max_{i,j}\left\lvert a_{ij}\right\rvert$。
+
+::: example {#exa-ma-entrywise-product title="逐元素范数何时可能违反次乘性"}
+取全为 $1$ 的二阶矩阵 $J$，则 $J^2=2J$，所以 $\left\lVert J^2\right\rVert_{\max}=2>\left\lVert J\right\rVert_{\max}^2$。
+
+更一般地，对有限的 $p$，由 $\left\lVert J\right\rVert_{p,p}=4^{1/p}$ 可得
+
+$$
+\frac{\left\lVert J^2\right\rVert_{p,p}}
+{\left\lVert J\right\rVert_{p,p}^2}
+=2^{1-2/p}.
+$$ {numbered=false}
+
+当 $p>2$ 时，比值大于 $1$。在 $p=2$ 处恰好取等号。
+:::
+
+反过来，$1\le p\le2$ 时，逐元素范数满足次乘性。记 $a_i$ 为 $A$ 的第 $i$ 行转置所得的列向量，$b_j$ 为 $B$ 的第 $j$ 列。对任一非零向量，先除以它的 $p$-范数，每个分量的模就不超过 $1$，故各分量的模平方不超过模的 $p$ 次幂。这说明 $\left\lVert x\right\rVert_2\le\left\lVert x\right\rVert_p$。由柯西–施瓦茨不等式，
+
+$$
+\begin{aligned}
+\left\lvert\left(AB\right)_{ij}\right\rvert
+&\le\left\lVert a_i\right\rVert_2\left\lVert b_j\right\rVert_2\\
+&\le\left\lVert a_i\right\rVert_p\left\lVert b_j\right\rVert_p.
+\end{aligned}
+$$ {numbered=false}
+
+两边取 $p$ 次幂，对 $i,j$ 求和。右端的双重和拆成两个和的乘积，恰为 $\left\lVert A\right\rVert_{p,p}^p\left\lVert B\right\rVert_{p,p}^p$。开 $p$ 次方即得结论。
 
 ::: definition {#def-ma-induced-norm title="诱导矩阵范数（算子范数）"}
 对 $1\le p\le\infty$，在输入与输出空间都用向量 $p$-范数（见 @ref(def-la-vec-norm)）。$A\in\CC^{m\times n}$ 的诱导范数（induced norm）为
@@ -371,7 +407,7 @@ $$ {#eq-ma-induced-norm}
 
 任意非零输入都可以先除以自身长度。有限维空间的单位球面紧，连续函数 $x\mapsto\left\lVert Ax\right\rVert_p$ 在上面取得最大值。若最大值为零，则 $A$ 把每个向量映为零。绝对齐次性和三角不等式由向量范数的对应性质直接得到。
 
-定义给出 $\left\lVert I\right\rVert_p=1$ 和 $\left\lVert Ax\right\rVert_p\le\left\lVert A\right\rVert_p\left\lVert x\right\rVert_p$。依次对 $A,B$ 使用后一式，再对所有单位输入取最大值，就得到次乘性。
+对其他向量范数，也可用同一比值定义诱导范数。每个空间固定一个向量范数，复合映射的中间空间必须沿用同一范数。特别地，输入、输出使用同一个 $p$-范数时，定义给出 $\left\lVert I\right\rVert_p=1$ 和 $\left\lVert Ax\right\rVert_p\le\left\lVert A\right\rVert_p\left\lVert x\right\rVert_p$。依次对 $A,B$ 使用后一式，再对所有单位输入取最大值，就得到次乘性。
 
 ::: table {#tab-ma-induced-norms caption="三种诱导范数和达到最大值的方向"}
 | 范数 | 数值 | 输入方向 |
@@ -401,6 +437,12 @@ $$
 $$ {numbered=false}
 
 取 $x=v_1$ 即达上界，故 $\left\lVert A\right\rVert_2=\sigma_1=\sqrt{\lambda_{\max}\left(A^{\mathrm H}A\right)}$。若对任意相容的酉矩阵 $U,V$ 都有 $\left\lVert UAV\right\rVert=\left\lVert A\right\rVert$，则称此范数**酉不变**。谱范数就是一例。
+
+::: example {#exa-ma-phase-row title="复数行的取等方向"}
+令 $A=\begin{bmatrix}1&\mathrm i\end{bmatrix}$。输入的无穷范数为 $1$ 时，两个分量的模都不超过 $1$，故输出的模至多是 $2$。取 $x=\begin{bmatrix}1\\1\end{bmatrix}$ 只得到 $\left\lvert1+\mathrm i\right\rvert=\sqrt2$。把第二个分量改成 $-\mathrm i$，两项便同为 $1$，从而达到上界 $2$。
+:::
+
+### 奇异值的范数
 
 ::: definition {#def-ma-schatten-norm title="Frobenius 范数、核范数与 Schatten $p$-范数"}
 对 $A\in\CC^{m\times n}$，记 $q=\min\left(m,n\right)$。Schatten 范数取奇异值向量的相应范数。第一式适用于 $1\le p<\infty$。
@@ -460,7 +502,7 @@ $$ {numbered=false}
 这说明在谱范数受限的低秩恢复问题中，若保留观测约束，用核范数代替秩可以得到凸的目标函数。两种目标的最优解是否相同，还取决于观测条件。
 
 ::: proposition {#prop-ma-norm-relations title="常用矩阵范数间的等价与乘积不等式"}
-设 $A \in \CC^{m \times n}$ 的秩为 $r = \rank\left(A\right)$，$B$ 与 $A$ 乘法相容，则成立：
+设 $A\in\CC^{m\times n}$ 的秩为 $r$，$B\in\CC^{n\times p}$。则有以下估计。
 
 $$
 \begin{aligned}
@@ -530,7 +572,9 @@ $$ {numbered=false}
 | $*$ | $r$ | $\sqrt r$ | $1$ |
 :::
 
-例如每列二范数都不超过该列的一范数，将 $n$ 列的长度平方相加，得到 $\left\lVert A\right\rVert_{\mathrm F}\le\sqrt n\,\left\lVert A\right\rVert_1$。再用 @ref(eq-ma-norm-equiv) 就得到最后一行第二个系数 $\sqrt{nr}$。反过来，每列的一范数至多是其二范数的 $\sqrt m$ 倍，而 $\left\lVert Ae_j\right\rVert_2\le\left\lVert A\right\rVert_2$，所以 $\left\lVert A\right\rVert_1\le\sqrt m\,\left\lVert A\right\rVert_2$。行的估计可用共轭转置得到。
+先看 @ref(tab-ma-norm-equiv-grid)。每列至多有 $m$ 个元素，每行至多有 $n$ 个元素。用最大元素模逐项估计就得到第一列的前五个系数。反过来，最大元素模不超过最大绝对列和或最大绝对行和。每列二范数都不超过该列的一范数，将 $n$ 列的长度平方相加，得到 $\left\lVert A\right\rVert_{\mathrm F}\le\sqrt n\,\left\lVert A\right\rVert_1$。再用 @ref(eq-ma-norm-equiv) 就得到最后一行第二个系数 $\sqrt{nr}$。
+
+再看 @ref(tab-ma-norm-equiv-singular)。每列的一范数至多是其二范数的 $\sqrt m$ 倍，而 $\left\lVert Ae_j\right\rVert_2\le\left\lVert A\right\rVert_2$，所以 $\left\lVert A\right\rVert_1\le\sqrt m\,\left\lVert A\right\rVert_2$。行的估计可用共轭转置得到。
 
 ::: example {#exa-ma-norms-calc title="同一张矩阵表的六种大小"}
 取 $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$。最大元素模为 $4$，绝对列和为 $4,6$，绝对行和为 $3,7$，所以 $\left\lVert A\right\rVert_1=6$、$\left\lVert A\right\rVert_\infty=7$。全部元素的平方和为 $30$，故 $\left\lVert A\right\rVert_{\mathrm F}=\sqrt{30}$。
@@ -552,18 +596,18 @@ $$ {numbered=false}
 这里 $\left\lVert A\right\rVert_{\mathrm F}<\sqrt{\left\lVert A\right\rVert_1\left\lVert A\right\rVert_\infty}$。这一比较不能推广到所有矩阵。取二阶单位矩阵，左边为 $\sqrt2$，右边只有 $1$。
 :::
 
-### 条件数、病态性与矩阵级数收敛
+### 矩阵条件数与相对误差
 
-条件数（Condition Number）量化线性问题对输入数据微小扰动的内在放大倍数，是数值分析与病态逆问题的核心指标[@trefethen-bau; @golub-vanloan]。
+从 $b$ 反求 $x$ 时，绝对误差由逆映射的伸缩决定。若要比较两者的相对误差，还须计入正向映射对原始输入的伸缩 [@trefethen-bau; @golub-vanloan]。
 
 ::: definition {#def-ma-cond-num title="矩阵的条件数"}
-设 $A \in \CC^{n \times n}$ 非奇异，在选定的诱导矩阵范数 $\left\lVert \cdot \right\rVert_p$ 下，定义 $A$ 的条件数为
+设 $A$ 为可逆实或复方阵，输入与输出使用同一向量范数。用相应的诱导矩阵范数定义**条件数**（condition number）$\kappa\left(A\right)=\left\lVert A\right\rVert\left\lVert A^{-1}\right\rVert$。选定向量 $p$-范数时写成
 
 $$
 \kappa_p\left(A\right) \coloneqq \left\lVert A \right\rVert_p \left\lVert A^{-1} \right\rVert_p.
 $$ {#eq-ma-cond}
 
-特别地，谱条件数等于最大奇异值与最小奇异值之比：
+特别地，二范数对应的谱条件数等于最大奇异值与最小奇异值之比。
 
 $$
 \kappa_2\left(A\right) = \frac{\sigma_{\max}\left(A\right)}{\sigma_{\min}\left(A\right)}.
@@ -580,7 +624,29 @@ $$
 \frac{\left\lVert \Delta x\right\rVert_p}{\left\lVert x\right\rVert_p}\le\kappa_p\left(A\right)\frac{\left\lVert \Delta b\right\rVert_p}{\left\lVert b\right\rVert_p}.
 $$ {#eq-ma-cond-rhs}
 
-对 @ref(ex-ma-close-columns) 中的 $A_\varepsilon$，两个奇异值的乘积为 $\left\lvert \det A_\varepsilon\right\rvert=\varepsilon$，最大奇异值至少为 $\left\lVert A_\varepsilon e_1\right\rVert_2=1$，所以 $\kappa_2\left(A_\varepsilon\right)\ge1/\varepsilon$。这个上界因子随两列靠近而趋于无穷。它能否达到还取决于原始输入和扰动的方向，见 @ref(ex-la-cond-diagonal)。
+对 @ref(ex-ma-close-columns) 中的 $A_\varepsilon$，两个奇异值的乘积为 $\left\lvert \det A_\varepsilon\right\rvert=\varepsilon$，最大奇异值至少为 $\left\lVert A_\varepsilon e_1\right\rVert_2=1$，所以 $\kappa_2\left(A_\varepsilon\right)\ge1/\varepsilon$。因此两列靠近时，条件数趋于无穷。这个下界还能改进。
+
+::: example {#exa-ma-close-condition title="两列靠近时的相对误差"}
+在 @ref(ex-ma-close-columns) 中使用二范数，取 $x=e_1$，于是 $b=e_1$。若第二个读数增加 $\varepsilon$，解就从 $e_1$ 变为 $e_2$。右端相对误差为 $\varepsilon$，解的相对误差为 $\sqrt2$，放大倍数为 $\sqrt2/\varepsilon$。
+
+这次变化是否达到 @ref(eq-ma-cond-rhs) 的上界？直接计算
+
+$$
+A_\varepsilon^{\mathsf T}A_\varepsilon
+=\begin{bmatrix}1&1\\1&1+\varepsilon^2\end{bmatrix}.
+$$ {numbered=false}
+
+其迹为 $2+\varepsilon^2$，行列式为 $\varepsilon^2$。由二次方程求出较大的特征值，再用两个奇异值的乘积，可得
+
+$$
+\begin{aligned}
+\sigma_1^2&=\frac{2+\varepsilon^2+\sqrt{4+\varepsilon^4}}2,\\
+\kappa_2\left(A_\varepsilon\right)&=\frac{\sigma_1^2}{\varepsilon}>\frac2\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+因此本例的放大倍数严格小于谱条件数。要弄清差距来自原始右端还是扰动方向，可以把两者分开考察，见 @ref(def-la-cond)。
+:::
 
 ::: table {#tab-ma-cond-concepts caption="奇异性、病态性与数值稳定性的概念辨析"}
 | **核心概念** | **数学与计算含义** |
@@ -601,7 +667,7 @@ $$ {#eq-ma-cond-rhs}
 对方阵 $A$，谱半径 $\rho\left(A\right)=\max_i\left\lvert \lambda_i\left(A\right)\right\rvert$ 控制高次幂的长期增长率。即使 $\left\lVert A\right\rVert_2>1$，也有可能 $A^k\to0$。
 
 ::: theorem {#thm-ma-neumann-gelfand title="Gelfand 谱半径公式与 Neumann 级数定理"}
-设 $A \in \CC^{n \times n}$，$\left\lVert \cdot \right\rVert$ 为 $\CC^{n \times n}$ 上任意次乘性矩阵范数，则：
+设 $A \in \CC^{n \times n}$，$\left\lVert \cdot \right\rVert$ 为 $\CC^{n \times n}$ 上任意次乘性矩阵范数。以下结论中，第 2 条还适用于不满足次乘性的范数。
 
 1. 谱半径上界：$\rho\left(A\right) \leq \left\lVert A \right\rVert$；且对任意 $\varepsilon > 0$，存在与 $A, \varepsilon$ 相关的诱导矩阵范数 $\left\lVert \cdot \right\rVert_{\varepsilon}$ 使 $\left\lVert A \right\rVert_{\varepsilon} \leq \rho\left(A\right) + \varepsilon$。
 
@@ -611,7 +677,7 @@ $$
 \rho\left(A\right) = \lim_{k \to \infty} \left\lVert A^k \right\rVert^{1/k}.
 $$ {#eq-ma-gelfand}
 
-3. 矩阵幂收敛准则：$\displaystyle \lim_{k \to \infty} A^k = 0 \iff \rho\left(A\right) < 1$。
+3. 矩阵幂收敛准则：$\displaystyle \lim_{k \to \infty} A^k = 0 \Leftrightarrow \rho\left(A\right) < 1$。
 
 4. Neumann 级数：若 $\rho\left(A\right) < 1$（特别地，若某次乘性范数满足 $\left\lVert A \right\rVert< 1$），则 $I - A$ 非奇异，且
 
@@ -656,6 +722,30 @@ $$ {numbered=false}
 
 令 $N\to\infty$ 即得 @ref(eq-ma-neumann)。反过来，若 $\rho\left(A\right)\ge1$，取 $\left\lvert \lambda\right\rvert\ge1$ 对应的单位特征向量 $v$，则 $\left\lVert A^kv\right\rVert_2=\left\lvert \lambda\right\rvert^k\ge1$。此时 $A^k$ 不趋于零，几何级数也发散。
 :::
+
+### 用几何级数估计求逆误差
+
+设 $A$ 可逆，$E$ 是同阶扰动，记 $F=A^{-1}E$。当某个诱导范数下 $q=\left\lVert F\right\rVert<1$ 时，$A+E=A\left(I+F\right)$ 也可逆。对 $-F$ 应用 @ref(eq-ma-neumann)，保留常数项与一次项可得
+
+$$
+\begin{aligned}
+\left(A+E\right)^{-1}
+&=\left(I-F\right)A^{-1}+R,\\
+R&=\sum_{k=2}^\infty\left(-F\right)^k A^{-1}.
+\end{aligned}
+$$ {numbered=false}
+
+一次修正为 $-A^{-1}EA^{-1}$，两侧因子的位置由乘积求逆的反序律决定。由次乘性与标量几何级数，
+
+$$
+\begin{aligned}
+\left\lVert R\right\rVert
+&\le\sum_{k=2}^\infty q^k\left\lVert A^{-1}\right\rVert\\
+&=\frac{q^2}{1-q}\left\lVert A^{-1}\right\rVert.
+\end{aligned}
+$$ {numbered=false}
+
+固定 $A$，若 $E$ 缩小到原来的十分之一，则 $q$ 也缩小到十分之一。对于很小的 $q$，余项上界约缩小到百分之一。实际误差可用 @ref(ex-ma-89) 检验。这个估计用到了 $q<1$，级数本身的收敛只要求 $\rho\left(F\right)<1$。
 
 ::: exercise {#ex-ma-nilpotent-series title="一步放大，第二步归零"}
 取 $N=\begin{bmatrix}0&4\\0&0\end{bmatrix}$。求 $\left\lVert N\right\rVert_2$ 与 $\rho\left(N\right)$，判断矩阵几何级数是否收敛并求其和。能否找到一个诱导范数使 $N$ 的范数小于 $1$？

@@ -155,7 +155,7 @@ $$
 重要概念：
 
 - **谱半径（spectral radius）**：特征值模长的最大值 $\rho\left(\mathbf{A}\right) = \max_i \left|\lambda_i\right|$；
-- **条件数（condition number）**：在 $2$-范数下为最大与最小奇异值之比 $\kappa_2\left(\mathbf{A}\right) = \frac{\sigma_{\max}\left(\mathbf{A}\right)}{\sigma_{\min}\left(\mathbf{A}\right)}$（当 $\mathbf{A}$ 为实对称或正规矩阵时，退化为 $\frac{\left|\lambda_{\max}\right|}{\left|\lambda_{\min}\right|}$，详见 @ref(math-algebra::sec-la-norms-cond, text="矩阵范数与条件数")）。
+- **条件数（condition number）**　可逆方阵的谱条件数为 $\kappa_2\left(\mathbf A\right)=\sigma_{\max}\left(\mathbf A\right)/\sigma_{\min}\left(\mathbf A\right)$。若 $\mathbf A$ 正规，可取特征值模的最大值与最小值之比。例如 $\diag\left(-4,1,2\right)$ 的谱条件数为 $4/1=4$。奇异方阵的条件数约定为 $+\infty$。见 @ref(math-algebra::def-ma-cond-num, text="矩阵条件数") 与 @ref(math-algebra::sec-la-norms-cond, text="固定右端的条件数与误差放大")。
 
 ## 赋范向量空间（Normed Vector Space） {#sec-notes-la-normed}
 
@@ -427,7 +427,7 @@ $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$
 
 ## 向量与矩阵的范数 {#sec-notes-la-norms}
 
-详见 @ref(math-algebra::sec-la-vector-ops, text="向量运算、范数与距离") 与 @ref(math-algebra::sec-la-norms-cond, text="矩阵范数与条件数")。
+详见 @ref(math-algebra::sec-la-vector-ops, text="向量运算、范数与距离") 与 @ref(math-algebra::sec-ma-norms-cond, text="矩阵范数、条件数与矩阵级数")。
 
 ### 向量范数
 
@@ -436,10 +436,10 @@ $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathrm{H}}$
 - $L_0$「范数」：$\displaystyle \left\|\boldsymbol{x}\right\|_0 = \sum_{i=1}^n \mathbf{1}\left(x_i \neq 0\right)$（非零元素个数）
 - $L_1$ 范数：$\displaystyle \left\|\boldsymbol{x}\right\|_1 = \sum_{i=1}^n \left|x_i\right| = \left|x_1\right| + \left|x_2\right| + \cdots + \left|x_n\right|$
 - $L_2$ 范数：$\displaystyle \left\|\boldsymbol{x}\right\|_2 = \sqrt{\sum_{i=1}^n x_i^2} = \left(x_1^2 + x_2^2 + \cdots + x_n^2\right)^{1/2}$（欧几里得范数）
-- $L_p$ 范数：$\left\|\boldsymbol{x}\right\|_p = \left(\left|x_1\right|^p + \left|x_2\right|^p + \cdots + \left|x_n\right|^p\right)^{1/p} \quad \left(p \geqslant 1\right)$
+- $L_p$ 范数（$1\le p<\infty$）：$\displaystyle\left\|\boldsymbol{x}\right\|_p=\left(\sum_{i=1}^n\left|x_i\right|^p\right)^{1/p}$
 - $L_{\infty}$ 范数：$\left\|\boldsymbol{x}\right\|_{\infty} = \max\left\{\left|x_1\right|, \left|x_2\right|, \cdots, \left|x_n\right|\right\}$
 
-$L_0$「范数」不满足绝对齐次性，严格而言不是数学意义上的范数，且非凸不可导，直接作为优化目标时求解为 NP-hard 问题（通常以 $L_1$ 范数做凸松弛）。
+$L_0$「范数」只计数。把非零向量乘以 $2$ 不改变计数，故它不满足绝对齐次性。它在所有分量均非零处局部为常数，在有零分量处不连续。在线性约束下寻找非零分量最少的解一般是 NP-hard 问题，常用 $L_1$ 范数做凸松弛。
 
 ### 矩阵范数
 
@@ -447,28 +447,34 @@ $L_0$「范数」不满足绝对齐次性，严格而言不是数学意义上的
 
 #### 诱导范数（Induced / Operator Norm）
 
+输入空间与输出空间各选一个向量范数。诱导范数是单位向量经线性映射后能达到的最大长度，见 @ref(math-algebra::def-ma-induced-norm, text="诱导矩阵范数")。
+
 $$
 \begin{aligned}
-\left\|\mathbf{A}\right\| &= \max\left\{\left\|\mathbf{A}\boldsymbol{x}\right\| : \boldsymbol{x} \in \mathbb{R}^n,\;\left\|\boldsymbol{x}\right\| = 1\right\} \\
-  &= \max\left\{\frac{\left\|\mathbf{A}\boldsymbol{x}\right\|}{\left\|\boldsymbol{x}\right\|} : \boldsymbol{x} \in \mathbb{R}^n,\;\left\|\boldsymbol{x}\right\| \neq 0\right\}
+\left\|\mathbf A\right\|
+&=\max_{\left\|\boldsymbol x\right\|=1}
+  \left\|\mathbf A\boldsymbol x\right\|\\
+&=\max_{\boldsymbol x\ne0}
+  \frac{\left\|\mathbf A\boldsymbol x\right\|}{\left\|\boldsymbol x\right\|}.
 \end{aligned}
 $$
 
-由向量的 $L_p$ 范数可诱导矩阵的算子 $L_p$ 范数：
+取向量的 $p$-范数时，在上式各范数旁加下标 $p$。例如 $1\le p\le\infty$ 时，
 
 $$
-\left\|\mathbf{A}\right\|_p = \max\left\{\frac{\left\|\mathbf{A}\boldsymbol{x}\right\|_p}{\left\|\boldsymbol{x}\right\|_p} : \boldsymbol{x} \in \mathbb{R}^n,\;\left\|\boldsymbol{x}\right\|_p \neq 0\right\}
+\left\|\mathbf A\right\|_p
+=\max_{\left\|\boldsymbol x\right\|_p=1}
+  \left\|\mathbf A\boldsymbol x\right\|_p.
 $$
 
-几何意义：$\mathbf{A}$ 作为线性变换对向量模长的最大放大倍数。
-
-诱导范数的相容性：$\left\|\mathbf{A}\boldsymbol{x}\right\| \leqslant \left\|\mathbf{A}\right\|\left\|\boldsymbol{x}\right\|$，因为对任意 $\boldsymbol{x} \neq \boldsymbol{0}$：
+每个非零向量对应的比值都不超过最大值。乘回分母就得到相容性，零向量也满足这个估计。
 
 $$
-\frac{\left\|\mathbf{A}\boldsymbol{x}\right\|}{\left\|\boldsymbol{x}\right\|} \leqslant \max\left\{\frac{\left\|\mathbf{A}\boldsymbol{u}\right\|}{\left\|\boldsymbol{u}\right\|} : \boldsymbol{u} \in \mathbb{R}^n,\;\left\|\boldsymbol{u}\right\| \neq 0\right\} = \left\|\mathbf{A}\right\|
+\left\|\mathbf A\boldsymbol x\right\|
+\le\left\|\mathbf A\right\|\left\|\boldsymbol x\right\|.
 $$
 
-常用诱导范数：
+三种常用诱导范数的取等方向见 @ref(math-algebra::tab-ma-induced-norms, text="诱导范数表")。
 
 - 列和范数：$\displaystyle \left\|\mathbf{A}\right\|_1 = \max_{1 \leqslant j \leqslant n} \sum_{i=1}^m \left|a_{ij}\right|$
 - 谱范数：$\left\|\mathbf{A}\right\|_2 = \sigma_{\max}\left(\mathbf{A}\right)$（最大奇异值）
@@ -476,10 +482,10 @@ $$
 
 #### 元素形式范数（Entrywise Norm）
 
-将矩阵按元素拉直为向量并取向量 $L_p$ 范数（注意：元素形式 $L_p$ 范数在 $p > 2$ 时一般不满足矩阵乘积次乘性 / 相容性 $\left\|\mathbf{A}\mathbf{B}\right\| \leqslant \left\|\mathbf{A}\right\|\left\|\mathbf{B}\right\|$）：
+将矩阵按元素排成向量，再取向量的 $p$-范数。当 $p>2$ 时，逐元素范数一般不满足次乘性，见 @ref(math-algebra::exa-ma-entrywise-product, text="全一矩阵的反例")。
 
 - 元素 $L_1$ 范数：$\displaystyle \left\|\mathbf{A}\right\|_{1,1} = \sum_{i=1}^m \sum_{j=1}^n \left|a_{ij}\right|$
-- Frobenius 范数（Schur 范数 / 元素 $L_2$ 范数）：$\displaystyle \left\|\mathbf{A}\right\|_{\mathrm{F}} = \left(\sum_{i=1}^m \sum_{j=1}^n a_{ij}^2\right)^{1/2} = \sqrt{\tr\left(\mathbf{A}^{\mathrm{T}}\mathbf{A}\right)}$
+- Frobenius 范数（元素 $L_2$ 范数）：$\displaystyle\left\|\mathbf A\right\|_{\mathrm F}=\left(\sum_{i,j}\left|a_{ij}\right|^2\right)^{1/2}=\sqrt{\tr\left(\mathbf A^{\mathrm H}\mathbf A\right)}$
 - 最大元素范数：$\left\|\mathbf{A}\right\|_{\max} = \max_{1 \leqslant i \leqslant m} \max_{1 \leqslant j \leqslant n} \left|a_{ij}\right|$
 
 #### 沙滕（Schatten）范数

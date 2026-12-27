@@ -22,6 +22,6 @@ chapters:
 
 接下来可以沿两条路线阅读。研究读数误差怎样影响方程的解，可从 @ref(ex-ma-close-columns) 读到 @ref(ex-la-cond-diagonal)。研究矩阵无法对角化时如何计算高次幂和指数，可从 @ref(sec-ma-spectral-jordan) 读到 @ref(sec-ma-matrix-functions)。
 
-[配套实验](../chapters/ch-lab-02-matrix-analysis.html) 的前两组计算可在读完条件数与低秩更新后运行。先用相同大小的扰动检验误差放大倍数，再观察秩一更新何时使方程无解。第三、四组分别检验盖尔圆盘与矩阵指数。第五组用灰度测试图比较不同截断秩下的重建误差与存储量，见 @ref(ex-ma-48)。第六组检验主方向旋转的角度，第七组比较同谱矩阵的伪谱，分别对应 @ref(ex-ma-94) 与 @ref(ex-ma-96)。第八组比较计算指数差商的两种方法，见 @ref(exa-ma-exp-cancellation)。
+[配套实验](../chapters/ch-lab-02-matrix-analysis.html) 的前两组计算可在读完条件数与低秩更新后运行。实验 1 先固定右端、改变扰动方向，再更换原右端，用 @ref(eq-la-pert-bound) 核对两组最大放大倍数。实验 2 对照 @ref(ex-ma-update-compatible)，检验秩一更新后方程无解或有无穷多解的条件。第三、四组分别检验盖尔圆盘与矩阵指数。第五组用灰度测试图比较不同截断秩下的重建误差与存储量，见 @ref(ex-ma-48)。第六组检验主方向旋转的角度，第七组比较同谱矩阵的伪谱，分别对应 @ref(ex-ma-94) 与 @ref(ex-ma-96)。第八组比较计算指数差商的两种方法，见 @ref(exa-ma-exp-cancellation)。
 
 需要动手求解大型方程组时，请转到 @ref(math-numerical-analysis::ch-na-nla, text="数值线性代数")。涉及梯度与反向传播时，请转到 @ref(part-mc, text="矩阵微积分")。
