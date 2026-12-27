@@ -5,167 +5,397 @@ title: "矩阵函数与矩阵指数"
 
 # 矩阵函数与矩阵指数
 
-函数作用在矩阵上时，能否直接作用在特征值上？从可对角化矩阵开始，再看若尔当块为什么会引入导数 [@horn-johnson-matrix; @golub-vanloan]。矩阵作为自变量时如何求导，见 @ref(part-mc, text="矩阵微积分")。
+函数 $f\left(z\right)=z^2$ 作用在 $2I$ 和 $J=\begin{bmatrix}2&1\\0&2\end{bmatrix}$ 上，得到的矩阵只有一个特征值 $4$。但 $J^2$ 的右上角也是 $4$，而 $\left(2I\right)^2$ 的右上角为零。这个额外的 $4$ 恰好是 $f'\left(2\right)$。换成指数或对数，右上角还能这样求吗？
+
+本章用 @ref(thm-ma-jordan) 中的若尔当块解释导数的来源，再用矩阵指数解线性微分方程。预解式一节用到复变函数的柯西积分公式，可以在初读时略过。这里的 $f'\left(\lambda\right)$ 是标量导数，关于矩阵自变量的微分见 @ref(part-mc, text="矩阵微积分")。
 
 ## 矩阵函数、矩阵指数与解析演算 {#sec-ma-matrix-functions}
 
-### 矩阵多项式、幂级数与解析矩阵函数
+### 多项式与幂级数
 
-对多项式 $\displaystyle f\left(z\right) = \sum_{j=0}^{k} a_j z^j$，自然定义矩阵多项式 $f\left(\mathbf{A}\right) \coloneqq a_0\mathbf{I} + a_1\mathbf{A} + \dots + a_k\mathbf{A}^k$。一般地，若标量函数 $f\left(z\right)$ 在收敛圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内有幂级数展开 $\displaystyle f\left(z\right) = \sum_{k=0}^{\infty} a_k\left(z - z_0\right)^k$，则只要谱半径满足 $\rho\left(\mathbf{A} - z_0\mathbf{I}\right) < R$，矩阵幂级数 $\displaystyle f\left(\mathbf{A}\right) = \sum_{k=0}^{\infty} a_k\left(\mathbf{A} - z_0\mathbf{I}\right)^k$ 便绝对收敛。
-
-当 $\mathbf{A}$ 可对角化为 $\mathbf{A} = \mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}$ 时，任何在谱上良定义的矩阵函数均化简为对角元上的标量求值：
+设 $A\in\CC^{n\times n}$，$n\ge1$。给定多项式 $\displaystyle p\left(z\right)=\sum_{k=0}^d a_k z^k$，定义
 
 $$
-f\left(\mathbf{A}\right) = \mathbf{P} f\left(\boldsymbol{\Lambda}\right)\mathbf{P}^{-1}, \qquad
-  f\left(\boldsymbol{\Lambda}\right) = \diag\left(f\left(\lambda_1\right), \dots, f\left(\lambda_n\right)\right).
-$$ {#eq-ma-func-diag}
+p\left(A\right)=a_0I+a_1A+\cdots+a_dA^d.
+$$ {numbered=false}
 
-若 $\mathbf{A} = \mathbf{P}\mathbf{J}\mathbf{P}^{-1}$ 含非平凡若尔当块 $\mathbf{J}_m\left(\lambda\right)$，且 $f$ 在每个特征值 $\lambda$ 处至少具有 $m - 1$ 阶导数，则矩阵函数在每个若尔当块上按泰勒展开定义为上三角 Toeplitz 矩阵：
+常数项乘的是单位矩阵，因为 $A^0=I$。任意两个矩阵多项式 $p\left(A\right),q\left(A\right)$ 可交换，因为它们的每一项都是同一矩阵的幂的标量倍。
 
-$$
-f\left(\mathbf{J}_m\left(\lambda\right)\right) = \begin{bmatrix}
-    f\left(\lambda\right) & f'\left(\lambda\right) & \frac{f''\left(\lambda\right)}{2!} & \cdots & \frac{f^{\left(m-1\right)}\left(\lambda\right)}{\left(m-1\right)!} \\
-    0 & f\left(\lambda\right) & f'\left(\lambda\right) & \cdots & \frac{f^{\left(m-2\right)}\left(\lambda\right)}{\left(m-2\right)!} \\
-    \vdots & \vdots & \ddots & \ddots & \vdots \\
-    0 & 0 & \cdots & f\left(\lambda\right) & f'\left(\lambda\right) \\
-    0 & 0 & \cdots & 0 & f\left(\lambda\right)
-  \end{bmatrix}.
-$$ {#eq-ma-func-jordan}
-
-必须时刻牢记：数学意义上的矩阵函数 $f\left(\mathbf{A}\right)$ 绝非对矩阵每个元素逐一施用标量函数（例如数值计算库中的 `np.exp(A)` 是逐元素指数，而 `scipy.linalg.expm(A)` 才是矩阵指数 $\mathrm{e}^{\mathbf{A}}$）。
-
-复分析视角下，可借助预解式（Resolvent）$R\left(z; \mathbf{A}\right) \coloneqq \left(z\mathbf{I} - \mathbf{A}\right)^{-1}$（$z \notin \sigma\left(\mathbf{A}\right)$）建立高度统一的全纯函数演算（Holomorphic Functional Calculus）：若 $f$ 在包含 $\sigma\left(\mathbf{A}\right)$ 的开区域内解析，$\Gamma$ 为该区域内正向环绕 $\sigma\left(\mathbf{A}\right)$ 全部特征值的简单闭围道，则
+::: proposition {#prop-ma-power-series title="标量收敛圆盘内的矩阵幂级数"}
+设 $\displaystyle f\left(z\right)=\sum_{k=0}^\infty a_k\left(z-z_0\right)^k$ 的收敛半径为 $R>0$。若 $B=A-z_0I$ 满足 $\rho\left(B\right)<R$，则
 
 $$
-f\left(\mathbf{A}\right) = \frac{1}{2\pi\mathrm{i}} \oint_{\Gamma} f\left(z\right)\left(z\mathbf{I} - \mathbf{A}\right)^{-1} \dif z.
-$$ {#eq-ma-cauchy-func}
+f\left(A\right)=\sum_{k=0}^\infty a_kB^k
+$$ {numbered=false}
 
-对若尔当块 $\mathbf{J}_m\left(\lambda\right)$，预解式在 $z = \lambda$ 处具有 $m$ 阶极点，逐项应用 Cauchy 积分公式即可精确还原@ref(eq-ma-func-jordan)。由若尔当表示@ref(eq-ma-func-jordan)的对角元立得谱映射定理（Spectral Mapping Theorem）：对任意适当定义的矩阵函数 $f$，恒有
+在任一矩阵范数下绝对收敛。
+:::
 
-$$
-\sigma\left(f\left(\mathbf{A}\right)\right) = f\left(\sigma\left(\mathbf{A}\right)\right) = \left\{f\left(\lambda\right) \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}.
-$$ {#eq-ma-spec-map}
+::: proof
+取 $\rho\left(B\right)<r<R$。由 @ref(thm-ma-neumann-gelfand)，$\left\lVert B^k\right\rVert^{1/k}$ 趋于 $\rho\left(B\right)$，故充分大的 $k$ 都满足 $\left\lVert B^k\right\rVert\le r^k$。尾项的范数和由收敛的标量级数 $\displaystyle \sum_k\left\lvert a_k\right\rvert r^k$ 控制。
+:::
 
-特别地，$\sigma\left(\mathbf{A}^k\right) = \left\{\lambda^k \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$ 且 $\sigma\left(\mathrm{e}^{\mathbf{A}}\right) = \left\{\mathrm{e}^{\lambda} \mid \lambda \in \sigma\left(\mathbf{A}\right)\right\}$。此外，幂级数定义直接导出解析矩阵函数的乘积交换律与特殊代数矩阵的闭式展开[@petersen-matrix-cookbook]。
+::: example {#exa-ma-series-edge title="端点上标量收敛还不够"}
+在 $z=1$ 处，$\displaystyle \sum_{k=1}^\infty z^k/k^2$ 收敛。取 $A=I+N$，其中 $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$。因 $N^2=0$，有 $A^k=I+kN$。于是矩阵级数的对角元收敛，右上角却是发散的调和级数。只知道特征值落在收敛圆周上，不能断定矩阵级数收敛。
+:::
 
-::: proposition {#prop-ma-func-commute title="解析矩阵函数交换律与特殊矩阵闭式函数"}
-设标量函数 $\displaystyle f\left(z\right) = \sum_{n=0}^{\infty} c_n z^n$ 在包含相关谱的圆盘内绝对收敛，则：
+### 若尔当块为什么需要导数
 
-1. （乘积交换恒等式）对任意维数相容矩阵 $\mathbf{A} \in \CC^{m \times n}$、$\mathbf{B} \in \CC^{n \times m}$，成立
-
-$$
-f\left(\mathbf{A}\mathbf{B}\right)\mathbf{A} = \mathbf{A}\,f\left(\mathbf{B}\mathbf{A}\right).
-$$ {#eq-ma-func-commute}
-
-2. （特殊代数矩阵的仿射闭式展开）对任意标量 $s, t \in \CC$，在 $f$ 解析的域内分别成立：
+若 $A=P\Lambda P^{-1}$ 可对角化，代入多项式的各次幂，相邻的 $P^{-1}P$ 相消。对收敛的幂级数取部分和的极限也一样。只要给出 $f$ 在各特征值上的值，就可以定义
 
 $$
 \begin{aligned}
-\mathbf{A}^2 = \mathbf{A}\;\text{（幂等矩阵）} &\implies f\left(s\mathbf{I} + t\mathbf{A}\right) = \left(\mathbf{I} - \mathbf{A}\right)f\left(s\right) + \mathbf{A}\,f\left(s + t\right), \\
-\mathbf{A}^2 = \mathbf{0}\;\text{（二阶幂零矩阵）} &\implies f\left(s\mathbf{I} + t\mathbf{A}\right) = f\left(s\right)\mathbf{I} + t f'\left(s\right)\mathbf{A}, \\
-\mathbf{A}^2 = \mathbf{I}\;\text{（对合矩阵）} &\implies f\left(s\mathbf{I} + t\mathbf{A}\right) = \frac{1}{2}\left(\mathbf{I} + \mathbf{A}\right)f\left(s + t\right) + \frac{1}{2}\left(\mathbf{I} - \mathbf{A}\right)f\left(s - t\right).
+f\left(A\right)&=P f\left(\Lambda\right)P^{-1},\\
+f\left(\Lambda\right)&=\diag\left(f\left(\lambda_i\right)\right)_{i=1}^n.
+\end{aligned}
+$$ {#eq-ma-func-diag}
+
+它在每个特征空间上都只乘同一个数 $f\left(\lambda\right)$，所以在重特征值的特征空间内换基不影响结果。
+
+若 $J=J_m\left(\lambda\right)=\lambda I+N$，则 $N^m=0$。把多项式在 $\lambda$ 处展开，再代入 $J$，所有次数至少为 $m$ 的项都消失。对解析函数也只需保留前 $m$ 项 [@horn-johnson-matrix]。
+
+::: definition {#def-ma-primary-function title="由若尔当块定义矩阵函数"}
+设 $f$ 在 $A$ 的各特征值附近解析。对每个若尔当块定义
+
+$$
+f\left(J\right)=\sum_{j=0}^{m-1}\frac{f^{\left(j\right)}\left(\lambda\right)}{j!}N^j.
+$$ {#eq-ma-func-jordan}
+
+若 $A=PJP^{-1}$，此处 $J$ 表示全部若尔当块的直和，则将各块分别替换为对应的函数值，再用 $P$ 变回原坐标。对同一特征值的所有块，须使用同一组函数值与导数。
+:::
+
+由于 $N^j$ 只在第 $j$ 条上对角线上为 $1$，$f\left(J\right)$ 的每条上对角线都取常值。三阶时，记 $c_j=f^{\left(j\right)}\left(\lambda\right)/j!$，则
+
+$$
+f\left(J_3\left(\lambda\right)\right)=\begin{bmatrix}
+c_0&c_1&c_2\\
+0&c_0&c_1\\
+0&0&c_0
+\end{bmatrix}.
+$$ {numbered=false}
+
+**为什么不依赖若尔当基**　对每个特征值 $\lambda$，记对应最大块的阶数为 $s_\lambda$，令 $\displaystyle d=\sum_\lambda s_\lambda$。考虑把次数小于 $d$ 的多项式 $p$ 映到全部 $p^{\left(j\right)}\left(\lambda\right)$ 的线性映射，其中 $0\le j<s_\lambda$。定义域和值域都是 $d$ 维。若这些数据全为零，则 $p$ 被 $\displaystyle \prod_\lambda\left(z-\lambda\right)^{s_\lambda}$ 整除，只能是零多项式。因此该映射是双射。
+
+于是存在唯一的次数小于 $d$ 的多项式，与 $f$ 在所有指定阶数的导数上相同，零阶指函数值本身。由 @ref(eq-ma-func-jordan)，$f\left(A\right)=p\left(A\right)$，从而定义与基无关。这也说明只给出上述有限组数据就足够。对于幂级数，若谱在收敛圆盘内，部分和及所需各阶导数在各谱点收敛，故两种定义一致。
+
+::: example {#exa-ma-divided-diff title="两个特征值合并时，差商变成导数"}
+考察 $T_h=\begin{bmatrix}a&1\\0&a+h\end{bmatrix}$。若 $h\ne0$，两特征值不同，插值多项式只需一次。若 $f$ 在 $a$ 附近解析，取充分小的 $h$，过两点的直线给出
+
+$$
+\begin{aligned}
+d_h&=\frac{f\left(a+h\right)-f\left(a\right)}{h},\\
+f\left(T_h\right)&=f\left(a\right)I+d_h\left(T_h-aI\right)\\
+&=\begin{bmatrix}f\left(a\right)&d_h\\0&f\left(a+h\right)\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+当 $h$ 趋于零，割线的斜率 $d_h$ 趋于切线的斜率 $f'\left(a\right)$。这正是二阶若尔当块的右上角。取 $a=2$、$f\left(z\right)=z^2$，得 $d_h=4+h$，解释了开篇的 $4$。
+
+![指数曲线上固定一点，让另一点的横坐标从一减到二分之一，割线斜率逐渐接近切线斜率](../assets/figures/ma-exp-secant.svg) {#fig-ma-exp-secant caption="取指数函数并固定左端点。两条割线分别取 h 为 1 和 1/2，切线对应 h 趋于 0 时的极限。"}
+:::
+
+::: proposition {#prop-ma-func-rules title="谱映射与复合"}
+若 $f$ 在 $\sigma\left(A\right)$ 附近解析，则有谱映射定理（spectral mapping theorem）
+
+$$
+\sigma\left(f\left(A\right)\right)=f\left(\sigma\left(A\right)\right).
+$$ {#eq-ma-spec-map}
+
+若 $g$ 在 $f\left(\sigma\left(A\right)\right)$ 附近解析，则 $g\left(f\left(A\right)\right)=\left(g\circ f\right)\left(A\right)$。
+:::
+
+::: proof
+每个 $f\left(J_m\left(\lambda\right)\right)$ 都是对角元全为 $f\left(\lambda\right)$ 的上三角矩阵，故特征值恰为这些数。不同特征值可能映到同一个数，此时相应代数重数相加。
+
+在该块上令 $K=f\left(J_m\left(\lambda\right)\right)-f\left(\lambda\right)I$。它严格上三角，故 $K^m=0$。将 $g$ 在 $f\left(\lambda\right)$ 处的泰勒多项式作用于这个块，只需保留到 $K^{m-1}$。代入 $K$ 关于 $N$ 的表达式，再舍去含 $N^m$ 及更高次幂的项，恰好是先复合两个标量泰勒展开再截断的结果。逐块变回原坐标即证。
+:::
+
+### 预解式与柯西积分（选读）
+
+当 $z\notin\sigma\left(A\right)$ 时，称 $R\left(z;A\right)=\left(zI-A\right)^{-1}$ 为预解式（resolvent）。设 $f$ 在包含谱的开集 $\Omega$ 上解析。可在每个不同的特征值周围取一个小圆，使各闭圆盘两两不交且包含在 $\Omega$ 内。令 $\Gamma$ 为这些逆时针圆周的并，积分表示各圆周积分之和，则
+
+$$
+f\left(A\right)=\frac1{2\pi\mathrm i}\oint_\Gamma f\left(z\right)R\left(z;A\right)\dif z.
+$$ {#eq-ma-cauchy-func}
+
+若能取一条分段光滑的正向简单闭曲线，将全部特征值包在内部，且曲线及其内部都在 $\Omega$ 中，也可用这条曲线。只要求曲线本身落在解析域内，可能把 $f$ 的奇点也圈进去。
+
+**推导**　对 $J=\lambda I+N$，把 $z-\lambda$ 提出后用有限几何级数，得到
+
+$$
+R\left(z;J\right)=\sum_{j=0}^{m-1}\frac{N^j}{\left(z-\lambda\right)^{j+1}}.
+$$ {numbered=false}
+
+把它代入积分。围住 $\lambda$ 的圆周由柯西导数公式给出 $N^j$ 的系数 $f^{\left(j\right)}\left(\lambda\right)/j!$，其余圆周的积分为零。由于矩阵积分按元素计算，相似变换可以移到积分号外，故得到 @ref(eq-ma-func-jordan) 给出的同一矩阵。具体计算见 @ref(ex-ma-80)。
+
+::: exercise {#ex-ma-contour-hole title="围道中多了一个极点"}
+取一阶矩阵 $A=\begin{bmatrix}1\end{bmatrix}$，$f\left(z\right)=1/z$。分别沿以 $1$ 为圆心、半径为 $1/2$ 的圆和以 $0$ 为圆心、半径为 $2$ 的圆逆时针计算 @ref(eq-ma-cauchy-func) 的右端。哪一个给出 $A^{-1}$？
+:::
+
+::: solution {fold="closed"}
+被积函数为 $1/\left(z-1\right)-1/z$。小圆只包围 $1$，除以 $2\pi\mathrm i$ 后得到 $1$，与 $A^{-1}$ 一致。大圆还包围 $0$，两项贡献相消，结果为零。第二条围道的内部含有 $f$ 的极点，不满足公式的条件。
+:::
+
+### 利用矩阵的代数关系求函数
+
+::: proposition {#prop-ma-func-commute title="乘积的推拉恒等式与特殊矩阵的函数"}
+设 $A\in\CC^{m\times n}$、$B\in\CC^{n\times m}$，$f$ 在 $AB$ 和 $BA$ 的谱附近解析，则
+
+$$
+f\left(AB\right)A=A f\left(BA\right).
+$$ {#eq-ma-func-commute}
+
+另设 $P,N,S$ 为方阵，满足 $P^2=P$、$N^2=0$、$S^2=I$。取 $s,t\in\CC$，记 $F\left(X\right)=f\left(sI+tX\right)$、$c=f\left(s\right)$、$c_\pm=f\left(s\pm t\right)$、$P_\pm=\left(I\pm S\right)/2$。假设 $f$ 在各式用到的标量点附近解析，则
+
+$$
+\begin{aligned}
+F\left(P\right)&=c\left(I-P\right)+c_+P,\\
+F\left(N\right)&=cI+t f'\left(s\right)N,\\
+F\left(S\right)&=c_+P_++c_-P_-.
 \end{aligned}
 $$ {#eq-ma-func-special}
 :::
 
 ::: proof
-对@ref(eq-ma-func-commute)，逐项结合乘法结合律即得 $\displaystyle f\left(\mathbf{A}\mathbf{B}\right)\mathbf{A} = \sum_{n=0}^{\infty} c_n \left(\mathbf{A}\mathbf{B}\right)^n \mathbf{A} = \sum_{n=0}^{\infty} c_n \mathbf{A}\left(\mathbf{B}\mathbf{A}\right)^n = \mathbf{A}\,f\left(\mathbf{B}\mathbf{A}\right)$。对@ref(eq-ma-func-special)，在 $s$ 处展开泰勒级数 $\displaystyle f\left(s\mathbf{I} + t\mathbf{A}\right) = \sum_{k=0}^{\infty}\frac{f^{\left(k\right)}\left(s\right)}{k!}t^k\mathbf{A}^k$：幂等情形对一切 $k \geq 1$ 有 $\mathbf{A}^k = \mathbf{A}$；二阶幂零情形 $k \geq 2$ 项全为零；对合情形按奇偶次幂拆分并利用 $\frac{1}{2}\left(f\left(s+t\right)\pm f\left(s-t\right)\right)$ 合并即证。
+在两个谱的并集上插值，对每个特征值取两矩阵相应最大块阶数中的较大者，缺少的块按零阶计。得到同一个多项式 $p$，使 $f\left(AB\right)=p\left(AB\right)$、$f\left(BA\right)=p\left(BA\right)$。由结合律，$\left(AB\right)^kA=A\left(BA\right)^k$ 对每个 $k\ge0$ 成立。线性组合即得 @ref(eq-ma-func-commute)。
+
+每个向量可唯一分成 $\left(I-P\right)x$ 和 $Px$，分别在 $\ker P$ 与 $\im P$ 中。$sI+tP$ 在两部分上分别乘 $s$ 与 $s+t$。对 $N$，因 $\left(tN\right)^2=0$，泰勒展开只留下前两项。对 $S$，直接相乘可知 $P_++P_-=I$、$P_+P_-=0$、$SP_\pm=\pm P_\pm$。因此在两部分上分别代入 $s+t$ 和 $s-t$ 即可 [@petersen-matrix-cookbook]。
 :::
 
-### 矩阵指数、矩阵对数与矩阵平方根
-
-矩阵指数（Matrix Exponential）是所有矩阵函数中最为核心的一个，对任意有限维方阵 $\mathbf{A} \in \CC^{n \times n}$ 均由处处绝对收敛的幂级数定义：
+::: example {#exa-ma-inverse-projector title="另一谱点落在泰勒级数收敛圆外"}
+取非零幂等矩阵 $P$ 和 $f\left(z\right)=1/z$。在 $s=1$ 处的泰勒级数收敛半径为 $1$，不能直接取增量 $t=2$。但 $I+2P$ 可逆，第一式给出
 
 $$
-\mathrm{e}^{\mathbf{A}} = \exp\left(\mathbf{A}\right) \coloneqq \sum_{k=0}^{\infty} \frac{\mathbf{A}^k}{k!}.
+\begin{aligned}
+\left(I+2P\right)^{-1}&=I-P+\tfrac13 P\\
+&=I-\tfrac23 P.
+\end{aligned}
+$$ {numbered=false}
+
+乘回原矩阵，利用 $P^2=P$ 即得 $I$。这里仅用到 $f\left(1\right)$ 和 $f\left(3\right)$。
+:::
+
+## 矩阵指数与线性系统 {#sec-ma-exp-systems}
+
+指数函数的收敛半径为无穷大，故对任意复方阵 $A$ 都可定义矩阵指数（matrix exponential）
+
+$$
+\mathrm e^A=\exp\left(A\right)=\sum_{k=0}^\infty\frac{A^k}{k!}.
 $$ {#eq-ma-expm}
 
-::: proposition {#prop-ma-expm title="矩阵指数的基本性质与线性微分方程解"}
-设 $\mathbf{A}, \mathbf{B} \in \CC^{n \times n}$，则：
+例如零矩阵的指数为 $I$，而把每个元素分别取指数，会得到全一矩阵。在 Python 中，前一种运算用 `scipy.linalg.expm(A)`，后一种用 `np.exp(A)`。
 
-1. $\mathrm{e}^{\mathbf{0}} = \mathbf{I}$，$\left(\mathrm{e}^{\mathbf{A}}\right)^{-1} = \mathrm{e}^{-\mathbf{A}}$，且相似变换满足 $\mathrm{e}^{\mathbf{P}\mathbf{A}\mathbf{P}^{-1}} = \mathbf{P}\mathrm{e}^{\mathbf{A}}\mathbf{P}^{-1}$；
+::: proposition {#prop-ma-expm title="矩阵指数与常系数线性微分方程"}
+设 $A,B\in\CC^{n\times n}$，同阶方阵 $P$ 可逆。则
 
-2. 行列式–迹恒等式：$\det\left(\mathrm{e}^{\mathbf{A}}\right) = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$；
-
-3. 若 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$，则 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}$（一般非交换情形该等式不成立）；
-
-4. 微分性质：$\frac{\mathrm{d} }{\mathrm{d} t}\mathrm{e}^{\mathbf{A}t} = \mathbf{A}\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{\mathbf{A}t}\mathbf{A}$，故齐次线性常微分方程组 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$（$\mathbf{x}\left(0\right) = \mathbf{x}_0$）的唯一解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0$，非齐次系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}\left(t\right)$ 的常数变易解为
+1. $\mathrm e^{PAP^{-1}}=P\mathrm e^A P^{-1}$，且 $\left(\mathrm e^A\right)^{-1}=\mathrm e^{-A}$。
+2. $\det\left(\mathrm e^A\right)=\mathrm e^{\tr A}$。
+3. 若 $AB=BA$，则 $\mathrm e^{A+B}=\mathrm e^A\mathrm e^B$。一般情形见 @ref(ex-ma-79)。
+4. 令 $E\left(t\right)=\mathrm e^{tA}$，则 $E'\left(t\right)=AE\left(t\right)=E\left(t\right)A$。若 $b$ 是含零实区间上的连续 $\CC^n$ 值函数，初值问题 $\dot x=Ax+b\left(t\right)$、$x\left(0\right)=x_0$ 有唯一解
 
 $$
-\mathbf{x}\left(t\right) = \mathrm{e}^{\mathbf{A}t}\mathbf{x}_0 + \int_{0}^{t} \mathrm{e}^{\mathbf{A}\left(t - s\right)}\mathbf{B}\mathbf{u}\left(s\right)\dif s.
+\begin{aligned}
+x\left(t\right)&=E\left(t\right)x_0\\
+&\quad+\int_0^t E\left(t-s\right)b\left(s\right)\dif s.
+\end{aligned}
 $$ {numbered=false}
 :::
 
 ::: proof
-由 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}\mathbf{U}^{\mathrm{H}}$ 知 $\mathrm{e}^{\mathbf{A}} = \mathbf{U}\mathrm{e}^{\mathbf{T}}\mathbf{U}^{\mathrm{H}}$，而上三角矩阵 $\mathrm{e}^{\mathbf{T}}$ 的对角元为 $\mathrm{e}^{\lambda_i}$，故 $\displaystyle \det\left(\mathrm{e}^{\mathbf{A}}\right) = \prod_{i=1}^{n} \mathrm{e}^{\lambda_i} = \mathrm{e}^{\sum_{i=1}^{n}\lambda_i} = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。当 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 时，Cauchy 乘积与二项式展开给出
+相似变换公式来自 $\left(PAP^{-1}\right)^k=PA^kP^{-1}$。在若尔当基下，矩阵指数上三角，对角元为 $\mathrm e^{\lambda_i}$，特征值按代数重数列出。于是
+
+$$
+\det\left(\mathrm e^A\right)=\prod_{i=1}^n\mathrm e^{\lambda_i}
+=\mathrm e^{\tr A}.
+$$ {numbered=false}
+
+两个指数级数绝对收敛，乘积可按总次数 $k$ 分组。如果 $AB=BA$，则第 $k$ 组满足二项式公式
+
+$$
+\sum_{j=0}^k\frac{A^j B^{k-j}}{j!\left(k-j\right)!}
+=\frac{\left(A+B\right)^k}{k!}.
+$$ {numbered=false}
+
+对 $k$ 求和得到第三条。取 $B=-A$ 得逆矩阵公式，取 $tA$ 与 $sA$ 得 $E\left(t\right)E\left(s\right)=E\left(t+s\right)$。
+
+在任一有界区间 $\left\lvert t\right\rvert\le T$ 上，指数级数逐项求导后的第 $k$ 项（$k\ge1$）的范数至多为 $\left\lVert A\right\rVert_2^k T^{k-1}/\left(k-1\right)!$。这些上界之和有限，故可逐项求导。提出一项 $A$ 即得 $E'\left(t\right)=AE\left(t\right)=E\left(t\right)A$。
+
+对任一解 $x$，乘以 $E\left(-t\right)$ 消去齐次项，得到
+
+$$
+\frac{\dif}{\dif t}\left(E\left(-t\right)x\left(t\right)\right)=E\left(-t\right)b\left(t\right).
+$$ {numbered=false}
+
+从 $0$ 到 $t$ 积分，再左乘 $E\left(t\right)$，利用 $E\left(t\right)E\left(-s\right)=E\left(t-s\right)$ 即得所列公式。反过来，对该式求导得到 $Ax\left(t\right)+b\left(t\right)$，且代入 $t=0$ 得到 $x_0$。因此解存在且唯一。
+:::
+
+齐次系统取 $b=0$。输入由 $p$ 个分量组成时，可取 $b\left(t\right)=Bu\left(t\right)$，这里的输入矩阵 $B\in\CC^{n\times p}$ 可以是矩形。
+
+::: example {#exa-ma-exp-input title="恒定输入与奇异的系数矩阵"}
+设 $\dot x_1=x_2$、$\dot x_2=1$，初值为零。系数矩阵 $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ 不可逆。由 $N^2=0$ 知 $\mathrm e^{tN}=I+tN$，故
 
 $$
 \begin{aligned}
-\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}} &= \sum_{n=0}^{\infty} \sum_{j=0}^{n} \frac{\mathbf{A}^j}{j!}\frac{\mathbf{B}^{n-j}}{\left(n-j\right)!} \\
-  &= \sum_{n=0}^{\infty} \frac{\left(\mathbf{A} + \mathbf{B}\right)^n}{n!} \\
-  &= \mathrm{e}^{\mathbf{A} + \mathbf{B}};
+x\left(t\right)&=\int_0^t\left(I+\left(t-s\right)N\right)e_2\dif s\\
+&=\int_0^t\begin{bmatrix}t-s\\1\end{bmatrix}\dif s
+=\begin{bmatrix}t^2/2\\t\end{bmatrix}.
 \end{aligned}
 $$ {numbered=false}
 
-  取 $\mathbf{B} = -\mathbf{A}$ 立得 $\left(\mathrm{e}^{\mathbf{A}}\right)^{-1} = \mathrm{e}^{-\mathbf{A}}$。逐项求导级数即证微分性质与 ODE 解公式。
+第二个分量是匀加速运动的速度，第一个分量是位移。常数变易公式在零特征值处仍然适用。
 :::
 
 ::: example {#exa-ma-exp-rot title="反对称矩阵的指数生成连续旋转"}
-设二维反对称矩阵 $\mathbf{A} = \left[\begin{smallmatrix} 0 & -\omega \\ \omega & 0 \end{smallmatrix}\right]$，注意到 $\mathbf{A}^2 = -\omega^2\mathbf{I}$。将矩阵指数级数按偶数次幂与奇数次幂分组求和：
-
-$$
-\mathrm{e}^{\mathbf{A}t}
-    = \left(\sum_{k=0}^{\infty}\frac{\left(-1\right)^k \left(\omega t\right)^{2k}}{\left(2k\right)!}\right)\mathbf{I}
-      + \left(\sum_{k=0}^{\infty}\frac{\left(-1\right)^k \left(\omega t\right)^{2k+1}}{\left(2k+1\right)!}\right)\frac{\mathbf{A}}{\omega}
-    = \begin{bmatrix} \cos\omega t & -\sin\omega t \\ \sin\omega t & \cos\omega t \end{bmatrix}.
-$$ {numbered=false}
-
-  这直观展示了李代数 $\mathfrak{so}\left(2\right)$ 经指数映射生成旋转李群 $\mathrm{SO}\left(2\right)$ 的机制。一般地，对于非交换的 $\mathbf{A} = \left[\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right]$ 与 $\mathbf{B} = \left[\begin{smallmatrix} 0 & 0 \\ 1 & 0 \end{smallmatrix}\right]$，有 $\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\right]$，但 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \left[\begin{smallmatrix} \cosh 1 & \sinh 1 \\ \sinh 1 & \cosh 1 \end{smallmatrix}\right]$，二者截然不同。
-:::
-
-若 $\mathrm{e}^{\mathbf{X}} = \mathbf{A}$，则称 $\mathbf{X}$ 为 $\mathbf{A}$ 的一个矩阵对数（Matrix Logarithm）。任意复可逆矩阵均存在无穷多个矩阵对数（因对数分支多值性），但实可逆矩阵未必存在实矩阵对数。若 $\mathbf{A}$ 在非正实轴 $\left(-\infty, 0\right]$ 上无特征值，则存在唯一特征值虚部均落于 $\left(-\pi, \pi\right)$ 内的主矩阵对数（Principal Matrix Logarithm）。特别地，当 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}}$ 为埃尔米特正定矩阵时，存在唯一的埃尔米特矩阵对数
-
-$$
-\log\mathbf{A} = \mathbf{U}\diag\left(\log\lambda_1, \dots, \log\lambda_n\right)\mathbf{U}^{\mathrm{H}};
-$$ {numbered=false}
-
-当 $\rho\left(\mathbf{X}\right) < 1$ 时，对数可展开为收敛的 Mercator 级数 $\displaystyle \log\left(\mathbf{I} + \mathbf{X}\right) = \sum_{k=1}^{\infty} \frac{\left(-1\right)^{k+1}}{k}\mathbf{X}^k$。
-
-::: proposition {#prop-ma-sqrt title="半正定矩阵的唯一平方根与白化变换"}
-对任意埃尔米特半正定矩阵 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^{\mathrm{H}} \succeq \mathbf{0}$，存在唯一的埃尔米特半正定矩阵 $\mathbf{B} \succeq \mathbf{0}$ 满足 $\mathbf{B}^2 = \mathbf{A}$，记作
-
-$$
-\mathbf{A}^{1/2} = \mathbf{U}\boldsymbol{\Lambda}^{1/2}\mathbf{U}^{\mathrm{H}}.
-$$ {#eq-ma-sqrt}
-
-  当 $\mathbf{A} \succ \mathbf{0}$ 时，其逆平方根 $\mathbf{A}^{-1/2} = \mathbf{U}\boldsymbol{\Lambda}^{-1/2}\mathbf{U}^{\mathrm{H}}$ 亦唯一正定。若随机向量 $\mathbf{X}$ 的均值为 $\boldsymbol{\mu}$、协方差矩阵为 $\boldsymbol{\Sigma} \succ \mathbf{0}$，则白化变换（Whitening Transformation）$\mathbf{Z} \coloneqq \boldsymbol{\Sigma}^{-1/2}\left(\mathbf{X} - \boldsymbol{\mu}\right)$ 满足 $\operatorname{Cov}\left(\mathbf{Z}, \mathbf{Z}\right) = \mathbf{I}$。
-:::
-
-::: proof
-存在性由@ref(eq-ma-sqrt)直接验证。下证唯一性：设 $\mathbf{B} \succeq \mathbf{0}$ 且 $\mathbf{B}^2 = \mathbf{A}$，则 $\mathbf{B}$ 的特征值非负且平方为 $\mathbf{A}$ 的特征值。由于对任意 $\mathbf{B}$ 的特征向量 $\mathbf{v}$（$\mathbf{B}\mathbf{v} = \mu\mathbf{v}$，$\mu \geq 0$）必有 $\mathbf{A}\mathbf{v} = \mu^2\mathbf{v}$，故 $\mathbf{B}$ 在 $\mathbf{A}$ 的每个特征空间 $E_{\lambda}\left(\mathbf{A}\right)$ 上只能作为标量倍 $\sqrt{\lambda}\mathbf{I}$ 作用，从而 $\mathbf{B}$ 被 $\mathbf{A}$ 唯一确定。
-:::
-
-实际数值计算矩阵函数时，应依据矩阵规模与结构选取稳定算法，总结于@ref(tab-ma-matfunc-algo)。特别对于大型稀疏矩阵，若只需计算向量作用 $\mathrm{e}^{\mathbf{A}}\mathbf{v}$，绝不应显式构造稠密矩阵 $\mathrm{e}^{\mathbf{A}}$，而应采用 Krylov 子空间投影逼近[@golub-vanloan]。
-
-::: table {#tab-ma-matfunc-algo caption="常用矩阵函数的标准数值算法与典型应用"}
-| **矩阵函数** | **主流数值计算方法** | **典型应用领域** |
-| --- | --- | --- |
-| $\mathbf{A}^k$ | 二进制快速幂、Schur 或特征分解 | 离散动力系统、马尔可夫链 |
-| $\mathrm{e}^{\mathbf{A}}$ | 缩放平方（Scaling and Squaring）与 Padé 逼近 | 线性 ODE、控制理论、量子演化 |
-| $\log\mathbf{A}$ | Schur–Parlett 法、逆缩放平方 | SPD 矩阵流形几何、李群辨识 |
-| $\mathbf{A}^{1/2},\; \mathbf{A}^{-1/2}$ | 谱分解（埃尔米特）、Schur 法、牛顿迭代 | 极分解、统计白化、预条件 |
-| $f\left(\mathbf{A}\right)\mathbf{v}$ | Arnoldi / Lanczos Krylov 子空间投影 | 大规模稀疏 PDE 与图扩散 |
-:::
-
-@ref(fig-ma-exp-transient) 比较两个矩阵，它们都有特征值 $-1/2$ 和 $-1$。取 $A_1=\diag\left(-1/2,-1\right)$，在它的右上角填入 $6$ 得到 $A_2$。对 $t\ge0$，正规矩阵 $A_1$ 满足 $\left\lVert\mathrm e^{tA_1}\right\rVert_2=\mathrm e^{-t/2}$。但非正规矩阵 $A_2$ 的指数为
+令 $K=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$，$A=\omega K$，其中 $\omega\in\RR$。因 $K^2=-I$，偶次幂为 $K^{2j}=\left(-1\right)^jI$，奇次幂为 $K^{2j+1}=\left(-1\right)^jK$。记 $\theta=\omega t$，把指数级数分成这两组，分别得到余弦和正弦级数。于是
 
 $$
 \begin{aligned}
-\mathrm e^{tA_2}&=\begin{bmatrix}a&12\left(a-b\right)\\0&b\end{bmatrix},\\
-a&=\mathrm e^{-t/2},\quad b=\mathrm e^{-t}.
+\mathrm e^{tA}&=I\cos\theta+K\sin\theta\\
+&=\begin{bmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{bmatrix}.
 \end{aligned}
 $$ {numbered=false}
 
-可通过求导并核对初值验证此式。当 $t=2\ln 2$ 时，右上角为 $3$，故第二列的长度至少为 $3$。尽管每个元素最终都趋于零，单位输入 $e_2$ 的像仍会先经历明显的放大。
+$Kx$ 将非零向量 $x$ 逆时针转过直角，与 $x$ 等长且正交。因此解的速度 $\omega Kx$ 垂直于位置向量，轨迹保持半径。$\omega=0$ 时解保持不动。让 $\theta$ 取遍实数，便得到所有平面旋转，即从 $\mathfrak{so}\left(2\right)$ 到 $\mathrm{SO}\left(2\right)$ 的指数映射。
+:::
 
-![两个同谱矩阵的指数谱范数，正规矩阵对应单调衰减的虚线，非正规矩阵对应先增后减的实线](../assets/figures/ma_matrix_exp_transient.png) {#fig-ma-exp-transient caption="同谱矩阵的瞬态响应。实线标出配套实验中采样点的最大值，约为 3.05。"}
+### 同谱矩阵为何有不同的瞬态响应
+
+取 $A_1=\diag\left(-1/2,-1\right)$，将它的右上角改成 $6$ 得到 $A_2$。两者都有特征值 $-1/2,-1$。对 $t\ge0$，记 $a=\mathrm e^{-t/2}$、$b=\mathrm e^{-t}$。由于 $A_1$ 对角，$\left\lVert \mathrm e^{tA_1}\right\rVert_2=a$。
+
+为计算 $\mathrm e^{tA_2}$ 的第二列，取初值 $e_2$。由 $\dot x_2=-x_2$ 得 $x_2=b$，再解 $\dot x_1=-x_1/2+6x_2$，得到
+
+$$
+x_1\left(t\right)=6a\int_0^t\mathrm e^{-s/2}\dif s=12\left(a-b\right).
+$$ {numbered=false}
+
+第一列由初值 $e_1$ 得到，此时 $x_2$ 恒为零。因此
+
+$$
+\mathrm e^{tA_2}=\begin{bmatrix}a&12\left(a-b\right)\\0&b\end{bmatrix}.
+$$ {numbered=false}
+
+注意 $b=a^2$。当 $a=1/2$，即 $t=2\log 2$ 时，右上角 $12a\left(1-a\right)$ 达到最大值 $3$。这给出谱范数的下界
+
+$$
+\left\lVert \mathrm e^{tA_2}\right\rVert_2\ge\left\lVert \mathrm e^{tA_2}e_2\right\rVert_2
+=\sqrt{9+1/16}>3.
+$$ {numbered=false}
+
+谱范数还要在所有单位输入中取最大值，它达到峰值的时刻未必与单个元素一致。[配套实验第 4 组](../chapters/ch-lab-02-matrix-analysis.html) 在 $[0,10]$ 上等距取 $300$ 个时刻，测得最大样本值约为 $3.0526$，对应 $t\approx1.3378$。最终两个矩阵指数都趋于零。
+
+![两个同谱矩阵的指数谱范数，正规矩阵对应单调衰减的虚线，非正规矩阵对应先增后减的实线](../assets/figures/ma_matrix_exp_transient.png) {#fig-ma-exp-transient caption="同谱矩阵的瞬态响应。圆点标出实线上的最大样本值，连续时间的精确峰值不能只凭采样确定。"}
+
+## 矩阵对数、平方根与白化 {#sec-ma-log-sqrt}
+
+### 对数的存在性与分支
+
+若 $\mathrm e^X=A$，称 $X$ 为 $A$ 的一个矩阵对数（matrix logarithm）。由于矩阵指数可逆，奇异矩阵没有对数。
+
+::: theorem {#thm-ma-log-branch title="复矩阵对数与主对数"}
+每个可逆复方阵都有无穷多个复矩阵对数。若 $A$ 没有落在非正实轴上的特征值，则存在唯一的对数 $X$，使它的每个特征值 $\mu$ 均满足 $-\pi<\operatorname{Im}\mu<\pi$。这个 $X$ 称为主矩阵对数（principal matrix logarithm），记作 $\log A$。
+:::
+
+::: proof
+**存在性**　对每个不同的非零特征值选一个不含原点的小圆盘，令各圆盘两两不交。在每个圆盘上各取一个解析的标量对数分支，合起来记为 $f$。因 $\exp\left(f\left(z\right)\right)=z$，由 @ref(prop-ma-func-rules) 有 $\mathrm e^{f\left(A\right)}=A$。取 $X=f\left(A\right)$，则 $X+2k\pi\mathrm i I$ 对每个整数 $k$ 都是对数，因为标量矩阵与 $X$ 可交换。
+
+**主值的唯一性**　若谱避开非正实轴，取幅角在 $\left(-\pi,\pi\right)$ 内的标量主对数。谱映射定理保证 $\log A$ 的谱在指定的开带内。若另有 $Y$ 满足 $\mathrm e^Y=A$ 且谱在同一开带内，标量恒等式 $\log\left(\mathrm e^z\right)=z$ 在该带内成立。再次应用复合公式得到 $\log A=\log\left(\mathrm e^Y\right)=Y$。
+:::
+
+::: example {#exa-ma-log-negative title="负特征值与实对数"}
+一阶实矩阵 $\begin{bmatrix}-1\end{bmatrix}$ 没有实对数，因为实数的指数恒正。二阶矩阵 $-I_2$ 却有实对数 $\pi K$，其中 $K$ 是 @ref(exa-ma-exp-rot) 中的直角旋转矩阵。转过 $\pi$ 就是取相反向量。$\pi K$ 的特征值为 $\pm\pi\mathrm i$，在开带的边界上。更一般地，开带内的数取指数后不可能落在非正实轴上。由谱映射定理，含负特征值的矩阵就没有上述意义的主对数。
+:::
+
+若 $A=U\Lambda U^{\mathrm H}\succ0$，则 $\log A=U\diag\left(\log\lambda_i\right)U^{\mathrm H}$ 是埃尔米特矩阵。任何埃尔米特矩阵的谱都在实轴上，故由唯一性知这是唯一的埃尔米特对数。下文实数的 $\log$ 均指自然对数。
+
+若 $\rho\left(X\right)<1$，则 $I+X$ 的谱位于右半平面。把标量对数在 $1$ 处展开，由 @ref(prop-ma-power-series) 得
+
+$$
+\log\left(I+X\right)=\sum_{k=1}^\infty\frac{\left(-1\right)^{k-1}}k X^k.
+$$ {numbered=false}
+
+取满足 $u=\left\lVert X\right\rVert<1$ 的次乘性范数，截到第 $m$ 项后，尾项范数至多为 $u^{m+1}/\left(\left(m+1\right)\left(1-u\right)\right)$。这是把尾项的 $1/k$ 放大至 $1/\left(m+1\right)$ 再求几何级数得到的。仅有 $\rho\left(X\right)<1$ 时，指定范数下的 $u$ 未必小于 $1$，不能直接套用此界。数值例见 @ref(ex-ma-78)。
+
+### 半正定平方根与白化
+
+::: proposition {#prop-ma-sqrt title="半正定平方根的唯一性与白化变换"}
+设 $A=U\Lambda U^{\mathrm H}\succeq0$。存在唯一的埃尔米特半正定矩阵 $B$ 满足 $B^2=A$，即
+
+$$
+A^{1/2}=U\Lambda^{1/2}U^{\mathrm H}.
+$$ {#eq-ma-sqrt}
+
+当 $A\succ0$ 时，$A^{-1/2}=\left(A^{1/2}\right)^{-1}$ 是 $A^{-1}$ 的唯一正定平方根。
+
+若实随机向量 $X$ 有有限二阶矩，均值为 $\mu$，协方差矩阵为 $\Sigma\succ0$，则白化变换（whitening）$Z=\Sigma^{-1/2}\left(X-\mu\right)$ 使 $Z$ 均值为零，协方差为单位矩阵。
+:::
+
+::: proof
+将 @ref(eq-ma-sqrt) 的右端平方即得 $A$。若 $B\succeq0$ 且 $B^2=A$，则 $AB=B^3=BA$。因此对 $Av=\lambda v$ 有 $A\left(Bv\right)=\lambda Bv$，每个 $A$ 的特征空间都在 $B$ 下不变。
+
+在该空间上，$B$ 的限制仍是埃尔米特半正定算子，故可取标准正交特征基。其每个特征值 $\nu$ 都满足 $\nu^2=\lambda$ 且 $\nu\ge0$，从而限制恰为 $\sqrt\lambda I$。这一论证也适用于重特征值和零特征值。各特征空间的直和是全空间，故 $B$ 唯一。
+
+令 $W=\Sigma^{-1/2}$。中心化给出 $\mathbb E Z=0$。由于 $W$ 实对称，
+
+$$
+\begin{aligned}
+\operatorname{Cov}\left(Z\right)&=W\Sigma W^{\mathsf T}\\
+&=\Sigma^{-1/2}\Sigma\Sigma^{-1/2}=I.
+\end{aligned}
+$$ {numbered=false}
+:::
+
+平方根函数在零点没有有限导数，但半正定矩阵的零特征值都只对应一阶若尔当块，按特征值开方就足够。唯一性中的半正定限制也不能删去，例如 $I$ 和 $-I$ 的平方相同。
+
+::: exercise {#ex-ma-whiten-rank title="协方差奇异时能白化到几维"}
+设二维实随机向量的协方差为 $\Sigma=\begin{bmatrix}1&1\\1&1\end{bmatrix}$。能否通过线性变换得到两个方差均为 $1$ 且不相关的分量？若只要一个方差为 $1$ 的分量，如何利用和的方向构造？
+:::
+
+::: solution {fold="closed"}
+$\rank\Sigma=1$，故 $\rank\left(W\Sigma W^{\mathsf T}\right)\le1$，不可能得到 $I_2$。令 $q=\left(1,1\right)^{\mathsf T}/\sqrt2$，则 $\Sigma q=2q$，所以 $q^{\mathsf T}\left(X-\mu\right)$ 的方差是 $2$。再除以 $\sqrt2$ 即可。
+
+一般地，若 $\Sigma$ 的秩为 $r>0$，把正特征值及对应单位正交特征向量分别组成 $\Lambda_r,U_r$，取 $W=\Lambda_r^{-1/2}U_r^{\mathsf T}$ 就能得到 $I_r$。秩的上界表明这是可达到的最大维数。白化保证不相关，一般不能推出独立。
+:::
+
+## 计算矩阵函数时怎样选方法 {#sec-ma-func-numerics}
+
+若尔当块能解释导数项，但接近重根时，舍入误差就可能改变数值上辨认出的块结构。实际计算先看矩阵结构，再看是否需要整个结果 [@golub-vanloan]。
+
+::: table {#tab-ma-matfunc-algo caption="按所求对象选择矩阵函数的计算方法"}
+| 所求对象 | 可用方法 |
+| --- | --- |
+| 非负整数幂 $A^k$ | 二进制快速幂 |
+| 稠密矩阵的 $\mathrm e^A$ | 缩放平方与 Padé 逼近 |
+| 主对数 $\log A$ | 舒尔分解与逆缩放平方 |
+| 半正定平方根 | 埃尔米特谱分解 |
+| 正定逆平方根 | 对正特征值取逆平方根 |
+| 稀疏矩阵的 $\mathrm e^A v$ | Krylov 子空间投影 |
+:::
+
+缩放平方法先把 $A$ 换成 $A/2^s$，用有理函数近似较小矩阵的指数，再连续平方 $s$ 次。这一步的根据是 $\mathrm e^A=\left(\mathrm e^{A/2^s}\right)^{2^s}$。若只求 $\mathrm e^A v$，可以在 $v,Av,\ldots,A^{k-1}v$ 张成的空间中近似，不必存储整个稠密指数矩阵。一般矩阵可用 Arnoldi 正交化，埃尔米特矩阵可用 Lanczos 约化。
+
+::: example {#exa-ma-exp-cancellation title="特征值接近时如何计算指数差商"}
+回到 @ref(exa-ma-divided-diff)，取 $a=0$、$f\left(z\right)=\mathrm e^z$。右上角为
+
+$$
+d_h=\begin{cases}
+\left(\mathrm e^h-1\right)/h,&h\ne0,\\
+1,&h=0.
+\end{cases}
+$$ {numbered=false}
+
+当 $h$ 接近零时，$d_h=1+h/2+O\left(h^2\right)$。如果先把 $\mathrm e^h$ 舍入，再减去 $1$，两个接近的数相减会损失有效数字。设指数计算的绝对误差为 $\eta$，即使后两步运算精确，差商的误差也会达到 $\left\lvert \eta\right\rvert/\left\lvert h\right\rvert$。
+
+[配套实验第 8 组](../chapters/ch-lab-02-matrix-analysis.html) 比较两种计算顺序。直接法先算 `np.exp(h)` 再减 $1$，另一种用 `np.expm1(h)` 直接计算 $\mathrm e^h-1$，最后都除以 $h$。下表为一次双精度计算结果，末位可能随平台而变。
+
+| $h$ | 直接法 | 绝对误差 |
+| --- | --- | --- |
+| $10^{-2}$ | 1.005016708 | $1.08\times10^{-14}$ |
+| $10^{-8}$ | 0.999999994 | $1.11\times10^{-8}$ |
+| $10^{-12}$ | 1.000088901 | $8.89\times10^{-5}$ |
+| $10^{-16}$ | 0.000000000 | $1$ |
+
+误差按未作显示舍入的计算结果与高精度参考值之差计算。最后一行中，$\mathrm e^h$ 已经舍入为 $1$，减法后只剩零。直接算指数增量再除以 $h$ 则得到 $1$，与矩阵指数的右上角在双精度下相符。若 $h=0$，两种商式都不能直接代入，应按导数取 $1$。
+:::

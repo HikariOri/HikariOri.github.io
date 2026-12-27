@@ -1820,115 +1820,170 @@ $$ {numbered=false}
 ### 矩阵函数
 
 ::: exercise {#ex-ma-73 title="矩阵指数基础"}
-设 $\mathbf{A} = \diag\left(2, -1\right)$。求 $\mathrm{e}^{\mathbf{A}}$、$\mathrm{e}^{\mathbf{A}t}$、$\sin\mathbf{A}$、$\cos\mathbf{A}$ 与 $\mathbf{A}^{-1}$，并验证 $\det\left(\mathrm{e}^{\mathbf{A}}\right) = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。
+设 $A=\diag\left(2,-1\right)$，$t\in\RR$。求 $\mathrm e^A$、$\mathrm e^{tA}$、$\sin A$、$\cos A$ 与 $A^{-1}$，并验证 $\det\left(\mathrm e^A\right)=\mathrm e^{\tr A}$。
 :::
 
 ::: solution {fold="closed"}
-对角矩阵逐对角元作用：$\mathrm{e}^{\mathbf{A}} = \diag\left(\mathrm{e}^2, \mathrm{e}^{-1}\right)$，$\mathrm{e}^{\mathbf{A}t} = \diag\left(\mathrm{e}^{2t}, \mathrm{e}^{-t}\right)$，$\sin\mathbf{A} = \diag\left(\sin 2, -\sin 1\right)$，$\cos\mathbf{A} = \diag\left(\cos 2, \cos 1\right)$，$\mathbf{A}^{-1} = \diag\left(\frac{1}{2}, -1\right)$；且 $\det\left(\mathrm{e}^{\mathbf{A}}\right) = \mathrm{e}^2 \cdot \mathrm{e}^{-1} = \mathrm{e}^1 = \mathrm{e}^{\tr\left(\mathbf{A}\right)}$。
+$A^k=\diag\left(2^k,\left(-1\right)^k\right)$。代入 @ref(eq-ma-expm) 的级数，得到两个标量指数级数，非对角元保持为零。对正弦、余弦同理，注意正弦为奇函数而余弦为偶函数。因此
+
+$$
+\begin{aligned}
+\mathrm e^{tA}&=\diag\left(\mathrm e^{2t},\mathrm e^{-t}\right),\\
+\mathrm e^A&=\diag\left(\mathrm e^2,\mathrm e^{-1}\right),\\
+\sin A&=\diag\left(\sin 2,-\sin 1\right),\\
+\cos A&=\diag\left(\cos 2,\cos 1\right).
+\end{aligned}
+$$ {numbered=false}
+
+原矩阵的两个对角元非零，取倒数得 $A^{-1}=\diag\left(1/2,-1\right)$。又 $\det\left(\mathrm e^A\right)=\mathrm e^2\mathrm e^{-1}=\mathrm e$，而 $\tr A=2-1=1$，两边相等。
 :::
 
 ::: exercise {#ex-ma-74 title="幂零矩阵的指数"}
 设
 
 $$
-\mathbf{N} = \begin{bmatrix}
-      0 & 2 & 0 \\
-      0 & 0 & 3 \\
-      0 & 0 & 0
-    \end{bmatrix}.
+N = \begin{bmatrix}
+0 & 2 & 0 \\
+0 & 0 & 3 \\
+0 & 0 & 0
+\end{bmatrix}.
 $$ {numbered=false}
 
-1. 求 $\mathbf{N}^2$ 与 $\mathbf{N}^3$；
-2. 计算 $\mathrm{e}^{\mathbf{N}}$；
-3. 计算 $\mathrm{e}^{t\mathbf{N}}$；
-4. 计算 $\mathrm{e}^{-\mathbf{N}}$；
-5. 验证 $\mathrm{e}^{\mathbf{N}}\mathrm{e}^{-\mathbf{N}} = \mathbf{I}$。
+1. 求 $N^2$ 与 $N^3$。
+2. 计算 $\mathrm e^{N}$。
+3. 计算 $\mathrm e^{tN}$。
+4. 计算 $\mathrm e^{-N}$。
+5. 验证 $\mathrm e^{N}\mathrm e^{-N} = I$。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{N}^2 = \left[\begin{smallmatrix} 0 & 0 & 6 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{smallmatrix}\right]$，$\mathbf{N}^3 = \mathbf{0}$；由此得
+$N$ 把 $e_3$ 送到 $3e_2$，再送到 $6e_1$，最后送到零。因此 $N^2$ 只有第 $\left(1,3\right)$ 元为 $6$，$N^3=0$。指数级数中从三次项开始的每一项都为零，故
 
 $$
-\mathrm{e}^{t\mathbf{N}} = \begin{bmatrix} 1 & 2t & 3t^2 \\ 0 & 1 & 3t \\ 0 & 0 & 1 \end{bmatrix}, \qquad
-  \mathrm{e}^{\mathbf{N}} = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{bmatrix}, \qquad
-  \mathrm{e}^{-\mathbf{N}} = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{bmatrix},
+\begin{aligned}
+\mathrm e^{tN}&=I+tN+\tfrac12t^2N^2\\
+&=\begin{bmatrix}
+1&2t&3t^2\\0&1&3t\\0&0&1
+\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-直接相乘验证 $\mathrm{e}^{\mathbf{N}}\mathrm{e}^{-\mathbf{N}} = \mathbf{I}_3$。
+分别取 $t=1$ 和 $t=-1$，得到
+
+$$
+\begin{aligned}
+\mathrm e^N&=\begin{bmatrix}1&2&3\\0&1&3\\0&0&1\end{bmatrix},\\
+\mathrm e^{-N}&=\begin{bmatrix}1&-2&3\\0&1&-3\\0&0&1\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+相乘时一次项抵消，二次项的系数为 $1/2-1+1/2=0$，更高次幂都为零。故乘积为 $I_3$。特别要注意，改变 $t$ 的符号不改变右上角的二次项。
 :::
 
-::: exercise {#ex-ma-75 title="Jordan 块矩阵指数"}
+::: exercise {#ex-ma-75 title="若尔当块的指数与初值问题"}
 设
 
 $$
-\mathbf{A} = \begin{bmatrix}
-      -2 & 1 & 0 \\
-      0 & -2 & 1 \\
-      0 & 0 & -2
-    \end{bmatrix}.
+A = \begin{bmatrix}
+-2 & 1 & 0 \\
+0 & -2 & 1 \\
+0 & 0 & -2
+\end{bmatrix}.
 $$ {numbered=false}
 
-1. 求 $\mathrm{e}^{\mathbf{A}t}$；
-2. 求解初值问题 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$，$\mathbf{x}\left(0\right) = \left(0, 0, 1\right)^{\mathsf{T}}$；
-3. 分析解的长期行为；
-4. 解释 Jordan 块为何会产生多项式与指数函数的乘积。
+1. 求 $\mathrm e^{At}$。
+2. 求解初值问题 $\dot x = A x$，$x\left(0\right) = \left(0, 0, 1\right)^{\mathsf{T}}$。
+3. 分析解的长期行为。
+4. 解释若尔当块为何会产生多项式与指数函数的乘积。
 :::
 
 ::: solution {fold="closed"}
-矩阵指数为 $\mathrm{e}^{\mathbf{A}t} = \mathrm{e}^{-2t}\left[\begin{smallmatrix} 1 & t & t^2 / 2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{smallmatrix}\right]$；初值解为 $\mathbf{x}\left(t\right) = \mathrm{e}^{-2t}\left(t^2 / 2,\; t,\; 1\right)^{\mathsf{T}}$；当 $t \to \infty$ 时指数衰减压过多项式增长，故 $\mathbf{x}\left(t\right) \to \mathbf{0}$。幂零部分 $\mathbf{N}$ 的有限阶 Taylor 截断与标量部分 $\mathrm{e}^{\lambda t}\mathbf{I}$ 可交换相乘，产生 $t^k \mathrm{e}^{\lambda t}$ 项。
+写 $A=-2I+N$。$N$ 的第一条上对角线为 $1$，$N^2=e_1e_3^{\mathsf T}$，$N^3=0$。由于 $-2I$ 与 $N$ 可交换，故
+
+$$
+\begin{aligned}
+\mathrm e^{tA}&=\mathrm e^{-2t}\left(I+tN+t^2N^2/2\right)\\
+&=\mathrm e^{-2t}\begin{bmatrix}
+1&t&t^2/2\\0&1&t\\0&0&1
+\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+初值为 $e_3$，取第三列即得 $x\left(t\right)=\mathrm e^{-2t}\left(t^2/2,t,1\right)^{\mathsf T}$。代入 $t=0$ 得 $e_3$。为核对微分方程，令 $y\left(t\right)=\mathrm e^{2t}x\left(t\right)$，则 $y'\left(t\right)=\left(t,1,0\right)^{\mathsf T}=Ny\left(t\right)$，故 $x'=\left(-2I+N\right)x$。
+
+对 $j=0,1,2$，都有 $t^j\mathrm e^{-2t}\to0$，故解趋于零。一般 $m$ 阶块的幂零部分满足 $N^m=0$，所以指数中的多项式最高次数为 $m-1$。具体解的次数还取决于初值，例如取 $e_1$ 时只剩常数项。
 :::
 
 ::: exercise {#ex-ma-76 title="旋转矩阵与矩阵指数"}
-设
+设 $\omega,t\in\RR$，考察系统 $\dot x=Ax$，其中
 
 $$
-\mathbf{A} = \begin{bmatrix} 0 & -\omega \\ \omega & 0 \end{bmatrix}.
+A = \begin{bmatrix} 0 & -\omega \\ \omega & 0 \end{bmatrix}.
 $$ {numbered=false}
 
-1. 计算 $\mathbf{A}^2, \mathbf{A}^3, \mathbf{A}^4$；
-2. 从 Taylor 级数推导 $\mathrm{e}^{\mathbf{A}t}$；
-3. 证明 $\mathrm{e}^{\mathbf{A}t}$ 为正交矩阵；
-4. 证明其行列式为 $1$；
-5. 求解 $\omega = 2$、初始状态 $\mathbf{x}_0 = \left(1, 0\right)^{\mathsf{T}}$ 时的动力系统轨迹。
+1. 计算 $A^2, A^3, A^4$。
+2. 从泰勒级数推导 $\mathrm e^{tA}$。
+3. 证明 $\mathrm e^{At}$ 为正交矩阵。
+4. 证明其行列式为 $1$。
+5. 求解 $\omega = 2$、初始状态 $x_0 = \left(1, 0\right)^{\mathsf{T}}$ 时的动力系统轨迹。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}^2 = -\omega^2\mathbf{I}$，$\mathbf{A}^3 = -\omega^2\mathbf{A}$，$\mathbf{A}^4 = \omega^4\mathbf{I}$；按奇偶项整理级数得 $\mathrm{e}^{\mathbf{A}t} = \left[\begin{smallmatrix} \cos\left(\omega t\right) & -\sin\left(\omega t\right) \\ \sin\left(\omega t\right) & \cos\left(\omega t\right) \end{smallmatrix}\right]$，显然正交且行列式为 $1$；当 $\omega = 2$、$\mathbf{x}_0 = \left(1, 0\right)^{\mathsf{T}}$ 时轨迹为 $\mathbf{x}\left(t\right) = \left(\cos\left(2t\right), \sin\left(2t\right)\right)^{\mathsf{T}}$。
+直接相乘得 $A^2=-\omega^2I$、$A^3=-\omega^2A$、$A^4=\omega^4I$。写 $A=\omega K$，其中 $K=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$，令 $\theta=\omega t$。由 $K^2=-I$，偶次项与奇次项的系数之和分别为
+
+$$
+\begin{aligned}
+c&=\sum_{j=0}^\infty\frac{\left(-1\right)^j\theta^{2j}}{\left(2j\right)!}=\cos\theta,\\
+s&=\sum_{j=0}^\infty\frac{\left(-1\right)^j\theta^{2j+1}}{\left(2j+1\right)!}=\sin\theta.
+\end{aligned}
+$$ {numbered=false}
+
+因此 $R=\mathrm e^{tA}=cI+sK=\begin{bmatrix}c&-s\\s&c\end{bmatrix}$。两列内积为 $-cs+sc=0$，各自长度的平方为 $c^2+s^2=1$，故 $R^{\mathsf T}R=I$。直接计算也得 $\det R=c^2+s^2=1$。当 $\omega=0$ 时 $R=I$，上述计算仍成立。
+
+取 $\omega=2$、$x_0=e_1$，解为 $x\left(t\right)=\left(\cos\left(2t\right),\sin\left(2t\right)\right)^{\mathsf T}$，从 $\left(1,0\right)^{\mathsf T}$ 出发沿单位圆逆时针运动，最小正周期为 $\pi$。
 :::
 
 ::: exercise {#ex-ma-77 title="矩阵平方根与对数"}
 设
 
 $$
-\mathbf{A} = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}.
+A = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}.
 $$ {numbered=false}
 
-  求 $\mathbf{A}^{1/2}$、$\mathbf{A}^{-1/2}$、$\log\mathbf{A}$ 与 $\mathbf{A}^{1/3}$，并验证 $\left(\mathbf{A}^{1/2}\right)^2 = \mathbf{A}$ 与 $\mathrm{e}^{\log\mathbf{A}} = \mathbf{A}$。
+用正定平方根、正定立方根和主对数的约定，求 $A^{1/2}$、$A^{-1/2}$、$\log A$ 与 $A^{1/3}$，并验证 $\left(A^{1/2}\right)^2=A$ 与 $\mathrm e^{\log A}=A$。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}$ 的特征值为 $9, 1$，正交特征向量为 $\frac{1}{\sqrt{2}}\left(1, \pm 1\right)^{\mathsf{T}}$，利用谱分解得
+每一行的元素之和均为 $9$，而第一列减去第二列为 $\left(1,-1\right)^{\mathsf T}$。故 $q_\pm=\left(1,\pm1\right)^{\mathsf T}/\sqrt2$ 分别对应特征值 $9,1$。令 $P=q_+q_+^{\mathsf T}$，则 $I-P=q_-q_-^{\mathsf T}$。对题中四个函数都可用
 
 $$
-\mathbf{A}^{1/2} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \quad
-  \mathbf{A}^{-1/2} = \frac{1}{3}\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}, \quad
-  \log\mathbf{A} = \left(\ln 3\right)\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}, \quad
-  \mathbf{A}^{1/3} = \frac{1}{2}\begin{bmatrix} 9^{1/3} + 1 & 9^{1/3} - 1 \\ 9^{1/3} - 1 & 9^{1/3} + 1 \end{bmatrix},
+f\left(A\right)=f\left(9\right)P+f\left(1\right)\left(I-P\right).
 $$ {numbered=false}
 
-易验 $\left(\mathbf{A}^{1/2}\right)^2 = \mathbf{A}$ 且 $\mathrm{e}^{\log\mathbf{A}} = \mathbf{A}$。
+例如 $A^{1/2}=3P+\left(I-P\right)=I+2P$。记 $c=\sqrt[3]9$，代入其余标量值并展开得
+
+$$
+\begin{aligned}
+A^{1/2}&=\begin{bmatrix}2&1\\1&2\end{bmatrix},\\
+A^{-1/2}&=\tfrac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix},\\
+\log A&=\left(\log 3\right)\begin{bmatrix}1&1\\1&1\end{bmatrix},\\
+A^{1/3}&=\tfrac12\begin{bmatrix}c+1&c-1\\c-1&c+1\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+利用 $P^2=P$，有 $\left(I+2P\right)^2=I+8P=A$。又 $\log A=\left(\log 9\right)P$，故由 @ref(eq-ma-func-special)，$\mathrm e^{\log A}=I-P+9P=A$。
 :::
 
 ::: exercise {#ex-ma-78 title="Neumann 级数与矩阵对数"}
 设
 
 $$
- A = \begin{bmatrix} 0.2 & 0.1 \\ 0 & 0.3 \end{bmatrix}.
+A = \begin{bmatrix} 0.2 & 0.1 \\ 0 & 0.3 \end{bmatrix}.
 $$ {numbered=false}
 
-1. 求谱半径；
-2. 判断 Neumann 级数是否收敛；
-3. 求 $\left( I - A\right)^{-1}$；
+1. 求谱半径。
+2. 判断 Neumann 级数是否收敛。
+3. 求 $\left(I - A\right)^{-1}$。
 4. 取前 $5$ 项作近似，用诱导无穷范数计算误差。
 5. 用矩阵对数级数前 $5$ 个非零项近似 $\log\left(I+A\right)$，估计截断误差。
 :::
@@ -1940,7 +1995,7 @@ $$
 \left(I-A\right)^{-1}=\begin{bmatrix}5/4&5/28\\0&10/7\end{bmatrix}.
 $$ {numbered=false}
 
-由分块乘法或归纳可知 $A^k$ 的两个对角元为 $0.2^k,0.3^k$，右上角为 $0.3^k-0.2^k$。逐项求和得
+令 $a=0.2,b=0.3$。因为 $A$ 的右上角为 $b-a$，故 $A^k$ 的右上角为 $b^k-a^k$。确实，初始 $k=0$ 时该式为零。将 $A^k$ 右乘 $A$ 后，右上角为 $a^k\left(b-a\right)+b\left(b^k-a^k\right)=b^{k+1}-a^{k+1}$。逐项求和得
 
 $$
 \sum_{k=0}^4 A^k=\begin{bmatrix}1.2496&0.1755\\0&1.4251\end{bmatrix}.
@@ -1954,55 +2009,109 @@ $$
 L_5\approx\begin{bmatrix}0.182331&0.080130\\0&0.262461\end{bmatrix}.
 $$ {numbered=false}
 
-将尾项中 $1/k$ 放大至 $1/6$ 后求几何级数，得 $\left\lVert \log\left(I+A\right)-L_5\right\rVert_\infty\le0.3^6/\left(6\cdot0.7\right)<0.000174$。
+将尾项中 $1/k$ 放大至 $1/6$ 后求几何级数，得
+
+$$
+\begin{aligned}
+&\left\lVert\log\left(I+A\right)-L_5\right\rVert_\infty\\
+&\le\frac{0.3^6}{6\left(1-0.3\right)}<0.000174.
+\end{aligned}
+$$ {numbered=false}
+
+还可沿用 $A^k$ 的右上角公式，对数的两个对角元分别为 $\log 1.2,\log 1.3$，右上角为后者减前者。用未舍入的 $L_5$ 计算，实际误差约为 $0.0000967$。
 :::
 
 ::: exercise {#ex-ma-79 title="矩阵指数的非交换性"}
 设
 
 $$
-\mathbf{A} = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}.
+A = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \qquad
+B = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}.
 $$ {numbered=false}
 
-1. 求 $\mathrm{e}^{\mathbf{A}}$ 与 $\mathrm{e}^{\mathbf{B}}$；
-2. 求 $\mathrm{e}^{\mathbf{A} + \mathbf{B}}$；
-3. 计算 $\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}$；
-4. 验证二者不相等；
-5. 求交换子 $\left[\mathbf{A}, \mathbf{B}\right]$；
-6. 使用 Baker–Campbell–Hausdorff（BCH）公式分析 $\mathrm{e}^{t\mathbf{A}}\mathrm{e}^{t\mathbf{B}}$ 与 $\mathrm{e}^{t\left(\mathbf{A} + \mathbf{B}\right)}$ 在小 $t$ 下的差异阶数。
+1. 求 $\mathrm e^{A}$ 与 $\mathrm e^{B}$。
+2. 求 $\mathrm e^{A + B}$。
+3. 计算 $\mathrm e^{A}\mathrm e^{B}$。
+4. 验证二者不相等。
+5. 求交换子 $\left[A, B\right]$。
+6. 使用 Baker–Campbell–Hausdorff（BCH）公式分析 $\mathrm e^{tA}\mathrm e^{tB}$ 与 $\mathrm e^{t\left(A + B\right)}$ 在小 $t$ 下的差异阶数。
 :::
 
 ::: solution {fold="closed"}
-$\mathrm{e}^{\mathbf{A}} = \left[\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right]$，$\mathrm{e}^{\mathbf{B}} = \left[\begin{smallmatrix} 1 & 0 \\ 1 & 1 \end{smallmatrix}\right]$，故 $\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\right]$，而 $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \left[\begin{smallmatrix} \cosh 1 & \sinh 1 \\ \sinh 1 & \cosh 1 \end{smallmatrix}\right]$，两者不等。交换子 $\left[\mathbf{A}, \mathbf{B}\right] = \diag\left(1, -1\right) \neq \mathbf{0}$；由 BCH 公式知 $\mathrm{e}^{t\mathbf{A}}\mathrm{e}^{t\mathbf{B}} - \mathrm{e}^{t\left(\mathbf{A} + \mathbf{B}\right)} = \frac{t^2}{2}\left[\mathbf{A}, \mathbf{B}\right] + O\left(t^3\right)$，差异为 $O\left(t^2\right)$。
+$A^2=B^2=0$，所以 $\mathrm e^A=I+A$、$\mathrm e^B=I+B$。而 $C=A+B$ 满足 $C^2=I$，把指数级数按奇偶项分组得到
+
+$$
+\begin{aligned}
+\mathrm e^A\mathrm e^B&=\begin{bmatrix}2&1\\1&1\end{bmatrix},\\
+\mathrm e^C&=I\cosh 1+C\sinh 1\\
+&=\begin{bmatrix}\cosh 1&\sinh 1\\\sinh 1&\cosh 1\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+第一个矩阵的两个对角元不同，第二个相同。又 $AB=\diag\left(1,0\right)$、$BA=\diag\left(0,1\right)$，交换子 $[A,B]=AB-BA=\diag\left(1,-1\right)$。
+
+令 $P\left(t\right)=\mathrm e^{tA}\mathrm e^{tB}$。当 $t$ 充分接近零时，$P\left(t\right)$ 接近单位矩阵，主对数可按级数展开。本例中 $P\left(t\right)=I+tC+t^2AB$，代入得
+
+$$
+\begin{aligned}
+\log P\left(t\right)&=tC+t^2\left(AB-C^2/2\right)\\
+&\quad+O\left(t^3\right)\\
+&=tC+\tfrac12 t^2\left[A,B\right]\\
+&\quad+O\left(t^3\right).
+\end{aligned}
+$$ {numbered=false}
+
+这正是 BCH 公式的前两阶。再取指数，二次项中来自 $\left(tC\right)^2/2$ 的部分与 $\mathrm e^{tC}$ 的二次项抵消。于是
+
+$$
+\begin{aligned}
+P\left(t\right)-\mathrm e^{tC}
+&=\tfrac12t^2\left[A,B\right]\\
+&\quad+O\left(t^3\right).
+\end{aligned}
+$$ {numbered=false}
+
+由于交换子的谱范数为 $1$，差的谱范数除以 $t^2$ 后趋于 $1/2$，故差异恰为二阶。
 :::
 
 ::: exercise {#ex-ma-80 title="预解式与解析函数演算"}
 设
 
 $$
-\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}.
+A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}.
 $$ {numbered=false}
 
-1. 求预解式 $\mathbf{R}\left(z; \mathbf{A}\right) = \left(z\mathbf{I} - \mathbf{A}\right)^{-1}$；
-2. 确定预解式的极点及其阶数；
-3. 使用 Cauchy 积分公式
-
-$$
-f\left(\mathbf{A}\right) = \frac{1}{2\pi\mathrm{i}} \oint_\Gamma f\left(z\right)\left(z\mathbf{I} - \mathbf{A}\right)^{-1}\dif z
-$$ {numbered=false}
-
-  （其中 $\Gamma$ 围绕特征值 $1$ 且 $f$ 在相关区域解析），证明
-
-$$
-f\left(\mathbf{A}\right) = \begin{bmatrix} f\left(1\right) & f'\left(1\right) \\ 0 & f\left(1\right) \end{bmatrix};
-$$ {numbered=false}
-
-  (4) 将结论推广到任意阶 Jordan 块。
+1. 求预解式 $R\left(z;A\right)=\left(zI-A\right)^{-1}$。
+2. 确定预解式的极点及阶数。
+3. 设 $\Gamma$ 为以 $1$ 为圆心、沿逆时针方向的圆周，$f$ 在包含该闭圆盘的开集上解析。利用 @ref(eq-ma-cauchy-func) 和柯西积分公式求 $f\left(A\right)$，解释为何右上角为 $f'\left(1\right)$。
+4. 推广到任意阶若尔当块 $J_m\left(\lambda\right)$，此时把圆心改为 $\lambda$ 并对新圆盘作同样的解析性假设。
 :::
 
 ::: solution {fold="closed"}
-预解式为 $\mathbf{R}\left(z; \mathbf{A}\right) = \left[\begin{smallmatrix} \left(z - 1\right)^{-1} & \left(z - 1\right)^{-2} \\ 0 & \left(z - 1\right)^{-1} \end{smallmatrix}\right]$，在 $z = 1$ 处具有二阶极点。分别对一阶极点与二阶极点应用 Cauchy 积分公式即得对角元 $f\left(1\right)$ 与超对角元 $f'\left(1\right)$。一般地，对 $m$ 阶 Jordan 块 $\mathbf{J}_m\left(\lambda\right)$，第 $k$ 条超对角元为 $f^{\left(k\right)}\left(\lambda\right) / k!$（$0 \leq k \leq m - 1$）。
+记 $N=A-I$，则 $N^2=0$。对 $z\ne1$，记 $w=1/\left(z-1\right)$，由 $\left(I-wN\right)\left(I+wN\right)=I$ 可得
+
+$$
+R\left(z;A\right)=wI+w^2N=\begin{bmatrix}w&w^2\\0&w\end{bmatrix}.
+$$ {numbered=false}
+
+对角元在 $1$ 处有一阶极点，右上角有二阶极点，故预解式的极点阶数为二。对积分逐项应用柯西公式和一阶导数公式，得到
+
+$$
+\begin{aligned}
+f\left(A\right)&=f\left(1\right)I+f'\left(1\right)N\\
+&=\begin{bmatrix}f\left(1\right)&f'\left(1\right)\\0&f\left(1\right)\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+一般地，记 $J_m\left(\lambda\right)=\lambda I+N$，则 $N^m=0$，$N^{m-1}\ne0$。有限几何级数中 $N^j$ 的系数为 $\left(z-\lambda\right)^{-j-1}$，最高一项不为零，故极点阶数为 $m$。由柯西导数公式，
+
+$$
+\frac1{2\pi\mathrm i}\oint_\Gamma
+\frac{f\left(z\right)}{\left(z-\lambda\right)^{j+1}}\dif z
+=\frac{f^{\left(j\right)}\left(\lambda\right)}{j!}.
+$$ {numbered=false}
+
+于是第 $j$ 条上对角线的各元素都等于右端，其中 $0\le j<m$，第零条指主对角线。
 :::
 
 ### 矩阵扰动理论
