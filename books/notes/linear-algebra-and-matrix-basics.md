@@ -348,22 +348,21 @@ $$
 
 ### 正定矩阵（Positive-definite Matrix）
 
-定义：对称矩阵（或埃尔米特矩阵）$\mathbf{A}$ 满足对任意非零向量 $\boldsymbol{x} \neq \boldsymbol{0}$ 均有 $\boldsymbol{x}^{\mathrm{T}}\mathbf{A}\boldsymbol{x} > 0$（复情形为 $\boldsymbol{x}^{\mathrm{H}}\mathbf{A}\boldsymbol{x} > 0$），则称 $\mathbf{A}$ 为正定矩阵。
+设 $A$ 为埃尔米特矩阵。若对每个非零复向量 $x$ 都有 $x^{\mathrm H}Ax>0$，则 $A$ 正定。将严格不等号改为 $\ge0$ 就得到半正定的定义。实对称矩阵可用实向量和普通转置检验。
 
-意义：构建恒取正值的二次型。例如二元二阶可微函数 $f\left(x, y\right)$ 的二阶微分由海森（Hessian）矩阵给出：
+- **正定**　所有特征值为正，等价于所有顺序主子式为正。若不限定对称性，实矩阵的特征值全正也不能保证二次型正定。
+- **半正定**　所有特征值非负，等价于全部主子式非负。只查顺序主子式会漏掉 $\diag\left(0,-1\right)$，见 @ref(math-algebra::prop-ma-psd-minors, text="半正定的主子式判据")。
+
+例如，二元二阶连续可微函数 $f$ 在一点沿方向 $h=\left(u,v\right)^{\mathsf T}$ 的二阶方向导数为
 
 $$
-\mathrm{d}^2 f = \begin{bmatrix} \mathrm{d}x & \mathrm{d}y \end{bmatrix}\begin{bmatrix}
-\frac{\partial^2 f}{\partial x^2} & \frac{\partial^2 f}{\partial x\,\partial y} \\
-\frac{\partial^2 f}{\partial x\,\partial y} & \frac{\partial^2 f}{\partial y^2}
-\end{bmatrix}\begin{bmatrix} \mathrm{d}x \\ \mathrm{d}y \end{bmatrix}
-$$
+\begin{aligned}
+h^{\mathsf T}\nabla^2 f\,h
+&=f_{xx}u^2+2f_{xy}uv+f_{yy}v^2.
+\end{aligned}
+$$ {numbered=false}
 
-给出沿任意方向的二阶变化率（曲率）。
-
-性质：正定矩阵的所有特征值均为正实数（若不限定对称性，特征值全正不能推出 $\boldsymbol{x}^{\mathrm{T}}\mathbf{A}\boldsymbol{x} > 0$）。
-
-半正定矩阵：满足对任意 $\boldsymbol{x}$ 均有 $\boldsymbol{x}^{\mathrm{T}}\mathbf{A}\boldsymbol{x} \geqslant 0$ 的对称矩阵。
+若该点是驻点且海森矩阵正定，则这里有严格局部极小值。若海森矩阵只半正定且奇异，单凭这个矩阵无法判定，沿零空间方向还需进一步考察。
 
 ### 对称矩阵
 

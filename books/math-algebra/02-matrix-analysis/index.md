@@ -26,6 +26,8 @@ chapters:
 
 读 @ref(sec-ma-spectral-jordan) 时，用 @ref(ex-ma-chain-ambiguity) 检查能否从极小多项式恢复全部链长。读 @ref(sec-ma-gershgorin-variational) 时，先做 @ref(ex-ma-scaled-disks)，再用实验 3 检查换基前后圆盘与特征值的变化。实验 4 检验矩阵指数。读 @ref(sec-ma-decompositions) 时，从 @ref(exa-ma-deficient-qr) 中的最小二乘解出发，用伪逆选出最短的解。实验 5 对应 @ref(ex-ma-48)，从重建误差和存储量两方面限制截断秩。
 
-第六组检验主方向旋转的角度，第七组比较同谱矩阵的伪谱，分别对应 @ref(ex-ma-94) 与 @ref(ex-ma-96)。第八组比较计算指数差商的两种方法，见 @ref(exa-ma-exp-cancellation)。
+从 @ref(exa-ma-correlation-range) 看三对相关系数如何相互制约。若要继续研究方程组，比较 @ref(prop-la-matrix-identities) 和 @ref(exa-ma-singular-weight) 对权重矩阵的要求。若要判断测量误差会怎样改变主方向，先用 @ref(eq-ma-weyl-pert) 估计特征值的位移，再对照 @ref(fig-ma-gap-rotation) 和实验 6 算出旋转角。实验 7 配合 @ref(ex-ma-96)，检查两个伪谱区域相连和越过虚轴所需的扰动大小。
+
+实验 8 比较计算指数差商的两种方法，见 @ref(exa-ma-exp-cancellation)。
 
 需要动手求解大型方程组时，请转到 @ref(math-numerical-analysis::ch-na-nla, text="数值线性代数")。涉及梯度与反向传播时，请转到 @ref(part-mc, text="矩阵微积分")。

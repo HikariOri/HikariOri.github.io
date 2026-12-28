@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="384" viewBox="0 0 440 384" role="img" aria-labelledby="title desc">
+  <title id="title">相同扰动下的主方向旋转</title>
+  <desc id="desc">原方向沿水平轴向右，非对角扰动固定为 0.01。原谱间隔为 1、0.1、0.01、0.001 时，首特征向量与水平轴分别成 0.57、5.65、31.72、43.57 度角。</desc>
+  <style>
+    svg {color-scheme:light dark;--ink:#183452;--line:#566b82;--arrow:#0a7061}
+    @media (prefers-color-scheme:dark) {
+      svg {--ink:#eef6ff;--line:#b3c5da;--arrow:#7de0c5}
+    }
+    text {font:18px system-ui,"Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .gap {font-weight:600}
+    .angle, circle, #tip path {fill:var(--arrow)}
+    .guide,.arc {stroke:var(--line);stroke-width:1.6;fill:none}
+    .guide {stroke-dasharray:5 4}
+    .arc {opacity:.55}
+    .vector {stroke:var(--arrow);stroke-width:3;marker-end:url(#tip)}
+  </style>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto">
+      <path d="M0 0L13 6L0 12L2 6Z"/>
+    </marker>
+  </defs>
+  <path d="M220 12V372M14 192H426" stroke="var(--line)" opacity=".35"/>
+  <g transform="translate(32 146)">
+    <text class="gap" x="0" y="-113">间隔 1</text>
+    <path class="guide" d="M0 -99V0H158"/>
+    <path class="arc" d="M137 0A137 137 0 0 0 96.8736 -96.8736"/>
+    <path class="vector" d="M0 0L136.9932 -1.3698"/>
+    <circle r="3.4"/>
+    <text class="angle" x="0" y="26">旋转 0.57°</text>
+  </g>
+  <g transform="translate(252 146)">
+    <text class="gap" x="0" y="-113">间隔 0.1</text>
+    <path class="guide" d="M0 -99V0H158"/>
+    <path class="arc" d="M137 0A137 137 0 0 0 96.8736 -96.8736"/>
+    <path class="vector" d="M0 0L136.3333 -13.4997"/>
+    <circle r="3.4"/>
+    <text class="angle" x="0" y="26">旋转 5.65°</text>
+  </g>
+  <g transform="translate(32 338)">
+    <text class="gap" x="0" y="-113">间隔 0.01</text>
+    <path class="guide" d="M0 -99V0H158"/>
+    <path class="arc" d="M137 0A137 137 0 0 0 96.8736 -96.8736"/>
+    <path class="vector" d="M0 0L116.5392 -72.0252"/>
+    <circle r="3.4"/>
+    <text class="angle" x="0" y="26">旋转 31.72°</text>
+  </g>
+  <g transform="translate(252 338)">
+    <text class="gap" x="0" y="-113">间隔 0.001</text>
+    <path class="guide" d="M0 -99V0H158"/>
+    <path class="arc" d="M137 0A137 137 0 0 0 96.8736 -96.8736"/>
+    <path class="vector" d="M0 0L99.2630 -94.4238"/>
+    <circle r="3.4"/>
+    <text class="angle" x="0" y="26">旋转 43.57°</text>
+  </g>
+</svg>

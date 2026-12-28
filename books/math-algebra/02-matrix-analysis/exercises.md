@@ -1477,10 +1477,12 @@ $$ {numbered=false}
 **取等**　设 $Av_n=\sigma_nu_n$，其中 $v_n,u_n$ 是单位奇异向量。取 $E=-\sigma_n u_nv_n^{\mathsf T}$，则 $\left(A+E\right)v_n=0$。这个秩一矩阵只保留输入沿 $v_n$ 的分量，再把它映到 $u_n$ 方向，故 $\left\lVert E\right\rVert_2=\sigma_n$。下界能够达到，且 $d/\left\lVert A\right\rVert_2=\sigma_n/\sigma_1=1/\kappa_2\left(A\right)$。整体缩放不影响这个比值。
 :::
 
-### 正定矩阵、二次型与 Schur 补
+### 正定矩阵、二次型与舒尔补
+
+判断严格正定时可以用 @ref(thm-ma-pd-criteria)。允许零特征值时，对照 @ref(prop-ma-psd-minors) 检查是否漏掉了主子式。做 @ref(ex-ma-62) 时保留使行列式为零的参数，看看正定与可逆的分界有何不同。
 
 ::: exercise {#ex-ma-57 title="二次型分类"}
-分别用特征值和主子式判断下列实对称矩阵的定性。若半定，说明是否为严格正定或严格负定。
+分别用特征值和主子式判定下列实对称矩阵分别属于 @ref(tab-ma-definiteness) 中的哪些类型。若半定，说明是否为严格正定或严格负定。
 
 $$
 \begin{aligned}
@@ -1549,7 +1551,7 @@ $$ {numbered=false}
 
 要求这三个数全正，得到 $-1/2<t<1$。允许零则得到半正定范围 $-1/2\le t\le1$。在左端点只有 $u$ 方向的特征值为零，秩为 $2$。在右端点只有 $u$ 方向的特征值非零，秩为 $1$。其余参数下秩为 $3$，包括矩阵不定的情形。
 
-若 $A\left(t\right)$ 是相关矩阵，则 $u^{\mathsf T}A\left(t\right)u=3\left(1+2t\right)$ 是三个标准化变量之和的方差。取 $t=-0.8$ 会得到负数。仅有两两相关系数落在 $[-1,1]$ 内还不够。
+若 $A\left(t\right)$ 是相关矩阵，则 $u^{\mathsf T}A\left(t\right)u=3\left(1+2t\right)$ 是三个标准化变量之和的方差。取 $t=-0.8$ 会得到负数。仅有两两相关系数落在 $[-1,1]$ 内还不够。也可以在 @ref(exa-ma-correlation-range) 中令 $a=b=t$，得到 $\left\lvert t-t^2\right\rvert\le1-t^2$。对 $t<1$ 约去 $1-t$ 得 $\left\lvert t\right\rvert\le1+t$，即 $t\ge-1/2$。另验 $t=1$ 也满足原式。
 :::
 
 ::: exercise {#ex-ma-60 title="Gram 矩阵理论"}
@@ -1568,7 +1570,7 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 令 $G=X^{\mathrm H}X$。由 $G^{\mathrm H}=G$ 及 $z^{\mathrm H}Gz=\left\lVert Xz\right\rVert_2^2\ge0$ 知 $G\succeq0$。若 $Gz=0$，上式给出 $Xz=0$。反之 $Xz=0$ 直接推出 $Gz=0$。由于 $G,X$ 列数相同，秩–零度定理给出秩相等。
 
-若 $M=U\Lambda U^{\mathrm H}\succeq0$，令 $X=\Lambda^{1/2}U^{\mathrm H}$，则 $X^{\mathrm H}X=U\Lambda U^{\mathrm H}=M$。若 $M$ 的秩为 $r>0$，还可删除 $X$ 中对应零特征值的零行，只用 $r$ 行就能实现同一格拉姆矩阵。
+若 $M=U\Lambda U^{\mathrm H}\succeq0$，令 $X=\Lambda^{1/2}U^{\mathrm H}$，则 $X^{\mathrm H}X=U\Lambda U^{\mathrm H}=M$。若 $M$ 的秩为 $r>0$，还可删除 $X$ 中对应零特征值的零行，只用 $r$ 行就能实现同一格拉姆矩阵。若再少一行，$X$ 的秩便小于 $r$，与刚证的秩等式矛盾。
 :::
 
 ::: exercise {#ex-ma-61 title="Loewner 偏序"}
@@ -1626,7 +1628,7 @@ M\left(t\right)^{-1}=\begin{bmatrix}A^{-1}&0\\0&0\end{bmatrix}
 +\frac{ww^{\mathsf T}}s.
 $$ {numbered=false}
 
-若 $s=0$，直接相乘得 $M\left(t\right)w=0$，此时逆不存在。
+若 $s=0$，直接相乘得 $M\left(t\right)w=0$，此时逆不存在。由 @ref(thm-ma-inertia-schur)，此时有两个正特征值和一个零特征值。若 $s<0$，则变成两个正特征值和一个负特征值，矩阵虽不定却可逆。
 :::
 
 ::: exercise {#ex-ma-63 title="舒尔补定理证明"}
@@ -1660,7 +1662,7 @@ $$
 A = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix},
 $$ {numbered=false}
 
-考虑优化问题 $\min_{ X \succeq 0} \left\lVert X - A \right\rVert_{\mathrm{F}}^2$。
+在实对称矩阵中考虑优化问题 $\min_{ X \succeq 0} \left\lVert X - A \right\rVert_{\mathrm{F}}^2$。
 
 1. 求 $A$ 的谱分解。
 2. 将负特征值截断为 $0$，构造候选解。
@@ -1689,6 +1691,8 @@ $$ {numbered=false}
 
 ### 矩阵不等式与主序理论
 
+@ref(ex-ma-66) 和 @ref(ex-ma-67) 都比较有序特征值，前者改变矩阵元素，后者改变允许的子空间。读到 @ref(ex-ma-69) 时，比较对象转为降序排列后的部分和。
+
 ::: exercise {#ex-ma-65 title="矩阵 Cauchy–Schwarz 不等式"}
 证明对同尺寸复矩阵 $A, B$ 有 $\left\lvert \tr\left(A^{\mathrm{H}} B\right) \right\rvert\leq \left\lVert A \right\rVert_{\mathrm{F}}\left\lVert B \right\rVert_{\mathrm{F}}$，并讨论等号成立的充要条件。进一步证明：对任意 $M \succeq 0$ 与向量 $x, y$，有 $\left\lvert x^{\mathrm{H}} M y \right\rvert^2 \leq \left(x^{\mathrm{H}} M x\right)\left(y^{\mathrm{H}} M y\right)$。
 :::
@@ -1696,7 +1700,7 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 把两矩阵按相同次序排成向量 $a,b$，则 $\tr\left(A^{\mathrm H}B\right)=a^{\mathrm H}b$，二范数分别等于原矩阵的 Frobenius 范数。应用向量的柯西–施瓦茨不等式即可。等号成立当且仅当两矩阵线性相关，包括任一矩阵为零的情况。
 
-令 $u=M^{1/2}x$、$v=M^{1/2}y$，则 $u^{\mathrm H}v=x^{\mathrm H}My$，而 $\left\lVert u\right\rVert_2^2=x^{\mathrm H}Mx$，对 $v$ 同理。代入 $\left\lvert u^{\mathrm H}v\right\rvert^2\le\left\lVert u\right\rVert_2^2\left\lVert v\right\rVert_2^2$ 即得第二式。若 $M=\diag\left(1,0\right)$，取 $x=e_1,y=e_2$，两边都为零，尽管 $x,y$ 线性无关。
+令 $u=M^{1/2}x$、$v=M^{1/2}y$，则 $u^{\mathrm H}v=x^{\mathrm H}My$，而 $\left\lVert u\right\rVert_2^2=x^{\mathrm H}Mx$，对 $v$ 同理。代入 $\left\lvert u^{\mathrm H}v\right\rvert^2\le\left\lVert u\right\rVert_2^2\left\lVert v\right\rVert_2^2$ 即得第二式。取等当且仅当 $u,v$ 线性相关，也就是存在不全为零的标量 $\alpha,\beta$ 使 $\alpha x+\beta y\in\ker M$，因为 $\ker M^{1/2}=\ker M$。若 $M=\diag\left(1,0\right)$，取 $x=e_1,y=e_2$，两边都为零，尽管 $x,y$ 线性无关。
 :::
 
 ::: exercise {#ex-ma-66 title="Weyl 特征值不等式"}
@@ -1753,7 +1757,7 @@ $$ {numbered=false}
 
 第二组的两个内侧不等号均取等，见 @ref(fig-ma-interlacing)。
 
-一般地，设 $B$ 是删去第 $j$ 行列的主子矩阵，$H$ 为满足 $x_j=0$ 的坐标超平面。$B$ 的单位向量补零后恰为 $H$ 的单位向量，瑞利商保持不变。对 $\mu_i$ 使用极大极小公式，测试 $H$ 内的 $i$ 维子空间，解除限制后极大值只能增加或不变，得 $\mu_i\le\lambda_i$。对同一 $\mu_i$ 使用极小极大公式，测试 $H$ 内的 $n-i$ 维子空间，解除限制后极小值只能减小或不变，得 $\mu_i\ge\lambda_{i+1}$。
+一般地，设 $A$ 是 $n$ 阶埃尔米特矩阵，$B$ 是删去第 $j$ 行和第 $j$ 列的主子矩阵，$H$ 为满足 $x_j=0$ 的坐标超平面。$B$ 的单位向量补零后恰为 $H$ 的单位向量，瑞利商保持不变。对 $\mu_i$ 使用极大极小公式，测试 $H$ 内的 $i$ 维子空间，解除限制后极大值只能增加或不变，得 $\mu_i\le\lambda_i$。对同一 $\mu_i$ 使用极小极大公式，测试 $H$ 内的 $n-i$ 维子空间，解除限制后极小值只能减小或不变，得 $\mu_i\ge\lambda_{i+1}$。
 :::
 
 ::: exercise {#ex-ma-68 title="Hadamard 不等式"}
@@ -1787,7 +1791,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-取等要求所有投影为零，即 $B$ 的列两两正交，等价于 $A$ 为对角矩阵。若 $B$ 奇异，左端为零，取等当且仅当某个 $a_{jj}=0$，即 $B$ 有零列，此时 $A$ 对应的行与列也为零。
+在可逆情形下，取等要求所有投影为零，即 $B$ 的列两两正交，等价于 $A$ 为对角矩阵。若 $B$ 奇异，左端为零，取等当且仅当某个 $a_{jj}=0$，即 $B$ 有零列，此时 $A$ 对应的行与列也为零。
 :::
 
 ::: exercise {#ex-ma-69 title="主序关系"}
@@ -1843,7 +1847,7 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 因为 $A^{\mathsf T}A=\diag\left(9,1\right)$、$B^{\mathsf T}B=4I$，奇异值分别为 $3,1$ 与 $2,2$。$A^{\mathsf T}B$ 对角元均为零，故迹的绝对值为 $0$，小于上界 $3\cdot2+1\cdot2=8$。
 
-对正交 $Q$，$QB$ 的奇异值不变，且 $A=A^{\mathsf T}$，故 $\tr\left(AQB\right)\le8$。取 $Q=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，则 $QB=2I$，此时迹恰为 $8$。在本例中 $QB$ 和 $A$ 能以相同的左右奇异向量基写成非负对角形式，因而各项同序相乘达到上界。
+对正交 $Q$，$QB$ 的奇异值不变，且 $A=A^{\mathsf T}$，故 $\tr\left(AQB\right)\le8$。取 $Q=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，则 $QB=2I$，此时迹恰为 $8$。在本例中 $QB$ 和 $A$ 能以相同的左右奇异向量基写成非负对角形式，因而各项同序相乘达到上界。这里允许反射，所取 $Q$ 的行列式为 $-1$。若只允许旋转，则 $\tr\left(AQB\right)=6q_{12}+2q_{21}$ 中有 $q_{21}=-q_{12}$，最大值降为 $4$。可与 @ref(ex-ma-47) 对照。
 :::
 
 ::: exercise {#ex-ma-71 title="算子单调性反例"}
@@ -1895,7 +1899,7 @@ f''\left(t\right)&=\sum_i\frac{\mu_i^2}{\left(1+t\mu_i\right)^2}\ge0.
 \end{aligned}
 $$ {numbered=false}
 
-任一线段上的限制都凸，故原函数凸。再在 Löwner–Heinz 不等式中取 $p=1/2$，就有 $0\preceq X\preceq Y$ 蕴含 $X^{1/2}\preceq Y^{1/2}$。
+若 $H\ne0$，则至少一个 $\mu_i$ 非零，故二阶导数严格为正。任一非退化线段上的限制都严格凸，故原函数严格凸。再在 Löwner–Heinz 不等式中取 $p=1/2$，就有 $0\preceq X\preceq Y$ 蕴含 $X^{1/2}\preceq Y^{1/2}$。
 
 **两个迹**　$A^2=B^2=I$，$AB+BA=0$，故 $\left(A+B\right)^2=2I$。矩阵 $A+B$ 的迹为零，特征值为 $\pm\sqrt2$。另一方面，将指数级数按奇偶次分组，有 $\mathrm e^B=I\cosh 1+B\sinh 1$。因为 $\mathrm e^A$ 对角而 $B$ 对角元全零，得
 
@@ -2339,6 +2343,10 @@ $$ {numbered=false}
 例如取谱范数，令 $A=\diag\left(1,0.01\right)$、$\Delta A=\diag\left(0.02,0\right)$。此时 $q=0.02$，而 $\kappa_2\left(A\right)\eta_A=100\cdot0.02=2$。若直接替换，右端会变成负数。
 :::
 
+### 特征值、主方向与伪谱
+
+先在 @ref(ex-ma-93) 中观察特征基的条件数，再在 @ref(ex-ma-94) 中只改变谱间隔。若不存在特征基，改用 @ref(eq-ma-pseudospectrum) 中的最小奇异值刻画扰动。
+
 ::: exercise {#ex-ma-93 title="Bauer–Fike 定理"}
 设
 
@@ -2376,7 +2384,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-$\left\lVert E\right\rVert_2=0.001$。由 @ref(thm-ma-bauer-fike)，新谱位于以 $1,2$ 为圆心、半径约为 $0.200005$ 的两闭圆盘之并。两列越接近平行，$1-c$ 越小，界越大。
+$\left\lVert E\right\rVert_2=0.001$。由 @ref(thm-ma-bauer-fike)，新谱位于以 $1,2$ 为圆心、半径约为 $0.200005$ 的两闭圆盘之并。两圆心相距 $1$，超过半径之和。沿 $A+tE$ 令 $t$ 从 $0$ 增到 $1$，两个根始终在这两个分离的圆盘内，故每盘各有一根。两列越接近平行，$1-c$ 越小，界越大。
 
 若换成 $\diag\left(1,2\right)$，可取 $V=I$，圆盘半径只有 $0.001$。施加题中同一个 $E$ 后矩阵仍为三角阵，实际位移为零。
 :::
@@ -2398,6 +2406,7 @@ $$ {numbered=false}
 3. 证明 $\tan\left(2\theta\right) = 2\varepsilon / \delta$。
 4. 固定 $\varepsilon = 0.01$，分别令 $\delta = 1, 0.1, 0.01, 0.001$ 比较旋转角度。
 5. 解释谱间隔为何对 PCA 主方向稳定性至关重要。
+6. 用原最大特征值和受扰后的较小特征值计算 @ref(thm-ma-davis-kahan) 中可用的间隔，比较实际角度的正弦和上界。
 :::
 
 ::: solution {fold="closed"}
@@ -2423,7 +2432,11 @@ $$ {numbered=false}
 | 0.01 | 31.72° | 0.006180 |
 | 0.001 | 43.57° | 0.009512 |
 
-增量为 $\left(r-\delta\right)/2$，始终不超过 $0.01$。但当间隔远小于扰动时，角度接近 $45^\circ$。因此 PCA 中相近的前两个特征值会使第一主方向难以稳定估计。数值核对见[配套实验第 6 组](../chapters/ch-lab-02-matrix-analysis.html)。
+增量为 $\left(r-\delta\right)/2$，始终不超过 $0.01$。但当间隔远小于扰动时，角度接近 $45^\circ$。因此 PCA 中相近的前两个特征值会使第一主方向难以稳定估计。四个方向见 @ref(fig-ma-gap-rotation)。
+
+**定理中的间隔**　本题的 $\delta$ 是原矩阵的两个特征值之差。若把原首特征值视为单点区间，受扰后的次特征值为 $1+\left(\delta-r\right)/2$，到该区间的距离为 $h=\left(\delta+r\right)/2$。取这个距离作定理中的间隔，得到 $\sin\theta\le\varepsilon/h$。由特征方程第二行还可得到 $\tan\theta=\varepsilon/h$，从而直接核对这个界。
+
+例如 $\delta=0.01$ 时，$h\approx0.016180$，$\sin\theta\approx0.525731$，上界约为 $0.618034$。此时不满足 @ref(ex-ma-gap-rotation) 中扰动小于原间隔一半的条件，但这里已求出 $h$，仍可直接应用定理。数值核对见[配套实验第 6 组](../chapters/ch-lab-02-matrix-analysis.html)。
 :::
 
 ::: exercise {#ex-ma-95 title="若尔当块的谱敏感性"}
@@ -2455,7 +2468,7 @@ $$ {numbered=false}
 
 对 $n\ge2$，左下角项的代数余子式等于 $\left(-1\right)^{n+1}\left(-1\right)^{n-1}=1$，因为删去末行首列后是对角元为 $-1$ 的下三角阵。故特征多项式为 $z^n-\varepsilon$，将上式的 $3$ 换成 $n$ 并取 $0\le k<n$ 即得各根。
 
-扰动 $E=\varepsilon e_ne_1^{\mathsf T}$ 的谱范数为 $\varepsilon$，而每个新特征值到零的距离都恰为 $\varepsilon^{1/n}$。两者之比在 $\varepsilon$ 降至零时趋于无穷。
+扰动 $E=\varepsilon e_ne_1^{\mathsf T}$ 的谱范数为 $\varepsilon$，而每个新特征值到零的距离都恰为 $\varepsilon^{1/n}$。两者之比在 $\varepsilon$ 降至零时趋于无穷。这一构造只考察一个扰动方向。若把 $\varepsilon$ 当作开伪谱的阈值，该扰动恰在允许范围之外。二阶时完整的开伪谱见 @ref(ex-ma-jordan-radius)。
 :::
 
 ::: exercise {#ex-ma-96 title="伪谱数值实验"}
@@ -2478,6 +2491,26 @@ $$ {numbered=false}
 
 ::: solution {fold="closed"}
 **等值线**　[配套实验第 7 组](../chapters/ch-lab-02-matrix-analysis.html) 在每个网格点对 $zI-M$ 作奇异值分解，取最后一个奇异值，结果见 @ref(fig-ma-pseudo-levels)。对 $D$，此值为 $\min\left(\left\lvert z+1\right\rvert,\left\lvert z+2\right\rvert\right)$，开伪谱是两个开圆盘之并。三个阈值下都在左半平面。对 $A$，取 $0.01$ 时仍有两个分离的区域，取 $0.1$ 和 $0.5$ 时区域已连通并越过虚轴。
+
+**两片区域何时连通**　用 $M$ 同时表示两个矩阵之一，右上角为 $c=20$ 或 $c=0$。对 $zI-M$，记 $p=\left\lvert z+1\right\rvert$、$q=\left\lvert z+2\right\rvert$。其两个奇异值 $s_1\ge s_2$ 满足 $s_1s_2=pq$、$s_1^2+s_2^2=p^2+q^2+c^2$。故
+
+$$
+\begin{aligned}
+s_1+s_2&=\sqrt{\left(p+q\right)^2+c^2},\\
+s_1-s_2&=\sqrt{\left(p-q\right)^2+c^2}.
+\end{aligned}
+$$ {numbered=false}
+
+在实线段 $[-2,-1]$ 上，$p+q=1$，故 $s_2$ 在中点最大。在垂直平分线上，$p=q$，故 $s_2$ 在中点最小。两值同为
+
+$$
+\frac{\sqrt{1+c^2}-c}{2}
+=\frac{1}{2\left(\sqrt{1+c^2}+c\right)}.
+$$ {numbered=false}
+
+阈值不大于此值时，开伪谱与垂直平分线无交，两个谱点无法连通。严格大于时，整条实线段都在开伪谱内。对 $A$ 分界约为 $0.01249220$，对 $D$ 恰为 $0.5$。所以 $D$ 的两个开圆盘即使在最后一个实验阈值下仍不相交。
+
+也可排除其他孤立区域。固定实部，沿竖线靠近实轴时，$p,q$ 都不增大，$\left\lvert p-q\right\rvert=\left\lvert p^2-q^2\right\rvert/\left(p+q\right)$ 不减小，故 $s_2$ 不增大。实轴上从线段外走向最近的谱点时，$\left\lvert p-q\right\rvert=1$，$p+q$ 逐渐减小。在线段内走向最近的谱点时，$p+q$ 不变，$\left\lvert p-q\right\rvert$ 逐渐增大。这样，开伪谱中的每个点都可沿区域内的折线走到一个谱点。
 
 **为什么只需检查原点**　由 @ref(eq-ma-pseudospectrum)，让 $z$ 成为特征值所需的最小扰动范数为 $g\left(z\right)$。记 $a=z+1$、$b=z+2$。当 $\operatorname{Re}z\ge0$ 时，$\left\lvert a\right\rvert\ge1$、$\left\lvert b\right\rvert\ge2$，且
 
@@ -2502,7 +2535,7 @@ $$
 g\left(0\right)=\frac{2}{\sqrt L}\approx0.09938201.
 $$ {numbered=false}
 
-取最小奇异值对应的单位右奇异向量 $v$，令 $E=-Avv^{\mathrm H}$，则 $\left(A+E\right)v=0$ 且 $\left\lVert E\right\rVert_2=g\left(0\right)$。在开伪谱定义下，阈值等于临界值时仍不含原点。阈值严格大于临界值时，由 $g$ 连续可知原点右侧也有点落入伪谱。
+取最小奇异值对应的单位右奇异向量 $v$，令 $E=-Avv^{\mathrm H}$，则 $\left(A+E\right)v=0$ 且 $\left\lVert E\right\rVert_2=g\left(0\right)$。在开伪谱定义下，阈值等于临界值时仍不含原点。阈值严格大于临界值时，由 $g$ 连续可知原点右侧也有点落入伪谱。实验中取 $z=0.001$，只需范数约 $0.09953040$ 的秩一扰动。若只检查步长为 $0.01$ 的原网格，便可能错过这段越过虚轴的区域。
 
 对连续系统 $\dot x=Mx$，两矩阵的谱横坐标都是 $-1$，但到失稳边界的复扰动距离分别约为 $0.0994$ 和 $1$。仅靠谱横坐标无法判断非正规系统的鲁棒稳定性。
 :::
