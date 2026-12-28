@@ -1915,12 +1915,16 @@ $$ {numbered=false}
 
 ### 矩阵函数
 
-::: exercise {#ex-ma-73 title="矩阵指数基础"}
+先用 @ref(ex-ma-73) 和 @ref(ex-ma-74) 比较对角矩阵与幂零矩阵，再把两种计算合在 @ref(ex-ma-75) 的若尔当块上。@ref(ex-ma-76) 从级数构造旋转，@ref(ex-la-95) 从运动方程恢复旋转矩阵。对数和平方根见 @ref(ex-ma-77) 与 @ref(ex-ma-78)，非交换乘积见 @ref(ex-ma-79)。读过 @ref(sec-ma-contour) 后再做 @ref(ex-ma-80)。
+
+::: exercise {#ex-ma-73 title="对角矩阵的指数与三角函数"}
 设 $A=\diag\left(2,-1\right)$，$t\in\RR$。求 $\mathrm e^A$、$\mathrm e^{tA}$、$\sin A$、$\cos A$ 与 $A^{-1}$，并验证 $\det\left(\mathrm e^A\right)=\mathrm e^{\tr A}$。
+
+**提示**　先用 @ref(eq-ma-func-diag) 判断每个结果的非对角元。逐元素求余弦时，这些位置会得到什么数？
 :::
 
 ::: solution {fold="closed"}
-$A^k=\diag\left(2^k,\left(-1\right)^k\right)$。代入 @ref(eq-ma-expm) 的级数，得到两个标量指数级数，非对角元保持为零。对正弦、余弦同理，注意正弦为奇函数而余弦为偶函数。因此
+$A^k=\diag\left(2^k,\left(-1\right)^k\right)$。代入 @ref(eq-ma-expm) 的级数，得到两个标量指数级数，非对角元保持为零。对正弦、余弦同理，注意正弦为奇函数而余弦为偶函数。若逐元素求余弦，非对角元会变成 $\cos 0=1$，与矩阵余弦的结果不同。因此
 
 $$
 \begin{aligned}
@@ -1950,6 +1954,8 @@ $$ {numbered=false}
 3. 计算 $\mathrm e^{tN}$。
 4. 计算 $\mathrm e^{-N}$。
 5. 验证 $\mathrm e^{N}\mathrm e^{-N} = I$。
+
+**提示**　先沿 $e_3$ 的方向追踪 $N$ 的连续作用，再判断指数级数从哪一项起恒为零。
 :::
 
 ::: solution {fold="closed"}
@@ -1987,10 +1993,12 @@ A = \begin{bmatrix}
 \end{bmatrix}.
 $$ {numbered=false}
 
-1. 求 $\mathrm e^{At}$。
+1. 求 $\mathrm e^{tA}$。
 2. 求解初值问题 $\dot x = A x$，$x\left(0\right) = \left(0, 0, 1\right)^{\mathsf{T}}$。
-3. 分析解的长期行为。
+3. 分析 $t\to+\infty$ 时解的长期行为。
 4. 解释若尔当块为何会产生多项式与指数函数的乘积。
+
+**提示**　先分离标量矩阵与幂零部分。求出矩阵指数后，初值选中了其中哪一列？
 :::
 
 ::: solution {fold="closed"}
@@ -2019,9 +2027,11 @@ $$ {numbered=false}
 
 1. 计算 $A^2, A^3, A^4$。
 2. 从泰勒级数推导 $\mathrm e^{tA}$。
-3. 证明 $\mathrm e^{At}$ 为正交矩阵。
+3. 证明 $\mathrm e^{tA}$ 为正交矩阵。
 4. 证明其行列式为 $1$。
 5. 求解 $\omega = 2$、初始状态 $x_0 = \left(1, 0\right)^{\mathsf{T}}$ 时的动力系统轨迹。
+
+**提示**　把 $\omega$ 作为因子提出，避免在 $\omega=0$ 时除以它。
 :::
 
 ::: solution {fold="closed"}
@@ -2047,6 +2057,8 @@ A = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}.
 $$ {numbered=false}
 
 用正定平方根、正定立方根和主对数的约定，求 $A^{1/2}$、$A^{-1/2}$、$\log A$ 与 $A^{1/3}$，并验证 $\left(A^{1/2}\right)^2=A$ 与 $\mathrm e^{\log A}=A$。
+
+**提示**　分别考察两坐标相等和互为相反数的向量。四个函数共用同一组特征向量。
 :::
 
 ::: solution {fold="closed"}
@@ -2080,8 +2092,10 @@ $$ {numbered=false}
 1. 求谱半径。
 2. 判断 Neumann 级数是否收敛。
 3. 求 $\left(I - A\right)^{-1}$。
-4. 取前 $5$ 项作近似，用诱导无穷范数计算误差。
-5. 用矩阵对数级数前 $5$ 个非零项近似 $\log\left(I+A\right)$，估计截断误差。
+4. 取 Neumann 级数的前 $5$ 项近似 $\left(I-A\right)^{-1}$，用诱导无穷范数计算误差。
+5. 用矩阵对数级数前 $5$ 个非零项近似 $\log\left(I+A\right)$，仍用诱导无穷范数估计截断误差。
+
+**提示**　两个级数的起始指标不同。对非负矩阵，用行和求诱导无穷范数时，可以先看全一向量在矩阵作用下如何变化。
 :::
 
 ::: solution {fold="closed"}
@@ -2114,7 +2128,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-还可沿用 $A^k$ 的右上角公式，对数的两个对角元分别为 $\log 1.2,\log 1.3$，右上角为后者减前者。用未舍入的 $L_5$ 计算，实际误差约为 $0.0000967$。
+还可沿用 $A^k$ 的右上角公式，对数的两个对角元分别为 $\log 1.2,\log 1.3$，右上角为后者减前者。用未舍入的 $L_5$ 计算，实际误差约为 $0.0000967$。这里也可以只算两个标量余项。令 $r\left(x\right)$ 表示 $\log\left(1+x\right)$ 减去其五次泰勒多项式。因 $r'\left(x\right)=-x^5/\left(1+x\right)$，有 $r\left(b\right)<r\left(a\right)<0$。误差矩阵的第一行是 $r\left(a\right),r\left(b\right)-r\left(a\right)$，第二行是 $0,r\left(b\right)$。每行元素的绝对值之和都等于 $\left\lvert r\left(b\right)\right\rvert$。
 :::
 
 ::: exercise {#ex-ma-79 title="矩阵指数的非交换性"}
@@ -2131,6 +2145,8 @@ $$ {numbered=false}
 4. 验证二者不相等。
 5. 求交换子 $\left[A, B\right]$。
 6. 使用 Baker–Campbell–Hausdorff（BCH）公式分析 $\mathrm e^{tA}\mathrm e^{tB}$ 与 $\mathrm e^{t\left(A + B\right)}$ 在小 $t$ 下的差异阶数。
+
+**提示**　在 $t=0$ 附近用 @ref(sec-ma-log-sqrt) 中的对数级数展开乘积的主对数，保留到二次项。
 :::
 
 ::: solution {fold="closed"}
@@ -2181,13 +2197,18 @@ $$ {numbered=false}
 2. 确定预解式的极点及阶数。
 3. 设 $\Gamma$ 为以 $1$ 为圆心、沿逆时针方向的圆周，$f$ 在包含该闭圆盘的开集上解析。利用 @ref(eq-ma-cauchy-func) 和柯西积分公式求 $f\left(A\right)$，解释为何右上角为 $f'\left(1\right)$。
 4. 推广到任意阶若尔当块 $J_m\left(\lambda\right)$，此时把圆心改为 $\lambda$ 并对新圆盘作同样的解析性假设。
+
+**提示**　先把 $zI-A$ 写成标量矩阵减去幂零矩阵。一般块的右上角最先在哪个幂次中出现？
 :::
 
 ::: solution {fold="closed"}
 记 $N=A-I$，则 $N^2=0$。对 $z\ne1$，记 $w=1/\left(z-1\right)$，由 $\left(I-wN\right)\left(I+wN\right)=I$ 可得
 
 $$
-R\left(z;A\right)=wI+w^2N=\begin{bmatrix}w&w^2\\0&w\end{bmatrix}.
+\begin{aligned}
+R\left(z;A\right)&=wI+w^2N\\
+&=\begin{bmatrix}w&w^2\\0&w\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
 对角元在 $1$ 处有一阶极点，右上角有二阶极点，故预解式的极点阶数为二。对积分逐项应用柯西公式和一阶导数公式，得到
@@ -3750,24 +3771,25 @@ $$ {numbered=false}
 给定扰动沿最小奇异值对应的左奇异向量，已经达到此上界。要放大 $1000$ 倍，还须改变原右端，例如取 @ref(ex-la-cond-diagonal) 中的 $e_1$。
 :::
 
-::: exercise {#ex-la-95 title="矩阵指数与线性常微分方程"}
-求矩阵
+::: exercise {#ex-la-95 title="由两条运动轨迹恢复矩阵指数"}
+设 $A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$。求矩阵指数 $\mathrm e^{tA}$，并求解初值问题 $\dot x=Ax$、$x\left(0\right)=e_1$，解释轨迹、运动方向和速率。试从微分方程出发，与 @ref(ex-ma-76) 的级数解法互相验证。
 
-$$
- A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
-$$ {numbered=false}
-
-的矩阵指数 $\mathrm{e}^{t A}$，并求解线性常微分方程 $\frac{\mathrm{d} x}{\mathrm{d} t} = A x$（$x\left(0\right) = \left(1, 0\right)^{\mathsf{T}}$），解释解的几何意义。
+**提示**　由 $\dot x_1=-x_2$ 消去第二个分量。矩阵指数的两列各自对应哪个初值？
 :::
 
 ::: solution {fold="closed"}
-因为 $A^2=-I$，偶次幂为 $\left(-1\right)^kI$，奇次幂为 $\left(-1\right)^kA$（指数分别为 $2k,2k+1$）。将绝对收敛的指数级数按奇偶分组，得到 $I\cos t+A\sin t$，即二维旋转矩阵
+因为 $\dot x_2=x_1$，所以 $\ddot x_1=-x_1$。取初值 $e_1$ 时，$x_1\left(0\right)=1$，$\dot x_1\left(0\right)=0$。因此 $x_1=\cos t$，$x_2=-\dot x_1=\sin t$。取初值 $e_2$ 时，对应的初始位置和初始导数为 $0,-1$，故 $x_1=-\sin t$，$x_2=\cos t$。
+
+由 @ref(prop-ma-expm)，这两条解依次为矩阵指数的第一、第二列。于是
 
 $$
-\mathrm{e}^{t A} = \begin{bmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{bmatrix},
+\mathrm e^{tA}=\begin{bmatrix}
+\cos t&-\sin t\\
+\sin t&\cos t
+\end{bmatrix}.
 $$ {numbered=false}
 
-解为 $x\left(t\right) = \left(\cos t, \sin t\right)^{\mathsf{T}}$，几何上表示沿单位圆周的匀速逆时针圆周运动。
+在 $t=0$ 时得到单位阵，对各列求导等于左乘 $A$。又因 $A^2=-I$，上式也等于级数按奇偶次幂分组得到的 $I\cos t+A\sin t$。第一列给出所求解，位置与速度的长度均为 $1$，初速度为 $e_2$，故质点从 $e_1$ 出发沿单位圆逆时针匀速运动。
 :::
 
 ::: exercise {#ex-la-96 title="正规方程的条件数平方与数值稳定性"}

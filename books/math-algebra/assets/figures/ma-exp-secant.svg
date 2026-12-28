@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="332" viewBox="0 0 480 332" role="img" aria-labelledby="title desc">
   <title id="title">指数曲线的割线和切线</title>
-  <desc id="desc">经过点 (0, 1)的两条割线与指数曲线的另一交点分别在横坐标一和二分之一处，割线斜率向一靠近。</desc>
+  <desc id="desc">经过点 (0, 1) 的两条割线与指数曲线的另一交点分别在横坐标一和二分之一处，割线斜率向一靠近。</desc>
   <style>
-    text {font: 17px "Microsoft YaHei",sans-serif;fill:#183653}
-    .math {font: italic 21px Georgia,serif}
-    .axis {stroke:#405770;stroke-width:1.5;fill:none}
+    svg {color-scheme:light dark;--ink:#183653;--axis:#405770;--curve:#1e3a5f;--far:#943451;--near:#aa500b;--tangent:#006c60}
+    @media (prefers-color-scheme:dark) {
+      svg {--ink:#eef6ff;--axis:#b3c5da;--curve:#a2caff;--far:#ff98af;--near:#ffc280;--tangent:#7de0c5}
+    }
+    text {font:17px system-ui,"Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .math {font:italic 21px Georgia,serif}
+    .axis {stroke:var(--axis);stroke-width:1.5;fill:none}
     .guide {stroke:#8497aa;stroke-width:1.1;stroke-dasharray:4 4}
   </style>
-  <rect width="480" height="332" rx="10" fill="#fafcfe"/>
   <g class="guide">
     <path d="M55 180H320 M55 90H320 M175 121.615V270 M295 25.355V270"/>
   </g>
@@ -15,16 +18,16 @@
   <text x="34" y="290">0</text><text x="32" y="186">1</text><text x="32" y="96">2</text>
   <text x="175" y="295" text-anchor="middle">1/2</text><text x="295" y="295" text-anchor="middle">1</text>
   <text x="336" y="289" class="math">x</text><text x="27" y="26" class="math">y</text>
-  <path d="M55 180L295 25.355" stroke="#943451" stroke-width="2.6" fill="none"/>
-  <path d="M55 180L295 63.230" stroke="#b7570c" stroke-width="2.6" stroke-dasharray="9 4" fill="none"/>
-  <path d="M55 180L295 90" stroke="#006c60" stroke-width="2.6" stroke-dasharray="4 4" fill="none"/>
-  <path d="M40.6 185.241 L43.0 184.389 L45.4 183.529 L47.8 182.660 L50.2 181.782 L52.6 180.896 L55.0 180.000 L57.4 179.095 L59.8 178.182 L62.2 177.259 L64.6 176.327 L67.0 175.386 L69.4 174.435 L71.8 173.474 L74.2 172.504 L76.6 171.524 L79.0 170.535 L81.4 169.535 L83.8 168.525 L86.2 167.505 L88.6 166.475 L91.0 165.435 L93.4 164.384 L95.8 163.323 L98.2 162.250 L100.6 161.168 L103.0 160.074 L105.4 158.969 L107.8 157.853 L110.2 156.726 L112.6 155.588 L115.0 154.438 L117.4 153.276 L119.8 152.103 L122.2 150.918 L124.6 149.722 L127.0 148.513 L129.4 147.292 L131.8 146.059 L134.2 144.813 L136.6 143.555 L139.0 142.284 L141.4 141.000 L143.8 139.704 L146.2 138.394 L148.6 137.072 L151.0 135.736 L153.4 134.386 L155.8 133.023 L158.2 131.647 L160.6 130.256 L163.0 128.852 L165.4 127.433 L167.8 126.001 L170.2 124.553 L172.6 123.092 L175.0 121.615 L177.4 120.124 L179.8 118.618 L182.2 117.096 L184.6 115.559 L187.0 114.007 L189.4 112.439 L191.8 110.856 L194.2 109.257 L196.6 107.641 L199.0 106.009 L201.4 104.361 L203.8 102.696 L206.2 101.015 L208.6 99.317 L211.0 97.601 L213.4 95.869 L215.8 94.119 L218.2 92.351 L220.6 90.566 L223.0 88.762 L225.4 86.941 L227.8 85.101 L230.2 83.243 L232.6 81.366 L235.0 79.470 L237.4 77.555 L239.8 75.621 L242.2 73.667 L244.6 71.694 L247.0 69.701 L249.4 67.688 L251.8 65.655 L254.2 63.601 L256.6 61.527 L259.0 59.432 L261.4 57.316 L263.8 55.178 L266.2 53.019 L268.6 50.838 L271.0 48.636 L273.4 46.411 L275.8 44.164 L278.2 41.894 L280.6 39.602 L283.0 37.286 L285.4 34.947 L287.8 32.585 L290.2 30.199 L292.6 27.789 L295.0 25.355 L297.4 22.896" stroke="#1e3a5f" stroke-width="3" fill="none"/>
-  <g fill="#1e3a5f"><circle cx="55" cy="180" r="5"/><circle cx="175" cy="121.615" r="5"/><circle cx="295" cy="25.355" r="5"/></g>
-  <path d="M345 37h32" stroke="#1e3a5f" stroke-width="3"/>
+  <path d="M55 180L295 25.355" stroke="var(--far)" stroke-width="2.6" fill="none"/>
+  <path d="M55 180L295 63.230" stroke="var(--near)" stroke-width="2.6" stroke-dasharray="9 4" fill="none"/>
+  <path d="M55 180L295 90" stroke="var(--tangent)" stroke-width="2.6" stroke-dasharray="4 4" fill="none"/>
+  <path d="M40.6 185.241 L43.0 184.389 L45.4 183.529 L47.8 182.660 L50.2 181.782 L52.6 180.896 L55.0 180.000 L57.4 179.095 L59.8 178.182 L62.2 177.259 L64.6 176.327 L67.0 175.386 L69.4 174.435 L71.8 173.474 L74.2 172.504 L76.6 171.524 L79.0 170.535 L81.4 169.535 L83.8 168.525 L86.2 167.505 L88.6 166.475 L91.0 165.435 L93.4 164.384 L95.8 163.323 L98.2 162.250 L100.6 161.168 L103.0 160.074 L105.4 158.969 L107.8 157.853 L110.2 156.726 L112.6 155.588 L115.0 154.438 L117.4 153.276 L119.8 152.103 L122.2 150.918 L124.6 149.722 L127.0 148.513 L129.4 147.292 L131.8 146.059 L134.2 144.813 L136.6 143.555 L139.0 142.284 L141.4 141.000 L143.8 139.704 L146.2 138.394 L148.6 137.072 L151.0 135.736 L153.4 134.386 L155.8 133.023 L158.2 131.647 L160.6 130.256 L163.0 128.852 L165.4 127.433 L167.8 126.001 L170.2 124.553 L172.6 123.092 L175.0 121.615 L177.4 120.124 L179.8 118.618 L182.2 117.096 L184.6 115.559 L187.0 114.007 L189.4 112.439 L191.8 110.856 L194.2 109.257 L196.6 107.641 L199.0 106.009 L201.4 104.361 L203.8 102.696 L206.2 101.015 L208.6 99.317 L211.0 97.601 L213.4 95.869 L215.8 94.119 L218.2 92.351 L220.6 90.566 L223.0 88.762 L225.4 86.941 L227.8 85.101 L230.2 83.243 L232.6 81.366 L235.0 79.470 L237.4 77.555 L239.8 75.621 L242.2 73.667 L244.6 71.694 L247.0 69.701 L249.4 67.688 L251.8 65.655 L254.2 63.601 L256.6 61.527 L259.0 59.432 L261.4 57.316 L263.8 55.178 L266.2 53.019 L268.6 50.838 L271.0 48.636 L273.4 46.411 L275.8 44.164 L278.2 41.894 L280.6 39.602 L283.0 37.286 L285.4 34.947 L287.8 32.585 L290.2 30.199 L292.6 27.789 L295.0 25.355 L297.4 22.896" stroke="var(--curve)" stroke-width="3" fill="none"/>
+  <g fill="var(--curve)"><circle cx="55" cy="180" r="5"/><circle cx="175" cy="121.615" r="5"/><circle cx="295" cy="25.355" r="5"/></g>
+  <path d="M345 37h32" stroke="var(--curve)" stroke-width="3"/>
   <text x="386" y="43" class="math">y = e<tspan dy="-8" font-size="14">x</tspan></text>
   <text x="347" y="85" font-weight="bold">直线斜率</text>
-  <path d="M345 111h32" stroke="#943451" stroke-width="2.6"/><text x="385" y="117">1.718…</text>
-  <path d="M345 147h32" stroke="#b7570c" stroke-width="2.6" stroke-dasharray="9 4"/><text x="385" y="153">1.297…</text>
-  <path d="M345 183h32" stroke="#006c60" stroke-width="2.6" stroke-dasharray="4 4"/><text x="385" y="189">1</text>
+  <path d="M345 111h32" stroke="var(--far)" stroke-width="2.6"/><text x="385" y="117">1.718…</text>
+  <path d="M345 147h32" stroke="var(--near)" stroke-width="2.6" stroke-dasharray="9 4"/><text x="385" y="153">1.297…</text>
+  <path d="M345 183h32" stroke="var(--tangent)" stroke-width="2.6" stroke-dasharray="4 4"/><text x="385" y="189">1</text>
   <text x="76" y="213">共同点 (0, 1)</text>
 </svg>
