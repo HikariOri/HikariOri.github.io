@@ -111,6 +111,7 @@ $$ {numbered=false}
 | 缩放（沿坐标轴缩放 $s_x, s_y$ 倍） | $\begin{bmatrix} s_x & 0 \\ 0 & s_y \end{bmatrix}$ |
 | 逆时针旋转角 $\theta$ | $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ |
 | 水平剪切（剪切因子 $k$） | $\begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}$ |
+| 竖直剪切（剪切因子 $k$） | $\begin{bmatrix}1&0\\k&1\end{bmatrix}$ |
 | 关于 $Y$ 轴反射 | $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$ |
 | 向 $X$ 轴正交投影 | $\begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ |
 :::
@@ -187,7 +188,18 @@ $$ {numbered=false}
 
 相似矩阵描述同一算子在不同基下的作用。取单位矩阵、逆矩阵及两个过渡矩阵的乘积，分别得到相似关系的自反性、对称性和传递性，故相似是 @ref(math-foundations::def-sets-equiv-relation, text="等价关系")。下文还会用另一种思路找到这组基，见 @ref(ex-la-running-eigen)。
 
-### 仿射变换与齐次坐标
+### 绕给定轴旋转 {#sec-la-axis-rotation}
+
+设旋转轴过原点，单位方向为 $u$。选取与 $u$ 垂直的单位向量 $v$，令 $w=u\times v$。则 $Q=\begin{bmatrix}v&w&u\end{bmatrix}$ 是保定向的正交矩阵。先用 $Q^{\mathsf T}$ 读出这组基下的坐标，在前两个坐标上使用 @ref(tab-la-2d-transforms) 中的旋转，最后用 $Q$ 变回原坐标。记 $c=\cos\theta$、$s=\sin\theta$，得到
+
+$$
+R_u\left(\theta\right)
+=Q\begin{bmatrix}c&-s&0\\s&c&0\\0&0&1\end{bmatrix}Q^{\mathsf T}.
+$$ {numbered=false}
+
+代入 $u$ 得到 $u$，代入 $v$ 得到 $cv+sw$。这两次检验分别确认了旋转轴和正角方向。另一种表示见 @ref(quaternions-and-3d-rotation::sec-texel-post, text="四元数与三维旋转")。
+
+### 仿射变换与齐次坐标 {#sec-la-affine-graphics}
 
 在几何建模与计算机图形学中，经常需要将线性变换与平移组合为仿射变换（Affine Transformation）$T\left(\mathbf{x}\right) = \mathbf{A}\mathbf{x} + \mathbf{b}$。当 $\mathbf{b} \neq \mathbf{0}$ 时，$T\left(\mathbf{0}\right) = \mathbf{b} \neq \mathbf{0}$，故仿射变换不是原空间上的线性映射。为此引入齐次坐标（Homogeneous Coordinates），在三维点末尾补 $1$ 升维至 $\RR^4$，便将仿射变换统一为单个 $4 \times 4$ 矩阵乘法：
 
@@ -198,6 +210,23 @@ $$
 $$ {#eq-la-homogeneous}
 
 点的末分量为 $1$。两点相减得到的位移末分量为 $0$，从而平移项对位移没有影响。把平移、旋转与缩放写成这种矩阵，就能通过矩阵连乘构造模型矩阵和视图矩阵，见 @ref(ex-la-40)。在透视投影中，变换结果的末分量 $w$ 可能不再是 $1$，只有 $w\ne0$ 时才能把前三个分量除以 $w$ 得到普通坐标。
+
+![穿过原点的同一条直线分别与末坐标为一、二、三的平面相交](../assets/figures/la-homogeneous-points.png) {#fig-la-homogeneous-points caption="三个交点的前两项分别除以末坐标，都得到平面上的点 (1, 2)。"}
+
+二维点的齐次表示 $\left(x,y,w\right)$ 在 $w\ne0$ 时还原为 $\left(x/w,y/w\right)$。所有分量同时乘以同一非零数，所得点不变。三维点同理。若旋转轴经过点 $p$，将原点移到 $p$，旋转后再移回，便得到 $x\mapsto p+R_u\left(\theta\right)\left(x-p\right)$。
+
+::: example {#exa-la-trs title="缩放、旋转和平移按什么次序相乘"}
+采用列向量。设二维齐次变换 $S$ 将横坐标放大两倍，$R$ 绕原点逆时针旋转直角，$T$ 沿横轴平移三单位。要依次执行这三步，矩阵乘积为 $TRS$。省略恒为 $1$ 的末坐标，点的变化为
+
+$$
+\begin{aligned}
+(1,0)&\xrightarrow{S}(2,0)\xrightarrow{R}(0,2),\\
+(0,2)&\xrightarrow{T}(3,2).
+\end{aligned}
+$$ {numbered=false}
+
+若先平移再缩放和旋转，终点变为 $\left(0,8\right)$。同一组变换作用于位移时，平移不起作用。模型、视图与投影的组合见 @ref(games101-transformation::sec-texel-post, text="GAMES101 变换")。
+:::
 
 ::: exercise {#ex-la-basis-check title="把新旧坐标分开"}
 沿用 @ref(ex-la-basis-similarity) 中的 $\mathcal B$ 与测量规则 $T$，某向量的旧坐标为 $\left(1,7\right)^{\mathsf T}$。求新坐标，再求它经 $T$ 作用后的旧坐标。

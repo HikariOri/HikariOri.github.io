@@ -87,6 +87,28 @@ $$ {numbered=false}
 | 帕塞瓦尔恒等式（标准正交基 $\left\{\mathbf{e}_i\right\}$） | $\displaystyle \left\lVert \mathbf{v} \right\rVert^2 = \sum_i \left\lvert \left\langle \mathbf{v}, \mathbf{e}_i \right\rangle \right\rvert^2$ |
 :::
 
+### 长度和距离可以反推内积吗 {#sec-la-metric-structure}
+
+度量 $d$ 要求非负、对称，且仅在两点相同时为零，还须满足三角不等式。范数给出度量 $d\left(u,v\right)=\left\lVert u-v\right\rVert$，因而同时平移两点保持距离，同时缩放两点则按因子的绝对值缩放距离。反过来，在实直线上令任意两个不同点的距离均为 $1$，也满足度量公理，却不满足这个缩放规律。
+
+![线性空间与度量空间的交叠区域中标出赋范空间及内积空间](../assets/figures/la-space-structures.png) {#fig-la-space-structures caption="按已给定的结构读图。内积诱导范数，范数诱导距离。即使同时给了线性运算和距离，两者也未必相容。"}
+
+内积诱导的范数还满足平行四边形恒等式。展开内积有
+
+$$
+\begin{aligned}
+&\left\lVert u+v\right\rVert^2+\left\lVert u-v\right\rVert^2\\
+&=2\left\lVert u\right\rVert^2+2\left\lVert v\right\rVert^2.
+\end{aligned}
+$$ {numbered=false}
+
+在 $\RR^2$ 取 $u=e_1,v=e_2$，若用 $1$ 范数，左边为 $8$，右边为 $4$。所以这个长度不能来自内积。反过来，若已知实范数由某个内积诱导，则展开两项的差即可恢复内积。
+
+$$
+\left\langle u,v\right\rangle
+=\frac{\left\lVert u+v\right\rVert^2-\left\lVert u-v\right\rVert^2}{4}.
+$$ {numbered=false}
+
 ### 标准正交基、Gram–Schmidt 正交化与正交投影
 
 内积为零称为正交（orthogonal），记作 $u\perp v$。两两正交且各自范数为 $1$ 的基称为标准正交基（orthonormal basis）。设 $q_1,\ldots,q_n$ 是这样一组基。将 $v=\displaystyle\sum_i c_iq_i$ 与 $q_j$ 做内积，因 $\left\langle q_i,q_j\right\rangle=\delta_{ij}$，只剩一项 $c_j$。于是

@@ -61,6 +61,14 @@ $$ {numbered=false}
 
 ## 线性空间的典型实例 {#sec-la-vector-examples}
 
+::: example {#exa-la-graphics-dimensions title="一幅二维图像有多少个坐标"}
+顶点位置用三个实数记录，沿曲面的两个参数方向求导，得到的切向量仍在三维空间中。把整张网格的顶点坐标依次排成一列，若 $15153$ 个顶点都可自由移动，就需要 $3\times15153=45459$ 个标量。固定部分顶点或施加约束，独立自由度会减少。
+
+对一张 $1920\times1080$ 的灰度图，每个像素记录一个实数，共有 $2073600$ 个坐标。二维描述的是像素的位置，向量维数则由要保存的独立数值个数决定。例如在 $100^3$ 个网格单元的流体模拟中，每格存一个压力就有一百万个未知量。
+
+RGB 和 CMYK 分别用三个和四个通道。计算时可以在实向量空间中组合通道，实际允许的色值范围却未必对加法或数乘封闭。参见 @ref(games101-color-and-perception::sec-texel-post, text="颜色与感知")。
+:::
+
 ::: example {#ex-la-function-pointwise title="多项式的向量加法"}
 设 $p\left(t\right)=1+t$，$q\left(t\right)=1-t$。按函数值计算，$2p\left(t\right)+q\left(t\right)=2+2t+1-t=3+t$。按常数项、一次项的顺序排列系数，则
 

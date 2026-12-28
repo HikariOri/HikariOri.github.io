@@ -89,7 +89,7 @@ title: 个人学习笔记
 
 ## 数学参考
 
-> 站内矩阵求导速查与系统推导参见 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵分析基础")、@ref(notes::ch-notes-matrix-analysis, text="矩阵分析笔记") 与 @ref(math-algebra::sec-ma-matrix-calculus, text="矩阵微分与梯度")。
+> 站内推导见 @ref(math-algebra::sec-la-mat-calc, text="方向导数与雅可比矩阵")、@ref(math-algebra::sec-ma-matrix-calculus, text="矩阵微分与梯度") 和 @ref(math-algebra::sec-ma-structured-complex-calc, text="结构化矩阵与复变量求导")。
 
 <details>
 <summary>矩阵求导公式的数学推导（知乎）</summary>

@@ -129,6 +129,26 @@ $$ {#eq-prob-dirichlet}
 
 4. Copula 与斯克拉（Sklar）定理：在一般非高斯情形下，仅知边缘分布无法唯一确定联合分布，两者之间的桥梁正是联结函数（Copula）。
 
+#### 威沙特与逆威沙特分布的参数 {#sec-prob-wishart}
+
+上面的构造说明了自由度为整数时的情形。推广到实数 $\nu>p-1$，取正定尺度矩阵 $\Sigma$。在实对称正定锥上，以独立的上三角元素为坐标，$W\sim\mathcal W_p(\nu,\Sigma)$ 的密度正比于
+
+$$
+(\det W)^{(\nu-p-1)/2}
+\exp\left(-\tfrac12\operatorname{tr}(\Sigma^{-1}W)\right).
+$$ {numbered=false}
+
+它的均值为 $\nu\Sigma$。对正定矩阵 $\Psi$，约定 $M\sim\mathcal{IW}_p(\nu,\Psi)$ 表示 $M^{-1}\sim\mathcal W_p(\nu,\Psi^{-1})$。取逆时还要计入雅可比因子。将 $M$ 正交对角化，记其特征值为 $\lambda_i$。在这组基下，取逆的微分把扰动 $H$ 变为 $-M^{-1}HM^{-1}$，第 $(i,j)$ 个独立坐标的伸缩比为 $1/(\lambda_i\lambda_j)$。对 $i\le j$ 相乘，每个特征值在分母中出现 $p+1$ 次。因此雅可比绝对值为 $(\det M)^{-(p+1)}$，逆威沙特密度正比于
+
+$$
+(\det M)^{-(\nu+p+1)/2}
+\exp\left(-\tfrac12\operatorname{tr}(\Psi M^{-1})\right).
+$$ {numbered=false}
+
+只有 $\nu>p+1$ 时均值才存在，此时 $\mathbb E[M]=\Psi/(\nu-p-1)$。取 $p=1$ 就得到逆伽马分布，可用来检查行列式的指数。
+
+#### 边缘分布与相依结构
+
 ::: theorem {#thm-prob-sklar title="斯克拉定理（Sklar's Theorem）"}
 设二维随机向量 $\left(X, Y\right)$ 具有联合 CDF $F_{X,Y}\left(x, y\right)$ 及边缘 CDF $F_X\left(x\right), F_Y\left(y\right)$，则存在一个定义在 $\left[0, 1\right]^2$ 上、且边缘均为 $\mathcal{U}\left(0, 1\right)$ 的联合分布函数（称为 Copula）$C \colon \left[0, 1\right]^2 \to \left[0, 1\right]$，使得
 

@@ -652,6 +652,8 @@ $$ {numbered=false}
 
 回顾 @ref(sec-la-generalized-inverse)，要从输出恢复输入，先投影到可达到的输出空间，再在核的正交补中求原像。由 $Av_i=\sigma_i u_i$ 可知，对每个正奇异值，只须将 $u_i$ 方向的分量除以 $\sigma_i$ 并移到 $v_i$ 方向。
 
+只要求 $AGA=A$，就能保证对每个相容的右端 $b=Ax$，向量 $Gb$ 是方程的解。满足这一条件的 $G$ 称为广义逆，通常有许多个。例如 $A=[1\;0]$ 时，任意 $G=(1,t)^{\mathsf T}$ 都可行，但只有 $t=0$ 能让所有解 $Gb$ 都取到最小范数。对不相容的右端还要指定投影方式。下面的构造同时选定这两步。
+
 ::: definition {#def-ma-pinv title="Moore–Penrose 伪逆"}
 设 $A \in \CC^{m \times n}$ 的奇异值分解为 $A = U\Sigma V^{\mathrm{H}}$，定义其 Moore–Penrose 伪逆为
 
@@ -691,6 +693,8 @@ $$ {numbered=false}
 | 满行秩 | $A^+ = A^{\mathrm{H}}\left(A A^{\mathrm{H}}\right)^{-1}$ |
 | 一般秩亏矩阵 | $A^+ = V\Sigma^+ U^{\mathrm{H}}$（由 SVD 计算） |
 :::
+
+对幂等矩阵 $P$，由 $P^2=P$ 可知 $I-P$ 也幂等，且 $P$ 在像上为恒等映射，在核上为零，故 $\tr P=\rank P$。什么时候 $P^+=P$？若成立，Penrose 条件要求 $PP^+=P$ 为埃尔米特矩阵。反过来，若 $P$ 为埃尔米特矩阵，把 $P$ 自身代入四式即可验证。因此恰好是正交投影满足这一等式。
 
 ::: proposition {#prop-ma-pinv-props title="Moore–Penrose 伪逆的核心代数性质与满秩分解公式"}
 设 $A \in \CC^{m \times n}$，$B \in \CC^{p \times q}$，则伪逆满足如下基本恒等式[@petersen-matrix-cookbook]：

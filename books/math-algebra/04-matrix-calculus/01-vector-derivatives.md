@@ -45,11 +45,27 @@ $$ {numbered=false}
 
 它给出了非线性映射在 $\mathbf{x}$ 附近的最佳局部线性近似：$\mathbf{f}\left(\mathbf{x} + \Delta\mathbf{x}\right) = \mathbf{f}\left(\mathbf{x}\right) + \mathbf{J}_{\mathbf{f}}\left(\mathbf{x}\right)\Delta\mathbf{x} + o\left(\left\lVert \Delta\mathbf{x} \right\rVert_2\right)$。当 $m = n$ 时，雅可比行列式 $\det\left(\mathbf{J}_{\mathbf{f}}\right)$ 刻画局部有向体积伸缩倍率，对应多元微积分换元因子 $\mathrm{d}\mathbf{y} = \left\lvert \det\left(\mathbf{J}_{\mathbf{f}}\right) \right\rvert \dif \mathbf{x}$，这正是概率密度变量变换与归一化流（Normalizing Flow）的核心公式。
 
+用一个矩形例子可以辨认两种常见的导数布局。令 $f(x)=(x_1+2x_2,x_2-x_3)^{\mathsf T}$。本书把输出编号放在行上（分子布局），于是
+
+$$
+J_f=\begin{bmatrix}1&2&0\\0&1&-1\end{bmatrix}.
+$$ {numbered=false}
+
+它把三个输入增量变成两个输出增量。采用分母布局的表格会列出 $3\times 2$ 的 $J_f^{\mathsf T}$。当输出只有一个标量时，本书的雅可比矩阵是一行，梯度是这一行的转置。查表时可用 $\dif f=J_f\,\dif x$ 检查乘法的方向。
+
 对二阶可微标量函数 $f \colon \RR^n \to \RR$，其二阶偏导数构成海森矩阵（Hessian Matrix）$\mathbf{H}_f\left(\mathbf{x}\right) = \nabla^2 f\left(\mathbf{x}\right) \in \RR^{n \times n}$，分量为 $\left(\mathbf{H}_f\right)_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}$。当二阶偏导连续时，由施瓦茨混合偏导对称定理，$\mathbf{H}_f$ 必为实对称矩阵，从而可通过二阶泰勒展开刻画函数的局部曲率：
 
 $$
-f\left(\mathbf{x} + \Delta\mathbf{x}\right) = f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \Delta\mathbf{x} + \frac{1}{2}\Delta\mathbf{x}^{\mathsf{T}} \mathbf{H}_f\left(\mathbf{x}\right) \Delta\mathbf{x} + o\left(\left\lVert \Delta\mathbf{x} \right\rVert_2^2\right).
+\begin{aligned}
+&f(x+h)-f(x)\\
+&=\nabla f(x)^{\mathsf T}h+\tfrac12 h^{\mathsf T}H_f(x)h\\
+&\quad+o(\lVert h\rVert_2^2).
+\end{aligned}
 $$ {#eq-la-taylor2}
+
+例如 $q(x)=x^{\mathsf T}Ax$ 的梯度为 $(A+A^{\mathsf T})x$，海森矩阵为 $A+A^{\mathsf T}$。取 $A=ab^{\mathsf T}$，便得到两个线性函数之积 $(a^{\mathsf T}x)(b^{\mathsf T}x)$ 的海森矩阵 $ab^{\mathsf T}+ba^{\mathsf T}$。
+
+在无约束问题的内点，若梯度为零，二阶项的符号就很关键。海森矩阵正定时有严格局部极小值，负定时有严格局部极大值，不定时沿不同方向可分别找到更大和更小的值。若只知道半正定，零曲率方向还要继续考察。比如 $x^4$ 和 $-x^4$ 在原点的一、二阶导数都为零，极值类型却相反。
 
 ::: example {#ex-la-gradient-ols title="从误差的一阶变化读出梯度"}
 取 $f\left(\mathbf x\right)=\frac12\left\|\mathbf A\mathbf x-\mathbf b\right\|_2^2$，令 $\mathbf r=\mathbf A\mathbf x-\mathbf b$。沿任意方向 $\mathbf h$ 移动 $t$ 步，展开平方得到
@@ -70,7 +86,10 @@ $$ {numbered=false}
 在一般赋范矩阵空间上，导数最统一且无歧义的定义是 Fréchet 导数：若存在有界线性算子 $DF\left(\mathbf{X}\right)$ 使得对任意微小扰动 $\mathbf{E}$ 满足
 
 $$
-F\left(\mathbf{X} + \mathbf{E}\right) = F\left(\mathbf{X}\right) + DF\left(\mathbf{X}\right)\left[\mathbf{E}\right] + o\left(\left\lVert \mathbf{E} \right\rVert\right),
+\begin{aligned}
+&F(X+E)-F(X)\\
+&=DF(X)[E]+o(\lVert E\rVert),
+\end{aligned}
 $$ {numbered=false}
 
 则称 $DF\left(\mathbf{X}\right)$ 为 $F$ 在 $\mathbf{X}$ 处的 Fréchet 导数，对应全微分记作 $\mathrm{d}F = DF\left(\mathbf{X}\right)\left[\mathrm{d}\mathbf{X}\right]$。例如，对矩阵平方映射 $F\left(\mathbf{X}\right) = \mathbf{X}^2$，展开 $\left(\mathbf{X} + \mathbf{E}\right)^2 = \mathbf{X}^2 + \mathbf{X}\mathbf{E} + \mathbf{E}\mathbf{X} + \mathbf{E}^2$，立得 $DF\left(\mathbf{X}\right)\left[\mathbf{E}\right] = \mathbf{X}\mathbf{E} + \mathbf{E}\mathbf{X}$；由于矩阵乘法一般不交换，绝不可误写作 $2\mathbf{X}\mathbf{E}$。
@@ -84,8 +103,10 @@ $$ {#eq-la-backprop}
 常见向量函数的梯度与雅可比矩阵归纳于 @ref(tab-la-vector-calculus)（其中 $\mathbf{A}, \mathbf{a}, \mathbf{b}$ 均为与 $\mathbf{x}$ 无关的常量）。此外，对非零向量的单位化映射 $\mathbf{y} = \mathbf{x} / \left\lVert \mathbf{x} \right\rVert_2$，直接求微分可得其雅可比矩阵为
 
 $$
-\mathbf{J}_{\mathbf{y}}\left(\mathbf{x}\right) = \frac{1}{\left\lVert \mathbf{x} \right\rVert_2} \mathbf{I} - \frac{\mathbf{x}\mathbf{x}^{\mathsf{T}}}{\left\lVert \mathbf{x} \right\rVert_2^3}
-  = \frac{1}{\left\lVert \mathbf{x} \right\rVert_2}\left(\mathbf{I} - \mathbf{y}\mathbf{y}^{\mathsf{T}}\right),
+\begin{aligned}
+J_y(x)&=\frac{I}{\lVert x\rVert_2}-\frac{xx^{\mathsf T}}{\lVert x\rVert_2^3}\\
+&=\frac{I-yy^{\mathsf T}}{\lVert x\rVert_2},
+\end{aligned}
 $$ {numbered=false}
 
 其几何含义恰是将微小扰动正交投影到垂直于 $\mathbf{y}$ 的单位球切平面上并按半径倒数缩放。

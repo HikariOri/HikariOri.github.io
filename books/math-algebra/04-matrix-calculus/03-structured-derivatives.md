@@ -11,7 +11,7 @@ title: "结构化求导与矩阵函数的微分（选读）"
 
 ### 结构化矩阵求导与复矩阵 Wirtinger 微积分 {#sec-ma-structured-complex-calc}
 
-@ref(tab-ma-mat-grads) 中的全部公式均隐含一个关键前提：矩阵 $\mathbf{X}$ 的各元素相互独立（$\frac{\partial X_{kl}}{\partial X_{ij}} = \delta_{ik}\delta_{lj}$）。然而在实际统计与信号处理中，自变量常受对称性、对角性或 Toeplitz 等线性结构约束；此时直接套用无约束梯度会导致非对角元系数遗漏一半[@petersen-matrix-cookbook]。
+@ref(tab-ma-mat-grads) 中的全部公式均隐含一个关键前提：矩阵 $\mathbf{X}$ 的各元素相互独立（$\frac{\partial X_{kl}}{\partial X_{ij}} = \delta_{ik}\delta_{lj}$）。然而在实际统计与信号处理中，自变量常受对称性、对角性或 Toeplitz 等线性结构约束；同一参数每出现一次，就要计入该位置的贡献。例如对称 Toeplitz 矩阵的一条副对角线与其镜像共用参数，求该参数的导数时要把两条线上的梯度分量相加[@petersen-matrix-cookbook]。
 
 记第 $\left(i, j\right)$ 单元素矩阵（Single-entry Matrix）为 $\mathbf{J}^{ij} \coloneqq \mathbf{e}_i \mathbf{e}_j^{\mathsf{T}}$（仅在 $\left(i, j\right)$ 位置为 $1$、其余全为 $0$），并定义结构化矩阵 $\mathbf{A}$ 对应的结构矩阵为 $\mathbf{S}^{ij} \coloneqq \frac{\partial \mathbf{A}}{\partial A_{ij}}$。若记 $\mathbf{G} \coloneqq \left.\frac{\partial f}{\partial \mathbf{A}}\right\rvert_{\text{无约束}}$，则由链式法则立得结构化导数通式：
 
@@ -39,11 +39,13 @@ $$ {#eq-ma-sym-deriv}
 
 需要注意，在对称矩阵驻点优化（例如高斯协方差极大似然 $\min_{\boldsymbol{\Sigma} \succ \mathbf{0}}\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$）中，由于 $\mathbf{G} + \mathbf{G}^{\mathsf{T}} - \mathbf{G} \circ \mathbf{I} = \mathbf{0} \iff \mathbf{G} + \mathbf{G}^{\mathsf{T}} = \mathbf{0}$，当无约束梯度 $\mathbf{G}$ 本身已对称时，令 $\mathbf{G} = \mathbf{0}$ 与令对称结构导数为零给出完全相同的驻点；计算各独立参数的偏导数时采用 @ref(eq-ma-sym-deriv)。若在对称矩阵空间中采用 Frobenius 内积，梯度则为 $\left(G+G^{\mathsf T}\right)/2$。这是因为对称扰动 $H$ 与 $G$ 的反对称部分正交。
 
-在通信、雷达、量子控制与复值神经网络中，还常需对复变量 $\mathbf{z} \in \CC^n$ 或复矩阵 $\mathbf{Z} \in \CC^{m \times n}$ 的实值目标函数 $f\left(\mathbf{Z}\right) \in \RR$ 求导。由于非常值实值函数不满足 Cauchy–Riemann 方程、并非复解析函数，经典复导数不存在，需采用 **Wirtinger 微积分**（广义复导数）[@petersen-matrix-cookbook]。将 $z = x + \mathrm{i}y$ 与其共轭 $z^* = x - \mathrm{i}y$ 视作形式独立变量，定义两个一阶偏导算子：
+在通信、雷达、量子控制与复值神经网络中，还常需对复变量 $\mathbf{z} \in \CC^n$ 或复矩阵 $\mathbf{Z} \in \CC^{m \times n}$ 的实值目标函数 $f\left(\mathbf{Z}\right) \in \RR$ 求导。非常值实值函数在连通开集上不可能处处全纯。对实部、虚部分别可微的情形，可使用 **Wirtinger 微积分**（广义复导数）[@petersen-matrix-cookbook]。将 $z = x + \mathrm{i}y$ 与其共轭 $z^* = x - \mathrm{i}y$ 视作形式独立变量，定义两个一阶偏导算子：
 
 $$
-\frac{\partial f}{\partial z} \coloneqq \frac{1}{2}\left(\frac{\partial f}{\partial x} - \mathrm{i}\frac{\partial f}{\partial y}\right), \qquad
-  \frac{\partial f}{\partial z^*} \coloneqq \frac{1}{2}\left(\frac{\partial f}{\partial x} + \mathrm{i}\frac{\partial f}{\partial y}\right).
+\begin{aligned}
+\frac{\partial f}{\partial z}&=\tfrac12(f_x-\mathrm i f_y),\\
+\frac{\partial f}{\partial z^*}&=\tfrac12(f_x+\mathrm i f_y).
+\end{aligned}
 $$ {#eq-ma-wirtinger}
 
 当 $f$ 全纯时，$\frac{\partial f}{\partial z^*} = 0$ 且 $\frac{\partial f}{\partial z}$ 退化为常规复导数。对一般非解析复合函数 $g\left(u\left(x\right)\right)$，链式法则为 $\frac{\partial g}{\partial x} = \frac{\partial g}{\partial u}\frac{\partial u}{\partial x} + \frac{\partial g}{\partial u^*}\frac{\partial u^*}{\partial x}$。考察实值函数 $f\left(\mathbf{Z}\right) \in \RR$ 的一阶全微分
@@ -55,54 +57,68 @@ $$ {numbered=false}
 由 Cauchy–Schwarz 不等式立知，$f$ 在复矩阵空间中的**最速上升方向**（Brandwood 复梯度）由共轭导数的两倍给出：
 
 $$
-\nabla_{\mathbf{Z}} f \coloneqq 2\frac{\partial f}{\partial \mathbf{Z}^*}
-  = \frac{\partial f}{\partial \operatorname{Re}\mathbf{Z}} + \mathrm{i}\frac{\partial f}{\partial \operatorname{Im}\mathbf{Z}}.
+\begin{aligned}
+\nabla_Z f&=2\frac{\partial f}{\partial Z^*}\\
+&=\frac{\partial f}{\partial\operatorname{Re}Z}
++\mathrm i\frac{\partial f}{\partial\operatorname{Im}Z}.
+\end{aligned}
 $$ {#eq-ma-complex-grad}
 
-例如对 $f\left(\mathbf{X}\right) = \left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2 = \tr\left(\mathbf{X}\mathbf{X}^{\mathrm{H}}\right)$，有 $\frac{\partial f}{\partial \mathbf{X}} = \mathbf{X}^*$、$\frac{\partial f}{\partial \mathbf{X}^*} = \mathbf{X}$，故复梯度为 $\nabla_{\mathbf{X}} \tr\left(\mathbf{X}\mathbf{X}^{\mathrm{H}}\right) = 2\mathbf{X}$；对复二次行列式 $h\left(\mathbf{X}\right) = \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)$（$\mathbf{X} \in \CC^{m \times n}$ 满列秩），直接对 $\mathbf{X}$ 与 $\mathbf{X}^*$ 分别求 Wirtinger 导数得
+例如 $f\left(X\right)=\tr\left(XX^{\mathrm H}\right)$ 是各元素模平方之和。对 $X$ 与逐项共轭 $\overline X$ 的偏导分别是 $\overline X$ 和 $X$，所以复梯度为 $2X$。
+
+### 分开计算复二次型中两处变量的贡献
+
+设 $X\in\CC^{m\times n}$，$A$ 是 $m$ 阶复常矩阵。令 $G=X^{\mathrm H}AX$，$h=\det G$。若 $G$ 可逆，记 $K=G^{-1}$。在 @ref(eq-ma-jacobi) 中代入
+
+$$
+\dif G=\left(\dif\overline X\right)^{\mathsf T}AX+X^{\mathrm H}A\,\dif X.
+$$ {numbered=false}
+
+第一项给出逐项共轭变量的系数，第二项给出原变量的系数。按元素排成与 $X$ 同形的矩阵，得到
 
 $$
 \begin{aligned}
-\frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}} &= \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\left(\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}\mathbf{X}^{\mathrm{H}}\mathbf{A}\right)^{\mathsf{T}}, \\
-\frac{\partial \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)}{\partial \mathbf{X}^*} &= \det\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)\mathbf{A}\mathbf{X}\left(\mathbf{X}^{\mathrm{H}}\mathbf{A}\mathbf{X}\right)^{-1}.
+\frac{\partial h}{\partial X}
+&=h\left(KX^{\mathrm H}A\right)^{\mathsf T},\\
+\frac{\partial h}{\partial\overline X}
+&=hAXK.
 \end{aligned}
 $$ {#eq-ma-complex-det-deriv}
 
-此外，若需在仅支持实矩阵求逆的环境中计算复方阵 $\mathbf{A} + \mathrm{i}\mathbf{B}$（$\mathbf{A}, \mathbf{B} \in \RR^{n \times n}$）的逆，选取实参数 $t \in \RR$ 使 $\mathbf{E} \coloneqq \mathbf{A} + t\mathbf{B}$ 可逆并令 $\mathbf{F} \coloneqq \mathbf{B} - t\mathbf{A}$，则可借助实矩阵求逆精确给出
+若 $G$ 奇异，在两式中把 $hK$ 换成 $\adj G$ 仍成立。仅有 $X$ 满列秩并不能保证 $G$ 可逆。例如 $A=\diag\left(1,-1\right)$，$X=\left(1,1\right)^{\mathsf T}$ 时 $G=0$。若 $A$ 为埃尔米特矩阵，则 $h$ 为实值，可直接按 @ref(eq-ma-complex-grad) 读出相应的实值目标梯度。
 
-$$
-\left(\mathbf{A} + \mathrm{i}\mathbf{B}\right)^{-1}
-  = \left(\mathbf{E} + \mathbf{F}\mathbf{E}^{-1}\mathbf{F}\right)^{-1}\left(\mathbf{I} - t\mathbf{F}\mathbf{E}^{-1}\right)
-    - \mathrm{i}\left(\mathbf{E} + \mathbf{F}\mathbf{E}^{-1}\mathbf{F}\right)^{-1}\left(t\mathbf{I} + \mathbf{F}\mathbf{E}^{-1}\right)
-$$ {#eq-ma-complex-inv}
-
-（当 $\mathbf{A}$ 本身可逆时取 $t = 0$，即退化为 $\left(\mathbf{A} + \mathbf{B}\mathbf{A}^{-1}\mathbf{B}\right)^{-1}\left(\mathbf{I} - \mathrm{i}\mathbf{B}\mathbf{A}^{-1}\right)$）[@petersen-matrix-cookbook]。
+若任务是用实数运算求复矩阵的逆，见 @ref(sec-ma-real-complex-inv)。那里只需拆分实部与虚部，无须求导。
 
 ## 从标量梯度到线性算子
 
 ### Fréchet 导数与特征值、特征向量灵敏度
 
-对于矩阵值映射 $F \colon \CC^{n \times n} \to \CC^{n \times n}$，由于矩阵乘法不交换，普通链式法则不再直接成立，必须通过线性算子定义 Fréchet 导数。
+对于矩阵值映射 $F \colon \CC^{n \times n} \to \CC^{n \times n}$，链式法则中的导数按线性算子复合。矩阵乘法一般不可交换，因而要保留扰动所在的位置。
 
 ::: definition {#def-ma-frechet title="矩阵函数的 Fréchet 导数"}
-若存在线性算子 $L_F\left(\mathbf{A}, \cdot\right) \colon \CC^{n \times n} \to \CC^{n \times n}$，使得对所有扰动矩阵 $\mathbf{E} \in \CC^{n \times n}$ 满足
+若存在线性算子 $L_F\left(\mathbf{A}, \cdot\right) \colon \CC^{n \times n} \to \CC^{n \times n}$，使得扰动矩阵 $E\to0$ 时有
 
 $$
-F\left(\mathbf{A} + \mathbf{E}\right) = F\left(\mathbf{A}\right) + L_F\left(\mathbf{A}, \mathbf{E}\right) + o\left(\left\lVert \mathbf{E} \right\rVert\right) \qquad \left(\mathbf{E} \to \mathbf{0}\right),
+\begin{aligned}
+&F(A+E)-F(A)\\
+&=L_F(A,E)+o(\lVert E\rVert)
+\end{aligned}
 $$ {#eq-ma-frechet}
 
   则称 $L_F\left(\mathbf{A}, \mathbf{E}\right)$ 为 $F$ 在 $\mathbf{A}$ 处沿方向 $\mathbf{E}$ 的 Fréchet 导数（亦记作 $DF\left(\mathbf{A}\right)\left[\mathbf{E}\right]$）。
 :::
 
-例如对 $F\left(\mathbf{A}\right) = \mathbf{A}^2$，展开 $\left(\mathbf{A} + \mathbf{E}\right)^2 = \mathbf{A}^2 + \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A} + \mathbf{E}^2$ 得 $L_{\mathbf{A}^2}\left(\mathbf{A}, \mathbf{E}\right) = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$（一般不等于 $2\mathbf{A}\mathbf{E}$）；一般 $k$ 次幂满足 $\displaystyle L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j \mathbf{E} \mathbf{A}^{k-1-j}$。对矩阵指数，其 Fréchet 导数具有优美的 Duhamel 积分公式与分块三角矩阵恒等式：
+例如对 $F\left(\mathbf{A}\right) = \mathbf{A}^2$，展开 $\left(\mathbf{A} + \mathbf{E}\right)^2 = \mathbf{A}^2 + \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A} + \mathbf{E}^2$ 得 $L_{\mathbf{A}^2}\left(\mathbf{A}, \mathbf{E}\right) = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$（一般不等于 $2\mathbf{A}\mathbf{E}$）；一般 $k$ 次幂满足 $\displaystyle L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j \mathbf{E} \mathbf{A}^{k-1-j}$。对矩阵指数，记 $L=L_{\exp}(A,E)$。Duhamel 积分公式与分块指数公式给出
 
 $$
-L_{\exp}\left(\mathbf{A}, \mathbf{E}\right) = \int_{0}^{1} \mathrm{e}^{\left(1 - s\right)\mathbf{A}} \mathbf{E} \mathrm{e}^{s\mathbf{A}} \dif s, \qquad
-    \exp\begin{bmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{bmatrix}
-    = \begin{bmatrix} \mathrm{e}^{\mathbf{A}} & L_{\exp}\left(\mathbf{A}, \mathbf{E}\right) \\ \mathbf{0} & \mathrm{e}^{\mathbf{A}} \end{bmatrix}.
+\begin{gathered}
+L=\int_0^1 e^{(1-s)A}E e^{sA}\,\dif s,\\
+\exp\begin{bmatrix}A&E\\0&A\end{bmatrix}
+=\begin{bmatrix}e^A&L\\0&e^A\end{bmatrix}.
+\end{gathered}
 $$ {#eq-ma-frechet-exp}
 
-仅当 $\mathbf{A}\mathbf{E} = \mathbf{E}\mathbf{A}$ 时，@ref(eq-ma-frechet-exp)才退化为 $\mathrm{e}^{\mathbf{A}}\mathbf{E}$。Fréchet 导数是矩阵自动微分、矩阵函数条件数分析与神经网络反向传播的基础。
+若 $\mathbf{A}\mathbf{E} = \mathbf{E}\mathbf{A}$，则 @ref(eq-ma-frechet-exp) 可化为 $\mathrm{e}^{\mathbf{A}}\mathbf{E}$。Fréchet 导数是矩阵自动微分、矩阵函数条件数分析与神经网络反向传播的基础。
 
 最后考察参数化实对称矩阵族 $\mathbf{A}\left(t\right)$ 的谱灵敏度分析。
 

@@ -54,27 +54,34 @@ $$ {numbered=false}
 ::: proposition {#prop-ma-kronecker title="Kronecker 积、Kronecker 和与向量化恒等式"}
 在各矩阵维数相容的前提下，成立：
 
-1. 混合乘积律与共轭转置、求逆律：
-
-$$
-\left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{C} \otimes \mathbf{D}\right) = \left(\mathbf{A}\mathbf{C}\right) \otimes \left(\mathbf{B}\mathbf{D}\right), \qquad
-      \left(\mathbf{A} \otimes \mathbf{B}\right)^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}} \otimes \mathbf{B}^{\mathrm{H}}, \qquad
-      \left(\mathbf{A} \otimes \mathbf{B}\right)^{-1} = \mathbf{A}^{-1} \otimes \mathbf{B}^{-1}.
-$$ {numbered=false}
-
-2. 秩、行列式与谱：$\rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right)$；若 $\mathbf{A} \in \CC^{n \times n}$、$\mathbf{B} \in \CC^{m \times m}$，则 $\det\left(\mathbf{A} \otimes \mathbf{B}\right) = \det\left(\mathbf{A}\right)^m \det\left(\mathbf{B}\right)^n$，且 $\mathbf{A} \otimes \mathbf{B}$ 的全部 $mn$ 个特征值为 $\lambda_i\left(\mathbf{A}\right)\lambda_j\left(\mathbf{B}\right)$（$1 \leq i \leq n,\; 1 \leq j \leq m$）。
-
-3. 向量化基本恒等式与二次型表示：
-
-$$
-\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right), \qquad
-      \tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{B}\right) = \vecop\left(\mathbf{A}\right)^{\mathsf{T}}\vecop\left(\mathbf{B}\right),
-$$ {#eq-ma-vec-id}
+1. 混合乘积律与共轭转置律为
 
 $$
 \begin{aligned}
-\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{c} &= \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right) \\
-  &= \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B} \otimes \mathbf{a}\mathbf{c}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right).
+(A\otimes B)(C\otimes D)&=AC\otimes BD,\\
+(A\otimes B)^{\mathrm H}&=A^{\mathrm H}\otimes B^{\mathrm H}.
+\end{aligned}
+$$ {numbered=false}
+
+当 $A,B$ 均为可逆方阵时，还有 $(A\otimes B)^{-1}=A^{-1}\otimes B^{-1}$。
+
+2. 秩、行列式与谱：$\rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right)$；若 $\mathbf{A} \in \CC^{n \times n}$、$\mathbf{B} \in \CC^{m \times m}$，则 $\det\left(\mathbf{A} \otimes \mathbf{B}\right) = \det\left(\mathbf{A}\right)^m \det\left(\mathbf{B}\right)^n$，且 $\mathbf{A} \otimes \mathbf{B}$ 的全部 $mn$ 个特征值为 $\lambda_i\left(\mathbf{A}\right)\lambda_j\left(\mathbf{B}\right)$（$1 \leq i \leq n,\; 1 \leq j \leq m$）。
+
+3. 按列向量化，记 $v=\vecop(X)$，则
+
+$$
+\begin{gathered}
+\vecop(AXB)=(B^{\mathsf T}\otimes A)v,\\
+\tr(A^{\mathsf T}B)=\vecop(A)^{\mathsf T}\vecop(B).
+\end{gathered}
+$$ {#eq-ma-vec-id}
+
+取 $q=a^{\mathsf T}XBX^{\mathsf T}c$，则
+
+$$
+\begin{aligned}
+q&=v^{\mathsf T}(B^{\mathsf T}\otimes ca^{\mathsf T})v\\
+&=v^{\mathsf T}(B\otimes ac^{\mathsf T})v.
 \end{aligned}
 $$ {#eq-ma-vec-quad}
 
@@ -82,7 +89,9 @@ $$ {#eq-ma-vec-quad}
 :::
 
 ::: proof
-混合乘积律直接由分块乘法验证，由此立得求逆律。对谱性质，对 $\mathbf{A}, \mathbf{B}$ 分别作 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}_1\mathbf{U}^{\mathrm{H}}$ 与 $\mathbf{B} = \mathbf{V}\mathbf{T}_2\mathbf{V}^{\mathrm{H}}$，则 $\left(\mathbf{U} \otimes \mathbf{V}\right)^{\mathrm{H}}\left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{U} \otimes \mathbf{V}\right) = \mathbf{T}_1 \otimes \mathbf{T}_2$ 仍为上三角矩阵，读出其对角元即得特征值与行列式公式。同理，因 $\mathbf{A} \otimes \mathbf{I}_m$ 与 $\mathbf{I}_n \otimes \mathbf{B}$ 彼此交换，故 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A} \otimes \mathbf{I}_m}\mathrm{e}^{\mathbf{I}_n \otimes \mathbf{B}} = \left(\mathrm{e}^{\mathbf{A}} \otimes \mathbf{I}_m\right)\left(\mathbf{I}_n \otimes \mathrm{e}^{\mathbf{B}}\right) = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。向量化恒等@ref(eq-ma-vec-id)只需对 $\mathbf{X}$ 按列分块验证即可；对于@ref(eq-ma-vec-quad)，将标量改写为迹并连续运用@ref(eq-ma-vec-id)即得 $\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{c} = \tr\left(\mathbf{X}^{\mathsf{T}}\left(\mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\mathbf{X}\mathbf{B}\right) = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\vecop\left(\mathbf{c}\mathbf{a}^{\mathsf{T}}\mathbf{X}\mathbf{B}\right) = \vecop\left(\mathbf{X}\right)^{\mathsf{T}}\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{c}\mathbf{a}^{\mathsf{T}}\right)\vecop\left(\mathbf{X}\right)$，对标量整体取转置即得第二等式。
+混合乘积律直接由分块乘法验证，由此立得求逆律。对谱性质，对 $\mathbf{A}, \mathbf{B}$ 分别作 Schur 分解 $\mathbf{A} = \mathbf{U}\mathbf{T}_1\mathbf{U}^{\mathrm{H}}$ 与 $\mathbf{B} = \mathbf{V}\mathbf{T}_2\mathbf{V}^{\mathrm{H}}$，则 $\left(\mathbf{U} \otimes \mathbf{V}\right)^{\mathrm{H}}\left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{U} \otimes \mathbf{V}\right) = \mathbf{T}_1 \otimes \mathbf{T}_2$ 仍为上三角矩阵，读出其对角元即得特征值与行列式公式。同理，因 $\mathbf{A} \otimes \mathbf{I}_m$ 与 $\mathbf{I}_n \otimes \mathbf{B}$ 彼此交换，故 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A} \otimes \mathbf{I}_m}\mathrm{e}^{\mathbf{I}_n \otimes \mathbf{B}} = \left(\mathrm{e}^{\mathbf{A}} \otimes \mathbf{I}_m\right)\left(\mathbf{I}_n \otimes \mathrm{e}^{\mathbf{B}}\right) = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$。
+
+在 @ref(eq-ma-vec-id) 中，$AXB$ 的第 $j$ 列为 $\sum_i B_{ij}AX_{:,i}$，所以第 $j$ 个块行的第 $i$ 个块应为 $B_{ij}A$，这解释了 $B$ 上的转置。第二式的两端都是 $\sum_{i,j}A_{ij}B_{ij}$。对 @ref(eq-ma-vec-quad)，先把左端写成 $\tr(X^{\mathsf T}ca^{\mathsf T}XB)$，再用上面两式得 $v^{\mathsf T}\vecop(ca^{\mathsf T}XB)$ 及第一种二次型表示。将标量整体转置，即得第二种表示。
 :::
 
 ### Sylvester、Lyapunov、Riccati 方程与线性矩阵不等式
@@ -96,18 +105,24 @@ $$ {#eq-ma-sylvester}
 其中 $\mathbf{A} \in \CC^{m \times m}$、$\mathbf{B} \in \CC^{n \times n}$、$\mathbf{C} \in \CC^{m \times n}$ 已知，$\mathbf{X} \in \CC^{m \times n}$ 为未知矩阵。应用向量化恒等@ref(eq-ma-vec-id)，@ref(eq-ma-sylvester)等价于 $mn$ 阶普通线性方程组
 
 $$
-\left(\mathbf{I}_n \otimes \mathbf{A} + \mathbf{B}^{\mathsf{T}} \otimes \mathbf{I}_m\right)\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{C}\right).
+\begin{aligned}
+K&=I_n\otimes A+B^{\mathsf T}\otimes I_m,\\
+K\vecop(X)&=\vecop(C).
+\end{aligned}
 $$ {numbered=false}
 
-系数矩阵恰为 Kronecker 和 $\mathbf{B}^{\mathsf{T}} \oplus \mathbf{A}$，其特征值为 $\lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right)$。由此立得著名的 Sylvester 唯一解判据：对任意右端矩阵 $\mathbf{C}$，方程 @ref(eq-ma-sylvester)存在唯一解，当且仅当 $\mathbf{A}$ 与 $-\mathbf{B}$ 没有公共特征值，即
+系数矩阵恰为 Kronecker 和 $\mathbf{B}^{\mathsf{T}} \oplus \mathbf{A}$，其特征值为 $\lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right)$。由此立得著名的 Sylvester 唯一解判据：对任意右端矩阵 $\mathbf{C}$，方程 @ref(eq-ma-sylvester)存在唯一解，当且仅当 $\mathbf{A}$ 与 $-\mathbf{B}$ 没有公共特征值。下式右侧要求对所有 $i,j$ 都成立。
 
 $$
-\sigma\left(\mathbf{A}\right) \cap \sigma\left(-\mathbf{B}\right) = \varnothing \iff \forall\,i, j,\quad \lambda_i\left(\mathbf{A}\right) + \lambda_j\left(\mathbf{B}\right) \neq 0.
+\begin{aligned}
+&\sigma(A)\cap\sigma(-B)=\varnothing\\
+&\iff \lambda_i(A)+\lambda_j(B)\ne0.
+\end{aligned}
 $$ {#eq-ma-sylvester-cond}
 
-更一般地，任意多项线性矩阵方程（Encapsulating Sum）$\displaystyle \sum_{k=1}^{L} \mathbf{A}_k \mathbf{X} \mathbf{B}_k = \mathbf{C}$ 经向量化后均化归为线性系统 $\displaystyle \left(\sum_{k=1}^{L} \mathbf{B}_k^{\mathsf{T}} \otimes \mathbf{A}_k\right)\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{C}\right)$[@petersen-matrix-cookbook]。在实际数值求解中，直接求解 $mn$ 阶向量化方程组需 $O\left(m^3 n^3\right)$ 代价；标准 Bartels–Stewart 算法改用 Schur 分解将 $\mathbf{A}, \mathbf{B}$ 化为上三角（或实 Schur）形式后逐列回代，复杂度骤降至 $O\left(m^3 + n^3\right)$[@golub-vanloan]。
+更一般地，方程 $\sum_k A_kXB_k=C$ 的系数矩阵为 $K=\sum_k B_k^{\mathsf T}\otimes A_k$。若 $K$ 为可逆方阵，则 $\vecop(X)=K^{-1}\vecop(C)$。一般情况下，先比较 $K$ 与增广矩阵的秩判断相容性。相容时解唯一当且仅当 $K$ 满列秩 [@petersen-matrix-cookbook]。
 
-在控制理论与动力系统稳定性分析中，最重要的特例是 Lyapunov 方程。若实方阵 $\mathbf{A}$ 的所有特征值实部均严格小于零，称 $\mathbf{A}$ 为 Hurwitz 稳定矩阵。
+实际计算中，对 $mn$ 阶稠密系统直接消元需要 $O(m^3 n^3)$ 次运算。对 @ref(eq-ma-sylvester)，Bartels–Stewart 算法分别对 $A,B$ 做 Schur 分解，再对变换后的方程逐列或逐块回代，运算量为 $O(m^3+n^3)$ [@golub-vanloan]。
 
 ::: example {#ex-ma-sylvester-entries title="对角系数矩阵方程的逐项求解"}
 在 @ref(eq-ma-sylvester) 中取 $A=\operatorname{diag}(1,2)$、$B=\operatorname{diag}(3,4)$，令 $C$ 的四个元素均为 $1$。左乘按行缩放，右乘按列缩放，所以 $(a_{ii}+b_{jj})x_{ij}=1$。解为
@@ -118,6 +133,8 @@ $$ {numbered=false}
 
 若改成 $b_{11}=-1$，左上角就要求 $0x_{11}=1$，方程无解。若再把 $c_{11}$ 改成零，该分量又可以任取，解不唯一。
 :::
+
+Lyapunov 方程把线性系统的稳定性问题转化为矩阵方程。若实方阵 $A$ 的所有特征值实部均严格小于零，就称 $A$ 为 Hurwitz 稳定矩阵。
 
 ::: theorem {#thm-ma-lyapunov title="连续与离散时间 Lyapunov 稳定性定理"}
 1. （连续时间）方阵 $\mathbf{A} \in \RR^{n \times n}$ 为 Hurwitz 稳定矩阵（即系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定），当且仅当对任意对称正定矩阵 $\mathbf{Q} \succ \mathbf{0}$，连续时间 Lyapunov 方程

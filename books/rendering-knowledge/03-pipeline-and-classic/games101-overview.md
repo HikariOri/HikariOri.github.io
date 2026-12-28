@@ -281,7 +281,7 @@ BRDF 描述某个入射方向的光在某个出射方向上反射多少。Lamber
 
 ### 齐次坐标下的平移
 
-向量与矩阵运算基础参见 @ref(math-algebra::sec-la-vector-ops, text="向量运算")、@ref(math-algebra::sec-la-matrix-ops, text="矩阵运算") 与 @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础")：
+向量与矩阵运算基础参见 @ref(math-algebra::sec-la-vector-ops, text="向量运算")、@ref(math-algebra::sec-la-matrix-ops, text="矩阵运算") 与 @ref(math-algebra::sec-la-affine-graphics, text="仿射变换与齐次坐标")：
 
 $$
 \begin{bmatrix}
@@ -646,7 +646,7 @@ shade(p, wo):
 ### 本书相关章节与数学基础
 
 - **书内专题**：@ref(ch-rk-rendering-pipeline, text="细说图形学渲染管线") · @ref(ch-rk-rasterizing-curves, text="A Rasterizing Algorithm for Drawing Curves") · @ref(ch-rk-pbr-overview, text="Physically Based Rendering") · @ref(ch-rk-pbr-microfacet-dfg, text="Microfacet BRDF — DFG 项") · @ref(ch-rk-ue4-real-shading, text="Real Shading in Unreal Engine 4") · @ref(ch-rk-disney-pbs, text="Physically-Based Shading at Disney") · @ref(ch-rk-prt, text="Precomputation-Based Rendering")
-- **数学前置**：@ref(math-algebra::sec-la-vector-ops, text="向量运算") · @ref(math-algebra::sec-la-matrix-ops, text="矩阵运算") · @ref(math-analysis::sec-calc-intn, text="多元积分") · @ref(math-analysis::sec-va-surface-integrals, text="曲面积分") · @ref(math-analysis::sec-ca-fourier, text="傅里叶分析") · @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法") · @ref(notes::ch-notes-la-matrix, text="线性代数与矩阵基础")
+- **数学前置**：@ref(math-algebra::sec-la-vector-ops, text="向量运算") · @ref(math-algebra::sec-la-matrix-ops, text="矩阵运算") · @ref(math-analysis::sec-calc-intn, text="多元积分") · @ref(math-analysis::sec-va-surface-integrals, text="曲面积分") · @ref(math-analysis::sec-ca-fourier, text="傅里叶分析") · @ref(math-probability::sec-prob-monte-carlo, text="蒙特卡洛方法") · @ref(math-algebra::sec-la-affine-graphics, text="仿射变换与齐次坐标")
 - **参考文献**：[@kajiya1986rendering] · [@pharr2023pbrt] · [@akenine2018rtr4] · [@cook1982reflectance] · [@walter2007microfacet]
 
 ## 后续行动

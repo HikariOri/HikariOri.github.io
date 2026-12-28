@@ -120,6 +120,61 @@ $$ {#eq-ma-trace-trick}
 
 第二式中 $\left\lVert B\right\rVert_{\mathrm F}^2$ 是全部元素的模平方和。实际上，$B^{\mathrm H}B$ 的第 $j$ 个对角元正是第 $j$ 列的长度平方。
 
+### 用幂的迹计算低阶行列式 {#sec-ma-trace-det}
+
+对 $n$ 阶方阵 $A$，记 $p_j=\tr\left(A^j\right)$，把行列式看成关于 $t$ 的多项式 [@petersen-matrix-cookbook]。由 @ref(eq-ma-trace-eig) 和上三角化可得
+
+$$
+\begin{aligned}
+D\left(t\right)&=\det\left(I+tA\right)\\
+&=\prod_{i=1}^n\left(1+t\lambda_i\right)\\
+&=\sum_{k=0}^n e_k t^k.
+\end{aligned}
+$$ {#eq-ma-det-expansion}
+
+这里 $e_0=1$，$e_n=\det A$，$p_j$ 是全部特征值的 $j$ 次幂之和。即使 $A$ 不可对角化，上三角阵的幂仍给出相同的对角元计算。对足够小的 $t$，逐项求导再展开几何级数，有
+
+$$
+\begin{aligned}
+\frac{D'\left(t\right)}{D\left(t\right)}
+&=\sum_{i=1}^n\frac{\lambda_i}{1+t\lambda_i}\\
+&=p_1-p_2t+p_3t^2+\cdots.
+\end{aligned}
+$$ {numbered=false}
+
+两边乘以 $D\left(t\right)$，比较常数项、一次项与二次项，依次得到 $e_1=p_1$、$2e_2=p_1e_1-p_2$ 和 $3e_3=p_1e_2-p_2e_1+p_3$。超出矩阵阶数的系数取零。因此
+
+$$
+\begin{aligned}
+e_2&=\frac{p_1^2-p_2}{2},\\
+e_3&=\frac{p_1^3-3p_1p_2+2p_3}{6}.
+\end{aligned}
+$$ {numbered=false}
+
+保留到二次项，便得到 $D\left(t\right)=1+p_1t+e_2t^2+O\left(t^3\right)$。若要求 $\det\left(I+A\right)$，则在原多项式中取 $t=1$，无需假定几何级数在该处收敛。
+
+::: table {#tab-ma-det-small caption="从迹和行列式恢复低阶矩阵的更新量"}
+| 阶数 | $\det\left(I+A\right)$ |
+| --- | --- |
+| $2$ | $1+p_1+\det A$ |
+| $3$ | $1+p_1+e_2+\det A$ |
+| $4$ | $1+p_1+e_2+e_3+\det A$ |
+:::
+
+::: example {#exa-ma-trace-two title="用两个数核对二阶矩阵的谱与逆"}
+设 $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$，记 $s=a+d$、$q=ad-bc$。展开 $\det\left(\lambda I-A\right)$ 得 $\lambda^2-s\lambda+q$。因此
+
+$$
+\begin{aligned}
+\lambda_{1,2}&=\frac{s\pm\sqrt{s^2-4q}}{2},\\
+A^{-1}&=\frac{1}{q}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}
+\quad\left(q\ne0\right).
+\end{aligned}
+$$ {numbered=false}
+
+取 $a=d=2$、$b=1$、$c=0$。此时 $s=q=4$，重根为 $2$，$\det\left(I+A\right)=9$，逆矩阵右上角为 $-1/4$。这三项都可直接用上三角形式核对。
+:::
+
 ### 乘积的秩与像、核的交
 
 @ref(sec-la-four-worked, text="四个基本子空间的算例") 用消元求出了像与核。对同型矩阵，$\im\left(A+B\right)\subseteq\im A+\im B$，故和的秩至多为两者的秩之和。对乘积则要考察交空间。究竟会损失几维，取决于 $\im B$ 中有多少方向被 $A$ 消去 [@horn-johnson-matrix]。
@@ -185,6 +240,22 @@ $$ {numbered=false}
 $A^{\mathsf T}$ 和 $A^{\mathrm H}$ 各自张成一条复直线。前者张成核，后者张成核的正交补。检验正交性时需要对其中一列取共轭转置。
 :::
 
+### 用实方程求复矩阵的逆 {#sec-ma-real-complex-inv}
+
+设 $A,B$ 是同阶实方阵，$Z=A+\mathrm i B$ 可逆。若 $A$ 奇异，仍可选实数 $t$ 使 $E=A+tB$ 可逆。因为多项式 $\det\left(A+tB\right)$ 在 $t=\mathrm i$ 处非零，实根只有有限个。令 $F=B-tA$，则 $\left(1-\mathrm i t\right)Z=E+\mathrm i F$。
+
+先解 $\left(E+\mathrm i F\right)\left(U+\mathrm i V\right)=I$，其中 $U,V$ 为实矩阵。虚部给出 $V=-E^{-1}FU$，代回实部就得到 $\left(E+FE^{-1}F\right)U=I$。令 $S=E+FE^{-1}F$。它有右逆，故可逆。又因 $S=E\left(I+\left(E^{-1}F\right)^2\right)$，$E^{-1}F$ 与括号内矩阵的逆可交换。于是 $V=-S^{-1}FE^{-1}$。乘回标量 $1-\mathrm i t$ 得 [@petersen-matrix-cookbook]
+
+$$
+\begin{aligned}
+K&=FE^{-1},\\
+Z^{-1}&=S^{-1}\left(I-tK\right)\\
+&\quad-\mathrm i S^{-1}\left(tI+K\right).
+\end{aligned}
+$$ {#eq-ma-complex-inv}
+
+若 $A$ 可逆，可直接取 $t=0$。反过来，取 $A=0$、$B=I$ 时必须换一个参数。取 $t=1$ 得 $E=F=I$、$S=2I$，结果是 $-\mathrm i I$。实际计算时，尽量用已有的实矩阵分解求解方程组。
+
 ### 换基与不变量
 
 @ref(sec-la-change-basis, text="换基公式") 区分了输入、输出分别换基和同一空间换基。对同阶方阵 $A,B$，@ref(sec-la-determinants) 中的乘法公式给出 $\det\left(AB\right)=\det A\det B$。因此相似变换中的两个换基因子对行列式的作用相消。另由置换展开，对 $n$ 阶方阵有 $\det\left(cA\right)=c^n\det A$，转置保持行列式，共轭转置则使行列式变为其共轭。
@@ -224,6 +295,15 @@ $A^{\mathsf T}$ 和 $A^{\mathrm H}$ 各自张成一条复直线。前者张成�
 
 若 $A$ 是埃尔米特矩阵（Hermitian matrix），则 $\overline{x^{\mathrm H}Ax}=x^{\mathrm H}A^{\mathrm H}x=x^{\mathrm H}Ax$，故二次型取实值。对特征向量 $v$，商 $v^{\mathrm H}Av/\left(v^{\mathrm H}v\right)$ 就是相应的特征值，因而为实数。
 
+任意复方阵都能唯一写成 $A=H+\mathrm i K$，其中 $H,K$ 均为埃尔米特矩阵。把等式与其共轭转置相加、相减，分别得到
+
+$$
+H=\frac{A+A^{\mathrm H}}2,\qquad
+K=\frac{A-A^{\mathrm H}}{2\mathrm i}.
+$$ {numbered=false}
+
+直接取共轭转置即可验证两者的埃尔米特性。特别地，若 $A^{\mathrm H}=-A$，则 $H=0$，故 $A$ 的特征值都在虚轴上。
+
 酉矩阵（unitary matrix）满足 $U^{-1}=U^{\mathrm H}$，因此
 
 $$
@@ -233,7 +313,9 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-例如实平面旋转保持长度。一般地，对非零 $x$，精确施行酉变换会同时保持 $\left\lVert x\right\rVert_2$ 和 $\left\lVert \Delta x\right\rVert_2$，从而保持输入的相对误差。这解释了正交变换在数值算法中的作用。判断整个算法的稳定性还要分析每一步新引入的舍入误差 [@trefethen-bau]。
+例如实平面旋转保持长度。量子力学中，归一化的状态向量 $\psi$ 满足 $\sum_j|\psi_j|^2=1$，酉演化保持这个概率总和。这里用到内积的正定性。闵可夫斯基空间的二次型 $t^2-x^2-y^2-z^2$ 在非零向量 $(1,1,0,0)$ 上取零，保持这个二次型的变换未必保持欧氏长度。
+
+一般地，对非零 $x$，精确施行酉变换会同时保持 $\left\lVert x\right\rVert_2$ 和 $\left\lVert \Delta x\right\rVert_2$，从而保持输入的相对误差。这解释了正交变换在数值算法中的作用。判断整个算法的稳定性还要分析每一步新引入的舍入误差 [@trefethen-bau]。
 
 埃尔米特矩阵、反埃尔米特矩阵与酉矩阵都与自己的共轭转置可交换，因而都是正规矩阵（normal matrix）。@ref(thm-la-spectral) 从实对称矩阵的正交对角化讲到复正规矩阵的酉对角化。下面从任意复方阵都能酉三角化这一事实出发，看正规性如何迫使三角阵的非对角元全部为零 [@horn-johnson-matrix; @axler-ladw]。
 

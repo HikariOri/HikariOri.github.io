@@ -129,6 +129,8 @@ $$ {numbered=false}
 
 两个输入都非零时，开方得 $\left\lVert\mathbf a\right\rVert_2\left\lVert\mathbf b\right\rVert_2\sin\theta$，即平行四边形的面积。若有零向量或两个向量共线，叉积为零。
 
+![交换两个向量，叉积沿同一条法线反向，单位法向量只记录方向](../assets/figures/la-cross-orientation.png) {#fig-la-cross-directions caption="固定右手定向，交换两条边会翻转法线。只有两向量不共线时，才能将叉积单位化。"}
+
 ::: example {#ex-la-cross-orientation title="改变坐标系定向时的符号"}
 固定空间的右手定向，取右手标准正交基，则 $\mathbf e_1\times\mathbf e_2=\mathbf e_3$。若只把第三个基向量改为 $\mathbf f_3=-\mathbf e_3$，前两个输入没变，结果在新基下的第三分量却是 $-1$。因此保持同一个叉积运算时，在左手标准正交基下使用 @ref(eq-la-cross) 须给整个右端加负号。
 :::
@@ -162,6 +164,8 @@ $$
 $$ {#eq-la-outer}
 
 由于该矩阵的每一列都是 $\mathbf{a}$ 的标量倍数，只要 $\mathbf{a} \neq \mathbf{0}$ 且 $\mathbf{b} \neq \mathbf{0}$，外积矩阵的秩恒为 $1$。这正是后续谱分解与奇异值分解将复杂矩阵拆分为秩一分量之和的代数根源。
+
+三维叉积、秩一外积和克罗内克积的输出形状不同。取同长的实列向量，外积满足 $\tr\left(\mathbf a\mathbf b^{\mathsf T}\right)=\mathbf b^{\mathsf T}\mathbf a$。复数情形中，映射 $x\mapsto a\left(b^{\mathrm H}x\right)$ 的矩阵是 $ab^{\mathrm H}$，迹为 $b^{\mathrm H}a$。按 @ref(sec-ma-products-equations) 的记号，两个列向量的克罗内克积 $a\otimes b$ 仍是列向量。使用张量积记号时要先说明如何把张量表示成矩阵。
 
 此外，在信号处理与神经网络中还频繁使用要求形状一致的阿达玛积（Hadamard Product，即逐元素乘积），记作 $\mathbf{a} \odot \mathbf{b}$，其分量为 $\left(\mathbf{a} \odot \mathbf{b}\right)_i = a_i b_i$；该定义可直接推广至同尺寸矩阵 $\left(\mathbf{A} \odot \mathbf{B}\right)_{ij} = A_{ij} B_{ij}$。
 
@@ -208,6 +212,8 @@ $$ {numbered=false}
 :::
 
 ![在同一尺度下比较四种范数的单位球，依次为菱形、圆、圆角方形和正方形](../assets/figures/la-balls.svg) {#fig-la-lp-balls caption="四幅图使用相同刻度。观察边界与坐标轴、对角线的交点，沿坐标轴的半径始终为 1，沿对角线的半径逐渐增大。"}
+
+记号 $\left\lVert x\right\rVert_0$ 只数非零分量。它在每个分量都非零时局部恒定，有零分量时给该分量任意小的非零扰动，计数就会跳变。把非零向量乘以 $2$ 也不会使计数加倍，故它不满足范数的绝对齐次性。寻找满足线性方程组的最稀疏解时，常用 $1$ 范数作凸松弛，两者的最优解未必相同。
 
 ::: example {#ex-la-three-distances title="同一段位移的三种长度"}
 从原点走到 $\left(3,4\right)$。若只能沿坐标轴走，最短路程为 $3+4=7$。若可以沿直线走，距离为 $\sqrt{3^2+4^2}=5$。若两个方向可同时以单位速度独立移动，最短用时为 $\max\left(3,4\right)=4$。这三个数分别对应 $1$、$2$ 和 $\infty$ 范数。

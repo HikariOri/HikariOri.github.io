@@ -101,6 +101,31 @@ $$ {numbered=false}
 
 由任意矩阵 $\mathbf{A} \in \RR^{m \times n}$ 构造的格拉姆矩阵 $\mathbf{G} = \mathbf{A}^{\mathsf{T}} \mathbf{A}$ 恒满足 $\mathbf{x}^{\mathsf{T}} \mathbf{G} \mathbf{x} = \left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2 \geq 0$，故必对称半正定；且 $\mathbf{G} \succ \mathbf{0}$ 当且仅当 $\ker\left(\mathbf{A}\right) = \left\{\mathbf{0}\right\}$（即 $\mathbf{A}$ 满列秩）。在全部 $n$ 阶实对称矩阵空间 $\mathbb{S}^n$ 上，引入勒夫纳偏序（Löwner Partial Order）：定义 $\mathbf{A} \succeq \mathbf{B} \iff \mathbf{A} - \mathbf{B} \succeq \mathbf{0}$。容易验证它满足自反性、反对称性与传递性，因而是 $\mathbb{S}^n$ 上的偏序关系（参见 @ref(math-foundations::def-sets-orders)），它是半正定规划（SDP）与协方差比较的基本语言[@boyd-vandenberghe-convex]。
 
+### 圆锥曲线的中心与主轴 {#sec-la-conic-axes}
+
+平面上含一次项的二次方程可用 @ref(eq-la-homogeneous, text="齐次坐标") 写成一个二次型。设 $x=\left(x_1,x_2\right)^{\mathsf T}$，$H$ 是二阶实对称矩阵，令 $z=\left(x_1,x_2,1\right)^{\mathsf T}$。则
+
+$$
+\begin{aligned}
+&x^{\mathsf T}Hx+2d^{\mathsf T}x+f\\
+&=z^{\mathsf T}\begin{bmatrix}H&d\\d^{\mathsf T}&f\end{bmatrix}z.
+\end{aligned}
+$$ {numbered=false}
+
+若 $H\succ0$，令 $c=-H^{-1}d$，$r=d^{\mathsf T}H^{-1}d-f$。配方后，原式为零等价于 $\left(x-c\right)^{\mathsf T}H\left(x-c\right)=r$。先平移到中心，再沿特征向量选坐标轴。若 $H=Q\Lambda Q^{\mathsf T}$，则 $y=Q^{\mathsf T}\left(x-c\right)$ 满足
+
+$$
+\lambda_1 y_1^2+\lambda_2 y_2^2=r.
+$$ {numbered=false}
+
+当 $r>0$ 时两条半轴的长度为 $\sqrt{r/\lambda_i}$。若 $r=0$，只剩中心一点。若 $r<0$，没有实点。
+
+::: example {#exa-la-ellipse-center title="平移与旋转各消去哪一项"}
+取 $H=\begin{bmatrix}2&1\\1&2\end{bmatrix}$，$d=\left(-2,-1\right)^{\mathsf T}$，$f=-1$。平移到 $c=\left(1,0\right)^{\mathsf T}$，一次项消失，右端为 $3$。再沿 $\left(1,1\right)^{\mathsf T}$ 与 $\left(-1,1\right)^{\mathsf T}$ 的单位方向取坐标，交叉项消失，得到 $3y_1^2+y_2^2=3$。较小的特征值对应长轴，长半轴为 $\sqrt3$。
+
+若给定的是协方差矩阵，等密度椭球的二次型系数用的是它的逆。此时较大的方差对应长轴。见 @ref(math-probability::def-prob-mahalanobis, text="马氏距离")。
+:::
+
 ### 瑞利商与库朗–菲舍尔极小极大定理
 
 在单位球面上，二次型的最大值和最小值分别是最大和最小特征值。要得到中间的特征值，可以先限制允许的方向，再比较不同子空间上的极值。
@@ -203,6 +228,8 @@ $$ {numbered=false}
 
 若需换行，同时交换 $L$ 中已记录的对应行部分。用 $P$ 记录全部行交换，得到 $PA=LU$。若当前对角元及其下方同列元素全为零，该步无需消元，乘子取零。奇异矩阵仍可分解，但不能据此保证回代时解唯一。
 
+![置换矩阵、单位下三角矩阵与上三角矩阵的乘积](../assets/figures/la-plu-shape.png) {#fig-la-plu-shape caption="图中把置换写在等号右侧。若正文用 P 记录消元时的换行，图中还原行序的置换就是它的转置。"}
+
 下面假设不必换行且主元均非零。记 $\ell_j$ 和 $u_j^{\mathsf T}$ 分别为 $L$ 的第 $j$ 列和 $U$ 的第 $j$ 行。按外积展开 [@strang-la; @hiranabe-art-la]，
 
 $$
@@ -230,6 +257,8 @@ $$ {numbered=false}
 
 **薄 QR 分解**　对满列秩矩阵 $A\in\RR^{m\times n}$ 的列依次应用 @ref(thm-la-gram-schmidt)，令 $Q$ 的第 $i$ 列为 $q_i$。第 $j$ 列 $a_j$ 只需前 $j$ 个正交方向，故 $A=QR$，其中 $Q^{\mathsf T}Q=I_n$，$R$ 是 $n$ 阶上三角阵。$r_{ij}=q_i^{\mathsf T}a_j$，特别地 $r_{jj}$ 是第 $j$ 步正交余量的长度，严格为正。把 $Q$ 补成方阵，在 $R$ 下方添零行就得到完全 QR 分解。若列相关，可以在余量为零时选取任一尚未使用的正交单位方向，直到用满 $m$ 个方向。其余列在这组基中展开，仍得到上梯形系数阵。
 
+![正交列组成的 Q 乘以上三角因子 R](../assets/figures/la-qr-shape.png) {#fig-la-qr-shape caption="第 j 列只需前 j 个正交方向，故 R 的第 j 列在对角线以下全为零。"}
+
 **用 QR 求最小二乘解**　满列秩时，将残差分成列空间分量和正交分量，令 $r=b-QQ^{\mathsf T}b$，则
 
 $$
@@ -245,6 +274,8 @@ $$ {numbered=false}
 ### Cholesky 分解的存在性与唯一性
 
 对称正定时，无需选主元，且每步只需更新对称余块的一半，浮点运算次数的主项降为 $\frac13n^3$。
+
+![实对称正定矩阵分成下三角因子与它的转置](../assets/figures/la-cholesky-shape.png) {#fig-la-cholesky-shape caption="此图按实数情形阅读，星号表示转置。推广到复数域时，分解和正定性检验都须用共轭转置。"}
 
 ::: theorem {#thm-la-cholesky title="Cholesky 分解"}
 任意实对称正定矩阵 $\mathbf{A} \in \RR^{n \times n}$ 均存在唯一的分解
@@ -335,6 +366,8 @@ $$ {numbered=false}
 :::
 
 在复数域上，把 $A^{\mathsf T}A$ 换为 $A^{\mathrm H}A$，用复谱定理和标准复内积重复以上证明，得到 $A=U\Sigma V^{\mathrm H}$，其中 $U,V$ 均为酉矩阵。
+
+![将输入圆盘变换为椭圆，先更换输入坐标，再沿坐标轴伸缩，最后变到输出坐标](../assets/figures/la-svd-factors.png) {#fig-la-svd-factors caption="沿左、下、右三条边依次作用 V 的转置、奇异值矩阵和 U。两支彩色箭头跟踪同一对输入向量，深蓝线标出椭圆半轴。"}
 
 ::: example {#ex-la-svd-axes title="把单位圆变成椭圆"}
 取 $\mathbf M=\begin{bmatrix}0&-1\\3&0\end{bmatrix}$。第一列和第二列正交，长度分别是 $3$ 和 $1$。把列分别单位化，就得到

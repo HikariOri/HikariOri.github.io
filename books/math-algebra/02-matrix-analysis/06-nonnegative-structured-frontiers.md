@@ -49,11 +49,19 @@ $$ {numbered=false}
 每条平行于主对角线的元素均相等的矩阵称为 Toeplitz 矩阵（$t_{ij} = t_{i-j}$），它是弱平稳随机过程协方差矩阵（$\operatorname{Cov}\left(X_t, X_s\right) = \gamma\left(t - s\right)$）与线性时不变卷积算子的标准表示。具有周期移位对称性的特殊 Toeplitz 矩阵称为循环矩阵（Circulant Matrix），每一行由前一行向右循环移动一位生成。所有 $n$ 阶循环矩阵都可被同一个单位化离散傅里叶变换（DFT）矩阵 $\mathbf{F}$ 酉对角化：
 
 $$
-\mathbf{C} = \mathbf{F}^{\mathrm{H}}\boldsymbol{\Lambda}\mathbf{F}, \qquad
-    F_{jk} = \frac{1}{\sqrt{n}}\exp\left(-\frac{2\pi\mathrm{i}\left(j - 1\right)\left(k - 1\right)}{n}\right).
+\begin{aligned}
+C&=F^{\mathrm H}\Lambda F,\\
+F_{jk}&=\frac{1}{\sqrt n}\exp(-2\pi\mathrm i jk/n).
+\end{aligned}
 $$ {#eq-ma-circulant-fft}
 
-由此立知任意两个同阶循环矩阵均彼此交换，且循环矩阵–向量乘法（循环卷积）可借助快速傅里叶变换（FFT）在 $O\left(n\log n\right)$ 时间内精确完成。另一类经典结构矩阵是多项式插值导出的 Vandermonde 矩阵 $V_{ij} = x_i^{j-1}$，其行列式满足封闭公式 $\displaystyle \det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$；但高阶实节点 Vandermonde 矩阵条件数呈指数爆炸，因此高次多项式逼近常改用 Chebyshev 等正交多项式基。
+这里 $j,k$ 从 $0$ 开始编号，$\Lambda$ 为对角阵。若去掉单位化因子，记 $W=\sqrt n F$，则 $W^{-1}=W^{\mathrm H}/n$。
+
+由此立知任意两个同阶循环矩阵均彼此交换，且循环矩阵–向量乘法（循环卷积）可借助快速傅里叶变换（FFT）在 $O\left(n\log n\right)$ 时间内完成。
+
+一般的 $n$ 阶 Toeplitz 矩阵 $T$ 也能利用循环卷积。取一个 $2n-1$ 阶循环矩阵，第一列依次为 $t_0,\dots,t_{n-1},t_{1-n},\dots,t_{-1}$，它的左上 $n$ 阶子块恰好等于 $T$。把输入向量末尾补 $n-1$ 个零，做循环卷积，再取前 $n$ 项，就得到 $Tx$。求解方程还需额外步骤。例如对正定实对称 Toeplitz 系统，Levinson 递推逐阶扩展解，计算量为 $O(n^2)$。
+
+另一类经典结构矩阵是多项式插值导出的 Vandermonde 矩阵 $V_{ij} = x_i^{j-1}$，其行列式满足封闭公式 $\displaystyle \det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$；但高阶实节点 Vandermonde 矩阵条件数呈指数爆炸，因此高次多项式逼近常改用 Chebyshev 等正交多项式基。
 
 在网络科学与图机器学习中，谱图理论通过图拉普拉斯矩阵将离散图拓扑转化为线性代数谱问题[@horn-johnson-matrix]。
 
@@ -131,15 +139,114 @@ $$ {#eq-ma-bch}
 
 ## 跨学科应用、常见误区与知识体系总结 {#sec-ma-applications}
 
-### 统计、金融、物理、深度学习与滤波中的矩阵分析
+### 主成分分析与高斯协方差估计
 
-矩阵分析的强大之处在于能用统一语言刻画表面截然不同的科学与工程问题。
+把 $n>1$ 个样本按行排好，每一列减去该列的样本均值，得 $X\in\RR^{n\times p}$。沿单位向量 $v$ 投影后，样本方差为 $v^{\mathsf T}Sv$，其中 $S=X^{\mathsf T}X/(n-1)$。主成分分析（PCA）先找方差最大的方向，再依次在已选方向的正交补中重复这一过程。由瑞利商的极值性质，可以选 $S$ 的一组正交归一特征向量。
 
-在多元统计与降维中，设中心化数据矩阵 $\mathbf{X} \in \RR^{n \times p}$ 的样本协方差为 $\mathbf{S} = \frac{1}{n - 1}\mathbf{X}^{\mathsf{T}}\mathbf{X}$。主成分分析（PCA）通过最大化瑞利商 $\max_{\left\lVert \mathbf{v} \right\rVert_2 = 1} \mathbf{v}^{\mathsf{T}}\mathbf{S}\mathbf{v}$ 逐次寻找最大方差正交方向；若直接作奇异值分解 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\mathsf{T}}$，则 $\mathbf{S} = \mathbf{V}\frac{\boldsymbol{\Sigma}^{\mathsf{T}}\boldsymbol{\Sigma}}{n - 1}\mathbf{V}^{\mathsf{T}}$，主成分方向恰为右奇异向量，特征值满足 $\lambda_i\left(\mathbf{S}\right) = \sigma_i\left(\mathbf{X}\right)^2 / \left(n - 1\right)$，解释方差比为 $\displaystyle \lambda_i / \sum_{j}\lambda_j$。对多元高斯分布 $\mathbf{x} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$（$\boldsymbol{\Sigma} \succ \mathbf{0}$），密度函数中的马氏距离 $d_{\mathrm{M}}\left(\mathbf{x}, \boldsymbol{\mu}\right) = \sqrt{\left(\mathbf{x} - \boldsymbol{\mu}\right)^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\left(\mathbf{x} - \boldsymbol{\mu}\right)}$ 刻画等概率椭球，而协方差极大似然估计归结为最小化 $\log\det\boldsymbol{\Sigma} + \tr\left(\mathbf{S}\boldsymbol{\Sigma}^{-1}\right)$，由@ref(tab-ma-mat-grads)的矩阵梯度立得驻点 $\hat{\boldsymbol{\Sigma}} = \mathbf{S}$。进一步，利用迹技巧与分块舒尔补可得随机向量二次型与高斯贝叶斯融合的三大核心矩阵恒等式[@petersen-matrix-cookbook]：
+写出完整奇异值分解 $X=U D V^{\mathsf T}$，就有 $S=V D^{\mathsf T}D V^{\mathsf T}/(n-1)$。因此主轴可取 $V$ 的列，方差为 $\sigma_i^2/(n-1)$，不足 $p$ 项时以零补齐。只要总方差大于零，第 $i$ 个方向的解释方差比就是 $\sigma_i^2/\sum_j\sigma_j^2$。
 
-1. **随机二次型的期望与方差**：对任意具有均值 $\boldsymbol{\mu}$ 与协方差 $\boldsymbol{\Sigma}$ 的随机向量 $\mathbf{x}$ 及常方阵 $\mathbf{A}$，恒有 $\EE\left[\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right] = \tr\left(\mathbf{A}\boldsymbol{\Sigma}\right) + \boldsymbol{\mu}^{\mathsf{T}}\mathbf{A}\boldsymbol{\mu}$；若 $\mathbf{x} \sim \mathcal{N}\left(\boldsymbol{\mu}, \boldsymbol{\Sigma}\right)$，则进一步有 $\operatorname{Var}\left(\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right) = \frac{1}{2}\tr\left(\left[\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\boldsymbol{\Sigma}\right]^2\right) + \boldsymbol{\mu}^{\mathsf{T}}\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\boldsymbol{\Sigma}\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\boldsymbol{\mu}$（当 $\mathbf{A}$ 对称时化简为 $2\tr\left(\left(\mathbf{A}\boldsymbol{\Sigma}\right)^2\right) + 4\boldsymbol{\mu}^{\mathsf{T}}\mathbf{A}\boldsymbol{\Sigma}\mathbf{A}\boldsymbol{\mu}$）。
-2. **分块高斯的舒尔补条件分布**：将联合高斯向量分块为 $\left[\mathbf{x}_a^{\mathsf{T}}, \mathbf{x}_b^{\mathsf{T}}\right]^{\mathsf{T}}$，协方差分块为 $\left[\begin{smallmatrix} \boldsymbol{\Sigma}_a & \boldsymbol{\Sigma}_c \\ \boldsymbol{\Sigma}_c^{\mathsf{T}} & \boldsymbol{\Sigma}_b \end{smallmatrix}\right]$，则条件分布 $\mathbf{x}_a \mid \mathbf{x}_b \sim \mathcal{N}\left(\hat{\boldsymbol{\mu}}_a, \hat{\boldsymbol{\Sigma}}_a\right)$ 的条件协方差恰好是 $\boldsymbol{\Sigma}_b$ 的舒尔补 $\hat{\boldsymbol{\Sigma}}_a = \boldsymbol{\Sigma}_a - \boldsymbol{\Sigma}_c\boldsymbol{\Sigma}_b^{-1}\boldsymbol{\Sigma}_c^{\mathsf{T}}$，条件均值为 $\hat{\boldsymbol{\mu}}_a = \boldsymbol{\mu}_a + \boldsymbol{\Sigma}_c\boldsymbol{\Sigma}_b^{-1}\left(\mathbf{x}_b - \boldsymbol{\mu}_b\right)$。
-3. **双高斯密度的乘积融合**：两个同维高斯密度的逐点乘积满足 $\mathcal{N}_{\mathbf{x}}\left(\mathbf{m}_1, \boldsymbol{\Sigma}_1\right)\mathcal{N}_{\mathbf{x}}\left(\mathbf{m}_2, \boldsymbol{\Sigma}_2\right) = c_c\,\mathcal{N}_{\mathbf{x}}\left(\mathbf{m}_c, \boldsymbol{\Sigma}_c\right)$，其中精度矩阵直接相加：$\boldsymbol{\Sigma}_c^{-1} = \boldsymbol{\Sigma}_1^{-1} + \boldsymbol{\Sigma}_2^{-1}$，$\mathbf{m}_c = \boldsymbol{\Sigma}_c\left(\boldsymbol{\Sigma}_1^{-1}\mathbf{m}_1 + \boldsymbol{\Sigma}_2^{-1}\mathbf{m}_2\right)$，归一化因子 $c_c = \mathcal{N}_{\mathbf{m}_1}\left(\mathbf{m}_2, \boldsymbol{\Sigma}_1 + \boldsymbol{\Sigma}_2\right)$——这正是贝叶斯信息滤波与多传感器融合的代数本质。
+若原始样本独立同分布于均值未知的非退化高斯分布，均值的极大似然估计是样本均值。代回负对数似然，略去常数并乘以 $2/n$，得
+
+$$
+\begin{aligned}
+T&=X^{\mathsf T}X/n,\\
+L(\Sigma)&=\log\det\Sigma+\tr(T\Sigma^{-1}).
+\end{aligned}
+$$ {numbered=false}
+
+用 @ref(tab-ma-mat-grads) 对精度矩阵 $P=\Sigma^{-1}$ 求导，得 $T-P^{-1}$。若 $T$ 正定，目标函数关于 $P$ 严格凸，故唯一最优解是 $\widehat\Sigma=T$。这里分母为 $n$，样本协方差 $S$ 为了无偏才改用 $n-1$。若 $T$ 奇异，沿核方向把协方差特征值压向零，迹项可保持不变而对数行列式趋于负无穷，正定锥内没有极大似然解。
+
+### 随机向量的矩与高斯密度 {#sec-ma-gaussian-identities}
+
+设实随机向量 $x,y$ 有有限二阶矩，记 $\mu=\EE x$、$\Sigma=\operatorname{Cov}(x)$。将随机向量写成均值与中心化部分之和，立即得到
+
+$$
+\begin{aligned}
+\EE[Ax+a]&=A\mu+a,\\
+\EE[xx^{\mathsf T}]&=\Sigma+\mu\mu^{\mathsf T},\\
+\operatorname{Cov}(Ax,By)&=A\operatorname{Cov}(x,y)B^{\mathsf T}.
+\end{aligned}
+$$ {numbered=false}
+
+计算两个仿射变换的内积时，记 $u=Ax+a$、$v=Bx+b$。利用 $u^{\mathsf T}v=\tr(vu^{\mathsf T})$ 和迹的线性性，有
+
+$$
+\begin{aligned}
+\EE[u^{\mathsf T}v]
+&=(\EE u)^{\mathsf T}(\EE v)+\tr(A^{\mathsf T}B\Sigma),\\
+\EE[x^{\mathsf T}Ax]
+&=\mu^{\mathsf T}A\mu+\tr(A\Sigma).
+\end{aligned}
+$$ {numbered=false}
+
+第二式取 $u=x$、$v=Ax$，对任意相容的实方阵 $A$ 成立。要算二次型的方差，还需要四阶矩。若 $x$ 服从高斯分布，令 $H=(A+A^{\mathsf T})/2$，则 $x^{\mathsf T}Ax=x^{\mathsf T}Hx$，且 [@petersen-matrix-cookbook]
+
+$$
+\begin{aligned}
+\operatorname{Var}(x^{\mathsf T}Ax)
+&=2\tr((H\Sigma)^2)\\
+&\quad+4\mu^{\mathsf T}H\Sigma H\mu.
+\end{aligned}
+$$ {numbered=false}
+
+为看清这两项的来源，写 $x=\mu+\Sigma^{1/2}z$，其中 $z$ 为标准正态向量。一次项与二次项的协方差由奇数阶矩为零而消失。一次项 $2\mu^{\mathsf T}H\Sigma^{1/2}z$ 的方差给出第二项。把 $\Sigma^{1/2}H\Sigma^{1/2}$ 正交对角化后，二次项成为独立标准正态变量平方的加权和。每个平方的方差为 $2$，权重平方和为 $\tr((H\Sigma)^2)$。例如 $\mu=0$、$\Sigma=\sigma^2 I$ 时，方差为 $2\sigma^4\lVert H\rVert_{\mathrm F}^2$。
+
+**白化与微分熵**　对 $D$ 维高斯向量，设 $\Sigma\succ0$，则白化后的 $\Sigma^{-1/2}(x-\mu)$ 服从标准正态分布。它的长度是马氏距离，长度的平方服从 $\chi_D^2$ 分布，均值为 $D$。将此均值代入负对数密度的期望，按 @ref(math-probability::def-prob-entropy) 取自然对数，得到
+
+$$
+h(x)=\tfrac12\log\det\Sigma+\tfrac D2\log(2\pi e).
+$$ {numbered=false}
+
+再设 $p$ 为该高斯密度，$w=\Sigma^{-1}(x-\mu)$。先对对数密度求导得 $\nabla_x\log p=-w$，再用乘积法则得
+
+$$
+\begin{aligned}
+\nabla_x p&=-p w,\\
+\nabla_x^2 p&=p(ww^{\mathsf T}-\Sigma^{-1}).
+\end{aligned}
+$$ {numbered=false}
+
+**给定部分观测**　把联合高斯向量分为 $x_a,x_b$，相应的协方差分块为 $\left[\begin{smallmatrix}A&C\\C^{\mathsf T}&B\end{smallmatrix}\right]$。若 $B$ 可逆，令 $K=CB^{-1}$。残差 $x_a-Kx_b$ 与 $x_b$ 的互协方差为 $C-KB=0$，由联合高斯性可知两者独立。因此给定 $x_b$ 后，$x_a$ 的条件分布仍为高斯分布，参数为
+
+$$
+\begin{aligned}
+\mu_{a\mid b}&=\mu_a+K(x_b-\mu_b),\\
+\Sigma_{a\mid b}&=A-KC^{\mathsf T}.
+\end{aligned}
+$$ {numbered=false}
+
+这里的条件协方差正是 $B$ 的舒尔补，参见 @ref(math-probability::thm-prob-mvn-properties)。
+
+**合并两份高斯信息**　用 $\phi(x;m,S)$ 表示均值为 $m$、协方差为 $S\succ0$ 的高斯密度。把两个同维密度相乘，指数内的二次项与一次项分别相加。记 $P_i=S_i^{-1}$、$p_i(x)=\phi(x;m_i,S_i)$，配方可得
+
+$$
+\begin{aligned}
+S&=(P_1+P_2)^{-1},\\
+m&=S(P_1m_1+P_2m_2),\\
+p_1(x)p_2(x)&=c\,\phi(x;m,S).
+\end{aligned}
+$$ {numbered=false}
+
+对 $x$ 积分可求比例常数。左侧积分是两个独立高斯向量之差在零点的密度，所以 $c=\phi(m_1;m_2,S_1+S_2)$。若把协方差本身也作为随机矩阵，可参看 @ref(math-probability::sec-prob-wishart, text="威沙特与逆威沙特分布")。
+
+### 线性变换把密度搬到哪里 {#sec-ma-linear-density}
+
+设 $s\in\RR^k$ 有密度 $p$，令 $x=As$。用狄拉克 $\delta$ 表示推前测度时，$\int p(s)\delta(x-As)\,\dif s$ 的含义是用任意测试函数 $\varphi$ 对它积分，所得结果为 $\int\varphi(As)p(s)\,\dif s$。若 $A$ 是可逆方阵，按 @ref(math-probability::thm-prob-jacobian) 换元，得到密度
+
+$$
+p_x(x)=\frac{p(A^{-1}x)}{|\det A|}.
+$$ {numbered=false}
+
+若 $A$ 的行数大于列数且满列秩，所有概率质量都在 $k$ 维列空间中。它在整个输出空间中没有通常的密度。作薄 QR 分解 $A=QR$，在正交坐标 $Q^{\mathsf T}x=Rs$ 中换元。由 $|\det R|=\sqrt{\det(A^{\mathsf T}A)}$，相对于列空间内的 $k$ 维体积，密度为
+
+$$
+p_{\mathrm{im}}(x)=\frac{p(A^+x)}{\sqrt{\det(A^{\mathsf T}A)}},
+\qquad x=AA^+x.
+$$ {numbered=false}
+
+例如 $s\mapsto(s,2s)$ 把单位区间拉成长度为 $\sqrt5$ 的线段。沿直线的每单位弧长所分得的概率密度就是 $p(s)/\sqrt5$。
+
+### 金融、物理、深度学习与滤波中的矩阵分析
 
 在金融数学与风险管理中，资产收益向量 $\mathbf{r}$ 的协方差矩阵 $\boldsymbol{\Sigma}$ 决定权重 $\mathbf{w}$ 下的组合方差二次型 $\sigma_p^2 = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}$。在权重和约束 $\mathbf{1}^{\mathsf{T}}\mathbf{w} = 1$（允许卖空且 $\boldsymbol{\Sigma} \succ \mathbf{0}$）下，马科维茨全局最小方差组合具有封闭解
 

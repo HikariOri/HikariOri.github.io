@@ -8,7 +8,10 @@ title: "矩阵梯度与迹技巧"
 现在让输入从一列数变成整张矩阵。设 $X,H$ 形状相同，把 $X$ 改成 $X+tH$，标量函数的一阶变化可写成
 
 $$
-f(X+tH)=f(X)+t\,\operatorname{tr}(G^{\mathsf T}H)+o(t).
+\begin{aligned}
+&f(X+tH)-f(X)\\
+&=t\,\tr(G^{\mathsf T}H)+o(t).
+\end{aligned}
 $$ {#eq-ma-diff-grad}
 
 对一切方向 $H$ 都成立时，$G$ 就是梯度。令 $H$ 只在第 $(i,j)$ 个位置为 $1$，其余为零，便可读出 $G_{ij}=\partial f/\partial X_{ij}$。以下统一采用梯度与变量同形的约定 [@petersen-matrix-cookbook]。
@@ -41,16 +44,16 @@ $$ {#eq-la-mat-grad-def}
 配合迹的线性性与循环不变性（@ref(prop-la-trace-cyclic)），这套方法常被称为“迹技巧（Trace Trick）”。
 
 ::: example {#ex-la-trace-trick title="利用迹技巧求矩阵最小二乘梯度"}
-设 $f\left(\mathbf{X}\right) = \left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 = \tr\left(\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)^{\mathsf{T}} \left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)\right)$。对两端取微分并利用 $\tr\left(\mathbf{M}^{\mathsf{T}}\right) = \tr\left(\mathbf{M}\right)$ 与循环不变性：
+令 $R=AX-B$，目标是最小化 $f(X)=\lVert R\rVert_{\mathrm F}^2$。展开 $\tr(R^{\mathsf T}R)$ 的微分，两项互为转置，故迹相同。代入 $\dif R=A\,\dif X$ 得
 
 $$
 \begin{aligned}
-\mathrm{d}f &= \tr\left(\left(\mathrm{d}\mathbf{X}\right)^{\mathsf{T}} \mathbf{A}^{\mathsf{T}} \left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)\right) + \tr\left(\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)^{\mathsf{T}} \mathbf{A} \dif \mathbf{X}\right) \\
-           &= 2\tr\left(\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)^{\mathsf{T}} \mathbf{A} \dif \mathbf{X}\right) = \tr\left(\left[2 \mathbf{A}^{\mathsf{T}} \left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)\right]^{\mathsf{T}} \dif \mathbf{X}\right).
+\dif f&=2\tr(R^{\mathsf T}\dif R)\\
+&=\tr((2A^{\mathsf T}R)^{\mathsf T}\dif X).
 \end{aligned}
 $$ {numbered=false}
 
-对照@ref(eq-la-mat-grad-def) 立即读出 $\nabla_{\mathbf{X}} f = 2 \mathbf{A}^{\mathsf{T}} \left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)$，整个推导无须任何分量指标。
+由 @ref(eq-la-mat-grad-def) 读出 $\nabla_X f=2A^{\mathsf T}(AX-B)$。若 $A$ 把场景参数线性映到像素值，$A^{\mathsf T}$ 就把像素残差传回参数空间。对非线性的可微渲染器，在当前点用雅可比矩阵代替 $A$，反向传播的计算方式相同。
 :::
 
 在多元高斯极大似然估计、信息几何与半正定优化中，最核心的矩阵微分公式涉及逆矩阵与对数行列式[@petersen-matrix-cookbook]。
@@ -58,21 +61,38 @@ $$ {numbered=false}
 ## 逆矩阵和行列式
 
 ::: proposition {#prop-ma-inv-det-diff title="逆矩阵微分公式与 Jacobi 行列式微分公式"}
-设实方阵 $\mathbf A$ 可逆。对数行列式一式还要求行列式为正。
+设 $A$ 为实方阵。若 $A$ 可逆，则
 
 $$
-\dif\left(\mathbf{A}^{-1}\right)  = -\mathbf{A}^{-1}\left(\dif\mathbf{A}\right)\mathbf{A}^{-1},
+\dif(A^{-1})=-A^{-1}(\dif A)A^{-1}.
 $$ {#eq-ma-diff-inv}
 
+行列式的微分对所有方阵均有定义。下式中第二个等号要求 $A$ 可逆。
+
 $$
-\dif\det\left(\mathbf{A}\right)  = \tr\left(\adj\left(\mathbf{A}\right)\dif\mathbf{A}\right) = \det\left(\mathbf{A}\right)\tr\left(\mathbf{A}^{-1}\dif\mathbf{A}\right),
+\begin{aligned}
+&\dif\det A\\
+&=\tr((\adj A)\dif A)\\
+&=\det(A)\tr(A^{-1}\dif A).
+\end{aligned}
 $$ {#eq-ma-jacobi}
 
+若 $\det A>0$，则
+
 $$
-\dif\log\det\left(\mathbf{A}\right)  = \tr\left(\mathbf{A}^{-1}\dif\mathbf{A}\right) \qquad \left(\det\left(\mathbf{A}\right) > 0\right).
+\dif\log\det A=\tr(A^{-1}\dif A).
 $$ {#eq-ma-diff-logdet}
 
-  特别地，对可微的矩阵函数 $\mathbf{A} = \mathbf{A}\left(t\right)$，则 $\frac{\mathrm{d} \mathbf{A}^{-1}}{\mathrm{d} t} = -\mathbf{A}^{-1}\frac{\mathrm{d} \mathbf{A}}{\mathrm{d} t}\mathbf{A}^{-1}$。
+特别地，对可微的可逆矩阵曲线 $A(t)$，有 $(A^{-1})'=-A^{-1}A'A^{-1}$。取 $A(t)=Q+tM$，$Q$ 可逆时，在 $t=0$ 附近的一阶近似为
+
+$$
+\begin{aligned}
+(Q+tM)^{-1}&=Q^{-1}-tQ^{-1}MQ^{-1}\\
+&\quad+O(t^2).
+\end{aligned}
+$$ {numbered=false}
+
+余项的阶数可由 $(I+tQ^{-1}M)^{-1}$ 的 Neumann 级数读出。
 :::
 
 ::: proof
@@ -95,55 +115,149 @@ $$ {#eq-la-logdet-diff}
 取 $X=\left[\begin{smallmatrix}2&1\\0&1\end{smallmatrix}\right]$，只改变左下角。行列式从 $2$ 变到 $2-t$，所以对数行列式的方向导数是 $-1/2$。逆矩阵的左下角为零，逆转置的左下角才是 $-1/2$。
 :::
 
-其余高频使用的矩阵梯度与矩阵微分公式整理于 @ref(tab-la-matrix-calculus) 以便速查。
+## 从微分到常用梯度 {#sec-mc-gradient-rules}
 
-::: table {#tab-la-matrix-calculus caption="常用矩阵梯度与矩阵微分速查表（参考[@petersen-matrix-cookbook]，除 $\\mathbf{X}, \\mathbf{Y}$ 外均为常量）"}
-| **标量函数 $f\left(\mathbf{X}\right)$** | **矩阵梯度 $\nabla_{\mathbf{X}} f$** | **矩阵表达式** | **微分 $\mathrm{d}$** |
-| --- | --- | --- | --- |
-| $\tr\left(\mathbf{X}\right)$ | $\mathbf{I}$ | $\mathbf{X} + \mathbf{Y}$ | $\mathrm{d}\mathbf{X} + \mathrm{d}\mathbf{Y}$ |
-| $\tr\left(\mathbf{A}\mathbf{X}\right)$ | $\mathbf{A}^{\mathsf{T}}$ | $\mathbf{X}\mathbf{Y}$ | $\left(\mathrm{d}\mathbf{X}\right)\mathbf{Y} + \mathbf{X}\dif \mathbf{Y}$ |
-| $\tr\left(\mathbf{A}^{\mathsf{T}} \mathbf{X}\right)$ | $\mathbf{A}$ | $\mathbf{X}^{\mathsf{T}}$ | $\left(\mathrm{d}\mathbf{X}\right)^{\mathsf{T}}$ |
-| $\tr\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)$ | $\mathbf{A}^{\mathsf{T}} \mathbf{B}^{\mathsf{T}}$ | $\mathbf{X}^{-1}$ | $-\mathbf{X}^{-1}\left(\mathrm{d}\mathbf{X}\right)\mathbf{X}^{-1}$ |
-| $\tr\left(\mathbf{X}^{\mathsf{T}} \mathbf{X}\right) = \left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2$ | $2\mathbf{X}$ | $\tr\left(\mathbf{X}\right)$ | $\tr\left(\mathrm{d}\mathbf{X}\right)$ |
-| $\tr\left(\mathbf{X}^2\right)$ | $2\mathbf{X}^{\mathsf{T}}$ | $\det\left(\mathbf{X}\right)$ | $\det\left(\mathbf{X}\right)\tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$ |
-| $\tr\left(\mathbf{X}^{\mathsf{T}} \mathbf{A} \mathbf{X}\right)$ | $\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{X}$ | $\log\det\left(\mathbf{X}\right)$ | $\tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$ |
-| $\tr\left(\mathbf{X} \mathbf{A} \mathbf{X}^{\mathsf{T}}\right)$ | $\mathbf{X}\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)$ | $\mathbf{X}^2$ | $\left(\mathrm{d}\mathbf{X}\right)\mathbf{X} + \mathbf{X}\dif \mathbf{X}$ |
-| $\tr\left(\mathbf{X}^{\mathsf{T}} \mathbf{A} \mathbf{X} \mathbf{B}\right)$ | $\mathbf{A}\mathbf{X}\mathbf{B} + \mathbf{A}^{\mathsf{T}} \mathbf{X} \mathbf{B}^{\mathsf{T}}$ | $\mathbf{X}^k$（$k \in \NN^+$） | $\displaystyle \sum_{i=0}^{k-1} \mathbf{X}^i \left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{k-1-i}$ |
-| $\left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ | $2\mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right)$ | $\det\left(\mathbf{X}\right)$（梯度） | $\adj\left(\mathbf{X}\right)^{\mathsf{T}} = \det\left(\mathbf{X}\right)\mathbf{X}^{-\mathsf{T}}$ |
-| $\left\lVert \mathbf{X}\mathbf{A} - \mathbf{B} \right\rVert_{\mathrm{F}}^2$ | $2\left(\mathbf{X}\mathbf{A} - \mathbf{B}\right)\mathbf{A}^{\mathsf{T}}$ | $\log\det\left(\mathbf{X}\right)$（梯度） | $\mathbf{X}^{-\mathsf{T}}$ |
-| $\tr\left(\mathbf{X}^{-1}\right)$ | $-\left(\mathbf{X}^{-2}\right)^{\mathsf{T}}$ | $\mathbf{A}\mathbf{X}\mathbf{B}$（向量化雅可比） | $\frac{\partial \vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)}{\partial \vecop\left(\mathbf{X}\right)} = \mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$ |
-:::
+### 怎样检查一个分量
 
-### 行列式与逆矩阵的梯度
-
-结合@ref(eq-ma-diff-grad)与@ref(prop-ma-inv-det-diff)，可系统推导出涉及行列式与逆矩阵的梯度公式，汇总于@ref(tab-ma-mat-grads)。
-
-::: table {#tab-ma-mat-grads caption="行列式与逆矩阵的梯度（$\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$ 为维数相容常数矩阵，$\\mathbf{X}$ 无结构约束）"}
-| **标量函数 $f\left(\mathbf{X}\right)$** | **矩阵梯度 $\nabla_{\mathbf{X}} f$** |
-| --- | --- |
-| $\det\left(\mathbf{X}\right)$ / $\det\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)$（方阵可逆） | $\det\left(\mathbf{X}\right)\mathbf{X}^{-\mathsf{T}}$ / $\det\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)\mathbf{X}^{-\mathsf{T}}$ |
-| $\log\left\lvert \det\left(\mathbf{X}\right) \right\rvert$（方阵可逆） | $\mathbf{X}^{-\mathsf{T}}$（无约束梯度） |
-| $\log\det\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)$（$\mathbf{X}$ 满列秩） | $2\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)^{-1} = 2\left(\mathbf{X}^+\right)^{\mathsf{T}}$ |
-| $\det\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)$（$\mathbf{A}$ 对称且 $\mathbf X^{\mathsf T}\mathbf A\mathbf X$ 可逆） | $2\det\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)\mathbf{A}\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)^{-1}$ |
-| $\mathbf{a}^{\mathsf{T}}\mathbf{X}^{-1}\mathbf{b}$ | $-\mathbf{X}^{-\mathsf{T}}\mathbf{a}\mathbf{b}^{\mathsf{T}}\mathbf{X}^{-\mathsf{T}}$ |
-| $\tr\left(\mathbf{A}\mathbf{X}^{-1}\mathbf{B}\right)$ | $-\left(\mathbf{X}^{-1}\mathbf{B}\mathbf{A}\mathbf{X}^{-1}\right)^{\mathsf{T}} = -\mathbf{X}^{-\mathsf{T}}\mathbf{A}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{X}^{-\mathsf{T}}$ |
-| $\tr\left(\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1}\left(\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right)\right)$（$\mathbf{B}, \mathbf{C}$ 对称且 $\mathbf X^{\mathsf T}\mathbf C\mathbf X$ 可逆） | $2\mathbf{B}\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1} - 2\mathbf{C}\mathbf{X}\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1}\left(\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right)\left(\mathbf{X}^{\mathsf{T}}\mathbf{C}\mathbf{X}\right)^{-1}$ |
-:::
-
-若记 $\mathbf{W} \coloneqq \mathbf{A}^{-1}$，则对任意可微标量函数 $J\left(\mathbf{A}\right)$ 成立逆矩阵链式法则 $\frac{\partial J}{\partial \mathbf{A}} = -\mathbf{A}^{-\mathsf{T}}\frac{\partial J}{\partial \mathbf{W}}\mathbf{A}^{-\mathsf{T}}$；对一般标量复合函数 $g\left(\mathbf{U}\left(\mathbf{X}\right)\right)$，矩阵链式法则按分量写为 $\frac{\partial g}{\partial X_{ij}} = \tr\left(\left(\frac{\partial g}{\partial \mathbf{U}}\right)^{\mathsf{T}}\frac{\partial \mathbf{U}}{\partial X_{ij}}\right)$[@petersen-matrix-cookbook]。在向量范数与广义瑞利商求导中，常用以下两式（对 $\mathbf{x} \neq \mathbf{a}$ 与 $\mathbf{B}\mathbf{x} \neq \mathbf{0}$）：
+取单元素矩阵 $J^{ij}=e_i e_j^{\mathsf T}$。左乘它会把第 $j$ 行放在第 $i$ 行，其余行清零。因 $AJ^{ij}B$ 是 $A$ 的第 $i$ 列与 $B$ 的第 $j$ 行的外积，维数相容时有
 
 $$
 \begin{aligned}
-\nabla_{\mathbf{x}}\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2 &= \frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}, \\
-\frac{\partial}{\partial \mathbf{x}}\left(\frac{\mathbf{x} - \mathbf{a}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\right) &= \frac{1}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2}\left(\mathbf{I} - \frac{\left(\mathbf{x} - \mathbf{a}\right)\left(\mathbf{x} - \mathbf{a}\right)^{\mathsf{T}}}{\left\lVert \mathbf{x} - \mathbf{a} \right\rVert_2^2}\right),
+\tr(AJ^{ij}B)&=(BA)_{ji},\\
+x^{\mathsf T}AJ^{ij}Bx&=(A^{\mathsf T}x)_i(Bx)_j.
+\end{aligned}
+$$ {numbered=false}
+
+例如对 $f(X)=\tr(AXB)$，令 $\dif X=J^{ij}$ 就得到偏导数 $(BA)_{ji}$。因此 @ref(tab-la-matrix-calculus) 中这一行要转置整个 $BA$。表中变量为实矩阵 $X$，其余字母均为常量，取迹的矩阵须为方阵 [@petersen-matrix-cookbook]。
+
+::: table {#tab-la-matrix-calculus caption="迹、二次型与残差的梯度"}
+| $f(X)$ | $\nabla_X f$ |
+| --- | --- |
+| $\tr X$ | $I$ |
+| $\tr(AX)$ | $A^{\mathsf T}$ |
+| $\tr(A^{\mathsf T}X)$ | $A$ |
+| $\tr(AXB)$ | $(BA)^{\mathsf T}$ |
+| $\tr(AX^{\mathsf T}B)$ | $BA$ |
+| $\lVert X\rVert_{\mathrm F}^2$ | $2X$ |
+| $\tr(X^2)$ | $2X^{\mathsf T}$ |
+| $\tr(X^{\mathsf T}AX)$ | $(A+A^{\mathsf T})X$ |
+| $\tr(XAX^{\mathsf T})$ | $X(A+A^{\mathsf T})$ |
+| $\tr(X^{\mathsf T}AXB)$ | $AXB+A^{\mathsf T}XB^{\mathsf T}$ |
+| $\lVert AX-B\rVert_{\mathrm F}^2$ | $2A^{\mathsf T}(AX-B)$ |
+| $\lVert XA-B\rVert_{\mathrm F}^2$ | $2(XA-B)A^{\mathsf T}$ |
+| $a^{\mathsf T}Xb$ | $ab^{\mathsf T}$ |
+| $a^{\mathsf T}X^{\mathsf T}b$ | $ba^{\mathsf T}$ |
+:::
+
+例如 $f(X)=\tr(AXBX^{\mathsf T}C)$，循环换序得到 $\tr(X^{\mathsf T}(CA)XB)$。在表中把 $A$ 换成 $CA$，可得 $\nabla_X f=CAXB+(CA)^{\mathsf T}XB^{\mathsf T}$。
+
+同一变量出现两次时，要分别计算两个位置的贡献。例如令 $u=Xb$、$v=Xc$，则 $f=b^{\mathsf T}X^{\mathsf T}DXc=u^{\mathsf T}Dv$。改变 $u$ 得到 $(\dif Xb)^{\mathsf T}Dv$，改变 $v$ 得到 $u^{\mathsf T}D(\dif Xc)$。合并得
+
+$$
+\nabla_X f=Dvb^{\mathsf T}+D^{\mathsf T}uc^{\mathsf T}.
+$$ {numbered=false}
+
+同理，记 $S=ab^{\mathsf T}+ba^{\mathsf T}$，则 $a^{\mathsf T}XX^{\mathsf T}b$ 的梯度是 $SX$，而 $a^{\mathsf T}X^{\mathsf T}Xb$ 的梯度是 $XS$。
+
+::: example {#exa-mc-weighted-residual title="同一损失对两组变量求导"}
+令 $r=x-As$，$W$ 为固定的实对称正定矩阵，$L=r^{\mathsf T}Wr$。固定 $x$，有 $\dif L=2r^{\mathsf T}W\,\dif r$。代入 $\dif r=-(\dif A)s-A\,\dif s$，按两个扰动分别整理得
+
+$$
+\begin{aligned}
+\nabla_A L&=-2(Wr)s^{\mathsf T},\\
+\nabla_s L&=-2A^{\mathsf T}Wr.
+\end{aligned}
+$$ {numbered=false}
+
+前者与映射矩阵同形，后者与输入向量同形。同样的形状检查也适用于超弹性力学。设 $\Psi(F)$ 是单位参考体积的应变能，$F$ 是变形梯度。由 $\dif\Psi=\tr(P^{\mathsf T}\dif F)$ 可知，第一类 Piola–Kirchhoff 应力 $P=\nabla_F\Psi$。
+:::
+
+### 乘积、矩阵幂与迹
+
+常量的微分为零，常数因子可提出微分号。对实参数求微分时，$\dif(X^{\mathrm H})=(\dif X)^{\mathrm H}$。普通矩阵乘法、逐元素乘法和克罗内克积都是双线性的，任取其中一种记为 $\star$，都有
+
+$$
+\dif(X\star Y)=(\dif X)\star Y+X\star(\dif Y).
+$$ {numbered=false}
+
+例如方阵的克罗内克积满足 $\tr(A\otimes X)=\tr(A)\tr(X)$。固定 $A$，梯度是 $\tr(A)I$。若两个因子都是 $X$，则梯度是 $2\tr(X)I$。
+
+对三个因子的乘积 $XYZ$，依次把一个因子换成它的微分，另两个保持原位，再将三项相加。推广到正整数次幂，可得
+
+$$
+\dif(X^k)=\sum_{j=0}^{k-1}X^j(\dif X)X^{k-1-j}.
+$$ {numbered=false}
+
+取 $f(X)=\tr(AX^k)$。在迹内把每项的 $\dif X$ 循环移到最后，便有
+
+$$
+\nabla_X f=\sum_{j=0}^{k-1}(X^{k-1-j}AX^j)^{\mathsf T}.
+$$ {numbered=false}
+
+当 $A=I$ 时，各项相同，故 $\nabla_X\tr(X^k)=k(X^{k-1})^{\mathsf T}$。对实系数幂级数 $g$，若 $\lVert X\rVert$ 小于收敛半径（取次乘性范数），逐项求导得到 $\nabla_X\tr(g(X))=g'(X)^{\mathsf T}$。沿直线 $X=tA$ 取指数函数，就有
+
+$$
+\frac{\dif}{\dif t}\tr(e^{tA})=\tr(Ae^{tA}).
+$$ {numbered=false}
+
+### 行列式与逆矩阵的梯度
+
+若 $U=U(X)$，则对 $g(U)$ 有 $\partial g/\partial X_{ij}=\tr((\nabla_U g)^{\mathsf T}\partial U/\partial X_{ij})$。取 $U=X^{-1}$，代入 @ref(eq-ma-diff-inv)，循环移动因子后得
+
+$$
+\nabla_X g=-P(\nabla_U g)P,\qquad P=X^{-\mathsf T}.
+$$ {numbered=false}
+
+@ref(tab-ma-mat-grads) 中凡出现 $P$ 都要求 $X$ 可逆。乘积 $AXB$ 中三个矩阵为同阶方阵，$k$ 为正整数。最后一行允许矩形 $X$，要求满列秩。
+
+::: table {#tab-ma-mat-grads caption="行列式与逆矩阵的梯度"}
+| $f(X)$ | $\nabla_X f$ |
+| --- | --- |
+| $\det X$ | $(\adj X)^{\mathsf T}$ |
+| $\det(AXB)$ | $\det(AXB)P$ |
+| $\det(X^k)$ | $k\det(X^k)P$ |
+| $\log\lvert\det X\rvert$ | $P$ |
+| $\tr(X^{-1})$ | $-P^2$ |
+| $a^{\mathsf T}X^{-1}b$ | $-Pab^{\mathsf T}P$ |
+| $\tr(AX^{-1}B)$ | $-P(BA)^{\mathsf T}P$ |
+| $\log\det(X^{\mathsf T}X)$ | $2(X^+)^{\mathsf T}$ |
+:::
+
+第一行的余子式推导在奇异点仍然有效。令 $M=X^{\mathsf T}AX$、$K=\adj M$，把 $\dif M$ 的两项代入 $\tr(K\,\dif M)$，得到
+
+$$
+\nabla_X\det M=AXK+A^{\mathsf T}XK^{\mathsf T}.
+$$ {numbered=false}
+
+若 $A$ 对称且 $M$ 可逆，两项合为 $2\det(M)AXM^{-1}$。取 $A=I$，再除以 $\det M$，得到表中最后一行，因为 $X(X^{\mathsf T}X)^{-1}=(X^+)^{\mathsf T}$。
+
+再设 $B,C$ 对称，$Q=X^{\mathsf T}CX$ 可逆，记 $L=Q^{-1}$、$N=X^{\mathsf T}BX$。对 $h=\tr(LN)$，用 $\dif L=-L(\dif Q)L$ 得
+
+$$
+\begin{aligned}
+\dif h&=\tr(L\,\dif N)-\tr(LNL\,\dif Q),\\
+\nabla_X h&=2BX L-2CX LNL.
+\end{aligned}
+$$ {numbered=false}
+
+### 距离、单位方向与广义瑞利商
+
+设 $r=x-a\ne0$，$u=r/\lVert r\rVert_2$。对 $\lVert r\rVert_2^2=r^{\mathsf T}r$ 求微分，再对商求导，得到
+
+$$
+\begin{aligned}
+\nabla_x\lVert r\rVert_2&=u,\\
+J_u(x)&=\frac{I-uu^{\mathsf T}}{\lVert r\rVert_2}.
 \end{aligned}
 $$ {#eq-ma-norm-jac}
 
+沿 $u$ 扰动只改变距离，不改变单位方向，所以 $J_u u=0$。再取 $Bx\ne0$，令 $f(x)=\lVert Ax\rVert_2^2/\lVert Bx\rVert_2^2$。同样使用商法则可得
+
 $$
-\nabla_{\mathbf{x}}\left(\frac{\left\lVert \mathbf{A}\mathbf{x} \right\rVert_2^2}{\left\lVert \mathbf{B}\mathbf{x} \right\rVert_2^2}\right)
-  = 2\frac{\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{x}}{\mathbf{x}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}}
-    - 2\frac{\left(\mathbf{x}^{\mathsf{T}}\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{x}\right)\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}}{\left(\mathbf{x}^{\mathsf{T}}\mathbf{B}^{\mathsf{T}}\mathbf{B}\mathbf{x}\right)^2}.
+\nabla f=\frac{2(A^{\mathsf T}Ax-f(x)B^{\mathsf T}Bx)}{\lVert Bx\rVert_2^2}.
 $$ {numbered=false}
+
+此处 $x^{\mathsf T}\nabla f=0$，与沿射线缩放 $x$ 不改变商值相符。
 
 ## 雅可比矩阵与向量的乘积
 
