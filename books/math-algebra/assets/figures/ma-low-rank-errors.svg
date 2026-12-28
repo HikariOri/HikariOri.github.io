@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="284" viewBox="0 0 448 284" role="img" aria-labelledby="title desc">
+  <title id="title">秩一近似的两种误差</title>
+  <desc id="desc">在负二到二之间，实线为一与参数绝对值的较大者，虚线为一加参数平方的平方根。两线仅在零点相切。</desc>
+  <style>
+    svg {color-scheme:light dark;--ink:#183452;--line:#546a80;--a:#136c63;--b:#a85415}
+    @media (prefers-color-scheme:dark) {
+      svg {--ink:#eef6ff;--line:#b3c5da;--a:#7de0c5;--b:#ffbe87}
+    }
+    text {fill:var(--ink);font:17px system-ui,"Microsoft YaHei",sans-serif;text-anchor:middle}
+    path {stroke:var(--line);fill:none}
+    .spectral {stroke:var(--a);stroke-width:3.5;stroke-linejoin:round}
+    .frobenius {stroke:var(--b);stroke-width:3;stroke-dasharray:7 4}
+  </style>
+  <path class="spectral" d="M50 20h40"/>
+  <text x="146" y="26">谱范数</text>
+  <path class="frobenius" d="M209 20h40"/>
+  <text x="337" y="26">Frobenius 范数</text>
+  <path d="M54 45V256H420M50 166h4M50 76h4M144 256v5M234 256v5M324 256v5M414 256v5"/>
+  <path opacity=".35" stroke-dasharray="3 4" d="M54 76H414M54 166H414M144 166V256M234 166V256M324 166V256"/>
+  <text x="34" y="82">2</text>
+  <text x="34" y="172">1</text>
+  <text x="34" y="261">0</text>
+  <text x="54" y="279">−2</text>
+  <text x="144" y="279">−1</text>
+  <text x="234" y="279">0</text>
+  <text x="324" y="279">1</text>
+  <text x="414" y="279">2</text>
+  <text x="434" y="261" style="font:italic 21px Georgia,serif">t</text>
+  <path class="spectral" d="M54 76L144 166H324L414 76"/>
+  <path class="frobenius" d="M54 54.75 L58.5 58.77 L63 62.76 L67.5 66.73 L72 70.68 L76.5 74.60 L81 78.49 L85.5 82.36 L90 86.19 L94.5 89.99 L99 93.75 L103.5 97.47 L108 101.16 L112.5 104.80 L117 108.39 L121.5 111.93 L126 115.42 L130.5 118.84 L135 122.21 L139.5 125.50 L144 128.72 L148.5 131.86 L153 134.92 L157.5 137.88 L162 140.74 L166.5 143.50 L171 146.14 L175.5 148.66 L180 151.04 L184.5 153.29 L189 155.38 L193.5 157.31 L198 159.07 L202.5 160.65 L207 162.04 L211.5 163.23 L216 164.22 L220.5 164.99 L225 165.55 L229.5 165.89 L234 166.00 L238.5 165.89 L243 165.55 L247.5 164.99 L252 164.22 L256.5 163.23 L261 162.04 L265.5 160.65 L270 159.07 L274.5 157.31 L279 155.38 L283.5 153.29 L288 151.04 L292.5 148.66 L297 146.14 L301.5 143.50 L306 140.74 L310.5 137.88 L315 134.92 L319.5 131.86 L324 128.72 L328.5 125.50 L333 122.21 L337.5 118.84 L342 115.42 L346.5 111.93 L351 108.39 L355.5 104.80 L360 101.16 L364.5 97.47 L369 93.75 L373.5 89.99 L378 86.19 L382.5 82.36 L387 78.49 L391.5 74.60 L396 70.68 L400.5 66.73 L405 62.76 L409.5 58.77 L414 54.75"/>
+  <circle cx="234" cy="166" r="4.5" fill="var(--b)"/>
+</svg>

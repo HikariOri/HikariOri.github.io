@@ -444,6 +444,8 @@ $$ {numbered=false}
 
 ### 特征值与谱理论
 
+先用 @ref(ex-ma-19) 和 @ref(ex-ma-24) 对照离散递推与连续系统。若只要判定稳定性，试像 @ref(ex-ma-21) 那样用圆盘定位。若要求出中间特征值，再看 @ref(thm-ma-courant-fischer) 对矩阵的要求。
+
 ::: exercise {#ex-ma-17 title="特征值与特征向量"}
 设
 
@@ -509,7 +511,7 @@ q_3&=\tfrac12\left(1,-\sqrt2,1\right)^{\mathsf T}.
 \end{aligned}
 $$ {numbered=false}
 
-令 $Q=[q_1,q_2,q_3]$，$\Lambda$ 按上述次序排列特征值。三列两两正交，故 $A=Q\Lambda Q^{\mathsf T}$，$A^{100}=Q\Lambda^{100}Q^{\mathsf T}$。将特征值改取倒数得
+令 $Q=\begin{bmatrix}q_1&q_2&q_3\end{bmatrix}$，$\Lambda$ 按上述次序排列特征值。三列两两正交，故 $A=Q\Lambda Q^{\mathsf T}$，$A^{100}=Q\Lambda^{100}Q^{\mathsf T}$。将特征值改取倒数得
 
 $$
 A^{-1}=\frac14\begin{bmatrix}3&-2&1\\-2&4&-2\\1&-2&3\end{bmatrix}.
@@ -589,7 +591,7 @@ $$ {numbered=false}
 ::: solution {fold="closed"}
 三个行圆盘的圆心为 $5,6,4$，半径分别为 $1,3,1$。第一盘和第三盘都包含在第二盘内，因为相应的圆心距加半径分别为 $2,3$。三盘的并集就是以 $6$ 为圆心、半径为 $3$ 的闭圆盘，不能按每盘一个特征值来计数。
 
-故每个特征值都满足 $\operatorname{Re}\lambda\ge3$。零不在谱中，因此 $A$ 可逆。$-A$ 的特征值实部至多为 $-3$，所以系统渐近稳定。
+故每个特征值都满足 $\operatorname{Re}\lambda\ge3$。零不在谱中，因此 $A$ 可逆。$-A$ 的特征值实部至多为 $-3$，即 $\alpha\left(-A\right)\le-3$。即使出现非平凡的若尔当块，指数衰减也快于任何固定次幂的增长，故系统渐近稳定。
 :::
 
 ::: exercise {#ex-ma-22 title="Courant–Fischer 定理"}
@@ -599,11 +601,11 @@ $$
 \lambda_k = \max_{\dim S = k} \min_{\substack{ x \in S \\ \left\lVert x \right\rVert_2 = 1}} x^{\mathsf{T}} A x,
 $$ {numbered=false}
 
-并进一步利用该定理证明：$A \succeq B \implies \lambda_k\left(A\right) \geq \lambda_k\left(B\right)$（$k = 1, \dots, n$）。
+再设 $B$ 是同阶实对称矩阵。记 $A\succeq B$ 表示 $A-B$ 半正定，即每个实向量 $x$ 都满足 $x^{\mathsf T}\left(A-B\right)x\ge0$。利用上式证明 $A \succeq B \implies \lambda_k\left(A\right) \geq \lambda_k\left(B\right)$（$k = 1, \dots, n$）。
 :::
 
 ::: solution {fold="closed"}
-取按特征值降序排列的标准正交特征基 $q_i$。任意 $k$ 维空间 $S$ 与 $T=\Span\{q_k,\ldots,q_n\}$ 的维数之和为 $n+1$，故交中有单位向量。该向量只用 $T$ 的基向量展开，其二次型值是 $\lambda_k,\ldots,\lambda_n$ 的加权平均，至多为 $\lambda_k$。因此 $S$ 上的最小值不超过 $\lambda_k$。
+由 @ref(thm-la-spectral) 取按特征值降序排列的标准正交特征基 $q_i$。任意 $k$ 维空间 $S$ 与 $T=\Span\{q_k,\ldots,q_n\}$ 的维数之和为 $n+1$，故交中有单位向量。该向量只用 $T$ 的基向量展开，其二次型值是 $\lambda_k,\ldots,\lambda_n$ 的加权平均，至多为 $\lambda_k$。因此 $S$ 上的最小值不超过 $\lambda_k$。
 
 取 $S=\Span\{q_1,\ldots,q_k\}$，所有单位向量的二次型值至少为 $\lambda_k$，且 $q_k$ 取等，故外层最大值恰为 $\lambda_k$。
 
@@ -621,7 +623,7 @@ $$ {numbered=false}
 求解广义特征值问题 $A x = \lambda B x$：
 
 1. 求广义特征值；
-2. 求对应的广义特征向量；
+2. 求矩阵对 $\left(A,B\right)$ 的相应特征向量；
 3. 将特征向量按 $x_i^{\mathsf{T}} B x_j = \delta_{ij}$ 归一化；
 4. 利用 Cholesky 分解将其转化为标准对称特征值问题。
 :::
@@ -648,7 +650,7 @@ $$ {numbered=false}
 1. 求特征值；
 2. 求 $\mathrm{e}^{ At}$；
 3. 对初始状态 $x_0 = \left(0, 1\right)^{\mathsf{T}}$，求 $x\left(t\right) = \mathrm{e}^{ At} x_0$；
-4. 求第一分量达到最大值的时间与最大值；
+4. 在 $t\ge0$ 时求第一分量达到最大值的时间与最大值；
 5. 分析为何所有特征值的实部均为负，系统仍可发生显著的瞬态增长；
 6. 解释谱半径、谱范数和非正规性之间的区别。
 :::
@@ -662,10 +664,12 @@ $$ {numbered=false}
 
 因为 $b=a^2$，第二列的第一分量 $100a\left(1-a\right)$ 在 $a=1/2$ 即 $t=\ln2$ 时达到最大值 $25$。它来自两个初始相消、衰减速度不同的模态。
 
-**连续与离散**　这里 $\rho\left(A\right)=2$，但连续系统的长期指数增长率由最大特征值实部 $-1$ 决定。传播矩阵 $\mathrm e^{At}$ 的谱半径为 $\mathrm e^{-t}$，谱范数则给出时刻 $t$ 对单位初值的最大放大倍数，在 $t=\ln2$ 时至少为 $25$。矩阵 $A$ 与其转置不交换，故不正规，这使两种量可能相差很大。若改成离散递推 $x_{k+1}=Ax_k$，则由 $\rho\left(A\right)>1$ 可知存在指数增长的初值。
+**连续与离散**　这里 $\rho\left(A\right)=2$，但连续系统的长期指数增长率由最大特征值实部 $-1$ 决定。当 $t\ge0$ 时，传播矩阵 $\mathrm e^{At}$ 的谱半径为 $\mathrm e^{-t}$，谱范数则给出时刻 $t$ 对单位初值的最大放大倍数，在 $t=\ln2$ 时至少为 $25$。矩阵 $A$ 与其转置不交换，故不正规，这使两种量可能相差很大。若改成离散递推 $x_{k+1}=Ax_k$，则由 $\rho\left(A\right)>1$ 可知存在指数增长的初值。
 :::
 
-### Jordan 标准形与矩阵多项式
+### 若尔当标准形与矩阵多项式
+
+先对照 @ref(fig-ma-jordan-chains) 确定链中向量的排列次序。再比较 @ref(ex-ma-29) 与 @ref(ex-ma-30) 给出的信息，分清最大块的阶数、总块数与各阶块数。
 
 ::: exercise {#ex-ma-25 title="代数重数与几何重数"}
 设
@@ -685,7 +689,7 @@ $$ {numbered=false}
 由对角元得 $p_A\left(t\right)=\left(t-2\right)^2\left(t-3\right)$。解 $\left(A-2I\right)x=0$ 得 $x_2=x_3=0$，所以 $2$ 的几何重数只有 $1$，小于代数重数 $2$。解 $\left(A-3I\right)x=0$ 得 $x_1=x_2=0$，所以 $3$ 的两种重数均为 $1$。两个特征空间一共只提供两个独立方向，故不可对角化。
 :::
 
-::: exercise {#ex-ma-26 title="Jordan 标准形"}
+::: exercise {#ex-ma-26 title="若尔当标准形"}
 设
 
 $$
@@ -699,8 +703,8 @@ $$ {numbered=false}
 求：
 
 1. 特征多项式；
-2. 最小多项式；
-3. Jordan 标准形 $J$；
+2. 极小多项式；
+3. 若尔当标准形 $J$；
 4. 广义特征向量链；
 5. 构造可逆矩阵 $P$，使 $A = P J P^{-1}$。
 :::
@@ -712,10 +716,10 @@ $$
 e_3\xrightarrow{N}e_2\xrightarrow{N}2e_1\xrightarrow{N}0.
 $$ {numbered=false}
 
-所以 $N^2\ne0$，而 $N^3$ 在三个标准基向量上均为零，故最小多项式也是 $\left(t-3\right)^3$。要把链写成上三角块，应从先被消去的方向开始排。令 $P=[2e_1,e_2,e_3]=\diag\left(2,1,1\right)$，则 $AP=PJ_3\left(3\right)$，故若尔当标准形为一个三阶块。
+所以 $N^2\ne0$，而 $N^3$ 在三个标准基向量上均为零，故极小多项式也是 $\left(t-3\right)^3$。要把链写成上三角块，应从先被消去的方向开始排。令 $P=\begin{bmatrix}2e_1&e_2&e_3\end{bmatrix}=\diag\left(2,1,1\right)$，则 $AP=PJ_3\left(3\right)$，故若尔当标准形为一个三阶块。
 :::
 
-::: exercise {#ex-ma-27 title="Jordan 块的矩阵幂"}
+::: exercise {#ex-ma-27 title="若尔当块的矩阵幂"}
 设
 
 $$
@@ -786,20 +790,20 @@ $$ {numbered=false}
 从 $k=1$ 到 $5$ 的系数对依次为 $\left(1,0\right)$、$\left(3,-1\right)$、$\left(8,-3\right)$、$\left(21,-8\right)$、$\left(55,-21\right)$，故 $A^5=55A-21I$。
 :::
 
-::: exercise {#ex-ma-29 title="最小多项式与 Jordan 结构"}
-设六阶矩阵 $A$ 的特征多项式为 $p_{ A}\left(t\right) = \left(t - 1\right)^4\left(t - 2\right)^2$，最小多项式为 $m_{ A}\left(t\right) = \left(t - 1\right)^2\left(t - 2\right)$。
+::: exercise {#ex-ma-29 title="极小多项式与若尔当结构"}
+设六阶矩阵 $A$ 的特征多项式为 $p_{ A}\left(t\right) = \left(t - 1\right)^4\left(t - 2\right)^2$，极小多项式为 $m_{ A}\left(t\right) = \left(t - 1\right)^2\left(t - 2\right)$。
 
-1. 列举所有可能的 Jordan 标准形；
+1. 列举所有可能的若尔当标准形；
 2. 列举特征值 $1$ 的所有可能几何重数；
 3. 判断矩阵是否可逆；
 4. 判断矩阵是否可以对角化。
 :::
 
 ::: solution {fold="closed"}
-特征多项式给出各组块的总阶数，最小多项式给出各组最大块的阶数。特征值 $2$ 的总阶数为 $2$，最大块为一阶，因此有两个一阶块。特征值 $1$ 的总阶数为 $4$，最大块为二阶，分拆只能是 $\left(2,2\right)$ 或 $\left(2,1,1\right)$。分别与前述两个一阶块作直和即得所有可能的标准形。特征值 $1$ 的几何重数分别为 $2,3$。零不是特征值，故矩阵可逆。两种情形均有二阶块，故均不可对角化。
+特征多项式给出各组块的总阶数，极小多项式给出各组最大块的阶数。特征值 $2$ 的总阶数为 $2$，最大块为一阶，因此有两个一阶块。特征值 $1$ 的总阶数为 $4$，最大块为二阶，分拆只能是 $\left(2,2\right)$ 或 $\left(2,1,1\right)$。分别与前述两个一阶块作直和即得所有可能的标准形。特征值 $1$ 的几何重数分别为 $2,3$。零不是特征值，故矩阵可逆。两种情形均有二阶块，故均不可对角化。
 :::
 
-::: exercise {#ex-ma-30 title="利用零空间维数恢复 Jordan 结构"}
+::: exercise {#ex-ma-30 title="利用零空间维数恢复若尔当结构"}
 设 $A\in\CC^{6\times6}$ 只有特征值 $2$。记 $d_j=\dim\ker\left(A-2I\right)^j$，且
 
 $$
@@ -808,20 +812,20 @@ $$ {numbered=false}
 
 求：
 
-1. Jordan 块数量；
-2. 各个 Jordan 块的大小；
-3. 最小多项式；
-4. Jordan 标准形。
+1. 若尔当块数量；
+2. 各个若尔当块的大小；
+3. 极小多项式；
+4. 若尔当标准形。
 :::
 
 ::: solution {fold="closed"}
-取 $d_0=0$，又因 $d_3=6$ 已占满全空间，故 $d_4=6$。一次差分为 $3,2,1,0$，给出至少为一、二、三、四阶的块数。再作相邻两数之差，得到一、二、三阶块各一个。最高阶为 $3$，所以最小多项式为 $\left(t-2\right)^3$，标准形为 $J_3\left(2\right)\oplus J_2\left(2\right)\oplus J_1\left(2\right)$。
+取 $d_0=0$，又因 $d_3=6$ 已占满全空间，故 $d_4=6$。一次差分为 $3,2,1,0$，给出至少为一、二、三、四阶的块数。再作相邻两数之差，得到一、二、三阶块各一个。最高阶为 $3$，所以极小多项式为 $\left(t-2\right)^3$，标准形为 $J_3\left(2\right)\oplus J_2\left(2\right)\oplus J_1\left(2\right)$。
 :::
 
 ::: exercise {#ex-ma-31 title="矩阵多项式的谱映射"}
 对任意多项式 $p\left(t\right)$ 与方阵 $A \in \CC^{n \times n}$，证明谱映射定理 $\sigma\left(p\left(A\right)\right) = p\left(\sigma\left(A\right)\right)$：
 
-1. 使用 Jordan 标准形证明；
+1. 使用若尔当标准形证明；
 2. 使用 Schur 分解证明；
 3. 推导 $p\left(A\right)$ 可逆的充要条件；
 4. 证明若 $p\left(A\right) = 0$，则 $A$ 的所有特征值均为 $p\left(t\right)$ 的根。
@@ -836,28 +840,30 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-32 title="有理标准形"}
-设 $A$ 为定义在有理数域 $\QQ$ 上的四阶矩阵，特征多项式与最小多项式分别为 $p_{ A}\left(t\right) = \left(t^2 + 1\right)^2$ 与 $m_{ A}\left(t\right) = t^2 + 1$。
+设 $A$ 为定义在有理数域 $\QQ$ 上的四阶矩阵，特征多项式与极小多项式分别为 $p_{ A}\left(t\right) = \left(t^2 + 1\right)^2$ 与 $m_{ A}\left(t\right) = t^2 + 1$。
 
 1. 求其不变因子；
 2. 构造相应的相伴矩阵（companion matrix）。
 3. 写出有理标准形；
 4. 讨论 $A$ 在 $\QQ, \RR, \CC$ 上能否对角化；
-5. 解释有理标准形与 Jordan 标准形的区别。
+5. 解释有理标准形与若尔当标准形的区别。
 :::
 
 ::: solution {fold="closed"}
-非恒定首一不变因子依次整除下一个，乘积为特征多项式，最后一个为最小多项式。由于 $f=t^2+1$ 在 $\QQ$ 上不可约，非恒定不变因子只能是 $f,f$。
-
-本题也可以直接构造基。由 $A^2=-I$，对任一非零有理向量 $v$，$v,Av$ 线性无关，否则 $A$ 有有理特征值。它们张成的不变平面记为 $W$。在商空间上，诱导算子同样满足平方为负恒等，所以任取 $w\notin W$，$w,Aw$ 的陪集也线性无关。以 $v,Av,w,Aw$ 为基，矩阵就是 $C\oplus C$，其中
+先构造由两对向量组成的基。因为 $A^2=-I$，所以对任一非零有理向量 $v$，$v,Av$ 线性无关，否则 $A$ 有有理特征值。它们张成的不变平面记为 $W$。在商空间上，诱导算子同样满足平方为负恒等，所以任取 $w\notin W$，$w,Aw$ 的陪集也线性无关。以 $v,Av,w,Aw$ 为基，矩阵就是 $C\oplus C$，其中
 
 $$
 C=\begin{bmatrix}0&-1\\1&0\end{bmatrix}.
 $$ {numbered=false}
 
-这就是由两个相伴矩阵组成的有理标准形。$\QQ,\RR$ 都不含 $\pm\mathrm i$，故不能在这两个域上对角化。在 $\CC$ 上最小多项式分裂且无重根，故可对角化。有理标准形可直接用基域中的多项式描述，若尔当标准形则要求特征多项式在基域上分裂。
+两组向量分别满足 $A^2v=-v$ 和 $A^2w=-w$，其相伴矩阵 $C$ 对应首一多项式 $f=t^2+1$。在有理标准形中，各相伴块对应的非常数首一多项式须按前一个整除后一个的次序排列，这些多项式就是不变因子。这里 $f\mid f$，故已得到有理标准形，不变因子为 $f,f$。它们的乘积是特征多项式，末项是极小多项式。
+
+$\QQ,\RR$ 都不含 $\pm\mathrm i$，故不能在这两个域上对角化。在 $\CC$ 上极小多项式分裂且无重根，故可对角化。有理标准形可直接用基域中的多项式描述，若尔当标准形则要求特征多项式在基域上分裂。
 :::
 
 ### 矩阵分解
+
+消元时记录每次交换的行，作正交变换时检验内积是否保持。解完 @ref(ex-ma-35) 后，回到 @ref(exa-ma-deficient-qr)，比较两题中 $R$ 的秩和最小残差。
 
 ::: exercise {#ex-ma-33 title="LU 分解"}
 设
@@ -946,7 +952,7 @@ R&=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&\sqrt6/2\end{bmatrix}.
 \end{aligned}
 $$ {numbered=false}
 
-两列均为单位向量，内积为 $\left(1-1+0\right)/\sqrt{12}=0$，故 $Q^{\mathsf T}Q=I_2$。将 $Q^{\mathsf T}b=\left(3/\sqrt2,5/\sqrt6\right)^{\mathsf T}$ 代入 $R\hat x=Q^{\mathsf T}b$，先解得 $\hat x_2=5/3$，再得 $\hat x_1=2/3$。残差 $r=b-A\hat x=\left(-4,4,4\right)^{\mathsf T}/3$，与两列的点积都为 $0$。
+两列均为单位向量，内积为 $\left(1-1+0\right)/\sqrt{12}=0$，故 $Q^{\mathsf T}Q=I_2$。将 $Q^{\mathsf T}b=\left(3/\sqrt2,5/\sqrt6\right)^{\mathsf T}$ 代入 $R\hat x=Q^{\mathsf T}b$，先解得 $\hat x_2=5/3$，再得 $\hat x_1=2/3$。残差 $r=b-A\hat x=\left(-4,4,4\right)^{\mathsf T}/3$，与两列的点积都为 $0$。最小目标值是 $\left\lVert r\right\rVert_2^2=16/3$。
 :::
 
 ::: exercise {#ex-ma-36 title="Householder 反射"}
@@ -960,7 +966,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-两个等长向量的差是反射超平面的法向量。取 $v=x-5e_1=\left(-2,4\right)^{\mathsf T}$，有 $v^{\mathsf T}v=20$、$v^{\mathsf T}x=10$。因此 $Hx=x-v=5e_1$，且
+若实向量 $x,y$ 等长且不同，令 $v=x-y$，则 $v^{\mathsf T}v=2v^{\mathsf T}x$。代入反射公式就有 $Hx=x-v=y$。取 $v=x-5e_1=\left(-2,4\right)^{\mathsf T}$，有 $v^{\mathsf T}v=20$、$v^{\mathsf T}x=10$。因此 $Hx=x-v=5e_1$，且
 
 $$
 H=\frac15\begin{bmatrix}3&4\\4&-3\end{bmatrix}.
@@ -1010,7 +1016,7 @@ $$ {numbered=false}
 1. 求 $A = L D L^{\mathsf{T}}$（$L$ 为单位下三角矩阵）；
 2. 根据 $D$ 的对角元素确定矩阵的惯性指数；
 3. 判断矩阵的正定性；
-4. 解释为何不定矩阵一般不能进行实数 Cholesky 分解。
+4. 解释为何不定矩阵不能进行实数 Cholesky 分解。
 :::
 
 ::: solution {fold="closed"}
@@ -1070,7 +1076,7 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-记 $G=A^{\mathsf T}A=\begin{bmatrix}1&1\\1&2\end{bmatrix}$，则 $G^2-3G+I=0$。所以 $\left(G+I\right)^2=5G$，且 $G+I$ 正定。由正定平方根的唯一性，$H=\left(G+I\right)/\sqrt5$。再用 $U=AH^{-1}$，得
+记 $G=A^{\mathsf T}A=\begin{bmatrix}1&1\\1&2\end{bmatrix}$。由 $\tr G=3$、$\det G=1$ 和 @ref(thm-ma-cayley-hamilton) 得 $G^2-3G+I=0$。所以 $\left(G+I\right)^2=5G$，且 $G+I$ 正定。由正定平方根的唯一性，$H=\left(G+I\right)/\sqrt5$。再用 $U=AH^{-1}$，得
 
 $$
 \begin{aligned}
@@ -1083,6 +1089,8 @@ $U$ 两列的长度均为 $1$，内积为零。分子矩阵相乘得 $\begin{bma
 :::
 
 ### 奇异值分解、伪逆与低秩近似
+
+完整分解保留哪些方向，伪逆会把哪些方向消去？先在 @ref(ex-ma-41) 到 @ref(ex-ma-44) 中跟踪左右奇异向量，再用 @ref(fig-ma-low-rank-errors) 比较两种近似误差。
 
 ::: exercise {#ex-ma-41 title="奇异值分解计算"}
 设
@@ -1135,7 +1143,7 @@ U=[Q,e_3],\quad
 \Sigma=\begin{bmatrix}\sqrt2&0\\0&\sqrt2\\0&0\end{bmatrix}.
 $$ {numbered=false}
 
-薄分解为 $A=Q\left(\sqrt2 I_2\right)V^{\mathsf T}$，本题满列秩，故薄分解也是紧分解。列空间为 $xy$ 平面，零空间为 $\{0\}$。对两个奇异值分别求最大值、平方和的平方根及总和，得谱范数 $\sqrt2$、Frobenius 范数 $2$、核范数 $2\sqrt2$。
+薄分解为 $A=Q\left(\sqrt2 I_2\right)V^{\mathsf T}$，本题满列秩，故薄分解也是紧分解。列空间为 $xy$ 平面，零空间为 $\{0\}$。补入的 $e_3$ 张成左零空间 $\ker A^{\mathsf T}$，没有给 $A$ 多添一个奇异值。对两个奇异值分别求最大值、平方和的平方根及总和，得谱范数 $\sqrt2$、Frobenius 范数 $2$、核范数 $2\sqrt2$。
 :::
 
 ::: exercise {#ex-ma-43 title="Moore–Penrose 伪逆"}
@@ -1250,7 +1258,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-写 $C=U\Sigma V^{\mathsf T}$，令 $R=U^{\mathsf T}QV$。要最大化的迹等于 $\displaystyle\sum_i\sigma_i r_{ii}$。因为 $R$ 正交，$r_{ii}\le1$，取 $R=I$ 达到上界，故可取 $Q=UV^{\mathsf T}$。
+写 $C=U\Sigma V^{\mathsf T}$，奇异值按 $\sigma_1\ge\cdots\ge\sigma_n\ge0$ 排列。令 $R=U^{\mathsf T}QV$。要最大化的迹等于 $\displaystyle\sum_i\sigma_i r_{ii}$。因为 $R$ 正交，$r_{ii}\le1$，取 $R=I$ 达到上界，故可取 $Q=UV^{\mathsf T}$。
 
 若要求 $\det Q=1$，令 $d=\det\left(UV^{\mathsf T}\right)$，则 $\det R=d$。当 $d=1$ 时原解可用。当 $d=-1$ 时，实正交矩阵 $R$ 至少有一个特征值为 $-1$，因为非实特征值成共轭对且乘积为 $1$。其余特征值的实部都不超过 $1$，故 $\tr R\le n-2$。与无约束最大值相比，损失满足
 
@@ -1268,13 +1276,14 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-48 title="SVD 与图像压缩实验"}
-使用 Python 读取一张 $m \times n$ 灰度图像矩阵 $A$，分别取 $k = 5, 10, 20, 50, 100$（超出矩阵维数的 $k$ 忽略）构造截断 SVD 近似：
+使用 Python 读取一张 $m \times n$ 非零灰度图像矩阵 $A$，分别取 $k = 5, 10, 20, 50, 100$（忽略 $k>\min\left(m,n\right)$ 的情形）构造截断 SVD 近似：
 
 1. 展示不同秩的重建图像；
 2. 绘制奇异值衰减曲线；
-3. 计算不同 $k$ 下的相对误差；
+3. 计算不同 $k$ 下的相对 Frobenius 误差；
 4. 计算低秩表示的存储量 $k\left(m + n + 1\right)$；
 5. 比较存储量、压缩率与重建质量。
+6. 若要求相对误差不超过 $3\%$，存储量不超过原图的 $25\%$，求所有可行的截断秩，不限于以上五个取值。
 :::
 
 ::: solution {fold="closed"}
@@ -1300,6 +1309,8 @@ $$ {numbered=false}
 ![奇异值随序号下降的半对数曲线，标出五个截断位置](../assets/figures/ma_svd_decay.png) {#fig-ma-svd-decay caption="测试图的奇异值。每个标记点右侧的奇异值决定该次截断的误差。"}
 
 当 $k=5$ 时，能分辨亮区和暗区，圆周却变得近似方形。增至 $20$ 后，圆周和山脊明显改善，原图与低秩表示的存储数之比约为 $4.10:1$。要节省存储，必须有 $337k<27648$，即整数 $k\le82$。所以 $k=100$ 虽使误差更小，却用掉更多数。实际文件的字节数还取决于像素位深、因子精度和编码方式。
+
+**同时限制误差和存储量**　从最小的奇异值起累加平方，便能一次算出各个截断位置的误差。误差随 $k$ 增大而不增。在这张图上，$k=19$ 和 $k=20$ 时分别为 $3.0148\%$ 和 $2.8852\%$，故至少要保留 $20$ 项。又因 $337k\le27648/4=6912$，至多能保留 $20$ 项。因此只有 $k=20$ 可行。换图后这两个界可能不同，若下界超过上界就没有可行解。
 :::
 
 ### 矩阵范数与条件数
