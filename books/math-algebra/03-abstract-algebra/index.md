@@ -28,3 +28,5 @@ chapters:
 学习多项式环时，先在 @ref(ex-alg-monic-division) 中找出长除法真正用到的条件，再用第 51–55 题练习除法、回代和因式分解。读完 @ref(thm-alg-irred-field)，比较 @ref(ex-alg-four-elements) 中的两个四元商环。第 59、60 题接到下一章的有限域和域扩张。
 
 第四章从 @ref(prop-alg-simple-basis) 看余式的系数怎样成为坐标。对照 @ref(exa-alg-f4-construct) 和实验 1，沿四元域乘法表的对角线读出平方映射。用第 61–64 题练习扩张次数、本原元和子域。读完 @ref(thm-alg-galois-correspondence)，先遮住 @ref(tab-alg-fixed-fields) 的右列，逐行求出不动域，再用第 65–68 题练习自同构的作用、迹与范数。
+
+第五章先读 @ref(exa-alg-f4-linear)，再用 @ref(exa-alg-f5-area) 检验两个位置的线性。第 69–72 题分别练习标量域、非退化性、反例和外积矩阵。接着学习张量积时，可直接从 @ref(ex-alg-72) 转到 @ref(sec-la-tensors)。两节应用选读可配合实验 2 和第 73、74 题，逐项核对点加法与配对公式。

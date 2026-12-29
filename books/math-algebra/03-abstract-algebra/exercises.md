@@ -7,7 +7,7 @@ title: "抽象代数综合习题与参考答案"
 
 ## 综合习题 {#sec-alg-exercises}
 
-本页有 68 道综合题，分为七组，从集合运算到域扩张与伽罗瓦群。每题下方可展开解答。除另有说明外，$\NN$ 包含 $0$，环有乘法单位元 $1$，域满足 $0\ne1$，置换从右向左复合。
+本页有 74 道综合题，分为八组，从集合运算到双线性映射及其应用。每题下方可展开解答。除另有说明外，$\NN$ 包含 $0$，环有乘法单位元 $1$，域满足 $0\ne1$，置换从右向左复合。
 
 ### 集合、二元运算与模运算
 
@@ -1223,4 +1223,100 @@ $$
 $$
 
 展开两根对应的一次因子的乘积得到 $x^2-2sx+s^2+t^2$。若 $t\ne0$，由坐标唯一性知 $z\notin\FF_3$，所以最小多项式不可能是一次的，这个首一二次多项式就是所求。若 $t=0$，两根重合，乘积变成 $\left(x-s\right)^2$，最小多项式只有 $x-s$。
+:::
+
+### 标量域、双线性形式与点加法
+
+::: exercise {#ex-alg-69 title="九元域中的立方映射"}
+沿用 @ref(ex-alg-63) 的 $K=\FF_3\left(u\right)$ 和 $u^2=-1$。对 $T\left(z\right)=z^3$，求它在 $\FF_3$ 上关于有序基 $1,u$ 的矩阵及不动点集。若改用 $K$ 作标量域，$T$ 是否线性？
+
+**提示**　先把 $z$ 写成 $s+tu$。注意 $u$ 在两种标量域下的角色。
+:::
+
+::: solution {fold="closed"}
+由 @ref(thm-alg-frobenius)，$T$ 保持加法和 $\FF_3$ 的数乘。又 $u^3=-u$，故 $T\left(s+tu\right)=s-tu$。基向量的像依次为 $1,-u$，所求矩阵是
+
+$$
+\begin{bmatrix}1&0\\0&-1\end{bmatrix}.
+$$
+
+不动条件是 $2t=0$。因为 $2$ 在 $\FF_3$ 中可逆，所以 $t=0$，不动点集为 $\FF_3$。改用 $K$ 作标量域后，$T\left(u\cdot1\right)=-u$ 却有 $uT\left(1\right)=u$，因此不线性。
+:::
+
+::: exercise {#ex-alg-70 title="同一个整数公式在两个域上的表现"}
+在 $F^2$ 上定义
+
+$$
+\begin{aligned}
+B\left(x,y\right)&=\left(x_1+2x_2\right)y_1\\
+&\quad+\left(2x_1-x_2\right)y_2.
+\end{aligned}
+$$
+
+写出它在标准基下的矩阵，分别取 $F=\QQ$ 和 $F=\FF_5$ 判断非退化性。若退化，给出一个非零 $y$ 使所有 $x$ 都满足 $B\left(x,y\right)=0$。
+
+**提示**　先按 $x_1,x_2$ 收集系数，再看行列式在两个域中是否为零。
+:::
+
+::: solution {fold="closed"}
+由 @ref(prop-alg-form-matrix)，两列依次是 $y_1$ 和 $y_2$ 对应的系数列，因此
+
+$$
+A=\begin{bmatrix}1&2\\2&-1\end{bmatrix}.
+$$
+
+行列式为 $-1-4=-5$。在 $\QQ$ 中行列式非零，所以形式非退化。在 $\FF_5$ 中行列式为零，第二列等于第一列的两倍。于是 $y=\left(-2,1\right)^{\mathsf T}$ 满足 $Ay=0$，从而 $x^{\mathsf T}Ay=0$ 对所有 $x$ 成立。
+:::
+
+::: exercise {#ex-alg-71 title="只检查缩放够不够"}
+在 $\FF_2^2$ 上取 $x$，在 $\FF_2$ 中取 $y$，令 $C\left(x,y\right)=x_1x_2y$。证明它满足 @ref(eq-alg-bilin-scale)，但并非双线性映射。
+
+**提示**　二元域里每个标量都满足 $a^2=a$。再固定 $y=1$，把两个标准基向量相加。
+:::
+
+::: solution {fold="closed"}
+对任意 $a,b\in\FF_2$，有 $C\left(ax,by\right)=a^2bC\left(x,y\right)=abC\left(x,y\right)$。然而 $C\left(e_1,1\right)$ 和 $C\left(e_2,1\right)$ 都是零，而 $C\left(e_1+e_2,1\right)=1$。第一个位置的加法公式不成立。由双线性推出的缩放法则不能单独用作判据。
+:::
+
+::: exercise {#ex-alg-72 title="由四个数恢复一个线性映射"}
+在 $\FF_5^2$ 上令 $B\left(u,v\right)=2u_1v_2+3u_2v_1$。构造一个从二阶方阵空间到 $\FF_5$ 的线性映射 $L$，使 $L\left(uv^{\mathsf T}\right)=B\left(u,v\right)$ 对所有 $u,v$ 成立。证明这样的 $L$ 唯一，并求 $L\left(I_2\right)$。
+
+**提示**　矩阵单位 $E_{ij}$ 也能写成外积。它们在二阶方阵空间里有什么作用？
+:::
+
+::: solution {fold="closed"}
+取 $L\left(M\right)=2M_{12}+3M_{21}$。它是两个坐标函数的线性组合，故线性。代入 $M=uv^{\mathsf T}$ 就得到所需等式。
+
+由于 $E_{ij}=e_ie_j^{\mathsf T}$，题设指定了 $L\left(E_{ij}\right)=B\left(e_i,e_j\right)$。四个矩阵单位是基，所以这些值唯一决定 $L$。单位矩阵的两个非对角元都是零，故 $L\left(I_2\right)=0$。求这个值时无须把 $I_2$ 写成单个外积。
+:::
+
+::: exercise {#ex-alg-73 title="在十七元域中用一条弦验算"}
+在 @ref(eq-alg-ec-f17) 的曲线上，取 $P=\left(5,1\right)$ 和 $Q=\left(6,3\right)$。求 $P+Q$，写出弦与曲线的第三个交点，并代回方程验算。若把 $Q$ 换成 $\left(5,16\right)$，结果又是什么？
+
+**提示**　先判断两点是否互逆。和点与第三个交点的纵坐标互为相反数。
+:::
+
+::: solution {fold="closed"}
+两个横坐标不同，弦的斜率为 $\left(3-1\right)/\left(6-5\right)=2$。在 $\FF_{17}$ 中计算得
+
+$$
+\begin{aligned}
+x_3&=2^2-5-6=10,\\
+y_3&=2\left(5-10\right)-1=6.
+\end{aligned}
+$$
+
+所以 $P+Q=\left(10,6\right)$，第三个交点为 $\left(10,11\right)$。直线在 $x=10$ 处给出 $1+2\left(10-5\right)=11$。两个纵坐标的平方模 $17$ 都余 $2$，而 $10^3+2\cdot10+2$ 模 $17$ 也余 $2$。若改取 $\left(5,16\right)$，则 $Q=-P$，直接得到 $\mathcal O$。
+:::
+
+::: exercise {#ex-alg-74 title="用两条路径计算同一配对值"}
+在 @ref(exa-alg-toy-pairing) 中取 $x=2,y=3$。先算 $e\left(2x,3y\right)$，再算 $e\left(x,y\right)^6$。说明两个计算中何时模 $5$，何时模 $11$。
+
+**提示**　先区分源群中元素的加法和目标群中元素的乘法。
+:::
+
+::: solution {fold="closed"}
+源群中 $2x=4$，$3y=9$ 的类为 $4$。所以第一条路径算 $e\left(4,4\right)$，指数 $16$ 模 $5$ 余 $1$，结果是 $3$。
+
+第二条路径先算 $e\left(2,3\right)$。指数 $6$ 模 $5$ 余 $1$，配对值为 $3$。再取六次幂，因为 $3^5$ 模 $11$ 余 $1$，结果仍为 $3$。指数按目标群的阶 $5$ 化简，目标群元素的乘积则在模 $11$ 的算术中计算。
 :::
