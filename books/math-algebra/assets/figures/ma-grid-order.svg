@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="246" viewBox="0 0 456 246" role="img" aria-labelledby="title desc">
+  <title id="title">三行三列网格与按列展开的编号</title>
+  <desc id="desc">第五个点的邻点为二、四、六、八。右侧每一组对应左图的一列，第三点与第四点不相邻。</desc>
+  <style>
+    svg{color-scheme:light dark;--ink:#183653;--line:#8497aa;--main:#aa500b;--near:#006c60;--paper:#fff}
+    @media(prefers-color-scheme:dark){svg{--ink:#eef6ff;--line:#859bb7;--main:#ffc280;--near:#7de0c5;--paper:#142132}}
+    text{font:18px system-ui,"Microsoft YaHei",sans-serif;text-anchor:middle;fill:var(--ink)}
+    .label{font-size:16px}
+    .edge{stroke:var(--line);stroke-width:1.6;fill:none}
+    .focus{stroke:var(--near);stroke-width:3;fill:none}
+    circle{fill:var(--paper);stroke:var(--line);stroke-width:1.6}
+    .near{stroke:var(--near);stroke-width:3}
+    .center{fill:var(--main);stroke:var(--main)}
+    .five{fill:var(--paper);font-weight:bold}
+  </style>
+  <text x="101" y="24">网格上的位置</text>
+  <text x="336" y="24">列向量中的位置</text>
+  <path class="edge" d="M36 63H166V193H36Z"/>
+  <path class="focus" d="M101 63V193M36 128H166"/>
+  <circle cx="36" cy="63" r="18" class=""/><text x="36" y="69">1</text>
+  <circle cx="36" cy="128" r="18" class="near"/><text x="36" y="134">2</text>
+  <circle cx="36" cy="193" r="18" class=""/><text x="36" y="199">3</text>
+  <circle cx="101" cy="63" r="18" class="near"/><text x="101" y="69">4</text>
+  <circle cx="101" cy="128" r="18" class="center"/><text x="101" y="134" class="five">5</text>
+  <circle cx="101" cy="193" r="18" class="near"/><text x="101" y="199">6</text>
+  <circle cx="166" cy="63" r="18" class=""/><text x="166" y="69">7</text>
+  <circle cx="166" cy="128" r="18" class="near"/><text x="166" y="134">8</text>
+  <circle cx="166" cy="193" r="18" class=""/><text x="166" y="199">9</text>
+  <path class="edge" d="M198 128H232l-8 -5m8 5l-8 5 M310 36h-8v58h8 M310 99h-8v58h8 M310 162h-8v58h8"/>
+  <text class="label" x="266" y="71">第 1 列</text>
+  <text class="label" x="266" y="134">第 2 列</text>
+  <text class="label" x="266" y="197">第 3 列</text>
+  <text x="336" y="50">1</text>
+  <text x="336" y="71">2</text>
+  <text x="336" y="92">3</text>
+  <text x="336" y="113">4</text>
+  <text x="336" y="134">5</text>
+  <text x="336" y="155">6</text>
+  <text x="336" y="176">7</text>
+  <text x="336" y="197">8</text>
+  <text x="336" y="218">9</text>
+  <path class="focus" d="M353 65h14m-14 42h14m-14 42h14m-14 42h14"/>
+  <path stroke="var(--main)" stroke-width="3" d="M353 128h14"/>
+  <text class="label" x="402" y="134" style="fill:var(--main)">中心</text>
+  <text class="label" x="402" y="71" style="fill:var(--near)">邻点</text>
+  <text class="label" x="402" y="113" style="fill:var(--near)">邻点</text>
+  <text class="label" x="402" y="155" style="fill:var(--near)">邻点</text>
+  <text class="label" x="402" y="197" style="fill:var(--near)">邻点</text>
+</svg>

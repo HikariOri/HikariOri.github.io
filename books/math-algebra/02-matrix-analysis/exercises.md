@@ -2561,305 +2561,448 @@ $$ {numbered=false}
 对连续系统 $\dot x=Mx$，两矩阵的谱横坐标都是 $-1$，但到失稳边界的复扰动距离分别约为 $0.0994$ 和 $1$。仅靠谱横坐标无法判断非正规系统的鲁棒稳定性。
 :::
 
-### Kronecker 积与矩阵向量化
+### 克罗内克积与矩阵向量化
 
-::: exercise {#ex-ma-97 title="Hadamard 积与 Kronecker 积"}
-设
+::: exercise {#ex-ma-97 title="逐项乘积与克罗内克积"}
+设 $\mathbf{A}=\begin{bmatrix}1&2\\3&4\end{bmatrix}$，$\mathbf{B}=\begin{bmatrix}2&0\\1&3\end{bmatrix}$。求 $\mathbf{A}\mathbf{B},\mathbf{B}\mathbf{A},\mathbf{A}\circ \mathbf{B},\mathbf{A}\otimes \mathbf{B}$，比较三种乘法。
 
-$$
-\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 2 & 0 \\ 1 & 3 \end{bmatrix}.
-$$ {numbered=false}
-
-  分别求 $\mathbf{A}\mathbf{B}$、$\mathbf{B}\mathbf{A}$、$\mathbf{A} \circ \mathbf{B}$ 与 $\mathbf{A} \otimes \mathbf{B}$，并比较普通矩阵乘积、Hadamard 积与 Kronecker 积的区别。
+**提示**　先确定各个结果的行数和列数。
 :::
 
 ::: solution {fold="closed"}
-计算得 $\mathbf{A}\mathbf{B} = \left[\begin{smallmatrix} 4 & 6 \\ 10 & 12 \end{smallmatrix}\right]$，$\mathbf{B}\mathbf{A} = \left[\begin{smallmatrix} 2 & 4 \\ 10 & 14 \end{smallmatrix}\right]$，Hadamard 积 $\mathbf{A} \circ \mathbf{B} = \left[\begin{smallmatrix} 2 & 0 \\ 3 & 12 \end{smallmatrix}\right]$，Kronecker 积
+普通乘法将行与列配对后求和，次序影响结果。逐项乘积在相同位置相乘，可以交换次序。
 
 $$
-\mathbf{A} \otimes \mathbf{B} = \begin{bmatrix}
-    2 & 0 & 4 & 0 \\
-    1 & 3 & 2 & 6 \\
-    6 & 0 & 8 & 0 \\
-    3 & 9 & 4 & 12
-  \end{bmatrix}.
+\begin{aligned}
+\mathbf{A}\mathbf{B}&=\begin{bmatrix}4&6\\10&12\end{bmatrix},\\
+\mathbf{B}\mathbf{A}&=\begin{bmatrix}2&4\\10&14\end{bmatrix},\\
+\mathbf{A}\circ \mathbf{B}&=\begin{bmatrix}2&0\\3&12\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-普通乘法实现线性映射复合，Hadamard 积为逐元素乘积（保尺寸且可交换），Kronecker 积构成张量积算子（维数相乘）。
+克罗内克积将每个元素换为一个块，行数和列数分别相乘。
+
+$$
+\mathbf{A}\otimes \mathbf{B}=\begin{bmatrix}
+2&0&4&0\\1&3&2&6\\
+6&0&8&0\\3&9&4&12
+\end{bmatrix}.
+$$ {numbered=false}
 :::
 
-::: exercise {#ex-ma-98 title="Kronecker 积的谱"}
-设
+::: exercise {#ex-ma-98 title="克罗内克积的谱"}
+设 $\mathbf{A}=\begin{bmatrix}2&1\\1&2\end{bmatrix}$，$\mathbf{B}=\diag\left(1,4\right)$。写出 $\mathbf{M}=\mathbf{A}\otimes \mathbf{B}$。不展开四阶行列式，求全部特征值、秩、迹、行列式、谱范数、弗罗贝尼乌斯范数与逆矩阵。
 
-$$
-\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 1 & 0 \\ 0 & 4 \end{bmatrix}.
-$$ {numbered=false}
-
-1. 求 $\mathbf{A} \otimes \mathbf{B}$；
-2. 不直接计算四阶行列式，求全部特征值；
-3. 求秩、迹与行列式；
-4. 求谱范数与 Frobenius 范数；
-5. 求 $\left(\mathbf{A} \otimes \mathbf{B}\right)^{-1}$。
+**提示**　用 @ref(prop-ma-kron-spectrum)，再判断奇异值能否直接从特征值得到。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}$ 的特征值为 $3, 1$，$\mathbf{B}$ 的特征值为 $1, 4$，故 $\mathbf{A} \otimes \mathbf{B}$ 的特征值为 $1, 3, 4, 12$；秩为 $4$，迹为 $20$，行列式为 $144$；谱范数为 $12$，Frobenius 范数为 $\sqrt{170}$；逆矩阵为 $\mathbf{A}^{-1} \otimes \mathbf{B}^{-1} = \frac{1}{3}\left[\begin{smallmatrix} 2 & -1 \\ -1 & 2 \end{smallmatrix}\right] \otimes \diag\left(1, \frac{1}{4}\right)$。
+按块展开得
+
+$$
+\mathbf{M}=\begin{bmatrix}
+2&0&1&0\\0&8&0&4\\
+1&0&2&0\\0&4&0&8
+\end{bmatrix}.
+$$ {numbered=false}
+
+$\mathbf{A}$ 在和、差两个方向上的特征值分别为 $3,1$，与 $\mathbf{B}$ 的 $1,4$ 两两相乘得 $1,3,4,12$。所以秩为 $4$，迹为 $20$，行列式为 $144$。$\mathbf{M}$ 实对称正定，奇异值等于特征值，故谱范数为 $12$，弗罗贝尼乌斯范数为 $\sqrt{1+9+16+144}=\sqrt{170}$。逐因子求逆得
+
+$$
+\small \mathbf{M}^{-1}=\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}
+\otimes\diag\left(1,1/4\right).
+$$ {numbered=false}
 :::
 
-::: exercise {#ex-ma-99 title="Kronecker 积恒等式"}
-对维数相容的矩阵证明：
+::: exercise {#ex-ma-99 title="克罗内克积恒等式"}
+对尺寸相容的复矩阵证明
 
 $$
-\left(\mathbf{A} \otimes \mathbf{B}\right)\left(\mathbf{C} \otimes \mathbf{D}\right) = \left(\mathbf{A}\mathbf{C}\right) \otimes \left(\mathbf{B}\mathbf{D}\right), \qquad
-    \left(\mathbf{A} \otimes \mathbf{B}\right)^{\mathrm{H}} = \mathbf{A}^{\mathrm{H}} \otimes \mathbf{B}^{\mathrm{H}},
+\small
+\begin{gathered}
+\left(\mathbf{A}\otimes \mathbf{B}\right)\left(\mathbf{C}\otimes \mathbf{D}\right)=\mathbf{A}\mathbf{C}\otimes \mathbf{B}\mathbf{D},\\
+\left(\mathbf{A}\otimes \mathbf{B}\right)^{\mathrm{H}}=\mathbf{A}^{\mathrm{H}}\otimes \mathbf{B}^{\mathrm{H}},\\
+\rank\left(\mathbf{A}\otimes \mathbf{B}\right)=\rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right),\\
+\left\|\mathbf{A}\otimes \mathbf{B}\right\|_2=\left\|\mathbf{A}\right\|_2\left\|\mathbf{B}\right\|_2.
+\end{gathered}
 $$ {numbered=false}
 
-$$
-\rank\left(\mathbf{A} \otimes \mathbf{B}\right) = \rank\left(\mathbf{A}\right)\rank\left(\mathbf{B}\right), \qquad
-    \left\lVert \mathbf{A} \otimes \mathbf{B} \right\rVert_2 = \left\lVert \mathbf{A} \right\rVert_2 \left\lVert \mathbf{B} \right\rVert_2.
-$$ {numbered=false}
+**提示**　考察乘积的格拉姆矩阵。注意长方形矩阵的零奇异值个数。
 :::
 
 ::: solution {fold="closed"}
-混合乘积律与共轭转置律直接按分块乘法展开验证；对 $\mathbf{A} = \mathbf{U}_1\boldsymbol{\Sigma}_1\mathbf{V}_1^{\mathrm{H}}$ 与 $\mathbf{B} = \mathbf{U}_2\boldsymbol{\Sigma}_2\mathbf{V}_2^{\mathrm{H}}$ 应用混合乘积律，得 $\mathbf{A} \otimes \mathbf{B}$ 的 SVD 奇异值恰为 $\sigma_i\left(\mathbf{A}\right)\sigma_j\left(\mathbf{B}\right)$，立证秩与谱范数的可乘性。
+左端乘积的第 $\left(i,j\right)$ 块为 $\displaystyle\sum_k a_{ik}c_{kj}\mathbf{B}\mathbf{D}=\left(\mathbf{A}\mathbf{C}\right)_{ij}\mathbf{B}\mathbf{D}$。共轭转置后的第 $\left(i,j\right)$ 块为 $\overline{a_{ji}}\mathbf{B}^{\mathrm{H}}$。由前两式，记 $\mathbf{M}=\mathbf{A}\otimes \mathbf{B}$，则
+
+$$
+\mathbf{M}^{\mathrm{H}}\mathbf{M}=\left(\mathbf{A}^{\mathrm{H}}\mathbf{A}\right)\otimes\left(\mathbf{B}^{\mathrm{H}}\mathbf{B}\right).
+$$ {numbered=false}
+
+右端的正特征值正好是两个格拉姆矩阵正特征值的两两乘积。计数得到秩公式，对最大特征值开方得到谱范数公式。若有一个因子为零，两式也成立。这里只需计数正特征值。例如非零的两行一列矩阵与一行两列矩阵作克罗内克积，结果为二阶秩一矩阵，还多出一个零奇异值。
 :::
 
 ::: exercise {#ex-ma-100 title="矩阵向量化"}
-设
+取
 
 $$
-\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, \qquad
-    \mathbf{X} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 2 & 0 \\ 1 & 1 \end{bmatrix}.
+\begin{aligned}
+\mathbf{A}&=\begin{bmatrix}1&2\\0&1\end{bmatrix},\quad
+\mathbf{X}=\begin{bmatrix}1&2\\3&4\end{bmatrix},\\
+\mathbf{B}&=\begin{bmatrix}2&0\\1&1\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-1. 计算 $\mathbf{A}\mathbf{X}\mathbf{B}$；
-2. 求 $\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right)$；
-3. 求 $\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}$；
-4. 验证 $\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right)$。
+求 $\mathbf{A}\mathbf{X}\mathbf{B}$ 及其列向量化，写出 $\mathbf{B}^{\mathsf{T}}\otimes \mathbf{A}$，用矩阵乘法验证 @ref(eq-ma-vec-id)。
+
+**提示**　先写出 $\vecop\left(\mathbf{X}\right)$。本题的输出矩阵恰好对称，只看输出无法检验堆叠方向。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}\mathbf{X}\mathbf{B} = \left[\begin{smallmatrix} 24 & 10 \\ 10 & 4 \end{smallmatrix}\right]$，故 $\vecop\left(\mathbf{A}\mathbf{X}\mathbf{B}\right) = \left(24, 10, 10, 4\right)^{\mathsf{T}}$；直接计算 $\left(\mathbf{B}^{\mathsf{T}} \otimes \mathbf{A}\right)\vecop\left(\mathbf{X}\right)$ 得到完全一致的结果。
-:::
-
-::: exercise {#ex-ma-101 title="Kronecker 和"}
-设
+先算 $\mathbf{A}\mathbf{X}=\begin{bmatrix}7&10\\3&4\end{bmatrix}$。右乘时第一列加倍再加第二列，第二列不变，得 $\mathbf{A}\mathbf{X}\mathbf{B}=\begin{bmatrix}24&10\\10&4\end{bmatrix}$。另一种算法为
 
 $$
-\mathbf{A} = \begin{bmatrix} -1 & 1 \\ 0 & -2 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}.
+\begin{bmatrix}
+2&4&1&2\\0&2&0&1\\
+0&0&1&2\\0&0&0&1
+\end{bmatrix}
+\begin{bmatrix}1\\3\\2\\4\end{bmatrix}
+=\begin{bmatrix}24\\10\\10\\4\end{bmatrix}.
 $$ {numbered=false}
 
-1. 构造 Kronecker 和 $\mathbf{A} \oplus \mathbf{B} = \mathbf{A} \otimes \mathbf{I} + \mathbf{I} \otimes \mathbf{B}$；
-2. 求其全部复特征值；
-3. 证明 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$；
-4. 讨论对应四维连续动力系统的稳定性。
+左端系数矩阵的两行块分别为 $\begin{bmatrix}2\mathbf{A}&\mathbf{A}\end{bmatrix}$ 和 $\begin{bmatrix}0&\mathbf{A}\end{bmatrix}$，即 $\mathbf{B}^{\mathsf{T}}\otimes \mathbf{A}$。右端正是 $\mathbf{A}\mathbf{X}\mathbf{B}$ 的两列依次堆叠的结果。
+:::
+
+::: exercise {#ex-ma-101 title="克罗内克和"}
+设 $\mathbf{A}=\begin{bmatrix}-1&1\\0&-2\end{bmatrix}$，$\mathbf{B}=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$。写出 $\mathbf{M}=\mathbf{A}\oplus \mathbf{B}$，求全部复特征值，证明 $\mathrm e^{\mathbf{M}}=\mathrm e^{\mathbf{A}}\otimes\mathrm e^{\mathbf{B}}$，判断连续系统 $\dot{\mathbf{x}}=\mathbf{M}\mathbf{x}$ 的稳定性。
+
+**提示**　分块读出谱。证明指数公式时应先检查两个加项能否交换。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{A}$ 的特征值为 $-1, -2$，$\mathbf{B}$ 的特征值为 $\pm\mathrm{i}$，故 $\mathbf{A} \oplus \mathbf{B}$ 的特征值为 $-1 \pm \mathrm{i},\; -2 \pm \mathrm{i}$；因 $\mathbf{A} \otimes \mathbf{I}$ 与 $\mathbf{I} \otimes \mathbf{B}$ 交换，故 $\mathrm{e}^{\mathbf{A} \oplus \mathbf{B}} = \mathrm{e}^{\mathbf{A} \otimes \mathbf{I}}\mathrm{e}^{\mathbf{I} \otimes \mathbf{B}} = \left(\mathrm{e}^{\mathbf{A}} \otimes \mathbf{I}\right)\left(\mathbf{I} \otimes \mathrm{e}^{\mathbf{B}}\right) = \mathrm{e}^{\mathbf{A}} \otimes \mathrm{e}^{\mathbf{B}}$；所有特征值实部严格为负，系统渐近稳定。
-:::
-
-::: exercise {#ex-ma-102 title="Schur 乘积定理"}
-证明 $\mathbf{A} \succeq \mathbf{0},\; \mathbf{B} \succeq \mathbf{0} \implies \mathbf{A} \circ \mathbf{B} \succeq \mathbf{0}$：
-
-1. 利用 Gram 矩阵表示证明；
-2. 将 $\mathbf{A} \circ \mathbf{B}$ 表示为 $\mathbf{A} \otimes \mathbf{B}$ 的某个主子矩阵证明。
-
-进一步证明对任意正整数 $k$，半正定矩阵的 $k$ 次 Hadamard 幂仍然半正定。
-:::
-
-::: solution {fold="closed"}
-方法一：写 $\mathbf{A} = \mathbf{X}^{\mathrm{H}}\mathbf{X},\; \mathbf{B} = \mathbf{Y}^{\mathrm{H}}\mathbf{Y}$，则 $\left(\mathbf{A} \circ \mathbf{B}\right)_{ij} = \left\langle \mathbf{x}_i \otimes \mathbf{y}_i, \mathbf{x}_j \otimes \mathbf{y}_j \right\rangle$，即张量积向量的 Gram 矩阵，故半正定。方法二：$\mathbf{A} \otimes \mathbf{B} \succeq \mathbf{0}$，而 $\mathbf{A} \circ \mathbf{B}$ 恰为其按指标 $\left(1, 1\right), \dots, \left(n, n\right)$ 抽取的主子矩阵，故亦半正定。由归纳法立得任意 $k$ 次 Hadamard 幂仍半正定。
-:::
-
-::: exercise {#ex-ma-103 title="Khatri–Rao 积"}
-设
+对角块分别为 $\mathbf{B}-\mathbf{I}_2$ 和 $\mathbf{B}-2\mathbf{I}_2$，故
 
 $$
-\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 2 \end{bmatrix},
+\mathbf{M}=\begin{bmatrix}
+-1&-1&1&0\\1&-1&0&1\\
+0&0&-2&-1\\0&0&1&-2
+\end{bmatrix}.
 $$ {numbered=false}
 
-  定义列级 Kronecker 积 $\mathbf{A} \odot \mathbf{B} = \begin{bmatrix} \mathbf{a}_1 \otimes \mathbf{b}_1 & \mathbf{a}_2 \otimes \mathbf{b}_2 \end{bmatrix}$。
-
-1. 求 $\mathbf{A} \odot \mathbf{B}$；
-2. 求其维数；
-3. 验证 $\left(\mathbf{A} \odot \mathbf{B}\right)^{\mathsf{T}}\left(\mathbf{A} \odot \mathbf{B}\right) = \left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right) \circ \left(\mathbf{B}^{\mathsf{T}}\mathbf{B}\right)$；
-4. 将该恒等式推广至一般具有相同列数的矩阵。
-:::
-
-::: solution {fold="closed"}
-$\mathbf{A} \odot \mathbf{B}$ 为 $6 \times 2$ 矩阵，两列分别为 $\left(2, 0, 1, 6, 0, 3\right)^{\mathsf{T}}$ 与 $\left(2, 6, 4, 4, 12, 8\right)^{\mathsf{T}}$；两侧乘积均为 $\left[\begin{smallmatrix} 50 & 56 \\ 56 & 280 \end{smallmatrix}\right]$。一般地，左端第 $\left(i, j\right)$ 元为 $\left(\mathbf{a}_i \otimes \mathbf{b}_i\right)^{\mathsf{T}}\left(\mathbf{a}_j \otimes \mathbf{b}_j\right) = \left(\mathbf{a}_i^{\mathsf{T}}\mathbf{a}_j\right)\left(\mathbf{b}_i^{\mathsf{T}}\mathbf{b}_j\right)$，恰等于右端第 $\left(i, j\right)$ 元。
-:::
-
-::: exercise {#ex-ma-104 title="二维 Poisson 方程矩阵构造"}
-设一维离散矩阵
+$\mathbf{B}$ 的特征值为 $\pm\mathrm i$，由块上三角结构得 $\mathbf{M}$ 的特征值为 $-1\pm\mathrm i,-2\pm\mathrm i$。实部均为负，原点渐近稳定。令 $\mathbf{S}=\mathbf{A}\otimes \mathbf{I}_2$、$\mathbf{T}=\mathbf{I}_2\otimes \mathbf{B}$，则 $\mathbf{S}\mathbf{T}=\mathbf{T}\mathbf{S}=\mathbf{A}\otimes \mathbf{B}$。由二项式公式和指数级数，
 
 $$
-\mathbf{T} = \begin{bmatrix}
-      2 & -1 & 0 \\
-      -1 & 2 & -1 \\
-      0 & -1 & 2
-    \end{bmatrix},
+\begin{aligned}
+\mathrm e^{\mathbf{M}}&=\mathrm e^{\mathbf{S}}\mathrm e^{\mathbf{T}}\\
+&=\left(\mathrm e^{\mathbf{A}}\otimes \mathbf{I}_2\right)\left(\mathbf{I}_2\otimes\mathrm e^{\mathbf{B}}\right)\\
+&=\mathrm e^{\mathbf{A}}\otimes\mathrm e^{\mathbf{B}}.
+\end{aligned}
 $$ {numbered=false}
+:::
 
-  构造二维离散 Laplacian 矩阵 $\mathbf{L} = \mathbf{I}_3 \otimes \mathbf{T} + \mathbf{T} \otimes \mathbf{I}_3$。
+::: exercise {#ex-ma-102 title="舒尔乘积定理的两种证明"}
+设 $\mathbf{A},\mathbf{B}$ 为同阶埃尔米特半正定矩阵。分别用格拉姆矩阵和主子矩阵证明 $\mathbf{A}\circ \mathbf{B}\succeq0$。再证明正整数次逐项幂保持半正定性。
 
-1. 写出完整的 $9 \times 9$ 矩阵；
-2. 利用一维特征值求二维特征值；
-3. 判断正定性；
-4. 求 $\kappa_2\left(\mathbf{L}\right)$；
-5. 比较直接构造矩阵与利用 Kronecker 结构进行矩阵向量乘法的存储量。
+**提示**　比较两个列向量的克罗内克积的内积与两个内积的乘积。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{T}$ 的特征值为 $2 - \sqrt{2}, 2, 2 + \sqrt{2}$，故 $\mathbf{L}$ 的九个特征值为两两之和，最小特征值 $4 - 2\sqrt{2} > 0$（正定），最大特征值 $4 + 2\sqrt{2}$，条件数 $\kappa_2\left(\mathbf{L}\right) = 3 + 2\sqrt{2} \approx 5.828$。对 $m \times m$ 网格，显式存储稠密矩阵需 $O\left(m^4\right)$，而利用 Kronecker 结构 $\mathbf{L}\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{T}\mathbf{X} + \mathbf{X}\mathbf{T}\right)$ 仅需 $O\left(m^2\right)$ 存储量。
+**格拉姆矩阵**　取 $\mathbf{A}=\mathbf{X}^{\mathrm{H}}\mathbf{X}$、$\mathbf{B}=\mathbf{Y}^{\mathrm{H}}\mathbf{Y}$，记 $\mathbf{z}_i=\mathbf{x}_i\otimes \mathbf{y}_i$，其中 $\mathbf{x}_i,\mathbf{y}_i$ 为相应的第 $i$ 列。由 @ref(ex-ma-99)，
+
+$$
+\mathbf{z}_i^{\mathrm{H}}\mathbf{z}_j=\left(\mathbf{x}_i^{\mathrm{H}}\mathbf{x}_j\right)\left(\mathbf{y}_i^{\mathrm{H}}\mathbf{y}_j\right)=a_{ij}b_{ij}.
+$$ {numbered=false}
+
+因此 $\mathbf{A}\circ \mathbf{B}$ 是这些列向量的格拉姆矩阵。
+
+**主子矩阵**　$\mathbf{A}\otimes \mathbf{B}$ 是 $\mathbf{X}\otimes \mathbf{Y}$ 的格拉姆矩阵。令 $n$ 为 $\mathbf{A}$ 的阶数，同时选取编号 $\left(i-1\right)n+i$ 的行和列，$1\le i\le n$，交点元素正好组成 $\mathbf{A}\circ \mathbf{B}$。主子矩阵仍半正定。
+
+一次逐项幂就是原矩阵。若第 $k$ 次逐项幂半正定，再与原矩阵逐项相乘即可得到第 $k+1$ 次的结论。
+:::
+
+::: exercise {#ex-ma-103 title="按列配对的克罗内克积"}
+取 $\mathbf{A}=\begin{bmatrix}1&2\\3&4\end{bmatrix}$，$\mathbf{B}=\begin{bmatrix}2&1\\0&3\\1&2\end{bmatrix}$。求 $\mathbf{Z}=\mathbf{A}\odot \mathbf{B}$ 及其尺寸，验证并推广到任意列数相同的实矩阵
+
+$$
+\mathbf{Z}^{\mathsf{T}}\mathbf{Z}=\left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right)\circ\left(\mathbf{B}^{\mathsf{T}}\mathbf{B}\right).
+$$ {numbered=false}
+
+**提示**　只配对列号相同的两列。内积计算可用 @ref(ex-ma-102)。
+:::
+
+::: solution {fold="closed"}
+两列各有 $2\cdot3=6$ 个元素。直接相乘得
+
+$$
+\begin{aligned}
+\mathbf{Z}&=\begin{bmatrix}
+2&2\\0&6\\1&4\\6&4\\0&12\\3&8
+\end{bmatrix},\\
+\mathbf{Z}^{\mathsf{T}}\mathbf{Z}&=\begin{bmatrix}50&56\\56&280\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+另一方面，$\mathbf{A}^{\mathsf{T}}\mathbf{A}=\begin{bmatrix}10&14\\14&20\end{bmatrix}$，$\mathbf{B}^{\mathsf{T}}\mathbf{B}=\begin{bmatrix}5&4\\4&14\end{bmatrix}$。逐项相乘与上式一致。一般地，取任意列号 $i,j$，左端对应元素为 $\left(\mathbf{a}_i^{\mathsf{T}}\mathbf{a}_j\right)\left(\mathbf{b}_i^{\mathsf{T}}\mathbf{b}_j\right)$，恰为右端对应元素，证明与行数无关。
+:::
+
+::: exercise {#ex-ma-104 title="二维泊松方程的网格矩阵"}
+在 $3\times3$ 个内点上取齐次狄利克雷边界条件，省略网格步长带来的公因子。令
+
+$$
+\mathbf{T}=\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}.
+$$ {numbered=false}
+
+按列编号，写出离散负拉普拉斯算子 $\mathbf{L}=\mathbf{I}_3\otimes \mathbf{T}+\mathbf{T}\otimes \mathbf{I}_3$ 的完整九阶矩阵。由一维谱求全部特征值并判断正定性，求 $\kappa_2\left(\mathbf{L}\right)$。推广到 $m\times m$ 个内点，比较稠密存储、稀疏存储与利用克罗内克结构做矩阵向量乘法的空间开销。
+
+**提示**　对照 @ref(fig-ma-grid-order)，先确定第 $3,5$ 行的非零元。
+:::
+
+::: solution {fold="closed"}
+点 $\left(i,j\right)$ 对应 $i+3\left(j-1\right)$。对角块为 $\mathbf{T}+2\mathbf{I}_3$，相邻块为 $-\mathbf{I}_3$。按此顺序写出 $\mathbf{L}$ 的全部元素，得到
+
+$$
+\scriptsize
+\begin{bmatrix}
+4&-\!1&0&-\!1&0&0&0&0&0\\
+-\!1&4&-\!1&0&-\!1&0&0&0&0\\
+0&-\!1&4&0&0&-\!1&0&0&0\\
+-\!1&0&0&4&-\!1&0&-\!1&0&0\\
+0&-\!1&0&-\!1&4&-\!1&0&-\!1&0\\
+0&0&-\!1&0&-\!1&4&0&0&-\!1\\
+0&0&0&-\!1&0&0&4&-\!1&0\\
+0&0&0&0&-\!1&0&-\!1&4&-\!1\\
+0&0&0&0&0&-\!1&0&-\!1&4
+\end{bmatrix}.
+$$ {numbered=false}
+
+第 $3$ 行只有两个邻点，第 $5$ 行有四个。令 $d=2-\lambda$，按首行展开得 $\det\left(\mathbf{T}-\lambda \mathbf{I}\right)=d\left(d^2-2\right)$，故一维特征值为 $2-\sqrt2,2,2+\sqrt2$。两两相加得
+
+$$
+\begin{aligned}
+4-2\sqrt2,\ 4+2\sqrt2&\quad\text{各一次},\\
+4-\sqrt2,\ 4+\sqrt2&\quad\text{各两次},\\
+4&\quad\text{三次}.
+\end{aligned}
+$$ {numbered=false}
+
+$\mathbf{L}$ 实对称，最小特征值严格为正，故正定。于是
+
+$$
+\kappa_2\left(\mathbf{L}\right)=\frac{4+2\sqrt2}{4-2\sqrt2}=3+2\sqrt2.
+$$ {numbered=false}
+
+稠密矩阵存 $m^4$ 个数。稀疏矩阵有 $m^2$ 个对角元，横竖各 $m\left(m-1\right)$ 条边每条贡献两个非零元，共 $5m^2-4m$ 个非零元。利用 @ref(exa-ma-grid-sum) 计算 $\mathbf{T}\mathbf{X}+\mathbf{X}\mathbf{T}$，只需保存一维三对角矩阵的 $3m-2$ 个非零元。若直接按固定系数访问邻点，系数存储还可降到常数级。输入和输出各需 $m^2$ 个数。
 :::
 
 ### 矩阵方程与控制理论
 
-::: exercise {#ex-ma-105 title="Sylvester 方程求解"}
-求解矩阵方程 $\mathbf{A}\mathbf{X} + \mathbf{X}\mathbf{B} = \mathbf{C}$，其中
+::: exercise {#ex-ma-105 title="对角系数的西尔维斯特方程"}
+设 $\mathbf{A}=\diag\left(1,2\right)$，$\mathbf{B}=\diag\left(3,4\right)$，$\mathbf{C}=\begin{bmatrix}1&2\\3&4\end{bmatrix}$。求解 $\mathbf{A}\mathbf{X}+\mathbf{X}\mathbf{B}=\mathbf{C}$。
+
+**提示**　对照 @ref(ex-ma-sylvester-entries)，这次右端各元素不同。
+:::
+
+::: solution {fold="closed"}
+第 $\left(i,j\right)$ 个方程为 $\left(a_{ii}+b_{jj}\right)x_{ij}=c_{ij}$。四个系数按行依次为 $4,5,5,6$，都非零，故唯一解为
 
 $$
-\mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 3 & 0 \\ 0 & 4 \end{bmatrix}, \qquad
-    \mathbf{C} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}.
+\mathbf{X}=\begin{bmatrix}1/4&2/5\\3/5&2/3\end{bmatrix}.
 $$ {numbered=false}
+
+例如左下角代回得到 $\left(2+3\right)\cdot3/5=3$。
+:::
+
+::: exercise {#ex-ma-106 title="西尔维斯特方程的存在性与唯一性"}
+设 $\mathbf{A},\mathbf{B}$ 分别为 $m,n$ 阶复方阵。证明 $\mathbf{A}\mathbf{X}+\mathbf{X}\mathbf{B}=\mathbf{C}$ 对每个 $m\times n$ 的右端都存在唯一解，当且仅当 $\sigma\left(\mathbf{A}\right)\cap\sigma\left(-\mathbf{B}\right)=\varnothing$。分别构造有无穷多解、无解和有唯一解的例子。
+
+**提示**　若向量化后的方阵奇异，分别考察零右端和不在像空间中的右端。
 :::
 
 ::: solution {fold="closed"}
-按分量求解 $\left(a_{ii} + b_{jj}\right)X_{ij} = C_{ij}$ 得 $\mathbf{X} = \left[\begin{smallmatrix} \frac{1}{4} & \frac{2}{5} \\ \frac{3}{5} & \frac{2}{3} \end{smallmatrix}\right]$。
+由 @ref(eq-ma-vec-id)，按列向量化后的系数矩阵为 $\mathbf{K}=\mathbf{I}_n\otimes \mathbf{A}+\mathbf{B}^{\mathsf{T}}\otimes \mathbf{I}_m$。它可逆当且仅当全部特征值 $\lambda_i\left(\mathbf{A}\right)+\lambda_j\left(\mathbf{B}\right)$ 都非零，恰好等价于两谱不交。若它奇异，零右端已有非零齐次解，故不可能对每个右端都唯一可解。
+
+取一阶方阵，令 $a=1,b=-1$，方程为 $0x=c$。当 $c=0$ 时任意 $x$ 都是解，当 $c=1$ 时无解。改取 $a=b=1$，唯一解为 $x=c/2$。
 :::
 
-::: exercise {#ex-ma-106 title="Sylvester 方程的存在性与唯一性"}
-证明方程 $\mathbf{A}\mathbf{X} + \mathbf{X}\mathbf{B} = \mathbf{C}$ 对任意 $\mathbf{C}$ 均存在唯一解的充要条件为 $\sigma\left(\mathbf{A}\right) \cap \sigma\left(-\mathbf{B}\right) = \varnothing$。进一步分别构造：
+::: exercise {#ex-ma-107 title="连续时间李雅普诺夫方程"}
+设 $\mathbf{A}=\diag\left(-1,-2\right)$。求 $\mathbf{A}^{\mathsf{T}}\mathbf{P}+\mathbf{P}\mathbf{A}=-\mathbf{I}$ 的对称解并判断正定性。写出 $\mathcal{V}\left(\mathbf{x}\right)=\mathbf{x}^{\mathsf{T}}\mathbf{P}\mathbf{x}$，求沿 $\dot{\mathbf{x}}=\mathbf{A}\mathbf{x}$ 的导数并证明原点渐近稳定。
 
-1. 存在无穷多解的例子；
-2. 无解的例子；
-3. 存在唯一解的例子。
-:::
-
-::: solution {fold="closed"}
-向量化改写为 $\left(\mathbf{I} \otimes \mathbf{A} + \mathbf{B}^{\mathsf{T}} \otimes \mathbf{I}\right)\vecop\left(\mathbf{X}\right) = \vecop\left(\mathbf{C}\right)$，系数矩阵特征值为 $\lambda_i\left(\mathbf{A}\right) + \mu_j\left(\mathbf{B}\right)$，全非零当且仅当 $\sigma\left(\mathbf{A}\right) \cap \sigma\left(-\mathbf{B}\right) = \varnothing$。反例取一阶情形 $A = 1, B = -1$：$C = 0$ 时无穷多解，$C = 1$ 时无解；取 $A = 1, B = 1$ 则对任意 $C$ 唯一解。
-:::
-
-::: exercise {#ex-ma-107 title="连续时间 Lyapunov 方程"}
-设 $\mathbf{A} = \diag\left(-1, -2\right)$，求解 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} = -\mathbf{I}$。
-
-1. 求对称矩阵解 $\mathbf{P}$；
-2. 判断 $\mathbf{P}$ 是否正定；
-3. 构造 $V\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\mathbf{P}\mathbf{x}$；
-4. 计算 $\dot{V}\left(\mathbf{x}\right)$ 并证明系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定。
+**提示**　将能量的导数与能量本身比较。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{P} = \diag\left(\frac{1}{2}, \frac{1}{4}\right) \succ \mathbf{0}$；沿轨线求导得 $\dot{V}\left(\mathbf{x}\right) = \mathbf{x}^{\mathsf{T}}\left(\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A}\right)\mathbf{x} = -\left\lVert \mathbf{x} \right\rVert_2^2 < 0$（$\mathbf{x} \neq \mathbf{0}$），由 Lyapunov 稳定性定理知系统渐近稳定。
-:::
-
-::: exercise {#ex-ma-108 title="非对角 Lyapunov 方程"}
-设
+两个对角方程为 $-2p_{11}=-1$、$-4p_{22}=-1$，非对角方程为 $-3p_{12}=0$。因此 $\mathbf{P}=\diag\left(1/2,1/4\right)\succ0$，且
 
 $$
-\mathbf{A} = \begin{bmatrix} -1 & 2 \\ 0 & -3 \end{bmatrix}.
+\begin{aligned}
+\mathcal{V}\left(\mathbf{x}\right)&=x_1^2/2+x_2^2/4,\\
+\dot{\mathcal{V}}&=-x_1^2-x_2^2\le-2\mathcal{V}.
+\end{aligned}
 $$ {numbered=false}
 
-  直接求解 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} = -\mathbf{I}$，再利用积分表示 $\displaystyle \mathbf{P} = \int_0^\infty \mathrm{e}^{\mathbf{A}^{\mathsf{T}}t}\mathrm{e}^{\mathbf{A}t}\dif t$ 重新计算并验证结果。
+故 $\mathcal{V}\left(\mathbf{x}\left(t\right)\right)\le\mathrm e^{-2t}\mathcal{V}\left(\mathbf{x}\left(0\right)\right)$。结合 $\left\|\mathbf{x}\right\|_2^2/4\le\mathcal{V}\left(\mathbf{x}\right)\le\left\|\mathbf{x}\right\|_2^2/2$，可知小初值的轨迹保持在原点附近，且所有轨迹都趋于原点。
+:::
+
+::: exercise {#ex-ma-108 title="非对角矩阵的李雅普诺夫方程"}
+设 $\mathbf{A}=\begin{bmatrix}-1&2\\0&-3\end{bmatrix}$。先直接求解 $\mathbf{A}^{\mathsf{T}}\mathbf{P}+\mathbf{P}\mathbf{A}=-\mathbf{I}$，再按 @ref(thm-ma-lyapunov) 的积分表示独立计算。
+
+**提示**　先求 $\mathrm e^{\mathbf{A}t}$ 的第二列，再用两列的内积计算非对角元。
 :::
 
 ::: solution {fold="closed"}
-直接解对称线性方程组与计算指数积分均得 $\mathbf{P} = \left[\begin{smallmatrix} \frac{1}{2} & \frac{1}{4} \\ \frac{1}{4} & \frac{1}{3} \end{smallmatrix}\right] \succ \mathbf{0}$。
+**直接求解**　设 $\mathbf{P}=\begin{bmatrix}p&s\\s&r\end{bmatrix}$。比较左上、右上和右下三项得
+
+$$
+\begin{aligned}
+-2p&=-1,\\
+2p-4s&=0,\\
+4s-6r&=-1.
+\end{aligned}
+$$ {numbered=false}
+
+依次得 $p=1/2,s=1/4,r=1/3$。首个顺序主子式为正，行列式为 $5/48>0$，故 $\mathbf{P}\succ0$。
+
+**积分验证**　记 $a=\mathrm e^{-t}$、$b=\mathrm e^{-3t}$。第二列的上分量满足 $y'+y=2b$、$y\left(0\right)=0$，故 $y=a-b$。于是
+
+$$
+\mathrm e^{\mathbf{A}t}=\begin{bmatrix}a&a-b\\0&b\end{bmatrix}.
+$$ {numbered=false}
+
+从零到无穷，$a^2,ab,b^2$ 的积分分别为 $1/2,1/4,1/6$。对两列的格拉姆矩阵逐项积分，左上元为 $1/2$，右上元为 $1/2-1/4=1/4$。右下元的被积函数为 $a^2-2ab+2b^2$，故积分为 $1/2-2/4+2/6=1/3$，与直接求解一致。
 :::
 
-::: exercise {#ex-ma-109 title="离散 Lyapunov 方程"}
-设 $\mathbf{A} = \diag\left(0.5, 0.8\right)$，$\mathbf{Q} = \mathbf{I}$，求解离散 Lyapunov 方程 $\mathbf{A}^{\mathsf{T}}\mathbf{P}\mathbf{A} - \mathbf{P} = -\mathbf{Q}$，验证级数表示 $\displaystyle \mathbf{P} = \sum_{k=0}^\infty \left(\mathbf{A}^{\mathsf{T}}\right)^k \mathbf{Q} \mathbf{A}^k$，并利用 $\mathbf{P}$ 证明离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定。
+::: exercise {#ex-ma-109 title="离散李雅普诺夫方程"}
+取 $\mathbf{A}=\diag\left(0.5,0.8\right)$、$\mathbf{Q}=\mathbf{I}$。求解 @ref(eq-ma-lyap-disc)，验证级数表示，并用 $\mathbf{P}$ 证明 $\mathbf{x}_{k+1}=\mathbf{A}\mathbf{x}_k$ 的原点渐近稳定。
+
+**提示**　离散方程的系数含两个特征值的积。比较一步前后的能量。
 :::
 
 ::: solution {fold="closed"}
-逐元解得 $\mathbf{P} = \diag\left(\frac{4}{3}, \frac{25}{9}\right) \succ \mathbf{0}$，与几何级数 $\displaystyle \sum_{k=0}^\infty 0.25^k = \frac{4}{3}$、$\displaystyle \sum_{k=0}^\infty 0.64^k = \frac{25}{9}$ 完全吻合；能量差分 $V\left(\mathbf{x}_{k+1}\right) - V\left(\mathbf{x}_k\right) = -\left\lVert \mathbf{x}_k \right\rVert_2^2 < 0$ 证得渐近稳定。
+记对角元为 $a_1,a_2$。非对角元满足 $\left(1-a_1a_2\right)p_{12}=0$，故 $p_{12}=0$，同理 $p_{21}=0$。对角元为
+
+$$
+p_{ii}=\frac{1}{1-a_i^2}=\sum_{k=0}^\infty a_i^{2k}.
+$$ {numbered=false}
+
+这正是矩阵级数的两个对角元，故 $\mathbf{P}=\diag\left(4/3,25/9\right)$。记 $v_k=\mathbf{x}_k^{\mathsf{T}}\mathbf{P}\mathbf{x}_k$，则
+
+$$
+v_{k+1}=v_k-\left\|\mathbf{x}_k\right\|_2^2\le\frac{16}{25}v_k.
+$$ {numbered=false}
+
+由 $4\left\|\mathbf{x}_k\right\|_2^2/3\le v_k\le\left(16/25\right)^k v_0$ 得原点渐近稳定。
 :::
 
-::: exercise {#ex-ma-110 title="标量与矩阵 Riccati 方程"}
-考察标量控制系统 $\dot{x} = ax + bu$ 与二次代价函数 $\displaystyle J = \int_0^\infty \left(qx^2 + ru^2\right)\dif t$，取 $a = b = q = r = 1$。
+::: exercise {#ex-ma-110 title="标量黎卡提方程的两个根"}
+对 $\dot x=ax+bu$ 和 $\displaystyle J=\int_0^\infty\left(qx^2+ru^2\right)\dif t$，取 $a=b=q=r=1$。写出代数黎卡提方程，求全部实根，确定稳定化正定解、最优反馈和闭环特征值。
 
-1. 建立代数 Riccati 方程；
-2. 求全部实数解；
-3. 确定稳定化正定解；
-4. 求最优反馈控制 $u = -Kx$；
-5. 求闭环系统特征值。
+**提示**　将每个根都代入闭环系数 $a-b^2p/r$。
 :::
 
 ::: solution {fold="closed"}
-代数 Riccati 方程为 $2aP - b^2 r^{-1} P^2 + q = 0$，即 $P^2 - 2P - 1 = 0$，实数解为 $P = 1 \pm \sqrt{2}$；唯一稳定化正定解为 $P = 1 + \sqrt{2}$；最优反馈控制为 $u = -\left(1 + \sqrt{2}\right)x$；闭环特征值为 $1 - \left(1 + \sqrt{2}\right) = -\sqrt{2} < 0$。
+由 @ref(eq-ma-are) 得 $2ap-b^2p^2/r+q=0$，即 $p^2-2p-1=0$，故 $p=1\pm\sqrt2$。较小根为负，闭环系数为 $\sqrt2>0$。较大根为正，给出最优反馈 $u=-\left(1+\sqrt2\right)x$，闭环特征值为 $-\sqrt2$。此处输入与状态代价的系数都非零，系统可控且状态可直接观测，满足正文的条件。
 :::
 
 ::: exercise {#ex-ma-111 title="可控性与可观性"}
-设状态空间模型 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}u$，$y = \mathbf{C}\mathbf{x}$，其中
+设 $\dot{\mathbf{x}}=\mathbf{A}\mathbf{x}+\mathbf{B}u$、$y=\mathbf{C}\mathbf{x}$，其中
 
 $$
-\mathbf{A} = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}, \qquad
-    \mathbf{B} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \qquad
-    \mathbf{C} = \begin{bmatrix} 1 & 0 \end{bmatrix}.
+\begin{aligned}
+\mathbf{A}&=\begin{bmatrix}0&1\\-2&-3\end{bmatrix},\quad
+\mathbf{B}=\begin{bmatrix}0\\1\end{bmatrix},\\
+\mathbf{C}&=\begin{bmatrix}1&0\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-1. 构造可控性矩阵 $\mathcal{C} = \begin{bmatrix} \mathbf{B} & \mathbf{A}\mathbf{B} \end{bmatrix}$；
-2. 构造可观性矩阵 $\mathcal{O} = \begin{bmatrix} \mathbf{C} \\ \mathbf{C}\mathbf{A} \end{bmatrix}$；
-3. 利用秩判断可控性与可观性；
-4. 设计状态反馈 $u = -\mathbf{K}\mathbf{x}$，使闭环特征值为 $-4, -5$。
+构造可控性矩阵和可观性矩阵，利用秩判断可控性与可观性。设计反馈 $u=-\mathbf{K}\mathbf{x}$ 使闭环特征值为 $-4,-5$。
+
+**提示**　按 @ref(sec-ma-control-lmi) 写出两个矩阵。反馈仅改变系统矩阵的第二行。
 :::
 
 ::: solution {fold="closed"}
-$\mathcal{C} = \left[\begin{smallmatrix} 0 & 1 \\ 1 & -3 \end{smallmatrix}\right]$，$\mathcal{O} = \mathbf{I}_2$，两者秩均为 $2$，故系统既可控又可观；欲使闭环特征多项式为 $\left(s + 4\right)\left(s + 5\right) = s^2 + 9s + 20$，对比原系统 $s^2 + 3s + 2$ 得状态反馈增益 $\mathbf{K} = \begin{bmatrix} 18 & 6 \end{bmatrix}$。
+由 $\mathbf{A}\mathbf{B}=\begin{bmatrix}1&-3\end{bmatrix}^{\mathsf{T}}$ 和 $\mathbf{C}\mathbf{A}=\begin{bmatrix}0&1\end{bmatrix}$ 得
+
+$$
+\mathcal{C}=\begin{bmatrix}0&1\\1&-3\end{bmatrix},
+\qquad\mathcal{O}=\mathbf{I}_2.
+$$ {numbered=false}
+
+两者均满秩，故系统可控且可观。设 $\mathbf{K}=\begin{bmatrix}k_1&k_2\end{bmatrix}$。闭环矩阵的第二行为 $\begin{bmatrix}-2-k_1&-3-k_2\end{bmatrix}$，故特征多项式为
+
+$$
+s^2+\left(3+k_2\right)s+2+k_1.
+$$ {numbered=false}
+
+与 $\left(s+4\right)\left(s+5\right)=s^2+9s+20$ 比较，得 $\mathbf{K}=\begin{bmatrix}18&6\end{bmatrix}$。
 :::
 
 ::: exercise {#ex-ma-112 title="线性矩阵不等式与半正定规划"}
-设
+取 $\mathbf{A}=\begin{bmatrix}-1&3\\0&-2\end{bmatrix}$。求迹最小的实对称矩阵 $\mathbf{P}$，使
 
 $$
-\mathbf{A} = \begin{bmatrix} -1 & 3 \\ 0 & -2 \end{bmatrix},
+\mathbf{A}^{\mathsf{T}}\mathbf{P}+\mathbf{P}\mathbf{A}\preceq-\mathbf{I},\quad \mathbf{P}\succeq0.1\mathbf{I}.
 $$ {numbered=false}
 
-  寻找对称正定矩阵 $\mathbf{P}$ 满足 $\mathbf{A}^{\mathsf{T}}\mathbf{P} + \mathbf{P}\mathbf{A} \preceq -\mathbf{I}$ 且 $\mathbf{P} \succeq 0.1\mathbf{I}$。
+用三个实参数写出半正定规划，证明最优值。用 CVXPY 求解，检查两条约束并讨论数值容差。
 
-1. 将 $\mathbf{P}$ 参数化为含三个未知参数的对称矩阵；
-2. 将问题表述为线性矩阵不等式（LMI）；
-3. 加入目标函数 $\min \tr\left(\mathbf{P}\right)$ 构成半正定规划（SDP）；
-4. 使用 CVXPY 求解；
-5. 验证所得矩阵满足原始约束并讨论数值容差。
+**提示**　先令第一条约束取等，再用连续时间积分公式比较其他可行解。数值验证时分别检查两个松弛矩阵。
 :::
 
 ::: solution {fold="closed"}
-令 $P=\begin{bmatrix}p_1&p_2\\p_2&p_3\end{bmatrix}$，目标为最小化 $p_1+p_3$。两个线性矩阵不等式为
+**建模**　令 $\mathbf{P}=\begin{bmatrix}p&s\\s&r\end{bmatrix}$，最小化 $p+r$，要求以下两个矩阵均半正定。
 
 $$
-\begin{bmatrix}2p_1-1&3p_2-3p_1\\3p_2-3p_1&4p_3-6p_2-1\end{bmatrix}\succeq0,\qquad P-0.1I\succeq0.
+\begin{aligned}
+\mathbf{W}&=-\mathbf{I}-\mathbf{A}^{\mathsf{T}}\mathbf{P}-\mathbf{P}\mathbf{A}\\
+&=\begin{bmatrix}
+2p-1&3s-3p\\
+3s-3p&4r-6s-1
+\end{bmatrix},\\
+\mathbf{Z}&=\mathbf{P}-0.1\mathbf{I}.
+\end{aligned}
 $$ {numbered=false}
 
-令第一个矩阵为零，得 $P_*=\begin{bmatrix}1/2&1/2\\1/2&1\end{bmatrix}$。其最小特征值为 $\left(3-\sqrt5\right)/4>0.1$。对任意可行解令 $W=-I-A^{\mathsf T}P-PA\succeq0$。由于 $A$ 的特征值为 $-1,-2$，积分收敛。对 $e^{A^{\mathsf T}t}\left(P-P_*\right)e^{At}$ 求导后积分得
+**解析最优性**　解 $\mathbf{W}=0$ 得
 
 $$
-P-P_*=\int_0^\infty e^{A^{\mathsf T}t}W e^{At}\,\mathrm dt\succeq0.
+\mathbf{P}_*=\begin{bmatrix}1/2&1/2\\1/2&1\end{bmatrix}.
 $$ {numbered=false}
 
-因此最小迹为 $1.5$。数值求解后须核对目标值并检查两个约束的最小特征值是否不低于容差的相反数。
+其最小特征值为 $\left(3-\sqrt5\right)/4>0.1$，所以可行。对任意可行 $\mathbf{P}$，令 $\mathbf{D}=\mathbf{P}-\mathbf{P}_*$，相减得 $\mathbf{A}^{\mathsf{T}}\mathbf{D}+\mathbf{D}\mathbf{A}=-\mathbf{W}$。$\mathbf{A}$ 的特征值为 $-1,-2$，故 @ref(thm-ma-lyapunov) 中的积分收敛。即使 $\mathbf{W}$ 仅为半正定，积分求导与唯一性论证仍适用，得到
+
+$$
+\mathbf{D}=\int_0^\infty\mathrm e^{\mathbf{A}^{\mathsf{T}}t}\mathbf{W}\mathrm e^{\mathbf{A}t}\dif t\succeq0.
+$$ {numbered=false}
+
+所以 $\tr\left(\mathbf{P}\right)\ge\tr\left(\mathbf{P}_*\right)=3/2$。若取等，$\mathbf{D}$ 的非负特征值之和为零，故 $\mathbf{D}=0$，最优解唯一。
+
+**数值验证**　在装有 CVXPY 和 Clarabel 的环境中运行以下代码。对每个松弛矩阵，最小特征值的负部衡量违反半正定约束的程度。代码另算目标值与精确最优值的绝对差。
 
 ```python
 import cvxpy as cp
 import numpy as np
+
 A = np.array([[-1., 3.], [0., -2.]])
-P = cp.Variable((2, 2), symmetric=True)
 I = np.eye(2)
-slacks = [-I - A.T @ P - P @ A, P - 0.1 * I]
-problem = cp.Problem(cp.Minimize(cp.trace(P)), [S >> 0 for S in slacks])
-problem.solve()
-print(problem.status, problem.value, P.value)
+P = cp.Variable((2, 2), symmetric=True)
+W = -I - A.T @ P - P @ A
+Z = P - 0.1 * I
+problem = cp.Problem(cp.Minimize(cp.trace(P)),
+                     [W >> 0, Z >> 0])
+problem.solve(solver="CLARABEL", tol_feas=1e-9,
+              tol_gap_abs=1e-9, tol_gap_rel=1e-9)
+print(problem.status, problem.value)
 if P.value is not None:
-    print([np.linalg.eigvalsh(S.value).min() for S in slacks])
+    print(P.value)
+    mins = [np.linalg.eigvalsh(S.value).min()
+            for S in (W, Z)]
+    violation = max(0., -min(mins))
+    error = abs(problem.value - 1.5)
+    print(mins, violation, error)
+    print(violation <= 1e-7 and error <= 1e-7)
 ```
+
+一次运行返回状态 `optimal`，目标值约为 $1.499999999931$。$\mathbf{W},\mathbf{Z}$ 的最小特征值分别约为 $-5.50\times10^{-11}$ 和 $0.090983$，最大约束违反量约为 $5.50\times10^{-11}$，目标值绝对误差约为 $6.90\times10^{-11}$。
+
+求解器的 $10^{-9}$ 用于内部可行性与对偶间隙的停止检验。最后一行的 $10^{-7}$ 是本例在原始尺度上另选的验算阈值。近似解通过验算，但第一条约束仍有微小的负特征值，不能据此断言精确可行。不同版本的末位数值可能变化。
 :::
 
 ### 非负矩阵、Markov 链与 Perron–Frobenius 理论

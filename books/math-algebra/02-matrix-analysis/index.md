@@ -30,4 +30,6 @@ chapters:
 
 从 @ref(exa-ma-hermite-exp) 看极小多项式如何简化矩阵指数，再用 @ref(ex-ma-offdiag-derivative) 区分标量导数和矩阵的微分。实验 4 对照 @ref(exa-ma-transient-peak)，比较单个元素和谱范数各自达到最大值的时刻。实验 8 配合 @ref(exa-ma-exp-cancellation)，检验特征值合并时差商的精度。要复习分支选择和白化，分别看 @ref(exa-ma-log-negative) 和 @ref(ex-ma-whiten-rank)。
 
+从 @ref(fig-ma-grid-order) 的九个网格点出发，用 @ref(eq-ma-vec-id) 将两个方向的差分写成一个方程组，再做 @ref(ex-ma-104)。研究稳定性时，先用 @ref(exa-ma-time-contrast) 比较连续与离散模型，再用 @ref(ex-ma-112) 检查数值解是否满足矩阵不等式。
+
 需要动手求解大型方程组时，请转到 @ref(math-numerical-analysis::ch-na-nla, text="数值线性代数")。涉及梯度与反向传播时，请转到 @ref(part-mc, text="矩阵微积分")。
