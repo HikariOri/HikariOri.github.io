@@ -34,4 +34,8 @@ chapters:
 
 用 @ref(exa-ma-alternating) 和 @ref(ex-ma-lazy-two) 区分平稳分布的唯一性与矩阵幂的收敛，再对照 @ref(ex-ma-119) 的列随机约定。沿着网格差分这条线，可以先用 @ref(ex-ma-free-end) 比较两种端点条件，再看 @ref(ex-ma-135) 的桥边权重曲线和 @ref(ex-ma-136) 的稀疏求解实验。
 
+先看 @ref(exa-ma-mp-edge) 和 @ref(ex-ma-mp-zero)，再用实验 9、10 比较总体为单位阵和只有一个优势方向时的样本谱。读 @ref(sec-ma-applications) 时，用 @ref(ex-ma-center-cost) 核对协方差的分母，再做 @ref(ex-ma-153) 的一维重建。
+
+选读 @ref(sec-la-adv-topics) 时，先用 @ref(ex-ma-mass-coordinate) 找出振型坐标，再用 @ref(ex-ma-156) 解耦振动方程。实验 11 把 @ref(ex-ma-one-sensor) 的标量更新推广到位置与速度，并复算最小方差与高斯采样。实验 12–14 分别对照 @ref(ex-ma-158)、@ref(ex-ma-159)、@ref(ex-ma-160)，比较相关矩阵投影、深层网络的奇异值和噪声对病态方程的影响。
+
 需要动手求解大型方程组时，请转到 @ref(math-numerical-analysis::ch-na-nla, text="数值线性代数")。涉及梯度与反向传播时，请转到 @ref(part-mc, text="矩阵微积分")。

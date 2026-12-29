@@ -283,204 +283,264 @@ $$ {numbered=false}
 
 ## 随机矩阵理论与矩阵流形几何 {#sec-ma-rmt-geometry}
 
-### 随机矩阵模型、Wigner 半圆律与 Marchenko–Pastur 定律
+### 总体协方差为单位阵，样本特征值会靠近 1 吗
 
-随机矩阵理论（Random Matrix Theory，RMT）结合概率论与矩阵谱理论，研究当矩阵元素为随机变量时，高维矩阵的经验谱分布 $\displaystyle \mu_n \coloneqq \frac{1}{n}\sum_{i=1}^{n}\delta_{\lambda_i}$ 与极端特征值的确定性极限规律。核心随机矩阵系综包括：对称或埃尔米特独立元素 Wigner 矩阵（经典高斯特例为正交系综 GOE、酉系综 GUE 与辛系综 GSE）、一般非埃尔米特高斯 Ginibre 系综、多元高斯样本 Gram 构成的 Wishart 矩阵、Haar 均匀随机正交矩阵、随机图矩阵以及低秩信号叠加高维噪声的尖峰协方差模型（Spiked Covariance Model）。
+假设每次观测都给出 $500$ 个独立标准正态变量。只观测 $250$ 次，即使已知均值为零，样本协方差也至少有 $250$ 个零特征值。增加到 $2000$ 次后，秩的限制消失了。最大的特征值还会显著超过 $1$ 吗？
+
+把一个 $m$ 阶实对称矩阵的每个特征值按重数各记一次，在每处放质量 $1/m$，得到**经验谱分布** $\mu_m=m^{-1}\sum_i\delta_{\lambda_i}$。弱收敛指对每个有界连续函数 $g$，平均值 $\sum_i g\left(\lambda_i\right)/m$ 收敛到极限分布下的积分。下面引用两条极限定律，先辨认随机性来自对称矩阵本身，还是来自数据矩阵的乘积。
 
 ::: theorem {#thm-ma-rmt-laws title="Wigner 半圆定律与 Marchenko–Pastur 定律"}
-1. （Wigner 半圆定律）设 $n$ 阶实对称随机矩阵 $\mathbf{W}_n$ 的上三角元素相互独立、均值为零，非对角元方差为 $1/n$，并假设对角元方差为 $O\left(1/n\right)$，且对任意固定正整数 $k$，$\sqrt{n}W_{ij}$ 的 $k$ 阶绝对矩关于 $n,i,j$ 一致有界（例如 GOE 中非对角元服从 $\mathcal{N}\left(0, 1/n\right)$、对角元服从 $\mathcal{N}\left(0, 2/n\right)$）。当 $n \to \infty$ 时，$\mathbf{W}_n$ 的经验谱分布几乎必然弱收敛于 Wigner 半圆分布，其密度函数为
+**对称矩阵**　从实对称随机阵列的左上角取 $n$ 阶方块，除以 $\sqrt n$ 得 $\mathbf{W}_n$。设上三角各元独立，严格上三角同分布，均值为零、方差为一，对角元同分布、均值为零、方差有限。则 $\mathbf{W}_n$ 的经验谱分布几乎必然弱收敛到半圆分布，密度在 $[-2,2]$ 上为
 
 $$
-\rho_{\mathrm{sc}}\left(x\right) = \frac{1}{2\pi}\sqrt{4 - x^2}, \qquad \left\lvert x \right\rvert \leq 2
+\rho\left(x\right)=\frac{\sqrt{4-x^2}}{2\pi},
 $$ {#eq-ma-wigner}
 
-（区间外为零）。
+在区间外为零。
 
-2. （Marchenko–Pastur 定律）设数据矩阵 $\mathbf{X} \in \RR^{p \times n}$ 的元素独立同分布、均值为零、方差为 $1$，构造样本协方差矩阵 $\mathbf{S} = \frac{1}{n}\mathbf{X}\mathbf{X}^{\mathsf{T}}$。当维数与样本量同步趋于无穷且长宽比 $p / n \to c > 0$ 时，$\mathbf{S}$ 的经验谱分布几乎必然弱收敛于 Marchenko–Pastur 分布，其连续部分支撑区间为
+**样本二阶矩**　从独立同分布的实阵列取 $p\times n$ 块 $\mathbf{X}$，元素均值为零、方差为一。每列是一次观测。若 $p,n$ 同时趋于无穷且 $p/n\to c\in\left(0,\infty\right)$，则 $\mathbf{S}=\mathbf{X}\mathbf{X}^{\mathsf{T}}/n$ 的经验谱分布几乎必然弱收敛到如下分布。令
 
 $$
-\lambda_{\pm} = \left(1 \pm \sqrt{c}\right)^2,
+\lambda_\pm=\left(1\pm\sqrt c\right)^2.
 $$ {#eq-ma-mp-bounds}
 
-区间 $\left[\lambda_-, \lambda_+\right]$ 上的连续谱密度为
+在 $\lambda_-<x<\lambda_+$ 上，连续部分的密度为
 
 $$
-f_{\mathrm{MP}}\left(\lambda\right) = \frac{\sqrt{\left(\lambda_+ - \lambda\right)\left(\lambda - \lambda_-\right)}}{2\pi c\lambda};
+f_c\left(x\right)=\frac{\sqrt{\left(\lambda_+-x\right)\left(x-\lambda_-\right)}}{2\pi cx},
 $$ {numbered=false}
 
-此外，当 $c > 1$（维数超过样本数）时，在原点 $\lambda = 0$ 处还存在质量为 $1 - 1/c$ 的概率原子（对应秩亏引起的大量零特征值）。
+在区间外为零。若 $c>1$，还要在零点加上质量 $1-1/c$。
 :::
 
-Marchenko–Pastur 定律说明了高维样本协方差矩阵的谱偏差：即便总体真实协方差矩阵是纯粹的单位矩阵 $\mathbf{I}_p$（变量完全独立同方差），只要维数 $p$ 与样本量 $n$ 同阶，样本协方差矩阵的特征值也会从 $1$ 剧烈扩散至整个区间 $\left[\left(1 - \sqrt{c}\right)^2, \left(1 + \sqrt{c}\right)^2\right]$。因此在金融资产组合建模中，绝不能把样本协方差的较大特征值盲目解读为真实经济因子，必须借助收缩估计或随机矩阵谱去噪加以校正。围绕这两大支柱，现代 RMT 还发展出非埃尔米特圆律（Circular Law）、刻画极端特征值涨落的 Tracy–Widom 分布、独立随机矩阵和的矩阵 Bernstein 集中不等式、刻画尖峰信号何时脱离噪声海的 BBP 相变（Baik–Ben Arous–Péché Phase Transition）、自由概率论以及不依赖元素具体分布形态的普适性理论（Universality）。
+证明可参阅 [Tao 的半圆律讲义](https://terrytao.wordpress.com/2010/02/02/254a-notes-4-the-semi-circular-law/)和 [Yaskov 的样本协方差论证](https://arxiv.org/abs/1506.04922)。两种归一化都让典型特征值保持在常数尺度。对称情形下 $\tr \mathbf{W}_n^2$ 是所有元素的平方和，故其期望除以 $n$ 趋于 $1$。样本情形下直接有 $\EE \mathbf{S}=\mathbf{I}_p$。反过来，单位协方差只保证各分量方差为一且两两不相关，不能据此断定独立。
 
-### 矩阵流形与矩阵李群
+::: example {#exa-ma-mp-edge title="一半质量去了哪里"}
+开头两组样本的维数比分别为 $2$ 和 $1/4$。第一组的连续部分只占一半，另一半在零点。事实上高斯数据几乎必然满列秩，见 @ref(ex-ma-138)。画图时若删去零值后把直方图面积归一为一，就会把连续密度放大一倍。第二组的极限区间是 $[1/4,9/4]$。即使总体没有优势方向，大量样本特征值仍可偏离 $1$。实际两端见 @ref(ex-ma-140)。
+:::
 
-众多矩阵优化与统计问题并非定义在平坦欧氏空间，而是约束在光滑弯曲的矩阵流形（Matrix Manifold）上。全体 $n$ 阶实对称正定矩阵构成的开凸锥 $\mathbb{S}_{++}^n \coloneqq \left\{\mathbf{A} \in \RR^{n \times n} \mid \mathbf{A}^{\mathsf{T}} = \mathbf{A},\; \mathbf{A} \succ \mathbf{0}\right\}$ 可赋予仿射不变黎曼度量（Affine-Invariant Riemannian Metric），两点间的测地距离、唯一连接测地线与 $t = \frac{1}{2}$ 处的矩阵几何平均分别为
+::: exercise {#ex-ma-mp-zero title="端点为零就有原子吗"}
+取 $c=1$，求 $f_c\left(x\right)$ 在零点右侧的渐近式。它是否给零点正的概率质量？
 
-$$
-d_{\mathrm{R}}\left(\mathbf{A}, \mathbf{B}\right) = \left\lVert \log\left(\mathbf{A}^{-1/2}\mathbf{B}\mathbf{A}^{-1/2}\right) \right\rVert_{\mathrm{F}}, \qquad
-    \gamma\left(t\right) = \mathbf{A}^{1/2}\left(\mathbf{A}^{-1/2}\mathbf{B}\mathbf{A}^{-1/2}\right)^t \mathbf{A}^{1/2},
-$$ {#eq-ma-spd-geom}
+**提示**　先估计区间 $\left(0,\varepsilon\right)$ 上的积分。
+:::
 
-其中 $\mathbf{A} \# \mathbf{B} \coloneqq \gamma\left(1/2\right)$ 满足著名的调和–几何–算术均值 Loewner 不等式 $2\left(\mathbf{A}^{-1} + \mathbf{B}^{-1}\right)^{-1} \preceq \mathbf{A} \# \mathbf{B} \preceq \frac{1}{2}\left(\mathbf{A} + \mathbf{B}\right)$。相比欧氏线性插值，测地线插值保持行列式对数线性变化并避免“膨胀效应”，广泛应用于脑电协方差分析与扩散张量磁共振成像。
+::: solution {fold="closed"}
+此时 $f_1\left(x\right)=\sqrt{4-x}/\left(2\pi\sqrt x\right)$，渐近于 $1/\left(\pi\sqrt x\right)$。积分渐近于 $2\sqrt\varepsilon/\pi$，趋于零。密度无界仍可积。由定律中原子项的条件，零点本身质量为零。
+:::
 
-另两类核心正交约束流形是 Stiefel 流形与 Grassmann 流形。Stiefel 流形 $\operatorname{St}\left(n, k\right) \coloneqq \left\{\mathbf{X} \in \RR^{n \times k} \mid \mathbf{X}^{\mathsf{T}}\mathbf{X} = \mathbf{I}_k\right\}$ 参数化 $\RR^n$ 中所有由 $k$ 个标准正交向量组成的有序标架，维数为 $nk - \frac{1}{2}k\left(k + 1\right)$，其点 $\mathbf{X}$ 处切空间为 $T_{\mathbf{X}}\operatorname{St}\left(n, k\right) = \left\{\mathbf{Z} \mid \mathbf{X}^{\mathsf{T}}\mathbf{Z} + \mathbf{Z}^{\mathsf{T}}\mathbf{X} = \mathbf{0}\right\}$；例如主成分分析正是 $\operatorname{St}\left(n, k\right)$ 上的最大化问题 $\max_{\mathbf{X}^{\mathsf{T}}\mathbf{X} = \mathbf{I}_k}\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{S}\mathbf{X}\right)$，可用黎曼梯度下降与回缩映射（Retraction）求解。若忽略正交基的旋转选择而只关心其张成的 $k$ 维子空间本身，便得到商流形——Grassmann 流形 $\operatorname{Gr}\left(n, k\right)$；两个子空间的标准正交基矩阵 $\mathbf{X}, \mathbf{Y}$ 之间的主角 $\theta_1, \dots, \theta_k \in \left[0, \pi/2\right]$ 由 $\mathbf{X}^{\mathsf{T}}\mathbf{Y}$ 的奇异值 $\sigma_i\left(\mathbf{X}^{\mathsf{T}}\mathbf{Y}\right) = \cos\theta_i$ 唯一确定。
+**谱的边缘**　只改一个特征值，上述平均值至多改变 $2\sup|g|/m$，即使把这个特征值移到很远也一样。因此不能仅由弱收敛判定最大特征值的极限。@ref(ex-ma-142) 考察一个优势方向何时能被样本识别，@ref(ex-ma-144) 比较重尾分布对谱主体和边缘的影响。
 
-同时具有群乘法结构与光滑流形结构的矩阵集合称为矩阵李群（Matrix Lie Group），代表包括一般线性群 $\mathrm{GL}\left(n\right)$、特殊线性群 $\mathrm{SL}\left(n\right)$、正交群 $\mathrm{O}\left(n\right)$、旋转群 $\mathrm{SO}\left(n\right)$、酉群 $\mathrm{U}\left(n\right)$、特殊酉群 $\mathrm{SU}\left(n\right)$ 与刚体运动群 $\mathrm{SE}\left(n\right)$。李群在单位元 $\mathbf{I}$ 处的切空间构成相应的李代数（Lie Algebra），配备交换子（李括号）$\left[\mathbf{A}, \mathbf{B}\right] \coloneqq \mathbf{A}\mathbf{B} - \mathbf{B}\mathbf{A}$（满足反对称性与 Jacobi 恒等式）。例如旋转群 $\mathrm{SO}\left(n\right)$ 的李代数是反对称矩阵空间 $\mathfrak{so}\left(n\right) = \left\{\mathbf{A} \in \RR^{n \times n} \mid \mathbf{A}^{\mathsf{T}} = -\mathbf{A}\right\}$，矩阵指数给出从李代数映入李群的指数映射 $\exp \colon \mathfrak{so}\left(n\right) \to \mathrm{SO}\left(n\right)$。当 $\mathbf{A}, \mathbf{B}$ 足够小且不交换时，指数乘积的合成由 Baker–Campbell–Hausdorff（BCH）公式刻画：
+实高斯正交系综（GOE）取归一化后对角元方差 $2/n$、非对角元方差 $1/n$。复埃尔米特情形有高斯酉系综（GUE）。若直接取独立高斯元素组成方阵（Ginibre 系综），特征值可以是复数，半圆律便不适用。高斯样本的 $\mathbf{X}\mathbf{X}^{\mathsf{T}}$ 则是威沙特矩阵。实验 9 用对称特征值算法比较前述两个实模型。
 
-$$
-\log\left(\mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}\right)
-  = \mathbf{A} + \mathbf{B} + \frac{1}{2}\left[\mathbf{A}, \mathbf{B}\right]
-    + \frac{1}{12}\left[\mathbf{A}, \left[\mathbf{A}, \mathbf{B}\right]\right]
-    + \frac{1}{12}\left[\mathbf{B}, \left[\mathbf{B}, \mathbf{A}\right]\right] + \cdots,
-$$ {#eq-ma-bch}
+### 正定矩阵之间的距离
 
-在量子力学、刚体姿态控制与机器人运动学中具有核心地位。
+若测量单位改变，协方差 $\mathbf{A},\mathbf{B}$ 同时变为 $\mathbf{G}\mathbf{A}\mathbf{G}^{\mathsf{T}},\mathbf{G}\mathbf{B}\mathbf{G}^{\mathsf{T}}$，其中 $\mathbf{G}$ 可逆。普通弗罗贝尼乌斯距离会随单位改变。要比较相对变化，先把 $\mathbf{A}$ 白化成单位阵，记 $\mathbf{C}=\mathbf{A}^{-1/2}\mathbf{B}\mathbf{A}^{-1/2}$。$\mathbf{C}$ 的特征值是方程 $\det\left(\mathbf{B}-\lambda \mathbf{A}\right)=0$ 的根。合同变换只给行列式乘上 $\left(\det \mathbf{G}\right)^2$，故这些比值不变。
 
-## 跨学科应用、常见误区与知识体系总结 {#sec-ma-applications}
-
-### 主成分分析与高斯协方差估计
-
-把 $n>1$ 个样本按行排好，每一列减去该列的样本均值，得 $X\in\RR^{n\times p}$。沿单位向量 $v$ 投影后，样本方差为 $v^{\mathsf T}Sv$，其中 $S=X^{\mathsf T}X/(n-1)$。主成分分析（PCA）先找方差最大的方向，再依次在已选方向的正交补中重复这一过程。由瑞利商的极值性质，可以选 $S$ 的一组正交归一特征向量。
-
-写出完整奇异值分解 $X=U D V^{\mathsf T}$，就有 $S=V D^{\mathsf T}D V^{\mathsf T}/(n-1)$。因此主轴可取 $V$ 的列，方差为 $\sigma_i^2/(n-1)$，不足 $p$ 项时以零补齐。只要总方差大于零，第 $i$ 个方向的解释方差比就是 $\sigma_i^2/\sum_j\sigma_j^2$。
-
-若原始样本独立同分布于均值未知的非退化高斯分布，均值的极大似然估计是样本均值。代回负对数似然，略去常数并乘以 $2/n$，得
+在实对称正定锥上，用 $\tr\left(\mathbf{A}^{-1}\mathbf{H}\mathbf{A}^{-1}\mathbf{K}\right)$ 度量点 $\mathbf{A}$ 处两个对称速度 $\mathbf{H},\mathbf{K}$ 的内积。引用[仿射不变度量下的测地线公式](https://arxiv.org/abs/2405.20784)，距离和连接两点的等速最短曲线（$0\le t\le1$）为
 
 $$
 \begin{aligned}
-T&=X^{\mathsf T}X/n,\\
-L(\Sigma)&=\log\det\Sigma+\tr(T\Sigma^{-1}).
+d_{\mathrm{R}}\left(\mathbf{A},\mathbf{B}\right)&=\lVert\log \mathbf{C}\rVert_{\mathrm{F}},\\
+\gamma\left(t\right)&=\mathbf{A}^{1/2}\mathbf{C}^t \mathbf{A}^{1/2}.
+\end{aligned}
+$$ {#eq-ma-spd-geom}
+
+对角化 $\mathbf{C}$ 可见距离平方是各个特征值对数的平方和，交换倍增与减半不改变距离。又因 $\det \mathbf{C}=\det \mathbf{B}/\det \mathbf{A}$，沿曲线有 $\det\gamma\left(t\right)=\left(\det \mathbf{A}\right)^{1-t}\left(\det \mathbf{B}\right)^t$。例如 $\mathbf{A}=\diag\left(4,1\right)$、$\mathbf{B}=\diag\left(1,4\right)$ 时，两端行列式均为 $4$。测地中点 $2\mathbf{I}$ 仍有行列式 $4$，直线中点 $2.5\mathbf{I}$ 的行列式却是 $6.25$。
+
+将中点记为 $\mathbf{A}\#\mathbf{B}$。对 $\mathbf{C}$ 的每个特征值 $u>0$，由 $\left(\sqrt u-1\right)^2\ge0$ 得 $2u/\left(1+u\right)\le\sqrt u\le\left(1+u\right)/2$。在同一正交基中逐项比较，再用 $\mathbf{A}^{1/2}$ 作合同变换，便得
+
+$$
+\begin{aligned}
+2\left(\mathbf{A}^{-1}+\mathbf{B}^{-1}\right)^{-1}&\preceq \mathbf{A}\#\mathbf{B}\\
+&\preceq\tfrac12\left(\mathbf{A}+\mathbf{B}\right).
 \end{aligned}
 $$ {numbered=false}
 
-用 @ref(tab-ma-mat-grads) 对精度矩阵 $P=\Sigma^{-1}$ 求导，得 $T-P^{-1}$。若 $T$ 正定，目标函数关于 $P$ 严格凸，故唯一最优解是 $\widehat\Sigma=T$。这里分母为 $n$，样本协方差 $S$ 为了无偏才改用 $n-1$。若 $T$ 奇异，沿核方向把协方差特征值压向零，迹项可保持不变而对数行列式趋于负无穷，正定锥内没有极大似然解。
+这里左端用到了 $\mathbf{A}^{-1/2}\left(\mathbf{I}+\mathbf{C}^{-1}\right)\mathbf{A}^{-1/2}=\mathbf{A}^{-1}+\mathbf{B}^{-1}$，推导没有假定 $\mathbf{A},\mathbf{B}$ 交换。
+
+### 选择一组基，还是选择一个子空间
+
+把 $k$ 个标准正交列向量依次排成 $\mathbf{X}\in\RR^{n\times k}$，约束 $\mathbf{X}^{\mathsf{T}}\mathbf{X}=\mathbf{I}_k$ 定义了 Stiefel 流形。沿可微曲线求导，速度 $\mathbf{Z}$ 必须满足 $\mathbf{X}^{\mathsf{T}}\mathbf{Z}+\mathbf{Z}^{\mathsf{T}}\mathbf{X}=0$。这个条件也充分，构造见 @ref(ex-ma-147)。
+
+若只记录列空间，$\mathbf{X}$ 和 $\mathbf{X}\mathbf{Q}$ 对任意 $k$ 阶正交阵 $\mathbf{Q}$ 表示同一点。所得空间称为 Grassmann 流形。投影 $\mathbf{X}\mathbf{X}^{\mathsf{T}}$ 与基的选择无关。比较两组标架 $\mathbf{X},\mathbf{Y}$ 时，换基只会在 $\mathbf{X}^{\mathsf{T}}\mathbf{Y}$ 两侧乘正交矩阵，其奇异值保持不变。由于正交投影不增加长度，可定义主角
+
+$$
+\theta_i=\arccos\sigma_i\left(\mathbf{X}^{\mathsf{T}}\mathbf{Y}\right)\in[0,\pi/2].
+$$ {numbered=false}
+
+例如一条直线的两个反向单位向量相距 $2$，主角却为零。@ref(ex-ma-148) 将这个比较推广到两个平面。更一般的距离约定见 [Edelman、Arias 与 Smith 的正交约束几何](https://arxiv.org/abs/physics/9806030)。
+
+### 两次小旋转的次序
+
+矩阵李群的乘法和求逆都是光滑映射，单位元处的切空间配以交换子 $[\mathbf{A},\mathbf{B}]=\mathbf{A}\mathbf{B}-\mathbf{B}\mathbf{A}$，称为其李代数。对 $\mathrm{SO}\left(n\right)$，在 $\mathbf{I}$ 处微分正交约束得到 $\mathbf{A}^{\mathsf{T}}=-\mathbf{A}$。反过来，若 $\mathbf{A}$ 反对称，则 $\left(e^{t\mathbf{A}}\right)^{\mathsf{T}}=e^{-t\mathbf{A}}$，故指数是正交阵。行列式连续且从 $1$ 出发，只能恒为 $1$。曲线初速度为 $\mathbf{A}$，这就找到了全部切向量。
+
+若先做 $e^{t\mathbf{B}}$ 再做 $e^{t\mathbf{A}}$，在单位阵附近取主对数。记 $\mathbf{U}=\mathbf{A}+\mathbf{B}$、$\mathbf{D}=[\mathbf{A},\mathbf{B}]$、$F=[\mathbf{A}-\mathbf{B},\mathbf{D}]$，并令 $\mathbf{Z}\left(t\right)=e^{t\mathbf{A}}e^{t\mathbf{B}}$，Baker–Campbell–Hausdorff 公式的前三阶为
+
+$$
+\begin{aligned}
+\log \mathbf{Z}\left(t\right)&=t\mathbf{U}+\tfrac{t^2}2 \mathbf{D}\\
+&\quad+\tfrac{t^3}{12}F+O\left(t^4\right).
+\end{aligned}
+$$ {#eq-ma-bch}
+
+可直接核算。记乘积中前三次幂的系数为 $\mathbf{U}=\mathbf{A}+\mathbf{B}$、$\mathbf{V}=\mathbf{U}^2/2+\mathbf{D}/2$ 和 $\mathbf{W}=\left(\mathbf{A}^3+\mathbf{B}^3\right)/6+\left(\mathbf{A}^2\mathbf{B}+\mathbf{A}\mathbf{B}^2\right)/2$。取 $\mathbf{X}=\mathbf{Z}\left(t\right)-\mathbf{I}$，代入 $\log\left(\mathbf{I}+\mathbf{X}\right)$ 的幂级数，二次系数是 $\mathbf{V}-\mathbf{U}^2/2$，三次系数为 $\mathbf{W}-\left(\mathbf{U}\mathbf{V}+\mathbf{V}\mathbf{U}\right)/2+\mathbf{U}^3/3$。按乘积次序展开即得上式。交换两次旋转，二次项反号。三维算例见 @ref(ex-ma-150)，轴角与四元数见 @ref(sec-la-lie-quaternions)。
+
+## 主成分分析、高斯模型与矩阵运算的适用条件 {#sec-ma-applications}
+
+### 最大方差与最小重建误差
+
+本节改用**每行一个样本**的约定。将 $n>1$ 个样本逐列减去样本均值，得 $\mathbf{X}\in\RR^{n\times p}$。沿单位方向 $v$ 的得分向量是 $\mathbf{X}v$，样本方差为 $v^{\mathsf{T}}\mathbf{S}v$，其中 $\mathbf{S}=\mathbf{X}^{\mathsf{T}}\mathbf{X}/\left(n-1\right)$。由瑞利商的极值性质，最大方差方向是最大特征值对应的单位特征向量。
+
+保留 $k$ 个方向，记正交标架为 $\mathbf{V}_k$，投影为 $\mathbf{P}=\mathbf{V}_k\mathbf{V}_k^{\mathsf{T}}$。逐行作正交分解可得
+
+$$
+\begin{aligned}
+\lVert \mathbf{X}-\mathbf{X}\mathbf{P}\rVert_{\mathrm{F}}^2
+&=\lVert \mathbf{X}\rVert_{\mathrm{F}}^2-\lVert \mathbf{X}\mathbf{V}_k\rVert_{\mathrm{F}}^2,\\
+\lVert \mathbf{X}\mathbf{V}_k\rVert_{\mathrm{F}}^2&=\left(n-1\right)\tr\left(\mathbf{V}_k^{\mathsf{T}}\mathbf{S}\mathbf{V}_k\right).
+\end{aligned}
+$$ {numbered=false}
+
+在 $\mathbf{S}$ 的特征基中，迹是特征值的加权和，权重为各单位特征向量投影后的长度平方。权重介于零和一之间，总和为 $\tr \mathbf{P}=k$。因此让最大的 $k$ 项各取权重 $1$即可达到上界。若截断处两侧特征值相等，最优子空间也可能不唯一。
+
+写 $\mathbf{X}=\mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}}$，则 $\mathbf{S}=\mathbf{V}\mathbf{D}^{\mathsf{T}}\mathbf{D}\mathbf{V}^{\mathsf{T}}/\left(n-1\right)$。主轴可取 $\mathbf{V}$ 的前几列，得分是 $\mathbf{U}\mathbf{D}$ 的相应列。当总方差非零时，解释方差比为 $\sigma_i^2/\sum_j\sigma_j^2$。对照 @ref(ex-ma-153) 检查得分、重建和误差。
+
+### 为什么协方差估计的分母有两种
+
+设原始观测 $y_i$ 独立同分布于非退化高斯总体。对任意正定精度矩阵 $\mathbf{P}=\Sigma^{-1}$，把 $y_i-\mu$ 拆成 $y_i-\bar y$ 与 $\bar y-\mu$，交叉项求和为零。剩下与均值有关的项为 $n\left(\bar y-\mu\right)^{\mathsf{T}}\mathbf{P}\left(\bar y-\mu\right)$，故均值估计为 $\bar y$。略去常数并乘以 $2/n$，负对数似然变成
+
+$$
+\begin{aligned}
+\mathbf{T}&=\mathbf{X}^{\mathsf{T}}\mathbf{X}/n,\\
+\mathbf{L}\left(\mathbf{P}\right)&=-\log\det \mathbf{P}+\tr\left(\mathbf{T}\mathbf{P}\right).
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(tab-ma-mat-grads) 得梯度 $\mathbf{T}-\mathbf{P}^{-1}$，沿非零对称方向 $\mathbf{H}$ 的二阶导数为 $\lVert \mathbf{P}^{-1/2}\mathbf{H}\mathbf{P}^{-1/2}\rVert_{\mathrm{F}}^2>0$。若 $\mathbf{T}$ 正定，唯一极大似然估计为 $\widehat\Sigma=\mathbf{T}$。若 $\mathbf{T}u=0$ 且 $u$ 为单位向量，取 $\mathbf{P}=\mathbf{I}+tuu^{\mathsf{T}}$，迹项不变而 $-\log\det \mathbf{P}=-\log\left(1+t\right)$ 无下界，正定锥内便没有极大似然解。
+
+::: exercise {#ex-ma-center-cost title="估计一个均值的代价"}
+若只假设样本独立同分布且二阶矩有限，证明 $\EE\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right)=\left(n-1\right)\Sigma$。
+
+**提示**　将中心化前后的离差平方和相减，再求期望。
+:::
+
+::: solution {fold="closed"}
+令 $z_i=y_i-\mu$。展开得到 $\mathbf{X}^{\mathsf{T}}\mathbf{X}=\sum_i z_i z_i^{\mathsf{T}}-n\bar z\bar z^{\mathsf{T}}$。第一项期望为 $n\Sigma$。由独立性，$\bar z$ 的协方差为 $\Sigma/n$，且均值为零，故第二项期望为 $\Sigma$。这解释了无偏估计为何除以 $n-1$。已知均值时直接用 $z_i$，分母可取 $n$。
+:::
 
 ### 随机向量的矩与高斯密度 {#sec-ma-gaussian-identities}
 
-设实随机向量 $x,y$ 有有限二阶矩，记 $\mu=\EE x$、$\Sigma=\operatorname{Cov}(x)$。将随机向量写成均值与中心化部分之和，立即得到
+设实随机向量 $x,y$ 有有限二阶矩，记 $\mu=\EE x$、$\Sigma=\operatorname{Cov}\left(x\right)$。将随机向量写成均值与中心化部分之和，立即得到
 
 $$
 \begin{aligned}
-\EE[Ax+a]&=A\mu+a,\\
-\EE[xx^{\mathsf T}]&=\Sigma+\mu\mu^{\mathsf T},\\
-\operatorname{Cov}(Ax,By)&=A\operatorname{Cov}(x,y)B^{\mathsf T}.
+\EE[\mathbf{A}x+a]&=\mathbf{A}\mu+a,\\
+\EE[xx^{\mathsf{T}}]&=\Sigma+\mu\mu^{\mathsf{T}},\\
+\operatorname{Cov}\left(\mathbf{A}x,\mathbf{B}y\right)&=\mathbf{A}\operatorname{Cov}\left(x,y\right)\mathbf{B}^{\mathsf{T}}.
 \end{aligned}
 $$ {numbered=false}
 
-计算两个仿射变换的内积时，记 $u=Ax+a$、$v=Bx+b$。利用 $u^{\mathsf T}v=\tr(vu^{\mathsf T})$ 和迹的线性性，有
+计算两个仿射变换的内积时，记 $u=\mathbf{A}x+a$、$v=\mathbf{B}x+b$。利用 $u^{\mathsf{T}}v=\tr\left(vu^{\mathsf{T}}\right)$ 和迹的线性性，有
 
 $$
 \begin{aligned}
-\EE[u^{\mathsf T}v]
-&=(\EE u)^{\mathsf T}(\EE v)+\tr(A^{\mathsf T}B\Sigma),\\
-\EE[x^{\mathsf T}Ax]
-&=\mu^{\mathsf T}A\mu+\tr(A\Sigma).
+\EE[u^{\mathsf{T}}v]
+&=\left(\EE u\right)^{\mathsf{T}}\left(\EE v\right)+\tr\left(\mathbf{A}^{\mathsf{T}}\mathbf{B}\Sigma\right),\\
+\EE[x^{\mathsf{T}}\mathbf{A}x]
+&=\mu^{\mathsf{T}}\mathbf{A}\mu+\tr\left(\mathbf{A}\Sigma\right).
 \end{aligned}
 $$ {numbered=false}
 
-第二式取 $u=x$、$v=Ax$，对任意相容的实方阵 $A$ 成立。要算二次型的方差，还需要四阶矩。若 $x$ 服从高斯分布，令 $H=(A+A^{\mathsf T})/2$，则 $x^{\mathsf T}Ax=x^{\mathsf T}Hx$，且 [@petersen-matrix-cookbook]
+第二式取 $u=x$、$v=\mathbf{A}x$，对任意相容的实方阵 $\mathbf{A}$ 成立。要算二次型的方差，还需要四阶矩。若 $x$ 服从高斯分布，令 $\mathbf{H}=\left(\mathbf{A}+\mathbf{A}^{\mathsf{T}}\right)/2$，则 $x^{\mathsf{T}}\mathbf{A}x=x^{\mathsf{T}}\mathbf{H}x$，且 [@petersen-matrix-cookbook]
 
 $$
 \begin{aligned}
-\operatorname{Var}(x^{\mathsf T}Ax)
-&=2\tr((H\Sigma)^2)\\
-&\quad+4\mu^{\mathsf T}H\Sigma H\mu.
+\operatorname{Var}\left(x^{\mathsf{T}}\mathbf{A}x\right)
+&=2\tr\left(\left(\mathbf{H}\Sigma\right)^2\right)\\
+&\quad+4\mu^{\mathsf{T}}\mathbf{H}\Sigma \mathbf{H}\mu.
 \end{aligned}
 $$ {numbered=false}
 
-为看清这两项的来源，写 $x=\mu+\Sigma^{1/2}z$，其中 $z$ 为标准正态向量。一次项与二次项的协方差由奇数阶矩为零而消失。一次项 $2\mu^{\mathsf T}H\Sigma^{1/2}z$ 的方差给出第二项。把 $\Sigma^{1/2}H\Sigma^{1/2}$ 正交对角化后，二次项成为独立标准正态变量平方的加权和。每个平方的方差为 $2$，权重平方和为 $\tr((H\Sigma)^2)$。例如 $\mu=0$、$\Sigma=\sigma^2 I$ 时，方差为 $2\sigma^4\lVert H\rVert_{\mathrm F}^2$。
+为看清这两项的来源，写 $x=\mu+\Sigma^{1/2}z$，其中 $z$ 为标准正态向量。一次项与二次项的协方差由奇数阶矩为零而消失。一次项 $2\mu^{\mathsf{T}}\mathbf{H}\Sigma^{1/2}z$ 的方差给出第二项。把 $\Sigma^{1/2}\mathbf{H}\Sigma^{1/2}$ 正交对角化后，二次项成为独立标准正态变量平方的加权和。每个平方的方差为 $2$，权重平方和为 $\tr\left(\left(\mathbf{H}\Sigma\right)^2\right)$。例如 $\mu=0$、$\Sigma=\sigma^2 \mathbf{I}$ 时，方差为 $2\sigma^4\lVert \mathbf{H}\rVert_{\mathrm F}^2$。
 
-**白化与微分熵**　对 $D$ 维高斯向量，设 $\Sigma\succ0$，则白化后的 $\Sigma^{-1/2}(x-\mu)$ 服从标准正态分布。它的长度是马氏距离，长度的平方服从 $\chi_D^2$ 分布，均值为 $D$。将此均值代入负对数密度的期望，按 @ref(math-probability::def-prob-entropy) 取自然对数，得到
+**白化与微分熵**　对 $d$ 维高斯向量，设 $\Sigma\succ0$，则白化后的 $\Sigma^{-1/2}\left(x-\mu\right)$ 服从标准正态分布。它的长度是马氏距离，长度的平方服从 $\chi_d^2$ 分布，均值为 $d$。将此均值代入负对数密度的期望，按 @ref(math-probability::def-prob-entropy) 取自然对数，得到
 
 $$
-h(x)=\tfrac12\log\det\Sigma+\tfrac D2\log(2\pi e).
+h\left(x\right)=\tfrac12\log\det\Sigma+\tfrac d2\log\left(2\pi e\right).
 $$ {numbered=false}
 
-再设 $p$ 为该高斯密度，$w=\Sigma^{-1}(x-\mu)$。先对对数密度求导得 $\nabla_x\log p=-w$，再用乘积法则得
+再设 $p$ 为该高斯密度，$w=\Sigma^{-1}\left(x-\mu\right)$。先对对数密度求导得 $\nabla_x\log p=-w$，再用乘积法则得
 
 $$
 \begin{aligned}
 \nabla_x p&=-p w,\\
-\nabla_x^2 p&=p(ww^{\mathsf T}-\Sigma^{-1}).
+\nabla_x^2 p&=p\left(ww^{\mathsf{T}}-\Sigma^{-1}\right).
 \end{aligned}
 $$ {numbered=false}
 
-**给定部分观测**　把联合高斯向量分为 $x_a,x_b$，相应的协方差分块为 $\left[\begin{smallmatrix}A&C\\C^{\mathsf T}&B\end{smallmatrix}\right]$。若 $B$ 可逆，令 $K=CB^{-1}$。残差 $x_a-Kx_b$ 与 $x_b$ 的互协方差为 $C-KB=0$，由联合高斯性可知两者独立。因此给定 $x_b$ 后，$x_a$ 的条件分布仍为高斯分布，参数为
+**给定部分观测**　把联合高斯向量分为 $x_a,x_b$，相应的协方差分块为 $\begin{bmatrix}\mathbf{A}&\mathbf{C}\\C^{\mathsf{T}}&\mathbf{B}\end{bmatrix}$。若 $\mathbf{B}$ 可逆，令 $\mathbf{K}=\mathbf{C}\mathbf{B}^{-1}$。残差 $x_a-\mathbf{K}x_b$ 与 $x_b$ 的互协方差为 $\mathbf{C}-\mathbf{K}\mathbf{B}=0$，由联合高斯性可知两者独立。因此给定 $x_b$ 后，$x_a$ 的条件分布仍为高斯分布，参数为
 
 $$
 \begin{aligned}
-\mu_{a\mid b}&=\mu_a+K(x_b-\mu_b),\\
-\Sigma_{a\mid b}&=A-KC^{\mathsf T}.
+\mu_{a\mid b}&=\mu_a+\mathbf{K}\left(x_b-\mu_b\right),\\
+\Sigma_{a\mid b}&=\mathbf{A}-\mathbf{K}\mathbf{C}^{\mathsf{T}}.
 \end{aligned}
 $$ {numbered=false}
 
-这里的条件协方差正是 $B$ 的舒尔补，参见 @ref(math-probability::thm-prob-mvn-properties)。
+这里的条件协方差正是 $\mathbf{B}$ 的舒尔补，参见 @ref(math-probability::thm-prob-mvn-properties)。
 
-**合并两份高斯信息**　用 $\phi(x;m,S)$ 表示均值为 $m$、协方差为 $S\succ0$ 的高斯密度。把两个同维密度相乘，指数内的二次项与一次项分别相加。记 $P_i=S_i^{-1}$、$p_i(x)=\phi(x;m_i,S_i)$，配方可得
+**合并两份高斯信息**　用 $\phi\left(x;m,\mathbf{S}\right)$ 表示均值为 $m$、协方差为 $\mathbf{S}\succ0$ 的高斯密度。把两个同维密度相乘，指数内的二次项与一次项分别相加。记 $\mathbf{P}_i=\mathbf{S}_i^{-1}$、$p_i\left(x\right)=\phi\left(x;m_i,\mathbf{S}_i\right)$，配方可得
 
 $$
 \begin{aligned}
-S&=(P_1+P_2)^{-1},\\
-m&=S(P_1m_1+P_2m_2),\\
-p_1(x)p_2(x)&=c\,\phi(x;m,S).
+\mathbf{S}&=\left(\mathbf{P}_1+\mathbf{P}_2\right)^{-1},\\
+m&=\mathbf{S}\left(\mathbf{P}_1m_1+\mathbf{P}_2m_2\right),\\
+p_1\left(x\right)p_2\left(x\right)&=c\,\phi\left(x;m,\mathbf{S}\right).
 \end{aligned}
 $$ {numbered=false}
 
-对 $x$ 积分可求比例常数。左侧积分是两个独立高斯向量之差在零点的密度，所以 $c=\phi(m_1;m_2,S_1+S_2)$。若把协方差本身也作为随机矩阵，可参看 @ref(math-probability::sec-prob-wishart, text="威沙特与逆威沙特分布")。
+对 $x$ 积分可求比例常数。左侧积分是两个独立高斯向量之差在零点的密度，所以 $c=\phi\left(m_1;m_2,\mathbf{S}_1+\mathbf{S}_2\right)$。若把协方差本身也作为随机矩阵，可参看 @ref(math-probability::sec-prob-wishart, text="威沙特与逆威沙特分布")。
 
 ### 线性变换把密度搬到哪里 {#sec-ma-linear-density}
 
-设 $s\in\RR^k$ 有密度 $p$，令 $x=As$。用狄拉克 $\delta$ 表示推前测度时，$\int p(s)\delta(x-As)\,\dif s$ 的含义是用任意测试函数 $\varphi$ 对它积分，所得结果为 $\int\varphi(As)p(s)\,\dif s$。若 $A$ 是可逆方阵，按 @ref(math-probability::thm-prob-jacobian) 换元，得到密度
+设 $s\in\RR^k$ 有密度 $p$，令 $x=\mathbf{A}s$。用狄拉克 $\delta$ 表示推前测度时，$\int p\left(s\right)\delta\left(x-\mathbf{A}s\right)\,\dif s$ 的含义是用任意测试函数 $\varphi$ 对它积分，所得结果为 $\int\varphi\left(\mathbf{A}s\right)p\left(s\right)\,\dif s$。若 $\mathbf{A}$ 是可逆方阵，按 @ref(math-probability::thm-prob-jacobian) 换元，得到密度
 
 $$
-p_x(x)=\frac{p(A^{-1}x)}{|\det A|}.
+p_x\left(x\right)=\frac{p\left(\mathbf{A}^{-1}x\right)}{|\det \mathbf{A}|}.
 $$ {numbered=false}
 
-若 $A$ 的行数大于列数且满列秩，所有概率质量都在 $k$ 维列空间中。它在整个输出空间中没有通常的密度。作薄 QR 分解 $A=QR$，在正交坐标 $Q^{\mathsf T}x=Rs$ 中换元。由 $|\det R|=\sqrt{\det(A^{\mathsf T}A)}$，相对于列空间内的 $k$ 维体积，密度为
+若 $\mathbf{A}$ 的行数大于列数且满列秩，所有概率质量都在 $k$ 维列空间中。它在整个输出空间中没有通常的密度。作薄 QR 分解 $\mathbf{A}=\mathbf{Q}\mathbf{R}$，在正交坐标 $\mathbf{Q}^{\mathsf{T}}x=\mathbf{R}s$ 中换元。由 $|\det \mathbf{R}|=\sqrt{\det\left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right)}$，对满足 $x=\mathbf{A}\mathbf{A}^+x$ 的点，相对于列空间内的 $k$ 维体积，密度为
 
 $$
-p_{\mathrm{im}}(x)=\frac{p(A^+x)}{\sqrt{\det(A^{\mathsf T}A)}},
-\qquad x=AA^+x.
+p_{\mathrm{im}}\left(x\right)=\frac{p\left(\mathbf{A}^+x\right)}{\sqrt{\det\left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right)}}.
 $$ {numbered=false}
 
-例如 $s\mapsto(s,2s)$ 把单位区间拉成长度为 $\sqrt5$ 的线段。沿直线的每单位弧长所分得的概率密度就是 $p(s)/\sqrt5$。
+例如 $s\mapsto\left(s,2s\right)$ 把单位区间拉成长度为 $\sqrt5$ 的线段。沿直线的每单位弧长所分得的概率密度就是 $p\left(s\right)/\sqrt5$。
 
-### 金融、物理、深度学习与滤波中的矩阵分析
-
-在金融数学与风险管理中，资产收益向量 $\mathbf{r}$ 的协方差矩阵 $\boldsymbol{\Sigma}$ 决定权重 $\mathbf{w}$ 下的组合方差二次型 $\sigma_p^2 = \mathbf{w}^{\mathsf{T}}\boldsymbol{\Sigma}\mathbf{w}$。在权重和约束 $\mathbf{1}^{\mathsf{T}}\mathbf{w} = 1$（允许卖空且 $\boldsymbol{\Sigma} \succ \mathbf{0}$）下，马科维茨全局最小方差组合具有封闭解
+若 $\mathbf{A}$ 满行秩且列数更多，先取正交矩阵 $[\mathbf{Q}_1,\mathbf{Q}_2]$，让 $\mathbf{Q}_2$ 的列张成核。写 $s=\mathbf{Q}_1u+\mathbf{Q}_2v$，则 $x=\left(\mathbf{A}\mathbf{Q}_1\right)u$。正交换元保持体积，先对 $v$ 积分，再对 $u$ 作方阵换元，得到
 
 $$
-\mathbf{w}_{\mathrm{GMV}} = \frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^{\mathsf{T}}\boldsymbol{\Sigma}^{-1}\mathbf{1}}.
+p_x\left(x\right)=\frac{\int p\left(\mathbf{A}^+x+\mathbf{Q}_2v\right)\,\dif v}{\sqrt{\det\left(\mathbf{A}\mathbf{A}^{\mathsf{T}}\right)}}.
 $$ {numbered=false}
 
-面对高维样本协方差矩阵的病态性，金融工程普遍采用线性收缩估计 $\widehat{\boldsymbol{\Sigma}}_{\mathrm{shrink}} = \left(1 - \alpha\right)\mathbf{S} + \alpha\mathbf{T}$（$\mathbf{T} \succ \mathbf{0}$）与低秩加对角因子协方差模型 $\boldsymbol{\Sigma} = \mathbf{B}\mathbf{F}\mathbf{B}^{\mathsf{T}} + \mathbf{D}$，并借助 Woodbury 恒等式高效求逆。
+这里 $\mathbf{Q}_1\left(\mathbf{A}\mathbf{Q}_1\right)^{-1}x$ 是与核正交的解，故等于 $\mathbf{A}^+x$。例如只保留第一坐标时，分母为一，积分正是求边缘密度。
 
-在微分方程与物理建模中，连续线性系统 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 渐近稳定当且仅当所有特征值实部严格为负，离散系统 $\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k$ 渐近稳定当且仅当 $\rho\left(\mathbf{A}\right) < 1$；临界情形必须检验若尔当块（虚轴上的非平凡若尔当块会导致多项式增长）。一维 Poisson 方程 $-u''\left(x\right) = f\left(x\right)$ 经中心有限差分离散化为三对角系统 $\mathbf{A}_x\mathbf{u} = \mathbf{f}$，二维离散拉普拉斯算子则优雅地表示为 Kronecker 和 $\mathbf{A}_{2\mathrm{D}} = \mathbf{I} \otimes \mathbf{A}_x + \mathbf{A}_y \otimes \mathbf{I}$。在有限维量子力学中，量子态 $\left\lvert \psi \right\rangle \in \CC^n$ 的时间演化由薛定谔方程 $\mathrm{i}\hbar\frac{\mathrm{d} }{\mathrm{d} t}\left\lvert \psi \right\rangle = \mathbf{H}\left\lvert \psi \right\rangle$ 支配；由于哈密顿量 $\mathbf{H} = \mathbf{H}^{\mathrm{H}}$ 为埃尔米特矩阵，演化算子 $\mathbf{U}\left(t\right) = \mathrm{e}^{-\mathrm{i}\mathbf{H}t/\hbar}$ 必为酉矩阵从而守恒总概率；混态由迹为 $1$ 的半正定密度矩阵 $\boldsymbol{\rho} \succeq \mathbf{0}$ 描述，其信息不确定性由冯·诺依曼熵 $S\left(\boldsymbol{\rho}\right) = -\tr\left(\boldsymbol{\rho}\log\boldsymbol{\rho}\right)$ 刻画。
+### 计算前先检查哪些条件
 
-在深度学习与状态估计中，深度网络 $\mathbf{h}_{l+1} = \phi\left(\mathbf{W}_l\mathbf{h}_l + \mathbf{b}_l\right)$ 的跨层总雅可比矩阵 $\mathbf{J} = \mathbf{J}_{L-1}\cdots\mathbf{J}_1\mathbf{J}_0$（$\mathbf{J}_l = \mathbf{D}_l\mathbf{W}_l$）受范数次乘性约束 $\displaystyle \left\lVert \mathbf{J} \right\rVert_2 \leq \prod_{l}\left\lVert \mathbf{J}_l \right\rVert_2$，这直接解释了梯度消失与梯度爆炸机制，并催生了正交初始化、谱归一化以及大语言模型微调中的低秩适配技术（LoRA：$\mathbf{W}' = \mathbf{W} + \mathbf{B}\mathbf{A}$，$\rank\left(\mathbf{B}\mathbf{A}\right) \leq r$）。在动态系统滤波中，线性高斯状态空间模型 $\mathbf{x}_k = \mathbf{A}\mathbf{x}_{k-1} + \mathbf{w}_k$、$\mathbf{y}_k = \mathbf{H}\mathbf{x}_k + \mathbf{v}_k$（噪声协方差 $\mathbf{Q}, \mathbf{R}$）由卡尔曼滤波递归估计：预测步 $\hat{\mathbf{x}}_k^- = \mathbf{A}\hat{\mathbf{x}}_{k-1}$、$\mathbf{P}_k^- = \mathbf{A}\mathbf{P}_{k-1}\mathbf{A}^{\mathsf{T}} + \mathbf{Q}$；增益 $\mathbf{K}_k = \mathbf{P}_k^-\mathbf{H}^{\mathsf{T}}\left(\mathbf{H}\mathbf{P}_k^-\mathbf{H}^{\mathsf{T}} + \mathbf{R}\right)^{-1}$；状态更新 $\hat{\mathbf{x}}_k = \hat{\mathbf{x}}_k^- + \mathbf{K}_k\left(\mathbf{y}_k - \mathbf{H}\hat{\mathbf{x}}_k^-\right)$；协方差更新采用数值上严格保对称与半正定性的 Joseph 形式：
+从 @ref(tab-ma-pitfalls) 选一行，试着给等式补足条件或找一个二阶反例。下一章在 @ref(sec-ma-data-applications) 讨论投影、滤波与方差最小化时，仍会用到这些区别。
 
-$$
-\mathbf{P}_k = \left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)\mathbf{P}_k^-\left(\mathbf{I} - \mathbf{K}_k\mathbf{H}\right)^{\mathsf{T}} + \mathbf{K}_k\mathbf{R}\mathbf{K}_k^{\mathsf{T}}.
-$$ {numbered=false}
-
-### 常见非交换误区与核心思想总览
-
-学习矩阵分析最容易犯的错误，是将实数标量算术的习惯直觉不加条件地套用到矩阵空间。@ref(tab-ma-pitfalls)集中辨析了最常见的十六类误区。
-
-::: table {#tab-ma-pitfalls caption="矩阵分析中的常见概念与运算误区辨析"}
-| **常见误区或错误推广** | **严格数学事实与修正理解** |
+::: table {#tab-ma-pitfalls caption="从矩阵运算的条件判断结论"}
+| 问题 | 判断依据 |
 | --- | --- |
-| $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 与 $\left(\mathbf{A} + \mathbf{B}\right)^2 = \mathbf{A}^2 + 2\mathbf{A}\mathbf{B} + \mathbf{B}^2$ | 矩阵乘法一般不交换；展开式为 $\mathbf{A}^2 + \mathbf{A}\mathbf{B} + \mathbf{B}\mathbf{A} + \mathbf{B}^2$ |
-| $\mathrm{e}^{\mathbf{A} + \mathbf{B}} = \mathrm{e}^{\mathbf{A}}\mathrm{e}^{\mathbf{B}}$ | 一般不成立；仅当 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ 时恒成立 |
-| $\det\left(\mathbf{A} + \mathbf{B}\right) = \det\left(\mathbf{A}\right) + \det\left(\mathbf{B}\right)$；$\left(\mathbf{A} + \mathbf{B}\right)^{-1} = \mathbf{A}^{-1} + \mathbf{B}^{-1}$ | 行列式与求逆均非线性，上述两式一般完全不成立 |
-| 所有方阵均可对角化；所有矩阵均有逆 | 可对角化当且仅当特征多项式在所选域上分裂且每个特征值均满足 $m_g = m_a$；仅非奇异方阵有经典逆 |
-| 特征值全正即正定；元素全正即正定 | 正定首先要求埃尔米特对称；逐元素正与 Loewner 正定无关 |
-| 奇异值等于特征值 | 一般不同；仅正规矩阵满足 $\sigma_i\left(\mathbf{A}\right) = \left\lvert \lambda_i\left(\mathbf{A}\right) \right\rvert$ |
-| 行列式极小即病态；残差极小即解准确 | 病态由条件数 $\kappa\left(\mathbf{A}\right)$ 衡量；病态系统残差小但前向误差可极大 |
-| $\mathbf{A} \succeq \mathbf{B} \succeq \mathbf{0} \implies \mathbf{A}^2 \succeq \mathbf{B}^2$ | 一般不成立；$x^2$ 不是算子单调函数，需 $0 < p \leq 1$ 方成立 |
-| 矩阵指数等于逐元素取指数 | 矩阵函数基于幂级数或谱演算，与逐元素运算截然不同 |
-| 特征值实部全负则轨迹单调衰减 | 非正规矩阵在渐近衰减前仍可产生剧烈瞬态增长 |
+| 平方的交叉项能合并吗 | $\mathbf{A}\mathbf{B}+\mathbf{B}\mathbf{A}$ 等于 $2\mathbf{A}\mathbf{B}$ 当且仅当两者交换。 |
+| 指数能拆开吗 | 交换是充分条件。若要对所有小参数都能拆开，比较二次项可知也必须交换。 |
+| 行列式和求逆能按加法分配吗 | 取两个二阶单位阵，其和的行列式为 $4$，逆为 $\mathbf{I}/2$。 |
+| 可逆就能对角化吗 | 非平凡的若尔当块在特征值非零时可逆，特征向量仍不足。 |
+| 元素为正就正定吗 | 二阶全一矩阵有零特征值。正定还要求埃尔米特性和二次型严格为正。 |
+| 奇异值等于特征值吗 | 正规矩阵的奇异值是特征值的模，按大小重排。 |
+| 行列式小或残差小能说明精度吗 | 缩放单位阵不改变条件数。病态方程即使残差小，解也可能不准。 |
+| 半正定序能平方吗 | 交换时可以逐项比较。一般情形见 @ref(ex-ma-71)。 |
+| 矩阵指数逐项算吗 | 零矩阵的指数为单位阵，逐元素取指数会得到全一矩阵。 |
+| 渐近稳定意味着长度单调下降吗 | @ref(exa-ma-transient-peak) 中的非正规系统会先放大某些初值。 |
 :::
-
-纵观本部分全部六章，矩阵分析的庞大理论大厦实则由十个相互支撑的核心思想统领：以分解拆解复杂变换，以谱揭示内在模态，以几何（内积、正交与投影）赋予直观结构，以范数衡量距离与误差，以正定性刻画能量与凸性，以低秩逼近提炼主干信息，以微分与 Fréchet 导数分析灵敏度，以扰动理论界定误差放大，以数值稳定算法落地大规模计算，并以随机矩阵揭示高维集体规律。真正掌握矩阵分析的标志，是在面对任意具体矩阵时，能同时洞察其线性变换结构、谱与奇异值分布、正定性、条件数、扰动敏感性及其背后的真实物理或数据系统含义。
