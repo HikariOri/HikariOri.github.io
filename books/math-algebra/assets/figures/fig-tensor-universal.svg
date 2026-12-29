@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" role="img" aria-labelledby="title desc">
+  <title id="title">张量积的泛性质</title>
+  <desc id="desc">有序对可以直接经双线性映射 B 到达 U，也可以经张量积映射到达 V 与 W 的张量积，再由唯一的线性映射到达 U。</desc>
+  <style>
+    text { font: 17px 'Microsoft YaHei', sans-serif; fill: #214668; text-anchor: middle }
+    .formula { font: italic 24px 'Cambria Math', Georgia, serif }
+    .sub { font: italic 20px 'Cambria Math', Georgia, serif }
+    rect { fill: #edf5fb; stroke: #6590b3; stroke-width: 1.4 }
+    .end { fill: #e2f6ef; stroke: #237d6e }
+    path { fill: none; stroke-width: 1.9; stroke: #436982; stroke-linejoin: round }
+    .unique { stroke: #237d6e }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #dfedff }
+      rect { fill: #18374f; stroke: #7aabce }
+      .end { fill: #143f38; stroke: #63c5ad }
+      path { stroke: #b0c9df }
+      .unique { stroke: #72d2bb }
+    }
+  </style>
+  <rect x="6" y="12" width="132" height="82" rx="8"/>
+  <text x="72" y="45" class="formula">V × W</text>
+  <text x="72" y="76" class="sub">(u, v)</text>
+  <rect x="302" y="12" width="132" height="82" rx="8"/>
+  <text x="368" y="45" class="formula">V ⊗ W</text>
+  <text x="368" y="76" class="sub">u ⊗ v</text>
+  <rect x="302" y="205" width="132" height="82" class="end" rx="8"/>
+  <text x="368" y="238" class="formula">U</text>
+  <text x="368" y="269" class="sub">B(u, v)</text>
+  <path d="M145 53H294m-10-6 10 6-10 6"/>
+  <text x="220" y="39">张量积映射 ι</text>
+  <path d="M72 101V246H294m-10-6 10 6-10 6"/>
+  <text x="181" y="232">双线性映射 B</text>
+  <path class="unique" stroke-dasharray="6 4" d="M368 101V197"/>
+  <path class="unique" d="M362 187l6 10 6-10"/>
+  <text x="261" y="156">唯一的线性映射</text>
+  <text x="345" y="157" class="formula">B</text>
+  <path d="M338 136q3-4 7-1t7-1"/>
+</svg>

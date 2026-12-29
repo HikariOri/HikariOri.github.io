@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 342" width="420" height="342" role="img" aria-labelledby="title desc">
+  <title id="title">同一个向量的两种分解</title>
+  <desc id="desc">从原点到一、二。标准基路径先向右一格，再向上两格。斜基路径先到二、二，再向左一格。</desc>
+  <style>
+    text { font: italic 22px 'Cambria Math', Georgia, serif; text-anchor: middle; fill: #233e59 }
+    .grid { stroke: #99aec1; stroke-width: 1; opacity: .55; fill: none }
+    .axis { fill: none; stroke: #7890a3; stroke-width: 1.5 }
+    .base { color: #1865a0 }
+    .tilt { color: #a34119 }
+    .vec { color: #117460 }
+    .label { fill: currentColor }
+    .line { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round }
+    .tip { fill: currentColor }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e0edff }
+      .base { color: #8bc4ff }
+      .tilt { color: #ffac83 }
+      .vec { color: #6cd9ba }
+    }
+  </style>
+  <path class="grid" d="M64 171H365 M64 52H365 M183 290V22 M302 290V22"/>
+  <path class="axis" d="M35 290H383l-8-5m8 5-8 5 M64 311V14l-5 8m5-8 5 8"/>
+  <text x="400" y="299">x</text><text x="44" y="24">y</text>
+  <text x="46" y="313">O</text>
+  <g class="base">
+    <path class="line" d="M64 290H183V64" stroke-dasharray="8 4"/>
+    <path class="tip" d="M183 290l-14 -6v12z M183 52l-6 14h12z"/>
+    <text class="label" x="123" y="319">e₁</text>
+    <text class="label" x="210" y="231">2e₂</text>
+  </g>
+  <g class="tilt">
+    <path class="line" d="M64 290L302 52H196"/>
+    <path class="tip" d="M302 52l-16 6 10 10z M183 52l14 -6v12z"/>
+    <circle class="tip" cx="183" cy="171" r="4"/>
+    <text class="label" x="256" y="138">2e′₂</text>
+    <text class="label" x="243" y="36">−e′₁</text>
+    <text class="label" x="149" y="158">e′₂</text>
+  </g>
+  <g class="vec">
+    <path class="line" d="M64 290L183 52"/>
+    <path class="tip" d="M183 52l-14 13 12 6z"/>
+    <text class="label" x="127" y="103">u</text>
+  </g>
+  <circle cx="183" cy="52" r="4" fill="#728298"/>
+  <text x="130" y="40">(1, 2)</text>
+  <text x="342" y="40">(2, 2)</text>
+</svg>
