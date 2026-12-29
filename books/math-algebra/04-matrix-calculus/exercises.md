@@ -106,29 +106,63 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-la-101 title="迹技巧求矩阵梯度"}
-设 $f\left(\mathbf{X}\right) = \tr\left(\mathbf{X}^{\mathsf{T}} \mathbf{A} \mathbf{X} \mathbf{B}\right)$（$\mathbf{A}, \mathbf{B}$ 为维度兼容的常量方阵），利用矩阵微分与迹的循环不变性推导 $\nabla_{\mathbf{X}} f$；当 $\mathbf{A}, \mathbf{B}$ 均对称时进一步化简。
+设 $\mathbf{X}\in\RR^{m\times n}$，常量方阵 $\mathbf{A},\mathbf{B}$ 的阶数分别为 $m,n$。用微分法与迹的循环性质求 $f\left(\mathbf{X}\right)=\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\mathbf{B}\right)$ 的梯度。当两矩阵均对称时，结果如何简化？
+
+**提示**　先将 $\mathbf{X}^{\mathsf{T}}$ 和 $\mathbf{X}$ 两个位置的贡献分开，再把各项整理成 @ref(eq-la-mat-grad-def) 的形式。
 :::
 
 ::: solution {fold="closed"}
-由 $\mathrm{d}f = \tr\left(\left(\mathrm{d}\mathbf{X}\right)^{\mathsf{T}} \mathbf{A} \mathbf{X} \mathbf{B} + \mathbf{X}^{\mathsf{T}} \mathbf{A} \left(\mathrm{d}\mathbf{X}\right) \mathbf{B}\right) = \tr\left(\left(\mathbf{A}\mathbf{X}\mathbf{B} + \mathbf{A}^{\mathsf{T}} \mathbf{X} \mathbf{B}^{\mathsf{T}}\right)^{\mathsf{T}} \dif \mathbf{X}\right)$ 得 $\nabla_{\mathbf{X}} f = \mathbf{A}\mathbf{X}\mathbf{B} + \mathbf{A}^{\mathsf{T}} \mathbf{X} \mathbf{B}^{\mathsf{T}}$；若 $\mathbf{A}, \mathbf{B}$ 均对称则简化为 $2\mathbf{A}\mathbf{X}\mathbf{B}$。
+沿方向 $\mathbf{H}$ 改变输入。对乘积求微分，两项分别为
+
+$$
+\begin{aligned}
+T_1&=\tr\left(\mathbf{H}^{\mathsf{T}}\mathbf{A}\mathbf{X}\mathbf{B}\right),\\
+T_2&=\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{H}\mathbf{B}\right).
+\end{aligned}
+$$ {numbered=false}
+
+第一项等于 $\left\langle \mathbf{A}\mathbf{X}\mathbf{B},\mathbf{H}\right\rangle_{\mathrm{F}}$。第二项将最后的 $\mathbf{B}$ 循环移至最前，系数变为 $\mathbf{B}\mathbf{X}^{\mathsf{T}}\mathbf{A}$。转置这个系数并相加得
+
+$$
+\nabla_{\mathbf{X}} f=\mathbf{A}\mathbf{X}\mathbf{B}+\mathbf{A}^{\mathsf{T}}\mathbf{X}\mathbf{B}^{\mathsf{T}}.
+$$ {numbered=false}
+
+若 $\mathbf{A},\mathbf{B}$ 都对称，两项相同，梯度化为 $2\mathbf{A}\mathbf{X}\mathbf{B}$。若只知道其中一个对称，另一因子的转置通常仍须保留。
 :::
 
 ::: exercise {#ex-la-102 title="逆矩阵与对数行列式微分"}
-证明 $\mathrm{d}\left(\mathbf{X}^{-1}\right) = -\mathbf{X}^{-1}\left(\mathrm{d}\mathbf{X}\right) \mathbf{X}^{-1}$ 与 $\mathrm{d}\log\det\left(\mathbf{X}\right) = \tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$。对 $\mathbf{X} = \diag\left(2, 3\right)$ 与
+证明可逆矩阵的逆满足 $\dif\left(\mathbf{X}^{-1}\right)=-\mathbf{X}^{-1}\left(\dif \mathbf{X}\right)\mathbf{X}^{-1}$，并在 $\det \mathbf{X}>0$ 时证明 $\dif\log\det \mathbf{X}=\tr\left(\mathbf{X}^{-1}\dif \mathbf{X}\right)$。取
 
 $$
-\mathbf{E} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix},
+\mathbf{X}=\diag\left(2,3\right),\quad \mathbf{E}=\begin{bmatrix}1&2\\3&4\end{bmatrix},
 $$ {numbered=false}
 
-  求上述两个函数沿方向 $\mathbf{E}$ 的方向导数。
+求两个函数沿 $\mathbf{E}$ 的方向导数。
+
+**提示**　对恒等式 $\mathbf{X}\mathbf{X}^{-1}=\mathbf{I}$ 求微分。求对数行列式时先把 $\mathbf{X}$ 从行列式中提出。
 :::
 
 ::: solution {fold="closed"}
-理论证明见@ref(prop-la-logdet-diff)。代入数值计算得 $D\log\det\left(\mathbf{X}\right)\left[\mathbf{E}\right] = \tr\left(\mathbf{X}^{-1} \mathbf{E}\right) = \frac{1}{2} + \frac{4}{3} = \frac{11}{6}$，以及
+逆映射在可逆矩阵集合上可微，见 @ref(prop-ma-inv-det-diff)。令 $\mathbf{U}=\mathbf{X}^{-1}$。由 $\left(\dif \mathbf{X}\right)\mathbf{U}+\mathbf{X}\,\dif \mathbf{U}=0$，左乘 $\mathbf{U}$ 就得到 $\dif \mathbf{U}=-\mathbf{U}\left(\dif \mathbf{X}\right)\mathbf{U}$。
+
+取 $\mathbf{M}=\mathbf{U}\mathbf{E}$，记 $d\left(t\right)=\det\left(\mathbf{I}+t\mathbf{M}\right)$。由行列式对各列的多线性，$\det\left(\mathbf{I}+t\mathbf{M}\right)$ 的一次项来自恰好取一列扰动而其余列均取单位阵。每列贡献相应的对角元，故
 
 $$
-D\left(\mathbf{X}^{-1}\right)\left[\mathbf{E}\right] = -\mathbf{X}^{-1} \mathbf{E} \mathbf{X}^{-1} = \begin{bmatrix} -\frac{1}{4} & -\frac{1}{3} \\ -\frac{1}{2} & -\frac{4}{9} \end{bmatrix}.
+\begin{aligned}
+d\left(t\right)&=1+t\tr \mathbf{M}+O\left(t^2\right),\\
+\log d\left(t\right)&=t\tr \mathbf{M}+O\left(t^2\right).
+\end{aligned}
 $$ {numbered=false}
+
+因 $\mathbf{X}+t\mathbf{E}=\mathbf{X}\left(\mathbf{I}+t\mathbf{M}\right)$，在 $t=0$ 附近两因子行列式都为正。取对数相加，方向导数就是 $\tr\left(\mathbf{U}\mathbf{E}\right)$。由于方向任意，这给出所求微分公式。
+
+数值代入时，左右各乘一次 $\mathbf{U}$，依次把行与列按 $1/2,1/3$ 缩放，得到
+
+$$
+-\mathbf{U}\mathbf{E}\mathbf{U}=\begin{bmatrix}-1/4&-1/3\\-1/2&-4/9\end{bmatrix}.
+$$ {numbered=false}
+
+对数行列式的方向导数为 $1/2+4/3=11/6$。也可直接对 $\log\left(6+11t-2t^2\right)$ 在零点求导核对。
 :::
 
 ::: exercise {#ex-la-103 title="Fréchet 导数与克罗内克积雅可比"}
@@ -140,37 +174,66 @@ $DF\left(\mathbf{X}\right)\left[\mathbf{E}\right] = \mathbf{E} \mathbf{X}^2 + \m
 :::
 
 ::: exercise {#ex-la-104 title="JVP、VJP 与 HVP"}
-设 $\mathbf{f}\left(x, y\right) = \left(x^2 + y,\; xy\right)^{\mathsf{T}}$，在点 $\left(1, 2\right)$ 处求雅可比矩阵。给定 $\mathbf{v} = \left(1, -1\right)^{\mathsf{T}}$，$\mathbf{w} = \left(2, 3\right)^{\mathsf{T}}$，分别求 $\mathbf{J}\mathbf{v}$ 与 $\mathbf{w}^{\mathsf{T}} \mathbf{J}$。再对 $L\left(x, y\right) = x^2 + xy + y^2$ 计算海森–向量积 $\left(\nabla^2 L\right)\mathbf{v}$。
+设 $F\left(x,y\right)=\begin{bmatrix}x^2+y\\xy\end{bmatrix}$，在 $\left(1,2\right)$ 处求雅可比矩阵。取 $\mathbf{v}=\begin{bmatrix}1\\-1\end{bmatrix}$、$\mathbf{w}=\begin{bmatrix}2\\3\end{bmatrix}$，求 $\mathbf{J}\mathbf{v}$ 和 $\mathbf{w}^{\mathsf{T}}\mathbf{J}$。另对 $L\left(x,y\right)=x^2+xy+y^2$ 求海森–向量积 $\left(\nabla^2 L\right)\mathbf{v}$。
+
+**提示**　先分清左乘的行向量和右乘的列向量。海森–向量积也可通过对方向导数再求梯度得到。
 :::
 
 ::: solution {fold="closed"}
-在 $\left(1, 2\right)$ 处雅可比矩阵为
+按行排入两个输出分量的偏导得
 
 $$
-\mathbf{J} = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix},
+\mathbf{J}_F\left(x,y\right)=\begin{bmatrix}2x&1\\y&x\end{bmatrix}.
 $$ {numbered=false}
 
-故 $\mathbf{J}\mathbf{v} = \left(1, 1\right)^{\mathsf{T}}$，$\mathbf{w}^{\mathsf{T}} \mathbf{J} = \left(10, 5\right)$；对 $L$ 有 $\mathbf{H} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$，故 $\mathbf{H}\mathbf{v} = \left(1, -1\right)^{\mathsf{T}}$。
+在给定点两行都为 $\begin{bmatrix}2&1\end{bmatrix}$，所以
+
+$$
+\mathbf{J}\mathbf{v}=\begin{bmatrix}1\\1\end{bmatrix},\quad \mathbf{w}^{\mathsf{T}}\mathbf{J}=\begin{bmatrix}10&5\end{bmatrix}.
+$$ {numbered=false}
+
+检查得 $\mathbf{w}^{\mathsf{T}}\left(\mathbf{J}\mathbf{v}\right)=5=\left(\mathbf{w}^{\mathsf{T}}\mathbf{J}\right)\mathbf{v}$。若按列梯度约定回传，则应把第二个结果转置。
+
+另有 $\nabla L=\begin{bmatrix}2x+y\\x+2y\end{bmatrix}$，沿 $\mathbf{v}$ 的方向导数为 $x-y$。再求梯度得 $\begin{bmatrix}1\\-1\end{bmatrix}$，与直接左乘海森矩阵 $\begin{bmatrix}2&1\\1&2\end{bmatrix}$ 所得结果一致。
 :::
 
 ## 从迹到谱的微分
 
 ::: exercise {#ex-ma-81 title="基础矩阵梯度"}
-假设所有矩阵维数相容且 $\mathbf{A}, \mathbf{B}$ 为常数矩阵，利用微分法与迹技巧分别计算下列函数对 $\mathbf{X}$ 的梯度：
+在每一小题中，$\mathbf{A},\mathbf{B}$ 都是尺寸相容的常量矩阵。用微分法与迹技巧求下列函数对 $\mathbf{X}$ 的梯度。
 
 $$
 \begin{aligned}
-f_1\left(\mathbf{X}\right) &= \tr\left(\mathbf{A}\mathbf{X}\right), \\
-f_2\left(\mathbf{X}\right) &= \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right), \\
-f_3\left(\mathbf{X}\right) &= \left\lVert \mathbf{X} - \mathbf{A} \right\rVert_{\mathrm{F}}^2, \\
-f_4\left(\mathbf{X}\right) &= \tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right), \\
-f_5\left(\mathbf{X}\right) &= \tr\left(\mathbf{A}\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right).
+f_1&=\tr\left(\mathbf{A}\mathbf{X}\right),\\
+f_2&=\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{X}\right),\\
+f_3&=\left\lVert \mathbf{X}-\mathbf{A}\right\rVert_{\mathrm{F}}^2,\\
+f_4&=\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right),\\
+f_5&=\tr\left(\mathbf{A}\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\right).
 \end{aligned}
 $$ {numbered=false}
+
+**提示**　将 $\mathbf{X}$ 替换为 $\mathbf{X}+t\mathbf{H}$，逐项收集 $t$ 的一次系数。最后一题先把首因子循环移到最后。
 :::
 
 ::: solution {fold="closed"}
-由微分法与迹循环性得：$\nabla_{\mathbf{X}} f_1 = \mathbf{A}^{\mathsf{T}}$，$\nabla_{\mathbf{X}} f_2 = 2\mathbf{X}$，$\nabla_{\mathbf{X}} f_3 = 2\left(\mathbf{X} - \mathbf{A}\right)$，$\nabla_{\mathbf{X}} f_4 = \left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{X}$，$\nabla_{\mathbf{X}} f_5 = \mathbf{B}\mathbf{X}\mathbf{A} + \mathbf{B}^{\mathsf{T}}\mathbf{X}\mathbf{A}^{\mathsf{T}}$。
+第一式的一次项系数为 $\tr\left(\mathbf{A}\mathbf{H}\right)=\left\langle \mathbf{A}^{\mathsf{T}},\mathbf{H}\right\rangle_{\mathrm{F}}$。第二式的两个一次项系数相加为 $2\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{H}\right)$。第三式把第二式的 $\mathbf{X}$ 换成 $\mathbf{X}-\mathbf{A}$，扰动仍为 $\mathbf{H}$。故
+
+$$
+\begin{aligned}
+\nabla f_1&=\mathbf{A}^{\mathsf{T}},\\
+\nabla f_2&=2\mathbf{X},\\
+\nabla f_3&=2\left(\mathbf{X}-\mathbf{A}\right).
+\end{aligned}
+$$ {numbered=false}
+
+第四式的两个贡献为 $\tr\left(\mathbf{H}^{\mathsf{T}}\mathbf{A}\mathbf{X}\right)$ 与 $\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{A}\mathbf{H}\right)$，分别给出 $\mathbf{A}\mathbf{X}$ 和 $\mathbf{A}^{\mathsf{T}}\mathbf{X}$。第五式写成 $\tr\left(\mathbf{X}^{\mathsf{T}}\mathbf{B}\mathbf{X}\mathbf{A}\right)$，与 @ref(ex-la-101) 比较，要交换两个常量矩阵的角色。于是
+
+$$
+\begin{aligned}
+\nabla f_4&=\left(\mathbf{A}+\mathbf{A}^{\mathsf{T}}\right)\mathbf{X},\\
+\nabla f_5&=\mathbf{B}\mathbf{X}\mathbf{A}+\mathbf{B}^{\mathsf{T}}\mathbf{X}\mathbf{A}^{\mathsf{T}}.
+\end{aligned}
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-82 title="二次型的梯度与最小值"}
@@ -198,52 +261,128 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-83 title="双侧矩阵最小二乘"}
-考察 $f\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C} \right\rVert_{\mathrm{F}}^2$。
+设 $\mathbf{X}$ 为 $m\times n$ 矩阵，$\mathbf{A}$ 为 $p\times m$ 矩阵，$\mathbf{B}$ 为 $n\times q$ 矩阵，$\mathbf{C}$ 为 $p\times q$ 矩阵。考察
 
-1. 使用微分法推导梯度；
-2. 求驻点满足的矩阵方程；
-3. 推导 Hessian 作为矩阵线性算子的表达式；
-4. 使用 Kronecker 积写出向量化 Hessian；
-5. 当 $\mathbf{A}$ 满列秩、$\mathbf{B}$ 满行秩时，证明该优化问题具有唯一极小值点。
+$$
+f\left(\mathbf{X}\right)=\tfrac12\left\lVert \mathbf{A}\mathbf{X}\mathbf{B}-\mathbf{C}\right\rVert_{\mathrm{F}}^2.
+$$ {numbered=false}
+
+求梯度、驻点方程及海森算子。用克罗内克积给出按列向量化后的海森矩阵。若 $\mathbf{A}$ 满列秩且 $\mathbf{B}$ 满行秩，证明全局极小点存在且唯一。
+
+**提示**　先写出残差沿 $\mathbf{E}$ 的变化。把海森算子与 $\mathbf{E}$ 做内积，检查何时得到零。
 :::
 
 ::: solution {fold="closed"}
-记残差 $\mathbf{R} = \mathbf{A}\mathbf{X}\mathbf{B} - \mathbf{C}$，由 $\mathrm{d}f = \tr\left(\mathbf{R}^{\mathsf{T}}\mathbf{A}\left(\mathrm{d}\mathbf{X}\right)\mathbf{B}\right)$ 得梯度 $\nabla_{\mathbf{X}} f = \mathbf{A}^{\mathsf{T}}\mathbf{R}\mathbf{B}^{\mathsf{T}}$，驻点方程为 $\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{X}\mathbf{B}\mathbf{B}^{\mathsf{T}} = \mathbf{A}^{\mathsf{T}}\mathbf{C}\mathbf{B}^{\mathsf{T}}$；Hessian 线性算子为 $\mathcal{H}\left[\mathbf{E}\right] = \mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{E}\mathbf{B}\mathbf{B}^{\mathsf{T}}$，向量化 Hessian 为 $\left(\mathbf{B}\mathbf{B}^{\mathsf{T}}\right) \otimes \left(\mathbf{A}^{\mathsf{T}}\mathbf{A}\right)$。当 $\mathbf{A}$ 满列秩且 $\mathbf{B}$ 满行秩时两因子均正定，其 Kronecker 积正定，故极小值点唯一。
+记 $\mathbf{R}=\mathbf{A}\mathbf{X}\mathbf{B}-\mathbf{C}$，则 $\dif \mathbf{R}=\mathbf{A}\left(\dif \mathbf{X}\right)\mathbf{B}$。将 $\mathbf{B}$ 移到迹的最前方得
+
+$$
+\begin{aligned}
+\dif f&=\tr\left(\mathbf{B}\mathbf{R}^{\mathsf{T}}\mathbf{A}\,\dif \mathbf{X}\right),\\
+\nabla_{\mathbf{X}} f&=\mathbf{A}^{\mathsf{T}}\mathbf{R}\mathbf{B}^{\mathsf{T}}.
+\end{aligned}
+$$ {numbered=false}
+
+令 $\mathbf{P}=\mathbf{A}^{\mathsf{T}}\mathbf{A}$、$\mathbf{Q}=\mathbf{B}\mathbf{B}^{\mathsf{T}}$。令梯度为零得到驻点方程 $\mathbf{P}\mathbf{X}\mathbf{Q}=\mathbf{A}^{\mathsf{T}}\mathbf{C}\mathbf{B}^{\mathsf{T}}$。梯度沿 $\mathbf{E}$ 的变化给出海森算子
+
+$$
+\mathcal{H}\left[\mathbf{E}\right]=\mathbf{P}\mathbf{E}\mathbf{Q}.
+$$ {numbered=false}
+
+由 @ref(prop-la-vec-kron) 和 $\mathbf{Q}^{\mathsf{T}}=\mathbf{Q}$，按列向量化后的海森矩阵为 $\mathbf{Q}\otimes \mathbf{P}$，维数为 $mn\times mn$。
+
+在给定秩条件下，$\mathbf{P},\mathbf{Q}$ 正定，故驻点存在且等于 $\mathbf{X}_*=\mathbf{P}^{-1}\mathbf{A}^{\mathsf{T}}\mathbf{C}\mathbf{B}^{\mathsf{T}}\mathbf{Q}^{-1}$。展开驻点附近的平方，交叉项为零，得
+
+$$
+\begin{aligned}
+&2\left(f\left(\mathbf{X}_*+\mathbf{E}\right)-f\left(\mathbf{X}_*\right)\right)\\
+&=\left\langle \mathbf{E},\mathcal{H}\left[\mathbf{E}\right]\right\rangle_{\mathrm{F}}\\
+&=\left\lVert \mathbf{A}\mathbf{E}\mathbf{B}\right\rVert_{\mathrm{F}}^2.
+\end{aligned}
+$$ {numbered=false}
+
+若右端为零，左乘 $\mathbf{A}$ 的左逆、右乘 $\mathbf{B}$ 的右逆便得 $\mathbf{E}=0$，从而极小点唯一。反之，若 $\mathbf{A}\mathbf{u}=0$ 或 $\mathbf{B}^{\mathsf{T}}\mathbf{v}=0$ 存在非零解，可选非零 $\mathbf{u},\mathbf{v}$ 使 $\mathbf{E}=\mathbf{u}\mathbf{v}^{\mathsf{T}}$ 满足 $\mathbf{A}\mathbf{E}\mathbf{B}=0$。沿该方向移动不改变目标值。
 :::
 
 ::: exercise {#ex-ma-84 title="逆矩阵与行列式求导"}
-设
+设 $t>0$，令
 
 $$
-\mathbf{A}\left(t\right) = \begin{bmatrix} t + 2 & 1 \\ 1 & t + 3 \end{bmatrix}, \qquad t > 0.
+\mathbf{A}\left(t\right)=\begin{bmatrix}t+2&1\\1&t+3\end{bmatrix}.
 $$ {numbered=false}
 
-  分别用直接计算与矩阵微分公式两种方法计算：
+分别用直接计算和矩阵微分公式求逆矩阵与行列式的一阶导数，再求对数行列式的一阶、二阶导数。
 
-$$
-\frac{\mathrm{d} }{\mathrm{d} t}\mathbf{A}^{-1}\left(t\right), \qquad
-    \frac{\mathrm{d} }{\mathrm{d} t}\det\left(\mathbf{A}\left(t\right)\right), \qquad
-    \frac{\mathrm{d} }{\mathrm{d} t}\log\det\left(\mathbf{A}\left(t\right)\right), \qquad
-    \frac{\mathrm{d}^{2} }{\mathrm{d} t^{2}}\log\det\left(\mathbf{A}\left(t\right)\right).
-$$ {numbered=false}
+**提示**　直接计算时，分子矩阵和分母都依赖 $t$。用微分公式时，注意 $\mathbf{A}'\left(t\right)=\mathbf{I}$。
 :::
 
 ::: solution {fold="closed"}
-$\det\left(\mathbf{A}\left(t\right)\right) = t^2 + 5t + 5$；因 $\mathbf{A}'\left(t\right) = \mathbf{I}_2$，有 $\frac{\mathrm{d} }{\mathrm{d} t}\mathbf{A}^{-1}\left(t\right) = -\mathbf{A}^{-2}\left(t\right)$，$\frac{\mathrm{d} }{\mathrm{d} t}\det\left(\mathbf{A}\left(t\right)\right) = 2t + 5$，$\frac{\mathrm{d} }{\mathrm{d} t}\log\det\left(\mathbf{A}\left(t\right)\right) = \tr\left(\mathbf{A}^{-1}\left(t\right)\right) = \frac{2t + 5}{t^2 + 5t + 5}$，$\frac{\mathrm{d}^{2} }{\mathrm{d} t^{2}}\log\det\left(\mathbf{A}\left(t\right)\right) = -\tr\left(\mathbf{A}^{-2}\left(t\right)\right) = -\frac{2t^2 + 10t + 15}{\left(t^2 + 5t + 5\right)^2}$。
+**直接求导**　记 $d=\det \mathbf{A}$，$\mathbf{M}=\adj \mathbf{A}$，则
+
+$$
+\begin{aligned}
+d&=t^2+5t+5,\\
+\mathbf{M}&=\begin{bmatrix}t+3&-1\\-1&t+2\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+故 $d'=2t+5$，$d''=2$，$\mathbf{M}'=\mathbf{I}$。由 $\mathbf{A}^{-1}=\mathbf{M}/d$ 和商法则，
+
+$$
+\begin{aligned}
+\left(\mathbf{A}^{-1}\right)'&=\frac{d\mathbf{I}-d'\mathbf{M}}{d^2},\\
+\left(\log d\right)'&=\frac{2t+5}{d},\\
+\left(\log d\right)''&=\frac{2d-\left(2t+5\right)^2}{d^2}\\
+&=-\frac{2t^2+10t+15}{d^2}.
+\end{aligned}
+$$ {numbered=false}
+
+**矩阵微分**　由 $\mathbf{A}'=\mathbf{I}$ 和 @ref(prop-ma-inv-det-diff) 得
+
+$$
+\begin{aligned}
+\left(\mathbf{A}^{-1}\right)'&=-\mathbf{A}^{-2},\\
+d'&=d\tr\left(\mathbf{A}^{-1}\right)=\tr \mathbf{M},\\
+\left(\log d\right)'&=\tr\left(\mathbf{A}^{-1}\right),\\
+\left(\log d\right)''&=-\tr\left(\mathbf{A}^{-2}\right).
+\end{aligned}
+$$ {numbered=false}
+
+直接相乘得 $\mathbf{M}^2=\left(2t+5\right)\mathbf{M}-d\mathbf{I}$，所以 $-\mathbf{A}^{-2}=-\mathbf{M}^2/d^2$ 与第一种算法的逆矩阵导数相同。又 $\tr \mathbf{M}=2t+5$，$\tr\left(\mathbf{M}^2\right)=\left(t+3\right)^2+\left(t+2\right)^2+2$，代回即得同样的三个标量结果。
 :::
 
 ::: exercise {#ex-ma-85 title="对数行列式障碍函数"}
-设 $\mathbf{X} \succ \mathbf{0}$，定义 $f\left(\mathbf{X}\right) = -\log\det\left(\mathbf{X}\right)$。
+在实对称正定锥上，令 $f\left(\mathbf{X}\right)=-\log\det \mathbf{X}$。在对称矩阵空间的弗罗贝尼乌斯内积下求梯度及其沿对称方向 $\mathbf{H}$ 的导数。证明二阶方向导数为
 
-1. 求梯度；
-2. 求梯度的方向导数；
-3. 证明二阶方向导数为 $D^2 f\left(\mathbf{X}\right)\left[\mathbf{H}, \mathbf{H}\right] = \tr\left(\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}\mathbf{H}\right)$；
-4. 当 $\mathbf{H} \neq \mathbf{0}$ 为实对称矩阵时，证明该量严格为正；
-5. 解释该函数为何可用作半正定规划的障碍函数（Barrier Function）。
+$$
+\begin{aligned}
+&D^2 f\left(\mathbf{X}\right)\left[\mathbf{H},\mathbf{H}\right]\\
+&=\tr\left(\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}\mathbf{H}\right),
+\end{aligned}
+$$ {numbered=false}
+
+并证明它在非零方向上严格为正。解释负对数行列式为何适合作半正定规划的障碍函数。
+
+**提示**　先用逆矩阵的微分公式。判断迹的符号时，构造含 $\mathbf{X}^{-1/2}$ 的对称矩阵。
 :::
 
 ::: solution {fold="closed"}
-在对称正定矩阵锥上，$\nabla_{\mathbf{X}} f = -\mathbf{X}^{-1}$；梯度方向导数为 $\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}$；二阶方向导数为 $D^2 f\left(\mathbf{X}\right)\left[\mathbf{H}, \mathbf{H}\right] = \tr\left(\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}\mathbf{H}\right) = \left\lVert \mathbf{X}^{-1/2}\mathbf{H}\mathbf{X}^{-1/2} \right\rVert_{\mathrm{F}}^2 > 0$（$\mathbf{H} \neq \mathbf{0}$）。该函数严格凸且当 $\mathbf{X}$ 趋近半正定锥边界（$\det\left(\mathbf{X}\right) \to 0^+$）时趋于 $+\infty$，是内点法求解 SDP 的标准障碍函数。
+正定矩阵的逆仍对称。由 @ref(eq-la-logdet-diff)，梯度为 $-\mathbf{X}^{-1}$，本身就属于对称矩阵空间。再按 @ref(eq-ma-diff-inv) 沿方向 $\mathbf{H}$ 求导，得到
+
+$$
+D\left(\nabla f\right)\left(\mathbf{X}\right)\left[\mathbf{H}\right]=\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}.
+$$ {numbered=false}
+
+将它与 $\mathbf{H}$ 做内积。令 $\mathbf{S}=\mathbf{X}^{-1/2}\mathbf{H}\mathbf{X}^{-1/2}$，则 $\mathbf{S}$ 对称，循环换序得
+
+$$
+\begin{aligned}
+&D^2 f\left(\mathbf{X}\right)\left[\mathbf{H},\mathbf{H}\right]\\
+&=\tr\left(\mathbf{X}^{-1}\mathbf{H}\mathbf{X}^{-1}\mathbf{H}\right)\\
+&=\tr\left(\mathbf{S}^2\right)=\left\lVert \mathbf{S}\right\rVert_{\mathrm{F}}^2.
+\end{aligned}
+$$ {numbered=false}
+
+因 $\mathbf{X}^{-1/2}$ 可逆，非零 $\mathbf{H}$ 必给出非零 $\mathbf{S}$，所以沿任一非平凡线段二阶导数严格为正，函数严格凸。若正定矩阵趋于一个奇异半正定矩阵，行列式由正侧趋于零，负对数趋于正无穷。内点法可将此函数乘正系数加入最小化目标，惩罚靠近边界的点。
 :::
 
 ::: exercise {#ex-ma-86 title="Fréchet 导数"}
@@ -296,16 +435,51 @@ $$ {numbered=false}
 
 ## 实验核对
 
-::: exercise {#ex-la-136 title="自动微分实验：矩阵梯度数值验证"}
-考察矩阵损失函数 $L\left(\mathbf{X}\right) = \frac{1}{2}\left\lVert \mathbf{A}\mathbf{X} - \mathbf{B} \right\rVert_{\mathrm{F}}^2 + \frac{\lambda}{2}\left\lVert \mathbf{X} \right\rVert_{\mathrm{F}}^2$（$\mathbf{A} \in \RR^{5 \times 3},\; \mathbf{X} \in \RR^{3 \times 2},\; \mathbf{B} \in \RR^{5 \times 2}$）：
+::: exercise {#ex-la-136 title="自动微分与矩阵梯度的数值验证"}
+取 $\mathbf{A}\in\RR^{5\times3}$、$\mathbf{X}\in\RR^{3\times2}$、$\mathbf{B}\in\RR^{5\times2}$，给定 $\lambda\ge0$。考察正则化损失
 
-1. 手动推导解析梯度 $\nabla_{\mathbf{X}} L$ 与海森算子 $H\left[\mathbf{E}\right]$；
-2. 记 $g\left(t\right)=L\left(X+tE_{ij}\right)$，用中心差分 $\frac{g\left(h\right)-g\left(-h\right)}{2h}$ 近似第 $\left(i,j\right)$ 个偏导数；
-3. 比较解析梯度、数值差分梯度与自动微分梯度，并分析改变步长 $h$ 时截断误差与舍入误差的权衡规律。
+$$
+L\left(\mathbf{X}\right)=\tfrac12\left\lVert \mathbf{A}\mathbf{X}-\mathbf{B}\right\rVert_{\mathrm{F}}^2
++\tfrac{\lambda}{2}\left\lVert \mathbf{X}\right\rVert_{\mathrm{F}}^2.
+$$ {numbered=false}
+
+1. 推导梯度与海森算子。
+2. 令 $g\left(t\right)=L\left(\mathbf{X}+t\mathbf{E}_{ij}\right)$，用中心差分近似每个偏导数。
+3. 比较解析梯度、自动微分与不同步长的中心差分。再加入四次项 $\gamma\displaystyle\sum_{i,j}X_{ij}^4$，观察截断误差与舍入误差的变化。
+
+**提示**　先把 $g$ 展开成一元多项式。对二次项和四次项分别检查差分时哪些幂次会抵消。
 :::
 
 ::: solution {fold="closed"}
-解析梯度为 $\nabla_{\mathbf{X}} L = \mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X} - \mathbf{B}\right) + \lambda \mathbf{X}$，海森算子为 $H\left[\mathbf{E}\right] = \mathbf{A}^{\mathsf{T}} \mathbf{A} \mathbf{E} + \lambda \mathbf{E}$（向量化海森矩阵为 $\mathbf{I}_2 \otimes \left(\mathbf{A}^{\mathsf{T}} \mathbf{A} + \lambda \mathbf{I}_3\right)$）。令 $g\left(t\right)=L\left(X+tE_{ij}\right)$。由于 $g$ 是至多二次的多项式，常数项和二次项在中心差分中恰好抵消。精确算术下，任意 $h\ne0$ 都得到 $g'\left(0\right)$。浮点运算中，过小的步长会使两个接近的函数值相减而损失有效数字，不能预先指定普遍最优的步长。自动微分结果应与解析梯度在舍入误差范围内一致。
+**解析计算**　由 @ref(ex-la-trace-trick) 和范数平方的梯度，
 
-若另加四次项 $\gamma\sum_{i,j}X_{ij}^4$，相应梯度分量增加 $4\gamma X_{ij}^3$，中心差分还会多出 $4\gamma X_{ij}h^2$。此时才有非零的二阶截断误差（假设 $\gamma X_{ij}\ne0$）。
+$$
+\begin{aligned}
+\nabla L&=\mathbf{A}^{\mathsf{T}}\left(\mathbf{A}\mathbf{X}-\mathbf{B}\right)+\lambda \mathbf{X},\\
+\mathcal{H}\left[\mathbf{E}\right]&=\mathbf{A}^{\mathsf{T}}\mathbf{A}\mathbf{E}+\lambda \mathbf{E}.
+\end{aligned}
+$$ {numbered=false}
+
+按列向量化后，海森矩阵为 $\mathbf{I}_2\otimes\left(\mathbf{A}^{\mathsf{T}}\mathbf{A}+\lambda \mathbf{I}_3\right)$。
+
+**中心差分**　固定 $i,j$，则 $g\left(t\right)=a+bt+ct^2$，其中 $b=\left(\nabla L\right)_{ij}$。对任意非零 $h$，精确算术下有
+
+$$
+\frac{g\left(h\right)-g\left(-h\right)}{2h}=b.
+$$ {numbered=false}
+
+加入四次项后，第 $i,j$ 个梯度分量增加 $4\gamma X_{ij}^3$。展开 $\left(X_{ij}\pm h\right)^4$，相减再除以 $2h$，还多出 $4\gamma X_{ij}h^2$。这就是相对于新梯度的截断误差。
+
+**实测比较**　实验 5 用 NumPy 的默认随机数生成器，种子为 136，依次生成 $\mathbf{A},\mathbf{B},\mathbf{X}$ 的独立标准正态元素，取 $\lambda=0.2$。前向自动微分每次用一个 $\mathbf{E}_{ij}$ 作为输入方向。两组实验中，自动微分与解析梯度的最大分量误差均约为 $1.8\times10^{-15}$。下表列出中心差分与相应解析梯度的最大分量绝对误差。
+
+| 步长 | 仅二次项 | 加四次项，$\gamma=0.05$ |
+| --- | --- | --- |
+| $1$ | $1.8\times10^{-15}$ | $2.9\times10^{-1}$ |
+| $10^{-2}$ | $6.3\times10^{-14}$ | $2.9\times10^{-5}$ |
+| $10^{-4}$ | $1.8\times10^{-11}$ | $2.8\times10^{-9}$ |
+| $10^{-5}$ | $2.4\times10^{-10}$ | $2.6\times10^{-10}$ |
+| $10^{-8}$ | $2.1\times10^{-7}$ | $2.2\times10^{-7}$ |
+| $10^{-10}$ | $1.3\times10^{-5}$ | $1.9\times10^{-5}$ |
+
+二次损失的差分没有截断误差。含四次项时，在舍入误差尚小的区间，步长缩小十倍，主导误差约降为百分之一。继续缩小时，两个相近的损失值相减会损失有效数字。本次含四次项的试验在所列步长中以 $10^{-5}$ 误差最小，换数据或浮点精度后应重新检验。
 :::

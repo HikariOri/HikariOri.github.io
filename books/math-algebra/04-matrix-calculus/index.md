@@ -15,6 +15,8 @@ chapters:
 
 先修内容是 @ref(part-la, text="线性代数") 和 @ref(math-analysis::sec-calc-diffn, text="多元微分学")。先看 @ref(exa-mc-lines)，判断沿各条直线求得的导数能否来自同一个线性映射。再把 @ref(ex-la-gradient-ols) 与 @ref(thm-la-ols) 对照，用 @ref(fig-mc-levels) 和 @ref(ex-la-gradient-check) 解释最优输入为何可能不唯一。
 
-读完 @ref(eq-la-backprop)，先做 @ref(ex-mc-adjoint)，再用实验 1 核对 @ref(ex-la-98) 的输出速度，用实验 2 检查 @ref(ex-la-99) 中的四个梯度。第二章将输入换成矩阵。读完 @ref(ex-la-trace-trick) 和 @ref(prop-ma-inv-det-diff) 后，可继续实验中的迹与逆转置检验。第三章涉及复数、谱与矩阵函数，可选读。
+读完 @ref(eq-la-backprop)，先做 @ref(ex-mc-adjoint)，再用实验 1 核对 @ref(ex-la-98) 的输出速度，用实验 2 检查 @ref(ex-la-99) 中的四个梯度。
+
+第二章将输入换成矩阵。先用 @ref(ex-la-trace-trick) 处理多列残差，再对照 @ref(exa-mc-asymmetric-test) 和实验 3，找出能区分梯度与转置的方向。读完 @ref(prop-ma-inv-det-diff)，用 @ref(ex-mc-offdiag) 和实验 4 核对对数行列式的梯度。实验 5 配合 @ref(ex-la-136)，比较自动微分与中心差分。第三章涉及复数、谱与矩阵函数，可选读。
 
 若要用梯度选择步长，请继续读 @ref(math-optimization::sec-la-optimization, text="正定二次函数上的梯度下降")。
