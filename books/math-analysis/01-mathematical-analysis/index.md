@@ -3,6 +3,7 @@ id: part-calc
 title: "数学分析"
 chapters:
   - 01-limits-and-continuity.md
+  - 01a-sequences-and-limits.md
   - 02-single-variable-calculus.md
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -10,7 +11,16 @@ chapters:
   - 06-optimization-and-ode-pde.md
   - 07-numerical-and-advanced.md
   - exercises.md
+  - lab-01-real-limits.ipynb
   - lab-01-mathematical-analysis.ipynb
 ---
 
 # 数学分析
+
+把一条线段按比例分成两段。让第一段所占的比例越来越大，它的长度能达到全长吗？从[分段长度的值域](../chapters/ch-calc-limits.html#exa-calc-length-range)出发，对照[端点与上界集](../chapters/ch-calc-limits.html#fig-calc-sup-endpoints)，再用[确界的逼近刻画](../chapters/ch-calc-limits.html#thm-calc-sup-approx)说明长度能离全长多近。
+
+**计算与估计**　先按[允许的误差反求比例](../chapters/ch-calc-limits.html#exa-calc-length-epsilon)，再估算[二分需要的步数](../chapters/ch-calc-limits.html#exa-calc-root-width)。在[确界与逼近实验](../chapters/ch-lab-01-real-limits.html)中改变允许的误差，观察第一次满足要求的输入或折半次数。
+
+**证明与反例**　从[上确界原理](../chapters/ch-calc-limits.html#ax-calc-completeness)推出[阿基米德性质](../chapters/ch-calc-limits.html#thm-calc-archimedean)和[有理数的稠密性](../chapters/ch-calc-limits.html#thm-calc-rational-density)。再看同一个集合为什么[在实数中有上确界](../chapters/ch-calc-limits.html#prop-calc-square-sup)，却[没有最小的有理上界](../chapters/ch-calc-limits.html#exa-calc-no-rational-sup)。配套习题见[第 141 题](../chapters/ch-calc-exercises.html#ex-calc-141)至[第 146 题](../chapters/ch-calc-exercises.html#ex-calc-146)。
+
+接着读[数列与函数极限](../chapters/ch-calc-sequences.html#sec-calc-limits)和[连续性](../chapters/ch-calc-sequences.html#sec-calc-continuity)。[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 233" width="444" height="233" role="img" aria-labelledby="title desc">
+  <title id="title">放大区间后选取整数</title>
+  <desc id="desc">上方数轴在负零点六与负零点三之间选取负二分之一。下方同一段对应负二点四到负一点二，内部的整数是负二。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --focus:#096e65; --tint:#c3eee5; --paper:#fff; --warm:#9c5119 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#516980; --focus:#74e2cc; --tint:#104b47; --paper:#122238; --warm:#ffbf85 }
+    }
+    text { fill:var(--ink); font:17px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 20px Georgia,"Cambria Math",serif }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .axis { stroke:var(--line); stroke-width:1.5; fill:none }
+    .guide { stroke:var(--faint); stroke-dasharray:4 5; stroke-width:1.5; fill:none }
+    .interval { stroke:var(--focus); stroke-width:5; fill:none }
+    .open { fill:var(--paper); stroke:var(--focus); stroke-width:3 }
+    .solid { fill:var(--focus) }
+    .mark { fill:var(--warm) }
+  </style>
+  <rect x="165" y="66" width="198" height="97" fill="var(--tint)" opacity=".65"/>
+  <path class="guide" d="M66 66V163 M396 66V163"/>
+  <path class="axis" d="M26 66H422 M26 163H422 M66 59V73 M396 59V73 M66 156V170 M396 156V170"/>
+  <path class="interval" d="M165 66H363 M165 163H363"/>
+  <g class="open">
+    <circle cx="165" cy="66" r="5"/><circle cx="363" cy="66" r="5"/>
+    <circle cx="165" cy="163" r="5"/><circle cx="363" cy="163" r="5"/>
+  </g>
+  <path d="M231 66V163" stroke="var(--warm)" stroke-width="1.7" stroke-dasharray="4 4"/>
+  <circle class="mark" cx="231" cy="66" r="6"/>
+  <circle class="mark" cx="231" cy="163" r="6"/>
+  <text x="62" y="29">原区间</text>
+  <text class="num solid" x="165" y="49">−0.6</text>
+  <text class="num solid" x="363" y="49">−0.3</text>
+  <text class="num mark" x="231" y="43">−1/2</text>
+  <text x="107" y="121">× 4</text>
+  <text class="solid" x="298" y="143">长度 1.2</text>
+  <text class="num solid" x="165" y="197">−2.4</text>
+  <text class="num solid" x="363" y="197">−1.2</text>
+  <text class="num" x="66" y="147">−3</text>
+  <text class="num" x="396" y="147">−1</text>
+  <text class="num mark" x="231" y="197">−2</text>
+  <text x="68" y="211">放大后</text>
+</svg>

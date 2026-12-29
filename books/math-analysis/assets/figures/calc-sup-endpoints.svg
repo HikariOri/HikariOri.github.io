@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 272" width="444" height="272" role="img" aria-labelledby="title desc">
+  <title id="title">是否取到上确界</title>
+  <desc id="desc">从零到一的两个区间，第一行右开，第二行右闭。两者的上界集都含有一及其右侧各点。候选上界 u 比一小，区间内有元素 x 超过它。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --line:#496681; --faint:#afc0d0; --focus:#096e65; --tint:#c3eee5; --paper:#fff; --warm:#9c5119 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --line:#b0c3de; --faint:#516980; --focus:#74e2cc; --tint:#104b47; --paper:#122238; --warm:#ffbf85 }
+    }
+    text { fill:var(--ink); font:17px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 20px Georgia,"Cambria Math",serif }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .axis { stroke:var(--line); stroke-width:1.5; fill:none }
+    .guide { stroke:var(--faint); stroke-dasharray:4 5; stroke-width:1.5; fill:none }
+    .interval { stroke:var(--focus); stroke-width:5; fill:none }
+    .open { fill:var(--paper); stroke:var(--focus); stroke-width:3 }
+    .solid { fill:var(--focus) }
+    .mark { fill:var(--warm) }
+  </style>
+  <path class="guide" d="M116 44V230 M308 44V230"/>
+  <rect x="236" y="50" width="72" height="36" rx="3" fill="var(--tint)"/>
+  <path class="axis" d="M94 68H414 M94 146H414 M94 224H414"/>
+  <path class="interval" d="M116 68H308 M116 146H308 M308 224H410"/>
+  <path class="solid" d="M406 216l17 8-17 8Z"/>
+  <g class="solid">
+    <circle cx="116" cy="68" r="6"/><circle cx="116" cy="146" r="6"/>
+    <circle cx="308" cy="146" r="6"/><circle cx="308" cy="224" r="6"/>
+  </g>
+  <circle class="open" cx="308" cy="68" r="5.5"/>
+  <path d="M236 56V80" stroke="var(--warm)" stroke-width="2"/>
+  <circle class="mark" cx="272" cy="68" r="5"/>
+  <text x="48" y="74">右端开</text>
+  <text x="48" y="152">右端闭</text>
+  <text x="48" y="230">上界集</text>
+  <text class="num" x="116" y="34">0</text>
+  <text class="num" x="308" y="34">1</text>
+  <text class="math mark" x="236" y="103">u</text>
+  <text class="math mark" x="272" y="103">x</text>
+  <text x="368" y="55">取不到</text>
+  <text x="368" y="133">能取到</text>
+  <text class="solid" x="308" y="257">最小上界</text>
+</svg>

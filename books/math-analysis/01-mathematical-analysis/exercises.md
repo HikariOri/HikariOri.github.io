@@ -7,7 +7,9 @@ title: "微积分综合习题与参考答案"
 
 ## 综合习题 {#sec-calc-exercises}
 
-本章收录 140 道微积分与数学分析综合习题，按专题由浅入深编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
+学习 @ref(ch-calc-limits) 后可先做 @ref(ex-calc-141) 至 @ref(ex-calc-146)，练习求界、按误差选数和构造反例。
+
+其余 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
 
@@ -1661,4 +1663,142 @@ $$
 $$ {numbered=false}
 
 (5) 顺序主子式 $10 > 0,\; 24 > 0$，$\mathbf{H}_L$ 正定，严格凸；(6) 最优参数 $a = 1 / 2,\; b = 7 / 6$；(7) $\left(a_{k+1}, b_{k+1}\right)^{\mathsf{T}} = \left(a_k, b_k\right)^{\mathsf{T}} - \eta\nabla L\left(a_k, b_k\right)$；(8) 严格凸二次函数在 $\RR^2$ 上强制且无约束，故唯一驻点必为唯一全局最优解。
+:::
+
+### 实数的完备性与确界原理
+
+先用上下界与端点检查答案，再用 @ref(thm-calc-sup-approx) 证明最小性。最后两题比较两次选择能否彼此独立。
+
+::: exercise {#ex-calc-141 title="基础 · 上界集的左端点"}
+取 $A=\left(-2,1\right]$，$B=\left\{2-x\mid x\in A\right\}$。分别写出两个集合的全部上界和下界，判断各自的上、下确界能否取到。
+
+**提示**　由 $y=2-x$ 反求 $x$，检查哪一端保留等号。
+:::
+
+::: solution {fold="closed"}
+由 $-2<2-y\leq 1$ 得 $1\leq y<4$。反之，每个这样的 $y$ 都使 $x=2-y$ 属于 $A$，故 $B=\left[1,4\right)$。
+
+| 集合 | 全部下界 | 全部上界 |
+| --- | --- | --- |
+| $A$ | $\left(-\infty,-2\right]$ | $\left[1,+\infty\right)$ |
+| $B$ | $\left(-\infty,1\right]$ | $\left[4,+\infty\right)$ |
+
+在 $A$ 中，$1$ 是最大值。下确界 $-2$ 取不到。若 $-2<u\leq1$，则 $-2$ 与 $u$ 的中点属于 $A$ 且小于 $u$。若 $u>1$，取 $1$ 即可。这就排除了所有大于 $-2$ 的下界候选值。
+
+在 $B$ 中，$1$ 是最小值。上确界 $4$ 取不到。若 $1\leq v<4$，则 $v$ 与 $4$ 的中点属于 $B$ 且超过 $v$。若 $v<1$，取 $1$ 即可。
+:::
+
+::: exercise {#ex-calc-142 title="计算 · 严格误差下的最小整数"}
+将单位线段按 $n:1$ 分割，其中 $n\in\NN$。给定 $\varepsilon>0$，求使第二段长度严格小于 $\varepsilon$ 的最小 $n$。若改为不超过 $1/100$，与严格小于 $1/100$ 相比，答案怎样变化？
+
+**提示**　先解实数不等式，再用 @ref(lem-calc-integer-step)。
+:::
+
+::: solution {fold="closed"}
+因为 $n+1>0$，条件等价于 $n+1>1/\varepsilon$。设 $p=\left\lfloor 1/\varepsilon\right\rfloor$。由取整的定义，
+
+$$
+p\leq\frac1\varepsilon<p+1.
+$$ {numbered=false}
+
+所以 $n=p$ 满足要求，任何小于 $p$ 的非负整数都满足 $n+1\leq p$，不能满足要求。若 $\varepsilon>1$，同一公式给出 $p=0$，这时第二段长为 $1$ 也合格。
+
+严格小于 $1/100$ 时最小 $n$ 为 $100$。不超过 $1/100$ 时只需 $n+1\geq100$，最小 $n$ 为 $99$。
+:::
+
+::: exercise {#ex-calc-143 title="构造 · 在两个实数之间找无理数"}
+已知 $a<b$。用有理数的稠密性证明 $\left(a,b\right)$ 内也有无理数。再在 $\left(1.41,1.42\right)$ 内写出一个具体的无理数并验证。
+
+**提示**　先把两个端点同时减去 $\sqrt{2}$。
+:::
+
+::: solution {fold="closed"}
+由 @ref(thm-calc-rational-density) 可取有理数 $q$ 满足
+
+$$
+a-\sqrt{2}<q<b-\sqrt{2}.
+$$ {numbered=false}
+
+于是 $a<q+\sqrt{2}<b$。若 $q+\sqrt{2}$ 有理，减去有理数 $q$ 后 $\sqrt{2}$ 也有理，矛盾。
+
+给定的区间内可直接取 $\sqrt{2}$。因为 $141^2=19881$，$142^2=20164$，两者分别小于、大于 $20000$。各项除以 $10000$ 后得到 $1.41^2<2<1.42^2$，再利用平方在正半轴上严格递增即可。
+:::
+
+::: exercise {#ex-calc-144 title="证明 · 上界集的下确界"}
+设 $S\subseteq\RR$ 非空且上有界，$U$ 是它的所有实数上界组成的集合。只假设下确界原理，证明 $\inf U$ 存在，且 $\inf U=\sup S$。
+
+**提示**　固定 $x\in S$，让 $u$ 遍历 $U$。此时 $x$ 是哪个集合的下界？
+:::
+
+::: solution {fold="closed"}
+$S$ 上有界，故 $U$ 非空。任取 $x_0\in S$，每个 $u\in U$ 都满足 $x_0\leq u$，所以 $U$ 有下界。由下确界原理可取 $s=\inf U$。
+
+对每个 $x\in S$，同样有 $x\leq u$ 对所有 $u\in U$ 成立。因此 $x$ 是 $U$ 的下界，不超过最大的下界 $s$。这说明 $s$ 是 $S$ 的上界，即 $s\in U$。
+
+又因为 $s$ 是 $U$ 的下界，所以对每个 $u\in U$ 都有 $s\leq u$。合起来有 $s=\min U=\sup S$。这里没有预先假设 $U$ 有最小值。
+:::
+
+::: exercise {#ex-calc-145 title="综合 · 两个集合分别选取元素"}
+设 $A,B$ 都是非空且上有界的实数集。定义它们的和集
+
+$$
+A+B=\left\{a+b\mid a\in A,b\in B\right\}.
+$$ {numbered=false}
+
+证明 $\sup\left(A+B\right)=\sup A+\sup B$，并给出和集有最大值的充要条件。
+
+**提示**　把允许的总误差平均分给两个加数。
+:::
+
+::: solution {fold="closed"}
+设 $s=\sup A$、$t=\sup B$。两集合非空，故可以各取一个元素，和集也非空。对任意 $a\in A$、$b\in B$ 都有 $a+b\leq s+t$。
+
+给定 $\varepsilon>0$，分别选取 $a\in A$、$b\in B$ 使
+
+$$
+\begin{aligned}
+s-\varepsilon/2&<a\leq s,\\
+t-\varepsilon/2&<b\leq t.
+\end{aligned}
+$$ {numbered=false}
+
+相加得 $s+t-\varepsilon<a+b\leq s+t$。由 @ref(thm-calc-sup-approx) 得所求等式。
+
+若两集合都有最大值，则 $s\in A$、$t\in B$，所以和集取到 $s+t$。反之，若有 $a+b=s+t$，则
+
+$$
+\left(s-a\right)+\left(t-b\right)=0.
+$$ {numbered=false}
+
+两项都非负，只能同时为零，所以 $a=s$、$b=t$。和集有最大值当且仅当两个集合各有最大值。
+:::
+
+::: exercise {#ex-calc-146 title="反例与推广 · 两个函数共用一个输入"}
+设 $f,g$ 是非空集合 $D$ 上的上有界实值函数。记 $s=\sup f\left(D\right)$、$t=\sup g\left(D\right)$，令 $h\left(x\right)=f\left(x\right)+g\left(x\right)$。
+
+1. 证明 $\sup h\left(D\right)\leq s+t$，并举出严格小于的例子。
+2. 证明等号成立当且仅当对每个 $\varepsilon>0$，都能找到**同一个** $x\in D$ 使
+
+$$
+\begin{aligned}
+f\left(x\right)&>s-\varepsilon,\\
+g\left(x\right)&>t-\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+**提示**　与 @ref(ex-calc-145) 比较。若两个非负数的和小于 $\varepsilon$，各自能有多大？
+:::
+
+::: solution {fold="closed"}
+对任意 $x\in D$ 有 $h\left(x\right)\leq s+t$，故上确界存在且不超过 $s+t$。取 $D=\left[0,1\right]$，$f\left(x\right)=x$、$g\left(x\right)=1-x$。两者最大值都是 $1$，但和恒为 $1$，故 $1<2$。两个最大值出现在不同的端点。
+
+**必要性**　若上确界等于 $s+t$，给定 $\varepsilon>0$，由逼近刻画取 $x\in D$ 使 $h\left(x\right)>s+t-\varepsilon$。令 $u=s-f\left(x\right)$、$v=t-g\left(x\right)$，则
+
+$$
+0\leq u,\qquad 0\leq v,\qquad u+v<\varepsilon.
+$$ {numbered=false}
+
+于是 $u<\varepsilon$ 且 $v<\varepsilon$，即这个 $x$ 同时满足两条要求。
+
+**充分性**　给定 $\varepsilon>0$，按题设对 $\varepsilon/2$ 选一个共同的 $x$。把两个不等式相加便得 $h\left(x\right)>s+t-\varepsilon$。结合上界性质，得到 $\sup h\left(D\right)=s+t$。
 :::
