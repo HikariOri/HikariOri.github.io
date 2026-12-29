@@ -166,11 +166,34 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-la-103 title="Fréchet 导数与克罗内克积雅可比"}
-给定 $F\left(\mathbf{X}\right) = \mathbf{X}^3$，求 $DF\left(\mathbf{X}\right)\left[\mathbf{E}\right]$；再对 $G\left(\mathbf{X}\right) = \mathbf{X}^2$ 求 Fréchet 导数，并用克罗内克积写出 $\frac{\partial \vecop\left(G\left(\mathbf{X}\right)\right)}{\partial \vecop\left(\mathbf{X}\right)}$。解释为何一般不能把 $D\left(\mathbf{X}^3\right)\left[\mathbf{E}\right]$ 写作 $3\mathbf{X}^2 \mathbf{E}$。
+对同阶实方阵 $\mathbf{X},\mathbf{E}$，设 $F\left(\mathbf{X}\right)=\mathbf{X}^3$、$G\left(\mathbf{X}\right)=\mathbf{X}^2$。求两个映射作用在 $\mathbf{E}$ 上的弗雷歇导数。按列向量化，用克罗内克积写出 $G$ 的雅可比矩阵。说明为什么一般不能将立方的导数写成 $3\mathbf{X}^2\mathbf{E}$。
+
+**提示**　先区分 $\mathbf{E}$ 在乘积中的几个位置。再用 @ref(prop-la-vec-kron) 分别处理左乘和右乘。
 :::
 
 ::: solution {fold="closed"}
-$DF\left(\mathbf{X}\right)\left[\mathbf{E}\right] = \mathbf{E} \mathbf{X}^2 + \mathbf{X} \mathbf{E} \mathbf{X} + \mathbf{X}^2 \mathbf{E}$；$DG\left(\mathbf{X}\right)\left[\mathbf{E}\right] = \mathbf{E}\mathbf{X} + \mathbf{X}\mathbf{E}$，向量化雅可比矩阵为 $\mathbf{J}_G = \mathbf{X}^{\mathsf{T}} \otimes \mathbf{I} + \mathbf{I} \otimes \mathbf{X}$。由于矩阵乘法一般不可交换，各项无法合并为 $3\mathbf{X}^2 \mathbf{E}$。
+展开 $\left(\mathbf{X}+\mathbf{E}\right)^3$ 与 $\left(\mathbf{X}+\mathbf{E}\right)^2$，所有含至少两个 $\mathbf{E}$ 的项都是 $O\left(\left\lVert \mathbf{E}\right\rVert_{\mathrm{F}}^2\right)$。线性项分别为
+
+$$
+\begin{aligned}
+DF\left(\mathbf{X}\right)\left[\mathbf{E}\right]&=\mathbf{E}\mathbf{X}^2+\mathbf{X}\mathbf{E}\mathbf{X}\\
+&\quad+\mathbf{X}^2\mathbf{E},\\
+DG\left(\mathbf{X}\right)\left[\mathbf{E}\right]&=\mathbf{E}\mathbf{X}+\mathbf{X}\mathbf{E}.
+\end{aligned}
+$$ {numbered=false}
+
+设方阵阶数为 $n$，令 $\mathbf{v}=\vecop\left(\mathbf{E}\right)$。按列堆叠给出
+
+$$
+\begin{aligned}
+\vecop\left(\mathbf{E}\mathbf{X}\right)&=\left(\mathbf{X}^{\mathsf{T}}\otimes \mathbf{I}_n\right)\mathbf{v},\\
+\vecop\left(\mathbf{X}\mathbf{E}\right)&=\left(\mathbf{I}_n\otimes \mathbf{X}\right)\mathbf{v}.
+\end{aligned}
+$$ {numbered=false}
+
+故雅可比矩阵为 $\mathbf{X}^{\mathsf{T}}\otimes \mathbf{I}_n+\mathbf{I}_n\otimes \mathbf{X}$，有 $n^2$ 行、$n^2$ 列。
+
+取 @ref(ex-mc-square) 的 $\mathbf{X}=\diag\left(1,2\right)$ 与 $\mathbf{E}=\mathbf{E}_{12}$。立方导数的三项依次为 $4\mathbf{E},2\mathbf{E},\mathbf{E}$，总和为 $7\mathbf{E}$，而 $3\mathbf{X}^2\mathbf{E}=3\mathbf{E}$。只有保留扰动的位置，才能同时计入左右两侧不同的缩放。
 :::
 
 ::: exercise {#ex-la-104 title="JVP、VJP 与 HVP"}
@@ -386,51 +409,126 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-ma-86 title="Fréchet 导数"}
-求下列矩阵函数在方向 $\mathbf{E}$ 上的 Fréchet 导数：$F_1\left(\mathbf{A}\right) = \mathbf{A}^2$，$F_2\left(\mathbf{A}\right) = \mathbf{A}^3$，$F_3\left(\mathbf{A}\right) = \mathbf{A}^{-1}$，$F_4\left(\mathbf{A}\right) = \mathbf{A}^k$。进一步证明
+求平方、立方、求逆和正整数次幂映射在方阵 $\mathbf{A}$ 处沿 $\mathbf{E}$ 的弗雷歇导数。求逆时假设 $\mathbf{A}$ 可逆。证明幂函数的一般公式，并给出能将导数化为 $k\mathbf{A}^{k-1}\mathbf{E}$ 的充分条件。
 
-$$
-L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j},
-$$ {numbered=false}
-
-  并说明在何种条件下它可简化为 $k\mathbf{A}^{k-1}\mathbf{E}$。
+**提示**　按扰动出现的次数对乘积展开式分组。求逆时从两个逆矩阵之差入手。
 :::
 
 ::: solution {fold="closed"}
-$DF_1\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}\mathbf{E} + \mathbf{E}\mathbf{A}$，$DF_2\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \mathbf{A}^2\mathbf{E} + \mathbf{A}\mathbf{E}\mathbf{A} + \mathbf{E}\mathbf{A}^2$，$DF_3\left(\mathbf{A}\right)\left[\mathbf{E}\right] = -\mathbf{A}^{-1}\mathbf{E}\mathbf{A}^{-1}$；展开 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 取一次项即证 $\displaystyle L_{\mathbf{A}^k}\left(\mathbf{A}, \mathbf{E}\right) = \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j}$。当 $\mathbf{A}\mathbf{E} = \mathbf{E}\mathbf{A}$ 时，各项合并为 $k\mathbf{A}^{k-1}\mathbf{E}$。
+记 $F_k\left(\mathbf{A}\right)=\mathbf{A}^k$。从 $k$ 个因子中选择一个位置放 $\mathbf{E}$，其左侧有 $j$ 个 $\mathbf{A}$，右侧就有 $k-1-j$ 个。于是
+
+$$
+DF_k\left(\mathbf{A}\right)\left[\mathbf{E}\right]=\sum_{j=0}^{k-1}\mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j}.
+$$ {numbered=false}
+
+为验证余项，取 $\left\lVert \mathbf{E}\right\rVert_2\le1$，记 $M=\max\left(1,\left\lVert \mathbf{A}\right\rVert_2\right)$。每个含至少两个扰动的乘积的谱范数至多为 $M^k\left\lVert \mathbf{E}\right\rVert_2^2$，而项数不超过 $2^k$。对固定 $k$，总余项除以 $\left\lVert \mathbf{E}\right\rVert_2$ 后趋于零。有限维矩阵空间中的范数等价，故这也验证了 @ref(eq-ma-frechet) 的余项要求。
+
+代入 $k=2,3$ 即得
+
+$$
+\begin{aligned}
+DF_2\left(\mathbf{A}\right)\left[\mathbf{E}\right]&=\mathbf{A}\mathbf{E}+\mathbf{E}\mathbf{A},\\
+DF_3\left(\mathbf{A}\right)\left[\mathbf{E}\right]&=\mathbf{A}^2\mathbf{E}+\mathbf{A}\mathbf{E}\mathbf{A}\\
+&\quad+\mathbf{E}\mathbf{A}^2.
+\end{aligned}
+$$ {numbered=false}
+
+若 $\mathbf{A}\mathbf{E}=\mathbf{E}\mathbf{A}$，每一项都等于 $\mathbf{A}^{k-1}\mathbf{E}$，可合并为 $k\mathbf{A}^{k-1}\mathbf{E}$。
+
+对求逆映射，记 $\mathbf{U}=\mathbf{A}^{-1}$、$\mathbf{V}=\left(\mathbf{A}+\mathbf{E}\right)^{-1}$。由 $\mathbf{V}-\mathbf{U}=-\mathbf{U}\mathbf{E}\mathbf{V}$，把右端的 $\mathbf{V}$ 再替换一次得
+
+$$
+\mathbf{V}-\mathbf{U}=-\mathbf{U}\mathbf{E}\mathbf{U}+\mathbf{U}\mathbf{E}\mathbf{U}\mathbf{E}\mathbf{V}.
+$$ {numbered=false}
+
+当 $\mathbf{E}$ 足够小时，$\mathbf{V}$ 存在且有界，最后一项为二阶小量。故求逆映射的导数作用在 $\mathbf{E}$ 上为 $-\mathbf{U}\mathbf{E}\mathbf{U}$。
 :::
 
 ::: exercise {#ex-ma-87 title="特征值与特征向量微分"}
-设
+设 $\mathbf{A}\left(t\right)=\begin{bmatrix}2&t\\t&1\end{bmatrix}$。求两个特征值及其一阶和二阶导数。在 $t=0$ 处验证 Hellmann–Feynman 公式，并求连续、第一分量为正的单位主特征向量在该点的导数。讨论重特征值处可能遇到的问题。
 
-$$
-\mathbf{A}\left(t\right) = \begin{bmatrix} 2 & t \\ t & 1 \end{bmatrix}.
-$$ {numbered=false}
-
-1. 求两个特征值关于 $t$ 的函数；
-2. 求特征值的一阶和二阶导数；
-3. 在 $t = 0$ 处验证 $\lambda_i'\left(t\right) = \mathbf{v}_i\left(t\right)^{\mathsf{T}}\mathbf{A}'\left(t\right)\mathbf{v}_i\left(t\right)$；
-4. 取连续且第一分量为正的归一化主特征向量，求其在 $t = 0$ 处的导数；
-5. 讨论若两个特征值发生重合，特征向量求导公式会出现何种问题。
+**提示**　先解二次方程。选择主特征向量时，用第二行方程表达分量比，避免在原点除以 $t$。
 :::
 
 ::: solution {fold="closed"}
-特征值为 $\lambda_{\pm}\left(t\right) = \left(3 \pm \sqrt{1 + 4t^2}\right) / 2$；$\lambda_{\pm}'\left(t\right) = \pm 2t / \sqrt{1 + 4t^2}$，$\lambda_{\pm}''\left(t\right) = \pm 2 / \left(1 + 4t^2\right)^{3/2}$；在 $t = 0$ 处 $\lambda_{\pm}'\left(0\right) = 0$，与 $\mathbf{v}_i\left(0\right)^{\mathsf{T}}\mathbf{A}'\left(0\right)\mathbf{v}_i\left(0\right) = 0$ 一致；主特征向量在 $t = 0$ 处的导数为 $\left(0, 1\right)^{\mathsf{T}}$。本题的两个特征值始终相异。一般情况下，若特征值重合，单特征向量的求导公式出现零分母，不能直接使用。重特征空间内基的选取不唯一，不能由此断定每一种选取都不可微。
+特征方程为 $\left(2-\lambda\right)\left(1-\lambda\right)-t^2=0$。令 $d=\sqrt{1+4t^2}$，则 $d'=4t/d$，所以
+
+$$
+\begin{aligned}
+\lambda_\pm&=\left(3\pm d\right)/2,\\
+\lambda_\pm'&=\pm2t/d,\\
+\lambda_\pm''&=\pm2/d^3.
+\end{aligned}
+$$ {numbered=false}
+
+最后一步用了 $d^2-4t^2=1$。在 $t=0$ 处，两个特征值为 $2,1$，可取特征向量 $\mathbf{e}_1,\mathbf{e}_2$。导数矩阵 $\mathbf{A}'\left(0\right)$ 只有两个非对角元为一，其余为零。两个瑞利商均为零，恰好等于 $\lambda_\pm'\left(0\right)$。
+
+令 $r=t/\left(\lambda_+-1\right)$。由第二行方程，单位主特征向量可取
+
+$$
+\mathbf{v}_+\left(t\right)=\frac1{\sqrt{1+r^2}}\begin{bmatrix}1\\r\end{bmatrix}.
+$$ {numbered=false}
+
+由于 $\lambda_+\ge2$，分母始终非零。零点处 $r=0,r'=1$，归一化因子的导数为零，故 $\mathbf{v}_+'\left(0\right)=\mathbf{e}_2$。它与 $\mathbf{v}_+\left(0\right)$ 正交，也与 @ref(eq-ma-eig-diff) 一致。
+
+本题的谱间隔 $d\ge1$。若其他矩阵族的特征值发生重合，特征向量微分公式会出现零分母，重特征空间内的基也不唯一。此时按大小排列的特征值可能不可微，不能据此断言所有分支都不可微，见 @ref(ex-mc-gap-rate)。
 :::
 
 ::: exercise {#ex-ma-88 title="矩阵指数的 Fréchet 导数"}
-证明矩阵指数的 Fréchet 导数积分表示与分块矩阵恒等式：
+设 $\mathbf{A},\mathbf{E}$ 为同阶方阵。证明 @ref(eq-ma-frechet-exp) 中矩阵指数的积分表示和分块矩阵恒等式。设计 Python 实验，用前向差分
 
 $$
-D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right] = \int_0^1 \mathrm{e}^{\left(1 - s\right)\mathbf{A}}\mathbf{E}\mathrm{e}^{s\mathbf{A}}\dif s, \qquad
-    \exp\begin{bmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{bmatrix}
-    = \begin{bmatrix} \mathrm{e}^{\mathbf{A}} & D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right] \\ \mathbf{0} & \mathrm{e}^{\mathbf{A}} \end{bmatrix}.
+\mathbf{Q}_h=\frac{\mathrm{e}^{\mathbf{A}+h\mathbf{E}}-\mathrm{e}^{\mathbf{A}}}h
 $$ {numbered=false}
 
-  进一步设计 Python 数值实验验证 $\left(\mathrm{e}^{\mathbf{A} + h\mathbf{E}} - \mathrm{e}^{\mathbf{A}}\right) / h \to D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right]$，并研究截断误差与浮点舍入误差随 $h$ 变化的规律。
+逼近 $D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right]$。比较截断误差和舍入误差随步长的变化。
+
+**提示**　先在积分中展开两个指数，逐项积分。用具有不同对角元的上三角矩阵检验非交换情形。
 :::
 
 ::: solution {fold="closed"}
-将幂级数展开中 $\left(\mathbf{A} + \varepsilon\mathbf{E}\right)^k$ 的一阶项改写为 Beta 型积分，或验证分块矩阵幂 $\displaystyle \left[\begin{smallmatrix} \mathbf{A} & \mathbf{E} \\ \mathbf{0} & \mathbf{A} \end{smallmatrix}\right]^k = \left[\begin{smallmatrix} \mathbf{A}^k & \sum_{j=0}^{k-1} \mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j} \\ \mathbf{0} & \mathbf{A}^k \end{smallmatrix}\right]$ 再求和即同时证明两式。数值差分中截断误差为 $O\left(h\right)$、舍入误差为 $O\left(\varepsilon_{\mathrm{mach}} / h\right)$，最优步长约为 $h \sim \varepsilon_{\mathrm{mach}}^{1/2} \approx 10^{-8}$。
+**积分表示**　将两个指数展开。含 $\mathbf{A}^p\mathbf{E}\mathbf{A}^q$ 这一乘积的项，其积分系数为
+
+$$
+\begin{aligned}
+&\frac{1}{p!\,q!}\int_0^1\left(1-s\right)^p s^q\,\dif s\\
+&=\frac{1}{\left(p+q+1\right)!}.
+\end{aligned}
+$$ {numbered=false}
+
+等式可由分部积分得到。记去掉阶乘因子后的积分为 $I_{pq}$，当 $p>0$ 时有 $I_{pq}=pI_{p-1,q+1}/\left(q+1\right)$，而 $I_{0q}=1/\left(q+1\right)$。两重级数在 $\left[0,1\right]$ 上绝对一致收敛，因为各项范数之和可由 $\left\lVert \mathbf{E}\right\rVert_2\mathrm{e}^{2\left\lVert \mathbf{A}\right\rVert_2}$ 控制。按 $k=p+q+1$ 分组，每组就是 @ref(ex-ma-86) 的幂函数导数除以 $k!$，求和即得矩阵指数的导数。
+
+**分块公式**　令 $\mathbf{M}=\begin{bmatrix}\mathbf{A}&\mathbf{E}\\0&\mathbf{A}\end{bmatrix}$。对 $k\ge1$，由分块乘法归纳得到
+
+$$
+\begin{aligned}
+\mathbf{M}^k&=\begin{bmatrix}\mathbf{A}^k&\mathbf{B}_k\\0&\mathbf{A}^k\end{bmatrix},\\
+\mathbf{B}_k&=\sum_{j=0}^{k-1}\mathbf{A}^j\mathbf{E}\mathbf{A}^{k-1-j}.
+\end{aligned}
+$$ {numbered=false}
+
+初值 $\mathbf{B}_1=\mathbf{E}$。右乘 $\mathbf{M}$ 使右上块变为 $\mathbf{A}^k\mathbf{E}+\mathbf{B}_k\mathbf{A}$，正好给出下一次幂的和。按指数级数求和，两个对角块均为 $\mathrm{e}^{\mathbf{A}}$，右上块就是前面求得的导数。
+
+**实验设计**　实验 8 取 $\mathbf{A}=\diag\left(1,2\right)$、$\mathbf{E}=\begin{bmatrix}1&1\\0&-1\end{bmatrix}$。两者不交换。把对角指数代入积分，右上元为 $\displaystyle\int_0^1\mathrm{e}^{1+s}\,\dif s$，所以
+
+$$
+D\exp\left(\mathbf{A}\right)\left[\mathbf{E}\right]=\begin{bmatrix}\mathrm{e}&\mathrm{e}^2-\mathrm{e}\\0&-\mathrm{e}^2\end{bmatrix}.
+$$ {numbered=false}
+
+用分块指数级数独立核对这个值。实验中 $\left\lVert \mathbf{M}\right\rVert_\infty\le4$，取到第 40 次幂，尾项范数至多为 $4^{41}/\left(41!\left(1-4/42\right)\right)$，小于 $10^{-24}$。这是精确算术中的截断界，浮点计算还会舍入。
+
+对差分分子中的上三角矩阵，记 $a=1+h$、$b=2-h$。其指数的对角元为 $\mathrm{e}^a,\mathrm{e}^b$。由上三角矩阵幂的右上元求和，指数的右上元为 $h\left(\mathrm{e}^b-\mathrm{e}^a\right)/\left(b-a\right)$，当 $b=a$ 时取极限 $h\mathrm{e}^a$。这样可独立计算 $\mathbf{Q}_h$。本次双精度计算得到以下弗罗贝尼乌斯误差。
+
+| 步长 | 绝对误差 |
+| --- | --- |
+| $10^{-2}$ | $4.00\times10^{-2}$ |
+| $10^{-4}$ | $4.01\times10^{-4}$ |
+| $10^{-6}$ | $4.01\times10^{-6}$ |
+| $10^{-8}$ | $6.60\times10^{-8}$ |
+| $10^{-10}$ | $2.65\times10^{-6}$ |
+| $10^{-12}$ | $7.30\times10^{-4}$ |
+
+指数沿直线有二阶展开，前向差分的截断误差为 $O\left(h\right)$。若两个指数的计算各有量级为机器精度 $\varepsilon$ 的相对误差，作差再除以 $h$ 会引入量级约为 $\varepsilon/\left\lvert h\right\rvert$ 的误差，常数与矩阵尺度有关。本次最小误差出现在所试步长中的 $10^{-8}$，不能将它当成对所有矩阵都最优的步长。
 :::
 
 ## 实验核对
