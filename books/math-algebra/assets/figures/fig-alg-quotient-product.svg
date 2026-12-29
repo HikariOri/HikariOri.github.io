@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" role="img" aria-labelledby="title desc">
+  <title id="title">模十二的四个陪集乘二</title>
+  <desc id="desc">每行依次列出陪集、其中的三个代表元、它们乘二取模十二的结果和所得陪集。零类和二类都变成零类，一类和三类都变成二类。</desc>
+  <style>
+    svg {color-scheme:light dark;--ink:#1d3858;--line:#667889;--even:#e7f2fc;--odd:#ddf4ec;--blue:#194b80;--green:#106456}
+    @media (prefers-color-scheme:dark) {
+      svg {--ink:#edf3fa;--line:#a0b2c5;--even:#1c3552;--odd:#153c38;--blue:#b9daff;--green:#94ecce}
+    }
+    text {text-anchor:middle;fill:var(--ink);font:18px system-ui,"Microsoft YaHei",sans-serif}
+    .num {font:22px Georgia,serif;font-variant-numeric:tabular-nums}
+    .even rect {fill:var(--even)}
+    .odd rect {fill:var(--odd)}
+    .even .tag {fill:var(--blue)}
+    .odd .tag {fill:var(--green)}
+    .tag {font:italic bold 24px Georgia,serif}
+    path {fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+  </style>
+  <text x="36" y="27">原类</text>
+  <text x="122" y="27">代表元</text>
+  <text x="213" y="27">× 2</text>
+  <text x="303" y="27">模 12 的积</text>
+  <text x="405" y="27">结果</text>
+  <g class="even" transform="translate(0 43)">
+    <rect x="3" width="434" height="54" rx="9"/>
+    <text x="36" y="34" class="tag">C₀</text>
+    <text x="122" y="34" class="num">0, 4, 8</text>
+    <path d="M191 27h44m-9-7 9 7-9 7"/>
+    <text x="303" y="34" class="num">0, 8, 4</text>
+    <text x="405" y="34" class="tag">C₀</text>
+  </g>
+  <g class="odd" transform="translate(0 107)">
+    <rect x="3" width="434" height="54" rx="9"/>
+    <text x="36" y="34" class="tag">C₁</text>
+    <text x="122" y="34" class="num">1, 5, 9</text>
+    <path d="M191 27h44m-9-7 9 7-9 7"/>
+    <text x="303" y="34" class="num">2, 10, 6</text>
+    <text x="405" y="34" class="tag">C₂</text>
+  </g>
+  <g class="even" transform="translate(0 171)">
+    <rect x="3" width="434" height="54" rx="9"/>
+    <text x="36" y="34" class="tag">C₂</text>
+    <text x="122" y="34" class="num">2, 6, 10</text>
+    <path d="M191 27h44m-9-7 9 7-9 7"/>
+    <text x="303" y="34" class="num">4, 0, 8</text>
+    <text x="405" y="34" class="tag">C₀</text>
+  </g>
+  <g class="odd" transform="translate(0 235)">
+    <rect x="3" width="434" height="54" rx="9"/>
+    <text x="36" y="34" class="tag">C₃</text>
+    <text x="122" y="34" class="num">3, 7, 11</text>
+    <path d="M191 27h44m-9-7 9 7-9 7"/>
+    <text x="303" y="34" class="num">6, 2, 10</text>
+    <text x="405" y="34" class="tag">C₂</text>
+  </g>
+</svg>

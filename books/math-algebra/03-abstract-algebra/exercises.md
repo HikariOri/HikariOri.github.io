@@ -758,264 +758,355 @@ $n_3\mid5$ 且 $n_3\equiv1\pmod3$，故 $n_3=1$。$n_5\mid3$ 且 $n_5\equiv1\pmo
 
 ### 环、整环、理想与环同态
 
+读完 @ref(exa-alg-zn-unit) 可以先做第 42、43、48、49 题。第 41 题涉及多项式环，第 44、46 题中的多项式例子可在读过 @ref(sec-alg-polynomials) 后回头完成。
+
 ::: exercise {#ex-alg-41 title="环与域的综合判定"}
-分别判断以下代数结构是否为含幺环、交换环、整环与域：$\ZZ$、$\QQ$、$\RR$、$\ZZ_8$、$\ZZ_{13}$、$M_2\left(\RR\right)$、$\RR\left[x\right]$ 与 $\RR \times \RR$（按分量加法与乘法）。
+分别判断 $\ZZ$、$\QQ$、$\RR$、$\ZZ_8$、$\ZZ_{13}$、$M_2\left(\RR\right)$、$\RR\left[x\right]$ 与 $\RR\times\RR$ 是否为含幺环、交换环、整环与域。最后一项按分量加法与乘法。
+
+**提示**　先找乘法单位元，再检查交换律、零因子与可逆性。
 :::
 
 ::: solution {fold="closed"}
-按“含幺环、交换环、整环、域”四项依次判定：$\ZZ$ 与 $\RR\left[x\right]$ 为是、是、是、否；$\QQ$、$\RR$ 与 $\ZZ_{13}$ 均为是、是、是、是；$\ZZ_8$ 与 $\RR \times \RR$ 为是、是、否、否（均含零因子，如 $\ZZ_8$ 中 $2 \times 4 = 0$，$\RR \times \RR$ 中 $\left(1, 0\right)\left(0, 1\right) = \left(0, 0\right)$）；$M_2\left(\RR\right)$ 为是、否、否、否。
+八个环都有幺元。矩阵环取单位矩阵，多项式环取常数 $1$，直积环取 $\left(1,1\right)$，其余取 $1$ 或 $\left[1\right]$。
+
+| 环 | 交换环 | 整环 | 域 |
+| --- | --- | --- | --- |
+| $\ZZ,\RR\left[x\right]$ | 是 | 是 | 否 |
+| $\QQ,\RR,\ZZ_{13}$ | 是 | 是 | 是 |
+| $\ZZ_8,\RR\times\RR$ | 是 | 否 | 否 |
+| $M_2\left(\RR\right)$ | 否 | 否 | 否 |
+
+整数环中的 $2$ 不可逆。实多项式环中两个非零多项式的乘积次数相加，所以既没有零因子，$x$ 也没有逆。因为 $13$ 为素数，模 $13$ 的非零类都可逆。模 $8$ 时 $2\cdot4=0$，直积环中 $\left(1,0\right)\left(0,1\right)=\left(0,0\right)$。矩阵乘法不交换的例子见 @ref(ex-alg-43)。
 :::
 
 ::: exercise {#ex-alg-42 title="零因子与可逆元"}
-对于剩余类环 $R = \ZZ_{12}$，求：
+列出 $R=\ZZ_{12}$ 的全部零因子和可逆元。求 $R^\times$ 的阶并判断它是否为循环群。
 
-1. 所有非零零因子；
-2. 所有乘法可逆元；
-3. 可逆元乘法群 $R^\times$ 的阶；
-4. 判断 $R^\times$ 是否为循环群。
+**提示**　用与 $12$ 的最大公约数分类，再算可逆元的平方。
 :::
 
 ::: solution {fold="closed"}
-1. 非零零因子为与 $12$ 不互素的非零元 $\left\{2, 3, 4, 6, 8, 9, 10\right\}$；
-2. 乘法可逆元为与 $12$ 互素的元素 $R^\times = \left\{1, 5, 7, 11\right\}$；
-3. $\left\lvert R^\times \right\rvert = \varphi\left(12\right) = 4$；
-4. 验证 $5^2 \equiv 7^2 \equiv 11^2 \equiv 1 \pmod{12}$，所有非单位元阶均为 $2$，故 $R^\times \cong \ZZ_2 \times \ZZ_2$，不是循环群。
+由 @ref(exa-alg-zn-unit)，在 $1$ 至 $11$ 中，与 $12$ 不互素的 $2,3,4,6,8,9,10$ 恰为零因子。余下的 $1,5,7,11$ 组成四阶乘法群。
+
+三个非恒等元的平方分别为 $25,49,121$，模 $12$ 均为 $1$，故它们的阶都是 $2$。没有四阶元素，群不循环。又 $5\cdot7=11$，故 $\left(i,j\right)\mapsto5^i7^j$ 给出 $\ZZ_2\times\ZZ_2$ 到该群的同构。
 :::
 
 ::: exercise {#ex-alg-43 title="非交换矩阵环与零因子"}
 设实矩阵
 
 $$
-\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, \qquad \mathbf{B} = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}.
+A=\begin{bmatrix}1&2\\0&1\end{bmatrix},
+\quad B=\begin{bmatrix}1&0\\3&1\end{bmatrix}.
 $$ {numbered=false}
 
-  计算 $\mathbf{A}\mathbf{B}$ 与 $\mathbf{B}\mathbf{A}$，据此说明 $M_2\left(\RR\right)$ 不是交换环；再构造两个非零矩阵 $\mathbf{C}, \mathbf{D} \in M_2\left(\RR\right)$ 使 $\mathbf{C}\mathbf{D} = \mathbf{0}$。
+计算 $AB$ 与 $BA$，据此说明 $M_2\left(\RR\right)$ 不是交换环。再构造两个非零矩阵 $C,D$ 使 $CD=0$。
+
+**提示**　若 $D$ 的像包含在 $C$ 的核中，复合后会得到什么？
 :::
 
 ::: solution {fold="closed"}
-直接计算得
+取左矩阵的行与右矩阵的列作内积，得
 
 $$
-\mathbf{A}\mathbf{B} = \begin{bmatrix} 7 & 2 \\ 3 & 1 \end{bmatrix}, \qquad \mathbf{B}\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}.
+\begin{aligned}
+AB&=\begin{bmatrix}7&2\\3&1\end{bmatrix},\\
+BA&=\begin{bmatrix}1&2\\3&7\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-因 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$，故 $M_2\left(\RR\right)$ 不是交换环。零因子可取非零矩阵
-
-$$
-\mathbf{C} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}, \qquad \mathbf{D} = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix},
-$$ {numbered=false}
-
-满足 $\mathbf{C}\mathbf{D} = \mathbf{0}$。
+左上角分别为 $1+2\cdot3$ 和 $1$，故乘法不交换。取 $C=\diag\left(1,0\right)$ 与 $D=\diag\left(0,1\right)$，它们分别投影到两条坐标轴。$D$ 的像是第二条坐标轴，恰被 $C$ 送到零，故 $CD=0$。
 :::
 
 ::: exercise {#ex-alg-44 title="理想判定"}
-判断下列候选集合是否为指定环的理想：
+判断下列子集是否为相应环的理想。
 
-1. $\ZZ$ 中的 $4\ZZ$；
-2. $\ZZ$ 中的全体奇数；
-3. $\RR$ 中的 $\ZZ$；
-4. $\RR\left[x\right]$ 中所有常数项为 $0$ 的多项式；
-5. $\RR\left[x\right]$ 中所有次数不超过 $2$ 的多项式；
-6. $\ZZ_{12}$ 中的 $\left\{0, 4, 8\right\}$。
+1. $\ZZ$ 中的 $4\ZZ$。
+2. $\ZZ$ 中的全体奇数。
+3. $\RR$ 中的 $\ZZ$。
+4. $\RR\left[x\right]$ 中常数项为零的多项式全体。
+5. $\RR\left[x\right]$ 中次数不超过 $2$ 的多项式全体。
+6. $\ZZ_{12}$ 中的 $\left\{0,4,8\right\}$。
+
+**提示**　先看是否含零，再看对相减和乘以环中任意元素是否封闭。
 :::
 
 ::: solution {fold="closed"}
-依次为：是、否、否、是、否、是。理由：
-
-1. $4\ZZ$ 为 $\ZZ$ 的主理想 $\left(4\right)$；
-2. 奇数集不含 $0$ 且非加法子群；
-3. $\ZZ$ 对 $\RR$ 乘法不封闭（如 $\left(1 / 2\right) \cdot 1 \notin \ZZ$）；
-4. 即主理想 $\left(x\right) = x\RR\left[x\right]$；
-5. 不满足乘法吸收性（如 $x \cdot x^2 = x^3$ 次数超过 $2$）；
-6. 即 $\ZZ_{12}$ 的主理想 $\left(4\right)$。
+1. 是。它是由 $4$ 生成的主理想。
+2. 否。奇数集不含 $0$。
+3. 否。$1$ 在子集中，乘以实数 $1/2$ 后不在其中。
+4. 是。常数项为零等价于能提出因子 $x$，故该集合就是 $\left(x\right)$。
+5. 否。它含 $x^2$，但不含 $x\cdot x^2=x^3$。
+6. 是。$4$ 的整数倍在模 $12$ 下恰取 $0,4,8$，这就是主理想 $\left(4\right)$。
 :::
 
 ::: exercise {#ex-alg-45 title="主理想运算"}
-在整数环 $\ZZ$ 中，设 $I = \left(12\right)$、$J = \left(18\right)$，求理想的和 $I + J$、交 $I \cap J$ 与积 $IJ$，并用最大公约数与最小公倍数加以解释。
+在 $\ZZ$ 中，设 $I=\left(12\right)$、$J=\left(18\right)$。求 $I+J$、$I\cap J$ 和 $IJ$，并说明它们与最大公约数、最小公倍数的关系。
+
+**提示**　分别写出一个元素属于和、交、积的条件。比较后两者是否相等。
 :::
 
 ::: solution {fold="closed"}
-$I + J = \left(\gcd\left(12, 18\right)\right) = \left(6\right)$，$I \cap J = \left(\lcm\left(12, 18\right)\right) = \left(36\right)$，$IJ = \left(12 \times 18\right) = \left(216\right)$。解释：由贝祖等式，所有线性组合 $12x + 18y$ 恰为 $\gcd\left(12, 18\right) = 6$ 的倍数；同时属于 $\left(12\right)$ 与 $\left(18\right)$ 的整数恰为 $\lcm\left(12, 18\right) = 36$ 的倍数；两主理想之积则由其生成元乘积 $216$ 生成。
+**和**　$12a+18b$ 总是 $6$ 的倍数。反过来，$6=18-12$ 属于和理想。因此 $I+J=\left(6\right)$，其正生成元是最大公约数。
+
+**交**　同时被 $12$ 和 $18$ 整除的整数恰是最小公倍数 $36$ 的倍数，故 $I\cap J=\left(36\right)$。
+
+**积**　每个 $\left(12a\right)\left(18b\right)$ 都是 $216$ 的倍数，有限和仍如此。反过来，$216k=12\left(18k\right)$ 属于积理想，故 $IJ=\left(216\right)$。因为 $216=6\cdot36$，有 $IJ\subsetneq I\cap J$。例如 $36$ 在交中，却不在积中。
 :::
 
 ::: exercise {#ex-alg-46 title="素理想与极大理想判定"}
-判断下列理想是否为素理想与极大理想：
+分别判断下列理想是否为素理想、是否为极大理想。
 
-1. $\left(2\right) \subseteq \ZZ$；
-2. $\left(6\right) \subseteq \ZZ$；
-3. $\left(0\right) \subseteq \ZZ$；
-4. $\left(x\right) \subseteq \RR\left[x\right]$；
-5. $\left(x^2 + 1\right) \subseteq \RR\left[x\right]$；
-6. $\left(x^2 - 1\right) \subseteq \RR\left[x\right]$。
+1. $\ZZ$ 中的 $\left(2\right)$。
+2. $\ZZ$ 中的 $\left(6\right)$。
+3. $\ZZ$ 中的 $\left(0\right)$。
+4. $\RR\left[x\right]$ 中的 $\left(x\right)$。
+5. $\RR\left[x\right]$ 中的 $\left(x^2+1\right)$。
+6. $\RR\left[x\right]$ 中的 $\left(x^2-1\right)$。
+
+**提示**　用 @ref(thm-alg-prime-maximal) 将问题转为判断商环的结构。
 :::
 
 ::: solution {fold="closed"}
-按“素理想、极大理想”两项依次判定：
-
-1. $\left(2\right) \subseteq \ZZ$：是、是（商环为域 $\FF_2$）；
-2. $\left(6\right) \subseteq \ZZ$：否、否（$2 \cdot 3 \in \left(6\right)$ 但 $2, 3 \notin \left(6\right)$）；
-3. $\left(0\right) \subseteq \ZZ$：是、否（$\ZZ$ 为整环但非域，$\left(0\right) \subsetneq \left(2\right) \subsetneq \ZZ$）；
-4. $\left(x\right) \subseteq \RR\left[x\right]$：是、是（商环同构于域 $\RR$）；
-5. $\left(x^2 + 1\right) \subseteq \RR\left[x\right]$：是、是（商环同构于域 $\CC$）；
-6. $\left(x^2 - 1\right) \subseteq \RR\left[x\right]$：否、否（$\left(x - 1\right)\left(x + 1\right) \in \left(x^2 - 1\right)$ 但两因子均不在其中）。
+1. $\left(2\right)$ 的商环为域 $\FF_2$，故既素又极大。
+2. $\left(6\right)$ 含 $2\cdot3$，却不含这两个因子，故既不素也不极大。
+3. $\left(0\right)$ 的商环同构于 $\ZZ$，是整环但不是域，故素而不极大。
+4. $\left(x\right)$ 是在零点求值的核，所有实数都是常数多项式的像，故商环同构于 $\RR$，理想既素又极大。
+5. $\left(x^2+1\right)$ 的商环由 @ref(eq-alg-r-mod-c) 同构于 $\CC$，故既素又极大。
+6. $\left(x^2-1\right)$ 含 $\left(x-1\right)\left(x+1\right)$，但两个一次因子次数太低，都不属于这个理想。故既不素也不极大。
 :::
 
 ::: exercise {#ex-alg-47 title="环同态与第一同构定理"}
-定义映射 $f \colon \ZZ \to \ZZ_{12},\, f\left(x\right) = x \bmod 12$。证明 $f$ 是含幺环同态，求 $\ker f$ 与 $\im f$，并利用环的第一同构定理证明 $\ZZ / 12\ZZ \cong \ZZ_{12}$。
+取 $f\colon\ZZ\to\ZZ_{12}$，$f\left(a\right)=\left[a\right]_{12}$。证明 $f$ 为含幺环同态，求核与像，再用第一同构定理证明 $\ZZ/12\ZZ\cong\ZZ_{12}$。
+
+**提示**　除加法和乘法外，还要检查 $1$ 的像。
 :::
 
 ::: solution {fold="closed"}
-由@ref(ex-alg-10) 的模同余相容性知，$f\left(x + y\right) = f\left(x\right) + f\left(y\right)$、$f\left(xy\right) = f\left(x\right) f\left(y\right)$ 且 $f\left(1\right) = \left[1\right]_{12}$，故 $f$ 是含幺环同态。进一步有 $\ker f = 12\ZZ$ 与 $\im f = \ZZ_{12}$，由环的第一同构定理即得 $\ZZ / 12\ZZ = \ZZ / \ker f \cong \im f = \ZZ_{12}$。
+由 @ref(ex-alg-10)，取类与加法、乘法相容，且 $f\left(1\right)=\left[1\right]_{12}$。所以 $f$ 是含幺环同态。$f\left(a\right)=0$ 当且仅当 $12\mid a$，故核为 $12\ZZ$。所有类都有整数代表元，故像为整个 $\ZZ_{12}$。由 @ref(thm-alg-ring-first-iso)，同构把 $a+12\ZZ$ 送到 $\left[a\right]_{12}$。
 :::
 
 ::: exercise {#ex-alg-48 title="整环的消去律"}
-设 $R$ 为整环，证明：若 $ab = ac$ 且 $a \neq 0$，则 $b = c$；再说明该消去律为何在 $\ZZ_6$ 中不普遍成立。
+设 $R$ 为整环。证明若 $ab=ac$ 且 $a\ne0$，则 $b=c$。举例说明在 $\ZZ_6$ 中该结论可能失效。
+
+**提示**　把等式移到同一侧。不能预先假设 $a$ 可逆。
 :::
 
 ::: solution {fold="closed"}
-由 $ab = ac$ 得 $a\left(b - c\right) = 0$；因整环无非零零因子且 $a \neq 0$，必有 $b - c = 0$，即 $b = c$。在 $\ZZ_6$ 中存在非零零因子，消去律不普遍成立，反例如 $2 \times 1 \equiv 2 \times 4 \equiv 2 \pmod{6}$，但 $2 \not\equiv 0 \pmod{6}$ 且 $1 \not\equiv 4 \pmod{6}$。
+分配律给出 $a\left(b-c\right)=0$。因 $a\ne0$ 且整环没有零因子，只能有 $b-c=0$。在 $\ZZ_6$ 中，$2\cdot3=0$，故 $2\cdot1=2\cdot4$，但 $1\ne4$。
 :::
 
 ::: exercise {#ex-alg-49 title="有限整环必为域"}
-证明任何有限整环必然是域（提示：对任意非零元 $a \in R$，考察左乘映射 $f_a \colon R \to R,\, f_a\left(x\right) = ax$，证明其为单射并利用有限集性质）。
+证明任何有限整环必为域，并指出哪一步用到有限性。
+
+**提示**　固定 $a\ne0$，考察 $x\mapsto ax$ 的像有多少个元素。
 :::
 
 ::: solution {fold="closed"}
-任取非零元 $a \in R$，考察 $f_a \colon R \to R,\, f_a\left(x\right) = ax$。若 $f_a\left(x\right) = f_a\left(y\right)$，即 $ax = ay$，由整环消去律得 $x = y$，故 $f_a$ 为单射。因 $R$ 有限，从有限集到自身的单射必为满射，于是存在 $x \in R$ 使 $ax = f_a\left(x\right) = 1$（由交换律亦有 $xa = 1$）。故每个非零元皆可逆，$R$ 必为域。
+由 @ref(ex-alg-48)，不同的 $x$ 给出不同的 $ax$。把 $R$ 的元素各列一次，逐个乘以 $a$，得到的元素互异，数目仍等于 $R$ 的元素个数。因为 $R$ 有限，这些乘积已经列出整个 $R$，其中必有 $1$。故存在 $x$ 使 $ax=xa=1$，每个非零元都有逆。
 :::
 
 ::: exercise {#ex-alg-50 title="域的理想刻画"}
-证明任意域 $F$ 仅有两个理想 $\left(0\right)$ 与 $F$；进一步证明若非零含幺交换环 $R$ 仅有 $\left(0\right)$ 与 $R$ 这两个理想，则 $R$ 必为域。
+证明域 $F$ 恰有两个理想 $\left(0\right)$ 与 $F$。反过来，若非零含幺交换环 $R$ 恰有两个理想，证明 $R$ 是域。
+
+**提示**　正向取理想中的非零元，反向取非零元生成的主理想。
 :::
 
 ::: solution {fold="closed"}
-设 $F$ 为域，$I$ 为 $F$ 的非零理想，取 $a \in I \setminus \left\{0\right\}$，则 $1 = a^{-1} a \in I$，进而对一切 $r \in F$ 有 $r = r \cdot 1 \in I$，故 $I = F$，从而 $F$ 仅有 $\left(0\right)$ 与 $F$ 两个理想。反之，若非零含幺交换环 $R$ 仅有这两个理想，则对任意 $a \in R \setminus \left\{0\right\}$，主理想 $\left(a\right) \neq \left(0\right)$ 必满足 $\left(a\right) = R$，故 $1 \in \left(a\right)$，即存在 $b \in R$ 使 $ab = 1$，因此 $R$ 为域。
+**正向**　非零理想含某个 $a\ne0$，由吸收性也含 $a^{-1}a=1$，从而含全域。因为 $0\ne1$，零理想与全域确实不同。
+
+**反向**　零理想和全环总是理想。任取 $a\ne0$，主理想 $\left(a\right)$ 含 $a$，只能等于全环。故 $1=ba$ 对某个 $b\in R$ 成立，交换律给出 $ab=1$。所以 $R$ 为域。
 :::
 
 ### 多项式环、不可约多项式与商环
 
+第 51–53 题依次练习系数运算、带余除法和回代。第 54、55 题先确定系数域，再找因子。第 56–60 题把这些运算用于商环。第 59、60 题也为下一章的域扩张作准备。
+
 ::: exercise {#ex-alg-51 title="有限域上的多项式运算"}
-在 $\FF_7\left[x\right]$ 中，设 $f\left(x\right) = 3x^2 + 5x + 6$，$g\left(x\right) = 2x^2 + 4x + 3$，计算 $f\left(x\right) + g\left(x\right)$、$f\left(x\right) - g\left(x\right)$ 与 $f\left(x\right) g\left(x\right)$（所有系数化简至 $\left\{0, 1, \dots, 6\right\}$）。
+在 $\FF_7\left[x\right]$ 中，设 $f=3x^2+5x+6$，$g=2x^2+4x+3$。求和、差 $f-g$ 与积，系数均用 $0$ 至 $6$ 的整数表示。
+
+**提示**　乘积中 $x^2$ 的系数有三项贡献。
 :::
 
 ::: solution {fold="closed"}
-在 $\FF_7\left[x\right]$ 中系数按模 $7$ 化简得
+同次项分别相加和相减。例如一次项的和是 $5+4=2$，常数项的差是 $6-3=3$。乘积从四次到零次的系数在约化前为 $6,22,41,39,18$，其中 $41=3\cdot3+5\cdot4+6\cdot2$。模 $7$ 化简得
 
 $$
-f\left(x\right) + g\left(x\right) = 5x^2 + 2x + 2, \quad f\left(x\right) - g\left(x\right) = x^2 + x + 3, \quad f\left(x\right) g\left(x\right) = 6x^4 + x^3 + 6x^2 + 4x + 4.
+\begin{aligned}
+f+g&=5x^2+2x+2,\\
+f-g&=x^2+x+3,\\
+fg&=6x^4+x^3+6x^2+4x+4.
+\end{aligned}
 $$ {numbered=false}
 :::
 
 ::: exercise {#ex-alg-52 title="有限域多项式带余除法"}
-在 $\FF_5\left[x\right]$ 中，对 $f\left(x\right) = x^4 + 2x^3 + 3x + 1$ 除以 $g\left(x\right) = x^2 + 1$，求商多项式 $q\left(x\right)$ 与余式 $r\left(x\right)$，满足 $f\left(x\right) = q\left(x\right) g\left(x\right) + r\left(x\right)$ 且 $\deg r < \deg g$。
+在 $\FF_5\left[x\right]$ 中用 $g=x^2+1$ 除 $f=x^4+2x^3+3x+1$，求商 $q$ 和余式 $r$，并检验 $f=qg+r$ 与 $\deg r<\deg g$。
+
+**提示**　补上缺少的二次项。每减一次就把负系数换成模 $5$ 的代表元。
 :::
 
 ::: solution {fold="closed"}
-在 $\FF_5\left[x\right]$ 中施行多项式长除法得商式 $q\left(x\right) = x^2 + 2x + 4$，余式 $r\left(x\right) = x + 2$。验算：$\left(x^2 + 2x + 4\right)\left(x^2 + 1\right) + \left(x + 2\right) = x^4 + 2x^3 + 5x^2 + 3x + 6 = x^4 + 2x^3 + 3x + 1$。
+依次消掉四次、三次和二次项，记每步的余式为 $r_i$。
+
+$$
+\begin{aligned}
+r_1&=f-x^2g\\
+&=2x^3+4x^2+3x+1,\\
+r_2&=r_1-2xg=4x^2+x+1,\\
+r_3&=r_2-4g=x+2.
+\end{aligned}
+$$ {numbered=false}
+
+故 $q=x^2+2x+4$，$r=x+2$ 的次数为 $1<2$。乘回再加余式得到 $x^4+2x^3+5x^2+3x+6$，模 $5$ 后正是 $f$。
 :::
 
 ::: exercise {#ex-alg-53 title="多项式最大公因式"}
-在 $\QQ\left[x\right]$ 中利用多项式欧几里得算法求 $\gcd\left(x^3 - 1, x^2 - 1\right)$，并求多项式 $a\left(x\right), b\left(x\right) \in \QQ\left[x\right]$ 满足 $a\left(x\right)\left(x^3 - 1\right) + b\left(x\right)\left(x^2 - 1\right) = \gcd\left(x^3 - 1, x^2 - 1\right)$。
+在 $\QQ\left[x\right]$ 中取 $f=x^3-1$，$g=x^2-1$。用欧几里得算法求首一最大公因式 $d$，再求 $a,b$ 使 $af+bg=d$。
+
+**提示**　记录每一步的商，最后从非零余式回代。
 :::
 
 ::: solution {fold="closed"}
-由多项式带余除法得 $x^3 - 1 = x\left(x^2 - 1\right) + \left(x - 1\right)$ 及 $x^2 - 1 = \left(x + 1\right)\left(x - 1\right)$，故首一最大公因式为 $\gcd\left(x^3 - 1, x^2 - 1\right) = x - 1$。由第一步移项得 $1 \cdot \left(x^3 - 1\right) + \left(-x\right)\left(x^2 - 1\right) = x - 1$，可取 $a\left(x\right) = 1$、$b\left(x\right) = -x$。
+第一次相除得到 $f=xg+\left(x-1\right)$。第二次因 $g=\left(x+1\right)\left(x-1\right)$，余式为零。最后的非零余式 $x-1$ 已经首一，所以 $d=x-1$。由第一步得 $d=f-xg$，可取 $a=1$、$b=-x$。
 :::
 
 ::: exercise {#ex-alg-54 title="不可约多项式判定"}
-判断以下多项式在指定域上是否不可约：
+判断以下七种情形中，多项式在指定域上是否不可约。
 
-1. $x^2 + 1$（$\RR$）；
-2. $x^2 + 1$（$\CC$）；
-3. $x^2 + 1$（$\FF_5$）；
-4. $x^2 + x + 1$（$\FF_2$）；
-5. $x^3 + x + 1$（$\FF_2$）；
-6. $x^2 + x + 2$（$\FF_3$）；
-7. $x^3 - 2$（$\QQ$）。
+1. $x^2+1$ 在 $\RR$ 上。
+2. $x^2+1$ 在 $\CC$ 上。
+3. $x^2+1$ 在 $\FF_5$ 上。
+4. $x^2+x+1$ 在 $\FF_2$ 上。
+5. $x^3+x+1$ 在 $\FF_2$ 上。
+6. $x^2+x+2$ 在 $\FF_3$ 上。
+7. $x^3-2$ 在 $\QQ$ 上。
+
+**提示**　先说明为什么在这些次数下只需检查根。最后一问把假设的有理根写成既约分数。
 :::
 
 ::: solution {fold="closed"}
-对二次和三次多项式，在域上不可约等价于在该域中无根，故依次为：
+二次或三次多项式若可约，必有一次因子，反过来有根就能提出一次因子。
 
-1. 不可约（无实根）；
-2. 可约，$\left(x - \mathrm{i}\right)\left(x + \mathrm{i}\right)$；
-3. 可约，$2^2 + 1 \equiv 0 \pmod{5}$；
-4. 不可约（代入 $0, 1$ 均为 $1$）；
-5. 不可约（代入 $0, 1$ 均为 $1$）；
-6. 不可约（代入 $0, 1, 2$ 依次得 $2, 1, 2$）；
-7. 不可约（无有理根，亦由艾森斯坦判别法取 $p = 2$ 可得）。
+1. 不可约。实数的平方加一恒正。
+2. 可约。两个一次因子为 $x-\mathrm i$ 与 $x+\mathrm i$。
+3. 可约。$2^2+1=0$，故 $2$ 是根。
+4. 不可约。在 $0,1$ 处都取 $1$。
+5. 不可约。在 $0,1$ 处也都取 $1$。
+6. 不可约。依次代入 $0,1,2$，得到 $2,1,2$。
+7. 不可约。若既约分数 $a/b$ 是根，则 $a^3=2b^3$，故 $a$ 为偶数。写 $a=2c$，得 $b^3=4c^3$，所以 $b$ 也为偶数，与既约矛盾。
 :::
 
 ::: exercise {#ex-alg-55 title="有限域上的多项式因式分解"}
-在 $\FF_5\left[x\right]$ 中分解 $x^2 - 1$、$x^2 + 1$ 与 $x^4 - 1$；在 $\FF_2\left[x\right]$ 中分解 $x^4 + 1$ 与 $x^3 + 1$（均分解为不可约因子的乘积）。
+在 $\FF_5\left[x\right]$ 中分解 $x^2-1$、$x^2+1$ 与 $x^4-1$。在 $\FF_2\left[x\right]$ 中分解 $x^4+1$ 与 $x^3+1$。均分解到不可约因子。
+
+**提示**　前一组用平方差。后一组注意 $1+1=0$，要保留重复因子。
 :::
 
 ::: solution {fold="closed"}
-在 $\FF_5\left[x\right]$ 中：
+在 $\FF_5$ 中，$-1=4=2^2$。所以
 
 $$
-x^2 - 1 = \left(x - 1\right)\left(x + 1\right), \quad x^2 + 1 = \left(x - 2\right)\left(x + 2\right), \quad x^4 - 1 = \left(x - 1\right)\left(x + 1\right)\left(x - 2\right)\left(x + 2\right).
+\begin{aligned}
+x^2-1&=\left(x-1\right)\left(x+1\right),\\
+x^2+1&=\left(x-2\right)\left(x+2\right).
+\end{aligned}
 $$ {numbered=false}
 
-在 $\FF_2\left[x\right]$ 中（特征为 $2$）：$x^4 + 1 = \left(x + 1\right)^4$，$x^3 + 1 = \left(x + 1\right)\left(x^2 + x + 1\right)$。
+而 $x^4-1=\left(x^2-1\right)\left(x^2+1\right)$，所以四个一次因子各出现一次。
+
+在 $\FF_2$ 中，平方后交叉项为零。连续平方两次得到第一式，立方和公式给出第二式。
+
+$$
+\begin{aligned}
+x^4+1&=\left(x+1\right)^4,\\
+x^3+1&=\left(x+1\right)\left(x^2+x+1\right).
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(ex-alg-54)，最后的二次因子不可约。
 :::
 
 ::: exercise {#ex-alg-56 title="多项式商环中的幂化简"}
-设 $R = \FF_3\left[x\right] / \left(x^2 + 1\right)$，令 $\alpha = \left[x\right]$。计算 $\alpha^2, \alpha^3, \alpha^4, \alpha^{10}$，并化简 $2\alpha^5 + 2\alpha^3 + \alpha^2 + \alpha + 1$。
+设 $R=\FF_3\left[x\right]/\left(x^2+1\right)$，记 $\alpha=\left[x\right]$。求 $\alpha^2,\alpha^3,\alpha^4,\alpha^{10}$，并化简 $2\alpha^5+2\alpha^3+\alpha^2+\alpha+1$。
+
+**提示**　由模多项式得到一个二次关系，再找等于 $1$ 的幂。
 :::
 
 ::: solution {fold="closed"}
-在 $\FF_3\left[x\right] / \left(x^2 + 1\right)$ 中有 $\alpha^2 = -1 = 2$，故 $\alpha^3 = 2\alpha$、$\alpha^4 = 4 = 1$、$\alpha^{10} = \left(\alpha^4\right)^2 \alpha^2 = 2$。代入原式化简：
+在商环中 $\alpha^2=-1=2$。所以 $\alpha^3=2\alpha$，$\alpha^4=4=1$，$\alpha^{10}=\left(\alpha^4\right)^2\alpha^2=2$。再取 $\alpha^5=\alpha$，原式化为
 
 $$
-2\alpha^5 + 2\alpha^3 + \alpha^2 + \alpha + 1 = 2\alpha + 4\alpha + 2 + \alpha + 1 = 7\alpha + 3 = \alpha.
+\begin{aligned}
+&2\alpha+4\alpha+2+\alpha+1\\
+&=7\alpha+3=\alpha.
+\end{aligned}
 $$ {numbered=false}
 :::
 
 ::: exercise {#ex-alg-57 title="多项式商环中的零因子"}
-考虑商环 $R = \FF_5\left[x\right] / \left(x^2 - 1\right)$：
+在 $R=\FF_5\left[x\right]/\left(x^2-1\right)$ 中，证明 $\left[x-1\right]$ 与 $\left[x+1\right]$ 都非零，求它们的乘积，判断 $R$ 是否为域并求其元素个数。
 
-1. 证明 $\left[x - 1\right] \neq 0$ 且 $\left[x + 1\right] \neq 0$；
-2. 计算 $\left[x - 1\right]\left[x + 1\right]$；
-3. 判断 $R$ 是否为域；
-4. 求 $R$ 的元素数量。
+**提示**　对照 @ref(sec-alg-poly-residues)，分开考虑余式是否唯一和非零类是否可逆。
 :::
 
 ::: solution {fold="closed"}
-1. 一次多项式 $x - 1$ 与 $x + 1$ 次数均小于 $\deg\left(x^2 - 1\right) = 2$ 且非零，不能被 $x^2 - 1$ 整除，故 $\left[x - 1\right] \neq 0$ 且 $\left[x + 1\right] \neq 0$。
-2. $\left[x - 1\right]\left[x + 1\right] = \left[x^2 - 1\right] = 0$。
-3. 不是域，因为存在非零零因子。
-4. 任意剩余类可唯一表为 $\left[ax + b\right]$（$a, b \in \FF_5$），故 $\left\lvert R \right\rvert = 5^2 = 25$。
+两个一次多项式自身就是非零余式，所以它们的类都不为零。两者的积是 $\left[x^2-1\right]=0$，故 $R$ 有零因子，不是域。每个类仍能唯一写为 $\left[a+bx\right]$，其中 $a,b\in\FF_5$ 独立取值，故有 $5^2=25$ 个元素。
 :::
 
 ::: exercise {#ex-alg-58 title="商环构造复数域"}
-令 $R = \RR\left[x\right] / \left(x^2 + 1\right)$，定义映射 $\varphi \colon R \to \CC,\, \varphi\left(\left[f\left(x\right)\right]\right) = f\left(\mathrm{i}\right)$。通过验证良定义性、环同态性质与双射性，证明 $R \cong \CC$。
+设 $R=\RR\left[x\right]/\left(x^2+1\right)$，令 $\varphi\left(\left[f\right]\right)=f\left(\mathrm i\right)$。逐项检验良定义性、环同态性质与双射性，证明 $\varphi\colon R\to\CC$ 是同构。
+
+**提示**　先检验更换代表元，再写出从复数到剩余类的逆映射。
 :::
 
 ::: solution {fold="closed"}
-良定义性：若 $\left[f\right] = \left[g\right]$，则 $f\left(x\right) - g\left(x\right) = q\left(x\right)\left(x^2 + 1\right)$，代入 $x = \mathrm{i}$ 因 $\mathrm{i}^2 + 1 = 0$ 得 $f\left(\mathrm{i}\right) = g\left(\mathrm{i}\right)$。同态性：$\varphi\left(\left[f\right] + \left[g\right]\right) = f\left(\mathrm{i}\right) + g\left(\mathrm{i}\right)$、$\varphi\left(\left[f\right]\left[g\right]\right) = f\left(\mathrm{i}\right) g\left(\mathrm{i}\right)$ 且 $\varphi\left(\left[1\right]\right) = 1$。双射性：对任意 $a + b\mathrm{i} \in \CC$ 有 $\varphi\left(\left[a + bx\right]\right) = a + b\mathrm{i}$，故满射；又任一剩余类经带余除法可表为 $\left[a + bx\right]$，若 $a + b\mathrm{i} = 0$ 则 $a = b = 0$，故单射（亦可直接对求值同态 $\psi\left(f\right) = f\left(\mathrm{i}\right)$ 应用环的第一同构定理）。因此 $R \cong \CC$。
+**良定义性**　若 $\left[f\right]=\left[g\right]$，则 $f-g$ 是 $x^2+1$ 的倍数。代入 $\mathrm i$，这项差为零，所以两代表元给出同一复数。
+
+**保持运算**　求值与相加、相乘相容，故
+
+$$
+\begin{aligned}
+\varphi\left(\left[f\right]+\left[g\right]\right)&=f\left(\mathrm i\right)+g\left(\mathrm i\right),\\
+\varphi\left(\left[f\right]\left[g\right]\right)&=f\left(\mathrm i\right)g\left(\mathrm i\right).
+\end{aligned}
+$$ {numbered=false}
+
+另外 $\varphi\left(\left[1\right]\right)=1$，故它保持单位元。
+
+**双射性**　令 $\psi\left(a+b\mathrm i\right)=\left[a+bx\right]$，其中 $a,b\in\RR$。复数的实部、虚部唯一，所以 $\psi$ 良定义。先作 $\psi$ 再求值显然回到原复数。反过来，若 $f$ 的余式为 $a+bx$，则 $\psi\left(f\left(\mathrm i\right)\right)=\left[a+bx\right]=\left[f\right]$。故两映射互逆。
 :::
 
 ::: exercise {#ex-alg-59 title="商环构造八元有限域"}
-证明 $K = \FF_2\left[x\right] / \left(x^3 + x + 1\right)$ 是一个域：
+设 $p=x^3+x+1$，$K=\FF_2\left[x\right]/\left(p\right)$。证明 $p$ 不可约，进而说明 $K$ 是域。列出全部元素，求 $\left[x\right]$ 的乘法逆元与这个域的特征。
 
-1. 说明模多项式不可约；
-2. 列出该域的全部元素；
-3. 求 $\left[x\right]$ 的乘法逆元；
-4. 求该域的特征。
+**提示**　先看 @ref(ex-alg-54) 的第五问。特征指使 $n$ 个 $1$ 相加为零的最小正整数 $n$，若不存在则记为 $0$。
 :::
 
 ::: solution {fold="closed"}
-1. 令 $p\left(x\right) = x^3 + x + 1 \in \FF_2\left[x\right]$，有 $p\left(0\right) = 1 \neq 0$ 与 $p\left(1\right) = 1 \neq 0$，三次多项式在 $\FF_2$ 中无根，故不可约，从而 $K$ 是域。
-2. 记 $\alpha = \left[x\right]$，全部 $8$ 个元素为 $0, 1, \alpha, \alpha + 1, \alpha^2, \alpha^2 + 1, \alpha^2 + \alpha, \alpha^2 + \alpha + 1$。
-3. 在特征 $2$ 下由 $\alpha^3 + \alpha + 1 = 0$ 得 $\alpha\left(\alpha^2 + 1\right) = \alpha^3 + \alpha = 1$，故 $\left[x\right]^{-1} = \alpha^2 + 1 = \left[x^2 + 1\right]$。
-4. 域的特征为 $\Char\left(K\right) = 2$。
+$p\left(0\right)=p\left(1\right)=1$，所以三次多项式 $p$ 在 $\FF_2$ 上无根，因而不可约。由 @ref(thm-alg-irred-field)，$K$ 是域。
+
+记 $\alpha=\left[x\right]$。次数小于三的余式有三个系数，每个都是 $0$ 或 $1$。按二次项是否出现，可以把全部元素分成两组。
+
+$$
+\begin{gathered}
+0,\quad1,\quad\alpha,\quad1+\alpha,\\
+\alpha^2,\;1+\alpha^2,\;\alpha+\alpha^2,\;1+\alpha+\alpha^2.
+\end{gathered}
+$$ {numbered=false}
+
+常数类满足 $1+1=0$ 且 $1\ne0$，故特征为 $2$。由 $\alpha^3+\alpha+1=0$ 得 $\alpha\left(\alpha^2+1\right)=1$，所以 $\left[x\right]^{-1}=\left[x^2+1\right]$。
 :::
 
-::: exercise {#ex-alg-60 title="不可约多项式与商域定理"}
-设 $F$ 为域，$f\left(x\right) \in F\left[x\right]$ 为非常数多项式。证明 $F\left[x\right] / \left(f\left(x\right)\right)$ 是域当且仅当 $f\left(x\right)$ 在 $F\left[x\right]$ 中不可约（提示：利用多项式贝祖等式构造非零剩余类的乘法逆元）。
+::: exercise {#ex-alg-60 title="不可约多项式与商环成域的条件"}
+设 $F$ 为域，$f\in F\left[x\right]$ 为非常数多项式。证明 $F\left[x\right]/\left(f\right)$ 是域当且仅当 $f$ 在 $F\left[x\right]$ 中不可约。
+
+**提示**　用贝祖等式先判定单个类 $\left[g\right]$ 何时可逆。再考虑 $f$ 的一个正次数真因子。
 :::
 
 ::: solution {fold="closed"}
-充分性：设 $f\left(x\right)$ 在 $F\left[x\right]$ 中不可约，因 $\deg f \geq 1$，商环为非零含幺交换环。对任意非零剩余类 $\left[g\right]$，有 $f \nmid g$，结合 $f$ 不可约得 $\gcd\left(f, g\right) = 1$；由多项式贝祖等式存在 $a, b \in F\left[x\right]$ 使 $af + bg = 1$，模 $\left(f\right)$ 即得 $\left[b\right]\left[g\right] = \left[1\right]$，故任意非零剩余类均可逆，商环为域。必要性：若 $f = gh$ 为非平凡分解（$1 \leq \deg g, \deg h < \deg f$），则 $\left[g\right] \neq 0$、$\left[h\right] \neq 0$，而 $\left[g\right]\left[h\right] = \left[f\right] = 0$，存在非零零因子，故商环不是域。
+**单个类**　若 $\left[g\right]$ 可逆，取逆元 $\left[v\right]$，则 $1-vg$ 是 $f$ 的倍数，故存在 $u$ 使 $uf+vg=1$。于是任何公因式都整除 $1$。反过来，若 $\gcd\left(f,g\right)=1$，则 @ref(eq-alg-poly-bezout) 给出同一等式。模 $\left(f\right)$ 便得到 $\left[v\right]\left[g\right]=\left[1\right]$。所以可逆等价于互素。
+
+**充分性**　若 $f$ 不可约，非零类的代表元 $g$ 不被 $f$ 整除，因而与 $f$ 互素。每个非零类都可逆，且 $\deg f>0$ 保证商环中 $1\ne0$，故商环为域。
+
+**必要性**　若 $f$ 可约，取一个次数在 $1$ 与 $\deg f-1$ 之间的因子 $g$。由次数知 $\left[g\right]\ne0$，但 $g$ 本身是非常数公因式，故这个非零类不可逆，商环不可能是域。
 :::

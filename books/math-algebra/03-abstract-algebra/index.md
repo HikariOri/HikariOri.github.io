@@ -22,3 +22,7 @@ chapters:
 第二章从模 6 加法中的两组顶点出发。读完 @ref(thm-alg-lagrange)，用 @ref(ex-alg-14) 和 @ref(ex-alg-20) 核对子群判定与元素阶的整除性。再做 @ref(ex-alg-triangle-cosets)，看清正规性为什么关系到商群的乘法。第 21–30 题中，可把 @ref(ex-alg-22) 求得的核代入 @ref(ex-alg-24) 和 @ref(ex-alg-25)，沿着 @ref(fig-alg-first-iso) 找到商群与像之间的同构。
 
 学习群作用时，先做第 32–38 题，比较固定顶点、固定边与固定群元素这三种条件。读完 @ref(thm-alg-sylow)，回到 @ref(ex-alg-31) 判断六阶子群是否一定存在，再用 @ref(ex-alg-39) 与 @ref(ex-alg-40) 比较二十一阶群和十五阶群。
+
+第三章先用 @ref(exa-alg-zn-unit) 判断哪些元素可以消去，再看 @ref(fig-alg-quotient-product) 中两行的乘积为什么会落在同一类。用 @ref(ex-alg-one-sided) 检验代表元的选择。读完 @ref(thm-alg-prime-maximal)，做第 44–47 题中的整数环问题。
+
+学习多项式环时，先在 @ref(ex-alg-monic-division) 中找出长除法真正用到的条件，再用第 51–55 题练习除法、回代和因式分解。读完 @ref(thm-alg-irred-field)，比较 @ref(ex-alg-four-elements) 中的两个四元商环。第 59、60 题接到下一章的有限域和域扩张。
