@@ -7,200 +7,260 @@ title: "抽象代数综合习题与参考答案"
 
 ## 综合习题 {#sec-alg-exercises}
 
-本章收录 60 道抽象代数综合习题，按专题由浅入深分为十二组，全面覆盖集合与模运算、群与循环群、群同态与商群、置换群与群作用、环与理想、多项式环与商环、有限域、域扩张与伽罗瓦理论、向量空间与双线性映射、椭圆曲线群、双线性配对以及算法编程实践。全部习题的参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。除另有说明外，本章约定环均具有乘法单位元 $1$，域满足 $0 \neq 1$，置换的复合按从右向左顺序执行。
+本页有 60 道综合题，分为六组，从集合运算到多项式与商环。每题下方可展开解答。除另有说明外，$\NN$ 包含 $0$，环有乘法单位元 $1$，域满足 $0\ne1$，置换从右向左复合。
 
 ### 集合、二元运算与模运算
 
 ::: exercise {#ex-alg-1 title="集合运算"}
-设 $A = \left\{1, 2, 3, 4, 5\right\}$，$B = \left\{2, 4, 6, 8\right\}$，求：
+设 $A=\left\{1,2,3,4,5\right\}$，$B=\left\{2,4,6,8\right\}$。求并集、交集、两个方向的差集以及 $A\times B$ 的元素个数。
 
-1. $A \cup B$；
-2. $A \cap B$；
-3. $A \setminus B$；
-4. $B \setminus A$；
-5. 笛卡尔积 $A \times B$ 的元素数量。
+**提示**　先圈出共同元素。数有序对时，固定第一项，看看第二项有多少种选法。
 :::
 
 ::: solution {fold="closed"}
-1. $A \cup B = \left\{1, 2, 3, 4, 5, 6, 8\right\}$；
-2. $A \cap B = \left\{2, 4\right\}$；
-3. $A \setminus B = \left\{1, 3, 5\right\}$；
-4. $B \setminus A = \left\{6, 8\right\}$；
-5. $\left\lvert A \times B \right\rvert = \left\lvert A \right\rvert \cdot \left\lvert B \right\rvert = 5 \times 4 = 20$。
+两集合共有 $2,4$。各取一次得到并集，只取共有的元素得到交集。从各自的集合中删去这两个元素就得到差集。
+
+$$
+\begin{aligned}
+A\cup B&=\left\{1,2,3,4,5,6,8\right\},\\
+A\cap B&=\left\{2,4\right\},\\
+A\setminus B&=\left\{1,3,5\right\},\\
+B\setminus A&=\left\{6,8\right\}.
+\end{aligned}
+$$ {numbered=false}
+
+第一项有 $5$ 种选法，每次都有 $4$ 种第二项可选，故 $\left\lvert A\times B\right\rvert=5\cdot4=20$。
 :::
 
 ::: exercise {#ex-alg-2 title="封闭性判定"}
-依次判断下列集合在对应运算下是否满足封闭性，并说明理由：
+下列运算能否在给定集合上定义二元运算？说明理由。
 
-1. 正整数集的减法；
-2. 整数集的加法；
-3. 整数集的除法；
-4. 有理数集的乘法；
-5. 无理数集的加法；
-6. 正实数集的乘法；
-7. 奇数集合的加法；
-8. 偶数集合的乘法。
+1. 正整数的减法。
+2. 整数的加法。
+3. 整数的除法。
+4. 有理数的乘法。
+5. 无理数的加法。
+6. 正实数的乘法。
+7. 奇数的加法。
+8. 偶数的乘法。
+
+**提示**　分别检查运算是否处处有定义，结果是否留在指定集合中。否定一条全称命题只需一个反例。
 :::
 
 ::: solution {fold="closed"}
-依次为：否、是、否、是、否、是、否、是。具体理由：
-
-1. $1 - 2 = -1$ 非正整数；
-2. 两整数之和仍为整数；
-3. $1 / 2 \notin \ZZ$ 且除数为 $0$ 无定义；
-4. 两有理数之积仍为有理数；
-5. 如 $\sqrt{2} + \left(-\sqrt{2}\right) = 0 \in \QQ$；
-6. 两正实数之积仍为正实数；
-7. 两奇数之和必为偶数（如 $1 + 3 = 4$）；
-8. 两偶数之积为 $4$ 的倍数，仍为偶数。
+1. 不能。$1-1=0$ 不是正整数。
+2. 能。任意两个整数相加仍为整数。
+3. 不能。$1/0$ 无定义，且 $1/2$ 也不属于整数集。
+4. 能。两个分数相乘仍是分数，因为两个非零整数分母的乘积非零。
+5. 不能。$\sqrt2$ 和 $-\sqrt2$ 都是无理数，和却为 $0$。
+6. 能。两个正实数的乘积仍为正实数。
+7. 不能。例如 $1+3=4$ 是偶数。
+8. 能。对整数 $m,n$，$\left(2m\right)\left(2n\right)=2\left(2mn\right)$ 仍是偶数。
 :::
 
 ::: exercise {#ex-alg-3 title="二元运算的性质"}
-在实数集合 $\RR$ 上定义二元运算 $a * b \coloneqq a + b + ab$。求：
+在 $\RR$ 上规定 $a*b=a+b+ab$。计算 $2*3$，判断交换律、结合律是否成立，求单位元，并确定哪些元素有逆元，写出逆元的表达式。
 
-1. $2 * 3$；
-2. 该运算是否满足交换律；
-3. 该运算是否满足结合律；
-4. 该运算的单位元；
-5. 元素 $a$ 的逆元，并说明逆元何时不存在。
+**提示**　把 $1+\left(a*b\right)$ 分解成两个因子的乘积。
 :::
 
 ::: solution {fold="closed"}
-1. $2 * 3 = 2 + 3 + 6 = 11$。
-2. 满足交换律：$a * b = a + b + ab = b + a + ba = b * a$。
-3. 满足结合律：展开两边均得 $\left(a * b\right) * c = a + b + c + ab + ac + bc + abc = a * \left(b * c\right)$（亦可注意到 $a * b + 1 = \left(a + 1\right)\left(b + 1\right)$）。
-4. 单位元为 $0$，因 $a * 0 = a + 0 + 0 = a$。
-5. 由 $a * b = 0$ 得 $b\left(1 + a\right) = -a$，故当 $a \neq -1$ 时逆元为 $a^{-1_*} = -a / \left(1 + a\right)$；当 $a = -1$ 时方程化为 $-1 = 0$ 无解，故 $-1$ 不存在逆元（$\left(\RR, *\right)$ 为交换幺半群而非群）。
+$2*3=2+3+6=11$。右端关于两个输入对称，故交换律成立。令 $f\left(a\right)=1+a$，则 $f\left(a*b\right)=f\left(a\right)f\left(b\right)$，于是
+
+$$
+\begin{aligned}
+f\left(\left(a*b\right)*c\right)&=f\left(a\right)f\left(b\right)f\left(c\right)\\
+&=f\left(a*\left(b*c\right)\right).
+\end{aligned}
+$$ {numbered=false}
+
+$f$ 是单射，所以两个括号给出的结果相同。又 $a*0=0*a=a$，单位元为 $0$。解 $a*b=0$ 等价于解 $\left(1+a\right)b=-a$。当 $a\ne-1$ 时逆元为 $-a/\left(1+a\right)$。当 $a=-1$ 时，对所有 $b$ 都有 $\left(-1\right)*b=-1$，因而没有逆元。
 :::
 
 ::: exercise {#ex-alg-4 title="代数结构层级判定"}
-判断下列代数结构分别是原群、半群、幺半群、群还是阿贝尔群，给出其满足的最高层级结构：
+按 @ref(tab-alg-group-hierarchy) 的顺序，判断下列结构满足的最高层级并说明理由。
 
-1. $\left(\ZZ, +\right)$；
-2. $\left(\ZZ, \times\right)$；
-3. $\left(\NN, +\right)$；
-4. $\left(\RR \setminus \left\{0\right\}, \times\right)$；
-5. $\left(\RR, -\right)$；
-6. 全部 $2 \times 2$ 实矩阵对矩阵乘法；
-7. 全部可逆 $2 \times 2$ 实矩阵对矩阵乘法。
+1. 整数加法。
+2. 整数乘法。
+3. 自然数加法。
+4. 非零实数乘法。
+5. 实数减法。
+6. 全体二阶实方阵的乘法。
+7. 全体可逆二阶实方阵的乘法。
+
+**提示**　每次停在某一层时，指出下一层的哪条要求失效。最后一问可交换两坐标，再把第一坐标加倍。
 :::
 
 ::: solution {fold="closed"}
-1. 阿贝尔群；
-2. 幺半群（以 $1$ 为单位元且交换，但非 $\pm 1$ 整数无整数乘法逆元）；
-3. 幺半群（依全书约定 $\NN = \left\{0, 1, 2, \dots\right\}$，以 $0$ 为单位元，正整数无加法逆元）；
-4. 阿贝尔群；
-5. 原群（减法不满足结合律，如 $\left(1 - 2\right) - 3 = -4 \neq 2 = 1 - \left(2 - 3\right)$）；
-6. 幺半群（以 $\mathbf{I}_2$ 为单位元，奇异矩阵不可逆且矩阵乘法非交换）；
-7. 群（即非阿贝尔群 $\mathrm{GL}_2\left(\RR\right)$）。
+1. 阿贝尔群。加法结合且交换，单位元为 $0$，$a$ 的逆元为 $-a$。
+2. 幺半群。乘法结合且单位元为 $1$，但 $2$ 没有整数乘法逆元。
+3. 幺半群。加法结合且 $0\in\NN$，但 $1$ 的相反数不在 $\NN$ 中。
+4. 阿贝尔群。乘法结合且交换，单位元为 $1$，每个元素的倒数仍为非零实数。
+5. 原群。减法封闭，但 $\left(3-2\right)-1=0$，$3-\left(2-1\right)=2$。
+6. 幺半群。矩阵乘法封闭、结合，有单位矩阵，但零矩阵不可逆。
+7. 群。可逆矩阵的乘积可逆，单位矩阵及各逆矩阵均在集合中。取
+
+$$
+\mathbf{P}=\begin{bmatrix}0&1\\1&0\end{bmatrix},\qquad
+\mathbf{D}=\begin{bmatrix}2&0\\0&1\end{bmatrix}.
+$$ {numbered=false}
+
+两者都可逆，但 $\mathbf{P}\mathbf{D}\mathbf{e}_1=2\mathbf{e}_2$，$\mathbf{D}\mathbf{P}\mathbf{e}_1=\mathbf{e}_2$，故该群不交换。
 :::
 
 ::: exercise {#ex-alg-5 title="模运算计算"}
-计算以下表达式，结果使用最小非负剩余表示：
+求下列各式的最小非负余数。
 
-$$
-\begin{aligned}
-&\text{(1) } 37 \bmod 7, && \text{(2) } -17 \bmod 5, && \text{(3) } \left(29 + 38\right) \bmod 11, && \text{(4) } \left(23 \times 17\right) \bmod 13, \\
-    &\text{(5) } 2^{20} \bmod 7, && \text{(6) } 3^{100} \bmod 13, && \text{(7) } 7^{2026} \bmod 10.
-\end{aligned}
-$$ {numbered=false}
+1. $37\bmod7$。
+2. $\left(-17\right)\bmod5$。
+3. $\left(29+38\right)\bmod11$。
+4. $\left(23\cdot17\right)\bmod13$。
+5. $2^{20}\bmod7$。
+6. $3^{100}\bmod13$。
+7. $7^{2026}\bmod10$。
+
+**提示**　对最后三项，先找一个同余于 $1$ 或 $-1$ 的小次幂。
 :::
 
 ::: solution {fold="closed"}
-结果依次为 $2, 3, 1, 1, 4, 3, 9$。要点：
-
-1. $37 = 5 \times 7 + 2$；
-2. $-17 = \left(-4\right) \times 5 + 3$；
-3. $29 + 38 = 67 = 6 \times 11 + 1$；
-4. $23 \times 17 \equiv 10 \times 4 = 40 \equiv 1 \pmod{13}$；
-5. 由 $2^3 \equiv 1 \pmod{7}$ 得 $2^{20} = \left(2^3\right)^6 \cdot 2^2 \equiv 4 \pmod{7}$；
-6. 由 $3^3 \equiv 1 \pmod{13}$ 得 $3^{100} = \left(3^3\right)^{33} \cdot 3 \equiv 3 \pmod{13}$；
-7. 由 $7^4 \equiv 1 \pmod{10}$ 及 $2026 = 4 \times 506 + 2$ 得 $7^{2026} \equiv 7^2 = 49 \equiv 9 \pmod{10}$。
+1. $37=5\cdot7+2$，余 $2$。
+2. $-17=\left(-4\right)\cdot5+3$，余 $3$。
+3. $29+38=67=6\cdot11+1$，余 $1$。
+4. 模 $13$ 时，$23\cdot17\equiv10\cdot4=40$，余 $1$。
+5. 模 $7$ 时，$2^3\equiv1$。因 $20=3\cdot6+2$，余数是 $2^2=4$。
+6. 模 $13$ 时，$3^3=27\equiv1$。因 $100=3\cdot33+1$，余数是 $3$。
+7. 模 $10$ 时，$7^2\equiv-1$。因 $2026=2\cdot1013$，原数同余于 $\left(-1\right)^{1013}=-1$，余数是 $9$。
 :::
 
 ::: exercise {#ex-alg-6 title="欧几里得算法与贝祖等式"}
-使用欧几里得算法求 $\gcd\left(252, 198\right)$，并进一步利用扩展欧几里得算法求出一组整数 $x, y \in \ZZ$，满足 $252x + 198y = \gcd\left(252, 198\right)$。
+用欧几里得算法求 $\gcd\left(252,198\right)$，再求一组整数 $x,y$，使 $252x+198y$ 等于这个最大公约数。
+
+**提示**　从最后一个非零余数开始，逐步消去中间余数。
 :::
 
 ::: solution {fold="closed"}
-辗转相除得 $252 = 1 \times 198 + 54$，$198 = 3 \times 54 + 36$，$54 = 1 \times 36 + 18$，$36 = 2 \times 18 + 0$，故 $\gcd\left(252, 198\right) = 18$。反向代入：
+连续作带余除法，
 
 $$
 \begin{aligned}
-18 &= 54 - 36 \\
-  &= 54 - \left(198 - 3 \times 54\right) \\
-  &= 4 \times 54 - 198 \\
-  &= 4\left(252 - 198\right) - 198 \\
-  &= 4 \times 252 - 5 \times 198,
+252&=198+54,\\
+198&=3\cdot54+36,\\
+54&=36+18,\\
+36&=2\cdot18.
 \end{aligned}
 $$ {numbered=false}
 
-故可取整数解 $x = 4, y = -5$。
+最大公约数为 $18$。回代得
+
+$$
+\begin{aligned}
+18&=54-\left(198-3\cdot54\right)\\
+&=4\left(252-198\right)-198\\
+&=4\cdot252-5\cdot198.
+\end{aligned}
+$$ {numbered=false}
+
+故可取 $x=4,y=-5$。
 :::
 
 ::: exercise {#ex-alg-7 title="模逆元计算"}
-分别求：
+对下列各对 $\left(a,n\right)$，求 $a$ 模 $n$ 的乘法逆元。若不存在，说明原因。
 
-1. $3^{-1} \pmod{11}$；
-2. $7^{-1} \pmod{19}$；
-3. $17^{-1} \pmod{43}$；
-4. $6^{-1} \pmod{15}$；
-5. $23^{-1} \pmod{100}$。
+$$
+\begin{gathered}
+\left(3,11\right),\quad \left(7,19\right),\quad \left(17,43\right),\\
+\left(6,15\right),\quad \left(23,100\right).
+\end{gathered}
+$$ {numbered=false}
 
-若逆元不存在，请说明原因。
+**提示**　先用 @ref(thm-alg-bezout) 判断是否可逆，再把贝祖等式中 $a$ 的系数化为最小非负余数。
 :::
 
 ::: solution {fold="closed"}
-1. $4$（因 $3 \times 4 = 12 \equiv 1 \pmod{11}$）；
-2. $11$（因 $7 \times 11 = 77 \equiv 1 \pmod{19}$）；
-3. $38$（因 $17 \times 38 = 646 = 15 \times 43 + 1 \equiv 1 \pmod{43}$）；
-4. 不存在，因为 $\gcd\left(6, 15\right) = 3 \neq 1$；
-5. $87$（因 $23 \times 87 = 2001 \equiv 1 \pmod{100}$）。
+以最后一对为例，$100=4\cdot23+8$，$23=2\cdot8+7$，所以
+
+$$
+\begin{aligned}
+1&=8-7=3\cdot8-23\\
+&=3\cdot100-13\cdot23.
+\end{aligned}
+$$ {numbered=false}
+
+$-13$ 模 $100$ 余 $87$。其余各对同样可由下表的等式或公因子直接检验。
+
+| $\left(a,n\right)$ | 判定依据 | 逆元 |
+| --- | --- | --- |
+| $\left(3,11\right)$ | $4\cdot3-11=1$ | $4$ |
+| $\left(7,19\right)$ | $11\cdot7-4\cdot19=1$ | $11$ |
+| $\left(17,43\right)$ | $2\cdot43-5\cdot17=1$ | $38$ |
+| $\left(6,15\right)$ | $\gcd\left(6,15\right)=3$ | 不存在 |
+| $\left(23,100\right)$ | $3\cdot100-13\cdot23=1$ | $87$ |
 :::
 
 ::: exercise {#ex-alg-8 title="线性同余方程"}
-求解以下线性同余方程，给出对应模数下的全部不同解：
+在原模数下分别列出以下各式的全部不同解类。
 
-$$
-\text{(1) } 3x \equiv 7 \pmod{11}, \quad \text{(2) } 5x \equiv 2 \pmod{13}, \quad \text{(3) } 6x \equiv 8 \pmod{14}, \quad \text{(4) } 6x \equiv 5 \pmod{15}.
-$$ {numbered=false}
+1. $3x\equiv7\pmod{11}$。
+2. $5x\equiv2\pmod{13}$。
+3. $6x\equiv8\pmod{14}$。
+4. $6x\equiv5\pmod{15}$。
+
+**提示**　若系数与模数有公因子，先检查它是否整除右端。约分时记得同时缩小模数。
 :::
 
 ::: solution {fold="closed"}
-1. 两边同乘 $3^{-1} \equiv 4 \pmod{11}$ 得 $x \equiv 28 \equiv 6 \pmod{11}$；
-2. 两边同乘 $5^{-1} \equiv 8 \pmod{13}$ 得 $x \equiv 16 \equiv 3 \pmod{13}$；
-3. 因 $\gcd\left(6, 14\right) = 2 \mid 8$，约去 $2$ 得 $3x \equiv 4 \pmod{7}$，解得 $x \equiv 6 \pmod{7}$，故模 $14$ 下全部不同解为 $x \equiv 6, 13 \pmod{14}$；
-4. 无解，因为 $\gcd\left(6, 15\right) = 3 \nmid 5$。
+1. $3\cdot4\equiv1\pmod{11}$，故 $x\equiv28\equiv6\pmod{11}$。
+2. $5\cdot8\equiv1\pmod{13}$，故 $x\equiv16\equiv3\pmod{13}$。前两问乘以逆元都是可逆的步骤，解各自唯一。
+3. $\gcd\left(6,14\right)=2$。同除以 $2$ 得 $3x\equiv4\pmod7$。乘以 $5$ 得 $x\equiv6\pmod7$。写成 $x=6+7t$，按 $t$ 的奇偶性可知模 $14$ 下恰有 $6,13$ 两个解类。
+4. 无解。若有解，$6x-5$ 就是 $15$ 的倍数。但 $6x-5$ 模 $3$ 余 $1$。
 :::
 
 ::: exercise {#ex-alg-9 title="中国剩余定理"}
-求满足以下同余方程组的最小非负整数 $x$，并进一步写出该方程组的全部整数解：
+求下列方程组的最小非负整数解，再写出全部整数解。
 
 $$
 \begin{cases}
-      x \equiv 2 \pmod{3}, \\
-      x \equiv 3 \pmod{5}, \\
-      x \equiv 2 \pmod{7}.
-    \end{cases}
+x\equiv2\pmod3,\\
+x\equiv3\pmod5,\\
+x\equiv2\pmod7.
+\end{cases}
 $$ {numbered=false}
+
+**提示**　构造三个数，使每个数对一个模数余 $1$，对其余模数余 $0$。
 :::
 
 ::: solution {fold="closed"}
-令 $M = 3 \times 5 \times 7 = 105$，则 $M_1 = 35, M_2 = 21, M_3 = 15$，对应逆元满足 $35 \times 2 \equiv 1 \pmod{3}$、$21 \times 1 \equiv 1 \pmod{5}$、$15 \times 1 \equiv 1 \pmod{7}$。于是
+三个模数两两互素，乘积是 $105$。逐一除去一个模数，得到 $35,21,15$。它们分别模 $3,5,7$ 的余数为 $2,1,1$，相应逆元为 $2,1,1$。故 @ref(eq-alg-crt-sol) 给出
 
 $$
-x \equiv 2 \times 35 \times 2 + 3 \times 21 \times 1 + 2 \times 15 \times 1 = 233 \equiv 23 \pmod{105}.
+\begin{aligned}
+x&\equiv 2\cdot70+3\cdot21+2\cdot15\\
+ &\equiv233\equiv23\pmod{105}.
+\end{aligned}
 $$ {numbered=false}
 
-最小非负整数解为 $x = 23$，全部整数解为 $x = 23 + 105k$（$k \in \ZZ$）。
+$23$ 除以 $3,5,7$ 的余数确为 $2,3,2$。由 @ref(thm-alg-crt) 的唯一性，全部解为 $23+105t$，其中 $t\in\ZZ$，最小非负解是 $23$。
 :::
 
 ::: exercise {#ex-alg-10 title="模同余的运算相容性证明"}
-证明：若 $a \equiv b \pmod{n}$ 且 $c \equiv d \pmod{n}$，则 $a + c \equiv b + d \pmod{n}$、$ac \equiv bd \pmod{n}$，且对任意正整数 $k$ 有 $a^k \equiv b^k \pmod{n}$。并说明这些性质为何能保证剩余类环 $\ZZ_n$ 上的运算良定义。
+设 $n\ge2$，$a\equiv b\pmod n$ 且 $c\equiv d\pmod n$。证明 $a+c$ 与 $b+d$、$ac$ 与 $bd$ 分别模 $n$ 同余，并证明任意正整数 $k$ 都有 $a^k\equiv b^k\pmod n$。说明为什么剩余类上的加法与乘法良定义。
+
+**提示**　把两个差写成 $n$ 的倍数。乘积可先代入 $a=b+nu$ 和 $c=d+nv$ 再展开。
 :::
 
 ::: solution {fold="closed"}
-由题设 $n \mid \left(a - b\right)$ 且 $n \mid \left(c - d\right)$。因 $\left(a + c\right) - \left(b + d\right) = \left(a - b\right) + \left(c - d\right)$ 与 $ac - bd = a\left(c - d\right) + d\left(a - b\right)$ 均可被 $n$ 整除，故 $a + c \equiv b + d \pmod{n}$ 且 $ac \equiv bd \pmod{n}$。对正整数 $k$ 施数学归纳法：$k = 1$ 显然成立；若 $a^k \equiv b^k \pmod{n}$，结合 $a \equiv b \pmod{n}$ 及乘法相容性即得 $a^{k+1} \equiv b^{k+1} \pmod{n}$。这些性质表明，在 $\ZZ_n$ 中定义 $\left[a\right] + \left[c\right] \coloneqq \left[a + c\right]$ 与 $\left[a\right]\left[c\right] \coloneqq \left[ac\right]$ 时，替换代表元不改变所得剩余类，从而运算良定义。
+取整数 $u,v$ 使 $a=b+nu$，$c=d+nv$。于是
+
+$$
+\begin{gathered}
+\left(a+c\right)-\left(b+d\right)=n\left(u+v\right),\\
+ac-bd=n\left(bv+du+nuv\right).
+\end{gathered}
+$$ {numbered=false}
+
+两差都被 $n$ 整除。幂的结论在 $k=1$ 时由已知条件成立。若对 $k$ 成立，将 $a^k\equiv b^k$ 与 $a\equiv b$ 按已证的乘法相容性相乘，即得 $a^{k+1}\equiv b^{k+1}\pmod n$，归纳完成。
+
+$\left[a\right]=\left[b\right]$ 和 $\left[c\right]=\left[d\right]$ 表示两次选择的输入类相同。以上计算给出 $\left[a+c\right]=\left[b+d\right]$ 和 $\left[ac\right]=\left[bd\right]$，所以任意替换代表元都不会改变输出类。
 :::
 
 ### 群、子群、循环群与阿贝尔群

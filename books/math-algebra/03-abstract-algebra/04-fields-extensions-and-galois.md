@@ -48,13 +48,13 @@ title: "域、有限域、域扩张与伽罗瓦基础"
 ### 域的特征
 
 ::: definition {#def-alg-characteristic title="特征（Characteristic）"}
-设 $F$ 为域（或一般含幺环），记 $n \cdot 1_F \coloneqq \underbrace{1_F + \dots + 1_F}_{n\text{ 次}}$。若存在正整数 $n$ 使得 $n \cdot 1_F = 0_F$，则定义 $F$ 的特征为满足此条件的最小正整数
+设 $F$ 为域（或一般含幺环），记 $n \cdot 1_F \coloneqq \underbrace{1_F + \dots + 1_F}_{n\text{ 次}}$。记 $T=\left\{n\in\NN^+\mid n\cdot1_F=0_F\right\}$。若 $T$ 非空，则 $F$ 的特征是其中最小的正整数
 
 $$
-\Char\left(F\right) \coloneqq \min\left\{n \in \NN^+ \mid n \cdot 1_F = 0_F\right\};
+\Char\left(F\right) \coloneqq \min T.
 $$ {#eq-alg-characteristic}
 
-  若不存在这样的正整数，则定义 $\Char\left(F\right) \coloneqq 0$。
+若不存在这样的正整数，则定义 $\Char\left(F\right) \coloneqq 0$。
 :::
 
 例如 $\Char\left(\QQ\right) = \Char\left(\RR\right) = \Char\left(\CC\right) = 0$，而在 $\FF_5$ 中 $1 + 1 + 1 + 1 + 1 = 0$，故 $\Char\left(\FF_5\right) = 5$。
@@ -87,7 +87,7 @@ $$ {#eq-alg-characteristic}
 1. 任意有限域 $\FF_q$ 的元素个数必为某个素数幂，即
 
 $$
-q = p^n, \qquad p \text{ 为素数},\quad n \in \NN^+,
+q = p^n,\quad n \in \NN^+,
 $$ {#eq-alg-ff-order}
 
 其中 $p = \Char\left(\FF_q\right)$。反之，对每一个素数幂 $q = p^n$，均存在阶为 $q$ 的有限域，且在域同构意义下唯一。
@@ -109,9 +109,9 @@ $$ {#eq-alg-ff-poly}
 | **是否存在 $\FF_q$** | 是 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 |
 :::
 
-@ref(fig-alg-cayley-f4)直观对比了非素数模环 $\ZZ/6\ZZ$ 中的零因子结构与有限域 $\FF_4 = \FF_2[x]/(x^2+x+1)$ 的无零因子乘法凯莱表。
+读 @ref(fig-alg-cayley-f4) 时，先遮住两张乘法表中标为 $0$ 的行和列。左表中 $2\cdot3\equiv0\pmod6$，所以模 $6$ 的非零类中有零因子。右表中令 $\alpha$ 为 $x$ 在商环中的类，则 $\alpha^2=\alpha+1$，故 $\alpha\left(\alpha+1\right)=1$。右表剩下的九个乘积都非零，每一行也都恰有一个 $1$。
 
-![有限交换环 ℤ/6ℤ 与有限域 FF_4 的乘法凯莱表对比](../assets/figures/alg_cayley_table_z6_f4.png) {#fig-alg-cayley-f4 caption="有限交换环 ℤ/6ℤ 与有限域 FF_4 的乘法凯莱表对比"}
+![模 6 乘法表与四元域乘法表。方框标出两个非零元素相乘等于零的位置。](../assets/figures/alg_cayley_table_z6_f4.png) {#fig-alg-cayley-f4 caption="模 6 乘法表与四元域乘法表。方框标出两个非零元素相乘等于零的位置。"}
 
 ## 域扩张与有限扩张域的构造 {#sec-alg-extensions}
 
