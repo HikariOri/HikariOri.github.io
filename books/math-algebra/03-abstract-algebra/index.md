@@ -26,3 +26,5 @@ chapters:
 第三章先用 @ref(exa-alg-zn-unit) 判断哪些元素可以消去，再看 @ref(fig-alg-quotient-product) 中两行的乘积为什么会落在同一类。用 @ref(ex-alg-one-sided) 检验代表元的选择。读完 @ref(thm-alg-prime-maximal)，做第 44–47 题中的整数环问题。
 
 学习多项式环时，先在 @ref(ex-alg-monic-division) 中找出长除法真正用到的条件，再用第 51–55 题练习除法、回代和因式分解。读完 @ref(thm-alg-irred-field)，比较 @ref(ex-alg-four-elements) 中的两个四元商环。第 59、60 题接到下一章的有限域和域扩张。
+
+第四章从 @ref(prop-alg-simple-basis) 看余式的系数怎样成为坐标。对照 @ref(exa-alg-f4-construct) 和实验 1，沿四元域乘法表的对角线读出平方映射。用第 61–64 题练习扩张次数、本原元和子域。读完 @ref(thm-alg-galois-correspondence)，先遮住 @ref(tab-alg-fixed-fields) 的右列，逐行求出不动域，再用第 65–68 题练习自同构的作用、迹与范数。
