@@ -41,7 +41,7 @@ $$ {#eq-sets-builder}
 取条件 $0<x\leq 4$。在整数中得到 $\left\{1,2,3,4\right\}$，在实数中得到区间 $\left(0,4\right]$。左边的圆括号排除 $0$，右边的方括号保留 $4$。数 $1/2$ 只出现在第二个集合中。
 :::
 
-下表列出本书的数系约定。通过通常的嵌入把较小数系视为较大数系的子集，就有
+下表列出本书的数系约定。较小数系为较大数系的子集：
 
 $$
 \NN \subsetneq \ZZ \subsetneq \QQ \subsetneq \RR \subsetneq \CC.
@@ -115,7 +115,7 @@ $\emptyset$ 有零个元素，$\left\{\emptyset\right\}$ 有一个元素。因�
 :::
 
 ::: remark
-全集 $U$ 仅相对于给定论域（如实分析中的 $\RR$ 或概率论中的样本空间 $\Omega$）而言。在标准 ZFC 公理体系中，不存在包含“一切集合”的绝对全集（参见@ref(thm-sets-no-universal)）。
+全集 $U$ 仅相对于给定论域（如实分析中的 $\RR$ 或概率论中的样本空间 $\Omega$）而言。在标准 ZFC 公理体系中，不存在包含「一切集合」的绝对全集（参见@ref(thm-sets-no-universal)）。
 :::
 
 ## 幂集与子集计数 {#sec-sets-powersets}
@@ -161,10 +161,10 @@ $$ {#eq-sets-powerset-size}
 :::
 
 ::: example {#ex-sets-restricted-subsets title="固定一个必选项和一个禁选项"}
-有五门课可选，其中数学必须选，物理不能选，其他三门任选。删去这两个已经确定的选项，剩余选择与三元集的子集一一对应，故有 $2^3=8$ 种选法。
+有五门课可选，其中数学必须选，物理不能选，其他三门任选（可选可不选）。删去这两个已经确定的选项，剩余选择与三元集的子集一一对应，故有 $2^3=8$ 种选法。
 :::
 
-无穷集合的大小怎样比较，见 @ref(sec-sets-infinite) 和 @ref(sec-sets-cardinals)。幂集的大小总是严格超过原集合，见 @ref(thm-sets-cantor)。
+无穷集合的大小怎样比较，见 @ref(sec-sets-infinite) 和 @ref(sec-sets-cardinals)。幂集的大小总是严格超过原集合，见 @ref(thm-sets-cantor, text="康托尔定理（Cantor's Theorem）")。
 
 ## 集合运算与计数原理 {#sec-sets-operations}
 
@@ -308,7 +308,7 @@ $$
 =\sum_{\emptyset\neq J\subseteq I}
 \left(-1\right)^{\left\lvert J\right\rvert+1}
 \left\lvert\bigcap_{j\in J}A_j\right\rvert.
-$$ {#eq-sets-ie-general}
+$$ {#eq-sets-ie-general title="$n$ 个集合的容斥原理"}
 :::
 
 **证明思路**　固定一个人，只看右边哪些项算到了他。把一正一负的项配成对，最后应当只剩一次正计数。
@@ -318,15 +318,15 @@ $$ {#eq-sets-ie-general}
 
 **配对**　固定 $r\in K$。对每个不含 $r$ 的非空子集 $J\subseteq K$，将它与 $J\cup\left\{r\right\}$ 配对。两项的下标数相差一，符号相反，故对 $x$ 的贡献相消。
 
-**检查剩余项**　每个含 $r$ 且大小至少为二的子集都能删去 $r$ 找到配对。只剩下单元素集 $\left\{r\right\}$，它的贡献为 $+1$。
+**检查剩余项**　每个含 $r$ 且大小至少为 2 的子集都能删去 $r$ 找到配对。只剩下单元素集 $\left\{r\right\}$，它的贡献为 $+1$。
 
 所以并集中每个元素恰好计入一次。并集之外的元素没有任何贡献，等式成立。
 :::
 
-也可以用 @ref(def-sets-indicator) 中的示性函数把这段计数写成代数式。对固定的 $x$，只要它属于某个 $A_i$，下式右边的乘积中就有一个零因子：
+也可以用 @ref(def-sets-indicator, text="示性函数") 中的示性函数把这段计数写成代数式。对固定的 $x$，只要它属于某个 $A_i$，下式右边的乘积中就有一个零因子：
 
 $$
-\mathbf{1}_{\bigcup_i A_i}\left(x\right)
+\mathbf{1}_{\bigcup_{i \in I} A_i}\left(x\right)
 =1-\prod_{i=1}^n\left(1-\mathbf{1}_{A_i}\left(x\right)\right).
 $$ {numbered=false}
 
@@ -351,7 +351,7 @@ $$ {numbered=false}
 
 至少一封装对的有 $6-3+1=4$ 种。从全部 $3!=6$ 种中扣除，剩下 $2$ 种错排。按信的顺序列出所用信封，恰为 $\left(2,3,1\right)$ 与 $\left(3,1,2\right)$。
 
-推广到 $n$ 封信，指定 $k$ 封装对后，余下的有 $\left(n-k\right)!$ 种排法。选这 $k$ 封信有 $\binom{n}{k}$ 种方式，因此错排数为
+推广到 $n$ 封信，指定 $k$ 封装对后，余下的有 $\left(n-k\right)!$ 种排法。选这 $k$ 封信有 $\displaystyle{\binom{n}{k}}$ 种方式，因此错排数为
 
 $$
 \begin{aligned}

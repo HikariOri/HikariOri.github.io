@@ -111,7 +111,7 @@ $$ {numbered=false}
 ## 量化命题的否定 {#sec-lang-negation}
 
 ::: proposition {#prop-sets-quantifier-neg title="量词否定律"}
-对 $U$ 上的任意谓词 $P$，有
+对论域 $U$ 上的任意谓词 $P$，有
 
 $$
 \begin{aligned}
@@ -120,7 +120,7 @@ $$
 \neg\left(\exists x\in U,\ P\left(x\right)\right)
 &\equiv\forall x\in U,\ \neg P\left(x\right).
 \end{aligned}
-$$ {#eq-sets-quantifier-neg}
+$$ {#eq-sets-quantifier-neg title="量词否定律"}
 :::
 
 ::: proof
@@ -132,7 +132,7 @@ $$ {#eq-sets-quantifier-neg}
 
 $$
 \begin{aligned}
-&\neg\left(\exists t\in T,\ \forall p\in P,\ F\left(p,t\right)\right)\\
+\neg\left(\exists t\in T,\ \forall p\in P,\ F\left(p,t\right)\right)
 &\equiv\forall t\in T,\ \neg\left(\forall p\in P,\ F\left(p,t\right)\right)\\
 &\equiv\forall t\in T,\ \exists p\in P,\ \neg F\left(p,t\right).
 \end{aligned}
@@ -146,10 +146,7 @@ $$ {numbered=false}
 把 $\varepsilon$ 看作允许的误差，$N$ 看作从哪一项开始检查。实数列 $a_n$ 收敛到 $L$ 的含义是
 
 $$
-\begin{aligned}
-&\forall\varepsilon>0,\ \exists N\in\NN^+,\ \forall n\in\NN^+,\\
-&\qquad n\geq N\ \to\ \left\lvert a_n-L\right\rvert<\varepsilon.
-\end{aligned}
+\forall\varepsilon>0,\ \exists N\in\NN^+,\ \forall n\in\NN^+, n\geq N\ \to\ \left\lvert a_n-L\right\rvert<\varepsilon.
 $$ {numbered=false}
 
 读到 $\exists N$ 时，误差已经给出，后面要检查的 $n$ 还没有选。**对固定的误差，所选 $N$ 必须使所有 $n\ge N$ 同时满足误差要求。**
@@ -169,10 +166,7 @@ $$ {numbered=false}
 要否定收敛到指定的 $L$，除了翻转三个量词，还要否定最里面的蕴含式。按上一章的规则，必须让前提成立、结论失败。
 
 $$
-\begin{aligned}
-&\exists\varepsilon>0,\ \forall N\in\NN^+,\ \exists n\in\NN^+,\\
-&\qquad n\geq N\ \land\ \left\lvert a_n-L\right\rvert\geq\varepsilon.
-\end{aligned}
+\exists\varepsilon>0,\ \forall N\in\NN^+,\ \exists n\in\NN^+, n\geq N\ \land\ \left\lvert a_n-L\right\rvert\geq\varepsilon.
 $$ {numbered=false}
 
 ::: example {#ex-lang-alternating title="否定一个候选值与否定所有候选值"}
@@ -189,10 +183,7 @@ $$ {numbered=false}
 令 $P\left(x\right)$ 表示 $x^2=a$。唯一存在的否定包括无解和至少有两个不同解两种情况，即
 
 $$
-\begin{aligned}
-&\left(\forall x\in\RR,\ \neg P\left(x\right)\right)\\
-&\quad\lor\left(\exists x,y\in\RR,\ x\ne y\land P\left(x\right)\land P\left(y\right)\right).
-\end{aligned}
+\left(\forall x\in\RR,\ \neg P\left(x\right)\right)\lor\left(\exists x,y\in\RR,\ x\ne y\land P\left(x\right)\land P\left(y\right)\right).
 $$ {numbered=false}
 
 当 $a<0$ 时无实根。当 $a>0$ 时有两个不同实根 $\pm\sqrt a$。仅当 $a=0$ 时实根唯一，故否定命题成立当且仅当 $a\ne0$。
