@@ -1,0 +1,1301 @@
+原文件（相对 books/math-analysis）	原行号	原页面	保留 ID	拟归属	原题名或图表说明	入链来源（基线 73b43d8）
+index.md	2	math-analysis	math-analysis	卷首页	「分析学」	—
+01-mathematical-analysis/index.md	2	part-calc	part-calc	第 1 篇	「数学分析」	books/math-probability/01-probability-theory/04-multivariate-and-transforms.md#L290、ch-va-algebra-curves#L8、blogs/sympy-intro/index.md#L13、about/index.md#L11
+01-mathematical-analysis/01-limits-and-continuity.md	2	ch-calc-limits	ch-calc-limits	第 1 篇第 1 章	「函数、极限与连续性」	—
+01-mathematical-analysis/01-limits-and-continuity.md	10	ch-calc-limits	sec-calc-functions	第 1 篇第 1 章	「函数映射与实数完备性」	—
+01-mathematical-analysis/01-limits-and-continuity.md	16	ch-calc-limits	tab-calc-func-types	第 1 篇第 1 章	「微积分中按维度划分的四类基本函数」	ch-calc-limits#L14
+01-mathematical-analysis/01-limits-and-continuity.md	31	ch-calc-limits	ax-calc-completeness	第 1 篇第 1 章	「实数的完备性（上确界原理）」	ch-calc-limits#L45、ch-calc-limits#L52、ch-calc-limits#L219
+01-mathematical-analysis/01-limits-and-continuity.md	37	ch-calc-limits	sec-calc-limits	第 1 篇第 2 章	「数列极限与函数极限」	—
+01-mathematical-analysis/01-limits-and-continuity.md	41	ch-calc-limits	def-calc-seq-limit	第 1 篇第 2 章	「数列极限」	—
+01-mathematical-analysis/01-limits-and-continuity.md	47	ch-calc-limits	thm-calc-mct	第 1 篇第 2 章	「单调有界收敛定理（Monotone Convergence Theorem）」	ch-calc-limits#L68、ch-calc-limits#L167、ch-calc-series-transforms#L34
+01-mathematical-analysis/01-limits-and-continuity.md	61	ch-calc-limits	thm-calc-bw	第 1 篇第 3 章	「波尔查诺–魏尔斯特拉斯定理（Bolzano–Weierstrass Theorem）」	ch-calc-limits#L71、ch-calc-limits#L227、ch-calc-limits#L229、ch-calc-limits#L237
+01-mathematical-analysis/01-limits-and-continuity.md	77	ch-calc-limits	def-calc-limit	第 1 篇第 4 章	「函数极限的 $\\varepsilon$-$\\delta$ 定义」	ch-calc-limits#L98、ch-calc-limits#L171
+01-mathematical-analysis/01-limits-and-continuity.md	82	ch-calc-limits	eq-calc-epsilon-delta	第 1 篇第 4 章	—	ch-calc-limits#L87
+01-mathematical-analysis/01-limits-and-continuity.md	89	ch-calc-limits	thm-calc-limit-unique	第 1 篇第 4 章	「函数极限的唯一性与局部有界性」	ch-calc-limits#L219
+01-mathematical-analysis/01-limits-and-continuity.md	111	ch-calc-limits	thm-calc-squeeze	第 1 篇第 4 章	「夹逼定理（Squeeze Theorem）」	ch-calc-limits#L159
+01-mathematical-analysis/01-limits-and-continuity.md	125	ch-calc-limits	thm-calc-heine-bridge	第 1 篇第 4 章	「海涅定理（归结原则，Heine's Theorem）」	—
+01-mathematical-analysis/01-limits-and-continuity.md	133	ch-calc-limits	tab-calc-equiv-infinitesimals	第 1 篇第 5 章	「常用等价无穷小速查表（当 $x \\to 0$ 时）」	ch-calc-limits#L131
+01-mathematical-analysis/01-limits-and-continuity.md	145	ch-calc-limits	prop-calc-important-limits	第 1 篇第 5 章	「四个基本重要极限」	ch-calc-single#L74
+01-mathematical-analysis/01-limits-and-continuity.md	155	ch-calc-limits	eq-calc-important-limits	第 1 篇第 5 章	—	—
+01-mathematical-analysis/01-limits-and-continuity.md	170	ch-calc-limits	ex-calc-limit-square	第 1 篇第 4 章	「利用 $\\varepsilon$-$\\delta$ 定义验证极限」	—
+01-mathematical-analysis/01-limits-and-continuity.md	174	ch-calc-limits	sec-calc-continuity	第 1 篇第 6 章	「连续函数与闭区间连续性定理」	—
+01-mathematical-analysis/01-limits-and-continuity.md	178	ch-calc-limits	def-calc-continuity	第 1 篇第 6 章	「函数在一点的连续性」	—
+01-mathematical-analysis/01-limits-and-continuity.md	183	ch-calc-limits	eq-calc-continuity	第 1 篇第 6 章	—	ch-calc-limits#L188
+01-mathematical-analysis/01-limits-and-continuity.md	192	ch-calc-limits	tab-calc-cont-hierarchy	第 1 篇第 6 章	「连续性与正则性的强弱谱系」	ch-calc-limits#L190
+01-mathematical-analysis/01-limits-and-continuity.md	208	ch-calc-limits	thm-calc-ivt	第 1 篇第 6 章	「介值定理（Intermediate Value Theorem）与零点存在定理」	—
+01-mathematical-analysis/01-limits-and-continuity.md	222	ch-calc-limits	thm-calc-evt	第 1 篇第 6 章	「魏尔斯特拉斯最值定理（Extreme Value Theorem）」	books/math-optimization/01-optimization-theory/01-fundamentals-and-programming.md#L77、ch-calc-limits#L241、ch-calc-single#L151
+01-mathematical-analysis/01-limits-and-continuity.md	232	ch-calc-limits	thm-calc-heine-cantor	第 1 篇第 6 章	「海涅–康托尔一致连续性定理（Heine–Cantor Theorem）」	ch-calc-limits#L241、ch-calc-limits#L241、ch-calc-single#L241、ch-calc-multi#L300
+01-mathematical-analysis/02-single-variable-calculus.md	2	ch-calc-single	ch-calc-single	第 2 篇	「一元微分学与一元积分学」	—
+01-mathematical-analysis/02-single-variable-calculus.md	10	ch-calc-single	sec-calc-diff1	第 2 篇	「一元微分学」	—
+01-mathematical-analysis/02-single-variable-calculus.md	16	ch-calc-single	def-calc-derivative	第 2 篇	「导数（Derivative）」	ch-calc-single#L33、ch-calc-single#L59、ch-calc-single#L74
+01-mathematical-analysis/02-single-variable-calculus.md	21	ch-calc-single	eq-calc-derivative	第 2 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	30	ch-calc-single	fig-calc-derivative	第 2 篇	「导数、切线与一阶线性微分近似的几何示意」	ch-calc-single#L39
+01-mathematical-analysis/02-single-variable-calculus.md	32	ch-calc-single	ex-calc-derivative-square	第 2 篇	「平方函数的导数与物理语义」	—
+01-mathematical-analysis/02-single-variable-calculus.md	44	ch-calc-single	def-calc-differential	第 2 篇	「微分（Differential）」	—
+01-mathematical-analysis/02-single-variable-calculus.md	49	ch-calc-single	eq-calc-diff-expansion	第 2 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	54	ch-calc-single	prop-calc-diff-cont	第 2 篇	「可微必连续」	ch-calc-single#L123
+01-mathematical-analysis/02-single-variable-calculus.md	76	ch-calc-single	tab-calc-basic-derivs	第 2 篇	「基本初等函数求导公式」	ch-calc-single#L74
+01-mathematical-analysis/02-single-variable-calculus.md	98	ch-calc-single	thm-calc-chain-rule	第 2 篇	「一元链式法则（Chain Rule）」	—
+01-mathematical-analysis/02-single-variable-calculus.md	103	ch-calc-single	eq-calc-chain-rule	第 2 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	130	ch-calc-single	eq-calc-leibniz-deriv	第 2 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	138	ch-calc-single	lem-calc-fermat	第 2 篇	「费马引理（Fermat's Theorem）」	ch-calc-single#L151、ch-calc-opt-de#L60、ch-calc-numerical-adv#L89
+01-mathematical-analysis/02-single-variable-calculus.md	146	ch-calc-single	thm-calc-rolle	第 2 篇	「罗尔定理（Rolle's Theorem）」	ch-calc-single#L169、ch-calc-single#L181、ch-calc-series-transforms#L132
+01-mathematical-analysis/02-single-variable-calculus.md	154	ch-calc-single	thm-calc-mvt	第 2 篇	「拉格朗日中值定理（Mean Value Theorem）」	ch-calc-single#L194、ch-calc-single#L280、ch-calc-multi#L51、ch-calc-multi#L123
+01-mathematical-analysis/02-single-variable-calculus.md	159	ch-calc-single	eq-calc-mvt	第 2 篇	—	ch-calc-single#L169
+01-mathematical-analysis/02-single-variable-calculus.md	172	ch-calc-single	thm-calc-cauchy-mvt	第 2 篇	「柯西中值定理（Cauchy's Mean Value Theorem）」	—
+01-mathematical-analysis/02-single-variable-calculus.md	177	ch-calc-single	eq-calc-cauchy-mvt	第 2 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	186	ch-calc-single	thm-calc-lhopital	第 2 篇	「洛必达法则（L'Hôpital's Rule）」	ch-calc-limits#L143
+01-mathematical-analysis/02-single-variable-calculus.md	200	ch-calc-single	eq-calc-curvature	第 2 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	204	ch-calc-single	sec-calc-int1	第 3 篇	「一元积分学」	ch-calc-limits#L241
+01-mathematical-analysis/02-single-variable-calculus.md	208	ch-calc-single	def-calc-antiderivative	第 3 篇	「原函数与不定积分」	—
+01-mathematical-analysis/02-single-variable-calculus.md	213	ch-calc-single	eq-calc-indef-integral	第 3 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	218	ch-calc-single	tab-calc-basic-integrals	第 3 篇	「基本初等函数不定积分公式」	ch-calc-single#L216
+01-mathematical-analysis/02-single-variable-calculus.md	233	ch-calc-single	def-calc-riemann-integral	第 3 篇	「黎曼和与黎曼定积分」	—
+01-mathematical-analysis/02-single-variable-calculus.md	238	ch-calc-single	eq-calc-riemann-sum	第 3 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	247	ch-calc-single	thm-calc-ftc	第 3 篇	「微积分基本定理（Fundamental Theorem of Calculus）」	ch-calc-single#L287、ch-calc-multi#L300、ch-calc-vector#L161、ch-calc-vector#L181、ch-calc-opt-de#L151、ch-va-theorems-helmholtz#L14
+01-mathematical-analysis/02-single-variable-calculus.md	262	ch-calc-single	eq-calc-ftc	第 3 篇	—	ch-calc-single#L319、ch-calc-vector#L131、ch-calc-vector#L226、ch-calc-series-transforms#L134
+01-mathematical-analysis/02-single-variable-calculus.md	293	ch-calc-single	eq-calc-sub	第 3 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	299	ch-calc-single	eq-calc-ibp	第 3 篇	—	ch-calc-single#L319、ch-calc-series-transforms#L134、ch-calc-series-transforms#L312、ch-calc-numerical-adv#L98
+01-mathematical-analysis/02-single-variable-calculus.md	303	ch-calc-single	prop-calc-symmetry-wallis	第 3 篇	「定积分对称性、区间再现公式、积分中值定理与华里士公式」	—
+01-mathematical-analysis/02-single-variable-calculus.md	315	ch-calc-single	eq-calc-wallis	第 3 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	318	ch-calc-single	ex-calc-ftc	第 3 篇	「牛顿–莱布尼茨公式与分部积分」	—
+01-mathematical-analysis/02-single-variable-calculus.md	330	ch-calc-single	def-calc-improper-integral	第 3 篇	「两类反常积分」	—
+01-mathematical-analysis/02-single-variable-calculus.md	335	ch-calc-single	eq-calc-improper-int	第 3 篇	—	—
+01-mathematical-analysis/02-single-variable-calculus.md	353	ch-calc-single	tab-calc-int-apps	第 3 篇	「一元定积分的核心几何、物理与概率应用」	ch-calc-single#L351
+01-mathematical-analysis/03-multivariable-calculus.md	2	ch-calc-multi	ch-calc-multi	第 5 篇	「多元微分学与多元积分学」	ch-va-algebra-curves#L8
+01-mathematical-analysis/03-multivariable-calculus.md	10	ch-calc-multi	sec-calc-diffn	第 5 篇	「多元微分学」	books/math-algebra/02-matrix-analysis/07-structures-and-applications.md#L8、books/math-algebra/04-matrix-calculus/index.md#L16
+01-mathematical-analysis/03-multivariable-calculus.md	18	ch-calc-multi	ex-calc-multi-limit	第 5 篇	「依赖路径的多元极限」	—
+01-mathematical-analysis/03-multivariable-calculus.md	24	ch-calc-multi	def-calc-partial-derivative	第 5 篇	「偏导数（Partial Derivative）」	—
+01-mathematical-analysis/03-multivariable-calculus.md	29	ch-calc-multi	eq-calc-partial-deriv	第 5 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	36	ch-calc-multi	thm-calc-schwarz	第 5 篇	「克莱罗–施瓦茨定理（Clairaut / Schwarz 混合偏导交换定理）」	ch-calc-multi#L203、ch-calc-vector#L86
+01-mathematical-analysis/03-multivariable-calculus.md	41	ch-calc-multi	eq-calc-schwarz	第 5 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	76	ch-calc-multi	def-calc-total-diff	第 5 篇	「全微分与弗雷歇导数」	books/math-algebra/04-matrix-calculus/01-vector-derivatives.md#L10、books/math-algebra/04-matrix-calculus/02-matrix-gradients.md#L10
+01-mathematical-analysis/03-multivariable-calculus.md	81	ch-calc-multi	eq-calc-frechet	第 5 篇	—	ch-calc-multi#L121、ch-calc-multi#L121
+01-mathematical-analysis/03-multivariable-calculus.md	89	ch-calc-multi	eq-calc-total-diff-nd	第 5 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	95	ch-calc-multi	eq-calc-gradient	第 5 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	104	ch-calc-multi	eq-calc-dir-deriv-def	第 5 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	108	ch-calc-multi	thm-calc-c1-diff	第 5 篇	「可微性充分条件与方向导数公式」	ch-calc-multi#L142、books/math-algebra/04-matrix-calculus/01-vector-derivatives.md#L33
+01-mathematical-analysis/03-multivariable-calculus.md	115	ch-calc-multi	eq-calc-dir-deriv	第 5 篇	—	ch-calc-multi#L145
+01-mathematical-analysis/03-multivariable-calculus.md	149	ch-calc-multi	eq-calc-implicit-normal	第 5 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	153	ch-calc-multi	fig-calc-grad-field	第 5 篇	「二元标量场的等值线与处处正交的梯度向量场 ∇ f」	ch-calc-multi#L145
+01-mathematical-analysis/03-multivariable-calculus.md	166	ch-calc-multi	eq-calc-jacobian	第 5 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	170	ch-calc-multi	thm-calc-multi-chain-rule	第 5 篇	「多元链式法则（Multivariable Chain Rule）」	ch-calc-multi#L309、ch-calc-vector#L131、ch-va-theorems-helmholtz#L25
+01-mathematical-analysis/03-multivariable-calculus.md	175	ch-calc-multi	eq-calc-multi-chain	第 5 篇	—	ch-calc-multi#L178、ch-calc-numerical-adv#L37
+01-mathematical-analysis/03-multivariable-calculus.md	189	ch-calc-multi	eq-calc-hessian	第 5 篇	—	ch-calc-vector#L53
+01-mathematical-analysis/03-multivariable-calculus.md	193	ch-calc-multi	tab-calc-grad-jac-hess	第 5 篇	「导数、梯度、雅可比矩阵与海森矩阵的维度与阶数对照」	ch-calc-multi#L191
+01-mathematical-analysis/03-multivariable-calculus.md	210	ch-calc-multi	sec-calc-intn	第 6 篇	「多元积分学」	books/rendering-knowledge/03-pipeline-and-classic/games101-overview.md#L385、books/rendering-knowledge/03-pipeline-and-classic/games101-overview.md#L649
+01-mathematical-analysis/03-multivariable-calculus.md	218	ch-calc-multi	thm-calc-fubini	第 6 篇	「富比尼定理（Fubini's Theorem）」	ch-calc-multi#L276、ch-calc-vector#L181、ch-calc-series-transforms#L287
+01-mathematical-analysis/03-multivariable-calculus.md	226	ch-calc-multi	eq-calc-fubini	第 6 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	239	ch-calc-multi	eq-calc-change-var	第 6 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	243	ch-calc-multi	tab-calc-coord-jacobians	第 6 篇	「常用坐标系变换及其雅可比行列式与体积微元」	ch-calc-multi#L241、ch-calc-multi#L267
+01-mathematical-analysis/03-multivariable-calculus.md	258	ch-calc-multi	prop-calc-gaussian-int	第 6 篇	「高斯积分（Gaussian Integral）」	—
+01-mathematical-analysis/03-multivariable-calculus.md	263	ch-calc-multi	eq-calc-gaussian-int	第 6 篇	—	—
+01-mathematical-analysis/03-multivariable-calculus.md	289	ch-calc-multi	thm-calc-leibniz-rule	第 6 篇	「莱布尼茨积分法则（Leibniz Integral Rule）」	ch-calc-numerical-adv#L89
+01-mathematical-analysis/03-multivariable-calculus.md	294	ch-calc-multi	eq-calc-leibniz-rule	第 6 篇	—	ch-calc-multi#L309
+01-mathematical-analysis/04-vector-calculus.md	2	ch-calc-vector	ch-calc-vector	第 7 篇	「向量分析与流形积分定理」	ch-va-algebra-curves#L8
+01-mathematical-analysis/04-vector-calculus.md	10	ch-calc-vector	sec-calc-vec-ops	第 7 篇	「向量微分算子与向量场分类」	—
+01-mathematical-analysis/04-vector-calculus.md	22	ch-calc-vector	tab-calc-nabla-ops	第 7 篇	「由 $\\nabla$ 算子构造的四种核心空间微分算子」	ch-calc-vector#L20
+01-mathematical-analysis/04-vector-calculus.md	31	ch-calc-vector	def-calc-div-curl-lap	第 7 篇	「散度、旋度与拉普拉斯算子」	—
+01-mathematical-analysis/04-vector-calculus.md	38	ch-calc-vector	eq-calc-divergence	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	51	ch-calc-vector	eq-calc-curl	第 7 篇	—	ch-calc-vector#L86
+01-mathematical-analysis/04-vector-calculus.md	62	ch-calc-vector	eq-calc-laplacian	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	67	ch-calc-vector	prop-calc-vec-identities	第 7 篇	「向量分析基本微分恒等式」	—
+01-mathematical-analysis/04-vector-calculus.md	72	ch-calc-vector	eq-calc-curl-grad	第 7 篇	—	ch-calc-vector#L86、ch-calc-vector#L105、ch-calc-vector#L108
+01-mathematical-analysis/04-vector-calculus.md	76	ch-calc-vector	eq-calc-div-curl	第 7 篇	—	ch-calc-vector#L86、ch-calc-vector#L105
+01-mathematical-analysis/04-vector-calculus.md	80	ch-calc-vector	eq-calc-curl-curl	第 7 篇	—	ch-calc-vector#L96
+01-mathematical-analysis/04-vector-calculus.md	111	ch-calc-vector	sec-calc-line-surface	第 7 篇	「曲线积分与曲面积分」	—
+01-mathematical-analysis/04-vector-calculus.md	117	ch-calc-vector	def-calc-line-integrals	第 7 篇	「第一类与第二类曲线积分」	—
+01-mathematical-analysis/04-vector-calculus.md	122	ch-calc-vector	eq-calc-line-scalar	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	128	ch-calc-vector	eq-calc-line-vector	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	135	ch-calc-vector	eq-calc-line-ftc	第 7 篇	—	ch-calc-vector#L226
+01-mathematical-analysis/04-vector-calculus.md	143	ch-calc-vector	def-calc-surface-integrals	第 7 篇	「第一类与第二类曲面积分」	—
+01-mathematical-analysis/04-vector-calculus.md	148	ch-calc-vector	eq-calc-surf-scalar	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	154	ch-calc-vector	eq-calc-surf-flux	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	159	ch-calc-vector	sec-calc-int-theorems	第 7 篇	「向量分析三大积分定理与广义斯托克斯定理」	—
+01-mathematical-analysis/04-vector-calculus.md	163	ch-calc-vector	thm-calc-green	第 7 篇	「格林定理（Green's Theorem）」	ch-calc-vector#L213、ch-calc-vector#L226、ch-va-theorems-helmholtz#L44
+01-mathematical-analysis/04-vector-calculus.md	168	ch-calc-vector	eq-calc-green	第 7 篇	—	ch-calc-vector#L190、ch-calc-vector#L190、ch-calc-vector#L194
+01-mathematical-analysis/04-vector-calculus.md	193	ch-calc-vector	ex-calc-green-area	第 7 篇	「利用格林定理计算面积」	—
+01-mathematical-analysis/04-vector-calculus.md	205	ch-calc-vector	thm-calc-stokes	第 7 篇	「斯托克斯定理（Stokes' Theorem）」	ch-calc-vector#L226、ch-va-theorems-helmholtz#L98
+01-mathematical-analysis/04-vector-calculus.md	210	ch-calc-vector	eq-calc-stokes	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	215	ch-calc-vector	thm-calc-gauss	第 7 篇	「高斯散度定理（Gauss's Divergence Theorem）」	ch-calc-vector#L226、ch-va-theorems-helmholtz#L78
+01-mathematical-analysis/04-vector-calculus.md	220	ch-calc-vector	eq-calc-gauss	第 7 篇	—	—
+01-mathematical-analysis/04-vector-calculus.md	230	ch-calc-vector	eq-calc-gen-stokes	第 7 篇	—	ch-calc-vector#L232
+01-mathematical-analysis/05-series-and-transforms.md	2	ch-calc-series-transforms	ch-calc-series-transforms	第 4 篇	「无穷级数、泰勒展开与积分变换」	—
+01-mathematical-analysis/05-series-and-transforms.md	10	ch-calc-series-transforms	sec-calc-series	第 4 篇	「数项级数与函数项级数」	—
+01-mathematical-analysis/05-series-and-transforms.md	18	ch-calc-series-transforms	tab-calc-series-tests	第 4 篇	「数项级数常用收敛判别法汇总」	ch-calc-series-transforms#L16
+01-mathematical-analysis/05-series-and-transforms.md	29	ch-calc-series-transforms	prop-calc-leibniz-series	第 4 篇	「莱布尼茨交错级数判别法（Alternating Series Test）」	—
+01-mathematical-analysis/05-series-and-transforms.md	41	ch-calc-series-transforms	def-calc-uniform-conv	第 4 篇	「一致收敛（Uniform Convergence）」	ch-ca-residues#L16
+01-mathematical-analysis/05-series-and-transforms.md	45	ch-calc-series-transforms	thm-calc-weierstrass-m	第 4 篇	「魏尔斯特拉斯优级数判别法（Weierstrass $M$-test）」	ch-calc-series-transforms#L76、ch-calc-opt-de#L172、ch-ca-residues#L16
+01-mathematical-analysis/05-series-and-transforms.md	66	ch-calc-series-transforms	sec-calc-taylor	第 4 篇	「幂级数与泰勒展开」	—
+01-mathematical-analysis/05-series-and-transforms.md	74	ch-calc-series-transforms	eq-calc-cauchy-hadamard	第 4 篇	—	—
+01-mathematical-analysis/05-series-and-transforms.md	86	ch-calc-series-transforms	thm-calc-taylor	第 2 篇	「泰勒定理（Taylor's Theorem）」	books/math-probability/02-stochastic-processes/04-ito-calculus.md#L12、books/math-probability/02-stochastic-processes/04-ito-calculus.md#L149、books/math-applied/03-financial-mathematics/04-fixed-income-and-interest-rates.md#L40、ch-calc-limits#L143、ch-ca-residues#L37
+01-mathematical-analysis/05-series-and-transforms.md	91	ch-calc-series-transforms	eq-calc-taylor	第 2 篇	—	ch-calc-numerical-adv#L14
+01-mathematical-analysis/05-series-and-transforms.md	99	ch-calc-series-transforms	eq-calc-lagrange-rem	第 2 篇	—	ch-calc-series-transforms#L111、ch-calc-series-transforms#L132
+01-mathematical-analysis/05-series-and-transforms.md	105	ch-calc-series-transforms	eq-calc-integral-rem	第 3 篇	—	ch-calc-series-transforms#L134
+01-mathematical-analysis/05-series-and-transforms.md	148	ch-calc-series-transforms	tab-calc-maclaurin	第 4 篇	「常见初等函数的麦克劳林级数展开与收敛区间」	ch-calc-series-transforms#L146
+01-mathematical-analysis/05-series-and-transforms.md	159	ch-calc-series-transforms	fig-calc-taylor	第 4 篇	「sin x 在原点处的各阶麦克劳林多项式逼近」	ch-calc-series-transforms#L146
+01-mathematical-analysis/05-series-and-transforms.md	163	ch-calc-series-transforms	thm-calc-taylor-multi	第 5 篇	「多元二阶泰勒展开」	books/math-optimization/01-optimization-theory/01-fundamentals-and-programming.md#L91、books/math-applied/03-financial-mathematics/05-derivatives-and-stochastic-finance.md#L106、ch-calc-multi#L203、books/math-algebra/04-matrix-calculus/01-vector-derivatives.md#L192
+01-mathematical-analysis/05-series-and-transforms.md	168	ch-calc-series-transforms	eq-calc-taylor-multi	第 5 篇	—	ch-calc-series-transforms#L172、ch-calc-opt-de#L16
+01-mathematical-analysis/05-series-and-transforms.md	175	ch-calc-series-transforms	sec-calc-fourier	第 11 篇	「傅里叶分析与积分变换」	—
+01-mathematical-analysis/05-series-and-transforms.md	181	ch-calc-series-transforms	def-calc-fourier-series	第 11 篇	「傅里叶级数（Fourier Series）」	books/math-statistics/02-time-series/01-foundations-correlation-smoothing.md#L21、ch-ca-transforms#L20
+01-mathematical-analysis/05-series-and-transforms.md	189	ch-calc-series-transforms	eq-calc-fourier-series	第 11 篇	—	—
+01-mathematical-analysis/05-series-and-transforms.md	199	ch-calc-series-transforms	eq-calc-fourier-coeff	第 11 篇	—	ch-calc-series-transforms#L205
+01-mathematical-analysis/05-series-and-transforms.md	204	ch-calc-series-transforms	thm-calc-parseval	第 11 篇	「帕塞瓦尔恒等式（Parseval's Identity）」	ch-ca-transforms#L45
+01-mathematical-analysis/05-series-and-transforms.md	212	ch-calc-series-transforms	eq-calc-parseval	第 11 篇	—	ch-calc-series-transforms#L225
+01-mathematical-analysis/05-series-and-transforms.md	230	ch-calc-series-transforms	fig-calc-fourier-gibbs	第 11 篇	「方波的傅里叶级数部分和与间断点附近的吉布斯过冲现象」	ch-calc-series-transforms#L228
+01-mathematical-analysis/05-series-and-transforms.md	236	ch-calc-series-transforms	def-calc-fourier-transform	第 10 篇	「连续傅里叶变换与逆变换」	ch-ca-transforms#L66
+01-mathematical-analysis/05-series-and-transforms.md	242	ch-calc-series-transforms	eq-calc-fourier	第 10 篇	—	books/math-probability/01-probability-theory/02-expectations-and-moments.md#L350、ch-calc-series-transforms#L287
+01-mathematical-analysis/05-series-and-transforms.md	247	ch-calc-series-transforms	tab-calc-taylor-vs-fourier	第 10 篇	「泰勒展开与傅里叶展开的核心特性对比」	ch-calc-series-transforms#L245
+01-mathematical-analysis/05-series-and-transforms.md	258	ch-calc-series-transforms	def-calc-convolution	第 10 篇	「连续卷积与离散卷积」	—
+01-mathematical-analysis/05-series-and-transforms.md	263	ch-calc-series-transforms	eq-calc-convolution	第 10 篇	—	—
+01-mathematical-analysis/05-series-and-transforms.md	268	ch-calc-series-transforms	thm-calc-conv-theorem	第 10 篇	「卷积定理（Convolution Theorem）」	books/math-differential-equations/01-ode-and-pde/05-analytic-methods-and-transforms.md#L177
+01-mathematical-analysis/05-series-and-transforms.md	273	ch-calc-series-transforms	eq-calc-conv-theorem	第 10 篇	—	—
+01-mathematical-analysis/05-series-and-transforms.md	304	ch-calc-series-transforms	def-calc-laplace-transform	第 10 篇	「单边拉普拉斯变换（Laplace Transform）」	—
+01-mathematical-analysis/05-series-and-transforms.md	309	ch-calc-series-transforms	eq-calc-laplace	第 10 篇	—	—
+01-mathematical-analysis/05-series-and-transforms.md	316	ch-calc-series-transforms	eq-calc-laplace-deriv	第 10 篇	—	—
+01-mathematical-analysis/05-series-and-transforms.md	322	ch-calc-series-transforms	tab-calc-other-transforms	第 10 篇	「工程与现代分析中常用的其他重要变换工具」	ch-calc-series-transforms#L320
+01-mathematical-analysis/06-optimization-and-ode-pde.md	2	ch-calc-opt-de	ch-calc-opt-de	第 5 篇	「数学优化、常微分方程与偏微分方程」	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	10	ch-calc-opt-de	sec-calc-opt	最优化·算法	「数学优化与约束极值理论」	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	22	ch-calc-opt-de	eq-calc-gd	最优化·算法	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	30	ch-calc-opt-de	eq-calc-newton-opt	最优化·算法	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	36	ch-calc-opt-de	tab-calc-opt-algs	最优化·算法	「现代数值优化与机器学习中的常用迭代算法」	ch-calc-opt-de#L34
+01-mathematical-analysis/06-optimization-and-ode-pde.md	51	ch-calc-opt-de	thm-calc-lagrange	最优化·约束	「拉格朗日乘数法（Lagrange Multipliers）」	books/math-optimization/01-optimization-theory/04-duality-kkt-and-constrained-methods.md#L8、books/math-applied/03-financial-mathematics/03-risk-management-and-portfolio-theory.md#L108、books/math-applied/03-financial-mathematics/06-quant-statistics-and-defi-mathematics.md#L19、ch-calc-multi#L178
+01-mathematical-analysis/06-optimization-and-ode-pde.md	56	ch-calc-opt-de	eq-calc-lagrange	最优化·约束	—	ch-calc-opt-de#L60、ch-calc-opt-de#L64
+01-mathematical-analysis/06-optimization-and-ode-pde.md	63	ch-calc-opt-de	ex-calc-lagrange	最优化·约束	「等式约束极小值」	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	69	ch-calc-opt-de	thm-calc-kkt	最优化·约束	「KKT 条件（Karush–Kuhn–Tucker Conditions）」	books/math-optimization/01-optimization-theory/04-duality-kkt-and-constrained-methods.md#L8
+01-mathematical-analysis/06-optimization-and-ode-pde.md	110	ch-calc-opt-de	sec-calc-ode	微分方程·常微分方程	「常微分方程与动力系统」	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	116	ch-calc-opt-de	tab-calc-ode-types	微分方程·常微分方程	「常见常微分方程类型及其解析求解方法」	ch-calc-opt-de#L114
+01-mathematical-analysis/06-optimization-and-ode-pde.md	132	ch-calc-opt-de	eq-calc-spring-damper	微分方程·常微分方程	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	140	ch-calc-opt-de	thm-calc-picard	微分方程·常微分方程	「皮卡–林德勒夫定理（Picard–Lindelöf Existence and Uniqueness Theorem）」	books/math-differential-equations/01-ode-and-pde/02-linear-systems-and-existence.md#L8
+01-mathematical-analysis/06-optimization-and-ode-pde.md	177	ch-calc-opt-de	sec-calc-pde	微分方程·偏微分方程	「偏微分方程基础」	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	191	ch-calc-opt-de	tab-calc-pde-classification	微分方程·偏微分方程	「二阶线性偏微分方程的三大经典类型与物理特征」	ch-calc-opt-de#L189
+01-mathematical-analysis/06-optimization-and-ode-pde.md	203	ch-calc-opt-de	eq-calc-poisson-pde	微分方程·偏微分方程	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	207	ch-calc-opt-de	eq-calc-heat-pde	微分方程·偏微分方程	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	211	ch-calc-opt-de	eq-calc-wave-pde	微分方程·偏微分方程	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	215	ch-calc-opt-de	eq-calc-advection-pde	微分方程·偏微分方程	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	219	ch-calc-opt-de	eq-calc-ns-pde	微分方程·偏微分方程	—	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	227	ch-calc-opt-de	ex-calc-heat-sep	微分方程·偏微分方程	「一维热传导方程的分离变量求解与高频衰减」	—
+01-mathematical-analysis/06-optimization-and-ode-pde.md	261	ch-calc-opt-de	eq-calc-heat-sol	微分方程·偏微分方程	—	ch-calc-opt-de#L263
+01-mathematical-analysis/06-optimization-and-ode-pde.md	266	ch-calc-opt-de	fig-calc-heat-pde	微分方程·偏微分方程	「一维热传导方程 u_t = u_xx 中高频模态随时间的指数衰减与平滑演化」	ch-calc-opt-de#L263
+01-mathematical-analysis/07-numerical-and-advanced.md	2	ch-calc-numerical-adv	ch-calc-numerical-adv	第 13 篇	「数值微积分、变分法与高阶分析导引」	—
+01-mathematical-analysis/07-numerical-and-advanced.md	10	ch-calc-numerical-adv	sec-calc-numerical	数值分析·微积分	「数值微积分与自动微分」	—
+01-mathematical-analysis/07-numerical-and-advanced.md	22	ch-calc-numerical-adv	tab-calc-finite-diff	数值分析·微积分	「一维有限差分数值微分格式与截断误差阶」	ch-calc-numerical-adv#L20
+01-mathematical-analysis/07-numerical-and-advanced.md	35	ch-calc-numerical-adv	eq-calc-5pt-laplacian	数值分析·微分方程	—	—
+01-mathematical-analysis/07-numerical-and-advanced.md	50	ch-calc-numerical-adv	eq-calc-is	概率论·蒙特卡洛	—	—
+01-mathematical-analysis/07-numerical-and-advanced.md	68	ch-calc-numerical-adv	sec-calc-advanced	第 13 篇	「变分法与现代分析高阶方向」	books/landau-mechanics/index.md#L24、books/landau-mechanics/mechanics-notes.md#L9、books/landau-mechanics/mechanics-notes.md#L13
+01-mathematical-analysis/07-numerical-and-advanced.md	76	ch-calc-numerical-adv	eq-calc-functional	第 13 篇	—	ch-calc-numerical-adv#L81
+01-mathematical-analysis/07-numerical-and-advanced.md	80	ch-calc-numerical-adv	thm-calc-euler-lagrange	第 13 篇	「欧拉–拉格朗日方程（Euler–Lagrange Equation）」	—
+01-mathematical-analysis/07-numerical-and-advanced.md	85	ch-calc-numerical-adv	eq-calc-euler-lagrange	第 13 篇	—	ch-calc-numerical-adv#L113
+01-mathematical-analysis/07-numerical-and-advanced.md	120	ch-calc-numerical-adv	tab-calc-advanced-branches	卷末索引	「现代高阶数学分析的主要分支及其研究对象」	ch-calc-numerical-adv#L118
+01-mathematical-analysis/07-numerical-and-advanced.md	135	ch-calc-numerical-adv	eq-calc-gbm	概率论·随机过程	—	—
+01-mathematical-analysis/07-numerical-and-advanced.md	139	ch-calc-numerical-adv	sec-calc-summary	卷末索引	「跨学科应用与核心脉络总结」	—
+01-mathematical-analysis/07-numerical-and-advanced.md	143	ch-calc-numerical-adv	tab-calc-cross-apps	卷末索引	「微积分在计算机图形学、机器学习与金融数学中的核心映射」	ch-calc-numerical-adv#L141
+01-mathematical-analysis/07-numerical-and-advanced.md	151	ch-calc-numerical-adv	tab-calc-formula-cheat	卷末索引	「微积分与数学分析核心公式速查」	ch-calc-numerical-adv#L141
+01-mathematical-analysis/exercises.md	2	ch-calc-exercises	ch-calc-exercises	第 1 篇	「微积分综合习题与参考答案」	—
+01-mathematical-analysis/exercises.md	8	ch-calc-exercises	sec-calc-exercises	第 1 篇	「综合习题」	—
+01-mathematical-analysis/exercises.md	14	ch-calc-exercises	ex-calc-1	第 1 篇第 4 章	「基础极限」	—
+01-mathematical-analysis/exercises.md	22	ch-calc-exercises	ex-calc-2	第 1 篇第 4 章	「根式极限」	—
+01-mathematical-analysis/exercises.md	30	ch-calc-exercises	ex-calc-3	第 1 篇第 5 章	「三角函数极限」	—
+01-mathematical-analysis/exercises.md	44	ch-calc-exercises	ex-calc-4	第 1 篇第 5 章	「指数与对数极限」	—
+01-mathematical-analysis/exercises.md	58	ch-calc-exercises	ex-calc-5	第 1 篇第 4 章	「无穷远处的极限」	—
+01-mathematical-analysis/exercises.md	70	ch-calc-exercises	ex-calc-6	第 2 篇	「洛必达法则」	—
+01-mathematical-analysis/exercises.md	84	ch-calc-exercises	ex-calc-7	第 1 篇第 4 章	「夹逼定理」	—
+01-mathematical-analysis/exercises.md	92	ch-calc-exercises	ex-calc-8	第 1 篇第 6 章	「分段函数的连续性」	—
+01-mathematical-analysis/exercises.md	111	ch-calc-exercises	ex-calc-9	第 1 篇第 6 章	「间断点分类」	—
+01-mathematical-analysis/exercises.md	127	ch-calc-exercises	ex-calc-10	第 1 篇第 6 章	「极限的严格定义与一致连续性」	ch-calc-limits#L202
+01-mathematical-analysis/exercises.md	137	ch-calc-exercises	ex-calc-11	第 2 篇	「基础求导」	—
+01-mathematical-analysis/exercises.md	153	ch-calc-exercises	ex-calc-12	第 2 篇	「根据定义求导」	—
+01-mathematical-analysis/exercises.md	161	ch-calc-exercises	ex-calc-13	第 2 篇	「乘积法则求导」	—
+01-mathematical-analysis/exercises.md	175	ch-calc-exercises	ex-calc-14	第 2 篇	「商法则求导」	—
+01-mathematical-analysis/exercises.md	189	ch-calc-exercises	ex-calc-15	第 2 篇	「链式法则求导」	—
+01-mathematical-analysis/exercises.md	205	ch-calc-exercises	ex-calc-16	第 2 篇	「高阶导数」	—
+01-mathematical-analysis/exercises.md	221	ch-calc-exercises	ex-calc-17	第 2 篇	「隐函数求导」	—
+01-mathematical-analysis/exercises.md	229	ch-calc-exercises	ex-calc-18	第 2 篇	「对数求导法」	—
+01-mathematical-analysis/exercises.md	243	ch-calc-exercises	ex-calc-19	第 2 篇	「微分与线性近似」	—
+01-mathematical-analysis/exercises.md	261	ch-calc-exercises	ex-calc-20	第 2 篇	「参数方程求导」	—
+01-mathematical-analysis/exercises.md	275	ch-calc-exercises	ex-calc-21	第 2 篇	「单调性与局部极值」	—
+01-mathematical-analysis/exercises.md	283	ch-calc-exercises	ex-calc-22	第 2 篇	「凸性、凹性与拐点」	—
+01-mathematical-analysis/exercises.md	299	ch-calc-exercises	ex-calc-23	第 2 篇	「拉格朗日中值定理」	—
+01-mathematical-analysis/exercises.md	307	ch-calc-exercises	ex-calc-24	第 2 篇	「罗尔定理应用」	—
+01-mathematical-analysis/exercises.md	315	ch-calc-exercises	ex-calc-25	第 2 篇	「闭区间全局最值」	—
+01-mathematical-analysis/exercises.md	323	ch-calc-exercises	ex-calc-26	第 2 篇	「平面曲线曲率」	—
+01-mathematical-analysis/exercises.md	337	ch-calc-exercises	ex-calc-27	第 2 篇	「相关变化率」	—
+01-mathematical-analysis/exercises.md	345	ch-calc-exercises	ex-calc-28	第 2 篇	「牛顿迭代法求根」	—
+01-mathematical-analysis/exercises.md	353	ch-calc-exercises	ex-calc-29	第 2 篇	「优化应用：最大容积」	—
+01-mathematical-analysis/exercises.md	369	ch-calc-exercises	ex-calc-30	第 2 篇	「物理应用：运动学分析」	—
+01-mathematical-analysis/exercises.md	389	ch-calc-exercises	ex-calc-31	第 3 篇	「基础不定积分」	—
+01-mathematical-analysis/exercises.md	405	ch-calc-exercises	ex-calc-32	第 3 篇	「换元积分法」	—
+01-mathematical-analysis/exercises.md	421	ch-calc-exercises	ex-calc-33	第 3 篇	「分部积分法」	—
+01-mathematical-analysis/exercises.md	437	ch-calc-exercises	ex-calc-34	第 3 篇	「部分分式分解」	—
+01-mathematical-analysis/exercises.md	451	ch-calc-exercises	ex-calc-35	第 3 篇	「三角函数积分」	—
+01-mathematical-analysis/exercises.md	465	ch-calc-exercises	ex-calc-36	第 3 篇	「三角换元积分」	—
+01-mathematical-analysis/exercises.md	479	ch-calc-exercises	ex-calc-37	第 3 篇	「定积分计算」	—
+01-mathematical-analysis/exercises.md	495	ch-calc-exercises	ex-calc-38	第 3 篇	「积分与函数奇偶性」	—
+01-mathematical-analysis/exercises.md	509	ch-calc-exercises	ex-calc-39	第 3 篇	「变限积分求导」	—
+01-mathematical-analysis/exercises.md	517	ch-calc-exercises	ex-calc-40	第 3 篇	「黎曼和计算定积分」	—
+01-mathematical-analysis/exercises.md	527	ch-calc-exercises	ex-calc-41	第 3 篇	「无穷区间反常积分」	—
+01-mathematical-analysis/exercises.md	541	ch-calc-exercises	ex-calc-42	第 3 篇	「含奇点的反常积分」	—
+01-mathematical-analysis/exercises.md	555	ch-calc-exercises	ex-calc-43	第 3 篇	「$p$ 型反常积分」	—
+01-mathematical-analysis/exercises.md	563	ch-calc-exercises	ex-calc-44	第 3 篇	「柯西主值」	—
+01-mathematical-analysis/exercises.md	571	ch-calc-exercises	ex-calc-45	第 3 篇	「曲线围成的面积」	—
+01-mathematical-analysis/exercises.md	579	ch-calc-exercises	ex-calc-46	第 3 篇	「旋转体体积」	—
+01-mathematical-analysis/exercises.md	591	ch-calc-exercises	ex-calc-47	第 3 篇	「曲线弧长」	—
+01-mathematical-analysis/exercises.md	599	ch-calc-exercises	ex-calc-48	第 3 篇	「旋转曲面面积」	—
+01-mathematical-analysis/exercises.md	607	ch-calc-exercises	ex-calc-49	第 3 篇	「物理应用：变力做功」	—
+01-mathematical-analysis/exercises.md	615	ch-calc-exercises	ex-calc-50	第 3 篇	「概率密度与积分」	—
+01-mathematical-analysis/exercises.md	643	ch-calc-exercises	ex-calc-51	第 1 篇第 5 章	「数列极限」	—
+01-mathematical-analysis/exercises.md	657	ch-calc-exercises	ex-calc-52	第 4 篇	「等比级数求和」	—
+01-mathematical-analysis/exercises.md	671	ch-calc-exercises	ex-calc-53	第 4 篇	「级数收敛判别」	—
+01-mathematical-analysis/exercises.md	687	ch-calc-exercises	ex-calc-54	第 4 篇	「绝对收敛与条件收敛」	—
+01-mathematical-analysis/exercises.md	701	ch-calc-exercises	ex-calc-55	第 4 篇	「幂级数收敛半径」	—
+01-mathematical-analysis/exercises.md	715	ch-calc-exercises	ex-calc-56	第 4 篇	「麦克劳林展开」	—
+01-mathematical-analysis/exercises.md	723	ch-calc-exercises	ex-calc-57	第 2 篇	「一般中心泰勒展开」	—
+01-mathematical-analysis/exercises.md	737	ch-calc-exercises	ex-calc-58	第 2 篇	「利用泰勒展开求极限」	—
+01-mathematical-analysis/exercises.md	751	ch-calc-exercises	ex-calc-59	第 2 篇	「泰勒余项误差估计」	—
+01-mathematical-analysis/exercises.md	759	ch-calc-exercises	ex-calc-60	第 4 篇	「一致收敛与解析性」	—
+01-mathematical-analysis/exercises.md	779	ch-calc-exercises	ex-calc-61	第 5 篇	「多元极限」	—
+01-mathematical-analysis/exercises.md	793	ch-calc-exercises	ex-calc-62	第 5 篇	「偏导数计算」	—
+01-mathematical-analysis/exercises.md	801	ch-calc-exercises	ex-calc-63	第 5 篇	「高阶偏导数与交换性」	—
+01-mathematical-analysis/exercises.md	809	ch-calc-exercises	ex-calc-64	第 5 篇	「全微分与误差近似」	—
+01-mathematical-analysis/exercises.md	817	ch-calc-exercises	ex-calc-65	第 5 篇	「多元链式法则」	—
+01-mathematical-analysis/exercises.md	825	ch-calc-exercises	ex-calc-66	第 5 篇	「梯度与等值线」	—
+01-mathematical-analysis/exercises.md	841	ch-calc-exercises	ex-calc-67	第 5 篇	「方向导数」	—
+01-mathematical-analysis/exercises.md	849	ch-calc-exercises	ex-calc-68	第 5 篇	「雅可比矩阵」	—
+01-mathematical-analysis/exercises.md	880	ch-calc-exercises	ex-calc-69	第 5 篇	「曲面切平面与法向量」	—
+01-mathematical-analysis/exercises.md	888	ch-calc-exercises	ex-calc-70	第 5 篇	「多元函数的可微性辨析」	ch-calc-multi#L142
+01-mathematical-analysis/exercises.md	916	ch-calc-exercises	ex-calc-71	第 5 篇	「海森矩阵与正定性」	—
+01-mathematical-analysis/exercises.md	930	ch-calc-exercises	ex-calc-72	第 5 篇	「多元函数驻点」	—
+01-mathematical-analysis/exercises.md	938	ch-calc-exercises	ex-calc-73	第 5 篇	「鞍点判别」	—
+01-mathematical-analysis/exercises.md	954	ch-calc-exercises	ex-calc-74	第 5 篇	「多驻点极值分析」	—
+01-mathematical-analysis/exercises.md	962	ch-calc-exercises	ex-calc-75	第 5 篇	「多元泰勒展开」	—
+01-mathematical-analysis/exercises.md	970	ch-calc-exercises	ex-calc-76	最优化·约束	「拉格朗日乘数法」	—
+01-mathematical-analysis/exercises.md	978	ch-calc-exercises	ex-calc-77	最优化·约束	「椭圆约束优化」	—
+01-mathematical-analysis/exercises.md	986	ch-calc-exercises	ex-calc-78	最优化·约束	「多个等式约束」	—
+01-mathematical-analysis/exercises.md	994	ch-calc-exercises	ex-calc-79	最优化·约束	「KKT 条件求解」	—
+01-mathematical-analysis/exercises.md	1010	ch-calc-exercises	ex-calc-80	最优化·算法	「梯度下降与牛顿法对比」	—
+01-mathematical-analysis/exercises.md	1028	ch-calc-exercises	ex-calc-81	第 6 篇	「矩形区域二重积分」	—
+01-mathematical-analysis/exercises.md	1042	ch-calc-exercises	ex-calc-82	第 6 篇	「非矩形区域二重积分」	—
+01-mathematical-analysis/exercises.md	1050	ch-calc-exercises	ex-calc-83	第 6 篇	「交换积分次序」	—
+01-mathematical-analysis/exercises.md	1058	ch-calc-exercises	ex-calc-84	第 6 篇	「极坐标二重积分」	—
+01-mathematical-analysis/exercises.md	1066	ch-calc-exercises	ex-calc-85	第 6 篇	「高斯积分证明」	—
+01-mathematical-analysis/exercises.md	1074	ch-calc-exercises	ex-calc-86	第 6 篇	「三重积分计算」	—
+01-mathematical-analysis/exercises.md	1082	ch-calc-exercises	ex-calc-87	第 6 篇	「柱坐标三重积分」	—
+01-mathematical-analysis/exercises.md	1090	ch-calc-exercises	ex-calc-88	第 6 篇	「球坐标三重积分」	—
+01-mathematical-analysis/exercises.md	1098	ch-calc-exercises	ex-calc-89	第 6 篇	「雅可比行列式换元」	—
+01-mathematical-analysis/exercises.md	1106	ch-calc-exercises	ex-calc-90	第 6 篇	「积分号下求导」	—
+01-mathematical-analysis/exercises.md	1116	ch-calc-exercises	ex-calc-91	第 7 篇	「散度计算」	—
+01-mathematical-analysis/exercises.md	1124	ch-calc-exercises	ex-calc-92	第 7 篇	「旋度与刚体旋转流场」	—
+01-mathematical-analysis/exercises.md	1132	ch-calc-exercises	ex-calc-93	第 7 篇	「拉普拉斯算子与调和函数」	—
+01-mathematical-analysis/exercises.md	1148	ch-calc-exercises	ex-calc-94	第 7 篇	「保守向量场与势函数」	—
+01-mathematical-analysis/exercises.md	1156	ch-calc-exercises	ex-calc-95	第 7 篇	「第一类曲线积分」	—
+01-mathematical-analysis/exercises.md	1164	ch-calc-exercises	ex-calc-96	第 7 篇	「第二类曲线积分与路径无关性」	—
+01-mathematical-analysis/exercises.md	1176	ch-calc-exercises	ex-calc-97	第 7 篇	「格林定理验证」	—
+01-mathematical-analysis/exercises.md	1184	ch-calc-exercises	ex-calc-98	第 7 篇	「第一类曲面积分」	—
+01-mathematical-analysis/exercises.md	1192	ch-calc-exercises	ex-calc-99	第 7 篇	「高斯散度定理」	—
+01-mathematical-analysis/exercises.md	1200	ch-calc-exercises	ex-calc-100	第 7 篇	「斯托克斯定理」	—
+01-mathematical-analysis/exercises.md	1210	ch-calc-exercises	ex-calc-101	第 11 篇	「三角函数的正交性」	—
+01-mathematical-analysis/exercises.md	1227	ch-calc-exercises	ex-calc-102	第 11 篇	「傅里叶级数展开」	ch-calc-exercises#L1254
+01-mathematical-analysis/exercises.md	1235	ch-calc-exercises	ex-calc-103	第 11 篇	「方波的傅里叶展开」	—
+01-mathematical-analysis/exercises.md	1253	ch-calc-exercises	ex-calc-104	第 11 篇	「帕塞瓦尔恒等式与巴塞尔问题」	ch-calc-series-transforms#L228
+01-mathematical-analysis/exercises.md	1261	ch-calc-exercises	ex-calc-105	第 10 篇	「矩形脉冲的傅里叶变换」	—
+01-mathematical-analysis/exercises.md	1269	ch-calc-exercises	ex-calc-106	第 10 篇	「指数衰减函数的傅里叶变换」	—
+01-mathematical-analysis/exercises.md	1277	ch-calc-exercises	ex-calc-107	第 10 篇	「矩形脉冲的自卷积」	—
+01-mathematical-analysis/exercises.md	1296	ch-calc-exercises	ex-calc-108	第 10 篇	「拉普拉斯变换计算」	—
+01-mathematical-analysis/exercises.md	1312	ch-calc-exercises	ex-calc-109	第 10 篇	「逆拉普拉斯变换」	—
+01-mathematical-analysis/exercises.md	1326	ch-calc-exercises	ex-calc-110	第 10 篇	「离散傅里叶变换」	—
+01-mathematical-analysis/exercises.md	1336	ch-calc-exercises	ex-calc-111	微分方程·常微分方程	「分离变量法」	—
+01-mathematical-analysis/exercises.md	1344	ch-calc-exercises	ex-calc-112	微分方程·常微分方程	「一阶线性微分方程」	—
+01-mathematical-analysis/exercises.md	1352	ch-calc-exercises	ex-calc-113	微分方程·常微分方程	「逻辑斯蒂方程」	—
+01-mathematical-analysis/exercises.md	1360	ch-calc-exercises	ex-calc-114	微分方程·常微分方程	「恰当微分方程」	—
+01-mathematical-analysis/exercises.md	1368	ch-calc-exercises	ex-calc-115	微分方程·常微分方程	「二阶齐次线性微分方程」	—
+01-mathematical-analysis/exercises.md	1382	ch-calc-exercises	ex-calc-116	微分方程·常微分方程	「二阶非齐次微分方程」	—
+01-mathematical-analysis/exercises.md	1390	ch-calc-exercises	ex-calc-117	微分方程·常微分方程	「拉普拉斯变换法求解 ODE」	—
+01-mathematical-analysis/exercises.md	1398	ch-calc-exercises	ex-calc-118	微分方程·常微分方程	「线性微分方程组」	—
+01-mathematical-analysis/exercises.md	1412	ch-calc-exercises	ex-calc-119	微分方程·常微分方程	「弹簧阻尼系统」	—
+01-mathematical-analysis/exercises.md	1430	ch-calc-exercises	ex-calc-120	微分方程·常微分方程	「动力系统平衡点稳定性」	—
+01-mathematical-analysis/exercises.md	1440	ch-calc-exercises	ex-calc-121	微分方程·偏微分方程	「偏微分方程分类」	—
+01-mathematical-analysis/exercises.md	1458	ch-calc-exercises	ex-calc-122	微分方程·偏微分方程	「验证 PDE 的解」	—
+01-mathematical-analysis/exercises.md	1466	ch-calc-exercises	ex-calc-123	微分方程·偏微分方程	「二维拉普拉斯方程」	—
+01-mathematical-analysis/exercises.md	1479	ch-calc-exercises	ex-calc-124	微分方程·偏微分方程	「一维泊松方程」	—
+01-mathematical-analysis/exercises.md	1487	ch-calc-exercises	ex-calc-125	微分方程·偏微分方程	「一维热传导方程」	—
+01-mathematical-analysis/exercises.md	1495	ch-calc-exercises	ex-calc-126	微分方程·偏微分方程	「多个热扩散模态」	—
+01-mathematical-analysis/exercises.md	1503	ch-calc-exercises	ex-calc-127	微分方程·偏微分方程	「一维波动方程」	—
+01-mathematical-analysis/exercises.md	1511	ch-calc-exercises	ex-calc-128	微分方程·偏微分方程	「特征线法解输运方程」	—
+01-mathematical-analysis/exercises.md	1519	ch-calc-exercises	ex-calc-129	微分方程·偏微分方程	「边界条件类型与物理意义」	—
+01-mathematical-analysis/exercises.md	1535	ch-calc-exercises	ex-calc-130	微分方程·偏微分方程	「程函方程与有符号距离场」	—
+01-mathematical-analysis/exercises.md	1545	ch-calc-exercises	ex-calc-131	数值分析·微积分	「数值微分与误差对比」	—
+01-mathematical-analysis/exercises.md	1553	ch-calc-exercises	ex-calc-132	数值分析·微积分	「复化数值积分」	—
+01-mathematical-analysis/exercises.md	1561	ch-calc-exercises	ex-calc-133	概率论·蒙特卡洛	「蒙特卡洛积分」	—
+01-mathematical-analysis/exercises.md	1569	ch-calc-exercises	ex-calc-134	数值分析·微分方程	「显式与隐式欧拉法」	—
+01-mathematical-analysis/exercises.md	1577	ch-calc-exercises	ex-calc-135	数值分析·微分方程	「热传导方程有限差分格式」	—
+01-mathematical-analysis/exercises.md	1585	ch-calc-exercises	ex-calc-136	数值分析·微积分	「计算图与自动微分」	—
+01-mathematical-analysis/exercises.md	1599	ch-calc-exercises	ex-calc-137	第 6 篇	「计算机图形学：半球光照积分」	—
+01-mathematical-analysis/exercises.md	1612	ch-calc-exercises	ex-calc-138	第 13 篇	「变分法与欧拉–拉格朗日方程」	—
+01-mathematical-analysis/exercises.md	1620	ch-calc-exercises	ex-calc-139	概率论·随机过程	「随机微积分与几何布朗运动」	—
+01-mathematical-analysis/exercises.md	1640	ch-calc-exercises	ex-calc-140	最优化·最小二乘	「机器学习：最小二乘法与梯度优化」	—
+01-mathematical-analysis/lab-01-mathematical-analysis.ipynb	—	ch-lab-01-mathematical-analysis	ch-lab-01-mathematical-analysis	第 2、4、5、11 篇及微分方程	「实验：数学分析（Mathematical Analysis）」	—
+02-vector-analysis/index.md	2	part-va	part-va	第 7 篇	「矢量分析」	—
+02-vector-analysis/01-vector-algebra-curves.md	2	ch-va-algebra-curves	ch-va-algebra-curves	第 7 篇	「矢量代数、场的概念与空间曲线几何」	—
+02-vector-analysis/01-vector-algebra-curves.md	12	ch-va-algebra-curves	sec-va-vector-algebra	第 7 篇	「三维矢量代数与并矢运算」	books/landau-mechanics/mechanics-notes.md#L150
+02-vector-analysis/01-vector-algebra-curves.md	18	ch-va-algebra-curves	tab-va-scalar-vector-tensor	第 7 篇	「空间物理量的基本类型与典型实例」	ch-va-algebra-curves#L16
+02-vector-analysis/01-vector-algebra-curves.md	48	ch-va-algebra-curves	def-va-dot-product	第 7 篇	「点积与矢量投影」	—
+02-vector-analysis/01-vector-algebra-curves.md	53	ch-va-algebra-curves	eq-va-dot-product	第 7 篇	—	—
+02-vector-analysis/01-vector-algebra-curves.md	65	ch-va-algebra-curves	def-va-cross-product	第 7 篇	「叉积（矢量积）」	—
+02-vector-analysis/01-vector-algebra-curves.md	70	ch-va-algebra-curves	eq-va-cross-geom	第 7 篇	—	—
+02-vector-analysis/01-vector-algebra-curves.md	86	ch-va-algebra-curves	eq-va-cross-det	第 7 篇	—	ch-va-algebra-curves#L140
+02-vector-analysis/01-vector-algebra-curves.md	95	ch-va-algebra-curves	def-va-triple-products	第 7 篇	「标量三重积与矢量三重积」	—
+02-vector-analysis/01-vector-algebra-curves.md	107	ch-va-algebra-curves	eq-va-scalar-triple	第 7 篇	—	—
+02-vector-analysis/01-vector-algebra-curves.md	120	ch-va-algebra-curves	prop-va-bac-cab	第 7 篇	「矢量三重积展开（BAC–CAB 公式）与 Jacobi 恒等式」	—
+02-vector-analysis/01-vector-algebra-curves.md	126	ch-va-algebra-curves	eq-va-bac-cab	第 7 篇	—	ch-va-algebra-curves#L151
+02-vector-analysis/01-vector-algebra-curves.md	165	ch-va-algebra-curves	eq-va-dyadic	第 7 篇	—	—
+02-vector-analysis/01-vector-algebra-curves.md	169	ch-va-algebra-curves	tab-va-vector-ops	第 7 篇	「三维矢量代数中的五种基本乘积运算对比」	ch-va-algebra-curves#L167
+02-vector-analysis/01-vector-algebra-curves.md	190	ch-va-algebra-curves	tab-va-quadrics	第 7 篇	「空间解析几何常见二次曲面与柱面标准方程（$a, b, c, p, q > 0$）」	ch-va-algebra-curves#L188
+02-vector-analysis/01-vector-algebra-curves.md	202	ch-va-algebra-curves	sec-va-fields	第 7 篇	「标量场、矢量场、张量场与几何直观」	—
+02-vector-analysis/01-vector-algebra-curves.md	238	ch-va-algebra-curves	eq-va-field-line	第 7 篇	—	ch-va-algebra-curves#L240、ch-va-algebra-curves#L247
+02-vector-analysis/01-vector-algebra-curves.md	246	ch-va-algebra-curves	exa-va-field-line	第 7 篇	「旋转矢量场的场线」	—
+02-vector-analysis/01-vector-algebra-curves.md	254	ch-va-algebra-curves	sec-va-curves-frenet	第 7 篇	「矢量值函数微积分与空间曲线的 Frenet 标架」	—
+02-vector-analysis/01-vector-algebra-curves.md	278	ch-va-algebra-curves	prop-va-const-length	第 7 篇	「定长矢量的导数正交性」	ch-va-algebra-curves#L350、ch-va-exercises#L151
+02-vector-analysis/01-vector-algebra-curves.md	283	ch-va-algebra-curves	eq-va-const-length	第 7 篇	—	ch-va-algebra-curves#L289
+02-vector-analysis/01-vector-algebra-curves.md	298	ch-va-algebra-curves	eq-va-arc-length	第 7 篇	—	—
+02-vector-analysis/01-vector-algebra-curves.md	302	ch-va-algebra-curves	def-va-frenet-frame	第 7 篇	「曲率、挠率与 Frenet 活动标架」	—
+02-vector-analysis/01-vector-algebra-curves.md	311	ch-va-algebra-curves	eq-va-curvature	第 7 篇	—	ch-va-algebra-curves#L392
+02-vector-analysis/01-vector-algebra-curves.md	326	ch-va-algebra-curves	eq-va-torsion	第 7 篇	—	ch-va-algebra-curves#L392
+02-vector-analysis/01-vector-algebra-curves.md	329	ch-va-algebra-curves	fig-va-frenet-frame	第 7 篇	「空间正则曲线上的 Frenet 活动标架 T, N, B 与密切平面示意」	—
+02-vector-analysis/01-vector-algebra-curves.md	333	ch-va-algebra-curves	thm-va-frenet-serret	第 7 篇	「Frenet–Serret 公式」	ch-va-exercises#L207
+02-vector-analysis/01-vector-algebra-curves.md	344	ch-va-algebra-curves	eq-va-frenet-serret	第 7 篇	—	—
+02-vector-analysis/01-vector-algebra-curves.md	363	ch-va-algebra-curves	prop-va-accel-decomp	第 7 篇	「加速度的切向与法向分解」	—
+02-vector-analysis/01-vector-algebra-curves.md	368	ch-va-algebra-curves	eq-va-accel-decomp	第 7 篇	—	—
+02-vector-analysis/01-vector-algebra-curves.md	383	ch-va-algebra-curves	exa-va-helix	第 7 篇	「圆柱螺旋线的曲率、挠率与 Frenet 标架」	ch-va-exercises#L180
+02-vector-analysis/01-vector-algebra-curves.md	403	ch-va-algebra-curves	fig-va-frenet-helix	第 7 篇	「圆柱螺旋线的空间轨迹与 Frenet–Serret 活动标架 (T, N, B)」	ch-va-algebra-curves#L401
+02-vector-analysis/02-differential-operators.md	2	ch-va-diff-ops	ch-va-diff-ops	第 7 篇	「矢量微分算子、矩阵微积分与恒等式」	—
+02-vector-analysis/02-differential-operators.md	10	ch-va-diff-ops	sec-va-grad-div-curl-lap	第 7 篇	「Nabla 算子、梯度、散度、旋度与拉普拉斯算子」	books/rendering-knowledge/03-pipeline-and-classic/rasterizing-curves.md#L119、books/rendering-knowledge/03-pipeline-and-classic/rasterizing-curves.md#L553
+02-vector-analysis/02-differential-operators.md	18	ch-va-diff-ops	eq-va-nabla	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	22	ch-va-diff-ops	tab-va-nabla-ops	第 7 篇	「由 $\\nabla$ 算子派生的核心空间微分运算总览」	ch-va-diff-ops#L20
+02-vector-analysis/02-differential-operators.md	36	ch-va-diff-ops	def-va-grad-dir	第 7 篇	「梯度与方向导数」	—
+02-vector-analysis/02-differential-operators.md	45	ch-va-diff-ops	eq-va-gradient	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	54	ch-va-diff-ops	eq-va-dir-deriv	第 7 篇	—	ch-va-diff-ops#L59
+02-vector-analysis/02-differential-operators.md	75	ch-va-diff-ops	def-va-divergence	第 7 篇	「散度（Divergence）」	—
+02-vector-analysis/02-differential-operators.md	80	ch-va-diff-ops	eq-va-divergence	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	88	ch-va-diff-ops	eq-va-div-intrinsic	第 7 篇	—	ch-va-curvilinear-apps#L59
+02-vector-analysis/02-differential-operators.md	99	ch-va-diff-ops	def-va-curl	第 7 篇	「旋度（Curl）」	—
+02-vector-analysis/02-differential-operators.md	114	ch-va-diff-ops	eq-va-curl	第 7 篇	—	ch-va-diff-ops#L127
+02-vector-analysis/02-differential-operators.md	122	ch-va-diff-ops	eq-va-curl-intrinsic	第 7 篇	—	ch-va-curvilinear-apps#L59
+02-vector-analysis/02-differential-operators.md	140	ch-va-diff-ops	def-va-laplacian	第 7 篇	「标量与矢量拉普拉斯算子」	—
+02-vector-analysis/02-differential-operators.md	151	ch-va-diff-ops	eq-va-scalar-lap	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	157	ch-va-diff-ops	eq-va-vector-lap	第 7 篇	—	ch-va-diff-ops#L159
+02-vector-analysis/02-differential-operators.md	167	ch-va-diff-ops	eq-va-lap-mean	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	173	ch-va-diff-ops	tab-va-laplacian-pdes	第 7 篇	「由拉普拉斯算子构筑的经典偏微分方程」	ch-va-diff-ops#L171
+02-vector-analysis/02-differential-operators.md	188	ch-va-diff-ops	fig-va-div-curl	第 7 篇	「二维矢量场的源/汇散度分布与涡旋旋度场流线可视化」	ch-va-diff-ops#L186
+02-vector-analysis/02-differential-operators.md	190	ch-va-diff-ops	sec-va-jacobian-hessian	第 7 篇	「雅可比矩阵、海森矩阵与局部运动分解」	—
+02-vector-analysis/02-differential-operators.md	198	ch-va-diff-ops	eq-va-jacobian	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	225	ch-va-diff-ops	eq-va-vel-grad-decomp	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	229	ch-va-diff-ops	exa-va-linear-2d	第 7 篇	「线性二维矢量场的散度、旋度与相轨线」	—
+02-vector-analysis/02-differential-operators.md	262	ch-va-diff-ops	eq-va-taylor-2nd	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	272	ch-va-diff-ops	tab-va-hessian-crit	第 7 篇	「驻点处海森矩阵定性与局部极值判别」	ch-va-diff-ops#L264
+02-vector-analysis/02-differential-operators.md	281	ch-va-diff-ops	sec-va-identities-index	第 7 篇	「矢量微分恒等式与指标记号」	—
+02-vector-analysis/02-differential-operators.md	287	ch-va-diff-ops	prop-va-first-order-id	第 7 篇	「一阶矢量微分乘积与复合恒等式」	ch-va-diff-ops#L429
+02-vector-analysis/02-differential-operators.md	296	ch-va-diff-ops	eq-va-div-prod	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	300	ch-va-diff-ops	eq-va-div-cross	第 7 篇	—	ch-va-diff-ops#L429、ch-va-curvilinear-apps#L336
+02-vector-analysis/02-differential-operators.md	306	ch-va-diff-ops	eq-va-curl-prod	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	310	ch-va-diff-ops	eq-va-curl-cross	第 7 篇	—	ch-va-curvilinear-apps#L308
+02-vector-analysis/02-differential-operators.md	318	ch-va-diff-ops	eq-va-grad-dot	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	325	ch-va-diff-ops	eq-va-lamb-id	第 7 篇	—	ch-va-curvilinear-apps#L308
+02-vector-analysis/02-differential-operators.md	328	ch-va-diff-ops	thm-va-second-order-id	第 7 篇	「四条核心二阶矢量微分恒等式」	ch-va-diff-ops#L402、ch-va-diff-ops#L404、ch-va-theorems-helmholtz#L154、ch-va-exercises#L561
+02-vector-analysis/02-differential-operators.md	333	ch-va-diff-ops	eq-va-curl-grad	第 7 篇	—	ch-va-diff-ops#L348
+02-vector-analysis/02-differential-operators.md	337	ch-va-diff-ops	eq-va-div-curl	第 7 篇	—	ch-va-diff-ops#L348
+02-vector-analysis/02-differential-operators.md	341	ch-va-diff-ops	eq-va-div-grad	第 7 篇	—	ch-va-diff-ops#L412
+02-vector-analysis/02-differential-operators.md	345	ch-va-diff-ops	eq-va-curl-curl	第 7 篇	—	ch-va-diff-ops#L412、ch-va-theorems-helmholtz#L245、ch-va-curvilinear-apps#L328、ch-va-exercises#L906
+02-vector-analysis/02-differential-operators.md	388	ch-va-diff-ops	eq-va-index-cross-curl	第 7 篇	—	—
+02-vector-analysis/02-differential-operators.md	390	ch-va-diff-ops	lem-va-eps-delta	第 7 篇	「Levi-Civita 单指标缩并恒等式（$\\varepsilon$–$\\delta$ 恒等式）」	ch-va-diff-ops#L412、ch-va-diff-ops#L429、ch-va-exercises#L585
+02-vector-analysis/02-differential-operators.md	395	ch-va-diff-ops	eq-va-eps-delta	第 7 篇	—	—
+02-vector-analysis/03-vector-integration.md	2	ch-va-integration	ch-va-integration	第 7 篇	「曲线积分、曲面积分与体积分」	—
+02-vector-analysis/03-vector-integration.md	10	ch-va-integration	sec-va-line-integrals	第 7 篇	「两类曲线积分与环流」	—
+02-vector-analysis/03-vector-integration.md	16	ch-va-integration	def-va-line-scalar	第 7 篇	「第一类曲线积分」	—
+02-vector-analysis/03-vector-integration.md	21	ch-va-integration	eq-va-line-scalar	第 7 篇	—	—
+02-vector-analysis/03-vector-integration.md	26	ch-va-integration	exa-va-line-scalar-circle	第 7 篇	「单位圆上的标量线积分」	—
+02-vector-analysis/03-vector-integration.md	38	ch-va-integration	def-va-line-vector	第 7 篇	「第二类曲线积分与环流」	ch-ca-integration#L26
+02-vector-analysis/03-vector-integration.md	45	ch-va-integration	eq-va-line-vector	第 7 篇	—	—
+02-vector-analysis/03-vector-integration.md	51	ch-va-integration	eq-va-circulation	第 7 篇	—	—
+02-vector-analysis/03-vector-integration.md	64	ch-va-integration	exa-va-circulation-rot	第 7 篇	「旋转速度场的圆周环流」	ch-va-theorems-helmholtz#L127
+02-vector-analysis/03-vector-integration.md	79	ch-va-integration	sec-va-surface-integrals	第 7 篇	「曲面参数化与两类曲面积分」	books/rendering-knowledge/01-pbr/pbr-ndf.md#L15、books/rendering-knowledge/01-pbr/pbr-overview.md#L161、books/rendering-knowledge/01-pbr/pbr-overview.md#L535、books/rendering-knowledge/03-pipeline-and-classic/games101-overview.md#L385、books/rendering-knowledge/03-pipeline-and-classic/games101-overview.md#L649、books/rendering-knowledge/03-pipeline-and-classic/precomputation-based-rendering.md#L240、books/rendering-knowledge/03-pipeline-and-classic/precomputation-based-rendering.md#L529
+02-vector-analysis/03-vector-integration.md	109	ch-va-integration	eq-va-surface-elements	第 7 篇	—	ch-va-integration#L169
+02-vector-analysis/03-vector-integration.md	113	ch-va-integration	def-va-surface-integrals	第 7 篇	「第一类与第二类曲面积分」	—
+02-vector-analysis/03-vector-integration.md	120	ch-va-integration	eq-va-surf-scalar	第 7 篇	—	—
+02-vector-analysis/03-vector-integration.md	130	ch-va-integration	eq-va-surf-flux	第 7 篇	—	ch-va-integration#L169
+02-vector-analysis/03-vector-integration.md	139	ch-va-integration	prop-va-graph-surface	第 7 篇	「显式图形曲面的面积微元与向上通量」	ch-va-integration#L173、ch-va-exercises#L650
+02-vector-analysis/03-vector-integration.md	145	ch-va-integration	eq-va-graph-ds	第 7 篇	—	ch-va-integration#L169
+02-vector-analysis/03-vector-integration.md	151	ch-va-integration	eq-va-graph-flux	第 7 篇	—	ch-va-integration#L153、ch-va-integration#L169
+02-vector-analysis/03-vector-integration.md	172	ch-va-integration	exa-va-paraboloid-flux	第 7 篇	「抛物面上的直接通量计算」	ch-va-exercises#L658
+02-vector-analysis/03-vector-integration.md	185	ch-va-integration	sec-va-volume-strategy	第 7 篇	「体积分、量纲检验与计算策略」	—
+02-vector-analysis/03-vector-integration.md	191	ch-va-integration	tab-va-volume-apps	第 7 篇	「三维体积分在经典物理与工程中的典型应用」	ch-va-integration#L189
+02-vector-analysis/03-vector-integration.md	210	ch-va-integration	tab-va-dimensions	第 7 篇	「以速度场 $\\mathbf{v}$ 为例的矢量分析物理量纲对照」	ch-va-integration#L208
+02-vector-analysis/03-vector-integration.md	222	ch-va-integration	tab-va-pitfalls	第 7 篇	「矢量分析常见概念误区与严谨辨析」	ch-va-integration#L220
+02-vector-analysis/04-integral-theorems-helmholtz.md	2	ch-va-theorems-helmholtz	ch-va-theorems-helmholtz	第 7 篇	「经典积分定理、势场理论与亥姆霍兹分解」	ch-va-diff-ops#L136、ch-va-integration#L207
+02-vector-analysis/04-integral-theorems-helmholtz.md	10	ch-va-theorems-helmholtz	sec-va-four-theorems	第 7 篇	「梯度定理、Green 定理、Gauss 定理与 Stokes 定理」	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	16	ch-va-theorems-helmholtz	thm-va-gradient-thm	第 7 篇	「梯度定理（Fundamental Theorem for Line Integrals）」	ch-va-theorems-helmholtz#L147
+02-vector-analysis/04-integral-theorems-helmholtz.md	21	ch-va-theorems-helmholtz	eq-va-gradient-thm	第 7 篇	—	ch-va-theorems-helmholtz#L36
+02-vector-analysis/04-integral-theorems-helmholtz.md	43	ch-va-theorems-helmholtz	thm-va-green	第 7 篇	「Green 定理（环流形式与通量形式）」	ch-ca-integration#L79
+02-vector-analysis/04-integral-theorems-helmholtz.md	49	ch-va-theorems-helmholtz	eq-va-green-circ	第 7 篇	—	ch-va-theorems-helmholtz#L61、ch-va-theorems-helmholtz#L106
+02-vector-analysis/04-integral-theorems-helmholtz.md	56	ch-va-theorems-helmholtz	eq-va-green-flux	第 7 篇	—	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	65	ch-va-theorems-helmholtz	eq-va-green-area	第 7 篇	—	ch-va-theorems-helmholtz#L69、ch-va-exercises#L727
+02-vector-analysis/04-integral-theorems-helmholtz.md	77	ch-va-theorems-helmholtz	thm-va-gauss	第 7 篇	「Gauss 散度定理（Gauss–Ostrogradsky 定理）」	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	83	ch-va-theorems-helmholtz	eq-va-gauss	第 7 篇	—	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	97	ch-va-theorems-helmholtz	thm-va-stokes	第 7 篇	「经典 Stokes 定理」	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	103	ch-va-theorems-helmholtz	eq-va-stokes	第 7 篇	—	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	116	ch-va-theorems-helmholtz	fig-va-stokes-surfaces	第 7 篇	「Stokes 定理的换曲面技巧：半球面 S_1 与水平圆盘 S_2 共享同一逆时针边界 C，按右手定则两法向均指向上方」	ch-va-theorems-helmholtz#L106
+02-vector-analysis/04-integral-theorems-helmholtz.md	118	ch-va-theorems-helmholtz	exa-va-stokes-rot	第 7 篇	「利用 Stokes 定理计算旋转场环流」	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	130	ch-va-theorems-helmholtz	sec-va-conservative-topology	第 7 篇	「保守场、势函数与拓扑障碍」	books/landau-mechanics/index.md#L24、books/landau-mechanics/mechanics-notes.md#L378
+02-vector-analysis/04-integral-theorems-helmholtz.md	136	ch-va-theorems-helmholtz	thm-va-conservative-equiv	第 7 篇	「保守场的等价刻画与单连通充分条件」	ch-va-theorems-helmholtz#L169、ch-va-theorems-helmholtz#L197、ch-va-exercises#L840、ch-va-exercises#L858
+02-vector-analysis/04-integral-theorems-helmholtz.md	159	ch-va-theorems-helmholtz	exa-va-potential-construct	第 7 篇	「逐分量偏积分法构造势函数」	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	171	ch-va-theorems-helmholtz	exa-va-punctured-plane	第 7 篇	「二维点涡场：无旋但非全局保守」	ch-va-curvilinear-apps#L278
+02-vector-analysis/04-integral-theorems-helmholtz.md	177	ch-va-theorems-helmholtz	eq-va-vortex-field	第 7 篇	—	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	200	ch-va-theorems-helmholtz	sec-va-helmholtz	第 7 篇	「矢量势、规范自由度与亥姆霍兹分解」	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	208	ch-va-theorems-helmholtz	eq-va-vector-potential	第 7 篇	—	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	227	ch-va-theorems-helmholtz	thm-va-helmholtz	第 7 篇	「亥姆霍兹分解定理（Helmholtz Decomposition）」	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	232	ch-va-theorems-helmholtz	eq-va-helmholtz	第 7 篇	—	ch-va-theorems-helmholtz#L245、ch-va-theorems-helmholtz#L245
+02-vector-analysis/04-integral-theorems-helmholtz.md	241	ch-va-theorems-helmholtz	eq-va-helmholtz-potentials	第 7 篇	—	ch-va-theorems-helmholtz#L245、ch-va-exercises#L906
+02-vector-analysis/04-integral-theorems-helmholtz.md	263	ch-va-theorems-helmholtz	eq-va-fourier	第 7 篇	—	—
+02-vector-analysis/04-integral-theorems-helmholtz.md	267	ch-va-theorems-helmholtz	tab-va-fourier-ops	第 7 篇	「实空间矢量微分算子与 Fourier 空间代数运算的对应关系」	ch-va-theorems-helmholtz#L265
+02-vector-analysis/04-integral-theorems-helmholtz.md	281	ch-va-theorems-helmholtz	eq-va-helmholtz-fourier	第 7 篇	—	—
+02-vector-analysis/05-curvilinear-forms-applications.md	2	ch-va-curvilinear-apps	ch-va-curvilinear-apps	第 7 篇	「曲线坐标系、微分形式与数学物理应用」	ch-va-integration#L189
+02-vector-analysis/05-curvilinear-forms-applications.md	10	ch-va-curvilinear-apps	sec-va-curvilinear-singularities	第 7 篇	「正交曲线坐标系、径向场与广义函数奇点」	ch-va-theorems-helmholtz#L245
+02-vector-analysis/05-curvilinear-forms-applications.md	21	ch-va-curvilinear-apps	eq-va-lame-factors	第 7 篇	—	—
+02-vector-analysis/05-curvilinear-forms-applications.md	33	ch-va-curvilinear-apps	thm-va-curvilinear-ops	第 7 篇	「一般右手正交曲线坐标系中的四大微分算子」	ch-va-curvilinear-apps#L64
+02-vector-analysis/05-curvilinear-forms-applications.md	38	ch-va-curvilinear-apps	eq-va-curv-grad	第 7 篇	—	ch-va-curvilinear-apps#L59
+02-vector-analysis/05-curvilinear-forms-applications.md	42	ch-va-curvilinear-apps	eq-va-curv-div	第 7 篇	—	ch-va-curvilinear-apps#L59、ch-va-curvilinear-apps#L59
+02-vector-analysis/05-curvilinear-forms-applications.md	51	ch-va-curvilinear-apps	eq-va-curv-curl	第 7 篇	—	ch-va-curvilinear-apps#L59
+02-vector-analysis/05-curvilinear-forms-applications.md	55	ch-va-curvilinear-apps	eq-va-curv-lap	第 7 篇	—	ch-va-curvilinear-apps#L59、ch-va-curvilinear-apps#L215
+02-vector-analysis/05-curvilinear-forms-applications.md	107	ch-va-curvilinear-apps	tab-va-coord-systems	第 7 篇	「三种经典三维正交坐标系的几何与代数特征对比」	ch-va-curvilinear-apps#L64
+02-vector-analysis/05-curvilinear-forms-applications.md	150	ch-va-curvilinear-apps	prop-va-dirac-delta	第 7 篇	「三维反平方场与牛顿势的分布微分恒等式」	ch-va-curvilinear-apps#L380、ch-va-exercises#L1002
+02-vector-analysis/05-curvilinear-forms-applications.md	156	ch-va-curvilinear-apps	eq-va-dirac-delta	第 7 篇	—	—
+02-vector-analysis/05-curvilinear-forms-applications.md	182	ch-va-curvilinear-apps	sec-va-tensors-forms	第 7 篇	「张量分析、外微分形式与广义 Stokes 定理」	—
+02-vector-analysis/05-curvilinear-forms-applications.md	199	ch-va-curvilinear-apps	eq-va-christoffel	第 7 篇	—	—
+02-vector-analysis/05-curvilinear-forms-applications.md	213	ch-va-curvilinear-apps	eq-va-laplace-beltrami	第 7 篇	—	ch-va-curvilinear-apps#L215、ch-va-exercises#L1283、ch-va-exercises#L1287
+02-vector-analysis/05-curvilinear-forms-applications.md	228	ch-va-curvilinear-apps	tab-va-diff-forms	第 7 篇	「三维欧氏空间中各阶微分形式及其积分对象」	ch-va-curvilinear-apps#L226
+02-vector-analysis/05-curvilinear-forms-applications.md	241	ch-va-curvilinear-apps	eq-va-d-squared	第 7 篇	—	—
+02-vector-analysis/05-curvilinear-forms-applications.md	253	ch-va-curvilinear-apps	thm-va-general-stokes	第 7 篇	「广义 Stokes 定理（Generalized Stokes' Theorem）」	—
+02-vector-analysis/05-curvilinear-forms-applications.md	258	ch-va-curvilinear-apps	eq-va-general-stokes	第 7 篇	—	ch-va-curvilinear-apps#L261
+02-vector-analysis/05-curvilinear-forms-applications.md	263	ch-va-curvilinear-apps	tab-va-general-stokes	第 7 篇	「广义 Stokes 定理对经典微积分与矢量分析积分定理的统一」	ch-va-curvilinear-apps#L261、ch-va-exercises#L1329
+02-vector-analysis/05-curvilinear-forms-applications.md	280	ch-va-curvilinear-apps	sec-va-physics-pde-numerical	第 7 篇	「数学物理建模、偏微分方程与数值矢量分析」	—
+02-vector-analysis/05-curvilinear-forms-applications.md	289	ch-va-curvilinear-apps	eq-va-material-deriv	第 7 篇	—	—
+02-vector-analysis/05-curvilinear-forms-applications.md	306	ch-va-curvilinear-apps	eq-va-navier-stokes	第 7 篇	—	ch-va-curvilinear-apps#L308
+02-vector-analysis/05-curvilinear-forms-applications.md	319	ch-va-curvilinear-apps	tab-va-maxwell	第 7 篇	「国际单位制（SI）下的 Maxwell 方程组微分形式」	ch-va-curvilinear-apps#L317
+02-vector-analysis/05-curvilinear-forms-applications.md	373	ch-va-curvilinear-apps	eq-va-green-1st	第 7 篇	—	ch-va-curvilinear-apps#L389、ch-va-exercises#L790、ch-va-exercises#L1167
+02-vector-analysis/05-curvilinear-forms-applications.md	378	ch-va-curvilinear-apps	eq-va-green-2nd	第 7 篇	—	ch-va-exercises#L790
+02-vector-analysis/05-curvilinear-forms-applications.md	393	ch-va-curvilinear-apps	eq-va-weak-form	第 7 篇	—	ch-va-curvilinear-apps#L422、ch-va-exercises#L1175
+02-vector-analysis/05-curvilinear-forms-applications.md	412	ch-va-curvilinear-apps	eq-va-fdm-5pt	第 7 篇	—	—
+02-vector-analysis/05-curvilinear-forms-applications.md	431	ch-va-curvilinear-apps	tab-va-numerical-methods	第 7 篇	「数值矢量分析与偏微分方程离散方法对比」	ch-va-curvilinear-apps#L399
+02-vector-analysis/05-curvilinear-forms-applications.md	444	ch-va-curvilinear-apps	tab-va-cheat-sheet	第 7 篇	「矢量分析核心算子、恒等式与积分定理速查表」	ch-va-curvilinear-apps#L442
+02-vector-analysis/exercises.md	2	ch-va-exercises	ch-va-exercises	第 7 篇	「矢量分析综合习题与参考答案」	—
+02-vector-analysis/exercises.md	8	ch-va-exercises	sec-va-exercises	第 7 篇	「综合习题」	—
+02-vector-analysis/exercises.md	14	ch-va-exercises	ex-va-1	第 7 篇	「矢量的基本运算」	—
+02-vector-analysis/exercises.md	28	ch-va-exercises	ex-va-2	第 7 篇	「点积与正交性」	—
+02-vector-analysis/exercises.md	40	ch-va-exercises	ex-va-3	第 7 篇	「矢量投影与正交分解」	—
+02-vector-analysis/exercises.md	53	ch-va-exercises	ex-va-4	第 7 篇	「叉积与面积」	—
+02-vector-analysis/exercises.md	66	ch-va-exercises	ex-va-5	第 7 篇	「标量三重积与体积」	—
+02-vector-analysis/exercises.md	74	ch-va-exercises	ex-va-6	第 7 篇	「矢量三重积与非结合性」	—
+02-vector-analysis/exercises.md	89	ch-va-exercises	ex-va-7	第 7 篇	「空间平面方程」	—
+02-vector-analysis/exercises.md	102	ch-va-exercises	ex-va-8	第 7 篇	「空间直线与平面的交点及夹角」	—
+02-vector-analysis/exercises.md	110	ch-va-exercises	ex-va-9	第 7 篇	「并矢积与投影矩阵」	—
+02-vector-analysis/exercises.md	123	ch-va-exercises	ex-va-10	第 7 篇	「力矩与角动量定理」	—
+02-vector-analysis/exercises.md	133	ch-va-exercises	ex-va-11	第 7 篇	「矢量值函数求导」	—
+02-vector-analysis/exercises.md	141	ch-va-exercises	ex-va-12	第 7 篇	「匀速圆周运动」	—
+02-vector-analysis/exercises.md	154	ch-va-exercises	ex-va-13	第 7 篇	「螺旋线弧长与自然参数化」	—
+02-vector-analysis/exercises.md	162	ch-va-exercises	ex-va-14	第 7 篇	「平面抛物线曲率」	—
+02-vector-analysis/exercises.md	175	ch-va-exercises	ex-va-15	第 7 篇	「一般螺旋线的曲率、挠率与 Frenet 标架」	—
+02-vector-analysis/exercises.md	183	ch-va-exercises	ex-va-16	第 7 篇	「加速度的切向与法向分解」	—
+02-vector-analysis/exercises.md	196	ch-va-exercises	ex-va-17	第 7 篇	「Frenet–Serret 公式推导」	—
+02-vector-analysis/exercises.md	210	ch-va-exercises	ex-va-18	第 7 篇	「抛物面参数化与切平面」	—
+02-vector-analysis/exercises.md	223	ch-va-exercises	ex-va-19	第 7 篇	「球面参数化与面积微元」	—
+02-vector-analysis/exercises.md	231	ch-va-exercises	ex-va-20	第 7 篇	「螺旋面的第一基本形式」	—
+02-vector-analysis/exercises.md	241	ch-va-exercises	ex-va-21	第 7 篇	「梯度的基本计算」	—
+02-vector-analysis/exercises.md	259	ch-va-exercises	ex-va-22	第 7 篇	「方向导数与最大变化率」	—
+02-vector-analysis/exercises.md	267	ch-va-exercises	ex-va-23	第 7 篇	「梯度、等值面与法线」	—
+02-vector-analysis/exercises.md	280	ch-va-exercises	ex-va-24	第 7 篇	「最陡上升与最陡下降」	—
+02-vector-analysis/exercises.md	293	ch-va-exercises	ex-va-25	第 7 篇	「方向导数的几何分布」	—
+02-vector-analysis/exercises.md	313	ch-va-exercises	ex-va-26	第 7 篇	「梯度与等值面正交性证明」	—
+02-vector-analysis/exercises.md	321	ch-va-exercises	ex-va-27	第 7 篇	「多元复合函数与梯度链式法则」	—
+02-vector-analysis/exercises.md	329	ch-va-exercises	ex-va-28	第 7 篇	「梯度下降法与收敛学习率范围」	—
+02-vector-analysis/exercises.md	337	ch-va-exercises	ex-va-29	第 7 篇	「球面上的约束极值」	—
+02-vector-analysis/exercises.md	345	ch-va-exercises	ex-va-30	第 7 篇	「梯度流与 Lyapunov 稳定性」	—
+02-vector-analysis/exercises.md	355	ch-va-exercises	ex-va-31	第 7 篇	「散度的基本计算」	—
+02-vector-analysis/exercises.md	373	ch-va-exercises	ex-va-32	第 7 篇	「旋度的基本计算」	—
+02-vector-analysis/exercises.md	391	ch-va-exercises	ex-va-33	第 7 篇	「拉普拉斯算子与调和函数判别」	—
+02-vector-analysis/exercises.md	399	ch-va-exercises	ex-va-34	第 7 篇	「含参线性场的无散与无旋条件」	—
+02-vector-analysis/exercises.md	412	ch-va-exercises	ex-va-35	第 7 篇	「四种典型二维矢量场的几何分类」	—
+02-vector-analysis/exercises.md	429	ch-va-exercises	ex-va-36	第 7 篇	「刚体旋转与涡量」	—
+02-vector-analysis/exercises.md	437	ch-va-exercises	ex-va-37	第 7 篇	「二维调和多项式」	—
+02-vector-analysis/exercises.md	445	ch-va-exercises	ex-va-38	第 7 篇	「拉普拉斯算子与海森矩阵的区别」	—
+02-vector-analysis/exercises.md	458	ch-va-exercises	ex-va-39	第 7 篇	「散度的局部通量极限验证」	—
+02-vector-analysis/exercises.md	470	ch-va-exercises	ex-va-40	第 7 篇	「旋度的局部环流极限验证」	—
+02-vector-analysis/exercises.md	484	ch-va-exercises	ex-va-41	第 7 篇	「雅可比矩阵与散度的迹关系」	—
+02-vector-analysis/exercises.md	492	ch-va-exercises	ex-va-42	第 7 篇	「二次型的海森矩阵与正定性」	—
+02-vector-analysis/exercises.md	500	ch-va-exercises	ex-va-43	第 7 篇	「二元函数的二阶 Taylor 展开」	—
+02-vector-analysis/exercises.md	508	ch-va-exercises	ex-va-44	第 7 篇	「矢量场的局部一阶线性化」	—
+02-vector-analysis/exercises.md	516	ch-va-exercises	ex-va-45	第 7 篇	「速度梯度张量的三部分分解」	—
+02-vector-analysis/exercises.md	530	ch-va-exercises	ex-va-46	第 7 篇	「标量乘矢量场的散度与旋度法则」	—
+02-vector-analysis/exercises.md	543	ch-va-exercises	ex-va-47	第 7 篇	「叉积散度恒等式的指标证明」	—
+02-vector-analysis/exercises.md	556	ch-va-exercises	ex-va-48	第 7 篇	「三条二阶矢量微分恒等式」	—
+02-vector-analysis/exercises.md	564	ch-va-exercises	ex-va-49	第 7 篇	「流体对流加速度的 Lamb 恒等式」	—
+02-vector-analysis/exercises.md	572	ch-va-exercises	ex-va-50	第 7 篇	「Levi-Civita 缩并与 Lagrange 恒等式」	—
+02-vector-analysis/exercises.md	590	ch-va-exercises	ex-va-51	第 7 篇	「第一类曲线积分」	—
+02-vector-analysis/exercises.md	598	ch-va-exercises	ex-va-52	第 7 篇	「圆环细丝的质量与质心」	—
+02-vector-analysis/exercises.md	606	ch-va-exercises	ex-va-53	第 7 篇	「第二类曲线积分与路径对比」	—
+02-vector-analysis/exercises.md	619	ch-va-exercises	ex-va-54	第 7 篇	「非保守场的路径相关性」	—
+02-vector-analysis/exercises.md	634	ch-va-exercises	ex-va-55	第 7 篇	「空间闭曲线的环流」	—
+02-vector-analysis/exercises.md	642	ch-va-exercises	ex-va-56	第 7 篇	「倾斜平面的第一类面积分」	—
+02-vector-analysis/exercises.md	653	ch-va-exercises	ex-va-57	第 7 篇	「开放抛物面的通量积分」	—
+02-vector-analysis/exercises.md	661	ch-va-exercises	ex-va-58	第 7 篇	「球面通量的直接参数化计算」	—
+02-vector-analysis/exercises.md	669	ch-va-exercises	ex-va-59	第 7 篇	「均匀实心球的转动惯量」	—
+02-vector-analysis/exercises.md	681	ch-va-exercises	ex-va-60	第 7 篇	「圆管层流的体积流量与平均速度」	—
+02-vector-analysis/exercises.md	702	ch-va-exercises	ex-va-61	第 7 篇	「Green 定理基础计算」	—
+02-vector-analysis/exercises.md	714	ch-va-exercises	ex-va-62	第 7 篇	「利用 Green 定理推导椭圆面积」	—
+02-vector-analysis/exercises.md	722	ch-va-exercises	ex-va-63	第 7 篇	「Green 定理与多边形鞋带公式」	—
+02-vector-analysis/exercises.md	730	ch-va-exercises	ex-va-64	第 7 篇	「立方体边界的 Gauss 散度定理」	—
+02-vector-analysis/exercises.md	738	ch-va-exercises	ex-va-65	第 7 篇	「球形区域的 Gauss 散度定理」	—
+02-vector-analysis/exercises.md	746	ch-va-exercises	ex-va-66	第 7 篇	「开放曲面的补面法」	—
+02-vector-analysis/exercises.md	754	ch-va-exercises	ex-va-67	第 7 篇	「Stokes 定理基础计算」	—
+02-vector-analysis/exercises.md	762	ch-va-exercises	ex-va-68	第 7 篇	「倾斜三角形上的 Stokes 定理」	—
+02-vector-analysis/exercises.md	770	ch-va-exercises	ex-va-69	第 7 篇	「Stokes 定理中的换曲面技巧」	—
+02-vector-analysis/exercises.md	778	ch-va-exercises	ex-va-70	第 7 篇	「三维分部积分与 Green 恒等式推导」	—
+02-vector-analysis/exercises.md	795	ch-va-exercises	ex-va-71	第 7 篇	「保守场的判别与势函数」	—
+02-vector-analysis/exercises.md	813	ch-va-exercises	ex-va-72	第 7 篇	「逐分量偏积分法求势函数」	—
+02-vector-analysis/exercises.md	821	ch-va-exercises	ex-va-73	第 7 篇	「含参数的保守线性场」	—
+02-vector-analysis/exercises.md	829	ch-va-exercises	ex-va-74	第 7 篇	「保守场三条等价性质的证明」	—
+02-vector-analysis/exercises.md	843	ch-va-exercises	ex-va-75	第 7 篇	「穿孔平面中的无旋非保守场」	—
+02-vector-analysis/exercises.md	861	ch-va-exercises	ex-va-76	第 7 篇	「均匀磁场的矢量势与规范差」	—
+02-vector-analysis/exercises.md	869	ch-va-exercises	ex-va-77	第 7 篇	「电磁规范变换与 Coulomb 规范方程」	—
+02-vector-analysis/exercises.md	877	ch-va-exercises	ex-va-78	第 7 篇	「线性矢量场的亥姆霍兹分解与非唯一性」	—
+02-vector-analysis/exercises.md	885	ch-va-exercises	ex-va-79	第 7 篇	「三维穿孔空间中无散场不存在全局矢量势」	—
+02-vector-analysis/exercises.md	901	ch-va-exercises	ex-va-80	第 7 篇	「亥姆霍兹分解与 Poisson 方程积分表示」	—
+02-vector-analysis/exercises.md	911	ch-va-exercises	ex-va-81	第 7 篇	「笛卡尔、柱坐标与球坐标转换」	—
+02-vector-analysis/exercises.md	919	ch-va-exercises	ex-va-82	第 7 篇	「曲线坐标尺度因子与微元推导」	—
+02-vector-analysis/exercises.md	931	ch-va-exercises	ex-va-83	第 7 篇	「柱坐标中的梯度与拉普拉斯算子」	—
+02-vector-analysis/exercises.md	939	ch-va-exercises	ex-va-84	第 7 篇	「柱坐标中的散度与旋度」	—
+02-vector-analysis/exercises.md	947	ch-va-exercises	ex-va-85	第 7 篇	「球坐标中的微分算子计算」	—
+02-vector-analysis/exercises.md	955	ch-va-exercises	ex-va-86	第 7 篇	「高维径向幂函数的梯度与拉普拉斯」	—
+02-vector-analysis/exercises.md	970	ch-va-exercises	ex-va-87	第 7 篇	「各维数下的径向 Laplace 方程」	—
+02-vector-analysis/exercises.md	984	ch-va-exercises	ex-va-88	第 7 篇	「球壳区域上的反平方场通量」	—
+02-vector-analysis/exercises.md	992	ch-va-exercises	ex-va-89	第 7 篇	「Dirac Delta 点源的分布证明」	—
+02-vector-analysis/exercises.md	1005	ch-va-exercises	ex-va-90	第 7 篇	「柱坐标下的质点速度与加速度公式」	—
+02-vector-analysis/exercises.md	1015	ch-va-exercises	ex-va-91	第 7 篇	「二维流体速度场与流函数」	—
+02-vector-analysis/exercises.md	1029	ch-va-exercises	ex-va-92	第 7 篇	「非稳态流中的物质导数与物质加速度」	—
+02-vector-analysis/exercises.md	1045	ch-va-exercises	ex-va-93	第 7 篇	「一维连续性方程的特征线求解」	—
+02-vector-analysis/exercises.md	1053	ch-va-exercises	ex-va-94	第 7 篇	「二维驻点流的流函数与速度势」	—
+02-vector-analysis/exercises.md	1061	ch-va-exercises	ex-va-95	第 7 篇	「平面 Couette 流的 Navier–Stokes 精确解」	—
+02-vector-analysis/exercises.md	1074	ch-va-exercises	ex-va-96	第 7 篇	「均匀带电绝缘球的电场与电势」	ch-va-exercises#L1123、ch-va-exercises#L1127
+02-vector-analysis/exercises.md	1087	ch-va-exercises	ex-va-97	第 7 篇	「无限长圆柱导线的磁场与旋度验证」	—
+02-vector-analysis/exercises.md	1095	ch-va-exercises	ex-va-98	第 7 篇	「真空平面电磁波的横波性与色散关系」	—
+02-vector-analysis/exercises.md	1103	ch-va-exercises	ex-va-99	第 7 篇	「球壳稳态热传导与热流守恒」	—
+02-vector-analysis/exercises.md	1116	ch-va-exercises	ex-va-100	第 7 篇	「均匀实心球的牛顿引力场与引力势」	—
+02-vector-analysis/exercises.md	1132	ch-va-exercises	ex-va-101	第 7 篇	「矩形区域 Laplace 方程的分离变量求解」	—
+02-vector-analysis/exercises.md	1146	ch-va-exercises	ex-va-102	第 7 篇	「Poisson 方程的 Neumann 相容性条件」	—
+02-vector-analysis/exercises.md	1162	ch-va-exercises	ex-va-103	第 7 篇	「利用 Green 第一恒等式证明 Dirichlet 问题唯一性」	—
+02-vector-analysis/exercises.md	1170	ch-va-exercises	ex-va-104	第 7 篇	「Poisson 方程的弱形式与能量变分原理」	—
+02-vector-analysis/exercises.md	1178	ch-va-exercises	ex-va-105	第 7 篇	「Fourier 空间中的矢量微分算子」	—
+02-vector-analysis/exercises.md	1186	ch-va-exercises	ex-va-106	第 7 篇	「频域亥姆霍兹正交投影计算」	—
+02-vector-analysis/exercises.md	1194	ch-va-exercises	ex-va-107	第 7 篇	「中心差分与五点 Laplacian 格式的截断误差」	—
+02-vector-analysis/exercises.md	1202	ch-va-exercises	ex-va-108	第 7 篇	「二维五点差分格式数值计算」	—
+02-vector-analysis/exercises.md	1216	ch-va-exercises	ex-va-109	第 7 篇	「有限体积法与有限元法的离散推导」	—
+02-vector-analysis/exercises.md	1232	ch-va-exercises	ex-va-110	第 7 篇	「三维规则网格数值微分与收敛阶实验」	—
+02-vector-analysis/exercises.md	1248	ch-va-exercises	ex-va-111	第 7 篇	「二阶张量场的散度」	—
+02-vector-analysis/exercises.md	1266	ch-va-exercises	ex-va-112	第 7 篇	「极坐标的度量张量与逆度量」	—
+02-vector-analysis/exercises.md	1274	ch-va-exercises	ex-va-113	第 7 篇	「二维极坐标下的 Christoffel 符号与测地线」	—
+02-vector-analysis/exercises.md	1282	ch-va-exercises	ex-va-114	第 7 篇	「二维球面上的 Laplace–Beltrami 算子」	—
+02-vector-analysis/exercises.md	1290	ch-va-exercises	ex-va-115	第 7 篇	「1-形式的外微分与旋度对应」	—
+02-vector-analysis/exercises.md	1298	ch-va-exercises	ex-va-116	第 7 篇	「外微分幂零性证明」	—
+02-vector-analysis/exercises.md	1306	ch-va-exercises	ex-va-117	第 7 篇	「三维 Hodge 星算子与三大算子的统一」	—
+02-vector-analysis/exercises.md	1314	ch-va-exercises	ex-va-118	第 7 篇	「由广义 Stokes 定理统一推导四大经典定理」	—
+02-vector-analysis/exercises.md	1332	ch-va-exercises	ex-va-119	第 7 篇	「穿孔平面上的闭形式与 de Rham 上同调」	—
+02-vector-analysis/exercises.md	1348	ch-va-exercises	ex-va-120	第 7 篇	「二维平坦环面上的 Hodge 分解与调和矢量场」	—
+02-vector-analysis/lab-02-vector-analysis.ipynb	—	ch-lab-02-vector-analysis	ch-lab-02-vector-analysis	第 7 篇	「实验：矢量分析（Vector Analysis）」	—
+03-real-analysis/index.md	2	part-mt	part-mt	第 8 篇	「实分析与测度论」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	2	ch-mt-foundations	ch-mt-foundations	第 8 篇	「可测空间、测度公理与测度构造」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	12	ch-mt-foundations	tab-mt-overview	第 8 篇	「测度论知识体系总览」	ch-mt-foundations#L10
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	26	ch-mt-foundations	sec-mt-measurable-spaces	第 8 篇	「集合论预备与可测空间」	books/math-foundations/index.md#L36（直链）
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	37	ch-mt-foundations	eq-mt-demorgan	第 8 篇	—	ch-mt-foundations#L77
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	43	ch-mt-foundations	def-mt-limsup-liminf	第 8 篇	「集合列的上极限与下极限」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	49	ch-mt-foundations	eq-mt-limsup-liminf	第 8 篇	—	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	56	ch-mt-foundations	eq-mt-liminf-sub-limsup	第 8 篇	—	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	64	ch-mt-foundations	def-mt-algebra-sigma	第 8 篇	「集合代数与 $\\sigma$-代数」	ch-mt-foundations#L77
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	79	ch-mt-foundations	exa-mt-finite-sigma	第 8 篇	「有限集上的 $\\sigma$-代数与信息粒度」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	85	ch-mt-foundations	def-mt-generated-borel	第 8 篇	「生成的 $\\sigma$-代数与 Borel $\\sigma$-代数」	books/math-foundations/appendix-set-structures.md#L106
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	90	ch-mt-foundations	eq-mt-generated-sigma	第 8 篇	—	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	104	ch-mt-foundations	eq-mt-borel-generators	第 8 篇	—	ch-mt-lebesgue-measurable#L115
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	112	ch-mt-foundations	tab-mt-set-families	第 8 篇	「测度论中的重要集合族」	ch-mt-foundations#L110
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	125	ch-mt-foundations	thm-mt-pi-lambda	第 8 篇	「Dynkin $\\pi$-$\\lambda$ 定理」	books/math-foundations/appendix-set-structures.md#L151、ch-mt-foundations#L137
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	133	ch-mt-foundations	thm-mt-monotone-class	第 8 篇	「单调类定理」	ch-mt-product-lp#L39、ch-mt-exercises#L110
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	139	ch-mt-foundations	sec-mt-measure-spaces	第 8 篇	「测度空间与测度的基本性质」	books/math-foundations/appendix-set-structures.md#L124
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	145	ch-mt-foundations	def-mt-measure	第 8 篇	「测度与测度空间」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	154	ch-mt-foundations	eq-mt-countable-additivity	第 8 篇	—	ch-mt-foundations#L178
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	161	ch-mt-foundations	prop-mt-measure-basic	第 8 篇	「测度的基本性质」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	174	ch-mt-foundations	eq-mt-subadditivity	第 8 篇	—	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	185	ch-mt-foundations	thm-mt-measure-continuity	第 8 篇	「测度的从下连续性与从上连续性」	ch-mt-lebesgue-measurable#L225、ch-mt-integration#L147、ch-mt-exercises#L166
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	192	ch-mt-foundations	eq-mt-cont-below	第 8 篇	—	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	198	ch-mt-foundations	eq-mt-cont-above	第 8 篇	—	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	233	ch-mt-foundations	tab-mt-measure-types	第 8 篇	「常见测度类型及其特征」	ch-mt-foundations#L231
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	249	ch-mt-foundations	sec-mt-caratheodory	第 8 篇	「外测度与 Carathéodory 扩张定理」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	255	ch-mt-foundations	def-mt-outer-measure	第 8 篇	「外测度」	ch-mt-foundations#L275
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	266	ch-mt-foundations	eq-mt-outer-subadd	第 8 篇	—	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	273	ch-mt-foundations	eq-mt-lebesgue-outer	第 8 篇	—	ch-mt-lebesgue-measurable#L14、ch-mt-exercises#L229
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	281	ch-mt-foundations	def-mt-caratheodory-cond	第 8 篇	「Carathéodory 可测性条件」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	286	ch-mt-foundations	eq-mt-caratheodory	第 8 篇	—	ch-mt-foundations#L291、ch-mt-foundations#L298
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	293	ch-mt-foundations	thm-mt-caratheodory	第 8 篇	「Carathéodory 定理」	ch-mt-lebesgue-measurable#L14
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	335	ch-mt-foundations	def-mt-premeasure	第 8 篇	「预测度」	—
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	343	ch-mt-foundations	eq-mt-induced-outer	第 8 篇	—	ch-mt-foundations#L348
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	347	ch-mt-foundations	thm-mt-extension	第 8 篇	「Carathéodory 扩张定理」	ch-mt-foundations#L356、ch-mt-exercises#L204
+03-real-analysis/01-sigma-algebras-and-measure-construction.md	354	ch-mt-foundations	fig-mt-caratheodory-flow	第 8 篇	「Carathéodory 测度扩张构造流程」	ch-mt-foundations#L356
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	2	ch-mt-lebesgue-measurable	ch-mt-lebesgue-measurable	第 8 篇	「勒贝格测度、可测函数与收敛模式」	ch-mt-foundations#L62、ch-mt-integration#L217
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	10	ch-mt-lebesgue-measurable	sec-mt-lebesgue-measure	第 8 篇	「勒贝格测度、零测集与不可测集」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	21	ch-mt-lebesgue-measurable	eq-mt-lebesgue-box	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	25	ch-mt-lebesgue-measurable	prop-mt-lebesgue-invariance	第 8 篇	「勒贝格测度的平移不变性与线性变换缩放律」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	31	ch-mt-lebesgue-measurable	eq-mt-lebesgue-scaling	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	38	ch-mt-lebesgue-measurable	def-mt-null-ae	第 8 篇	「零测集与几乎处处」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	47	ch-mt-lebesgue-measurable	exa-mt-cantor-set	第 8 篇	「标准康托尔集与胖康托尔集」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	52	ch-mt-lebesgue-measurable	eq-mt-cantor	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	61	ch-mt-lebesgue-measurable	def-mt-complete-measure	第 8 篇	「完备测度空间」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	71	ch-mt-lebesgue-measurable	eq-mt-sigma-chain	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	75	ch-mt-lebesgue-measurable	thm-mt-vitali	第 8 篇	「Vitali 不可测集的存在性」	ch-mt-exercises#L320
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	99	ch-mt-lebesgue-measurable	sec-mt-measurable-functions	第 8 篇	「可测函数与简单函数逼近」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	105	ch-mt-lebesgue-measurable	def-mt-measurable-fn	第 8 篇	「可测函数」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	110	ch-mt-lebesgue-measurable	eq-mt-measurable-fn	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	122	ch-mt-lebesgue-measurable	eq-mt-measurable-equiv	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	132	ch-mt-lebesgue-measurable	eq-mt-indicator	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	138	ch-mt-lebesgue-measurable	eq-mt-simple-fn	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	142	ch-mt-lebesgue-measurable	thm-mt-simple-approx	第 8 篇	「简单函数逼近定理」	ch-mt-lebesgue-measurable#L178
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	147	ch-mt-lebesgue-measurable	eq-mt-simple-approx	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	166	ch-mt-lebesgue-measurable	prop-mt-measurable-closure	第 8 篇	「可测函数的代数与极限封闭性」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	180	ch-mt-lebesgue-measurable	sec-mt-convergence-modes	第 8 篇	「函数列的收敛模式及其蕴含关系」	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	198	ch-mt-lebesgue-measurable	eq-mt-conv-measure	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	206	ch-mt-lebesgue-measurable	eq-mt-conv-lp	第 8 篇	—	—
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	214	ch-mt-lebesgue-measurable	thm-mt-egorov	第 8 篇	「叶戈罗夫定理（Egorov's Theorem）」	ch-mt-exercises#L641
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	228	ch-mt-lebesgue-measurable	thm-mt-riesz-subseq	第 8 篇	「Riesz 子列定理与 Markov 蕴含」	ch-mt-product-lp#L306、ch-mt-exercises#L625、ch-mt-exercises#L633
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	235	ch-mt-lebesgue-measurable	eq-mt-markov-lp	第 8 篇	—	ch-mt-lebesgue-measurable#L243
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	250	ch-mt-lebesgue-measurable	fig-mt-conv-graph	第 8 篇	「函数列收敛模式之间的蕴含关系（实线表示一般成立，虚线表示需附加条件）」	ch-mt-lebesgue-measurable#L248、ch-mt-lebesgue-measurable#L252
+03-real-analysis/02-lebesgue-measure-and-measurable-functions.md	259	ch-mt-lebesgue-measurable	tab-mt-conv-counterexamples	第 8 篇	「四大经典反例函数列的收敛行为对比（极限函数均为 $0$ 或 $\\mathbf{1}_{\\left\\{1\\right\\}}$）」	ch-mt-lebesgue-measurable#L252
+03-real-analysis/03-lebesgue-integration-and-convergence.md	2	ch-mt-integration	ch-mt-integration	第 8 篇	「勒贝格积分与三大收敛定理」	ch-mt-lebesgue-measurable#L243
+03-real-analysis/03-lebesgue-integration-and-convergence.md	10	ch-mt-integration	sec-mt-lebesgue-integral	第 8 篇	「勒贝格积分的构造与基本性质」	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	16	ch-mt-integration	tab-mt-riemann-vs-lebesgue	第 8 篇	「黎曼积分与勒贝格积分的系统对比」	ch-mt-integration#L14
+03-real-analysis/03-lebesgue-integration-and-convergence.md	31	ch-mt-integration	def-mt-lebesgue-integral	第 8 篇	「勒贝格积分」	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	38	ch-mt-integration	eq-mt-simple-integral	第 8 篇	—	ch-mt-integration#L40
+03-real-analysis/03-lebesgue-integration-and-convergence.md	46	ch-mt-integration	eq-mt-nonneg-integral	第 8 篇	—	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	52	ch-mt-integration	eq-mt-general-integral	第 8 篇	—	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	63	ch-mt-integration	prop-mt-integral-basic	第 8 篇	「勒贝格积分的基本性质」	ch-mt-signed-diff-apps#L101
+03-real-analysis/03-lebesgue-integration-and-convergence.md	78	ch-mt-integration	exa-mt-dirichlet	第 8 篇	「狄利克雷函数的勒贝格积分」	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	88	ch-mt-integration	prop-mt-layer-cake	第 8 篇	「分层积分公式（Layer Cake Representation）」	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	93	ch-mt-integration	eq-mt-layer-cake	第 8 篇	—	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	100	ch-mt-integration	fig-mt-riemann-lebesgue	第 8 篇	「黎曼积分（定义域划分）与勒贝格积分（值域水平集划分）的几何对比」	ch-mt-integration#L98
+03-real-analysis/03-lebesgue-integration-and-convergence.md	102	ch-mt-integration	sec-mt-convergence-theorems	第 8 篇	「三大积分收敛定理」	ch-mt-exercises#L583
+03-real-analysis/03-lebesgue-integration-and-convergence.md	108	ch-mt-integration	eq-mt-limit-integral-q	第 8 篇	—	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	114	ch-mt-integration	thm-mt-mct	第 8 篇	「单调收敛定理（Monotone Convergence Theorem / Beppo Levi 定理）」	ch-mt-integration#L171、ch-mt-integration#L271、ch-mt-product-lp#L255、ch-mt-exercises#L583
+03-real-analysis/03-lebesgue-integration-and-convergence.md	125	ch-mt-integration	eq-mt-mct	第 8 篇	—	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	162	ch-mt-integration	thm-mt-fatou	第 8 篇	「法图引理（Fatou's Lemma）」	ch-mt-integration#L204、ch-mt-exercises#L583
+03-real-analysis/03-lebesgue-integration-and-convergence.md	167	ch-mt-integration	eq-mt-fatou	第 8 篇	—	ch-mt-integration#L182
+03-real-analysis/03-lebesgue-integration-and-convergence.md	188	ch-mt-integration	thm-mt-dct	第 8 篇	「控制收敛定理（Dominated Convergence Theorem，DCT）」	ch-mt-integration#L242、ch-mt-integration#L271、ch-mt-integration#L289、ch-mt-product-lp#L255、ch-mt-exercises#L583
+03-real-analysis/03-lebesgue-integration-and-convergence.md	200	ch-mt-integration	eq-mt-dct	第 8 篇	—	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	219	ch-mt-integration	tab-mt-conv-theorems	第 8 篇	「测度论三大积分收敛定理对比」	ch-mt-integration#L217
+03-real-analysis/03-lebesgue-integration-and-convergence.md	227	ch-mt-integration	sec-mt-integral-corollaries	第 8 篇	「积分的绝对连续性与极限交换推论」	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	233	ch-mt-integration	prop-mt-integral-ac	第 8 篇	「积分的绝对连续性」	ch-mt-exercises#L507
+03-real-analysis/03-lebesgue-integration-and-convergence.md	238	ch-mt-integration	eq-mt-integral-ac	第 8 篇	—	—
+03-real-analysis/03-lebesgue-integration-and-convergence.md	258	ch-mt-integration	cor-mt-sum-integral	第 8 篇	「积分与无穷级数的交换」	ch-mt-exercises#L507、ch-mt-exercises#L562
+03-real-analysis/03-lebesgue-integration-and-convergence.md	265	ch-mt-integration	eq-mt-mct-sum	第 8 篇	—	ch-mt-integration#L267
+03-real-analysis/03-lebesgue-integration-and-convergence.md	274	ch-mt-integration	thm-mt-diff-under-int	第 8 篇	「积分号下求导（Leibniz 积分规则）」	ch-mt-exercises#L570
+03-real-analysis/03-lebesgue-integration-and-convergence.md	285	ch-mt-integration	eq-mt-leibniz-rule	第 8 篇	—	ch-mt-integration#L289
+03-real-analysis/04-product-measures-and-lp-spaces.md	2	ch-mt-product-lp	ch-mt-product-lp	第 8 篇	「乘积测度、多重积分与 Lp 空间」	ch-mt-integration#L86
+03-real-analysis/04-product-measures-and-lp-spaces.md	10	ch-mt-product-lp	sec-mt-product-fubini	第 8 篇	「乘积测度与 Fubini–Tonelli 定理」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	14	ch-mt-product-lp	def-mt-product-measure	第 8 篇	「乘积 $\\sigma$-代数与乘积测度」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	19	ch-mt-product-lp	eq-mt-product-sigma	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	25	ch-mt-product-lp	eq-mt-product-measure	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	43	ch-mt-product-lp	eq-mt-cavalieri	第 8 篇	—	ch-mt-product-lp#L47
+03-real-analysis/04-product-measures-and-lp-spaces.md	49	ch-mt-product-lp	thm-mt-fubini-tonelli	第 8 篇	「Tonelli 定理与 Fubini 定理」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	59	ch-mt-product-lp	eq-mt-tonelli	第 8 篇	—	ch-mt-product-lp#L61
+03-real-analysis/04-product-measures-and-lp-spaces.md	66	ch-mt-product-lp	tab-mt-fubini-vs-tonelli	第 8 篇	「Tonelli 定理与 Fubini 定理的条件与结论对比」	ch-mt-product-lp#L64
+03-real-analysis/04-product-measures-and-lp-spaces.md	73	ch-mt-product-lp	exa-mt-fubini-counter	第 8 篇	「Fubini 定理绝对可积条件不可省略」	ch-mt-exercises#L835
+03-real-analysis/04-product-measures-and-lp-spaces.md	88	ch-mt-product-lp	def-mt-pushforward	第 8 篇	「推前测度与测度保持变换」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	95	ch-mt-product-lp	eq-mt-pushforward	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	106	ch-mt-product-lp	eq-mt-pushforward-int	第 8 篇	—	ch-mt-product-lp#L108、ch-mt-exercises#L873
+03-real-analysis/04-product-measures-and-lp-spaces.md	112	ch-mt-product-lp	eq-mt-change-of-var	第 8 篇	—	ch-mt-exercises#L865
+03-real-analysis/04-product-measures-and-lp-spaces.md	116	ch-mt-product-lp	sec-mt-lp-inequalities	第 8 篇	「Lp 空间与经典积分不等式」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	122	ch-mt-product-lp	def-mt-lp-space	第 8 篇	「$L^p$ 空间与 $L^\\infty$ 空间」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	129	ch-mt-product-lp	eq-mt-lp-norm	第 8 篇	—	ch-mt-product-lp#L218
+03-real-analysis/04-product-measures-and-lp-spaces.md	138	ch-mt-product-lp	eq-mt-linf-norm	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	145	ch-mt-product-lp	tab-mt-lp-types	第 8 篇	「常见 $L^p$ 函数空间与序列空间概览」	ch-mt-product-lp#L143
+03-real-analysis/04-product-measures-and-lp-spaces.md	159	ch-mt-product-lp	lem-mt-young	第 8 篇	「Young 不等式」	ch-mt-product-lp#L198
+03-real-analysis/04-product-measures-and-lp-spaces.md	164	ch-mt-product-lp	eq-mt-young	第 8 篇	—	ch-mt-product-lp#L176
+03-real-analysis/04-product-measures-and-lp-spaces.md	179	ch-mt-product-lp	thm-mt-holder-minkowski	第 8 篇	「Hölder 不等式与 Minkowski 不等式」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	186	ch-mt-product-lp	eq-mt-holder	第 8 篇	—	ch-mt-product-lp#L204
+03-real-analysis/04-product-measures-and-lp-spaces.md	194	ch-mt-product-lp	eq-mt-minkowski	第 8 篇	—	ch-mt-product-lp#L215
+03-real-analysis/04-product-measures-and-lp-spaces.md	220	ch-mt-product-lp	thm-mt-jensen	第 8 篇	「詹森不等式（Jensen's Inequality）」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	225	ch-mt-product-lp	eq-mt-jensen	第 8 篇	—	ch-mt-product-lp#L232
+03-real-analysis/04-product-measures-and-lp-spaces.md	240	ch-mt-product-lp	eq-mt-lp-inclusion	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	244	ch-mt-product-lp	sec-mt-lp-completeness	第 8 篇	「完备性、对偶性与一致可积性」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	250	ch-mt-product-lp	thm-mt-riesz-fischer	第 8 篇	「Riesz–Fischer 定理」	ch-mt-exercises#L715
+03-real-analysis/04-product-measures-and-lp-spaces.md	264	ch-mt-product-lp	eq-mt-l2-inner	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	274	ch-mt-product-lp	eq-mt-lp-dual	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	288	ch-mt-product-lp	def-mt-ui	第 8 篇	「一致可积性（Uniform Integrability）」	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	293	ch-mt-product-lp	eq-mt-ui	第 8 篇	—	—
+03-real-analysis/04-product-measures-and-lp-spaces.md	298	ch-mt-product-lp	thm-mt-vitali-conv	第 8 篇	「Vitali 收敛定理」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	2	ch-mt-signed-diff-apps	ch-mt-signed-diff-apps	第 8 篇	「符号测度、微分理论与现代应用」	ch-mt-integration#L231、ch-mt-product-lp#L266
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	10	ch-mt-signed-diff-apps	sec-mt-signed-rn	第 8 篇	「符号测度分解与 Radon–Nikodym 定理」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	16	ch-mt-signed-diff-apps	def-mt-signed-measure	第 8 篇	「符号测度与复测度」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	25	ch-mt-signed-diff-apps	thm-mt-hahn-jordan	第 8 篇	「Hahn 分解定理与 Jordan 分解定理」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	34	ch-mt-signed-diff-apps	eq-mt-jordan	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	43	ch-mt-signed-diff-apps	eq-mt-total-variation	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	49	ch-mt-signed-diff-apps	eq-mt-tv-distance	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	55	ch-mt-signed-diff-apps	def-mt-ac-equiv	第 8 篇	「绝对连续与测度等价」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	64	ch-mt-signed-diff-apps	thm-mt-rn-lebesgue	第 8 篇	「Radon–Nikodym 定理与 Lebesgue 分解定理」	ch-mt-signed-diff-apps#L283、ch-mt-exercises#L801
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	71	ch-mt-signed-diff-apps	eq-mt-lebesgue-decomp	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	77	ch-mt-signed-diff-apps	eq-mt-rn-derivative	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	108	ch-mt-signed-diff-apps	eq-mt-prob-three-decomp	第 8 篇	—	ch-mt-signed-diff-apps#L110
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	112	ch-mt-signed-diff-apps	sec-mt-diff-topo-weak	第 8 篇	「测度微分、拓扑测度与弱收敛」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	122	ch-mt-signed-diff-apps	eq-mt-maximal-fn	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	128	ch-mt-signed-diff-apps	eq-mt-weak-11	第 8 篇	—	ch-mt-signed-diff-apps#L130
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	132	ch-mt-signed-diff-apps	thm-mt-lebesgue-diff	第 8 篇	「勒贝格微分定理与勒贝格密度定理」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	139	ch-mt-signed-diff-apps	eq-mt-lebesgue-diff	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	147	ch-mt-signed-diff-apps	eq-mt-lebesgue-density	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	152	ch-mt-signed-diff-apps	def-mt-bv-ac	第 8 篇	「有界变差函数与绝对连续函数」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	167	ch-mt-signed-diff-apps	thm-mt-lebesgue-ftc	第 8 篇	「勒贝格版微积分基本定理」	ch-mt-exercises#L928
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	172	ch-mt-signed-diff-apps	eq-mt-lebesgue-ftc	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	184	ch-mt-signed-diff-apps	eq-mt-regularity	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	188	ch-mt-signed-diff-apps	thm-mt-lusin-riesz	第 8 篇	「Lusin 定理与 Riesz–Markov–Kakutani 表示定理」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	195	ch-mt-signed-diff-apps	eq-mt-riesz-rep	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	202	ch-mt-signed-diff-apps	def-mt-weak-conv	第 8 篇	「弱收敛、模糊收敛与一致紧性」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	212	ch-mt-signed-diff-apps	thm-mt-portmanteau-prokhorov	第 8 篇	「Portmanteau 定理与 Prokhorov 定理」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	226	ch-mt-signed-diff-apps	eq-mt-wasserstein	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	230	ch-mt-signed-diff-apps	tab-mt-measure-distances	第 8 篇	「常见概率测度距离与散度汇总」	ch-mt-signed-diff-apps#L222
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	243	ch-mt-signed-diff-apps	fig-mt-cantor-staircase	第 8 篇	「康托尔函数（魔鬼阶梯）的奇异连续分布构造与几乎处处零导数特征」	ch-mt-signed-diff-apps#L241
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	245	ch-mt-signed-diff-apps	sec-mt-prob-frontiers	第 8 篇	「现代概率论、随机过程与前沿延伸」	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	251	ch-mt-signed-diff-apps	tab-mt-mt-vs-prob	第 8 篇	「测度论与现代概率论核心术语对应表」	ch-mt-signed-diff-apps#L249
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	271	ch-mt-signed-diff-apps	def-mt-cond-exp	第 8 篇	「条件期望（Radon–Nikodym 定义）」	ch-mt-exercises#L1094
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	280	ch-mt-signed-diff-apps	eq-mt-cond-exp	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	297	ch-mt-signed-diff-apps	eq-mt-martingale	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	305	ch-mt-signed-diff-apps	eq-mt-girsanov	第 8 篇	—	—
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	311	ch-mt-signed-diff-apps	eq-mt-ito-isometry	第 8 篇	—	ch-mt-exercises#L1152
+03-real-analysis/05-signed-measures-differentiation-and-applications.md	331	ch-mt-signed-diff-apps	tab-mt-confusions	第 8 篇	「测度论中容易混淆的核心概念辨析」	ch-mt-signed-diff-apps#L329
+03-real-analysis/exercises.md	2	ch-mt-exercises	ch-mt-exercises	第 8 篇	「测度论综合习题与参考答案」	—
+03-real-analysis/exercises.md	8	ch-mt-exercises	sec-mt-exercises	第 8 篇	「综合习题」	—
+03-real-analysis/exercises.md	14	ch-mt-exercises	ex-mt-1	第 8 篇	「集合运算与德摩根律」	—
+03-real-analysis/exercises.md	22	ch-mt-exercises	ex-mt-2	第 8 篇	「判定 $\\sigma$-代数」	—
+03-real-analysis/exercises.md	37	ch-mt-exercises	ex-mt-3	第 8 篇	「生成的 $\\sigma$-代数与原子」	—
+03-real-analysis/exercises.md	45	ch-mt-exercises	ex-mt-4	第 8 篇	「可数集与余可数集 $\\sigma$-代数」	—
+03-real-analysis/exercises.md	61	ch-mt-exercises	ex-mt-5	第 8 篇	「集合列的上极限与下极限」	—
+03-real-analysis/exercises.md	81	ch-mt-exercises	ex-mt-6	第 8 篇	「Borel $\\sigma$-代数的等价生成族」	ch-mt-exercises#L94
+03-real-analysis/exercises.md	89	ch-mt-exercises	ex-mt-7	第 8 篇	「$\\pi$-$\\lambda$ 定理与分布唯一性」	—
+03-real-analysis/exercises.md	97	ch-mt-exercises	ex-mt-8	第 8 篇	「有限–余有限代数与单调类」	—
+03-real-analysis/exercises.md	115	ch-mt-exercises	ex-mt-9	第 8 篇	「离散测度计算与归一化」	—
+03-real-analysis/exercises.md	123	ch-mt-exercises	ex-mt-10	第 8 篇	「几何级数概率测度」	—
+03-real-analysis/exercises.md	131	ch-mt-exercises	ex-mt-11	第 8 篇	「狄拉克测度线性组合」	—
+03-real-analysis/exercises.md	139	ch-mt-exercises	ex-mt-12	第 8 篇	「有限性与 $\\sigma$-有限性判定」	—
+03-real-analysis/exercises.md	157	ch-mt-exercises	ex-mt-13	第 8 篇	「测度的连续性与反例」	—
+03-real-analysis/exercises.md	169	ch-mt-exercises	ex-mt-14	第 8 篇	「二值外测度与 Carathéodory 可测集」	—
+03-real-analysis/exercises.md	183	ch-mt-exercises	ex-mt-15	第 8 篇	「有限可加性与可数可加性的区分」	—
+03-real-analysis/exercises.md	191	ch-mt-exercises	ex-mt-16	第 8 篇	「半开区间预测度与 Carathéodory 扩张」	—
+03-real-analysis/exercises.md	209	ch-mt-exercises	ex-mt-17	第 8 篇	「勒贝格测度基本计算」	—
+03-real-analysis/exercises.md	224	ch-mt-exercises	ex-mt-18	第 8 篇	「用外测度覆盖定义证明可数集零测」	—
+03-real-analysis/exercises.md	232	ch-mt-exercises	ex-mt-19	第 8 篇	「标准康托尔集的测度与基数」	—
+03-real-analysis/exercises.md	252	ch-mt-exercises	ex-mt-20	第 8 篇	「胖康托尔集」	—
+03-real-analysis/exercises.md	260	ch-mt-exercises	ex-mt-21	第 8 篇	「Borel 集与完备化」	—
+03-real-analysis/exercises.md	274	ch-mt-exercises	ex-mt-22	第 8 篇	「勒贝格测度的平移与线性缩放」	—
+03-real-analysis/exercises.md	288	ch-mt-exercises	ex-mt-23	第 8 篇	「拓扑大小与测度大小的对比构造」	—
+03-real-analysis/exercises.md	310	ch-mt-exercises	ex-mt-24	第 8 篇	「Vitali 集不可测性的完整证明」	—
+03-real-analysis/exercises.md	325	ch-mt-exercises	ex-mt-25	第 8 篇	「判断实值函数的可测性」	—
+03-real-analysis/exercises.md	342	ch-mt-exercises	ex-mt-26	第 8 篇	「有限空间上的可测函数刻画」	ch-mt-exercises#L345
+03-real-analysis/exercises.md	345	ch-mt-exercises	tab-mt-ex26	第 8 篇	「@ref(ex-mt-26) 的函数取值表」	ch-mt-exercises#L343
+03-real-analysis/exercises.md	359	ch-mt-exercises	ex-mt-27	第 8 篇	「指示函数与集合运算恒等式」	—
+03-real-analysis/exercises.md	367	ch-mt-exercises	ex-mt-28	第 8 篇	「显式简单函数逼近」	—
+03-real-analysis/exercises.md	375	ch-mt-exercises	ex-mt-29	第 8 篇	「可测函数列的极限与收敛域」	—
+03-real-analysis/exercises.md	383	ch-mt-exercises	ex-mt-30	第 8 篇	「由偶函数生成的 $\\sigma$-代数」	—
+03-real-analysis/exercises.md	391	ch-mt-exercises	ex-mt-31	第 8 篇	「Doob–Dynkin 引理」	—
+03-real-analysis/exercises.md	399	ch-mt-exercises	ex-mt-32	第 8 篇	「完备测度与几乎处处修改」	—
+03-real-analysis/exercises.md	409	ch-mt-exercises	ex-mt-33	第 8 篇	「简单函数积分计算」	—
+03-real-analysis/exercises.md	428	ch-mt-exercises	ex-mt-34	第 8 篇	「不同测度下的积分计算」	—
+03-real-analysis/exercises.md	444	ch-mt-exercises	ex-mt-35	第 8 篇	「幂函数的奇点可积性」	—
+03-real-analysis/exercises.md	458	ch-mt-exercises	ex-mt-36	第 8 篇	「借助简单函数逼近求积分」	—
+03-real-analysis/exercises.md	466	ch-mt-exercises	ex-mt-37	第 8 篇	「勒贝格积分、反常积分与柯西主值辨析」	—
+03-real-analysis/exercises.md	486	ch-mt-exercises	ex-mt-38	第 8 篇	「黎曼积分与勒贝格积分对比」	—
+03-real-analysis/exercises.md	494	ch-mt-exercises	ex-mt-39	第 8 篇	「分层积分公式应用」	—
+03-real-analysis/exercises.md	502	ch-mt-exercises	ex-mt-40	第 8 篇	「积分绝对连续性的证明」	—
+03-real-analysis/exercises.md	512	ch-mt-exercises	ex-mt-41	第 8 篇	「单调收敛定理计算」	—
+03-real-analysis/exercises.md	520	ch-mt-exercises	ex-mt-42	第 8 篇	「控制收敛定理计算」	—
+03-real-analysis/exercises.md	528	ch-mt-exercises	ex-mt-43	第 8 篇	「严格 Fatou 不等式实例」	—
+03-real-analysis/exercises.md	536	ch-mt-exercises	ex-mt-44	第 8 篇	「参数化尖峰函数与控制函数存在性」	ch-mt-exercises#L550、ch-mt-exercises#L554
+03-real-analysis/exercises.md	549	ch-mt-exercises	ex-mt-45	第 8 篇	「向无穷远逃逸的积分质量」	—
+03-real-analysis/exercises.md	557	ch-mt-exercises	ex-mt-46	第 8 篇	「积分与正项无穷级数交换」	—
+03-real-analysis/exercises.md	565	ch-mt-exercises	ex-mt-47	第 8 篇	「积分号下求导计算」	—
+03-real-analysis/exercises.md	573	ch-mt-exercises	ex-mt-48	第 8 篇	「三大收敛定理的完整证明链」	—
+03-real-analysis/exercises.md	588	ch-mt-exercises	ex-mt-49	第 8 篇	「幂函数序列的六种收敛判定」	—
+03-real-analysis/exercises.md	596	ch-mt-exercises	ex-mt-50	第 8 篇	「尖峰函数的 $L^p$ 收敛阈值」	ch-mt-exercises#L625
+03-real-analysis/exercises.md	604	ch-mt-exercises	ex-mt-51	第 8 篇	「打字机序列」	—
+03-real-analysis/exercises.md	612	ch-mt-exercises	ex-mt-52	第 8 篇	「无限测度空间上的收敛反例」	—
+03-real-analysis/exercises.md	620	ch-mt-exercises	ex-mt-53	第 8 篇	「Markov 不等式与 $L^p$ 收敛蕴含依测度收敛」	—
+03-real-analysis/exercises.md	628	ch-mt-exercises	ex-mt-54	第 8 篇	「依测度收敛的 Riesz 子列定理」	—
+03-real-analysis/exercises.md	636	ch-mt-exercises	ex-mt-55	第 8 篇	「叶戈罗夫定理证明与无限测度反例」	—
+03-real-analysis/exercises.md	644	ch-mt-exercises	ex-mt-56	第 8 篇	「收敛模式命题综合辨析」	—
+03-real-analysis/exercises.md	670	ch-mt-exercises	ex-mt-57	第 8 篇	「幂函数的 $L^p$ 范数计算」	—
+03-real-analysis/exercises.md	678	ch-mt-exercises	ex-mt-58	第 8 篇	「普通上确界与本质上确界」	—
+03-real-analysis/exercises.md	686	ch-mt-exercises	ex-mt-59	第 8 篇	「Hölder 不等式验证与取等条件」	—
+03-real-analysis/exercises.md	694	ch-mt-exercises	ex-mt-60	第 8 篇	「有限测度空间的 $L^p$ 嵌入」	—
+03-real-analysis/exercises.md	702	ch-mt-exercises	ex-mt-61	第 8 篇	「Jensen 不等式与 $L^2$ 三角不等式」	—
+03-real-analysis/exercises.md	710	ch-mt-exercises	ex-mt-62	第 8 篇	「$L^p$ 空间的完备性证明」	—
+03-real-analysis/exercises.md	718	ch-mt-exercises	ex-mt-63	第 8 篇	「希尔伯特空间 $L^2$ 中的正交投影」	—
+03-real-analysis/exercises.md	726	ch-mt-exercises	ex-mt-64	第 8 篇	「一致可积性判定与 $L^p$ 充分条件」	—
+03-real-analysis/exercises.md	736	ch-mt-exercises	ex-mt-65	第 8 篇	「符号测度计算与 Hahn 分解」	ch-mt-exercises#L745
+03-real-analysis/exercises.md	744	ch-mt-exercises	ex-mt-66	第 8 篇	「Jordan 分解与全变差计算」	—
+03-real-analysis/exercises.md	752	ch-mt-exercises	ex-mt-67	第 8 篇	「绝对连续、等价与奇异关系判定」	—
+03-real-analysis/exercises.md	760	ch-mt-exercises	ex-mt-68	第 8 篇	「Radon–Nikodym 导数计算」	—
+03-real-analysis/exercises.md	768	ch-mt-exercises	ex-mt-69	第 8 篇	「Lebesgue 分解实例」	—
+03-real-analysis/exercises.md	776	ch-mt-exercises	ex-mt-70	第 8 篇	「混合分布的 Radon–Nikodym 导数与测度变换」	—
+03-real-analysis/exercises.md	784	ch-mt-exercises	ex-mt-71	第 8 篇	「全变差距离与极大事件」	—
+03-real-analysis/exercises.md	792	ch-mt-exercises	ex-mt-72	第 8 篇	「Radon–Nikodym 定理的希尔伯特空间证明」	—
+03-real-analysis/exercises.md	806	ch-mt-exercises	ex-mt-73	第 8 篇	「乘积测度与平面区域面积」	—
+03-real-analysis/exercises.md	814	ch-mt-exercises	ex-mt-74	第 8 篇	「Fubini 定理交换积分次序」	—
+03-real-analysis/exercises.md	822	ch-mt-exercises	ex-mt-75	第 8 篇	「Tonelli 定理与发散非负二重积分」	—
+03-real-analysis/exercises.md	830	ch-mt-exercises	ex-mt-76	第 8 篇	「Fubini 定理失效的经典反例」	—
+03-real-analysis/exercises.md	838	ch-mt-exercises	ex-mt-77	第 8 篇	「平方变换的推前测度」	—
+03-real-analysis/exercises.md	846	ch-mt-exercises	ex-mt-78	第 8 篇	「非单射映射的推前测度」	—
+03-real-analysis/exercises.md	860	ch-mt-exercises	ex-mt-79	第 8 篇	「雅可比变量替换与高斯积分」	—
+03-real-analysis/exercises.md	868	ch-mt-exercises	ex-mt-80	第 8 篇	「倍增映射的测度保持性」	ch-mt-exercises#L1204
+03-real-analysis/exercises.md	878	ch-mt-exercises	ex-mt-81	第 8 篇	「局部平均值的极限验证」	—
+03-real-analysis/exercises.md	886	ch-mt-exercises	ex-mt-82	第 8 篇	「闭区间的勒贝格密度」	—
+03-real-analysis/exercises.md	894	ch-mt-exercises	ex-mt-83	第 8 篇	「绝对连续与 Lipschitz 连续判定」	—
+03-real-analysis/exercises.md	909	ch-mt-exercises	ex-mt-84	第 8 篇	「有界变差函数的总变差计算」	—
+03-real-analysis/exercises.md	917	ch-mt-exercises	ex-mt-85	第 8 篇	「康托尔函数的奇异性质」	—
+03-real-analysis/exercises.md	931	ch-mt-exercises	ex-mt-86	第 8 篇	「勒贝格测度的内外正则性证明」	—
+03-real-analysis/exercises.md	939	ch-mt-exercises	ex-mt-87	第 8 篇	「狄利克雷函数上的 Lusin 定理显式构造」	—
+03-real-analysis/exercises.md	947	ch-mt-exercises	ex-mt-88	第 8 篇	「Riesz 表示定理求表示测度与泛函范数」	—
+03-real-analysis/exercises.md	957	ch-mt-exercises	ex-mt-89	第 8 篇	「狄拉克测度列的弱收敛」	—
+03-real-analysis/exercises.md	965	ch-mt-exercises	ex-mt-90	第 8 篇	「均匀分布收缩至狄拉克测度」	—
+03-real-analysis/exercises.md	973	ch-mt-exercises	ex-mt-91	第 8 篇	「质量逃逸与模糊收敛」	—
+03-real-analysis/exercises.md	981	ch-mt-exercises	ex-mt-92	第 8 篇	「一致二阶矩与 Prokhorov 定理」	—
+03-real-analysis/exercises.md	989	ch-mt-exercises	ex-mt-93	第 8 篇	「Portmanteau 定理闭集与开集条件证明」	—
+03-real-analysis/exercises.md	997	ch-mt-exercises	ex-mt-94	第 8 篇	「离散测度的 Wasserstein 与全变差距离」	—
+03-real-analysis/exercises.md	1005	ch-mt-exercises	ex-mt-95	第 8 篇	「KL 散度与 Hellinger 距离计算」	—
+03-real-analysis/exercises.md	1013	ch-mt-exercises	ex-mt-96	第 8 篇	「全变差收敛与无界函数期望的发散」	—
+03-real-analysis/exercises.md	1023	ch-mt-exercises	ex-mt-97	第 8 篇	「有限概率空间的构造与条件概率」	ch-mt-exercises#L1032
+03-real-analysis/exercises.md	1031	ch-mt-exercises	ex-mt-98	第 8 篇	「随机变量的分布与生成 $\\sigma$-代数」	—
+03-real-analysis/exercises.md	1039	ch-mt-exercises	ex-mt-99	第 8 篇	「随机变量的独立性判定」	—
+03-real-analysis/exercises.md	1047	ch-mt-exercises	ex-mt-100	第 8 篇	「混合分布的 Lebesgue–Stieltjes 测度」	—
+03-real-analysis/exercises.md	1065	ch-mt-exercises	ex-mt-101	第 8 篇	「有限概率空间上的条件期望」	—
+03-real-analysis/exercises.md	1073	ch-mt-exercises	ex-mt-102	第 8 篇	「高斯随机变量的条件期望与最优预测」	—
+03-real-analysis/exercises.md	1081	ch-mt-exercises	ex-mt-103	第 8 篇	「正则条件概率与概率核构造」	—
+03-real-analysis/exercises.md	1089	ch-mt-exercises	ex-mt-104	第 8 篇	「用 Radon–Nikodym 定理构造条件期望」	—
+03-real-analysis/exercises.md	1099	ch-mt-exercises	ex-mt-105	第 8 篇	「自然滤过与适应过程判定」	ch-mt-exercises#L1108
+03-real-analysis/exercises.md	1107	ch-mt-exercises	ex-mt-106	第 8 篇	「简单对称随机游走与平方鞅」	—
+03-real-analysis/exercises.md	1115	ch-mt-exercises	ex-mt-107	第 8 篇	「首达停时与可选停止定理」	—
+03-real-analysis/exercises.md	1123	ch-mt-exercises	ex-mt-108	第 8 篇	「Borel–Cantelli 引理与独立性反例」	—
+03-real-analysis/exercises.md	1131	ch-mt-exercises	ex-mt-109	第 8 篇	「Kolmogorov 0–1 律应用」	—
+03-real-analysis/exercises.md	1139	ch-mt-exercises	ex-mt-110	第 8 篇	「离散概率测度变换」	—
+03-real-analysis/exercises.md	1147	ch-mt-exercises	ex-mt-111	第 8 篇	「Itô 积分与伊藤等距验证」	—
+03-real-analysis/exercises.md	1155	ch-mt-exercises	ex-mt-112	第 8 篇	「Girsanov 测度变换与风险中性漂移」	—
+03-real-analysis/exercises.md	1171	ch-mt-exercises	ex-mt-113	第 8 篇	「Hausdorff 测度与分形维数」	—
+03-real-analysis/exercises.md	1195	ch-mt-exercises	ex-mt-114	第 8 篇	「单位圆群上的 Haar 测度与正交性」	—
+03-real-analysis/exercises.md	1203	ch-mt-exercises	ex-mt-115	第 8 篇	「Birkhoff 遍历定理应用」	—
+03-real-analysis/exercises.md	1211	ch-mt-exercises	ex-mt-116	第 8 篇	「一维最优传输与 Wasserstein 距离」	—
+03-real-analysis/exercises.md	1219	ch-mt-exercises	ex-mt-117	第 8 篇	「泊松随机测度与随机积分矩」	—
+03-real-analysis/exercises.md	1227	ch-mt-exercises	ex-mt-118	第 8 篇	「弱导数、分布导数与 Sobolev 空间」	—
+03-real-analysis/exercises.md	1235	ch-mt-exercises	ex-mt-119	第 8 篇	「Hardy–Littlewood 极大函数显式计算」	—
+03-real-analysis/exercises.md	1243	ch-mt-exercises	ex-mt-120	第 8 篇	「指数倾斜、相对熵与测度弱极限综合」	—
+03-real-analysis/lab-03-real-analysis.ipynb	—	ch-lab-03-real-analysis	ch-lab-03-real-analysis	第 8 篇	「实验：实分析与测度论（Real Analysis & Measure Theory）」	—
+04-complex-analysis/index.md	2	part-ca	part-ca	第 9 篇	「复分析与积分变换」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	2	ch-ca-analytic	ch-ca-analytic	第 9 篇	「复数、复平面与解析函数」	blogs/quaternions-and-3d-rotation/index.md#L13
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	10	ch-ca-analytic	tab-ca-overview	第 9 篇	「复变函数与积分变换整体知识体系」	ch-ca-analytic#L8
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	27	ch-ca-analytic	sec-ca-complex-plane	第 9 篇	「复数代数、几何表示与复平面拓扑」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	31	ch-ca-analytic	def-ca-complex-number	第 9 篇	「复数与复数域」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	36	ch-ca-analytic	eq-ca-complex-form	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	42	ch-ca-analytic	eq-ca-complex-field	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	51	ch-ca-analytic	eq-ca-modulus-conjugate	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	57	ch-ca-analytic	eq-ca-conjugate-props	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	69	ch-ca-analytic	eq-ca-triangle-ineq	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	75	ch-ca-analytic	eq-ca-argument	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	87	ch-ca-analytic	eq-ca-euler-formula	第 9 篇	—	ch-ca-analytic#L91
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	95	ch-ca-analytic	eq-ca-trig-from-euler	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	101	ch-ca-analytic	eq-ca-polar-mul-div	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	105	ch-ca-analytic	prop-ca-demoivre	第 9 篇	「棣莫弗公式与复数开方」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	110	ch-ca-analytic	eq-ca-demoivre	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	116	ch-ca-analytic	eq-ca-nth-roots	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	125	ch-ca-analytic	tab-ca-topology	第 9 篇	「复平面上的基本点集拓扑概念」	ch-ca-analytic#L123
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	142	ch-ca-analytic	sec-ca-cr-equations	第 9 篇	「复极限、复可微性与柯西–黎曼方程」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	150	ch-ca-analytic	eq-ca-real-imag-decomp	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	156	ch-ca-analytic	def-ca-complex-derivative	第 9 篇	「复导数与全纯函数」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	161	ch-ca-analytic	eq-ca-complex-derivative	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	182	ch-ca-analytic	thm-ca-cr	第 9 篇	「柯西–黎曼方程（Cauchy–Riemann Equations）」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	189	ch-ca-analytic	eq-ca-cr	第 9 篇	—	ch-ca-analytic#L200、ch-ca-analytic#L222、ch-ca-analytic#L267、ch-ca-analytic#L284、ch-ca-integration#L79、ch-ca-conformal#L22
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	198	ch-ca-analytic	eq-ca-cr-deriv	第 9 篇	—	ch-ca-analytic#L222
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	250	ch-ca-analytic	tab-ca-analytic-types	第 9 篇	「复分析中的主要解析函数类型」	ch-ca-analytic#L248
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	260	ch-ca-analytic	def-ca-harmonic	第 9 篇	「调和函数与调和共轭」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	265	ch-ca-analytic	eq-ca-laplace-eq	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	272	ch-ca-analytic	exa-ca-cr-harmonic	第 9 篇	「利用 C–R 方程验证解析性与构造调和共轭」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	282	ch-ca-analytic	eq-ca-wirtinger	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	288	ch-ca-analytic	eq-ca-wirtinger-cr	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	292	ch-ca-analytic	sec-ca-elementary-functions	第 9 篇	「基本初等复变函数与多值分支」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	298	ch-ca-analytic	def-ca-exp	第 9 篇	「复指数函数」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	303	ch-ca-analytic	eq-ca-exp	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	310	ch-ca-analytic	eq-ca-exp-props	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	318	ch-ca-analytic	eq-ca-trig-hyp	第 9 篇	—	ch-ca-exercises#L357
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	324	ch-ca-analytic	eq-ca-trig-hyp-rel	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	332	ch-ca-analytic	def-ca-log-power	第 9 篇	「复对数与复幂函数」	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	337	ch-ca-analytic	eq-ca-log	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	343	ch-ca-analytic	eq-ca-power	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	364	ch-ca-analytic	eq-ca-slit-plane	第 9 篇	—	—
+04-complex-analysis/01-complex-numbers-and-analytic-functions.md	370	ch-ca-analytic	eq-ca-log-deriv	第 9 篇	—	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	2	ch-ca-integration	ch-ca-integration	第 9 篇	「复积分与柯西积分理论」	ch-ca-analytic#L248
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	10	ch-ca-integration	sec-ca-cauchy-theorem	第 9 篇	「复曲线积分与柯西积分定理」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	16	ch-ca-integration	def-ca-contour-integral	第 9 篇	「复曲线积分」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	21	ch-ca-integration	eq-ca-contour-integral	第 9 篇	—	ch-ca-integration#L26
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	30	ch-ca-integration	eq-ca-contour-real-imag	第 9 篇	—	ch-ca-integration#L79
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	40	ch-ca-integration	eq-ca-circle-power	第 9 篇	—	ch-ca-integration#L120、ch-ca-residues#L138
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	46	ch-ca-integration	lem-ca-ml	第 9 篇	「ML 不等式（Estimation Lemma）」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	51	ch-ca-integration	eq-ca-ml	第 9 篇	—	ch-ca-integration#L130
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	71	ch-ca-integration	thm-ca-cauchy-theorem	第 9 篇	「柯西积分定理（柯西–古萨定理，Cauchy–Goursat Theorem）」	ch-ca-integration#L97
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	76	ch-ca-integration	eq-ca-cauchy-theorem	第 9 篇	—	ch-ca-integration#L85
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	93	ch-ca-integration	eq-ca-antiderivative	第 9 篇	—	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	101	ch-ca-integration	eq-ca-multiply-connected	第 9 篇	—	ch-ca-integration#L120、ch-ca-residues#L186、ch-ca-residues#L197
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	105	ch-ca-integration	sec-ca-cauchy-formula	第 9 篇	「柯西积分公式与高阶导数公式」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	111	ch-ca-integration	thm-ca-cauchy-formula	第 9 篇	「柯西积分公式（Cauchy's Integral Formula）」	ch-ca-integration#L146
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	116	ch-ca-integration	eq-ca-cauchy-formula	第 9 篇	—	ch-ca-integration#L136、ch-ca-integration#L143、ch-ca-integration#L179
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	145	ch-ca-integration	thm-ca-cauchy-higher	第 9 篇	「高阶柯西积分公式」	ch-ca-integration#L153
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	150	ch-ca-integration	eq-ca-cauchy-higher	第 9 篇	—	ch-ca-integration#L157、ch-ca-integration#L170
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	155	ch-ca-integration	exa-ca-cauchy-higher-eval	第 9 篇	「利用高阶柯西积分公式求围道积分」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	172	ch-ca-integration	cor-ca-cauchy-estimates	第 9 篇	「柯西估计（Cauchy's Estimates）与平均值性质」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	177	ch-ca-integration	eq-ca-cauchy-estimates	第 9 篇	—	ch-ca-integration#L199、ch-ca-exercises#L491
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	183	ch-ca-integration	eq-ca-mean-value	第 9 篇	—	ch-ca-integration#L186、ch-ca-integration#L231
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	188	ch-ca-integration	sec-ca-rigidity	第 9 篇	「刘维尔定理、最大模原理与解析函数刚性」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	194	ch-ca-integration	thm-ca-liouville	第 9 篇	「刘维尔定理（Liouville's Theorem）」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	210	ch-ca-integration	thm-ca-fta	第 9 篇	「代数学基本定理（Fundamental Theorem of Algebra）」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	220	ch-ca-integration	thm-ca-max-modulus	第 9 篇	「最大模原理与最小模原理」	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	225	ch-ca-integration	eq-ca-max-modulus	第 9 篇	—	—
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	244	ch-ca-integration	tab-ca-rigidity-theorems	第 9 篇	「解析函数的其他核心结构定理」	ch-ca-integration#L242、ch-ca-conformal#L117
+04-complex-analysis/02-complex-integration-and-cauchy-theory.md	260	ch-ca-integration	eq-ca-schwarz-pick	第 9 篇	—	ch-ca-exercises#L1013
+04-complex-analysis/03-series-singularities-and-residues.md	2	ch-ca-residues	ch-ca-residues	第 9 篇	「级数展开、孤立奇点与留数定理」	ch-ca-analytic#L248、ch-ca-transforms#L293
+04-complex-analysis/03-series-singularities-and-residues.md	10	ch-ca-residues	sec-ca-series	第 9 篇	「复级数、泰勒级数与洛朗级数」	—
+04-complex-analysis/03-series-singularities-and-residues.md	18	ch-ca-residues	thm-ca-cauchy-hadamard	第 9 篇	「幂级数与柯西–阿达马公式」	—
+04-complex-analysis/03-series-singularities-and-residues.md	23	ch-ca-residues	eq-ca-cauchy-hadamard	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	36	ch-ca-residues	thm-ca-taylor	第 9 篇	「泰勒展开定理（Taylor's Theorem）」	ch-ca-residues#L50
+04-complex-analysis/03-series-singularities-and-residues.md	45	ch-ca-residues	eq-ca-taylor	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	52	ch-ca-residues	tab-ca-taylor-table	第 9 篇	「常见基本初等函数的麦克劳林展开」	ch-ca-residues#L50
+04-complex-analysis/03-series-singularities-and-residues.md	67	ch-ca-residues	thm-ca-laurent	第 9 篇	「洛朗展开定理（Laurent's Theorem）」	—
+04-complex-analysis/03-series-singularities-and-residues.md	75	ch-ca-residues	eq-ca-laurent	第 9 篇	—	ch-ca-residues#L116
+04-complex-analysis/03-series-singularities-and-residues.md	81	ch-ca-residues	eq-ca-laurent-coeff	第 9 篇	—	ch-ca-residues#L86、ch-ca-transforms#L287
+04-complex-analysis/03-series-singularities-and-residues.md	88	ch-ca-residues	exa-ca-laurent-annuli	第 9 篇	「不同圆环域内的洛朗展开」	—
+04-complex-analysis/03-series-singularities-and-residues.md	110	ch-ca-residues	sec-ca-singularities	第 9 篇	「零点、孤立奇点分类与留数计算」	—
+04-complex-analysis/03-series-singularities-and-residues.md	118	ch-ca-residues	tab-ca-singularities	第 9 篇	「孤立奇点的三类标准划分与局部性态」	ch-ca-residues#L116
+04-complex-analysis/03-series-singularities-and-residues.md	130	ch-ca-residues	def-ca-residue	第 9 篇	「留数（Residue）」	—
+04-complex-analysis/03-series-singularities-and-residues.md	135	ch-ca-residues	eq-ca-residue-def	第 9 篇	—	ch-ca-residues#L186、ch-ca-residues#L197
+04-complex-analysis/03-series-singularities-and-residues.md	146	ch-ca-residues	eq-ca-res-simple	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	152	ch-ca-residues	eq-ca-res-order-m	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	158	ch-ca-residues	eq-ca-res-quotient	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	168	ch-ca-residues	eq-ca-res-inf	第 9 篇	—	ch-ca-exercises#L767
+04-complex-analysis/03-series-singularities-and-residues.md	174	ch-ca-residues	eq-ca-res-sum-zero	第 9 篇	—	ch-ca-residues#L176
+04-complex-analysis/03-series-singularities-and-residues.md	180	ch-ca-residues	fig-ca-domain-coloring	第 9 篇	「复函数零点、极点与本性奇点的复平面域着色可视化」	ch-ca-residues#L178
+04-complex-analysis/03-series-singularities-and-residues.md	182	ch-ca-residues	sec-ca-residue-applications	第 9 篇	「留数定理、实积分计算与辐角原理」	—
+04-complex-analysis/03-series-singularities-and-residues.md	188	ch-ca-residues	thm-ca-residue-theorem	第 9 篇	「柯西留数定理（Cauchy's Residue Theorem）」	—
+04-complex-analysis/03-series-singularities-and-residues.md	193	ch-ca-residues	eq-ca-residue-theorem	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	214	ch-ca-residues	eq-ca-real-rational-int	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	220	ch-ca-residues	eq-ca-jordan	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	228	ch-ca-residues	eq-ca-pv	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	234	ch-ca-residues	fig-ca-semicircle-contour	第 9 篇	「计算 int_-∞^∞ fracdx1 + x^2 所采用的上半平面半圆闭合围道 Gamma_R = [-R, R] ∪ C_R」	ch-ca-residues#L210、ch-ca-residues#L237
+04-complex-analysis/03-series-singularities-and-residues.md	236	ch-ca-residues	exa-ca-cauchy-dist-integral	第 9 篇	「柯西分布归一化积分的留数求法」	—
+04-complex-analysis/03-series-singularities-and-residues.md	258	ch-ca-residues	eq-ca-winding-number	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	262	ch-ca-residues	thm-ca-argument-rouche	第 9 篇	「辐角原理（Argument Principle）与鲁歇定理（Rouché's Theorem）」	—
+04-complex-analysis/03-series-singularities-and-residues.md	269	ch-ca-residues	eq-ca-argument-principle	第 9 篇	—	ch-ca-transforms#L235
+04-complex-analysis/03-series-singularities-and-residues.md	277	ch-ca-residues	eq-ca-rouche	第 9 篇	—	—
+04-complex-analysis/03-series-singularities-and-residues.md	282	ch-ca-residues	exa-ca-rouche-roots	第 9 篇	「利用鲁歇定理定位多项式零点」	ch-ca-exercises#L923
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	2	ch-ca-conformal	ch-ca-conformal	第 9 篇	「共形映射、解析延拓与特殊函数」	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	10	ch-ca-conformal	sec-ca-conformal-maps	第 9 篇	「共形映射、莫比乌斯变换与调和函数应用」	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	18	ch-ca-conformal	eq-ca-local-linear	第 9 篇	—	ch-ca-conformal#L20
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	26	ch-ca-conformal	eq-ca-jacobian	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	36	ch-ca-conformal	def-ca-mobius	第 9 篇	「莫比乌斯变换（分式线性变换）」	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	41	ch-ca-conformal	eq-ca-mobius	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	54	ch-ca-conformal	eq-ca-cross-ratio	第 9 篇	—	ch-ca-exercises#L983
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	62	ch-ca-conformal	eq-ca-cayley	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	68	ch-ca-conformal	eq-ca-disk-aut	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	72	ch-ca-conformal	thm-ca-riemann-mapping	第 9 篇	「黎曼映射定理（Riemann Mapping Theorem）」	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	80	ch-ca-conformal	eq-ca-schwarz-christoffel	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	88	ch-ca-conformal	prop-ca-harmonic-invariance	第 9 篇	「调和函数的共形不变性」	ch-ca-conformal#L96
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	103	ch-ca-conformal	eq-ca-poisson-uhp	第 9 篇	—	ch-ca-exercises#L2168
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	107	ch-ca-conformal	sec-ca-continuation	第 9 篇	「解析延拓、黎曼曲面与特殊函数」	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	113	ch-ca-conformal	def-ca-analytic-continuation	第 9 篇	「解析延拓（Analytic Continuation）」	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	125	ch-ca-conformal	tab-ca-special-functions	第 9 篇	「复分析与数学物理中的主要特殊函数」	ch-ca-conformal#L123
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	141	ch-ca-conformal	def-ca-gamma-beta	第 9 篇	「伽马函数与贝塔函数」	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	146	ch-ca-conformal	eq-ca-gamma	第 9 篇	—	ch-ca-conformal#L155
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	152	ch-ca-conformal	eq-ca-beta	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	159	ch-ca-conformal	eq-ca-gamma-continuation	第 9 篇	—	ch-ca-exercises#L1047
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	165	ch-ca-conformal	eq-ca-gamma-residue	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	171	ch-ca-conformal	eq-ca-euler-reflection	第 9 篇	—	—
+04-complex-analysis/04-conformal-mapping-and-analytic-continuation.md	179	ch-ca-conformal	eq-ca-zeta	第 9 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	2	ch-ca-transforms	ch-ca-transforms	第 10 篇	「傅里叶变换、拉普拉斯变换、Z 变换与积分变换应用」	ch-ca-residues#L107、blogs/games101-rasterization/index.md#L15
+04-complex-analysis/05-integral-transforms-and-applications.md	12	ch-ca-transforms	eq-ca-integral-transform-general	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	16	ch-ca-transforms	sec-ca-fourier	第 10 篇	「傅里叶级数、傅里叶变换与广义函数」	books/rendering-knowledge/03-pipeline-and-classic/games101-overview.md#L649、books/rendering-knowledge/03-pipeline-and-classic/precomputation-based-rendering.md#L148、books/rendering-knowledge/03-pipeline-and-classic/precomputation-based-rendering.md#L529
+04-complex-analysis/05-integral-transforms-and-applications.md	27	ch-ca-transforms	eq-ca-fourier-series	第 11 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	37	ch-ca-transforms	eq-ca-fourier-coeffs	第 11 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	52	ch-ca-transforms	eq-ca-parseval-series	第 11 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	68	ch-ca-transforms	def-ca-fourier-transform	第 10 篇	「傅里叶变换与逆变换」	books/math-statistics/02-time-series/04-state-space-and-spectral.md#L49、books/math-differential-equations/01-ode-and-pde/05-analytic-methods-and-transforms.md#L169
+04-complex-analysis/05-integral-transforms-and-applications.md	76	ch-ca-transforms	eq-ca-fourier-transform	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	88	ch-ca-transforms	eq-ca-plancherel	第 10 篇	—	ch-ca-exercises#L1317
+04-complex-analysis/05-integral-transforms-and-applications.md	92	ch-ca-transforms	tab-ca-ft-props	第 10 篇	「傅里叶变换的基本运算性质（设 $f \\longleftrightarrow F$，$g \\longleftrightarrow G$）」	ch-ca-transforms#L90
+04-complex-analysis/05-integral-transforms-and-applications.md	107	ch-ca-transforms	tab-ca-ft-pairs	第 10 篇	「常见傅里叶变换对（角频率约定，含广义函数意义下的变换）」	ch-ca-transforms#L90
+04-complex-analysis/05-integral-transforms-and-applications.md	125	ch-ca-transforms	eq-ca-uncertainty	第 10 篇	—	ch-ca-transforms#L127
+04-complex-analysis/05-integral-transforms-and-applications.md	133	ch-ca-transforms	eq-ca-multidim-ft	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	143	ch-ca-transforms	eq-ca-convolution	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	154	ch-ca-transforms	eq-ca-wiener-khinchin	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	161	ch-ca-transforms	sec-ca-laplace	第 10 篇	「拉普拉斯变换与线性系统分析」	—
+04-complex-analysis/05-integral-transforms-and-applications.md	167	ch-ca-transforms	def-ca-laplace	第 10 篇	「单边与双边拉普拉斯变换」	books/math-differential-equations/01-ode-and-pde/05-analytic-methods-and-transforms.md#L152
+04-complex-analysis/05-integral-transforms-and-applications.md	172	ch-ca-transforms	eq-ca-laplace-uni	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	179	ch-ca-transforms	fig-ca-roc-comparison	第 10 篇	「拉普拉斯变换右半平面收敛域与双边 Z 变换圆环收敛域的几何对照」	ch-ca-transforms#L177、ch-ca-transforms#L271
+04-complex-analysis/05-integral-transforms-and-applications.md	189	ch-ca-transforms	eq-ca-laplace-diff	第 10 篇	—	ch-ca-transforms#L223
+04-complex-analysis/05-integral-transforms-and-applications.md	201	ch-ca-transforms	tab-ca-laplace-pairs	第 10 篇	「常见单边拉普拉斯变换对及收敛域」	ch-ca-transforms#L199
+04-complex-analysis/05-integral-transforms-and-applications.md	217	ch-ca-transforms	eq-ca-bromwich	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	229	ch-ca-transforms	eq-ca-transfer-func	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	237	ch-ca-transforms	sec-ca-discrete-and-timefreq	第 10 篇	「离散变换、Z 变换与广义时频分析」	books/math-statistics/02-time-series/04-state-space-and-spectral.md#L49、books/math-statistics/02-time-series/04-state-space-and-spectral.md#L69
+04-complex-analysis/05-integral-transforms-and-applications.md	245	ch-ca-transforms	eq-ca-dtft	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	254	ch-ca-transforms	eq-ca-dft	第 10 篇	—	ch-ca-transforms#L256
+04-complex-analysis/05-integral-transforms-and-applications.md	264	ch-ca-transforms	def-ca-z-transform	第 10 篇	「双边与单边 $Z$ 变换」	books/math-statistics/02-time-series/05-technical-indicators-advanced-evaluation.md#L28
+04-complex-analysis/05-integral-transforms-and-applications.md	269	ch-ca-transforms	eq-ca-z-transform	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	276	ch-ca-transforms	tab-ca-z-pairs	第 10 篇	「常见离散序列的 $Z$ 变换对与收敛域」	ch-ca-transforms#L274
+04-complex-analysis/05-integral-transforms-and-applications.md	291	ch-ca-transforms	eq-ca-z-inverse	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	299	ch-ca-transforms	tab-ca-other-transforms	第 10 篇	「其他经典积分变换与时频分析方法概览」	ch-ca-transforms#L297
+04-complex-analysis/05-integral-transforms-and-applications.md	316	ch-ca-transforms	eq-ca-wavelet-admissibility	第 10 篇	—	—
+04-complex-analysis/05-integral-transforms-and-applications.md	322	ch-ca-transforms	fig-ca-laplace-z-roc	第 10 篇	「拉普拉斯变换 s-平面收敛域与 Z 变换 z-平面收敛域及因果稳定性对照」	ch-ca-transforms#L320
+04-complex-analysis/exercises.md	2	ch-ca-exercises	ch-ca-exercises	第 9 篇	「复变函数与积分变换综合习题与参考答案」	—
+04-complex-analysis/exercises.md	8	ch-ca-exercises	sec-ca-exercises	第 9 篇	「综合习题」	—
+04-complex-analysis/exercises.md	14	ch-ca-exercises	ex-ca-1	第 9 篇	「复数四则运算」	—
+04-complex-analysis/exercises.md	29	ch-ca-exercises	ex-ca-2	第 9 篇	「模、辐角与共轭」	—
+04-complex-analysis/exercises.md	41	ch-ca-exercises	ex-ca-3	第 9 篇	「复数表示形式」	—
+04-complex-analysis/exercises.md	49	ch-ca-exercises	ex-ca-4	第 9 篇	「棣莫弗公式」	—
+04-complex-analysis/exercises.md	61	ch-ca-exercises	ex-ca-5	第 9 篇	「复数开方」	—
+04-complex-analysis/exercises.md	69	ch-ca-exercises	ex-ca-6	第 9 篇	「单位根性质」	—
+04-complex-analysis/exercises.md	77	ch-ca-exercises	ex-ca-7	第 9 篇	「复数几何轨迹」	—
+04-complex-analysis/exercises.md	92	ch-ca-exercises	ex-ca-8	第 9 篇	「阿波罗尼斯圆」	—
+04-complex-analysis/exercises.md	104	ch-ca-exercises	ex-ca-9	第 9 篇	「三角不等式」	—
+04-complex-analysis/exercises.md	112	ch-ca-exercises	ex-ca-10	第 9 篇	「复数旋转与缩放」	—
+04-complex-analysis/exercises.md	120	ch-ca-exercises	ex-ca-11	第 9 篇	「复平面区域与拓扑分类」	—
+04-complex-analysis/exercises.md	135	ch-ca-exercises	ex-ca-12	第 9 篇	「复数乘法与二维实矩阵」	—
+04-complex-analysis/exercises.md	145	ch-ca-exercises	ex-ca-13	第 9 篇	「复函数实部与虚部」	—
+04-complex-analysis/exercises.md	157	ch-ca-exercises	ex-ca-14	第 9 篇	「复极限判断」	—
+04-complex-analysis/exercises.md	169	ch-ca-exercises	ex-ca-15	第 9 篇	「多路径极限」	—
+04-complex-analysis/exercises.md	177	ch-ca-exercises	ex-ca-16	第 9 篇	「复导数定义」	—
+04-complex-analysis/exercises.md	185	ch-ca-exercises	ex-ca-17	第 9 篇	「复可微与解析性的区别」	—
+04-complex-analysis/exercises.md	193	ch-ca-exercises	ex-ca-18	第 9 篇	「柯西–黎曼方程判别解析性」	—
+04-complex-analysis/exercises.md	212	ch-ca-exercises	ex-ca-19	第 9 篇	「参数型解析函数」	—
+04-complex-analysis/exercises.md	220	ch-ca-exercises	ex-ca-20	第 9 篇	「调和函数判断」	—
+04-complex-analysis/exercises.md	232	ch-ca-exercises	ex-ca-21	第 9 篇	「求调和共轭函数」	—
+04-complex-analysis/exercises.md	240	ch-ca-exercises	ex-ca-22	第 9 篇	「由实部构造解析函数」	—
+04-complex-analysis/exercises.md	248	ch-ca-exercises	ex-ca-23	第 9 篇	「由虚部构造解析函数」	—
+04-complex-analysis/exercises.md	256	ch-ca-exercises	ex-ca-24	第 9 篇	「C–R 方程的充分性反例」	—
+04-complex-analysis/exercises.md	274	ch-ca-exercises	ex-ca-25	第 9 篇	「解析函数的常值判定」	—
+04-complex-analysis/exercises.md	288	ch-ca-exercises	ex-ca-26	第 9 篇	「Wirtinger 导数」	—
+04-complex-analysis/exercises.md	304	ch-ca-exercises	ex-ca-27	第 9 篇	「复指数函数求值」	—
+04-complex-analysis/exercises.md	312	ch-ca-exercises	ex-ca-28	第 9 篇	「复指数方程」	—
+04-complex-analysis/exercises.md	320	ch-ca-exercises	ex-ca-29	第 9 篇	「复对数计算」	—
+04-complex-analysis/exercises.md	328	ch-ca-exercises	ex-ca-30	第 9 篇	「复幂函数计算」	—
+04-complex-analysis/exercises.md	336	ch-ca-exercises	ex-ca-31	第 9 篇	「复三角与双曲函数」	—
+04-complex-analysis/exercises.md	344	ch-ca-exercises	ex-ca-32	第 9 篇	「复三角方程」	—
+04-complex-analysis/exercises.md	352	ch-ca-exercises	ex-ca-33	第 9 篇	「复三角函数恒等式与无界性」	—
+04-complex-analysis/exercises.md	360	ch-ca-exercises	ex-ca-34	第 9 篇	「多值函数的分支点与支割线」	—
+04-complex-analysis/exercises.md	374	ch-ca-exercises	ex-ca-35	第 9 篇	「复对数主支的导数与拓扑障碍」	—
+04-complex-analysis/exercises.md	382	ch-ca-exercises	ex-ca-36	第 9 篇	「主值运算的恒等式陷阱」	—
+04-complex-analysis/exercises.md	398	ch-ca-exercises	ex-ca-37	第 9 篇	「参数化计算复积分」	—
+04-complex-analysis/exercises.md	406	ch-ca-exercises	ex-ca-38	第 9 篇	「非解析函数的路径依赖性」	—
+04-complex-analysis/exercises.md	424	ch-ca-exercises	ex-ca-39	第 9 篇	「圆周基本积分」	—
+04-complex-analysis/exercises.md	432	ch-ca-exercises	ex-ca-40	第 9 篇	「ML 不等式估计」	—
+04-complex-analysis/exercises.md	446	ch-ca-exercises	ex-ca-41	第 9 篇	「柯西积分定理基础」	—
+04-complex-analysis/exercises.md	454	ch-ca-exercises	ex-ca-42	第 9 篇	「柯西积分公式基础」	—
+04-complex-analysis/exercises.md	462	ch-ca-exercises	ex-ca-43	第 9 篇	「高阶柯西积分公式」	—
+04-complex-analysis/exercises.md	470	ch-ca-exercises	ex-ca-44	第 9 篇	「多奇点围道积分」	—
+04-complex-analysis/exercises.md	478	ch-ca-exercises	ex-ca-45	第 9 篇	「积分路径变形与奇点障碍」	—
+04-complex-analysis/exercises.md	486	ch-ca-exercises	ex-ca-46	第 9 篇	「柯西估计应用」	—
+04-complex-analysis/exercises.md	494	ch-ca-exercises	ex-ca-47	第 9 篇	「多项式增长整函数」	—
+04-complex-analysis/exercises.md	502	ch-ca-exercises	ex-ca-48	第 9 篇	「最大模与最小模原理」	—
+04-complex-analysis/exercises.md	510	ch-ca-exercises	ex-ca-49	第 9 篇	「莫雷拉定理应用」	—
+04-complex-analysis/exercises.md	518	ch-ca-exercises	ex-ca-50	第 9 篇	「代数学基本定理」	—
+04-complex-analysis/exercises.md	528	ch-ca-exercises	ex-ca-51	第 9 篇	「幂级数收敛半径」	—
+04-complex-analysis/exercises.md	540	ch-ca-exercises	ex-ca-52	第 9 篇	「幂级数收敛域与边界分析」	—
+04-complex-analysis/exercises.md	548	ch-ca-exercises	ex-ca-53	第 9 篇	「麦克劳林展开」	—
+04-complex-analysis/exercises.md	556	ch-ca-exercises	ex-ca-54	第 9 篇	「非零中心泰勒展开」	—
+04-complex-analysis/exercises.md	564	ch-ca-exercises	ex-ca-55	第 9 篇	「奇点距离与收敛半径」	—
+04-complex-analysis/exercises.md	572	ch-ca-exercises	ex-ca-56	第 9 篇	「幂级数逐项微分」	—
+04-complex-analysis/exercises.md	580	ch-ca-exercises	ex-ca-57	第 9 篇	「幂级数逐项积分」	—
+04-complex-analysis/exercises.md	588	ch-ca-exercises	ex-ca-58	第 9 篇	「基础洛朗展开」	—
+04-complex-analysis/exercises.md	596	ch-ca-exercises	ex-ca-59	第 9 篇	「多圆环洛朗展开」	—
+04-complex-analysis/exercises.md	608	ch-ca-exercises	ex-ca-60	第 9 篇	「指数型洛朗展开」	—
+04-complex-analysis/exercises.md	616	ch-ca-exercises	ex-ca-61	第 9 篇	「三角函数洛朗展开」	—
+04-complex-analysis/exercises.md	624	ch-ca-exercises	ex-ca-62	第 9 篇	「非零中心洛朗展开」	—
+04-complex-analysis/exercises.md	632	ch-ca-exercises	ex-ca-63	第 9 篇	「复积分提取级数系数」	—
+04-complex-analysis/exercises.md	640	ch-ca-exercises	ex-ca-64	第 9 篇	「幂级数内闭一致收敛与逐项运算」	—
+04-complex-analysis/exercises.md	650	ch-ca-exercises	ex-ca-65	第 9 篇	「零点及其阶数」	—
+04-complex-analysis/exercises.md	662	ch-ca-exercises	ex-ca-66	第 9 篇	「孤立奇点分类」	—
+04-complex-analysis/exercises.md	674	ch-ca-exercises	ex-ca-67	第 9 篇	「可去奇点补定义」	—
+04-complex-analysis/exercises.md	686	ch-ca-exercises	ex-ca-68	第 9 篇	「一阶极点留数」	—
+04-complex-analysis/exercises.md	694	ch-ca-exercises	ex-ca-69	第 9 篇	「高阶极点留数」	—
+04-complex-analysis/exercises.md	706	ch-ca-exercises	ex-ca-70	第 9 篇	「分式型函数留数」	—
+04-complex-analysis/exercises.md	714	ch-ca-exercises	ex-ca-71	第 9 篇	「三角函数的极点与留数」	—
+04-complex-analysis/exercises.md	722	ch-ca-exercises	ex-ca-72	第 9 篇	「本性奇点留数」	—
+04-complex-analysis/exercises.md	730	ch-ca-exercises	ex-ca-73	第 9 篇	「复合函数留数」	—
+04-complex-analysis/exercises.md	738	ch-ca-exercises	ex-ca-74	第 9 篇	「零极点抵消后的留数」	—
+04-complex-analysis/exercises.md	746	ch-ca-exercises	ex-ca-75	第 9 篇	「无穷远奇点分类」	—
+04-complex-analysis/exercises.md	758	ch-ca-exercises	ex-ca-76	第 9 篇	「无穷远留数计算」	—
+04-complex-analysis/exercises.md	770	ch-ca-exercises	ex-ca-77	第 9 篇	「有理函数的留数和为零」	—
+04-complex-analysis/exercises.md	778	ch-ca-exercises	ex-ca-78	第 9 篇	「本性奇点的值分布行为」	—
+04-complex-analysis/exercises.md	788	ch-ca-exercises	ex-ca-79	第 9 篇	「留数定理基础」	—
+04-complex-analysis/exercises.md	796	ch-ca-exercises	ex-ca-80	第 9 篇	「不同积分路径的留数对比」	—
+04-complex-analysis/exercises.md	804	ch-ca-exercises	ex-ca-81	第 9 篇	「高阶极点围道积分」	—
+04-complex-analysis/exercises.md	812	ch-ca-exercises	ex-ca-82	第 9 篇	「本性奇点围道积分」	—
+04-complex-analysis/exercises.md	820	ch-ca-exercises	ex-ca-83	第 9 篇	「实有理函数积分」	ch-ca-exercises#L833
+04-complex-analysis/exercises.md	828	ch-ca-exercises	ex-ca-84	第 9 篇	「高阶实有理函数积分」	—
+04-complex-analysis/exercises.md	836	ch-ca-exercises	ex-ca-85	第 9 篇	「四次多项式实积分」	—
+04-complex-analysis/exercises.md	844	ch-ca-exercises	ex-ca-86	第 9 篇	「三角有理函数积分」	ch-ca-exercises#L857
+04-complex-analysis/exercises.md	852	ch-ca-exercises	ex-ca-87	第 9 篇	「带平方分母的三角积分」	—
+04-complex-analysis/exercises.md	860	ch-ca-exercises	ex-ca-88	第 9 篇	「傅里叶型振荡积分」	—
+04-complex-analysis/exercises.md	868	ch-ca-exercises	ex-ca-89	第 9 篇	「狄利克雷积分」	ch-ca-exercises#L881
+04-complex-analysis/exercises.md	876	ch-ca-exercises	ex-ca-90	第 9 篇	「柯西主值积分」	—
+04-complex-analysis/exercises.md	884	ch-ca-exercises	ex-ca-91	第 9 篇	「钥匙孔围道积分」	ch-ca-exercises#L1059、ch-ca-exercises#L1063
+04-complex-analysis/exercises.md	892	ch-ca-exercises	ex-ca-92	第 9 篇	「对数反常积分」	—
+04-complex-analysis/exercises.md	902	ch-ca-exercises	ex-ca-93	第 9 篇	「绕数计算」	—
+04-complex-analysis/exercises.md	910	ch-ca-exercises	ex-ca-94	第 9 篇	「辐角原理应用」	—
+04-complex-analysis/exercises.md	918	ch-ca-exercises	ex-ca-95	第 9 篇	「鲁歇定理基础」	—
+04-complex-analysis/exercises.md	926	ch-ca-exercises	ex-ca-96	第 9 篇	「单位圆内的零点计数」	—
+04-complex-analysis/exercises.md	934	ch-ca-exercises	ex-ca-97	第 9 篇	「圆环内的根分布定位」	—
+04-complex-analysis/exercises.md	942	ch-ca-exercises	ex-ca-98	第 9 篇	「平方映射」	—
+04-complex-analysis/exercises.md	962	ch-ca-exercises	ex-ca-99	第 9 篇	「指数映射」	—
+04-complex-analysis/exercises.md	970	ch-ca-exercises	ex-ca-100	第 9 篇	「凯莱变换」	—
+04-complex-analysis/exercises.md	978	ch-ca-exercises	ex-ca-101	第 9 篇	「三点确定莫比乌斯变换」	—
+04-complex-analysis/exercises.md	986	ch-ca-exercises	ex-ca-102	第 9 篇	「反演与广义圆的像」	—
+04-complex-analysis/exercises.md	994	ch-ca-exercises	ex-ca-103	第 9 篇	「共形性与雅可比矩阵」	—
+04-complex-analysis/exercises.md	1008	ch-ca-exercises	ex-ca-104	第 9 篇	「施瓦茨引理与施瓦茨–皮克不等式」	—
+04-complex-analysis/exercises.md	1018	ch-ca-exercises	ex-ca-105	第 9 篇	「幂级数的解析延拓」	—
+04-complex-analysis/exercises.md	1026	ch-ca-exercises	ex-ca-106	第 9 篇	「恒等定理与聚点条件」	—
+04-complex-analysis/exercises.md	1034	ch-ca-exercises	ex-ca-107	第 9 篇	「伽马函数递推与特值」	—
+04-complex-analysis/exercises.md	1042	ch-ca-exercises	ex-ca-108	第 9 篇	「伽马函数的亚纯延拓与极点留数」	—
+04-complex-analysis/exercises.md	1050	ch-ca-exercises	ex-ca-109	第 9 篇	「贝塔函数与伽马函数关系」	—
+04-complex-analysis/exercises.md	1058	ch-ca-exercises	ex-ca-110	第 9 篇	「伽马函数反射公式」	—
+04-complex-analysis/exercises.md	1066	ch-ca-exercises	ex-ca-111	第 9 篇	「黎曼 $\\zeta$ 函数积分表示与延拓」	—
+04-complex-analysis/exercises.md	1074	ch-ca-exercises	ex-ca-112	第 9 篇	「高级复分析综合辨析」	—
+04-complex-analysis/exercises.md	1094	ch-ca-exercises	ex-ca-113	第 11 篇	「三角函数正交性」	—
+04-complex-analysis/exercises.md	1110	ch-ca-exercises	ex-ca-114	第 11 篇	「奇函数的傅里叶级数」	—
+04-complex-analysis/exercises.md	1118	ch-ca-exercises	ex-ca-115	第 11 篇	「偶函数的傅里叶级数」	ch-ca-exercises#L1187、ch-ca-exercises#L1191
+04-complex-analysis/exercises.md	1126	ch-ca-exercises	ex-ca-116	第 11 篇	「方波的傅里叶级数」	—
+04-complex-analysis/exercises.md	1144	ch-ca-exercises	ex-ca-117	第 11 篇	「三角波的傅里叶级数」	—
+04-complex-analysis/exercises.md	1152	ch-ca-exercises	ex-ca-118	第 11 篇	「非对称分段函数与间断点收敛」	—
+04-complex-analysis/exercises.md	1170	ch-ca-exercises	ex-ca-119	第 11 篇	「复指数傅里叶系数」	—
+04-complex-analysis/exercises.md	1178	ch-ca-exercises	ex-ca-120	第 11 篇	「一般周期傅里叶展开」	—
+04-complex-analysis/exercises.md	1186	ch-ca-exercises	ex-ca-121	第 11 篇	「利用傅里叶级数求级数和」	—
+04-complex-analysis/exercises.md	1194	ch-ca-exercises	ex-ca-122	第 11 篇	「帕塞瓦尔恒等式求四次方倒数和」	—
+04-complex-analysis/exercises.md	1202	ch-ca-exercises	ex-ca-123	第 11 篇	「最小平方三角逼近」	—
+04-complex-analysis/exercises.md	1210	ch-ca-exercises	ex-ca-124	第 11 篇	「吉布斯现象定量分析」	—
+04-complex-analysis/exercises.md	1225	ch-ca-exercises	ex-ca-125	第 10 篇	「矩形脉冲傅里叶变换」	—
+04-complex-analysis/exercises.md	1233	ch-ca-exercises	ex-ca-126	第 10 篇	「双边指数衰减函数」	—
+04-complex-analysis/exercises.md	1241	ch-ca-exercises	ex-ca-127	第 10 篇	「单边指数衰减函数与频谱」	—
+04-complex-analysis/exercises.md	1249	ch-ca-exercises	ex-ca-128	第 10 篇	「高斯函数的傅里叶变换」	—
+04-complex-analysis/exercises.md	1257	ch-ca-exercises	ex-ca-129	第 10 篇	「时移性质」	—
+04-complex-analysis/exercises.md	1265	ch-ca-exercises	ex-ca-130	第 10 篇	「频移与调制性质」	—
+04-complex-analysis/exercises.md	1273	ch-ca-exercises	ex-ca-131	第 10 篇	「尺度变换与仿射组合」	—
+04-complex-analysis/exercises.md	1281	ch-ca-exercises	ex-ca-132	第 10 篇	「频域微分性质」	—
+04-complex-analysis/exercises.md	1296	ch-ca-exercises	ex-ca-133	第 10 篇	「傅里叶逆变换」	—
+04-complex-analysis/exercises.md	1304	ch-ca-exercises	ex-ca-134	第 10 篇	「通过留数计算傅里叶变换」	—
+04-complex-analysis/exercises.md	1312	ch-ca-exercises	ex-ca-135	第 10 篇	「普朗歇雷尔定理应用」	—
+04-complex-analysis/exercises.md	1320	ch-ca-exercises	ex-ca-136	第 10 篇	「傅里叶变换的对偶性」	—
+04-complex-analysis/exercises.md	1328	ch-ca-exercises	ex-ca-137	第 10 篇	「傅里叶不确定性原理证明」	—
+04-complex-analysis/exercises.md	1336	ch-ca-exercises	ex-ca-138	第 10 篇	「多维傅里叶变换」	ch-ca-exercises#L1972
+04-complex-analysis/exercises.md	1346	ch-ca-exercises	ex-ca-139	第 10 篇	「相同宽度矩形脉冲卷积」	—
+04-complex-analysis/exercises.md	1354	ch-ca-exercises	ex-ca-140	第 10 篇	「不同宽度矩形脉冲卷积」	—
+04-complex-analysis/exercises.md	1373	ch-ca-exercises	ex-ca-141	第 10 篇	「因果指数函数卷积」	—
+04-complex-analysis/exercises.md	1381	ch-ca-exercises	ex-ca-142	第 10 篇	「高斯函数卷积」	—
+04-complex-analysis/exercises.md	1389	ch-ca-exercises	ex-ca-143	第 10 篇	「卷积定理证明」	—
+04-complex-analysis/exercises.md	1397	ch-ca-exercises	ex-ca-144	第 10 篇	「互相关函数」	—
+04-complex-analysis/exercises.md	1405	ch-ca-exercises	ex-ca-145	第 10 篇	「自相关函数与频谱」	—
+04-complex-analysis/exercises.md	1413	ch-ca-exercises	ex-ca-146	第 10 篇	「狄拉克 $\\delta$ 积分计算」	—
+04-complex-analysis/exercises.md	1425	ch-ca-exercises	ex-ca-147	第 10 篇	「广义导数计算」	—
+04-complex-analysis/exercises.md	1433	ch-ca-exercises	ex-ca-148	第 10 篇	「缓增广义函数的傅里叶变换」	—
+04-complex-analysis/exercises.md	1441	ch-ca-exercises	ex-ca-149	第 10 篇	「高斯核族逼近狄拉克 $\\delta$」	—
+04-complex-analysis/exercises.md	1449	ch-ca-exercises	ex-ca-150	第 10 篇	「维纳–辛钦定理应用」	—
+04-complex-analysis/exercises.md	1459	ch-ca-exercises	ex-ca-151	第 10 篇	「定义法求拉普拉斯变换」	—
+04-complex-analysis/exercises.md	1467	ch-ca-exercises	ex-ca-152	第 10 篇	「三角与双曲函数拉普拉斯变换」	—
+04-complex-analysis/exercises.md	1475	ch-ca-exercises	ex-ca-153	第 10 篇	「指数频移性质」	—
+04-complex-analysis/exercises.md	1483	ch-ca-exercises	ex-ca-154	第 10 篇	「阶跃函数与时间延迟」	—
+04-complex-analysis/exercises.md	1491	ch-ca-exercises	ex-ca-155	第 10 篇	「分段函数的拉普拉斯变换」	—
+04-complex-analysis/exercises.md	1510	ch-ca-exercises	ex-ca-156	第 10 篇	「周期函数的拉普拉斯变换」	—
+04-complex-analysis/exercises.md	1524	ch-ca-exercises	ex-ca-157	第 10 篇	「基础拉普拉斯逆变换」	—
+04-complex-analysis/exercises.md	1532	ch-ca-exercises	ex-ca-158	第 10 篇	「部分分式法逆变换」	—
+04-complex-analysis/exercises.md	1540	ch-ca-exercises	ex-ca-159	第 10 篇	「二次分母逆变换」	—
+04-complex-analysis/exercises.md	1548	ch-ca-exercises	ex-ca-160	第 10 篇	「卷积法逆变换」	—
+04-complex-analysis/exercises.md	1556	ch-ca-exercises	ex-ca-161	第 10 篇	「双边拉普拉斯变换与收敛域」	—
+04-complex-analysis/exercises.md	1564	ch-ca-exercises	ex-ca-162	第 10 篇	「初值与终值定理适用性判别」	—
+04-complex-analysis/exercises.md	1572	ch-ca-exercises	ex-ca-163	第 10 篇	「幂函数与伽马函数关系」	—
+04-complex-analysis/exercises.md	1580	ch-ca-exercises	ex-ca-164	第 10 篇	「布罗姆维奇围道反演」	—
+04-complex-analysis/exercises.md	1590	ch-ca-exercises	ex-ca-165	第 10 篇	「一阶线性常微分方程」	—
+04-complex-analysis/exercises.md	1598	ch-ca-exercises	ex-ca-166	第 10 篇	「二阶齐次常微分方程」	—
+04-complex-analysis/exercises.md	1606	ch-ca-exercises	ex-ca-167	第 10 篇	「二阶非齐次方程与共振」	—
+04-complex-analysis/exercises.md	1614	ch-ca-exercises	ex-ca-168	第 10 篇	「延迟阶跃激励响应」	—
+04-complex-analysis/exercises.md	1622	ch-ca-exercises	ex-ca-169	第 10 篇	「冲激激励与导数跳跃」	—
+04-complex-analysis/exercises.md	1630	ch-ca-exercises	ex-ca-170	第 10 篇	「传递函数与系统响应」	—
+04-complex-analysis/exercises.md	1648	ch-ca-exercises	ex-ca-171	第 10 篇	「二阶系统阻尼比与稳定性」	—
+04-complex-analysis/exercises.md	1656	ch-ca-exercises	ex-ca-172	第 10 篇	「一阶低通系统的频率响应与波特图」	—
+04-complex-analysis/exercises.md	1664	ch-ca-exercises	ex-ca-173	第 10 篇	「奈奎斯特稳定性判据」	—
+04-complex-analysis/exercises.md	1672	ch-ca-exercises	ex-ca-174	第 10 篇	「沃尔泰拉积分方程」	—
+04-complex-analysis/exercises.md	1682	ch-ca-exercises	ex-ca-175	第 10 篇	「单边指数序列的 DTFT」	—
+04-complex-analysis/exercises.md	1690	ch-ca-exercises	ex-ca-176	第 10 篇	「离散矩形脉冲的 DTFT」	—
+04-complex-analysis/exercises.md	1698	ch-ca-exercises	ex-ca-177	第 10 篇	「四点 DFT 计算」	ch-ca-exercises#L1723
+04-complex-analysis/exercises.md	1706	ch-ca-exercises	ex-ca-178	第 10 篇	「四点 IDFT 计算」	—
+04-complex-analysis/exercises.md	1714	ch-ca-exercises	ex-ca-179	第 10 篇	「DFT 矩阵的酉性」	—
+04-complex-analysis/exercises.md	1722	ch-ca-exercises	ex-ca-180	第 10 篇	「离散帕塞瓦尔恒等式」	—
+04-complex-analysis/exercises.md	1730	ch-ca-exercises	ex-ca-181	第 10 篇	「循环卷积与线性卷积」	—
+04-complex-analysis/exercises.md	1744	ch-ca-exercises	ex-ca-182	第 10 篇	「基 2 FFT 蝶形分解」	—
+04-complex-analysis/exercises.md	1752	ch-ca-exercises	ex-ca-183	第 10 篇	「奈奎斯特采样定理」	—
+04-complex-analysis/exercises.md	1768	ch-ca-exercises	ex-ca-184	第 10 篇	「混叠频率分析」	—
+04-complex-analysis/exercises.md	1776	ch-ca-exercises	ex-ca-185	第 10 篇	「频谱泄漏、零填充与窗函数」	—
+04-complex-analysis/exercises.md	1794	ch-ca-exercises	ex-ca-186	第 10 篇	「功率谱密度估计方法比较」	—
+04-complex-analysis/exercises.md	1809	ch-ca-exercises	ex-ca-187	第 10 篇	「基础 $Z$ 变换」	—
+04-complex-analysis/exercises.md	1817	ch-ca-exercises	ex-ca-188	第 10 篇	「乘幂序列的 $Z$ 变换」	—
+04-complex-analysis/exercises.md	1825	ch-ca-exercises	ex-ca-189	第 10 篇	「正弦与余弦序列的 $Z$ 变换」	—
+04-complex-analysis/exercises.md	1833	ch-ca-exercises	ex-ca-190	第 10 篇	「双边 $Z$ 变换的收敛域」	—
+04-complex-analysis/exercises.md	1841	ch-ca-exercises	ex-ca-191	第 10 篇	「三区域双边 $Z$ 逆变换」	—
+04-complex-analysis/exercises.md	1853	ch-ca-exercises	ex-ca-192	第 10 篇	「因果 $Z$ 逆变换」	—
+04-complex-analysis/exercises.md	1861	ch-ca-exercises	ex-ca-193	第 10 篇	「围道积分法求 $Z$ 逆变换」	—
+04-complex-analysis/exercises.md	1869	ch-ca-exercises	ex-ca-194	第 10 篇	「一阶差分方程」	—
+04-complex-analysis/exercises.md	1877	ch-ca-exercises	ex-ca-195	第 10 篇	「二阶差分方程」	—
+04-complex-analysis/exercises.md	1885	ch-ca-exercises	ex-ca-196	第 10 篇	「离散系统稳定性与频率响应」	—
+04-complex-analysis/exercises.md	1901	ch-ca-exercises	ex-ca-197	第 10 篇	「连续与离散极点映射关系」	—
+04-complex-analysis/exercises.md	1909	ch-ca-exercises	ex-ca-198	第 10 篇	「$\\mathrm{ARMA}\\left(1, 1\\right)$ 模型与 $Z$ 变换」	—
+04-complex-analysis/exercises.md	1919	ch-ca-exercises	ex-ca-199	第 10 篇	「傅里叶正弦变换」	—
+04-complex-analysis/exercises.md	1927	ch-ca-exercises	ex-ca-200	第 10 篇	「傅里叶余弦变换」	—
+04-complex-analysis/exercises.md	1935	ch-ca-exercises	ex-ca-201	第 10 篇	「半无限区间热传导方程」	—
+04-complex-analysis/exercises.md	1943	ch-ca-exercises	ex-ca-202	第 10 篇	「梅林变换基础」	—
+04-complex-analysis/exercises.md	1951	ch-ca-exercises	ex-ca-203	第 10 篇	「梅林变换与反射公式」	—
+04-complex-analysis/exercises.md	1959	ch-ca-exercises	ex-ca-204	第 10 篇	「梅林乘法卷积定理」	—
+04-complex-analysis/exercises.md	1967	ch-ca-exercises	ex-ca-205	第 10 篇	「零阶汉克尔变换」	—
+04-complex-analysis/exercises.md	1975	ch-ca-exercises	ex-ca-206	第 10 篇	「希尔伯特变换与反演性质」	—
+04-complex-analysis/exercises.md	1983	ch-ca-exercises	ex-ca-207	第 10 篇	「解析信号与瞬时频率」	—
+04-complex-analysis/exercises.md	2003	ch-ca-exercises	ex-ca-208	第 10 篇	「拉东变换计算」	ch-ca-exercises#L2037、ch-ca-exercises#L2042
+04-complex-analysis/exercises.md	2017	ch-ca-exercises	ex-ca-209	第 10 篇	「傅里叶切片定理与 CT 重建」	—
+04-complex-analysis/exercises.md	2033	ch-ca-exercises	ex-ca-210	第 10 篇	「柯西–斯蒂尔杰斯变换与阿贝尔变换」	—
+04-complex-analysis/exercises.md	2047	ch-ca-exercises	ex-ca-211	第 10 篇	「纯复指数信号的 STFT」	—
+04-complex-analysis/exercises.md	2055	ch-ca-exercises	ex-ca-212	第 10 篇	「高斯窗 STFT 与分辨率权衡」	—
+04-complex-analysis/exercises.md	2063	ch-ca-exercises	ex-ca-213	第 10 篇	「线性调频（Chirp）信号」	—
+04-complex-analysis/exercises.md	2071	ch-ca-exercises	ex-ca-214	第 10 篇	「哈尔小波基本性质」	—
+04-complex-analysis/exercises.md	2079	ch-ca-exercises	ex-ca-215	第 10 篇	「两级离散哈尔小波分解」	—
+04-complex-analysis/exercises.md	2087	ch-ca-exercises	ex-ca-216	第 10 篇	「三级离散哈尔小波分解」	—
+04-complex-analysis/exercises.md	2095	ch-ca-exercises	ex-ca-217	第 10 篇	「小波尺度归一化与频谱」	—
+04-complex-analysis/exercises.md	2103	ch-ca-exercises	ex-ca-218	第 10 篇	「消失矩与多项式滤除」	—
+04-complex-analysis/exercises.md	2111	ch-ca-exercises	ex-ca-219	第 10 篇	「小波容许性条件与重建公式」	—
+04-complex-analysis/exercises.md	2129	ch-ca-exercises	ex-ca-220	第 10 篇	「非平稳信号的三种时频方法比较」	—
+04-complex-analysis/exercises.md	2139	ch-ca-exercises	ex-ca-221	第 10 篇	「全实轴热方程与高斯初值」	—
+04-complex-analysis/exercises.md	2147	ch-ca-exercises	ex-ca-222	第 10 篇	「一维波动方程」	—
+04-complex-analysis/exercises.md	2155	ch-ca-exercises	ex-ca-223	第 10 篇	「修正亥姆霍兹算子的格林函数」	—
+04-complex-analysis/exercises.md	2163	ch-ca-exercises	ex-ca-224	第 10 篇	「上半平面调和函数与泊松积分公式」	—
+04-complex-analysis/exercises.md	2171	ch-ca-exercises	ex-ca-225	第 10 篇	「常见概率分布的特征函数」	—
+04-complex-analysis/exercises.md	2179	ch-ca-exercises	ex-ca-226	第 10 篇	「独立随机变量之和的分布」	—
+04-complex-analysis/exercises.md	2187	ch-ca-exercises	ex-ca-227	第 10 篇	「特征函数法证明中心极限定理」	—
+04-complex-analysis/exercises.md	2195	ch-ca-exercises	ex-ca-228	第 10 篇	「奥恩斯坦–乌伦贝克过程的功率谱」	—
+04-complex-analysis/exercises.md	2203	ch-ca-exercises	ex-ca-229	第 10 篇	「莱维过程的特征指数」	—
+04-complex-analysis/exercises.md	2217	ch-ca-exercises	ex-ca-230	第 10 篇	「卡尔–马丹傅里叶期权定价方法」	—
+04-complex-analysis/exercises.md	2237	ch-ca-exercises	ex-ca-231	第 10 篇	「布莱克–斯科尔斯 PDE 化归为热方程」	—
+04-complex-analysis/exercises.md	2245	ch-ca-exercises	ex-ca-232	第 10 篇	「量子力学自由粒子高斯波包演化」	—
+04-complex-analysis/exercises.md	2267	ch-ca-exercises	ex-ca-233	第 9 篇	「复函数域着色可视化」	—
+04-complex-analysis/exercises.md	2275	ch-ca-exercises	ex-ca-234	第 9 篇	「数值围道积分与留数验证」	—
+04-complex-analysis/exercises.md	2283	ch-ca-exercises	ex-ca-235	第 10 篇	「手写基 2 Cooley–Tukey FFT 与性能评测」	—
+04-complex-analysis/exercises.md	2291	ch-ca-exercises	ex-ca-236	第 10 篇	「含噪多频信号频谱分析与混叠实验」	—
+04-complex-analysis/exercises.md	2299	ch-ca-exercises	ex-ca-237	第 10 篇	「二阶动态系统阶跃响应仿真」	—
+04-complex-analysis/exercises.md	2307	ch-ca-exercises	ex-ca-238	第 10 篇	「谱方法 FFT 求解周期热方程」	—
+04-complex-analysis/exercises.md	2321	ch-ca-exercises	ex-ca-239	第 10 篇	「STFT 与小波阈值去噪实验」	—
+04-complex-analysis/exercises.md	2329	ch-ca-exercises	ex-ca-240	第 10 篇	「欧式期权多方法数值定价项目」	—
+04-complex-analysis/lab-04-complex-analysis.ipynb	—	ch-lab-04-complex-analysis	ch-lab-04-complex-analysis	第 9、10 篇	「实验：复分析与积分变换（Complex Analysis & Integral Transforms）」	—
