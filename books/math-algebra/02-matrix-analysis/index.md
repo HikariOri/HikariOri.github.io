@@ -32,4 +32,6 @@ chapters:
 
 从 @ref(fig-ma-grid-order) 的九个网格点出发，用 @ref(eq-ma-vec-id) 将两个方向的差分写成一个方程组，再做 @ref(ex-ma-104)。研究稳定性时，先用 @ref(exa-ma-time-contrast) 比较连续与离散模型，再用 @ref(ex-ma-112) 检查数值解是否满足矩阵不等式。
 
+用 @ref(exa-ma-alternating) 和 @ref(ex-ma-lazy-two) 区分平稳分布的唯一性与矩阵幂的收敛，再对照 @ref(ex-ma-119) 的列随机约定。沿着网格差分这条线，可以先用 @ref(ex-ma-free-end) 比较两种端点条件，再看 @ref(ex-ma-135) 的桥边权重曲线和 @ref(ex-ma-136) 的稀疏求解实验。
+
 需要动手求解大型方程组时，请转到 @ref(math-numerical-analysis::ch-na-nla, text="数值线性代数")。涉及梯度与反向传播时，请转到 @ref(part-mc, text="矩阵微积分")。

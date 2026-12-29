@@ -3005,320 +3005,541 @@ if P.value is not None:
 求解器的 $10^{-9}$ 用于内部可行性与对偶间隙的停止检验。最后一行的 $10^{-7}$ 是本例在原始尺度上另选的验算阈值。近似解通过验算，但第一条约束仍有微小的负特征值，不能据此断言精确可行。不同版本的末位数值可能变化。
 :::
 
-### 非负矩阵、Markov 链与 Perron–Frobenius 理论
+### 非负矩阵与马尔可夫链
 
 ::: exercise {#ex-ma-113 title="非负矩阵的主特征值"}
-设
+设 $\mathbf{A}=\begin{bmatrix}2&1\\1&2\end{bmatrix}$。求全部特征值、谱半径和分量和为一的佩龙向量，逐项核对 @ref(thm-ma-pf) 的结论。
 
-$$
-\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}.
-$$ {numbered=false}
-
-1. 求全部特征值；
-2. 求谱半径；
-3. 求 Perron 特征向量；
-4. 将 Perron 特征向量归一化使分量之和为 $1$；
-5. 验证 Perron–Frobenius 定理的相关结论。
+**提示**　分别考察两分量相等和互为相反数的向量。
 :::
 
 ::: solution {fold="closed"}
-特征值为 $3, 1$；谱半径 $\rho\left(\mathbf{A}\right) = 3$；归一化 Perron 特征向量为 $\left(\frac{1}{2}, \frac{1}{2}\right)^{\mathsf{T}}$；验证了正矩阵的谱半径必为代数单根、严格大于其余特征值模且对应严格正特征向量。
-:::
-
-::: exercise {#ex-ma-114 title="随机转移矩阵"}
-设 Markov 链的转移矩阵为
+两个坐标的和方向与差方向分别满足
 
 $$
-\mathbf{P} = \begin{bmatrix} 0.8 & 0.2 \\ 0.3 & 0.7 \end{bmatrix}.
+\begin{aligned}
+\mathbf{A}\begin{bmatrix}1\\1\end{bmatrix}&=3\begin{bmatrix}1\\1\end{bmatrix},\\
+\mathbf{A}\begin{bmatrix}1\\-1\end{bmatrix}&=\begin{bmatrix}1\\-1\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-1. 判断 $\mathbf{P}$ 是否为行随机矩阵；
-2. 求全部特征值；
-3. 求平稳分布 $\boldsymbol{\pi}$；
-4. 求 $\mathbf{P}^n$ 的一般表达式；
-5. 求极限 $\displaystyle \lim_{n \to \infty} \mathbf{P}^n$。
+两个向量线性无关，故谱为 $3,1$，谱半径为 $3$。$\mathbf{A}>0$，一步即严格为正。特征值 $3$ 是单根，严格大于另一特征值的模。非负特征向量都是全一向量的正倍数，归一化后两分量均为 $1/2$。矩阵对称，转置该向量就得到左特征向量。两个行和也都是 $3$。
+:::
+
+::: exercise {#ex-ma-114 title="两状态转移矩阵的幂"}
+设 $\mathbf{P}=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix}$。判断它是否行随机，求特征值、平稳分布、$\mathbf{P}^k$ 的通式与极限。
+
+**提示**　从 @ref(sec-ma-stochastic) 的投影 $\mathbf{E}_0=\mathbf{1}\boldsymbol\pi$ 出发，比较 $\mathbf{P}-\mathbf{E}_0$ 与 $\mathbf{I}_2-\mathbf{E}_0$。
 :::
 
 ::: solution {fold="closed"}
-元素非负且各行和为 $1$，是行随机矩阵；特征值为 $1, 0.5$；平稳分布 $\boldsymbol{\pi} = \left(0.6, 0.4\right)$；一般幂为 $\mathbf{P}^n = \left[\begin{smallmatrix} 0.6 & 0.4 \\ 0.6 & 0.4 \end{smallmatrix}\right] + 0.5^n\left[\begin{smallmatrix} 0.4 & -0.4 \\ -0.6 & 0.6 \end{smallmatrix}\right]$，极限为 $\left[\begin{smallmatrix} 0.6 & 0.4 \\ 0.6 & 0.4 \end{smallmatrix}\right]$。
-:::
-
-::: exercise {#ex-ma-115 title="三状态 Markov 链"}
-设行随机矩阵与初始行概率分布分别为
+各元素非负且两行和均为一，故 $\mathbf{P}$ 行随机，特征值之一为 $1$。由迹为 $1.5$ 知另一特征值为 $0.5$。平稳条件为 $0.2\pi_1=0.3\pi_2$，再用分量和为一得 $\boldsymbol\pi=\begin{bmatrix}0.6&0.4\end{bmatrix}$。于是
 
 $$
-\mathbf{P} = \begin{bmatrix}
-      0.5 & 0.3 & 0.2 \\
-      0.2 & 0.6 & 0.2 \\
-      0.1 & 0.3 & 0.6
-    \end{bmatrix}, \qquad
-    \mathbf{p}_0 = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix}.
+\begin{aligned}
+\mathbf{E}_0&=\begin{bmatrix}0.6&0.4\\0.6&0.4\end{bmatrix},\\
+\mathbf{P}&=\mathbf{E}_0+0.5\left(\mathbf{I}_2-\mathbf{E}_0\right).
+\end{aligned}
 $$ {numbered=false}
 
-1. 求 $\mathbf{p}_1, \mathbf{p}_2, \mathbf{p}_3$；
-2. 求平稳分布；
-3. 求全部特征值；
-4. 讨论长期收敛速度；
-5. 求谱间隔。
+两个投影都幂等，且相乘为零，故 $\mathbf{P}^k=\mathbf{E}_0+0.5^k\left(\mathbf{I}_2-\mathbf{E}_0\right)$，对 $k=0$ 也成立。极限为 $\mathbf{E}_0$，每一行均为平稳分布。
+:::
+
+::: exercise {#ex-ma-115 title="三状态链的两个衰减因子"}
+从行概率向量 $\mathbf{p}_0=\begin{bmatrix}1&0&0\end{bmatrix}$ 出发，按下列矩阵转移。
+
+$$
+\mathbf{P}=\begin{bmatrix}
+0.5&0.3&0.2\\0.2&0.6&0.2\\0.1&0.3&0.6
+\end{bmatrix}.
+$$ {numbered=false}
+
+求前三步分布、平稳分布和全部特征值。求绝对谱间隔，说明哪个方向决定给定初值的长期收敛速度。
+
+**提示**　将第一分量写成一减去另两分量，观察第二列与第三列的重复元素。
 :::
 
 ::: solution {fold="closed"}
-$\mathbf{p}_1 = \left(0.5, 0.3, 0.2\right)$，$\mathbf{p}_2 = \left(0.33, 0.39, 0.28\right)$，$\mathbf{p}_3 = \left(0.271, 0.417, 0.312\right)$；平稳分布 $\boldsymbol{\pi} = \left(\frac{5}{21}, \frac{9}{21}, \frac{7}{21}\right)$；特征值为 $1, 0.4, 0.3$；收敛速度由次大特征值 $0.4$ 主导，按 $O\left(0.4^n\right)$ 衰减；谱间隔为 $1 - 0.4 = 0.6$。
-:::
-
-::: exercise {#ex-ma-116 title="周期性与矩阵幂"}
-考察转移矩阵
+设第二、三分量为 $b_k,c_k$。由分量和为一，
 
 $$
-\mathbf{P} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.
+\begin{aligned}
+b_{k+1}&=0.3+0.3b_k,\\
+c_{k+1}&=0.2+0.4c_k.
+\end{aligned}
 $$ {numbered=false}
 
-1. 求全部特征值；
-2. 求平稳分布；
-3. 求 $\mathbf{P}^n$；
-4. 判断 $\mathbf{P}^n$ 是否收敛；
-5. 计算 Cesàro 平均 $\displaystyle \frac{1}{n}\sum_{k=0}^{n-1} \mathbf{P}^k$ 的极限；
-6. 解释不可约性与非周期性在 Markov 链收敛理论中的作用。
+依次代入得
+
+$$
+\begin{aligned}
+\mathbf{p}_1&=\begin{bmatrix}0.5&0.3&0.2\end{bmatrix},\\
+\mathbf{p}_2&=\begin{bmatrix}0.33&0.39&0.28\end{bmatrix},\\
+\mathbf{p}_3&=\begin{bmatrix}0.271&0.417&0.312\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+两个递推的不动点分别为 $3/7,1/3$，故平稳分布为 $\begin{bmatrix}5&9&7\end{bmatrix}/21$。若把任意行向量改用分量和、第二分量和第三分量作坐标，则分量和保持不变，递推中的常数分别改为分量和的 $0.3,0.2$ 倍，变换呈三角形。由此读出特征值 $1,0.3,0.4$，绝对谱间隔为 $0.6$。
+
+由 $c_0=0$ 得 $c_k-1/3=-0.4^k/3$，而 $b_k-3/7=-3\cdot0.3^k/7$。给定初值确实含有较慢的 $0.4$ 模式。若改取 $c_0=1/3$，这一项就会消失。
+:::
+
+::: exercise {#ex-ma-116 title="周期链的幂与切萨罗平均"}
+对 $\mathbf{P}=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，求全部特征值、平稳分布和 $\mathbf{P}^n$，判断幂是否收敛。再求切萨罗平均（Cesàro mean）$\displaystyle n^{-1}\sum_{k=0}^{n-1}\mathbf{P}^k$ 的极限，说明不可约性与非周期性各自的作用。
+
+**提示**　分别数出前 $n$ 个非负整数中的奇数与偶数。
 :::
 
 ::: solution {fold="closed"}
-特征值为 $1, -1$；平稳分布为 $\left(\frac{1}{2}, \frac{1}{2}\right)$；$\mathbf{P}^{2k} = \mathbf{I}_2$，$\mathbf{P}^{2k+1} = \mathbf{P}$，故 $\mathbf{P}^n$ 周期振荡不收敛；Cesàro 平均收敛至 $\frac{1}{2}\mathbf{1}\mathbf{1}^{\mathsf{T}}$。不可约保证平稳分布唯一，非周期消除模为 $1$ 的其他特征值从而保证 $\mathbf{P}^n$ 收敛。
+全一向量对应 $1$，差方向对应 $-1$。平稳分布的两个分量相等，均为 $1/2$。由于 $\mathbf{P}^{2j}=\mathbf{I}_2$、$\mathbf{P}^{2j+1}=\mathbf{P}$，两条子列的极限不同。令 $\mathbf{E}_0=\left(\mathbf{I}_2+\mathbf{P}\right)/2$，则
+
+$$
+\begin{aligned}
+\frac1{2m}\sum_{k=0}^{2m-1}\mathbf{P}^k&=\mathbf{E}_0,\\
+\frac1{2m+1}\sum_{k=0}^{2m}\mathbf{P}^k&=\frac{2m\mathbf{E}_0+\mathbf{I}_2}{2m+1}.
+\end{aligned}
+$$ {numbered=false}
+
+两式在 $m\to\infty$ 时都趋于 $\mathbf{E}_0$。这条有限链不可约，保证平稳分布唯一。但返回时间全为偶数，仍有特征值 $-1$。再加上非周期性，才可由本原性推出从每个起点都收敛到该分布。
 :::
 
-::: exercise {#ex-ma-117 title="Perron 谱半径界"}
-设非负方阵 $\mathbf{A} \geq \mathbf{0}$，证明行和谱半径界：
+::: exercise {#ex-ma-117 title="谱半径上下界何时取等"}
+设 $\mathbf{A}\ge0$，$\mathbf{x}>0$。证明 @ref(eq-ma-pf-bounds) 及其行和特例。不可约时，任一端取等能否推出 $\mathbf{x}$ 是特征向量？可约时呢？
 
-$$
-\min_i \sum_j a_{ij} \leq \rho\left(\mathbf{A}\right) \leq \max_i \sum_j a_{ij}.
-$$ {numbered=false}
-
-  进一步证明 Collatz–Wielandt 估计：对任意严格正向量 $\mathbf{x} > \mathbf{0}$，有
-
-$$
-\min_i \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i} \leq \rho\left(\mathbf{A}\right) \leq \max_i \frac{\left(\mathbf{A}\mathbf{x}\right)_i}{x_i},
-$$ {numbered=false}
-
-  并讨论取等号的情形。
+**提示**　用非负左特征向量构造加权平均，检查哪些权重可能为零。
 :::
 
 ::: solution {fold="closed"}
-上界由 $\displaystyle \rho\left(\mathbf{A}\right) \leq \left\lVert \mathbf{A} \right\rVert_\infty = \max_i \sum_j a_{ij}$ 立得；对任意 $\mathbf{x} > \mathbf{0}$，令 $\mathbf{D} = \diag\left(\mathbf{x}\right)$ 对相似矩阵 $\mathbf{D}^{-1}\mathbf{A}\mathbf{D}$ 应用行和上下界（下界可借助非负右/左 Perron 特征向量结合矩阵非负性证得），即得 Collatz–Wielandt 估计；当 $\mathbf{x}$ 为正特征向量时两端同时取等号。
-:::
-
-::: exercise {#ex-ma-118 title="M 矩阵"}
-设
+令 $\mathbf{w}\ge0$ 为谱半径对应的非零左特征向量（写成列），$q_i=\left(\mathbf{A}\mathbf{x}\right)_i/x_i$。则
 
 $$
-\mathbf{B} = \begin{bmatrix} 1 & 1 \\ 2 & 1 \end{bmatrix}, \qquad
-    \mathbf{A} = s\mathbf{I} - \mathbf{B}.
+\rho\left(\mathbf{A}\right)=\frac{\mathbf{w}^{\mathsf{T}}\mathbf{A}\mathbf{x}}{\mathbf{w}^{\mathsf{T}}\mathbf{x}}
+=\frac{\sum_i w_i x_i q_i}{\sum_i w_i x_i}.
 $$ {numbered=false}
 
-1. 求 $\rho\left(\mathbf{B}\right)$；
-2. 求 $\mathbf{A}$ 成为非奇异 M 矩阵的条件；
-3. 在上述条件下求 $\mathbf{A}^{-1}$；
-4. 证明 $\mathbf{A}^{-1}$ 逐元素非负；
-5. 利用 Neumann 级数解释这一性质。
+非负加权平均介于全部 $q_i$ 的最小值与最大值之间。取 $\mathbf{x}=\mathbf{1}$ 即得行和界。某一端取等，当且仅当所有 $w_i>0$ 的位置上 $q_i$ 都等于该端点。
+
+不可约且非零时，所有权重为正，因此任一端取等就有 $\mathbf{A}\mathbf{x}=\rho\left(\mathbf{A}\right)\mathbf{x}$，两端同时取等。一阶零矩阵也直接满足结论。可约时取 $\mathbf{x}=\mathbf{1}$，$\mathbf{A}=\diag\left(2,1\right)$ 只在上端取等，@ref(ex-ma-pf-reducible) 的矩阵只在下端取等。两例中 $\mathbf{x}$ 均非特征向量。
+:::
+
+::: exercise {#ex-ma-118 title="非奇异 M 矩阵的参数范围"}
+设 $\mathbf{B}=\begin{bmatrix}1&1\\2&1\end{bmatrix}$、$\mathbf{A}=s\mathbf{I}_2-\mathbf{B}$，$s$ 为实数。求 $\rho\left(\mathbf{B}\right)$ 和 $\mathbf{A}$ 为非奇异 M 矩阵的条件。求逆，并分别用逆矩阵公式与诺伊曼级数说明各元素的符号。
+
+**提示**　注意临界值处矩阵是否可逆。
 :::
 
 ::: solution {fold="closed"}
-$\rho\left(\mathbf{B}\right) = 1 + \sqrt{2}$，故 $\mathbf{A} = s\mathbf{I} - \mathbf{B}$ 为非奇异 M 矩阵当且仅当 $s > 1 + \sqrt{2}$；此时
+由 $\left(\lambda-1\right)^2=2$ 得两根 $1\pm\sqrt2$，故 $\rho\left(\mathbf{B}\right)=1+\sqrt2$。要求 $s>1+\sqrt2$。等号处 $\mathbf{A}$ 奇异，更小的 $s$ 使 $\mathbf{A}$ 有负特征值，而非奇异 M 矩阵的特征值实部均为正。令 $d=s-1$，则
 
 $$
-\mathbf{A}^{-1} = \frac{1}{\left(s - 1\right)^2 - 2}\begin{bmatrix} s - 1 & 1 \\ 2 & s - 1 \end{bmatrix} > \mathbf{0}.
+\mathbf{A}^{-1}=\frac1{d^2-2}\begin{bmatrix}d&1\\2&d\end{bmatrix}>0.
 $$ {numbered=false}
 
-因 $\rho\left(\mathbf{B} / s\right) < 1$ 且 $\mathbf{B} \geq \mathbf{0}$，Neumann 级数 $\displaystyle \mathbf{A}^{-1} = s^{-1}\sum_{k=0}^\infty \left(\mathbf{B} / s\right)^k$ 逐项非负且收敛，直接保证逆矩阵非负。
+此时 $d>\sqrt2$，分母和各分子均为正。另一方面，$\rho\left(\mathbf{B}/s\right)<1$，所以 $\displaystyle \mathbf{A}^{-1}=s^{-1}\sum_{k=0}^\infty\left(\mathbf{B}/s\right)^k$。各项逐项非负，且一次项已严格为正。
 :::
 
-::: exercise {#ex-ma-119 title="PageRank 算法"}
-考察一个由四个网页构成的有向网络，链接关系为 $1 \to 2,\; 1 \to 3,\; 2 \to 3,\; 3 \to 1,\; 4 \to 1,\; 4 \to 3$。
+::: exercise {#ex-ma-119 title="PageRank 的列随机约定与幂迭代"}
+网页 $1$ 链到 $2,3$，网页 $2$ 链到 $3$，网页 $3$ 链到 $1$，网页 $4$ 链到 $1,3$。每页等概率选择出链。令 $p_{ij}$ 表示从 $j$ 到 $i$ 的概率，构造列随机矩阵 $\mathbf{P}$ 和阻尼系数 $\alpha=0.85$ 的 Google 矩阵。求归一化平稳向量。用幂迭代比较 $\alpha=0.5,0.85,0.99$ 时的排名和速度。
 
-1. 构造列随机转移矩阵 $\mathbf{P}$（约定 $P_{ij}$ 表示从节点 $j$ 跳往节点 $i$ 的概率）；
-2. 令阻尼系数 $\alpha = 0.85$，构造 Google 矩阵 $\mathbf{G} = \alpha\mathbf{P} + \frac{1 - \alpha}{4}\mathbf{1}\mathbf{1}^{\mathsf{T}}$；
-3. 求满足 $\mathbf{G}\mathbf{v} = \mathbf{v}$ 的归一化向量；
-4. 使用幂迭代计算 PageRank；
-5. 比较 $\alpha = 0.5, 0.85, 0.99$ 时的排名与收敛速度。
+**提示**　从均匀分布出发，用同一停止条件。再用线性方程独立核对迭代结果。
 :::
 
 ::: solution {fold="closed"}
-列随机矩阵为 $\mathbf{P} = \left[\begin{smallmatrix} 0 & 0 & 1 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & 0 \\ \frac{1}{2} & 1 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 \end{smallmatrix}\right]$。每列乘以 $\alpha$ 再给每个元素加上 $\left(1-\alpha\right)/4$ 得 $G$。从均匀分布起迭代 $v_{k+1}=Gv_k$，可用线性方程 $\left(I-\alpha P\right)v=\left(1-\alpha\right)\mathbf1/4$ 核对。
-
-| $\alpha$ | 节点 1 | 节点 2 | 节点 3 | 节点 4 |
-| --- | --- | --- | --- | --- |
-| 0.50 | 0.326923 | 0.206731 | 0.341346 | 0.125000 |
-| 0.85 | 0.379734 | 0.198887 | 0.383879 | 0.037500 |
-| 0.99 | 0.398697 | 0.199855 | 0.398949 | 0.002500 |
-
-三组排名均为 $3>1>2>4$。在分量和为零的误差子空间上，$G$ 与 $\alpha P$ 作用相同。该限制的特征值为 $0$ 和 $\alpha\left(-1\pm\mathrm i\right)/2$，故渐近收敛因子为 $\alpha/\sqrt2$。当 $\alpha$ 趋于 $1$ 时，因子趋于 $1/\sqrt2$。
-:::
-
-::: exercise {#ex-ma-120 title="Leontief 投入产出模型"}
-设经济系统的投入系数矩阵与最终需求分别为
+第 $j$ 列列出从网页 $j$ 出发的概率。每个元素乘以 $0.85$ 再加 $0.15/4$，得到第二个矩阵。
 
 $$
-\mathbf{A} = \begin{bmatrix}
-      0.2 & 0.1 & 0.1 \\
-      0.3 & 0.2 & 0.1 \\
-      0.1 & 0.2 & 0.3
-    \end{bmatrix}, \qquad
-    \mathbf{d} = \begin{bmatrix} 100 \\ 150 \\ 200 \end{bmatrix},
+\begin{aligned}
+\mathbf{P}&=\begin{bmatrix}
+0&0&1&1/2\\1/2&0&0&0\\
+1/2&1&0&1/2\\0&0&0&0
+\end{bmatrix},\\
+\mathbf{G}&=\frac1{80}\begin{bmatrix}
+3&3&71&37\\37&3&3&3\\
+37&71&3&37\\3&3&3&3
+\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-  总产出满足 $\mathbf{x} = \mathbf{A}\mathbf{x} + \mathbf{d}$。
+一般地，将 $\mathbf{G}\mathbf{v}=\mathbf{v}$ 中的 $\mathbf{1}^{\mathsf{T}}\mathbf{v}$ 换为一，得到
 
-1. 判断 $\rho\left(\mathbf{A}\right) < 1$ 是否成立；
-2. 求总产出 $\mathbf{x}$；
-3. 验证产出向量逐元素非负；
-4. 分析最终需求第二分量增加 $10\%$ 后的产出变化；
-5. 证明一般模型中 $\rho\left(\mathbf{A}\right) < 1$ 为何能保证 Neumann 级数形式的非负解。
+$$
+\left(\mathbf{I}_4-\alpha \mathbf{P}\right)\mathbf{v}=\frac{1-\alpha}{4}\mathbf{1}.
+$$ {numbered=false}
+
+由于 $\rho\left(\alpha \mathbf{P}\right)=\alpha<1$，左侧系数可逆，解逐项非负。左乘 $\mathbf{1}^{\mathsf{T}}$ 即可核对分量和为一。以下代码在相邻迭代的差的 $1$ 范数不超过 $10^{-10}$ 时停止，并输出与直接解的距离。
+
+```python
+import numpy as np
+P = np.array([[0, 0, 1, .5], [.5, 0, 0, 0],
+              [.5, 1, 0, .5], [0, 0, 0, 0]])
+for a in (.5, .85, .99):
+    G = a*P + (1-a)/4
+    v = np.full(4, .25)
+    for k in range(1, 501):
+        w = G @ v
+        step = np.linalg.norm(w-v, 1)
+        v = w
+        if step <= 1e-10:
+            break
+    exact = np.linalg.solve(np.eye(4)-a*P, np.full(4, (1-a)/4))
+    print(a, k, v, np.linalg.norm(v-exact, 1))
+```
+
+下表按网页编号逐行列出保留四位小数的平稳概率，末行为迭代次数。
+
+| 网页 | 0.50 | 0.85 | 0.99 |
+| --- | ---: | ---: | ---: |
+| 1 | 0.3269 | 0.3797 | 0.3987 |
+| 2 | 0.2067 | 0.1989 | 0.1999 |
+| 3 | 0.3413 | 0.3839 | 0.3989 |
+| 4 | 0.1250 | 0.0375 | 0.0025 |
+| 步数 | 22 | 45 | 65 |
+
+三次排名均为 $3,1,2,4$，最终与直接解的距离都小于 $4\times10^{-11}$。网页 $4$ 没有入链，只能靠重新选择获得概率，故第四分量恰为 $\left(1-\alpha\right)/4$。
+
+将 $\det\left(\lambda \mathbf{I}-\mathbf{P}\right)$ 沿最后一行展开得 $\lambda\left(\lambda-1\right)\left(\lambda^2+\lambda+1/2\right)$。在分量和为零的子空间上，$\mathbf{G}$ 与 $\alpha \mathbf{P}$ 作用相同，特征值为 $0$ 和 $\alpha\left(-1\pm\mathrm i\right)/2$。因此该子空间上的谱半径为 $\alpha/\sqrt2$。本例的衰减因子随阻尼系数增大，但即使 $\alpha$ 趋于一，它也只趋于 $1/\sqrt2$。
+:::
+
+::: exercise {#ex-ma-120 title="列昂惕夫投入产出模型"}
+总产出满足 $\mathbf{x}=\mathbf{A}\mathbf{x}+\mathbf{d}$，其中
+
+$$
+\begin{aligned}
+\mathbf{A}&=\begin{bmatrix}
+0.2&0.1&0.1\\0.3&0.2&0.1\\0.1&0.2&0.3
+\end{bmatrix},
+\\
+\mathbf{d}&=\begin{bmatrix}100\\150\\200\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+判断 $\rho\left(\mathbf{A}\right)<1$ 是否成立，求总产出并验证非负性。若最终需求的第二分量增加 $10\%$，各部门产出怎样变化？证明一般非负模型中谱半径小于一足以保证非负解。
+
+**提示**　原问题与增量问题共用同一个系数矩阵。
 :::
 
 ::: solution {fold="closed"}
-行和范数 $\left\lVert \mathbf{A} \right\rVert_\infty = 0.6 < 1$，故 $\rho\left(\mathbf{A}\right) < 1$；解 $\left(\mathbf{I} - \mathbf{A}\right)\mathbf{x} = \mathbf{d}$ 得总产出 $\mathbf{x} \approx \left(215.91, 319.44, 407.83\right)^{\mathsf{T}} > \mathbf{0}$；第二需求增加 $15$ 后，增量 $\Delta\mathbf{x} = \left(\mathbf{I} - \mathbf{A}\right)^{-1}\left(0, 15, 0\right)^{\mathsf{T}} \approx \left(3.41, 20.83, 6.44\right)^{\mathsf{T}}$。一般地，$\rho\left(\mathbf{A}\right) < 1$ 保证 $\displaystyle \left(\mathbf{I} - \mathbf{A}\right)^{-1} = \sum_{k=0}^\infty \mathbf{A}^k \geq \mathbf{0}$，故对任意非负需求产出恒非负。
+最大行和为 $0.6$，故 $\rho\left(\mathbf{A}\right)\le0.6<1$。第二项需求增加 $15$。将两个右端并排，乘以十去掉系数中的小数，得到 $\mathbf{H}\mathbf{Z}=\mathbf{Y}$，其中 $\mathbf{Z}=\begin{bmatrix}\mathbf{x}&\Delta \mathbf{x}\end{bmatrix}$，且
+
+$$
+\begin{aligned}
+\mathbf{H}&=\begin{bmatrix}8&-1&-1\\-3&8&-1\\-1&-2&7\end{bmatrix},\\
+\mathbf{Y}&=\begin{bmatrix}1000&0\\1500&150\\2000&0\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+消元得
+
+$$
+\begin{bmatrix}\mathbf{x}&\Delta \mathbf{x}\end{bmatrix}
+=\begin{bmatrix}
+2375/11&75/22\\2875/9&125/6\\40375/99&425/66
+\end{bmatrix}.
+$$ {numbered=false}
+
+原产出约为 $215.91,319.44,407.83$，均严格为正。三个部门产出分别增加约 $3.41,20.83,6.44$。一般地，若 $\mathbf{A}\ge0$ 且 $\rho\left(\mathbf{A}\right)<1$，则 $\displaystyle\left(\mathbf{I}-\mathbf{A}\right)^{-1}=\sum_{k=0}^\infty \mathbf{A}^k\ge0$，乘以任意非负需求向量都得到非负解。
 :::
 
 ### 结构化矩阵与谱图理论
 
-::: exercise {#ex-ma-129 title="Toeplitz 矩阵"}
-设平稳时间序列的自协方差函数为 $\gamma\left(k\right) = 0.5^{\left\lvert k \right\rvert}$。
+::: exercise {#ex-ma-129 title="托普利兹协方差矩阵的逆"}
+设平稳实时间序列的自协方差函数为 $\gamma\left(k\right)=0.5^{\left|k\right|}$。写出连续四次观测的协方差矩阵，说明其托普利兹结构，判断正定性并求逆。将逆矩阵的稀疏结构推广到一般阶数。
 
-1. 构造四阶协方差矩阵；
-2. 证明该矩阵具有 Toeplitz 结构；
-3. 判断正定性；
-4. 求其逆矩阵；
-5. 观察逆矩阵的稀疏结构并推广到一般阶数 $n$。
+**提示**　以 $r$ 表示相邻两项的相关系数，从第二行起，将每一行减去原矩阵中上一行的 $r$ 倍。
 :::
 
 ::: solution {fold="closed"}
-一般地，令 $T_{ij}=\rho^{\left|i-j\right|}$，其中 $|\rho|<1$。元素只依赖 $i-j$，故矩阵为对称 Toeplitz 矩阵。本题 $\rho=1/2$，于是
+一般地，令 $\left(\mathbf{T}_n\right)_{ij}=r^{\left|i-j\right|}$，$\left|r\right|<1$。同一条对角线上 $i-j$ 固定，故矩阵具有托普利兹结构。令 $\mathbf{B}$ 为单位下双对角矩阵，紧邻主对角线下方的元素均为 $-r$。$\mathbf{B}\mathbf{T}_n$ 中第 $i\ge2$ 行的前 $i-1$ 项为零，余下各项为 $\left(1-r^2\right)r^{j-i}$。再作对应列变换，得
 
 $$
-T_4=\frac18\begin{bmatrix}8&4&2&1\\4&8&4&2\\2&4&8&4\\1&2&4&8\end{bmatrix},\qquad
-T_4^{-1}=\frac13\begin{bmatrix}4&-2&0&0\\-2&5&-2&0\\0&-2&5&-2\\0&0&-2&4\end{bmatrix}.
+\begin{gathered}
+\mathbf{B}\mathbf{T}_n\mathbf{B}^{\mathsf{T}}=\mathbf{D},\\
+\mathbf{D}=\diag\left(1,1-r^2,\ldots,1-r^2\right).
+\end{gathered}
 $$ {numbered=false}
 
-令 $B$ 的主对角元为 $1$，次对角元为 $-\rho$，其余为零。按行相减得 $BT_nB^{\mathsf T}=\diag\left(1,1-\rho^2,\ldots,1-\rho^2\right)=D$。因 $B$ 可逆且 $D$ 正定，$T_n$ 正定，逆矩阵为 $B^{\mathsf T}D^{-1}B$，故为三对角矩阵。仅由协方差结构一般不能推出条件独立性，在联合高斯情形下才可直接使用精度矩阵的零元判据。
-:::
-
-::: exercise {#ex-ma-130 title="循环矩阵与 Fourier 分解"}
-设
+$\mathbf{B}$ 可逆且 $\mathbf{D}\succ0$，故 $\mathbf{T}_n\succ0$，$\mathbf{T}_n^{-1}=\mathbf{B}^{\mathsf{T}}\mathbf{D}^{-1}\mathbf{B}$。代入 $r=1/2$ 得
 
 $$
-\mathbf{C} = \begin{bmatrix}
-      1 & 2 & 3 \\
-      3 & 1 & 2 \\
-      2 & 3 & 1
-    \end{bmatrix}.
+\begin{aligned}
+\mathbf{T}_4&=\frac18\begin{bmatrix}
+8&4&2&1\\4&8&4&2\\2&4&8&4\\1&2&4&8
+\end{bmatrix},\\
+\mathbf{T}_4^{-1}&=\frac13\begin{bmatrix}
+4&-2&0&0\\-2&5&-2&0\\0&-2&5&-2\\0&0&-2&4
+\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-1. 构造三阶单位化离散 Fourier 矩阵 $\mathbf{F}_3$；
-2. 利用 Fourier 基底求全部复特征值；
-3. 验证循环矩阵可被酉对角化；
-4. 证明同阶循环矩阵彼此交换；
-5. 解释循环矩阵乘法与循环卷积之间的关系。
+对 $n\ge2$，$\left(1-r^2\right)\mathbf{T}_n^{-1}$ 的首尾对角元为 $1$，内部对角元为 $1+r^2$，上下副对角元为 $-r$，其余为零。$n=1$ 时逆矩阵为 $\begin{bmatrix}1\end{bmatrix}$。一般分布下不能仅凭逆协方差矩阵的零元断言条件独立，联合高斯分布下才有相应判据。
+:::
+
+::: exercise {#ex-ma-130 title="循环矩阵与傅里叶分解"}
+设 $\mathbf{C}=\begin{bmatrix}1&2&3\\3&1&2\\2&3&1\end{bmatrix}$。按 @ref(eq-ma-circulant-fft) 写出三阶单位化傅里叶矩阵，求各频率的特征值并验证酉对角化。说明同阶循环矩阵为何交换，以及矩阵乘法与循环卷积的关系。
+
+**提示**　先写出第一列，注意指数的符号和特征向量取自哪个矩阵。
 :::
 
 ::: solution {fold="closed"}
-三阶单位化 DFT 矩阵 $\left(\mathbf{F}_3\right)_{jk} = \frac{1}{\sqrt{3}}\omega^{jk}$（$\omega = \mathrm{e}^{2\pi\mathrm{i} / 3}$）；特征值为 $6$ 与 $-\frac{3}{2} \pm \frac{\sqrt{3}}{2}\mathrm{i}$；因全体 $n$ 阶循环矩阵均可被同一酉矩阵 $\mathbf{F}_n$ 对角化，故彼此交换；矩阵向量乘法等价于循环卷积，可通过 FFT 在 $O\left(n\log n\right)$ 内完成。
-:::
-
-::: exercise {#ex-ma-131 title="Vandermonde 矩阵"}
-设节点 $x_1 = 0,\; x_2 = 1,\; x_3 = 2$。
-
-1. 构造 Vandermonde 矩阵；
-2. 求其行列式；
-3. 利用矩阵方法求过点 $\left(0, 1\right), \left(1, 3\right), \left(2, 9\right)$ 的二次插值多项式；
-4. 证明一般 Vandermonde 行列式公式。
-:::
-
-::: solution {fold="closed"}
-Vandermonde 矩阵 $\mathbf{V} = \left[\begin{smallmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{smallmatrix}\right]$，$\det\left(\mathbf{V}\right) = 2$；解得二次插值多项式为 $p\left(x\right) = 2x^2 + 1$。一般公式 $\displaystyle \det\left(\mathbf{V}\right) = \prod_{1 \leq i < j \leq n}\left(x_j - x_i\right)$ 可通过按列递推消元或多项式根性质归纳证得。
-:::
-
-::: exercise {#ex-ma-132 title="三对角矩阵谱理论"}
-设 $n$ 阶三对角矩阵
+令 $\omega=\mathrm e^{-2\pi\mathrm i/3}$，则
 
 $$
-\mathbf{T}_n = \begin{bmatrix}
-      2 & -1 & & 0 \\
-      -1 & 2 & \ddots & \\
-      & \ddots & \ddots & -1 \\
-      0 & & -1 & 2
-    \end{bmatrix}.
+\mathbf{F}=\frac1{\sqrt3}\begin{bmatrix}
+1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega
+\end{bmatrix}.
 $$ {numbered=false}
 
-  证明其特征值为 $\lambda_k = 2 - 2\cos\frac{k\pi}{n + 1}$（$k = 1, \dots, n$），求对应的特征向量，证明 $\kappa_2\left(\mathbf{T}_n\right) = O\left(n^2\right)$，并解释该结论对有限差分法与迭代求解器的影响。
-:::
-
-::: solution {fold="closed"}
-令 $v_j^{\left(k\right)} = \sin\frac{jk\pi}{n + 1}$（$j = 1, \dots, n$），利用和差化积公式直接验证 $\left(\mathbf{T}_n \mathbf{v}^{\left(k\right)}\right)_j = \bigl(2 - 2\cos\frac{k\pi}{n + 1}\bigr)v_j^{\left(k\right)}$。由小角近似得 $\kappa_2\left(\mathbf{T}_n\right) = \frac{1 + \cos\left(\pi / \left(n + 1\right)\right)}{1 - \cos\left(\pi / \left(n + 1\right)\right)} = \cot^2\frac{\pi}{2\left(n + 1\right)} \sim \frac{4}{\pi^2}n^2 = O\left(n^2\right)$，这意味着加密网格会使有限差分系统条件数平方级恶化。
-:::
-
-::: exercise {#ex-ma-133 title="图拉普拉斯矩阵"}
-考察包含四个节点的无向路径图 $1 - 2 - 3 - 4$，所有边权均为 $1$。
-
-1. 构造邻接矩阵 $\mathbf{W}$；
-2. 构造度矩阵 $\mathbf{D}$；
-3. 求图拉普拉斯矩阵 $\mathbf{L} = \mathbf{D} - \mathbf{W}$；
-4. 求全部特征值；
-5. 求 Fiedler 向量；
-6. 根据 Fiedler 向量将节点划分为两个群体。
-:::
-
-::: solution {fold="closed"}
-图拉普拉斯矩阵为 $\mathbf{L} = \left[\begin{smallmatrix} 1 & -1 & 0 & 0 \\ -1 & 2 & -1 & 0 \\ 0 & -1 & 2 & -1 \\ 0 & 0 & -1 & 1 \end{smallmatrix}\right]$，特征值为 $0,\; 2 - \sqrt{2},\; 2,\; 2 + \sqrt{2}$；Fiedler 向量正比于 $\left(1, \sqrt{2} - 1, 1 - \sqrt{2}, -1\right)^{\mathsf{T}}$，按分量正负号自然将路径图划分为 $\left\{1, 2\right\}$ 与 $\left\{3, 4\right\}$ 两个群体。
-:::
-
-::: exercise {#ex-ma-134 title="图连通性与零特征值"}
-考察六节点无向图，其边集合为 $\left\{\left\{1, 2\right\}, \left\{2, 3\right\}, \left\{1, 3\right\}, \left\{4, 5\right\}, \left\{5, 6\right\}\right\}$。
-
-1. 构造图拉普拉斯矩阵；
-2. 求其秩；
-3. 求零空间的一组基底；
-4. 求零特征值的重数；
-5. 证明一般无向非负权图的连通分量数量等于拉普拉斯矩阵零特征值的重数。
-:::
-
-::: solution {fold="closed"}
-该图由两个连通分量 $\left\{1, 2, 3\right\}$ 与 $\left\{4, 5, 6\right\}$ 组成，故 $\rank\left(\mathbf{L}\right) = 4$，零特征值重数为 $2$，零空间一组基为 $\left\{\left(1, 1, 1, 0, 0, 0\right)^{\mathsf{T}}, \left(0, 0, 0, 1, 1, 1\right)^{\mathsf{T}}\right\}$。一般地，由二次型 $\displaystyle \mathbf{x}^{\mathsf{T}}\mathbf{L}\mathbf{x} = \sum_{\left\{i, j\right\} \in E} w_{ij}\left(x_i - x_j\right)^2 = 0$ 知 $\mathbf{x} \in \ker\left(\mathbf{L}\right)$ 当且仅当 $\mathbf{x}$ 在每个连通分量上取常数，故 $\dim\ker\left(\mathbf{L}\right)$ 等于连通分量个数。
-:::
-
-::: exercise {#ex-ma-135 title="谱聚类"}
-考察两个三节点完全图（内部边权均为 $1$），通过一条权重为 $\varepsilon > 0$ 的桥边相连。
-
-1. 构造加权邻接矩阵与图拉普拉斯矩阵；
-2. 分别取 $\varepsilon = 1, 0.1, 0.01, 0.001$；
-3. 计算第二小特征值 $\lambda_2$；
-4. 绘制 $\lambda_2$ 随 $\varepsilon$ 的变化曲线；
-5. 使用 Fiedler 向量完成谱聚类；
-6. 解释 $\varepsilon \to 0$ 时谱间隔与网络连通性的演化规律。
-:::
-
-::: solution {fold="closed"}
-将桥端点编号为 $1,4$。设 $B=\mathbf1_3\mathbf1_3^{\mathsf T}-I_3$，则邻接矩阵为 $\diag\left(B,B\right)+\varepsilon\left(e_1e_4^{\mathsf T}+e_4e_1^{\mathsf T}\right)$，度矩阵为 $2I_6+\varepsilon\left(e_1e_1^{\mathsf T}+e_4e_4^{\mathsf T}\right)$。两者相减（度矩阵减邻接矩阵）得到图拉普拉斯矩阵。
-
-对交换两团后变号的向量 $\left(a,b,b,-a,-b,-b\right)^{\mathsf T}$，特征方程化为 $\left(2+2\varepsilon\right)a-2b=\lambda a$ 与 $b-a=\lambda b$。消元得
+由 $1+\omega+\omega^2=0$ 和 $\overline\omega=\omega^2$ 知 $\mathbf{F}\mathbf{F}^{\mathrm{H}}=\mathbf{I}_3$。第一列依次为 $1,3,2$，故
 
 $$
-\lambda_2=\frac{3+2\varepsilon-\sqrt{\left(3+2\varepsilon\right)^2-8\varepsilon}}{2}.
+\begin{aligned}
+\lambda_0&=6,\\
+\lambda_1&=1+3\omega+2\omega^2\\
+&=-3/2-\mathrm i\sqrt3/2,\\
+\lambda_2&=\overline{\lambda_1}.
+\end{aligned}
 $$ {numbered=false}
 
-其余方向中常向量对应零，两个团内非桥端点的差向量及两团同相的零和向量对应 $3$，二次方程的大根大于 $3$。小根在 $0$ 与 $1$ 之间，故 $a=\left(1-\lambda_2\right)b$ 与 $b$ 同号，按符号即可分出两团。按题给顺序，曲线上的四个值约为 $0.438447,0.063771,0.006637,0.000666$。有理化后可见 $\lambda_2/\varepsilon\to2/3$，桥边消失时连通分量增加到两个。
+令 $\mathbf{u}_k$ 为 $\mathbf{F}^{\mathrm{H}}$ 的第 $k$ 列（从零编号）。第一行相乘给出 $\left(1+2\omega^{-k}+3\omega^{-2k}\right)/\sqrt3=\lambda_k/\sqrt3$。随后每一行右移一次，结果多乘一个 $\omega^{-k}$，故 $\mathbf{C}\mathbf{u}_k=\lambda_k\mathbf{u}_k$。左乘 $\mathbf{F}$ 得 $\mathbf{F}\mathbf{C}\mathbf{F}^{\mathrm{H}}=\diag\left(\lambda_0,\lambda_1,\lambda_2\right)$。
+
+任意同阶循环矩阵在这个基下都化为对角阵，故彼此交换。若两矩阵第一列为 $\mathbf{c},\mathbf{d}$，乘积第一列为 $\mathbf{C}\mathbf{d}$，即 $\mathbf{c}$ 与 $\mathbf{d}$ 的循环卷积。其余各列为相应的循环移位。
+:::
+
+::: exercise {#ex-ma-131 title="范德蒙德矩阵与二次插值"}
+对节点 $0,1,2$ 构造范德蒙德矩阵，求行列式与经过 $\left(0,1\right),\left(1,3\right),\left(2,9\right)$ 的二次插值多项式。证明一般的范德蒙德行列式公式。
+
+**提示**　把最后一个节点看作变量，确定行列式的根和最高次项系数。
+:::
+
+::: solution {fold="closed"}
+按升幂写出方程
+
+$$
+\begin{bmatrix}1&0&0\\1&1&1\\1&2&4\end{bmatrix}
+\begin{bmatrix}a\\b\\c\end{bmatrix}
+=\begin{bmatrix}1\\3\\9\end{bmatrix}.
+$$ {numbered=false}
+
+沿首行展开得行列式 $4-2=2$。由 $a=1$、$b+c=2$、$2b+4c=8$ 得 $p\left(x\right)=1+2x^2$。
+
+一般地，记 $n$ 阶行列式为 $d_n$，$d_1=1$。若前 $n-1$ 个节点有重复，行列式与乘积公式两边都为零。否则将 $x_n$ 换为变量 $t$，最后一行依次为 $1,t,\ldots,t^{n-1}$。当 $t=x_i$（$i<n$）时两行相同，行列式为零。最高次项系数为右下角元素的代数余子式 $d_{n-1}$。由归纳假设它非零，故
+
+$$
+\begin{aligned}
+d_n&=d_{n-1}\prod_{i=1}^{n-1}\left(x_n-x_i\right)\\
+&=\prod_{1\le i<j\le n}\left(x_j-x_i\right).
+\end{aligned}
+$$ {numbered=false}
+:::
+
+::: exercise {#ex-ma-132 title="差分矩阵的谱与条件数"}
+设 $\mathbf{T}_n$ 的主对角元为 $2$、上下副对角元为 $-1$，其余为零。证明其特征值为 $2-2\cos\left(k\pi/\left(n+1\right)\right)$，$1\le k\le n$。求对应的特征向量，并证明条件数按 $n^2$ 增长。网格加密对有限差分法与迭代求解有何影响？
+
+**提示**　用零边界确定允许的频率。把最大和最小特征值之比写成半角函数。
+:::
+
+::: solution {fold="closed"}
+记 $\theta_k=k\pi/\left(n+1\right)$，取 $v_j=\sin\left(j\theta_k\right)$，$1\le j\le n$。补上 $v_0=v_{n+1}=0$，则每个内点都满足
+
+$$
+\begin{aligned}
+v_{j-1}+v_{j+1}&=2\cos\left(\theta_k\right)v_j,\\
+\left(\mathbf{T}_n\mathbf{v}\right)_j&=\left(2-2\cos\theta_k\right)v_j.
+\end{aligned}
+$$ {numbered=false}
+
+首分量非零，且 $n$ 个特征值严格递增，故这些向量构成特征基。由 $\theta_n=\pi-\theta_1$ 得
+
+$$
+\begin{aligned}
+\kappa_2\left(\mathbf{T}_n\right)&=\frac{1+\cos\theta_1}{1-\cos\theta_1}\\
+&=\cot^2\frac{\pi}{2\left(n+1\right)}
+\sim\frac{4n^2}{\pi^2}.
+\end{aligned}
+$$ {numbered=false}
+
+差分算子整体乘以步长平方的倒数不会改变条件数。加密网格虽然能减小光滑解的离散误差，却可能放大线性求解误差。例如雅可比迭代的误差矩阵是 $\mathbf{I}-\mathbf{T}_n/2$，特征值为 $\cos\theta_k$，谱半径 $\cos\theta_1$ 趋于一，所以最慢方向的误差消除得越来越慢。不同求解器的步数须分别分析。
+:::
+
+::: exercise {#ex-ma-133 title="四点路径的费德勒向量"}
+无向路径 $1$、$2$、$3$、$4$ 依次相连，边权均为一。写出邻接矩阵、度矩阵和图拉普拉斯矩阵，求全部特征值和一个费德勒向量，按分量符号将节点分为两组。
+
+**提示**　将向量按路径反向后保持不变或变号分成两类。
+:::
+
+::: solution {fold="closed"}
+由端点的度为一、中间两点的度为二，得 $\mathbf{D}=\diag\left(1,2,2,1\right)$，以及
+
+$$
+\begin{aligned}
+\mathbf{W}&=\begin{bmatrix}
+0&1&0&0\\1&0&1&0\\0&1&0&1\\0&0&1&0
+\end{bmatrix},\\
+\mathbf{L}&=\begin{bmatrix}
+1&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&1
+\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+对分量为 $a,b,b,a$ 的向量，前两分量变为 $a-b,b-a$，对应特征值 $0,2$。对分量为 $a,b,-b,-a$ 的向量，前两分量变为 $a-b,3b-a$，特征方程为 $\left(1-\lambda\right)\left(3-\lambda\right)-1=0$。两子空间互补，故完整的谱按升序为 $0,2-\sqrt2,2,2+\sqrt2$。
+
+取第二小特征值并令 $a=1$，由 $a-b=\lambda a$ 得 $b=\sqrt2-1$。费德勒向量可取 $\begin{bmatrix}1&b&-b&-1\end{bmatrix}^{\mathsf{T}}$，按符号分为 $\left\{1,2\right\}$ 和 $\left\{3,4\right\}$。向量整体变号只交换两组的标签。
+:::
+
+::: exercise {#ex-ma-134 title="连通分量与零特征值"}
+六个顶点中，$1,2,3$ 两两相连，$4,5,6$ 依次相连，没有其他边，边权均为一。构造图拉普拉斯矩阵，求秩、核的一组基与零特征值的重数。证明一般无向非负权图的相应结论。
+
+**提示**　按连通分量分块。权重为零的边不贡献能量。
+:::
+
+::: solution {fold="closed"}
+按题中顶点顺序，有 $\mathbf{L}=\diag\left(\mathbf{L}_1,\mathbf{L}_2\right)$，其中
+
+$$
+\begin{aligned}
+\mathbf{L}_1&=\begin{bmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{bmatrix},\\
+\mathbf{L}_2&=\begin{bmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{bmatrix}.
+\end{aligned}
+$$ {numbered=false}
+
+每块行和为零，且左上二阶主子式分别为 $3,1$，故各块秩为二，总秩为四。核的一组基为
+
+$$
+\begin{aligned}
+\mathbf{u}&=\begin{bmatrix}1&1&1&0&0&0\end{bmatrix}^{\mathsf{T}},\\
+\mathbf{v}&=\begin{bmatrix}0&0&0&1&1&1\end{bmatrix}^{\mathsf{T}}.
+\end{aligned}
+$$ {numbered=false}
+
+实对称矩阵可对角化，故零特征值的代数重数也为二。一般地，由 @ref(eq-ma-edge-energy)，核向量在每条正权边两端取值相同，故在每个分量内恒定。反过来，每个分量的指示向量都在核中。它们的支集非空且互不相交，因而线性无关，又能张成核。故零特征值的重数等于分量数。
+:::
+
+::: exercise {#ex-ma-135 title="桥边权重对谱聚类的影响"}
+两个三角形的内部边权均为一，顶点分别为 $1,2,3$ 和 $4,5,6$，只在 $1,4$ 间加一条权重 $\varepsilon>0$ 的桥边。构造邻接矩阵和图拉普拉斯矩阵。计算 $\varepsilon=1,0.1,0.01,0.001$ 时的第二小特征值并画出变化曲线。用费德勒向量分组，讨论桥边消失时的谱间隔。
+
+**提示**　比较交换两组三角形后保持不变与变号的方向。用 @ref(exa-ma-bridge-energy) 核对数量级。
+:::
+
+::: solution {fold="closed"}
+记 $\mathbf{B}=\mathbf{1}_3\mathbf{1}_3^{\mathsf{T}}-\mathbf{I}_3$，$\mathbf{e}_i$ 为六维标准基向量。令 $\mathbf{u}=\mathbf{e}_1-\mathbf{e}_4$，则
+
+$$
+\begin{aligned}
+\mathbf{W}&=\diag\left(\mathbf{B},\mathbf{B}\right)\\
+&\quad+\varepsilon\left(\mathbf{e}_1\mathbf{e}_4^{\mathsf{T}}+\mathbf{e}_4\mathbf{e}_1^{\mathsf{T}}\right),\\
+\mathbf{L}&=\diag\left(\mathbf{T},\mathbf{T}\right)+\varepsilon \mathbf{u}\mathbf{u}^{\mathsf{T}},\\
+\mathbf{T}&=2\mathbf{I}_3-\mathbf{B}.
+\end{aligned}
+$$ {numbered=false}
+
+在两组三角形取值相同的三维子空间上，桥边项为零，得到 $\mathbf{T}$ 的三个特征值 $0,3,3$。在交换两组后变号的子空间中，$\mathbf{e}_2-\mathbf{e}_3-\mathbf{e}_5+\mathbf{e}_6$ 对应 $3$。其余两个方向可在分量为 $a,b,b,-a,-b,-b$ 的子空间中求得。特征方程为
+
+$$
+\begin{aligned}
+\left(2+2\varepsilon\right)a-2b&=\lambda a,\\
+b-a&=\lambda b.
+\end{aligned}
+$$ {numbered=false}
+
+记 $s=3+2\varepsilon$，消元得 $f\left(\lambda\right)=\lambda^2-s\lambda+2\varepsilon=0$。由 $f\left(0\right)>0$、$f\left(1\right)=-2$ 和 $f\left(3\right)=-4\varepsilon<0$，小根位于零与一之间，大根超过三，故小根正是 $\lambda_2$。有理化可避免弱桥时两个相近数相减。
+
+$$
+\lambda_2=\frac{4\varepsilon}{s+\sqrt{s^2-8\varepsilon}}.
+$$ {numbered=false}
+
+![两组三角形由顶点一和四之间的桥相连，桥边权重从千分之一增至一，第二小特征值随之上升](../assets/figures/ma-bridge-spectrum.svg) {#fig-ma-bridge-spectrum caption="横轴采用对数刻度，四个点从左到右对应桥边权重 0.001、0.01、0.1 和 1。左端两个点接近零，图仍然连通。"}
+
+按图从左到右，$\lambda_2$ 约为 $0.000666$、$0.006637$、$0.063771$ 和 $0.438447$。取 $b=1$，则 $a=1-\lambda_2>0$。按符号分组正好恢复两个三角形。由有理化公式，$\lambda_2/\varepsilon\to2/3$，与正文上界吻合。桥边趋于零时，$\lambda_2-\lambda_1$ 趋于零，但 $\lambda_3-\lambda_2$ 趋于三。桥边真正消失时，零特征值才变成二重根。
 :::
 
 ::: exercise {#ex-ma-136 title="稀疏矩阵计算项目"}
-构造二维 Poisson 方程的五点差分矩阵，网格规模依次取 $20 \times 20$、$50 \times 50$ 与 $100 \times 100$：
+沿用 @ref(ex-ma-104) 的齐次零边界、按列编号和五点差分矩阵，取每个方向的内点数 $m=20,50,100$。计算矩阵阶数、非零元数和谱条件数。比较稠密、CSR、CSC 三种存储量。用同一右端比较稀疏直接法、共轭梯度法（CG）和预条件共轭梯度法（PCG）的时间与迭代次数，核对相对残差并解释差异。
 
-1. 计算矩阵维数与非零元素数量；
-2. 比较稠密（Dense）、CSR、CSC 存储量；
-3. 比较直接稀疏求解器与 CG 的性能；
-4. 引入预条件并比较迭代次数；
-5. 研究网格规模与条件数的关系；
-6. 分析实际运行时间与理论复杂度的差异。
+**提示**　矩阵的对角元全为四，对角预条件只会整体缩放。可用下三角部分构造对称正定的预条件器。稠密存储量直接计算，无需分配稠密数组。
 :::
 
 ::: solution {fold="closed"}
-对 $m \times m$ 网格，矩阵维数 $N = m^2$（依次为 $400, 2500, 10000$），非零元约 $5m^2 - 4m$；CSR/CSC 存储量为 $O\left(N\right)$ 而稠密矩阵为 $O\left(N^2\right)$；条件数按 $O\left(m^2\right) = O\left(N\right)$ 增长，无预条件 CG 迭代次数呈 $O\left(m\right)$ 增长，采用不完全 Cholesky（IC）或代数多重网格预条件可大幅压低迭代次数。
+**规模与条件数**　令 $N=m^2$。由 @ref(ex-ma-104)，非零元数恰为 $z=5m^2-4m$。由克罗内克和的谱，最大和最小特征值分别是 $\mathbf{T}_m$ 对应特征值的两倍。故由 @ref(ex-ma-132)，
+
+$$
+\kappa_2\left(\mathbf{L}\right)=\cot^2\frac{\pi}{2\left(m+1\right)}.
+$$ {numbered=false}
+
+| $m$ | 阶数 | 非零元数 | 条件数 |
+| ---: | ---: | ---: | ---: |
+| 20 | 400 | 1 920 | 178.06 |
+| 50 | 2 500 | 12 300 | 1 053.48 |
+| 100 | 10 000 | 49 600 | 4 133.64 |
+
+**存储量**　以字节为单位，双精度稠密数组占 $8N^2$。非零值用八字节、索引和指针用四字节时，CSR 和 CSC 各占 $12z+4\left(N+1\right)$。这里只统计输入矩阵的数组，不含对象开销和求解时的分解因子。
+
+| $m$ | 稠密 | CSR 或 CSC |
+| ---: | ---: | ---: |
+| 20 | 1 280 000 | 24 644 |
+| 50 | 50 000 000 | 157 604 |
+| 100 | 800 000 000 | 635 204 |
+
+**预条件的选择**　令 $\mathbf{R}$ 为 $\mathbf{L}$ 的严格下三角部分，取 $\mathbf{H}=\left(4/1.5\right)\mathbf{I}+\mathbf{R}$。使用 $\mathbf{H}\mathbf{H}^{\mathsf{T}}$ 作预条件矩阵。$\mathbf{H}$ 的对角元非零，故该矩阵对称正定。每步先解 $\mathbf{H}\mathbf{y}=\mathbf{r}$，再解 $\mathbf{H}^{\mathsf{T}}\mathbf{z}=\mathbf{y}$，就能得到逆作用。程序只分解一次 $\mathbf{H}$，并重复使用。迭代方法的背景见 @ref(math-numerical-analysis::ch-na-nla, text="数值线性代数")。
+
+**复现实验**　每种规模固定随机种子，三种方法使用同一右端。CG 和 PCG 从零向量出发，相对容差为 $10^{-8}$，绝对容差为零。另用原矩阵检验 $\left\|\mathbf{L}\mathbf{x}-\mathbf{b}\right\|_2/\left\|\mathbf{b}\right\|_2$。每组预热一次，取五次计时的中位数。时间包括稀疏 LU 的格式转换与分解、PCG 的预条件器构造及各自的求解，不含网格生成和最后的残差复算。
+
+```python
+import numpy as np
+import scipy.sparse as sp
+from scipy.sparse.linalg import cg, splu, LinearOperator
+from time import perf_counter
+
+def solve(A, b, method):
+    steps = []
+    t = perf_counter()
+    if method == "LU":
+        x = splu(A.tocsc()).solve(b)
+    else:
+        M = None
+        if method == "PCG":
+            H = sp.tril(A, -1) + sp.eye(len(b)) * (4 / 1.5)
+            lu = splu(H.tocsc(), permc_spec="NATURAL")
+            def apply(r):
+                return lu.solve(lu.solve(r), trans="T")
+            M = LinearOperator(A.shape, apply, dtype=float)
+        x, info = cg(A, b, M=M, rtol=1e-8, atol=0.,
+                     callback=lambda x: steps.append(1))
+        assert info == 0
+    ms = 1000 * (perf_counter() - t)
+    res = np.linalg.norm(A @ x - b) / np.linalg.norm(b)
+    assert res < 1.01e-8
+    return ms, len(steps), res
+
+def size(A):
+    return A.data.nbytes + A.indices.nbytes + A.indptr.nbytes
+
+for m in (20, 50, 100):
+    T = sp.diags([-1., 2., -1.], [-1, 0, 1], shape=(m, m))
+    A = sp.kronsum(T, T, format="csr")
+    b = np.random.default_rng(7).standard_normal(m*m)
+    print(m, A.nnz, 8*m**4, size(A), size(A.tocsc()))
+    for method in ("LU", "CG", "PCG"):
+        solve(A, b, method)
+        runs = [solve(A, b, method) for _ in range(5)]
+        ms, steps, res = np.median(runs, axis=0)
+        print(method, ms, int(steps), res)
+```
+
+一次本机运行使用 NumPy 2.6.0、SciPy 1.18.1，限制 BLAS 为单线程。下表给出步数和耗时，时间单位为毫秒。直接法没有迭代步数。
+
+| $m$ | CG 步数 | PCG 步数 |
+| ---: | ---: | ---: |
+| 20 | 64 | 19 |
+| 50 | 155 | 38 |
+| 100 | 306 | 70 |
+
+| $m$ | LU | CG | PCG |
+| ---: | ---: | ---: | ---: |
+| 20 | 0.58 | 1.19 | 1.08 |
+| 50 | 3.47 | 3.96 | 3.52 |
+| 100 | 15.30 | 15.21 | 18.61 |
+
+这次运行中，LU 的相对残差均小于 $4\times10^{-15}$，两种迭代法的相对残差均小于 $10^{-8}$。最大网格上，预条件将步数从 $306$ 降至 $70$，但每步多了两次三角求解，还要支付初始分解的开销，耗时反而增加。稀疏 LU 的填充依赖消元顺序。若多个右端共用一次分解，比较时应把准备时间与每次求解时间分开。三组计时只描述这台机器和这组输入，不能据此推出渐近复杂度。
 :::
 
 ### 随机矩阵理论
