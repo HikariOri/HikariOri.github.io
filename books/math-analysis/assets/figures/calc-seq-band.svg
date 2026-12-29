@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 351" width="444" height="351" role="img" aria-labelledby="title desc">
+  <title id="title">交替数列的误差带</title>
+  <desc id="desc">纵坐标为负一的 n 次幂除以 n。第四项为四分之一，在误差带上边界。从第五项开始，每一点都在带内。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <rect x="57" y="134" width="366" height="72" fill="var(--tint)"/>
+  <path class="axis" d="M57 14V317 M57 170H424"/>
+  <path class="edge" d="M57 134H423 M57 206H423"/>
+  <path class="guide" d="M57 314H83 M57 98H111 M57 218H139 M57 26H65"/>
+  <text class="num" x="29" y="32">1</text>
+  <text class="num" x="29" y="104">1/2</text>
+  <text class="num" x="29" y="140">1/4</text>
+  <text class="num" x="29" y="176">0</text>
+  <text class="num" x="29" y="212">−1/4</text>
+  <text class="num" x="29" y="320">−1</text>
+  <text class="math" x="433" y="177">n</text>
+  <path class="axis" d="M167 122V68H192"/>
+  <text class="warm" x="264" y="74">第 4 项在边界上</text>
+  <circle cx="167" cy="134" r="9" fill="none" stroke="var(--warm)" stroke-width="1.6"/>
+  <text class="good" x="310" y="117">从第 5 项起都在带内</text>
+  <path class="guide" d="M195 207V258 M419 207V258"/>
+  <path class="axis" d="M195 250V260H419V250"/>
+  <text x="307" y="285">尾列的前九项</text>
+  <circle class="warm" cx="83" cy="314" r="5"/>
+  <text class="num" x="83" y="338">1</text>
+  <circle class="warm" cx="111" cy="98" r="5"/>
+  <text class="num" x="111" y="338">2</text>
+  <circle class="warm" cx="139" cy="218" r="5"/>
+  <text class="num" x="139" y="338">3</text>
+  <circle class="warm" cx="167" cy="134" r="5"/>
+  <text class="num" x="167" y="338">4</text>
+  <circle class="good" cx="195" cy="198.8" r="5"/>
+  <text class="num" x="195" y="338">5</text>
+  <circle class="good" cx="223" cy="146" r="5"/>
+  <text class="num" x="223" y="338">6</text>
+  <circle class="good" cx="251" cy="190.571" r="5"/>
+  <text class="num" x="251" y="338">7</text>
+  <circle class="good" cx="279" cy="152" r="5"/>
+  <text class="num" x="279" y="338">8</text>
+  <circle class="good" cx="307" cy="186" r="5"/>
+  <text class="num" x="307" y="338">9</text>
+  <circle class="good" cx="335" cy="155.6" r="5"/>
+  <text class="num" x="335" y="338">10</text>
+  <circle class="good" cx="363" cy="183.091" r="5"/>
+  <text class="num" x="363" y="338">11</text>
+  <circle class="good" cx="391" cy="158" r="5"/>
+  <text class="num" x="391" y="338">12</text>
+  <circle class="good" cx="419" cy="181.077" r="5"/>
+  <text class="num" x="419" y="338">13</text>
+</svg>

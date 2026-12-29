@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 202" width="444" height="202" role="img" aria-labelledby="title desc">
+  <title id="title">平方下标上的例外项</title>
+  <desc id="desc">第一、四、九、十六项为一，其余显示的项均为零。相邻两个平方下标之间依次有二、四、六个零。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <rect x="196" y="110" width="108" height="32" rx="5" fill="var(--tint)"/>
+  <path class="axis" d="M29 19V148 M29 126H420"/>
+  <path class="guide" d="M29 43H420 M43 43V126 M97 43V126 M187 43V126 M313 43V126"/>
+  <text class="num" x="13" y="49">1</text>
+  <text class="num" x="13" y="132">0</text>
+  <text class="math" x="429" y="161">n</text>
+  <text class="good" x="250" y="92">连续六项为零</text>
+  <path class="axis" d="M203 113V103H297V113"/>
+  <circle class="warm" cx="43" cy="43" r="5"/>
+  <text class="num warm" x="43" y="28">1²</text>
+  <text class="num" x="43" y="161">1</text>
+  <circle class="good" cx="61" cy="126" r="5"/>
+  <circle class="good" cx="79" cy="126" r="5"/>
+  <circle class="warm" cx="97" cy="43" r="5"/>
+  <text class="num warm" x="97" y="28">2²</text>
+  <text class="num" x="97" y="161">4</text>
+  <circle class="good" cx="115" cy="126" r="5"/>
+  <circle class="good" cx="133" cy="126" r="5"/>
+  <circle class="good" cx="151" cy="126" r="5"/>
+  <circle class="good" cx="169" cy="126" r="5"/>
+  <circle class="warm" cx="187" cy="43" r="5"/>
+  <text class="num warm" x="187" y="28">3²</text>
+  <text class="num" x="187" y="161">9</text>
+  <circle class="good" cx="205" cy="126" r="5"/>
+  <text class="num" x="205" y="187">10</text>
+  <circle class="good" cx="223" cy="126" r="5"/>
+  <circle class="good" cx="241" cy="126" r="5"/>
+  <circle class="good" cx="259" cy="126" r="5"/>
+  <circle class="good" cx="277" cy="126" r="5"/>
+  <circle class="good" cx="295" cy="126" r="5"/>
+  <text class="num" x="295" y="187">15</text>
+  <circle class="warm" cx="313" cy="43" r="5"/>
+  <text class="num warm" x="313" y="28">4²</text>
+  <text class="num" x="313" y="161">16</text>
+  <circle class="good" cx="331" cy="126" r="5"/>
+  <circle class="good" cx="349" cy="126" r="5"/>
+  <circle class="good" cx="367" cy="126" r="5"/>
+  <circle class="good" cx="385" cy="126" r="5"/>
+  <circle class="good" cx="403" cy="126" r="5"/>
+  <text class="num" x="403" y="161">21</text>
+</svg>

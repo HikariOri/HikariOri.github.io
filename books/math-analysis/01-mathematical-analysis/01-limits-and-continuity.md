@@ -443,6 +443,6 @@ $$
 s-\varepsilon<a_N\leq a_n\leq s.
 $$ {numbered=false}
 
-下一章的 @ref(thm-calc-mct, text="单调有界收敛定理") 将把这个估计写成数列收敛的证明。学习 @ref(sec-calc-limits, text="数列与函数极限") 和 @ref(sec-calc-continuity, text="连续性") 时，还会在 @ref(thm-calc-bw, text="有界列的抽列定理") 和 @ref(thm-calc-ivt, text="介值定理") 中用到实数的完备性。在微积分中，求瞬时速度要考察平均速度的极限，求曲边图形的面积要考察矩形面积之和的极限。两种计算都需要说明极限为何存在 [@apostol-calculus]。
+下一章的 @ref(thm-calc-mct, text="单调有界收敛定理") 将把这个估计写成数列收敛的证明。学习 @ref(sec-calc-limits, text="数列极限")、@ref(sec-calc-function-limits, text="函数极限") 和 @ref(sec-calc-continuity, text="连续性") 时，还会在 @ref(thm-calc-bw, text="有界列的抽列定理") 和 @ref(thm-calc-ivt, text="介值定理") 中用到实数的完备性。在微积分中，求瞬时速度要考察平均速度的极限，求曲边图形的面积要考察矩形面积之和的极限。两种计算都需要说明极限为何存在 [@apostol-calculus]。
 
 本章的练习从 @ref(ex-calc-141) 开始，@ref(ch-lab-01-real-limits, text="确界与逼近实验") 可用来核对误差边界和二分表。

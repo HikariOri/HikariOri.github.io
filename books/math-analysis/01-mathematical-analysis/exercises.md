@@ -9,7 +9,9 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-limits) 后可先做 @ref(ex-calc-141) 至 @ref(ex-calc-146)，练习求界、按误差选数和构造反例。
 
-其余 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
+学习 @ref(ch-calc-sequences) 后可做 @ref(ex-calc-51) 的 (a)、(c) 和 @ref(ex-calc-147) 至 @ref(ex-calc-153)。第 51 题的 (b) 留到重要极限之后。
+
+前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
 
@@ -651,9 +653,38 @@ $$ {numbered=false}
 :::
 
 ::: solution {fold="closed"}
-- (a) $2 / 3$；
-- (b) $\mathrm{e}^2$；
-- (c) $0$（由 $0 < \frac{n!}{n^n} \leq \frac{1}{n} \to 0$）。
+**(a)**　分子分母同除以 $n^2$。由 $1/n\to0$ 和乘积法则，$1/n^2\to0$。分母趋于 $3\ne0$，故由 @ref(thm-calc-seq-arithmetic) 得
+
+$$
+\frac{2+1/n^2}{3+1/n}\to\frac23.
+$$ {numbered=false}
+
+**(b)**　用后文 @ref(prop-calc-important-limits) 中的 $u_k=\left(1+1/k\right)^k\to\mathrm{e}$。令 $k=\left\lfloor n/2\right\rfloor$，只考虑 $n\geq2$。由 $2k\leq n<2k+2$ 得
+
+$$
+1+\frac1{k+1}\leq1+\frac2n\leq1+\frac1k.
+$$ {numbered=false}
+
+三个底数都大于 $1$。下界的指数取 $2k\leq n$，上界的指数取 $2k+2>n$，得到
+
+$$
+\begin{aligned}
+\left(1+\frac1{k+1}\right)^{2k}
+&\leq\left(1+\frac2n\right)^n\\
+&\leq\left(1+\frac1k\right)^{2k+2}.
+\end{aligned}
+$$ {numbered=false}
+
+左端是 $u_{k+1}^2/\left(1+1/\left(k+1\right)\right)^2$，右端是 $u_k^2\left(1+1/k\right)^2$。给定正整数 $K$，只要 $n>2K+1$ 就有 $k>K$。因此当 $n$ 趋于无穷时，$k$ 也趋于无穷，利用四则运算可知两端都趋于 $\mathrm{e}^2$。由夹逼定理得所求极限。
+
+**(c)**　将 $n!$ 的每一个因子都除以 $n$。第一个因子是 $1/n$，余下各因子均为正且不超过 $1$。因此
+
+$$
+0<\frac{n!}{n^n}
+=\prod_{k=1}^n\frac{k}{n}\leq\frac1n.
+$$ {numbered=false}
+
+由 @ref(thm-calc-seq-squeeze) 得极限为 $0$。因子个数随 $n$ 变化，这里不能直接对每个因子取极限再相乘。
 :::
 
 ::: exercise {#ex-calc-52 title="等比级数求和"}
@@ -1801,4 +1832,180 @@ $$ {numbered=false}
 于是 $u<\varepsilon$ 且 $v<\varepsilon$，即这个 $x$ 同时满足两条要求。
 
 **充分性**　给定 $\varepsilon>0$，按题设对 $\varepsilon/2$ 选一个共同的 $x$。把两个不等式相加便得 $h\left(x\right)>s+t-\varepsilon$。结合上界性质，得到 $\sup h\left(D\right)=s+t$。
+:::
+
+### 数列极限与收敛性
+
+::: exercise {#ex-calc-147 title="基础 · 足够的下标与最小下标"}
+在 @ref(exa-calc-seq-cancel) 中，令 $x_n=\sqrt{n^2+n}-n$。求使所有 $n>N$ 都满足 $\left\lvert x_n-1/2\right\rvert<1/1000$ 的最小正整数 $N$。
+
+**提示**　已知 $x_n<1/2$。将另一侧的误差要求化为两个正数之间的不等式，再平方。
+:::
+
+::: solution {fold="closed"}
+所求条件等价于 $x_n>499/1000$，即
+
+$$
+\sqrt{n^2+n}>n+\frac{499}{1000}.
+$$ {numbered=false}
+
+两边都为正数，平方后消去 $n^2$，得到
+
+$$
+n>\frac{998}{1000}n+\frac{499^2}{10^6}.
+$$ {numbered=false}
+
+移项并乘以 $10^6$ 得 $2000n>249001$。当 $n=124$ 时左边为 $248000$，当 $n=125$ 时为 $250000$，此后更大。故最小的 $N$ 为 $124$。正文用误差上界得到的 $125$ 也可用，但多舍去了一项。
+:::
+
+::: exercise {#ex-calc-148 title="辨析 · 同样的值域，不同的极限行为"}
+构造两个值域都恰为
+
+$$
+S=\left\{1/k\mid k\in\NN^+\right\}
+$$ {numbered=false}
+
+的数列，一个收敛，一个发散。再证明，若值域为 $S$，且每个值只出现有限次，则数列一定收敛到零。
+
+**提示**　给定正误差，$S$ 中有多少个数不小于它？
+:::
+
+::: solution {fold="closed"}
+取 $a_n=1/n$，它收敛到零。另取 $b_{2k-1}=1$、$b_{2k}=1/k$，其中 $k\geq1$。后者的每条尾列都含有 $1$ 和某个不超过 $1/2$ 的数。二者相距至少 $1/2$，不能同在半径为 $1/4$ 的开区间内，故该列发散。
+
+给定 $\varepsilon>0$，若 $1/k\geq\varepsilon$，则 $k\leq1/\varepsilon$，这样的 $k$ 只有有限多个。每个对应值只出现有限次，故所有不合格的下标组成有限集。取正整数 $N$ 大于这些下标，若没有则取 $N=1$。其后所有项都在 $0$ 与 $\varepsilon$ 之间。
+:::
+
+::: exercise {#ex-calc-149 title="计算 · 由整数部分夹逼"}
+设实数 $t$ 固定，$a_n=\left\lfloor nt\right\rfloor/n$。求极限。若 $t<0$，估计是否仍成立？若要使误差严格小于 $1/100$，能否为所有实数 $t$ 给出同一个 $N$？
+
+**提示**　先写出夹住 $nt$ 的两个相邻整数。
+:::
+
+::: solution {fold="closed"}
+由 @ref(lem-calc-integer-step) 有 $\left\lfloor nt\right\rfloor\leq nt<\left\lfloor nt\right\rfloor+1$。各项除以正数 $n$ 后移项，得
+
+$$
+0\leq t-a_n<1/n.
+$$ {numbered=false}
+
+因此 $a_n\to t$。向下取整的这两个不等式对负数也成立，例如 $nt=-1.2$ 时向下取整为 $-2$。当 $n\geq100$ 时右端不超过 $1/100$，而误差严格小于右端。可统一取 $N=99$。
+:::
+
+::: exercise {#ex-calc-150 title="证明 · 前 n 项的平均值"}
+若 $a_n\to A$，证明前 $n$ 项的算术平均值
+
+$$
+s_n=\frac{a_1+\cdots+a_n}{n}
+$$ {numbered=false}
+
+也收敛到 $A$。逆命题是否成立？
+
+**提示**　加数的个数随 $n$ 增大。先固定一个下标，把它之前和之后的误差分开估计。
+:::
+
+::: solution {fold="closed"}
+给定 $\varepsilon>0$，取正整数 $K$，使 $k>K$ 时 $\left\lvert a_k-A\right\rvert<\varepsilon/2$。记 $C=\sum_{k=1}^K\left\lvert a_k-A\right\rvert$。选定 $K$ 以后，$C$ 就不再随 $n$ 变化。当 $n>K$ 时，
+
+$$
+\begin{aligned}
+\left\lvert s_n-A\right\rvert
+&\leq\frac1n\sum_{k=1}^n\left\lvert a_k-A\right\rvert\\
+&\leq\frac Cn+\frac{n-K}{n}\cdot\frac{\varepsilon}{2}.
+\end{aligned}
+$$ {numbered=false}
+
+取正整数 $N$ 大于 $K$ 和 $2C/\varepsilon$。对所有 $n>N$，第一项小于 $\varepsilon/2$，第二项至多为 $\varepsilon/2$，故 $s_n\to A$。
+
+逆命题不成立。取 $a_n=\left(-1\right)^n$，它发散。前 $n$ 项之和在 $n$ 为偶数时为零，为奇数时为 $-1$。所以 $\left\lvert s_n\right\rvert\leq 1/n$，从而 $s_n\to0$。
+:::
+
+::: exercise {#ex-calc-151 title="递推 · 不单调时怎样估计误差"}
+设 $x_1=0$，$x_{n+1}=1/\left(2+x_n\right)$。证明各项均非负，找出非负的极限候选值 $r$，再证明
+
+$$
+\left\lvert x_{n+1}-r\right\rvert
+\leq\frac14\left\lvert x_n-r\right\rvert.
+$$ {numbered=false}
+
+由此确定极限。能否直接对原数列使用单调有界收敛定理？
+
+**提示**　把 $r$ 也写成一个分式，与 $x_{n+1}$ 相减。
+:::
+
+::: solution {fold="closed"}
+首项为零。若 $x_n\geq0$，则 $2+x_n\geq2$，从而 $0<x_{n+1}\leq1/2$。由归纳法知所有项都非负。
+
+若数列收敛，极限 $r$ 由保序性必非负。分母的极限至少是 $2$，故由商的法则及下标平移有 $r=1/\left(2+r\right)$。整理得 $\left(r+1\right)^2=2$，非负的解只有 $r=\sqrt2-1$。
+
+固定这个 $r$，直接通分。由于两个分母都至少为 $2$，有
+
+$$
+\begin{aligned}
+\left\lvert x_{n+1}-r\right\rvert
+&=\frac{\left\lvert r-x_n\right\rvert}
+{\left(2+x_n\right)\left(2+r\right)}\\
+&\leq\frac14\left\lvert x_n-r\right\rvert.
+\end{aligned}
+$$ {numbered=false}
+
+从第 $1$ 项到第 $n$ 项共用 $n-1$ 次估计，得 $\left\lvert x_n-r\right\rvert\leq r/4^{n-1}$。由 @ref(exa-calc-geometric-limit) 及夹逼定理知 $x_n\to r$。前三项为 $0,1/2,2/5$，先增后减，不能直接对全列使用单调有界收敛定理。
+:::
+
+::: exercise {#ex-calc-152 title="误差估计 · 平方根迭代为什么快"}
+对 @ref(eq-calc-seq-newton) 取 $c=2$，令 $s=\sqrt2$、$e_n=x_n-s$。证明
+
+$$
+e_{n+1}=\frac{e_n^2}{2x_n}.
+$$ {numbered=false}
+
+若某步 $e_n<1/100$，估计再迭代两步后的误差。若只知道前后两项相差很小，能否对任意数列作出类似保证？
+
+**提示**　把 $2$ 换成 $s^2$。最后一问可让数列长时间不动再改变。
+:::
+
+::: solution {fold="closed"}
+由递推式，
+
+$$
+\begin{aligned}
+2x_ne_{n+1}
+&=x_n^2+s^2-2x_ns\\
+&=\left(x_n-s\right)^2=e_n^2.
+\end{aligned}
+$$ {numbered=false}
+
+除以 $2x_n$ 得所求。由 $x_n\geq s>1$ 知 $0\leq e_{n+1}\leq e_n^2/2$。若 $e_n<10^{-2}$，则 $e_{n+1}<5\cdot10^{-5}$，进而
+
+$$
+e_{n+2}<\frac{25\cdot10^{-10}}{2}
+=1.25\cdot10^{-9}.
+$$ {numbered=false}
+
+对一般数列，即使知道它收敛，相邻项之差也未必能控制当前误差。固定任意正整数 $K$，让前 $K+1$ 项全为零，以后恒为 $1$。第 $K$ 项和第 $K+1$ 项相等，但到极限的距离都是 $1$。
+:::
+
+::: exercise {#ex-calc-153 title="综合 · 从单调收敛回到上确界"}
+在一个满足阿基米德性质的有序域中，假定每个单调不减且上有界的数列都在域内收敛。由此证明非空且上有界的集合 $S$ 有上确界。证明中不能预先使用上确界原理或闭区间套定理。
+
+**提示**　从一个不是上界的左端点和一个上界右端点出发。逐步折半，只对左端点列使用假设。
+:::
+
+::: solution {fold="closed"}
+取 $x\in S$，令 $a_1=x-1$，再取一个上界 $b_1$。则 $a_1$ 不是上界，且 $a_1<b_1$。设第 $n$ 步端点仍满足这些要求，令 $m=\left(a_n+b_n\right)/2$。
+
+- 若 $m$ 是上界，下一对端点取 $a_n,m$。
+- 若 $m$ 不是上界，下一对端点取 $m,b_n$。
+
+这样每个 $a_n$ 都不是上界，每个 $b_n$ 都是上界。左端点列单调不减且以 $b_1$ 为上界，由假设收敛到域内某个 $s$。每次宽度减半，故
+
+$$
+b_n-a_n=\frac{b_1-a_1}{2^{n-1}}\to0.
+$$ {numbered=false}
+
+这里用到 $2^{n-1}\geq n$ 和阿基米德性质给出的 $1/n\to0$。于是 $b_n=a_n+\left(b_n-a_n\right)\to s$。
+
+固定任意 $y\in S$，由 $y\leq b_n$ 及保序性得 $y\leq s$，所以 $s$ 是上界。再任取上界 $u$。因为 $a_n$ 不是上界，存在 $y_n\in S$ 使 $a_n<y_n\leq u$。由保序性得 $s\leq u$。这就证明了 $s$ 是最小上界。
+
+上述保序、加法及夹逼的证明只用到有序域运算和极限定义。二分宽度趋零的论证另外用了题设的阿基米德性质，没有借用确界的存在性。
 :::
