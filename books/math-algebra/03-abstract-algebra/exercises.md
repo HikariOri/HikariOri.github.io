@@ -266,457 +266,494 @@ $\left[a\right]=\left[b\right]$ 和 $\left[c\right]=\left[d\right]$ 表示两次
 ### 群、子群、循环群与阿贝尔群
 
 ::: exercise {#ex-alg-11 title="群的基本概念辨析"}
-独立回答下列问题：
+说出群对运算的基本要求。群必须交换吗？单位元一定写作 $0$ 或 $1$ 吗？有限群中每个元素的阶都有限吗？群元素必须是数吗？
 
-1. 群必须满足哪四条公理？
-2. 群是否必须满足交换律？
-3. 群的单位元是否一定是 $0$ 或 $1$？
-4. 有限群中的每个元素是否都具有有限阶？
-5. 群的元素是否必须是数字？
+**提示**　把一个由几何变换组成的群与整数加法群作比较。
 :::
 
 ::: solution {fold="closed"}
-1. 封闭性、结合律、单位元存在性与逆元存在性；
-2. 不必须（满足交换律的称为阿贝尔群，一般群可以非交换）；
-3. 不一定，例如矩阵群的单位元为单位矩阵，置换群的单位元为恒等置换；
-4. 是，设 $\left\lvert G \right\rvert = n$，对任意 $a \in G$，序列 $a, a^2, \dots, a^{n+1}$ 必由鸽巢原理出现重复 $a^i = a^j$（$i < j$），从而 $a^{j-i} = e$，故 $\ord\left(a\right) \leq n < \infty$；
-5. 不必是数字，群元素可以是矩阵、置换、几何对称变换或函数等任意数学对象。
+运算要对每一对输入给出唯一的群内元素，满足结合律，有双侧单位元，每个元素都有双侧逆元。交换律是额外条件。正六边形的旋转与反射可以不交换。这个例子也说明群元素可以是变换，单位元可以是恒等变换。
+
+若群有 $n$ 个元素，则 $e,a,\ldots,a^n$ 中必有 $a^i=a^j$，其中 $i\lt j$。消去后得 $a^{j-i}=e$，所以每个元素都具有有限阶。
 :::
 
 ::: exercise {#ex-alg-12 title="验证有理数乘法群"}
-逐一验证封闭性、结合律、单位元、逆元与交换律，证明 $\left(\QQ \setminus \left\{0\right\}, \times\right)$ 构成一个阿贝尔群。
+逐条核对群公理和交换律，证明非零有理数在乘法下构成阿贝尔群。
+
+**提示**　把非零有理数写成分数，检查取倒数后分母是否可能为零。
 :::
 
 ::: solution {fold="closed"}
-封闭性：任意两个非零有理数之积仍为非零有理数；结合律与交换律：直接继承自实数乘法的结合律与交换律；单位元：$1 \in \QQ \setminus \left\{0\right\}$ 满足 $1 \cdot a = a \cdot 1 = a$；逆元：对任意 $a = p / q \in \QQ \setminus \left\{0\right\}$（$p, q \in \ZZ \setminus \left\{0\right\}$），有 $a^{-1} = q / p \in \QQ \setminus \left\{0\right\}$ 且 $a \cdot a^{-1} = 1$。综上，$\left(\QQ \setminus \left\{0\right\}, \times\right)$ 为阿贝尔群。
+设 $a=p/q$ 和 $b=r/s$，四个整数都非零。则 $ab=pr/\left(qs\right)$ 的分子和分母均非零，故运算封闭。结合律与交换律由有理数乘法继承。$1$ 是双侧单位元。$q/p$ 仍是非零有理数，与 $a$ 相乘得 $1$，所以每个元素都有逆元。
 :::
 
 ::: exercise {#ex-alg-13 title="凯莱表与元素阶"}
-写出模 $4$ 加法群 $G = \left(\ZZ_4, +\right)$ 的完整凯莱表（运算表），并进一步求出每个元素的加法逆元与阶。
+写出 $\left(\ZZ_4,+\right)$ 的凯莱表，求各元素的逆元与阶。
+
+**提示**　每行中 $0$ 所在的列给出该行元素的逆元。元素的阶则要数首次回到 $0$ 所需的正步数。
 :::
 
 ::: solution {fold="closed"}
-模 $4$ 加法群 $G = \left(\ZZ_4, +\right)$ 的凯莱表为
+把行标和列标相加，再取模 $4$，得到
 
-$$
-\begin{array}{c|cccc}
-    + & 0 & 1 & 2 & 3 \\ \hline
-    0 & 0 & 1 & 2 & 3 \\
-    1 & 1 & 2 & 3 & 0 \\
-    2 & 2 & 3 & 0 & 1 \\
-    3 & 3 & 0 & 1 & 2
-  \end{array}
-$$ {numbered=false}
+| $+$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $0$ | $0$ | $1$ | $2$ | $3$ |
+| $1$ | $1$ | $2$ | $3$ | $0$ |
+| $2$ | $2$ | $3$ | $0$ | $1$ |
+| $3$ | $3$ | $0$ | $1$ | $2$ |
 
-各元素的加法逆元与阶依次为：$-0 = 0$（$\ord\left(0\right) = 1$），$-1 = 3$（$\ord\left(1\right) = 4$），$-2 = 2$（$\ord\left(2\right) = 2$），$-3 = 1$（$\ord\left(3\right) = 4$）。
+按 $0,1,2,3$ 的顺序，逆元依次为 $0,3,2,1$。$0$ 加一次就回到 $0$，$2$ 要加两次，$1$ 和 $3$ 都要加四次。各阶依次为 $1,4,2,4$。
 :::
 
 ::: exercise {#ex-alg-14 title="子群判定"}
-判断下列候选集合是否为指定群的子群并说明理由：
+判断下列集合是否为所给群的子群，并说明理由。
 
-1. $\left(\ZZ, +\right)$ 中的 $3\ZZ$；
-2. $\left(\ZZ, +\right)$ 中的全体奇数；
-3. $\left(\RR, +\right)$ 中的 $\QQ$；
-4. $\left(\RR^\times, \times\right)$ 中的 $\RR_{>0}$；
-5. $\left(\ZZ_8, +\right)$ 中的 $\left\{0, 2, 4, 6\right\}$；
-6. $\left(\ZZ_8, +\right)$ 中的 $\left\{0, 2, 4\right\}$。
+1. 整数加法群中的 $3\ZZ$。
+2. 整数加法群中的全体奇数。
+3. 实数加法群中的 $\QQ$。
+4. 非零实数乘法群中的全体正实数。
+5. 模 $8$ 加法群中的 $\left\{0,2,4,6\right\}$。
+6. 模 $8$ 加法群中的 $\left\{0,2,4\right\}$。
+
+**提示**　用 @ref(prop-alg-subgroup-test)。加法群中取差，乘法群中取商。
 :::
 
 ::: solution {fold="closed"}
-依次为：是、否、是、是、是、否。理由：
-
-1. $3\ZZ$ 非空且对减法封闭；
-2. 奇数集不含单位元 $0$ 且对加法不封闭（如 $1 + 1 = 2$）；
-3. $\QQ$ 非空且对减法封闭；
-4. $\RR_{>0}$ 非空且对商运算 $ab^{-1}$ 封闭；
-5. $\left\{0, 2, 4, 6\right\} = \langle 2 \rangle \leq \ZZ_8$；
-6. 不满足封闭性，例如 $2 + 4 = 6 \notin \left\{0, 2, 4\right\}$。
+1. 是。$3\ZZ$ 含 $0$，且 $3a-3b=3\left(a-b\right)$。
+2. 否。奇数集不含单位元 $0$。
+3. 是。$\QQ$ 含 $0$，两个有理数的差仍为有理数。
+4. 是。正实数集含 $1$，两个正实数之商仍为正实数。
+5. 是。这是模 $8$ 加法中由 $2$ 生成的子群。
+6. 否。$0-2$ 模 $8$ 余 $6$，不在给定集合中。
 :::
 
 ::: exercise {#ex-alg-15 title="循环群生成元计算"}
-在循环群 $G = \left(\ZZ_{12}, +\right)$ 中，分别求出子群 $\langle 1 \rangle$、$\langle 2 \rangle$、$\langle 3 \rangle$、$\langle 4 \rangle$、$\langle 6 \rangle$ 与 $\langle 7 \rangle$，并找出整个群的全部生成元。
+在模 $12$ 加法群中，求 $1,2,3,4,6,7$ 分别生成的子群，并列出全群的所有生成元。
+
+**提示**　先用 @ref(eq-alg-cyclic-order) 预测每一组应列出多少个元素。
 :::
 
 ::: solution {fold="closed"}
-在 $\left(\ZZ_{12}, +\right)$ 中，
+$1$ 和 $7$ 都与 $12$ 互素，故各自生成全群。其余步长从 $0$ 出发，重复相加直到再遇到 $0$，得到
 
 $$
 \begin{aligned}
-\langle 1 \rangle &= \ZZ_{12}, \\
-\langle 2 \rangle &= \left\{0, 2, 4, 6, 8, 10\right\}, \\
-\langle 3 \rangle &= \left\{0, 3, 6, 9\right\}, \\
-\langle 4 \rangle &= \left\{0, 4, 8\right\}, \\
-\langle 6 \rangle &= \left\{0, 6\right\}, \\
-\langle 7 \rangle &= \ZZ_{12}.
+\left\langle2\right\rangle&=\left\{0,2,4,6,8,10\right\},\\
+\left\langle3\right\rangle&=\left\{0,3,6,9\right\},\\
+\left\langle4\right\rangle&=\left\{0,4,8\right\},\\
+\left\langle6\right\rangle&=\left\{0,6\right\}.
 \end{aligned}
 $$ {numbered=false}
 
-全部生成元为与 $12$ 互素的元素集合 $\left\{1, 5, 7, 11\right\}$。
+在 $0$ 至 $11$ 中去掉 $2$ 或 $3$ 的倍数，剩下的 $1,5,7,11$ 就是全部生成元。
 :::
 
 ::: exercise {#ex-alg-16 title="加法群元素的阶"}
-在加法群 $\ZZ_{18}$ 中，直接利用公式 $\ord\left(a\right) = n / \gcd\left(a, n\right)$ 求元素 $0, 2, 3, 4, 6, 9, 12, 17$ 的阶。
+用加法阶公式求 $\ZZ_{18}$ 中 $0,2,3,4,6,9,12,17$ 的阶。
+
+**提示**　先列出每个代表元与 $18$ 的最大公约数，注意 $0$ 的情形。
 :::
 
 ::: solution {fold="closed"}
-由 $\ord\left(a\right) = 18 / \gcd\left(a, 18\right)$（约定 $\gcd\left(0, 18\right) = 18$），元素 $0, 2, 3, 4, 6, 9, 12, 17$ 的阶依次为 $1, 9, 6, 9, 3, 2, 3, 18$。
+按题目顺序，$\gcd\left(a,18\right)$ 依次为 $18,2,3,2,6,9,6,1$。用 $18$ 除以这些数，得到各自的阶为 $1,9,6,9,3,2,3,18$。例如 $12$ 加三次得 $36$，而 $12$ 和 $24$ 都不是 $18$ 的倍数。
 :::
 
 ::: exercise {#ex-alg-17 title="乘法循环群"}
-考虑乘法群 $G = \ZZ_{11}^\times$：
+设 $G=\ZZ_{11}^\times$。求群的阶，依次计算 $k=0,\ldots,10$ 时 $2^k$ 的余数。判断 $2$ 是否生成全群，求 $3,5,10$ 的阶，并列出所有生成元。
 
-1. 求群的阶；
-2. 计算 $2^k \bmod 11$（$k = 0, 1, \dots, 10$）；
-3. 判断 $2$ 是否为生成元；
-4. 求元素 $3, 5, 10$ 的阶；
-5. 找出 $G$ 的全部生成元。
+**提示**　把所求元素写成同一个生成元的幂。阶公式里用的是群的阶，先确定它的值。
 :::
 
 ::: solution {fold="closed"}
-1. $\left\lvert \ZZ_{11}^\times \right\rvert = \varphi\left(11\right) = 10$。
-2. 当 $k = 0, 1, \dots, 10$ 时，$2^k \bmod 11$ 依次为 $1, 2, 4, 8, 5, 10, 9, 7, 3, 6, 1$。
-3. 幂序列遍历全部 $10$ 个元素，$\ord\left(2\right) = 10$，故 $2$ 是生成元。
-4. 因 $3 \equiv 2^8$、$5 \equiv 2^4$、$10 \equiv 2^5 \pmod{11}$，故 $\ord\left(3\right) = 10 / \gcd\left(8, 10\right) = 5$，$\ord\left(5\right) = 10 / \gcd\left(4, 10\right) = 5$，$\ord\left(10\right) = 10 / \gcd\left(5, 10\right) = 2$。
-5. 生成元为满足 $\gcd\left(k, 10\right) = 1$ 的 $2^k \bmod 11$（$k \in \left\{1, 3, 7, 9\right\}$），即 $\left\{2, 6, 7, 8\right\}$。
+$11$ 为素数，十个非零类均可逆。由 $1$ 开始，每次乘 $2$ 并取余，依次得到
+
+$$
+1,2,4,8,5,10,9,7,3,6,1.
+$$ {numbered=false}
+
+第一次回到 $1$ 的指数为 $10$，因此 $2$ 是生成元。由表读出 $3,5,10$ 分别是 $2$ 的第 $8,4,5$ 次幂。用 @ref(eq-alg-cyclic-order) 得阶分别为 $10/2=5$、$10/2=5$ 和 $10/5=2$。
+
+指数与 $10$ 互素时才能生成全群。指数 $1,3,7,9$ 对应的生成元依次为 $2,8,7,6$。
 :::
 
 ::: exercise {#ex-alg-18 title="阿贝尔群与循环群的区分"}
-考虑群 $G = \ZZ_2 \times \ZZ_4$（按对应分量模加法运算）：
+按分量作模加法，列出 $\ZZ_2\times\ZZ_4$ 的所有元素及各自的阶。判断它是否交换、是否循环。
 
-1. 列出所有群元素；
-2. 求每个元素的阶；
-3. 证明 $G$ 是阿贝尔群；
-4. 判断 $G$ 是否为循环群。
+**提示**　一个有序对回到零元时，两个分量必须同时回到零元。
 :::
 
 ::: solution {fold="closed"}
-(1) 与 (2) 全部 $8$ 个元素及其阶（由 $\ord\left(\left(a, b\right)\right) = \lcm\left(\ord\left(a\right), \ord\left(b\right)\right)$）为：$\left(0, 0\right)$ 的阶为 $1$；$\left(0, 2\right), \left(1, 0\right), \left(1, 2\right)$ 的阶均为 $2$；$\left(0, 1\right), \left(0, 3\right), \left(1, 1\right), \left(1, 3\right)$ 的阶均为 $4$。(3) 分量模加法满足交换律，故 $G$ 是阿贝尔群。(4) 群阶为 $8$ 但不存在 $8$ 阶元素，因此 $G$ 不是循环群。
+按阶分组列出八个元素。
+
+| 阶 | 元素 |
+| --- | --- |
+| $1$ | $\left(0,0\right)$ |
+| $2$ | $\left(0,2\right)$，$\left(1,0\right)$，$\left(1,2\right)$ |
+| $4$ | $\left(0,1\right)$，$\left(0,3\right)$，$\left(1,1\right)$，$\left(1,3\right)$ |
+
+第一分量加两次一定归零。第二分量为奇数时要加四次才归零，为偶数时加两次就能归零。逐分量加法交换，故全群交换。群有八个元素，却没有八阶元素，所以不循环。
 :::
 
 ::: exercise {#ex-alg-19 title="群的基本性质证明"}
-对任意群 $G$，证明：
+在任意群中证明单位元和每个元素的逆元唯一，$\left(a^{-1}\right)^{-1}=a$，$\left(ab\right)^{-1}=b^{-1}a^{-1}$，以及 $ab=ac$ 推出 $b=c$。
 
-1. 单位元唯一；
-2. 每个元素的逆元唯一；
-3. $\left(a^{-1}\right)^{-1} = a$；
-4. $\left(ab\right)^{-1} = b^{-1}a^{-1}$；
-5. 若 $ab = ac$，则 $b = c$。
+**提示**　若有两个候选逆元 $x,y$，从两个方向计算 $xay$。
 :::
 
 ::: solution {fold="closed"}
-1. 若 $e_1, e_2$ 均为单位元，则 $e_1 = e_1 e_2 = e_2$。
-2. 若 $b, c$ 均为 $a$ 的逆元，则 $b = be = b\left(ac\right) = \left(ba\right)c = ec = c$。
-3. 由 $a \cdot a^{-1} = a^{-1} \cdot a = e$ 及逆元唯一性知 $\left(a^{-1}\right)^{-1} = a$。
-4. 验证 $\left(ab\right)\left(b^{-1}a^{-1}\right) = a\left(bb^{-1}\right)a^{-1} = e$ 且 $\left(b^{-1}a^{-1}\right)\left(ab\right) = e$，由逆元唯一性得 $\left(ab\right)^{-1} = b^{-1}a^{-1}$。
-5. 对 $ab = ac$ 两边左乘 $a^{-1}$ 并用结合律即得 $b = c$。
+若 $e,f$ 均为单位元，$e=ef=f$。若 $x,y$ 都是 $a$ 的逆元，则 $x=x\left(ay\right)=\left(xa\right)y=y$。又 $a$ 是 $a^{-1}$ 的双侧逆元，故 $\left(a^{-1}\right)^{-1}=a$。
+
+乘积的逆元要从相邻的因子开始消去，
+
+$$
+\begin{aligned}
+\left(ab\right)\left(b^{-1}a^{-1}\right)&=a\left(bb^{-1}\right)a^{-1}=e,\\
+\left(b^{-1}a^{-1}\right)\left(ab\right)&=b^{-1}\left(a^{-1}a\right)b=e.
+\end{aligned}
+$$ {numbered=false}
+
+由唯一性得乘积的逆元公式。最后在 $ab=ac$ 两边左乘 $a^{-1}$，结合律给出 $eb=ec$，故 $b=c$。
 :::
 
 ::: exercise {#ex-alg-20 title="循环群性质证明"}
-证明：
+证明循环群交换、循环群的子群仍循环、$\ZZ_n$ 有 $\varphi\left(n\right)$ 个生成元，以及素数阶群必为循环群。
 
-1. 所有循环群都是阿贝尔群；
-2. 循环群的任意子群也是循环群；
-3. 有限循环群 $\ZZ_n$ 的生成元数量为欧拉函数 $\varphi\left(n\right)$；
-4. 若有限群的阶为素数，则该群必为循环群。
+**提示**　对子群找最小正指数，对素数阶群考察任一非单位元生成的子群。
 :::
 
 ::: solution {fold="closed"}
-1. 设 $G = \langle g \rangle$，则 $g^m g^n = g^{m+n} = g^{n+m} = g^n g^m$，故为阿贝尔群。
-2. 设 $H \leq G = \langle g \rangle$。若 $H = \left\{e\right\}$ 则 $H = \langle e \rangle$；否则取最小正整数 $d$ 使 $g^d \in H$。对任一 $g^k \in H$ 作带余除法 $k = qd + r$（$0 \leq r < d$），得 $g^r = g^k\left(g^d\right)^{-q} \in H$，由 $d$ 的最小性必有 $r = 0$，故 $H = \langle g^d \rangle$。
-3. 在 $\ZZ_n$ 中 $a$ 为生成元当且仅当 $\ord\left(a\right) = n / \gcd\left(a, n\right) = n$，即 $\gcd\left(a, n\right) = 1$，共 $\varphi\left(n\right)$ 个。
-4. 设 $\left\lvert G \right\rvert = p$ 为素数，任取 $a \in G \setminus \left\{e\right\}$，由拉格朗日定理 $\ord\left(a\right) \mid p$ 且 $\ord\left(a\right) > 1$，故 $\ord\left(a\right) = p$，从而 $G = \langle a \rangle$ 为循环群。
+1. 设 $G=\left\langle g\right\rangle$。因 $g^ig^j=g^{i+j}=g^{j+i}$，任意两个元素交换。
+2. 平凡子群由单位元生成。其余子群 $H$ 含某个正次幂，必要时先取逆。取最小的正整数 $d$ 使 $g^d\in H$。对 $g^k\in H$，写 $k=qd+r$，其中 $0\le r\lt d$。由 $g^r=g^k\left(g^d\right)^{-q}\in H$ 得 $r=0$，故 $H=\left\langle g^d\right\rangle$。
+3. $\left[a\right]$ 的加法阶为 $n/\gcd\left(a,n\right)$，等于 $n$ 恰好要求 $\gcd\left(a,n\right)=1$，这样的类有 $\varphi\left(n\right)$ 个。
+4. 设群阶为素数 $p$。取非单位元 $a$，其阶大于 $1$ 且由拉格朗日定理整除 $p$，只能等于 $p$。于是它生成整个群。
 :::
 
 ### 群同态、同构、陪集与商群
 
 ::: exercise {#ex-alg-21 title="群同态判定"}
-判断以下映射是否为群同态：
+判断下列映射是否为群同态。
 
-$$
-\begin{aligned}
-&\text{(1) } f \colon \left(\ZZ, +\right) \to \left(\ZZ, +\right),\, f\left(x\right) = 3x; &&
-    \text{(2) } f \colon \left(\ZZ, +\right) \to \left(\ZZ, +\right),\, f\left(x\right) = x + 1; \\
-    &\text{(3) } f \colon \left(\RR, +\right) \to \left(\RR_{>0}, \times\right),\, f\left(x\right) = 2^x; &&
-    \text{(4) } f \colon \left(\RR^\times, \times\right) \to \left(\RR^\times, \times\right),\, f\left(x\right) = x^2.
-\end{aligned}
-$$ {numbered=false}
+1. 整数加法群到自身，$x\mapsto3x$。
+2. 整数加法群到自身，$x\mapsto x+1$。
+3. 实数加法群到正实数乘法群，$x\mapsto2^x$。
+4. 非零实数乘法群到自身，$x\mapsto x^2$。
+
+**提示**　先检查单位元，再按两端各自的运算写出同态条件。
 :::
 
 ::: solution {fold="closed"}
-依次为：是、否、是、是。
-
-1. $3\left(x + y\right) = 3x + 3y$；
-2. $f\left(0\right) = 1 \neq 0$，不保持单位元，故非群同态；
-3. $2^{x+y} = 2^x \cdot 2^y$；
-4. $\left(xy\right)^2 = x^2 y^2$。
+1. 是。$3\left(x+y\right)=3x+3y$。
+2. 否。$0$ 被送到 $1$，没有保持加法单位元。
+3. 是。$2^x$ 始终为正，且 $2^{x+y}=2^x2^y$。
+4. 是。非零实数相乘可交换，故 $\left(xy\right)^2=xyxy=x^2y^2$。这一步对一般非交换群未必成立。
 :::
 
 ::: exercise {#ex-alg-22 title="同态的核与像"}
-设映射 $f \colon \ZZ_{12} \to \ZZ_8$ 定义为 $f\left(\left[x\right]_{12}\right) \coloneqq \left[2x\right]_8$。
+在加法群之间规定 $f\colon\ZZ_{12}\to\ZZ_8$，$f\left(\left[x\right]_{12}\right)=\left[2x\right]_8$。证明映射良定义且保持加法，求核与像，判断它是否单射、满射、同构。
 
-1. 验证该映射良定义；
-2. 验证它是群同态；
-3. 求 $\ker f$；
-4. 求 $\im f$；
-5. 判断它是否为单射、满射或同构。
+**提示**　把代表元换成 $x+12t$，观察输出改变了多少。求核时在原群里列出全部解。
 :::
 
 ::: solution {fold="closed"}
-1. 若 $\left[x\right]_{12} = \left[y\right]_{12}$，则 $12 \mid \left(x - y\right)$，从而 $24 \mid 2\left(x - y\right)$，特别地 $8 \mid \left(2x - 2y\right)$，故 $\left[2x\right]_8 = \left[2y\right]_8$，映射良定义。
-2. $f\left(\left[x\right]_{12} + \left[y\right]_{12}\right) = \left[2x + 2y\right]_8 = \left[2x\right]_8 + \left[2y\right]_8 = f\left(\left[x\right]_{12}\right) + f\left(\left[y\right]_{12}\right)$，为群同态。
-3. $\ker f = \left\{\left[x\right]_{12} \mid 8 \mid 2x\right\} = \left\{\left[0\right]_{12}, \left[4\right]_{12}, \left[8\right]_{12}\right\}$。
-4. $\im f = \left\{\left[0\right]_8, \left[2\right]_8, \left[4\right]_8, \left[6\right]_8\right\}$。
-5. 核非平凡故非单射，像非全群故非满射，因此不是同构。
+代表元增加 $12t$，输出代表元增加 $24t$，是 $8$ 的倍数。故映射良定义。又 $2\left(x+y\right)=2x+2y$，两端取模 $8$ 即得同态条件。
+
+$8\mid2x$ 等价于 $4\mid x$，所以核由模 $12$ 的 $0,4,8$ 三个类组成。输出只能是偶数类，依次取 $x=0,1,2,3$ 就得到模 $8$ 的 $0,2,4,6$，这就是像。核非平凡，像缺少奇数类，故既非单射也非满射，当然不构成同构。
 :::
 
 ::: exercise {#ex-alg-23 title="群同构判断"}
-判断以下各对群是否同构并解释原因：
+判断以下四对群是否同构，说明理由。
 
-1. $\ZZ_4$ 与 $\ZZ_2 \times \ZZ_2$；
-2. $\ZZ_6$ 与 $\ZZ_2 \times \ZZ_3$；
-3. $\ZZ_8$ 与 $\ZZ_2 \times \ZZ_4$；
-4. $\left(\RR, +\right)$ 与 $\left(\RR_{>0}, \times\right)$。
+1. $\ZZ_4$ 与 $\ZZ_2\times\ZZ_2$。
+2. $\ZZ_6$ 与 $\ZZ_2\times\ZZ_3$。
+3. $\ZZ_8$ 与 $\ZZ_2\times\ZZ_4$。
+4. 实数加法群与正实数乘法群。
+
+**提示**　有限群可先比较元素阶。若要证明同构，试着给出一个双射同态。
 :::
 
 ::: solution {fold="closed"}
-1. 不同构：$\ZZ_4$ 含 $4$ 阶元素，而 $\ZZ_2 \times \ZZ_2$ 的非单位元阶均为 $2$。
-2. 同构：因 $\gcd\left(2, 3\right) = 1$，$\left(1, 1\right)$ 在 $\ZZ_2 \times \ZZ_3$ 中阶为 $6$（亦由中国剩余定理），故 $\ZZ_6 \cong \ZZ_2 \times \ZZ_3$。
-3. 不同构：$\ZZ_8$ 含 $8$ 阶元素，而 $\ZZ_2 \times \ZZ_4$ 中元素最大阶为 $4$。
-4. 同构：指数映射 $f\left(x\right) = \mathrm{e}^x$（逆映射为 $\ln x$）建立双射群同态。
+1. 不同构。前者有四阶元素，后者每个非零元素的阶均为 $2$。
+2. 同构。把 $\left[x\right]_6$ 送到 $\left(\left[x\right]_2,\left[x\right]_3\right)$ 保持加法，由中国剩余定理这是双射。
+3. 不同构。前者有八阶元素，后者由 @ref(ex-alg-18) 知元素的阶最多为 $4$。
+4. 同构。$x\mapsto\mathrm e^x$ 把和送到积，且以自然对数为逆映射。
 :::
 
 ::: exercise {#ex-alg-24 title="陪集计算"}
-设 $G = \ZZ_{12}$，$H = \left\{0, 4, 8\right\}$。
+设 $G=\ZZ_{12}$，$H=\left\{0,4,8\right\}$。列出全部不同的陪集并求指数。不同陪集能相交吗？哪些陪集是子群？
 
-1. 列出 $H$ 的全部不同陪集；
-2. 求子群指数 $\left[G : H\right]$；
-3. 任意两个不同陪集是否可能有公共元素？
-4. 每个陪集是否一定是子群？
+**提示**　两个代表元的差属于 $H$，恰好说明它们模 $4$ 同余。
 :::
 
 ::: solution {fold="closed"}
-1. 全部 $4$ 个不同陪集为 $0 + H = \left\{0, 4, 8\right\}$、$1 + H = \left\{1, 5, 9\right\}$、$2 + H = \left\{2, 6, 10\right\}$、$3 + H = \left\{3, 7, 11\right\}$。
-2. 指数 $\left[G : H\right] = \left\lvert G \right\rvert / \left\lvert H \right\rvert = 12 / 3 = 4$。
-3. 不可能，陪集构成群的划分，不同陪集两两互不相交。
-4. 不是，仅有包含单位元的陪集 $0 + H = H$ 是子群，其余陪集不含单位元故非子群。
+按模 $4$ 的余数分类，得到
+
+$$
+\begin{aligned}
+H&=\left\{0,4,8\right\},\\
+1+H&=\left\{1,5,9\right\},\\
+2+H&=\left\{2,6,10\right\},\\
+3+H&=\left\{3,7,11\right\}.
+\end{aligned}
+$$ {numbered=false}
+
+每个元素恰好出现一次，指数为 $4$。若两个陪集共享元素 $x$，它们都等于 $x+H$，所以不同陪集不相交。只有 $H$ 含单位元 $0$，且 $H=\left\langle4\right\rangle$，所以只有它是子群。
 :::
 
 ::: exercise {#ex-alg-25 title="商群运算"}
-延续@ref(ex-alg-24) 中的 $G, H$：
+沿用 @ref(ex-alg-24) 的 $G,H$。列出商群元素，计算 $\left(1+H\right)+\left(2+H\right)$ 与 $\left(3+H\right)+\left(3+H\right)$，写出凯莱表并指出它同构于哪个循环群。
 
-1. 列出商群 $G / H$ 的全部元素；
-2. 计算 $\left(1 + H\right) + \left(2 + H\right)$ 与 $\left(3 + H\right) + \left(3 + H\right)$；
-3. 写出商群 $G / H$ 的凯莱表；
-4. 判断该商群与哪个常见循环群同构。
+**提示**　用 $C_i=i+H$ 缩短表头。比较 $C_6$ 和 $C_2$。
 :::
 
 ::: solution {fold="closed"}
-1. $G / H = \left\{0 + H, 1 + H, 2 + H, 3 + H\right\}$。
-2. $\left(1 + H\right) + \left(2 + H\right) = 3 + H$，$\left(3 + H\right) + \left(3 + H\right) = 6 + H = 2 + H$。
-3. 记 $\bar{i} \coloneqq i + H$（$i = 0, 1, 2, 3$），商群凯莱表为
+群 $G$ 交换，故 $H$ 正规。商群有 $C_0,C_1,C_2,C_3$ 四个元素。代表元相加给出 $C_1+C_2=C_3$ 与 $C_3+C_3=C_6=C_2$，最后一步用到 $6-2\in H$。
 
-$$
-\begin{array}{c|cccc}
-    + & \bar{0} & \bar{1} & \bar{2} & \bar{3} \\ \hline
-    \bar{0} & \bar{0} & \bar{1} & \bar{2} & \bar{3} \\
-    \bar{1} & \bar{1} & \bar{2} & \bar{3} & \bar{0} \\
-    \bar{2} & \bar{2} & \bar{3} & \bar{0} & \bar{1} \\
-    \bar{3} & \bar{3} & \bar{0} & \bar{1} & \bar{2}
-  \end{array}
-$$ {numbered=false}
+| $+$ | $C_0$ | $C_1$ | $C_2$ | $C_3$ |
+| --- | --- | --- | --- | --- |
+| $C_0$ | $C_0$ | $C_1$ | $C_2$ | $C_3$ |
+| $C_1$ | $C_1$ | $C_2$ | $C_3$ | $C_0$ |
+| $C_2$ | $C_2$ | $C_3$ | $C_0$ | $C_1$ |
+| $C_3$ | $C_3$ | $C_0$ | $C_1$ | $C_2$ |
 
-(4) 该商群与循环群 $\ZZ_4$ 同构。
+$C_i=C_j$ 当且仅当 $4\mid\left(i-j\right)$，故 $C_i\mapsto\left[i\right]_4$ 良定义且为双射。它把陪集的和送到模 $4$ 的和，因而给出 $G/H\cong\ZZ_4$。可与 @ref(ex-alg-13) 的表逐项对照。
 :::
 
 ::: exercise {#ex-alg-26 title="正规子群证明"}
-证明：
+证明三类子群一定正规，即阿贝尔群的任一子群、群同态的核，以及任意群中指数为 $2$ 的子群。
 
-1. 阿贝尔群的任意子群都是正规子群；
-2. 任意群同态的核都是正规子群；
-3. 若子群 $H \leq G$ 的指数 $\left[G : H\right] = 2$，则 $H \trianglelefteq G$。
+**提示**　前两类检查共轭，第三类比较左右陪集的划分。
 :::
 
 ::: solution {fold="closed"}
-1. 阿贝尔群中对任意 $g \in G, h \in H$ 有 $ghg^{-1} = gg^{-1}h = h \in H$，故 $H \trianglelefteq G$。
-2. 设 $f \colon G \to K$ 为群同态，易验 $\ker f \leq G$；对任意 $g \in G, h \in \ker f$ 有 $f\left(ghg^{-1}\right) = f\left(g\right) e_K f\left(g\right)^{-1} = e_K$，故 $ghg^{-1} \in \ker f$，从而 $\ker f \trianglelefteq G$。
-3. 若 $\left[G : H\right] = 2$，则 $G$ 仅有左右陪集 $H$ 与补集 $G \setminus H$：当 $g \in H$ 时 $gH = H = Hg$；当 $g \notin H$ 时 $gH = G \setminus H = Hg$，故 $H \trianglelefteq G$。
+1. 若 $G$ 交换，则对每个 $h\in H$ 都有 $ghg^{-1}=h$，故 $gHg^{-1}=H$。
+2. 设 $f\colon G\to K$ 是同态。由 @ref(prop-alg-hom-basic)，核是子群。若 $h\in\ker f$，则 $f\left(ghg^{-1}\right)=f\left(g\right)e_K f\left(g\right)^{-1}=e_K$。因此共轭后仍在核中，把 $g$ 换成 $g^{-1}$ 即得反向包含。
+3. 取逆把左陪集与右陪集一一对应，所以两类陪集各有两个。若 $g\in H$，则 $gH=H=Hg$。若 $g\notin H$，则两边都是 $G\setminus H$。故 $H$ 正规。
 :::
 
 ::: exercise {#ex-alg-27 title="第一同构定理应用"}
-定义群同态 $f \colon \ZZ \to \ZZ_{15},\, f\left(x\right) = 3x \bmod 15$。求 $\ker f$ 与 $\im f$，利用群的第一同构定理证明 $\ZZ / \ker f \cong \im f$，并确定它们分别与哪个有限循环群同构。
+考虑加法群同态 $f\colon\ZZ\to\ZZ_{15}$，$f\left(x\right)=\left[3x\right]_{15}$。求核与像，利用第一同构定理写出商群到像的同构，并确定它们同构于哪个有限循环群。
+
+**提示**　先确定两个整数的像相等当且仅当它们的差是几的倍数。
 :::
 
 ::: solution {fold="closed"}
-$\ker f = \left\{x \in \ZZ \mid 15 \mid 3x\right\} = 5\ZZ$，$\im f = \left\{0, 3, 6, 9, 12\right\}$。由群的第一同构定理得 $\ZZ / 5\ZZ = \ZZ / \ker f \cong \im f$，二者均同构于 $5$ 阶循环群 $\ZZ_5$。
+$f\left(x\right)=f\left(y\right)$ 等价于 $15\mid3\left(x-y\right)$，即 $5\mid\left(x-y\right)$。令 $y=0$ 得 $\ker f=5\ZZ$。取代表元 $0,1,2,3,4$ 就得到整个像 $\left\{0,3,6,9,12\right\}$。
+
+由 @ref(thm-alg-first-iso)，同构把 $x+5\ZZ$ 送到 $\left[3x\right]_{15}$。商群由 $1+5\ZZ$ 生成，像由 $\left[3\right]_{15}$ 生成，两者的阶均为 $5$，都同构于 $\ZZ_5$。
 :::
 
 ::: exercise {#ex-alg-28 title="群同态的基本性质证明"}
-证明：若 $f \colon G \to H$ 为群同态，则 $f\left(e_G\right) = e_H$、$f\left(a^{-1}\right) = f\left(a\right)^{-1}$，且对一切 $n \in \ZZ$ 有 $f\left(a^n\right) = f\left(a\right)^n$；进一步证明若 $\ord\left(a\right) = m < \infty$，则 $\ord\left(f\left(a\right)\right) \mid m$。
+设 $f\colon G\to H$ 为群同态。证明它保持单位元、逆元和所有整数次幂。若 $a$ 的阶为正整数 $m$，证明 $\ord\left(f\left(a\right)\right)\mid m$。
+
+**提示**　先处理 $f\left(e_G\right)^2$。证明整除性时，可把 $m$ 除以像的阶。
 :::
 
 ::: solution {fold="closed"}
-由 $f\left(e_G\right) = f\left(e_G^2\right) = f\left(e_G\right)^2$ 消去得 $f\left(e_G\right) = e_H$；由 $f\left(a\right) f\left(a^{-1}\right) = f\left(e_G\right) = e_H$ 及逆元唯一性得 $f\left(a^{-1}\right) = f\left(a\right)^{-1}$；对正整数 $n$ 施数学归纳法得 $f\left(a^n\right) = f\left(a\right)^n$，结合 $n = 0$ 及 $f\left(a^{-n}\right) = f\left(a^n\right)^{-1} = f\left(a\right)^{-n}$ 推广至全体 $n \in \ZZ$。若 $\ord\left(a\right) = m < \infty$，则 $f\left(a\right)^m = f\left(a^m\right) = f\left(e_G\right) = e_H$；令 $d = \ord\left(f\left(a\right)\right)$，作 $m = qd + r$（$0 \leq r < d$）得 $f\left(a\right)^r = e_H$，必有 $r = 0$，即 $d \mid m$。
+由 $f\left(e_G\right)^2=f\left(e_G\right)$，消去得 $f\left(e_G\right)=e_H$。由 $f\left(a\right)f\left(a^{-1}\right)=f\left(e_G\right)$ 得 $f\left(a^{-1}\right)=f\left(a\right)^{-1}$。对正整数 $n$，反复用同态条件得 $f\left(a^n\right)=f\left(a\right)^n$。取逆即得负指数的情形，零指数则是单位元的结论。
+
+由 $a^m=e_G$ 得 $f\left(a\right)^m=e_H$，所以像的阶 $d$ 有限。写 $m=qd+r$，其中 $0\le r\lt d$，得 $f\left(a\right)^r=e_H$。由 $d$ 的最小性只能有 $r=0$，故 $d\mid m$。
 :::
 
 ::: exercise {#ex-alg-29 title="计算群同态数量"}
-求从加法群 $\ZZ_6$ 到 $\ZZ_9$ 的全部群同态，写出每个同态的表达式、核与像（提示：循环群上的同态由生成元 $1$ 的像唯一决定）。
+列出从加法群 $\ZZ_6$ 到 $\ZZ_9$ 的所有同态，写出各自的表达式、核与像。
+
+**提示**　设 $f\left(\left[1\right]_6\right)=\left[t\right]_9$。输入端六次相加为零，输出端必须满足什么条件？
 :::
 
 ::: solution {fold="closed"}
-同态 $f \colon \ZZ_6 \to \ZZ_9$ 由 $a \coloneqq f\left(1\right) \in \ZZ_9$ 唯一决定为 $f\left(x\right) = ax \bmod 9$，其良定义充要条件为 $6a \equiv 0 \pmod{9}$，即 $a \in \left\{0, 3, 6\right\}$，共 $3$ 个群同态：
+同态必有 $f_t\left(\left[x\right]_6\right)=\left[tx\right]_9$，且 $9\mid6t$，等价于 $3\mid t$。反之，此时把 $x$ 换成 $x+6k$ 不影响输出，且乘 $t$ 保持加法。模 $9$ 下只有 $0,3,6$ 三种选择。
 
-- $f_0\left(x\right) = 0$：$\ker f_0 = \ZZ_6$，$\im f_0 = \left\{0\right\}$；
-- $f_1\left(x\right) = 3x \bmod 9$：$\ker f_1 = \left\{0, 3\right\}$，$\im f_1 = \left\{0, 3, 6\right\}$；
-- $f_2\left(x\right) = 6x \bmod 9$：$\ker f_2 = \left\{0, 3\right\}$，$\im f_2 = \left\{0, 3, 6\right\}$。
+| $t$ | 核（模 $6$） | 像（模 $9$） |
+| --- | --- | --- |
+| $0$ | $\ZZ_6$ | $\left\{0\right\}$ |
+| $3$ | $\left\{0,3\right\}$ | $\left\{0,3,6\right\}$ |
+| $6$ | $\left\{0,3\right\}$ | $\left\{0,3,6\right\}$ |
+
+后两个同态的核与像相同，但它们在 $\left[1\right]_6$ 处取值不同。两种情况下 $9\mid tx$ 都等价于 $3\mid x$。
 :::
 
 ::: exercise {#ex-alg-30 title="显式构造群同构"}
-构造一个显式同构 $\ZZ_{35} \cong \ZZ_5 \times \ZZ_7$，证明所构造映射满足良定义性、同态性、单射性与满射性，并说明它与中国剩余定理的内在联系。
+构造同构 $\ZZ_{35}\cong\ZZ_5\times\ZZ_7$。逐项验证良定义性、同态性、单射性与满射性，并说明与中国剩余定理的联系。
+
+**提示**　在模 $5$、模 $7$ 下分别构造余数对 $\left(1,0\right)$ 和 $\left(0,1\right)$。
 :::
 
 ::: solution {fold="closed"}
-定义映射 $f \colon \ZZ_{35} \to \ZZ_5 \times \ZZ_7,\, f\left(\left[x\right]_{35}\right) \coloneqq \left(\left[x\right]_5, \left[x\right]_7\right)$。良定义性：若 $35 \mid \left(x - y\right)$，则 $5 \mid \left(x - y\right)$ 且 $7 \mid \left(x - y\right)$，故像一致；同态性：$f\left(\left[x + y\right]_{35}\right) = \left(\left[x + y\right]_5, \left[x + y\right]_7\right) = f\left(\left[x\right]_{35}\right) + f\left(\left[y\right]_{35}\right)$；单射性：若 $f\left(\left[x\right]_{35}\right) = \left(\left[0\right]_5, \left[0\right]_7\right)$，则 $5 \mid x$ 且 $7 \mid x$，由 $\gcd\left(5, 7\right) = 1$ 得 $35 \mid x$，即 $\ker f = \left\{\left[0\right]_{35}\right\}$；满射性：$\left\lvert \ZZ_{35} \right\rvert = 35 = \left\lvert \ZZ_5 \times \ZZ_7 \right\rvert$，有限同阶集间的单射必为满射。该同构的逆映射对应于由同余方程组 $x \equiv a \pmod{5}, x \equiv b \pmod{7}$ 唯一确定模 $35$ 的解，正是中国剩余定理的群论表述。
+令 $f\left(\left[x\right]_{35}\right)=\left(\left[x\right]_5,\left[x\right]_7\right)$。改变代表元只增加 $35$ 的倍数，因此两个分量都不变。分别取余保持加法，故 $f$ 是同态。
+
+若 $f\left(\left[x\right]\right)=f\left(\left[y\right]\right)$，则 $5$ 和 $7$ 都整除 $x-y$。两者互素，故 $35\mid\left(x-y\right)$，这给出单射性。
+
+$21$ 的余数对是 $\left(1,0\right)$，$15$ 的余数对是 $\left(0,1\right)$。所以 $\left[21a+15b\right]_{35}$ 的像恰为 $\left(\left[a\right]_5,\left[b\right]_7\right)$。这证明满射性，也给出了 @ref(thm-alg-crt) 所构造的逆映射。
 :::
 
 ### 置换群、群作用与群论定理
 
 ::: exercise {#ex-alg-31 title="拉格朗日定理辨析"}
-设有限群 $G$ 满足 $\left\lvert G \right\rvert = 24$。
+设 $\left\lvert G\right\rvert=24$。按拉格朗日定理，子群阶与元素阶各有哪些候选值？这些值能否在某个二十四阶群中全部实现？任意这样的群是否一定有六阶子群？证明它没有五阶元素。
 
-1. 其子群可能有哪些阶？
-2. 其元素可能有哪些阶？
-3. 是否一定存在一个 $6$ 阶子群？
-4. 证明不存在 $5$ 阶元素。
+**提示**　对于六阶子群，按西罗 $3$-子群的个数分类。若只有一个，考虑商群。若有四个，考虑共轭作用。
 :::
 
 ::: solution {fold="closed"}
-(1) 与 (2) 由拉格朗日定理，子群阶与元素阶均须整除 $24$，可能值为 $1, 2, 3, 4, 6, 8, 12, 24$。(3) 一定存在 $6$ 阶子群，但这不能仅由拉格朗日定理得出，而需用西罗定理：设 $P$ 为西罗 $3$-子群，则 $n_3 \mid 8$ 且 $n_3 \equiv 1 \pmod{3}$，故 $n_3 \in \left\{1, 4\right\}$。若 $n_3 = 4$，则正规化子 $N_G\left(P\right)$ 的指数为 $4$，即 $\left\lvert N_G\left(P\right) \right\rvert = 24 / 4 = 6$；若 $n_3 = 1$，则 $P \trianglelefteq G$，取任一 $2$ 阶子群 $Q$（可由西罗 $2$-子群或柯西定理保证存在），则 $PQ$ 是 $6$ 阶子群。(4) 若存在 $5$ 阶元素 $a$，则 $\left\lvert \langle a \rangle \right\rvert = 5$ 必整除 $24$，矛盾，故不存在 $5$ 阶元素。
+子群阶和元素阶都必须整除 $24$，候选值同为 $1,2,3,4,6,8,12,24$。在 $\ZZ_{24}$ 中，每个正因子 $d$ 都是元素 $\left[24/d\right]$ 的阶，也是它所生成的子群的阶。但在指定的群中，单靠整除性无法保证这些阶全部出现。特别地，$5\nmid24$ 已排除了五阶元素。
+
+六阶子群一定存在。取西罗 $3$-子群 $P$。由 $n_3\mid8$ 和 $n_3\equiv1\pmod3$，只有两种情形。
+
+- 若 $n_3=4$，共轭作用下 $P$ 的轨道有四个元素，稳定子群 $N_G\left(P\right)$ 的阶为 $24/4=6$。
+- 若 $n_3=1$，则 $P$ 正规。商群 $G/P$ 的阶为 $8$。除单位元外有七个元素，逆元配对后至少有一个非单位元等于自己的逆元。它生成二阶子群。取这个子群在自然投射下的原像，原像含单位元且对 $ab^{-1}$ 封闭，故为子群。它恰好包含 $P$ 的两个不同陪集，且是它们的并集，阶为 $2\cdot3=6$。
 :::
 
 ::: exercise {#ex-alg-32 title="有限循环群的全部子群"}
-求循环群 $\ZZ_{24}$ 的全部不同子群，写出每个子群的一个生成元及其阶。
+列出 $\ZZ_{24}$ 的全部不同子群，给出每个子群的阶和一个生成元。
+
+**提示**　对每个正因子 $d\mid24$，考虑步长 $24/d$。
 :::
 
 ::: solution {fold="closed"}
-有限循环群 $\ZZ_{24}$ 对 $24$ 的每个正因子 $d$ 恰好存在唯一一个 $d$ 阶子群 $\langle 24 / d \rangle$，共 $8$ 个不同子群：$\langle 0 \rangle$（阶 $1$）、$\langle 12 \rangle$（阶 $2$）、$\langle 8 \rangle$（阶 $3$）、$\langle 6 \rangle$（阶 $4$）、$\langle 4 \rangle$（阶 $6$）、$\langle 3 \rangle$（阶 $8$）、$\langle 2 \rangle$（阶 $12$）与 $\langle 1 \rangle = \ZZ_{24}$（阶 $24$）。
+由 @ref(prop-alg-cyclic-subgroup)，每种阶都只对应一个子群。下表中 $\left\langle a\right\rangle$ 包含 $a$ 的全部整数倍，按模 $24$ 计算。
+
+| 阶 | 子群 | 一个生成元 |
+| --- | --- | --- |
+| $1$ | $\left\langle0\right\rangle$ | $0$ |
+| $2$ | $\left\langle12\right\rangle$ | $12$ |
+| $3$ | $\left\langle8\right\rangle$ | $8$ |
+| $4$ | $\left\langle6\right\rangle$ | $6$ |
+| $6$ | $\left\langle4\right\rangle$ | $4$ |
+| $8$ | $\left\langle3\right\rangle$ | $3$ |
+| $12$ | $\left\langle2\right\rangle$ | $2$ |
+| $24$ | $\ZZ_{24}$ | $1$ |
+
+这八个阶穷尽 $24$ 的全部正因子，拉格朗日定理排除了其他阶。
 :::
 
 ::: exercise {#ex-alg-33 title="置换运算与阶"}
-在对称群 $S_5$ 中，设 $\sigma = \left(1\ 2\ 3\right)\left(4\ 5\right)$，$\tau = \left(1\ 4\right)\left(2\ 3\right)$。求 $\sigma^{-1}$、$\sigma^2$、$\sigma\tau$ 与 $\tau\sigma$（从右向左复合），并求 $\sigma, \tau$ 的阶。
+在 $S_5$ 中取 $\sigma=\left(1\ 2\ 3\right)\left(4\ 5\right)$ 和 $\tau=\left(1\ 4\right)\left(2\ 3\right)$。求 $\sigma^{-1},\sigma^2,\sigma\tau,\tau\sigma$，再求 $\sigma,\tau$ 的阶。
+
+**提示**　复合从右向左进行。先列出每个点的像，再把结果串成轮换。
 :::
 
 ::: solution {fold="closed"}
-按从右向左复合直接计算得
+逆置换反转各轮换的方向。平方时二轮换消失，三轮换前进两步，故
 
 $$
-\sigma^{-1} = \left(1\ 3\ 2\right)\left(4\ 5\right), \quad \sigma^2 = \left(1\ 3\ 2\right), \quad \sigma\tau = \left(1\ 5\ 4\ 2\right), \quad \tau\sigma = \left(1\ 3\ 4\ 5\right).
+\begin{aligned}
+\sigma^{-1}&=\left(1\ 3\ 2\right)\left(4\ 5\right),\\
+\sigma^2&=\left(1\ 3\ 2\right).
+\end{aligned}
 $$ {numbered=false}
 
-不相交轮换乘积的阶等于各轮换长度的最小公倍数，故 $\ord\left(\sigma\right) = \lcm\left(3, 2\right) = 6$，$\ord\left(\tau\right) = \lcm\left(2, 2\right) = 2$。
+例如 $\sigma\tau$ 把 $1$ 先送到 $4$ 再送到 $5$，而 $\tau\sigma$ 把 $1$ 先送到 $2$ 再送到 $3$。逐点计算得
+
+| 输入 | $1$ | $2$ | $3$ | $4$ | $5$ |
+| --- | --- | --- | --- | --- | --- |
+| $\sigma\tau$ | $5$ | $1$ | $3$ | $2$ | $4$ |
+| $\tau\sigma$ | $3$ | $2$ | $4$ | $5$ | $1$ |
+
+所以 $\sigma\tau=\left(1\ 5\ 4\ 2\right)$，$\tau\sigma=\left(1\ 3\ 4\ 5\right)$。由题设中 $\sigma,\tau$ 各自的不相交轮换得到 $\ord\left(\sigma\right)=\lcm\left(3,2\right)=6$，$\ord\left(\tau\right)=2$。
 :::
 
-::: exercise {#ex-alg-34 title="对称群 $S_3$ 的结构"}
-列出 $S_3$ 的全部元素：
+::: exercise {#ex-alg-34 title="三次对称群的结构"}
+列出 $S_3$ 的全部元素和它们的阶，判断它是否循环、是否交换，并找出全部子群。
 
-1. 求每个元素的阶；
-2. 判断 $S_3$ 是否为循环群；
-3. 判断 $S_3$ 是否为阿贝尔群；
-4. 找出它的所有子群。
-:::
-
-::: solution {fold="closed"}
-$S_3 = \left\{e, \left(1\ 2\right), \left(1\ 3\right), \left(2\ 3\right), \left(1\ 2\ 3\right), \left(1\ 3\ 2\right)\right\}$。
-
-1. 各元素阶依次为 $1, 2, 2, 2, 3, 3$。
-2. 非循环群（不存在 $6$ 阶元素）。
-3. 非阿贝尔群，如 $\left(1\ 2\right)\left(1\ 3\right) = \left(1\ 3\ 2\right) \neq \left(1\ 2\ 3\right) = \left(1\ 3\right)\left(1\ 2\right)$。
-4. 全部 $6$ 个子群为 $\left\{e\right\}$、$\langle \left(1\ 2\right) \rangle$、$\langle \left(1\ 3\right) \rangle$、$\langle \left(2\ 3\right) \rangle$、$A_3 = \left\{e, \left(1\ 2\ 3\right), \left(1\ 3\ 2\right)\right\}$ 与 $S_3$。
-:::
-
-::: exercise {#ex-alg-35 title="交错群 $A_4$"}
-对于对称群 $S_4$：
-
-1. 求 $\left\lvert S_4 \right\rvert$；
-2. 求交错群 $A_4$ 的阶；
-3. 判断置换 $\left(1\ 2\ 3\right)$、$\left(1\ 2\ 3\ 4\right)$ 与 $\left(1\ 2\right)\left(3\ 4\right)$ 的奇偶性；
-4. 证明 $A_4 \trianglelefteq S_4$。
+**提示**　按轮换类型分类。除平凡子群与全群外，子群的阶还有哪些可能？
 :::
 
 ::: solution {fold="closed"}
-1. $\left\lvert S_4 \right\rvert = 4! = 24$。
-2. $\left\lvert A_4 \right\rvert = 24 / 2 = 12$。
-3. $\left(1\ 2\ 3\right) = \left(1\ 3\right)\left(1\ 2\right)$ 为偶置换；$\left(1\ 2\ 3\ 4\right) = \left(1\ 4\right)\left(1\ 3\right)\left(1\ 2\right)$ 为奇置换；$\left(1\ 2\right)\left(3\ 4\right)$ 为偶置换。
-4. $A_4 = \ker\left(\sgn\right)$ 是符号同态 $\sgn \colon S_4 \to \left\{\pm 1\right\}$ 的核（亦因指数 $\left[S_4 : A_4\right] = 2$），故 $A_4 \trianglelefteq S_4$。
+恒等置换 $e$ 的阶为 $1$。三个对换 $\left(1\ 2\right),\left(1\ 3\right),\left(2\ 3\right)$ 的阶均为 $2$。两个三轮换 $\left(1\ 2\ 3\right),\left(1\ 3\ 2\right)$ 的阶均为 $3$。
+
+没有六阶元素，故不循环。$\left(1\ 2\right)\left(2\ 3\right)$ 把 $1$ 送到 $2$，倒过来复合却把 $1$ 送到 $3$，故不交换。
+
+子群阶只能是 $1,2,3,6$。二阶和三阶群都是素数阶循环群。三个对换各生成一个不同的二阶子群，两个三轮换互逆，共同给出唯一的三阶子群 $A_3$。再计入 $\left\{e\right\}$ 和 $S_3$，共六个子群。
 :::
 
-::: exercise {#ex-alg-36 title="二面体群 $D_4$"}
-考虑正方形全部刚体对称变换构成的 $8$ 阶二面体群 $D_4$，令 $r$ 表示顺时针旋转 $90^\circ$，$s$ 表示关于竖直中轴线反射。
+::: exercise {#ex-alg-35 title="四次交错群"}
+求 $S_4$ 和 $A_4$ 的阶。判断 $\left(1\ 2\ 3\right)$、$\left(1\ 2\ 3\ 4\right)$ 和 $\left(1\ 2\right)\left(3\ 4\right)$ 的奇偶性，并证明 $A_4\trianglelefteq S_4$。
 
-1. 列出群的全部 $8$ 个元素；
-2. 证明 $r^4 = s^2 = e$；
-3. 证明 $srs = r^{-1}$；
-4. 判断 $D_4$ 是否为阿贝尔群；
-5. 求每个元素的阶。
+**提示**　一个 $k$ 轮换可拆成 $k-1$ 个对换。用符号映射解释偶置换为何恰占一半。
 :::
 
 ::: solution {fold="closed"}
-1. $D_4 = \left\{e, r, r^2, r^3, s, rs, r^2 s, r^3 s\right\}$。
-2. 顺时针旋转 $4$ 次为 $360^\circ$ 复原故 $r^4 = e$，反射 $2$ 次复原故 $s^2 = e$。
-3. 将顶点顺时针编号为 $1, 2, 3, 4$，则 $r = \left(1\ 2\ 3\ 4\right)$、$s = \left(1\ 2\right)\left(3\ 4\right)$，验证得 $srs = \left(1\ 4\ 3\ 2\right) = r^{-1}$（几何上反射反转旋转方向）。
-4. 非阿贝尔群，因 $rs = sr^{-1} = sr^3 \neq sr$。
-5. 元素阶依次为：$e$ 为 $1$ 阶，$r, r^3$ 为 $4$ 阶，$r^2, s, rs, r^2 s, r^3 s$ 均为 $2$ 阶（因 $\left(r^k s\right)^2 = r^k \left(s r^k s\right) = r^k r^{-k} = e$）。
+四个像依次有 $4,3,2,1$ 种选择，所以 $\left\lvert S_4\right\rvert=24$。符号同态在恒等置换与一个对换上分别取 $1,-1$，是满射。它的核 $A_4$ 正规，指数为 $2$，故 $\left\lvert A_4\right\rvert=12$。
+
+三轮换是两个对换的积，四轮换是三个对换的积，最后一个置换已经写成两个对换的积，所以依次为偶、奇、偶。
 :::
 
-::: exercise {#ex-alg-37 title="群作用与轨道－稳定子定理"}
-将正方形四个顶点顺时针依次编号为 $1$（左上）、$2$（右上）、$3$（右下）、$4$（左下），考虑@ref(ex-alg-36) 中的 $D_4$ 对顶点集合的作用。对顶点 $1$：
+::: exercise {#ex-alg-36 title="正方形的二面体群"}
+在正方形的对称群 $D_4$ 中，$r$ 表示顺时针旋转 $90^\circ$，$s$ 表示关于竖直中轴线反射。列出全部元素，证明 $r^4=s^2=e$ 和 $srs=r^{-1}$，判断交换性并求每个元素的阶。
 
-1. 求其轨道 $\operatorname{Orb}\left(1\right)$；
-2. 求其稳定子群 $\operatorname{Stab}\left(1\right)$；
-3. 验证轨道－稳定子定理 $\left\lvert D_4 \right\rvert = \left\lvert \operatorname{Orb}\left(1\right) \right\rvert \cdot \left\lvert \operatorname{Stab}\left(1\right) \right\rvert$。
+**提示**　从左上角起顺时针编号 $1,2,3,4$。先把 $r,s$ 写成置换。
 :::
 
 ::: solution {fold="closed"}
-1. 经旋转 $e, r, r^2, r^3$ 即可将顶点 $1$ 映至全部顶点，故 $\operatorname{Orb}\left(1\right) = \left\{1, 2, 3, 4\right\}$。
-2. 在 $r = \left(1\ 2\ 3\ 4\right)$、$s = \left(1\ 2\right)\left(3\ 4\right)$ 且从右向左复合约定下，仅 $e\left(1\right) = 1$ 与 $\left(r^3 s\right)\left(1\right) = r^3\left(2\right) = 1$，故 $\operatorname{Stab}\left(1\right) = \left\{e, r^3 s\right\}$（恒等变换与沿对角线 $1\text{--}3$ 的反射）。
-3. $\left\lvert \operatorname{Orb}\left(1\right) \right\rvert \cdot \left\lvert \operatorname{Stab}\left(1\right) \right\rvert = 4 \times 2 = 8 = \left\lvert D_4 \right\rvert$，验证成立。
+$r=\left(1\ 2\ 3\ 4\right)$，$s=\left(1\ 2\right)\left(3\ 4\right)$，故 $r^4=s^2=e$。共轭 $srs^{-1}$ 把轮换中的每个编号换成它在 $s$ 下的像，因而
+
+$$
+srs=\left(2\ 1\ 4\ 3\right)=\left(1\ 4\ 3\ 2\right)=r^{-1}.
+$$ {numbered=false}
+
+由于 $r^{-1}\ne r$，$r$ 与 $s$ 不交换。由 @ref(eq-alg-dihedral) 得八个元素，按阶列为
+
+| 阶 | 元素 |
+| --- | --- |
+| $1$ | $e$ |
+| $2$ | $r^2,s,rs,r^2s,r^3s$ |
+| $4$ | $r,r^3$ |
+
+四个反射都不等于 $e$，且 $\left(r^is\right)^2=r^i\left(sr^is\right)=r^ir^{-i}=e$。
+:::
+
+::: exercise {#ex-alg-37 title="顶点的轨道与稳定子群"}
+沿用 @ref(ex-alg-36) 的 $r,s$，由左上角起顺时针给顶点编号 $1,2,3,4$。求顶点 $1$ 的轨道和稳定子群，并验证轨道与稳定子定理。
+
+**提示**　先看四个旋转，再问 $s$ 把 $1$ 送到哪里，以及需要再旋转几次才能回到 $1$。
+:::
+
+::: solution {fold="closed"}
+$e,r,r^2,r^3$ 把 $1$ 依次送到 $1,2,3,4$，故轨道为全部四个顶点。旋转中只有 $e$ 固定 $1$。因 $s\left(1\right)=2$，$r^is$ 固定 $1$ 恰好要求 $r^i\left(2\right)=1$，即 $i\equiv3\pmod4$。
+
+所以稳定子群是 $\left\{e,r^3s\right\}$。第二个元素是关于连接顶点 $1,3$ 的对角线的反射。轨道大小与稳定子群阶的乘积为 $4\cdot2=8$，正是 $D_4$ 的阶。
 :::
 
 ::: exercise {#ex-alg-38 title="中心与中心化子"}
-回顾群的中心 $Z\left(G\right) = \left\{a \in G \mid \forall g \in G,\, ag = ga\right\}$ 与元素中心化子 $C_G\left(a\right) = \left\{g \in G \mid ga = ag\right\}$，求：
+求 $\ZZ_{12}$、$S_3$ 和 $D_4$ 的中心，再求 $S_3$ 中 $\left(1\ 2\right)$ 的中心化子。
 
-1. $Z\left(\ZZ_{12}\right)$；
-2. $Z\left(S_3\right)$；
-3. $Z\left(D_4\right)$；
-4. $C_{S_3}\left(\left(1\ 2\right)\right)$。
+**提示**　中心要求与全部元素交换，中心化子只要求与指定元素交换。先考察置换共轭如何改变对换中的两个编号。
 :::
 
 ::: solution {fold="closed"}
-1. $Z\left(\ZZ_{12}\right) = \ZZ_{12}$（阿贝尔群中心为其自身）；
-2. $Z\left(S_3\right) = \left\{e\right\}$；
-3. $Z\left(D_4\right) = \left\{e, r^2\right\}$（旋转 $180^\circ$ 与所有对称变换均交换，其余非平凡元素皆否）；
-4. $C_{S_3}\left(\left(1\ 2\right)\right) = \left\{e, \left(1\ 2\right)\right\}$（$\left(1\ 2\right)$ 共轭类含 $3$ 个对换，故中心化子阶为 $6 / 3 = 2$）。
+1. 模加法交换，所以 $Z\left(\ZZ_{12}\right)=\ZZ_{12}$。
+2. 在 $S_3$ 中，共轭把 $\left(1\ 2\right)$ 变成 $\left(g\left(1\right)\ g\left(2\right)\right)$。与 $\left(1\ 2\right)$ 交换要求保持集合 $\left\{1,2\right\}$，即固定 $3$。同理，与 $\left(2\ 3\right)$ 交换要求固定 $1$。同时满足两者的只有 $e$，所以 $Z\left(S_3\right)=\left\{e\right\}$。
+3. 在 $D_4$ 中，$r^i$ 与 $s$ 交换当且仅当 $r^i=r^{-i}$，即 $i$ 为偶数。每个反射 $r^is$ 都把 $r$ 共轭为 $r^{-1}\ne r$。由于 $r,s$ 生成全群，得到 $Z\left(D_4\right)=\left\{e,r^2\right\}$。
+4. 只要求固定 $3$ 时，前两个编号可以同时固定，也可以交换，故中心化子为 $\left\{e,\left(1\ 2\right)\right\}$。
 :::
 
 ::: exercise {#ex-alg-39 title="西罗定理应用"}
-设有限群 $G$ 满足 $\left\lvert G \right\rvert = 21 = 3 \times 7$。利用西罗定理求：
+设 $\left\lvert G\right\rvert=21$。用西罗定理求 $n_3,n_7$ 的所有可能值，证明西罗 $7$-子群必正规，并说明每一种可能值都能实现。
 
-1. 西罗 $3$-子群数量 $n_3$ 的所有可能值；
-2. 西罗 $7$-子群数量 $n_7$ 的所有可能值；
-3. 证明西罗 $7$-子群必为 $G$ 的正规子群。
+**提示**　先看循环群。再考虑模 $7$ 下的置换 $x\mapsto ax+b$，其中 $a$ 取 $1,2,4$，$b$ 任取。考察固定某一点的变换。
 :::
 
 ::: solution {fold="closed"}
-1. 由西罗定理，$n_3 \mid 7$ 且 $n_3 \equiv 1 \pmod{3}$，故 $n_3 \in \left\{1, 7\right\}$。
-2. $n_7 \mid 3$ 且 $n_7 \equiv 1 \pmod{7}$，故 $n_7 = 1$。
-3. 由于所有西罗 $7$-子群彼此共轭，$n_7 = 1$ 表明唯一的西罗 $7$-子群 $P_7$ 对一切 $g \in G$ 满足 $g P_7 g^{-1} = P_7$，因此 $P_7 \trianglelefteq G$。
+$n_3\mid7$ 且 $n_3\equiv1\pmod3$，故 $n_3$ 只可能是 $1$ 或 $7$。又 $n_7\mid3$ 且 $n_7\equiv1\pmod7$，故 $n_7=1$。共轭后仍是西罗 $7$-子群，唯一性说明它正规。
+
+循环群 $\ZZ_{21}$ 的三阶子群唯一，实现了 $n_3=1$。再按提示取全部仿射置换。因为 $2^3\equiv1\pmod7$，系数集 $\left\{1,2,4\right\}$ 对乘法和取逆封闭。复合的系数相乘，常数项仍在 $\ZZ_7$ 中，逆映射为 $x\mapsto a^{-1}\left(x-b\right)$，恒等置换也在其中。不同的参数给出不同的置换，因为 $0,1$ 的像能确定 $b,a$。因此得到一个二十一阶群。
+
+固定 $t$ 的条件为 $b=\left(1-a\right)t$，每个 $a$ 唯一确定一个 $b$，故稳定子群有三个元素。不同点的稳定子群不同，因为其中 $a=2$ 的变换 $x\mapsto2x-t$ 只固定 $t$。于是得到七个不同的三阶子群，实现了 $n_3=7$。
 :::
 
-::: exercise {#ex-alg-40 title="$15$ 阶群必为循环群"}
-利用西罗定理证明：任意 $15$ 阶有限群必为循环群，即 $\left\lvert G \right\rvert = 15 \Rightarrow G \cong \ZZ_{15}$。
+::: exercise {#ex-alg-40 title="十五阶群必为循环群"}
+用西罗定理证明任意十五阶群都是循环群。具体找出一种由三阶元素和五阶元素构成生成元的办法。
+
+**提示**　先利用两个子群的正规性证明所选元素交换，再考察它们的乘积何时回到单位元。
 :::
 
 ::: solution {fold="closed"}
-因 $\left\lvert G \right\rvert = 15 = 3 \times 5$，由西罗定理得 $n_3 \mid 5, n_3 \equiv 1 \pmod{3} \implies n_3 = 1$，且 $n_5 \mid 3, n_5 \equiv 1 \pmod{5} \implies n_5 = 1$。设唯一的西罗 $3$-子群与西罗 $5$-子群分别为 $P$ 与 $Q$，则 $P \trianglelefteq G$、$Q \trianglelefteq G$，且由 $\gcd\left(3, 5\right) = 1$ 有 $P \cap Q = \left\{e\right\}$ 及 $\left\lvert PQ \right\rvert = 15 = \left\lvert G \right\rvert$，即 $G = PQ$。对任意 $a \in P, b \in Q$，换位子 $aba^{-1}b^{-1} = \left(aba^{-1}\right)b^{-1} = a\left(ba^{-1}b^{-1}\right) \in P \cap Q = \left\{e\right\}$，故 $ab = ba$，从而 $G \cong P \times Q \cong \ZZ_3 \times \ZZ_5 \cong \ZZ_{15}$ 为循环群。
+$n_3\mid5$ 且 $n_3\equiv1\pmod3$，故 $n_3=1$。$n_5\mid3$ 且 $n_5\equiv1\pmod5$，故 $n_5=1$。唯一的三阶子群 $P$ 和五阶子群 $Q$ 都正规，交集的阶同时整除 $3,5$，故交集平凡。
+
+分别取非单位元 $x\in P,y\in Q$。由 $Q$ 正规，$\left(xyx^{-1}\right)y^{-1}\in Q$。由 $P$ 正规，$x\left(yx^{-1}y^{-1}\right)\in P$。两式相同，只能等于 $e$，所以 $xy=yx$。
+
+若 $\left(xy\right)^k=e$，则 $x^k=y^{-k}$ 属于交集，故 $x^k=y^k=e$。于是 $3\mid k$ 且 $5\mid k$，即 $15\mid k$。反过来，取 $k=15$ 就能回到单位元，故 $xy$ 的阶为 $15$，生成全群。
 :::
 
 ### 环、整环、理想与环同态

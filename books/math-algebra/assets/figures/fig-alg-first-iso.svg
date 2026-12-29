@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 236" width="480" height="236"><rect width="480" height="236" fill="#ffffff" rx="6"/><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/></marker><marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2a6f6b"/></marker><marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8b1e3f"/></marker><marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs><rect x="70" y="36" width="84" height="42" rx="8" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1.8"/><text x="112.0" y="63.0" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1e3a5f" text-anchor="middle" font-weight="bold" font-style="italic">G</text><rect x="316" y="36" width="110" height="42" rx="8" fill="#edf7f6" stroke="#2a6f6b" stroke-width="1.8"/><text x="371.0" y="63.0" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#2a6f6b" text-anchor="middle" font-weight="bold">im(φ) ⊆ H</text><rect x="52" y="168" width="120" height="44" rx="8" fill="#fef7ec" stroke="#b45309" stroke-width="1.8"/><text x="112.0" y="196.0" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#b45309" text-anchor="middle" font-weight="bold">G / ker(φ)</text><line x1="156" y1="57" x2="310" y2="57" stroke="#1e3a5f" stroke-width="1.8" marker-end="url(#arr)"/><text x="233.0" y="46.0" font-family="system-ui, -apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a5f" text-anchor="middle">φ (满同态)</text><line x1="112" y1="80" x2="112" y2="162" stroke="#1e3a5f" stroke-width="1.8" marker-end="url(#arr)"/><text x="82.0" y="126.0" font-family="system-ui, -apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569" text-anchor="end">π (自然投射)</text><line x1="176" y1="172" x2="330" y2="83" stroke="#8b1e3f" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-b)"/><text x="285.0" y="146.0" font-family="system-ui, -apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#8b1e3f" text-anchor="middle" font-weight="bold">φ̃ (同构 ≅)</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="234" viewBox="0 0 440 234" role="img" aria-labelledby="title desc">
+  <title id="title">群的第一同构定理</title>
+  <desc id="desc">从 G 沿上方的 f 到 H，等于先由 π 投射到商群 G/K，再经同构到像，最后由包含映射 ι 进入 H。K 是 f 的核。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#203f60"/>
+    </marker>
+  </defs>
+  <rect width="440" height="234" rx="10" fill="#fff"/>
+  <g stroke-width="1.6">
+    <rect x="26" y="18" width="116" height="46" rx="7" fill="#eef4fb" stroke="#355b81"/>
+    <rect x="298" y="18" width="116" height="46" rx="7" fill="#eef4fb" stroke="#355b81"/>
+    <rect x="26" y="170" width="116" height="46" rx="7" fill="#eaf6f3" stroke="#25665e"/>
+    <rect x="298" y="170" width="116" height="46" rx="7" fill="#eaf6f3" stroke="#25665e"/>
+  </g>
+  <g fill="none" stroke="#203f60" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M150 41H288"/>
+    <path d="M84 71V160"/>
+    <path d="M150 193H288"/>
+    <path d="M356 163V74"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="24" text-anchor="middle" fill="#162f4b" font-style="italic">
+    <text x="84" y="49">G</text>
+    <text x="356" y="49">H</text>
+    <text x="84" y="201">G/K</text>
+    <text x="356" y="201"><tspan font-style="normal">im </tspan>f</text>
+    <text x="220" y="30">f</text>
+    <text x="62" y="124">π</text>
+    <text x="378" y="124">ι</text>
+    <text x="220" y="183">f</text>
+    <path d="M214 162h16" stroke="#162f4b" stroke-width="1.6"/>
+    <text x="220" y="125" fill="#235f59">K <tspan font-style="normal">= ker </tspan>f</text>
+  </g>
+</svg>
