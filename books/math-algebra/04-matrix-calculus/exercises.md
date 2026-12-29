@@ -8,48 +8,101 @@ title: "矩阵微积分习题与解答"
 ## 向量求导与矩阵梯度
 
 ::: exercise {#ex-la-97 title="梯度与海森矩阵"}
-已知 $f\left(x, y\right) = x^2 + 3xy + 2y^2 - 4x$，求梯度与海森矩阵，计算它们在 $\left(1, 2\right)$ 处的值，并判断函数是否为凸函数。
+设 $f\left(x,y\right)=x^2+3xy+2y^2-4x$。求梯度与海森矩阵，计算它们在 $\left(1,2\right)$ 处的值，并判断函数是否凸。
+
+**提示**　对两个一阶偏导分别求导，再检查海森矩阵的行列式。
 :::
 
 ::: solution {fold="closed"}
-梯度 $\nabla f = \left(2x + 3y - 4,\; 3x + 4y\right)^{\mathsf{T}}$，在 $\left(1, 2\right)$ 处为 $\left(4, 11\right)^{\mathsf{T}}$；海森矩阵为
+对 $x$ 求偏导得到 $2x+3y-4$，对 $y$ 求偏导得到 $3x+4y$。因此
 
 $$
-\mathbf{H} = \begin{bmatrix} 2 & 3 \\ 3 & 4 \end{bmatrix},
+\begin{aligned}
+\nabla f\left(x,y\right)&=\begin{bmatrix}2x+3y-4\\3x+4y\end{bmatrix},\\
+\mathbf{H}_f\left(x,y\right)&=\begin{bmatrix}2&3\\3&4\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-因 $\det\left(\mathbf{H}\right) = -1 < 0$，海森矩阵不定，故函数非凸。
+在 $\left(1,2\right)$ 处梯度是 $\begin{bmatrix}4\\11\end{bmatrix}$，海森矩阵保持不变。它的行列式为 $8-9=-1$，两个实特征值异号。沿负特征值对应的方向限制到直线上会得到开口向下的抛物线，所以函数不凸。
+
+也可直接取 $\left(x,y\right)=\left(3t,-2t\right)$，此时 $f\left(3t,-2t\right)=-t^2-12t$。在 $t=\pm1$ 处的函数值平均为 $-1$，小于中点处的 $0$，违反凸性要求。
 :::
 
 ::: exercise {#ex-la-98 title="雅可比矩阵"}
-已知 $\mathbf{f}\left(x, y\right) = \left(xy,\; x^2 + y^2,\; \mathrm{e}^x\right)^{\mathsf{T}}$，求雅可比矩阵及 $\mathbf{J}_{\mathbf{f}}\left(0, 2\right)$，说明该雅可比矩阵的形状与几何含义。
+设 $F\left(x,y\right)=\begin{bmatrix}xy\\x^2+y^2\\\mathrm{e}^x\end{bmatrix}$。求雅可比矩阵及其在 $\left(0,2\right)$ 处的值，说明矩阵的形状与几何含义。若输入速度为 $\begin{bmatrix}1\\-1\end{bmatrix}$，输出速度是多少？
+
+**提示**　分别固定一个自变量，对另一个求导，所得两列各有三个分量。
 :::
 
 ::: solution {fold="closed"}
-雅可比矩阵及其在 $\left(0, 2\right)$ 处的值（形状 $3 \times 2$）为
+对 $x$ 求导给出第一列，对 $y$ 求导给出第二列。于是
 
 $$
-\mathbf{J}_{\mathbf{f}}\left(x, y\right) = \begin{bmatrix} y & x \\ 2x & 2y \\ \mathrm{e}^x & 0 \end{bmatrix}, \qquad
-  \mathbf{J}_{\mathbf{f}}\left(0, 2\right) = \begin{bmatrix} 2 & 0 \\ 0 & 4 \\ 1 & 0 \end{bmatrix},
+\begin{aligned}
+\mathbf{J}_F\left(x,y\right)&=\begin{bmatrix}y&x\\2x&2y\\\mathrm{e}^x&0\end{bmatrix},\\
+\mathbf{J}_F\left(0,2\right)&=\begin{bmatrix}2&0\\0&4\\1&0\end{bmatrix}.
+\end{aligned}
 $$ {numbered=false}
 
-将二维输入空间的微小扰动线性映射到三维输出空间。
+这个 $3\times2$ 矩阵把输入平面中的速度送到三维空间。两列线性无关，它们张成经过像点 $\begin{bmatrix}0\\4\\1\end{bmatrix}$ 的切平面的方向空间。输出速度为第一列减第二列，即 $\begin{bmatrix}2\\-4\\1\end{bmatrix}$。
+
+本篇实验 1 还取目标 $\mathbf{b}=\begin{bmatrix}-1\\5\\-1\end{bmatrix}$，考察损失 $\tfrac12\left\lVert F-\mathbf{b}\right\rVert_2^2$。在上述点，输出梯度为 $\begin{bmatrix}1\\-1\\2\end{bmatrix}$。由 @ref(eq-la-backprop)，输入梯度为 $\begin{bmatrix}4\\-4\end{bmatrix}$。与各自空间的速度做内积，分别得到 $2+4+2=8$ 和 $4+4=8$。
 :::
 
 ::: exercise {#ex-la-99 title="链式法则与反向传播"}
-设 $\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}$，$L = \frac{1}{2}\left\lVert \mathbf{z} - \mathbf{y} \right\rVert_2^2$，其中 $\mathbf{W} \in \RR^{m \times n}$，$\mathbf{x} \in \RR^n$，$\mathbf{b}, \mathbf{y} \in \RR^m$。分别推导 $\frac{\partial L}{\partial \mathbf{z}}$、$\frac{\partial L}{\partial \mathbf{W}}$、$\frac{\partial L}{\partial \mathbf{b}}$、$\frac{\partial L}{\partial \mathbf{x}}$，并核对每个梯度的形状。
+设 $\mathbf{z}=\mathbf{W}\mathbf{x}+\mathbf{b}$，$L=\tfrac12\left\lVert \mathbf{z}-\mathbf{y}\right\rVert_2^2$，其中 $\mathbf{W}\in\RR^{m\times n}$，$\mathbf{x}\in\RR^n$，$\mathbf{b},\mathbf{y}\in\RR^m$。把 $\mathbf{y}$ 视为常量，分别求关于 $\mathbf{z},\mathbf{W},\mathbf{b},\mathbf{x}$ 的梯度并核对形状。
+
+**提示**　先写 $\dif L$，再分别只改变偏置、输入或矩阵的一个元素。
 :::
 
 ::: solution {fold="closed"}
-记残差 $\mathbf{r} = \mathbf{W}\mathbf{x} + \mathbf{b} - \mathbf{y} \in \RR^m$，则 $\nabla_{\mathbf{z}} L = \mathbf{r} \in \RR^m$，$\nabla_{\mathbf{W}} L = \mathbf{r}\mathbf{x}^{\mathsf{T}} \in \RR^{m \times n}$，$\nabla_{\mathbf{b}} L = \mathbf{r} \in \RR^m$，$\nabla_{\mathbf{x}} L = \mathbf{W}^{\mathsf{T}} \mathbf{r} \in \RR^n$。
+令 $\mathbf{r}=\mathbf{z}-\mathbf{y}$。展开残差平方得到 $\dif L=\mathbf{r}^{\mathsf{T}}\dif \mathbf{z}$，故 $\nabla_{\mathbf{z}}L=\mathbf{r}\in\RR^m$。微分仿射映射得
+
+$$
+\dif \mathbf{z}=\left(\dif \mathbf{W}\right)\mathbf{x}+\mathbf{W}\,\dif \mathbf{x}+\dif \mathbf{b}.
+$$ {numbered=false}
+
+只改偏置时 $\dif \mathbf{z}=\dif \mathbf{b}$，故 $\nabla_{\mathbf{b}}L=\mathbf{r}\in\RR^m$。只改输入时 $\dif L=\mathbf{r}^{\mathsf{T}}\mathbf{W}\,\dif \mathbf{x}$，故由 @ref(eq-la-backprop) 得 $\nabla_{\mathbf{x}}L=\mathbf{W}^{\mathsf{T}}\mathbf{r}\in\RR^n$。
+
+只改 $W_{ij}$ 时，只有第 $i$ 个输出分量改变，增量为 $x_j\,\dif W_{ij}$。因此
+
+$$
+\begin{aligned}
+\frac{\partial L}{\partial W_{ij}}&=r_ix_j,\\
+\nabla_{\mathbf{W}}L&=\mathbf{r}\mathbf{x}^{\mathsf{T}}\in\RR^{m\times n}.
+\end{aligned}
+$$ {numbered=false}
+
+外积的因子次序由行列下标决定。即使 $m=n$，颠倒次序通常也会把不同元素的偏导互换。
 :::
 
 ::: exercise {#ex-la-100 title="二次型求导"}
-对一般实方阵 $\mathbf{A}$，证明 $\nabla_{\mathbf{x}} \left(\mathbf{x}^{\mathsf{T}} \mathbf{A} \mathbf{x}\right) = \left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{x}$，求其海森矩阵，并说明当 $\mathbf{A}$ 对称时公式如何简化。
+给定一般实方阵 $\mathbf{A}$，设 $q\left(\mathbf{x}\right)=\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x}$。证明梯度为 $\left(\mathbf{A}+\mathbf{A}^{\mathsf{T}}\right)\mathbf{x}$，求海森矩阵。若 $\mathbf{A}$ 对称，结果如何简化？
+
+**提示**　展开 $q\left(\mathbf{x}+\mathbf{h}\right)$，将两个一次项都写成 $\mathbf{h}^{\mathsf{T}}$ 左乘某个向量的形式。
 :::
 
 ::: solution {fold="closed"}
-取微分 $\mathrm{d}f = \left(\mathrm{d}\mathbf{x}\right)^{\mathsf{T}} \mathbf{A} \mathbf{x} + \mathbf{x}^{\mathsf{T}} \mathbf{A} \dif \mathbf{x} = \left(\left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{x}\right)^{\mathsf{T}} \dif \mathbf{x}$，得 $\nabla f = \left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{x}$ 与 $\mathbf{H} = \mathbf{A} + \mathbf{A}^{\mathsf{T}}$；若 $\mathbf{A}$ 对称则简化为 $2\mathbf{A}\mathbf{x}$ 与 $2\mathbf{A}$。
+先按扰动的次数整理各项。
+
+$$
+\begin{aligned}
+&q\left(\mathbf{x}+\mathbf{h}\right)-q\left(\mathbf{x}\right)\\
+&=\mathbf{h}^{\mathsf{T}}\mathbf{A}\mathbf{x}+\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{h}+\mathbf{h}^{\mathsf{T}}\mathbf{A}\mathbf{h}\\
+&=\mathbf{h}^{\mathsf{T}}\left(\mathbf{A}+\mathbf{A}^{\mathsf{T}}\right)\mathbf{x}+\mathbf{h}^{\mathsf{T}}\mathbf{A}\mathbf{h}.
+\end{aligned}
+$$ {numbered=false}
+
+第二个一次项是标量，转置不改变其值。最后一项的绝对值不超过 $\left\lVert \mathbf{A}\right\rVert_2\left\lVert \mathbf{h}\right\rVert_2^2$，故一次项就是全微分。于是
+
+$$
+\begin{aligned}
+\nabla q\left(\mathbf{x}\right)&=\left(\mathbf{A}+\mathbf{A}^{\mathsf{T}}\right)\mathbf{x},\\
+\mathbf{H}_q\left(\mathbf{x}\right)&=\mathbf{A}+\mathbf{A}^{\mathsf{T}}.
+\end{aligned}
+$$ {numbered=false}
+
+对称时分别化为 $2\mathbf{A}\mathbf{x}$ 和 $2\mathbf{A}$。反对称时两者都为零，这与 $q$ 恒为零一致。
 :::
 
 ::: exercise {#ex-la-101 title="迹技巧求矩阵梯度"}
@@ -120,23 +173,28 @@ $$ {numbered=false}
 由微分法与迹循环性得：$\nabla_{\mathbf{X}} f_1 = \mathbf{A}^{\mathsf{T}}$，$\nabla_{\mathbf{X}} f_2 = 2\mathbf{X}$，$\nabla_{\mathbf{X}} f_3 = 2\left(\mathbf{X} - \mathbf{A}\right)$，$\nabla_{\mathbf{X}} f_4 = \left(\mathbf{A} + \mathbf{A}^{\mathsf{T}}\right)\mathbf{X}$，$\nabla_{\mathbf{X}} f_5 = \mathbf{B}\mathbf{X}\mathbf{A} + \mathbf{B}^{\mathsf{T}}\mathbf{X}\mathbf{A}^{\mathsf{T}}$。
 :::
 
-::: exercise {#ex-ma-82 title="二次型梯度与 Hessian"}
-设 $f\left(\mathbf{x}\right) = \frac{1}{2}\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x} - \mathbf{b}^{\mathsf{T}}\mathbf{x} + c$，其中
+::: exercise {#ex-ma-82 title="二次型的梯度与最小值"}
+设 $f\left(\mathbf{x}\right)=\tfrac12 \mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{x}-\mathbf{b}^{\mathsf{T}}\mathbf{x}+c$，其中
 
 $$
-\mathbf{A} = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}, \qquad
-    \mathbf{b} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
+\mathbf{A}=\begin{bmatrix}4&2\\2&3\end{bmatrix},\quad \mathbf{b}=\begin{bmatrix}1\\2\end{bmatrix}.
 $$ {numbered=false}
 
-1. 求梯度；
-2. 求 Hessian 矩阵；
-3. 判断函数凸性；
-4. 求全局极小值点；
-5. 令 $c = 0$，求最小值。
+求梯度和海森矩阵，判断凸性并求全局极小点。取 $c=0$ 时最小值是多少？
+
+**提示**　先用 @ref(ex-la-100) 的对称情形，再利用驻点方程化简函数值。
 :::
 
 ::: solution {fold="closed"}
-$\nabla f\left(\mathbf{x}\right) = \mathbf{A}\mathbf{x} - \mathbf{b}$，$\nabla^2 f\left(\mathbf{x}\right) = \mathbf{A} \succ \mathbf{0}$，故函数严格凸；全局极小值点为 $\mathbf{x}^* = \mathbf{A}^{-1}\mathbf{b} = \left(-\frac{1}{8}, \frac{3}{4}\right)^{\mathsf{T}}$，$c = 0$ 时最小值为 $-\frac{11}{16}$。
+二次项前的 $1/2$ 恰好抵消求导产生的因子 $2$。因此 $\nabla f\left(\mathbf{x}\right)=\mathbf{A}\mathbf{x}-\mathbf{b}$，海森矩阵为 $\mathbf{A}$。顺序主子式为 $4$ 和 $12-4=8$，故 $\mathbf{A}$ 正定，函数严格凸。
+
+驻点方程为 $4x_1+2x_2=1$ 和 $2x_1+3x_2=2$。第二式乘二再减第一式，得 $4x_2=3$。代回得 $\mathbf{x}_*=\begin{bmatrix}-1/8\\3/4\end{bmatrix}$。对任意增量 $\mathbf{h}$ 展开，利用 $\mathbf{A}\mathbf{x}_*=\mathbf{b}$ 消去一次项，得到
+
+$$
+f\left(\mathbf{x}_*+\mathbf{h}\right)-f\left(\mathbf{x}_*\right)=\tfrac12 \mathbf{h}^{\mathsf{T}}\mathbf{A}\mathbf{h}.
+$$ {numbered=false}
+
+右端对非零增量严格为正，故这是唯一全局极小点。取 $c=0$，最小值为 $-\mathbf{b}^{\mathsf{T}}\mathbf{x}_*/2=-11/16$。
 :::
 
 ::: exercise {#ex-ma-83 title="双侧矩阵最小二乘"}
