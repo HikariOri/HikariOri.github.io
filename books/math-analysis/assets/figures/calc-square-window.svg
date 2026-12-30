@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 350" width="444" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">平方函数的输入与输出误差</title>
+  <desc id="desc">边长大于一点八且小于二点二时，面积大于三点二四且小于四点八四。取极限时只检查不等于二的边长。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <rect x="50" y="120" width="374" height="128" fill="var(--tint)"/>
+  <path class="axis" d="M50 28V310H426"/>
+  <path class="edge" d="M50 120H424 M50 248H424"/>
+  <path class="guide" d="M50 184H424 M240 40V310"/>
+  <path stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4" d="M168 56V310 M312 56V310"/>
+  <path d="M60 296Q240 200 420 40" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M168 232.64Q240 186.56 312 130.24" fill="none" stroke="var(--good)" stroke-width="5"/>
+  <circle cx="240" cy="184" r="6" fill="var(--tint)" stroke="var(--ink)" stroke-width="2.5"/>
+  <circle cx="168" cy="232.64" r="5" fill="var(--tint)" stroke="var(--warm)" stroke-width="2"/>
+  <circle cx="312" cy="130.24" r="5" fill="var(--tint)" stroke="var(--warm)" stroke-width="2"/>
+  <text x="48" y="19">面积</text>
+  <text x="240" y="31" class="warm">边长误差限 0.2</text>
+  <path stroke="var(--warm)" stroke-width="1.6" d="M168 43V53 M168 48H312 M240 43V53 M312 43V53"/>
+  <text x="29" y="126" class="num good">5</text>
+  <text x="29" y="190" class="num">4</text>
+  <text x="29" y="254" class="num good">3</text>
+  <text x="105" y="156" class="good">面积误差</text>
+  <text x="105" y="178" class="good">小于 1</text>
+  <text x="370" y="286">边长</text>
+  <path class="axis" d="M60 310v6 M168 310v6 M240 310v6 M312 310v6 M420 310v6"/>
+  <text x="60" y="338" class="num">1.5</text>
+  <text x="168" y="338" class="num warm">1.8</text>
+  <text x="240" y="338" class="num">2</text>
+  <text x="312" y="338" class="num warm">2.2</text>
+  <text x="420" y="338" class="num">2.5</text>
+</svg>

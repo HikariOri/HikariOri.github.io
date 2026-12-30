@@ -6,6 +6,7 @@ chapters:
   - 01a-sequences-and-limits.md
   - 01b-subsequences-and-function-limits.md
   - 01c-function-limits-and-continuity.md
+  - 01d-important-limits-and-continuity.md
   - 02-single-variable-calculus.md
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -29,4 +30,6 @@ chapters:
 
 **收敛判据**　把 [交替数列](../chapters/ch-calc-subsequences.html#fig-calc-subsequence-branches) 按奇偶下标拆开，再看 [二分抽取](../chapters/ch-calc-subsequences.html#fig-calc-bw-halves) 怎样找出收敛子列。无需预知极限时，可以用 [柯西准则](../chapters/ch-calc-subsequences.html#thm-calc-cauchy) 或比较 [上极限与下极限](../chapters/ch-calc-subsequences.html#sec-calc-limsup)。实验 7–9 和 [第 154 题](../chapters/ch-calc-exercises.html#ex-calc-154) 至 [第 161 题](../chapters/ch-calc-exercises.html#ex-calc-161) 配合本章使用。
 
-接着读[函数极限](../chapters/ch-calc-function-limits.html#sec-calc-function-limits)和[连续性](../chapters/ch-calc-function-limits.html#sec-calc-continuity)。[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。
+**函数极限**　从 [平方函数的误差图](../chapters/ch-calc-function-limits.html#fig-calc-square-window) 看怎样选取输入半径，用 [海涅定理](../chapters/ch-calc-function-limits.html#thm-calc-heine-bridge) 检验振荡函数。计算时可查 [极限运算](../chapters/ch-calc-function-limits.html#sec-calc-function-arithmetic)、[复合条件](../chapters/ch-calc-function-limits.html#thm-calc-limit-composition) 与 [无穷远处的换元](../chapters/ch-calc-function-limits.html#prop-calc-reciprocal-input)。配套实验为第 10–12 组。习题从 [约分](../chapters/ch-calc-exercises.html#ex-calc-1) 和 [有理化](../chapters/ch-calc-exercises.html#ex-calc-2) 开始，再做 [第 162 题](../chapters/ch-calc-exercises.html#ex-calc-162) 至 [第 169 题](../chapters/ch-calc-exercises.html#ex-calc-169)。
+
+接着读 [无穷小与重要极限](../chapters/ch-calc-important-limits.html#sec-calc-important-limits) 和 [连续性](../chapters/ch-calc-important-limits.html#sec-calc-continuity)。[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。

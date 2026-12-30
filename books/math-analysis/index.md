@@ -27,4 +27,6 @@ parts:
 
 把一条线段分成两段，怎样才能让第一段与全长的差小于指定的误差？从 [实数的完备性与确界原理](chapters/ch-calc-limits.html) 开始，我们先看怎样按误差选取一个合适的数，再研究怎样让数列从某一项以后都满足误差要求。这个要求给出了 [数列极限](chapters/ch-calc-sequences.html#def-calc-seq-limit) 的定义。若还不知道极限值，可用 [柯西收敛准则](chapters/ch-calc-subsequences.html#thm-calc-cauchy) 比较尾列中任意两项的距离。
 
+从数列转到 [函数极限](chapters/ch-calc-function-limits.html#sec-calc-function-limits) 时，给定输出误差后，要找出一个范围，使其中所有允许的输入都满足误差要求。怎样从面积误差反求正方形边长的允许偏差，见 [平方函数的例子](chapters/ch-calc-function-limits.html#ex-calc-limit-square)。
+
 [数学分析](parts/part-calc.html) 用极限定义导数和积分，研究函数的局部变化和整体累积。[矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

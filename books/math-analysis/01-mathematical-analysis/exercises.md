@@ -13,24 +13,52 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-subsequences) 后可做 @ref(ex-calc-154) 至 @ref(ex-calc-161)，练习选取下标、估计尾列误差和比较子列极限。
 
+学习 @ref(ch-calc-function-limits) 后可做 @ref(ex-calc-1)、@ref(ex-calc-2)、@ref(ex-calc-5)、@ref(ex-calc-7) 和 @ref(ex-calc-10) 的第一问，再做 @ref(ex-calc-162) 至 @ref(ex-calc-169)。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
 
 ::: exercise {#ex-calc-1 title="基础极限"}
-计算 $\displaystyle \lim_{x \to 3} \frac{x^2 - 9}{x - 3}$。
+计算 $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}$。
+
+**提示**　约分时用到了极限定义中对 $x$ 的哪一个限制？
 :::
 
 ::: solution {fold="closed"}
-$6$。因式分解得 $\frac{x^2 - 9}{x - 3} = x + 3$（$x \neq 3$），令 $x \to 3$ 即得 $6$。
+当 $x\ne3$ 时，$x^2-9=\left(x-3\right)\left(x+3\right)$，故原分式等于 $x+3$。去心邻域内处处允许约分。由 @ref(thm-calc-function-arithmetic)，所求极限为 $3+3=6$。
+
+也可直接验证。化简以后，输出误差为 $\left\lvert x+3-6\right\rvert=\left\lvert x-3\right\rvert$。给定 $\varepsilon>0$，取 $\delta=\varepsilon$ 即可。
 :::
 
 ::: exercise {#ex-calc-2 title="根式极限"}
-要求使用有理化方法求解：$\displaystyle \lim_{x \to 0} \frac{\sqrt{1 + x} - 1}{x}$。
+用有理化方法求 $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}$。
+
+**提示**　乘以共轭式后，再估计根式与 $1$ 的差。
 :::
 
 ::: solution {fold="closed"}
-$1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + x} + 1} \to 1 / 2$。
+当 $0<\left\lvert x\right\rvert<1$ 时，$1+x>0$，共轭式 $\sqrt{1+x}+1$ 大于 $1$。同乘共轭式并约去非零的 $x$，得
+
+$$
+\begin{aligned}
+\frac{\sqrt{1+x}-1}x
+&=\frac{1+x-1}{x\left(\sqrt{1+x}+1\right)}\\
+&=\frac1{\sqrt{1+x}+1}.
+\end{aligned}
+$$ {numbered=false}
+
+由同一个恒等式，
+
+$$
+\begin{aligned}
+\left\lvert\sqrt{1+x}-1\right\rvert
+&=\frac{\left\lvert x\right\rvert}{\sqrt{1+x}+1}\\
+&\leq\left\lvert x\right\rvert.
+\end{aligned}
+$$ {numbered=false}
+
+所以 $\sqrt{1+x}\to1$。化简后分母趋于 $2\ne0$，由商法则得极限为 $1/2$。这个推导没有预先使用根式函数的连续性。
 :::
 
 ::: exercise {#ex-calc-3 title="三角函数极限"}
@@ -62,15 +90,34 @@ $1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + 
 :::
 
 ::: exercise {#ex-calc-5 title="无穷远处的极限"}
-分别计算：
+分别计算下列极限。第一问同时检查正、负两端。
 
-- (a) $\displaystyle \lim_{x \to \infty} \frac{3x^2 + 2x + 1}{2x^2 - 5}$；
-- (b) $\displaystyle \lim_{x \to +\infty} \left(\sqrt{x^2 + 4x} - x\right)$。
+- (a) $\displaystyle\lim_{\left\lvert x\right\rvert\to\infty}\frac{3x^2+2x+1}{2x^2-5}$。
+- (b) $\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+4x}-x\right)$。
+
+**提示**　第一问同除以最高次幂。第二问先有理化，再说明为什么可以把 $\sqrt{x^2}$ 写成 $x$。
 :::
 
 ::: solution {fold="closed"}
-- (a) $3 / 2$；
-- (b) $2$（有理化为 $\frac{4x}{\sqrt{x^2 + 4x} + x}$ 后分子分母同除以 $x$）。
+**(a)**　当 $\left\lvert x\right\rvert>2$ 时分母为正。同除以 $x^2$，原式为
+
+$$
+\frac{3+2/x+1/x^2}{2-5/x^2}.
+$$ {numbered=false}
+
+在两端都有 $1/x\to0$，故分子趋于 $3$，分母趋于 $2$。商在两端都趋于 $3/2$。
+
+**(b)**　当 $x>0$ 时，共轭式为正，且 $\sqrt{x^2}=x$。于是
+
+$$
+\begin{aligned}
+&\sqrt{x^2+4x}-x\\
+&=\frac{4x}{\sqrt{x^2+4x}+x}\\
+&=\frac4{\sqrt{1+4/x}+1}.
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(exa-calc-infinity-root) 中的估计，根式与 $1$ 的差介于 $0$ 和 $2/x$ 之间。分母趋于 $2$，故极限为 $2$。若换成 $x\to-\infty$，当 $x<-4$ 时原差至少为 $-x$，会趋于正无穷。
 :::
 
 ::: exercise {#ex-calc-6 title="洛必达法则"}
@@ -88,11 +135,21 @@ $1 / 2$。分子分母同乘 $\sqrt{1 + x} + 1$，化简为 $\frac{1}{\sqrt{1 + 
 :::
 
 ::: exercise {#ex-calc-7 title="夹逼定理"}
-证明 $\displaystyle \lim_{x \to 0} x^2 \sin\left(1 / x\right) = 0$，并解释为什么 $\displaystyle \lim_{x \to 0} \sin\left(1 / x\right)$ 不存在，但乘以 $x^2$ 后极限却存在。
+证明 $\displaystyle\lim_{x\to0}x^2\sin\left(1/x\right)=0$，并解释为什么 $\sin\left(1/x\right)$ 在零处没有极限，乘以 $x^2$ 后却有极限。
+
+**提示**　分别考察相位固定在整周与整周加四分之一周的输入，再对所有非零输入估计振幅。
 :::
 
 ::: solution {fold="closed"}
-由 $-x^2 \leq x^2 \sin\left(1 / x\right) \leq x^2$ 及两端极限均为 $0$，由夹逼定理得极限为 $0$。$\sin\left(1 / x\right)$ 在原点附近在 $\left[-1, 1\right]$ 间无限振荡故极限不存在，但乘以趋零因子 $x^2$ 后有界量与无穷小之积仍为无穷小。
+取 $x_n=1/\left(2n\pi\right)$ 和 $y_n=1/\left(2n\pi+\pi/2\right)$。两列都避开零并趋于零，对应的正弦值却分别恒为 $0$ 和 $1$。由 @ref(thm-calc-heine-bridge)，正弦因子没有极限。
+
+对任意 $x\ne0$，由正弦值的范围有
+
+$$
+-x^2\leq x^2\sin\left(1/x\right)\leq x^2.
+$$ {numbered=false}
+
+两端都趋于零，故由 @ref(thm-calc-squeeze) 得乘积趋于零。给定 $\varepsilon>0$，只要取 $\delta=\sqrt{\varepsilon}$ 就能让乘积的绝对值小于 $\varepsilon$，无需控制正弦的相位。
 :::
 
 ::: exercise {#ex-calc-8 title="分段函数的连续性"}
@@ -132,10 +189,24 @@ $a = 3,\; b = -1$。在 $x = 1$ 与 $x = 2$ 处分别令左右极限相等，解
 
 ::: exercise {#ex-calc-10 title="极限的严格定义与一致连续性"}
 使用 $\varepsilon$-$\delta$ 定义证明 $\displaystyle \lim_{x \to 2} \left(3x + 1\right) = 7$。进一步证明 $f\left(x\right) = x^2$ 在实数域上连续，但在整个实数域上不一致连续。
+
+**提示**　第一问直接比较输入与输出误差。第二问先固定中心，再考察中心随正整数增大时的情形。
 :::
 
 ::: solution {fold="closed"}
-对 $\displaystyle \lim_{x \to 2}\left(3x + 1\right) = 7$，任取 $\varepsilon > 0$，取 $\delta = \varepsilon / 3$ 即可。对 $f\left(x\right) = x^2$，任定 $x_0$，取 $\delta = \min\left(1, \varepsilon / \left(2\left\lvert x_0 \right\rvert + 1\right)\right)$ 可证逐点连续；取序列 $x_n = n + 1 / n,\; y_n = n$，有 $\left\lvert x_n - y_n \right\rvert = 1 / n \to 0$ 但 $\left\lvert x_n^2 - y_n^2 \right\rvert = 2 + 1 / n^2 > 2$，故在 $\RR$ 上不一致连续。
+**第一问**　任给 $\varepsilon>0$，取 $\delta=\varepsilon/3$。当 $0<\left\lvert x-2\right\rvert<\delta$ 时，
+
+$$
+\begin{aligned}
+\left\lvert 3x+1-7\right\rvert
+&=3\left\lvert x-2\right\rvert\\
+&<3\delta=\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+故由 @ref(def-calc-limit) 得所求极限为 $7$。
+
+**第二问**　对 $f\left(x\right) = x^2$，任定 $x_0$，取 $\delta = \min\left(1, \varepsilon / \left(2\left\lvert x_0 \right\rvert + 1\right)\right)$ 可证逐点连续；取序列 $x_n = n + 1 / n,\; y_n = n$，有 $\left\lvert x_n - y_n \right\rvert = 1 / n \to 0$ 但 $\left\lvert x_n^2 - y_n^2 \right\rvert = 2 + 1 / n^2 > 2$，故在 $\RR$ 上不一致连续。
 :::
 
 ### 导数、高阶导数与微分
@@ -2156,4 +2227,170 @@ $$ {numbered=false}
 若 $P$ 有限，取 $n_1$ 大于其中全部元素。若 $P$ 为空，可取 $n_1=1$。已有 $n_k$ 时，因为 $n_k\notin P$，否定定义就给出某个 $n_{k+1}>n_k$ 满足 $a_{n_{k+1}}>a_{n_k}$。新下标仍不在 $P$ 中，故能抽得严格递增子列。
 
 以上两种抽取都没有用到有界性。若原列有界，抽出的单调子列也有界，应用 @ref(thm-calc-mct) 即得收敛子列。
+:::
+
+### 函数极限与极限运算
+
+::: exercise {#ex-calc-162 title="概念 · 只沿倒数点列取值"}
+令 $D=\left\{1/n\mid n\in\NN^+\right\}$，$f\colon D\to\RR$。证明 $f$ 在零处的极限为 $L$ 当且仅当 $f\left(1/n\right)\to L$。若把定义域扩大到所有正数，后一条件还充分吗？
+
+**提示**　在原定义域上，把 $n>N$ 改写成关于 $1/n$ 的不等式。扩大定义域后试着改变新添点上的值。
+:::
+
+::: solution {fold="closed"}
+由 @ref(exa-calc-sparse-domain)，零是 $D$ 的聚点。必要性是 @ref(thm-calc-heine-bridge) 在输入列 $1/n$ 上的应用。
+
+反过来，给定 $\varepsilon>0$，取正整数 $N$，使 $n>N$ 时 $f\left(1/n\right)$ 到 $L$ 的距离小于 $\varepsilon$。取 $\delta=1/N$。若 $x\in D$ 且 $0<x<\delta$，写 $x=1/n$ 就有 $n>N$，故满足误差要求。
+
+扩大定义域后，令 $f$ 在原集合上取 $0$，在其余正数处取 $1$。沿 $1/n$ 读到的全是零，而沿 $2/\left(2n+1\right)$ 读到的全是 $1$，因为这些数的倒数都不是整数。两列都趋于零，故函数没有极限。
+:::
+
+::: exercise {#ex-calc-163 title="估计 · 平方函数允许的最大半径"}
+设 $a\in\RR$，$\varepsilon>0$。求使下述条件成立的最大 $\delta>0$。
+
+$$
+\begin{gathered}
+0<\left\lvert x-a\right\rvert<\delta\\
+\Rightarrow\left\lvert x^2-a^2\right\rvert<\varepsilon.
+\end{gathered}
+$$ {numbered=false}
+
+**提示**　令 $x=a+h$。取等时，$h$ 的符号应该如何选择？另查 $a=0$。
+:::
+
+::: solution {fold="closed"}
+令 $b=\left\lvert a\right\rvert$。若 $\left\lvert h\right\rvert<d$ 且 $d>0$，则
+
+$$
+\begin{aligned}
+\left\lvert 2ah+h^2\right\rvert
+&\leq 2b\left\lvert h\right\rvert+h^2\\
+&<2bd+d^2.
+\end{aligned}
+$$ {numbered=false}
+
+令 $2bd+d^2=\varepsilon$，配方得 $\left(b+d\right)^2=b^2+\varepsilon$。取正解
+
+$$
+d=\sqrt{b^2+\varepsilon}-b.
+$$ {numbered=false}
+
+以上估计证明 $\delta=d$ 可用。若 $\delta>d$，当 $a\geq0$ 时取 $h=d$，当 $a<0$ 时取 $h=-d$。此时 $0<\left\lvert h\right\rvert<\delta$，但误差恰为 $2bd+d^2=\varepsilon$，矛盾。故所求最大值为 $d$，其中 $a=0$ 时为 $\sqrt{\varepsilon}$。
+:::
+
+::: exercise {#ex-calc-164 title="计算 · 分段公式与方向"}
+设 $c\in\RR$。对 $x\ne0$ 令
+
+$$
+f\left(x\right)=
+\begin{cases}
+\left\lvert x\right\rvert/x+x,&x<0,\\
+c/\left(1+x\right),&x>0.
+\end{cases}
+$$ {numbered=false}
+
+求使零处极限存在的 $c$，再直接从定义给出一个适用于两侧的半径。
+
+**提示**　先求两侧极限。在正半轴上可以用 $1$ 作为分母的下界。
+:::
+
+::: solution {fold="closed"}
+左侧公式为 $-1+x$，左极限为 $-1$。右极限为 $c$。由 @ref(prop-calc-one-sided)，极限存在当且仅当 $c=-1$，此时极限为 $-1$。
+
+负半轴上的误差为 $\left\lvert x\right\rvert$。正半轴上有
+
+$$
+\left\lvert-\frac1{1+x}+1\right\rvert
+=\frac{x}{1+x}<x.
+$$ {numbered=false}
+
+所以对任意 $\varepsilon>0$，两侧共用 $\delta=\varepsilon$ 即可。
+:::
+
+::: exercise {#ex-calc-165 title="计算 · 两个根式相减"}
+求 $\displaystyle\lim_{x\to0}\frac{\sqrt{1+2x}-\sqrt{1-x}}x$。不能直接使用求导公式。
+
+**提示**　先确定两根式都有定义的范围。同乘共轭式后，检查化简所得分母的极限。
+:::
+
+::: solution {fold="closed"}
+两根式同时有定义要求 $-1/2\leq x\leq1$。在 $0<\left\lvert x\right\rvert<1/2$ 时，共轭式严格为正。两根式的平方之差为 $3x$，约去 $x$ 后得到
+
+$$
+\frac{3}{\sqrt{1+2x}+\sqrt{1-x}}.
+$$ {numbered=false}
+
+对 $t>-1$，有 $\left\lvert\sqrt{1+t}-1\right\rvert\leq\left\lvert t\right\rvert$，见 @ref(ex-calc-2)。分别取 $t=2x$ 与 $t=-x$，两项误差都趋于零。分母趋于 $2$，故极限为 $3/2$。
+:::
+
+::: exercise {#ex-calc-166 title="反例 · 无界与趋于正无穷"}
+在 $x>0$ 时令 $f\left(x\right)=\sin^2\left(1/x\right)/x$。证明它在零的每个右邻域内无上界，却不在 $x\to0^+$ 时趋于正无穷。
+
+**提示**　让分子分别等于 $1$ 和 $0$。比较「存在一点」与「所有点」。
+:::
+
+::: solution {fold="closed"}
+取 @ref(eq-calc-sine-paths) 的两列输入。对 $y_n=1/\left(2n\pi+\pi/2\right)$，函数值为 $2n\pi+\pi/2$。给定任意 $\delta>0$ 与 $G>0$，取 $n$ 使 $2n\pi>\max\left\{1/\delta,G\right\}$，便有 $0<y_n<\delta$ 且 $f\left(y_n\right)>G$。这证明了无上界。
+
+但取 $G=1$，对每个 $\delta>0$，都能选 $n$ 使 $0<x_n=1/\left(2n\pi\right)<\delta$。此时 $f\left(x_n\right)=0$，故无法让右邻域内所有函数值都超过 $1$。
+:::
+
+::: exercise {#ex-calc-167 title="证明 · 复合极限中不可忽略的函数值"}
+沿用 @ref(thm-calc-limit-composition) 的记号和两个极限假设，且复合函数在 $a$ 附近有定义。设 $b\in E$ 但 $f\left(b\right)\ne L$。证明复合函数在 $a$ 处的极限等于 $L$ 当且仅当在 $a$ 附近总有 $g\left(x\right)\ne b$。若只要求复合函数有极限，结论还成立吗？
+
+**提示**　用 $f\left(b\right)$ 到 $L$ 的距离作误差。最后考虑常值内层函数。
+:::
+
+::: solution {fold="closed"}
+充分性由复合函数极限定理第一种情形得到。反过来，若复合函数趋于 $L$，令 $\varepsilon=\left\lvert f\left(b\right)-L\right\rvert>0$。按此误差选 $\delta$，使 $x\in D_\delta$ 时复合函数有定义，且
+
+$$
+\left\lvert f\left(g\left(x\right)\right)-L\right\rvert<\varepsilon.
+$$ {numbered=false}
+
+若其中某点满足 $g\left(x\right)=b$，左边恰等于 $\varepsilon$，矛盾。
+
+若只要求极限存在，可以取 $g\left(x\right)=b$ 对所有输入成立。复合函数恒等于 $f\left(b\right)$，其极限存在但不等于 $L$。
+:::
+
+::: exercise {#ex-calc-168 title="综合 · 只知道每条路径上都收敛"}
+设 $a$ 是 $D$ 的聚点，$f\colon D\to\RR$。已知每当 $x_n\in D$、$x_n\ne a$ 且 $x_n\to a$ 时，输出列都收敛，未假定极限相同。证明 $f$ 在 $a$ 处有有限极限。
+
+**提示**　先取一条输入列确定候选值，再把另一条输入列穿插到其中。
+:::
+
+::: solution {fold="closed"}
+对每个正整数 $n$，由聚点条件选 $u_n\in D_{1/n}$。则 $u_n\to a$，且每一项都避开 $a$。由假设，$f\left(u_n\right)$ 收敛到某个实数 $L$。
+
+任取另一条满足题设的输入列 $\left(v_n\right)$。令 $w_{2n-1}=u_n$、$w_{2n}=v_n$。奇偶两列都趋于 $a$，故由 @ref(ex-calc-parity-cover) 得 $w_n\to a$，各项也都在 $D$ 内并避开 $a$。
+
+按假设，$f\left(w_n\right)$ 收敛。它的奇数项趋于 $L$，所以由 @ref(prop-calc-subsequence-limit) 和极限唯一性，全列及偶数项都趋于 $L$。偶数项正是 $f\left(v_n\right)$。由任意性和 @ref(thm-calc-heine-bridge)，所求函数极限为 $L$。
+:::
+
+::: exercise {#ex-calc-169 title="拓展 · 函数极限的柯西准则"}
+设 $a$ 是 $D$ 的聚点，$f\colon D\to\RR$。证明 $f$ 在 $a$ 处有有限极限当且仅当对每个 $\varepsilon>0$，都存在 $\delta>0$，使任意 $x,y\in D_\delta$ 都满足
+
+$$
+\left\lvert f\left(x\right)-f\left(y\right)\right\rvert<\varepsilon.
+$$ {numbered=false}
+
+指出充分性证明中哪一步需要实数的完备性。
+
+**提示**　先沿一条趋近 $a$ 的数列比较两项。证明每条这样的数列都给出收敛的输出列后，可用 @ref(ex-calc-168)。
+:::
+
+::: solution {fold="closed"}
+**必要性**　记极限为 $L$，按误差 $\varepsilon/2$ 选取半径。对该范围内任意两点 $x,y$，令 $u=f\left(x\right)$、$v=f\left(y\right)$。则
+
+$$
+\begin{aligned}
+\left\lvert u-v\right\rvert
+&\leq\left\lvert u-L\right\rvert+\left\lvert v-L\right\rvert\\
+&<\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+**充分性**　任取 $x_n\in D$，使 $x_n\ne a$ 且 $x_n\to a$。给定 $\varepsilon>0$，用题设选 $\delta$，再取 $N$ 使 $n>N$ 时 $x_n\in D_\delta$。当 $m,n>N$ 时，$x_m,x_n$ 同在这个范围内，故两个函数值的距离小于 $\varepsilon$。
+
+这说明输出列是柯西列。由 @ref(thm-calc-cauchy) 它收敛到一个实数，这一步用到完备性。因输入列任意，@ref(ex-calc-168) 保证函数有有限极限。
 :::
