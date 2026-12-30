@@ -524,6 +524,6 @@ $$ {numbered=false}
 右端趋于零，故由夹逼定理得 $y_n\to0$。第 $50$ 项就已严格小于 $1/100$，以后也都满足，故可取 $N=49$。
 :::
 
-有界而不收敛的数列仍可能有规律可循。沿 @ref(fig-calc-seq-spikes) 的平方下标读，得到常数列 $1$。沿平方下标的后一项读，则得到常数列 $0$。下一章的 @ref(thm-calc-bw) 将说明，任何有界实数列都能按递增的下标选出一个收敛子列。
+有界而不收敛的数列仍可能有规律可循。沿 @ref(fig-calc-seq-spikes) 的平方下标读，得到常数列 $1$。沿平方下标的后一项读，则得到常数列 $0$。下一章的 @ref(thm-calc-bw) 将说明，任何有界实数列都能按严格递增的下标选出一个收敛子列。
 
-可用 @ref(ch-lab-01-real-limits, text="确界与逼近实验") 的后半部分检查临界下标、平方下标和矩形边长。配套习题见 @ref(ex-calc-51) 的 (a)、(c) 及 @ref(ex-calc-147) 至 @ref(ex-calc-153)。函数的相应问题见 @ref(sec-calc-function-limits, text="函数极限") 和 @ref(sec-calc-continuity, text="连续性")。
+可用 @ref(ch-lab-01-real-limits, text="确界与逼近实验") 的实验 4–6 检查临界下标、平方下标和矩形边长。配套习题见 @ref(ex-calc-51) 的 (a)、(c) 及 @ref(ex-calc-147) 至 @ref(ex-calc-153)。函数的相应问题见 @ref(sec-calc-function-limits, text="函数极限") 和 @ref(sec-calc-continuity, text="连续性")。

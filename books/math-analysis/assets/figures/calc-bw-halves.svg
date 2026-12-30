@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 379" width="444" height="379" role="img" aria-labelledby="title desc">
+  <title id="title">逐次二分并选出新的下标</title>
+  <desc id="desc">五行使用相同的数轴，区间长度依次为四、二、一、二分之一、四分之一。各行圆点依次对应第一、二、四、六、八项。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <text x="206" y="24">保留的闭区间</text>
+  <text x="405" y="24">下标</text>
+  <path class="axis" d="M46 49H366 M46 44v10 M126 44v10 M206 44v10 M286 44v10 M366 44v10"/>
+  <path class="edge" d="M286 81V335"/>
+  <text class="num" x="46" y="74">−2</text>
+  <text class="num" x="126" y="74">−1</text>
+  <text class="num" x="206" y="74">0</text>
+  <text class="num" x="286" y="74">1</text>
+  <text class="num" x="366" y="74">2</text>
+  <g transform="translate(0 103)">
+    <text class="math" x="19" y="6">I₁</text>
+    <path class="guide" d="M46 0H366"/>
+    <path d="M46 0H366" stroke="var(--good)" stroke-width="5"/>
+    <path d="M46 -9v18 M366 -9v18" stroke="var(--good)" stroke-width="3"/>
+    <circle class="warm" cx="46.000" cy="0" r="6"/>
+    <text class="num warm" x="405" y="6">1</text>
+  </g>
+  <g transform="translate(0 153)">
+    <text class="math" x="19" y="6">I₂</text>
+    <path class="guide" d="M46 0H366"/>
+    <path d="M206 0H366" stroke="var(--good)" stroke-width="5"/>
+    <path d="M206 -9v18 M366 -9v18" stroke="var(--good)" stroke-width="3"/>
+    <circle class="warm" cx="326.000" cy="0" r="6"/>
+    <text class="num warm" x="405" y="6">2</text>
+  </g>
+  <g transform="translate(0 203)">
+    <text class="math" x="19" y="6">I₃</text>
+    <path class="guide" d="M46 0H366"/>
+    <path d="M286 0H366" stroke="var(--good)" stroke-width="5"/>
+    <path d="M286 -9v18 M366 -9v18" stroke="var(--good)" stroke-width="3"/>
+    <circle class="warm" cx="306.000" cy="0" r="6"/>
+    <text class="num warm" x="405" y="6">4</text>
+  </g>
+  <g transform="translate(0 253)">
+    <text class="math" x="19" y="6">I₄</text>
+    <path class="guide" d="M46 0H366"/>
+    <path d="M286 0H326" stroke="var(--good)" stroke-width="5"/>
+    <path d="M286 -9v18 M326 -9v18" stroke="var(--good)" stroke-width="3"/>
+    <circle class="warm" cx="299.333" cy="0" r="6"/>
+    <text class="num warm" x="405" y="6">6</text>
+  </g>
+  <g transform="translate(0 303)">
+    <text class="math" x="19" y="6">I₅</text>
+    <path class="guide" d="M46 0H366"/>
+    <path d="M286 0H306" stroke="var(--good)" stroke-width="5"/>
+    <path d="M286 -9v18 M306 -9v18" stroke="var(--good)" stroke-width="3"/>
+    <circle class="warm" cx="296.000" cy="0" r="6"/>
+    <text class="num warm" x="405" y="6">8</text>
+  </g>
+  <text x="178" y="360" class="good">公共点</text>
+  <path class="edge" d="M216 354H270"/>
+  <text x="286" y="361" class="num good">1</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 351" width="444" height="351" role="img" aria-labelledby="title desc">
+  <title id="title">交替数列的两个子列</title>
+  <desc id="desc">横轴为原下标。前十二项中，偶数项在一上方，奇数项在负一下方，两支到各自极限的距离都等于原下标的倒数。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path class="axis" d="M43 36V312 M43 174H420"/>
+  <path class="edge" d="M43 110H420"/>
+  <path class="edge" style="stroke:var(--warm)" d="M43 238H420"/>
+  <path class="guide" d="M43 46H420 M43 302H420"/>
+  <text class="good" x="256" y="29">偶数项从上方趋于 1</text>
+  <text class="warm" x="256" y="337">奇数项从下方趋于 −1</text>
+  <text class="math" x="432" y="181">n</text>
+  <text class="num" x="22" y="308">−2</text>
+  <text class="num" x="22" y="244">−1</text>
+  <text class="num" x="22" y="180">0</text>
+  <text class="num" x="22" y="116">1</text>
+  <text class="num" x="22" y="52">2</text>
+  <path class="axis" d="M70 170v8"/>
+  <text class="num" x="70" y="200">1</text>
+  <rect class="warm" x="65" y="297.000" width="10" height="10"/>
+  <path class="axis" d="M100 170v8"/>
+  <text class="num" x="100" y="200">2</text>
+  <circle class="good" cx="100" cy="78.000" r="5.5"/>
+  <path class="axis" d="M130 170v8"/>
+  <text class="num" x="130" y="200">3</text>
+  <rect class="warm" x="125" y="254.333" width="10" height="10"/>
+  <path class="axis" d="M160 170v8"/>
+  <text class="num" x="160" y="200">4</text>
+  <circle class="good" cx="160" cy="94.000" r="5.5"/>
+  <path class="axis" d="M190 170v8"/>
+  <text class="num" x="190" y="200">5</text>
+  <rect class="warm" x="185" y="245.800" width="10" height="10"/>
+  <path class="axis" d="M220 170v8"/>
+  <text class="num" x="220" y="200">6</text>
+  <circle class="good" cx="220" cy="99.333" r="5.5"/>
+  <path class="axis" d="M250 170v8"/>
+  <text class="num" x="250" y="200">7</text>
+  <rect class="warm" x="245" y="242.143" width="10" height="10"/>
+  <path class="axis" d="M280 170v8"/>
+  <text class="num" x="280" y="200">8</text>
+  <circle class="good" cx="280" cy="102.000" r="5.5"/>
+  <path class="axis" d="M310 170v8"/>
+  <text class="num" x="310" y="200">9</text>
+  <rect class="warm" x="305" y="240.111" width="10" height="10"/>
+  <path class="axis" d="M340 170v8"/>
+  <text class="num" x="340" y="200">10</text>
+  <circle class="good" cx="340" cy="103.600" r="5.5"/>
+  <path class="axis" d="M370 170v8"/>
+  <text class="num" x="370" y="200">11</text>
+  <rect class="warm" x="365" y="238.818" width="10" height="10"/>
+  <path class="axis" d="M400 170v8"/>
+  <text class="num" x="400" y="200">12</text>
+  <circle class="good" cx="400" cy="104.667" r="5.5"/>
+</svg>

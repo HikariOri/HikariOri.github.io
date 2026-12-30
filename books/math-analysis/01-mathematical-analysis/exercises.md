@@ -11,6 +11,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-sequences) 后可做 @ref(ex-calc-51) 的 (a)、(c) 和 @ref(ex-calc-147) 至 @ref(ex-calc-153)。第 51 题的 (b) 留到重要极限之后。
 
+学习 @ref(ch-calc-subsequences) 后可做 @ref(ex-calc-154) 至 @ref(ex-calc-161)，练习选取下标、估计尾列误差和比较子列极限。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -2008,4 +2010,150 @@ $$ {numbered=false}
 固定任意 $y\in S$，由 $y\leq b_n$ 及保序性得 $y\leq s$，所以 $s$ 是上界。再任取上界 $u$。因为 $a_n$ 不是上界，存在 $y_n\in S$ 使 $a_n<y_n\leq u$。由保序性得 $s\leq u$。这就证明了 $s$ 是最小上界。
 
 上述保序、加法及夹逼的证明只用到有序域运算和极限定义。二分宽度趋零的论证另外用了题设的阿基米德性质，没有借用确界的存在性。
+:::
+
+### 子列、柯西列与收敛判据
+
+::: exercise {#ex-calc-154 title="概念 · 重复下标与重复取值"}
+令 $r_k=\left\lfloor\left(k+1\right)/2\right\rfloor$。给定实数列 $\left(a_n\right)$，这个下标规则是否符合子列定义？若 $a_n\to L$，证明 $a_{r_k}\to L$。进一步找出正整数列 $\left(s_k\right)$ 应满足的充要条件，使每个收敛实数列按它取项后都保持原极限。
+
+**提示**　充分性只需让下标最终越过每个给定的界。必要性可试 $a_n=1/n$。
+:::
+
+::: solution {fold="closed"}
+$r_k$ 依次为 $1,1,2,2,\ldots$，不严格递增。即便某些数列恰好能用其他合法下标读出相同的值，这个规则本身仍不符合定义。
+
+给定 $\varepsilon>0$，取 $N$ 使 $n>N$ 时 $\left\lvert a_n-L\right\rvert<\varepsilon$。当 $k>2N$ 时，$k+1\geq2N+2$，故 $r_k\geq N+1$，得到 $a_{r_k}\to L$。
+
+一般的充要条件为 $s_k\to+\infty$，即对每个正整数 $N$，存在 $K$，使 $k>K$ 时 $s_k>N$。若有此条件，用上面的 $N$ 选 $K$ 即得充分性。反过来，对 $a_n=1/n$ 必有 $1/s_k\to0$。给定正整数 $N$，按误差 $1/N$ 取 $K$，则 $k>K$ 时 $1/s_k<1/N$，故 $s_k>N$。
+:::
+
+::: exercise {#ex-calc-155 title="计算 · 三种余数与全部子列极限"}
+从 $n=1$ 起，令 $r_n$ 为 $n$ 除以 $3$ 的非负余数，令
+
+$$
+a_n=r_n+\frac{\left(-1\right)^n}{n}.
+$$ {numbered=false}
+
+求全部子列极限、上下极限和尾列宽度的极限。是否每个介于上下极限之间的数都能由子列逼近？
+
+**提示**　先固定余数，再从一个任意的收敛子列中继续抽取。
+:::
+
+::: solution {fold="closed"}
+因 $0\leq r_n\leq2$ 且扰动的绝对值不超过 $1$，原列有界。对 $j=0,1,2$，取 $n_k=3k+j$。误差 $1/\left(3k+j\right)$ 趋于零，故 $a_{n_k}\to j$。
+
+任一收敛子列的下标中至少有一种余数出现无穷多次，否则总共只有有限个下标。保留同余的下标，极限不变，又必等于这个余数。因此子列极限恰为 $0,1,2$。由 @ref(thm-calc-extreme-limits)，下极限为 $0$，上极限为 $2$，故 $u_N-l_N\to2$。例如 $1/2$ 就不能由子列逼近。
+:::
+
+::: exercise {#ex-calc-156 title="证明 · 区间套内任意选点"}
+设 $I_k=\left[\alpha_k,\beta_k\right]$ 满足 @ref(thm-calc-nested-intervals) 的假设。证明区间长度趋于零当且仅当每一种选法 $x_k\in I_k$ 都使 $\left(x_k\right)$ 收敛。题设没有要求不同选法的极限相同。
+
+**提示**　若有两个不同的公共点，能否只用这两个点构造一个发散数列？
+:::
+
+::: solution {fold="closed"}
+若长度趋于零，记唯一公共点为 $c$。由 $\left\lvert x_k-c\right\rvert\leq\beta_k-\alpha_k$ 及夹逼定理，任意选法都有 $x_k\to c$。
+
+反过来，若长度不趋于零，闭区间套定理保证存在两个不同的公共点 $a,b$。奇数次选 $a$，偶数次选 $b$，每次都在指定区间内，却有两个极限不同的常数子列，矛盾。因而长度必须趋于零，这也说明不同选法最终得到同一个极限。
+:::
+
+::: exercise {#ex-calc-157 title="估计 · 由相邻差给出余项界"}
+设实数列的相邻两项对每个正整数 $j$ 都满足
+
+$$
+\left\lvert a_{j+1}-a_j\right\rvert
+\leq\frac{1}{j\left(j+1\right)}.
+$$ {numbered=false}
+
+不用单调性证明它收敛，并给出只依赖于 $n$ 的误差上界。该上界能否对每个 $n$ 同时取到？
+
+**提示**　把每步的界写成两个倒数之差。
+:::
+
+::: solution {fold="closed"}
+当 $m>n$ 时，由三角不等式和逐项相消，
+
+$$
+\begin{aligned}
+\left\lvert a_m-a_n\right\rvert
+&\leq\sum_{j=n}^{m-1}\frac1{j\left(j+1\right)}\\
+&=\sum_{j=n}^{m-1}\left(\frac1j-\frac1{j+1}\right)\\
+&=\frac1n-\frac1m<\frac1n.
+\end{aligned}
+$$ {numbered=false}
+
+给定 $\varepsilon>0$，取正整数 $N>1/\varepsilon$。若两个下标都超过 $N$，就用较小的下标作 $n$，相等时差为零。故原列是柯西列。由 @ref(thm-calc-cauchy) 存在极限 $L$。固定 $n$ 让 $m$ 趋于无穷，得 $\left\lvert L-a_n\right\rvert\leq1/n$。取 $a_n=1/n$，相邻差的绝对值等于题给上界，且到极限零的距离恰为 $1/n$。
+:::
+
+::: exercise {#ex-calc-158 title="反例 · 有界且相邻差趋于零"}
+将以下各段按 $k=1,2,\ldots$ 顺次连接成一个数列。第 $k$ 段先从 $0$ 以步长 $1/k$ 上升到 $1$，再以相同步长下降到 $0$，段末与下一段段首的两个零都保留。求全部子列极限。这个有界数列是否满足柯西条件？
+
+**提示**　给定 $0\leq t\leq1$，在每段上升部分选一个不超过 $t$ 的最近网格点。
+:::
+
+::: solution {fold="closed"}
+第 $k$ 段有 $2k+1$ 项。段内相邻差的绝对值是 $1/k$，段间为零。给定正误差，取 $K$ 使 $1/K$ 小于该误差，从第 $K$ 段起所有相邻差的绝对值都小于它。
+
+每段都有 $0$ 与 $1$，任一尾列都包含完整的一段。取 $\varepsilon_0=1$ 即否定柯西条件。
+
+给定 $t\in\left[0,1\right]$，在第 $k$ 段取 $y_k=\left\lfloor kt\right\rfloor/k$。由于每段只取一项，原下标严格递增。又
+
+$$
+0\leq t-y_k<1/k,
+$$ {numbered=false}
+
+故 $y_k\to t$。每一项都在 $\left[0,1\right]$ 中，保序性排除了区间外的子列极限。因此子列极限集为整个闭区间。
+:::
+
+::: exercise {#ex-calc-159 title="判据 · 从每个子列再抽取"}
+设 $L\in\RR$。证明 $a_n\to L$ 当且仅当原列的每个子列都含有一个收敛到 $L$ 的子列。这里需要先假设原列有界吗？
+
+**提示**　从 @ref(eq-calc-seq-negation) 出发，能否让每次选到的项都落在同一条开误差带之外？
+:::
+
+::: solution {fold="closed"}
+若 $a_n\to L$，连续两次应用 @ref(prop-calc-subsequence-limit) 即得必要性。
+
+反过来，若原列不趋于 $L$，有一个固定的 $\varepsilon_0>0$，对任意正整数 $N$ 都能找到 $n>N$ 使 $\left\lvert a_n-L\right\rvert\geq\varepsilon_0$。先取 $N=1$ 得到 $n_1$，再依次取 $N=n_k$ 得到 $n_{k+1}$。这样抽出的子列中每项到 $L$ 的距离都至少为 $\varepsilon_0$，继续抽取也无法收敛到 $L$，矛盾。两个方向均不需要有界性假设。
+:::
+
+::: exercise {#ex-calc-160 title="不等式 · 两列之和的上极限"}
+设 $\left(a_n\right),\left(b_n\right)$ 是有界实数列。证明
+
+$$
+\begin{aligned}
+&\limsup_{n\to\infty}\left(a_n+b_n\right)\\
+&\leq\limsup_{n\to\infty}a_n
++\limsup_{n\to\infty}b_n.
+\end{aligned}
+$$ {numbered=false}
+
+举一个严格不等的例子。若 $\left(b_n\right)$ 收敛，证明等号成立。
+
+**提示**　先比较同一条尾列上的上界。要反向估计，可选使 $a_n$ 接近其上极限的子列。
+:::
+
+::: solution {fold="closed"}
+记三列 $a_n,b_n,a_n+b_n$ 的尾列上确界分别为 $u_N,v_N,w_N$。和列由三角不等式有界。对 $n>N$ 有 $a_n+b_n\leq u_N+v_N$，故 $w_N\leq u_N+v_N$。让 $N$ 趋于无穷，用保序性和加法法则即得所求。
+
+取 $a_n=\left(-1\right)^n$、$b_n=-a_n$。两列的上极限都是 $1$，和列恒为 $0$。两列分别达到上界的下标奇偶性不同。
+
+若 $b_n\to B$，则它的上极限为 $B$。记 $\left(a_n\right)$ 的上极限为 $A$。由 @ref(thm-calc-extreme-limits) 取 $a_{n_k}\to A$，沿相同下标必有 $b_{n_k}\to B$。于是 $A+B$ 是和列的子列极限，和列的上极限至少为 $A+B$。结合已证的不等式得到等号。
+:::
+
+::: exercise {#ex-calc-161 title="综合 · 只用单调收敛抽取子列"}
+不用闭区间套，证明任意实数列都有一个单调子列。由此给出 @ref(thm-calc-bw) 的另一种证明，并指出哪一步用到有界性。
+
+**提示**　考察满足「不小于所有后续项」的下标。这样的下标有无穷多个时怎样选？只有有限多个时怎样选？
+:::
+
+::: solution {fold="closed"}
+令 $P$ 由满足下述条件的正整数 $n$ 组成，即对每个 $m>n$ 都有 $a_n\geq a_m$。
+
+若 $P$ 无限，依次取 $P$ 的最小元，再取其中大于上次下标的最小元。无限性保证每次都能继续。由定义，选出的项单调不增，允许相等。
+
+若 $P$ 有限，取 $n_1$ 大于其中全部元素。若 $P$ 为空，可取 $n_1=1$。已有 $n_k$ 时，因为 $n_k\notin P$，否定定义就给出某个 $n_{k+1}>n_k$ 满足 $a_{n_{k+1}}>a_{n_k}$。新下标仍不在 $P$ 中，故能抽得严格递增子列。
+
+以上两种抽取都没有用到有界性。若原列有界，抽出的单调子列也有界，应用 @ref(thm-calc-mct) 即得收敛子列。
 :::

@@ -5,6 +5,7 @@ chapters:
   - 01-limits-and-continuity.md
   - 01a-sequences-and-limits.md
   - 01b-subsequences-and-function-limits.md
+  - 01c-function-limits-and-continuity.md
   - 02-single-variable-calculus.md
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -26,4 +27,6 @@ chapters:
 
 **数列极限**　从[误差带](../chapters/ch-calc-sequences.html#sec-calc-limits)读出临界下标，比较[平方下标上的例外项](../chapters/ch-calc-sequences.html#exa-calc-seq-squares)。计算时可先看[四则运算与夹逼](../chapters/ch-calc-sequences.html#sec-calc-seq-arithmetic)，再用[矩形边长迭代](../chapters/ch-calc-sequences.html#exa-calc-seq-newton)检验[单调有界收敛定理](../chapters/ch-calc-sequences.html#thm-calc-mct)的条件。实验 4–6 和[第 147 题](../chapters/ch-calc-exercises.html#ex-calc-147)至[第 153 题](../chapters/ch-calc-exercises.html#ex-calc-153)配合本章使用。
 
-接着读[子列与柯西列](../chapters/ch-calc-subsequences.html#sec-calc-subsequences)、[函数极限](../chapters/ch-calc-subsequences.html#sec-calc-function-limits)和[连续性](../chapters/ch-calc-subsequences.html#sec-calc-continuity)。[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。
+**收敛判据**　把 [交替数列](../chapters/ch-calc-subsequences.html#fig-calc-subsequence-branches) 按奇偶下标拆开，再看 [二分抽取](../chapters/ch-calc-subsequences.html#fig-calc-bw-halves) 怎样找出收敛子列。无需预知极限时，可以用 [柯西准则](../chapters/ch-calc-subsequences.html#thm-calc-cauchy) 或比较 [上极限与下极限](../chapters/ch-calc-subsequences.html#sec-calc-limsup)。实验 7–9 和 [第 154 题](../chapters/ch-calc-exercises.html#ex-calc-154) 至 [第 161 题](../chapters/ch-calc-exercises.html#ex-calc-161) 配合本章使用。
+
+接着读[函数极限](../chapters/ch-calc-function-limits.html#sec-calc-function-limits)和[连续性](../chapters/ch-calc-function-limits.html#sec-calc-continuity)。[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。
