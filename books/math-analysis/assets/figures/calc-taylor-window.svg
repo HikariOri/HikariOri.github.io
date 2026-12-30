@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 391" width="444" height="391" role="img" aria-labelledby="title desc">
+  <title id="title">正弦近似的保证范围</title>
+  <desc id="desc">以千分之一为限，二阶、三阶、四阶公式给出三个逐次增大的半径。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:2 }
+    .curve { stroke:var(--good); stroke-width:4 }
+    .step { stroke:var(--warm); stroke-width:3 }
+    .guide { stroke:var(--axis); stroke-dasharray:5 5 }
+    .orange { fill:var(--warm) }
+  </style>
+  <text x="222" y="56">一次式，用二阶公式</text>
+  <path class="guide" d="M40 88H404"/>
+  <path style="stroke:var(--good);stroke-width:6" d="M174.755 88H269.245"/>
+  <circle cx="174.755" cy="88" r="6" fill="var(--good)"/>
+  <circle cx="269.245" cy="88" r="6" fill="var(--good)"/>
+  <text x="222" y="117">半径 ≈ 0.1817</text>
+  <text x="222" y="154">三次式，用三阶公式</text>
+  <path class="guide" d="M40 186H404"/>
+  <path style="stroke:var(--warm);stroke-width:6" d="M119.665 186H324.335"/>
+  <circle cx="119.665" cy="186" r="6" fill="var(--warm)"/>
+  <circle cx="324.335" cy="186" r="6" fill="var(--warm)"/>
+  <text x="222" y="215">半径 ≈ 0.3936</text>
+  <text x="222" y="252">三次式，用四阶公式</text>
+  <path class="guide" d="M40 284H404"/>
+  <path style="stroke:var(--good);stroke-width:6" d="M51.859 284H392.141"/>
+  <circle cx="51.859" cy="284" r="6" fill="var(--good)"/>
+  <circle cx="392.141" cy="284" r="6" fill="var(--good)"/>
+  <text x="222" y="313">半径 ≈ 0.6544</text>
+
+  <path d="M28 350H416l-8 -5m8 5 -8 5 M92 344v12 M222 344v12 M352 344v12"/>
+  <text x="92" y="378">−0.5</text><text x="222" y="378">0</text>
+  <text x="352" y="378">0.5</text><text x="416" y="378" class="math">x</text>
+</svg>

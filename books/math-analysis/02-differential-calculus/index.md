@@ -10,6 +10,7 @@ chapters:
   - 06-function-behavior.md
   - 07-convexity-and-curvature.md
   - 08-rates-and-newton.md
+  - 09-taylor.md
   - lab-01-mathematical-analysis.ipynb
 ---
 
@@ -48,5 +49,9 @@ chapters:
 **相关变化率与牛顿法**　比较 [梯子的两个位置](../chapters/ch-calc-rates-newton.html#fig-calc-ladder-rates)，再从 [注水流量](../chapters/ch-calc-rates-newton.html#exa-calc-cone-flow) 求水面速度。反过来，用 [切线近似方程的根](../chapters/ch-calc-rates-newton.html#sec-calc-newton)。先看 [怎样选起点](../chapters/ch-calc-rates-newton.html#prop-calc-newton-convex)，再证明 [局部误差估计](../chapters/ch-calc-rates-newton.html#thm-calc-newton-local)，比较 [两点循环](../chapters/ch-calc-rates-newton.html#exa-calc-newton-cycle) 和重根处的慢收敛。
 
 **练习与实验**　做 [第 27 题](../chapters/ch-calc-exercises.html#ex-calc-27)、[第 28 题](../chapters/ch-calc-exercises.html#ex-calc-28) 和 [第 243 题](../chapters/ch-calc-exercises.html#ex-calc-243) 至 [第 250 题](../chapters/ch-calc-exercises.html#ex-calc-250)。[实验 22–24](../chapters/ch-lab-01-mathematical-analysis.html#sec-ch-lab-01-mathematical-analysis-22) 核对梯顶速度、残差与迭代轨道。
+
+**有限阶泰勒公式**　从 [平方根的两种近似](../chapters/ch-calc-taylor.html#fig-calc-taylor-root) 出发，用 [移动展开中心的证明](../chapters/ch-calc-taylor.html#eq-calc-taylor-moving) 推导 [拉格朗日余项](../chapters/ch-calc-taylor.html#eq-calc-lagrange-rem)。要求保证精度时看 [允许的步长](../chapters/ch-calc-taylor.html#fig-calc-taylor-window)，计算极限时用 [佩亚诺余项](../chapters/ch-calc-taylor.html#thm-calc-taylor-peano) 判断 [抵消后还剩哪一项](../chapters/ch-calc-taylor.html#exa-calc-taylor-cancel)。
+
+**练习与实验**　做 [第 57 题](../chapters/ch-calc-exercises.html#ex-calc-57) 至 [第 59 题](../chapters/ch-calc-exercises.html#ex-calc-59) 和 [第 251 题](../chapters/ch-calc-exercises.html#ex-calc-251) 至 [第 258 题](../chapters/ch-calc-exercises.html#ex-calc-258)。[实验 25–27](../chapters/ch-lab-01-mathematical-analysis.html#sec-ch-lab-01-mathematical-analysis-25) 检验二次修正、误差界与换中心的效果。
 
 **进一步阅读**　从随时间变化的流量求总量，见 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。

@@ -9,7 +9,7 @@ title: "随机积分与 Ito 微积分"
 
 ## 随机微积分的动机与 Ito 乘法规则 {#sec-sp-ito-motivation}
 
-在经典多元微积分中，对二阶连续可微函数 $f\left(t, x\right)$ 施用二阶泰勒展开（参见@ref(math-analysis::thm-calc-taylor)），若 $x\left(t\right)$ 为光滑函数，则 $\left(\mathrm{d}x\right)^2 = \left(x'\left(t\right)\right)^2 \left(\mathrm{d}t\right)^2 = o\left(\mathrm{d}t\right)$ 在一阶微分中自动消失，由此得到链式法则 $\mathrm{d}f = f_t \dif t + f_x \dif x$。然而对于标准布朗运动，增量 $\Delta W_t$ 的标准差为 $\sqrt{\Delta t}$，其平方 $\left(\Delta W_t\right)^2$ 具有与 $\Delta t$ 同阶的期望与确定性累积极限 $\displaystyle \sum \left(\Delta W_i\right)^2 \to t$。因此在展开 $\mathrm{d}f\left(t, W_t\right)$ 时，二阶项 $\frac{1}{2} f_{xx}\left(t, W_t\right)\left(\mathrm{d}W_t\right)^2$ 绝不能丢弃，而必须保留为 $\frac{1}{2} f_{xx}\left(t, W_t\right)\dif t$。
+在经典多元微积分中，对二阶连续可微函数 $f\left(t, x\right)$ 施用二阶泰勒展开（参见 @ref(math-analysis::thm-calc-taylor-multi)），若 $x\left(t\right)$ 为光滑函数，则 $\left(\mathrm{d}x\right)^2 = \left(x'\left(t\right)\right)^2 \left(\mathrm{d}t\right)^2 = o\left(\mathrm{d}t\right)$ 在一阶微分中自动消失，由此得到链式法则 $\mathrm{d}f = f_t \dif t + f_x \dif x$。然而对于标准布朗运动，增量 $\Delta W_t$ 的标准差为 $\sqrt{\Delta t}$，其平方 $\left(\Delta W_t\right)^2$ 具有与 $\Delta t$ 同阶的期望与确定性累积极限 $\displaystyle \sum \left(\Delta W_i\right)^2 \to t$。因此在展开 $\mathrm{d}f\left(t, W_t\right)$ 时，二阶项 $\frac{1}{2} f_{xx}\left(t, W_t\right)\left(\mathrm{d}W_t\right)^2$ 绝不能丢弃，而必须保留为 $\frac{1}{2} f_{xx}\left(t, W_t\right)\dif t$。
 
 这一二次变差运算规律常简记为@ref(tab-sp-ito-multiplication)所示的 Itô 微分乘法规则：
 

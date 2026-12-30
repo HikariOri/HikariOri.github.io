@@ -5,7 +5,7 @@ title: "无穷级数、泰勒展开与积分变换"
 
 # 无穷级数、泰勒展开与积分变换
 
-微积分的核心思想之一是用简单的基本函数去逼近并分解复杂函数。本章沿着两条互补的主线展开：其一是从数项级数与一致收敛出发，建立幂级数与局部多项式逼近的泰勒定理[@apostol-calculus; @rudin-pma]；其二是基于三角函数与复指数的正交性，构建全局频域分解的傅里叶级数、连续傅里叶变换、卷积定理与拉普拉斯变换[@stein-shakarchi-fourier]。
+微积分的核心思想之一是用简单的基本函数去逼近并分解复杂函数。本章沿着两条互补的主线展开：其一是从数项级数与一致收敛出发，研究幂级数与泰勒多项式逼近原函数的条件[@apostol-calculus; @rudin-pma]；其二是基于三角函数与复指数的正交性，构建全局频域分解的傅里叶级数、连续傅里叶变换、卷积定理与拉普拉斯变换[@stein-shakarchi-fourier]。
 
 ## 数项级数与函数项级数 {#sec-calc-series}
 
@@ -79,69 +79,55 @@ $$ {#eq-calc-cauchy-hadamard}
 若函数 $f$ 在每一点的某邻域内都能表示为收敛的幂级数，称 $f$ 为实解析函数（Real Analytic Function）。解析函数必属于 $C^\infty$ 类，但反之不成立：经典反例 $g\left(x\right) = \mathrm{e}^{-1/x^2}$（$x \neq 0$）、$g\left(0\right) = 0$ 在原点处无穷阶可导且满足 $g^{(n)}\left(0\right) = 0$（$\forall n \geq 0$），其在原点的泰勒级数恒为零，却仅在 $x = 0$ 这一点等于 $g\left(x\right)$。
 :::
 
-### 一元泰勒定理与多元泰勒展开
+### 有限阶公式与积分余项
 
-泰勒定理指出：足够光滑的函数在展开点附近可由高阶多项式精确逼近，并给出截断余项的显式解析表达。
+由 @ref(thm-calc-taylor, text="一元泰勒定理")，用 $a$ 处的导数写成的多项式 $P_n(x;a)$ 与函数值相差 $R_n(x;a)$。@ref(eq-calc-lagrange-rem, text="拉格朗日余项") 用一个中间点处的导数表示这个差。学过积分后，还可以用整段区间上的导数表示它。
 
-::: theorem {#thm-calc-taylor title="泰勒定理（Taylor's Theorem）"}
-设函数 $f$ 在包含展开中心 $a$ 的闭区间上具有直至 $n$ 阶的连续导数，并在开区间内部具有 $\left(n + 1\right)$ 阶导数，则对区间内任意 $x$，成立泰勒展开
-
-$$
-f\left(x\right) = \sum_{k=0}^n \frac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k + R_n\left(x\right),
-$$ {#eq-calc-taylor}
-
-  其中余项 $R_n\left(x\right)$ 具有以下两种标准形式：
-
-1. 拉格朗日余项（Lagrange Remainder）：存在严格介于 $a$ 与 $x$ 之间的点 $\xi$，使得
+::: proposition {#prop-calc-integral-rem title="积分余项（integral remainder）"}
+设 $n\geq0$ 为整数，$f$ 在含有 $a,x$ 的闭区间上有直到 $n+1$ 阶的连续导数。记 $R_n(x)=f(x)-P_n(x;a)$。令 $K_j(t)=(x-t)^j/j!$，其中 $j\geq0$ 为整数。则
 
 $$
-R_n\left(x\right) = \frac{f^{(n+1)}\left(\xi\right)}{\left(n + 1\right)!}\left(x - a\right)^{n+1}.
-$$ {#eq-calc-lagrange-rem}
-
-2. 积分余项（Integral Remainder）：若 $f^{(n+1)}$ 连续，则
-
-$$
-R_n\left(x\right) = \frac{1}{n!}\int_a^x \left(x - t\right)^n f^{(n+1)}\left(t\right)\dif t.
+\begin{aligned}
+&R_n(x)\\
+&=\int_a^x K_n(t)f^{(n+1)}(t)\dif t.
+\end{aligned}
 $$ {#eq-calc-integral-rem}
-
-  当且仅当 $\displaystyle \lim_{n \to \infty} R_n\left(x\right) = 0$ 时，$f\left(x\right)$ 在该点等于其无穷泰勒级数 $\displaystyle \sum_{k=0}^\infty \frac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k$。
 :::
 
 ::: proof
-先证拉格朗日余项 @ref(eq-calc-lagrange-rem)。当 $x = a$ 时显然成立；固定 $x \neq a$，选取常数 $M$ 使得
-
-$$
-f\left(x\right) = \sum_{k=0}^n \frac{f^{(k)}\left(a\right)}{k!}\left(x - a\right)^k + M \left(x - a\right)^{n+1},
-$$ {numbered=false}
-
-  构造关于变量 $t$（介于 $a$ 与 $x$ 之间）的辅助函数
-
-$$
-\varphi\left(t\right) = f\left(x\right) - \sum_{k=0}^n \frac{f^{(k)}\left(t\right)}{k!}\left(x - t\right)^k - M\left(x - t\right)^{n+1}.
-$$ {numbered=false}
-
-  直接验证得 $\varphi\left(x\right) = 0$ 且由 $M$ 的选取有 $\varphi\left(a\right) = 0$。对 $\varphi\left(t\right)$ 逐项求导，利用乘积法则展开后相邻项形成裂项相消：
+当 $n=0$ 时，由 @ref(eq-calc-ftc, text="牛顿–莱布尼茨公式")，
 
 $$
 \begin{aligned}
-\varphi'\left(t\right) &= -\frac{f^{(n+1)}\left(t\right)}{n!}\left(x - t\right)^n + \left(n + 1\right) M \left(x - t\right)^n \\
-  &= \left(\left(n + 1\right) M - \frac{f^{(n+1)}\left(t\right)}{n!}\right)\left(x - t\right)^n.
+R_0(x)&=f(x)-f(a)\\
+&=\int_a^x f'(t)\dif t.
 \end{aligned}
 $$ {numbered=false}
 
-  对 $\varphi$ 在 $a$ 与 $x$ 构成的闭区间上应用罗尔@ref(thm-calc-rolle)，存在严格介于 $a$ 与 $x$ 之间的 $\xi$ 使 $\varphi'\left(\xi\right) = 0$。因 $x - \xi \neq 0$，立即解得 $M = \frac{f^{(n+1)}\left(\xi\right)}{\left(n + 1\right)!}$，即证@ref(eq-calc-lagrange-rem)。
-
-  再证积分余项 @ref(eq-calc-integral-rem)。对 $n$ 施数学归纳法：当 $n = 0$ 时，由牛顿–莱布尼茨公@ref(eq-calc-ftc)有 $\displaystyle f\left(x\right) - f\left(a\right) = \int_a^x f'\left(t\right)\dif t$，成立。假设对 $n - 1$ 成立，对余项 $\displaystyle R_{n-1}\left(x\right) = \frac{1}{\left(n - 1\right)!}\int_a^x \left(x - t\right)^{n-1} f^{(n)}\left(t\right)\dif t$ 施用分部积分 @ref(eq-calc-ibp)（取 $u = f^{(n)}\left(t\right)$，$\mathrm{d}v = \frac{\left(x - t\right)^{n-1}}{\left(n - 1\right)!}\dif t$，对应 $v = -\frac{\left(x - t\right)^n}{n!}$），得
+设 $n\geq1$，结论对 $n-1$ 成立。注意到 $K_n'=-K_{n-1}$。在归纳假设的积分中用 @ref(eq-calc-ibp, text="分部积分")，取 $u=f^{(n)}(t)$、$v=-K_n(t)$，得
 
 $$
 \begin{aligned}
-R_{n-1}\left(x\right) &= \left[-\frac{\left(x - t\right)^n}{n!} f^{(n)}\left(t\right)\right]_{t=a}^{t=x} + \frac{1}{n!}\int_a^x \left(x - t\right)^n f^{(n+1)}\left(t\right)\dif t \\
-  &= \frac{f^{(n)}\left(a\right)}{n!}\left(x - a\right)^n + R_n\left(x\right),
+&R_{n-1}(x)\\
+&=\int_a^x K_{n-1}(t)f^{(n)}(t)\dif t\\
+&=\left[-K_n(t)f^{(n)}(t)\right]_a^x\\
+&\quad+\int_a^x K_n(t)f^{(n+1)}(t)\dif t.
 \end{aligned}
 $$ {numbered=false}
 
-  移项即完成归纳。
+因 $K_n(x)=0$，端点项为 $K_n(a)f^{(n)}(a)$，恰是 $P_n-P_{n-1}$。两边扣去这一项，左边变成 $R_n(x)$，右边只留下所求积分。即使 $x<a$，带方向的积分也满足上述等式。若 $x=a$，余项与积分都为零。
 :::
+
+### 从有限和到泰勒级数
+
+设 $f$ 在 $a$ 附近任意阶可导。固定定义域中的 $x$，由 @ref(eq-calc-taylor) 中余项的定义，
+
+$$
+f(x)=\sum_{k=0}^{\infty}
+\frac{f^{(k)}(a)}{k!}(x-a)^k
+$$ {numbered=false}
+
+当且仅当 $n\to\infty$ 时 $R_n(x)\to0$。这里趋于无穷的是阶数，不能用固定阶数下 $x\to a$ 的小量估计代替。即便级数收敛，也须核对其和是否为 $f(x)$，上面的光滑函数 $g$ 就展示了两者的差别。
 
 展开中心取 $a = 0$ 时称为麦克劳林展开（Maclaurin Expansion）。六个最常用初等函数的麦克劳林级数汇总于@ref(tab-calc-maclaurin)，@ref(fig-calc-taylor)直观展示了 $\sin x$ 的各阶麦克劳林多项式逐步扩大逼近范围的几何过程。
 
@@ -158,15 +144,42 @@ $$ {numbered=false}
 
 ![sin x 在原点处的各阶麦克劳林多项式逼近](../assets/figures/calc_taylor_approx.png) {#fig-calc-taylor caption="sin x 在原点处的各阶麦克劳林多项式逼近"}
 
-将一元泰勒定理沿着直线段 $\phi\left(t\right) = f\left(\mathbf{x} + t\mathbf{h}\right)$（$t \in \left[0, 1\right]$）施用，并借助多元链式法则计算 $\phi'\left(0\right) = \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \mathbf{h}$ 与 $\phi''\left(0\right) = \mathbf{h}^{\mathsf{T}} \mathbf{H}_f\left(\mathbf{x}\right)\mathbf{h}$，立得多元优化与二阶极值判别的核心基础。
+### 沿直线作多元展开
+
+推广到多元函数时要特别注意方向。只沿每一条固定直线得到小量估计，还不能断定当方向也随增量变化时，余项仍有同样的阶。下面用一元拉格朗日余项处理这个问题。
 
 ::: theorem {#thm-calc-taylor-multi title="多元二阶泰勒展开"}
-设标量函数 $f \colon U \subseteq \RR^n \to \RR$ 在开集 $U$ 上二阶连续可微（$f \in C^2\left(U\right)$），则对 $\mathbf{x} \in U$ 附近充分小的增量 $\mathbf{h} \in \RR^n$，成立
+设标量函数 $f\colon U\subseteq\RR^n\to\RR$ 在开集 $U$ 上二阶连续可微。固定 $\mathbf{x}\in U$，令 $\mathbf h\to\mathbf0$，则
 
 $$
-f\left(\mathbf{x} + \mathbf{h}\right) = f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right)^{\mathsf{T}} \mathbf{h} + \frac{1}{2}\mathbf{h}^{\mathsf{T}} \mathbf{H}_f\left(\mathbf{x}\right)\mathbf{h} + o\left(\left\lVert \mathbf{h} \right\rVert^2\right).
+\begin{aligned}
+&f(\mathbf x+\mathbf h)-f(\mathbf x)\\
+&\quad=\nabla f(\mathbf x)^{\mathsf T}\mathbf h\\
+&\qquad+\tfrac12\mathbf h^{\mathsf T}\mathbf H_f(\mathbf x)\mathbf h\\
+&\qquad+o(\|\mathbf h\|^2).
+\end{aligned}
 $$ {#eq-calc-taylor-multi}
 :::
+
+::: proof
+对充分小的非零增量，线段 $\mathbf x+t\mathbf h$（$0\leq t\leq1$）落在 $U$ 内。令 $\phi(t)=f(\mathbf x+t\mathbf h)$，由多元链式法则，
+
+$$
+\begin{aligned}
+\phi'(0)&=\nabla f(\mathbf x)^{\mathsf T}\mathbf h,\\
+\phi''(t)&=\mathbf h^{\mathsf T}\mathbf H_f(\mathbf x+t\mathbf h)\mathbf h.
+\end{aligned}
+$$ {numbered=false}
+
+在 @ref(eq-calc-lagrange-rem) 中对 $\phi$ 取 $a=0$、目标点 $1$、阶数 $1$，得到
+
+$$
+\phi(1)-\phi(0)=\phi'(0)+\tfrac12\phi''(\theta)
+$$ {numbered=false}
+
+其中 $0<\theta<1$。若用 $\phi''(0)$ 代替 $\phi''(\theta)$，记两处海森矩阵之差的各元素绝对值的最大值为 $D$。因 $\|\theta\mathbf h\|\leq\|\mathbf h\|$，各元素连续且只有有限个，故 $D\to0$。二次型的差展开为 $n^2$ 项，每一项的绝对值至多为 $D\|\mathbf h\|^2$，故这次替换引入的误差为 $o(\|\mathbf h\|^2)$。
+:::
+
 
 ::: remark
 在确定性光滑路径下，增量高阶项满足 $\left(\mathrm{d}x\right)^2 = o\left(\mathrm{d}t\right)$，因此经典微分的链式法则仅保留一阶项；然而在 @ref(math-probability::part-sp, text="《概率论》随机过程与随机微积分") 中，布朗运动轨道的粗糙性导致非零二次变差 $\left(\mathrm{d}W_t\right)^2 = \mathrm{d}t$，使得泰勒展开 @ref(eq-calc-taylor-multi)中的二阶项不再消失，从而催生了随机微积分中最著名的伊藤引理。

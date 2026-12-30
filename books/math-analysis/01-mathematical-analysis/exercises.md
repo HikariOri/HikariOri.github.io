@@ -35,6 +35,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-rates-newton) 后可做 @ref(ex-calc-27)、@ref(ex-calc-28) 和 @ref(ex-calc-243) 至 @ref(ex-calc-250)，从几何约束求速度，再比较不同方程的迭代误差。
 
+学习 @ref(ch-calc-taylor) 后可做 @ref(ex-calc-57) 至 @ref(ex-calc-59) 和 @ref(ex-calc-251) 至 @ref(ex-calc-258)。先练习确定系数和估计误差，再考察对称差分、极值和增加阶数的效果。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1333,39 +1335,94 @@ $\mathrm{e}^x = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \frac{x
 :::
 
 ::: exercise {#ex-calc-57 title="一般中心泰勒展开"}
-分别将下列函数在指定中心展开至三阶：
+分别将下列函数在指定中心展开至三阶，写明余项的阶。
 
-- (a) $f\left(x\right) = \ln x,\; a = 1$；
-- (b) $f\left(x\right) = \sqrt{x},\; a = 4$；
-- (c) $f\left(x\right) = \mathrm{e}^x,\; a = 2$。
+1. $f(x)=\ln x$，$a=1$。
+2. $f(x)=\sqrt{x}$，$a=4$。
+3. $f(x)=\mathrm e^x$，$a=2$。
+
+**提示**　每一问都先令 $h=x-a$。求出前三阶导数在中心的值后，记得除以相应的阶乘。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\left(x - 1\right) - \frac{1}{2}\left(x - 1\right)^2 + \frac{1}{3}\left(x - 1\right)^3$；
-- (b) $2 + \frac{1}{4}\left(x - 4\right) - \frac{1}{64}\left(x - 4\right)^2 + \frac{1}{512}\left(x - 4\right)^3$；
-- (c) $\mathrm{e}^2\bigl[1 + \left(x - 2\right) + \frac{1}{2}\left(x - 2\right)^2 + \frac{1}{6}\left(x - 2\right)^3\bigr]$。
+三者在各自中心附近都有连续的四阶导数。在中心附近取一个包含中心的小闭区间，使它落在定义域内部，由 @ref(eq-calc-taylor-bound) 可将三阶余项写作 $O(h^4)$。
+
+**对数**　在 $1$ 处前三阶导数为 $1,-1,2$，且 $\ln1=0$。取 $h=x-1$，得
+
+$$
+\ln x=h-\frac{h^2}{2}+\frac{h^3}{3}+O(h^4).
+$$ {numbered=false}
+
+**平方根**　在 $4$ 处前三阶导数为 $1/4,-1/32,3/256$。三次系数是 $(3/256)/6=1/512$。取 $h=x-4$，得
+
+$$
+\begin{aligned}
+\sqrt x&=2+\frac h4-\frac{h^2}{64}\\
+&\quad+\frac{h^3}{512}+O(h^4).
+\end{aligned}
+$$ {numbered=false}
+
+**指数**　任意阶导数在 $2$ 处的值都是 $\mathrm e^2$。取 $h=x-2$，得
+
+$$
+\begin{aligned}
+\mathrm e^x&=\mathrm e^2\left(1+h+\frac{h^2}{2}+\frac{h^3}{6}\right)\\
+&\quad+O(h^4).
+\end{aligned}
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-58 title="利用泰勒展开求极限"}
-利用泰勒展开求解：
+利用泰勒展开求下列极限。
 
-- (a) $\displaystyle \lim_{x \to 0} \frac{\sin x - x}{x^3}$；
-- (b) $\displaystyle \lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x - x^2 / 2}{x^3}$；
-- (c) $\displaystyle \lim_{x \to 0} \frac{\ln\left(1 + x\right) - x}{x^2}$。
+1. $\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$。
+2. $\displaystyle\lim_{x\to0}\frac{\mathrm e^x-1-x-x^2/2}{x^3}$。
+3. $\displaystyle\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}$。
+
+**提示**　按分母的次数选取 @ref(eq-calc-taylor-peano) 中的阶数，检查低次项是否全部抵消。
 :::
 
 ::: solution {fold="closed"}
-- (a) $-1 / 6$；
-- (b) $1 / 6$；
-- (c) $-1 / 2$。
+在零处，正弦的三阶导数为 $-1$，指数的三阶导数为 $1$，而 $\ln(1+x)$ 的二阶导数为 $-1$。记 $B(x)=1+x+x^2/2$，分别消去低次项得
+
+$$
+\begin{aligned}
+\sin x-x&=-x^3/6+o(x^3),\\
+\mathrm e^x-B(x)&=x^3/6+o(x^3),\\
+\ln(1+x)-x&=-x^2/2+o(x^2).
+\end{aligned}
+$$ {numbered=false}
+
+前两式除以 $x^3$，末式除以 $x^2$，余下的小量都趋于零。因此所求极限依次为 $-1/6$、$1/6$、$-1/2$。
 :::
 
 ::: exercise {#ex-calc-59 title="泰勒余项误差估计"}
-使用五阶麦克劳林多项式近似计算 $\mathrm{e}^{0.1}$，利用拉格朗日余项给出误差上界，并判断该近似是否满足绝对误差小于 $10^{-8}$ 的要求。
+使用五阶麦克劳林多项式近似计算 $\mathrm e^{0.1}$，利用拉格朗日余项给出误差上界，并判断该近似是否满足绝对误差小于 $10^{-8}$ 的要求。
+
+**提示**　用 $\mathrm e^{-t}\geq1-t$ 给出区间内指数函数的上界。把截断误差与最后的舍入误差分开。
 :::
 
 ::: solution {fold="closed"}
-$P_5\left(0.1\right) \approx 1.105170917$；拉格朗日余项满足 $\left\lvert R_5\left(0.1\right) \right\rvert = \frac{\mathrm{e}^\xi \cdot 0.1^6}{720} < \frac{1.2 \times 10^{-6}}{720} \approx 1.67 \times 10^{-9} < 10^{-8}$，满足精度要求。
+各阶导数在零处均为 $1$。通分得
+
+$$
+\begin{aligned}
+P_5(0.1)&=\sum_{k=0}^5\frac{1}{10^kk!}\\
+&=\frac{13262051}{12000000}\\
+&\approx1.105170917.
+\end{aligned}
+$$ {numbered=false}
+
+指数函数为凸函数，由 @ref(prop-calc-supporting-line) 在零处的切线界，对 $0<t<0.1$ 有 $\mathrm e^{-t}\geq1-t>9/10$。因此 $\mathrm e^t<10/9$，由 @ref(eq-calc-lagrange-rem) 得
+
+$$
+\begin{aligned}
+0<R_5(0.1)&<\frac{10}{9}\frac{10^{-6}}{720}\\
+&<1.55\cdot10^{-9}.
+\end{aligned}
+$$ {numbered=false}
+
+保留九位小数的舍入误差至多为 $0.5\cdot10^{-9}$。两项相加仍小于 $10^{-8}$，故写出的近似值也满足要求。
 :::
 
 ::: exercise {#ex-calc-60 title="一致收敛与解析性"}
@@ -4862,4 +4919,155 @@ $$
 $$ {numbered=false}
 
 第二项来自两个倒数之差，通分后分母绝对值至少为 $m^2$。两边乘以 $e^2$ 即得结论。@ref(exa-calc-newton-fractional) 中二阶导数与零处的差正比于 $\sqrt{|x|}$，不能满足本题的附加条件。
+:::
+
+### 有限阶泰勒公式
+
+::: exercise {#ex-calc-251 title="基础 · 离开原点的多项式"}
+求 $f(x)=1/x$ 在 $2$ 处的三阶泰勒多项式。直接通分求精确余项，并判断在 $[3/2,5/2]$ 上近似值偏高还是偏低。
+
+**提示**　把 $x$ 写成 $2+h$，将公比取为 $-h/2$。
+:::
+
+::: solution {fold="closed"}
+由 @ref(eq-calc-taylor-geometric)，在 $h=x-2$ 时有
+
+$$
+\begin{aligned}
+P_3(x)&=\frac12-\frac h4+\frac{h^2}{8}-\frac{h^3}{16},\\
+\frac1x-P_3(x)&=\frac{h^4}{16(2+h)}.
+\end{aligned}
+$$ {numbered=false}
+
+余项在零位移附近为 $O(h^4)$，故由 @ref(prop-calc-taylor-unique) 这就是所求多项式。在给定区间内分母为正，除中心处取等外，近似值都偏低。
+:::
+
+::: exercise {#ex-calc-252 title="计算 · 公共项消失以后"}
+求极限
+
+$$
+\lim_{x\to0}\frac{\mathrm e^{x^2}-1-\sin^2 x}{x^4}.
+$$ {numbered=false}
+
+**提示**　先在 $\mathrm e^u$ 中取 $u=x^2$。对正弦先展开再平方。
+:::
+
+::: solution {fold="closed"}
+由 @ref(eq-calc-taylor-peano)，有
+
+$$
+\begin{aligned}
+\mathrm e^{x^2}-1&=x^2+\frac{x^4}{2}+o(x^4),\\
+\sin^2 x&=x^2-\frac{x^4}{3}+o(x^4).
+\end{aligned}
+$$ {numbered=false}
+
+第二式的四次项来自 $2x(-x^3/6)$。相减后 $x^2$ 抵消，除以 $x^4$ 再取极限，结果为 $1/2+1/3=5/6$。
+:::
+
+::: exercise {#ex-calc-253 title="估计 · 左右两边的对数"}
+用 $x-x^2/2$ 近似 $\ln(1+x)$。给出在 $|x|\leq1/5$ 上的统一误差界，并说明同样大小的正负位移中，哪一边的绝对误差较大。
+
+**提示**　三阶导数严格递减。比较两个中间点，不需要知道它们的精确位置。
+:::
+
+::: solution {fold="closed"}
+三阶导数为 $2/(1+x)^3$，在区间上不超过 $2(5/4)^3$。绝对误差不超过
+
+$$
+\frac{2}{6}\left(\frac54\right)^3
+\left(\frac15\right)^3=\frac1{192}.
+$$ {numbered=false}
+
+对 $0<h\leq1/5$，正负两侧的中间点分别满足 $0<\xi_+<h$ 和 $-h<\xi_-<0$。两侧绝对误差都等于 $h^3$ 乘以相应三阶导数再除以 $6$。因 $\xi_-<\xi_+$，负侧绝对误差严格较大。带符号的余项则在负侧为负、正侧为正。
+:::
+
+::: exercise {#ex-calc-254 title="推导 · 中心差商为何更准"}
+设 $f$ 在 $a$ 附近三次连续可导。求中心差商与 $f'(a)$ 之差除以 $h^2$ 后的极限。若邻域内 $|f'''|\leq M$，再给出差商误差的上界。
+
+**提示**　在同一中心分别取位移 $h$ 和 $-h$。第一问用三阶佩亚诺余项，第二问用二阶拉格朗日余项。
+:::
+
+::: solution {fold="closed"}
+对 $h\ne0$ 记
+
+$$
+D_h=\frac{f(a+h)-f(a-h)}{2h}.
+$$ {numbered=false}
+
+两式相减时常数项和二次项消失，一次与三次项都加倍。除以 $2h$ 得
+
+$$
+D_h-f'(a)=\frac{f'''(a)}6h^2+o(h^2).
+$$ {numbered=false}
+
+所求极限为 $f'''(a)/6$。求界时分别保留到二阶，各自余项的绝对值至多为 $M|h|^3/6$。相减后用三角不等式，再除以 $2|h|$，即得 $|D_h-f'(a)|\leq M h^2/6$。这里 $h$ 充分小，使两个取样点及其间的点都在邻域内。
+:::
+
+::: exercise {#ex-calc-255 title="应用 · 二阶导数判别失效以后"}
+设 $m\geq2$，$f$ 满足 @ref(thm-calc-taylor-peano) 的 $m$ 阶假设，在 $a$ 处从一阶到 $m-1$ 阶导数全为零，$f^{(m)}(a)\ne0$。证明当 $m$ 为偶数时，首个非零导数的符号决定严格局部极值的类型，当 $m$ 为奇数时，$a$ 不是极值点。
+
+**提示**　先把函数增量除以 $h^m$，证明商在充分小的去心邻域内不变号。
+:::
+
+::: solution {fold="closed"}
+设 $c=f^{(m)}(a)/m!$。泰勒公式给出
+
+$$
+\frac{f(a+h)-f(a)}{h^m}=c+o(1).
+$$ {numbered=false}
+
+取 $|h|$ 充分小且非零，使右边的小量绝对值小于 $|c|/2$，商与 $c$ 同号。若 $m$ 为偶数，$h^m>0$，故 $c>0$ 时为严格局部极小，$c<0$ 时为严格局部极大。若 $m$ 为奇数，左右两侧的增量异号，不存在局部极值。
+:::
+
+::: exercise {#ex-calc-256 title="辨析 · 余项能否直接求导"}
+构造在零附近连续可导的函数 $r$，使 $r(x)=o(x^2)$，但 $r'(x)$ 不是 $o(x)$。若另知 $r$ 在零处二阶可导，结论会怎样？
+
+**提示**　先看 @ref(exa-calc-peano-converse)。增加假设后，用多项式的唯一性确定二阶导数。
+:::
+
+::: solution {fold="closed"}
+取 $r(0)=0$，$r(x)=x^3\sin(1/x)$（$x\ne0$）。由差商得 $r'(0)=0$。非零处的导数为 $3x^2\sin(1/x)-x\cos(1/x)$，趋于零，故导数连续。虽然 $r(x)/x^2\to0$，但沿 $x=1/(2k\pi)$ 有 $r'(x)/x=-1$。
+
+若另知二阶可导，二阶佩亚诺公式和 $r(x)=o(x^2)$ 说明其二阶泰勒多项式恒为零，故 $r'(0)=r''(0)=0$。在零处对 $r'$ 使用导数定义便得 $r'(x)/x\to0$。
+:::
+
+::: exercise {#ex-calc-257 title="证明 · 用固定中心反复应用罗尔定理"}
+设 $f$ 满足 @ref(thm-calc-taylor) 的假设，固定 $x\ne a$。不用移动展开中心，证明拉格朗日余项公式。
+
+**提示**　从 $f(t)-P_n(t;a)$ 中减去 $M(t-a)^{n+1}$，使所得函数在 $x$ 处为零。它在 $a$ 处的哪些导数为零？
+:::
+
+::: solution {fold="closed"}
+令 $M=R_n(x;a)/(x-a)^{n+1}$，取
+
+$$
+\begin{aligned}
+G(t)&=f(t)-P_n(t;a)\\
+&\quad-M(t-a)^{n+1}.
+\end{aligned}
+$$ {numbered=false}
+
+有 $G(x)=0$，且 $G^{(j)}(a)=0$ 对 $0\leq j\leq n$ 成立。令 $x_0=x$。若已有 $G^{(j)}(x_j)=0$ 且 $j\leq n$，则在 $a$ 与 $x_j$ 之间对 $G^{(j)}$ 用罗尔定理，得到内点 $x_{j+1}$ 使 $G^{(j+1)}(x_{j+1})=0$。所需的闭区间连续性只用到前 $n$ 阶。
+
+如此用 $n+1$ 次，取 $\xi=x_{n+1}$。因多项式 $P_n$ 的 $n+1$ 阶导数为零，得到 $f^{(n+1)}(\xi)=(n+1)!M$。代回即得结论。
+:::
+
+::: exercise {#ex-calc-258 title="综合 · 一个区间上同时保证精度"}
+对 $\mathrm e^x$ 在零处的 $n$ 阶多项式，证明在任意固定区间 $[-A,A]$（$A>0$）上，给定 $\varepsilon>0$，可以找到同一个 $N$，使所有 $n\geq N$ 及整个区间内的 $x$ 都满足 $|R_n(x;0)|<\varepsilon$。能否让某个固定的多项式在整条实线上误差都小于 $1$？
+
+**提示**　比较相邻两阶误差上界之比。第二问看负半轴。
+:::
+
+::: solution {fold="closed"}
+由 @ref(eq-calc-taylor-bound)，在整个区间上有
+
+$$
+|R_n(x;0)|\leq b_n
+=\mathrm e^A\frac{A^{n+1}}{(n+1)!}.
+$$ {numbered=false}
+
+取非负整数 $m$ 使 $m+2\geq2A$。当 $n\geq m$ 时，$b_{n+1}/b_n=A/(n+2)\leq1/2$。于是 $b_{m+j}\leq2^{-j}b_m$。选非负整数 $j$ 使右端小于 $\varepsilon$，取 $N=m+j$ 即可。选取过程与具体的 $x$ 无关。
+
+若多项式非常数，则当 $x\to-\infty$ 时其绝对值趋于无穷，而指数函数趋于零。若多项式为常数，则当 $x\to+\infty$ 时误差无界。因此不存在这样的多项式。
 :::

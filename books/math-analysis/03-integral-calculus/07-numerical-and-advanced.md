@@ -11,13 +11,21 @@ title: "数值微积分、变分法与高阶分析导引"
 
 ### 有限差分数值微分与自动微分
 
-对足够光滑的函数 $f \in C^3$，在点 $x$ 处作泰勒展开 @ref(eq-calc-taylor)：
+设 $f$ 在 $x$ 附近四次连续可导。由 @ref(eq-calc-taylor) 和 @ref(eq-calc-taylor-bound)，对充分小的位移 $u$ 有
 
 $$
-f\left(x \pm h\right) = f\left(x\right) \pm h f'\left(x\right) + \frac{h^2}{2} f''\left(x\right) \pm \frac{h^3}{6} f'''\left(x\right) + O\left(h^4\right).
+\begin{aligned}
+f(x+u)&=f(x)+u f'(x)\\
+&\quad+\frac{u^2}{2} f''(x)\\
+&\quad+\frac{u^3}{6} f'''(x)+O(u^4).
+\end{aligned}
 $$ {numbered=false}
 
-由此可直接导出常用有限差分格式及其截断误差阶，汇总于@ref(tab-calc-finite-diff)。值得注意的是，将 $f\left(x + h\right)$ 与 $f\left(x - h\right)$ 相减使二阶项抵消，因而中心差分仅需两次函数求值即可达到二阶精度 $O\left(h^2\right)$；但实际浮点计算中步长 $h$ 不可过小，否则分子相消会放大舍入误差，需在截断误差与舍入误差间权衡。
+分别代入 $u=h,-h$。两式相减，偶次项消失，除以 $2h$ 就得到一阶导数的中心差分。要保证它有二阶精度，三次连续可导已经足够，见 @ref(ex-calc-254)。两式相加再减去 $2f(x)$，奇次项消失。除以 $h^2$ 后，四次余项给出二阶导数近似的 $O(h^2)$ 误差。
+
+三次连续可导一般不能保证后一结论。例如 $f(t)=|t|^{7/2}$ 在零处的前三阶导数都为零，两侧三阶导数的绝对值均为 $105\sqrt{|t|}/8$，趋于零。但在 $x=0$ 处，二阶中心差分为 $2|h|^{3/2}$，它与 $h^2$ 之比无界。
+
+@ref(tab-calc-finite-diff) 汇总了上述四次连续可导条件下的截断误差阶。实际浮点计算中，步长过小会使函数值相减后的舍入误差在除以步长或其平方时被放大。
 
 ::: table {#tab-calc-finite-diff caption="一维有限差分数值微分格式与截断误差阶"}
 | **差分格式** | **离散近似公式** | **截断误差阶** |
