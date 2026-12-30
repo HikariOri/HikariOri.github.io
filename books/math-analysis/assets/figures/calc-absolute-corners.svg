@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 382" width="444" height="382" role="img" aria-labelledby="title desc">
+  <title id="title">绝对值曲线的五个候选点</title>
+  <desc id="desc">左端点最高，中间的驻点只是局部极大值点。两个尖角处有共同的最小值零。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-dasharray:5 4 }
+    .level { stroke-width:2.2; stroke-dasharray:7 5 }
+    .graph { stroke:var(--good); stroke-width:3.6 }
+    .mark { stroke:var(--warm); stroke-width:2.6 }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path class="guide" d="M44 310V46H252M408 200V310"/>
+  <path d="M20 310H434M426 304L434 310L426 316M252 338V15M246 23L252 15L258 23"/>
+  <path class="level" d="M25 222H423"/>
+  <path class="graph" d="M44 46Q96 222 148 310Q252 134 356 310Q382 266 408 200"/>
+  <circle cx="44" cy="46" r="5.5" fill="var(--good)"/><circle cx="408" cy="200" r="5.5" fill="var(--good)"/>
+  <circle cx="252" cy="222" r="5.5" fill="var(--ink)"/>
+  <g fill="var(--warm)"><circle cx="148" cy="310" r="6"/><circle cx="356" cy="310" r="6"/></g>
+  <text class="math" x="274" y="26">y</text><text class="math" x="430" y="295">x</text>
+  <text class="num" x="230" y="38">3</text><text class="num" x="213" y="210">1</text>
+  <text class="num" x="44" y="338">−2</text><text class="num" x="148" y="338">−1</text>
+  <text class="num" x="236" y="338">0</text><text class="num" x="356" y="338">1</text><text class="num" x="408" y="338">3/2</text>
+  <text class="good" x="96" y="32">全局最大值</text>
+  <text x="165" y="156">局部极大值</text><path d="M192 163L246 216"/>
+  <text class="num good" x="401" y="182">5/4</text>
+  <text class="warm" x="252" y="368">两处同取最小值</text>
+  <path d="M157 321L181 352M347 321L323 352" style="stroke:var(--warm)"/>
+</svg>

@@ -29,6 +29,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-lhopital) 后可做 @ref(ex-calc-6) 和 @ref(ex-calc-219) 至 @ref(ex-calc-226)。先选取适当的商，再检验适用条件，最后比较函数比和导数比的误差。
 
+学习 @ref(ch-calc-function-behavior) 后可做 @ref(ex-calc-21)、@ref(ex-calc-25)、@ref(ex-calc-29)、@ref(ex-calc-30) 和 @ref(ex-calc-227) 至 @ref(ex-calc-234)。先从导数找出单调区间，再比较局部极值、端点值和所有允许位置的函数值。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -729,11 +731,24 @@ $t=1$ 时到达 $\left(2,0\right)$，斜率为 $1$，故这一支的切线为 $y
 ### 中值定理、极值与导数应用
 
 ::: exercise {#ex-calc-21 title="单调性与局部极值"}
-分析函数 $f\left(x\right) = x^3 - 3x^2 - 9x + 5$，求单调递增区间、单调递减区间及所有局部极值点。
+求 $f\left(x\right)=x^3-3x^2-9x+5$ 的单调区间、所有局部极值点及相应的极值。
+
+**提示**　把导数分解为两个一次因子的乘积。按零点划分区间，分别确定这两个因子的符号。
 :::
 
 ::: solution {fold="closed"}
-$f'\left(x\right) = 3\left(x - 3\right)\left(x + 1\right)$；单调递增区间 $\left(-\infty, -1\right]$ 与 $\left[3, +\infty\right)$，递减区间 $\left[-1, 3\right]$；局部极大值 $f\left(-1\right) = 10$，局部极小值 $f\left(3\right) = -22$。
+多项式处处可导，且
+
+$$
+\begin{aligned}
+f'\left(x\right)&=3x^2-6x-9\\
+&=3\left(x+1\right)\left(x-3\right).
+\end{aligned}
+$$ {numbered=false}
+
+当 $x<-1$ 时，两因子均负。当 $-1<x<3$ 时，前正后负。当 $x>3$ 时，两因子均正。因此 $f$ 在 $\left(-\infty,-1\right]$ 和 $\left[3,+\infty\right)$ 上分别严格递增，在 $\left[-1,3\right]$ 上严格递减。应用判据时只要求区间内部的导数有相应符号，故两个分界点都可纳入相邻的单调区间。
+
+导数在 $-1$ 处由正变负，在 $3$ 处由负变正。代入得局部极大值 $f\left(-1\right)=10$ 和局部极小值 $f\left(3\right)=-22$。其余点处导数非零，由费马引理知没有其他局部极值点。
 :::
 
 ::: exercise {#ex-calc-22 title="凸性、凹性与拐点"}
@@ -781,11 +796,35 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-25 title="闭区间全局最值"}
-求函数 $f\left(x\right) = x^3 - 3x + 1$ 在闭区间 $\left[-2, 3\right]$ 上的最大值和最小值。
+求 $f\left(x\right)=x^3-3x+1$ 在 $\left[-2,3\right]$ 上的最大值和最小值，列出取得它们的所有点。
+
+**提示**　比较端点与内部驻点。再将 $f\left(x\right)+1$ 因式分解，检查是否遗漏最小值点。
 :::
 
 ::: solution {fold="closed"}
-驻点 $x = \pm 1$，比较 $f\left(-2\right) = -1,\; f\left(-1\right) = 3,\; f\left(1\right) = -1,\; f\left(3\right) = 19$，最大值为 $19$（$x = 3$），最小值为 $-1$（$x = -2$ 与 $x = 1$）。
+多项式在闭区间上连续，在内部处处可导。由
+
+$$
+f'\left(x\right)=3\left(x-1\right)\left(x+1\right)
+$$ {numbered=false}
+
+知内部驻点为 $-1,1$。连同端点，按 @ref(prop-calc-extrema-candidates) 比较
+
+$$
+\begin{aligned}
+f\left(-2\right)&=-1,& f\left(-1\right)&=3,\\
+f\left(1\right)&=-1,& f\left(3\right)&=19.
+\end{aligned}
+$$ {numbered=false}
+
+最大值为 $19$，只在 $3$ 处取得。最小值为 $-1$，在 $-2$ 和 $1$ 两处取得。验算得
+
+$$
+f\left(x\right)+1
+=\left(x+2\right)\left(x-1\right)^2.
+$$ {numbered=false}
+
+在给定区间上两个因子均非负，乘积恰在上述两点为零。
 :::
 
 ::: exercise {#ex-calc-26 title="平面曲线曲率"}
@@ -818,38 +857,65 @@ $\frac{\mathrm{d} V}{\mathrm{d} t} = 4\pi r^2 \frac{\mathrm{d} r}{\mathrm{d} t} 
 迭代式 $x_{k+1} = \frac{1}{2}\left(x_k + 2 / x_k\right)$；$x_1 = 17 / 12 \approx 1.416667$，$x_2 = 577 / 408 \approx 1.414216$，$x_3 \approx 1.414214$。
 :::
 
-::: exercise {#ex-calc-29 title="优化应用：最大容积"}
-将一张边长为 $20\;\mathrm{cm}$ 的正方形纸板四角分别剪去边长为 $x$ 的正方形，然后折成无盖盒子。建立体积函数 $V\left(x\right)$，求：
+::: exercise {#ex-calc-29 title="优化应用 · 最大容积"}
+将边长为 $20\;\mathrm{cm}$ 的正方形纸板四角各剪去一个边长为 $x\;\mathrm{cm}$ 的正方形，沿剪口折成无盖盒子。忽略纸板厚度，求容积函数、$x$ 的有效范围、使容积最大的裁剪尺寸与最大容积。
 
-1. 变量的有效取值范围；
-2. 使容积最大的 $x$；
-3. 最大容积。
+**提示**　先画出底面，判断每边缩短多少。检查导数的每个零点是否对应一个盒子。
 :::
 
 ::: solution {fold="closed"}
-$V\left(x\right) = x\left(20 - 2x\right)^2$；
+底面是边长为 $20-2x$ 的正方形，盒高为 $x$，长度均以厘米计。底边和高度必须都为正，故 $0<x<10$。容积以立方厘米计，有
 
-1. $0 < x < 10$；
-2. $x = 10 / 3\;\mathrm{cm}$；
-3. $V_{\max} = 16000 / 27 \approx 592.59\;\mathrm{cm}^3$。
+$$
+\begin{aligned}
+V\left(x\right)&=x\left(20-2x\right)^2,\\
+V'\left(x\right)&=\left(20-2x\right)^2\\
+&\quad-4x\left(20-2x\right)\\
+&=\left(20-2x\right)\left(20-6x\right).
+\end{aligned}
+$$ {numbered=false}
+
+第一个因子在有效范围内为正，零点 $10$ 对应底面消失。第二个因子在 $10/3$ 处由正变负。因此在整个可行区间上，容积先严格递增再严格递减，唯一的最大值点是 $x=10/3$。
+
+应剪去边长为 $10/3\;\mathrm{cm}$ 的正方形。此时底边长为 $40/3\;\mathrm{cm}$，最大容积为
+
+$$
+\frac{10}3\left(\frac{40}3\right)^2
+=\frac{16000}{27}\approx592.59
+$$ {numbered=false}
+
+立方厘米。若延拓到闭区间，两个端点容积均为零，比较结果相同。
 :::
 
-::: exercise {#ex-calc-30 title="物理应用：运动学分析"}
-已知物体的运动轨迹为 $s\left(t\right) = t^4 - 4t^3 + 4t^2$（$t \geq 0$），求：
+::: exercise {#ex-calc-30 title="物理应用 · 运动学分析"}
+物体在时刻 $t\geq0$ 的位置是
 
-1. 速度；
-2. 加速度；
-3. 加加速度；
-4. 物体静止的时刻；
-5. 物体在正方向运动的时间区间。
+$$
+s\left(t\right)=t^4-4t^3+4t^2.
+$$ {numbered=false}
+
+求速度、加速度、加加速度、静止时刻和沿正方向运动的时间区间。哪些静止时刻能判定物体折返？
+
+**提示**　用速度的符号判断运动方向。起始时刻只能从右侧考察。
 :::
 
 ::: solution {fold="closed"}
-1. $v\left(t\right) = 4t\left(t - 1\right)\left(t - 2\right)$；
-2. $a\left(t\right) = 12t^2 - 24t + 8$；
-3. $j\left(t\right) = 24t - 24$；
-4. 静止时刻 $t = 0, 1, 2$；
-5. 正方向运动区间 $\left(0, 1\right) \cup \left(2, +\infty\right)$。
+依次对位置、速度和加速度求导，得
+
+$$
+\begin{aligned}
+v\left(t\right)&=4t^3-12t^2+8t\\
+&=4t\left(t-1\right)\left(t-2\right),\\
+a\left(t\right)&=12t^2-24t+8,\\
+j\left(t\right)&=24t-24.
+\end{aligned}
+$$ {numbered=false}
+
+在 $t=0$ 处，各阶导数按右导数理解，数值与多项式延拓后的导数相同。令 $v\left(t\right)=0$，得到三个静止时刻 $0,1,2$。
+
+对 $t>0$，两个因子 $t-1$ 和 $t-2$ 在 $0<t<1$ 时均负，在 $1<t<2$ 时异号，在 $t>2$ 时均正。因此物体在 $\left(0,1\right)$ 和 $\left(2,+\infty\right)$ 内沿正方向运动，在 $\left(1,2\right)$ 内沿负方向运动。
+
+在 $1$ 和 $2$ 处，速度都变号，物体折返。零时刻之前的运动未知，不能据此断定零时刻也发生了折返。
 :::
 
 ### 不定积分与定积分
@@ -4165,4 +4231,229 @@ $$
 $$ {numbered=false}
 
 取 $x=2k\pi+\pi/2$，分母为 $3$，比值趋于 $1/6$。取 $x=2k\pi+3\pi/2$，分母为 $1$，比值趋于 $1/2$。两个极限不同，故函数比无极限。约去共同因子虽可将导数比连续延拓到那些零点，却不能保证中值定理给出的点允许相除。
+:::
+
+### 函数的单调性与极值
+
+::: exercise {#ex-calc-227 title="基础 · 参数取到边界时"}
+设 $a\in\RR$。求使下列函数在实线上严格递增的全部 $a$。
+
+$$
+f\left(x\right)=x^3-3ax+1.
+$$ {numbered=false}
+
+**提示**　先由单调不减得到必要条件，再单独处理导数的最小值为零的情形。
+:::
+
+::: solution {fold="closed"}
+求导得 $f'\left(x\right)=3\left(x^2-a\right)$。若严格递增，必有 $f'\left(0\right)=-3a\geq0$，所以 $a\leq0$。
+
+若 $a<0$，则导数处处为正。若 $a=0$，导数非负，且只在原点为零。由 @ref(prop-calc-strict-monotone)，两种情形都严格递增。因此所求为 $a\leq0$。
+:::
+
+::: exercise {#ex-calc-228 title="计算 · 水平线与三次曲线的交点"}
+随 $b\in\RR$ 的取值，判断方程 $x^3-3x=b$ 有几个不同的实根。
+
+**提示**　求两处转折的高度。相邻的单调区间共用一个端点，数根时只能算一次。
+:::
+
+::: solution {fold="closed"}
+令 $F\left(x\right)=x^3-3x$。因 $F'\left(x\right)=3\left(x^2-1\right)$，故 $F$ 在 $\left(-\infty,-1\right]$ 上严格递增，在 $\left[-1,1\right]$ 上严格递减，在 $\left[1,+\infty\right)$ 上严格递增。
+
+有 $F\left(-1\right)=2$、$F\left(1\right)=-2$。当 $x$ 趋于负、正无穷时，$F\left(x\right)=x^3\left(1-3/x^2\right)$ 分别趋于负、正无穷。由连续性与介值定理，三段的值域依次是
+
+$$
+\left(-\infty,2\right],\quad
+\left[-2,2\right],\quad
+\left[-2,+\infty\right).
+$$ {numbered=false}
+
+每一段对值域内的每个值恰有一个原像。若 $\left\lvert b\right\rvert<2$，三个根都在各段内部，共有三个不同的实根。若 $b=2$，前两段共用根 $-1$，另一根为 $2$。若 $b=-2$，后两段共用根 $1$，另一根为 $-2$。若 $\left\lvert b\right\rvert>2$，只有一段的值域含 $b$，故只有一个实根。
+:::
+
+::: exercise {#ex-calc-229 title="辨析 · 一整段驻点"}
+设
+
+$$
+f\left(x\right)=
+\begin{cases}
+x^3,&x<0,\\
+0,&0\leq x\leq1,\\
+\left(x-1\right)^3,&x>1.
+\end{cases}
+$$ {numbered=false}
+
+求所有驻点、局部极大值点和局部极小值点。哪些局部极值是严格的？
+
+**提示**　用差商核对拼接点，再分别考察水平段内部和两个边界。
+:::
+
+::: solution {fold="closed"}
+在 $0$ 处，左右两侧差商分别为 $h^2$ 和 $0$。在 $1$ 处，左右两侧差商分别为 $0$ 和 $h^2$。它们都趋于零。在水平段内部导数恒为零，段外的导数分别为 $3x^2$ 与 $3\left(x-1\right)^2$，均为正。故驻点组成 $\left[0,1\right]$，函数在实线上单调不减。
+
+每个 $0<x<1$ 都有一个邻域使函数恒为零，因而同时是两种局部极值点。在 $0$ 处左侧值较小，右侧附近值相同。在 $1$ 处左侧附近值相同，右侧值较大。因此局部极大值点组成 $\left[0,1\right)$，局部极小值点组成 $\left(0,1\right]$。没有严格局部极值。
+:::
+
+::: exercise {#ex-calc-230 title="证明 · 反正切函数的上下界"}
+证明对 $x>0$ 有
+
+$$
+\frac{x}{1+x^2}<\arctan x<x.
+$$ {numbered=false}
+
+**提示**　考察相邻两项的差，先求出它们在 $0$ 处的值。
+:::
+
+::: solution {fold="closed"}
+令 $u\left(x\right)=x-\arctan x$，$v\left(x\right)=\arctan x-x/\left(1+x^2\right)$。两者在零处均为零。对 $x>0$，
+
+$$
+\begin{aligned}
+u'\left(x\right)&=\frac{x^2}{1+x^2}>0,\\
+v'\left(x\right)&=\frac1{1+x^2}
+-\frac{1-x^2}{\left(1+x^2\right)^2}\\
+&=\frac{2x^2}{\left(1+x^2\right)^2}>0.
+\end{aligned}
+$$ {numbered=false}
+
+由两函数在零处连续，它们都在 $\left[0,+\infty\right)$ 上严格递增。因此正数处两差都为正，移项即得结论。
+:::
+
+::: exercise {#ex-calc-231 title="计算 · 不可导点和端点并列最高"}
+令 $f\left(x\right)=\sqrt[3]{x^2}\left(x-5\right)$。求它在 $\left[-1,5\right]$ 上的全局最值和全部最值点。
+
+**提示**　用实立方根处理负数。零点处单独算差商。
+:::
+
+::: solution {fold="closed"}
+函数在闭区间上连续。对 $x\ne0$，利用 $\sqrt[3]{x^2}=\left(\sqrt[3]x\right)^2$ 得
+
+$$
+\begin{aligned}
+f'\left(x\right)
+&=\frac{2\left(x-5\right)}{3\sqrt[3]x}
++\sqrt[3]{x^2}\\
+&=\frac{5\left(x-2\right)}{3\sqrt[3]x}.
+\end{aligned}
+$$ {numbered=false}
+
+唯一驻点是 $2$。在零处，差商为 $\left(h-5\right)/\sqrt[3]h$，从右侧趋于负无穷，从左侧趋于正无穷，故不可导。比较
+
+$$
+\begin{aligned}
+f\left(-1\right)&=-6,\quad f\left(2\right)=-3\sqrt[3]4,\\
+f\left(0\right)&=f\left(5\right)=0.
+\end{aligned}
+$$ {numbered=false}
+
+由于 $\sqrt[3]4<2$，最小值为 $-6$，只在 $-1$ 处取得。最大值为 $0$，在不可导点 $0$ 与右端点 $5$ 处取得。
+:::
+
+::: exercise {#ex-calc-232 title="证明 · 二阶导数在极小值点不连续"}
+设 $f\left(0\right)=0$，当 $x\ne0$ 时，
+
+$$
+f\left(x\right)=x^2+x^4\sin\left(1/x\right).
+$$ {numbered=false}
+
+用二阶导数判别原点处的极值，再证明 $f''$ 在原点不连续。
+
+**提示**　先后用两次差商求零处的导数。零以外的二阶导数用求导法则另算。
+:::
+
+::: solution {fold="closed"}
+零处差商是 $h+h^3\sin\left(1/h\right)$，由夹逼知 $f'\left(0\right)=0$。当 $x\ne0$ 时，
+
+$$
+\begin{aligned}
+f'\left(x\right)&=2x+4x^3\sin\left(1/x\right)\\
+&\quad-x^2\cos\left(1/x\right).
+\end{aligned}
+$$ {numbered=false}
+
+因此
+
+$$
+\begin{aligned}
+\frac{f'\left(h\right)}h
+&=2+4h^2\sin\left(1/h\right)\\
+&\quad-h\cos\left(1/h\right)\to2.
+\end{aligned}
+$$ {numbered=false}
+
+故 $f''\left(0\right)=2>0$，由 @ref(thm-calc-second-test) 知零处取得严格局部极小值。对 $x\ne0$，再求导得
+
+$$
+\begin{aligned}
+f''\left(x\right)
+&=2+12x^2\sin\left(1/x\right)\\
+&\quad-6x\cos\left(1/x\right)\\
+&\quad-\sin\left(1/x\right).
+\end{aligned}
+$$ {numbered=false}
+
+取 $x_n=1/\left(2n\pi+\pi/2\right)$，则 $x_n\to0$，但 $f''\left(x_n\right)=1+12x_n^2\to1$，与 $f''\left(0\right)$ 不同。
+:::
+
+::: exercise {#ex-calc-233 title="应用 · 裁剪尺寸只能取整毫米"}
+在 @ref(ex-calc-29) 中，若剪去的边长必须是整毫米，最佳裁剪尺寸是多少？与连续取值时的最大容积相差多少立方毫米？
+
+**提示**　由单调性缩小候选范围。先把所有长度的单位换成毫米。
+:::
+
+::: solution {fold="closed"}
+设边长为 $k$ 毫米，其中 $k$ 为 $1$ 到 $99$ 的整数，容积以立方毫米计。由第 29 题，函数
+
+$$
+W\left(k\right)=k\left(200-2k\right)^2
+$$ {numbered=false}
+
+在连续变量达到 $100/3$ 前严格递增，此后严格递减。故 $k\leq33$ 时以 $33$ 最好，$k\geq34$ 时以 $34$ 最好。比较
+
+$$
+\begin{aligned}
+W\left(33\right)&=33\cdot134^2=592548,\\
+W\left(34\right)&=34\cdot132^2=592416.
+\end{aligned}
+$$ {numbered=false}
+
+所以应剪去边长为 $33$ 毫米的正方形。每立方厘米等于 $1000$ 立方毫米，损失的容积为
+
+$$
+\frac{16000000}{27}-592548
+=\frac{1204}{27}
+$$ {numbered=false}
+
+立方毫米。单调性保证只需比较相邻的两个整数，决定取舍的是这两个位置的实际容积。
+:::
+
+::: exercise {#ex-calc-234 title="拓展 · 严格极小值附近的导数能否反复变号"}
+令 $f\left(0\right)=0$，当 $x\ne0$ 时，
+
+$$
+f\left(x\right)=x^2\left(2+\sin\left(1/x\right)\right).
+$$ {numbered=false}
+
+证明原点是驻点，也是严格全局最小值点。但在零的任意小的右邻域内，$f'$ 都取到正值和负值。这个例子说明一阶导数判别法有什么局限？
+
+**提示**　先给括号内的因子找正下界。判断导数符号时，令 $1/x$ 依次取偶数倍与奇数倍的 $\pi$。
+:::
+
+::: solution {fold="closed"}
+对 $x\ne0$，有 $x^2\leq f\left(x\right)\leq3x^2$，故 $f\left(x\right)>f\left(0\right)$。又因 $\left\lvert f\left(h\right)/h\right\rvert\leq3\left\lvert h\right\rvert$，可知 $f'\left(0\right)=0$。对 $x\ne0$ 求导得
+
+$$
+\begin{aligned}
+f'\left(x\right)&=4x+2x\sin\left(1/x\right)\\
+&\quad-\cos\left(1/x\right).
+\end{aligned}
+$$ {numbered=false}
+
+令 $x_n=1/\left(n\pi\right)$，则
+
+$$
+f'\left(x_n\right)=\frac4{n\pi}-\left(-1\right)^n.
+$$ {numbered=false}
+
+当 $n$ 为正偶数时，上式为负。当 $n$ 为正奇数时，上式为正。由于两列点都从右侧趋于零，不存在一段紧靠零的右侧区间使导数恒正。可见一阶导数由负变正是严格局部极小值的充分条件，并非必要条件。
 :::

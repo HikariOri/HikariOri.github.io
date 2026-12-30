@@ -8,6 +8,7 @@ chapters:
   - 04-mean-value-theorems.md
   - 05-lhopital.md
   - 06-function-behavior.md
+  - 07-convexity-and-curvature.md
   - lab-01-mathematical-analysis.ipynb
 ---
 
@@ -35,4 +36,8 @@ chapters:
 
 **练习与实验**　做 [第 6 题](../chapters/ch-calc-exercises.html#ex-calc-6) 和 [第 219 题](../chapters/ch-calc-exercises.html#ex-calc-219) 至 [第 226 题](../chapters/ch-calc-exercises.html#ex-calc-226)。[实验 13–15](../chapters/ch-lab-01-mathematical-analysis.html#sec-ch-lab-01-mathematical-analysis-13) 检查相减时的精度损失、中值点的位置和两种速度的变化。
 
-**进一步阅读**　用导数研究 [单调性与极值](../chapters/ch-calc-function-behavior.html#sec-calc-function-behavior) 和 [曲率](../chapters/ch-calc-function-behavior.html#eq-calc-curvature)，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。
+**函数的单调性与极值**　从 [两次静止](../chapters/ch-calc-function-behavior.html#fig-calc-two-stops) 看一次折返，判断导数有零点时函数能否 [严格递增](../chapters/ch-calc-function-behavior.html#prop-calc-strict-monotone)。比较 [一阶](../chapters/ch-calc-function-behavior.html#thm-calc-first-test) 和 [二阶导数判别法](../chapters/ch-calc-function-behavior.html#thm-calc-second-test)，再看 [折点、驻点与端点](../chapters/ch-calc-function-behavior.html#fig-calc-absolute-corners) 如何一起决定最值。
+
+**练习与实验**　做 [第 21 题](../chapters/ch-calc-exercises.html#ex-calc-21)、[第 25 题](../chapters/ch-calc-exercises.html#ex-calc-25)、[第 29 题](../chapters/ch-calc-exercises.html#ex-calc-29)、[第 30 题](../chapters/ch-calc-exercises.html#ex-calc-30) 和 [第 227 题](../chapters/ch-calc-exercises.html#ex-calc-227) 至 [第 234 题](../chapters/ch-calc-exercises.html#ex-calc-234)。[实验 16–18](../chapters/ch-lab-01-mathematical-analysis.html#sec-ch-lab-01-mathematical-analysis-16) 核对运动方向、取到最小值的点和纸盒裁剪尺寸。
+
+**进一步阅读**　从 [曲线的弯曲方向](../chapters/ch-calc-convexity.html#sec-calc-convexity) 到 [曲率](../chapters/ch-calc-convexity.html#eq-calc-curvature)，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。
