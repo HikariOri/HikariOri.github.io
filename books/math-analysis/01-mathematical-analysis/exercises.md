@@ -15,6 +15,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-function-limits) 后可做 @ref(ex-calc-1)、@ref(ex-calc-2)、@ref(ex-calc-5)、@ref(ex-calc-7) 和 @ref(ex-calc-10) 的第一问，再做 @ref(ex-calc-162) 至 @ref(ex-calc-169)。
 
+学习 @ref(ch-calc-important-limits) 后可做 @ref(ex-calc-3)、@ref(ex-calc-4)、@ref(ex-calc-51) 的 (b) 和 @ref(ex-calc-170) 至 @ref(ex-calc-177)。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -62,31 +64,76 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-3 title="三角函数极限"}
-分别计算：
+计算下列极限，角度用弧度。
 
-- (a) $\displaystyle \lim_{x \to 0} \frac{\sin 5x}{x}$；
-- (b) $\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2}$；
-- (c) $\displaystyle \lim_{x \to 0} \frac{\tan 3x}{\sin 2x}$。
+- (a) $\displaystyle\lim_{x\to0}\frac{\sin 5x}{x}$。
+- (b) $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$。
+- (c) $\displaystyle\lim_{x\to0}\frac{\tan 3x}{\sin 2x}$。
+
+**提示**　先让正弦的自变量与分母一致。第二问用半角公式。
 :::
 
 ::: solution {fold="closed"}
-- (a) $5$；
-- (b) $1 / 2$（利用 $1 - \cos x = 2\sin^2\left(x / 2\right)$）；
-- (c) $3 / 2$。
+**(a)**　令 $t=5x$，则 $t\to0$ 且 $x\ne0$ 时 $t\ne0$。由 @ref(eq-calc-important-limits)，
+
+$$
+\frac{\sin 5x}{x}=5\frac{\sin t}{t}\to5.
+$$ {numbered=false}
+
+**(b)**　令 $t=x/2$，由 $1-\cos x=2\sin^2t$，有
+
+$$
+\frac{1-\cos x}{x^2}
+=\frac12\left(\frac{\sin t}{t}\right)^2\to\frac12.
+$$ {numbered=false}
+
+**(c)**　在零附近 $\cos 3x\to1$，而 $\sin 2x/\left(2x\right)\to1$，两者都不会取零。拆成
+
+$$
+\frac{\tan 3x}{\sin 2x}
+=\frac32\,\frac{\sin 3x}{3x}
+\frac{2x}{\sin 2x}\frac1{\cos 3x}.
+$$ {numbered=false}
+
+后三个因子都趋于 $1$，所以极限为 $3/2$。
 :::
 
 ::: exercise {#ex-calc-4 title="指数与对数极限"}
-分别计算：
+计算下列极限。
 
-- (a) $\displaystyle \lim_{x \to 0} \frac{\mathrm{e}^{3x} - 1}{x}$；
-- (b) $\displaystyle \lim_{x \to 0} \frac{\ln\left(1 + 2x\right)}{x}$；
-- (c) $\displaystyle \lim_{x \to 0} \left(1 + 3x\right)^{2 / x}$。
+- (a) $\displaystyle\lim_{x\to0}\frac{\mathrm e^{3x}-1}{x}$。
+- (b) $\displaystyle\lim_{x\to0}\frac{\ln\left(1+2x\right)}{x}$。
+- (c) $\displaystyle\lim_{x\to0}\left(1+3x\right)^{2/x}$。
+
+**提示**　前两问先提出常数倍。第三问先求整个幂的对数的极限。
 :::
 
 ::: solution {fold="closed"}
-- (a) $3$；
-- (b) $2$；
-- (c) $\mathrm{e}^6$（取对数或改写为 $\left[\left(1 + 3x\right)^{1/\left(3x\right)}\right]^6$）。
+**(a)**　令 $u=3x$，由 @ref(eq-calc-important-limits)，
+
+$$
+\frac{\mathrm e^{3x}-1}{x}
+=3\frac{\mathrm e^u-1}{u}\to3.
+$$ {numbered=false}
+
+**(b)**　零附近 $1+2x>0$。令 $u=2x$，同理得
+
+$$
+\frac{\ln\left(1+2x\right)}x
+=2\frac{\ln\left(1+u\right)}u\to2.
+$$ {numbered=false}
+
+**(c)**　当 $0<\left\lvert x\right\rvert<1/3$ 时底数为正。幂的对数为
+
+$$
+\begin{aligned}
+\frac2x\ln\left(1+3x\right)
+&=6\frac{\ln\left(1+3x\right)}{3x}\\
+&\to6.
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(eq-calc-exp-shift) 所求极限为 $\mathrm e^6$。也可把原式写成 $\left[\left(1+3x\right)^{1/\left(3x\right)}\right]^6$，括号内由 @ref(prop-calc-moving-power) 趋于 $\mathrm e$。
 :::
 
 ::: exercise {#ex-calc-5 title="无穷远处的极限"}
@@ -723,6 +770,8 @@ $$ {numbered=false}
 - (a) $\displaystyle \lim_{n \to \infty} \frac{2n^2 + 1}{3n^2 + n}$；
 - (b) $\displaystyle \lim_{n \to \infty} \left(1 + \frac{2}{n}\right)^n$；
 - (c) $\displaystyle \lim_{n \to \infty} \frac{n!}{n^n}$。
+
+**提示**　第一问同除以最高次幂。第二问可把 $n/2$ 夹在相邻整数之间，也可直接考察底数与 $1$ 的差乘以指数。第三问把阶乘写成乘积，单独保留第一个因子。
 :::
 
 ::: solution {fold="closed"}
@@ -732,7 +781,7 @@ $$
 \frac{2+1/n^2}{3+1/n}\to\frac23.
 $$ {numbered=false}
 
-**(b)**　用后文 @ref(prop-calc-important-limits) 中的 $u_k=\left(1+1/k\right)^k\to\mathrm{e}$。令 $k=\left\lfloor n/2\right\rfloor$，只考虑 $n\geq2$。由 $2k\leq n<2k+2$ 得
+**(b)**　用 @ref(prop-calc-important-limits) 中的 $u_k=\left(1+1/k\right)^k\to\mathrm{e}$。令 $k=\left\lfloor n/2\right\rfloor$，只考虑 $n\geq2$。由 $2k\leq n<2k+2$ 得
 
 $$
 1+\frac1{k+1}\leq1+\frac2n\leq1+\frac1k.
@@ -749,6 +798,8 @@ $$
 $$ {numbered=false}
 
 左端是 $u_{k+1}^2/\left(1+1/\left(k+1\right)\right)^2$，右端是 $u_k^2\left(1+1/k\right)^2$。给定正整数 $K$，只要 $n>2K+1$ 就有 $k>K$。因此当 $n$ 趋于无穷时，$k$ 也趋于无穷，利用四则运算可知两端都趋于 $\mathrm{e}^2$。由夹逼定理得所求极限。
+
+也可以在 @ref(prop-calc-moving-power) 中取 $u=2/n$、$v=n$。此时 $u$ 趋于零而 $uv=2$，同样得到 $\mathrm e^2$。
 
 **(c)**　将 $n!$ 的每一个因子都除以 $n$。第一个因子是 $1/n$，余下各因子均为正且不超过 $1$。因此
 
@@ -2393,4 +2444,196 @@ $$ {numbered=false}
 **充分性**　任取 $x_n\in D$，使 $x_n\ne a$ 且 $x_n\to a$。给定 $\varepsilon>0$，用题设选 $\delta$，再取 $N$ 使 $n>N$ 时 $x_n\in D_\delta$。当 $m,n>N$ 时，$x_m,x_n$ 同在这个范围内，故两个函数值的距离小于 $\varepsilon$。
 
 这说明输出列是柯西列。由 @ref(thm-calc-cauchy) 它收敛到一个实数，这一步用到完备性。因输入列任意，@ref(ex-calc-168) 保证函数有有限极限。
+:::
+
+### 无穷小、等价无穷小与重要极限
+
+::: exercise {#ex-calc-170 title="概念 · 两个平方根之间的距离"}
+在 $x\to0$ 时，比较 $\sqrt{1+x}-\sqrt{1-x}$ 与 $x$ 的阶，再求
+
+$$
+\lim_{x\to0}\frac{\sqrt{1+x}-\sqrt{1-x}}{\ln\left(1+3x\right)}.
+$$ {numbered=false}
+
+**提示**　把两个根式分别换成 $1$ 会丢掉什么？先作有理化。
+:::
+
+::: solution {fold="closed"}
+在 $\left\lvert x\right\rvert<1/3$ 内两个根式和对数都有定义。对 $x\ne0$ 有
+
+$$
+\begin{gathered}
+\frac{\sqrt{1+x}-\sqrt{1-x}}x\\
+=\frac2{\sqrt{1+x}+\sqrt{1-x}}.
+\end{gathered}
+$$ {numbered=false}
+
+由 @ref(ex-calc-2) 中的估计，两根式都趋于 $1$，故比值趋于 $1$，差与 $x$ 等价。分母 $\ln\left(1+3x\right)\sim3x$，由 @ref(prop-calc-factor-replacement)，所求极限为 $1/3$。
+:::
+
+::: exercise {#ex-calc-171 title="辨析 · 比值没有极限时相加"}
+令 $A=x$，$B=x\left(2+\sin\left(1/x\right)\right)$。当 $x\to0$ 时，设 $\alpha\sim A$、$\beta\sim B$。虽然 $B/A$ 没有极限，试证 $\alpha+\beta\sim A+B$。证明实际用到了 $A,B$ 的什么性质？
+
+**提示**　把和的相对误差写成两项相对误差的加权平均。
+:::
+
+::: solution {fold="closed"}
+因 $A,B$ 同号且都非零，$w=A/\left(A+B\right)$ 在 $0$ 与 $1$ 之间。令 $r=\alpha/A-1$，$s=\beta/B-1$，则 $r,s\to0$，且
+
+$$
+\frac{\alpha+\beta}{A+B}-1
+=wr+\left(1-w\right)s.
+$$ {numbered=false}
+
+右侧绝对值不超过 $\max\left\{\left\lvert r\right\rvert,\left\lvert s\right\rvert\right\}\to0$。因此等价成立。这里只用了两项在附近非零且同号，权重本身无需收敛。
+:::
+
+::: exercise {#ex-calc-172 title="计算 · 余弦之差"}
+对任意固定实数 $a,b$，求
+
+$$
+\lim_{x\to0}\frac{\cos ax-\cos bx}{x^2}.
+$$ {numbered=false}
+
+**提示**　用和差化积，单独检查 $a=b$ 与 $a=-b$。
+:::
+
+::: solution {fold="closed"}
+若 $a=\pm b$，由余弦的偶性，分子恒为零，极限为零。否则令 $u=\left(a+b\right)x/2$，$v=\left(a-b\right)x/2$。分子等于 $-2\sin u\sin v$。在 $x\ne0$ 时两角非零，故原式等于
+
+$$
+-\frac{a^2-b^2}{2}
+\frac{\sin u}{u}\frac{\sin v}{v}.
+$$ {numbered=false}
+
+两个比值均趋于 $1$，答案为 $\left(b^2-a^2\right)/2$，也包括先前两种情形。
+:::
+
+::: exercise {#ex-calc-173 title="计算 · 先合并对数"}
+不使用泰勒展开，求
+
+$$
+\lim_{x\to0}
+\frac{\ln\left(1+x\right)+\ln\left(1-x\right)}{1-\cos x}.
+$$ {numbered=false}
+
+**提示**　两个对数的一次项正好抵消。先将两个真数相乘。
+:::
+
+::: solution {fold="closed"}
+若 $\left\lvert x\right\rvert<1$，两个真数都为正，分子为 $\ln\left(1-x^2\right)$。取 $u=-x^2$，则 $u\to0$，且 $x\ne0$ 时 $u\ne0$。所以分子等价于 $-x^2$。由 @ref(eq-calc-cos-gap)，分母等价于 $x^2/2$，故商趋于 $-2$。
+:::
+
+::: exercise {#ex-calc-174 title="计算 · 复合中的多次取零"}
+当 $x\to0$ 时，求
+
+$$
+\lim_{x\to0}
+\left(1+x^2\sin\frac1x\right)^{1/x}.
+$$ {numbered=false}
+
+若把指数改为 $1/x^2$，极限是否存在？
+
+**提示**　底数会反复取到 $1$。先用 @ref(prop-calc-moving-power)，再比较两列相位。
+:::
+
+::: solution {fold="closed"}
+记 $u=x^2\sin\left(1/x\right)$。当 $0<\left\lvert x\right\rvert<1$ 时，$\left\lvert u\right\rvert\leq x^2<1$，底数为正。第一问中 $u/x=x\sin\left(1/x\right)\to0$，故幂趋于 $\mathrm e^0=1$。
+
+第二问中 $u/x^2=\sin\left(1/x\right)$。沿 @ref(eq-calc-sine-paths) 的两列输入，乘积分别恒为 $0$ 与 $1$。在两列上分别应用幂的极限公式，得极限 $1$ 与 $\mathrm e$。由海涅定理，原极限不存在。
+:::
+
+::: exercise {#ex-calc-175 title="反例 · 底数之比与幂之比"}
+当 $x\to0^+$ 时，比较下面两个幂的极限，
+
+$$
+\left(x^2\right)^{1/\ln x},\qquad
+\left(2x^2\right)^{1/\ln x}.
+$$ {numbered=false}
+
+再比较 $\left(1+x\right)^{1/x}$ 与 $\left(1+2x\right)^{1/x}$。在后一组中，两底数的比值趋于 $1$，能否保证两幂之比也趋于 $1$？
+
+**提示**　先证 $\ln x\to-\infty$。求幂之比时考虑底数之比的对数与指数的乘积。
+:::
+
+::: solution {fold="closed"}
+给定 $G>0$，只要 $0<x<\mathrm e^{-G}$ 就有 $\ln x<-G$，这是指数严格递增的结果。因此 $1/\ln x\to0$。两个幂的对数分别为 $2$ 和 $2+\ln 2/\ln x$，均趋于 $2$，所以两幂都趋于 $\mathrm e^2$。
+
+后一组由 @ref(prop-calc-moving-power) 分别趋于 $\mathrm e$ 和 $\mathrm e^2$，前者除以后者趋于 $1/\mathrm e$。底数之比趋于 $1$ 还不够。一般地，对正底数 $A,B$ 与公共指数 $v$，两幂之比为
+
+$$
+\mathrm e^{v\ln\left(A/B\right)}.
+$$ {numbered=false}
+
+若 $v\ln\left(A/B\right)\to0$，这个比值就趋于 $1$。反过来，若比值趋于 $1$，由 @ref(eq-calc-log-bounds) 它的对数趋于零，故该条件也是必要的。
+:::
+
+::: exercise {#ex-calc-176 title="估计 · 用两个有理数夹住自然常数"}
+令 $a_n=\left(1+1/n\right)^n$，$b_n=\left(1+1/n\right)^{n+1}$。证明 $a_n\leq\mathrm e\leq b_n$，估计区间宽度，并给出一个使宽度小于 $10^{-3}$ 的正整数 $n$。
+
+**提示**　在 @ref(eq-calc-log-bounds) 中取 $x=1/n$。
+:::
+
+::: solution {fold="closed"}
+代入后得到
+
+$$
+\frac1{n+1}\leq\ln\left(1+\frac1n\right)\leq\frac1n.
+$$ {numbered=false}
+
+左侧不等式乘以 $n+1$，右侧不等式乘以 $n$，可得 $\ln a_n\leq1\leq\ln b_n$。由指数函数严格递增即得所求夹逼。又 $a_n<3$，故
+
+$$
+b_n-a_n=\frac{a_n}{n}<\frac3n.
+$$ {numbered=false}
+
+取 $n=3000$ 已能保证严格小于 $10^{-3}$。这里的上界只用来保证精度，无需找出最小的 $n$。
+:::
+
+::: exercise {#ex-calc-177 title="拓展 · 用半角公式求三次项"}
+不使用导数，证明 $x-\sin x\sim x^3/6$。可设
+
+$$
+F\left(x\right)=\frac{x-\sin x}{x^3}\qquad\left(x\ne0\right).
+$$ {numbered=false}
+
+**提示**　先由 @ref(eq-calc-sinc-bounds) 证明 $F$ 有界。把 $x=2t$ 代入，设法把 $F\left(2t\right)$ 写成 $F\left(t\right)/4$ 加上一个极限已知的量。不能预设 $F$ 有极限。
+:::
+
+::: solution {fold="closed"}
+由正弦的夹逼和 $1-\cos x\leq x^2/2$，当 $0<\left\lvert x\right\rvert<\pi/2$ 时，
+
+$$
+0<F\left(x\right)=\frac{1-\sin x/x}{x^2}\leq\frac12.
+$$ {numbered=false}
+
+由 $\sin 2t=2\sin t\cos t$，把 $2t-\sin 2t$ 写成 $2\left(t-\sin t\right)+2\sin t\left(1-\cos t\right)$，除以 $8t^3$ 得
+
+$$
+\begin{aligned}
+F\left(2t\right)&=\tfrac14F\left(t\right)+G\left(t\right),\\
+G\left(t\right)&=\frac14\frac{\sin t}{t}\frac{1-\cos t}{t^2}.
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(eq-calc-cos-gap)，$G\left(t\right)\to1/8$。若极限为 $L$，就应满足 $L=L/4+1/8$，所以候选值为 $1/6$。
+
+为验证它，记 $H\left(x\right)=F\left(x\right)-1/6$。给定 $\varepsilon>0$，取 $0<\delta<\pi/2$，使 $0<\left\lvert t\right\rvert<\delta$ 时 $\left\lvert G\left(t\right)-1/8\right\rvert<\varepsilon/2$。当 $0<\left\lvert x\right\rvert<\delta$ 时，取 $t=x/2$，有
+
+$$
+\left\lvert H\left(x\right)\right\rvert
+\leq\frac14\left\lvert H\left(x/2\right)\right\rvert+\frac{\varepsilon}{2}.
+$$ {numbered=false}
+
+反复折半仍在同一范围内。因 $\left\lvert H\right\rvert\leq1$，迭代 $m$ 次得
+
+$$
+\begin{aligned}
+\left\lvert H\left(x\right)\right\rvert
+&\leq4^{-m}+\frac{\varepsilon}{2}\sum_{j=0}^{m-1}4^{-j}\\
+&<4^{-m}+\frac{2\varepsilon}{3}.
+\end{aligned}
+$$ {numbered=false}
+
+取 $m$ 使 $4^{-m}<\varepsilon/3$，即得 $\left\lvert H\left(x\right)\right\rvert<\varepsilon$。所以 $F\left(x\right)\to1/6$。
 :::

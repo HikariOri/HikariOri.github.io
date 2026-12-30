@@ -7,6 +7,7 @@ chapters:
   - 01b-subsequences-and-function-limits.md
   - 01c-function-limits-and-continuity.md
   - 01d-important-limits-and-continuity.md
+  - 01e-continuity.md
   - 02-single-variable-calculus.md
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -32,4 +33,6 @@ chapters:
 
 **函数极限**　从 [平方函数的误差图](../chapters/ch-calc-function-limits.html#fig-calc-square-window) 看怎样选取输入半径，用 [海涅定理](../chapters/ch-calc-function-limits.html#thm-calc-heine-bridge) 检验振荡函数。计算时可查 [极限运算](../chapters/ch-calc-function-limits.html#sec-calc-function-arithmetic)、[复合条件](../chapters/ch-calc-function-limits.html#thm-calc-limit-composition) 与 [无穷远处的换元](../chapters/ch-calc-function-limits.html#prop-calc-reciprocal-input)。配套实验为第 10–12 组。习题从 [约分](../chapters/ch-calc-exercises.html#ex-calc-1) 和 [有理化](../chapters/ch-calc-exercises.html#ex-calc-2) 开始，再做 [第 162 题](../chapters/ch-calc-exercises.html#ex-calc-162) 至 [第 169 题](../chapters/ch-calc-exercises.html#ex-calc-169)。
 
-接着读 [无穷小与重要极限](../chapters/ch-calc-important-limits.html#sec-calc-important-limits) 和 [连续性](../chapters/ch-calc-important-limits.html#sec-calc-continuity)。[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。
+**无穷小与重要极限**　从 [相对误差](../chapters/ch-calc-important-limits.html#eq-calc-relative-remainder) 看哪些因子可以替换，再用 [单位圆](../chapters/ch-calc-important-limits.html#fig-calc-sector-bounds) 和 [二项展开](../chapters/ch-calc-important-limits.html#eq-calc-binomial-weight) 证明 [四个基本极限](../chapters/ch-calc-important-limits.html#prop-calc-important-limits)。查 [等价式表](../chapters/ch-calc-important-limits.html#tab-calc-equiv-infinitesimals) 时，注意 [作差时的抵消](../chapters/ch-calc-important-limits.html#fig-calc-cubic-gap)。配套实验为第 13–15 组，习题见 [第 3 题](../chapters/ch-calc-exercises.html#ex-calc-3)、[第 4 题](../chapters/ch-calc-exercises.html#ex-calc-4)、[第 51 题](../chapters/ch-calc-exercises.html#ex-calc-51) 和 [第 170 题](../chapters/ch-calc-exercises.html#ex-calc-170) 至 [第 177 题](../chapters/ch-calc-exercises.html#ex-calc-177)。
+
+接着读 [连续性与一致连续性](../chapters/ch-calc-continuity.html#sec-calc-continuity)。[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。

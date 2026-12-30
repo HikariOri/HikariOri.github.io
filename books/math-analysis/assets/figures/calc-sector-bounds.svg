@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 380" width="444" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">用单位圆夹住扇形面积</title>
+  <desc id="desc">角 x 的正弦为五分之四。浅色三角形在扇形内，切线与两条射线围成外三角形。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path d="M68 324H278V44Z" fill="var(--warm)" opacity=".14"/>
+  <path d="M68 324H278A210 210 0 0 0 194 156Z" fill="var(--good)" opacity=".17"/>
+  <path d="M68 324H278L194 156Z" fill="var(--tint)"/>
+  <path d="M68 114A210 210 0 0 1 194 156" class="guide"/>
+  <path d="M194 156V324" class="axis" stroke-dasharray="5 5"/>
+  <path d="M68 324H278V44Z" class="axis" style="stroke-width:2"/>
+  <path d="M278 324V44" stroke="var(--warm)" stroke-width="3"/>
+  <path d="M278 324L194 156" class="axis"/>
+  <path d="M278 324A210 210 0 0 0 194 156" stroke="var(--good)" fill="none" stroke-width="3"/>
+  <path d="M116 324A48 48 0 0 0 96.8 285.6" class="axis"/>
+  <path d="M265 324V311H278 M181 324V311H194" class="axis"/>
+  <g fill="var(--ink)">
+    <circle cx="68" cy="324" r="4"/>
+    <circle cx="278" cy="324" r="4"/>
+    <circle cx="194" cy="156" r="4"/>
+    <circle cx="278" cy="44" r="4"/>
+  </g>
+  <text class="math" x="51" y="347">O</text>
+  <text class="math" x="285" y="350">A</text>
+  <text class="math" x="174" y="141">B</text>
+  <text class="math" x="293" y="38">T</text>
+  <text class="math" x="128" y="298">x</text>
+  <text class="num" x="167" y="352">1</text>
+  <text class="num" x="112" y="231">1</text>
+  <text class="num" x="165" y="268">sin x</text>
+  <text class="num warm" x="317" y="191">tan x</text>
+  <path class="edge" d="M264.15 249L333 268H361"/>
+  <text class="good" x="361" y="294">单位圆弧</text>
+</svg>
