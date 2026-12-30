@@ -23,6 +23,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-diff-rules) 后可做 @ref(ex-calc-11)、@ref(ex-calc-13) 至 @ref(ex-calc-15) 和 @ref(ex-calc-195) 至 @ref(ex-calc-202)。
 
+学习 @ref(ch-calc-higher-derivatives) 后可做 @ref(ex-calc-16) 至 @ref(ex-calc-18)、@ref(ex-calc-20) 和 @ref(ex-calc-203) 至 @ref(ex-calc-210)。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -470,41 +472,147 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-16 title="高阶导数"}
-求以下函数的一阶、二阶和三阶导数：
+求以下函数的一阶、二阶和三阶导数。
 
-- (a) $f\left(x\right) = x^5 - 3x^2$；
-- (b) $f\left(x\right) = \mathrm{e}^{2x}$；
-- (c) $f\left(x\right) = x \sin x$。
+- (a) $f\left(x\right)=x^5-3x^2$。
+- (b) $f\left(x\right)=\mathrm e^{2x}$。
+- (c) $f\left(x\right)=x\sin x$。
 
-进一步求 $\frac{\mathrm{d}^{n} \sin x}{\mathrm{d} x^{n}}$ 的通项公式。
+进一步求 $\sin x$ 的 $n$ 阶导数的通项公式。
+
+**提示**　每次对指数求导都要乘以内层导数。对 $x\sin x$，留意两项中都有正弦或余弦的导数。
 :::
 
 ::: solution {fold="closed"}
-- (a) $f' = 5x^4 - 6x,\; f'' = 20x^3 - 6,\; f''' = 60x^2$；
-- (b) $f' = 2 \mathrm{e}^{2x},\; f'' = 4 \mathrm{e}^{2x},\; f''' = 8 \mathrm{e}^{2x}$；
-- (c) $f' = \sin x + x\cos x,\; f'' = 2\cos x - x\sin x,\; f''' = -3\sin x - x\cos x$；通项公式 $\frac{\mathrm{d}^{n} \sin x}{\mathrm{d} x^{n}} = \sin\!\left(x + \frac{n\pi}{2}\right)$。
+**(a)**　逐项应用幂函数求导公式，
+
+$$
+\begin{aligned}
+f'&=5x^4-6x,\\
+f''&=20x^3-6,\\
+f'''&=60x^2.
+\end{aligned}
+$$ {numbered=false}
+
+**(b)**　由链式法则，$\mathrm e^{2x}$ 求导后多出因子 $2$。已有的常数因子保留，故
+
+$$
+\begin{aligned}
+f'&=2\mathrm e^{2x},\\
+f''&=4\mathrm e^{2x},\\
+f'''&=8\mathrm e^{2x}.
+\end{aligned}
+$$ {numbered=false}
+
+**(c)**　用乘积法则并合并同类项，
+
+$$
+\begin{aligned}
+f'&=\sin x+x\cos x,\\
+f''&=\cos x+\cos x-x\sin x\\
+&=2\cos x-x\sin x,\\
+f'''&=-2\sin x-\sin x-x\cos x\\
+&=-3\sin x-x\cos x.
+\end{aligned}
+$$ {numbered=false}
+
+对任意常数 $c$，$\sin\left(x+c\right)$ 的导数为 $\cos\left(x+c\right)$，也就是 $\sin\left(x+c+\pi/2\right)$。从 $c=0$ 出发，每求一次导数，相位增加 $\pi/2$。归纳得
+
+$$
+\frac{\dif^n\sin x}{\dif x^n}
+=\sin\left(x+\frac{n\pi}2\right).
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-17 title="隐函数求导"}
-已知 $x^2 + x y + y^2 = 7$，求 $\frac{\mathrm{d} y}{\mathrm{d} x}$ 以及曲线在 $\left(1, 2\right)$ 处的切线方程。
+已知 $x^2+xy+y^2=7$。求 $\dif y/\dif x$，并求曲线在 $\left(1,2\right)$ 处的切线方程。
+
+**提示**　先把方程看作关于 $y$ 的二次方程，确认给定点附近有可导分支。再对原方程求导。
 :::
 
 ::: solution {fold="closed"}
-$\frac{\mathrm{d} y}{\mathrm{d} x} = -\frac{2x + y}{x + 2y}$；在 $\left(1, 2\right)$ 处斜率为 $-4 / 5$，切线方程为 $4x + 5y = 14$。
+解二次方程得
+
+$$
+y=\frac{-x\pm\sqrt{28-3x^2}}2.
+$$ {numbered=false}
+
+在 $x=1$ 处根号内为 $25$，正号给出 $2$，负号给出 $-3$。因根号内在附近保持为正，两支在附近都可导，应当沿正号分支求切线。
+
+对原方程求导，乘积 $xy$ 给出 $y+xy'$，故
+
+$$
+\begin{aligned}
+2x+y+xy'+2yy'&=0,\\
+\left(x+2y\right)y'&=-2x-y.
+\end{aligned}
+$$ {numbered=false}
+
+在 $x+2y\ne0$ 的点，$28-3x^2=\left(x+2y\right)^2>0$，相应分支可导，且
+
+$$
+y'=-\frac{2x+y}{x+2y}.
+$$ {numbered=false}
+
+若 $x+2y=0$，则 $y=-x/2$，原式给出 $3x^2/4=7$，从而 $2x+y=3x/2\ne0$。此时不存在有限的 $\dif y/\dif x$。
+
+在题给点，斜率为 $-4/5$，故切线为
+
+$$
+y-2=-\frac45\left(x-1\right),
+$$ {numbered=false}
+
+即 $4x+5y=14$。
 :::
 
 ::: exercise {#ex-calc-18 title="对数求导法"}
-利用对数求导法求下列函数的导数：
+用对数求导法求下列函数的导数。
 
-- (a) $y = x^x$（$x > 0$）；
-- (b) $y = \left(\sin x\right)^x$（$0 < x < \pi$）；
-- (c) $y = \left(x^2 + 1\right)^{x^2}$。
+- (a) $y=x^x$，$x>0$。
+- (b) $y=\left(\sin x\right)^x$，$0<x<\pi$。
+- (c) $y=\left(1+x^2\right)^{x^2}$，$x\in\RR$。
+
+**提示**　先检查底数的符号。对 $\ln y$ 求导时，右边是指数与底数的对数的乘积。
 :::
 
 ::: solution {fold="closed"}
-- (a) $x^x\left(\ln x + 1\right)$；
-- (b) $\left(\sin x\right)^x\left(\ln\sin x + x\cot x\right)$；
-- (c) $\left(x^2 + 1\right)^{x^2}\!\left(2x\ln\left(x^2 + 1\right) + \frac{2x^3}{x^2 + 1}\right)$。
+在给定范围内三个底数都为正，由 @ref(prop-calc-variable-power) 知可以取对数求导。
+
+**(a)**　由 $\ln y=x\ln x$，有 $y'/y=\ln x+x/x$，故
+
+$$
+y'=x^x\left(\ln x+1\right).
+$$ {numbered=false}
+
+**(b)**　由 $\ln y=x\ln\left(\sin x\right)$，有
+
+$$
+\frac{y'}y=\ln\left(\sin x\right)+x\frac{\cos x}{\sin x}.
+$$ {numbered=false}
+
+乘回原函数，得
+
+$$
+\begin{gathered}
+y'=\left(\sin x\right)^x\\
+{}\cdot\left[\ln\left(\sin x\right)+x\cot x\right].
+\end{gathered}
+$$ {numbered=false}
+
+**(c)**　由 $\ln y=x^2\ln\left(1+x^2\right)$，得
+
+$$
+\frac{y'}y=2x\ln\left(1+x^2\right)+x^2\frac{2x}{1+x^2}.
+$$ {numbered=false}
+
+因此
+
+$$
+\begin{gathered}
+y'=\left(1+x^2\right)^{x^2}\\
+{}\cdot\left[2x\ln\left(1+x^2\right)+\frac{2x^3}{1+x^2}\right].
+\end{gathered}
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-19 title="微分与线性近似"}
@@ -564,15 +672,38 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-20 title="参数方程求导"}
-设曲线的参数方程为 $x = t^2 + 1,\; y = t^3 - t$，求：
+设曲线的参数方程为 $x=t^2+1$，$y=t^3-t$。
 
-- (a) $\frac{\mathrm{d} y}{\mathrm{d} x}$；
-- (b) $\frac{\mathrm{d}^{2} y}{\mathrm{d} x^{2}}$； 以及 $t = 1$ 时的切线方程。
+- (a) 求 $\dif y/\dif x$。
+- (b) 求 $\dif^2 y/\dif x^2$，以及 $t=1$ 时的切线方程。
+- (c) 还有哪个参数值给出同一点？对应的切线是否相同？
+
+**提示**　在 $t>0$ 和 $t<0$ 两段上分别考虑。斜率对参数求导以后，还要除以 $\dif x/\dif t$。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\frac{\mathrm{d} y}{\mathrm{d} x} = \frac{3t^2 - 1}{2t}$（$t \neq 0$）；
-- (b) $\frac{\mathrm{d}^{2} y}{\mathrm{d} x^{2}} = \frac{3t^2 + 1}{4t^3}$；在 $t = 1$ 处点为 $\left(2, 0\right)$、斜率为 $1$，切线方程为 $y = x - 2$。
+**(a)**　$x$ 在两个开半轴上各自严格单调，且 $x'=2t\ne0$。由 $y'=3t^2-1$，得到
+
+$$
+\frac{\dif y}{\dif x}=\frac{3t^2-1}{2t}
+=\frac{3t}2-\frac1{2t}.
+$$ {numbered=false}
+
+这里 $x',y'$ 都表示对参数求导。在 $t=0$ 处，$x'=0$ 而 $y'=-1$，没有有限的 $\dif y/\dif x$。
+
+**(b)**　用 @ref(eq-calc-change-parameter)，对 $t\ne0$ 有
+
+$$
+\begin{aligned}
+\frac{\dif^2 y}{\dif x^2}
+&=\frac1{2t}\left(\frac32+\frac1{2t^2}\right)\\
+&=\frac{3t^2+1}{4t^3}.
+\end{aligned}
+$$ {numbered=false}
+
+$t=1$ 时到达 $\left(2,0\right)$，斜率为 $1$，故这一支的切线为 $y=x-2$。
+
+**(c)**　$x=2$ 要求 $t^2=1$，另一个解 $t=-1$ 也给出 $y=0$。此时斜率为 $-1$，切线为 $y=2-x$。两条切线在同一点相交，必须用参数值指明分支。
 :::
 
 ### 中值定理、极值与导数应用
@@ -3376,4 +3507,220 @@ $$ {numbered=false}
 解 $t\left(1-t\right)=3/16$ 得 $t=1/4,3/4$。由 $A'\left(t\right)=1-2t$，两处原导数分别为 $1/2,-1/2$，反函数导数为 $2,-2$。故两支的位移预测为 $0.0098$ 与 $-0.0098$。
 
 新面积为 $0.1924=0.26\cdot0.74$。新的两个位置为 $0.26$ 与 $0.74$，实际位移为 $0.01$ 与 $-0.01$，预测的绝对误差均为 $0.0002$。这就从两个方向核实了 @ref(exa-calc-area-prediction) 的估算。
+:::
+
+### 高阶导数与其他求导方法
+
+::: exercise {#ex-calc-203 title="辨析 · 二阶可导与二阶连续可导"}
+设 $f\left(0\right)=0$，当 $x\ne0$ 时令
+
+$$
+f\left(x\right)=x^4\sin\left(1/x\right).
+$$ {numbered=false}
+
+证明它处处二阶可导，但 $f''$ 在零处不连续。
+
+**提示**　在零处用定义求两次导数。其余各点用乘积和链式法则，找出 $f''$ 中没有趋零因子的那一项。
+:::
+
+::: solution {fold="closed"}
+原点处差商的绝对值不超过 $\left\lvert h\right\rvert^3$，所以 $f'\left(0\right)=0$。对 $x\ne0$ 记 $s=\sin\left(1/x\right)$、$c=\cos\left(1/x\right)$，则
+
+$$
+f'\left(x\right)=4x^3s-x^2c.
+$$ {numbered=false}
+
+因此原点处导函数的差商满足
+
+$$
+\left\lvert\frac{f'\left(h\right)}h\right\rvert
+\leq4h^2+\left\lvert h\right\rvert\to0,
+$$ {numbered=false}
+
+故 $f''\left(0\right)=0$。对 $x\ne0$，由 $s'=-c/x^2$、$c'=s/x^2$，
+
+$$
+\begin{aligned}
+f''\left(x\right)&=12x^2s-4xc-2xc-s\\
+&=12x^2s-6xc-s.
+\end{aligned}
+$$ {numbered=false}
+
+取 $x_n=1/\left(2n\pi+\pi/2\right)$，有 $s=1$、$c=0$，故 $f''\left(x_n\right)\to-1$，与零处的值不同。
+:::
+
+::: exercise {#ex-calc-204 title="计算 · 两项就够的高阶导数"}
+设 $f\left(x\right)=x\sin x$。求 $n\geq1$ 时 $f^{(n)}\left(x\right)$ 的通项，并判断哪些正整数 $n$ 使 $f^{(n)}\left(0\right)=0$。
+
+**提示**　用 @ref(ex-calc-16) 的相位公式，按因子 $x$ 的求导次数分类。
+:::
+
+::: solution {fold="closed"}
+在 @ref(eq-calc-leibniz-deriv) 中令 $u=\sin x$、$v=x$。第二个因子只能求零次或一次导数，系数分别为 $1$ 与 $n$，所以
+
+$$
+\begin{gathered}
+f^{(n)}\left(x\right)
+=x\sin\left(x+\frac{n\pi}2\right)\\
+{}+n\sin\left(x+\frac{\left(n-1\right)\pi}2\right).
+\end{gathered}
+$$ {numbered=false}
+
+在零处第一项消失，余下的正弦值为零当且仅当 $n-1$ 为偶数。因此恰好所有正奇数阶导数在原点取零。
+:::
+
+::: exercise {#ex-calc-205 title="证明 · 从乘积求导推出组合恒等式"}
+设 $m,n$ 为非负整数，$0\leq r\leq m+n$ 为整数。对 $\left(1+x\right)^m\left(1+x\right)^n$ 在零处求 $r$ 阶导数，证明
+
+$$
+\sum_{k=0}^r\binom m{r-k}\binom nk
+=\binom{m+n}r.
+$$ {numbered=false}
+
+约定下标超过上标时二项式系数为零。
+
+**提示**　先求 $\left(1+x\right)^m$ 的 $j$ 阶导数在零处的值，并用阶乘表示它。
+:::
+
+::: solution {fold="closed"}
+当 $j\leq m$ 时，逐次求导并令 $x=0$，得到 $m!/\left(m-j\right)!$，即 $j!\binom mj$。若 $j>m$，导数恒为零，结论仍成立。
+
+将两个因子合并为 $\left(1+x\right)^{m+n}$，所求值为 $r!\binom{m+n}r$。若用莱布尼茨公式，第 $k$ 项的数值为
+
+$$
+\begin{gathered}
+\binom rk\left(r-k\right)!\binom m{r-k}k!\binom nk\\
+=r!\binom m{r-k}\binom nk.
+\end{gathered}
+$$ {numbered=false}
+
+对 $k$ 求和，与合并后的结果相等，再除以 $r!$ 即可。$r=0$ 时两边都为 $1$，对应原函数值。
+:::
+
+::: exercise {#ex-calc-206 title="隐式关系 · 不同方程给出同一曲线"}
+比较 $y-x^2=0$ 与 $\left(y-x^2\right)^2=0$。分别对它们求导。为什么第二次计算得到的等式不能直接解出斜率？曲线的切线是否因此不确定？
+
+**提示**　先判断两个方程的解集，再看第二个等式中所乘的因子。
+:::
+
+::: solution {fold="closed"}
+实数的平方为零当且仅当这个数为零，两个方程都恰好给出可导分支 $y=x^2$。直接对第一式求导得 $y'=2x$。第二式求导得
+
+$$
+2\left(y-x^2\right)\left(y'-2x\right)=0.
+$$ {numbered=false}
+
+第一个括号沿曲线恒为零，不能约掉它。这个方程求导后虽未确定斜率，切线却是唯一的。在横坐标 $a$ 处，其方程为 $y=a^2+2a\left(x-a\right)$。
+:::
+
+::: exercise {#ex-calc-207 title="对数求导 · 补回两个零点"}
+设 $y=\left(x-1\right)^2\left(x+2\right)\mathrm e^x$。先在 $y\ne0$ 处用对数求导法求导，再求两个零点处的导数。
+
+**提示**　取绝对值的对数。回到原式看哪些因子与差商分母约去后仍留下一个零因子。
+:::
+
+::: solution {fold="closed"}
+在 $x\notin\left\{1,-2\right\}$ 时，
+
+$$
+\begin{aligned}
+\ln\left\lvert y\right\rvert
+&=2\ln\left\lvert x-1\right\rvert\\
+&\quad+\ln\left\lvert x+2\right\rvert+x.
+\end{aligned}
+$$ {numbered=false}
+
+因此 $y'=y\left(2/\left(x-1\right)+1/\left(x+2\right)+1\right)$。在两个零点处直接写差商，
+
+$$
+\begin{aligned}
+\frac{y\left(1+h\right)}h
+&=h\left(3+h\right)\mathrm e^{1+h},\\
+\frac{y\left(-2+h\right)}h
+&=\left(h-3\right)^2\mathrm e^{-2+h}.
+\end{aligned}
+$$ {numbered=false}
+
+分别令 $h\to0$，得 $y'\left(1\right)=0$、$y'\left(-2\right)=9\mathrm e^{-2}$。
+:::
+
+::: exercise {#ex-calc-208 title="变指数 · 两种变化恰好抵消"}
+令 $y=x^{1/x}$，$x>0$。求 $y'$，找出使 $y'=0$ 的点，再求该点处的二阶导数。
+
+**提示**　把一阶导数写成 $y'=yL$，先求 $L$ 的零点。再用乘积法则求导，最后代入该点。
+:::
+
+::: solution {fold="closed"}
+由 $\ln y=\ln x/x$ 和商法则，
+
+$$
+L=\frac{y'}y=\frac{1-\ln x}{x^2}.
+$$ {numbered=false}
+
+所以 $y'=x^{1/x}L$。因 $y>0$，$y'=0$ 当且仅当 $\ln x=1$，即 $x=\mathrm e$。对 $L$ 求导得
+
+$$
+L'=-\frac1{x^3}-\frac{2\left(1-\ln x\right)}{x^3}.
+$$ {numbered=false}
+
+故 $L'\left(\mathrm e\right)=-\mathrm e^{-3}$。由 $y''=y'L+yL'$，代入该点得到
+
+$$
+y''\left(\mathrm e\right)=-\mathrm e^{1/\mathrm e-3}.
+$$ {numbered=false}
+
+若先把 $y'\left(\mathrm e\right)=0$ 当作邻域内的恒等式去求导，就会误得二阶导数为零。
+:::
+
+::: exercise {#ex-calc-209 title="参数曲线 · 从反方向走同一段圆弧"}
+改用 $X=5\sin t$、$Y=5\cos t$，其中 $-\pi/2<t<\pi/2$。求到达 $\left(3,4\right)$ 时斜率对 $t$ 和对 $x$ 的变化率，与 @ref(exa-calc-circle-parametric) 比较。
+
+**提示**　先判断横向速度的符号。原来用的角与现在的角互余。
+:::
+
+::: solution {fold="closed"}
+$X$ 严格递增且 $X'=5\cos t>0$。所给点处 $\sin t=3/5$、$\cos t=4/5$，所以
+
+$$
+\frac{\dif y}{\dif x}=-\tan t=-\frac34.
+$$ {numbered=false}
+
+斜率对 $t$ 的导数为 $-\sec^2 t$，在该点为 $-25/16$，与原来符号相反。此处 $X'=4$，再除以 $4$ 得斜率对 $x$ 的变化率 $-25/64$，与原来相同。
+:::
+
+::: exercise {#ex-calc-210 title="综合 · 换参数后二阶导数为何不变"}
+设 $X,Y$ 在开区间 $I$ 上二阶可导，$X$ 严格单调且 $X'$ 处处非零。令 $t=\phi\left(s\right)$，其中 $\phi$ 在开区间 $J$ 上二阶可导且严格单调，取值在 $I$ 内，$\phi'$ 处处非零。记
+
+$$
+U=X\circ\phi,\qquad V=Y\circ\phi.
+$$ {numbered=false}
+
+直接用 @ref(eq-calc-parametric-second) 验证换参数前后的二阶导数在对应点相等。若 $\phi'$ 为负，结论是否改变？
+
+**提示**　把 $V''U'-V'U''$ 展开。含 $\phi''$ 的两项怎样抵消？
+:::
+
+::: solution {fold="closed"}
+$U$ 仍严格单调，且 $U'=X'\phi'\ne0$，所以新参数也满足公式的条件。下面 $X,Y$ 的导数在 $t=\phi\left(s\right)$ 处取值。记 $p=\phi'$、$q=\phi''$，则
+
+$$
+\begin{aligned}
+U'&=X'p,\\
+V'&=Y'p,\\
+U''&=X''p^2+X'q,\\
+V''&=Y''p^2+Y'q.
+\end{aligned}
+$$ {numbered=false}
+
+代入分子得
+
+$$
+\begin{aligned}
+&V''U'-V'U''\\
+&=\left(Y''X'-Y'X''\right)p^3\\
+&\quad+\left(Y'X'-Y'X'\right)pq.
+\end{aligned}
+$$ {numbered=false}
+
+最后一项为零。分母 $\left(U'\right)^3=\left(X'\right)^3p^3$，约去非零的 $p^3$ 就还原原公式。$p<0$ 时分子与分母同时变号，二阶导数不变。
 :::

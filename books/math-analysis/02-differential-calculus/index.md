@@ -5,6 +5,7 @@ chapters:
   - 01-derivatives-and-differentials.md
   - 02-differentiation-rules.md
   - 03-higher-derivatives.md
+  - 04-mean-value-theorems.md
   - lab-01-mathematical-analysis.ipynb
 ---
 
@@ -20,4 +21,8 @@ chapters:
 
 **练习与实验**　做 [第 11 题](../chapters/ch-calc-exercises.html#ex-calc-11)、[第 13 题](../chapters/ch-calc-exercises.html#ex-calc-13) 至 [第 15 题](../chapters/ch-calc-exercises.html#ex-calc-15) 和 [第 195 题](../chapters/ch-calc-exercises.html#ex-calc-195) 至 [第 202 题](../chapters/ch-calc-exercises.html#ex-calc-202)。[实验 4–6](../chapters/ch-lab-01-mathematical-analysis.html) 检验乘积增量、内层重复取值与互逆函数的割线斜率。
 
-**进一步阅读**　从 [高阶导数](../chapters/ch-calc-higher-derivatives.html#sec-calc-higher-derivatives) 读到 [中值定理](../chapters/ch-calc-higher-derivatives.html#thm-calc-mvt)，研究导数怎样决定区间上的函数变化，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。
+**高阶导数与其他求导方法**　从 [斜率的变化率](../chapters/ch-calc-higher-derivatives.html#sec-calc-higher-derivatives) 出发，读 [莱布尼茨公式](../chapters/ch-calc-higher-derivatives.html#eq-calc-leibniz-deriv) 时留意二项式系数的来源。对照 [圆的上下两支](../chapters/ch-calc-higher-derivatives.html#fig-calc-circle-branches) 和 [转角参数](../chapters/ch-calc-higher-derivatives.html#exa-calc-circle-parametric)，看看为什么两次求导都要辨清自变量。遇到底数和指数都在变化的幂，可用 [对数求导法](../chapters/ch-calc-higher-derivatives.html#sec-calc-log-derivative)。
+
+**练习与实验**　做 [第 16 题](../chapters/ch-calc-exercises.html#ex-calc-16) 至 [第 18 题](../chapters/ch-calc-exercises.html#ex-calc-18)、[第 20 题](../chapters/ch-calc-exercises.html#ex-calc-20) 和 [第 203 题](../chapters/ch-calc-exercises.html#ex-calc-203) 至 [第 210 题](../chapters/ch-calc-exercises.html#ex-calc-210)。[实验 7–9](../chapters/ch-lab-01-mathematical-analysis.html) 复核乘积的高阶导数、圆弧斜率的变化和自交点的两条切线。
+
+**进一步阅读**　由 [中值定理](../chapters/ch-calc-mean-value.html#thm-calc-mvt) 研究导数怎样决定区间上的函数变化，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 439" width="444" height="439" role="img" aria-labelledby="title desc">
+  <title id="title">圆的上下两支与切线</title>
+  <desc id="desc">圆心在原点，半径为五。横坐标为三的两个点的切线斜率分别为负四分之三、正四分之三。右端点处切线竖直。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+    .dim { stroke:var(--axis); stroke-width:1.6; fill:none }
+    .block { fill:var(--tint); stroke:var(--good); stroke-width:2 }
+  </style>
+  <path class="axis" d="M19 225H425M217 22V425"/>
+  <path class="guide" d="M217 93H316V357H217" stroke-dasharray="4 4"/>
+  <path d="M52 225A165 165 0 0 1 382 225" fill="none" stroke="var(--good)" stroke-width="3.6"/>
+  <path d="M52 225A165 165 0 0 0 382 225" fill="none" stroke="var(--good)" stroke-width="3.6" stroke-dasharray="9 4"/>
+  <path d="M244 39L404 159M244 411L404 291M382 184V266" stroke="var(--warm)" stroke-width="2.6" fill="none"/>
+  <circle class="warm" cx="316" cy="93" r="5"/>
+  <circle class="warm" cx="316" cy="357" r="5"/>
+  <circle class="warm" cx="382" cy="225" r="5"/>
+  <text class="num" x="362" y="78">P (3, 4)</text>
+  <text class="num" x="365" y="390">Q (3, −4)</text>
+  <text class="math" x="399" y="211">R</text>
+  <text class="num" x="202" y="247">0</text>
+  <text class="num" x="303" y="247">3</text>
+  <text class="num" x="365" y="247">5</text>
+  <text class="num" x="198" y="99">4</text>
+  <text class="num" x="195" y="364">−4</text>
+  <text class="math" x="426" y="247">x</text>
+  <text class="math" x="201" y="26">y</text>
+  <text x="129" y="162" class="good">上半支</text>
+  <text x="129" y="300" class="good">下半支</text>
+</svg>

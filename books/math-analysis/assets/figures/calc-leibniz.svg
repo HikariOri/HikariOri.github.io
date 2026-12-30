@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 392" width="444" height="392" role="img" aria-labelledby="title desc">
+  <title id="title">乘积的三次求导</title>
+  <desc id="desc">圆中数字是到达该位置的路径数。第三次求导时，第二项由上一行的一份和两份合成。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+    .dim { stroke:var(--axis); stroke-width:1.6; fill:none }
+    .block { fill:var(--tint); stroke:var(--good); stroke-width:2 }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="var(--axis)"/>
+    </marker>
+    <marker id="highlight" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="var(--warm)"/>
+    </marker>
+  </defs>
+  <text x="70" y="36">对 u 求导</text>
+  <text x="374" y="36">对 v 求导</text>
+  <path class="dim" d="M119 49L87 87M325 49L357 87" marker-end="url(#arrow)"/>
+  <path d="M208.56 64.84L180.56 110.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M235.44 64.84L263.44 110.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M152.56 155.84L124.56 201.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M179.44 155.84L207.44 201.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M264.56 155.84L236.56 201.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M291.44 155.84L319.44 201.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M96.56 246.84L68.56 292.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M123.44 246.84L151.44 292.34" stroke="var(--warm)" stroke-width="3.2" marker-end="url(#highlight)"/>
+  <path d="M208.56 246.84L180.56 292.34" stroke="var(--warm)" stroke-width="3.2" marker-end="url(#highlight)"/>
+  <path d="M235.44 246.84L263.44 292.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M320.56 246.84L292.56 292.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M347.44 246.84L375.44 292.34" stroke="var(--axis)" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="222" cy="43" r="21" fill="var(--tint)" stroke="var(--good)" stroke-width="2"/>
+  <text class="num good" x="222" y="50">1</text>
+  <circle cx="166" cy="134" r="21" fill="var(--tint)" stroke="var(--good)" stroke-width="2"/>
+  <text class="num good" x="166" y="141">1</text>
+  <circle cx="278" cy="134" r="21" fill="var(--tint)" stroke="var(--good)" stroke-width="2"/>
+  <text class="num good" x="278" y="141">1</text>
+  <circle cx="110" cy="225" r="21" fill="var(--tint)" stroke="var(--warm)" stroke-width="2"/>
+  <text class="num warm" x="110" y="232">1</text>
+  <circle cx="222" cy="225" r="21" fill="var(--tint)" stroke="var(--warm)" stroke-width="2"/>
+  <text class="num warm" x="222" y="232">2</text>
+  <circle cx="334" cy="225" r="21" fill="var(--tint)" stroke="var(--good)" stroke-width="2"/>
+  <text class="num good" x="334" y="232">1</text>
+  <circle cx="54" cy="316" r="21" fill="var(--tint)" stroke="var(--good)" stroke-width="2"/>
+  <text class="num good" x="54" y="323">1</text>
+  <circle cx="166" cy="316" r="21" fill="var(--tint)" stroke="var(--warm)" stroke-width="2"/>
+  <text class="num warm" x="166" y="323">3</text>
+  <circle cx="278" cy="316" r="21" fill="var(--tint)" stroke="var(--good)" stroke-width="2"/>
+  <text class="num good" x="278" y="323">3</text>
+  <circle cx="390" cy="316" r="21" fill="var(--tint)" stroke="var(--good)" stroke-width="2"/>
+  <text class="num good" x="390" y="323">1</text>
+  <text class="math" x="54" y="372">u‴ v</text>
+  <text class="math" x="166" y="372">u″ v′</text>
+  <text class="math" x="278" y="372">u′ v″</text>
+  <text class="math" x="390" y="372">u v‴</text>
+</svg>
