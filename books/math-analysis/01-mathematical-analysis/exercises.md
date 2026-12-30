@@ -21,6 +21,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-single) 后可做 @ref(ex-calc-12)、@ref(ex-calc-19) 和 @ref(ex-calc-187) 至 @ref(ex-calc-194)。前两题只需导数定义、代数恒等式和第一篇的重要极限。
 
+学习 @ref(ch-calc-diff-rules) 后可做 @ref(ex-calc-11)、@ref(ex-calc-13) 至 @ref(ex-calc-15) 和 @ref(ex-calc-195) 至 @ref(ex-calc-202)。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -303,19 +305,38 @@ $$ {numbered=false}
 ### 导数、高阶导数与微分
 
 ::: exercise {#ex-calc-11 title="基础求导"}
-求下列函数的一阶导数：
+求下列函数的一阶导数，并指出公式适用的范围。
 
-- (a) $y = 3x^5 - 2x^3 + 7x - 4$；
-- (b) $y = \sqrt{x} + \frac{1}{x^2}$；
-- (c) $y = 2^x + \ln x$；
+- (a) $y = 3x^5 - 2x^3 + 7x - 4$。
+- (b) $y = \sqrt{x} + \frac{1}{x^2}$。
+- (c) $y = 2^x + \ln x$。
 - (d) $y = \arctan x + \sin x$。
+
+**提示**　先检查根式、分母和对数，再把各项写成求导表中的形式。
 :::
 
 ::: solution {fold="closed"}
-- (a) $15x^4 - 6x^2 + 7$；
-- (b) $\frac{1}{2\sqrt{x}} - \frac{2}{x^3}$；
-- (c) $2^x \ln 2 + \frac{1}{x}$；
-- (d) $\frac{1}{1 + x^2} + \cos x$。
+**(a)**　多项式在全实线上可导。分别对三项幂函数求导，常数项的导数为零，故
+
+$$
+\begin{aligned}
+y'&=3\cdot5x^4-2\cdot3x^2+7\\
+&=15x^4-6x^2+7.
+\end{aligned}
+$$ {numbered=false}
+
+**(b)**　根式要求 $x\geq0$，分母排除零。对 $x>0$，把原式写作 $x^{1/2}+x^{-2}$，于是
+
+$$
+\begin{aligned}
+y'&=\frac12x^{-1/2}-2x^{-3}\\
+&=\frac1{2\sqrt x}-\frac2{x^3}.
+\end{aligned}
+$$ {numbered=false}
+
+**(c)**　对数要求 $x>0$。由 $2^x=\mathrm e^{x\ln2}$，指数项求导须乘以 $\ln2$，所以 $y'=2^x\ln2+1/x$。
+
+**(d)**　反正切和正弦都在全实线上可导。由 @ref(tab-calc-basic-derivs)，$y'=1/\left(1+x^2\right)+\cos x$。
 :::
 
 ::: exercise {#ex-calc-12 title="根据定义求导"}
@@ -339,47 +360,113 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-13 title="乘积法则求导"}
-求下列函数的导数：
+求下列函数的导数，并指出可导区间。
 
-- (a) $y = x^2 \mathrm{e}^x$；
-- (b) $y = x^3 \sin x$；
+- (a) $y = x^2 \mathrm{e}^x$。
+- (b) $y = x^3 \sin x$。
 - (c) $y = \mathrm{e}^x \ln x$。
+
+**提示**　每一项只对一个因子求导，保留另一因子的原值。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\left(x^2 + 2x\right) \mathrm{e}^x$；
-- (b) $3x^2 \sin x + x^3 \cos x$；
-- (c) $\mathrm{e}^x\left(\ln x + 1 / x\right)$。
+由 @ref(eq-calc-algebra-rules)，三题中的两项分别来自左、右因子的变化。
+
+**(a)**　在全实线上，
+
+$$
+\begin{aligned}
+y'&=2x\mathrm e^x+x^2\mathrm e^x\\
+&=\left(x^2+2x\right)\mathrm e^x.
+\end{aligned}
+$$ {numbered=false}
+
+**(b)**　由 @ref(ex-calc-12) 与正弦的导数，在全实线上有
+
+$$
+y'=3x^2\sin x+x^3\cos x.
+$$ {numbered=false}
+
+**(c)**　在 $x>0$ 时，对数有定义并可导，故
+
+$$
+\begin{aligned}
+y'&=\mathrm e^x\ln x+\mathrm e^x\cdot\frac1x\\
+&=\mathrm e^x\left(\ln x+\frac1x\right).
+\end{aligned}
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-14 title="商法则求导"}
-求下列函数的导数：
+求下列函数的导数，并指出可导区间。
 
-- (a) $y = \frac{x^2 + 1}{x - 1}$；
-- (b) $y = \frac{\sin x}{x}$；
+- (a) $y = \frac{x^2 + 1}{x - 1}$。
+- (b) $y = \frac{\sin x}{x}$。
 - (c) $y = \frac{\mathrm{e}^x}{1 + \mathrm{e}^x}$。
+
+**提示**　写出分母不为零的条件。分子中先写分子的导数乘原分母，再减去原分子乘分母的导数。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\frac{x^2 - 2x - 1}{\left(x - 1\right)^2}$；
-- (b) $\frac{x\cos x - \sin x}{x^2}$；
-- (c) $\frac{\mathrm{e}^x}{\left(1 + \mathrm{e}^x\right)^2}$。
+**(a)**　在 $x<1$ 或 $x>1$ 时，分母导数为 $1$。由商法则，
+
+$$
+\begin{aligned}
+y'&=\frac{2x\left(x-1\right)-\left(x^2+1\right)}
+{\left(x-1\right)^2}\\
+&=\frac{x^2-2x-1}{\left(x-1\right)^2}.
+\end{aligned}
+$$ {numbered=false}
+
+**(b)**　在 $x<0$ 或 $x>0$ 时，分子的导数为 $\cos x$，分母的导数为 $1$，故
+
+$$
+y'=\frac{x\cos x-\sin x}{x^2}.
+$$ {numbered=false}
+
+零处原函数未定义。即便知道它有极限，也不能直接代入上式。
+
+**(c)**　对一切实数 $x$，$1+\mathrm e^x>0$。分子和分母的导数相等，通分后的两个 $\mathrm e^{2x}$ 相消，
+
+$$
+\begin{aligned}
+y'&=\frac{\mathrm e^x\left(1+\mathrm e^x\right)-\mathrm e^{2x}}
+{\left(1+\mathrm e^x\right)^2}\\
+&=\frac{\mathrm e^x}{\left(1+\mathrm e^x\right)^2}.
+\end{aligned}
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-15 title="链式法则求导"}
-求下列复合函数的导数：
+求下列复合函数的导数。
 
-- (a) $y = \sin\left(x^3 + 2x\right)$；
-- (b) $y = \mathrm{e}^{\cos x}$；
-- (c) $y = \ln\left(1 + x^2\right)$；
+- (a) $y = \sin\left(x^3 + 2x\right)$。
+- (b) $y = \mathrm{e}^{\cos x}$。
+- (c) $y = \ln\left(1 + x^2\right)$。
 - (d) $y = \sqrt{1 + \mathrm{e}^{2x}}$。
+
+**提示**　分别找出正弦、指数、对数、平方根的输入。最后一问中的指数还要再向内求一层。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\left(3x^2 + 2\right)\cos\left(x^3 + 2x\right)$；
-- (b) $-\sin x \cdot \mathrm{e}^{\cos x}$；
-- (c) $\frac{2x}{1 + x^2}$；
-- (d) $\frac{\mathrm{e}^{2x}}{\sqrt{1 + \mathrm{e}^{2x}}}$。
+四个函数都在全实线上可导。后两题中，对数和平方根的输入始终为正。
+
+**(a)**　内层 $u=x^3+2x$ 的导数为 $3x^2+2$。乘以外层导数 $\cos u$ 得
+
+$$
+y'=\left(3x^2+2\right)\cos\left(x^3+2x\right).
+$$ {numbered=false}
+
+**(b)**　内层 $u=\cos x$ 的导数为 $-\sin x$，外层导数为 $\mathrm e^u$，所以 $y'=-\mathrm e^{\cos x}\sin x$。
+
+**(c)**　内层 $u=1+x^2$ 的导数为 $2x$，外层导数为 $1/u$，故 $y'=2x/\left(1+x^2\right)$。
+
+**(d)**　先求 $u=1+\mathrm e^{2x}$ 的导数。指数的输入为 $2x$，所以 $u'=2\mathrm e^{2x}$。再对 $\sqrt u$ 用 @ref(eq-calc-chain-rule)，
+
+$$
+y'=\frac{2\mathrm e^{2x}}{2\sqrt u}
+=\frac{\mathrm e^{2x}}{\sqrt{1+\mathrm e^{2x}}}.
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-16 title="高阶导数"}
@@ -3137,4 +3224,156 @@ $$
 $$ {numbered=false}
 
 这就证明了所求估计。它只比较 $a+h$ 与固定的 $a$。例如平方函数在 $a=1$ 处导数为 $2$，但在 $-1$ 与 $1$ 处取同一值，故不能推出全局单射。
+:::
+
+### 基本求导公式与求导法则
+
+::: exercise {#ex-calc-195 title="辨析 · 乘积中的交叉项"}
+取 $f\left(x\right)=g\left(x\right)=\sqrt{\left\lvert x\right\rvert}$。考察它们在零处的增量。两增量都趋于零，能否推出 $\Delta f\Delta g=o\left(\left\lvert h\right\rvert\right)$？乘积在零处可导吗？
+
+**提示**　把交叉项与步长的绝对值直接比较。
+:::
+
+::: solution {fold="closed"}
+两增量都等于 $\sqrt{\left\lvert h\right\rvert}$，故乘积为 $\left\lvert h\right\rvert$。只要 $h\ne0$，交叉项与步长绝对值之比就等于 $1$，并不趋于零。乘积函数为 $\left\lvert x\right\rvert$，左右导数分别为 $-1$ 和 $1$。这说明 @ref(thm-calc-algebra-rules) 的证明中不能仅凭连续性忽略交叉项。
+:::
+
+::: exercise {#ex-calc-196 title="计算 · 斜率与改变底数"}
+设 $0<a<1$，令 $y=\log_a\left(1+x^2\right)$。求导，分别判断 $x<0$ 和 $x>0$ 时导数的符号。再直接用差商核对原点的导数。
+
+**提示**　换成自然对数，留意 $\ln a$ 的符号。
+:::
+
+::: solution {fold="closed"}
+对数的输入恒正。由换底和链式法则，
+
+$$
+y'=\frac{2x}{\left(1+x^2\right)\ln a}.
+$$ {numbered=false}
+
+因为 $\ln a<0$，负半轴上导数为正，正半轴上导数为负。原点处函数值为零，差商为
+
+$$
+\frac{h}{\ln a}\,\frac{\ln\left(1+h^2\right)}{h^2}.
+$$ {numbered=false}
+
+第二因子趋于 $1$，第一因子趋于零，所以原点处导数为零，与公式相符。
+:::
+
+::: exercise {#ex-calc-197 title="计算 · 双曲正切"}
+令 $\tanh x=\sinh x/\cosh x$。先证明它在全实线上有定义，再证明
+
+$$
+\left(\tanh x\right)'=1-\tanh^2 x.
+$$ {numbered=false}
+
+**提示**　用指数定义展开 $\cosh^2 x-\sinh^2 x$。
+:::
+
+::: solution {fold="closed"}
+$\cosh x$ 是两个正数的算术平均，恒正。由定义，$\cosh x+\sinh x=\mathrm e^x$，$\cosh x-\sinh x=\mathrm e^{-x}$，相乘得到 $\cosh^2 x-\sinh^2 x=1$。因此
+
+$$
+\begin{aligned}
+\left(\tanh x\right)'
+&=\frac{\cosh^2 x-\sinh^2 x}{\cosh^2 x}\\
+&=\frac1{\cosh^2 x}\\
+&=1-\tanh^2 x.
+\end{aligned}
+$$ {numbered=false}
+:::
+
+::: exercise {#ex-calc-198 title="反函数 · 没有显式公式也能求导"}
+设 $f\left(x\right)=x+x^3$。证明它在全实线上有反函数 $F$，求 $F'\left(2\right)$ 和 $F'\left(-2\right)$。不用导数符号判别单调性。
+
+**提示**　分解两个函数值之差，再用介值定理确定值域。
+:::
+
+::: solution {fold="closed"}
+若 $v>u$，则
+
+$$
+\begin{gathered}
+f\left(v\right)-f\left(u\right)\\
+=\left(v-u\right)\left(1+v^2+uv+u^2\right),
+\end{gathered}
+$$ {numbered=false}
+
+其中 $v^2+uv+u^2$ 等于 $\left(\left(v+u\right)^2+v^2+u^2\right)/2$，非负。故第二因子至少为 $1$，整个差严格为正。对任意实数 $b$，取 $M>\left\lvert b\right\rvert$，则 $f\left(-M\right)<b<f\left(M\right)$。由连续性和严格递增性，$b$ 有唯一原像。
+
+$2$ 与 $-2$ 的原像分别为 $1$ 与 $-1$。由 $f'\left(x\right)=1+3x^2$ 和 @ref(eq-calc-inverse-derivative)，两处的反函数导数都为 $1/4$。
+:::
+
+::: exercise {#ex-calc-199 title="分支 · 先复合还是先约掉"}
+设 $y=\arcsin\left(\sin x\right)$。求它在 $\left(-\pi/2,\pi/2\right)$ 和 $\left(\pi/2,3\pi/2\right)$ 上的导数，判断在 $\pi/2$ 处是否可导。
+
+**提示**　第二个区间上把 $x$ 换成与它正弦值相同的主值角。
+:::
+
+::: solution {fold="closed"}
+第一个区间上 $y=x$，所以 $y'=1$。第二个区间上 $\pi-x$ 落在主值范围内，而 $\sin\left(\pi-x\right)=\sin x$，故 $y=\pi-x$，$y'=-1$。在 $x=\pi/2$ 处，两种表示都给出 $\pi/2$，左右差商却分别为 $1$ 和 $-1$，所以不可导。
+
+也可在两个开区间内使用链式法则。分母 $\sqrt{1-\sin^2 x}$ 等于 $\left\lvert\cos x\right\rvert$，所得比值是 $\cos x/\left\lvert\cos x\right\rvert$。丢掉绝对值就会漏掉第二段的负号。
+:::
+
+::: exercise {#ex-calc-200 title="证明 · 连续因子刻画可导性"}
+设 $f$ 在 $a$ 的邻域内有定义。证明 $f$ 在 $a$ 处可导，当且仅当在某邻域内能写成
+
+$$
+f\left(x\right)-f\left(a\right)
+=\varphi\left(x\right)\left(x-a\right),
+$$ {numbered=false}
+
+其中 $\varphi$ 在 $a$ 处连续。若只要求 $\varphi$ 在邻域内有界，结论是否仍成立？
+
+**提示**　注意等式在 $x=a$ 时没有规定 $\varphi\left(a\right)$ 的值。
+:::
+
+::: solution {fold="closed"}
+若可导，在 $x\ne a$ 时以差商定义 $\varphi$，在 $a$ 处取值 $f'\left(a\right)$，便得到 @ref(eq-calc-filled-quotient) 的连续补值。
+
+反过来，在 $x\ne a$ 时同除以 $x-a$，差商恰为 $\varphi\left(x\right)$。由连续性，它趋于 $\varphi\left(a\right)$，故导数存在且等于该值。
+
+仅有界时可取 $f\left(x\right)=\left\lvert x\right\rvert$、$a=0$。令 $\varphi$ 在正半轴、负半轴和零处分别等于 $1,-1,0$。因子有界且满足等式，但左右差商不同。
+:::
+
+::: exercise {#ex-calc-201 title="拓展 · 内层的导数为零"}
+设 $g$ 在 $a$ 处可导，$g'\left(a\right)=0$，记 $b=g\left(a\right)$。设 $f$ 在 $b$ 的邻域内满足
+
+$$
+\left\lvert f\left(u\right)-f\left(b\right)\right\rvert
+\leq C\left\lvert u-b\right\rvert,
+$$ {numbered=false}
+
+其中 $C>0$。证明 $f\circ g$ 在 $a$ 处可导，且导数为零。若只假设 $f$ 在 $b$ 处连续呢？
+
+**提示**　不必除以内层增量。反例可让外层开平方。
+:::
+
+::: solution {fold="closed"}
+由 $g$ 在 $a$ 处连续，充分小的 $h$ 使 $g\left(a+h\right)$ 落在估计有效的邻域中。记 $H=f\circ g$，则对这样的非零 $h$，
+
+$$
+\begin{gathered}
+\left\lvert\frac{H\left(a+h\right)-H\left(a\right)}h\right\rvert\\
+\leq C\left\lvert\frac{g\left(a+h\right)-g\left(a\right)}h\right\rvert
+\longrightarrow0.
+\end{gathered}
+$$ {numbered=false}
+
+所以 $H'\left(a\right)=0$，这里没有要求 $f$ 可导。若只知连续，取 $a=0$、$g\left(x\right)=x^2$、$f\left(u\right)=\sqrt{\left\lvert u\right\rvert}$，则复合函数为 $\left\lvert x\right\rvert$，零处不可导。
+:::
+
+::: exercise {#ex-calc-202 title="综合 · 面积反推分点的两支"}
+对 $A\left(t\right)=t\left(1-t\right)$，分别在 $\left[0,1/2\right]$、$\left[1/2,1\right]$ 上反求分点位置。求面积为 $3/16$ 时两支反函数的导数。面积增加 $0.0049$ 时，比较两支位置的一阶预测与实际位移。
+
+**提示**　用面积差公式判断单调性。两个位置之和恒为 $1$。
+:::
+
+::: solution {fold="closed"}
+由 @ref(eq-calc-area-difference)，对 $s<t$，面积差的符号由 $1-s-t$ 决定。它在左半段为正，在右半段为负。两段都连续且值域均为 $\left[0,1/4\right]$，故各有一支反函数。
+
+解 $t\left(1-t\right)=3/16$ 得 $t=1/4,3/4$。由 $A'\left(t\right)=1-2t$，两处原导数分别为 $1/2,-1/2$，反函数导数为 $2,-2$。故两支的位移预测为 $0.0098$ 与 $-0.0098$。
+
+新面积为 $0.1924=0.26\cdot0.74$。新的两个位置为 $0.26$ 与 $0.74$，实际位移为 $0.01$ 与 $-0.01$，预测的绝对误差均为 $0.0002$。这就从两个方向核实了 @ref(exa-calc-area-prediction) 的估算。
 :::

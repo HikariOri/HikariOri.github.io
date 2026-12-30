@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 449" width="444" height="449" role="img" aria-labelledby="title desc">
+  <title id="title">互逆函数的切线斜率</title>
+  <desc id="desc">正半轴的平方函数与平方根关于对角线对称。交换横纵坐标后，两条切线的斜率由四变为四分之一。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+    .dim { stroke:var(--axis); stroke-width:1.6; fill:none }
+    .block { fill:var(--tint); stroke:var(--good); stroke-width:2 }
+  </style>
+  <path class="axis" d="M46 18V410H430 M112 410v6 M244 410v6 M376 410v6 M46 344h-6 M46 212h-6 M46 80h-6"/>
+  <path class="guide" stroke-dasharray="4 5" d="M46 146H310V410M46 278H178V410M178 146V278H310"/>
+  <path class="axis" d="M46 410L410 46" stroke-dasharray="6 5"/>
+  <path d="M46 410Q125.2 410 204.4 29.84 M46 410Q46 330.8 426.16 251.6" stroke="var(--good)" stroke-width="3.5" fill="none"/>
+  <path stroke="var(--warm)" stroke-width="2.7" fill="none" d="M134.44 320.24L206.38 32.48 M135.76 321.56L423.52 249.62"/>
+  <path class="dim" stroke-dasharray="5 3" d="M145 278H178V146M178 311H310V278"/>
+  <circle cx="178" cy="146" r="5" class="warm"/>
+  <circle cx="310" cy="278" r="5" class="warm"/>
+  <text class="num" x="126" y="131">P (2, 4)</text>
+  <text class="num" x="355" y="310">Q (4, 2)</text>
+  <text class="num good" x="129" y="60">y = x²</text>
+  <text class="num good" x="385" y="228">y = √x</text>
+  <text class="num" x="342" y="81">y = x</text>
+  <text class="num warm" x="222" y="186">斜率 4</text>
+  <text class="num warm" x="246" y="345">斜率 1/4</text>
+  <text class="math" x="428" y="432">x</text>
+  <text class="math" x="25" y="27">y</text>
+  <text class="num" x="30" y="431">0</text>
+  <text class="num" x="178" y="435">2</text>
+  <text class="num" x="310" y="435">4</text>
+  <text class="num" x="28" y="284">2</text>
+  <text class="num" x="28" y="152">4</text>
+</svg>

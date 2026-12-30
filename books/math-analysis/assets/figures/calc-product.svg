@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 363" width="444" height="363" role="img" aria-labelledby="title desc">
+  <title id="title">矩形两边同时改变</title>
+  <desc id="desc">长从三增至三点五，宽从二增至三。两条长条的面积分别为三和一，角块面积为零点五。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+    .dim { stroke:var(--axis); stroke-width:1.6; fill:none }
+    .block { fill:var(--tint); stroke:var(--good); stroke-width:2 }
+  </style>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8L8 0" stroke="var(--warm)" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <path class="dim" d="M67 58V46M67 52H382M337 46V58M382 46V58 M44 73H56M50 73V343M44 163H56M44 343H56"/>
+  <path class="block" d="M67 73H382V343H67Z"/>
+  <path d="M67 163H337V343H67Z" fill="var(--ink)" fill-opacity=".035" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M337 73H382V163H337Z" fill="url(#hatch)" stroke="var(--warm)" stroke-width="2.5"/>
+  <text class="num" x="202" y="38">3</text>
+  <text class="math" x="360" y="38">h</text>
+  <text class="num" x="25" y="260">2</text>
+  <text class="num" x="25" y="124">2h</text>
+  <text class="num good" x="202" y="125">3 × 2h = 6h</text>
+  <text class="num good" x="360" y="259">2h</text>
+  <text x="202" y="245">原面积</text>
+  <text class="num" x="202" y="276">3 × 2 = 6</text>
+  <path d="M360 118H404V175" stroke="var(--warm)" stroke-width="1.6" fill="none"/>
+  <circle cx="360" cy="118" r="4" class="warm"/>
+  <text class="num warm" x="405" y="197">2h²</text>
+</svg>
