@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 256" width="444" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">同一梯子的两种姿态</title>
+  <desc id="desc">两图梯长相同，梯顶下降速度与梯脚速度之比等于底边与高度之比。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:2 }
+    .curve { stroke:var(--good); stroke-width:4 }
+    .step { stroke:var(--warm); stroke-width:3 }
+    .guide { stroke:var(--axis); stroke-dasharray:5 5 }
+    .orange { fill:var(--warm) }
+  </style>
+
+  <path d="M36 20V176H198 M246 20V176H408"/>
+  <path class="curve" d="M36 56L126 176 M246 86L366 176"/>
+  <path class="step" d="M126 196h48m-9 -6 9 6 -9 6 M366 196h48m-9 -6 9 6 -9 6
+    M19 56v36m-6 -9 6 9 6 -9 M229 86v64m-6 -9 6 9 6 -9"/>
+  <text x="53" y="137">4</text><text x="88" y="166">3</text>
+  <text x="262" y="143">3</text><text x="318" y="166">4</text>
+  <text x="115" y="43" class="orange">下降 3/4</text>
+  <text x="330" y="64" class="orange">下降 4/3</text>
+  <text x="150" y="230" class="orange">外移 1</text>
+  <text x="390" y="230" class="orange">外移 1</text>
+</svg>
