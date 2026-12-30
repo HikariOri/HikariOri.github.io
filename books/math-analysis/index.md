@@ -35,6 +35,8 @@ parts:
 
 读完 [实数、数列与函数极限](parts/part-calc.html)，可以在 [一元微分学](parts/part-calc-diff.html) 中用 [导数与微分](chapters/ch-calc-single.html) 估计局部变化，用 [求导法则](chapters/ch-calc-diff-rules.html) 计算复合函数的变化率，再看 [圆弧的斜率怎样变化](chapters/ch-calc-higher-derivatives.html#exa-calc-circle-second)。
 
-若要从各点的导数估计整个区间上的增量，可读 [微分中值定理](chapters/ch-calc-mean-value.html#prop-calc-mvt-bounds)。比较两个增量的比值，就能用 [洛必达法则](chapters/ch-calc-lhopital.html#thm-calc-lhopital) 求出 [对数近似的误差系数](chapters/ch-calc-lhopital.html#eq-calc-log-quadratic)。若关心函数在哪里取得最大值或最小值，先看 [怎样找全候选点](chapters/ch-calc-function-behavior.html#prop-calc-extrema-candidates)。接着到 [一元积分与分析专题](parts/part-calc-integrals.html) 研究累积量和多元函数。
+若要从各点的导数估计整个区间上的增量，可读 [微分中值定理](chapters/ch-calc-mean-value.html#prop-calc-mvt-bounds)。比较两个增量的比值，就能用 [洛必达法则](chapters/ch-calc-lhopital.html#thm-calc-lhopital) 求出 [对数近似的误差系数](chapters/ch-calc-lhopital.html#eq-calc-log-quadratic)。若关心函数在哪里取得最大值或最小值，先看 [怎样找全候选点](chapters/ch-calc-function-behavior.html#prop-calc-extrema-candidates)。
+
+同一个圆上，切线斜率的变化率随位置而变，为什么 [曲率](chapters/ch-calc-convexity.html#exa-calc-circle-curvature) 却处处相同？先看 [切线转角与弧长](chapters/ch-calc-convexity.html#eq-calc-turn-rate) 的关系。接着到 [一元积分与分析专题](parts/part-calc-integrals.html) 研究累积量和多元函数。
 
 [矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

@@ -31,6 +31,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-function-behavior) 后可做 @ref(ex-calc-21)、@ref(ex-calc-25)、@ref(ex-calc-29)、@ref(ex-calc-30) 和 @ref(ex-calc-227) 至 @ref(ex-calc-234)。先从导数找出单调区间，再比较局部极值、端点值和所有允许位置的函数值。
 
+学习 @ref(ch-calc-convexity) 后可做 @ref(ex-calc-22)、@ref(ex-calc-26) 和 @ref(ex-calc-235) 至 @ref(ex-calc-242)。先判别凹凸性与拐点，再研究支撑线、转角和参数曲线的曲率。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -752,19 +754,26 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-22 title="凸性、凹性与拐点"}
-对于 $f\left(x\right) = x^4 - 4x^3$，求：
+对 $f\left(x\right)=x^4-4x^3$，求一阶与二阶导数、所有驻点、凸区间与凹区间以及所有拐点。哪些拐点处的切线是水平的？
 
-1. 一阶与二阶导数；
-2. 所有驻点；
-3. 凸区间和凹区间；
-4. 所有拐点。
+**提示**　分别列出一阶、二阶导数的零点。判断弯曲方向时看二阶导数在各段的符号。
 :::
 
 ::: solution {fold="closed"}
-1. $f'\left(x\right) = 4x^2\left(x - 3\right),\; f''\left(x\right) = 12x\left(x - 2\right)$；
-2. 驻点 $x = 0, 3$；
-3. 凸区间 $\left(-\infty, 0\right],\; \left[2, +\infty\right)$，凹区间 $\left[0, 2\right]$；
-4. 拐点 $\left(0, 0\right)$ 与 $\left(2, -16\right)$。
+逐次求导并分解因式，得
+
+$$
+\begin{aligned}
+f'\left(x\right)&=4x^2\left(x-3\right),\\
+f''\left(x\right)&=12x\left(x-2\right).
+\end{aligned}
+$$ {numbered=false}
+
+驻点的横坐标是 $0,3$。二阶导数的零点却是 $0,2$。当 $x<0$ 或 $x>2$ 时，$x$ 与 $x-2$ 同号，二阶导数为正。当 $0<x<2$ 时，二阶导数为负。
+
+由 @ref(cor-calc-convex-second)，函数在 $\left(-\infty,0\right]$ 和 $\left[2,+\infty\right)$ 上分别严格凸，在 $\left[0,2\right]$ 上严格凹。两个分界点都可计入相邻区间，因为端点处只需连续。
+
+弯曲方向在两个分界点都改变。代入 $f\left(0\right)=0$、$f\left(2\right)=16-32=-16$，得拐点 $\left(0,0\right)$ 与 $\left(2,-16\right)$。前者的切线水平，后者的斜率为 $f'\left(2\right)=-16$。另一驻点 $3$ 位于严格凸区间内部，不是拐点。
 :::
 
 ::: exercise {#ex-calc-23 title="拉格朗日中值定理"}
@@ -828,17 +837,22 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-26 title="平面曲线曲率"}
-给定曲线 $y = x^2$，求：
+求抛物线 $y=x^2$ 在任意位置的曲率，算出原点处的曲率，并确定曲率最大的所有位置。
 
-1. 任意位置的曲率 $\kappa\left(x\right)$；
-2. 原点处的曲率；
-3. 曲率最大的位置。
+**提示**　二阶导数恒定，比较曲率时注意分母也随位置变化。
 :::
 
 ::: solution {fold="closed"}
-1. $\kappa\left(x\right) = \frac{2}{\left(1 + 4x^2\right)^{3/2}}$；
-2. $\kappa\left(0\right) = 2$；
-3. 曲率最大位置在原点 $x = 0$。
+由 $y'=2x$、$y''=2$，代入 @ref(eq-calc-curvature) 得
+
+$$
+\kappa\left(x\right)
+=\frac2{\left(1+4x^2\right)^{3/2}}.
+$$ {numbered=false}
+
+故 $\kappa\left(0\right)=2$。因为 $1+4x^2\geq1$，且仅当 $x=0$ 时取等，分母的最小值为 $1$，所以曲率的最大值为 $2$，只在原点取得。
+
+沿着两支远离原点，切线越来越陡，曲率却趋于零。用参数方程核对同一条曲线，见 @ref(ex-va-14, text="矢量分析第 14 题")。
 :::
 
 ::: exercise {#ex-calc-27 title="相关变化率"}
@@ -4456,4 +4470,241 @@ f'\left(x_n\right)=\frac4{n\pi}-\left(-1\right)^n.
 $$ {numbered=false}
 
 当 $n$ 为正偶数时，上式为负。当 $n$ 为正奇数时，上式为正。由于两列点都从右侧趋于零，不存在一段紧靠零的右侧区间使导数恒正。可见一阶导数由负变正是严格局部极小值的充分条件，并非必要条件。
+:::
+
+### 凹凸性、拐点与曲率
+
+::: exercise {#ex-calc-235 title="计算 · 两个拐点何时消失"}
+设 $a\in\RR$，令 $f\left(x\right)=x^4-6ax^2$。求使 $f$ 在实线上严格凸的全部 $a$。其余情形下，求图像的全部拐点。
+
+**提示**　把 $f''$ 的符号归结为 $x^2$ 与 $a$ 的比较。若出现重根，检查它两侧的符号。
+:::
+
+::: solution {fold="closed"}
+有 $f'\left(x\right)=4x^3-12ax$，故
+
+$$
+f''\left(x\right)=12\left(x^2-a\right).
+$$ {numbered=false}
+
+若 $a<0$，二阶导数处处为正，函数严格凸。若 $a=0$，一阶导数 $4x^3$ 严格递增，函数仍严格凸。原点的两侧都向上弯曲。
+
+若 $a>0$，在 $-\sqrt a$ 与 $\sqrt a$ 之间二阶导数为负，在两侧的外部均为正，故函数不可能在实线上凸。两处分界点的函数值均为 $a^2-6a^2=-5a^2$。全部拐点为
+
+$$
+\left(-\sqrt a,-5a^2\right),\quad
+\left(\sqrt a,-5a^2\right).
+$$ {numbered=false}
+
+综上，严格凸的参数范围为 $a\leq0$。
+:::
+
+::: exercise {#ex-calc-236 title="证明 · 用对数比较两个加权平均"}
+设 $u,v>0$ 且 $0<t<1$，证明
+
+$$
+u^{1-t}v^t\leq\left(1-t\right)u+tv,
+$$ {numbered=false}
+
+并确定等号条件。取 $t=1/2$ 时得到什么不等式？
+
+**提示**　取对数，把左端的幂化为系数。
+:::
+
+::: solution {fold="closed"}
+令 $z=\left(1-t\right)u+tv$，则 $z>0$。由对数的严格凹性，
+
+$$
+\begin{aligned}
+\ln z&\geq\left(1-t\right)\ln u+t\ln v\\
+&=\ln\left(u^{1-t}v^t\right).
+\end{aligned}
+$$ {numbered=false}
+
+由于对数严格递增，得到所求不等式。在给定的权重范围内，若 $u\ne v$，第一步严格大于。若 $u=v$，两端都等于 $u$，故等号恰在 $u=v$ 时成立。取 $t=1/2$ 得 $\sqrt{uv}\leq\left(u+v\right)/2$。
+:::
+
+::: exercise {#ex-calc-237 title="证明 · 折点处还能作支撑线吗"}
+设 $f$ 在区间 $I$ 上凸，$c$ 为内点。若经过 $\left(c,f\left(c\right)\right)$ 的直线在整个 $I$ 上都不高于图像，就称它是这里的一条支撑线。证明即使 $f$ 在 $c$ 处不可导，仍至少有一条支撑线。求 $f\left(x\right)=\left\lvert x\right\rvert$ 在原点的全部支撑线。
+
+**提示**　沿用 @ref(prop-calc-secant-order) 的记号。把所有左侧割线斜率放到一个集合中，寻找它们的上确界。
+:::
+
+::: solution {fold="closed"}
+取 $u<c<v$，由凸性得 $D\left(u,c\right)\leq D\left(c,v\right)$。固定一个右侧点 $v$，就给出了全部左侧割线斜率的一个上界。因 $c$ 是内点，左侧点也存在。由上确界原理可令
+
+$$
+m=\sup_{u\in I,\ u<c}D\left(u,c\right).
+$$ {numbered=false}
+
+任一右侧斜率都是这个集合的上界，所以对所有 $u<c<v$ 都有
+
+$$
+D\left(u,c\right)\leq m\leq D\left(c,v\right).
+$$ {numbered=false}
+
+左边乘 $c-u$，右边乘 $v-c$，整理后分别得到
+
+$$
+\begin{aligned}
+f\left(u\right)&\geq f\left(c\right)+m\left(u-c\right),\\
+f\left(v\right)&\geq f\left(c\right)+m\left(v-c\right).
+\end{aligned}
+$$ {numbered=false}
+
+所以斜率为 $m$ 的直线满足要求。对绝对值函数，左侧斜率均为 $-1$，右侧斜率均为 $1$。上述推导可逆，故全部支撑线为 $y=kx$，其中 $-1\leq k\leq1$。
+
+这里用到的支撑线也出现在 @ref(thm-mt-jensen, text="詹森不等式的积分形式") 的证明中。
+:::
+
+::: exercise {#ex-calc-238 title="辨析 · 竖直切线处的拐点"}
+按本章的拐点定义，判断 $y=\sqrt[3]x$ 在原点是否有拐点。此处能否直接使用函数图像的曲率公式？
+
+**提示**　分别计算零以外的二阶导数和零处的差商。实立方根在负数处仍取实值。
+:::
+
+::: solution {fold="closed"}
+函数在实线上连续。对 $x\ne0$，以 $y^3=x$ 隐式求导，有
+
+$$
+\begin{aligned}
+y'&=\frac1{3y^2},\\
+y''&=-\frac{2y'}{3y^3}=-\frac2{9y^5}.
+\end{aligned}
+$$ {numbered=false}
+
+在左侧 $y<0$，二阶导数为正，在右侧 $y>0$，二阶导数为负，故原点是拐点。零处差商为 $1/\left(\sqrt[3]h\right)^2$，趋于正无穷。切线竖直，不能直接把 $y'$ 和 $y''$ 代入 @ref(eq-calc-curvature)。
+
+交换两条坐标轴后可研究 $x=y^3$，此时一、二阶导数在零处均为零。交换坐标轴相当于镜面反射，曲率不变，故原点的曲率为零。
+:::
+
+::: exercise {#ex-calc-239 title="计算 · 指数曲线哪里弯得最急"}
+求 $y=\mathrm e^x$ 在实线上的最大曲率和对应的点。当 $x$ 趋于正、负无穷时，曲率各趋于多少？
+
+**提示**　把 $u=\mathrm e^x$ 作为新变量。注意它的范围是整个正半轴。
+:::
+
+::: solution {fold="closed"}
+由于 $y'=y''=\mathrm e^x$，曲率写成 $u$ 的函数为
+
+$$
+K\left(u\right)=u\left(1+u^2\right)^{-3/2}.
+$$ {numbered=false}
+
+求导并通分得
+
+$$
+\begin{aligned}
+K'\left(u\right)
+&=\frac1{\left(1+u^2\right)^{3/2}}\\
+&\quad-\frac{3u^2}{\left(1+u^2\right)^{5/2}}\\
+&=\frac{1-2u^2}{\left(1+u^2\right)^{5/2}}.
+\end{aligned}
+$$ {numbered=false}
+
+导数在 $0<u<1/\sqrt2$ 时为正，在 $u>1/\sqrt2$ 时为负。因此最大曲率在 $u=1/\sqrt2$ 处取得，数值为
+
+$$
+\frac{1/\sqrt2}{\left(3/2\right)^{3/2}}
+=\frac2{3\sqrt3}.
+$$ {numbered=false}
+
+对应点为 $\left(-\left(\ln2\right)/2,1/\sqrt2\right)$。当 $x\to-\infty$ 时 $u\to0$，由 $0<K\left(u\right)\leq u$ 得曲率趋于零。当 $x\to+\infty$ 时 $u\to+\infty$，由 $K\left(u\right)\leq1/u^2$ 得到同一极限。
+:::
+
+::: exercise {#ex-calc-240 title="推导 · 参数曲线的曲率"}
+设平面曲线由 $x=X\left(t\right)$、$y=Y\left(t\right)$ 给出，两函数在开区间上二阶连续可导。在所考察的点，$X',Y'$ 不同时为零。证明该点的曲率是
+
+$$
+\kappa=\frac{\left\lvert X'Y''-Y'X''\right\rvert}
+{\left(\left(X'\right)^2+\left(Y'\right)^2\right)^{3/2}}.
+$$ {#eq-calc-param-curvature}
+
+**提示**　若 $X'\ne0$，在小区间上把 $y$ 写成 $x$ 的函数。约分时保留 $\left\lvert X'\right\rvert$。若 $X'=0$，交换坐标轴。
+:::
+
+::: solution {fold="closed"}
+先设 $X'\ne0$。由连续性，在所考察的参数附近 $X'$ 保持严格同号，故 $X$ 在那里严格单调。由 @ref(thm-calc-parametric, text="参数曲线求导法则")，
+
+$$
+\begin{aligned}
+\frac{\dif y}{\dif x}&=\frac{Y'}{X'},\\
+\frac{\dif^2 y}{\dif x^2}
+&=\frac{X'Y''-Y'X''}{\left(X'\right)^3}.
+\end{aligned}
+$$ {numbered=false}
+
+记 $B=\left(X'\right)^2+\left(Y'\right)^2$。函数图像曲率公式的分母为
+
+$$
+\left(1+\frac{\left(Y'\right)^2}{\left(X'\right)^2}\right)^{3/2}
+=\frac{B^{3/2}}{\left\lvert X'\right\rvert^3}.
+$$ {numbered=false}
+
+分子取绝对值后也有因子 $1/\left\lvert X'\right\rvert^3$，约去即得题中公式。
+
+若 $X'=0$，由题设 $Y'\ne0$。交换两轴再用上面的推导，分母不变，分子绝对值内的式子变号，取绝对值后仍得到同一结果。这也说明竖直切线本身并不妨碍计算曲率。
+:::
+
+::: exercise {#ex-calc-241 title="应用 · 椭圆两个轴端的曲率"}
+设 $a>b>0$，椭圆的参数方程为 $x=a\cos t$、$y=b\sin t$。求最大、最小曲率和所有取得它们的点。若令 $a=b$，结果应怎样解释？
+
+**提示**　使用 @ref(eq-calc-param-curvature)，比较分母中速度平方的取值。
+:::
+
+::: solution {fold="closed"}
+对参数求导，得
+
+$$
+\begin{aligned}
+X'&=-a\sin t,&Y'&=b\cos t,\\
+X''&=-a\cos t,&Y''&=-b\sin t.
+\end{aligned}
+$$ {numbered=false}
+
+两个一阶导数不同时为零，且 $X'Y''-Y'X''=ab$。速度平方为
+
+$$
+\begin{aligned}
+B&=a^2\sin^2 t+b^2\cos^2 t\\
+&=b^2+\left(a^2-b^2\right)\sin^2 t.
+\end{aligned}
+$$ {numbered=false}
+
+由 $b^2\leq B\leq a^2$，曲率 $ab/B^{3/2}$ 在 $\sin t=0$ 时最大，在 $\sin^2 t=1$ 时最小。因此
+
+- 长轴两端 $\left(\pm a,0\right)$ 的曲率最大，为 $a/b^2$。
+- 短轴两端 $\left(0,\pm b\right)$ 的曲率最小，为 $b/a^2$。
+
+若 $a=b$，速度平方恒为 $a^2$，整条曲线是半径为 $a$ 的圆，处处有相同曲率 $1/a$。
+:::
+
+::: exercise {#ex-calc-242 title="拓展 · 先取绝对值会丢掉什么"}
+回到 @ref(ex-calc-inflection-join, text="两段抛物线的连接点")。设 $f\left(x\right)=x\left\lvert x\right\rvert$，考察原点。求 $\Delta\theta/\Delta s$ 的左右极限，并判断
+
+$$
+\lim_{h\to0}\frac{\left\lvert\Delta\theta\right\rvert}
+{\ell_0\left(h\right)}
+$$ {numbered=false}
+
+是否存在。按 @ref(def-calc-curvature)，原点处有曲率吗？
+
+**提示**　写出方向角，用短弧引理。注意 $h<0$ 时有向弧长增量为负。
+:::
+
+::: solution {fold="closed"}
+由 $f'\left(x\right)=2\left\lvert x\right\rvert$ 知 $f'$ 在原点连续，且 $f'\left(0\right)=0$。故 $\theta\left(0\right)=0$，$\Delta\theta=\arctan\left(2\left\lvert h\right\rvert\right)$。由短弧引理，$\ell_0\left(h\right)/\left\lvert h\right\rvert\to1$。
+
+记 $u=2\left\lvert h\right\rvert$。由反正切函数在零处的导数为 $1$，
+
+$$
+\begin{aligned}
+\frac{\left\lvert\Delta\theta\right\rvert}{\ell_0\left(h\right)}
+&=\frac{\arctan u}u
+\frac{2\left\lvert h\right\rvert}{\ell_0\left(h\right)}\\
+&\to2.
+\end{aligned}
+$$ {numbered=false}
+
+但 $\Delta\theta$ 在两侧都为正，$\Delta s$ 的符号与 $h$ 相同。因此有向比值的左极限为 $-2$，右极限为 $2$。它们不同，按本章定义连接点处没有曲率。先取绝对值会把两种相反的转向混在一起。
 :::

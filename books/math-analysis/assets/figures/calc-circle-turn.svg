@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 385" width="444" height="385" role="img" aria-labelledby="title desc">
+  <title id="title">圆心角与切线转角</title>
+  <desc id="desc">等比例坐标。最高点 A 与点 P 的半径长度都是五。两条切线方向之间的夹角和圆心角相同。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-dasharray:5 4 }
+    .level { stroke-width:2.2; stroke-dasharray:7 5 }
+    .graph { stroke:var(--good); stroke-width:3.6 }
+    .mark { stroke:var(--warm); stroke-width:2.6 }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path d="M90 27V331H409M401 325L409 331L401 337M84 35L90 27L96 35"/>
+  <path class="guide" d="M90 131H240V331M240 131H403"/>
+  <path d="M90 331L240 131" style="stroke:var(--ink);stroke-width:2.2"/>
+  <path class="graph" d="M90 81A250 250 0 0 1 340 331"/>
+  <path class="mark" d="M90 81H220M210 75L220 81L210 87M240 131L360 221M348 219L360 221L355 210"/>
+  <path d="M90 96H105V81M231 143L243 152L252 140"/>
+  <path style="stroke:var(--good);stroke-width:2.4" d="M90 271A60 60 0 0 1 126 283M300 131A60 60 0 0 1 288 167"/>
+  <g fill="var(--ink)"><circle cx="90" cy="81" r="4.8"/><circle cx="240" cy="131" r="4.8"/><circle cx="90" cy="331" r="4"/></g>
+  <text class="math" x="70" y="35">y</text><text class="math" x="418" y="355">x</text>
+  <text class="math" x="69" y="352">O</text><text class="num" x="240" y="356">3</text><text class="num" x="340" y="356">5</text>
+  <text class="num" x="69" y="137">4</text><text class="num" x="69" y="87">5</text>
+  <text class="math" x="112" y="54">A</text><text class="math" x="253" y="113">P</text>
+  <text class="num" x="194" y="249">5</text>
+  <text class="math good" x="117" y="256">α</text><text class="math good" x="322" y="165">α</text>
+  <text class="warm" x="200" y="60">起点切向</text><text class="warm" x="372" y="250">终点切向</text>
+</svg>

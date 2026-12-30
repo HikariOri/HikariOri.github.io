@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 448" width="444" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">平方函数的弦和切线</title>
+  <desc id="desc">弦从负一、一到二、四。切线在横坐标为二分之一处与曲线相切。弦与切线平行，标出的竖直距离是四分之九。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-dasharray:5 4 }
+    .level { stroke-width:2.2; stroke-dasharray:7 5 }
+    .graph { stroke:var(--good); stroke-width:3.6 }
+    .mark { stroke:var(--warm); stroke-width:2.6 }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path style="fill:var(--tint);stroke:none" d="M42 242L390 50Q216 434 42 242Z"/>
+  <path class="guide" d="M42 242V306M390 50V306M158 50H390M42 242H158"/>
+  <path d="M16 306H430M422 300L430 306L422 312M158 352V20M152 28L158 20L164 28"/>
+  <path class="graph" d="M42 242Q216 434 390 50"/>
+  <path class="level" d="M42 386L390 194"/>
+  <path class="mark" d="M42 242L390 50"/>
+  <path d="M216 146V290M210 152L216 146L222 152M210 284L216 290L222 284" style="stroke:var(--ink);stroke-width:2"/>
+  <circle cx="216" cy="290" r="4.8" fill="var(--ink)"/>
+  <g fill="var(--warm)"><circle cx="42" cy="242" r="5"/><circle cx="390" cy="50" r="5"/></g>
+  <text class="math" x="139" y="27">y</text><text class="math" x="426" y="332">x</text>
+  <text class="num" x="42" y="332">−1</text><text class="num" x="124" y="326">0</text>
+  <text class="num" x="216" y="332">1/2</text><text class="num" x="390" y="332">2</text>
+  <text class="num" x="138" y="56">4</text><text class="num" x="138" y="232">1</text>
+  <text class="num" x="244" y="221">9/4</text>
+  <text class="warm" x="271" y="87">弦</text>
+  <text class="good" x="102" y="265">y = x²</text>
+  <text x="356" y="250">切线</text>
+  <path class="mark" d="M40 415H85"/><text class="num warm" x="152" y="422">y = x + 2</text>
+  <path class="level" d="M240 415H278"/><text class="num" x="353" y="422">y = x − 1/4</text>
+</svg>

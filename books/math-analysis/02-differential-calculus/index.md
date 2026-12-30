@@ -9,6 +9,7 @@ chapters:
   - 05-lhopital.md
   - 06-function-behavior.md
   - 07-convexity-and-curvature.md
+  - 08-rates-and-newton.md
   - lab-01-mathematical-analysis.ipynb
 ---
 
@@ -40,4 +41,8 @@ chapters:
 
 **练习与实验**　做 [第 21 题](../chapters/ch-calc-exercises.html#ex-calc-21)、[第 25 题](../chapters/ch-calc-exercises.html#ex-calc-25)、[第 29 题](../chapters/ch-calc-exercises.html#ex-calc-29)、[第 30 题](../chapters/ch-calc-exercises.html#ex-calc-30) 和 [第 227 题](../chapters/ch-calc-exercises.html#ex-calc-227) 至 [第 234 题](../chapters/ch-calc-exercises.html#ex-calc-234)。[实验 16–18](../chapters/ch-lab-01-mathematical-analysis.html#sec-ch-lab-01-mathematical-analysis-16) 核对运动方向、取到最小值的点和纸盒裁剪尺寸。
 
-**进一步阅读**　从 [曲线的弯曲方向](../chapters/ch-calc-convexity.html#sec-calc-convexity) 到 [曲率](../chapters/ch-calc-convexity.html#eq-calc-curvature)，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。
+**凹凸性、拐点与曲率**　先看 [弦和切线](../chapters/ch-calc-convexity.html#fig-calc-convex-chord) 怎样从两侧估计函数值，再用 [割线斜率的次序](../chapters/ch-calc-convexity.html#eq-calc-secant-order) 证明 [凸性的导数判据](../chapters/ch-calc-convexity.html#thm-calc-convex-slope)。比较 [两条水平切线](../chapters/ch-calc-convexity.html#fig-calc-inflection-powers)，判断原点是不是拐点。最后从 [短弧的长度](../chapters/ch-calc-convexity.html#lem-calc-local-length) 推导 [曲率公式](../chapters/ch-calc-convexity.html#eq-calc-curvature)，解释 [圆上两点](../chapters/ch-calc-convexity.html#fig-calc-circle-turn) 的二阶导数不同，曲率却相同。
+
+**练习与实验**　做 [第 22 题](../chapters/ch-calc-exercises.html#ex-calc-22)、[第 26 题](../chapters/ch-calc-exercises.html#ex-calc-26) 和 [第 235 题](../chapters/ch-calc-exercises.html#ex-calc-235) 至 [第 242 题](../chapters/ch-calc-exercises.html#ex-calc-242)。[实验 19–21](../chapters/ch-lab-01-mathematical-analysis.html#sec-ch-lab-01-mathematical-analysis-19) 检查弦的误差、驻点与拐点以及用弦长估计曲率的结果。
+
+**进一步阅读**　用 [切线近似方程的根](../chapters/ch-calc-rates-newton.html#sec-calc-newton)，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。
