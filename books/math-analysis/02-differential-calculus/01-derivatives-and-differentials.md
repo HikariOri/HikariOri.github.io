@@ -427,4 +427,4 @@ $$ {numbered=false}
 
 可先做 @ref(ex-calc-12) 与 @ref(ex-calc-19)，再做 @ref(ex-calc-187) 至 @ref(ex-calc-194)。@ref(ch-lab-01-mathematical-analysis, text="导数与微分实验") 对照前向差商、中心差商和切线近似，检查有限步长下的误差。
 
-逐个从定义求导会重复许多极限运算。下一章从 @ref(tab-calc-basic-derivs, text="基本求导公式") 出发，讨论怎样由简单函数的导数求出复合函数的导数。若要从变化率求总的增量，则要用到 @ref(sec-calc-int1, text="一元积分学") 中的 @ref(thm-calc-ftc, text="微积分基本定理")。
+逐个从定义求导会重复许多极限运算。下一章从 @ref(tab-calc-basic-derivs, text="基本求导公式") 出发，讨论怎样由简单函数的导数求出复合函数的导数。若要从变化率求总的增量，则要用到 @ref(sec-calc-riemann, text="黎曼积分") 中的 @ref(thm-calc-ftc, text="微积分基本定理")。

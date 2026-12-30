@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 406" width="444" height="406" role="img" aria-labelledby="title desc">
+  <title id="title">速度相同的两辆小车</title>
+  <desc id="desc">起点为零和五的位置曲线在第一秒末转向。每一时刻两车相隔五米。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:2 }
+    .curve { stroke:var(--good); stroke-width:4 }
+    .step { stroke:var(--warm); stroke-width:3 }
+    .guide { stroke:var(--axis); stroke-dasharray:5 5 }
+    .orange { fill:var(--warm) }
+  </style>
+
+  <path class="guide" d="M69 70H387V310 M69 160H387 M69 190H175V340H69 M69 220H387"/>
+  <path d="M69 310H425l-9 -5m9 5 -9 5 M69 364V28l-5 9m5 -9 5 9"/>
+  <text x="137" y="26">位置（米）</text>
+  <text x="348" y="385">时间（秒）</text>
+  <text x="48" y="76">8</text><text x="48" y="166">5</text>
+  <text x="48" y="196">4</text><text x="48" y="226">3</text>
+  <text x="48" y="316">0</text><text x="44" y="346">−1</text>
+  <text x="175" y="366">1</text><text x="281" y="338">2</text>
+  <text x="387" y="338">3</text>
+  <path class="step" d="M69 160Q228 250 387 70"/>
+  <path class="curve" d="M69 310Q228 400 387 220"/>
+  <path d="M313 139.15V289.15m-5 -9 5 9 5 -9 M308 148.15l5 -9 5 9"/>
+  <text x="345" y="202">5 米</text>
+  <text x="188" y="122" class="orange">起点 5 米</text>
+  <text x="121" y="273" style="fill:var(--good)">起点 0 米</text>
+  <circle cx="69" cy="310" r="5" fill="var(--good)"/>
+  <circle cx="175" cy="340" r="5" fill="var(--good)"/>
+  <circle cx="387" cy="220" r="5" fill="var(--good)"/>
+  <circle cx="69" cy="160" r="5" fill="var(--warm)"/>
+  <circle cx="175" cy="190" r="5" fill="var(--warm)"/>
+  <circle cx="387" cy="70" r="5" fill="var(--warm)"/>
+
+</svg>

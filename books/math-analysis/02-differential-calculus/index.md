@@ -54,4 +54,4 @@ chapters:
 
 **练习与实验**　做 [第 57 题](../chapters/ch-calc-exercises.html#ex-calc-57) 至 [第 59 题](../chapters/ch-calc-exercises.html#ex-calc-59) 和 [第 251 题](../chapters/ch-calc-exercises.html#ex-calc-251) 至 [第 258 题](../chapters/ch-calc-exercises.html#ex-calc-258)。[实验 25–27](../chapters/ch-lab-01-mathematical-analysis.html#sec-ch-lab-01-mathematical-analysis-25) 检验二次修正、误差界与换中心的效果。
 
-**进一步阅读**　从随时间变化的流量求总量，见 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。
+**进一步阅读**　从变化率恢复函数，见 [原函数与不定积分](../chapters/ch-calc-integrals.html#sec-calc-int1)。把流量按时间累积起来求总量，见 [黎曼积分](../chapters/ch-calc-riemann.html#sec-calc-riemann)。

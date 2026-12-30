@@ -429,4 +429,4 @@ $$ {numbered=false}
 
 做 @ref(ex-calc-57) 至 @ref(ex-calc-59) 可分别练习移动中心、抵消与误差保证。@ref(ex-calc-251) 至 @ref(ex-calc-258) 进一步讨论差分、局部极值和余项。@ref(ch-lab-01-mathematical-analysis, text="导数实验 25–27") 比较近似的方向、误差上界与实际误差，并追踪换中心的效果。
 
-在 @ref(sec-calc-int1, text="一元积分学") 中，把导数沿区间累积起来，可以从变化率恢复增量。由此还会得到保留整段导数信息的 @ref(eq-calc-integral-rem, text="积分余项")。若要把有限和换成无穷和，则须另查 @ref(sec-calc-taylor, text="泰勒级数") 是否收敛到原函数。
+在 @ref(sec-calc-riemann, text="黎曼积分") 中，把导数沿区间累积起来，可以从变化率恢复增量。由此还会得到保留整段导数信息的 @ref(eq-calc-integral-rem, text="积分余项")。若要把有限和换成无穷和，则须另查 @ref(sec-calc-taylor, text="泰勒级数") 是否收敛到原函数。
