@@ -14,10 +14,12 @@ tags:
   - 实分析
   - 测度论
   - 复分析
-summary: 系统涵盖数学分析（一元与多元微积分、级数与变分法）、矢量分析、实分析与测度论（勒贝格积分与 Lp 空间）以及复分析与积分变换四大部分。
+summary: 从实数与极限出发，研究一元和多元微积分、无穷级数、矢量分析、实分析与测度论、复分析及积分变换。
 bibliography: references.bib
 parts:
   - 01-mathematical-analysis
+  - 02-differential-calculus
+  - 03-integral-calculus
   - 02-vector-analysis
   - 03-real-analysis
   - 04-complex-analysis
@@ -31,4 +33,6 @@ parts:
 
 回到分线段的问题。以两段为邻边作矩形，哪些面积能取到？[连续性](chapters/ch-calc-continuity.html#sec-calc-continuity) 把逐点的误差估计和 [整个区间上的取值](chapters/ch-calc-continuity.html#sec-calc-interval-values) 联系起来。再看 [一致连续性](chapters/ch-calc-continuity.html#sec-calc-uniform-continuity)，就能解释为何可以事先选定刻度的精细程度。
 
-[数学分析](parts/part-calc.html) 用极限定义导数和积分，研究函数的局部变化和整体累积。[矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。
+读完 [实数、数列与函数极限](parts/part-calc.html)，可以在 [一元微分学](parts/part-calc-diff.html) 中用 [导数与微分](chapters/ch-calc-single.html) 估计局部变化，再到 [一元积分与分析专题](parts/part-calc-integrals.html) 研究累积量和多元函数。
+
+[矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

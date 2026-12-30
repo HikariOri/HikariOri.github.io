@@ -19,6 +19,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-continuity) 后可做 @ref(ex-calc-8) 至 @ref(ex-calc-10) 及 @ref(ex-calc-178) 至 @ref(ex-calc-186)。第 6 题需要洛必达法则，留到一元微分学。
 
+学习 @ref(ch-calc-single) 后可做 @ref(ex-calc-12)、@ref(ex-calc-19) 和 @ref(ex-calc-187) 至 @ref(ex-calc-194)。前两题只需导数定义、代数恒等式和第一篇的重要极限。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -318,10 +320,22 @@ $$ {numbered=false}
 
 ::: exercise {#ex-calc-12 title="根据定义求导"}
 不使用现成的求导公式，利用导数定义求 $f\left(x\right) = x^3$ 的一阶导数。
+
+**提示**　把 $x$ 固定，用 $h$ 表示增量。展开立方后，分子的每一项都有公因子 $h$。
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle f'\left(x\right) = \lim_{h \to 0} \frac{\left(x + h\right)^3 - x^3}{h} = \lim_{h \to 0}\left(3x^2 + 3x h + h^2\right) = 3x^2$。
+对任意 $x\in\RR$ 和 $h\ne0$，
+
+$$
+\begin{gathered}
+\frac{\left(x+h\right)^3-x^3}h\\
+=\frac{3x^2h+3xh^2+h^3}h\\
+=3x^2+3xh+h^2.
+\end{gathered}
+$$ {numbered=false}
+
+当 $h\to0$ 时，后两项都趋于零，故由 @ref(eq-calc-derivative) 得 $f'\left(x\right)=3x^2$。在 $x=0$ 处同样成立，因为约去的是非零的 $h$，没有除以 $x$。
 :::
 
 ::: exercise {#ex-calc-13 title="乘积法则求导"}
@@ -407,21 +421,59 @@ $\frac{\mathrm{d} y}{\mathrm{d} x} = -\frac{2x + y}{x + 2y}$；在 $\left(1, 2\r
 :::
 
 ::: exercise {#ex-calc-19 title="微分与线性近似"}
-利用微分近似计算：
+用微分分别估算下列各数，说明选择展开中心的理由，并给出绝对误差的上界。
 
-- (a) $\sqrt{4.04}$；
-- (b) $\sqrt[3]{8.12}$；
+- (a) $\sqrt{4.04}$。
+- (b) $\sqrt[3]{8.12}$。
 - (c) $\ln\left(1.02\right)$。
 
-要求分别选择合适的展开中心，并解释为什么这种近似有效。
+**提示**　选择根式或对数值容易求出的中心。用平方差、立方差与 @ref(eq-calc-log-bounds) 检验近似值。
 :::
 
 ::: solution {fold="closed"}
-- (a) 中心 $a = 4$，$\sqrt{4.04} \approx 2 + \frac{1}{4}\cdot 0.04 = 2.01$；
-- (b) 中心 $a = 8$，$\sqrt[3]{8.12} \approx 2 + \frac{1}{12}\cdot 0.12 = 2.01$；
-- (c) 中心 $a = 1$，$\ln\left(1.02\right) \approx 0 + 1 \cdot 0.02 = 0.02$。
+**(a)**　取中心 $4$，此处平方根为 $2$。令 $u=\sqrt{4+h}$。对充分小的 $h\ne0$，
 
-有效原因：可微函数局部线性近似误差为 $o\left(\left\lvert \Delta x \right\rvert\right)$，当 $\left\lvert \Delta x \right\rvert$ 很小时二阶及以上余项极小。
+$$
+\frac{u-2}h=\frac1{u+2}\to\frac14.
+$$ {numbered=false}
+
+取 $h=0.04$，微分给出近似值 $2+0.04/4=2.01$。由 $u>2$，有 $0<u-2=h/\left(u+2\right)<0.01$，故
+
+$$
+\begin{aligned}
+0<2.01-u&=\frac{\left(u-2\right)^2}{4}\\
+&<0.000025.
+\end{aligned}
+$$ {numbered=false}
+
+**(b)**　取中心 $8$，此处立方根为 $2$。令 $v=\sqrt[3]{8+h}$。由立方差公式，
+
+$$
+\frac{v-2}h=\frac1{v^2+2v+4}.
+$$ {numbered=false}
+
+当 $\left\lvert h\right\rvert<1$ 时 $v>0$，右端不超过 $1/4$，故 $\left\lvert v-2\right\rvert\leq\left\lvert h\right\rvert/4$，从而 $v\to2$。于是差商趋于 $1/12$。取 $h=0.12$，近似值为 $2+0.12/12=2.01$。
+
+为检验误差，令 $d=v-2$。展开 $\left(2+d\right)^3$ 得 $0.12=12d+6d^2+d^3$。因 $d>0$，有 $d<0.01$，于是
+
+$$
+\begin{aligned}
+0<2.01-v
+&=\frac{6d^2+d^3}{12}\\
+&<0.000051.
+\end{aligned}
+$$ {numbered=false}
+
+**(c)**　取中心 $1$，$\ln 1=0$。由 @ref(eq-calc-important-limits)，$\ln\left(1+h\right)/h\to1$，故此处导数为 $1$。取 $h=0.02$，近似值为 $0.02$。由对数不等式，
+
+$$
+\begin{aligned}
+0&\leq h-\ln\left(1+h\right)\\
+&\leq\frac{h^2}{1+h}<0.0004.
+\end{aligned}
+$$ {numbered=false}
+
+三次估算都用了 @ref(eq-calc-linear-approx)。具体误差界还依赖各自的恒等式或不等式，不能只由可微性推出。
 :::
 
 ::: exercise {#ex-calc-20 title="参数方程求导"}
@@ -2880,4 +2932,209 @@ $$ {numbered=false}
 **由第二条到第三条**　用右极限补 $a$ 处的值，用左极限补 $b$ 处的值，由端点的连续性定义即得两端连续。内部每一点都能选取避开两个端点的小邻域，原有的连续性不变。极限唯一还说明延拓唯一。
 
 **由第三条到第一条**　延拓后的函数由 @ref(thm-calc-heine-cantor) 在闭区间上一致连续。对任意输出误差，原来的共同半径仍适用于开区间内的全部点对，故限制后仍一致连续。
+:::
+
+### 导数与微分
+
+::: exercise {#ex-calc-187 title="概念 · 自变量的起点也在变吗"}
+设 $f$ 在 $a$ 处可导，求
+
+$$
+\lim_{h\to0}\frac{f\left(a+2h\right)-f\left(a-h\right)}{3h}.
+$$ {numbered=false}
+
+能否直接称原分式为 $f$ 在 $a$ 处的差商？
+
+**提示**　加减 $f\left(a\right)$，注意左边一步的符号。
+:::
+
+::: solution {fold="closed"}
+原分式是从 $a-h$ 到 $a+2h$ 的割线斜率，两个端点都在移动。按 @ref(def-calc-derivative) 的记号，分子可写为
+
+$$
+2hQ_a\left(2h\right)+hQ_a\left(-h\right).
+$$ {numbered=false}
+
+除以 $3h$ 得到两个差商的加权平均，权重分别是 $2/3$ 和 $1/3$。两者都趋于 $f'\left(a\right)$，故极限为 $f'\left(a\right)$。
+:::
+
+::: exercise {#ex-calc-188 title="反例 · 中心差商能否代替导数定义"}
+设 $f$ 在 $a$ 的邻域内有定义。对充分小的非零 $h$，用 $C\left(h\right)$ 表示中心差商
+
+$$
+\frac{f\left(a+h\right)-f\left(a-h\right)}{2h}.
+$$ {numbered=false}
+
+证明若 $f$ 在 $a$ 处可导，则 $C\left(h\right)\to f'\left(a\right)$。若只知道 $f$ 在 $a$ 处连续，且中心差商在 $h\to0$ 时有有限极限，能否推出它可导？
+
+**提示**　把两个单侧的变化合起来看。再考察原点附近的偶函数。
+:::
+
+::: solution {fold="closed"}
+由加减 $f\left(a\right)$，中心差商为
+
+$$
+\frac{Q_a\left(h\right)+Q_a\left(-h\right)}2.
+$$ {numbered=false}
+
+可导时两个差商都趋于 $f'\left(a\right)$，第一问得证。
+
+反过来，令 $f\left(x\right)=\left\lvert x\right\rvert$，$a=0$。函数连续，且 $f\left(h\right)=f\left(-h\right)$ 使中心差商恒为零，但左右导数为 $-1$ 和 $1$。平均值掩盖了两侧的差异。
+:::
+
+::: exercise {#ex-calc-189 title="计算 · 端点的平方根"}
+从定义求 $f\left(x\right)=\sqrt x$ 在任意 $a>0$ 处的导数。在端点 $0$ 处它有有限右导数吗？这与平方根在非负半轴上一致连续是否矛盾？
+
+**提示**　内点作有理化。在端点直接化简差商。
+:::
+
+::: solution {fold="closed"}
+当 $0<\left\lvert h\right\rvert<a$ 时，
+
+$$
+\begin{aligned}
+\frac{\sqrt{a+h}-\sqrt a}{h}
+&=\frac1{\sqrt{a+h}+\sqrt a}\\
+&\to\frac1{2\sqrt a}.
+\end{aligned}
+$$ {numbered=false}
+
+在零处取 $h>0$，右差商为 $1/\sqrt h$。对任意 $G>0$，只要 $0<h<1/G^2$，差商即大于 $G$，所以有限右导数不存在。
+
+由 @ref(exa-calc-root-holder) 得到的一致连续性控制的是输入相近时输出的差。即使输出之差趋于零，把它除以更小的输入步长后仍可能无界。
+:::
+
+::: exercise {#ex-calc-190 title="估计 · 沿切线近似倒数"}
+不用求导表，求 $f\left(x\right)=1/x$ 在 $1$ 处的微分，用它估计 $1/1.03$。对 $\left\lvert h\right\rvert\leq1/2$，证明余项的绝对值不超过 $2h^2$。
+
+**提示**　通分得到差商，再算实际值与切线值的差。
+:::
+
+::: solution {fold="closed"}
+当 $h\ne0$ 且 $\left\lvert h\right\rvert\leq1/2$ 时，
+
+$$
+\frac{1/\left(1+h\right)-1}{h}
+=-\frac1{1+h}\to-1.
+$$ {numbered=false}
+
+所以 $\dif y=-\dif x$。取 $h=0.03$ 得 $1/1.03\approx0.97$。由
+
+$$
+\frac1{1+h}-\left(1-h\right)=\frac{h^2}{1+h},
+$$ {numbered=false}
+
+分母至少为 $1/2$，余项在 $0$ 与 $2h^2$ 之间。此次近似偏小，误差为 $0.0009/1.03$，小于 $0.0009$。
+:::
+
+::: exercise {#ex-calc-191 title="辨析 · 振荡前的因子需要多小"}
+令 $r\left(0\right)=0$，在 $h\ne0$ 时令 $r\left(h\right)=h^2\sin\left(1/h\right)$。证明 $r\left(h\right)=o\left(\left\lvert h\right\rvert\right)$，并由定义求 $r'\left(0\right)$。若把 $h^2$ 换成 $h$，连续性和可导性各会怎样？
+
+**提示**　分别估计函数值与差商。后一种情形用相位取点。
+:::
+
+::: solution {fold="closed"}
+第一种情形下 $\left\lvert r\left(h\right)\right\rvert\leq h^2$，所以
+
+$$
+\frac{\left\lvert r\left(h\right)\right\rvert}{\left\lvert h\right\rvert}
+\leq\left\lvert h\right\rvert\to0.
+$$ {numbered=false}
+
+故余项满足所求条件，差商的绝对值也趋于零，得到 $r'\left(0\right)=0$。
+
+改成 $h\sin\left(1/h\right)$，函数值的绝对值仍不超过 $\left\lvert h\right\rvert$，所以零处连续。但差商为 $\sin\left(1/h\right)$，沿 @ref(eq-calc-sine-paths) 的两列输入分别趋于 $0$ 与 $1$，导数不存在。
+:::
+
+::: exercise {#ex-calc-192 title="证明 · 在一点比较两个函数"}
+设 $f,g$ 在 $a$ 处可导，且 $f\left(a\right)=g\left(a\right)$。证明两函数在 $a$ 处有同一条切线，当且仅当 $h\to0$ 时
+
+$$
+f\left(a+h\right)-g\left(a+h\right)
+=o\left(\left\lvert h\right\rvert\right).
+$$ {numbered=false}
+
+若只知这个差趋于零，结论还成立吗？
+
+**提示**　将差除以 $h$。起点处函数值相等有什么用？
+:::
+
+::: solution {fold="closed"}
+两条切线经过同一点，因而重合当且仅当斜率相等。由 $f\left(a\right)=g\left(a\right)$，有
+
+$$
+\begin{gathered}
+\frac{f\left(a+h\right)-g\left(a+h\right)}h\\
+=\frac{f\left(a+h\right)-f\left(a\right)}h\\
+{}-\frac{g\left(a+h\right)-g\left(a\right)}h.
+\end{gathered}
+$$ {numbered=false}
+
+右端趋于 $f'\left(a\right)-g'\left(a\right)$。该差为零恰好等价于左端的绝对值趋于零，也就是题设的小量条件。
+
+仅要求函数值之差趋于零则不够。取 $a=0$，$f\left(x\right)=x$，$g\left(x\right)=2x$，两图像在原点相交，差趋于零，斜率却分别为 $1$ 和 $2$。
+:::
+
+::: exercise {#ex-calc-193 title="拓展 · 固定一点和任意两点"}
+设 $f\left(0\right)=0$，在 $x\ne0$ 时设
+
+$$
+f\left(x\right)=x^2\sin\left(1/x^2\right).
+$$ {numbered=false}
+
+证明 $f$ 在零处可导，却在零的任何开邻域上都不满足利普希茨条件。
+
+**提示**　选 $u_n=2n\pi$、$v_n=u_n+\pi/2$，以它们的平方根的倒数为输入。对两点距离作有理化。
+:::
+
+::: solution {fold="closed"}
+在零处差商绝对值不超过 $\left\lvert h\right\rvert$，故 $f'\left(0\right)=0$。按提示取 $x_n=1/\sqrt{u_n}$、$y_n=1/\sqrt{v_n}$。两点都趋于零，且 $x_n>y_n$。由相位，$f\left(x_n\right)=0$，$f\left(y_n\right)=1/v_n$。
+
+记 $a_n=\sqrt{u_n}$、$b_n=\sqrt{v_n}$。由于 $b_n^2-a_n^2=\pi/2$，有
+
+$$
+x_n-y_n=\frac{\pi}{2a_nb_n\left(a_n+b_n\right)}.
+$$ {numbered=false}
+
+因此割线斜率的绝对值为
+
+$$
+\begin{aligned}
+\frac{1/v_n}{x_n-y_n}
+&=\frac{2a_n\left(a_n+b_n\right)}{\pi b_n}\\
+&\geq\frac{2a_n}{\pi}\to+\infty.
+\end{aligned}
+$$ {numbered=false}
+
+任意给定的零点邻域都包含这两列的所有充分靠后的点，故不可能对邻域中的全部点对给出共同的利普希茨常数。
+:::
+
+::: exercise {#ex-calc-194 title="综合 · 反推输入时的误差"}
+设 $f$ 在 $a$ 处可导且 $B=f'\left(a\right)\ne0$。记 $k=f\left(a+h\right)-f\left(a\right)$。证明当 $h$ 充分小且非零时 $k\ne0$，并且沿 $h\to0$ 有
+
+$$
+h=\frac{k}{B}+o\left(\left\lvert k\right\rvert\right).
+$$ {numbered=false}
+
+这能保证 $f$ 在整个定义域上是单射吗？
+
+**提示**　先对 $k/h$ 使用局部保号性，再考察误差与 $k$ 的比值。
+:::
+
+::: solution {fold="closed"}
+由 @ref(prop-calc-diff-cont)，$k\to0$。又 $k/h\to B\ne0$，故由 @ref(eq-calc-function-away)，在充分小的非零步长上，
+
+$$
+\left\lvert k\right\rvert>
+\frac{\left\lvert B\right\rvert}{2}\left\lvert h\right\rvert>0.
+$$ {numbered=false}
+
+可以把差商取倒数，得到
+
+$$
+\frac{h-k/B}{k}
+=\frac1{k/h}-\frac1B\to0.
+$$ {numbered=false}
+
+这就证明了所求估计。它只比较 $a+h$ 与固定的 $a$。例如平方函数在 $a=1$ 处导数为 $2$，但在 $-1$ 与 $1$ 处取同一值，故不能推出全局单射。
 :::

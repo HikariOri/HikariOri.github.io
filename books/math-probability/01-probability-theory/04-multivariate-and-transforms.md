@@ -287,7 +287,7 @@ $$
 f_Z\left(z\right) = \left(f_X * f_Y\right)\left(z\right) = \int_{-\infty}^{+\infty} f_X\left(x\right) f_Y\left(z - x\right) \dif x.
 $$ {#eq-prob-convolution}
 
-与 @ref(math-analysis::part-calc, text="《分析学》数学分析") 的傅里叶分析相呼应，空间域中的卷积积分在特征函数域中自动转化为简单的逐点乘积：$\varphi_{X+Y}\left(t\right) = \varphi_X\left(t\right)\varphi_Y\left(t\right)$。
+与 @ref(math-analysis::thm-calc-conv-theorem, text="《分析学》中的卷积定理") 相呼应，空间域中的卷积积分在特征函数域中自动转化为简单的逐点乘积：$\varphi_{X+Y}\left(t\right) = \varphi_X\left(t\right)\varphi_Y\left(t\right)$。
 
 ### 次序统计量
 

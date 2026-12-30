@@ -1,6 +1,6 @@
 ---
 id: part-calc
-title: "数学分析"
+title: 实数、数列与函数极限
 chapters:
   - 01-limits-and-continuity.md
   - 01a-sequences-and-limits.md
@@ -8,18 +8,11 @@ chapters:
   - 01c-function-limits-and-continuity.md
   - 01d-important-limits-and-continuity.md
   - 01e-continuity.md
-  - 02-single-variable-calculus.md
-  - 03-multivariable-calculus.md
-  - 04-vector-calculus.md
-  - 05-series-and-transforms.md
-  - 06-optimization-and-ode-pde.md
-  - 07-numerical-and-advanced.md
   - exercises.md
   - lab-01-real-limits.ipynb
-  - lab-01-mathematical-analysis.ipynb
 ---
 
-# 数学分析
+# 实数、数列与函数极限
 
 把一条线段按比例分成两段。让第一段所占的比例越来越大，它的长度能达到全长吗？从[分段长度的值域](../chapters/ch-calc-limits.html#exa-calc-length-range)出发，对照[端点与上界集](../chapters/ch-calc-limits.html#fig-calc-sup-endpoints)，再用[确界的逼近刻画](../chapters/ch-calc-limits.html#thm-calc-sup-approx)说明长度能离全长多近。
 
@@ -37,4 +30,4 @@ chapters:
 
 **连续性与一致连续性**　把开篇的两段线段作为矩形的邻边。面积能否取到指定值，见 [介值定理](../chapters/ch-calc-continuity.html#thm-calc-ivt) 和 [面积图](../chapters/ch-calc-continuity.html#fig-calc-area-range)。要说明有一种分法能使面积最大，可用 [最值定理](../chapters/ch-calc-continuity.html#thm-calc-evt)。若要给所有分点规定同一个允许偏差，可比较 [平方函数的两种误差](../chapters/ch-calc-continuity.html#fig-calc-uniform-step)，再读 [一致连续性](../chapters/ch-calc-continuity.html#sec-calc-uniform-continuity) 与 [海涅–康托尔定理](../chapters/ch-calc-continuity.html#thm-calc-heine-cantor)。配套实验为第 16–18 组，习题见 [第 8 题](../chapters/ch-calc-exercises.html#ex-calc-8) 至 [第 10 题](../chapters/ch-calc-exercises.html#ex-calc-10) 和 [第 178 题](../chapters/ch-calc-exercises.html#ex-calc-178) 至 [第 186 题](../chapters/ch-calc-exercises.html#ex-calc-186)。
 
-[导数](../chapters/ch-calc-single.html#sec-calc-diff1)描述瞬时变化率，[定积分](../chapters/ch-calc-single.html#sec-calc-int1)从分段求和得到总量，微分方程则从变化规律反求函数。进入[多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn)前可回顾[线性代数](../../math-algebra/parts/part-la.html)中的线性映射和内积。
+本篇习题与后续微积分各章合编在 [综合习题](../chapters/ch-calc-exercises.html) 中。读完连续性，接着看 [一元微分学](part-calc-diff.html) 中的 [面积变化率](../chapters/ch-calc-single.html#sec-calc-diff1)。
