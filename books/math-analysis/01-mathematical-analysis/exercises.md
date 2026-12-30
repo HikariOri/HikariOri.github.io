@@ -25,6 +25,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-higher-derivatives) 后可做 @ref(ex-calc-16) 至 @ref(ex-calc-18)、@ref(ex-calc-20) 和 @ref(ex-calc-203) 至 @ref(ex-calc-210)。
 
+学习 @ref(ch-calc-mean-value) 后可做 @ref(ex-calc-23)、@ref(ex-calc-24) 和 @ref(ex-calc-211) 至 @ref(ex-calc-218)。先区分零点的存在性和唯一性，再练习由导数估计增量及构造辅助函数。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -734,18 +736,30 @@ $f'\left(x\right) = 3\left(x - 3\right)\left(x + 1\right)$；单调递增区间 
 
 ::: exercise {#ex-calc-23 title="拉格朗日中值定理"}
 验证函数 $f\left(x\right) = x^2 + 2x$ 在区间 $\left[1, 3\right]$ 上满足拉格朗日中值定理，并求出对应的 $c$。
+
+**提示**　先检查连续与可导的范围。用两个端点计算割线斜率，再解关于 $c$ 的方程。
 :::
 
 ::: solution {fold="closed"}
-多项式在 $\left[1, 3\right]$ 连续且在 $\left(1, 3\right)$ 可导，平均变化率为 $\left(15 - 3\right) / 2 = 6$，由 $2c + 2 = 6$ 解得 $c = 2 \in \left(1, 3\right)$。
+多项式在 $\left[1,3\right]$ 上连续，在 $\left(1,3\right)$ 内可导，满足 @ref(thm-calc-mvt) 的假设。由 $f\left(1\right)=3$、$f\left(3\right)=15$ 得
+
+$$
+\frac{f\left(3\right)-f\left(1\right)}{3-1}=\frac{15-3}2=6.
+$$ {numbered=false}
+
+令 $f'\left(c\right)=2c+2=6$，解得 $c=2$，确在开区间内。方程只有这一个解，与 @ref(exa-calc-mvt-area) 的一般计算相符。
 :::
 
 ::: exercise {#ex-calc-24 title="罗尔定理应用"}
 证明方程 $x^5 + x - 1 = 0$ 在实数域上恰好有一个实根。
+
+**提示**　用介值定理找出一个根。若整条实轴上还有另一个根，可以在哪个区间上用罗尔定理？
 :::
 
 ::: solution {fold="closed"}
-令 $f\left(x\right) = x^5 + x - 1$，因 $f\left(0\right) = -1 < 0,\; f\left(1\right) = 1 > 0$，由零点存在定理至少有一实根；若有两个不同实根，由罗尔定理必有 $f'\left(c\right) = 5c^4 + 1 = 0$，矛盾，故实根唯一。
+**存在性**　令 $f\left(x\right)=x^5+x-1$。多项式在 $\left[0,1\right]$ 上连续，且 $f\left(0\right)=-1<0$、$f\left(1\right)=1>0$。由 @ref(thm-calc-ivt) 知 $\left(0,1\right)$ 内至少有一个根。
+
+**唯一性**　若有两个不同实根 $u<v$，则 $f$ 在 $\left[u,v\right]$ 上连续，内部可导，两端都取零。由 @ref(thm-calc-rolle) 知有 $u<c<v$ 使 $f'\left(c\right)=0$。但对所有实数 $x$ 都有 $5x^4+1\geq1$，矛盾。这里没有把第二个根限制在 $\left(0,1\right)$ 内，故排除了整条实轴上其余的根。
 :::
 
 ::: exercise {#ex-calc-25 title="闭区间全局最值"}
@@ -3723,4 +3737,162 @@ $$
 $$ {numbered=false}
 
 最后一项为零。分母 $\left(U'\right)^3=\left(X'\right)^3p^3$，约去非零的 $p^3$ 就还原原公式。$p<0$ 时分子与分母同时变号，二阶导数不变。
+:::
+
+### 微分中值定理
+
+::: exercise {#ex-calc-211 title="计算 · 方程的解落在端点时"}
+对 $f\left(x\right)=x^3$，分别在 $\left[-1,1\right]$ 与 $\left[-1,2\right]$ 上求出 @ref(eq-calc-mvt) 中所有允许的 $c$。
+
+**提示**　求出割线斜率后，保留方程的两个实根，再检查位置。
+:::
+
+::: solution {fold="closed"}
+多项式在两个闭区间上均连续，内部均可导。第一条割线斜率为 $\left(1+1\right)/2=1$。由 $3c^2=1$ 得 $c=\pm1/\sqrt3$，两个根都在内部。
+
+第二条割线斜率为 $\left(8+1\right)/3=3$。这次 $3c^2=3$ 给出 $c=\pm1$。其中 $-1$ 是左端点，故只能取 $c=1$。
+:::
+
+::: exercise {#ex-calc-212 title="证明 · 连续使用罗尔定理"}
+设 $n$ 为正整数，$f$ 在开区间 $I$ 上 $n$ 阶可导，且在其中有 $n+1$ 个不同的零点。证明 $f^{(n)}$ 在最左和最右两个所选零点之间至少有一个零点。由此说明为什么非零的 $n$ 次实多项式至多有 $n$ 个不同的实根。
+
+**提示**　每一轮只在相邻零点之间使用罗尔定理。下一轮需要什么连续性？
+:::
+
+::: solution {fold="closed"}
+将这 $n+1$ 个点排成 $x_0<\cdots<x_n$。$f$ 在 $I$ 内可导，因而在每个 $\left[x_{j-1},x_j\right]$ 上连续。由 @ref(thm-calc-rolle) 可在每个开区间 $\left(x_{j-1},x_j\right)$ 选出一个 $f'$ 的零点，共 $n$ 个，互不相同。
+
+若已在第 $k$ 轮选出 $n+1-k$ 个 $f^{(k)}$ 的零点，且 $k<n$，则 $f^{(k)}$ 在 $I$ 上仍可导，故在每对相邻零点间的闭区间上连续。同样可得到 $n-k$ 个不同的 $f^{(k+1)}$ 的零点。如此进行到第 $n$ 轮，就在 $\left(x_0,x_n\right)$ 内得到一个 $f^{(n)}$ 的零点。全程无需假定最高阶导数连续。
+
+若多项式的首项为 $a_nx^n$，则它的 $n$ 阶导数为非零常数 $n!a_n$，不可能有零点。因此它不可能有 $n+1$ 个不同实根。
+:::
+
+::: exercise {#ex-calc-213 title="估计 · 正弦函数的最佳常数"}
+证明对所有实数 $u,v$ 都有
+
+$$
+\left\lvert\sin v-\sin u\right\rvert
+\leq\left\lvert v-u\right\rvert.
+$$ {numbered=false}
+
+若要对所有点对同时成立，右端能否乘上小于 $1$ 的正常数？
+
+**提示**　用 @ref(eq-calc-mvt-lipschitz) 求上界，再固定 $u=0$，让 $v$ 趋于零。
+:::
+
+::: solution {fold="closed"}
+正弦函数处处可导，且 $\left\lvert\cos x\right\rvert\leq1$，故取 $K=1$ 即得所求估计。若某个 $0<K<1$ 也适用，令 $u=0$，取 $v>0$ 并同除以 $v$，得
+
+$$
+\left\lvert\frac{\sin v}v\right\rvert\leq K.
+$$ {numbered=false}
+
+令 $v\to0^+$，由 @ref(prop-calc-important-limits) 和极限保序性得 $1\leq K$，矛盾。因而 $1$ 是最小的可用常数。
+:::
+
+::: exercise {#ex-calc-214 title="证明 · 由附近的导数求端点导数"}
+设 $a<b$，$f$ 在 $\left[a,b\right]$ 上连续，在 $\left(a,b\right)$ 内可导，且 $\displaystyle\lim_{x\to a^+}f'\left(x\right)=L\in\RR$。证明 $f'_+\left(a\right)=L$。若删去 $a$ 处连续的条件，结论还成立吗？
+
+**提示**　对每个 $0<h<b-a$，在 $\left[a,a+h\right]$ 上应用中值定理。
+:::
+
+::: solution {fold="closed"}
+对这样的 $h$，由 @ref(thm-calc-mvt) 可取 $a<c_h<a+h$，使
+
+$$
+\frac{f\left(a+h\right)-f\left(a\right)}h=f'\left(c_h\right).
+$$ {numbered=false}
+
+给定 $\varepsilon>0$，由右极限取 $\delta>0$，使 $a<x<a+\delta$ 且 $x<b$ 时 $\left\lvert f'\left(x\right)-L\right\rvert<\varepsilon$。当 $0<h<\min\left\{\delta,b-a\right\}$ 时，$c_h$ 符合这个要求，故左端差商与 $L$ 相差也小于 $\varepsilon$。这就证明了右导数存在且为 $L$。
+
+令 $f\left(a\right)=1$，其余各点取零。内部导数恒为零，右差商却是 $-1/h$，没有有限极限。
+:::
+
+::: exercise {#ex-calc-215 title="计算 · 改变运动的起点"}
+沿用 @ref(exa-calc-mvt-parametric) 的 $f\left(t\right)=t^3$ 和 $g\left(t\right)=t^2$。对 $0\leq a<b$，求出 @ref(eq-calc-cauchy-mvt) 中的 $c$。它在时间中点的哪一侧？
+
+**提示**　先约去 $b-a$，再把 $c$ 与 $\left(a+b\right)/2$ 作差。
+:::
+
+::: solution {fold="closed"}
+两个多项式都满足连续、可导条件，且内部有 $2t>0$。分解立方差与平方差，得
+
+$$
+\begin{aligned}
+\frac32c&=\frac{b^3-a^3}{b^2-a^2}\\
+&=\frac{a^2+ab+b^2}{a+b}.
+\end{aligned}
+$$ {numbered=false}
+
+由于 $a+b>0$，可解得唯一的 $c$。通分得
+
+$$
+\begin{aligned}
+c&=\frac{2\left(a^2+ab+b^2\right)}{3\left(a+b\right)},\\
+c-\frac{a+b}2&=\frac{\left(b-a\right)^2}{6\left(a+b\right)}.
+\end{aligned}
+$$ {numbered=false}
+
+差为正，且因 $b-a\leq a+b$ 至多为 $\left(b-a\right)/6$，故 $c$ 在中点右侧、右端点左侧。取 $a=0$、$b=1$ 得 $c=2/3$。
+:::
+
+::: exercise {#ex-calc-216 title="反例 · 两个坐标能否共用拉格朗日中值点"}
+质点的位置为 $\left(\cos t,\sin t\right)$，时间为 $0\leq t\leq2\pi$。分别找出两个坐标的瞬时变化率等于各自平均变化率的所有内点。它们能否取同一个时刻？这与 @ref(eq-calc-cauchy-cross) 是否矛盾？
+
+**提示**　先看两个坐标的增量，再算速度的平方和。
+:::
+
+::: solution {fold="closed"}
+两坐标连续可导，走完一周，各自增量为零。横向速度 $-\sin t$ 在内部仅于 $\pi$ 为零，纵向速度 $\cos t$ 在内部仅于 $\pi/2$、$3\pi/2$ 为零。两个集合没有交点。也可直接看出速度分量的平方和恒为 $1$，不可能同时为零。
+
+柯西中值定理的乘积形式在这里对每个内点都是 $0=0$，并不要求两个速度分量同时为零。横向位移为零，比值形式不适用。
+:::
+
+::: exercise {#ex-calc-217 title="综合 · 区间内的不动点"}
+设 $a<b$，连续函数 $f$ 把 $\left[a,b\right]$ 映入自身，内部可导且处处有 $f'<1$。证明存在唯一的 $r$ 使 $f\left(r\right)=r$。若进一步知道 $f'\leq q<1$，求一个用 $\left\lvert f\left(u\right)-u\right\rvert$ 控制 $\left\lvert u-r\right\rvert$ 的估计，其中 $u\in\left[a,b\right]$。
+
+**提示**　考察 $F\left(x\right)=x-f\left(x\right)$，先检查两端是否已经是零点。
+:::
+
+::: solution {fold="closed"}
+由值域的限制，$F\left(a\right)\leq0$、$F\left(b\right)\geq0$。若其中有等号，就已有零点。否则由连续性和介值定理，内部至少有一个零点。因为 $F'=1-f'>0$，两个不同的零点将与罗尔定理矛盾，故不动点唯一。
+
+若 $u\ne r$，在 $u$ 和 $r$ 之间用中值定理，存在内点 $c$ 使
+
+$$
+\begin{aligned}
+\left\lvert F\left(u\right)\right\rvert
+&=\left\lvert F\left(u\right)-F\left(r\right)\right\rvert\\
+&=F'\left(c\right)\left\lvert u-r\right\rvert\\
+&\geq\left(1-q\right)\left\lvert u-r\right\rvert.
+\end{aligned}
+$$ {numbered=false}
+
+所以 $\left\lvert u-r\right\rvert\leq\left\lvert f\left(u\right)-u\right\rvert/\left(1-q\right)$。当 $u=r$ 时两边均为零。存在性只用到连续性和值域，唯一性只需导数严格小于 $1$，最后的误差界才用到统一的 $q$。
+:::
+
+::: exercise {#ex-calc-218 title="拓展 · 导数的介值性"}
+设 $f$ 在开区间 $I$ 内可导，$a,b\in I$ 且 $a<b$。给定严格介于 $f'\left(a\right)$ 和 $f'\left(b\right)$ 之间的数 $\lambda$，证明存在 $a<c<b$ 使 $f'\left(c\right)=\lambda$。这称为导数的达布定理（Darboux's theorem）。
+
+**提示**　设 $f'\left(a\right)<\lambda<f'\left(b\right)$，考察 $F\left(x\right)=f\left(x\right)-\lambda x$ 的最小值。用端点处差商的符号排除两端。
+:::
+
+::: solution {fold="closed"}
+不能直接对 $f'$ 用介值定理，因为并未假设 $f'$ 连续。所构造的 $F$ 在 $I$ 内可导，因而在 $\left[a,b\right]$ 上连续，必取得最小值。
+
+先按提示中的次序。因为 $F'\left(a\right)<0$，对充分小的 $h>0$，有
+
+$$
+\frac{F\left(a+h\right)-F\left(a\right)}h<0,
+$$ {numbered=false}
+
+所以 $F\left(a+h\right)<F\left(a\right)$。又 $F'\left(b\right)>0$，对充分小的 $h>0$，有
+
+$$
+\frac{F\left(b-h\right)-F\left(b\right)}{-h}>0.
+$$ {numbered=false}
+
+分母为负，故 $F\left(b-h\right)<F\left(b\right)$。两次都可取 $h<b-a$，所以两端都不能取得最小值。于是某个内点 $c$ 取得最小值，由 @ref(lem-calc-fermat) 得 $0=F'\left(c\right)=f'\left(c\right)-\lambda$。
+
+若 $f'\left(a\right)>\lambda>f'\left(b\right)$，对 $-f$ 和 $-\lambda$ 应用刚证的结论，仍得 $f'\left(c\right)=\lambda$。
 :::

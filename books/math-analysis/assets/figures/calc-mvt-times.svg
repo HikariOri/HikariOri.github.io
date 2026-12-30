@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 568" width="444" height="568" role="img" aria-labelledby="title desc">
+  <title id="title">三次达到一的时刻</title>
+  <desc id="desc">三幅图中横向速度、纵向速度和同一时刻的纵横速度比分别在二分之一、根号三的倒数、三分之二处与水平虚线相交。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-dasharray:5 4 }
+    .level { stroke-width:2.2; stroke-dasharray:7 5 }
+    .graph { stroke:var(--good); stroke-width:3.6 }
+    .mark { stroke:var(--warm); stroke-width:2.6 }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <g>
+    <path d="M64 15V165H410"/>
+    <path class="level" d="M64 117H394"/>
+    <path class="guide" d="M394 69V165"/>
+    <path class="mark" d="M229 117V165"/>
+    <path class="graph" d="M64 165L394 69"/>
+    <circle class="warm" cx="229" cy="117" r="5.2"/>
+    <text class="num" x="42" y="123">1</text>
+    <text class="num" x="43" y="184">0</text>
+    <text class="num" x="394" y="188">1</text>
+    <text class="math" x="422" y="171">t</text>
+    <text class="num warm" x="229" y="189">1/2</text>
+    <text x="130" y="52">横向速度</text>
+    <text class="num good" x="130" y="83">2t</text>
+  </g>
+  <g>
+    <path d="M64 197V347H410"/>
+    <path class="level" d="M64 299H394"/>
+    <path class="guide" d="M394 203V347"/>
+    <path class="mark" d="M254.5256 299V347"/>
+    <path class="graph" d="M64 347Q229 347 394 203"/>
+    <circle class="warm" cx="254.5256" cy="299" r="5.2"/>
+    <text class="num" x="42" y="305">1</text>
+    <text class="num" x="43" y="366">0</text>
+    <text class="num" x="394" y="370">1</text>
+    <text class="math" x="422" y="353">t</text>
+    <text class="num warm" x="254.5256" y="371">1/√3</text>
+    <text x="130" y="234">纵向速度</text>
+    <text class="num good" x="130" y="265">3t²</text>
+  </g>
+  <g>
+    <path d="M64 379V529H410"/>
+    <path class="level" d="M64 481H394"/>
+    <path class="guide" d="M394 457V529"/>
+    <path class="mark" d="M284 481V529"/>
+    <path class="graph" d="M64 529L394 457"/>
+    <circle class="warm" cx="284" cy="481" r="5.2"/>
+    <text class="num" x="42" y="487">1</text>
+    <text class="num" x="43" y="548">0</text>
+    <text class="num" x="394" y="552">1</text>
+    <text class="math" x="422" y="535">t</text>
+    <text class="num warm" x="284" y="553">2/3</text>
+    <text x="130" y="416">速度比</text>
+    <text class="num good" x="130" y="447">3t/2</text>
+  </g>
+  <circle cx="64" cy="529" r="5" fill="var(--tint)" stroke="var(--good)" stroke-width="2.6"/>
+</svg>

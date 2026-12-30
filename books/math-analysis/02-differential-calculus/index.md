@@ -6,6 +6,7 @@ chapters:
   - 02-differentiation-rules.md
   - 03-higher-derivatives.md
   - 04-mean-value-theorems.md
+  - 05-lhopital.md
   - lab-01-mathematical-analysis.ipynb
 ---
 
@@ -25,4 +26,8 @@ chapters:
 
 **练习与实验**　做 [第 16 题](../chapters/ch-calc-exercises.html#ex-calc-16) 至 [第 18 题](../chapters/ch-calc-exercises.html#ex-calc-18)、[第 20 题](../chapters/ch-calc-exercises.html#ex-calc-20) 和 [第 203 题](../chapters/ch-calc-exercises.html#ex-calc-203) 至 [第 210 题](../chapters/ch-calc-exercises.html#ex-calc-210)。[实验 7–9](../chapters/ch-lab-01-mathematical-analysis.html) 复核乘积的高阶导数、圆弧斜率的变化和自交点的两条切线。
 
-**进一步阅读**　由 [中值定理](../chapters/ch-calc-mean-value.html#thm-calc-mvt) 研究导数怎样决定区间上的函数变化，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。
+**微分中值定理**　从 [费马引理](../chapters/ch-calc-mean-value.html#lem-calc-fermat) 和 [罗尔定理](../chapters/ch-calc-mean-value.html#thm-calc-rolle) 出发，看 [减去割线](../chapters/ch-calc-mean-value.html#fig-calc-mvt-gap) 怎样把 [拉格朗日中值定理](../chapters/ch-calc-mean-value.html#thm-calc-mvt) 化为寻找水平切线的问题。估计误差时可用 [导数的上下界](../chapters/ch-calc-mean-value.html#prop-calc-mvt-bounds)。读 [柯西中值定理](../chapters/ch-calc-mean-value.html#thm-calc-cauchy-mvt) 时，对照 [三个时刻](../chapters/ch-calc-mean-value.html#fig-calc-mvt-times)，看两个导数为什么要在同一点计算。
+
+**练习与实验**　做 [第 23 题](../chapters/ch-calc-exercises.html#ex-calc-23)、[第 24 题](../chapters/ch-calc-exercises.html#ex-calc-24) 和 [第 211 题](../chapters/ch-calc-exercises.html#ex-calc-211) 至 [第 218 题](../chapters/ch-calc-exercises.html#ex-calc-218)。[实验 10–12](../chapters/ch-lab-01-mathematical-analysis.html) 核对割线斜率、方程近似根的误差和两个速度的比值。
+
+**进一步阅读**　从 [洛必达法则](../chapters/ch-calc-lhopital.html#thm-calc-lhopital) 到函数性态与 [曲率](../chapters/ch-calc-lhopital.html#eq-calc-curvature)，再读 [一元积分学](../chapters/ch-calc-integrals.html#sec-calc-int1)。

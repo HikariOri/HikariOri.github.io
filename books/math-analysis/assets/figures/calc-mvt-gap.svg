@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 532" width="444" height="532" role="img" aria-labelledby="title desc">
+  <title id="title">从平行于割线到水平切线</title>
+  <desc id="desc">上图在零到一之间比较立方曲线和割线，下图画高度差。两条橙色切线对应同一时刻，分别与割线和横轴平行。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-dasharray:5 4 }
+    .level { stroke-width:2.2; stroke-dasharray:7 5 }
+    .graph { stroke:var(--good); stroke-width:3.6 }
+    .mark { stroke:var(--warm); stroke-width:2.6 }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path class="guide" d="M56 42H396V272 M252.2991 139.2094V479.0171"/>
+  <path d="M56 24V272H415 M56 501V330 M56 352H415"/>
+  <path style="fill:var(--tint);stroke:none" d="M56 272C169.3333 272 282.6667 272 396 42Z"/>
+  <path class="level" d="M56 272L396 42"/>
+  <path class="graph" d="M56 272C169.3333 272 282.6667 272 396 42"/>
+  <path class="mark" d="M186.8661 272L396 130.527 M252.2991 139.2094V227.7365"/>
+  <circle cx="252.2991" cy="139.2094" r="4" class="warm"/>
+  <circle cx="252.2991" cy="227.7365" r="5" class="warm"/>
+  <circle cx="56" cy="272" r="4" class="good"/>
+  <circle cx="396" cy="42" r="4" class="good"/>
+  <text x="34" y="31">位置</text>
+  <text class="num" x="36" y="59">1</text>
+  <text class="num" x="42" y="296">0</text>
+  <text class="num" x="396" y="296">1</text>
+  <text class="math" x="424" y="280">t</text>
+  <text class="math warm" x="266" y="296">c</text>
+  <path class="graph" d="M77 65H112"/>
+  <text class="num good" x="155" y="71">s = t³</text>
+  <path class="level" d="M77 99H112"/>
+  <text class="num" x="155" y="105">r = t</text>
+  <path class="mark" d="M77 133H112"/>
+  <text x="155" y="139" class="warm">切线</text>
+  <text x="119" y="332">高度差</text>
+  <text x="195" y="332" class="num good">t³ − t</text>
+  <text class="num" x="35" y="359">0</text>
+  <text class="num" x="396" y="341">1</text>
+  <text class="math" x="424" y="359">t</text>
+  <path class="graph" d="M56 352C169.3333 462 282.6667 572 396 352"/>
+  <path class="mark" d="M149 479.0171H355"/>
+  <circle class="warm" cx="252.2991" cy="479.0171" r="5"/>
+  <circle class="good" cx="56" cy="352" r="4"/>
+  <circle class="good" cx="396" cy="352" r="4"/>
+  <text class="num warm" x="252.2991" y="514">c = 1/√3</text>
+</svg>
