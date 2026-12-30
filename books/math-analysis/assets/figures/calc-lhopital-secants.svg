@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 410" width="444" height="410" role="img" aria-labelledby="title desc">
+  <title id="title">固定起点与斜率</title>
+  <desc id="desc">横坐标为 x，纵坐标为 2 加根号 x。B 到 P 的割线与横坐标为 4 处的切线平行。虚线从原点连到 P。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 21px Georgia,serif }
+    path { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-dasharray:5 4 }
+    .level { stroke-width:2.2; stroke-dasharray:7 5 }
+    .graph { stroke:var(--good); stroke-width:3.6 }
+    .mark { stroke:var(--warm); stroke-width:2.6 }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path class="guide" d="M88 364V172H48M208 364V108H48M408 364V44H48"/>
+  <path d="M48 16V364H433M42 24L48 16L54 24M425 358L433 364L425 370"/>
+  <path class="level" d="M48 364L408 44"/>
+  <path class="graph" d="M48 236Q48 140 408 44"/>
+  <path class="mark" d="M88 172L408 44"/>
+  <path d="M68 164L388 36" style="stroke:var(--ink);stroke-width:2.5"/>
+  <g fill="var(--warm)"><circle cx="88" cy="172" r="5"/><circle cx="408" cy="44" r="5"/></g>
+  <circle cx="208" cy="108" r="5" fill="var(--ink)"/>
+  <text class="math" x="21" y="27">y</text><text class="math" x="427" y="393">x</text>
+  <text class="math" x="31" y="387">O</text>
+  <text class="math warm" x="105" y="195">B</text><text class="math warm" x="410" y="28">P</text>
+  <text class="num" x="29" y="242">2</text><text class="num" x="29" y="178">3</text>
+  <text class="num" x="29" y="114">4</text><text class="num" x="29" y="50">5</text>
+  <text class="num" x="88" y="390">1</text><text class="num" x="208" y="390">4</text><text class="num" x="405" y="390">9</text>
+  <text x="135" y="84">切点 (4, 4)</text><path d="M177 88L202 104"/>
+  <path class="graph" d="M238 250H277"/><text class="num good" x="338" y="256">y = 2 + √x</text>
+  <path d="M238 286H277" style="stroke:var(--ink);stroke-width:2.5"/><text x="329" y="292">切线</text>
+  <path class="mark" d="M238 322H277"/><text class="warm" x="329" y="328">割线 BP</text>
+</svg>

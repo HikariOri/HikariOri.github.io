@@ -27,6 +27,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-mean-value) 后可做 @ref(ex-calc-23)、@ref(ex-calc-24) 和 @ref(ex-calc-211) 至 @ref(ex-calc-218)。先区分零点的存在性和唯一性，再练习由导数估计增量及构造辅助函数。
 
+学习 @ref(ch-calc-lhopital) 后可做 @ref(ex-calc-6) 和 @ref(ex-calc-219) 至 @ref(ex-calc-226)。先选取适当的商，再检验适用条件，最后比较函数比和导数比的误差。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -178,17 +180,33 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-6 title="洛必达法则"}
-分别利用洛必达法则求解：
+分别利用洛必达法则求下列极限，并用倒数换元说明后两问的联系。
 
-- (a) $\displaystyle \lim_{x \to 0} \frac{\mathrm{e}^x - 1 - x}{x^2}$；
-- (b) $\displaystyle \lim_{x \to +\infty} \frac{\ln x}{x}$；
-- (c) $\displaystyle \lim_{x \to 0^+} x \ln x$。
+- (a) $\displaystyle\lim_{x\to0}\frac{\mathrm e^x-1-x}{x^2}$。
+- (b) $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}$。
+- (c) $\displaystyle\lim_{x\to0^+}x\ln x$。
+
+**提示**　第一问求导后再判断一次类型。第三问把趋于零的因子取倒数放到分母。
 :::
 
 ::: solution {fold="closed"}
-- (a) $1 / 2$（连续两次洛必达）；
-- (b) $0$；
-- (c) $0$（改写为 $\frac{\ln x}{1 / x}$ 后用洛必达）。
+(a) 原式为 $0/0$ 型。分母的导数 $2x$ 在零的两侧都非零。分子、分母分别求导所得的商为
+
+$$
+\frac{\mathrm e^x-1}{2x}.
+$$ {numbered=false}
+
+它仍是 $0/0$ 型，此时分母导数为 $2$。再次分别求导，得 $\mathrm e^x/2\to1/2$。由 @ref(thm-calc-lhopital) 倒推，前一个商和原商的极限都是 $1/2$。
+
+(b) 在 $x>0$ 上两函数可导，分母趋于正无穷且导数恒为 $1$。由导数比 $1/x\to0$ 知原商趋于零。
+
+(c) 在 $x>0$ 时写成 $\ln x/\left(1/x\right)$。分母趋于正无穷，导数为 $-1/x^2\ne0$。导数比为
+
+$$
+\frac{1/x}{-1/x^2}=-x\to0.
+$$ {numbered=false}
+
+故乘积趋于零。另令 $t=1/x$，则 $t\to+\infty$，$x\ln x=-\left(\ln t\right)/t$，与 (b) 的商只差一个负号。
 :::
 
 ::: exercise {#ex-calc-7 title="夹逼定理"}
@@ -3895,4 +3913,256 @@ $$ {numbered=false}
 分母为负，故 $F\left(b-h\right)<F\left(b\right)$。两次都可取 $h<b-a$，所以两端都不能取得最小值。于是某个内点 $c$ 取得最小值，由 @ref(lem-calc-fermat) 得 $0=F'\left(c\right)=f'\left(c\right)-\lambda$。
 
 若 $f'\left(a\right)>\lambda>f'\left(b\right)$，对 $-f$ 和 $-\lambda$ 应用刚证的结论，仍得 $f'\left(c\right)=\lambda$。
+:::
+
+### 洛必达法则
+
+::: exercise {#ex-calc-219 title="计算 · 分母含绝对值"}
+当 $x\to0$ 时，$\ln\left(1+x\right)/\left\lvert x\right\rvert$ 有极限吗？分母在零处不可导，是否妨碍使用洛必达法则？
+
+**提示**　在零的左、右两侧分别写出分母的导数。
+:::
+
+::: solution {fold="closed"}
+在 $\left(-1,0\right)$ 与 $\left(0,1\right)$ 上，两函数都可导，且趋近零时两者都趋于零。分母的导数在左侧为 $-1$，右侧为 $1$，均不为零。相应的导数比为
+
+$$
+\begin{aligned}
+-\frac1{1+x}&\to-1\quad\left(x\to0^-\right),\\
+\frac1{1+x}&\to1\quad\left(x\to0^+\right).
+\end{aligned}
+$$ {numbered=false}
+
+由法则，原商的左极限为 $-1$，右极限为 $1$，双侧极限不存在。用到的两个开区间都不含零，无须在零处求导。
+:::
+
+::: exercise {#ex-calc-220 title="应用 · 两种折现率"}
+设 $p,q>0$。求
+
+$$
+\lim_{t\to0^+}\frac{1-\mathrm e^{-pt}}{1-\mathrm e^{-qt}}.
+$$ {numbered=false}
+
+在 @ref(math-applied::ex-gt-30, text="交替出价问题") 中，取 $p=r_2$、$q=r_1+r_2$，其中 $r_1,r_2>0$。上式中的商给出第一方的份额，剩下的归第二方。若 $r_1<r_2$，哪一方的极限份额较大？
+
+**提示**　各自求导后检查负号。也可分别除以 $t$ 验算。
+:::
+
+::: solution {fold="closed"}
+当 $t\to0^+$ 时两个差都趋于零。分母导数 $q\mathrm e^{-qt}>0$。导数比为
+
+$$
+\frac{p\mathrm e^{-pt}}{q\mathrm e^{-qt}}
+=\frac pq\mathrm e^{\left(q-p\right)t}\to\frac pq.
+$$ {numbered=false}
+
+故所求极限为 $p/q$。也可用 $\left(\mathrm e^u-1\right)/u\to1$，令 $u=-pt$，则分子除以 $t$ 趋于 $p$，同理分母除以 $t$ 趋于 $q$。
+
+代入两种折现率，第一方的极限份额为 $r_2/\left(r_1+r_2\right)$。用 $1$ 减去它，第二方得 $r_1/\left(r_1+r_2\right)$。所以折现率较低的第一方所得较多。
+:::
+
+::: exercise {#ex-calc-221 title="计算 · 两个指数项相互抵消"}
+求
+
+$$
+\lim_{x\to0}\left(1+x\right)^{1/x^2}\mathrm e^{-1/x}.
+$$ {numbered=false}
+
+如果取对数后直接用 $x$ 替换 $\ln\left(1+x\right)$，会得到什么结果？
+
+**提示**　把对数通分，与 @ref(eq-calc-log-normalized) 比较。
+:::
+
+::: solution {fold="closed"}
+在 $x>-1$ 且 $x\ne0$ 时乘积为正，记作 $y$。于是
+
+$$
+\begin{aligned}
+\ln y&=\frac{\ln\left(1+x\right)}{x^2}-\frac1x\\
+&=\frac{\ln\left(1+x\right)-x}{x^2}\\
+&=-Q\left(x\right).
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(eq-calc-log-quadratic)，两侧的对数都趋于 $-1/2$。再取指数得 $\mathrm e^{-1/2}$。直接替换会使对数变成零，误得极限 $1$。这里舍去的误差除以 $x^2$ 后仍有非零极限。
+:::
+
+::: exercise {#ex-calc-222 title="辨析 · 求导后又回到原商的倒数"}
+对 $x>0$，考察 $x\to+\infty$ 时的函数
+
+$$
+R\left(x\right)=\frac{x}{\sqrt{x^2+1}}.
+$$ {numbered=false}
+
+有同学对分子、分母求导，得到 $1/R\left(x\right)$，于是设原极限为 $L$，由 $L=1/L$ 和正性断定 $L=1$。这段推理缺哪一步？给出完整解法。
+
+**提示**　把分子和分母同除以 $x$。
+:::
+
+::: solution {fold="closed"}
+考察 $x\to+\infty$。分母趋于正无穷，导数 $x/\sqrt{x^2+1}>0$。导数比确为原商的倒数，但尚未证明这个倒数有极限。即使先假定 $R$ 有有限正极限，再解方程也只找到了可能的值。正性本身不能保证极限存在，甚至不能排除趋于零。
+
+利用 $x>0$，直接化简得
+
+$$
+R\left(x\right)=\frac1{\sqrt{1+1/x^2}}\to1.
+$$ {numbered=false}
+
+此时才知道导数比也趋于 $1$。两种比值有相同的极限，符合定理。
+:::
+
+::: exercise {#ex-calc-223 title="证明 · 任意正次幂与对数"}
+设 $\alpha>0$。证明
+
+$$
+\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=0,
+$$ {numbered=false}
+
+再求 $x\to0^+$ 时 $x^\alpha\left\lvert\ln x\right\rvert^3$ 的极限。第二问能否把 $\alpha$ 放宽到零？
+
+**提示**　令 $t=1/x$，把整个式子写成一个商的立方。
+:::
+
+::: solution {fold="closed"}
+当 $x\to+\infty$ 时，$x^\alpha\to+\infty$，且 $\alpha x^{\alpha-1}>0$。导数比为
+
+$$
+\frac{1/x}{\alpha x^{\alpha-1}}
+=\frac1{\alpha x^\alpha}\to0.
+$$ {numbered=false}
+
+由洛必达法则得第一式。对 $0<x<1$，有 $t=1/x>1$ 且 $\left\lvert\ln x\right\rvert=\ln t$。于是
+
+$$
+x^\alpha\left\lvert\ln x\right\rvert^3
+=\left(\frac{\ln t}{t^{\alpha/3}}\right)^3.
+$$ {numbered=false}
+
+当 $x\to0^+$ 时 $t\to+\infty$。由于 $\alpha/3>0$，括号内的商趋于零，故所求极限为零。若 $\alpha=0$，原式就是 $\left\lvert\ln x\right\rvert^3$，趋于正无穷。
+:::
+
+::: exercise {#ex-calc-224 title="证明 · 把导数比的误差传给函数比"}
+设 $f,g$ 在 $\left(0,1\right)$ 上可导，$g'$ 处处非零，且 $x\to0^+$ 时 $f,g$ 都趋于零。已知 $L\in\RR$、$K>0$、$\alpha>0$，并且对 $0<t<1$ 有
+
+$$
+\left\lvert\frac{f'\left(t\right)}{g'\left(t\right)}-L\right\rvert
+\leq Kt^\alpha.
+$$ {numbered=false}
+
+证明对 $0<x<1$ 有
+
+$$
+\left\lvert f\left(x\right)-Lg\left(x\right)\right\rvert
+<Kx^\alpha\left\lvert g\left(x\right)\right\rvert.
+$$ {numbered=false}
+
+**提示**　要保留误差随 $x$ 变化的信息，回到中值点处的等式。
+:::
+
+::: solution {fold="closed"}
+令 $f\left(0\right)=g\left(0\right)=0$。由右极限和开区间上的可导性，两函数在 $\left[0,x\right]$ 上连续。由于 $g'$ 非零，由罗尔定理知 $g\left(x\right)\ne0$。由柯西中值定理，存在 $0<c<x$，使
+
+$$
+\begin{aligned}
+\left\lvert\frac{f\left(x\right)}{g\left(x\right)}-L\right\rvert
+&=\left\lvert\frac{f'\left(c\right)}{g'\left(c\right)}-L\right\rvert\\
+&\leq Kc^\alpha<Kx^\alpha.
+\end{aligned}
+$$ {numbered=false}
+
+最后一步用到了正次幂的严格递增性。两端同乘正数 $\left\lvert g\left(x\right)\right\rvert$ 即得结论。
+:::
+
+::: exercise {#ex-calc-225 title="综合 · 固定起点的误差能否省去"}
+设 $f$ 在 $\left(0,+\infty\right)$ 上可导，$b>0$，$L\in\RR$，$\eta>0$。若对一切 $t>b$ 有 $\left\lvert f'\left(t\right)-L\right\rvert\leq\eta$，证明对 $x>b$ 有
+
+$$
+\begin{aligned}
+\left\lvert\frac{f\left(x\right)}x-L\right\rvert
+&\leq\eta\left(1-\frac bx\right)\\
+&\quad+\frac{\left\lvert f\left(b\right)-Lb\right\rvert}x.
+\end{aligned}
+$$ {numbered=false}
+
+若 $f'\left(t\right)\to L$，如何据此证明 $f\left(x\right)/x\to L$？举例说明上式右边的第二项一般不能删去。
+
+**提示**　对 $f\left(t\right)-Lt$ 用拉格朗日中值定理。再试一个截距不为零的仿射函数。
+:::
+
+::: solution {fold="closed"}
+记 $h\left(t\right)=f\left(t\right)-Lt$。在 $\left[b,x\right]$ 上应用中值定理得
+
+$$
+\begin{aligned}
+\left\lvert h\left(x\right)-h\left(b\right)\right\rvert
+&=\left\lvert h'\left(c\right)\right\rvert\left(x-b\right)\\
+&\leq\eta\left(x-b\right),
+\end{aligned}
+$$ {numbered=false}
+
+其中 $b<c<x$。加上 $\left\lvert h\left(b\right)\right\rvert$ 便得到 $\left\lvert h\left(x\right)\right\rvert$ 的上界，两边再除以 $x$。
+
+若导数趋于 $L$，给定 $\varepsilon>0$，取 $\eta=\varepsilon/2$，先选 $b$ 使导数满足题设估计。再取 $x>b$ 且 $x>2\left\lvert h\left(b\right)\right\rvert/\varepsilon$。此时右边两项各小于 $\varepsilon/2$，故 $x\to+\infty$ 时函数比趋于 $L$。
+
+取 $f\left(t\right)=Lt+1$，导数误差恒为零，函数比的误差却是 $1/x$。若删去第二项，就要求 $1\leq\eta\left(x-b\right)$ 对所有 $x>b$ 成立，取 $x=b+1/\left(2\eta\right)$ 即得矛盾。
+:::
+
+::: exercise {#ex-calc-226 title="拓展 · 分母导数有任意大的零点"}
+对 $x>0$，令
+
+$$
+\begin{aligned}
+g\left(x\right)&=x^2\left(2+\sin x\right),\\
+f\left(x\right)&=\frac{x^2}2+\frac x2\sin\left(2x\right)\\
+&\quad-\frac34\cos\left(2x\right)+8\sin x.
+\end{aligned}
+$$ {numbered=false}
+
+证明当 $x\to+\infty$ 时，$f,g$ 都趋于正无穷。在 $g'\left(x\right)\ne0$ 的点上，导数比趋于零，函数比却没有极限。说明这与洛必达法则的哪一项假设有关。
+
+**提示**　用倍角公式给两个导数找出共同因子。在相邻的两个 $\pi$ 的整数倍处检查这个因子的符号。
+:::
+
+::: solution {fold="closed"}
+有 $g\left(x\right)\geq x^2$。将 $f$ 的各项除以 $x^2$，由三角函数有界得
+
+$$
+\left\lvert\frac{f\left(x\right)}{x^2}-\frac12\right\rvert
+\leq\frac1{2x}+\frac{35}{4x^2}\to0.
+$$ {numbered=false}
+
+所以充分大的 $x$ 满足 $f\left(x\right)>x^2/4$，两个函数都趋于正无穷。
+
+记 $H\left(x\right)=x\cos x+4+2\sin x$。用乘积法则得 $g'\left(x\right)=xH\left(x\right)$。再算
+
+$$
+\begin{aligned}
+f'\left(x\right)
+&=x+x\cos\left(2x\right)\\
+&\quad+2\sin\left(2x\right)+8\cos x\\
+&=2x\cos^2 x+4\sin x\cos x\\
+&\quad+8\cos x\\
+&=2\cos x\cdot H\left(x\right).
+\end{aligned}
+$$ {numbered=false}
+
+在 $H\left(x\right)\ne0$ 处，导数比等于 $2\cos x/x$，绝对值至多为 $2/x$，故沿其定义域趋于零。但对正整数 $k$，令 $u=2k\pi$、$v=u+\pi$，就有
+
+$$
+\begin{aligned}
+H\left(u\right)&=4+u>0,\\
+H\left(v\right)&=4-v<0.
+\end{aligned}
+$$ {numbered=false}
+
+这里 $v\geq3\pi>4$。由连续性和介值定理，每个区间 $\left(u,v\right)$ 内都有 $H$ 的零点。在这些点上两个导数同时为零。无论起点选得多大，往右都无法保证分母导数处处非零。
+
+最后把函数比写成
+
+$$
+\frac{f\left(x\right)}{g\left(x\right)}
+=\frac{f\left(x\right)/x^2}{2+\sin x}.
+$$ {numbered=false}
+
+取 $x=2k\pi+\pi/2$，分母为 $3$，比值趋于 $1/6$。取 $x=2k\pi+3\pi/2$，分母为 $1$，比值趋于 $1/2$。两个极限不同，故函数比无极限。约去共同因子虽可将导数比连续延拓到那些零点，却不能保证中值定理给出的点允许相除。
 :::
