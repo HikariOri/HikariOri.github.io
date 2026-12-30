@@ -17,6 +17,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-important-limits) 后可做 @ref(ex-calc-3)、@ref(ex-calc-4)、@ref(ex-calc-51) 的 (b) 和 @ref(ex-calc-170) 至 @ref(ex-calc-177)。
 
+学习 @ref(ch-calc-continuity) 后可做 @ref(ex-calc-8) 至 @ref(ex-calc-10) 及 @ref(ex-calc-178) 至 @ref(ex-calc-186)。第 6 题需要洛必达法则，留到一元微分学。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -203,35 +205,51 @@ $$ {numbered=false}
 设
 
 $$
-f\left(x\right) =
-    \begin{cases}
-      x^2 + 1, & x < 1, \\
-      a x + b, & 1 \leq x < 2, \\
-      3x - 1, & x \geq 2,
-    \end{cases}
+f\left(x\right)=
+\begin{cases}
+x^2+1,&x<1,\\
+ax+b,&1\leq x<2,\\
+3x-1,&x\geq2.
+\end{cases}
 $$ {numbered=false}
 
-  求常数 $a, b$，使函数在整个实数域上连续。
+求实数 $a,b$，使 $f$ 在整个实数域上连续。
+
+**提示**　先确定每个分界点的函数值由哪一段给出，再检查两侧极限。
 :::
 
 ::: solution {fold="closed"}
-$a = 3,\; b = -1$。在 $x = 1$ 与 $x = 2$ 处分别令左右极限相等，解联立方程 $a + b = 2$ 与 $2a + b = 5$ 即得。
+三段公式都是多项式，在各段内部连续。在 $x=1$ 处，左极限为 $2$，右极限与函数值都是 $a+b$。在 $x=2$ 处，左极限为 $2a+b$，右极限与函数值均为 $5$。由 @ref(prop-calc-one-sided) 和 @ref(eq-calc-continuity)，所求条件等价于
+
+$$
+\begin{aligned}
+a+b&=2,\\
+2a+b&=5.
+\end{aligned}
+$$ {numbered=false}
+
+相减得 $a=3$，代回得 $b=-1$。此时后两段公式相同，第一段在 $1$ 处的左极限也与函数值相等，故这组解确实使函数处处连续。
 :::
 
 ::: exercise {#ex-calc-9 title="间断点分类"}
-判断以下函数在 $x = 0$ 处的间断点类型（上述函数在 $x = 0$ 处均未定义，若要研究其连续性，需考察能否通过补充函数值使其连续）：
+下列函数在 $x=0$ 处都未定义。判断各自的间断类型，并说明能否补上一个值使函数在零处连续。
 
-- (a) $f_1\left(x\right) = \frac{\sin x}{x}$；
-- (b) $f_2\left(x\right) = \frac{\left\lvert x \right\rvert}{x}$；
-- (c) $f_3\left(x\right) = \frac{1}{x}$；
-- (d) $f_4\left(x\right) = \sin\left(1 / x\right)$。
+- (a) $f_1\left(x\right)=\sin x/x$。
+- (b) $f_2\left(x\right)=\left\lvert x\right\rvert/x$。
+- (c) $f_3\left(x\right)=1/x$。
+- (d) $f_4\left(x\right)=\sin\left(1/x\right)$。
+
+**提示**　比较左右极限。若怀疑某一侧振荡，可在同一侧选两列输入。
 :::
 
 ::: solution {fold="closed"}
-- (a) 可去间断点（极限为 $1$，补充 $f_1\left(0\right) = 1$ 即连续）；
-- (b) 跳跃间断点（左右极限分别为 $-1$ 与 $1$）；
-- (c) 无穷间断点（单侧趋于 $\pm\infty$）；
-- (d) 振荡间断点（极限不存在也不趋于无穷）。
+**(a)**　由 @ref(eq-calc-important-limits)，两侧极限都是 $1$。这是可去间断，且只能补上 $f_1\left(0\right)=1$。
+
+**(b)**　左边恒为 $-1$，右边恒为 $1$，是跳跃间断。无论怎样补值都不能使两个单侧极限相同。
+
+**(c)**　给定 $G>0$，在 $-1/G<x<0$ 时函数值小于 $-G$，在 $0<x<1/G$ 时大于 $G$，故左右极限分别为 $-\infty$ 和 $+\infty$。这是无穷间断，不能补成连续函数。
+
+**(d)**　沿 @ref(eq-calc-sine-paths) 的两列正数，函数值分别恒为 $0$ 和 $1$，所以右极限不存在。函数又有界，不会趋于无穷。这是振荡间断，不能靠补值消除。
 :::
 
 ::: exercise {#ex-calc-10 title="极限的严格定义与一致连续性"}
@@ -253,7 +271,31 @@ $$ {numbered=false}
 
 故由 @ref(def-calc-limit) 得所求极限为 $7$。
 
-**第二问**　对 $f\left(x\right) = x^2$，任定 $x_0$，取 $\delta = \min\left(1, \varepsilon / \left(2\left\lvert x_0 \right\rvert + 1\right)\right)$ 可证逐点连续；取序列 $x_n = n + 1 / n,\; y_n = n$，有 $\left\lvert x_n - y_n \right\rvert = 1 / n \to 0$ 但 $\left\lvert x_n^2 - y_n^2 \right\rvert = 2 + 1 / n^2 > 2$，故在 $\RR$ 上不一致连续。
+**第二问**　任取 $x_0\in\RR$。给定 $\varepsilon>0$，取
+
+$$
+\delta=\min\left\{1,\frac{\varepsilon}{2\left\lvert x_0\right\rvert+1}\right\}.
+$$ {numbered=false}
+
+若 $\left\lvert x-x_0\right\rvert<\delta$，则
+
+$$
+\begin{aligned}
+\left\lvert x+x_0\right\rvert
+&\leq\left\lvert x-x_0\right\rvert+2\left\lvert x_0\right\rvert\\
+&<1+2\left\lvert x_0\right\rvert.
+\end{aligned}
+$$ {numbered=false}
+
+由平方差公式，$\left\lvert x^2-x_0^2\right\rvert<\delta\left(1+2\left\lvert x_0\right\rvert\right)\leq\varepsilon$，故平方函数在每一点连续。
+
+再取 $x_n=n+1/n$，$y_n=n$。输入距离为 $1/n\to0$，输出之差却为
+
+$$
+x_n^2-y_n^2=2+\frac1{n^2}>2.
+$$ {numbered=false}
+
+这违反 @ref(thm-calc-uniform-pairs)。直接按定义，取 $\varepsilon_0=2$，对每个 $\delta>0$ 选 $n>1/\delta$，这对输入就满足 @ref(eq-calc-uniform-denial)。故平方函数在全实线上不一致连续。
 :::
 
 ### 导数、高阶导数与微分
@@ -2636,4 +2678,206 @@ $$
 $$ {numbered=false}
 
 取 $m$ 使 $4^{-m}<\varepsilon/3$，即得 $\left\lvert H\left(x\right)\right\rvert<\varepsilon$。所以 $F\left(x\right)\to1/6$。
+:::
+
+### 连续性与一致连续性
+
+::: exercise {#ex-calc-178 title="概念 · 只有一个聚点的定义域"}
+令 $D=\left\{0\right\}\cup\left\{1/n\mid n\in\NN^+\right\}$。给定实数列 $\left(a_n\right)$ 和实数 $L$，设
+
+$$
+f\left(0\right)=L,\qquad f\left(1/n\right)=a_n.
+$$ {numbered=false}
+
+证明 $f$ 在 $D$ 上连续当且仅当 $a_n\to L$。这时 $f$ 是否一致连续？
+
+**提示**　先检查 $1/n$ 是否孤立。再证明 $D$ 包含它的所有聚点。
+:::
+
+::: solution {fold="closed"}
+对固定的 $n$，比 $1/n$ 小的点至多为 $1/\left(n+1\right)$。若 $n>1$，比它大的点至少为 $1/\left(n-1\right)$。所以可取足够小的半径把 $1/n$ 与其余点隔开，$f$ 在该点自动连续。
+
+在零处，由 @ref(ex-calc-162) 和 @ref(eq-calc-continuity)，连续恰好要求 $a_n\to L$。为判断一致连续，注意负数不可能是 $D$ 的聚点。对每个 $t>0$，区间 $\left(t/2,3t/2\right)$ 中至多有有限个 $D$ 的点，因为 $1/n>t/2$ 要求 $n<2/t$。再缩小半径，便可把其中不同于 $t$ 的点全部排除。因此唯一的聚点是 $0$，它属于 $D$。集合 $D$ 闭且有界，由 @ref(prop-calc-compact-extension)，连续时必一致连续。
+:::
+
+::: exercise {#ex-calc-179 title="补值 · 由两种公式拼成连续函数"}
+在 $x<0$ 时取 $f\left(x\right)=\left(\mathrm e^{2x}-1\right)/x$，在 $x>0$ 时取 $f\left(x\right)=\ln\left(1+ax\right)/x$，另定 $f\left(0\right)=b$。求所有实数 $a,b$，使函数在零的某个开邻域上有定义且连续。
+
+**提示**　先处理 $a=0$，再分别计算两侧极限。
+:::
+
+::: solution {fold="closed"}
+若 $a=0$，右侧恒为零。若 $a\ne0$，取 $0<x<1/\left(2\left\lvert a\right\rvert\right)$，则 $1+ax>1/2$，且
+
+$$
+\frac{\ln\left(1+ax\right)}{x}
+=a\frac{\ln\left(1+ax\right)}{ax}\to a.
+$$ {numbered=false}
+
+所以右极限总是 $a$。左侧同理由 @ref(eq-calc-important-limits) 得极限 $2$。两侧极限都应等于 $b$，故只能有 $a=b=2$。此时两侧各自的公式在相应开半轴上连续，零处也已连续，条件充分。
+:::
+
+::: exercise {#ex-calc-180 title="存在性 · 区间内的不动点"}
+设 $a<b$，连续函数 $f$ 把 $\left[a,b\right]$ 映入自身。证明存在 $c\in\left[a,b\right]$ 使 $f\left(c\right)=c$。若 $f$ 单调不增，证明这样的点唯一。若只假定 $f$ 严格递增呢？
+
+**提示**　先检查 $f\left(x\right)-x$ 在两端的符号，不能漏掉等号。
+:::
+
+::: solution {fold="closed"}
+令 $g\left(x\right)=f\left(x\right)-x$。由值域限制，$g\left(a\right)\geq0$ 且 $g\left(b\right)\leq0$。若有等号，相应端点就是不动点。否则 $g$ 连续且端点异号，由 @ref(thm-calc-ivt) 得内部零点。
+
+若 $f$ 单调不增，而 $u<v$ 都是不动点，就有 $u=f\left(u\right)\geq f\left(v\right)=v$，矛盾。严格递增不能保证唯一，恒等函数的每一点都是不动点。
+:::
+
+::: exercise {#ex-calc-181 title="反函数 · 用两列证明一致连续"}
+设 $a<b$，$f$ 在 $\left[a,b\right]$ 上连续且严格递增。证明它在 $\left[f\left(a\right),f\left(b\right)\right]$ 上有反函数，且反函数一致连续。不要预先假定反函数连续。
+
+**提示**　若反函数不一致连续，找出函数值越来越近而原像始终相隔一段距离的点对。先后抽取两次子列。
+:::
+
+::: solution {fold="closed"}
+由严格递增和介值定理，值域是题中所给闭区间，且每个值只有一个原像，故反函数存在。
+
+若反函数不一致连续，由 @ref(eq-calc-bad-pairs) 可找到 $\varepsilon_0>0$ 和原区间内的点 $x_n,y_n$，使
+
+$$
+\begin{aligned}
+\left\lvert f\left(x_n\right)-f\left(y_n\right)\right\rvert&<1/n,\\
+\left\lvert x_n-y_n\right\rvert&\geq\varepsilon_0.
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(thm-calc-bw)，抽出 $x_{n_k}\to u$，再从对应的 $y_{n_k}$ 中抽出收敛子列。将最后保留的同一组下标记为 $m_j$，则 $x_{m_j}\to u$，$y_{m_j}\to v$，其中 $u,v\in\left[a,b\right]$。
+
+由连续性和两式取极限，得到 $f\left(u\right)=f\left(v\right)$ 且 $\left\lvert u-v\right\rvert\geq\varepsilon_0$，与单射性矛盾。
+:::
+
+::: exercise {#ex-calc-182 title="最值 · 不取零与远离零"}
+设 $f$ 在 $\left[a,b\right]$ 上连续，并且处处非零。证明存在 $m>0$ 使每个 $x\in\left[a,b\right]$ 都满足 $\left\lvert f\left(x\right)\right\rvert\geq m$。据此证明 $1/f$ 一致连续。若换成开区间，给出使两个结论都失效的例子。
+
+**提示**　应对哪个函数取最小值？通分后怎样使用这个最小值？
+:::
+
+::: solution {fold="closed"}
+连续函数 $\left\lvert f\right\rvert$ 由 @ref(thm-calc-evt) 在某个 $c$ 处取得最小值 $m$。因为 $f\left(c\right)\ne0$，故 $m>0$。对任意两点，
+
+$$
+\begin{gathered}
+\left\lvert\frac1{f\left(x\right)}-\frac1{f\left(y\right)}\right\rvert\\
+\leq\frac{\left\lvert f\left(x\right)-f\left(y\right)\right\rvert}{m^2}.
+\end{gathered}
+$$ {numbered=false}
+
+给定 $\varepsilon>0$，由 @ref(thm-calc-heine-cantor) 对 $f$ 取对应于 $m^2\varepsilon$ 的共同半径，即满足倒数的误差要求。在 $\left(0,1\right)$ 上取 $f\left(x\right)=x$，函数非零却能任意接近零，倒数由 @ref(ex-calc-open-reciprocal) 不一致连续。
+:::
+
+::: exercise {#ex-calc-183 title="运算 · 一致连续函数的乘积"}
+设 $f,g$ 在 $D$ 上有界且一致连续。证明 $fg$ 一致连续。若只保留一致连续的假设，结论还对吗？给出一个只有一个因子无界的反例。
+
+**提示**　在乘积之差中加减交叉项。反例可用 $x\sin x$，在正弦的零点附近选取点对。
+:::
+
+::: solution {fold="closed"}
+取 $M>0$ 使两个因子的绝对值都不超过 $M$。记 $u=f\left(x\right)$，$v=f\left(y\right)$，$s=g\left(x\right)$，$t=g\left(y\right)$，则
+
+$$
+\begin{gathered}
+\left\lvert us-vt\right\rvert\\
+\leq\left\lvert u\right\rvert\left\lvert s-t\right\rvert
++\left\lvert t\right\rvert\left\lvert u-v\right\rvert\\
+\leq M\left(\left\lvert s-t\right\rvert+\left\lvert u-v\right\rvert\right).
+\end{gathered}
+$$ {numbered=false}
+
+给定 $\varepsilon>0$，对两个因子分别按 $\varepsilon/\left(2M\right)$ 选半径，取较小者，乘积误差就小于 $\varepsilon$。
+
+在 $\RR$ 上令 $f\left(x\right)=x$，$g\left(x\right)=\sin x$。恒等函数利普希茨连续。由和差化积，记 $h=\left(x-y\right)/2$，则
+
+$$
+\left\lvert\sin x-\sin y\right\rvert
+\leq2\left\lvert\sin h\right\rvert
+\leq2\left\lvert h\right\rvert.
+$$ {numbered=false}
+
+最后一步在 $\left\lvert h\right\rvert<\pi/2$ 时由单位圆比较可得，更大时用 $\left\lvert\sin h\right\rvert\leq1$。故正弦也一致连续。
+
+取 $x_n=2n\pi$，$y_n=x_n+1/n$。两列距离趋于零，乘积在 $x_n$ 处为零，在 $y_n$ 处为
+
+$$
+\left(2\pi+\frac1{n^2}\right)
+\frac{\sin\left(1/n\right)}{1/n}\to2\pi.
+$$ {numbered=false}
+
+由 @ref(thm-calc-uniform-pairs)，乘积不一致连续。
+:::
+
+::: exercise {#ex-calc-184 title="数列 · 一致连续与柯西列"}
+证明一致连续函数把定义域中的每条柯西列映成柯西列。在全实线上，若一个函数把每条柯西列映成柯西列，它一定一致连续吗？
+
+**提示**　先按输出误差选择共同半径。反向考虑平方函数，注意实数的完备性。
+:::
+
+::: solution {fold="closed"}
+设 $\left(x_n\right)$ 是 $D$ 中的柯西列。给定 $\varepsilon>0$，取一致连续的半径 $\delta>0$。由 @ref(def-calc-cauchy)，可取 $N$ 使 $m,n>N$ 时 $\left\lvert x_m-x_n\right\rvert<\delta$。于是
+
+$$
+\left\lvert f\left(x_m\right)-f\left(x_n\right)\right\rvert<\varepsilon.
+$$ {numbered=false}
+
+故输出列是柯西列。全过程没有用到输入列的极限属于 $D$。
+
+反向不成立。在全实线上，由 @ref(thm-calc-cauchy)，每条柯西列都有实数极限。任何连续函数都把这样的列映为收敛列，因而映为柯西列。但平方函数由 @ref(ex-calc-10) 在全实线上不一致连续。
+:::
+
+::: exercise {#ex-calc-185 title="反例 · 比每个正幂衰减得都慢"}
+在 $\left[0,\mathrm e^{-1}\right]$ 上令
+
+$$
+f\left(x\right)=
+\begin{cases}
+0,&x=0,\\
+1/\ln\left(1/x\right),&x>0.
+\end{cases}
+$$ {numbered=false}
+
+证明 $f$ 一致连续，却不满足任何指数 $0<\alpha\leq1$ 的赫尔德条件。
+
+**提示**　用 $x_n=\mathrm e^{-n}$ 与零比较。对固定 $q>1$，用二项展开中的二次项估计 $q^n/n$。
+:::
+
+::: solution {fold="closed"}
+当 $0<x\leq\mathrm e^{-1}$ 时，$\ln\left(1/x\right)\geq1$，故正输入处函数连续。给定 $\varepsilon>0$，若 $0<x<\mathrm e^{-1/\varepsilon}$，则 $\ln\left(1/x\right)>1/\varepsilon$，从而 $0<f\left(x\right)<\varepsilon$。这就证明了零处连续。由 @ref(thm-calc-heine-cantor)，$f$ 在整个闭区间上一致连续。
+
+固定 $\alpha>0$，令 $q=\mathrm e^\alpha>1$。取 $x_n=\mathrm e^{-n}$，则
+
+$$
+\frac{\left\lvert f\left(x_n\right)-f\left(0\right)\right\rvert}{x_n^\alpha}
+=\frac{q^n}{n}.
+$$ {numbered=false}
+
+把 $q^n$ 写成 $\left(1+\left(q-1\right)\right)^n$，各项非负。对 $n\geq2$，单取二次项再除以 $n$ 得
+
+$$
+\frac{q^n}{n}\geq\frac{n-1}{2}\left(q-1\right)^2\to+\infty.
+$$ {numbered=false}
+
+故比值不可能有统一上界，任何这样的指数都不行。
+:::
+
+::: exercise {#ex-calc-186 title="综合 · 有限开区间上连续函数的延拓"}
+设 $a<b$ 是实数，$f$ 在 $\left(a,b\right)$ 上连续。证明下列三条等价。
+
+1. $f$ 在 $\left(a,b\right)$ 上一致连续。
+2. $f$ 在 $a$ 处的右极限与在 $b$ 处的左极限都存在且有限。
+3. $f$ 可以连续延拓到 $\left[a,b\right]$，即能在两个端点补值，使所得函数在闭区间上连续。
+
+**提示**　在端点附近，两点离同一端点都很近时，它们彼此有多近？可用 @ref(ex-calc-169)。
+:::
+
+::: solution {fold="closed"}
+**由第一条到第二条**　给定 $\varepsilon>0$，由一致连续取 $\delta>0$。若 $x,y$ 都在 $\left(a,b\right)$ 内，且都在 $a$ 右侧距离 $a$ 小于 $\delta$ 的范围内，则 $\left\lvert x-y\right\rvert<\delta$，故函数值之差的绝对值小于 $\varepsilon$。由函数极限的柯西准则，在定义域 $\left(a,b\right)$ 上趋于 $a$ 时有有限极限，即所求右极限。在 $b$ 左侧同理。
+
+**由第二条到第三条**　用右极限补 $a$ 处的值，用左极限补 $b$ 处的值，由端点的连续性定义即得两端连续。内部每一点都能选取避开两个端点的小邻域，原有的连续性不变。极限唯一还说明延拓唯一。
+
+**由第三条到第一条**　延拓后的函数由 @ref(thm-calc-heine-cantor) 在闭区间上一致连续。对任意输出误差，原来的共同半径仍适用于开区间内的全部点对，故限制后仍一致连续。
 :::

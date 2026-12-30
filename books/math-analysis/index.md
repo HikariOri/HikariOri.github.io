@@ -29,4 +29,6 @@ parts:
 
 从数列转到 [函数极限](chapters/ch-calc-function-limits.html#sec-calc-function-limits) 时，给定输出误差后，要找出一个范围，使其中所有允许的输入都满足误差要求。怎样从面积误差反求正方形边长的允许偏差，见 [平方函数的例子](chapters/ch-calc-function-limits.html#ex-calc-limit-square)。当两个量都趋于零时，可以用 [等价无穷小](chapters/ch-calc-important-limits.html#def-calc-infinitesimal) 比较它们的大小。若要作差，先看 [正切与正弦的例子](chapters/ch-calc-important-limits.html#exa-calc-tan-gap)。
 
+回到分线段的问题。以两段为邻边作矩形，哪些面积能取到？[连续性](chapters/ch-calc-continuity.html#sec-calc-continuity) 把逐点的误差估计和 [整个区间上的取值](chapters/ch-calc-continuity.html#sec-calc-interval-values) 联系起来。再看 [一致连续性](chapters/ch-calc-continuity.html#sec-calc-uniform-continuity)，就能解释为何可以事先选定刻度的精细程度。
+
 [数学分析](parts/part-calc.html) 用极限定义导数和积分，研究函数的局部变化和整体累积。[矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

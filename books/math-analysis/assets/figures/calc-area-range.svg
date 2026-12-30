@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 332" width="444" height="332" role="img" aria-labelledby="title desc">
+  <title id="title">分点的位置与矩形面积</title>
+  <desc id="desc">横轴为第一段长度，纵轴为矩形面积。曲线在二分之一处达到四分之一，五分之一处的水平线与曲线相交两次。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .num { font:19px Georgia,"Cambria Math",serif }
+    .math { font:italic 20px Georgia,serif }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1.5 }
+    .guide { stroke:var(--faint); stroke-width:1.5; fill:none }
+    .edge { stroke:var(--good); stroke-width:1.5; stroke-dasharray:6 4; fill:none }
+    .good { fill:var(--good) }
+    .warm { fill:var(--warm) }
+  </style>
+  <path d="M54 282Q232 -174 410 282Z" fill="var(--tint)"/>
+  <path class="axis" d="M54 24V282H420"/>
+  <path class="guide" d="M54 54H232V282 M54 190.8H410"/>
+  <path class="axis" d="M232 282v6 M410 282v6"/>
+  <path d="M54 282Q232 -174 410 282" stroke="var(--good)" stroke-width="3.5" fill="none"/>
+  <path d="M54 99.6H414" stroke="var(--warm)" stroke-width="2"/>
+  <path d="M152.3960 99.6V282 M311.6040 99.6V282" stroke="var(--warm)" stroke-dasharray="6 4" stroke-width="1.8"/>
+  <g class="warm">
+    <circle cx="152.3960" cy="99.6" r="5"/>
+    <circle cx="311.6040" cy="99.6" r="5"/>
+  </g>
+  <g class="good">
+    <circle cx="54" cy="282" r="4"/>
+    <circle cx="232" cy="54" r="5"/>
+    <circle cx="410" cy="282" r="4"/>
+  </g>
+  <text x="27" y="61" class="num">0.25</text>
+  <text x="27" y="106" class="num warm">0.2</text>
+  <text x="27" y="197" class="num">0.1</text>
+  <text x="54" y="308" class="num">0</text>
+  <text x="232" y="308" class="num">0.5</text>
+  <text x="410" y="308" class="num">1</text>
+  <text class="math warm" x="152.3960" y="310">t₋</text>
+  <text class="math warm" x="311.6040" y="310">t₊</text>
+  <text x="232" y="29" class="good">最大面积</text>
+  <text x="54" y="18" class="math">A(t)</text>
+  <text x="430" y="288" class="math">t</text>
+</svg>
