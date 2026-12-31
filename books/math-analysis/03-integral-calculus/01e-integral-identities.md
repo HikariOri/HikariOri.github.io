@@ -7,9 +7,9 @@ title: 积分技巧与定积分的应用
 
 ## 对称性与递推
 
-上一章从乘积的导数得到了 @ref(eq-calc-ibp, text="分部积分公式")。下面的华里士递推从 $n=2$ 开始，初值是 $I_0=\pi/2$ 与 $I_1=1$。
+前面学过 @ref(eq-calc-ibp, text="分部积分公式")、@ref(eq-calc-rat-parts, text="部分分式分解") 和 @ref(sec-calc-sub-trig, text="根式的三角换元")。求定积分时，还可以先观察区间上的对称性，或用递推降低三角函数的幂次。
 
-在此基础上，结合有理函数的部分分式分解（Partial Fraction Decomposition）、根式问题的三角换元（如 $x = a\sin\theta, a\tan\theta, a\sec\theta$）以及下述定积分对称性与递推公式，可大幅简化高次三角函数与对称区间积分的计算。
+下面的华里士递推从 $n=2$ 开始，初值是 $I_0=\pi/2$ 与 $I_1=1$。
 
 ::: proposition {#prop-calc-symmetry-wallis title="定积分对称性、区间再现公式、积分中值定理与华里士公式"}
 1. **奇偶性与周期性**：若 $f$ 在对称区间 $\left[-a, a\right]$ 上连续，则偶函数满足 $\displaystyle \int_{-a}^{a} f\left(x\right)\dif x = 2\int_0^a f\left(x\right)\dif x$，奇函数积分为 $0$；若 $f$ 以 $T$ 为周期，则对任意 $a \in \RR$ 有 $\displaystyle \int_a^{a+T} f\left(x\right)\dif x = \int_0^T f\left(x\right)\dif x$。

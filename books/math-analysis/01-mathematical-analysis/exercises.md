@@ -47,6 +47,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-integration-by-parts) 后可做 @ref(ex-calc-33)、@ref(ex-calc-37) 和 @ref(ex-calc-291) 至 @ref(ex-calc-298)，练习选择分部方式、保留边界项和估计积分余项。
 
+学习 @ref(ch-calc-rational-trig) 后可做 @ref(ex-calc-34)、@ref(ex-calc-35) 和 @ref(ex-calc-299) 至 @ref(ex-calc-306)，练习部分分式分解、三角幂降次与半角代换中的区间选择。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1076,31 +1078,66 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-34 title="部分分式分解"}
-计算下列有理函数不定积分：
+计算下列有理函数不定积分，说明哪些点把原定义域分开。
 
-- (a) $\displaystyle \int \frac{1}{x^2 - 1}\dif x$；
-- (b) $\displaystyle \int \frac{3x + 5}{\left(x + 1\right)\left(x + 2\right)}\dif x$；
-- (c) $\displaystyle \int \frac{1}{x\left(x + 1\right)^2}\dif x$。
+1. $\displaystyle\int\frac{\dif x}{x^2-1}$。
+2. $\displaystyle\int\frac{3x+5}{(x+1)(x+2)}\dif x$。
+3. $\displaystyle\int\frac{\dif x}{x(x+1)^2}$。
+
+**提示**　清除分母后再代入根。第三问中，分母 $x+1$ 和 $(x+1)^2$ 的两项都要列出。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\frac{1}{2}\ln\left\lvert \frac{x - 1}{x + 1} \right\rvert + C$；
-- (b) $2\ln\left\lvert x + 1 \right\rvert + \ln\left\lvert x + 2 \right\rvert + C$；
-- (c) $\ln\left\lvert \frac{x}{x + 1} \right\rvert + \frac{1}{x + 1} + C$。
+**第一问**　由 $x^2-1=(x-1)(x+1)$，通分比较常数和一次项得
+
+$$
+\frac1{x^2-1}=\frac{1/2}{x-1}-\frac{1/2}{x+1}.
+$$ {numbered=false}
+
+故原函数为 $\tfrac12\ln|(x-1)/(x+1)|+C$。分界点为 $-1,1$。
+
+**第二问**　令 $3x+5=A(x+2)+B(x+1)$，分别取 $x=-1,-2$，得 $A=2,B=1$。两边都是一次式，故恒等。原函数为
+
+$$
+2\ln|x+1|+\ln|x+2|+C.
+$$ {numbered=false}
+
+分界点为 $-2,-1$。
+
+**第三问**　三个分式的分母依次为 $x,x+1,(x+1)^2$，相应的分子记为 $A,B,D$。清除分母得
+
+$$
+\begin{aligned}
+1&=A(x+1)^2\\
+&\quad+Bx(x+1)+Dx.
+\end{aligned}
+$$ {numbered=false}
+
+代入 $0,-1$ 得 $A=1,D=-1$。比较二次项得 $B=-1$，代回后一次项也抵消。最后一项是 $-1/(x+1)^2$，故积分后得到
+
+$$
+\ln\left|\frac{x}{x+1}\right|+\frac1{x+1}+C.
+$$ {numbered=false}
+
+分界点为 $-1,0$。以上三问中，分界点本身都要排除，各区间的常数都可独立选取。
 :::
 
 ::: exercise {#ex-calc-35 title="三角函数积分"}
-计算下列不定积分：
+计算下列不定积分，并说明哪一问需要先降幂才能方便地逐项积分。
 
-- (a) $\displaystyle \int \sin^2 x \dif x$；
-- (b) $\displaystyle \int \sin^3 x \dif x$；
-- (c) $\displaystyle \int \cos^2 x \sin x \dif x$。
+1. $\displaystyle\int\sin^2 x\dif x$。
+2. $\displaystyle\int\sin^3 x\dif x$。
+3. $\displaystyle\int\cos^2 x\sin x\dif x$。
+
+**提示**　后两问都保留 $\sin x\dif x$。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\frac{x}{2} - \frac{\sin 2x}{4} + C$；
-- (b) $-\cos x + \frac{1}{3}\cos^3 x + C$；
-- (c) $-\frac{1}{3}\cos^3 x + C$。
+**第一问**　用 $\sin^2 x=(1-\cos2x)/2$ 降幂。对 $\cos2x$ 积分要多除以 $2$，结果为 $x/2-\sin(2x)/4+C$。
+
+**第二问**　令 $u=\cos x$。由 $\sin^2 x=1-u^2$，积分变为 $-\int(1-u^2)\dif u$，所以得 $-\cos x+\cos^3 x/3+C$。
+
+**第三问**　仍令 $u=\cos x$，这次直接得到 $-\int u^2\dif u$，所以得 $-\cos^3 x/3+C$。后两问的结果相加为 $-\cos x$ 加常数，恰与两被积函数之和为 $\sin x$ 一致。
 :::
 
 ::: exercise {#ex-calc-36 title="三角换元积分"}
@@ -5958,4 +5995,194 @@ $$
 $$ {numbered=false}
 
 因为 $K\ge0$，误差的绝对值至多为 $M\ell^3/12$。当 $f''\ge0$ 时，误差非负，梯形给出上界，这与凸函数的图像在弦下方一致。对照 @ref(math-numerical-analysis::eq-na-trapezoid, text="复合梯形公式") 时，留意《数值分析》用真值减近似值，本题用近似值减真值，符号相反。
+:::
+
+### 有理函数与三角函数的积分
+
+::: exercise {#ex-calc-299 title="基础 · 分式中藏着的多项式"}
+计算 $\int\frac{x^4+1}{x^2-1}\dif x$。若只写两个一次分母的真分式，怎样看出一定不够？
+
+**提示**　先把 $x^4+1$ 写成 $x^4-1$ 加常数。
+:::
+
+::: solution {fold="closed"}
+原分式在 $x\to+\infty$ 时趋于正无穷，两个真分式的和却趋于零。由 $x^4-1=(x^2-1)(x^2+1)$，原分式等于 $x^2+1+2/(x^2-1)$。用 @ref(ex-calc-34) 第一问，得
+
+$$
+\frac{x^3}3+x+\ln\left|\frac{x-1}{x+1}\right|+C.
+$$ {numbered=false}
+
+在 $-1,1$ 隔开的三个区间上分别选取常数。
+:::
+
+::: exercise {#ex-calc-300 title="计算 · 一次因子与重复的二次因子"}
+求 $\int\frac{\dif x}{x(1+x^2)^2}$。利用奇偶性说明哪些待定系数必为零。
+
+**提示**　令 $q=1+x^2$。比较 $f(x)$ 和 $-f(-x)$ 的分解，使用唯一性。
+:::
+
+::: solution {fold="closed"}
+被积函数为奇函数。由 $f(x)$ 变成 $-f(-x)$ 时，$A/x$ 不变，而分母为 $q,q^2$ 的两项各自的分子由 $Bx+D$ 变成 $Bx-D$。由 @ref(thm-calc-rat-parts)，这两个分子的常数项都为零。于是只需写
+
+$$
+\frac1{xq^2}=\frac Ax+\frac{Bx}q+\frac{Dx}{q^2}.
+$$ {numbered=false}
+
+清除分母得 $1=Aq^2+Bx^2q+Dx^2$。代入零得 $A=1$，比较四次项得 $B=-1$，比较二次项得 $2+B+D=0$，故 $D=-1$。后两项用 $\dif q=2x\dif x$，得
+
+$$
+\begin{aligned}
+&\ln|x|-\frac12\ln(1+x^2)\\
+&\quad+\frac1{2(1+x^2)}+C.
+\end{aligned}
+$$ {numbered=false}
+
+正负半轴上的常数互不约束。
+:::
+
+::: exercise {#ex-calc-301 title="计算 · 降次与尺度"}
+设 $a>0$。求 $\int_0^a(x^2+a^2)^{-2}\dif x$，说明答案中 $a$ 的幂次。
+
+**提示**　先把上限换为 $1$，再用 @ref(eq-calc-rat-recur)。
+:::
+
+::: solution {fold="closed"}
+令 $x=at$，微分带来因子 $a$，分母提出 $a^4$。因此
+
+$$
+\begin{aligned}
+&\int_0^a\frac{\dif x}{(x^2+a^2)^2}\\
+&=\frac1{a^3}\int_0^1\frac{\dif t}{(1+t^2)^2}\\
+&=\frac1{2a^3}\left(\frac12+\frac\pi4\right).
+\end{aligned}
+$$ {numbered=false}
+
+最后一步用参数为 $1$ 的二次因子降次公式。若漏换微分，就会误得 $a^{-4}$。
+:::
+
+::: exercise {#ex-calc-302 title="比较 · 两个指数都是奇数"}
+用两种换元计算 $\int_0^{\pi/2}\sin^3 x\cos^5 x\dif x$。哪一种展开的项数较少？
+
+**提示**　分别取 $u=\cos x$ 和 $v=\sin x$，注意前一种换元的方向。
+:::
+
+::: solution {fold="closed"}
+取 $u=\cos x$ 时，微分的负号与上下限倒置抵消，得到
+
+$$
+\int_0^1(u^5-u^7)\dif u=\frac16-\frac18=\frac1{24}.
+$$ {numbered=false}
+
+取 $v=\sin x$ 时，$\cos^4 x=(1-v^2)^2$，所以积分为
+
+$$
+\begin{aligned}
+&\int_0^1(v^3-2v^5+v^7)\dif v\\
+&=\frac14-\frac26+\frac18=\frac1{24}.
+\end{aligned}
+$$ {numbered=false}
+
+第一种只展开一对正弦，得到两项。第二种展开两对余弦，得到三项。
+:::
+
+::: exercise {#ex-calc-303 title="证明 · 等分点上的平均值"}
+把 $[0,\pi]$ 等分为 $N$ 段，在每段的相同相对位置取样，即取 $x_j=(j+s)\pi/N$，其中 $0\le j<N$ 为整数，$0\le s\le1$。证明当整数 $N\ge3$ 时，$\cos^4 x_j$ 的算术平均恒为 $3/8$。举例说明 $N=2$ 时结论可能不成立。
+
+**提示**　用 @ref(ex-calc-trig-fourth) 的降幂公式。将每一项 $\cos(2kx_j)$ 乘以 $2\sin(k\pi/N)$，写成两个正弦之差。
+:::
+
+::: solution {fold="closed"}
+只需证明 $k=1,2$ 时余弦项的和为零。令 $\alpha=k\pi/N$，则 $0<\alpha<\pi$。由和差公式，
+
+$$
+\begin{aligned}
+&2\sin\alpha\cos(2kx_j)\\
+&=\sin(2kx_j+\alpha)\\
+&\quad-\sin(2kx_j-\alpha).
+\end{aligned}
+$$ {numbered=false}
+
+相邻两点对应的角 $2kx_j$ 相差 $2\alpha$，所以求和时中间项两两抵消。末项与首项剩下的两个正弦的角相差 $2N\alpha=2k\pi$，故总和为零。因 $\sin\alpha\ne0$，余弦项的和也为零。降幂后只有常数项 $3/8$ 对平均值有贡献。
+
+$N=2,s=0$ 时，两点为 $0,\pi/2$，平均为 $1/2$。此时 $k=2$ 给出 $\sin\alpha=0$，不能作最后的除法。
+:::
+
+::: exercise {#ex-calc-304 title="综合 · 正割的三次幂"}
+在 $\cos x\ne0$ 的任一区间上求 $\int\sec^3 x\dif x$。说明两种常用的正切、正割配对为何没有直接把它化成多项式。
+
+**提示**　取 $u=\sec x$、$\dif v=\sec^2 x\dif x$，再把 $\tan^2 x$ 换成 $\sec^2 x-1$。
+:::
+
+::: solution {fold="closed"}
+取走 $\sec^2 x$ 后还剩单独一个正割，另一种配对所需的正切因子也没有。固定区间内一点 $a$，记 $I=\int_a^x\sec^3 t\dif t$。按提示分部得
+
+$$
+\begin{aligned}
+I&=[\sec t\tan t]_a^x\\
+&\quad-\int_a^x\sec t\tan^2 t\dif t\\
+&=[\sec t\tan t]_a^x-I\\
+&\quad+\int_a^x\sec t\dif t.
+\end{aligned}
+$$ {numbered=false}
+
+移项并用 @ref(exa-calc-primitive-sec, text="正割的原函数")，再把下端值并入常数，得到
+
+$$
+\begin{aligned}
+&\frac12\sec x\tan x\\
+&\quad+\frac12\ln|\sec x+\tan x|+C.
+\end{aligned}
+$$ {numbered=false}
+:::
+
+::: exercise {#ex-calc-305 title="辨析 · 乘共轭式引入的缺口"}
+求 $\int_0^{\pi/2}\frac{\dif x}{1+\sin x}$。若先把分子、分母同乘 $1-\sin x$，在右端点会遇到什么问题？
+
+**提示**　先用半角正切代换。再检查 $\tan x-\sec x$ 的左极限。
+:::
+
+::: solution {fold="closed"}
+取 $t=\tan(x/2)$，两限为 $0,1$。因 $1+\sin x=(1+t)^2/(1+t^2)$，得
+
+$$
+2\int_0^1\frac{\dif t}{(1+t)^2}
+=\left[-\frac2{1+t}\right]_0^1=1.
+$$ {numbered=false}
+
+乘共轭式后，在 $0\le x<\pi/2$ 上得到 $\sec^2 x-\sec x\tan x$，可取原函数 $\tan x-\sec x$。在右端点，所乘的因子为零，不能直接代入新式。先合并为
+
+$$
+\tan x-\sec x=-\frac{\cos x}{1+\sin x},
+$$ {numbered=false}
+
+其左极限为零。原被积函数连续，故积分随上限连续。取上限趋于 $\pi/2$，得 $0-(-1)=1$。
+:::
+
+::: exercise {#ex-calc-306 title="综合 · 参数改变时的整周期积分"}
+设 $a>|b|$，证明
+
+$$
+\int_0^{2\pi}\frac{\dif x}{a+b\cos x}
+=\frac{2\pi}{\sqrt{a^2-b^2}}.
+$$ {numbered=false}
+
+为什么不能直接把条件改为 $a\ge |b|$？
+
+**提示**　先把后半圈用 $x=2\pi-y$ 换回前半圈。对前半圈先截去右端一小段。
+:::
+
+::: solution {fold="closed"}
+后半圈积分由提示中的代换等于前半圈积分。记 $A=a+b>0$、$B=a-b>0$。对 $0<c<\pi$，取 $t=\tan(x/2)$，再取 $u=t\sqrt{B/A}$。令 $T=\tan(c/2)$，则
+
+$$
+\begin{aligned}
+&\int_0^c\frac{\dif x}{a+b\cos x}\\
+&=2\int_0^T\frac{\dif t}{A+Bt^2}\\
+&=\frac2{\sqrt{AB}}\arctan\left(T\sqrt{\frac BA}\right).
+\end{aligned}
+$$ {numbered=false}
+
+原被积函数不超过 $1/(a-|b|)$，漏掉一段的积分至多为 $(\pi-c)/(a-|b|)$。令 $c\to\pi^-$，则 $T\to+\infty$，前半圈积分等于 $\pi/\sqrt{AB}$。乘以 $2$ 并代入 $AB=a^2-b^2$ 即得结论。
+
+若 $a=|b|>0$，当 $b>0$ 时分母在 $\pi$ 为零，当 $b<0$ 时在 $0,2\pi$ 为零。两种情形下被积函数均无界。若 $a=b=0$，分母恒为零。故等号情形不能作为通常的黎曼积分处理。
 :::

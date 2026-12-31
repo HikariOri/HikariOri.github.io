@@ -7,6 +7,7 @@ chapters:
   - 01b-integral-methods.md
   - 01c-integral-techniques.md
   - 01d-integration-by-parts.md
+  - 01da-rational-trigonometric-integrals.md
   - 01e-integral-identities.md
   - lab-03-integrals.ipynb
   - 03-multivariable-calculus.md
@@ -38,6 +39,10 @@ chapters:
 **分部积分法与泰勒积分余项**　沿[抛物线](../chapters/ch-calc-integration-by-parts.html#fig-calc-ibp-area)把正方形分为两块，用[分部积分公式](../chapters/ch-calc-integration-by-parts.html#eq-calc-ibp)交换求导的因子。比较[两次加速](../chapters/ch-calc-integration-by-parts.html#fig-calc-ibp-motion)怎样影响位移，再用[积分余项](../chapters/ch-calc-integration-by-parts.html#eq-calc-integral-rem)估计近似误差。
 
 做[第 33 题](../chapters/ch-calc-exercises.html#ex-calc-33)、[第 37 题](../chapters/ch-calc-exercises.html#ex-calc-37)和[第 291 题](../chapters/ch-calc-exercises.html#ex-calc-291)至[第 298 题](../chapters/ch-calc-exercises.html#ex-calc-298)。配合[实验 13–15](../chapters/ch-lab-03-integrals.html)检查边界项、加速时机和展开中心两侧的误差。分部积分也可以用来推导[华里士公式](../chapters/ch-calc-integral-identities.html#eq-calc-wallis)。
+
+**有理函数与三角函数的积分**　从[二次分母的实根](../chapters/ch-calc-rational-trig.html#fig-calc-rat-roots)判断分式的形状。读过[部分分式分解](../chapters/ch-calc-rational-trig.html#thm-calc-rat-parts)后，练习[重复二次因子的降次](../chapters/ch-calc-rational-trig.html#eq-calc-rat-recur)和[三角幂的换元](../chapters/ch-calc-rational-trig.html#sec-calc-trig-powers)。沿[单位圆上的直线](../chapters/ch-calc-rational-trig.html#fig-calc-rat-half)看半角正切代换为什么会漏掉一点。
+
+做[第 34 题](../chapters/ch-calc-exercises.html#ex-calc-34)、[第 35 题](../chapters/ch-calc-exercises.html#ex-calc-35)和[第 299 题](../chapters/ch-calc-exercises.html#ex-calc-299)至[第 306 题](../chapters/ch-calc-exercises.html#ex-calc-306)。用[实验 16–18](../chapters/ch-lab-03-integrals.html)检查代根法、等分取样和整周期积分。
 
 进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
 

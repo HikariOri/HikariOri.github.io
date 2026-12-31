@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="386" viewBox="0 0 448 386" role="img" aria-labelledby="title desc">
+  <title id="title">半角正切是直线的斜率</title>
+  <desc id="desc">直线从负一、零出发，经过纵轴上高度二分之一的点，与单位圆再次相交于五分之三、五分之四。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+  <path d="M18 196H426M416 190L426 196L416 202M218 372V12M212 22L218 12L224 22"/>
+  <circle cx="218" cy="196" r="159" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M218 196L313.4 68.8" style="stroke:var(--a);stroke-width:3"/>
+  <path d="M59 196L313.4 68.8" style="stroke:var(--b);stroke-width:3.5"/>
+  <path d="M218 196V116.5" style="stroke:var(--b);stroke-width:4"/>
+  <path d="M205 196V183H218"/>
+  <path d="M266 196A48 48 0 0 0 246.8 157.6" style="stroke:var(--a);stroke-width:2.5"/>
+  <path d="M120 196A61 61 0 0 0 113.56 168.72" style="stroke:var(--b);stroke-width:2.5"/>
+  <circle cx="59" cy="196" r="5" fill="var(--ink)"/><circle cx="313.4" cy="68.8" r="5" class="a"/>
+  <circle cx="218" cy="116.5" r="5" class="b"/>
+  <text x="40" y="184" class="math">A</text><text x="37" y="224">−1</text>
+  <text x="202" y="221" class="math">O</text>
+  <text x="334" y="57" class="a math">P</text>
+  <text x="201" y="108" class="b math">t</text>
+  <text x="275" y="172" class="a math">x</text>
+  <text x="153" y="183" class="b math">x/2</text>
+  <text x="423" y="224" class="math">X</text><text x="196" y="25" class="math">Y</text>
+  <text x="288" y="261" class="math">Y = t (1 + X)</text>
+</svg>

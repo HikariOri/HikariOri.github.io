@@ -417,4 +417,4 @@ $$ {numbered=false}
 由 @ref(eq-calc-rem-average)，$R_2=h^3B_2/6$。左侧区间上 $0<B_2\le1$，余项非正，故近似值不小于真值，绝对误差至多 $(1/2)^3/6=1/48$。右侧区间上，除 $s=0$ 外都有 $\mathrm e^{sh}>1$，故 $B_2>1$。近似值偏小，且在 $h=1/2$ 处误差严格大于 $1/48$。这时可用 $\mathrm e^{1/2}/48$ 作统一上界。
 :::
 
-先做 @ref(ex-calc-33)、@ref(ex-calc-37) 和 @ref(ex-calc-291) 至 @ref(ex-calc-298)。配合 @ref(ch-lab-03-integrals, text="一元积分实验") 第 13–15 组，检验边界项、加速时机和反向展开。下一步可用分部积分研究 @ref(eq-calc-wallis, text="正弦幂积分的递推")。
+先做 @ref(ex-calc-33)、@ref(ex-calc-37) 和 @ref(ex-calc-291) 至 @ref(ex-calc-298)。配合 @ref(ch-lab-03-integrals, text="一元积分实验") 第 13–15 组，检验边界项、加速时机和反向展开。下一章将用 @ref(eq-calc-rat-recur, text="另一个降次公式") 处理二次因子的幂。以后还会用分部积分研究 @ref(eq-calc-wallis, text="正弦幂积分的递推")。

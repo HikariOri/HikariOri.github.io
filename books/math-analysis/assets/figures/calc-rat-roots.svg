@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="405" viewBox="0 0 448 405" role="img" aria-labelledby="title desc">
+  <title id="title">同是二次分母，实根的个数不同</title>
+  <desc id="desc">三条抛物线的顶点从上到下分别在纵坐标一、零、负一处。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+  <path d="M16 265H429M419 259L429 265L419 271M224 346V16M218 26L224 16L230 26"/>
+  <text x="424" y="292" class="math">x</text><text x="204" y="27" class="math">y</text>
+  <path d="M48 33.6Q224 366.4 400 33.6" style="stroke:var(--a);stroke-width:4"/>
+  <path d="M48 98.6Q224 431.4 400 98.6" style="stroke:var(--ink);stroke-width:3.5;stroke-dasharray:10 5"/>
+  <path d="M48 163.6Q224 496.4 400 163.6" style="stroke:var(--b);stroke-width:4"/>
+  <circle cx="114" cy="265" r="5" class="b"/><circle cx="334" cy="265" r="5" class="b"/>
+  <circle cx="224" cy="265" r="5" fill="var(--ink)"/>
+  <text x="99" y="291">−1</text><text x="207" y="293">0</text><text x="348" y="291">1</text>
+  <text x="205" y="185" class="a">1</text><text x="202" y="353" class="b">−1</text>
+  <path d="M22 382H61" style="stroke:var(--a);stroke-width:4"/>
+  <path d="M178 382H222" style="stroke:var(--ink);stroke-width:3.5;stroke-dasharray:10 5"/>
+  <path d="M306 382H345" style="stroke:var(--b);stroke-width:4"/>
+  <text x="105" y="389" class="a math">x² + 1</text>
+  <text x="248" y="389" class="math">x²</text>
+  <text x="390" y="389" class="b math">x² − 1</text>
+</svg>
