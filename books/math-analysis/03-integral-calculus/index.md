@@ -4,6 +4,7 @@ title: 一元积分与分析专题
 chapters:
   - 01-integrals.md
   - 01a-riemann-integrals.md
+  - 01b-integral-methods.md
   - lab-03-integrals.ipynb
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -19,7 +20,9 @@ chapters:
 
 **练习与实验**　做 [第 31 题](../chapters/ch-calc-exercises.html#ex-calc-31) 和 [第 259 题](../chapters/ch-calc-exercises.html#ex-calc-259) 至 [第 266 题](../chapters/ch-calc-exercises.html#ex-calc-266)。[一元积分实验](../chapters/ch-lab-03-integrals.html) 检查位移、分段常数和负半轴上根式的数值误差。
 
-**黎曼积分与积分应用**　若不能直接写出原函数，怎样从速度求位移？从 [黎曼和](../chapters/ch-calc-riemann.html#def-calc-riemann-integral) 出发，用 [微积分基本定理](../chapters/ch-calc-riemann.html#thm-calc-ftc) 把累积量和变化率联系起来。
+**黎曼和与黎曼可积性**　比较[同一段路上的三组读数](../chapters/ch-calc-riemann.html#exa-calc-riemann-cart)。用[上下和之差](../chapters/ch-calc-riemann.html#fig-calc-riemann-bands)估计取样误差，再看[公共加细](../chapters/ch-calc-riemann.html#fig-calc-riemann-crossings)怎样把一个划分上的估计推广到所有足够细的划分。由[达布判据](../chapters/ch-calc-riemann.html#thm-calc-darboux)证明[连续函数与单调函数可积](../chapters/ch-calc-riemann.html#thm-calc-riemann-classes)。
+
+做[第 40 题](../chapters/ch-calc-exercises.html#ex-calc-40)和[第 267 题](../chapters/ch-calc-exercises.html#ex-calc-267)至[第 274 题](../chapters/ch-calc-exercises.html#ex-calc-274)，用[实验 4–6](../chapters/ch-lab-03-integrals.html)检查不等宽取样、局部加细和跳跃点。再从[区间可加性](../chapters/ch-calc-riemann.html#thm-calc-riemann-add)过渡到[微积分基本定理](../chapters/ch-calc-integral-methods.html#thm-calc-ftc)，用原函数计算定积分。
 
 进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
 

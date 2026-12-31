@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 328" width="440" height="328" role="img" aria-labelledby="title desc">
+  <title id="title">从八等分到公共加细</title>
+  <desc id="desc">旧分点在十分之三与十分之七处。只有第三段与第六段被切开。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+
+    .axis { fill:none; stroke:var(--axis); stroke-width:2 }
+    .band { fill:var(--warm); fill-opacity:0.27; stroke:var(--warm); stroke-width:1.6 }
+    .base { fill:var(--good); fill-opacity:0.20; stroke:var(--good); stroke-width:1.6 }
+    .curve { fill:none; stroke:var(--ink); stroke-width:3.2 }
+    .guide { stroke:var(--warm); stroke-width:2; stroke-dasharray:5 5 }
+    .math { font:italic 22px Georgia,serif }
+  </style>
+  <text x="220" y="43" class="">P　固定的划分</text>
+  <rect class="base" x="20" y="66" width="120" height="28"/>
+  <rect class="base" x="140" y="66" width="160" height="28"/>
+  <rect class="base" x="300" y="66" width="120" height="28"/>
+  <text x="220" y="137" class="">Q　八等分</text>
+  <rect class="base" x="20" y="160" width="50" height="28"/>
+  <rect class="base" x="70" y="160" width="50" height="28"/>
+  <rect class="band" x="120" y="160" width="50" height="28"/>
+  <rect class="base" x="170" y="160" width="50" height="28"/>
+  <rect class="base" x="220" y="160" width="50" height="28"/>
+  <rect class="band" x="270" y="160" width="50" height="28"/>
+  <rect class="base" x="320" y="160" width="50" height="28"/>
+  <rect class="base" x="370" y="160" width="50" height="28"/>
+  <text x="220" y="231" class="">R　公共加细</text>
+  <rect class="base" x="20" y="254" width="50" height="28"/>
+  <rect class="base" x="70" y="254" width="50" height="28"/>
+  <rect class="band" x="120" y="254" width="20" height="28"/>
+  <rect class="band" x="140" y="254" width="30" height="28"/>
+  <rect class="base" x="170" y="254" width="50" height="28"/>
+  <rect class="base" x="220" y="254" width="50" height="28"/>
+  <rect class="band" x="270" y="254" width="30" height="28"/>
+  <rect class="band" x="300" y="254" width="20" height="28"/>
+  <rect class="base" x="320" y="254" width="50" height="28"/>
+  <rect class="base" x="370" y="254" width="50" height="28"/>
+  <path class="guide" d="M140 94V254"/>
+  <text x="112" y="121" class="">0.3</text>
+  <path class="guide" d="M300 94V254"/>
+  <text x="328" y="121" class="">0.7</text>
+  <text x="20" y="309" class="">0</text>
+  <text x="420" y="309" class="">1</text>
+  <text x="145" y="309" class="">第 3 段</text>
+  <text x="295" y="309" class="">第 6 段</text>
+</svg>
