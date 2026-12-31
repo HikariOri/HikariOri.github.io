@@ -45,6 +45,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-integral-techniques) 后可做 @ref(ex-calc-32)、@ref(ex-calc-36) 和 @ref(ex-calc-283) 至 @ref(ex-calc-290)。先辨认内层导数，再练习反解、选支和换限，最后用换元证明积分恒等式。
 
+学习 @ref(ch-calc-integration-by-parts) 后可做 @ref(ex-calc-33)、@ref(ex-calc-37) 和 @ref(ex-calc-291) 至 @ref(ex-calc-298)，练习选择分部方式、保留边界项和估计积分余项。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1044,19 +1046,33 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-33 title="分部积分法"}
-计算下列不定积分：
+计算下列不定积分，说明每次把哪个因子求导。
 
-- (a) $\displaystyle \int x \mathrm{e}^x \dif x$；
-- (b) $\displaystyle \int x \sin x \dif x$；
-- (c) $\displaystyle \int \ln x \dif x$；
-- (d) $\displaystyle \int x^2 \mathrm{e}^x \dif x$。
+1. $\displaystyle\int x\mathrm e^x\dif x$。
+2. $\displaystyle\int x\sin x\dif x$。
+3. $\displaystyle\int \ln x\dif x$。
+4. $\displaystyle\int x^2\mathrm e^x\dif x$。
+
+**提示**　前三问分别让 $x,x,\ln x$ 求导。第四问做一次分部后利用第一问。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\left(x - 1\right) \mathrm{e}^x + C$；
-- (b) $-x\cos x + \sin x + C$；
-- (c) $x\ln x - x + C$；
-- (d) $\left(x^2 - 2x + 2\right) \mathrm{e}^x + C$。
+**第一问**　取 $u=x$、$v=\mathrm e^x$。从 $x\mathrm e^x$ 减去 $\mathrm e^x$ 的一个原函数，得 $(x-1)\mathrm e^x+C$。
+
+**第二问**　取 $u=x$、$v=-\cos x$。减去负的余弦积分，得到 $-x\cos x+\sin x+C$。
+
+**第三问**　定义域是 $x>0$。把 $1$ 积成 $x$，让 $\ln x$ 求导，得 $x\ln x-\int x\cdot(1/x)\dif x=x\ln x-x+C$。
+
+**第四问**　取 $u=x^2$、$v=\mathrm e^x$，再用第一问，得
+
+$$
+\begin{aligned}
+&x^2\mathrm e^x-2\int x\mathrm e^x\dif x\\
+&\quad=(x^2-2x+2)\mathrm e^x+C.
+\end{aligned}
+$$ {numbered=false}
+
+求导时多项式与它的导数相加，恰好只留下 $x^2$。
 :::
 
 ::: exercise {#ex-calc-34 title="部分分式分解"}
@@ -1134,19 +1150,24 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-37 title="定积分计算"}
-计算下列定积分：
+分别计算下列定积分，说明哪些可以直接求原函数，哪些适合先换元或分部。
 
-- (a) $\displaystyle \int_0^2 \left(x^2 + 1\right)\dif x$；
-- (b) $\displaystyle \int_0^\pi \sin x \dif x$；
-- (c) $\displaystyle \int_0^1 x \mathrm{e}^{x^2}\dif x$；
-- (d) $\displaystyle \int_1^{\mathrm{e}} \ln x \dif x$。
+1. $\displaystyle\int_0^2(x^2+1)\dif x$。
+2. $\displaystyle\int_0^\pi\sin x\dif x$。
+3. $\displaystyle\int_0^1 x\mathrm e^{x^2}\dif x$。
+4. $\displaystyle\int_1^{\mathrm e}\ln x\dif x$。
+
+**提示**　第三问用 $x^2$ 作新变量，第四问用第 33 题的第三问。
 :::
 
 ::: solution {fold="closed"}
-- (a) $14 / 3$；
-- (b) $2$；
-- (c) $\left(\mathrm{e} - 1\right) / 2$；
-- (d) $1$。
+**第一问**　原函数为 $x^3/3+x$，上端值为 $8/3+2$，下端值为零，故得 $14/3$。
+
+**第二问**　直接取原函数 $-\cos x$，端点差为 $1-(-1)=2$。
+
+**第三问**　令 $t=x^2$，则 $x\dif x=\dif t/2$。两限仍为 $0,1$，所以积分为 $\tfrac12[\mathrm e^t]_0^1=(\mathrm e-1)/2$。
+
+**第四问**　由分部积分得到原函数 $x\ln x-x$。上端值为零，下端值为 $-1$，故积分为 $1$。与 @ref(ex-calc-ftc) 在定积分中直接分部的结果相同。
 :::
 
 ::: exercise {#ex-calc-38 title="积分与函数奇偶性"}
@@ -5753,4 +5774,188 @@ $$ {numbered=false}
 若 $g(b)\ge g(a)$ 且等号成立，连续非负函数 $|g'|-g'$ 的积分为零。由 @ref(ex-calc-270)，它恒为零，故 $g'\ge0$，由中值定理知 $g$ 单调不减。若 $g(b)<g(a)$，改用 $|g'|+g'$，同理得到 $g'\le0$，故 $g$ 单调不增。两端值相等时，单调不减迫使 $g$ 为常数。
 
 反过来，若 $g$ 单调，在 @ref(prop-calc-sub-absolute) 中取 $f$ 恒为 $1$，右边就是两个端点值之间的距离，故等号成立。证明没有预先假定 $g$ 只能折返有限次。
+:::
+
+### 分部积分法与泰勒积分余项
+
+::: exercise {#ex-calc-291 title="基础 · 反正弦的原函数"}
+在 $-1<x<1$ 上求 $\int\arcsin x\dif x$。说明为什么结果中的根式前面是加号。
+
+**提示**　令 $v=x$，再考察 $\sqrt{1-x^2}$ 的导数。
+:::
+
+::: solution {fold="closed"}
+让反正弦求导，得
+
+$$
+\begin{aligned}
+&x\arcsin x-\int\frac{x}{\sqrt{1-x^2}}\dif x\\
+&\quad=x\arcsin x+\sqrt{1-x^2}+C.
+\end{aligned}
+$$ {numbered=false}
+
+根式的导数是 $-x/\sqrt{1-x^2}$，原式减去的积分恰好有一个负号，故代回后取加号。
+:::
+
+::: exercise {#ex-calc-292 title="计算 · 对数的幂次"}
+对整数 $m\ge0$，令 $L_m=\int_1^{\mathrm e}(\ln x)^m\dif x$，约定零次幂为 $1$。建立递推并求 $L_2$。
+
+**提示**　先单独求 $L_0$。计算边界项时，说明在哪些阶数下对数的幂在下端为零。
+:::
+
+::: solution {fold="closed"}
+$L_0=\mathrm e-1$。当 $m\ge1$ 时，取 $u=(\ln x)^m$、$v=x$。上端乘积为 $\mathrm e$，下端为零，且 $vu'=m(\ln x)^{m-1}$。所以 $L_m=\mathrm e-mL_{m-1}$。依次得 $L_1=1$ 与 $L_2=\mathrm e-2$。
+:::
+
+::: exercise {#ex-calc-293 title="计算 · 两个未知积分"}
+求 $J=\int_0^\pi\mathrm e^{2t}\sin t\dif t$。先从被积函数判断答案的符号。
+
+**提示**　另记带余弦的积分为 $I$。把指数函数积分时不要漏掉系数 $1/2$。
+:::
+
+::: solution {fold="closed"}
+内部被积函数为正，故 $J>0$。令 $I=\int_0^\pi\mathrm e^{2t}\cos t\dif t$。让正弦、余弦分别求导，前一个边界项为零，后一个用 $\cos\pi=-1$，得
+
+$$
+J=-\frac I2,\qquad
+I=-\frac{\mathrm e^{2\pi}+1}2+\frac J2.
+$$ {numbered=false}
+
+由 $I=-2J$ 消去 $I$，得 $5J=\mathrm e^{2\pi}+1$，故 $J=(\mathrm e^{2\pi}+1)/5$，符号符合预期。
+:::
+
+::: exercise {#ex-calc-294 title="证明 · 有限和中的分部积分"}
+给定两列实数 $u_0,\ldots,u_N$ 与 $v_0,\ldots,v_N$，记 $\Delta u_i=u_{i+1}-u_i$，$\Delta v_i$ 同理。证明
+
+$$
+\begin{aligned}
+&\sum_{i=0}^{N-1}u_i\Delta v_i
++\sum_{i=0}^{N-1}v_{i+1}\Delta u_i\\
+&\quad=u_Nv_N-u_0v_0.
+\end{aligned}
+$$ {numbered=false}
+
+若第二个和也取左端 $v_i$，原等式要怎样修正？用 $v_i=i/N$、$u_i=v_i^2$（$N\ge1$）解释实验 13 的结果。
+
+**提示**　在相邻两项的乘积之差中加减 $u_iv_{i+1}$。
+:::
+
+::: solution {fold="closed"}
+对每个 $i$，有
+
+$$
+\begin{aligned}
+&u_{i+1}v_{i+1}-u_iv_i\\
+&\quad=u_i\Delta v_i+v_{i+1}\Delta u_i.
+\end{aligned}
+$$ {numbered=false}
+
+相加后中间乘积两两抵消，即得结论。若第二个和改取 $v_i$，须在左边补上 $\sum_{i=0}^{N-1}\Delta u_i\Delta v_i$，一般情形中这一项可正可负。题给例子中 $\Delta v_i=1/N$，故修正项为 $(u_N-u_0)/N=1/N$，即两组左端矩形少计的面积。
+:::
+
+::: exercise {#ex-calc-295 title="辨析 · 端点相等是否够用"}
+设 $u$ 在 $[0,1]$ 上二阶连续可导。若 $u(0)=u(1)$，是否必有
+
+$$
+\int_0^1 uu''\dif t=-\int_0^1(u')^2\dif t
+$$ {numbered=false}
+
+给出等式成立的充要条件。若另知 $u(0)=u(1)=0$ 且左边为零，能否确定 $u$？
+
+**提示**　先写出完整的边界项。试用 $1+t(1-t)$。
+:::
+
+::: solution {fold="closed"}
+分部后左边比右边多出 $[uu']_0^1$。记相等的端点值为 $c$，等式成立当且仅当 $c(u'(1)-u'(0))=0$，即 $c=0$ 或两端导数相等。对 $u(t)=1+t(1-t)$，边界项为 $1\cdot(-1)-1\cdot1=-2$，等式不成立。
+
+若两端值为零且左边为零，则非负连续函数 $(u')^2$ 的积分为零，由 @ref(ex-calc-270) 得 $u'\equiv0$。故 $u$ 为常数，再由端点值知 $u\equiv0$。
+:::
+
+::: exercise {#ex-calc-296 title="估计 · 短时间内的位置预报"}
+物体沿直线运动，位置 $p$ 三阶连续可导。以秒和米为单位，已知 $p(0)=1$，$p'(0)=2$，$p''(0)=-1$，且 $0\le t\le1/2$ 时 $|p'''(t)|\le3$。用二次多项式预报半秒后的位置，并证明所给条件下的误差上界不能再减小。
+
+**提示**　让三阶导数恒取一个端值。
+:::
+
+::: solution {fold="closed"}
+预报值为 $1+2(1/2)-(1/2)^2/2=15/8$。积分余项给出
+
+$$
+\begin{aligned}
+|R_2|&\le\frac32\int_0^{1/2}(1/2-t)^2\dif t\\
+&=\frac12(1/2)^3=\frac1{16}.
+\end{aligned}
+$$ {numbered=false}
+
+因此位置在 $[29/16,31/16]$ 内。函数 $p(t)=1+2t-t^2/2\pm t^3/2$ 分别满足全部初值，三阶导数恒为 $\pm3$，恰好达到两端，故统一误差界已经最小。
+:::
+
+::: exercise {#ex-calc-297 title="证明 · 只用局部的连续性"}
+设 $n\ge1$，$f$ 在 $a$ 附近有直到 $n$ 阶的连续导数。对充分小的 $r>0$，记
+
+$$
+\omega(r)=\max_{|t-a|\le r}
+|f^{(n)}(t)-f^{(n)}(a)|.
+$$ {numbered=false}
+
+不使用 $n+1$ 阶导数，证明对于充分小的 $h\ne0$，
+
+$$
+|R_n(a+h;a)|\le\frac{|h|^n}{n!}\omega(|h|).
+$$ {numbered=false}
+
+由此推出佩亚诺余项。
+
+**提示**　对 $R_{n-1}$ 使用加权平均表示，从平均值中减去常数 $f^{(n)}(a)$。
+:::
+
+::: solution {fold="closed"}
+由 @ref(eq-calc-rem-average)，$R_{n-1}$ 是 $h^n/n!$ 乘以 $f^{(n)}$ 的加权平均。减去 $n$ 次项时，因 $w_{n-1}$ 的积分为 $1$，可将常数移入积分。记 $D(s)=f^{(n)}(a+sh)-f^{(n)}(a)$，得到
+
+$$
+\begin{aligned}
+&R_n(a+h;a)\\
+&=\frac{h^n}{n!}\int_0^1 w_{n-1}(s)D(s)\dif s.
+\end{aligned}
+$$ {numbered=false}
+
+由 $|sh|\le|h|$ 得 $|D(s)|\le\omega(|h|)$，再用权函数非负且积分为 $1$ 即得所求。由中心处连续性，任给正数 $\varepsilon$，当 $r$ 充分小时，闭区间上所有差的绝对值都小于 $\varepsilon$，其最大值也小于 $\varepsilon$。故 $\omega(r)\to0$，从而 $R_n=o(h^n)$。此处条件仍强于 @ref(thm-calc-taylor-peano)。
+:::
+
+::: exercise {#ex-calc-298 title="综合 · 两次分部估计梯形误差"}
+设 $a<b$，$f$ 在 $[a,b]$ 上二阶连续可导，$|f''|\le M$。用连接两端的直线代替曲线，积分近似值为 $T=(b-a)(f(a)+f(b))/2$。令 $K(t)=(t-a)(b-t)/2$，证明
+
+$$
+\begin{aligned}
+&T-\int_a^b f(t)\dif t\\
+&\quad=\int_a^b K(t)f''(t)\dif t.
+\end{aligned}
+$$ {numbered=false}
+
+求误差的绝对值上界。若 $f''\ge0$，近似结果偏向哪侧？
+
+**提示**　$K$ 在两端为零。第二次分部时，计算 $K'$ 在两端的值。
+:::
+
+::: solution {fold="closed"}
+第一次分部得 $\int_a^b Kf''\dif t=-\int_a^b K'f'\dif t$。再分部得到
+
+$$
+-[K'f]_a^b+\int_a^b K''f\dif t.
+$$ {numbered=false}
+
+由 $K'(t)=(a+b-2t)/2$ 得 $K'(a)=(b-a)/2$、$K'(b)=-(b-a)/2$，故边界项恰为 $T$。又 $K''=-1$，等式得证。
+
+记 $\ell=b-a$。令 $y=t-a$，可得
+
+$$
+\begin{aligned}
+&\int_a^b K(t)\dif t\\
+&=\frac12\int_0^\ell y(\ell-y)\dif y\\
+&=\frac12\left(\frac{\ell^3}2-\frac{\ell^3}3\right)
+=\frac{\ell^3}{12}.
+\end{aligned}
+$$ {numbered=false}
+
+因为 $K\ge0$，误差的绝对值至多为 $M\ell^3/12$。当 $f''\ge0$ 时，误差非负，梯形给出上界，这与凸函数的图像在弦下方一致。对照 @ref(math-numerical-analysis::eq-na-trapezoid, text="复合梯形公式") 时，留意《数值分析》用真值减近似值，本题用近似值减真值，符号相反。
 :::

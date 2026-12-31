@@ -81,42 +81,7 @@ $$ {#eq-calc-cauchy-hadamard}
 
 ### 有限阶公式与积分余项
 
-由 @ref(thm-calc-taylor, text="一元泰勒定理")，用 $a$ 处的导数写成的多项式 $P_n(x;a)$ 与函数值相差 $R_n(x;a)$。@ref(eq-calc-lagrange-rem, text="拉格朗日余项") 用一个中间点处的导数表示这个差。学过积分后，还可以用整段区间上的导数表示它。
-
-::: proposition {#prop-calc-integral-rem title="积分余项（integral remainder）"}
-设 $n\geq0$ 为整数，$f$ 在含有 $a,x$ 的闭区间上有直到 $n+1$ 阶的连续导数。记 $R_n(x)=f(x)-P_n(x;a)$。令 $K_j(t)=(x-t)^j/j!$，其中 $j\geq0$ 为整数。则
-
-$$
-\begin{aligned}
-&R_n(x)\\
-&=\int_a^x K_n(t)f^{(n+1)}(t)\dif t.
-\end{aligned}
-$$ {#eq-calc-integral-rem}
-:::
-
-::: proof
-当 $n=0$ 时，由 @ref(eq-calc-ftc, text="牛顿–莱布尼茨公式")，
-
-$$
-\begin{aligned}
-R_0(x)&=f(x)-f(a)\\
-&=\int_a^x f'(t)\dif t.
-\end{aligned}
-$$ {numbered=false}
-
-设 $n\geq1$，结论对 $n-1$ 成立。注意到 $K_n'=-K_{n-1}$。在归纳假设的积分中用 @ref(eq-calc-ibp, text="分部积分")，取 $u=f^{(n)}(t)$、$v=-K_n(t)$，得
-
-$$
-\begin{aligned}
-&R_{n-1}(x)\\
-&=\int_a^x K_{n-1}(t)f^{(n)}(t)\dif t\\
-&=\left[-K_n(t)f^{(n)}(t)\right]_a^x\\
-&\quad+\int_a^x K_n(t)f^{(n+1)}(t)\dif t.
-\end{aligned}
-$$ {numbered=false}
-
-因 $K_n(x)=0$，端点项为 $K_n(a)f^{(n)}(a)$，恰是 $P_n-P_{n-1}$。两边扣去这一项，左边变成 $R_n(x)$，右边只留下所求积分。即使 $x<a$，带方向的积分也满足上述等式。若 $x=a$，余项与积分都为零。
-:::
+由 @ref(thm-calc-taylor, text="一元泰勒定理")，函数值与泰勒多项式的差可以用 @ref(eq-calc-lagrange-rem, text="拉格朗日余项") 表示。若直到 $n+1$ 阶的导数连续，还可以用 @ref(eq-calc-integral-rem, text="积分余项") 保留整段区间上的导数信息。它的 @ref(prop-calc-integral-rem, text="分部积分证明") 每次只多取一项。要把这个过程无限继续，还须控制随阶数变化的误差。
 
 ### 从有限和到泰勒级数
 
