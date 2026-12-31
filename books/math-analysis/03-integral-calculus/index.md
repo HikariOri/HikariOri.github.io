@@ -9,6 +9,7 @@ chapters:
   - 01d-integration-by-parts.md
   - 01da-rational-trigonometric-integrals.md
   - 01e-integral-identities.md
+  - 01f-improper-integrals.md
   - lab-03-integrals.ipynb
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -43,6 +44,10 @@ chapters:
 **有理函数与三角函数的积分**　从[二次分母的实根](../chapters/ch-calc-rational-trig.html#fig-calc-rat-roots)判断分式的形状。读过[部分分式分解](../chapters/ch-calc-rational-trig.html#thm-calc-rat-parts)后，练习[重复二次因子的降次](../chapters/ch-calc-rational-trig.html#eq-calc-rat-recur)和[三角幂的换元](../chapters/ch-calc-rational-trig.html#sec-calc-trig-powers)。沿[单位圆上的直线](../chapters/ch-calc-rational-trig.html#fig-calc-rat-half)看半角正切代换为什么会漏掉一点。
 
 做[第 34 题](../chapters/ch-calc-exercises.html#ex-calc-34)、[第 35 题](../chapters/ch-calc-exercises.html#ex-calc-35)和[第 299 题](../chapters/ch-calc-exercises.html#ex-calc-299)至[第 306 题](../chapters/ch-calc-exercises.html#ex-calc-306)。用[实验 16–18](../chapters/ch-lab-03-integrals.html)检查代根法、等分取样和整周期积分。
+
+**定积分的对称性、积分中值定理与华里士公式**　从[成对的函数值](../chapters/ch-calc-integral-identities.html#fig-calc-reflect)看区间反射怎样简化积分。用[积分第一中值定理](../chapters/ch-calc-integral-identities.html#thm-calc-weighted-mean)解释加权平均，再把[相邻的正弦幂](../chapters/ch-calc-integral-identities.html#fig-calc-wallis)与[分部积分递推](../chapters/ch-calc-integral-identities.html#eq-calc-wallis-step)结合起来，给圆周率求出上下界。
+
+做[第 38 题](../chapters/ch-calc-exercises.html#ex-calc-38)和[第 307 题](../chapters/ch-calc-exercises.html#ex-calc-307)至[第 314 题](../chapters/ch-calc-exercises.html#ex-calc-314)，用[实验 19–21](../chapters/ch-lab-03-integrals.html)检查对称取样、变号权重和华里士乘积。遇到无界函数时，先查[反常积分的定义](../chapters/ch-calc-improper.html#def-calc-improper-integral)。
 
 进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
 

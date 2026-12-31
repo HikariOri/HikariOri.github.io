@@ -49,6 +49,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-rational-trig) 后可做 @ref(ex-calc-34)、@ref(ex-calc-35) 和 @ref(ex-calc-299) 至 @ref(ex-calc-306)，练习部分分式分解、三角幂降次与半角代换中的区间选择。
 
+学习 @ref(ch-calc-integral-identities) 后可做 @ref(ex-calc-38) 和 @ref(ex-calc-307) 至 @ref(ex-calc-314)，练习区间反射、周期平移、加权平均与正弦幂积分的估计。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1208,17 +1210,31 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-38 title="积分与函数奇偶性"}
-不进行复杂积分，尽可能利用对称性求：
+先利用奇偶性化简，再计算下列积分。
 
-- (a) $\displaystyle \int_{-2}^2 \left(x^3 + 2x\right)\dif x$；
-- (b) $\displaystyle \int_{-1}^1 \left(x^4 + x^3\right)\dif x$；
-- (c) $\displaystyle \int_{-\pi}^\pi x\sin x \dif x$。
+1. $\displaystyle\int_{-2}^2(x^3+2x)\dif x$。
+2. $\displaystyle\int_{-1}^1(x^4+x^3)\dif x$。
+3. $\displaystyle\int_{-\pi}^{\pi} x\sin x\dif x$。
+
+**提示**　第二问逐项判断。第三问先看两个奇函数相乘后有什么对称性，再对半个区间分部积分。
 :::
 
 ::: solution {fold="closed"}
-- (a) $0$（奇函数）；
-- (b) $2 / 5$（$x^3$ 项奇函数积分为零）；
-- (c) $2\pi$（$x\sin x$ 为偶函数，化为 $\displaystyle 2\int_0^\pi x\sin x\dif x$）。
+**第一问**　$x^3+2x$ 连续且为奇函数，左右两半抵消，积分为零。
+
+**第二问**　$x^3$ 的积分为零。$x^4$ 为偶函数，故结果为 $2\int_0^1x^4\dif x=2[x^5/5]_0^1=2/5$。
+
+**第三问**　$(-x)\sin(-x)=x\sin x$，故被积函数为偶函数。右半段取 $u=x$，$v=-\cos x$，得
+
+$$
+\begin{aligned}
+&2\int_0^\pi x\sin x\dif x\\
+&=2[-x\cos x+\sin x]_0^\pi\\
+&=2\pi.
+\end{aligned}
+$$ {numbered=false}
+
+也可用 @ref(eq-calc-reflect-sine) 将右半段化为 $\tfrac\pi2\int_0^\pi\sin x\dif x=\pi$，再加倍。
 :::
 
 ::: exercise {#ex-calc-39 title="变限积分求导"}
@@ -6185,4 +6201,189 @@ $$ {numbered=false}
 原被积函数不超过 $1/(a-|b|)$，漏掉一段的积分至多为 $(\pi-c)/(a-|b|)$。令 $c\to\pi^-$，则 $T\to+\infty$，前半圈积分等于 $\pi/\sqrt{AB}$。乘以 $2$ 并代入 $AB=a^2-b^2$ 即得结论。
 
 若 $a=|b|>0$，当 $b>0$ 时分母在 $\pi$ 为零，当 $b<0$ 时在 $0,2\pi$ 为零。两种情形下被积函数均无界。若 $a=b=0$，分母恒为零。故等号情形不能作为通常的黎曼积分处理。
+:::
+
+### 定积分的对称性、积分中值定理与华里士公式
+
+::: exercise {#ex-calc-307 title="基础 · 哪些梯形和恰好精确"}
+设 $f$ 在 $[0,1]$ 上连续，且 $f(x)+f(1-x)=1$。对一个划分 $P$，用每段两端函数值的平均乘以段长，再相加，所得梯形和记作 $T(P)$。把全部分点关于 $1/2$ 反射并重新排序，得划分 $P^*$。证明
+
+$$
+T(P)+T(P^*)=1.
+$$ {numbered=false}
+
+若 $P=P^*$，能否得到精确积分？若划分不对称，用章首的 $f(x)=x^2/(x^2+(1-x)^2)$ 和分点 $0,1/4,1$ 检查。
+
+**提示**　把 $[u,v]$ 与 $[1-v,1-u]$ 的两个梯形相加。
+:::
+
+::: solution {fold="closed"}
+两段的长都是 $v-u$，相应的四个端点函数值之和是 $2$，所以这两段对两个梯形和的贡献合计为 $v-u$。遍历各段便得到 $1$。若 $P=P^*$，则 $T(P)=1/2$，由 @ref(eq-calc-reflect-pair) 知这恰是积分值。
+
+题给的不对称划分上，三个函数值是 $0,1/10,1$，故
+
+$$
+T(P)=\frac14\cdot\frac1{20}
++\frac34\cdot\frac{11}{20}=\frac{17}{40}.
+$$ {numbered=false}
+
+这次单独的梯形和不精确，但与反射划分的梯形和 $23/40$ 取平均，仍得 $1/2$。
+:::
+
+::: exercise {#ex-calc-308 title="计算 · 分母不动，分子互换"}
+设 $p>0$，求
+
+$$
+J=\int_0^{\pi/2}\frac{\sin^p x}{\sin^p x+\cos^p x}\dif x.
+$$ {numbered=false}
+
+说明为什么不需要假定 $p$ 为整数。
+
+**提示**　检查端点，并将 $x$ 换成 $\pi/2-x$。
+:::
+
+::: solution {fold="closed"}
+正弦和余弦在该区间上非负且不同时为零。对 $p>0$，幂函数在零点也连续，分母处处为正。反射使分母不变、分子变为 $\cos^p x$，相加得 $2J=\int_0^{\pi/2}1\dif x=\pi/2$，所以 $J=\pi/4$。
+:::
+
+::: exercise {#ex-calc-309 title="估计 · 长区间上的平均值"}
+设 $f$ 是连续的 $T$ 周期函数，$T>0$，令
+
+$$
+\begin{aligned}
+\mu&=\frac1T\int_0^T f(t)\dif t,\\
+M&=\max_{0\le t\le T}|f(t)-\mu|.
+\end{aligned}
+$$ {numbered=false}
+
+证明对任意 $a\in\RR$ 与 $L>0$，
+
+$$
+\left|\frac1L\int_a^{a+L}f(t)\dif t-\mu\right|
+\le\frac{MT}{L}.
+$$ {numbered=false}
+
+由此说明当 $L\to+\infty$ 时，起点即使随 $L$ 变化，极限也相同。
+
+**提示**　令 $L=kT+r$，其中 $k$ 是非负整数，$0\le r<T$。先对 $f-\mu$ 积分。
+:::
+
+::: solution {fold="closed"}
+周期性保证实线上处处有 $|f-\mu|\le M$。由 @ref(eq-calc-period-integral)，$f-\mu$ 在任意一个周期上的积分为零。前 $k$ 个整周期的贡献全部消失，剩下的一段从 $a+kT$ 到 $a+L$，故
+
+$$
+\begin{aligned}
+&\left|\int_a^{a+L}(f(t)-\mu)\dif t\right|\\
+&\quad\le Mr\le MT.
+\end{aligned}
+$$ {numbered=false}
+
+除以 $L$ 得到不等式。右边与 $a$ 无关且趋于零，所以换成任何起点 $a(L)$，平均值仍趋于 $\mu$。
+:::
+
+::: exercise {#ex-calc-310 title="辨析 · 平均值是否一定取到"}
+令 $f$ 在 $[0,1/2)$ 上为 $0$，在 $[1/2,1]$ 上为 $1$。它的普通积分平均值是否一定在某点取到？只改 $f(1/2)$ 能否使答案改变？
+
+**提示**　区分改变一点对积分和对值域的影响。
+:::
+
+::: solution {fold="closed"}
+分段积分得平均值为 $1/2$，而 $f$ 的值只有 $0,1$ 两种，所以没有这样的点。若把 $f(1/2)$ 改为 $1/2$，积分与平均值不变，却恰好在 $1/2$ 处取到平均值。可见连续性为 @ref(thm-calc-weighted-mean) 提供了充分条件。去掉它，等式可能成立也可能失效。
+:::
+
+::: exercise {#ex-calc-311 title="证明 · 权重向右端集中"}
+设 $f$ 在 $[0,1]$ 上连续。对整数 $n\ge1$，令
+
+$$
+A_n=(n+1)\int_0^1 x^n f(x)\dif x.
+$$ {numbered=false}
+
+先证明存在 $\xi_n\in(0,1)$ 使 $A_n=f(\xi_n)$，再证明 $A_n\to f(1)$。仅凭中值点的存在，能否断定所选的 $\xi_n$ 一定趋于 $1$？
+
+**提示**　给定 $0<\delta<1$，算出 $[0,1-\delta]$ 上的权重积分。右端附近用连续性。
+:::
+
+::: solution {fold="closed"}
+权函数 $w_n(x)=(n+1)x^n$ 非负且积分为 $1$，由积分第一中值定理即得所述表示。若 $f$ 为常数，每次都可取 $\xi_n=1/2$，所以不能直接从存在性推出点列的极限。
+
+令 $B=\max_{[0,1]}|f(x)-f(1)|$。任给 $\varepsilon>0$，由右端处的连续性取 $0<\delta<1$，使 $1-\delta\le x\le1$ 时 $|f(x)-f(1)|<\varepsilon/2$。左段的权重积分为 $(1-\delta)^{n+1}$，右段不超过 $1$。将差写成加权积分，分段估计得
+
+$$
+\begin{aligned}
+|A_n-f(1)|
+&\le B(1-\delta)^{n+1}\\
+&\quad+\varepsilon/2.
+\end{aligned}
+$$ {numbered=false}
+
+固定这个 $\delta$，充分大的 $n$ 使第一项小于 $\varepsilon/2$，从而 $A_n\to f(1)$。
+:::
+
+::: exercise {#ex-calc-312 title="计算 · 反射与递推合用"}
+计算 $\int_0^\pi x\sin^6 x\dif x$。说明第一次反射消去了哪个因子，第二次反射怎样缩短区间。
+
+**提示**　依次用 @ref(eq-calc-reflect-sine) 和正弦在 $\pi/2$ 两侧的对称性。
+:::
+
+::: solution {fold="closed"}
+第一次反射与原式相加，把 $x$ 换成平均值 $\pi/2$。剩下的正弦六次幂关于 $\pi/2$ 对称，故它在 $[0,\pi]$ 上的积分为 $2I_6$。由递推式，
+
+$$
+I_6=\frac56\cdot\frac34\cdot\frac12\cdot\frac\pi2
+=\frac{5\pi}{32}.
+$$ {numbered=false}
+
+所以原积分为 $\pi I_6=5\pi^2/32$。
+:::
+
+::: exercise {#ex-calc-313 title="证明 · 相邻两项的乘积"}
+沿用 @ref(eq-calc-wallis-def) 的记号，证明对于整数 $n\ge0$，
+
+$$
+(n+1)I_n I_{n+1}=\frac\pi2.
+$$ {numbered=false}
+
+再证明 $\sqrt n\,I_n\to\sqrt{\pi/2}$。
+
+**提示**　比较相邻两个乘积，随后用 $I_{n+1}$、$I_n$ 和 $I_{n-1}$ 的大小关系。
+:::
+
+::: solution {fold="closed"}
+对 $n\ge1$ 用递推式 $I_{n+1}=nI_{n-1}/(n+1)$，得
+
+$$
+(n+1)I_n I_{n+1}=nI_{n-1}I_n.
+$$ {numbered=false}
+
+逐步回到 $I_0I_1=\pi/2$，即得恒等式。因 $I_{n+1}<I_n<I_{n-1}$ 且各项为正，
+
+$$
+\frac{\pi}{2(n+1)}<I_n^2<\frac{\pi}{2n}.
+$$ {numbered=false}
+
+乘以 $n$，下界趋于 $\pi/2$，上界等于 $\pi/2$，故 $nI_n^2\to\pi/2$。取正平方根即得所求。
+:::
+
+::: exercise {#ex-calc-314 title="综合 · 中心二项式系数"}
+不用阶乘的渐近公式，求极限
+
+$$
+\lim_{m\to\infty}\frac{\sqrt m}{4^m}\binom{2m}{m}.
+$$ {numbered=false}
+
+**提示**　用 $(2m)!!=2^m m!$ 将 $I_{2m}$ 写成含普通阶乘的式子，再用上一题。
+:::
+
+::: solution {fold="closed"}
+将 $(2m)!$ 的奇偶因子分开，得 $(2m-1)!!=(2m)!/(2^m m!)$，故
+
+$$
+\begin{aligned}
+I_{2m}
+&=\frac\pi2\frac{(2m)!}{(2^m m!)^2}\\
+&=\frac\pi{2\cdot4^m}\binom{2m}{m}.
+\end{aligned}
+$$ {numbered=false}
+
+于是所求数列等于 $\frac{\sqrt2}{\pi}\sqrt{2m}\,I_{2m}$。由 @ref(ex-calc-313)，极限为 $\frac{\sqrt2}{\pi}\sqrt{\pi/2}=1/\sqrt\pi$。
 :::

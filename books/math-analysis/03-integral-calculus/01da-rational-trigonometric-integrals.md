@@ -492,4 +492,4 @@ $$ {numbered=false}
 连续性要求 $F(\pi)=\pi/\sqrt3=-\pi/\sqrt3+c$，即 $c=2\pi/\sqrt3$。对充分小的 $h\ne0$，$F$ 在以 $\pi$ 和 $\pi+h$ 为端点的闭区间上连续，在内部可导。由中值定理，差商等于 $1/(2+\cos\xi)$，其中 $\xi$ 在两端之间。令 $h\to0$，差商趋于 $1/(2+\cos\pi)=1$。所以接好的函数在该点也满足原函数的要求。
 :::
 
-做 @ref(ex-calc-34)、@ref(ex-calc-35) 和 @ref(ex-calc-299) 至 @ref(ex-calc-306)。配合 @ref(ch-lab-03-integrals, text="一元积分实验") 第 16–18 组，检查重因子的系数、三角幂的取样与半角代换的两侧极限。只求定积分时，有时可以利用 @ref(prop-calc-symmetry-wallis, text="区间对称性与递推关系") 省去寻找原函数的步骤。
+做 @ref(ex-calc-34)、@ref(ex-calc-35) 和 @ref(ex-calc-299) 至 @ref(ex-calc-306)。配合 @ref(ch-lab-03-integrals, text="一元积分实验") 第 16–18 组，检查重因子的系数、三角幂的取样与半角代换的两侧极限。只求定积分时，有时可以利用 @ref(prop-calc-symmetry-wallis, text="区间对称性") 或 @ref(eq-calc-wallis-step, text="递推关系") 省去寻找原函数的步骤。
