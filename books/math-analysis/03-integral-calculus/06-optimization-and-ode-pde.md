@@ -148,7 +148,7 @@ $$ {numbered=false}
 :::
 
 ::: proof
-核心论证基于等价积分方程与巴拿赫压缩映射原理。由微积分基本@ref(thm-calc-ftc)，初值问题等价于寻找连续函数 $\mathbf{y} \in C\left(I; \RR^n\right)$ 满足皮卡积分算子不动点方程 $\mathbf{y} = T\mathbf{y}$，其中
+核心论证基于等价积分方程与巴拿赫压缩映射原理。由 @ref(thm-calc-ftc, text="微积分基本定理")，初值问题等价于寻找连续函数 $\mathbf{y} \in C\left(I; \RR^n\right)$ 满足皮卡积分算子不动点方程 $\mathbf{y} = T\mathbf{y}$，其中
 
 $$
 \left(T\mathbf{y}\right)\left(t\right) \coloneqq \mathbf{y}_0 + \int_{t_0}^t \mathbf{f}\left(s, \mathbf{y}\left(s\right)\right)\dif s.

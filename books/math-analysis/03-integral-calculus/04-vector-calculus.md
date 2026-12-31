@@ -128,7 +128,7 @@ $$
 $$ {#eq-calc-line-vector}
 :::
 
-当 $\mathbf{F} = \nabla\phi$ 为保守向量场时，结合多元链式法则 @ref(thm-calc-multi-chain-rule) 与牛顿–莱布尼茨公@ref(eq-calc-ftc)立得曲线积分基本定理：
+当 $\mathbf{F} = \nabla\phi$ 为保守向量场时，结合多元链式法则 @ref(thm-calc-multi-chain-rule) 与 @ref(eq-calc-ftc, text="牛顿–莱布尼茨公式") 立得曲线积分基本定理：
 
 $$
 \int_C \nabla\phi \cdot \mathrm{d}\mathbf{r} = \int_a^b \frac{\mathrm{d} }{\mathrm{d} t}\phi\left(\mathbf{r}\left(t\right)\right)\dif t = \phi\left(\mathbf{r}\left(b\right)\right) - \phi\left(\mathbf{r}\left(a\right)\right).
@@ -158,7 +158,7 @@ $$ {#eq-calc-surf-flux}
 
 ## 向量分析三大积分定理与广义斯托克斯定理 {#sec-calc-int-theorems}
 
-以下三大经典定理均将高维区域内部的微分算子积分转化为其低一维边界上的积分，是微积分基本@ref(thm-calc-ftc) 在二维与三维流形上的高维化身。
+以下三大经典定理均将高维区域内部的微分算子积分转化为其低一维边界上的积分，是 @ref(thm-calc-ftc, text="微积分基本定理") 在二维与三维流形上的高维化身。
 
 ::: theorem {#thm-calc-green title="格林定理（Green's Theorem）"}
 设 $D \subseteq \RR^2$ 是由分段光滑简单闭曲线 $C = \partial D$ 围成的平面有界闭区域，边界 $C$ 取正向（沿 $C$ 行进时区域 $D$ 恒位于左侧）。若 $P\left(x, y\right), Q\left(x, y\right)$ 在包含 $D$ 的开集上属于 $C^1$ 类，则
@@ -178,7 +178,7 @@ $$
 \end{aligned}
 $$ {numbered=false}
 
-  对右侧括号内差值应用微积分基本@ref(thm-calc-ftc) 并结合富比尼@ref(thm-calc-fubini)，得
+  对右侧括号内差值应用 @ref(thm-calc-ftc, text="微积分基本定理") 并结合富比尼@ref(thm-calc-fubini)，得
 
 $$
 \begin{aligned}
@@ -223,7 +223,7 @@ $$ {#eq-calc-gauss}
 散度定理具有清晰的物理直观：穿过封闭曲面向外流出的总通量，恰好等于区域内部所有“源”与“汇”（即局部散度 $\nabla \cdot \mathbf{F}$）的体积总和。它也是流体连续性方程与麦克斯韦方程组微分形式与积分形式互化的核心工具。
 
 ::: remark
-在现代微分几何的外微分与微分形式（Differential Forms）框架下，牛顿–莱布尼茨公@ref(eq-calc-ftc)、保守场线积分公@ref(eq-calc-line-ftc)、格林@ref(thm-calc-green)、斯托克斯@ref(thm-calc-stokes) 与高斯散度@ref(thm-calc-gauss) 全部统一为同一条简洁而深刻的定理——流形上的广义斯托克斯定理[@rudin-pma]：
+在现代微分几何的外微分与微分形式（Differential Forms）框架下，@ref(eq-calc-ftc, text="牛顿–莱布尼茨公式")、@ref(eq-calc-line-ftc, text="保守场线积分公式")、格林@ref(thm-calc-green)、斯托克斯@ref(thm-calc-stokes) 与高斯散度@ref(thm-calc-gauss) 全部统一为同一条简洁而深刻的定理——流形上的广义斯托克斯定理[@rudin-pma]：
 
 $$
 \int_M \mathrm{d}\omega = \int_{\partial M} \omega,

@@ -5,6 +5,7 @@ chapters:
   - 01-integrals.md
   - 01a-riemann-integrals.md
   - 01b-integral-methods.md
+  - 01c-integral-techniques.md
   - lab-03-integrals.ipynb
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -23,6 +24,10 @@ chapters:
 **黎曼和与黎曼可积性**　比较[同一段路上的三组读数](../chapters/ch-calc-riemann.html#exa-calc-riemann-cart)。用[上下和之差](../chapters/ch-calc-riemann.html#fig-calc-riemann-bands)估计取样误差，再看[公共加细](../chapters/ch-calc-riemann.html#fig-calc-riemann-crossings)怎样把一个划分上的估计推广到所有足够细的划分。由[达布判据](../chapters/ch-calc-riemann.html#thm-calc-darboux)证明[连续函数与单调函数可积](../chapters/ch-calc-riemann.html#thm-calc-riemann-classes)。
 
 做[第 40 题](../chapters/ch-calc-exercises.html#ex-calc-40)和[第 267 题](../chapters/ch-calc-exercises.html#ex-calc-267)至[第 274 题](../chapters/ch-calc-exercises.html#ex-calc-274)，用[实验 4–6](../chapters/ch-lab-03-integrals.html)检查不等宽取样、局部加细和跳跃点。再从[区间可加性](../chapters/ch-calc-riemann.html#thm-calc-riemann-add)过渡到[微积分基本定理](../chapters/ch-calc-integral-methods.html#thm-calc-ftc)，用原函数计算定积分。
+
+**微积分基本定理**　从[水表读数](../chapters/ch-calc-integral-methods.html#fig-calc-ftc-averages)估计瞬时速率。把[连续点处的求导法则](../chapters/ch-calc-integral-methods.html#thm-calc-ftc-point)与[折角处的对称差商](../chapters/ch-calc-integral-methods.html#fig-calc-ftc-corner)对照，再看[可积导数的积分](../chapters/ch-calc-integral-methods.html#thm-calc-ftc-integrable)为什么仍等于端点差。
+
+用[变限积分求导公式](../chapters/ch-calc-integral-methods.html#eq-calc-ftc-moving)做[第 39 题](../chapters/ch-calc-exercises.html#ex-calc-39)和[第 275 题](../chapters/ch-calc-exercises.html#ex-calc-275)至[第 282 题](../chapters/ch-calc-exercises.html#ex-calc-282)，配合[实验 7–9](../chapters/ch-lab-03-integrals.html)检查单侧平均值和移动端点。计算定积分时，接着学习[换元](../chapters/ch-calc-integral-techniques.html#eq-calc-sub)和[分部积分](../chapters/ch-calc-integral-techniques.html#eq-calc-ibp)。
 
 进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
 

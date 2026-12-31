@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 404" width="448" height="404" role="img" aria-labelledby="title desc">
+  <title id="title">第一分钟末的进水速率</title>
+  <desc id="desc">黑白曲线为一加时间的平方，左半分钟平均速率为十二分之十九，右半分钟为十二分之三十一。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+
+    .axis { fill:none; stroke:var(--axis); stroke-width:2 }
+    .band { fill:var(--warm); fill-opacity:0.27; stroke:var(--warm); stroke-width:1.6 }
+    .base { fill:var(--good); fill-opacity:0.20; stroke:var(--good); stroke-width:1.6 }
+    .curve { fill:none; stroke:var(--ink); stroke-width:3.2 }
+    .guide { stroke:var(--warm); stroke-width:2; stroke-dasharray:5 5 }
+    .math { font:italic 22px Georgia,serif }
+  </style>
+<text x="142" y="24">速率（升每分钟）</text>
+  <rect class="base" x="158" y="205" width="105" height="114"/>
+  <rect class="band" x="263" y="133" width="105" height="186"/>
+  <path class="axis" stroke-dasharray="5 5" d="M53 175H263 M263 175V319"/>
+  <path class="axis" d="M53 319V39l-5 9m5 -9 5 9 M53 319H430l-9 -5m9 5 -9 5"/>
+  <path class="curve" d="M53 247Q226.25 247 399.5 50.98"/>
+  <path class="base" style="stroke-width:3" d="M158 205H263"/>
+  <path class="band" style="stroke-width:3" d="M263 133H368"/>
+  <circle cx="263" cy="175" r="5" style="fill:var(--ink)"/>
+  <text x="32" y="253">1</text><text x="32" y="181">2</text>
+  <text x="53" y="342">0</text><text x="158" y="342">0.5</text>
+  <text x="263" y="342">1</text><text x="368" y="342">1.5</text>
+  <text x="422" y="343" class="math">t</text>
+  <text x="210" y="273">19/12</text><text x="315" y="273">31/12</text>
+  <text x="284" y="69" class="math">1 + t²</text>
+  <path class="axis" d="M310 75L355 98"/>
+  <rect class="base" x="50" y="369" width="24" height="16"/>
+  <text x="144" y="384">左半分钟均值</text>
+  <rect class="band" x="244" y="369" width="24" height="16"/>
+  <text x="338" y="384">右半分钟均值</text>
+</svg>

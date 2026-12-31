@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 442" width="448" height="442" role="img" aria-labelledby="title desc">
+  <title id="title">跳跃与累积曲线的折角</title>
+  <desc id="desc">零处取零的符号函数在左右两侧的值为负一和正一。累积函数为绝对值函数，左右等高点之间的割线水平。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+
+    .axis { fill:none; stroke:var(--axis); stroke-width:2 }
+    .band { fill:var(--warm); fill-opacity:0.27; stroke:var(--warm); stroke-width:1.6 }
+    .base { fill:var(--good); fill-opacity:0.20; stroke:var(--good); stroke-width:1.6 }
+    .curve { fill:none; stroke:var(--ink); stroke-width:3.2 }
+    .guide { stroke:var(--warm); stroke-width:2; stroke-dasharray:5 5 }
+    .math { font:italic 22px Georgia,serif }
+  </style>
+<path class="axis" d="M24 110H421l-9 -5m9 5 -9 5 M216 199V15l-5 9m5 -9 5 9"/>
+  <text class="math" x="248" y="24">f(t)</text>
+  <text class="math" x="424" y="133">t</text>
+  <text x="191" y="52">1</text><text x="246" y="180">−1</text>
+  <text x="195" y="134">0</text>
+  <path d="M50 174H210" style="stroke:var(--good);stroke-width:4"/>
+  <path d="M222 46H382" style="stroke:var(--warm);stroke-width:4"/>
+  <circle cx="216" cy="46" r="6" style="fill:var(--tint);stroke:var(--warm);stroke-width:2.5"/>
+  <circle cx="216" cy="174" r="6" style="fill:var(--tint);stroke:var(--good);stroke-width:2.5"/>
+  <circle cx="216" cy="110" r="4.5" style="fill:var(--ink)"/>
+  <path class="axis" d="M24 393H421l-9 -5m9 5 -9 5 M216 393V226l-5 9m5 -9 5 9"/>
+  <text class="math" x="252" y="238">G(x)</text><text class="math" x="424" y="418">x</text>
+  <path d="M50 265L216 393" style="stroke:var(--good);stroke-width:4"/>
+  <path d="M216 393L382 265" style="stroke:var(--warm);stroke-width:4"/>
+  <path class="axis" stroke-dasharray="6 5" d="M116.4 393V316.2H315.6V393"/>
+  <circle cx="116.4" cy="316.2" r="5" style="fill:var(--ink)"/>
+  <circle cx="315.6" cy="316.2" r="5" style="fill:var(--ink)"/>
+  <text x="116.4" y="420" class="math">−h</text>
+  <text x="315.6" y="420" class="math">h</text>
+  <text x="216" y="420">0</text>
+  <text x="144" y="261" class="math">G(x) = −x</text>
+  <text x="285" y="261" class="math">G(x) = x</text>
+</svg>

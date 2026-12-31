@@ -297,7 +297,7 @@ $$ {#eq-calc-leibniz-rule}
 :::
 
 ::: proof
-引入三元辅助函数 $\displaystyle G\left(u, v, w\right) = \int_u^v f\left(x, w\right)\dif x$，则 $F\left(t\right) = G\left(a\left(t\right), b\left(t\right), t\right)$。由微积分基本@ref(thm-calc-ftc) 立得 $\frac{\partial G}{\partial u} = -f\left(u, w\right)$ 且 $\frac{\partial G}{\partial v} = f\left(v, w\right)$。对第三个变量 $w$，利用拉格朗日中值定理与偏导数 $\frac{\partial f}{\partial t}$ 在紧矩形上的一致连续性（@ref(thm-calc-heine-cantor)），得
+引入三元辅助函数 $\displaystyle G\left(u, v, w\right) = \int_u^v f\left(x, w\right)\dif x$，则 $F\left(t\right) = G\left(a\left(t\right), b\left(t\right), t\right)$。由 @ref(thm-calc-ftc, text="微积分基本定理") 立得 $\frac{\partial G}{\partial u} = -f\left(u, w\right)$ 且 $\frac{\partial G}{\partial v} = f\left(v, w\right)$。对第三个变量 $w$，利用拉格朗日中值定理与偏导数 $\frac{\partial f}{\partial t}$ 在紧矩形上的一致连续性（@ref(thm-calc-heine-cantor)），得
 
 $$
 \begin{aligned}

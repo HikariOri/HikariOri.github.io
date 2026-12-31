@@ -41,6 +41,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-riemann) 后可做 @ref(ex-calc-40) 和 @ref(ex-calc-267) 至 @ref(ex-calc-274)，比较选定的和与任意取样的误差，练习用达布判据证明可积性。
 
+学习 @ref(ch-calc-integral-methods) 后可做 @ref(ex-calc-39) 和 @ref(ex-calc-275) 至 @ref(ex-calc-282)，练习变限求导、用端点差计算积分以及从积分条件恢复函数。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1117,11 +1119,43 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-39 title="变限积分求导"}
-已知 $\displaystyle F\left(x\right) = \int_0^{x^2} \mathrm{e}^{-t^2}\dif t$，求 $F'\left(x\right)$ 与 $F''\left(x\right)$。再计算 $\displaystyle \frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x} \sin\left(t^2\right)\dif t$。
+设
+
+$$
+F(x)=\int_0^{x^2}\mathrm e^{-t^2}\dif t.
+$$ {numbered=false}
+
+求 $F'(x)$ 与 $F''(x)$。再求 $H(x)=\int_x^{2x}\sin(t^2)\dif t$ 的导数，包括 $x\le0$ 的情形。
+
+**提示**　先把积分写成一个变上限积分与端点函数的复合。代入上限时，区别积分变量的平方与上限本身。
 :::
 
 ::: solution {fold="closed"}
-$F'\left(x\right) = 2x \mathrm{e}^{-x^4}$，$F''\left(x\right) = \left(2 - 8x^4\right) \mathrm{e}^{-x^4}$；$\displaystyle \frac{\mathrm{d} }{\mathrm{d} x}\int_x^{2x}\sin\left(t^2\right)\dif t = 2\sin\left(4x^2\right) - \sin\left(x^2\right)$。
+两题的被积函数都在整条实线上连续。令 $P(y)=\int_0^y \mathrm e^{-t^2}\dif t$。由 @ref(thm-calc-ftc)，$P'(y)=\mathrm e^{-y^2}$。因 $F(x)=P(x^2)$，链式法则给出
+
+$$
+F'(x)=2xP'(x^2)=2x\mathrm e^{-x^4}.
+$$ {numbered=false}
+
+指数中的 $-x^4$ 来自 $-(x^2)^2$。再用乘积法则，指数函数求导时还要乘以 $-4x^3$，所以
+
+$$
+\begin{aligned}
+F''(x)&=2\mathrm e^{-x^4}-8x^4\mathrm e^{-x^4}\\
+&=(2-8x^4)\mathrm e^{-x^4}.
+\end{aligned}
+$$ {numbered=false}
+
+第二问令 $Q(y)=\int_0^y\sin(t^2)\dif t$。不论两端点谁大，都有 $H(x)=Q(2x)-Q(x)$。于是
+
+$$
+\begin{aligned}
+H'(x)&=2Q'(2x)-Q'(x)\\
+&=2\sin(4x^2)-\sin(x^2).
+\end{aligned}
+$$ {numbered=false}
+
+当 $x<0$ 时，反向积分的符号已经包含在端点差中。$x=0$ 时两端重合，两项都含 $\sin 0$，所以 $H'(0)=0$。
 :::
 
 ::: exercise {#ex-calc-40 title="黎曼和计算定积分"}
@@ -5379,4 +5413,163 @@ U(P)\le 2m\lVert P\rVert+1/N.
 $$ {numbered=false}
 
 只要细度小于 $\varepsilon/(4m)$，上和就小于 $\varepsilon$。上下积分同为零。这里非零点虽稠密，但超过任意固定正高度的点都只有有限个。
+:::
+
+### 微积分基本定理
+
+::: exercise {#ex-calc-275 title="基础 · 在端点求平均值的极限"}
+设 $f$ 在 $[0,1]$ 上连续，不用洛必达法则求
+
+$$
+\lim_{h\to0^+}\frac1h\int_{1-3h}^1 f(t)\dif t.
+$$ {numbered=false}
+
+若只将 $f(1)$ 增加 $1$，答案怎样变化？
+
+**提示**　先看清区间的长度，再写出左差商。
+:::
+
+::: solution {fold="closed"}
+设 $P(x)=\int_0^x f(t)\dif t$。原式中取极限的量等于
+
+$$
+3\,\frac{P(1-3h)-P(1)}{-3h}.
+$$ {numbered=false}
+
+由第一基本定理，极限为 $3P'_-(1)=3f(1)$。改动末端值不影响任何一个积分，所以极限不变。此时应写成左极限的三倍，不能代入改动后的末端值。
+:::
+
+::: exercise {#ex-calc-276 title="计算 · 两端都在动"}
+令 $J(x)=\int_{\cos x}^{\sin x}\sqrt{1+t^2}\dif t$。求 $J'(x)$，并求 $J(\pi/4)$ 和 $J'(\pi/4)$。
+
+**提示**　先写两项再合并符号。下限的导数本身含负号。
+:::
+
+::: solution {fold="closed"}
+被积函数连续，两端可导，故由 @ref(eq-calc-ftc-moving)，
+
+$$
+\begin{aligned}
+J'(x)&=\sqrt{1+\sin^2 x}\cos x\\
+&\quad+\sqrt{1+\cos^2 x}\sin x.
+\end{aligned}
+$$ {numbered=false}
+
+当 $x=\pi/4$ 时，两限同为 $\sqrt2/2$，所以 $J(\pi/4)=0$。导数中的两项都等于 $\sqrt3/2$，故 $J'(\pi/4)=\sqrt3$。
+:::
+
+::: exercise {#ex-calc-277 title="应用 · 速度两次变号"}
+质点沿直线运动，在 $0\le t\le5$ 时速度是 $v(t)=(t-2)^2-1$。用牛顿–莱布尼茨公式求位移和路程。能否把整个积分的绝对值作为路程？
+
+**提示**　先求一个原函数，按运动方向分段记录端点差。
+:::
+
+::: solution {fold="closed"}
+速度的零点为 $1,3$。取 $G(t)=(t-2)^3/3-(t-2)$，求导可验 $G'=v$。在 $0,1,3,5$ 处，$G$ 依次为 $-2/3,2/3,-2/3,6$。故总位移是 $G(5)-G(0)=20/3$。
+
+速度依次为正、负、正，第二段的位移为 $-4/3$。把三段位移分别取绝对值再相加，得路程 $4/3+4/3+20/3=28/3$。整段位移的绝对值少算了折返距离的两倍。
+:::
+
+::: exercise {#ex-calc-278 title="估计 · 从平均速率到瞬时速率"}
+设 $|f(t)-f(x)|\le K|t-x|$ 对区间内任意两点都成立，其中 $K>0$。对 @ref(eq-calc-ftc-average) 中的平均值，证明
+
+$$
+|A_x(h)-f(x)|\le K|h|/2.
+$$ {numbered=false}
+
+常数 $1/2$ 能否对所有这类函数再减小？
+
+**提示**　保留随 $t$ 变化的误差上界。它的图像在这一小段上围出一个三角形。
+:::
+
+::: solution {fold="closed"}
+以 $x,x+h$ 为两端的闭区间记为 $J_h$。由 @ref(eq-calc-ftc-local-error)，将积分方向改为从左到右，得
+
+$$
+\begin{aligned}
+&|A_x(h)-f(x)|\\
+&\quad\le\frac K{|h|}\int_{J_h}|t-x|\dif t.
+\end{aligned}
+$$ {numbered=false}
+
+当 $h>0$ 时对 $t-x$ 从 $x$ 积到 $x+h$，当 $h<0$ 时对 $x-t$ 从 $x+h$ 积到 $x$。两次都得到 $h^2/2$，故结论成立。取 $f(t)=Kt$ 时平均值为 $K(x+h/2)$，误差恰为 $K|h|/2$，因而不能再减小。
+:::
+
+::: exercise {#ex-calc-279 title="辨析 · 上限在跳跃点停住"}
+设 $f$ 在 $[-1,1]$ 上黎曼可积，$u$ 在零点附近取值于 $[-1,1]$，且 $u(0)=u'(0)=0$。证明 $B(x)=\int_0^{u(x)} f(t)\dif t$ 在零处可导。若去掉 $u'(0)=0$，结论还一定成立吗？
+
+**提示**　对积分整体估计。不要预先假定外层变上限积分在零处可导。
+:::
+
+::: solution {fold="closed"}
+取 $M$ 使 $|f|\le M$。由 $B(0)=0$ 和 @ref(eq-calc-ftc-lipschitz)，对 $x\ne0$ 有
+
+$$
+\left|\frac{B(x)-B(0)}x\right|
+\le M\left|\frac{u(x)}x\right|.
+$$ {numbered=false}
+
+右边趋于 $M|u'(0)|=0$，故 $B'(0)=0$。即使有些非零 $x$ 也满足 $u(x)=0$，这个估计仍有效。改取 $u(x)=x$，令 $f$ 如 @ref(exa-calc-ftc-corner)，则 $B(x)=|x|$ 在零处不可导。
+:::
+
+::: exercise {#ex-calc-280 title="推导 · 被积函数里还有一个自变量"}
+设 $f$ 在实线上连续。证明
+
+$$
+Y(x)=\int_0^x (x-t)f(t)\dif t
+$$ {numbered=false}
+
+满足 $Y''(x)=f(x)$ 以及 $Y(0)=Y'(0)=0$。这样的二阶可导函数是否唯一？
+
+**提示**　把 $x$ 提到第一个积分之外。注意一阶导数中有两项抵消。
+:::
+
+::: solution {fold="closed"}
+令 $P(x)=\int_0^x f(t)\dif t$，$Q(x)=\int_0^x tf(t)\dif t$。则 $Y=xP-Q$，由乘积法则和第一基本定理，
+
+$$
+\begin{aligned}
+Y'(x)&=P(x)+xf(x)-xf(x)\\
+&=P(x).
+\end{aligned}
+$$ {numbered=false}
+
+再求导得 $Y''=f$，且 $P(0)=Q(0)=0$ 给出两条初值。若另有一解，记两解之差为 $D$，则 $D''=0$。由中值定理，$D'$ 恒等于 $D'(0)=0$，再用一次中值定理得 $D$ 恒等于 $D(0)=0$，所以解唯一。
+:::
+
+::: exercise {#ex-calc-281 title="证明 · 每个滑动区间的积分"}
+设 $f$ 在实线上连续，$T>0$。证明 $A(x)=\int_x^{x+T}f(t)\dif t$ 为常数当且仅当 $T$ 是 $f$ 的周期。若 $A$ 恒为零，能否推出 $f$ 恒为零？
+
+**提示**　先求 $A'$，再考虑一个周期内正负面积抵消的情形。
+:::
+
+::: solution {fold="closed"}
+由变限积分求导公式，$A'(x)=f(x+T)-f(x)$。常数函数的导数为零，反过来由中值定理，导数恒为零的函数在实线上为常数。因此 $A$ 为常数恰好等价于处处有 $f(x+T)=f(x)$。
+
+取 $f(t)=\sin(2\pi t/T)$，它以 $T$ 为周期。原函数 $-T\cos(2\pi t/T)/(2\pi)$ 在 $0,T$ 处取同一个值，因而 $A(0)=0$，即 $A$ 恒为零，但 $f(T/4)=1$。
+:::
+
+::: exercise {#ex-calc-282 title="综合 · 从一族积分恢复函数"}
+设 $f$ 在 $[0,1]$ 上连续，且当 $0\le x\le1/2$ 时有
+
+$$
+\int_x^{2x} f(t)\dif t=3x^2.
+$$ {numbered=false}
+
+求出全部这样的 $f$。仅把 $x=0$ 代入原式，能否确定 $f(0)$？
+
+**提示**　先试一次函数。从任意解中减去试出的解，对所得积分等式求导，再把自变量逐次减半。
+:::
+
+::: solution {fold="closed"}
+取 $f(t)=2t$，端点差 $(2x)^2-x^2=3x^2$，确为一解。设另一个解与它之差为 $g$，则 $\int_x^{2x}g(t)\dif t=0$。在 $0<x<1/2$ 上求导得 $2g(2x)=g(x)$，由连续性等式延伸到两端。
+
+对每个 $y\in[0,1]$，取 $x=y/2$，反复应用刚才的关系得
+
+$$
+g(y)=\frac{g(y/2)}2
+=\frac{g(y/2^n)}{2^n}.
+$$ {numbered=false}
+
+$g$ 在闭区间上连续有界，右边趋于零，故 $g(y)=0$。唯一解是 $f(t)=2t$。直接代入 $x=0$ 只得到 $0=0$，确定 $f(0)$ 用到了相邻区间给出的信息。
 :::
