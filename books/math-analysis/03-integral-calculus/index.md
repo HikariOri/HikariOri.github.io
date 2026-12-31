@@ -6,6 +6,7 @@ chapters:
   - 01a-riemann-integrals.md
   - 01b-integral-methods.md
   - 01c-integral-techniques.md
+  - 01d-integration-by-parts.md
   - lab-03-integrals.ipynb
   - 03-multivariable-calculus.md
   - 04-vector-calculus.md
@@ -27,7 +28,11 @@ chapters:
 
 **微积分基本定理**　从[水表读数](../chapters/ch-calc-integral-methods.html#fig-calc-ftc-averages)估计瞬时速率。把[连续点处的求导法则](../chapters/ch-calc-integral-methods.html#thm-calc-ftc-point)与[折角处的对称差商](../chapters/ch-calc-integral-methods.html#fig-calc-ftc-corner)对照，再看[可积导数的积分](../chapters/ch-calc-integral-methods.html#thm-calc-ftc-integrable)为什么仍等于端点差。
 
-用[变限积分求导公式](../chapters/ch-calc-integral-methods.html#eq-calc-ftc-moving)做[第 39 题](../chapters/ch-calc-exercises.html#ex-calc-39)和[第 275 题](../chapters/ch-calc-exercises.html#ex-calc-275)至[第 282 题](../chapters/ch-calc-exercises.html#ex-calc-282)，配合[实验 7–9](../chapters/ch-lab-03-integrals.html)检查单侧平均值和移动端点。计算定积分时，接着学习[换元](../chapters/ch-calc-integral-techniques.html#eq-calc-sub)和[分部积分](../chapters/ch-calc-integral-techniques.html#eq-calc-ibp)。
+用[变限积分求导公式](../chapters/ch-calc-integral-methods.html#eq-calc-ftc-moving)做[第 39 题](../chapters/ch-calc-exercises.html#ex-calc-39)和[第 275 题](../chapters/ch-calc-exercises.html#ex-calc-275)至[第 282 题](../chapters/ch-calc-exercises.html#ex-calc-282)，配合[实验 7–9](../chapters/ch-lab-03-integrals.html)检查单侧平均值和移动端点。
+
+**换元积分法**　从[链式法则与换元公式](../chapters/ch-calc-integral-techniques.html#eq-calc-sub)出发，沿[探头的往返路线](../chapters/ch-calc-integral-techniques.html#fig-calc-sub-turn)比较位移与路程。反解变量时先选[单调分支](../chapters/ch-calc-integral-techniques.html#prop-calc-sub-back)，再用[圆的上下两支](../chapters/ch-calc-integral-techniques.html#fig-calc-sub-semicircle)检查根式符号。
+
+做[第 32 题](../chapters/ch-calc-exercises.html#ex-calc-32)、[第 36 题](../chapters/ch-calc-exercises.html#ex-calc-36)和[第 283 题](../chapters/ch-calc-exercises.html#ex-calc-283)至[第 290 题](../chapters/ch-calc-exercises.html#ex-calc-290)，配合[实验 10–12](../chapters/ch-lab-03-integrals.html)检查换限与选支。接下来从乘积的导数得到[分部积分公式](../chapters/ch-calc-integration-by-parts.html#eq-calc-ibp)。
 
 进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
 

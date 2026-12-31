@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 419" width="448" height="419" role="img" aria-labelledby="title desc">
+  <title id="title">同一横坐标对应的上下两支</title>
+  <desc id="desc">从正纵轴向右量角。上半圆的点和下半圆的点关于横轴对称，纵坐标互为相反数。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+
+    .axis { fill:none; stroke:var(--axis); stroke-width:2 }
+    .band { fill:var(--warm); fill-opacity:0.27; stroke:var(--warm); stroke-width:1.6 }
+    .base { fill:var(--good); fill-opacity:0.20; stroke:var(--good); stroke-width:1.6 }
+    .curve { fill:none; stroke:var(--ink); stroke-width:3.2 }
+    .guide { stroke:var(--warm); stroke-width:2; stroke-dasharray:5 5 }
+    .math { font:italic 22px Georgia,serif }
+  </style>
+<path class="axis" d="M18 195H426l-9 -5m9 5 -9 5 M205 362V14l-5 9m5 -9 5 9"/>
+  <path d="M49 195A156 156 0 0 1 361 195" style="fill:none;stroke:var(--good);stroke-width:4"/>
+  <path d="M49 195A156 156 0 0 0 361 195" style="fill:none;stroke:var(--warm);stroke-width:4"/>
+  <path class="axis" d="M298.6 70.2L205 195L298.6 319.8"/>
+  <path class="axis" d="M205 140A55 55 0 0 1 238 151"/>
+  <path d="M298.6 70.2V195" style="stroke:var(--good);stroke-width:3"/>
+  <path d="M298.6 195V319.8" style="stroke:var(--warm);stroke-width:3"/>
+  <path class="axis" d="M285.6 195V182H298.6"/>
+  <circle cx="298.6" cy="70.2" r="5" style="fill:var(--good)"/>
+  <circle cx="298.6" cy="319.8" r="5" style="fill:var(--warm)"/>
+  <text class="math" x="227" y="126">θ</text><text class="math" x="271" y="138">a</text>
+  <text class="math" x="430" y="220">x</text><text class="math" x="181" y="23">y</text>
+  <text x="39" y="221">−a</text><text x="371" y="221">a</text><text x="187" y="218">0</text>
+  <text class="math" x="315" y="56">P</text><text class="math" x="315" y="345">Q</text>
+  <text x="117" y="141" style="fill:var(--good)">正根</text>
+  <text x="117" y="263" style="fill:var(--warm)">负根</text>
+  <path class="axis" stroke-dasharray="4 5" d="M298.6 320V392"/>
+  <text x="222" y="396" class="math">x = a sin θ</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 409" width="448" height="409" role="img" aria-labelledby="title desc">
+  <title id="title">平方函数的两段路程</title>
+  <desc id="desc">横轴为时间，纵轴为位置。先由一退到零，再由零回到一。两程在位置轴上的方向相反。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --faint:#b8c9d7; --good:#006e65; --tint:#d3f2ed; --warm:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --faint:#536881; --good:#74e2cc; --tint:#0e3b3b; --warm:#ffc180 }
+    }
+    text { fill:var(--ink); font:18px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+
+    .axis { fill:none; stroke:var(--axis); stroke-width:2 }
+    .band { fill:var(--warm); fill-opacity:0.27; stroke:var(--warm); stroke-width:1.6 }
+    .base { fill:var(--good); fill-opacity:0.20; stroke:var(--good); stroke-width:1.6 }
+    .curve { fill:none; stroke:var(--ink); stroke-width:3.2 }
+    .guide { stroke:var(--warm); stroke-width:2; stroke-dasharray:5 5 }
+    .math { font:italic 22px Georgia,serif }
+  </style>
+<path class="axis" d="M24 204H426l-9 -5m9 5 -9 5 M224 222V15l-5 9m5 -9 5 9"/>
+  <path class="axis" stroke-dasharray="5 6" d="M64 204V44H384V204"/>
+  <path d="M64 44Q144 204 224 204" style="fill:none;stroke:var(--good);stroke-width:4"/>
+  <path d="M224 204Q304 204 384 44" style="fill:none;stroke:var(--warm);stroke-width:4"/>
+  <path d="M114 112L121 138L101 121Z" style="fill:var(--good)"/>
+  <path d="M329 150L337 124L316 140Z" style="fill:var(--warm)"/>
+  <circle cx="64" cy="44" r="5" style="fill:var(--good)"/>
+  <circle cx="384" cy="44" r="5" style="fill:var(--warm)"/>
+  <circle cx="224" cy="204" r="5" style="fill:var(--ink)"/>
+  <text x="263" y="24" class="math">u = x²</text>
+  <text x="424" y="227" class="math">x</text>
+  <text x="206" y="35">1</text>
+  <text x="64" y="232">−1</text><text x="208" y="231">0</text><text x="384" y="232">1</text>
+  <text x="152" y="89" style="fill:var(--good)">退回</text>
+  <text x="296" y="89" style="fill:var(--warm)">前进</text>
+  <path class="axis" stroke-dasharray="4 6" d="M148 263V367 M386 263V367"/>
+  <path d="M386 282H152m12 -8 -12 8 12 8" style="fill:none;stroke:var(--good);stroke-width:4"/>
+  <path d="M148 345H382m-12 -8 12 8 -12 8" style="fill:none;stroke:var(--warm);stroke-width:4"/>
+  <text x="77" y="288">前半程</text><text x="77" y="351">后半程</text>
+  <text x="148" y="390">0</text><text x="386" y="390">1</text>
+  <text x="267" y="390">位置 u</text>
+</svg>

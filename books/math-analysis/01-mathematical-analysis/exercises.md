@@ -43,6 +43,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-integral-methods) 后可做 @ref(ex-calc-39) 和 @ref(ex-calc-275) 至 @ref(ex-calc-282)，练习变限求导、用端点差计算积分以及从积分条件恢复函数。
 
+学习 @ref(ch-calc-integral-techniques) 后可做 @ref(ex-calc-32)、@ref(ex-calc-36) 和 @ref(ex-calc-283) 至 @ref(ex-calc-290)。先辨认内层导数，再练习反解、选支和换限，最后用换元证明积分恒等式。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1015,19 +1017,30 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-32 title="换元积分法"}
-计算下列不定积分：
+计算下列不定积分，写出新变量及其微分，并说明结果的适用区间。
 
-- (a) $\displaystyle \int 2x\cos\left(x^2\right)\dif x$；
-- (b) $\displaystyle \int \frac{x}{1 + x^2}\dif x$；
-- (c) $\displaystyle \int x \mathrm{e}^{x^2}\dif x$；
-- (d) $\displaystyle \int \frac{\mathrm{e}^x}{1 + \mathrm{e}^x}\dif x$。
+1. $\displaystyle\int 2x\cos(x^2)\dif x$。
+2. $\displaystyle\int\frac{x}{1+x^2}\dif x$。
+3. $\displaystyle\int x\mathrm e^{x^2}\dif x$。
+4. $\displaystyle\int\frac{\mathrm e^x}{1+\mathrm e^x}\dif x$。
+
+**提示**　第一、三问比较内层导数前的系数。第二、四问比较分母的导数与分子。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\sin\left(x^2\right) + C$；
-- (b) $\frac{1}{2}\ln\left(1 + x^2\right) + C$；
-- (c) $\frac{1}{2} \mathrm{e}^{x^2} + C$；
-- (d) $\ln\left(1 + \mathrm{e}^x\right) + C$。
+**第一问**　取 $u=x^2$，$\dif u=2x\dif x$，原式化为 $\int\cos u\dif u$，故得 $\sin(x^2)+C$。
+
+**第二问**　取 $u=1+x^2$，$\dif u=2x\dif x$。分子只给出一半的微分，所以结果为
+
+$$
+\frac12\ln(1+x^2)+C.
+$$ {numbered=false}
+
+**第三问**　取 $u=x^2$，$\dif u=2x\dif x$，得 $\tfrac12\int\mathrm e^u\dif u$，故原函数为 $\tfrac12\mathrm e^{x^2}+C$。求导时内层的 $2x$ 与外面的 $1/2$ 合成 $x$。
+
+**第四问**　取 $u=1+\mathrm e^x$，$\dif u=\mathrm e^x\dif x$，故原式化为 $\int\dif u/u$，得到 $\ln(1+\mathrm e^x)+C$。
+
+四个结果都在实线上成立。第二、四问的对数真数处处为正。前三问在零点都有 $\dif u/\dif x=0$，但求导核对时只需乘以内层导数，所以在零点公式同样成立。
 :::
 
 ::: exercise {#ex-calc-33 title="分部积分法"}
@@ -1075,17 +1088,49 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-36 title="三角换元积分"}
-计算下列不定积分：
+用三角换元计算下列不定积分，说明角的范围及根式的符号。
 
-- (a) $\displaystyle \int \sqrt{1 - x^2}\dif x$；
-- (b) $\displaystyle \int \frac{1}{\sqrt{1 + x^2}}\dif x$；
-- (c) $\displaystyle \int \frac{1}{\left(1 + x^2\right)^{3/2}}\dif x$。
+1. $\displaystyle\int\sqrt{1-x^2}\dif x$。
+2. $\displaystyle\int\frac{\dif x}{\sqrt{1+x^2}}$。
+3. $\displaystyle\int\frac{\dif x}{(1+x^2)^{3/2}}$。
+
+**提示**　第一问把正弦限制在递增的一支。第二、三问用同一支正切，比较换元后还剩几个正割因子。
 :::
 
 ::: solution {fold="closed"}
-- (a) $\frac{1}{2}\left(x\sqrt{1 - x^2} + \arcsin x\right) + C$（令 $x = \sin\theta$）；
-- (b) $\ln\left(x + \sqrt{1 + x^2}\right) + C$（令 $x = \tan\theta$）；
-- (c) $\frac{x}{\sqrt{1 + x^2}} + C$（令 $x = \tan\theta$）。
+**第一问**　先取 $|x|<1$，令 $x=\sin\theta$，$-\pi/2<\theta<\pi/2$。此时 $\cos\theta>0$，根式为 $\cos\theta$，微分为 $\cos\theta\dif\theta$。由降幂公式，
+
+$$
+\begin{aligned}
+&\int\cos^2\theta\dif\theta\\
+&\quad=\frac{\theta}2+\frac{\sin 2\theta}4+C\\
+&\quad=\frac{\theta+\sin\theta\cos\theta}2+C.
+\end{aligned}
+$$ {numbered=false}
+
+代入 $\theta=\arcsin x$，得到
+
+$$
+\frac{x\sqrt{1-x^2}+\arcsin x}{2}+C.
+$$ {numbered=false}
+
+两项在 $x=\pm1$ 处都有连续延伸。对整个原函数在端点与内点之间用中值定理，差商等于某个中间点上的被积函数值，随内点趋向端点而趋于零。因此延伸后两端的单侧导数也符合要求。
+
+**第二问**　取 $x=\tan\theta$，$-\pi/2<\theta<\pi/2$。根式为正的 $\sec\theta$，微分是 $\sec^2\theta\dif\theta$，约去一个因子后得到 $\int\sec\theta\dif\theta$。用 @ref(exa-calc-primitive-sec) 并代回，得
+
+$$
+\ln\big(\sqrt{1+x^2}+x\big)+C.
+$$ {numbered=false}
+
+因 $\sqrt{1+x^2}>|x|$，对数真数在整条实线上为正。
+
+**第三问**　仍取上一问的代换，分母为 $\sec^3\theta$，约去微分中的 $\sec^2\theta$ 后得到 $\int\cos\theta\dif\theta$。于是答案为
+
+$$
+\sin\theta+C=\frac{x}{\sqrt{1+x^2}}+C.
+$$ {numbered=false}
+
+在实线上求导，通分后的分子为 $(1+x^2)-x^2=1$，与题设相符。
 :::
 
 ::: exercise {#ex-calc-37 title="定积分计算"}
@@ -5572,4 +5617,140 @@ g(y)=\frac{g(y/2)}2
 $$ {numbered=false}
 
 $g$ 在闭区间上连续有界，右边趋于零，故 $g(y)=0$。唯一解是 $f(t)=2t$。直接代入 $x=0$ 只得到 $0=0$，确定 $f(0)$ 用到了相邻区间给出的信息。
+:::
+
+### 换元积分法
+
+::: exercise {#ex-calc-283 title="基础 · 分母中的对数"}
+求 $\displaystyle\int\frac{\dif x}{x\ln x}$ 的全体原函数。若要求原函数在 $x=\mathrm e$ 处取零，能否确定它在 $x=1/\mathrm e$ 处的值？
+
+**提示**　令 $u=\ln x$ 后，注意排除 $u=0$。
+:::
+
+::: solution {fold="closed"}
+原定义域分为 $(0,1)$ 与 $(1,+\infty)$。由 $\dif u=\dif x/x$，得到 $\int\dif u/u$，所以两段上分别为 $\ln|\ln x|$ 加一个常数。右段常数由初值确定为零。左段的常数仍任意，它恰好等于原函数在 $1/\mathrm e$ 处的值，故该值无法确定。
+:::
+
+::: exercise {#ex-calc-284 title="计算 · 把剩余因子写成新变量"}
+求 $\displaystyle\int_0^1 x^3\sqrt{1+x^2}\dif x$。若令 $u=1+x^2$，是否需要对 $u-1$ 开平方？
+
+**提示**　把 $x^3\dif x$ 分成 $x^2$ 和 $x\dif x$。
+:::
+
+::: solution {fold="closed"}
+因 $x^2=u-1$，$x\dif x=\dif u/2$，无需开平方。上下限变为 $1,2$，故所求积分为
+
+$$
+\begin{aligned}
+&\frac12\int_1^2(u-1)\sqrt u\dif u\\
+&=\left[\frac{u^{5/2}}5-\frac{u^{3/2}}3\right]_1^2\\
+&=\frac{2\sqrt2+2}{15}.
+\end{aligned}
+$$ {numbered=false}
+:::
+
+::: exercise {#ex-calc-285 title="辨析 · 丢失的负半段"}
+计算 $\int_{-2}^1 |x|\mathrm e^{x^2}\dif x$。若把 $|x|\dif x$ 全程写成 $\dif(x^2)/2$，会得到什么结果？
+
+**提示**　先按 $x$ 的符号拆分，每一段都用 $u=x^2$。
+:::
+
+::: solution {fold="closed"}
+左段的 $|x|\dif x$ 对应 $-\dif u/2$，右段对应 $\dif u/2$，所以积分为
+
+$$
+\begin{aligned}
+&-\frac12\int_4^0\mathrm e^u\dif u
++\frac12\int_0^1\mathrm e^u\dif u\\
+&=\frac{\mathrm e^4+\mathrm e-2}2.
+\end{aligned}
+$$ {numbered=false}
+
+漏掉左段的负号，就会得到 $(\mathrm e-\mathrm e^4)/2<0$。这实际上算的是把原式中的 $|x|$ 换为 $x$ 的积分。
+:::
+
+::: exercise {#ex-calc-286 title="计算 · 圆心平移以后"}
+计算 $\int_1^3\sqrt{4x-x^2}\dif x$，解释为何取 $x=2+2\sin\theta$，并给出相应的角度范围。
+
+**提示**　先配成 $4-(x-2)^2$，再根据两个积分限求角度。
+:::
+
+::: solution {fold="closed"}
+令 $x-2=2\sin\theta$，两端分别对应 $-\pi/6,\pi/6$，这段上余弦为正。根式是 $2\cos\theta$，微分是 $2\cos\theta\dif\theta$。因此
+
+$$
+\begin{aligned}
+&4\int_{-\pi/6}^{\pi/6}\cos^2\theta\dif\theta\\
+&\quad=[2\theta+\sin2\theta]_{-\pi/6}^{\pi/6}\\
+&\quad=\frac{2\pi}3+\sqrt3.
+\end{aligned}
+$$ {numbered=false}
+
+原区间长为 $2$，根式介于 $\sqrt3$ 和 $2$ 之间，答案也确实介于 $2\sqrt3$ 和 $4$ 之间。
+:::
+
+::: exercise {#ex-calc-287 title="选支 · 两条不同的参数路径"}
+计算 $\int_0^1 \sqrt x\dif x$。先取 $x=t^2$，$t$ 从 $0$ 到 $1$。再取同一代换，$t$ 从 $0$ 到 $-1$。若改成从 $-1$ 到 $1$，算出的又是什么？
+
+**提示**　统一保留 $\sqrt{t^2}=|t|$，分别检查每一条路径的起点和终点。
+:::
+
+::: solution {fold="closed"}
+变换后被积函数为 $2t|t|$。第一条路径积分为 $\int_0^1 2t^2\dif t=2/3$。第二条路径积分为 $\int_0^{-1}(-2t^2)\dif t=2/3$。第三条路径的两个端点都映到 $x=1$，先从 $1$ 到 $0$ 再回到 $1$，两段之和为零。它对应 $\int_1^1\sqrt x\dif x$，没有算出原题指定的积分。
+:::
+
+::: exercise {#ex-calc-288 title="应用 · 两种计时方式"}
+沿直线运动的质点，在时刻 $t\in[0,2]$ 的速度为 $v(t)=1+t^2$。现在用 $s\in[0,1]$ 记录同一过程，时钟显示 $t=2s^3$。写出位置关于 $s$ 的导数，求总位移，并解释直接对 $v(2s^3)$ 积分会得到什么偏差。
+
+**提示**　比较单位 $s$ 的增量和单位 $t$ 的增量。速率的单位随计时变量改变。
+:::
+
+::: solution {fold="closed"}
+若位置为 $P(t)$，则 $P'=v$。链式法则给出
+
+$$
+\frac{\dif}{\dif s}P(2s^3)=6s^2(1+4s^6).
+$$ {numbered=false}
+
+从 $0$ 到 $1$ 的积分为 $2+24/9=14/3$，等于直接对 $1+t^2$ 从 $0$ 到 $2$ 的积分。漏掉 $6s^2$ 则得到 $1+4/7=11/7$。后者给等长的 $s$ 段相同的权重，忽略了这些段对应的实际时长不同。
+:::
+
+::: exercise {#ex-calc-289 title="证明 · 倒数代换"}
+设 $f$ 在 $[1/2,2]$ 上连续，且 $f(x)+f(1/x)=1$。求
+
+$$
+I=\int_{1/2}^2 \frac{f(x)}x\dif x.
+$$ {numbered=false}
+
+**提示**　取 $x=1/t$，分别处理微分的负号和上下限次序，再把两个表示式相加。
+:::
+
+::: solution {fold="closed"}
+当 $x$ 从 $1/2$ 增到 $2$ 时，$t$ 从 $2$ 降到 $1/2$，且 $\dif x/x=-\dif t/t$。于是
+
+$$
+I=\int_{1/2}^2\frac{f(1/t)}t\dif t.
+$$ {numbered=false}
+
+把原积分的变量也记为 $t$，两式相加，用题设得 $2I=\int_{1/2}^2\dif t/t=\ln4$。因此 $I=\ln2$。
+:::
+
+::: exercise {#ex-calc-290 title="综合 · 能从长度相等推出单调吗"}
+设 $g$ 在 $[a,b]$ 上连续可导，$a<b$。证明
+
+$$
+\int_a^b|g'(x)|\dif x\ge |g(b)-g(a)|.
+$$ {numbered=false}
+
+证明等号成立当且仅当 $g$ 在整个区间上单调。常数函数也算单调。
+
+**提示**　按端点差的符号比较 $|g'|$ 与 $g'$ 或 $-g'$。回顾 @ref(ex-calc-270) 中非负连续函数的结论。
+:::
+
+::: solution {fold="closed"}
+由牛顿–莱布尼茨公式，右边是 $g'$ 的积分的绝对值，故由 @ref(eq-calc-riemann-abs) 得到不等式。
+
+若 $g(b)\ge g(a)$ 且等号成立，连续非负函数 $|g'|-g'$ 的积分为零。由 @ref(ex-calc-270)，它恒为零，故 $g'\ge0$，由中值定理知 $g$ 单调不减。若 $g(b)<g(a)$，改用 $|g'|+g'$，同理得到 $g'\le0$，故 $g$ 单调不增。两端值相等时，单调不减迫使 $g$ 为常数。
+
+反过来，若 $g$ 单调，在 @ref(prop-calc-sub-absolute) 中取 $f$ 恒为 $1$，右边就是两个端点值之间的距离，故等号成立。证明没有预先假定 $g$ 只能折返有限次。
 :::
