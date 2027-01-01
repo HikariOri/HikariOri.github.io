@@ -53,6 +53,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-improper) 后可做 @ref(ex-calc-41) 至 @ref(ex-calc-44) 和 @ref(ex-calc-315) 至 @ref(ex-calc-322)，练习拆分奇点、比较尾部、估计振荡积分和辨认主值。
 
+学习 @ref(ch-calc-integral-applications) 后可做 @ref(ex-calc-45) 至 @ref(ex-calc-50) 和 @ref(ex-calc-323) 至 @ref(ex-calc-330)，练习选取截面、估计误差、计算变力做功与概率加权平均。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1410,73 +1412,117 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-45 title="曲线围成的面积"}
-计算曲线 $y = x^2$ 与 $y = 2x$ 所围成的有限区域面积。
+计算曲线 $y=x^2$ 与 $y=2x$ 所围成的有限区域面积。
+
+**提示**　先解出交点，再检查两交点之间 $2x-x^2$ 的符号。
 :::
 
 ::: solution {fold="closed"}
-交点 $x = 0, 2$，面积 $\displaystyle A = \int_0^2 \left(2x - x^2\right)\dif x = 4 / 3$。
+方程 $x^2=2x$ 的根为 $0,2$。对 $0<x<2$，有 $x(2-x)>0$，故直线在上，竖线段的长度是 $2x-x^2$。由 @ref(eq-calc-strip-area)，
+
+$$
+\begin{aligned}
+A&=\int_0^2(2x-x^2)\dif x\\
+&=[x^2-x^3/3]_0^2=4/3.
+\end{aligned}
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-46 title="旋转体体积"}
-分别计算：
+分别计算下列曲线与横轴、区间两端竖线所围区域旋转一周形成的体积。
 
-1. $y = \sqrt{x}$（$0 \leq x \leq 4$）下方区域绕 $x$ 轴旋转形成的体积；
-2. $y = x^2$（$0 \leq x \leq 1$）下方区域绕 $y$ 轴旋转形成的体积（尝试使用圆柱壳法）。
+1. $y=\sqrt x$，$0\le x\le4$，绕 $x$ 轴旋转。
+2. $y=x^2$，$0\le x\le1$，绕 $y$ 轴旋转，试用圆柱壳法。
+
+**提示**　取同一方向的竖条，判断它在两问中分别垂直还是平行于转轴。
 :::
 
 ::: solution {fold="closed"}
-1. 圆盘法 $\displaystyle V = \pi\int_0^4 x\dif x = 8\pi$；
-2. 圆柱壳法 $\displaystyle V = 2\pi\int_0^1 x \cdot x^2 \dif x = \pi / 2$。
+**第一问**　每个截面都是半径 $\sqrt x$ 的圆盘，故体积为 $\pi\int_0^4 x\dif x=\pi[x^2/2]_0^4=8\pi$。
+
+**第二问**　壳层的半径为 $x$、高度为 $x^2$，故体积为 $2\pi\int_0^1 x^3\dif x=\pi/2$。横切复核时，固定高度 $y$，有 $\sqrt y\le x\le1$，内半径为 $\sqrt y$，外半径为 $1$。于是体积也等于 $\pi\int_0^1(1-y)\dif y=\pi/2$。
 :::
 
 ::: exercise {#ex-calc-47 title="曲线弧长"}
-计算曲线 $y = \frac{2}{3} x^{3/2}$（$0 \leq x \leq 3$）的弧长。
+计算曲线 $y=\tfrac23 x^{3/2}$ 在 $0\le x\le3$ 上的弧长。
+
+**提示**　先求斜率，再化简弧长微元。
 :::
 
 ::: solution {fold="closed"}
-$y' = \sqrt{x}$，弧长 $\displaystyle L = \int_0^3 \sqrt{1 + x}\dif x = 14 / 3$。
+$y'=\sqrt x$，在零点的右导数也是零，故可用 @ref(eq-calc-arc)。取 $t=1+x$，得
+
+$$
+\begin{aligned}
+L&=\int_0^3\sqrt{1+x}\dif x\\
+&=\left[\tfrac23 t^{3/2}\right]_1^4
+=\tfrac23(8-1)=\tfrac{14}3.
+\end{aligned}
+$$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-48 title="旋转曲面面积"}
-将曲线 $y = x$（$0 \leq x \leq 2$）绕 $x$ 轴旋转，求旋转曲面的侧面积。
+将 $0\le x\le2$ 上的直线段 $y=x$ 绕 $x$ 轴旋转一周，求所得曲面的侧面积。
+
+**提示**　计算母线长，用圆锥侧面积复核积分。
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle S = 2\pi\int_0^2 x\sqrt{2}\dif x = 4\sqrt{2}\pi$。
+半径为 $x$，弧长微元为 $\sqrt2\dif x$。由 @ref(eq-calc-surface)，侧面积为 $2\pi\sqrt2\int_0^2 x\dif x=4\sqrt2\pi$。圆锥底半径为 $2$、母线长为 $2\sqrt2$，两者相乘再乘 $\pi$ 也得 $4\sqrt2\pi$。题目不含底面，故无须再加 $4\pi$。
 :::
 
 ::: exercise {#ex-calc-49 title="物理应用：变力做功"}
-一个满足胡克定律的弹簧 $F\left(x\right) = k x$，已知 $k = 200\;\mathrm{N/m}$，求将弹簧从自然长度拉伸至 $0.3\;\mathrm{m}$ 所需的功。
+弹簧满足胡克定律，劲度系数为 $k=200\,\mathrm{N/m}$。把弹簧从自然长度缓慢拉伸 $0.3\,\mathrm m$，忽略摩擦，求外力所做的功。
+
+**提示**　以伸长方向为正。外力与弹簧的回复力方向相反。
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle W = \int_0^{0.3} 200x\dif x = 9\;\mathrm{J}$。
+设伸长量为 $x$ 米。缓慢拉伸时忽略惯性，外力的分量为 $kx$，弹簧回复力的分量为 $-kx$。由 @ref(eq-calc-work)，外力所做的功以焦耳计为
+
+$$
+\begin{aligned}
+W&=\int_0^{0.3}200x\dif x\\
+&=[100x^2]_0^{0.3}=9.
+\end{aligned}
+$$ {numbered=false}
+
+回复力做功 $-9$ 焦耳。若用末端力 $60$ 牛顿乘全程位移就会多算一倍，因为力是从零线性增长的。
 :::
 
 ::: exercise {#ex-calc-50 title="概率密度与积分"}
-设连续随机变量 $X$ 的概率密度为
+设随机变量 $X$ 的概率密度为
 
 $$
-p\left(x\right) =
-    \begin{cases}
-      C x^2, & 0 \leq x \leq 1, \\
-      0, & \text{其他},
-    \end{cases}
+p(x)=
+\begin{cases}
+Cx^2,&0\le x\le1,\\
+0,&\text{其余情形}.
+\end{cases}
 $$ {numbered=false}
 
-  求：
+求归一化常数 $C$、概率 $\mathbb P(X\le0.5)$、期望 $\mathbb E[X]$ 和方差 $\operatorname{Var}(X)$。
 
-1. 归一化常数 $C$；
-2. $\mathbb{P}\left(X \leq 0.5\right)$；
-3. 期望 $\mathbb{E}\left[X\right]$；
-4. 方差 $\operatorname{Var}\left(X\right)$。
+**提示**　先用总概率确定常数，再分别积分 $p(x)$、$xp(x)$ 和 $x^2p(x)$，注意积分区间。
 :::
 
 ::: solution {fold="closed"}
-1. $C = 3$；
-2. $\mathbb{P}\left(X \leq 0.5\right) = 1 / 8$；
-3. $\mathbb{E}\left[X\right] = 3 / 4$；
-4. $\operatorname{Var}\left(X\right) = 3 / 5 - 9 / 16 = 3 / 80$。
+**归一化与区间概率。** 由 $1=\int_0^1 Cx^2\dif x=C/3$ 得 $C=3$，此时密度非负。故
+
+$$
+\mathbb P(X\le0.5)=[x^3]_0^{1/2}=1/8.
+$$ {numbered=false}
+
+**期望与方差。** 由 @ref(eq-calc-density-mean)，
+
+$$
+\begin{aligned}
+\mathbb E[X]&=3\int_0^1 x^3\dif x=3/4,\\
+\mathbb E[X^2]&=3\int_0^1 x^4\dif x=3/5.
+\end{aligned}
+$$ {numbered=false}
+
+因此 $\operatorname{Var}(X)=3/5-(3/4)^2=3/80$。前半段的概率较小，平均位置偏向右端，与密度递增相符。
 :::
 
 ### 无穷级数与泰勒展开
@@ -6576,4 +6622,168 @@ $$
 $$ {numbered=false}
 
 上端边界项绝对值至多为 $2/R$，下端因 $1-\cos(ch)\sim c^2h^2/2$ 也趋于零。最后一个积分取 $t=cx$，上下限变为 $ch,cR$，由 @ref(eq-calc-sinc-value) 得极限 $\pi/2$。所以 $J(b)=\pi|b|/2$，也包含 $b=0$。
+:::
+
+### 定积分的几何与物理应用
+
+::: exercise {#ex-calc-323 title="基础 · 用两种切法绕横轴求体积"}
+把 @ref(ex-calc-45) 的区域绕横轴旋转一周，分别用圆环法和圆柱壳法求体积。
+
+**提示**　横切时，横坐标在 $y/2$ 和 $\sqrt y$ 之间。先确定纵坐标的范围。
+:::
+
+::: solution {fold="closed"}
+对 $0\le x\le2$，外半径为 $2x$，内半径为 $x^2$，所以
+
+$$
+\begin{aligned}
+V&=\pi\int_0^2(4x^2-x^4)\dif x\\
+&=\pi(32/3-32/5)=64\pi/15.
+\end{aligned}
+$$ {numbered=false}
+
+横切时 $0\le y\le4$。由 $x^2\le y\le2x$ 得 $y/2\le x\le\sqrt y$，半径为 $y$，壳高为 $\sqrt y-y/2$，故
+
+$$
+\begin{aligned}
+V&=2\pi\int_0^4(y^{3/2}-y^2/2)\dif y\\
+&=2\pi(64/5-32/3)=64\pi/15.
+\end{aligned}
+$$ {numbered=false}
+:::
+
+::: exercise {#ex-calc-324 title="估计 · 两种中点和为什么同时偏大"}
+在 @ref(exa-calc-shell-both) 中把两种体积都除以 $\pi$，相应被积函数为 $f(t)=t-t^2$ 和 $g(t)=2t(t-t^2)$。令 $M_n$ 表示 $[0,1]$ 上 $n$ 等分的中点和。证明
+
+$$
+M_n(f)=M_n(g)=\frac16+\frac1{12n^2}.
+$$ {numbered=false}
+
+**提示**　先把中点 $t$ 与 $1-t$ 配对，再围绕每一小段的中点展开二次式。
+:::
+
+::: solution {fold="closed"}
+因为 $f(1-t)=f(t)$，有 $g(t)+g(1-t)=2f(t)$。反射把全部中点重新排列，所以两种中点和相等。段数为奇数时，正中的点也满足 $g(1/2)=f(1/2)$。
+
+记段长为 $h=1/n$，某一段中点为 $m$。由
+
+$$
+\begin{aligned}
+&f(m+s)\\
+&=f(m)+(1-2m)s-s^2,
+\end{aligned}
+$$ {numbered=false}
+
+在 $-h/2\le s\le h/2$ 上积分，一次项相消，平方项的积分为 $h^3/12$。故每段的中点近似多出 $h^3/12$，总误差为 $nh^3/12=1/(12n^2)$。加上准确积分 $1/6$ 即得所求。
+:::
+
+::: exercise {#ex-calc-325 title="辨析 · 壳层部分重叠"}
+将 $-1\le x\le1$、$x\le y\le x+1$ 所限定的平行四边形绕纵轴转一周。求体积，并求出把左右两半的体积直接相加会多算多少。
+
+**提示**　在半径 $r$ 处写出两段纵坐标区间，检查它们何时不再重叠。
+:::
+
+::: solution {fold="closed"}
+半径 $0\le r\le1$ 对应 $[-r,1-r]$ 与 $[r,1+r]$。当 $r\le1/2$ 时，两段相交，并集长为 $1+2r$。当 $r>1/2$ 时，它们分离，总长为 $2$。分别对重叠区的整段及分离区的两个壳层应用 @ref(eq-calc-shell)，得
+
+$$
+\begin{aligned}
+\frac V{2\pi}
+&=\int_0^{1/2} r(1+2r)\dif r\\
+&\quad+\int_{1/2}^1 2r\dif r\\
+&=\frac18+\frac1{12}+\frac34=\frac{23}{24}.
+\end{aligned}
+$$ {numbered=false}
+
+故 $V=23\pi/12$。若按总高恒为 $2$ 计算，得到 $2\pi$，多算了 $\pi/12$。
+:::
+
+::: exercise {#ex-calc-326 title="计算 · 弧长的根式怎样消去"}
+求 $y=x^2/4-(\ln x)/2$ 在 $[1,2]$ 上的弧长。
+
+**提示**　比较 $(x+1/x)^2$ 与 $(x-1/x)^2$。
+:::
+
+::: solution {fold="closed"}
+导数为 $(x-1/x)/2$，因两个平方之差为 $4$，弧长因子等于 $|x+1/x|/2$。在给定区间上可去掉绝对值，于是
+
+$$
+L=\left[\frac{x^2}4+\frac{\ln x}2\right]_1^2
+=\frac34+\frac{\ln2}2.
+$$ {numbered=false}
+:::
+
+::: exercise {#ex-calc-327 title="几何 · 等高的球带"}
+设 $R>0$，$-R<a<b<R$。将 $y=\sqrt{R^2-x^2}$ 在 $[a,b]$ 上的圆弧绕横轴旋转。证明球带侧面积只与球半径和带高 $b-a$ 有关。令两端分别趋于两极，求整个球面的面积。
+
+**提示**　先在远离两极处计算 $y\sqrt{1+(y')^2}$，再考察极限。
+:::
+
+::: solution {fold="closed"}
+由 $y'=-x/y$ 及 $y>0$，
+
+$$
+y\sqrt{1+(y')^2}=\sqrt{y^2+x^2}=R.
+$$ {numbered=false}
+
+由 @ref(eq-calc-surface)，面积为 $2\pi R(b-a)$，与球带沿轴的位置无关。极点处图像的导数无界，不能直接在整个闭区间套用定理。令 $a\downarrow-R$、$b\uparrow R$，球带逐渐覆盖除两极外的球面。以此极限计算面积，两点不贡献面积，得 $4\pi R^2$。
+:::
+
+::: exercise {#ex-calc-328 title="综合 · 有限体积能否围出无限侧面积"}
+将 $x\ge1$ 上 $y=1/x$ 与横轴之间的区域绕横轴旋转。用有限的上限截断，分别判断体积和侧面积是否有限。
+
+**提示**　比较体积和侧面积中半径的幂次，侧面积只须一个下界。
+:::
+
+::: solution {fold="closed"}
+在 $[1,B]$ 上，体积为 $\pi\int_1^B x^{-2}\dif x=\pi(1-1/B)$，故总体积为 $\pi$。曲线斜率为 $-1/x^2$，侧面积满足
+
+$$
+\begin{aligned}
+S_B&=2\pi\int_1^B\frac{\sqrt{1+x^{-4}}}x\dif x\\
+&\ge 2\pi\ln B.
+\end{aligned}
+$$ {numbered=false}
+
+当 $B\to+\infty$ 时下界趋于正无穷，故侧面积无限。半径趋零足够快，使它的平方可积，但半径本身的积分发散。
+:::
+
+::: exercise {#ex-calc-329 title="建模 · 把水抽到槽口"}
+一个竖直的倒圆锥形水槽深 $3$ 米，槽口半径 $1$ 米，顶点在下。槽内装满水，水的单位体积重量为 $9800$ 牛顿每立方米。忽略损耗，把水全部提升到槽口高度需要做多少功？
+
+**提示**　从顶点向上量高度。每层水的重量和提升距离都随高度改变。
+:::
+
+::: solution {fold="closed"}
+以米为单位，距顶点 $y$ 处的水平截面半径为 $y/3$，截面积为 $\pi y^2/9$。这一层每单位厚度的重量为 $9800\pi y^2/9$，提升距离为 $3-y$。把薄层所需的功相加并取极限，以焦耳计得
+
+$$
+\begin{aligned}
+W&=\frac{9800\pi}9\int_0^3 y^2(3-y)\dif y\\
+&=\frac{9800\pi}9\left[y^3-\frac{y^4}4\right]_0^3\\
+&=7350\pi.
+\end{aligned}
+$$ {numbered=false}
+
+总水量为 $\pi$ 立方米，故平均提升距离为 $7350/9800=3/4$ 米。上方水多，平均提升距离小于槽深的一半。
+:::
+
+::: exercise {#ex-calc-330 title="证明 · 怎样选一个数代替随机位置"}
+设 $X$ 的密度如 @ref(ex-calc-50)。若用常数 $c$ 代替 $X$，求使平均平方误差 $\mathbb E[(X-c)^2]$ 最小的 $c$ 和最小误差。再求用区间中点代替 $X$ 时增加的误差。
+
+**提示**　在 $X-c$ 中加减平均位置，检查展开后的交叉项。
+:::
+
+::: solution {fold="closed"}
+记 $\mu=\mathbb E[X]=3/4$。把 $X-c$ 写成 $(X-\mu)+(\mu-c)$。由于 $\mathbb E[X-\mu]=0$，交叉项的平均为零，故
+
+$$
+\begin{aligned}
+&\mathbb E[(X-c)^2]\\
+&=\operatorname{Var}(X)+(\mu-c)^2\\
+&=\frac3{80}+\left(\frac34-c\right)^2.
+\end{aligned}
+$$ {numbered=false}
+
+平方项非负，且仅在 $c=3/4$ 时为零，故最小误差为 $3/80$。取 $c=1/2$ 多出的误差为 $(3/4-1/2)^2=1/16$。
 :::

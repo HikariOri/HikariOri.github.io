@@ -54,6 +54,10 @@ chapters:
 
 做[第 41 题](../chapters/ch-calc-exercises.html#ex-calc-41)至[第 44 题](../chapters/ch-calc-exercises.html#ex-calc-44)和[第 315 题](../chapters/ch-calc-exercises.html#ex-calc-315)至[第 322 题](../chapters/ch-calc-exercises.html#ex-calc-322)。用[实验 22–24](../chapters/ch-lab-03-integrals.html)比较截断误差和截断方式，再读[定积分的应用](../chapters/ch-calc-integral-applications.html#tab-calc-int-apps)。
 
+**定积分的几何与物理应用**　把[同一块区域](../chapters/ch-calc-integral-applications.html#fig-calc-strips)横切和竖切，分别用[圆环法与圆柱壳法](../chapters/ch-calc-integral-applications.html#exa-calc-shell-both)复核体积。把折线绕轴旋转，观察[圆台母线](../chapters/ch-calc-integral-applications.html#fig-calc-frustum)怎样影响侧面积。再从[变力做功](../chapters/ch-calc-integral-applications.html#eq-calc-work)与[概率密度](../chapters/ch-calc-integral-applications.html#sec-calc-integral-density)辨认不同的加权方式。
+
+做[第 45 题](../chapters/ch-calc-exercises.html#ex-calc-45)至[第 50 题](../chapters/ch-calc-exercises.html#ex-calc-50)和[第 323 题](../chapters/ch-calc-exercises.html#ex-calc-323)至[第 330 题](../chapters/ch-calc-exercises.html#ex-calc-330)。配合[实验 25–27](../chapters/ch-lab-03-integrals.html)检验两种体积近似、球带面积与分段概率。
+
 进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
 
 [无穷级数](../chapters/ch-calc-series-transforms.html#sec-calc-series) 用部分和逼近函数。[傅里叶分析](../chapters/ch-calc-series-transforms.html#sec-calc-fourier) 和 [微分方程](../chapters/ch-calc-opt-de.html#sec-calc-ode) 中的例子可配合 [专题实验](../chapters/ch-lab-03-analysis-topics.html) 阅读。计算练习见 [微积分综合习题](../chapters/ch-calc-exercises.html)。

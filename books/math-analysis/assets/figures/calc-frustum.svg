@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="462" viewBox="0 0 448 462" role="img" aria-labelledby="title desc">
+  <title id="title">斜边旋转一周形成圆台侧面</title>
+  <desc id="desc">水平间距相同。上图的斜边在下图中成为圆台母线，半径为两条垂线的长度。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+<path d="M40,153 H408 l-10,-6 m10,6 -10,6" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="414" y="179" class="math">x</text>
+<path d="M92,153 V111 L356,48 V153" style="stroke:var(--a);stroke-width:2.4;fill:var(--a);fill-opacity:.09"/>
+<path d="M92,111 H356" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<path d="M92,111 L356,48" style="stroke:var(--b);stroke-width:4;"/>
+<text x="72" y="138" class="math a">r₀</text>
+<text x="379" y="106" class="math a">r₁</text>
+<text x="217" y="65" class="math b">ℓ</text>
+<text x="224" y="178" class="math">Δx</text>
+<path d="M92,191 V203 H356 V191" style="stroke:var(--axis);stroke-width:1.5;"/>
+<path d="M92,299 L356,236 A29.4,105 0 0,0 356,446 L92,383 A11.76,42 0 0,1 92,299 Z" style="stroke:var(--a);stroke-width:1.5;fill:var(--a);fill-opacity:.08;stroke:none"/>
+<path d="M48,341 H404" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<path d="M92,299 A11.76,42 0 0,1 92,383" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<path d="M92,299 A11.76,42 0 0,0 92,383" style="stroke:var(--a);stroke-width:2.5;"/>
+<ellipse cx="356" cy="341" rx="29.4" ry="105" style="stroke:var(--a);stroke-width:2.5;fill:none;fill:var(--a);fill-opacity:.15"/>
+<path d="M92,383 L356,446" style="stroke:var(--a);stroke-width:2.5;"/>
+<path d="M92,299 L356,236" style="stroke:var(--b);stroke-width:4;"/>
+<path d="M92,341 V299 M356,341 V236" style="stroke:var(--a);stroke-width:2;"/>
+<text x="117" y="327" class="math a">r₀</text>
+<text x="404" y="309" class="math a">r₁</text>
+<text x="223" y="253" class="math b">ℓ</text>
+<circle cx="92" cy="299" r="4.5" fill="var(--b)"/>
+<circle cx="356" cy="236" r="4.5" fill="var(--b)"/>
+<circle cx="92" cy="111" r="4.5" fill="var(--b)"/>
+<circle cx="356" cy="48" r="4.5" fill="var(--b)"/>
+</svg>
