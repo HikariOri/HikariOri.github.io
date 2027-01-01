@@ -1,24 +1,13 @@
 ---
-id: ch-calc-series-topics
-title: 收敛判别法、函数项级数与积分变换
+id: ch-calc-series-signs
+title: 交错级数、函数项级数与积分变换
 ---
 
-# 收敛判别法、函数项级数与积分变换
+# 交错级数、函数项级数与积分变换
 
-## 数项级数的判别与函数列的收敛
+## 交错级数与函数列的收敛
 
-由 @ref(thm-calc-series-cauchy, text="级数的柯西准则") 可以直接判断一些级数的收敛性。下表列出更常用的判别法。后文从数项级数推广到函数列与函数项级数，讨论幂级数和泰勒多项式逼近原函数的条件[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
-
-::: table {#tab-calc-series-tests caption="数项级数常用收敛判别法汇总"}
-| **判别法** | **适用条件与核心判据** |
-| --- | --- |
-| 比较与极限比较判别法 | 正项级数 $0 \leq a_n \leq b_n$：大收敛则小收敛，小发散则大发散；若 $a_n / b_n \to c \in \left(0, +\infty\right)$ 则同敛散 |
-| 比值判别法（达朗贝尔） | 设 $\displaystyle \rho = \lim_{n \to \infty}\left\lvert a_{n+1} / a_n \right\rvert$：$\rho < 1$ 绝对收敛，$\rho > 1$ 发散，$\rho = 1$ 不定 |
-| 根值判别法（柯西） | 设 $\displaystyle \rho = \limsup_{n \to \infty}\left\lvert a_n \right\rvert^{1/n}$：$\rho < 1$ 绝对收敛，$\rho > 1$ 发散，$\rho = 1$ 不定 |
-| 积分判别法 | $f \geq 0$ 单调递减连续，则 $\displaystyle \sum_{n=1}^\infty f\left(n\right)$ 与 $\displaystyle \int_1^\infty f\left(x\right)\dif x$ 同敛散 |
-| 莱布尼茨交错判别法 | $b_n \geq 0$ 单调递减且 $b_n \to 0$，则 $\displaystyle \sum \left(-1\right)^{n-1} b_n$ 收敛 |
-| 狄利克雷与阿贝尔判别法 | 处理一般乘积级数 $\displaystyle \sum a_n b_n$（如傅里叶级数条件收敛分析） |
-:::
+当 @ref(thm-calc-series-comparison, text="比较判别法") 只能说明绝对值级数发散时，正负抵消仍可能使原级数收敛。先研究符号交替的情形，再考察函数列、一致收敛与幂级数展开[@apostol-calculus; @rudin-pma]。在傅里叶分析中，三角函数与复指数的正交性将引出级数展开、傅里叶变换与卷积，最后讨论拉普拉斯变换[@stein-shakarchi-fourier]。
 
 ::: proposition {#prop-calc-leibniz-series title="莱布尼茨交错级数判别法（Alternating Series Test）"}
 设实数列 $\left\{b_n\right\}_{n=1}^\infty$ 单调递减、非负且 $\displaystyle \lim_{n \to \infty} b_n = 0$，则交错级数 $\displaystyle \sum_{n=1}^\infty \left(-1\right)^{n-1} b_n$ 收敛于某极限 $S$，且截断余项满足误差界 $\left\lvert S - S_N \right\rvert \leq b_{N+1}$。

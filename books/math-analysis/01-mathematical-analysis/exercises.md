@@ -57,6 +57,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-series-transforms) 后可做 @ref(ex-calc-52) 和 @ref(ex-calc-331) 至 @ref(ex-calc-338)，练习从部分和恢复通项、计算余项，辨别分组和重排对极限的影响。
 
+学习 @ref(ch-calc-series-topics) 后可做 @ref(ex-calc-53) 和 @ref(ex-calc-339) 至 @ref(ex-calc-346)，比较判别法的适用条件，估计截断误差。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1604,19 +1606,29 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-53 title="级数收敛判别"}
-判断下列级数是否收敛，并说明使用了哪种判别法：
+判断下列级数是否收敛，并说明所用的判别法。四个级数都从 $n=1$ 开始求和。
 
-- (a) $\displaystyle \sum_{n=1}^\infty \frac{1}{n}$；
-- (b) $\displaystyle \sum_{n=1}^\infty \frac{1}{n^2}$；
-- (c) $\displaystyle \sum_{n=1}^\infty \frac{n}{2^n}$；
-- (d) $\displaystyle \sum_{n=1}^\infty \frac{n!}{3^n}$。
+1. $\sum 1/n$。
+2. $\sum 1/n^2$。
+3. $\sum n/2^n$。
+4. $\sum n!/3^n$。
+
+**提示**　前两问试用积分。后两问用后一项除以前一项，注意阶乘中新增的因子。
 :::
 
 ::: solution {fold="closed"}
-- (a) 发散（调和级数或积分判别法）；
-- (b) 收敛（$p$-级数，$p = 2 > 1$）；
-- (c) 收敛（比值判别法极限 $1 / 2 < 1$）；
-- (d) 发散（比值判别法或通项不趋于零）。
+**第一、二问**　$1/x$ 和 $1/x^2$ 在 $[1,+\infty)$ 上连续、为正且单调递减。积分到 $T$ 分别得 $\ln T$ 和 $1-1/T$，前者趋于正无穷，后者趋于 $1$。由 @ref(thm-calc-series-integral)，第一个级数发散，第二个收敛。这里的 $1$ 是第二个积分的值，并非第二个级数的和。
+
+**第三问**　相邻比值为 $(n+1)/(2n)\to1/2<1$，由 @ref(thm-calc-series-ratio) 知收敛。
+
+**第四问**　相邻比值为
+
+$$
+\frac{(n+1)!}{3^{n+1}}\frac{3^n}{n!}
+=\frac{n+1}3\to+\infty.
+$$ {numbered=false}
+
+从 $n=2$ 起比值不小于 $1$，故尾部各项至少为 $2/9$，通项不趋于零，级数发散。
 :::
 
 ::: exercise {#ex-calc-54 title="绝对收敛与条件收敛"}
@@ -6978,4 +6990,175 @@ B_{3m}&=A_{4m}+\tfrac12 A_{2m}\\
 $$ {numbered=false}
 
 其中使用了 @ref(eq-calc-alternating-log)。重排后的通项仍趋于零，因为任给正的误差限，绝对值达到或超过它的项总共只有有限个。由 @ref(ex-calc-335)，每组三项的组末极限也是全部部分和的极限。新和与原和相差 $\tfrac12\ln2$。
+:::
+
+### 正项级数的收敛判别法
+
+::: exercise {#ex-calc-339 title="基础 · 选择比较方向"}
+判断以下两个级数的敛散性，其中 $n$ 从 $1$ 起。
+
+$$
+\sum\frac{2+\sin n}{n^2+1},
+\qquad
+\sum\frac1{\sqrt{n^2+n}}.
+$$ {numbered=false}
+
+**提示**　分别寻找收敛的上界和发散的下界。
+:::
+
+::: solution {fold="closed"}
+第一式的分子在 $1$ 与 $3$ 之间，分母至少为 $n^2$，故通项介于零与 $3/n^2$ 之间，级数收敛。第二式有 $n^2+n\le2n^2$，所以通项不小于 $1/(\sqrt2\,n)$，由调和级数发散知第二个级数发散。
+:::
+
+::: exercise {#ex-calc-340 title="计算 · 消去一次项后的大小"}
+判断 $\sum_{n=1}^\infty [1/n-\ln(1+1/n)]$ 的敛散性。
+
+**提示**　先说明通项为正，再计算它与 $1/n^2$ 的比值极限。
+:::
+
+::: solution {fold="closed"}
+令 $x=1/n$。对 $x>0$，有
+
+$$
+x-\ln(1+x)=\int_0^x\frac{t}{1+t}\dif t>0.
+$$ {numbered=false}
+
+利用 $0\le t\le x$，把被积函数夹在 $t/(1+x)$ 与 $t$ 之间，积分后除以 $x^2$ 得
+
+$$
+\frac1{2(1+x)}
+\le\frac{x-\ln(1+x)}{x^2}
+\le\frac12.
+$$ {numbered=false}
+
+令 $n\to\infty$，即 $x\to0^+$，中间的比值趋于 $1/2$。由 @ref(thm-calc-series-limit-comparison) 知原级数与平方倒数级数都收敛。
+:::
+
+::: exercise {#ex-calc-341 title="参数 · 先看根值再看边界"}
+给定 $c>0$、$p\in\RR$，讨论
+
+$$
+\sum_{n=1}^\infty\frac{c^n}{n^p}
+$$ {numbered=false}
+
+的敛散性。哪些情形下通项趋于零却仍发散？
+
+**提示**　将 $n^{-p/n}$ 取对数。
+:::
+
+::: solution {fold="closed"}
+根值为 $c\,n^{-p/n}$。因为 $-p(\ln n)/n\to0$，所以根值趋于 $c$。若 $c<1$，级数收敛。若 $c>1$，通项不趋于零，级数发散。若 $c=1$，原式是 $p$ 级数，当且仅当 $p>1$ 时收敛。此时通项趋于零只要求 $p>0$。故所问情形恰为 $c=1$ 且 $0<p\le1$。
+:::
+
+::: exercise {#ex-calc-342 title="计算 · 阶乘与同次幂"}
+设 $a_n=n!/n^n$，$n\ge1$。证明 $\sum a_n$ 收敛，并给出只用 $a_{N+1}$ 表示的余项上界。
+
+**提示**　先约去 $n+1$，再用二项展开的前两项估计分母。
+:::
+
+::: solution {fold="closed"}
+相邻比值为
+
+$$
+\begin{aligned}
+\frac{a_{n+1}}{a_n}
+&=\left(\frac{n}{n+1}\right)^n\\
+&=\frac1{(1+1/n)^n}.
+\end{aligned}
+$$ {numbered=false}
+
+二项展开的前两项之和为 $1+n/n=2$，其余项非负。因此所有比值都不超过 $1/2$，由 @ref(eq-calc-series-ratio-tail) 知级数收敛，且 $R_N\le 2a_{N+1}$。
+:::
+
+::: exercise {#ex-calc-343 title="证明 · 相邻比值有极限时"}
+设 $a_n>0$，且 $a_{n+1}/a_n\to L$，其中 $0\le L\le+\infty$。证明 $\sqrt[n]{a_n}\to L$。逆命题成立吗？
+
+**提示**　把尾部相邻比值的上下界连续相乘。逆向考虑给等比数列乘上交替出现的两个正常数。
+:::
+
+::: solution {fold="closed"}
+若 $L$ 有限，任取 $q>L$。从某个 $N$ 起相邻比值都小于 $q$，于是对 $n>N$，
+
+$$
+\begin{aligned}
+a_n&\le a_N q^{n-N},\\
+\sqrt[n]{a_n}&\le q\sqrt[n]{a_N q^{-N}}.
+\end{aligned}
+$$ {numbered=false}
+
+固定正常数的 $n$ 次方根趋于 $1$，因此根值上极限不超过 $q$。令 $q$ 下降到 $L$，得上极限不超过 $L$。若 $L=0$，非负性已给出结论。
+
+若 $L>0$，任取有限的 $0<s<L$，从某项起相邻比值都大于 $s$。同样相乘得到 $a_n\ge a_Ns^{n-N}$，故根值下极限至少为 $s$。若 $L$ 有限，令 $s$ 上升到 $L$，上下极限相等。若 $L=+\infty$，$s$ 可任意大，故根值趋于正无穷。
+
+反过来，取 $a_n=(2+(-1)^n)2^{-n}$。系数介于 $1$ 与 $3$ 之间，根值趋于 $1/2$，相邻比值却在 $3/2$ 与 $1/6$ 之间交替。
+:::
+
+::: exercise {#ex-calc-344 title="反例 · 整数处的尖峰"}
+构造一个连续非负函数 $f$，使 $\int_1^\infty f(x)\dif x$ 收敛，而 $\sum_{n=1}^\infty f(n)$ 发散。
+
+**提示**　在每个整数处放一个高为 $1$ 的三角形，让底边长度构成收敛级数。
+:::
+
+::: solution {fold="closed"}
+对每个整数 $n\ge2$，以 $n$ 为中心，向两边各取宽度 $2^{-n}$。在这段区间上令
+
+$$
+f(x)=1-2^n|x-n|,
+$$ {numbered=false}
+
+其他地方令 $f(x)=0$。区间彼此不交，端点函数值为零，任一有界区间只遇到有限个三角形，故函数连续非负。每个三角形面积为 $2^{-n}$，积分到 $m+1/2$ 就得到从 $n=2$ 到 $m$ 的面积之和。由单调性，反常积分为 $\sum_{n=2}^\infty 2^{-n}=1/2$。但每个 $n\ge2$ 都有 $f(n)=1$，所以级数发散。
+:::
+
+::: exercise {#ex-calc-345 title="证明 · 柯西凝聚判别法"}
+设 $a_n$ 非负且单调不增。证明 $\sum_{n=1}^\infty a_n$ 与 $\sum_{j=0}^\infty 2^j a_{2^j}$ 同敛散。再用它判断 $\sum_{n=2}^\infty 1/[n(\ln n)^p]$ 的敛散性。
+
+**提示**　以 $2^j$ 为每组首下标，用本组和下组的首项控制本组各项。
+:::
+
+::: solution {fold="closed"}
+记 $c_j=2^j a_{2^j}$。第 $j$ 组共有 $2^j$ 项，由单调性，
+
+$$
+\frac12 c_{j+1}
+\le\sum_{n=2^j}^{2^{j+1}-1}a_n
+\le c_j.
+$$ {numbered=false}
+
+若 $\sum c_j$ 收敛，右边的比较保证分组后收敛，由 @ref(prop-calc-series-positive) 得原级数收敛。若原级数收敛，分组后也收敛，由左边的比较得 $\sum c_{j+1}$ 收敛，补上 $c_0$ 即可。
+
+对所给对数级数，由 @ref(exa-calc-series-log-test) 中的求导知通项最终递减。因此从足够大的组号开始比较即可。这时 $c_j=1/(j\ln2)^p$，它与 $1/j^p$ 仅差一个正常数因子，故原级数当且仅当 $p>1$ 时收敛。
+:::
+
+::: exercise {#ex-calc-346 title="综合 · 向右移动半格"}
+设 $f(x)=1/[x(\ln x)^2]$，$x\ge2$。证明当 $N\ge2$ 时，
+
+$$
+\sum_{n=N+1}^\infty f(n)
+\le\frac1{\ln(N+1/2)}.
+$$ {numbered=false}
+
+由此确定使余项严格小于 $1/10$ 的最小末下标 $N$。可用 $22026<\mathrm e^{10}<22026.5$。
+
+**提示**　证明函数为凸函数，把整数 $n$ 放在单位区间的中点，积分估计切线下的面积。
+:::
+
+::: solution {fold="closed"}
+写 $u=\ln x>0$。两次求导得
+
+$$
+\begin{aligned}
+f'(x)&=-\frac{u+2}{x^2u^3},\\
+f''(x)&=\frac{2u^2+6u+6}{x^3u^4}>0.
+\end{aligned}
+$$ {numbered=false}
+
+故函数严格凸。由 @ref(prop-calc-supporting-line, text="凸函数的切线不等式")，$f(x)\ge f(n)+f'(n)(x-n)$。在 $[n-1/2,n+1/2]$ 上积分，一次项因对称性积分为零，故
+
+$$
+f(n)\le\int_{n-1/2}^{n+1/2} f(x)\dif x.
+$$ {numbered=false}
+
+从 $N+1$ 加到 $m$，右端合成从 $N+1/2$ 到 $m+1/2$ 的积分。令 $m\to\infty$，用原函数 $-1/\ln x$ 即得所求上界。
+
+当 $N=22026$ 时，$N+1/2>\mathrm e^{10}$，上界严格小于 $1/10$。当 $N=22025$ 时，$N+1<\mathrm e^{10}$，由 @ref(eq-calc-series-log-tail) 知余项大于 $1/10$。余项随 $N$ 递减，故最小末下标是 $22026$。
 :::

@@ -3,8 +3,9 @@ id: part-calc-series
 title: 无穷级数与函数项级数
 chapters:
   - 01-numerical-series.md
+  - 02-positive-series.md
   - lab-04-series.ipynb
-  - 02-series-and-transforms.md
+  - 03-series-and-transforms.md
 ---
 
 # 无穷级数与函数项级数
@@ -15,4 +16,6 @@ chapters:
 
 做[第 52 题](../chapters/ch-calc-exercises.html#ex-calc-52)和[第 331 题](../chapters/ch-calc-exercises.html#ex-calc-331)至[第 338 题](../chapters/ch-calc-exercises.html#ex-calc-338)。用[级数实验](../chapters/ch-lab-04-series.html)检验截断误差、成段求和与项的次序。
 
-**从数到函数**　把每一项换成依赖位置的函数，每个位置都有自己的部分和。要使同一个截断项数在整个区间上都够用，需要考察[一致收敛](../chapters/ch-calc-series-topics.html#def-calc-uniform-conv)。后续可查[判别法表](../chapters/ch-calc-series-topics.html#tab-calc-series-tests)、[幂级数与泰勒展开](../chapters/ch-calc-series-topics.html#sec-calc-taylor)及[傅里叶分析与积分变换](../chapters/ch-calc-series-topics.html#sec-calc-fourier)。[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中有正弦函数的多项式逼近和方波的傅里叶部分和。
+**选择判别法**　[正项级数的收敛判别法](../chapters/ch-calc-series-topics.html) 从调和级数除以对数因子的问题出发。用[比值与根值](../chapters/ch-calc-series-topics.html#fig-calc-series-roots)辨认几何衰减，用[矩形与曲线](../chapters/ch-calc-series-topics.html#fig-calc-series-rectangles)夹住余项。对照[判别法表](../chapters/ch-calc-series-topics.html#tab-calc-series-tests)做[第 53 题](../chapters/ch-calc-exercises.html#ex-calc-53)和[第 339 题](../chapters/ch-calc-exercises.html#ex-calc-339)至[第 346 题](../chapters/ch-calc-exercises.html#ex-calc-346)，用实验 4–6 检查估计。
+
+**从数到函数**　把每一项换成依赖位置的函数，每个位置都有自己的部分和。要使同一个截断项数在整个区间上都够用，需要考察[一致收敛](../chapters/ch-calc-series-signs.html#def-calc-uniform-conv)。后续可查[幂级数与泰勒展开](../chapters/ch-calc-series-signs.html#sec-calc-taylor)及[傅里叶分析与积分变换](../chapters/ch-calc-series-signs.html#sec-calc-fourier)。[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中有正弦函数的多项式逼近和方波的傅里叶部分和。

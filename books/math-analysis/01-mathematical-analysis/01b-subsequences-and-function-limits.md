@@ -503,7 +503,7 @@ $$ {numbered=false}
 
 ### 无界数列的约定
 
-在 @ref(tab-calc-series-tests, text="级数的根值判别法") 中，要取上极限的数列可能无界。将 $\RR$ 扩充为 $\overline{\RR}=\RR\cup\left\{-\infty,+\infty\right\}$，约定每个实数 $x$ 都满足 $-\infty<x<+\infty$。非空无上界集的上确界为 $+\infty$，非空无下界集的下确界为 $-\infty$。用 @ref(eq-calc-limsup) 中的确界式定义一般数列的上下极限。
+在 @ref(thm-calc-series-root, text="级数的根值判别法") 中，要取上极限的数列可能无界。将 $\RR$ 扩充为 $\overline{\RR}=\RR\cup\left\{-\infty,+\infty\right\}$，约定每个实数 $x$ 都满足 $-\infty<x<+\infty$。非空无上界集的上确界为 $+\infty$，非空无下界集的下确界为 $-\infty$。用 @ref(eq-calc-limsup) 中的确界式定义一般数列的上下极限。
 
 若原列无上界，删去有限项后仍无上界，所有 $u_N$ 都等于 $+\infty$。若原列有上界，$u_N$ 都是实数，随 $N$ 单调不增。它们有下界时按单调收敛定理趋于下确界，若没有下界，就会低于任意指定的实数且此后一直低于它，即趋于 $-\infty$。取相反数就得到 $l_N$ 的相应结论。
 

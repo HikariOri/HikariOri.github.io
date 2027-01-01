@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="466" viewBox="0 0 448 466" role="img" aria-labelledby="title desc">
+  <title id="title">比值与根值的两种振荡</title>
+  <desc id="desc">前十个相邻比值的二进对数依次为零、负四、二、负六等。根值则交替为四分之一和二分之一。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+<text x="121" y="25" class="math">log₂ rₙ</text>
+<path d="M55,18 V244 M49,28 l6,-10 6,10 M55,120 H435 l-10,-6 m10,6 -10,6" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="425" y="148" class="math">n</text>
+<text x="78" y="280" class="math">uₙ</text>
+<path d="M55,295 V430 H435 l-10,-6 m10,6 -10,6 M49,305 l6,-10 6,10" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="425" y="457" class="math">n</text>
+<text x="26" y="46" class="">8</text>
+<path d="M49,40 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M55,40 H411" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="26" y="86" class="">4</text>
+<path d="M49,80 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M55,80 H411" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="26" y="126" class="">0</text>
+<path d="M49,120 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="26" y="166" class="">−4</text>
+<path d="M49,160 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M55,160 H411" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="26" y="206" class="">−8</text>
+<path d="M49,200 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M55,200 H411" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="26" y="246" class="">−12</text>
+<path d="M49,240 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M55,240 H411" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="26" y="316" class="">1/2</text>
+<path d="M49,310 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M55,310 H411" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="26" y="376" class="">1/4</text>
+<path d="M49,370 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M55,370 H411" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="26" y="436" class="">0</text>
+<path d="M49,430 h6" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M88,120 V120" style="stroke:var(--a);stroke-width:2.6;"/>
+<circle cx="88" cy="120" r="4.5" fill="var(--a)"/>
+<text x="88" y="144" class="">1</text>
+<circle cx="88" cy="370" r="4.5" fill="var(--a)"/>
+<text x="88" y="456" class="">1</text>
+<path d="M88,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M123,120 V160" style="stroke:var(--b);stroke-width:2.6;"/>
+<circle cx="123" cy="160" r="4.5" fill="var(--b)"/>
+<text x="123" y="111" class="">2</text>
+<circle cx="123" cy="310" r="4.5" fill="var(--b)"/>
+<text x="123" y="456" class="">2</text>
+<path d="M123,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M158,120 V100" style="stroke:var(--a);stroke-width:2.6;"/>
+<circle cx="158" cy="100" r="4.5" fill="var(--a)"/>
+<text x="158" y="144" class="">3</text>
+<circle cx="158" cy="370" r="4.5" fill="var(--a)"/>
+<text x="158" y="456" class="">3</text>
+<path d="M158,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M193,120 V180" style="stroke:var(--b);stroke-width:2.6;"/>
+<circle cx="193" cy="180" r="4.5" fill="var(--b)"/>
+<text x="193" y="111" class="">4</text>
+<circle cx="193" cy="310" r="4.5" fill="var(--b)"/>
+<text x="193" y="456" class="">4</text>
+<path d="M193,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M228,120 V80" style="stroke:var(--a);stroke-width:2.6;"/>
+<circle cx="228" cy="80" r="4.5" fill="var(--a)"/>
+<text x="228" y="144" class="">5</text>
+<circle cx="228" cy="370" r="4.5" fill="var(--a)"/>
+<text x="228" y="456" class="">5</text>
+<path d="M228,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M263,120 V200" style="stroke:var(--b);stroke-width:2.6;"/>
+<circle cx="263" cy="200" r="4.5" fill="var(--b)"/>
+<text x="263" y="111" class="">6</text>
+<circle cx="263" cy="310" r="4.5" fill="var(--b)"/>
+<text x="263" y="456" class="">6</text>
+<path d="M263,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M298,120 V60" style="stroke:var(--a);stroke-width:2.6;"/>
+<circle cx="298" cy="60" r="4.5" fill="var(--a)"/>
+<text x="298" y="144" class="">7</text>
+<circle cx="298" cy="370" r="4.5" fill="var(--a)"/>
+<text x="298" y="456" class="">7</text>
+<path d="M298,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M333,120 V220" style="stroke:var(--b);stroke-width:2.6;"/>
+<circle cx="333" cy="220" r="4.5" fill="var(--b)"/>
+<text x="333" y="111" class="">8</text>
+<circle cx="333" cy="310" r="4.5" fill="var(--b)"/>
+<text x="333" y="456" class="">8</text>
+<path d="M333,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M368,120 V40" style="stroke:var(--a);stroke-width:2.6;"/>
+<circle cx="368" cy="40" r="4.5" fill="var(--a)"/>
+<text x="368" y="144" class="">9</text>
+<circle cx="368" cy="370" r="4.5" fill="var(--a)"/>
+<text x="368" y="456" class="">9</text>
+<path d="M368,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M403,120 V240" style="stroke:var(--b);stroke-width:2.6;"/>
+<circle cx="403" cy="240" r="4.5" fill="var(--b)"/>
+<text x="403" y="111" class="">10</text>
+<circle cx="403" cy="310" r="4.5" fill="var(--b)"/>
+<text x="403" y="456" class="">10</text>
+<path d="M403,430v5" style="stroke:var(--axis);stroke-width:2;"/>
+</svg>
