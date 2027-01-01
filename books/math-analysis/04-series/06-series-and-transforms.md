@@ -1,34 +1,11 @@
 ---
-id: ch-calc-function-series
-title: 函数项级数、幂级数与积分变换
+id: ch-calc-power-series
+title: 幂级数、泰勒展开与积分变换
 ---
 
-# 函数项级数、幂级数与积分变换
+# 幂级数、泰勒展开与积分变换
 
-## 一致收敛的判别与逐项运算
-
-用 @ref(cor-calc-series-uniform-cauchy, text="函数项级数的一致柯西准则") 估计一段和时，可以先对各项取绝对值，再用同一个收敛的数项级数控制所有点的误差。下面由此讨论函数项级数和幂级数展开[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
-
-::: theorem {#thm-calc-weierstrass-m title="魏尔斯特拉斯优级数判别法（Weierstrass $M$-test）"}
-设函数项级数 $\displaystyle \sum_{n=1}^\infty u_n\left(x\right)$ 定义在集合 $E$ 上。若存在非负常数数列 $\left\{M_n\right\}$，使得对所有 $n \in \NN^+$ 与所有 $x \in E$ 均有 $\left\lvert u_n\left(x\right) \right\rvert \leq M_n$，且正项数项级数 $\displaystyle \sum_{n=1}^\infty M_n$ 收敛，则 $\displaystyle \sum_{n=1}^\infty u_n\left(x\right)$ 在 $E$ 上一致且绝对收敛。
-:::
-
-::: proof
-由 $\displaystyle \sum_{n=1}^\infty M_n$ 收敛及实数柯西准则，对任意 $\varepsilon > 0$，存在 $N \in \NN^+$ 使得当 $m > n > N$ 时有 $\displaystyle \sum_{k=n+1}^m M_k < \varepsilon$。于是对一切 $x \in E$ 与任意 $m > n > N$，部分和 $\displaystyle S_n\left(x\right) = \sum_{k=1}^n u_k\left(x\right)$ 满足
-
-$$
-\begin{aligned}
-\left\lvert S_m\left(x\right) - S_n\left(x\right) \right\rvert &= \left\lvert \sum_{k=n+1}^m u_k\left(x\right) \right\rvert \\
-  &\leq \sum_{k=n+1}^m \left\lvert u_k\left(x\right) \right\rvert \\
-  &\leq \sum_{k=n+1}^m M_k \\
-  &< \varepsilon.
-\end{aligned}
-$$ {numbered=false}
-
-  首先对每个固定 $x \in E$，$\left\{S_n\left(x\right)\right\}$ 为柯西列，故逐点收敛于某极限函数 $S\left(x\right)$（且由比较判别法绝对收敛）。在上述不等式中固定 $n > N$ 并令 $m \to \infty$，得对一切 $x \in E$ 与 $n > N$ 均有 $\left\lvert S\left(x\right) - S_n\left(x\right) \right\rvert \leq \varepsilon$，从而证明一致收敛性。
-:::
-
-一致收敛赋予函数项级数三条分析学中至关重要的运算交换定理[@rudin-pma]：若每个 $u_n \in C\left(\left[a, b\right]\right)$ 且 $\displaystyle \sum u_n$ 在 $\left[a, b\right]$ 上一致收敛于 $S$，则和函数 $S$ 必连续，且允许逐项积分 $\displaystyle \int_a^b \sum_{n=1}^\infty u_n\left(x\right)\dif x = \sum_{n=1}^\infty \int_a^b u_n\left(x\right)\dif x$；若每个 $u_n \in C^1\left(\left[a, b\right]\right)$、$\displaystyle \sum u_n\left(x_0\right)$ 在某点收敛且导数级数 $\displaystyle \sum u_n'\left(x\right)$ 一致收敛，则 $S$ 可导且允许逐项求导 $\displaystyle S'\left(x\right) = \sum_{n=1}^\infty u_n'\left(x\right)$。
+由 @ref(thm-calc-weierstrass-m, text="优级数判别法")、@ref(thm-calc-term-integral, text="逐项积分") 与 @ref(thm-calc-term-derivative, text="逐项求导") 研究幂级数在收敛区间内部的性质[@apostol-calculus; @rudin-pma]。再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
 
 ## 幂级数与泰勒展开 {#sec-calc-taylor}
 

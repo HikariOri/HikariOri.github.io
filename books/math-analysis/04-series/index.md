@@ -6,8 +6,9 @@ chapters:
   - 02-positive-series.md
   - 03-alternating-series.md
   - 04-uniform-convergence.md
+  - 05-function-series.md
   - lab-04-series.ipynb
-  - 05-series-and-transforms.md
+  - 06-series-and-transforms.md
 ---
 
 # 无穷级数与函数项级数
@@ -24,4 +25,6 @@ chapters:
 
 **从数到函数**　[函数列与一致收敛](../chapters/ch-calc-series-functions.html)讨论能否为所有点选定同一个起始下标。已知逐点极限时，可用[上确界判据](../chapters/ch-calc-series-functions.html#thm-calc-uniform-sup)估计误差。未知极限时，可用[一致柯西准则](../chapters/ch-calc-series-functions.html#thm-calc-uniform-cauchy)比较两次近似。阅读[连续性保持定理](../chapters/ch-calc-series-functions.html#thm-calc-uniform-continuous)，做[第 60 题](../chapters/ch-calc-exercises.html#ex-calc-60)的函数列部分及[第 355 题](../chapters/ch-calc-exercises.html#ex-calc-355)至[第 362 题](../chapters/ch-calc-exercises.html#ex-calc-362)。用实验 10–12 检查固定取样点会漏掉哪些误差。
 
-**后续专题**　由[一致收敛](../chapters/ch-calc-series-functions.html#def-calc-uniform-conv)进入[优级数判别法](../chapters/ch-calc-function-series.html#thm-calc-weierstrass-m)、[幂级数与泰勒展开](../chapters/ch-calc-function-series.html#sec-calc-taylor)及[傅里叶分析与积分变换](../chapters/ch-calc-function-series.html#sec-calc-fourier)。[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中有正弦函数的多项式逼近和方波的傅里叶部分和。
+**交换运算次序**　[函数项级数与逐项运算](../chapters/ch-calc-function-series.html)从[优级数判别法](../chapters/ch-calc-function-series.html#thm-calc-weierstrass-m)估计尾和。先看[逐项积分](../chapters/ch-calc-function-series.html#thm-calc-term-integral)怎样控制面积误差，再看[逐项求导](../chapters/ch-calc-function-series.html#thm-calc-term-derivative)为什么还需要一点的函数值。做[第 363 题](../chapters/ch-calc-exercises.html#ex-calc-363)至[第 370 题](../chapters/ch-calc-exercises.html#ex-calc-370)，用实验 13–15 比较面积、高度与斜率的误差。
+
+**后续专题**　从[反正切级数](../chapters/ch-calc-function-series.html#eq-calc-atan-series)进入[幂级数与泰勒展开](../chapters/ch-calc-power-series.html#sec-calc-taylor)及[傅里叶分析与积分变换](../chapters/ch-calc-power-series.html#sec-calc-fourier)。[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中有正弦函数的多项式逼近和方波的傅里叶部分和。
