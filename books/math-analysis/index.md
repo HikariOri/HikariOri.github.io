@@ -43,4 +43,6 @@ parts:
 
 为什么同一个[半角正切代换](chapters/ch-calc-rational-trig.html#eq-calc-trig-half)，在半圈内能简化分式，走完[一整圈](chapters/ch-calc-rational-trig.html#exa-calc-trig-period)却要分段计算？关键在于圆上有一点不能用有限的斜率表示。若只求定积分，可以先试着把区间上的点[两两配对](chapters/ch-calc-integral-identities.html#eq-calc-reflect)，或用[华里士公式](chapters/ch-calc-integral-identities.html#eq-calc-wallis)直接求出正弦幂的积分。
 
+若积分区间无限延伸，函数趋于零是否足够？看[尾部的积分](chapters/ch-calc-improper.html#thm-calc-integral-cauchy)怎样回答这个问题。遇到区间内部的奇点时，还要分清[普通收敛与柯西主值](chapters/ch-calc-improper.html#def-calc-pv)。
+
 [矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

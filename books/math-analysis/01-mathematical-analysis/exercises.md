@@ -51,6 +51,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-integral-identities) 后可做 @ref(ex-calc-38) 和 @ref(ex-calc-307) 至 @ref(ex-calc-314)，练习区间反射、周期平移、加权平均与正弦幂积分的估计。
 
+学习 @ref(ch-calc-improper) 后可做 @ref(ex-calc-41) 至 @ref(ex-calc-44) 和 @ref(ex-calc-315) 至 @ref(ex-calc-322)，练习拆分奇点、比较尾部、估计振荡积分和辨认主值。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1324,47 +1326,87 @@ $$ {numbered=false}
 ### 反常积分与积分应用
 
 ::: exercise {#ex-calc-41 title="无穷区间反常积分"}
-判断收敛性，并在收敛时求值：
+判断下列积分的收敛性，并求出收敛积分的值。
 
-- (a) $\displaystyle \int_1^{+\infty} \frac{1}{x^2}\dif x$；
-- (b) $\displaystyle \int_1^{+\infty} \frac{1}{x}\dif x$；
-- (c) $\displaystyle \int_0^{+\infty} \mathrm{e}^{-3x}\dif x$。
+1. $\displaystyle\int_1^{+\infty}\frac{\dif x}{x^2}$。
+2. $\displaystyle\int_1^{+\infty}\frac{\dif x}x$。
+3. $\displaystyle\int_0^{+\infty}\mathrm e^{-3x}\dif x$。
+
+**提示**　把上限换成有限的 $R$。先写完整的端点差，再让 $R$ 趋于正无穷。
 :::
 
 ::: solution {fold="closed"}
-- (a) 收敛，$1$；
-- (b) 发散；
-- (c) 收敛，$1 / 3$。
+**第一问**　截断值为 $[-1/x]_1^R=1-1/R$，趋于 $1$。
+
+**第二问**　截断值为 $[\ln x]_1^R=\ln R$，随 $R$ 无界增大，故发散。
+
+**第三问**　截断值为 $[-\mathrm e^{-3x}/3]_0^R=(1-\mathrm e^{-3R})/3$，指数项趋零，故积分收敛到 $1/3$。
 :::
 
 ::: exercise {#ex-calc-42 title="含奇点的反常积分"}
-判断以下积分的收敛性，并计算收敛积分的值：
+判断下列积分的收敛性，并求出收敛积分的值。
 
-- (a) $\displaystyle \int_0^1 \frac{1}{\sqrt{x}}\dif x$；
-- (b) $\displaystyle \int_0^1 \frac{1}{x^2}\dif x$；
-- (c) $\displaystyle \int_0^1 \ln x \dif x$。
+1. $\displaystyle\int_0^1\frac{\dif x}{\sqrt x}$。
+2. $\displaystyle\int_0^1\frac{\dif x}{x^2}$。
+3. $\displaystyle\int_0^1\ln x\dif x$。
+
+**提示**　先把下限换成 $h>0$。第三问用分部积分，注意 $h\ln h$ 的极限。
 :::
 
 ::: solution {fold="closed"}
-- (a) 收敛，$2$；
-- (b) 发散；
-- (c) 收敛，$-1$（由 $\displaystyle \lim_{\varepsilon \to 0^+}\left[x\ln x - x\right]_\varepsilon^1 = -1$）。
+**第一问**　$[2\sqrt x]_h^1=2-2\sqrt h$，故积分收敛到 $2$。
+
+**第二问**　$[-1/x]_h^1=1/h-1$，当 $h\downarrow0$ 时趋于正无穷，故发散。
+
+**第三问**　在 $[h,1]$ 上把 $1$ 积成 $x$，得
+
+$$
+\begin{aligned}
+\int_h^1 \ln x\dif x
+&=[x\ln x-x]_h^1\\
+&=-1-h\ln h+h.
+\end{aligned}
+$$ {numbered=false}
+
+令 $t=1/h$，则 $h\ln h=-(\ln t)/t$。当 $t\to+\infty$ 时，分子分母同时趋于无穷大的比值 $(\ln t)/t$ 由洛必达法则趋于零，故原积分等于 $-1$。
 :::
 
 ::: exercise {#ex-calc-43 title="$p$ 型反常积分"}
-讨论参数 $p \in \RR$ 取何值时，反常积分 $\displaystyle \int_1^{+\infty} \frac{1}{x^p}\dif x$ 与 $\displaystyle \int_0^1 \frac{1}{x^p}\dif x$ 收敛。
+对 $p\in\RR$，分别讨论 $\int_1^{+\infty} x^{-p}\dif x$ 与 $\int_0^1 x^{-p}\dif x$ 的收敛范围，并在收敛时求值。试用一次换元从第一条判据推出第二条。
+
+**提示**　单独讨论 $p=1$。在 $[h,1]$ 上取 $x=1/t$，注意微分中的平方因子。
 :::
 
 ::: solution {fold="closed"}
-$\displaystyle \int_1^{+\infty} x^{-p}\dif x$ 收敛当且仅当 $p > 1$（值为 $\frac{1}{p - 1}$）；$\displaystyle \int_0^1 x^{-p}\dif x$ 收敛当且仅当 $p < 1$（值为 $\frac{1}{1 - p}$）。
+当 $p\ne1$ 时，第一个积分截断到 $R$ 得 $(R^{1-p}-1)/(1-p)$。若 $p>1$，幂项趋零，极限为 $1/(p-1)$。若 $p<1$，结果趋于正无穷。$p=1$ 时得到 $\ln R$，仍发散。
+
+再取 $0<h<1$，以 $x=1/t$ 换元，$\dif x=-t^{-2}\dif t$，所以
+
+$$
+\int_h^1 x^{-p}\dif x
+=\int_1^{1/h}t^{-(2-p)}\dif t.
+$$ {numbered=false}
+
+当 $h\downarrow0$ 时，上限趋于正无穷。由第一问，恰在 $2-p>1$ 即 $p<1$ 时收敛，值为 $1/(1-p)$。临界的 $p=1$ 仍对应对数发散。
 :::
 
 ::: exercise {#ex-calc-44 title="柯西主值"}
-讨论 $\displaystyle \int_{-1}^1 \frac{1}{x}\dif x$ 作为普通反常积分是否收敛，以及其柯西主值是否存在，并解释两者之间的区别。
+讨论 $\int_{-1}^1 \dif x/x$ 作为普通反常积分是否收敛，以及它的柯西主值是否存在。为什么两问的结论不同？
+
+**提示**　先写出两段各自的极限，再对照 @ref(def-calc-pv)。
 :::
 
 ::: solution {fold="closed"}
-作为普通反常积分发散（因 $\displaystyle \int_{-1}^0$ 与 $\displaystyle \int_0^1$ 各自发散）；柯西主值存在且为 $0$（$\displaystyle \lim_{\varepsilon \to 0^+}\left(\int_{-1}^{-\varepsilon} + \int_\varepsilon^1\right)\frac{1}{x}\dif x = 0$）。区别在于柯西主值要求对称挖去奇点邻域使正负无穷抵消，而普通反常积分要求两段各自独立收敛。
+对 $0<h,k<1$，原函数为 $\ln|x|$，所以
+
+$$
+\begin{aligned}
+\int_{-1}^{-h}\frac{\dif x}x&=\ln h\to-\infty,\\
+\int_k^1\frac{\dif x}x&=-\ln k\to+\infty.
+\end{aligned}
+$$ {numbered=false}
+
+没有一段有有限极限，故普通反常积分发散。若先令 $h=k$，两项相加恒等于零，故主值为零。若令 $h=2k$，和却恒为 $\ln2$。主值只规定一种截断方式，不能保证两侧独立收敛。学习测度论后可与 @ref(ex-mt-37, text="实分析第 37 题") 的正负部积分对照。
 :::
 
 ::: exercise {#ex-calc-45 title="曲线围成的面积"}
@@ -6386,4 +6428,152 @@ I_{2m}
 $$ {numbered=false}
 
 于是所求数列等于 $\frac{\sqrt2}{\pi}\sqrt{2m}\,I_{2m}$。由 @ref(ex-calc-313)，极限为 $\frac{\sqrt2}{\pi}\sqrt{\pi/2}=1/\sqrt\pi$。
+:::
+
+### 反常积分与柯西主值
+
+::: exercise {#ex-calc-315 title="基础 · 临界幂上的对数"}
+对实数 $q$，判断下列积分的收敛性并求出收敛时的值。
+
+$$
+\int_{\mathrm e}^{+\infty}\frac{\dif x}{x(\ln x)^q}.
+$$ {numbered=false}
+
+**提示**　新变量 $t=\ln x$ 使下限变成 $1$。
+:::
+
+::: solution {fold="closed"}
+在 $[\mathrm e,R]$ 上换元得 $\int_1^{\ln R} t^{-q}\dif t$。当 $R\to+\infty$ 时，$\ln R$ 也趋于正无穷，故由 @ref(eq-calc-p-infty)，恰在 $q>1$ 时收敛，值为 $1/(q-1)$。特别地，$q=1$ 时截断积分为 $\ln\ln R$，仍发散。
+:::
+
+::: exercise {#ex-calc-316 title="判别 · 两个参数分别控制哪一端"}
+对实数 $\alpha,\beta$，求积分
+
+$$
+\int_0^{+\infty}\frac{x^{\alpha-1}}{(1+x)^\beta}\dif x
+$$ {numbered=false}
+
+收敛的充要条件。条件取等号时也要说明理由。
+
+**提示**　在 $0$ 附近保留分子，在无穷远处提取分母的最高次幂。
+:::
+
+::: solution {fold="closed"}
+在 $1$ 处分开。零点附近与 $x^{\alpha-1}$ 相比，比值 $(1+x)^{-\beta}$ 趋于 $1$，故需要且只需要 $1-\alpha<1$，即 $\alpha>0$。
+
+无穷远处与 $x^{\alpha-1-\beta}$ 相比，比值 $(1+1/x)^{-\beta}$ 也趋于 $1$。需要且只需要 $1+\beta-\alpha>1$，即 $\beta>\alpha$。综上，条件为 $0<\alpha<\beta$。若 $\alpha=0$ 或 $\beta=\alpha$，相应端点与 $1/x$ 同敛散，故不能取等号。
+:::
+
+::: exercise {#ex-calc-317 title="反例 · 总面积有限而高度不趋零"}
+在 $[0,+\infty)$ 上，每个正整数 $n$ 处有一个高为 $1$ 的等腰三角形，底边中点为 $n$，底边长 $2^{-n}$。令 $f$ 的图形由这些三角形的两腰及其余部分的横轴组成。证明 $f$ 连续且积分收敛，求积分值，并讨论 $f(x)$ 在正无穷处的极限。
+
+**提示**　先把上限取在两个三角形之间，再用非负性控制其余上限。
+:::
+
+::: solution {fold="closed"}
+底边半长至多 $1/4$，相邻底边互不相交。每个有限区间只遇到有限多个三角形，各腰在底端与横轴相接，故连续。
+
+第 $n$ 个三角形面积为 $2^{-n-1}$。到 $N+1/2$ 为止恰好包含前 $N$ 个，面积和为 $(1-2^{-N})/2$。任意更大的上限所得的面积不少于此数，又不超过某个更大的有限和，因而不超过 $1/2$。夹逼得积分为 $1/2$。但 $f(n)=1$ 且 $f(n+1/2)=0$，故函数没有极限。
+:::
+
+::: exercise {#ex-calc-318 title="证明 · 单调性对尾部高度的限制"}
+设 $f$ 在 $[1,+\infty)$ 上非负且单调不增，$\int_1^{+\infty} f(x)\dif x$ 收敛。证明 $xf(x)\to0$。反过来成立吗？
+
+**提示**　用 $[x/2,x]$ 上的最小值估计积分。逆命题可试第 315 题中的临界情形。
+:::
+
+::: solution {fold="closed"}
+若 $x\ge2$，则
+
+$$
+0\le\frac x2 f(x)\le\int_{x/2}^x f(t)\dif t.
+$$ {numbered=false}
+
+因 $x/2\to+\infty$，由 @ref(thm-calc-integral-cauchy)，右端趋于零，故 $xf(x)\to0$。
+
+在 $[1,\mathrm e]$ 上令 $f=1/\mathrm e$，在其后取 $f(x)=1/(x\ln x)$。两段接合，且非负不增。此时 $xf(x)=1/\ln x\to0$，但由 @ref(ex-calc-315) 知尾部积分发散。
+:::
+
+::: exercise {#ex-calc-319 title="估计 · 修正振荡积分的截断误差"}
+令 $E(R)=\int_R^{+\infty}(\sin x)/x\dif x$，$R>0$。证明
+
+$$
+\left|E(R)-\frac{\cos R}R\right|\le\frac2{R^2}.
+$$ {numbered=false}
+
+若取 $R=(n+1/2)\pi$，误差界有什么改进？
+
+**提示**　对 @ref(thm-calc-sinc) 证明中剩下的余弦积分再分部一次。
+:::
+
+::: solution {fold="closed"}
+第一次分部后，左边绝对值内的差是 $-\int_R^{+\infty}(\cos x)/x^2\dif x$。对这个余弦积分先在有限区间分部，再让上限趋于无穷，因 $\sin x/x^2\to0$，得
+
+$$
+\begin{aligned}
+&\int_R^{+\infty}\frac{\cos x}{x^2}\dif x\\
+&=-\frac{\sin R}{R^2}
++2\int_R^{+\infty}\frac{\sin x}{x^3}\dif x.
+\end{aligned}
+$$ {numbered=false}
+
+右端绝对值至多为 $1/R^2+2\int_R^{+\infty}x^{-3}\dif x=2/R^2$。所给上限使 $\cos R=0$，此时直接截断就有二次衰减的误差界，比原来的 $2/R$ 多出一个因子 $1/R$。
+:::
+
+::: exercise {#ex-calc-320 title="换元 · 奇点附近的无限振荡"}
+判断 $\int_0^1 \frac{\sin(1/x)}x\dif x$ 是绝对收敛、条件收敛还是发散。把分母 $x$ 改为 $x^2$ 呢？
+
+**提示**　取 $t=1/x$，同时追踪振荡的频率和微分因子。
+:::
+
+::: solution {fold="closed"}
+下限截到 $h>0$，则 $\dif x=-\dif t/t^2$。第一问化为 $\int_1^{1/h}(\sin t)/t\dif t$，对绝对值也能作同一换元。由 @ref(thm-calc-sinc)，去掉有限的前段不改变收敛性，故条件收敛。
+
+第二问化为 $\int_1^{1/h}\sin t\dif t=\cos1-\cos(1/h)$。让 $1/h$ 分别走过偶数倍和奇数倍的 $\pi$，得到两个不同的极限，故发散。
+:::
+
+::: exercise {#ex-calc-321 title="证明 · 从分子中减去奇点处的值"}
+设 $f$ 在 $[a,b]$ 上有连续导数，$a<c<b$。令 $g(x)=(f(x)-f(c))/(x-c)$，并令 $g(c)=f'(c)$。证明
+
+$$
+\begin{aligned}
+&\operatorname{PV}\int_a^b\frac{f(x)}{x-c}\dif x\\
+&=\int_a^b g(x)\dif x\\
+&\quad+f(c)\ln\frac{b-c}{c-a}.
+\end{aligned}
+$$ {numbered=false}
+
+普通反常积分在什么条件下收敛？
+
+**提示**　差商可连续补值。对余下的常数分子单独计算对称截断。
+:::
+
+::: solution {fold="closed"}
+由导数定义，$g$ 在 $c$ 连续，因而在整个闭区间上连续。对 $x\ne c$，原被积函数等于 $g(x)+f(c)/(x-c)$。对称删去长度为 $2h$ 的区间时，$g$ 的积分改变至多 $2h\max |g|$，故其极限为完整积分。
+
+对 $1/(x-c)$，左段积分为 $\ln h-\ln(c-a)$，右段为 $\ln(b-c)-\ln h$，相加即得所述对数项。若 $f(c)\ne0$，两个单侧对数都发散，加上有有限积分的 $g$ 无法改变这一点。若 $f(c)=0$，只余连续补值后的 $g$，故普通积分恰在此时收敛。
+:::
+
+::: exercise {#ex-calc-322 title="综合 · 把非负积分化成狄利克雷积分"}
+对实数 $b$，证明下列积分收敛并求值。
+
+$$
+J(b)=\int_0^{+\infty}\frac{1-\cos(bx)}{x^2}\dif x.
+$$ {numbered=false}
+
+**提示**　先检查两端，利用参数的偶性，再在截断区间分部积分。
+:::
+
+::: solution {fold="closed"}
+当 $b=0$ 时积分为零。对 $b\ne0$，令 $c=|b|$。零点处被积函数趋于 $c^2/2$，无穷远处介于 $0$ 和 $2/x^2$ 之间，所以两端都收敛。在 $[h,R]$ 上，
+
+$$
+\begin{aligned}
+&\int_h^R\frac{1-\cos(cx)}{x^2}\dif x\\
+&=\left[-\frac{1-\cos(cx)}x\right]_h^R\\
+&\quad+c\int_h^R\frac{\sin(cx)}x\dif x.
+\end{aligned}
+$$ {numbered=false}
+
+上端边界项绝对值至多为 $2/R$，下端因 $1-\cos(ch)\sim c^2h^2/2$ 也趋于零。最后一个积分取 $t=cx$，上下限变为 $ch,cR$，由 @ref(eq-calc-sinc-value) 得极限 $\pi/2$。所以 $J(b)=\pi|b|/2$，也包含 $b=0$。
 :::
