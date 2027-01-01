@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="338" viewBox="0 0 448 338" role="img" aria-labelledby="title desc">
+  <title id="title">四种收敛区间</title>
+  <desc id="desc">四行从上到下分别是两端开、左闭右开、左开右闭、两端闭。三个对齐的横坐标为负一、一和三。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+    .curve { stroke-width:3; stroke-linejoin:round }
+    .guide { stroke-width:1.6; stroke-dasharray:5 5 }
+  </style>
+  <text x="151" y="31" class="" style="fill:var(--ink)">−1</text>
+  <path class="guide" d="M151 41V63M151 87V137M151 161V211M151 235V285M151 309V316" style="stroke:var(--axis)"/>
+  <text x="284" y="31" class="" style="fill:var(--ink)">1</text>
+  <path class="guide" d="M284 41V316" style="stroke:var(--axis)"/>
+  <text x="417" y="31" class="" style="fill:var(--ink)">3</text>
+  <path class="guide" d="M417 41V63M417 87V137M417 161V211M417 235V285M417 309V316" style="stroke:var(--axis)"/>
+  <text x="60" y="32" class="math" style="fill:var(--ink)">cₙ</text>
+  <text x="62" y="82" class="math" style="fill:var(--ink)">1</text>
+  <path class="curve" d="M159 75H409" style="stroke:var(--a);stroke-width:5"/>
+  <path class="" d="M284 67v16" style="stroke:var(--ink)"/>
+  <circle cx="151" cy="75" r="9" style="stroke:var(--b);stroke-width:3;fill:none"/>
+  <circle cx="417" cy="75" r="9" style="stroke:var(--b);stroke-width:3;fill:none"/>
+  <text x="62" y="156" class="math" style="fill:var(--ink)">1/n</text>
+  <path class="curve" d="M159 149H409" style="stroke:var(--a);stroke-width:5"/>
+  <path class="" d="M284 141v16" style="stroke:var(--ink)"/>
+  <circle cx="151" cy="149" r="9" style="stroke:var(--b);stroke-width:3;fill:var(--b)"/>
+  <circle cx="417" cy="149" r="9" style="stroke:var(--b);stroke-width:3;fill:none"/>
+  <text x="62" y="230" class="math" style="fill:var(--ink)">(−1)<tspan dy="-9" font-size="16">n−1</tspan><tspan dy="9">/n</tspan></text>
+  <path class="curve" d="M159 223H409" style="stroke:var(--a);stroke-width:5"/>
+  <path class="" d="M284 215v16" style="stroke:var(--ink)"/>
+  <circle cx="151" cy="223" r="9" style="stroke:var(--b);stroke-width:3;fill:none"/>
+  <circle cx="417" cy="223" r="9" style="stroke:var(--b);stroke-width:3;fill:var(--b)"/>
+  <text x="62" y="304" class="math" style="fill:var(--ink)">1/n²</text>
+  <path class="curve" d="M159 297H409" style="stroke:var(--a);stroke-width:5"/>
+  <path class="" d="M284 289v16" style="stroke:var(--ink)"/>
+  <circle cx="151" cy="297" r="9" style="stroke:var(--b);stroke-width:3;fill:var(--b)"/>
+  <circle cx="417" cy="297" r="9" style="stroke:var(--b);stroke-width:3;fill:var(--b)"/>
+</svg>

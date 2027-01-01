@@ -34,7 +34,7 @@ $$ {#eq-ca-cauchy-hadamard}
 ### 泰勒级数
 
 ::: theorem {#thm-ca-taylor title="泰勒展开定理（Taylor's Theorem）"}
-若函数 $f$ 在开圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内解析，则在此圆盘内 $f\left(z\right)$ 可唯一地展开为收敛幂级数（复泰勒级数，实函数的级数表示条件见 @ref(sec-calc-taylor)）：
+若函数 $f$ 在开圆盘 $\left\lvert z - z_0 \right\rvert < R$ 内解析，则在此圆盘内 $f\left(z\right)$ 可唯一地展开为收敛幂级数（复泰勒级数，实函数的级数表示条件见 @ref(sec-calc-taylor-series)）：
 
 $$
 \begin{aligned}

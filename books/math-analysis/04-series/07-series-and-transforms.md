@@ -1,23 +1,13 @@
 ---
-id: ch-calc-power-series
-title: 幂级数、泰勒展开与积分变换
+id: ch-calc-taylor-series
+title: 泰勒展开与积分变换
 ---
 
-# 幂级数、泰勒展开与积分变换
+# 泰勒展开与积分变换
 
-由 @ref(thm-calc-weierstrass-m, text="优级数判别法")、@ref(thm-calc-term-integral, text="逐项积分") 与 @ref(thm-calc-term-derivative, text="逐项求导") 研究幂级数在收敛区间内部的性质[@apostol-calculus; @rudin-pma]。再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
+## 泰勒级数与解析性 {#sec-calc-taylor-series}
 
-## 幂级数与泰勒展开 {#sec-calc-taylor}
-
-### 幂级数、收敛半径与解析函数
-
-以 $a$ 为展开中心的幂级数（Power Series）形如 $\displaystyle \sum_{n=0}^\infty c_n \left(x - a\right)^n$。根据柯西–阿达马公式（Cauchy–Hadamard Formula），其收敛半径 $R \in \left[0, +\infty\right]$ 由
-
-$$
-\frac{1}{R} = \limsup_{n \to \infty} \left\lvert c_n \right\rvert^{1/n}
-$$ {#eq-calc-cauchy-hadamard}
-
-唯一确定（若 $\displaystyle \lim \left\lvert c_{n+1}/c_n \right\rvert$ 存在，亦等于 $1 / R$）。幂级数在开区间 $\left(a - R, a + R\right)$ 内绝对收敛，在任意闭子区间 $\left[a - r, a + r\right]$（$r < R$）上由魏尔斯特拉斯判别法 @ref(thm-calc-weierstrass-m) 一致收敛，而在 $\left\lvert x - a \right\rvert > R$ 处发散；端点 $x = a \pm R$ 的敛散性则需单独判别。由此，幂级数在收敛开区间内部可以任意次逐项求导和逐项积分，且不改变收敛半径。
+由 @ref(eq-calc-power-coefficient, text="幂级数的系数公式")，若函数在中心附近等于某个幂级数，它的各阶导数就决定了全部系数。这里考察反过来从导数恢复函数的条件[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
 
 ::: remark
 若函数 $f$ 在每一点的某邻域内都能表示为收敛的幂级数，称 $f$ 为实解析函数（Real Analytic Function）。解析函数必属于 $C^\infty$ 类，但反之不成立：经典反例 $g\left(x\right) = \mathrm{e}^{-1/x^2}$（$x \neq 0$）、$g\left(0\right) = 0$ 在原点处无穷阶可导且满足 $g^{(n)}\left(0\right) = 0$（$\forall n \geq 0$），其在原点的泰勒级数恒为零，却仅在 $x = 0$ 这一点等于 $g\left(x\right)$。

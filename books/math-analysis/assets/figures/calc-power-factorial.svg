@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="338" viewBox="0 0 448 338" role="img" aria-labelledby="title desc">
+  <title id="title">阶乘项由小变大</title>
+  <desc id="desc">在距中心十分之一处，第 n 次项大小为 n 的阶乘除以四十的 n 次幂。纵轴表示项的大小以十为底的对数，第 39 次与第 40 次并列最小。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+    .curve { stroke-width:3; stroke-linejoin:round }
+    .guide { stroke-width:1.6; stroke-dasharray:5 5 }
+  </style>
+  <path class="" d="M54 19V293H432M48 29L54 19L60 29M422 287L432 293L422 299" style="stroke:var(--axis)"/>
+  <path class="guide" d="M54 65H414" style="stroke:var(--axis)"/>
+  <text x="29" y="71" class="" style="fill:var(--ink)">0</text>
+  <path class="guide" d="M54 113H414" style="stroke:var(--axis)"/>
+  <text x="29" y="119" class="" style="fill:var(--ink)">−4</text>
+  <path class="guide" d="M54 161H414" style="stroke:var(--axis)"/>
+  <text x="29" y="167" class="" style="fill:var(--ink)">−8</text>
+  <path class="guide" d="M54 209H414" style="stroke:var(--axis)"/>
+  <text x="29" y="215" class="" style="fill:var(--ink)">−12</text>
+  <path class="guide" d="M54 257H414" style="stroke:var(--axis)"/>
+  <text x="29" y="263" class="" style="fill:var(--ink)">−16</text>
+  <text x="137" y="25" class="math" style="fill:var(--ink)">log₁₀(n! / 40ⁿ)</text>
+  <text x="435" y="323" class="math" style="fill:var(--ink)">n</text>
+  <path class="" d="M54.0 293v6" style="stroke:var(--axis)"/>
+  <text x="54.0" y="321" class="" style="fill:var(--ink)">0</text>
+  <path class="" d="M119.0 293v6" style="stroke:var(--axis)"/>
+  <text x="119.0" y="321" class="" style="fill:var(--ink)">20</text>
+  <path class="" d="M184.0 293v6" style="stroke:var(--axis)"/>
+  <text x="184.0" y="321" class="" style="fill:var(--ink)">40</text>
+  <path class="" d="M249.0 293v6" style="stroke:var(--axis)"/>
+  <text x="249.0" y="321" class="" style="fill:var(--ink)">60</text>
+  <path class="" d="M314.0 293v6" style="stroke:var(--axis)"/>
+  <text x="314.0" y="321" class="" style="fill:var(--ink)">80</text>
+  <path class="" d="M379.0 293v6" style="stroke:var(--axis)"/>
+  <text x="379.0" y="321" class="" style="fill:var(--ink)">100</text>
+  <path class="guide" d="M184 293V259" style="stroke:var(--axis)"/>
+  <circle cx="54.00" cy="65.000" r="2.05" fill="var(--a)"/>
+  <circle cx="57.25" cy="84.225" r="2.05" fill="var(--a)"/>
+  <circle cx="60.50" cy="99.837" r="2.05" fill="var(--a)"/>
+  <circle cx="63.75" cy="113.336" r="2.05" fill="var(--a)"/>
+  <circle cx="67.00" cy="125.336" r="2.05" fill="var(--a)"/>
+  <circle cx="70.25" cy="136.173" r="2.05" fill="var(--a)"/>
+  <circle cx="73.50" cy="146.060" r="2.05" fill="var(--a)"/>
+  <circle cx="76.75" cy="155.144" r="2.05" fill="var(--a)"/>
+  <circle cx="80.00" cy="163.532" r="2.05" fill="var(--a)"/>
+  <circle cx="83.25" cy="171.305" r="2.05" fill="var(--a)"/>
+  <circle cx="86.50" cy="178.530" r="2.05" fill="var(--a)"/>
+  <circle cx="89.75" cy="185.258" r="2.05" fill="var(--a)"/>
+  <circle cx="93.00" cy="191.533" r="2.05" fill="var(--a)"/>
+  <circle cx="96.25" cy="197.390" r="2.05" fill="var(--a)"/>
+  <circle cx="99.50" cy="202.861" r="2.05" fill="var(--a)"/>
+  <circle cx="102.75" cy="207.973" r="2.05" fill="var(--a)"/>
+  <circle cx="106.00" cy="212.748" r="2.05" fill="var(--a)"/>
+  <circle cx="109.25" cy="217.207" r="2.05" fill="var(--a)"/>
+  <circle cx="112.50" cy="221.369" r="2.05" fill="var(--a)"/>
+  <circle cx="115.75" cy="225.249" r="2.05" fill="var(--a)"/>
+  <circle cx="119.00" cy="228.861" r="2.05" fill="var(--a)"/>
+  <circle cx="122.25" cy="232.219" r="2.05" fill="var(--a)"/>
+  <circle cx="125.50" cy="235.335" r="2.05" fill="var(--a)"/>
+  <circle cx="128.75" cy="238.219" r="2.05" fill="var(--a)"/>
+  <circle cx="132.00" cy="240.881" r="2.05" fill="var(--a)"/>
+  <circle cx="135.25" cy="243.330" r="2.05" fill="var(--a)"/>
+  <circle cx="138.50" cy="245.575" r="2.05" fill="var(--a)"/>
+  <circle cx="141.75" cy="247.624" r="2.05" fill="var(--a)"/>
+  <circle cx="145.00" cy="249.482" r="2.05" fill="var(--a)"/>
+  <circle cx="148.25" cy="251.158" r="2.05" fill="var(--a)"/>
+  <circle cx="151.50" cy="252.658" r="2.05" fill="var(--a)"/>
+  <circle cx="154.75" cy="253.986" r="2.05" fill="var(--a)"/>
+  <circle cx="158.00" cy="255.149" r="2.05" fill="var(--a)"/>
+  <circle cx="161.25" cy="256.152" r="2.05" fill="var(--a)"/>
+  <circle cx="164.50" cy="256.999" r="2.05" fill="var(--a)"/>
+  <circle cx="167.75" cy="257.694" r="2.05" fill="var(--a)"/>
+  <circle cx="171.00" cy="258.243" r="2.05" fill="var(--a)"/>
+  <circle cx="174.25" cy="258.650" r="2.05" fill="var(--a)"/>
+  <circle cx="177.50" cy="258.917" r="2.05" fill="var(--a)"/>
+  <circle cx="180.75" cy="259.049" r="2.9" fill="var(--ink)"/>
+  <circle cx="184.00" cy="259.049" r="2.9" fill="var(--ink)"/>
+  <circle cx="187.25" cy="258.920" r="2.05" fill="var(--b)"/>
+  <circle cx="190.50" cy="258.666" r="2.05" fill="var(--b)"/>
+  <circle cx="193.75" cy="258.289" r="2.05" fill="var(--b)"/>
+  <circle cx="197.00" cy="257.792" r="2.05" fill="var(--b)"/>
+  <circle cx="200.25" cy="257.179" r="2.05" fill="var(--b)"/>
+  <circle cx="203.50" cy="256.450" r="2.05" fill="var(--b)"/>
+  <circle cx="206.75" cy="255.610" r="2.05" fill="var(--b)"/>
+  <circle cx="210.00" cy="254.660" r="2.05" fill="var(--b)"/>
+  <circle cx="213.25" cy="253.602" r="2.05" fill="var(--b)"/>
+  <circle cx="216.50" cy="252.439" r="2.05" fill="var(--b)"/>
+  <circle cx="219.75" cy="251.173" r="2.05" fill="var(--b)"/>
+  <circle cx="223.00" cy="249.806" r="2.05" fill="var(--b)"/>
+  <circle cx="226.25" cy="248.339" r="2.05" fill="var(--b)"/>
+  <circle cx="229.50" cy="246.775" r="2.05" fill="var(--b)"/>
+  <circle cx="232.75" cy="245.115" r="2.05" fill="var(--b)"/>
+  <circle cx="236.00" cy="243.362" r="2.05" fill="var(--b)"/>
+  <circle cx="239.25" cy="241.516" r="2.05" fill="var(--b)"/>
+  <circle cx="242.50" cy="239.580" r="2.05" fill="var(--b)"/>
+  <circle cx="245.75" cy="237.554" r="2.05" fill="var(--b)"/>
+  <circle cx="249.00" cy="235.441" r="2.05" fill="var(--b)"/>
+  <circle cx="252.25" cy="233.242" r="2.05" fill="var(--b)"/>
+  <circle cx="255.50" cy="230.958" r="2.05" fill="var(--b)"/>
+  <circle cx="258.75" cy="228.591" r="2.05" fill="var(--b)"/>
+  <circle cx="262.00" cy="226.141" r="2.05" fill="var(--b)"/>
+  <circle cx="265.25" cy="223.611" r="2.05" fill="var(--b)"/>
+  <circle cx="268.50" cy="221.001" r="2.05" fill="var(--b)"/>
+  <circle cx="271.75" cy="218.313" r="2.05" fill="var(--b)"/>
+  <circle cx="275.00" cy="215.547" r="2.05" fill="var(--b)"/>
+  <circle cx="278.25" cy="212.706" r="2.05" fill="var(--b)"/>
+  <circle cx="281.50" cy="209.790" r="2.05" fill="var(--b)"/>
+  <circle cx="284.75" cy="206.799" r="2.05" fill="var(--b)"/>
+  <circle cx="288.00" cy="203.736" r="2.05" fill="var(--b)"/>
+  <circle cx="291.25" cy="200.601" r="2.05" fill="var(--b)"/>
+  <circle cx="294.50" cy="197.395" r="2.05" fill="var(--b)"/>
+  <circle cx="297.75" cy="194.119" r="2.05" fill="var(--b)"/>
+  <circle cx="301.00" cy="190.774" r="2.05" fill="var(--b)"/>
+  <circle cx="304.25" cy="187.360" r="2.05" fill="var(--b)"/>
+  <circle cx="307.50" cy="183.880" r="2.05" fill="var(--b)"/>
+  <circle cx="310.75" cy="180.333" r="2.05" fill="var(--b)"/>
+  <circle cx="314.00" cy="176.721" r="2.05" fill="var(--b)"/>
+  <circle cx="317.25" cy="173.044" r="2.05" fill="var(--b)"/>
+  <circle cx="320.50" cy="169.303" r="2.05" fill="var(--b)"/>
+  <circle cx="323.75" cy="165.498" r="2.05" fill="var(--b)"/>
+  <circle cx="327.00" cy="161.632" r="2.05" fill="var(--b)"/>
+  <circle cx="330.25" cy="157.704" r="2.05" fill="var(--b)"/>
+  <circle cx="333.50" cy="153.714" r="2.05" fill="var(--b)"/>
+  <circle cx="336.75" cy="149.665" r="2.05" fill="var(--b)"/>
+  <circle cx="340.00" cy="145.556" r="2.05" fill="var(--b)"/>
+  <circle cx="343.25" cy="141.388" r="2.05" fill="var(--b)"/>
+  <circle cx="346.50" cy="137.162" r="2.05" fill="var(--b)"/>
+  <circle cx="349.75" cy="132.878" r="2.05" fill="var(--b)"/>
+  <circle cx="353.00" cy="128.537" r="2.05" fill="var(--b)"/>
+  <circle cx="356.25" cy="124.140" r="2.05" fill="var(--b)"/>
+  <circle cx="359.50" cy="119.687" r="2.05" fill="var(--b)"/>
+  <circle cx="362.75" cy="115.179" r="2.05" fill="var(--b)"/>
+  <circle cx="366.00" cy="110.617" r="2.05" fill="var(--b)"/>
+  <circle cx="369.25" cy="106.000" r="2.05" fill="var(--b)"/>
+  <circle cx="372.50" cy="101.330" r="2.05" fill="var(--b)"/>
+  <circle cx="375.75" cy="96.607" r="2.05" fill="var(--b)"/>
+  <circle cx="379.00" cy="91.832" r="2.05" fill="var(--b)"/>
+  <circle cx="382.25" cy="87.005" r="2.05" fill="var(--b)"/>
+  <circle cx="385.50" cy="82.126" r="2.05" fill="var(--b)"/>
+  <circle cx="388.75" cy="77.197" r="2.05" fill="var(--b)"/>
+  <circle cx="392.00" cy="72.217" r="2.05" fill="var(--b)"/>
+  <circle cx="395.25" cy="67.188" r="2.05" fill="var(--b)"/>
+  <circle cx="398.50" cy="62.109" r="2.05" fill="var(--b)"/>
+  <circle cx="401.75" cy="56.981" r="2.05" fill="var(--b)"/>
+  <circle cx="405.00" cy="51.805" r="2.05" fill="var(--b)"/>
+  <circle cx="408.25" cy="46.580" r="2.05" fill="var(--b)"/>
+  <circle cx="411.50" cy="41.308" r="2.05" fill="var(--b)"/>
+  <text x="183" y="231" class="" style="fill:var(--ink)">39, 40</text>
+  <path class="" d="M182 236v14" style="stroke:var(--axis)"/>
+</svg>

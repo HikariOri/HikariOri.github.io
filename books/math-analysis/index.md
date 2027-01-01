@@ -52,4 +52,6 @@ parts:
 
 [函数列与一致收敛](chapters/ch-calc-series-functions.html)从幂函数和移动尖峰出发，讨论什么时候能对整个区间保证同样的近似精度。若要把无穷多项分别积分或求导，可先看[反正切级数](chapters/ch-calc-function-series.html#exa-calc-term-atan)在端点的误差，再比较[逐项求导的条件](chapters/ch-calc-function-series.html#thm-calc-term-derivative)。
 
+[幂级数与收敛区间](chapters/ch-calc-power-series.html)讨论展开中心离取值点多远时仍能求和。先从系数求出[收敛半径](chapters/ch-calc-power-series.html#eq-calc-cauchy-hadamard)，再比较[同一半径下的四种区间](chapters/ch-calc-power-series.html#fig-calc-power-ends)。
+
 [矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

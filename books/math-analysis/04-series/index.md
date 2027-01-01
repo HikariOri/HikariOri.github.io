@@ -7,8 +7,9 @@ chapters:
   - 03-alternating-series.md
   - 04-uniform-convergence.md
   - 05-function-series.md
+  - 06-power-series.md
   - lab-04-series.ipynb
-  - 06-series-and-transforms.md
+  - 07-series-and-transforms.md
 ---
 
 # 无穷级数与函数项级数
@@ -27,4 +28,6 @@ chapters:
 
 **交换运算次序**　[函数项级数与逐项运算](../chapters/ch-calc-function-series.html)从[优级数判别法](../chapters/ch-calc-function-series.html#thm-calc-weierstrass-m)估计尾和。先看[逐项积分](../chapters/ch-calc-function-series.html#thm-calc-term-integral)怎样控制面积误差，再看[逐项求导](../chapters/ch-calc-function-series.html#thm-calc-term-derivative)为什么还需要一点的函数值。做[第 363 题](../chapters/ch-calc-exercises.html#ex-calc-363)至[第 370 题](../chapters/ch-calc-exercises.html#ex-calc-370)，用实验 13–15 比较面积、高度与斜率的误差。
 
-**后续专题**　从[反正切级数](../chapters/ch-calc-function-series.html#eq-calc-atan-series)进入[幂级数与泰勒展开](../chapters/ch-calc-power-series.html#sec-calc-taylor)及[傅里叶分析与积分变换](../chapters/ch-calc-power-series.html#sec-calc-fourier)。[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中有正弦函数的多项式逼近和方波的傅里叶部分和。
+**半径与端点**　从[反正切级数](../chapters/ch-calc-function-series.html#eq-calc-atan-series)进入[幂级数与收敛区间](../chapters/ch-calc-power-series.html#sec-calc-taylor)。用[柯西–阿达马公式](../chapters/ch-calc-power-series.html#eq-calc-cauchy-hadamard)求半径，在[左右端点](../chapters/ch-calc-power-series.html#fig-calc-power-ends)分别检验。比较[逐项运算](../chapters/ch-calc-power-series.html#thm-calc-power-calculus)前后的收敛区间，做[第 55 题](../chapters/ch-calc-exercises.html#ex-calc-55)和[第 371 题](../chapters/ch-calc-exercises.html#ex-calc-371)至[第 378 题](../chapters/ch-calc-exercises.html#ex-calc-378)。用实验 16–18 检查通项大小、端点部分和及截断精度。
+
+**后续专题**　[泰勒级数与解析性](../chapters/ch-calc-taylor-series.html#sec-calc-taylor-series)讨论怎样由各阶导数恢复函数。阅读[傅里叶分析与积分变换](../chapters/ch-calc-taylor-series.html#sec-calc-fourier)时，可对照[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中正弦函数的多项式逼近和方波的傅里叶部分和。

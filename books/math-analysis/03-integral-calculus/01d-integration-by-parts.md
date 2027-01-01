@@ -372,7 +372,7 @@ $$ {numbered=false}
 
 **佩亚诺余项。** 固定 $n\ge1$，若在中心的一个闭邻域上满足本章条件，可取统一的 $L$。将误差界除以 $|h|^n$，右边为 $L|h|/(n+1)!$，随 $h\to0$ 趋零，所以 $R_n=o(h^n)$。@ref(thm-calc-taylor-peano, text="佩亚诺公式") 本身只需 $f^{(n-1)}$ 在中心附近存在且在中心可导，无须再多求一阶导数。
 
-若固定 $x$ 而让 $n$ 增大，各阶导数的界也会变。要断言函数等于它的 @ref(sec-calc-taylor, text="泰勒级数")，还得证明这时 $R_n(x;a)\to0$。
+若固定 $x$ 而让 $n$ 增大，各阶导数的界也会变。要断言函数等于它的 @ref(sec-calc-taylor-series, text="泰勒级数")，还得证明这时 $R_n(x;a)\to0$。
 
 ## 用权重估计误差 {#sec-calc-ibp-error}
 
