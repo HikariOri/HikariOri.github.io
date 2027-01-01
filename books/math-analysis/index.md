@@ -20,6 +20,7 @@ parts:
   - 01-mathematical-analysis
   - 02-differential-calculus
   - 03-integral-calculus
+  - 04-series
   - 02-vector-analysis
   - 03-real-analysis
   - 04-complex-analysis
@@ -46,5 +47,7 @@ parts:
 若积分区间无限延伸，函数趋于零是否足够？看[尾部的积分](chapters/ch-calc-improper.html#thm-calc-integral-cauchy)怎样回答这个问题。遇到区间内部的奇点时，还要分清[普通收敛与柯西主值](chapters/ch-calc-improper.html#def-calc-pv)。
 
 计算体积时，先画出[截面](chapters/ch-calc-integral-applications.html#fig-calc-washers)，检查转轴是否穿过区域。计算[旋转曲面的侧面积](chapters/ch-calc-integral-applications.html#eq-calc-surface)时，则要看一小段曲线实际有多长。
+
+[无穷级数与函数项级数](parts/part-calc-series.html) 从一个问题开始。每次添上的量越来越小，累积量就一定有极限吗？比较[调和级数的成段增量](chapters/ch-calc-series-transforms.html#fig-calc-harmonic-blocks)与[等比级数的余项](chapters/ch-calc-series-transforms.html#eq-calc-geometric-tail)，可以看清两种不同的收敛要求。
 
 [矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

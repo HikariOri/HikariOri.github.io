@@ -1,19 +1,13 @@
 ---
-id: ch-calc-series-transforms
-title: "无穷级数、泰勒展开与积分变换"
+id: ch-calc-series-topics
+title: 收敛判别法、函数项级数与积分变换
 ---
 
-# 无穷级数、泰勒展开与积分变换
+# 收敛判别法、函数项级数与积分变换
 
-微积分的核心思想之一是用简单的基本函数去逼近并分解复杂函数。本章沿着两条互补的主线展开：其一是从数项级数与一致收敛出发，研究幂级数与泰勒多项式逼近原函数的条件[@apostol-calculus; @rudin-pma]；其二是基于三角函数与复指数的正交性，构建全局频域分解的傅里叶级数、连续傅里叶变换、卷积定理与拉普拉斯变换[@stein-shakarchi-fourier]。
+## 数项级数的判别与函数列的收敛
 
-## 数项级数与函数项级数 {#sec-calc-series}
-
-### 数项级数与收敛判别法
-
-给定实数列 $\left\{a_n\right\}_{n=1}^\infty$，定义其部分和数列 $\displaystyle S_N = \sum_{n=1}^N a_n$。若极限 $\displaystyle S = \lim_{N \to \infty} S_N$ 有限存在，则称无穷级数 $\displaystyle \sum_{n=1}^\infty a_n$ 收敛且和为 $S$；否则称其发散。最基本的基准级数包括：等比级数 $\displaystyle \sum_{n=0}^\infty a r^n$（当且仅当 $\left\lvert r \right\rvert < 1$ 时收敛于 $\frac{a}{1 - r}$）、调和级数 $\displaystyle \sum_{n=1}^\infty \frac{1}{n}$（发散）、$p$-级数 $\displaystyle \sum_{n=1}^\infty \frac{1}{n^p}$（当且仅当 $p > 1$ 时收敛）以及裂项相消级数。
-
-若级数 $\displaystyle \sum a_n$ 收敛，则必满足必要条件 $\displaystyle \lim_{n \to \infty} a_n = 0$（其逆否命题即通项判别法）。若 $\displaystyle \sum \left\lvert a_n \right\rvert$ 收敛，称原级数绝对收敛（Absolute Convergence）；由柯西准则可知绝对收敛必蕴含收敛，且任意重排不改变级数和。若 $\displaystyle \sum a_n$ 收敛但 $\displaystyle \sum \left\lvert a_n \right\rvert$ 发散，称条件收敛（Conditional Convergence），例如交错调和级数 $\displaystyle \sum_{n=1}^\infty \frac{\left(-1\right)^{n-1}}{n} = \ln 2$。常用收敛判别法系统归纳于@ref(tab-calc-series-tests)。
+由 @ref(thm-calc-series-cauchy, text="级数的柯西准则") 可以直接判断一些级数的收敛性。下表列出更常用的判别法。后文从数项级数推广到函数列与函数项级数，讨论幂级数和泰勒多项式逼近原函数的条件[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
 
 ::: table {#tab-calc-series-tests caption="数项级数常用收敛判别法汇总"}
 | **判别法** | **适用条件与核心判据** |

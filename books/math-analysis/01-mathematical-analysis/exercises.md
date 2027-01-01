@@ -55,6 +55,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-integral-applications) 后可做 @ref(ex-calc-45) 至 @ref(ex-calc-50) 和 @ref(ex-calc-323) 至 @ref(ex-calc-330)，练习选取截面、估计误差、计算变力做功与概率加权平均。
 
+学习 @ref(ch-calc-series-transforms) 后可做 @ref(ex-calc-52) 和 @ref(ex-calc-331) 至 @ref(ex-calc-338)，练习从部分和恢复通项、计算余项，辨别分组和重排对极限的影响。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1575,17 +1577,30 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-52 title="等比级数求和"}
-求下列级数的和：
+求下列级数的和。
 
-- (a) $\displaystyle \sum_{n=0}^\infty \left(\frac{1}{2}\right)^n$；
-- (b) $\displaystyle \sum_{n=1}^\infty \left(\frac{1}{3}\right)^n$；
-- (c) $\displaystyle \sum_{n=0}^\infty \frac{\left(-1\right)^n}{2^n}$。
+1. $\displaystyle\sum_{n=0}^\infty (1/2)^n$。
+2. $\displaystyle\sum_{n=1}^\infty (1/3)^n$。
+3. $\displaystyle\sum_{n=0}^\infty \frac{(-1)^n}{2^n}$。
+
+**提示**　按下限读出首项，再由相邻项之比确定公比。第二问从 $1$ 开始编号。
 :::
 
 ::: solution {fold="closed"}
-- (a) $2$；
-- (b) $1 / 2$；
-- (c) $2 / 3$。
+三问的公比依次为 $1/2,1/3,-1/2$，绝对值都小于 $1$，由 @ref(thm-calc-geometric-series) 知均收敛。
+
+**第一问**　首项为 $1$，前 $N$ 项之和为 $2(1-2^{-N})$。令 $N\to\infty$ 得 $2$。
+
+**第二问**　首项为 $1/3$，前 $N$ 项之和为
+
+$$
+\frac{1/3}{1-1/3}(1-3^{-N})
+=\frac{1-3^{-N}}2.
+$$ {numbered=false}
+
+极限为 $1/2$。若误从 $n=0$ 开始，就会多算一个 $1$。
+
+**第三问**　首项仍为 $1$，但公比带负号。前 $N$ 项之和是 $\tfrac23(1-(-1/2)^N)$，故和为 $2/3$。
 :::
 
 ::: exercise {#ex-calc-53 title="级数收敛判别"}
@@ -6786,4 +6801,181 @@ $$
 $$ {numbered=false}
 
 平方项非负，且仅在 $c=3/4$ 时为零，故最小误差为 $3/80$。取 $c=1/2$ 多出的误差为 $(3/4-1/2)^2=1/16$。
+:::
+
+### 数项级数与部分和
+
+::: exercise {#ex-calc-331 title="基础 · 由部分和恢复通项"}
+已知 $S_n=3n/(2n+1)$ 是某级数的前 $n$ 项和，$n\ge1$。求通项、总和与余项，并求使余项严格小于 $1/100$ 的最小项数。
+
+**提示**　先核对给定的表达式在 $n=0$ 处是否恰好给出 $S_0=0$。
+:::
+
+::: solution {fold="closed"}
+给定表达式在零处取零，因此对每个 $n\ge1$ 都可以相减，得到
+
+$$
+\begin{aligned}
+a_n&=\frac{3n}{2n+1}-\frac{3(n-1)}{2n-1}\\
+&=\frac3{(2n-1)(2n+1)}.
+\end{aligned}
+$$ {numbered=false}
+
+令 $n\to\infty$ 得总和 $3/2$，故 $R_n=3/(4n+2)$。要求 $4n+2>300$，即 $n>74.5$，最少取 $75$ 项。
+:::
+
+::: exercise {#ex-calc-332 title="计算 · 不循环的前两位"}
+把循环小数 $0.12\overline{34}$ 化成分数。若只写到第 $m$ 个完整的循环节，截断误差是多少？
+
+**提示**　先单独取出 $0.12$，再看第一个 $34$ 占据哪两位。
+:::
+
+::: solution {fold="closed"}
+第一次出现的 $34$ 贡献 $34/10^4$，以后每隔两位出现一次，公比为 $1/100$。故
+
+$$
+\begin{aligned}
+0.12\overline{34}
+&=\frac{12}{100}+\frac{34/10^4}{1-1/100}\\
+&=\frac{12}{100}+\frac{34}{9900}
+=\frac{611}{4950}.
+\end{aligned}
+$$ {numbered=false}
+
+由 @ref(eq-calc-geometric-tail)，写完 $m$ 个循环节后还差 $(34/9900)100^{-m}$。
+:::
+
+::: exercise {#ex-calc-333 title="计算 · 相隔两项的抵消"}
+求 $\sum_{n=1}^\infty 1/[n(n+2)]$ 的和及前 $N$ 项后的余项。
+
+**提示**　先把通项写成两个倒数之差的常数倍。消项时注意两端各剩几项。
+:::
+
+::: solution {fold="closed"}
+由 $1/n-1/(n+2)=2/[n(n+2)]$，有限求和后得
+
+$$
+\begin{aligned}
+2S_N&=1+\frac12\\
+&\quad-\frac1{N+1}-\frac1{N+2}.
+\end{aligned}
+$$ {numbered=false}
+
+此式在 $N=1$ 时也成立，右边的两个 $1/2$ 相消。令 $N\to\infty$ 得和为 $3/4$。余项为 $\tfrac12(1/(N+1)+1/(N+2))$。
+:::
+
+::: exercise {#ex-calc-334 title="计算 · 反正切的差"}
+求下列级数的和，并说明反正切的取值范围在计算中的作用。
+
+$$
+\sum_{n=1}^\infty\arctan\frac1{n^2+n+1}.
+$$ {numbered=false}
+
+**提示**　计算 $\arctan(n+1)-\arctan n$ 的正切。
+:::
+
+::: solution {fold="closed"}
+记 $\theta_n=\arctan n$。由正切的差角公式，
+
+$$
+\tan(\theta_{n+1}-\theta_n)
+=\frac1{1+n(n+1)}.
+$$ {numbered=false}
+
+两个角都在 $(0,\pi/2)$ 内且前者较大，故角差也在此区间内，取反正切能还原这个差，不会多出 $\pi$ 的整数倍。于是部分和为 $\arctan(N+1)-\pi/4$，趋于 $\pi/2-\pi/4=\pi/4$。
+:::
+
+::: exercise {#ex-calc-335 title="证明 · 每组至多有固定项数"}
+已知 $a_n\to0$。按原次序把相邻项分成非空有限组，各组项数都不超过某个固定正整数 $K$。若分组所得级数收敛到 $S$，证明原级数也收敛到 $S$。
+
+**提示**　比较任意一个部分和与它前面最近的组末部分和。
+:::
+
+::: solution {fold="closed"}
+记第 $j$ 组的末下标为 $n_j$，则 $S_{n_j}\to S$。给定 $\varepsilon>0$，取充分大的 $J$，使 $j\ge J$ 时 $|S_{n_j}-S|<\varepsilon/2$，且 $k>n_J$ 时 $|a_k|<\varepsilon/(2K)$。这是因为 $n_j\to\infty$，两个要求可以同时满足。
+
+对任意 $n\ge n_J$，取 $j$ 使 $n_j\le n<n_{j+1}$。两部分和相差至多 $K$ 项，因此
+
+$$
+\begin{aligned}
+&|S_n-S|\\
+&\le |S_n-S_{n_j}|+|S_{n_j}-S|\\
+&<K\frac{\varepsilon}{2K}+\frac{\varepsilon}2
+=\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+故 $S_n\to S$。
+:::
+
+::: exercise {#ex-calc-336 title="反例 · 每组回到原点仍会发散吗"}
+第 $k$ 组先放 $k$ 个 $1/k$，再放 $k$ 个 $-1/k$，依次取 $k=1,2,\ldots$。证明通项趋于零，分组后的级数收敛，但原级数发散。原部分和是否有界？
+
+**提示**　比较每一组中点与末尾的部分和。
+:::
+
+::: solution {fold="closed"}
+给定 $\varepsilon>0$，取整数 $K>1/\varepsilon$。前 $K-1$ 组只有有限项，此后每一项的绝对值均不超过 $1/K<\varepsilon$。每组的和为零，故所有组末部分和都是零。
+
+每组前半段把部分和从 $0$ 推到 $1$，后半段又把它拉回 $0$。所有部分和都在 $[0,1]$ 内，但组中点与组末两列部分和分别恒为 $1$ 和 $0$，故原级数发散。组长 $2k$ 没有共同上界，不能用上一题的估计。
+:::
+
+::: exercise {#ex-calc-337 title="估计 · 平方倒数的尾和"}
+设 $R_N=\sum_{n=N+1}^\infty 1/n^2$，$N\ge1$。证明
+
+$$
+\frac1{N+1}<R_N<\frac1N,
+$$ {numbered=false}
+
+并求满足 $R_N<10^{-3}$ 的最小整数 $N$。
+
+**提示**　用两种相邻倒数之差夹住 $1/n^2$。说明取极限后为什么仍能保留严格不等号。
+:::
+
+::: solution {fold="closed"}
+平方倒数级数的收敛性已由 @ref(exa-calc-p-series) 证明。对 $n\ge2$，有
+
+$$
+\begin{aligned}
+\frac1n-\frac1{n+1}
+&=\frac1{n(n+1)}<\frac1{n^2},\\
+\frac1{n-1}-\frac1n
+&=\frac1{n(n-1)}>\frac1{n^2}.
+\end{aligned}
+$$ {numbered=false}
+
+从 $N+1$ 加到 $m$，两边的比较和分别为 $1/(N+1)-1/(m+1)$ 和 $1/N-1/m$。每一侧与中间和的差都至少为第一项给出的固定正差，所以令 $m\to\infty$ 后仍是严格不等式。
+
+当 $N=1000$ 时，上界保证所求误差。当 $N=999$ 时，下界已经是 $1/1000$。余项随 $N$ 递减，故最小整数是 $1000$。
+:::
+
+::: exercise {#ex-calc-338 title="综合 · 两个正项后接一个负项"}
+把交错调和级数的正项和负项各自保持原顺序，每次取两个正项，再取一个负项。新级数开头为
+
+$$
+1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots.
+$$ {numbered=false}
+
+证明这确实是重排，并求新级数的和。不能只证明每三个一组后的级数收敛。
+
+**提示**　记原部分和为 $A_N$，新部分和为 $B_N$。比较 $B_{3m}$ 与 $A_{4m}$，检查少用了哪些负项。
+:::
+
+::: solution {fold="closed"}
+每个奇分母的正项和每个偶分母的负项都恰好取一次。前 $3m$ 项含前 $2m$ 个正项和前 $m$ 个负项。$A_{4m}$ 含相同的正项，但还多了从 $-1/(2m+2)$ 到 $-1/(4m)$ 的 $m$ 个负项。因此
+
+$$
+B_{3m}=A_{4m}+\frac12\sum_{k=m+1}^{2m}\frac1k.
+$$ {numbered=false}
+
+设 $H_n$ 为调和部分和。将 $H_{2m}$ 中偶分母的项由正改负，需要减去这些项之和的两倍，即 $H_m$。所以 $A_{2m}=H_{2m}-H_m$，从而
+
+$$
+\begin{aligned}
+B_{3m}&=A_{4m}+\tfrac12 A_{2m}\\
+&\longrightarrow \tfrac32\ln2,
+\end{aligned}
+$$ {numbered=false}
+
+其中使用了 @ref(eq-calc-alternating-log)。重排后的通项仍趋于零，因为任给正的误差限，绝对值达到或超过它的项总共只有有限个。由 @ref(ex-calc-335)，每组三项的组末极限也是全部部分和的极限。新和与原和相差 $\tfrac12\ln2$。
 :::

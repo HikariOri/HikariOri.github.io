@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="356" viewBox="0 0 448 356" role="img" aria-labelledby="title desc">
+  <title id="title">调和级数的四个倍增区间</title>
+  <desc id="desc">各组中的项数分别为一、二、四、八，取组末项作高，底部每组矩形的面积均为二分之一。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+<path d="M54,15 V275 H432 m-10,-6 10,6 -10,6 M48,25 l6,-10 6,10" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="25" y="26" class="math">1/k</text>
+<text x="427" y="304" class="math">k</text>
+<rect x="58" y="51.00000" width="24" height="224.00000" fill="var(--a)" fill-opacity=".10" stroke="var(--a)" stroke-width="1.5"/>
+<rect x="58" y="51.0" width="24" height="224.0" fill="var(--a)" fill-opacity=".36"/>
+<path d="M58,51.0h24" style="stroke:var(--a);stroke-width:2.5;"/>
+<text x="26" y="57.0" class="">1/2</text>
+<path d="M48,51.0h6" style="stroke:var(--axis);stroke-width:1.5;"/>
+<text x="70" y="299" class="">2</text>
+<path d="M60,308v9h20v-9" style="stroke:var(--a);stroke-width:1.5;"/>
+<text x="70.0" y="343" class="a">1/2</text>
+<rect x="82" y="125.66667" width="24" height="149.33333" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="106" y="163.00000" width="24" height="112.00000" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="82" y="163.0" width="48" height="112.0" fill="var(--b)" fill-opacity=".36"/>
+<path d="M82,163.0h48" style="stroke:var(--b);stroke-width:2.5;"/>
+<text x="26" y="169.0" class="">1/4</text>
+<path d="M48,163.0h6" style="stroke:var(--axis);stroke-width:1.5;"/>
+<text x="118" y="299" class="">4</text>
+<path d="M84,308v9h44v-9" style="stroke:var(--b);stroke-width:1.5;"/>
+<text x="106.0" y="343" class="b">1/2</text>
+<path d="M55,163.0H82" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<rect x="130" y="185.40000" width="24" height="89.60000" fill="var(--a)" fill-opacity=".10" stroke="var(--a)" stroke-width="1.5"/>
+<rect x="154" y="200.33333" width="24" height="74.66667" fill="var(--a)" fill-opacity=".10" stroke="var(--a)" stroke-width="1.5"/>
+<rect x="178" y="211.00000" width="24" height="64.00000" fill="var(--a)" fill-opacity=".10" stroke="var(--a)" stroke-width="1.5"/>
+<rect x="202" y="219.00000" width="24" height="56.00000" fill="var(--a)" fill-opacity=".10" stroke="var(--a)" stroke-width="1.5"/>
+<rect x="130" y="219.0" width="96" height="56.0" fill="var(--a)" fill-opacity=".36"/>
+<path d="M130,219.0h96" style="stroke:var(--a);stroke-width:2.5;"/>
+<text x="26" y="225.0" class="">1/8</text>
+<path d="M48,219.0h6" style="stroke:var(--axis);stroke-width:1.5;"/>
+<text x="214" y="299" class="">8</text>
+<path d="M132,308v9h92v-9" style="stroke:var(--a);stroke-width:1.5;"/>
+<text x="178.0" y="343" class="a">1/2</text>
+<path d="M55,219.0H130" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<rect x="226" y="225.22222" width="24" height="49.77778" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="250" y="230.20000" width="24" height="44.80000" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="274" y="234.27273" width="24" height="40.72727" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="298" y="237.66667" width="24" height="37.33333" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="322" y="240.53846" width="24" height="34.46154" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="346" y="243.00000" width="24" height="32.00000" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="370" y="245.13333" width="24" height="29.86667" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="394" y="247.00000" width="24" height="28.00000" fill="var(--b)" fill-opacity=".10" stroke="var(--b)" stroke-width="1.5"/>
+<rect x="226" y="247.0" width="192" height="28.0" fill="var(--b)" fill-opacity=".36"/>
+<path d="M226,247.0h192" style="stroke:var(--b);stroke-width:2.5;"/>
+<text x="26" y="253.0" class="">1/16</text>
+<path d="M48,247.0h6" style="stroke:var(--axis);stroke-width:1.5;"/>
+<text x="406" y="299" class="">16</text>
+<path d="M228,308v9h188v-9" style="stroke:var(--b);stroke-width:1.5;"/>
+<text x="322.0" y="343" class="b">1/2</text>
+<path d="M55,247.0H226" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="297" y="77" class="math">n × 1/(2n) = 1/2</text>
+<text x="297" y="120" class="b">8 × 1/16 = 1/2</text>
+<path d="M297,133V228l-5,-9m5,9 5,-9" style="stroke:var(--b);stroke-width:1.5;"/>
+</svg>

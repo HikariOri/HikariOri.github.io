@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="358" viewBox="0 0 448 358" role="img" aria-labelledby="title desc">
+  <title id="title">公比为负二分之一时的部分和</title>
+  <desc id="desc">从第一项开始，奇数项部分和在三分之二上方，偶数项部分和在其下方。纵轴只截取靠近极限的范围。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+<path d="M59,12 V315 H429 m-10,-6 10,6 -10,6 M53,22 l6,-10 6,10" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="27" y="25" class="math">G<tspan font-size="15" dy="5">N</tspan></text>
+<text x="427" y="345" class="math">N</text>
+<text x="30" y="214" class="">2/3</text>
+<path d="M59,207 H424" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="30" y="54" class="">1</text>
+<text x="30" y="294" class="">1/2</text>
+<text x="30" y="174" class="">3/4</text>
+<path d="M59,47 h-7 M59,167 h-7 M59,287 h-7" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M84,207 V47.0" style="stroke:var(--a);stroke-width:3;"/>
+<circle cx="84" cy="47.0" r="4.5" fill="var(--a)"/>
+<text x="84" y="344" class="">1</text>
+<path d="M84,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M128,207 V287.0" style="stroke:var(--b);stroke-width:3;"/>
+<circle cx="128" cy="287.0" r="4.5" fill="var(--b)"/>
+<text x="128" y="344" class="">2</text>
+<path d="M128,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M172,207 V167.0" style="stroke:var(--a);stroke-width:3;"/>
+<circle cx="172" cy="167.0" r="4.5" fill="var(--a)"/>
+<text x="172" y="344" class="">3</text>
+<path d="M172,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M216,207 V227.0" style="stroke:var(--b);stroke-width:3;"/>
+<circle cx="216" cy="227.0" r="4.5" fill="var(--b)"/>
+<text x="216" y="344" class="">4</text>
+<path d="M216,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M260,207 V197.0" style="stroke:var(--a);stroke-width:3;"/>
+<circle cx="260" cy="197.0" r="4.5" fill="var(--a)"/>
+<text x="260" y="344" class="">5</text>
+<path d="M260,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M304,207 V212.0" style="stroke:var(--b);stroke-width:3;"/>
+<circle cx="304" cy="212.0" r="4.5" fill="var(--b)"/>
+<text x="304" y="344" class="">6</text>
+<path d="M304,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M348,207 V204.5" style="stroke:var(--a);stroke-width:3;"/>
+<circle cx="348" cy="204.5" r="4.5" fill="var(--a)"/>
+<text x="348" y="344" class="">7</text>
+<path d="M348,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<path d="M392,207 V208.25" style="stroke:var(--b);stroke-width:3;"/>
+<circle cx="392" cy="208.25" r="4.5" fill="var(--b)"/>
+<text x="392" y="344" class="">8</text>
+<path d="M392,315v5" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="109" y="53" class="a">1</text>
+<text x="151" y="294" class="b">1/2</text>
+<text x="172" y="150" class="a">3/4</text>
+<text x="216" y="257" class="b">5/8</text>
+</svg>
