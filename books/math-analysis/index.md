@@ -48,6 +48,6 @@ parts:
 
 计算体积时，先画出[截面](chapters/ch-calc-integral-applications.html#fig-calc-washers)，检查转轴是否穿过区域。计算[旋转曲面的侧面积](chapters/ch-calc-integral-applications.html#eq-calc-surface)时，则要看一小段曲线实际有多长。
 
-[无穷级数与函数项级数](parts/part-calc-series.html) 从一个问题开始。每次添上的量越来越小，累积量就一定有极限吗？比较[调和级数的成段增量](chapters/ch-calc-series-transforms.html#fig-calc-harmonic-blocks)与[等比级数的余项](chapters/ch-calc-series-transforms.html#eq-calc-geometric-tail)，可以看清两种不同的收敛要求。再用[积分判别法](chapters/ch-calc-series-topics.html#thm-calc-series-integral)估计求和的截断误差。
+[无穷级数与函数项级数](parts/part-calc-series.html) 从一个问题开始。每次添上的量越来越小，累积量就一定有极限吗？比较[调和级数的成段增量](chapters/ch-calc-series-transforms.html#fig-calc-harmonic-blocks)与[等比级数的余项](chapters/ch-calc-series-transforms.html#eq-calc-geometric-tail)，可以看清两种不同的收敛要求。再用[积分判别法](chapters/ch-calc-series-topics.html#thm-calc-series-integral)估计求和的截断误差。遇到正负抵消时，可用[分部求和](chapters/ch-calc-series-signs.html#thm-calc-summation-parts)估计一整段的和。
 
 [矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。

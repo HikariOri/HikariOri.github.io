@@ -1,21 +1,13 @@
 ---
-id: ch-calc-series-signs
-title: 交错级数、函数项级数与积分变换
+id: ch-calc-series-functions
+title: 函数列、函数项级数与积分变换
 ---
 
-# 交错级数、函数项级数与积分变换
+# 函数列、函数项级数与积分变换
 
-## 交错级数与函数列的收敛
+## 从逐点收敛到一致收敛
 
-当 @ref(thm-calc-series-comparison, text="比较判别法") 只能说明绝对值级数发散时，正负抵消仍可能使原级数收敛。先研究符号交替的情形，再考察函数列、一致收敛与幂级数展开[@apostol-calculus; @rudin-pma]。在傅里叶分析中，三角函数与复指数的正交性将引出级数展开、傅里叶变换与卷积，最后讨论拉普拉斯变换[@stein-shakarchi-fourier]。
-
-::: proposition {#prop-calc-leibniz-series title="莱布尼茨交错级数判别法（Alternating Series Test）"}
-设实数列 $\left\{b_n\right\}_{n=1}^\infty$ 单调递减、非负且 $\displaystyle \lim_{n \to \infty} b_n = 0$，则交错级数 $\displaystyle \sum_{n=1}^\infty \left(-1\right)^{n-1} b_n$ 收敛于某极限 $S$，且截断余项满足误差界 $\left\lvert S - S_N \right\rvert \leq b_{N+1}$。
-:::
-
-::: proof
-考察偶数项部分和 $S_{2m}$ 与奇数项部分和 $S_{2m-1}$。由于 $S_{2m+2} - S_{2m} = b_{2m+1} - b_{2m+2} \geq 0$ 且 $S_{2m+1} - S_{2m-1} = -\left(b_{2m} - b_{2m+1}\right) \leq 0$，故 $\left\{S_{2m}\right\}$ 单调递增而 $\left\{S_{2m-1}\right\}$ 单调递减。又因 $S_{2m} \leq S_{2m} + b_{2m+1} = S_{2m+1} \leq S_1$，两子列分别上有界与下有界。由单调有界收敛@ref(thm-calc-mct) 知二者皆收敛，且 $\displaystyle \lim_{m \to \infty}\left(S_{2m+1} - S_{2m}\right) = \lim_{m \to \infty} b_{2m+1} = 0$，故它们收敛于共同极限 $S$。最后，对任意 $N$，$S$ 介于相邻部分和 $S_N$ 与 $S_{N+1}$ 之间，故 $\left\lvert S - S_N \right\rvert \leq \left\lvert S_{N+1} - S_N \right\rvert = b_{N+1}$。
-:::
+在 @ref(exa-calc-series-sine, text="正弦级数的余项估计") 中，固定一个点与同时考虑整个区间，所需的截断下标可能很不一样。下面讨论函数列、函数项级数和幂级数展开[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
 
 ### 一致收敛与魏尔斯特拉斯优级数判别法
 

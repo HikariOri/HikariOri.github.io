@@ -344,6 +344,6 @@ $$ {#eq-calc-series-log-tail}
 | 狄利克雷与阿贝尔 | 乘积级数可用部分和与单调因子控制，见下文。 |
 :::
 
-表中最后两行涉及正负抵消。对 $\sum a_nb_n$，狄利克雷判别法要求 $a_n$ 的部分和有界且 $b_n$ 单调趋于零。阿贝尔判别法要求 $\sum a_n$ 收敛且 $b_n$ 单调有界。两者都能推出乘积级数收敛。例如在傅里叶级数中，三角函数的部分和有时能给出所需的界。下一章从 @ref(prop-calc-leibniz-series, text="交错级数的余项") 继续讨论抵消的作用。
+表中最后两行涉及正负抵消。对 $\sum a_nb_n$，@ref(thm-calc-dirichlet-series, text="狄利克雷判别法") 要求 $a_n$ 的部分和有界且 $b_n$ 单调趋于零。@ref(thm-calc-abel-series, text="阿贝尔判别法") 要求 $\sum a_n$ 收敛且 $b_n$ 单调有界。两者都能推出乘积级数收敛。例如在傅里叶级数中，三角函数的部分和有时能给出所需的界。下一章从 @ref(prop-calc-leibniz-series, text="交错级数的余项") 继续讨论抵消的作用。
 
 先做 @ref(ex-calc-53) 和 @ref(ex-calc-339) 至 @ref(ex-calc-346)。在 @ref(ch-lab-04-series, text="级数实验") 中比较相邻比值与根值，检验矩形面积给出的上下界，再观察两个对数级数在有限区间上增长得有多慢。

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="352" viewBox="0 0 448 352" role="img" aria-labelledby="title desc">
+  <title id="title">按柱或按横层计算同一个加权和</title>
+  <desc id="desc">各柱下方是系数，纵坐标是权重。横层由上至下厚度为二、一、三和一，分别乘以前一、二、三和四项的系数和。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+<text x="18" y="22" class="math">bₖ</text>
+<path d="M43,17 V306 H323 M37,27 l6,-10 6,10" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="28" y="338" class="math">aₖ</text>
+<rect x="58" y="40" width="62" height="76" stroke="var(--a)" stroke-width="2" fill="var(--a)" fill-opacity=".22"/>
+<text x="23" y="47" class="">7</text>
+<path d="M43,40 H58" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<path d="M123,78 H340" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="386" y="85" class="a">2 × A₁</text>
+<rect x="58" y="116" width="124" height="38" stroke="var(--b)" stroke-width="2" fill="var(--b)" fill-opacity=".22"/>
+<text x="23" y="123" class="">5</text>
+<path d="M43,116 H58" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<path d="M185,135 H340" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="386" y="142" class="b">1 × A₂</text>
+<rect x="58" y="154" width="186" height="114" stroke="var(--a)" stroke-width="2" fill="var(--a)" fill-opacity=".22"/>
+<text x="23" y="161" class="">4</text>
+<path d="M43,154 H58" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<path d="M247,211 H340" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="386" y="218" class="a">3 × A₃</text>
+<rect x="58" y="268" width="248" height="38" stroke="var(--b)" stroke-width="2" fill="var(--b)" fill-opacity=".22"/>
+<text x="23" y="275" class="">1</text>
+<path d="M43,268 H58" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<path d="M309,287 H340" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="386" y="294" class="b">1 × A₄</text>
+<path d="M58,40 V306 H120 V40 H58" style="stroke:var(--axis);stroke-width:1.7;"/>
+<text x="89" y="338" class="">2</text>
+<path d="M120,116 V306 H182 V116 H120" style="stroke:var(--axis);stroke-width:1.7;"/>
+<text x="151" y="338" class="">−3</text>
+<path d="M182,154 V306 H244 V154 H182" style="stroke:var(--axis);stroke-width:1.7;"/>
+<text x="213" y="338" class="">2</text>
+<path d="M244,268 V306 H306 V268 H244" style="stroke:var(--axis);stroke-width:1.7;"/>
+<text x="275" y="338" class="">1</text>
+</svg>

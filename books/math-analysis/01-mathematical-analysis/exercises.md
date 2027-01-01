@@ -59,6 +59,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-series-topics) 后可做 @ref(ex-calc-53) 和 @ref(ex-calc-339) 至 @ref(ex-calc-346)，比较判别法的适用条件，估计截断误差。
 
+学习 @ref(ch-calc-series-signs) 后可做 @ref(ex-calc-54) 和 @ref(ex-calc-347) 至 @ref(ex-calc-354)，练习判断条件收敛、估计交错余项及应用分部求和。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1632,17 +1634,21 @@ $$ {numbered=false}
 :::
 
 ::: exercise {#ex-calc-54 title="绝对收敛与条件收敛"}
-判断以下级数属于绝对收敛、条件收敛还是发散：
+判断以下级数属于绝对收敛、条件收敛还是发散。各式均从 $n=1$ 起求和。
 
-- (a) $\displaystyle \sum_{n=1}^\infty \frac{\left(-1\right)^n}{n}$；
-- (b) $\displaystyle \sum_{n=1}^\infty \frac{\left(-1\right)^n}{n^2}$；
-- (c) $\displaystyle \sum_{n=1}^\infty \left(-1\right)^n \frac{n}{n + 1}$。
+1. $\sum (-1)^n/n$。
+2. $\sum (-1)^n/n^2$。
+3. $\sum (-1)^n n/(n+1)$。
+
+**提示**　先看通项能否趋于零。取绝对值之后若发散，还需判断原级数。
 :::
 
 ::: solution {fold="closed"}
-- (a) 条件收敛；
-- (b) 绝对收敛；
-- (c) 发散（通项不趋于零）。
+**第一问**　$1/n$ 递减到零，首项带负号不影响 @ref(prop-calc-leibniz-series, text="莱布尼茨判别法") 的应用。原级数收敛，但绝对值级数是发散的调和级数，所以是条件收敛。由 @ref(eq-calc-alternating-log) 知其和为 $-\ln2$。
+
+**第二问**　取绝对值后为 $\sum 1/n^2$，由 @ref(exa-calc-p-series) 知它收敛，故原级数绝对收敛。
+
+**第三问**　通项的绝对值为 $n/(n+1)\to1$，通项不趋于零，所以级数发散。正负交替不能弥补这一必要条件的缺失。
 :::
 
 ::: exercise {#ex-calc-55 title="幂级数收敛半径"}
@@ -7161,4 +7167,179 @@ $$ {numbered=false}
 从 $N+1$ 加到 $m$，右端合成从 $N+1/2$ 到 $m+1/2$ 的积分。令 $m\to\infty$，用原函数 $-1/\ln x$ 即得所求上界。
 
 当 $N=22026$ 时，$N+1/2>\mathrm e^{10}$，上界严格小于 $1/10$。当 $N=22025$ 时，$N+1<\mathrm e^{10}$，由 @ref(eq-calc-series-log-tail) 知余项大于 $1/10$。余项随 $N$ 递减，故最小末下标是 $22026$。
+:::
+
+### 交错级数与分部求和
+
+::: exercise {#ex-calc-347 title="基础 · 第一个未取的项"}
+用前 $N$ 项近似 $\sum_{n=1}^\infty(-1)^n/n^2$。只凭 $|R_N|\le b_{N+1}$ 这一非严格上界，最少取多少项才能保证绝对误差严格小于 $10^{-4}$？所得近似值偏大还是偏小？
+
+**提示**　留意首项的符号以及误差要求中的严格不等号。
+:::
+
+::: solution {fold="closed"}
+要求 $1/(N+1)^2<10^{-4}$，即 $N+1>100$。故该上界能保证精度的最小项数是 $100$。第 $101$ 项为负，且振幅严格递减，余项严格为负，所以 $S_{100}$ 偏大。$N=99$ 时这个上界恰为 $10^{-4}$，单用非严格不等式不能断言误差严格小于它。若再利用严格单调性，便能断定 $99$ 项也足够。
+:::
+
+::: exercise {#ex-calc-348 title="估计 · 交错调和级数的中点"}
+记交错调和级数的部分和为 $S_N$，令 $C_N=(S_N+S_{N+1})/2$。利用第一章的积分余项证明
+
+$$
+\begin{aligned}
+&0<(-1)^N(\ln2-C_N)\\
+&\quad\le\frac1{2(N+1)(N+2)}.
+\end{aligned}
+$$ {numbered=false}
+
+**提示**　把 $1/[2(N+1)]$ 写成积分，再将两个被积函数相减。
+:::
+
+::: solution {fold="closed"}
+由 @ref(exa-calc-alternating-log) 的有限等比和积分公式，
+
+$$
+\begin{aligned}
+&(-1)^N(\ln2-C_N)\\
+&=\int_0^1\frac{x^N}{1+x}\dif x
+  -\frac1{2(N+1)}\\
+&=\int_0^1\frac{x^N(1-x)}{2(1+x)}\dif x.
+\end{aligned}
+$$ {numbered=false}
+
+被积函数在 $(0,1)$ 上为正。以 $1$ 代替分母中的 $1+x$，上界为
+
+$$
+\begin{aligned}
+&\frac12\left(\frac1{N+1}-\frac1{N+2}\right)\\
+&=\frac1{2(N+1)(N+2)}.
+\end{aligned}
+$$ {numbered=false}
+
+因此中点近似的误差至少可以用常数乘 $1/N^2$ 控制，比直接用区间半宽所得的估计更精细。
+:::
+
+::: exercise {#ex-calc-349 title="辨析 · 不单调就一定发散吗"}
+构造正数列 $b_n\to0$，使它从任何一项开始都不单调，而 $\sum(-1)^{n-1}b_n$ 条件收敛。
+
+**提示**　让每一对相邻项恰好抵消，再使不同对的振幅交替起伏。
+:::
+
+::: solution {fold="closed"}
+令 $b_{2k-1}=b_{2k}=(2+(-1)^k)/k$。因 $0<b_n\le3/k$（第 $k$ 对），故 $b_n\to0$。从第 $2j-1$ 对到第 $2j$ 对，振幅由 $1/(2j-1)$ 升到 $3/(2j)$，下一对又下降到 $1/(2j+1)$，故没有单调的尾部。
+
+每个偶数下标的部分和都是零，奇数下标的部分和为 $b_{2k-1}\to0$，故原级数收敛到零。取绝对值后每对至少贡献 $2/k$，所以不是绝对收敛。
+:::
+
+::: exercise {#ex-calc-350 title="计算 · 部分和再求和"}
+设 $H_k=\sum_{j=1}^k1/j$。用分部求和证明
+
+$$
+\sum_{k=1}^n H_k=(n+1)H_n-n.
+$$ {numbered=false}
+
+再从各个倒数出现的次数解释这个式子。
+
+**提示**　在分部求和公式中取 $a_k=1$、$b_k=H_k$。
+:::
+
+::: solution {fold="closed"}
+此时 $A_k=k$，$b_k-b_{k+1}=-1/(k+1)$。由 @ref(eq-calc-summation-parts)，
+
+$$
+\begin{aligned}
+&\sum_{k=1}^n H_k\\
+&=nH_n-\sum_{k=1}^{n-1}\frac{k}{k+1}\\
+&=nH_n-(n-1)+(H_n-1)\\
+&=(n+1)H_n-n.
+\end{aligned}
+$$ {numbered=false}
+
+直接计数时，$1/j$ 在 $H_j$ 至 $H_n$ 中共出现 $n-j+1$ 次。它们的贡献为 $(n+1)/j-1$。从 $j=1$ 加到 $n$，得到同一结果。
+:::
+
+::: exercise {#ex-calc-351 title="证明 · 周期系数的平均值"}
+设实数列 $(a_n)$ 以正整数 $d$ 为周期。证明 $\sum_{n=1}^\infty a_n/n$ 收敛当且仅当一个周期内的系数和为零。它何时绝对收敛？
+
+**提示**　减去一个周期的平均值。再对 $|a_n|$ 使用同一结论。
+:::
+
+::: solution {fold="closed"}
+设 $\mu=(a_1+\cdots+a_d)/d$，$c_n=a_n-\mu$。每个完整周期的 $c_n$ 之和都是零，所以它的部分和只能取一个周期中有限多个值。由 @ref(thm-calc-dirichlet-series)，$\sum c_n/n$ 收敛。对有限部分和有
+
+$$
+\sum_{k=1}^N\frac{a_k}k
+=\sum_{k=1}^N\frac{c_k}k+\mu H_N,
+$$ {numbered=false}
+
+其中 $H_N$ 是调和部分和。第一项有有限极限，而 $H_N\to+\infty$。所以原式有有限极限恰好要求 $\mu=0$。
+
+绝对值数列也以 $d$ 为周期。它在一个周期内的和为零当且仅当每一项都为零。因此只有零数列给出绝对收敛。
+:::
+
+::: exercise {#ex-calc-352 title="推广 · 权重变化的总量"}
+设 $A_n=\sum_{k=1}^n a_k$ 有界，$b_n\to0$，并且
+
+$$
+\sum_{n=1}^\infty|b_n-b_{n+1}|<\infty.
+$$ {numbered=false}
+
+证明 $\sum a_nb_n$ 收敛。举出符合条件却不单调的权重。
+
+**提示**　把分部求和的边界项与含差分的和分别取极限。
+:::
+
+::: solution {fold="closed"}
+设 $|A_n|\le M$。因为 $|A_nb_n|\le M|b_n|\to0$，边界项趋于零。又有
+
+$$
+|A_k(b_k-b_{k+1})|\le M|b_k-b_{k+1}|,
+$$ {numbered=false}
+
+故 @ref(eq-calc-summation-parts) 右侧含差分的级数绝对收敛。于是左侧的部分和有有限极限。
+
+例如取 $b_n=(-1)^n/n^2$，则 $b_n\to0$ 且不单调。相邻差的绝对值为 $1/n^2+1/(n+1)^2$，其和有限。
+:::
+
+::: exercise {#ex-calc-353 title="综合 · 在端点恢复原来的和"}
+设 $\sum_{n=1}^\infty a_n=S$。对 $0\le t\le1$，证明 $F(t)=\sum_{n=1}^\infty a_nt^n$ 有定义，并证明 $\lim_{t\to1^-}F(t)=S$。允许原级数仅条件收敛。
+
+**提示**　先把尾部的每一段系数和控制在同一个误差限内。对权重 $t^n$ 用 @ref(eq-calc-dirichlet-bound)，再单独处理前面有限项。
+:::
+
+::: solution {fold="closed"}
+固定 $t\in[0,1]$ 时，$t^n$ 关于 $n$ 单调不增且有界，由 @ref(thm-calc-abel-series) 知 $F(t)$ 有定义，且 $F(1)=S$。
+
+任给 $\varepsilon>0$，由级数的柯西准则，选 $N$ 使每个 $k>N$ 都有 $|\sum_{j=N+1}^k a_j|<\varepsilon/3$。对任意 $m>N$ 和 $0\le t\le1$，有限和估计给出
+
+$$
+\left|\sum_{k=N+1}^m a_kt^k\right|
+\le\frac{\varepsilon}3t^{N+1}
+\le\frac{\varepsilon}3.
+$$ {numbered=false}
+
+令 $m\to\infty$，所有 $t$ 的余项的绝对值都不超过 $\varepsilon/3$，包括 $t=1$。前 $N$ 项之和是连续多项式，故当 $t$ 从左边充分接近 $1$ 时，它在 $t$ 与 $1$ 两处的值之差的绝对值小于 $\varepsilon/3$。把两个尾部与中间这段有限和的差相加，得到 $|F(t)-S|<\varepsilon$。
+:::
+
+::: exercise {#ex-calc-354 title="反例 · 取样点随下标移动"}
+令 $F_N(x)=\sum_{k=1}^N\sin(kx)/k$。正文已证它对每个固定的 $x$ 收敛。能否找到一个正整数 $P$，使所有 $m>n\ge P$ 和所有 $x\in[0,\pi]$ 同时满足
+
+$$
+|F_m(x)-F_n(x)|<1/4\,?
+$$ {numbered=false}
+
+**提示**　令 $m=2n$，取 $x_n=\pi/(4n)$。这一段里的所有角度落在哪个区间？
+:::
+
+::: solution {fold="closed"}
+不能。对 $n<k\le2n$ 有 $\pi/4<kx_n\le\pi/2$，故每个正弦值至少为 $\sqrt2/2$，而 $1/k\ge1/(2n)$。将这 $n$ 项相加可得
+
+$$
+\begin{aligned}
+&F_{2n}(x_n)-F_n(x_n)\\
+&\ge n\frac{\sqrt2}{2}\frac1{2n}\\
+&=\frac{\sqrt2}4>\frac14.
+\end{aligned}
+$$ {numbered=false}
+
+无论给定多大的 $P$，取 $n\ge P$ 都能找到这样的点。每个固定点上的收敛允许起始下标依赖于点，而题中的要求是同一个起始下标适用于所有点。
 :::
