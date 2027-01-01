@@ -1,21 +1,13 @@
 ---
-id: ch-calc-series-functions
-title: 函数列、函数项级数与积分变换
+id: ch-calc-function-series
+title: 函数项级数、幂级数与积分变换
 ---
 
-# 函数列、函数项级数与积分变换
+# 函数项级数、幂级数与积分变换
 
-## 从逐点收敛到一致收敛
+## 一致收敛的判别与逐项运算
 
-在 @ref(exa-calc-series-sine, text="正弦级数的余项估计") 中，固定一个点与同时考虑整个区间，所需的截断下标可能很不一样。下面讨论函数列、函数项级数和幂级数展开[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
-
-### 一致收敛与魏尔斯特拉斯优级数判别法
-
-考察定义在集合 $E \subseteq \RR$ 上的函数列 $\left\{f_n\left(x\right)\right\}$ 与函数项级数 $\displaystyle \sum_{n=1}^\infty u_n\left(x\right)$。若对每个固定的 $x \in E$，数列 $\left\{f_n\left(x\right)\right\}$ 收敛于 $f\left(x\right)$，称 $\left\{f_n\right\}$ 逐点收敛（Pointwise Convergence）于 $f$；然而逐点收敛未必保持连续性、可积性与可微性（例如 $f_n\left(x\right) = x^n$ 在 $\left[0, 1\right]$ 上逐点收敛于不连续函数）。能够安全交换极限、积分与求和次序的关键性质是一致收敛。
-
-::: definition {#def-calc-uniform-conv title="一致收敛（Uniform Convergence）"}
-若对任意 $\varepsilon > 0$，存在与 $x$ 无关的 $N \in \NN^+$，使得对一切 $n > N$ 与一切 $x \in E$ 恒有 $\left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert < \varepsilon$（等价于 $\sup_{x \in E}\left\lvert f_n\left(x\right) - f\left(x\right) \right\rvert \to 0$），则称函数列 $\left\{f_n\right\}$ 在 $E$ 上一致收敛于 $f$。函数项级数 $\displaystyle \sum_{n=1}^\infty u_n\left(x\right)$ 一致收敛是指其部分和函数列 $\displaystyle S_N\left(x\right) = \sum_{n=1}^N u_n\left(x\right)$ 一致收敛。
-:::
+用 @ref(cor-calc-series-uniform-cauchy, text="函数项级数的一致柯西准则") 估计一段和时，可以先对各项取绝对值，再用同一个收敛的数项级数控制所有点的误差。下面由此讨论函数项级数和幂级数展开[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
 
 ::: theorem {#thm-calc-weierstrass-m title="魏尔斯特拉斯优级数判别法（Weierstrass $M$-test）"}
 设函数项级数 $\displaystyle \sum_{n=1}^\infty u_n\left(x\right)$ 定义在集合 $E$ 上。若存在非负常数数列 $\left\{M_n\right\}$，使得对所有 $n \in \NN^+$ 与所有 $x \in E$ 均有 $\left\lvert u_n\left(x\right) \right\rvert \leq M_n$，且正项数项级数 $\displaystyle \sum_{n=1}^\infty M_n$ 收敛，则 $\displaystyle \sum_{n=1}^\infty u_n\left(x\right)$ 在 $E$ 上一致且绝对收敛。

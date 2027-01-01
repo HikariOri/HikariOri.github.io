@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="451" viewBox="0 0 448 451" role="img" aria-labelledby="title desc">
+  <title id="title">八等分取样与移动的峰顶</title>
+  <desc id="desc">上图第四项的最高点恰好在网格上。下图第三十二项的最高点位于零与八分之一之间，所有网格读数都为零。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+  </style>
+<path d="M53,23 V176 H434 l-10,-6 m10,6 -10,6 M47,33 l6,-10 6,10" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="24" y="53" class="">1</text>
+<text x="34" y="201" class="">0</text>
+<text x="405" y="203" class="">1</text>
+<text x="229" y="203" class="">1/2</text>
+<text x="141" y="203" class="">1/4</text>
+<text x="434" y="202" class="math">x</text>
+<path d="M53,46 H405" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="321" y="85" class="math a">n = 4</text>
+<path d="M53,176 L141,46 L229,176 H405" style="stroke:var(--a);stroke-width:3;"/>
+<circle cx="53" cy="176" r="4.5" fill="var(--ink)"/>
+<circle cx="97" cy="111.0" r="4.5" fill="var(--ink)"/>
+<circle cx="141" cy="46.0" r="4.5" fill="var(--ink)"/>
+<circle cx="185" cy="111.0" r="4.5" fill="var(--ink)"/>
+<circle cx="229" cy="176" r="4.5" fill="var(--ink)"/>
+<circle cx="273" cy="176" r="4.5" fill="var(--ink)"/>
+<circle cx="317" cy="176" r="4.5" fill="var(--ink)"/>
+<circle cx="361" cy="176" r="4.5" fill="var(--ink)"/>
+<circle cx="405" cy="176" r="4.5" fill="var(--ink)"/>
+<path d="M53,257 V410 H434 l-10,-6 m10,6 -10,6 M47,267 l6,-10 6,10" style="stroke:var(--axis);stroke-width:2;"/>
+<text x="24" y="287" class="">1</text>
+<text x="34" y="435" class="">0</text>
+<text x="405" y="437" class="">1</text>
+<text x="229" y="437" class="">1/2</text>
+<text x="141" y="437" class="">1/4</text>
+<text x="434" y="436" class="math">x</text>
+<path d="M53,280 H405" style="stroke:var(--axis);stroke-width:1.5;stroke-dasharray:5 5"/>
+<text x="321" y="319" class="math b">n = 32</text>
+<path d="M53,410 L64,280 L75,410 H405" style="stroke:var(--b);stroke-width:3;"/>
+<circle cx="53" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="97" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="141" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="185" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="229" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="273" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="317" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="361" cy="410" r="4.5" fill="var(--ink)"/>
+<circle cx="405" cy="410" r="4.5" fill="var(--ink)"/>
+</svg>
