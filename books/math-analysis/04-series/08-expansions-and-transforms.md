@@ -1,47 +1,13 @@
 ---
-id: ch-calc-taylor-series
-title: 泰勒展开与积分变换
+id: ch-calc-expansions-transforms
+title: 多元泰勒展开与积分变换
 ---
 
-# 泰勒展开与积分变换
+# 多元泰勒展开与积分变换
 
-## 泰勒级数与解析性 {#sec-calc-taylor-series}
+## 从一元公式到多元展开
 
-由 @ref(eq-calc-power-coefficient, text="幂级数的系数公式")，若函数在中心附近等于某个幂级数，它的各阶导数就决定了全部系数。这里考察反过来从导数恢复函数的条件[@apostol-calculus; @rudin-pma]，再由三角函数与复指数的正交性引出傅里叶级数、傅里叶变换、卷积和拉普拉斯变换[@stein-shakarchi-fourier]。
-
-::: remark
-若函数 $f$ 在每一点的某邻域内都能表示为收敛的幂级数，称 $f$ 为实解析函数（Real Analytic Function）。解析函数必属于 $C^\infty$ 类，但反之不成立：经典反例 $g\left(x\right) = \mathrm{e}^{-1/x^2}$（$x \neq 0$）、$g\left(0\right) = 0$ 在原点处无穷阶可导且满足 $g^{(n)}\left(0\right) = 0$（$\forall n \geq 0$），其在原点的泰勒级数恒为零，却仅在 $x = 0$ 这一点等于 $g\left(x\right)$。
-:::
-
-### 有限阶公式与积分余项
-
-由 @ref(thm-calc-taylor, text="一元泰勒定理")，函数值与泰勒多项式的差可以用 @ref(eq-calc-lagrange-rem, text="拉格朗日余项") 表示。若直到 $n+1$ 阶的导数连续，还可以用 @ref(eq-calc-integral-rem, text="积分余项") 保留整段区间上的导数信息。它的 @ref(prop-calc-integral-rem, text="分部积分证明") 每次只多取一项。要把这个过程无限继续，还须控制随阶数变化的误差。
-
-### 从有限和到泰勒级数
-
-设 $f$ 在 $a$ 附近任意阶可导。固定定义域中的 $x$，由 @ref(eq-calc-taylor) 中余项的定义，
-
-$$
-f(x)=\sum_{k=0}^{\infty}
-\frac{f^{(k)}(a)}{k!}(x-a)^k
-$$ {numbered=false}
-
-当且仅当 $n\to\infty$ 时 $R_n(x)\to0$。这里趋于无穷的是阶数，不能用固定阶数下 $x\to a$ 的小量估计代替。即便级数收敛，也须核对其和是否为 $f(x)$，上面的光滑函数 $g$ 就展示了两者的差别。
-
-展开中心取 $a = 0$ 时称为麦克劳林展开（Maclaurin Expansion）。六个最常用初等函数的麦克劳林级数汇总于@ref(tab-calc-maclaurin)，@ref(fig-calc-taylor)直观展示了 $\sin x$ 的各阶麦克劳林多项式逐步扩大逼近范围的几何过程。
-
-::: table {#tab-calc-maclaurin caption="常见初等函数的麦克劳林级数展开与收敛区间"}
-| **函数** | **麦克劳林级数展开** | **收敛区间** |
-| --- | --- | --- |
-| $\mathrm{e}^x$ | $\displaystyle 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots = \sum_{n=0}^\infty \dfrac{x^n}{n!}$ | $\RR$ |
-| $\sin x$ | $\displaystyle x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots = \sum_{n=0}^\infty \dfrac{\left(-1\right)^n x^{2n + 1}}{\left(2n + 1\right)!}$ | $\RR$ |
-| $\cos x$ | $\displaystyle 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots = \sum_{n=0}^\infty \dfrac{\left(-1\right)^n x^{2n}}{\left(2n\right)!}$ | $\RR$ |
-| $\ln\left(1 + x\right)$ | $\displaystyle x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \cdots = \sum_{n=1}^\infty \dfrac{\left(-1\right)^{n-1} x^n}{n}$ | $\left(-1, 1\right]$ |
-| $\dfrac{1}{1 - x}$ | $\displaystyle 1 + x + x^2 + x^3 + \cdots = \sum_{n=0}^\infty x^n$ | $\left(-1, 1\right)$ |
-| $\arctan x$ | $\displaystyle x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \cdots = \sum_{n=0}^\infty \dfrac{\left(-1\right)^n x^{2n + 1}}{2n + 1}$ | $\left[-1, 1\right]$ |
-:::
-
-![sin x 在原点处的各阶麦克劳林多项式逼近](../assets/figures/calc_taylor_approx.png) {#fig-calc-taylor caption="sin x 在原点处的各阶麦克劳林多项式逼近"}
+先用 @ref(thm-calc-taylor, text="一元泰勒公式") 研究多元函数沿直线的变化。读这一节前可先查阅 @ref(sec-calc-diffn, text="多元微分学")。后面的傅里叶级数、傅里叶变换、卷积和拉普拉斯变换从正交性与积分出发[@stein-shakarchi-fourier]。
 
 ### 沿直线作多元展开
 

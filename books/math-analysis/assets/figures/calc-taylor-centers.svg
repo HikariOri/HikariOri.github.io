@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="338" viewBox="0 0 448 338" role="img" aria-labelledby="title desc">
+  <title id="title">三个中心处的等比展开</title>
+  <desc id="desc">中心依次是零、负二分之一和负一。三个收敛区间分别是负一到一、负二到一、负三到一，均不含端点。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+    .curve { stroke-width:3; stroke-linejoin:round }
+    .guide { stroke-width:1.6; stroke-dasharray:5 5 }
+  </style>
+  <path class="" d="M18 43H436M427 37L436 43L427 49" style="stroke:var(--axis)"/>
+  <path class="" d="M42 38v10" style="stroke:var(--axis)"/>
+  <text x="42" y="29" class="" style="fill:var(--ink)">−3</text>
+  <path class="" d="M133 38v10" style="stroke:var(--axis)"/>
+  <text x="133" y="29" class="" style="fill:var(--b)">−2</text>
+  <path class="" d="M224 38v10" style="stroke:var(--axis)"/>
+  <text x="224" y="29" class="" style="fill:var(--ink)">−1</text>
+  <path class="" d="M315 38v10" style="stroke:var(--axis)"/>
+  <text x="315" y="29" class="" style="fill:var(--ink)">0</text>
+  <path class="" d="M406 38v10" style="stroke:var(--axis)"/>
+  <text x="406" y="29" class="" style="fill:var(--ink)">1</text>
+  <text x="437" y="26" class="math" style="fill:var(--ink)">x</text>
+  <path class="guide" d="M133 50V175M133 195V311" style="stroke:var(--b)"/>
+  <path class="curve" d="M232 100H398" style="stroke:var(--a);stroke-width:4"/>
+  <circle cx="224.000" cy="100.000" r="8" style="stroke:var(--a);stroke-width:2;fill:none"/>
+  <circle cx="406.000" cy="100.000" r="8" style="stroke:var(--a);stroke-width:2;fill:none"/>
+  <circle cx="315.000" cy="100.000" r="5" style="stroke:var(--ink);stroke-width:2;fill:var(--ink)"/>
+  <text x="315" y="83" class="math" style="fill:var(--ink)">b = 0</text>
+  <text x="360.5" y="130" class="math" style="fill:var(--a)">R = 1</text>
+  <path class="curve" d="M141.0 185H398" style="stroke:var(--a);stroke-width:4"/>
+  <circle cx="133.000" cy="185.000" r="8" style="stroke:var(--a);stroke-width:2;fill:none"/>
+  <circle cx="406.000" cy="185.000" r="8" style="stroke:var(--a);stroke-width:2;fill:none"/>
+  <circle cx="269.500" cy="185.000" r="5" style="stroke:var(--ink);stroke-width:2;fill:var(--ink)"/>
+  <text x="269.5" y="168" class="math" style="fill:var(--ink)">b = −1/2</text>
+  <text x="337.75" y="215" class="math" style="fill:var(--a)">R = 3/2</text>
+  <path class="curve" d="M50 270H398" style="stroke:var(--a);stroke-width:4"/>
+  <circle cx="42.000" cy="270.000" r="8" style="stroke:var(--a);stroke-width:2;fill:none"/>
+  <circle cx="406.000" cy="270.000" r="8" style="stroke:var(--a);stroke-width:2;fill:none"/>
+  <circle cx="224.000" cy="270.000" r="5" style="stroke:var(--ink);stroke-width:2;fill:var(--ink)"/>
+  <text x="224" y="253" class="math" style="fill:var(--ink)">b = −1</text>
+  <text x="315.0" y="300" class="math" style="fill:var(--a)">R = 2</text>
+  <circle cx="133.000" cy="270.000" r="5" style="stroke:var(--b);stroke-width:2;fill:var(--b)"/>
+</svg>

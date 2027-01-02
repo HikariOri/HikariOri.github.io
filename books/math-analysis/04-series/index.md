@@ -8,8 +8,9 @@ chapters:
   - 04-uniform-convergence.md
   - 05-function-series.md
   - 06-power-series.md
+  - 07-taylor-series.md
   - lab-04-series.ipynb
-  - 07-series-and-transforms.md
+  - 08-expansions-and-transforms.md
 ---
 
 # 无穷级数与函数项级数
@@ -30,4 +31,6 @@ chapters:
 
 **半径与端点**　从[反正切级数](../chapters/ch-calc-function-series.html#eq-calc-atan-series)进入[幂级数与收敛区间](../chapters/ch-calc-power-series.html#sec-calc-taylor)。用[柯西–阿达马公式](../chapters/ch-calc-power-series.html#eq-calc-cauchy-hadamard)求半径，在[左右端点](../chapters/ch-calc-power-series.html#fig-calc-power-ends)分别检验。比较[逐项运算](../chapters/ch-calc-power-series.html#thm-calc-power-calculus)前后的收敛区间，做[第 55 题](../chapters/ch-calc-exercises.html#ex-calc-55)和[第 371 题](../chapters/ch-calc-exercises.html#ex-calc-371)至[第 378 题](../chapters/ch-calc-exercises.html#ex-calc-378)。用实验 16–18 检查通项大小、端点部分和及截断精度。
 
-**后续专题**　[泰勒级数与解析性](../chapters/ch-calc-taylor-series.html#sec-calc-taylor-series)讨论怎样由各阶导数恢复函数。阅读[傅里叶分析与积分变换](../chapters/ch-calc-taylor-series.html#sec-calc-fourier)时，可对照[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中正弦函数的多项式逼近和方波的傅里叶部分和。
+**从导数恢复函数**　[泰勒级数与解析性](../chapters/ch-calc-taylor-series.html#sec-calc-taylor-series)从[余项趋零](../chapters/ch-calc-taylor-series.html#prop-calc-taylor-recovery)讲到[更换展开中心](../chapters/ch-calc-taylor-series.html#fig-calc-taylor-centers)。比较[光滑而不解析的例子](../chapters/ch-calc-taylor-series.html#exa-calc-flat-function)和[六个麦克劳林展开](../chapters/ch-calc-taylor-series.html#tab-calc-maclaurin)，做[第 56 题](../chapters/ch-calc-exercises.html#ex-calc-56)、[第 60 题](../chapters/ch-calc-exercises.html#ex-calc-60)及[第 379 题](../chapters/ch-calc-exercises.html#ex-calc-379)至[第 386 题](../chapters/ch-calc-exercises.html#ex-calc-386)。用实验 19–21 比较正弦的近似误差、指数衰减与对数求和速度。
+
+**后续专题**　学过多元微分后，可继续读[多元泰勒展开](../chapters/ch-calc-expansions-transforms.html#thm-calc-taylor-multi)。阅读[傅里叶分析与积分变换](../chapters/ch-calc-expansions-transforms.html#sec-calc-fourier)时，可对照[分析专题实验](../chapters/ch-lab-03-analysis-topics.html)中正弦函数的多项式逼近和方波的傅里叶部分和。

@@ -54,4 +54,6 @@ parts:
 
 [幂级数与收敛区间](chapters/ch-calc-power-series.html)讨论展开中心离取值点多远时仍能求和。先从系数求出[收敛半径](chapters/ch-calc-power-series.html#eq-calc-cauchy-hadamard)，再比较[同一半径下的四种区间](chapters/ch-calc-power-series.html#fig-calc-power-ends)。
 
+知道函数在一点的所有阶导数，能否恢复它在附近的取值？读[泰勒级数与解析性](chapters/ch-calc-taylor-series.html)，对照[正弦的多项式近似](chapters/ch-calc-taylor-series.html#fig-calc-taylor)与[各阶导数都在原点为零的曲线](chapters/ch-calc-taylor-series.html#fig-calc-taylor-flat)。
+
 [矢量分析](parts/part-va.html) 把这些问题带到曲线、曲面和空间区域上。进一步研究积分与极限何时能交换，可读 [实分析与测度论](parts/part-mt.html)。沿复平面上的路径积分，以及用变换研究函数的频率成分，见 [复分析与积分变换](parts/part-ca.html)。
