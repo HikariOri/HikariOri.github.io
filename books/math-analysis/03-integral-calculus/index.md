@@ -12,7 +12,6 @@ chapters:
   - 01f-improper-integrals.md
   - 01g-integral-applications.md
   - lab-03-integrals.ipynb
-  - 03-multivariable-calculus.md
   - 04-vector-calculus.md
   - 06-optimization-and-ode-pde.md
   - 07-numerical-and-advanced.md
@@ -57,6 +56,6 @@ chapters:
 
 做[第 45 题](../chapters/ch-calc-exercises.html#ex-calc-45)至[第 50 题](../chapters/ch-calc-exercises.html#ex-calc-50)和[第 323 题](../chapters/ch-calc-exercises.html#ex-calc-323)至[第 330 题](../chapters/ch-calc-exercises.html#ex-calc-330)。配合[实验 25–27](../chapters/ch-lab-03-integrals.html)检验两种体积近似、球带面积与分段概率。
 
-进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
+进入 [多元微分学](../chapters/ch-calc-multi.html#sec-calc-diffn) 前可回顾 [线性代数](../../math-algebra/parts/part-la.html) 中的线性映射和内积。再从 [多元积分](../chapters/ch-calc-multi-tools.html#sec-calc-intn) 读到 [向量分析](../chapters/ch-calc-vector.html)，研究曲线、曲面与空间区域上的积分。
 
 [第四篇](part-calc-series.html) 从数列的部分和讲起。[傅里叶分析](../chapters/ch-calc-expansions-transforms.html#sec-calc-fourier) 和 [微分方程](../chapters/ch-calc-opt-de.html#sec-calc-ode) 中的例子可配合 [专题实验](../chapters/ch-lab-03-analysis-topics.html) 阅读。计算练习见 [微积分综合习题](../chapters/ch-calc-exercises.html)。

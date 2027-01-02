@@ -399,9 +399,9 @@ $$ {#eq-va-eps-delta}
 若 $j = k$ 或 $l = m$，等式左右两端均显然为零。设 $j \neq k$ 且 $l \neq m$：当且仅当 $\left\{j, k\right\} = \left\{l, m\right\}$ 时，存在唯一的 $i \in \left\{1, 2, 3\right\} \setminus \left\{j, k\right\}$ 使 $\varepsilon_{ijk}\varepsilon_{ilm} \neq 0$。进一步，若 $\left(j, k\right) = \left(l, m\right)$，则 $\varepsilon_{ijk}\varepsilon_{ilm} = \left(\varepsilon_{ijk}\right)^2 = +1$，右端为 $1 - 0 = +1$；若 $\left(j, k\right) = \left(m, l\right)$，则 $\varepsilon_{ijk}\varepsilon_{ilm} = -\left(\varepsilon_{ijk}\right)^2 = -1$，右端为 $0 - 1 = -1$；若 $\left\{j, k\right\} \neq \left\{l, m\right\}$，左右两端均为 $0$。所有情形完全吻合。
 :::
 
-作为指标记号威力的集中展示，我们直接给出@ref(thm-va-second-order-id) 的简洁证明。
+下面用指标记号证明 @ref(thm-va-second-order-id)。
 
-::: proof {title="@ref(thm-va-second-order-id) 的证明"}
+::: proof
 由 $C^2$ 光滑性，混合偏导关于指标对称：$\partial_j\partial_k = \partial_k\partial_j$。因 $\varepsilon_{ijk}$ 关于 $\left(j, k\right)$ 反对称，对称张量与反对称张量缩并必为零，故
 
 $$
@@ -426,7 +426,7 @@ $$ {numbered=false}
   注意在最后一步再次用到了 $\partial_j\partial_i F_j = \partial_i\partial_j F_j$。
 :::
 
-类似地，利用@ref(lem-va-eps-delta) 亦可瞬间验证@ref(prop-va-first-order-id) 的全部一阶恒等式，例如叉积的散度@ref(eq-va-div-cross)：
+同样的记号也适用于 @ref(prop-va-first-order-id)。以叉积的散度 @ref(eq-va-div-cross) 为例，逐项使用乘积法则，得
 
 $$
 \begin{aligned}

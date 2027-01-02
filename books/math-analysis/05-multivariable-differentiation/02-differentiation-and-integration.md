@@ -1,23 +1,13 @@
 ---
-id: ch-calc-multi
-title: "多元微分学与多元积分学"
+id: ch-calc-multi-tools
+title: 偏导数、全微分与多元积分
 ---
 
-# 多元微分学与多元积分学
+# 偏导数、全微分与多元积分
 
-从一元函数推广至多元映射 $f \colon \RR^n \to \RR$ 或 $\mathbf{F} \colon \RR^n \to \RR^m$ 后，微积分与 @ref(math-algebra::part-la, text="《代数学》线性代数") 发生了深刻融合[@rudin-pma; @deisenroth-mml]。自变量不仅能够变化，而且可以沿无穷多个方向变化；相应地，一元导数自然分裂并升华为偏导数、方向导数、梯度向量、雅可比矩阵与海森矩阵，而一元定积分则扩展为多重积分与流形上的坐标换元理论。
+## 从坐标方向到任意增量
 
-## 多元微分学 {#sec-calc-diffn}
-
-### 多元函数的几何表示与极限
-
-对于多元标量场 $f \colon U \subseteq \RR^n \to \RR$，固定常数 $c \in \RR$ 所得点集 $\left\{\mathbf{x} \in U \mid f\left(\mathbf{x}\right) = c\right\}$ 称为等值集合（Level Set）：在二维情形为等值线（或等高线），在三维情形为等值面。在欧氏范数 $\displaystyle \left\lVert \mathbf{x} - \mathbf{a} \right\rVert = \sqrt{\sum_{i=1}^n \left(x_i - a_i\right)^2}$ 下，多元函数极限与连续性的 $\varepsilon$-$\delta$ 定义与一元情形形式完全一致：$\displaystyle \lim_{\mathbf{x} \to \mathbf{a}} f\left(\mathbf{x}\right) = L$ 意指对任意 $\varepsilon > 0$ 存在 $\delta > 0$，当 $0 < \left\lVert \mathbf{x} - \mathbf{a} \right\rVert < \delta$ 时有 $\left\lvert f\left(\mathbf{x}\right) - L \right\rvert < \varepsilon$。
-
-然而，高维空间中趋近目标点的路径不再仅有左右两侧，而是包含无数条直线与曲线路径。只要沿某两条路径趋近所得极限不同，该多元极限即不存在；反之，即使沿所有直线路径的极限一致，也未必保证多元极限存在，证明存在性通常需要借助夹逼不等式或极坐标（球坐标）下关于径向变量 $r$ 的一致估计。
-
-::: example {#ex-calc-multi-limit title="依赖路径的多元极限"}
-考虑二元函数 $f\left(x, y\right) = \frac{x y}{x^2 + y^2}$（$\left(x, y\right) \neq \left(0, 0\right)$）。沿直线 $y = k x$ 趋近原点时，$f\left(x, k x\right) = \frac{k}{1 + k^2}$，其极限值随斜率 $k$ 变化（例如 $k = 0$ 得 $0$，$k = 1$ 得 $1 / 2$），故 $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} f\left(x, y\right)$ 不存在。相反，对 $g\left(x, y\right) = \frac{x^2 y}{x^2 + y^2}$，由不等式 $\left\lvert g\left(x, y\right) \right\rvert \leq \frac{x^2}{x^2 + y^2}\left\lvert y \right\rvert \leq \left\lvert y \right\rvert \to 0$ 立知其在原点极限存在且为 $0$。
-:::
+由 @ref(ch-calc-multi) 的路径反例可知，沿坐标轴分别考察变化可能漏掉某些增量。下面先求坐标方向上的变化率，再借助 @ref(math-algebra::part-la, text="线性映射") 研究全微分，最后把一元积分推广到平面与空间中的区域[@rudin-pma; @deisenroth-mml]。
 
 ### 偏导数与混合偏导数的对称性
 
@@ -225,7 +215,7 @@ $$
 \end{aligned}
 $$ {#eq-calc-fubini}
 
-  对于 $x$-型简单区域 $D = \left\{\left(x, y\right) \mid a \leq x \leq b,\, g_1\left(x\right) \leq y \leq g_2\left(x\right)\right\}$，相应有 $\displaystyle \iint_D f\left(x, y\right)\dif A = \int_a^b \left[\int_{g_1\left(x\right)}^{g_2\left(x\right)} f\left(x, y\right)\dif y\right]\dif x$。
+  对于 $x$-型简单区域 $D = \{\left(x, y\right) \mid a \leq x \leq b,$ $g_1\left(x\right) \leq y \leq g_2\left(x\right)\}$，相应有 $\displaystyle \iint_D f\left(x, y\right)\dif A = \int_a^b \left[\int_{g_1\left(x\right)}^{g_2\left(x\right)} f\left(x, y\right)\dif y\right]\dif x$。
 :::
 
 在测度论框架下，若被积函数非负可测，托内利定理（Tonelli's Theorem）保证无须事先检验积分有限性即可安全交换积分次序（允许取值为 $+\infty$）。

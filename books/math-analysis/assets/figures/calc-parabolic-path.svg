@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="338" viewBox="0 0 448 338" role="img" aria-labelledby="title desc">
+  <title id="title">抛物线上的点与过原点的射线</title>
+  <desc id="desc">曲线为 y 等于 x 的平方，三条射线的斜率分别为一、二分之一、四分之一，坐标轴等比例。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+    .curve { stroke-width:3; stroke-linejoin:round }
+    .guide { stroke-width:1.6; stroke-dasharray:5 5 }
+  </style>
+  <path class="" d="M20 292H407M398 286L407 292L398 298M53 311V10M47 19L53 10L59 19" style="stroke:var(--axis)"/>
+  <text x="422" y="300" class="math" style="fill:var(--ink)">x</text>
+  <text x="30" y="20" class="math" style="fill:var(--ink)">y</text>
+  <text x="34" y="314" class="" style="fill:var(--ink)">0</text>
+  <text x="144" y="52" class="math" style="fill:var(--a)">y = x²</text>
+  <path class="guide" d="M171 59L276 83" style="stroke:var(--a)"/>
+  <path class="dash" d="M53 292L315 30" style="stroke:var(--axis)"/>
+  <text x="363" y="36" class="math" style="fill:var(--axis)">k = 1</text>
+  <path class="" d="M293 292v6" style="stroke:var(--axis)"/>
+  <text x="293" y="321" class="" style="fill:var(--ink)">1</text>
+  <path class="dash" d="M53 292L358 139.5" style="stroke:var(--axis)"/>
+  <text x="397" y="145.5" class="math" style="fill:var(--axis)">k = 1/2</text>
+  <path class="" d="M173.0 292v6" style="stroke:var(--axis)"/>
+  <text x="173.0" y="321" class="" style="fill:var(--ink)">1/2</text>
+  <path class="dash" d="M53 292L358 215.75" style="stroke:var(--axis)"/>
+  <text x="397" y="221.75" class="math" style="fill:var(--axis)">k = 1/4</text>
+  <path class="" d="M113.0 292v6" style="stroke:var(--axis)"/>
+  <text x="113.0" y="321" class="" style="fill:var(--ink)">1/4</text>
+  <path class="curve" d="M53 292Q182.6 292 312.2 12.064" style="stroke:var(--a)"/>
+  <circle cx="293.000" cy="52.000" r="4" style="stroke:var(--b);stroke-width:2;fill:var(--b)"/>
+  <circle cx="173.000" cy="232.000" r="4" style="stroke:var(--b);stroke-width:2;fill:var(--b)"/>
+  <circle cx="113.000" cy="277.000" r="4" style="stroke:var(--b);stroke-width:2;fill:var(--b)"/>
+  <path class="" d="M48 52h10" style="stroke:var(--axis)"/>
+  <text x="28" y="59" class="" style="fill:var(--ink)">1</text>
+</svg>

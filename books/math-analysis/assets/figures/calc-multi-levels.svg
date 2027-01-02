@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="338" viewBox="0 0 448 338" role="img" aria-labelledby="title desc">
+  <title id="title">椭圆等高线与允许的开圆盘</title>
+  <desc id="desc">实线分别是高度一和四的椭圆，半径二分之一的虚线圆与较小的椭圆相切。</desc>
+  <style>
+    svg { color-scheme:light dark; --ink:#183452; --axis:#516b82; --a:#006e65; --b:#ab4812 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5efff; --axis:#a4bbd4; --a:#74e2cc; --b:#ffc180 }
+    }
+    text { fill:var(--ink); font:19px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle }
+    .math { font:italic 23px Georgia,serif }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    path { fill:none; stroke-width:2; stroke:var(--axis) }
+    .dash { stroke-dasharray:5 6 }
+    .curve { stroke-width:3; stroke-linejoin:round }
+    .guide { stroke-width:1.6; stroke-dasharray:5 5 }
+  </style>
+  <path class="" d="M15 169H430M421 163L430 169L421 175M220 306V20M214 29L220 20L226 29" style="stroke:var(--axis)"/>
+  <text x="426" y="149" class="math" style="fill:var(--ink)">x</text>
+  <text x="239" y="26" class="math" style="fill:var(--ink)">y</text>
+  <path class="" d="M40 164v10" style="stroke:var(--axis)"/>
+  <text x="29" y="201" class="" style="fill:var(--ink)">−2</text>
+  <path class="" d="M130 164v10" style="stroke:var(--axis)"/>
+  <text x="119" y="201" class="" style="fill:var(--ink)">−1</text>
+  <path class="" d="M310 164v10" style="stroke:var(--axis)"/>
+  <text x="321" y="201" class="" style="fill:var(--ink)">1</text>
+  <path class="" d="M400 164v10" style="stroke:var(--axis)"/>
+  <text x="411" y="201" class="" style="fill:var(--ink)">2</text>
+  <ellipse cx="220" cy="169" rx="90" ry="45" style="fill:none;stroke:var(--a);stroke-width:3"/>
+  <ellipse cx="220" cy="169" rx="180" ry="90" style="fill:none;stroke:var(--a);stroke-width:3"/>
+  <circle cx="220" cy="169" r="45" style="stroke:var(--b);stroke-width:2.5;stroke-dasharray:6 4;fill:var(--b);fill-opacity:.09"/>
+  <circle cx="220.000" cy="124.000" r="3.5" style="stroke:var(--b);stroke-width:2;fill:var(--b)"/>
+  <circle cx="220.000" cy="214.000" r="3.5" style="stroke:var(--b);stroke-width:2;fill:var(--b)"/>
+  <text x="201" y="163" class="" style="fill:var(--ink)">0</text>
+  <text x="320" y="52" class="math" style="fill:var(--a)">q = 4</text>
+  <path class="guide" d="M320 59L320 94" style="stroke:var(--a)"/>
+  <text x="283" y="116" class="math" style="fill:var(--a)">q = 1</text>
+  <path class="guide" d="M283 122L281 135" style="stroke:var(--a)"/>
+  <text x="116" y="307" class="math" style="fill:var(--b)">r = 1/2</text>
+  <path class="guide" d="M121 286L191 204" style="stroke:var(--b)"/>
+</svg>

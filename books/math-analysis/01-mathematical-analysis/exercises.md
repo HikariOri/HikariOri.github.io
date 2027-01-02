@@ -69,6 +69,8 @@ title: "微积分综合习题与参考答案"
 
 学习 @ref(ch-calc-taylor-series) 后可做 @ref(ex-calc-56)、@ref(ex-calc-60) 和 @ref(ex-calc-379) 至 @ref(ex-calc-386)，练习辨别余项、收敛区间与解析性。
 
+学习 @ref(ch-calc-multi) 后可做 @ref(ex-calc-61) 和 @ref(ex-calc-387) 至 @ref(ex-calc-394)，比较趋近路径，练习给出对整个邻域有效的估计。
+
 前 140 道题按专题编排，覆盖极限与连续性、一元微分学、微分中值定理与导数应用、不定积分与定积分、反常积分、无穷级数与泰勒展开、多元微分学与雅可比矩阵、海森矩阵与约束优化、多重积分与坐标变换、向量分析与三大积分定理、傅里叶分析与积分变换、常微分方程、偏微分方程，以及数值微积分与跨学科综合应用。各题参考答案与证明要点默认折叠附于对应习题下方，点击「解答」即可展开核对。
 
 ### 极限与连续性
@@ -1850,17 +1852,29 @@ $$ {numbered=false}
 ### 偏导数、全微分、梯度与雅可比矩阵
 
 ::: exercise {#ex-calc-61 title="多元极限"}
-尝试使用路径法、夹逼法和极坐标法判断下列极限是否存在：
+用路径、夹逼或极坐标判断下列函数在 $(x,y)\to(0,0)$ 时是否有极限。若存在，求出极限，并说明估计为何对所有方向同时有效。
 
-- (a) $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x y}{x^2 + y^2}$；
-- (b) $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 y}{x^2 + y^2}$；
-- (c) $\displaystyle \lim_{\left(x, y\right) \to \left(0, 0\right)} \frac{x^2 - y^2}{x^2 + y^2}$。
+- (a) $\displaystyle\frac{xy}{x^2+y^2}$。
+- (b) $\displaystyle\frac{x^2y}{x^2+y^2}$。
+- (c) $\displaystyle\frac{x^2-y^2}{x^2+y^2}$。
+
+**提示**　先试坐标轴与直线 $y=x$，再比较三式在半径为 $r$ 的圆周上的值。
 :::
 
 ::: solution {fold="closed"}
-- (a) 不存在（沿 $y = k x$ 极限为 $\frac{k}{1 + k^2}$）；
-- (b) 存在且为 $0$（$\left\lvert \frac{x^2 y}{x^2 + y^2} \right\rvert \leq \left\lvert y \right\rvert \to 0$）；
-- (c) 不存在（沿 $y = 0$ 得 $1$，沿 $x = 0$ 得 $-1$）。
+令 $x=r\cos\theta$，$y=r\sin\theta$，其中 $r>0$。
+
+(a) 沿 $y=kx$ 有 $xy/(x^2+y^2)=k/(1+k^2)$。斜率取 $0$ 和 $1$ 时分别得到 $0$ 和 $1/2$，故极限不存在。极坐标下函数为 $\sin(2\theta)/2$，半径再小，角度造成的差异也没有减小。
+
+(b) 由 $x^2\le x^2+y^2$，函数绝对值不超过 $|y|$，所以极限为零。用极坐标计算也有
+
+$$
+|r\cos^2\theta\sin\theta|\le r.
+$$ {numbered=false}
+
+给定 $\varepsilon>0$，取 $\delta=\varepsilon$ 对一切角度都有效。
+
+(c) 沿 $y=0$ 得 $1$，沿 $x=0$ 得 $-1$，故极限不存在。极坐标下函数为 $\cos(2\theta)$，这两个值恰是它在每个圆周上的最大值和最小值。
 :::
 
 ::: exercise {#ex-calc-62 title="偏导数计算"}
@@ -8084,4 +8098,170 @@ $$ {numbered=false}
 集合 $E$ 有上界且含有比 $a$ 大的点。设 $c=\sup E$。对每个 $a<x<c$，总有 $t\in E$ 满足 $x<t$，所以 $H$ 在 $(a,c)$ 上恒为零。它的各阶导数在此都为零，由连续性得 $H^{(n)}(c)=0$ 对所有 $n\ge0$ 成立。解析性使 $H$ 在 $c$ 的邻域内恒为零。若 $c<b$，这将给出大于 $c$ 的 $E$ 中元素，矛盾。因此 $c=b$，且 $H(b)=0$。
 
 对 $b<a$，把变量换成 $-x$，在反射后的开区间上对 $H(-x)$ 使用同一论证即可。若只要求光滑，取 @ref(ex-calc-383) 的函数与指数函数，它们在点列 $-1/j$ 上相等，却在正半轴上不同。
+:::
+
+### 多元函数的极限与连续性
+
+::: exercise {#ex-calc-387 title="基础 · 两个坐标的读数误差"}
+设 $T(x,y)=3x-4y$。若测点到指定点的距离小于 $\delta$，为使读数之差的绝对值严格小于 $\varepsilon$，最大的 $\delta$ 是多少？给出使误差增长最快的方向。
+
+**提示**　令坐标增量为 $h,k$，比较 $(3h-4k)^2$ 与 $25(h^2+k^2)$。
+:::
+
+::: solution {fold="closed"}
+读数增量为 $3h-4k$。由
+
+$$
+\begin{aligned}
+&25(h^2+k^2)-(3h-4k)^2\\
+&\qquad=(4h+3k)^2\ge0
+\end{aligned}
+$$ {numbered=false}
+
+可知绝对误差不超过距离的五倍，故 $\delta=\varepsilon/5$ 可行。沿单位向量 $(3/5,-4/5)$ 或其相反方向，绝对误差恰为距离的五倍。若 $\delta$ 更大，沿这样的方向移动 $\varepsilon/5$，读数的绝对误差就达到 $\varepsilon$。所以半径不能再扩大。
+:::
+
+::: exercise {#ex-calc-388 title="基础 · 曲线上的可去间断点"}
+在 $D=\{(x,y):y^2=x,\ x>0\}$ 上，函数 $\sin y/y$ 和 $y/\sqrt{x}$ 中，哪些可以连续延拓到原点？若只保留上半支呢？
+
+**提示**　用 $y$ 作参数，注意 $\sqrt{y^2}$ 的符号。
+:::
+
+::: solution {fold="closed"}
+点可写成 $(t^2,t)$，其中 $t\ne0$。该点趋于原点当且仅当 $t\to0$。第一个函数化成 $\sin t/t$，极限为 $1$，故补值 $1$ 后连续。第二个函数为 $t/|t|$，沿两支分别取 $1$ 和 $-1$，无法补值使它连续。只保留上半支时 $t>0$，两个函数都能用 $1$ 补值。
+:::
+
+::: exercise {#ex-calc-389 title="计算 · 把一元极限用于复合函数"}
+求 $(x,y)\to(0,0)$ 时下式的极限。
+
+$$
+\frac{\sin(xy)-xy}{(x^2+y^2)^2}.
+$$ {numbered=false}
+
+**提示**　估计正弦与一次多项式之差。证明要包括 $xy=0$ 的点。
+:::
+
+::: solution {fold="closed"}
+正弦在零处的二阶泰勒多项式为 $t$，三阶导数绝对值不超过 $1$。由 @ref(eq-calc-lagrange-rem)，有 $|\sin t-t|\le |t|^3/6$，在 $t=0$ 处同样成立。令 $r=\sqrt{x^2+y^2}>0$。由 $|xy|\le r^2/2$ 得
+
+$$
+\frac{|\sin(xy)-xy|}{r^4}
+\le\frac{(r^2/2)^3}{6r^4}
+=\frac{r^2}{48}.
+$$ {numbered=false}
+
+故极限为零。整个估计都没有除以 $xy$，坐标轴上的点也包括在内。
+:::
+
+::: exercise {#ex-calc-390 title="辨析 · 两种次序的累次极限"}
+令 $H$ 如 @ref(eq-calc-parabolic-path)。分别先让 $x$ 趋于零再让 $y$ 趋于零，以及按相反次序取极限。比较这两个累次极限与二元极限。反过来，二元极限存在能否保证累次极限存在？
+
+**提示**　反方向可考察 $x\sin(1/y)$，并在 $y=0$ 时补零。
+:::
+
+::: solution {fold="closed"}
+对每个固定的 $y\ne0$，令 $x\to0$ 得零，因为分母趋于 $y^2$。固定 $x\ne0$ 再令 $y\to0$ 也得零，因为分母趋于 $x^4$。所以两个累次极限都为零。但沿 $y=x^2$ 值为 $1/2$，沿 $y=0$ 值为零，二元极限不存在。
+
+按提示定义 $f$，有 $|f(x,y)|\le |x|$，故二元极限为零。固定 $x\ne0$，让 $1/y$ 依次取 $2j\pi+\pi/2$ 和 $2j\pi+3\pi/2$，得到两列趋于零的 $y$，相应函数值分别为 $x$ 与 $-x$。所以先令 $y\to0$ 的内层极限对每个非零 $x$ 都不存在。
+:::
+
+::: exercise {#ex-calc-391 title="计算 · 圆周上的准确误差"}
+设 $g(x,y)=x^2y/(x^2+y^2)$。求半径为 $r>0$、圆心为原点的圆周上 $|g|$ 的最大值，据此给出误差小于 $\varepsilon$ 时最大的允许半径。
+
+**提示**　把 $|y|/r$ 作为唯一变量。
+:::
+
+::: solution {fold="closed"}
+设 $t=|y|/r$。在圆周上，$x^2=r^2(1-t^2)$，所以 $|g|=r(t-t^3)$，且 $[0,1]$ 中每个 $t$ 都能取到。导数 $1-3t^2$ 在 $1/\sqrt3$ 左侧为正、右侧为负，故
+
+$$
+\max |g|=\frac{2r}{3\sqrt3}.
+$$ {numbered=false}
+
+于是可取 $\delta=3\sqrt3\,\varepsilon/2$。若取更大半径，原半径的圆周就在新圆盘内，取 $|y|=\delta/\sqrt3$ 即能使误差达到 $\varepsilon$，故无法扩大。
+:::
+
+::: exercise {#ex-calc-392 title="提高 · 分母中的两个尺度"}
+对正实数 $p,q$，求使下式在原点有有限极限的全部参数，并求极限。
+
+$$
+\frac{|x|^p|y|^q}{x^4+y^2}.
+$$ {numbered=false}
+
+**提示**　先比较 $y=0$ 与 $y=x^2$。证明充分性时，试用分母控制两个坐标各自的幂。
+:::
+
+::: solution {fold="closed"}
+沿横轴所得值为零，故若极限存在只能为零。沿 $y=x^2$ 所得值为 $|x|^{p+2q-4}/2$。若 $p+2q=4$，它恒为 $1/2$，若 $p+2q<4$，它趋于正无穷。因而必须有 $p+2q>4$。
+
+令 $s=x^4+y^2>0$。由 $|x|\le s^{1/4}$ 与 $|y|\le s^{1/2}$ 得
+
+$$
+0\le\frac{|x|^p|y|^q}{s}
+\le s^{(p+2q-4)/4}.
+$$ {numbered=false}
+
+在上述严格不等式下，右端随 $s\to0^+$ 趋于零。因此条件也充分，极限为零。
+:::
+
+::: exercise {#ex-calc-393 title="提高 · 归一化映射的稳定性"}
+对 $\mathbf x\in\RR^n\setminus\{\mathbf0\}$ 定义 $N(\mathbf x)=\mathbf x/\|\mathbf x\|$。证明若 $\|\mathbf x\|,\|\mathbf y\|\ge c>0$，则
+
+$$
+\|N(\mathbf x)-N(\mathbf y)\|
+\le \frac2c\|\mathbf x-\mathbf y\|.
+$$ {numbered=false}
+
+由此证明 $N$ 连续。它能连续延拓到零点吗？
+
+**提示**　插入 $\mathbf y/\|\mathbf x\|$，再用三角不等式控制两个长度之差。
+:::
+
+::: solution {fold="closed"}
+记 $a=\|\mathbf x\|$，$b=\|\mathbf y\|$。由三角不等式，$a\le\|\mathbf x-\mathbf y\|+b$，交换两点即得 $|a-b|\le\|\mathbf x-\mathbf y\|$。于是
+
+$$
+\begin{aligned}
+&\|N(\mathbf x)-N(\mathbf y)\|\\
+&\le \frac{\|\mathbf x-\mathbf y\|}{a}
++b\left|\frac1a-\frac1b\right|\\
+&=\frac{\|\mathbf x-\mathbf y\|+|a-b|}{a}\\
+&\le\frac2c\|\mathbf x-\mathbf y\|.
+\end{aligned}
+$$ {numbered=false}
+
+固定非零点 $\mathbf y$，取 $c=b/2$。当 $\|\mathbf x-\mathbf y\|<c$ 时 $a>c$，故可取 $\delta=\min\{c,c\varepsilon/2\}$，连续性得证。沿任一单位向量和它的反向趋近原点，输出分别恒为这两个相反的向量，所以不能连续延拓。
+:::
+
+::: exercise {#ex-calc-394 title="综合 · 分别连续何时能推出连续"}
+设 $f$ 在原点附近的开矩形上有定义。已知 $y\mapsto f(0,y)$ 在零点连续。又有与 $y$ 无关的常数 $C>0$，使矩形内处处满足
+
+$$
+|f(x,y)-f(0,y)|\le C|x|.
+$$ {numbered=false}
+
+证明 $f$ 在原点连续。若允许 $C$ 随 $y$ 变化且不要求有统一上界，结论是否还成立？
+
+**提示**　先从 $(x,y)$ 走到 $(0,y)$，再走到原点。反例可在 @ref(eq-calc-parabolic-path) 的原点补零。
+:::
+
+::: solution {fold="closed"}
+给定 $\varepsilon>0$，取 $\eta>0$ 使 $|y|<\eta$ 时 $|f(0,y)-f(0,0)|<\varepsilon/2$。取一个包含在矩形内的原点开圆盘，再把半径缩小到不超过 $\eta$ 和 $\varepsilon/(2C)$。在此圆盘内，
+
+$$
+\begin{aligned}
+&|f(x,y)-f(0,0)|\\
+&\le C|x|+|f(0,y)-f(0,0)|\\
+&<\varepsilon.
+\end{aligned}
+$$ {numbered=false}
+
+若允许常数依赖于 $y$，取 $f=H$ 并补 $f(0,0)=0$，限制在 $|x|,|y|<1$。它在两轴上恒为零。对固定的 $y\ne0$，
+
+$$
+|f(x,y)|\le\frac{x^2}{|y|}
+\le\frac{|x|}{|y|}.
+$$ {numbered=false}
+
+可取 $C(y)=1/|y|$，在 $y=0$ 时取 $C(0)=1$。每个固定坐标的截面函数都连续，因为除两轴上的恒零截面外，分母不为零。但沿 $y=x^2$ 仍取值 $1/2$，所以函数在原点不连续。
 :::
